@@ -1,0 +1,15 @@
+{
+  "recordedAt": "2026-11-29T21:00:40.779Z",
+  "sqliteTests": 116,
+  "postgresTests": 116,
+  "skipped": 1,
+  "lines": 96.34,
+  "statements": 94.85,
+  "functions": 97.62,
+  "branches": 84.17,
+  "lint": true,
+  "build": true,
+  "generatedDocsStable": true,
+  "postgresVersion": 17,
+  "migrationsPerProvider": 8
+}

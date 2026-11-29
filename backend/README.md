@@ -2,14 +2,25 @@
 
 The v2 contract keeps the `/api/v1` base URL and adds explicit electricity units/VAT, hourly averages, deduplicated regional news, 47 market instruments, stories, full-text search, trends, electricity tools, portfolio/FX history, weather extras, transport, holidays, digests and reading history.
 
-**Start the frontend development API:** `npm run dev:mock`. It migrates the isolated `mock.db`, seeds 30 days of demo electricity/currency history, and creates `mari@hommik.example` (admin) and `juri@hommik.example` (user), both with password **`Hommik-demo-2026!`**. These are explicitly demo-only accounts. Regular registration also works. Reference-only `db:seed` never creates demo users or prices. Fixture databases are internally marked and refused by a live/production server.
+**Start the real API:** `npm run setup:real`, then `npm run dev`. Setup creates a private `.env` only if absent, migrates the selected database and seeds reference tables. Check `/health`: `mode` must be `real`, with `jobsEnabled:true`. Real mode serves real provider data, cached real data marked stale, or a JSON error. It never falls back to fixtures.
+
+Use `npm run dev:mock` explicitly when fixtures are wanted. It migrates isolated `mock.db` and creates `mari@hommik.example` (admin) and `juri@hommik.example` (user), both with demo password **`Hommik-demo-2026!`**. Mock serving requires that launcher; setting `MOCK_MODE=true` on another command is rejected. Fixture markers and stored provenance prevent accidentally starting a real server on fixture data.
 
 - [Exact contract](../CONTRACT.md)
-- [Curl examples for all 57 HTTP operations](API_EXAMPLES.md)
+- [Curl examples for all 61 HTTP operations](API_EXAMPLES.md)
+- [Backend audit findings and full real-server results](AUDIT_REPORT.md)
 - [Generated OpenAPI 3.1 snapshot](openapi.json); live JSON `/api/openapi.json`, Swagger UI `/api/docs/`
 - [Fixes, historical electricity verification and phase notes](PR_NOTES.md)
 
-`npm run db:seed:demo` creates a separate `demo.db` with the same demo accounts, holdings, alerts, saved articles and history. It refuses production and other filenames. To inspect that database through the API, start the server with `DATABASE_URL=file:./demo.db`, `MOCK_MODE=true`, and a private `SESSION_SECRET`; using `dev:mock` directly is simpler.
+`npm run db:seed:demo` creates an offline `demo.db` for database inspection and refuses production and other filenames. Serving fixtures over HTTP is available only through `dev:mock`.
+
+## Audit and news health
+
+With the real server running against the same `.env`/database, run `npm run audit:api -- --label=after`. The script exercises every contract operation, including authenticated writes with its own temporary account, and validates responses against runtime Zod schemas. Reports go to `verification/audit-after.md` and `.json`. Outbound SMTP and Web Push must be disabled for the audit; their disabled behavior is explicitly reported. The script checks registry coverage and refuses mock mode. It deletes only its audit-owned account and related data.
+
+`npm run audit:evidence` records feed health, provenance counts and actual cron-triggered JobRun rows. Admins can inspect `GET /api/v1/admin/feeds` and `/api/v1/admin/jobs`; configure their account email in `ADMIN_EMAILS`. Each RSS attempt records its last success, last historical error, upstream newest date and number of first insertions in 24 hours. An old publication date alone does not mean ingestion is broken: compare upstream freshness and `lagging`. Cron news refresh forces a real fetch every ten minutes even when the on-demand cache is warm.
+
+`GET /api/v1/news` defaults to `sort=top`: independent outlet coverage squared, six-hour recency half-life, duplicate collapse, promotional/old re-emission penalties, at most two per category/topic in the top ten, three per source in the top twenty and two consecutive items per source. ERR language feeds and BBC feeds each count as one outlet for importance. Ranking considers the newest 2,000 candidates; similarity clustering examines 36 hours. Explicit category/topic filters waive their broad topic cap. Ranked pagination uses persisted 30-minute snapshots bound to filters and user; an expired/changed cursor returns 400 `CURSOR_EXPIRED`. Refresh from page one then. `sort=latest` retains strict publication/id pagination and chronological outlet coverage. Both modes apply stored source/category/keyword exclusions through `/me/news-filters` (GET/POST/DELETE). An existing article's publication date never advances when a feed re-emits it.
 
 Quality commands are `npm run lint`, `npm run typecheck`, `npm run test:coverage`, `npm run test:live`, `npm run build`, and `npm audit`. Deterministic tests use an isolated database and mocked upstream responses; `test:live` separately checks the historical Elering day. Coverage thresholds require at least 80% of service lines, statements, functions and branches. `npm run docs:generate` refreshes the checked OpenAPI and curl documents from the same Zod schemas used for request/response validation.
 
@@ -52,7 +63,7 @@ GitHub Actions runs formatting/lint, typecheck, service coverage tests, document
 ## v2 behavior notes
 
 - New clients should use `priceCentsKwh` or `priceCentsKwhWithVat` directly. Legacy `price`/`avgPrice` remain EUR/MWh. Full hourly averages are separate from raw quarter-hour slots and preserve repeated DST hours.
-- Source filters accept `region=ee|world` and the v2 category vocabulary. Old topic filters remain supported. Story clustering preserves different outlets; near-duplicate suppression is source-scoped.
+- Source filters accept `region=ee|world` and the v2 category vocabulary. Old topic filters remain supported. Story clustering preserves different outlets; default ranked news collapses event copies while latest mode retains outlet versions.
 - History contains real provider candles or aggregates of backend-observed quotes. Incomplete history is returned as the available series, with a stale flag after failed refresh. No history is synthesized in live mode.
 - Public Yahoo charts are a verified independent fallback for global markets and futures. CoinGecko batches BTC/ETH/SOL. Provider rate limits and unavailable symbols yield cached/partial results.
 - Air-quality pollen and warning times may be null. Warning titles identify the affected area; the official XML does not supply severity, which remains `unspecified`. Stop IDs come from GTFS `thoreb_id`, not guessed platform codes.
@@ -92,7 +103,7 @@ PowerShell: replace `cp .env.example .env` with `Copy-Item .env.example .env`. G
 node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
 ```
 
-SQLite file paths are resolved from the backend working directory, so `file:./dev.db` creates `backend/dev.db`. The seed is idempotent and contains 15 Estonian cities, five active news feeds, and 366 name-day rows including February 29. Name-day facts were imported from [Statistics Estonia](https://www.stat.ee/nimed/NIMEPAEVAD) on 2026-11-29; that calendar credits Piret Mäeniit, _Eesti Nimed_ (2011). No articles, prices, weather or quotes are seeded into the live database.
+SQLite file paths are resolved from the backend working directory, so `file:./dev.db` creates `backend/dev.db`. The seed is idempotent and contains 15 Estonian cities, 13 active news feeds, and 366 name-day rows including February 29. Name-day facts were imported from [Statistics Estonia](https://www.stat.ee/nimed/NIMEPAEVAD) on 2026-11-29; that calendar credits Piret Mäeniit, _Eesti Nimed_ (2011). No articles, prices, weather or quotes are seeded into the live database.
 
 News and electricity refresh on demand and in background jobs. Open-Meteo, Frankfurter, Elering, RSS and Nasdaq Baltic work without keys. Set **FINNHUB_KEY** or **ALPHAVANTAGE_KEY** for global USD stock quotes. Finnhub takes precedence when both are set. Never put keys in frontend variables.
 

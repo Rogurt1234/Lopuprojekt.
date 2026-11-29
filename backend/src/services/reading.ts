@@ -2,6 +2,7 @@ import { db } from '../db/client.js';
 import { getPreferences } from './preferences.js';
 import { serializeArticle } from './news.js';
 import { AppError } from '../lib/errors.js';
+import { matchesSuppression } from './news-ranking.js';
 export async function recordRead(userId: string, articleId: string) {
   if (!(await getPreferences(userId)).readingHistoryEnabled) return false;
   if (!(await db.article.findUnique({ where: { id: articleId } })))
@@ -36,6 +37,10 @@ export async function readingHistory(userId: string) {
   };
 }
 export async function recommendations(userId: string) {
+  const filters = await db.newsFilter.findMany({
+    where: { userId },
+    select: { kind: true, value: true },
+  });
   const rows = await db.readingHistory.findMany({
     where: { userId },
     take: 100,
@@ -58,6 +63,7 @@ export async function recommendations(userId: string) {
     (categories.get(row.category) ?? 0) + (sources.get(row.sourceId) ?? 0) * 1.5;
   return {
     items: candidates
+      .filter((row) => !matchesSuppression(row, filters))
       .sort((a, b) => score(b) - score(a) || b.publishedAt.getTime() - a.publishedAt.getTime())
       .slice(0, 20)
       .map(serializeArticle),

@@ -2,7 +2,31 @@
 
 Generated from the runtime Zod route registry. Commands use Bash quoting; use `curl.exe` on Windows and JSON files with `--data-binary @body.json` if native quoting interferes.
 
-Start `npm run dev:mock`, then log in with the demo account. `cookies.txt` stores the session. Replace `ARTICLE_ID` / `ID` with actual IDs from preceding GET/POST responses. Web Push needs a real browser subscription and configured VAPID; it returns 503 while disabled. SMTP email is off by default.
+Start the real server with `npm run dev`, register using the example request, then log in with that account. Replace the example password before real use. `cookies.txt` stores the session. Replace `ARTICLE_ID` / `ID` with actual IDs from preceding GET/POST responses. Admin routes require an account listed in `ADMIN_EMAILS`. Web Push needs a real browser subscription and configured VAPID; it returns 503 while disabled. SMTP email is off by default. Use `dev:mock` only when fixtures are wanted.
+
+## GET /api/v1/admin/feeds
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -X GET 'http://localhost:3001/api/v1/admin/feeds'
+```
+
+## GET /api/v1/me/news-filters
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -X GET 'http://localhost:3001/api/v1/me/news-filters'
+```
+
+## POST /api/v1/me/news-filters
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -X POST -H 'Content-Type: application/json' --data '{"kind":"keyword","value":"horoskoop"}' 'http://localhost:3001/api/v1/me/news-filters'
+```
+
+## DELETE /api/v1/me/news-filters/:id
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -X DELETE 'http://localhost:3001/api/v1/me/news-filters/ID'
+```
 
 ## GET /api/v1/dashboard
 
@@ -13,7 +37,7 @@ curl -i -X GET 'http://localhost:3001/api/v1/dashboard'
 ## GET /api/v1/news
 
 ```sh
-curl -i -X GET 'http://localhost:3001/api/v1/news?region=world&limit=20'
+curl -i -X GET 'http://localhost:3001/api/v1/news?sort=top&region=world&limit=20'
 ```
 
 ## GET /api/v1/news/sources
@@ -163,7 +187,7 @@ curl -i -b cookies.txt -c cookies.txt -X POST -H 'Content-Type: application/json
 ## POST /api/v1/auth/login
 
 ```sh
-curl -i -b cookies.txt -c cookies.txt -X POST -H 'Content-Type: application/json' --data '{"email":"mari@hommik.example","password":"Hommik-demo-2026!"}' 'http://localhost:3001/api/v1/auth/login'
+curl -i -b cookies.txt -c cookies.txt -X POST -H 'Content-Type: application/json' --data '{"email":"new.person@example.com","password":"a-private-password-123"}' 'http://localhost:3001/api/v1/auth/login'
 ```
 
 ## POST /api/v1/auth/logout

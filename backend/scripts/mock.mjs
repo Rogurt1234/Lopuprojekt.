@@ -14,8 +14,12 @@ for (const action of ['generate', 'migrate']) {
   });
   if (result.status !== 0) process.exit(result.status ?? 1);
 }
-const child = spawn(process.execPath, ['node_modules/tsx/dist/cli.mjs', 'watch', 'src/server.ts'], {
-  stdio: 'inherit',
-  env,
-});
+const child = spawn(
+  process.execPath,
+  ['node_modules/tsx/dist/cli.mjs', 'watch', 'src/server.ts', '--mock'],
+  {
+    stdio: 'inherit',
+    env,
+  },
+);
 child.on('exit', (code) => process.exit(code ?? 1));

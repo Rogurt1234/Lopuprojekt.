@@ -48,6 +48,7 @@ dataRouter.get('/news', async (req, res) => {
       topic: topicSchema.optional(),
       region: regionSchema.optional(),
       category: categorySchema.optional(),
+      sort: z.enum(['top', 'latest']).default('top'),
       cursor: z.string().min(1).max(512).optional(),
       limit: z.coerce.number().int().min(1).max(100).default(20),
     })

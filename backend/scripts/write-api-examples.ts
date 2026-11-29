@@ -3,7 +3,7 @@ import { format, resolveConfig } from 'prettier';
 process.env.SESSION_SECRET ??= 'documentation-generator-secret-over-32-characters';
 const { endpoints, openApiDocument } = await import('../src/api/schemas.js');
 const queries: Record<string, string> = {
-  '/news': '?region=world&limit=20',
+  '/news': '?sort=top&region=world&limit=20',
   '/search': '?q=energia',
   '/markets/search': '?q=apple',
   '/markets/:symbol': '?range=1M',
@@ -21,7 +21,7 @@ const bodies: Record<string, object> = {
     password: 'a-private-password-123',
     displayName: 'Mari',
   },
-  'post /auth/login': { email: 'mari@hommik.example', password: 'Hommik-demo-2026!' },
+  'post /auth/login': { email: 'new.person@example.com', password: 'a-private-password-123' },
   'put /me/preferences': {
     language: 'et',
     readingHistoryEnabled: true,
@@ -30,6 +30,7 @@ const bodies: Record<string, object> = {
   },
   'post /me/saved': { articleId: 'ARTICLE_ID' },
   'post /me/history': { articleId: 'ARTICLE_ID' },
+  'post /me/news-filters': { kind: 'keyword', value: 'horoskoop' },
   'post /me/alerts': { thresholdCentsKwhWithVat: 5, enabled: true },
   'patch /me/notifications/:id': { read: true },
   'post /me/portfolio': {
@@ -47,7 +48,7 @@ const bodies: Record<string, object> = {
   },
 };
 let markdown =
-  '# Every Hommik endpoint: curl examples\n\nGenerated from the runtime Zod route registry. Commands use Bash quoting; use `curl.exe` on Windows and JSON files with `--data-binary @body.json` if native quoting interferes.\n\nStart `npm run dev:mock`, then log in with the demo account. `cookies.txt` stores the session. Replace `ARTICLE_ID` / `ID` with actual IDs from preceding GET/POST responses. Web Push needs a real browser subscription and configured VAPID; it returns 503 while disabled. SMTP email is off by default.\n\n';
+  '# Every Hommik endpoint: curl examples\n\nGenerated from the runtime Zod route registry. Commands use Bash quoting; use `curl.exe` on Windows and JSON files with `--data-binary @body.json` if native quoting interferes.\n\nStart the real server with `npm run dev`, register using the example request, then log in with that account. Replace the example password before real use. `cookies.txt` stores the session. Replace `ARTICLE_ID` / `ID` with actual IDs from preceding GET/POST responses. Admin routes require an account listed in `ADMIN_EMAILS`. Web Push needs a real browser subscription and configured VAPID; it returns 503 while disabled. SMTP email is off by default. Use `dev:mock` only when fixtures are wanted.\n\n';
 for (const endpoint of endpoints) {
   const path =
     endpoint.path

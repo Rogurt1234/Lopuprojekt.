@@ -1,5 +1,6 @@
 import { db } from '../db/client.js';
 import { AppError } from '../lib/errors.js';
+import { config } from '../config.js';
 const DEFAULT_UPSTREAMS = [
   'api.open-meteo.com',
   'air-quality-api.open-meteo.com',
@@ -43,8 +44,12 @@ export async function recordUpstream(name: string, success: boolean) {
     /* Monitoring must not replace the original data/error. */
   }
 }
-export async function monitoredJob<T>(name: string, work: () => Promise<T>): Promise<T> {
-  const row = await db.jobRun.create({ data: { name } });
+export async function monitoredJob<T>(
+  name: string,
+  work: () => Promise<T>,
+  trigger: 'manual' | 'startup' | 'cron' | 'audit' = 'manual',
+): Promise<T> {
+  const row = await db.jobRun.create({ data: { name, trigger } });
   try {
     const result = await work();
     await db.jobRun.update({
@@ -84,6 +89,8 @@ export async function healthStatus() {
       return { name, status, lastSuccessAt: row?.lastSuccessAt?.toISOString() ?? null };
     });
     return {
+      mode: config.MOCK_MODE ? ('mock' as const) : ('real' as const),
+      jobsEnabled: config.JOBS_ENABLED && !config.MOCK_MODE,
       status: upstreams.every((item) => item.status === 'ok')
         ? ('ok' as const)
         : ('degraded' as const),
@@ -93,6 +100,8 @@ export async function healthStatus() {
     };
   } catch {
     return {
+      mode: config.MOCK_MODE ? ('mock' as const) : ('real' as const),
+      jobsEnabled: config.JOBS_ENABLED && !config.MOCK_MODE,
       status: 'degraded' as const,
       database: 'error' as const,
       upstreams: [],

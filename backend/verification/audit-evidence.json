@@ -1,0 +1,473 @@
+{
+  "recordedAt": "2026-11-29T21:00:23.490Z",
+  "newestArticleAt": "2026-11-29T20:53:16.000Z",
+  "origins": [
+    {
+      "_count": 539,
+      "origin": "real"
+    }
+  ],
+  "runtime": {
+    "mode": "real",
+    "jobsEnabled": true,
+    "status": "ok",
+    "database": "ok",
+    "upstreams": [
+      {
+        "name": "api.open-meteo.com",
+        "status": "ok",
+        "lastSuccessAt": "2026-11-29T20:43:34.519Z"
+      },
+      {
+        "name": "air-quality-api.open-meteo.com",
+        "status": "ok",
+        "lastSuccessAt": "2026-11-29T20:43:34.583Z"
+      },
+      {
+        "name": "dashboard.elering.ee",
+        "status": "ok",
+        "lastSuccessAt": "2026-11-29T20:51:01.685Z"
+      },
+      {
+        "name": "api.frankfurter.dev",
+        "status": "ok",
+        "lastSuccessAt": "2026-11-29T20:28:07.617Z"
+      },
+      {
+        "name": "query1.finance.yahoo.com",
+        "status": "ok",
+        "lastSuccessAt": "2026-11-29T20:55:37.347Z"
+      },
+      {
+        "name": "api.coingecko.com",
+        "status": "ok",
+        "lastSuccessAt": "2026-11-29T20:55:37.221Z"
+      },
+      {
+        "name": "nasdaqbaltic.com",
+        "status": "ok",
+        "lastSuccessAt": "2026-11-29T20:55:21.011Z"
+      },
+      {
+        "name": "transport.tallinn.ee",
+        "status": "ok",
+        "lastSuccessAt": "2026-11-29T20:51:02.180Z"
+      },
+      {
+        "name": "www.ilmateenistus.ee",
+        "status": "ok",
+        "lastSuccessAt": "2026-11-29T20:48:35.597Z"
+      },
+      {
+        "name": "news.err.ee",
+        "status": "ok",
+        "lastSuccessAt": "2026-11-29T21:00:00.540Z"
+      },
+      {
+        "name": "www.err.ee",
+        "status": "ok",
+        "lastSuccessAt": "2026-11-29T21:00:00.193Z"
+      },
+      {
+        "name": "www.postimees.ee",
+        "status": "ok",
+        "lastSuccessAt": "2026-11-29T21:00:00.513Z"
+      },
+      {
+        "name": "api.delfi.ee",
+        "status": "ok",
+        "lastSuccessAt": "2026-11-29T21:00:00.343Z"
+      },
+      {
+        "name": "feeds.bbci.co.uk",
+        "status": "ok",
+        "lastSuccessAt": "2026-11-29T21:00:00.356Z"
+      },
+      {
+        "name": "www.theguardian.com",
+        "status": "ok",
+        "lastSuccessAt": "2026-11-29T21:00:00.346Z"
+      },
+      {
+        "name": "www.aljazeera.com",
+        "status": "ok",
+        "lastSuccessAt": "2026-11-29T21:00:01.066Z"
+      },
+      {
+        "name": "rss.dw.com",
+        "status": "ok",
+        "lastSuccessAt": "2026-11-29T21:00:01.125Z"
+      },
+      {
+        "name": "www.france24.com",
+        "status": "ok",
+        "lastSuccessAt": "2026-11-29T21:00:00.212Z"
+      },
+      {
+        "name": "feeds.npr.org",
+        "status": "ok",
+        "lastSuccessAt": "2026-11-29T21:00:00.538Z"
+      },
+      {
+        "name": "feeds.arstechnica.com",
+        "status": "ok",
+        "lastSuccessAt": "2026-11-29T21:00:00.470Z"
+      },
+      {
+        "name": "www.theverge.com",
+        "status": "ok",
+        "lastSuccessAt": "2026-11-29T21:00:00.275Z"
+      }
+    ],
+    "lastSuccessfulJobAt": "2026-11-29T21:00:02.778Z"
+  },
+  "ranking": {
+    "items": 20,
+    "topTenCategories": {
+      "politics": 2,
+      "world": 2,
+      "economy": 2,
+      "sport": 2,
+      "culture": 1,
+      "tech": 1
+    },
+    "topTenTopics": {
+      "politics": 2,
+      "world": 2,
+      "business": 2,
+      "sports": 2,
+      "culture": 1,
+      "tech": 1
+    },
+    "topTwentySources": {
+      "aljazeera": 3,
+      "france24": 3,
+      "guardian": 3,
+      "err-et": 3,
+      "verge": 1,
+      "postimees": 3,
+      "npr": 1,
+      "dw": 2,
+      "delfi": 1
+    },
+    "maxConsecutiveSource": 2,
+    "duplicateIds": 0,
+    "duplicateClusters": 0,
+    "duplicateHeadlines": 0,
+    "duplicateParaphrases": 0
+  },
+  "checks": {
+    "rankingCapsPass": true,
+    "newsCronObserved": true
+  },
+  "feeds": {
+    "feeds": [
+      {
+        "id": "aljazeera",
+        "name": "Al Jazeera",
+        "feedUrl": "https://www.aljazeera.com/xml/rss/all.xml",
+        "active": true,
+        "language": "en",
+        "region": "world",
+        "category": "world",
+        "lastAttemptAt": "2026-11-29T21:00:00.043Z",
+        "lastSuccessAt": "2026-11-29T21:00:01.963Z",
+        "lastError": null,
+        "lastErrorAt": null,
+        "newArticles24h": 27,
+        "newestArticleAt": "2026-11-29T20:17:47.000Z",
+        "upstreamNewestAt": "2026-11-29T20:17:47.000Z",
+        "lagging": false
+      },
+      {
+        "id": "ars",
+        "name": "Ars Technica",
+        "feedUrl": "https://feeds.arstechnica.com/arstechnica/index",
+        "active": true,
+        "language": "en",
+        "region": "world",
+        "category": "tech",
+        "lastAttemptAt": "2026-11-29T21:00:00.043Z",
+        "lastSuccessAt": "2026-11-29T21:00:00.811Z",
+        "lastError": null,
+        "lastErrorAt": null,
+        "newArticles24h": 20,
+        "newestArticleAt": "2026-11-29T18:23:27.000Z",
+        "upstreamNewestAt": "2026-11-29T18:23:27.000Z",
+        "lagging": false
+      },
+      {
+        "id": "bbc",
+        "name": "BBC World",
+        "feedUrl": "https://feeds.bbci.co.uk/news/world/rss.xml",
+        "active": true,
+        "language": "en",
+        "region": "world",
+        "category": "world",
+        "lastAttemptAt": "2026-11-29T21:00:00.043Z",
+        "lastSuccessAt": "2026-11-29T21:00:00.273Z",
+        "lastError": null,
+        "lastErrorAt": null,
+        "newArticles24h": 25,
+        "newestArticleAt": "2026-11-29T17:36:28.000Z",
+        "upstreamNewestAt": "2026-11-29T17:36:28.000Z",
+        "lagging": false
+      },
+      {
+        "id": "bbc-business",
+        "name": "BBC Business",
+        "feedUrl": "https://feeds.bbci.co.uk/news/business/rss.xml",
+        "active": true,
+        "language": "en",
+        "region": "world",
+        "category": "economy",
+        "lastAttemptAt": "2026-11-29T21:00:00.043Z",
+        "lastSuccessAt": "2026-11-29T21:00:00.635Z",
+        "lastError": "\nInvalid `db.feedFetch.update()` invocation in\nC:\\Users\\radev\\OneDrive\\vsc projects\\project\\backend\\src\\services\\news.ts:222:28\n\n  219     { timeout: 30000, maxWait: 30000 },\n  220   ),\n  221 );\n→ 222 await db.feedFetch.update(\nSocket timeo",
+        "lastErrorAt": "2026-11-29T20:55:35.939Z",
+        "newArticles24h": 54,
+        "newestArticleAt": "2026-11-29T14:37:52.000Z",
+        "upstreamNewestAt": "2026-11-29T14:37:52.000Z",
+        "lagging": false
+      },
+      {
+        "id": "delfi",
+        "name": "Delfi",
+        "feedUrl": "https://api.delfi.ee/content-api-feed-exporter/v1/xml?channel[]=077cde60-2055-11ec-9724-0242c0a88502",
+        "active": true,
+        "language": "et",
+        "region": "ee",
+        "category": "world",
+        "lastAttemptAt": "2026-11-29T21:00:00.043Z",
+        "lastSuccessAt": "2026-11-29T21:00:00.772Z",
+        "lastError": null,
+        "lastErrorAt": null,
+        "newArticles24h": 50,
+        "newestArticleAt": "2026-11-29T19:39:40.000Z",
+        "upstreamNewestAt": "2026-11-29T19:39:40.000Z",
+        "lagging": false
+      },
+      {
+        "id": "dw",
+        "name": "DW",
+        "feedUrl": "https://rss.dw.com/rdf/rss-en-all",
+        "active": true,
+        "language": "en",
+        "region": "world",
+        "category": "world",
+        "lastAttemptAt": "2026-11-29T21:00:00.043Z",
+        "lastSuccessAt": "2026-11-29T21:00:01.710Z",
+        "lastError": "\nInvalid `db.feedFetch.update()` invocation in\nC:\\Users\\radev\\OneDrive\\vsc projects\\project\\backend\\src\\services\\news.ts:222:28\n\n  219     { timeout: 30000, maxWait: 30000 },\n  220   ),\n  221 );\n→ 222 await db.feedFetch.update(\nSocket timeo",
+        "lastErrorAt": "2026-11-29T20:55:29.823Z",
+        "newArticles24h": 146,
+        "newestArticleAt": "2026-11-29T20:33:00.000Z",
+        "upstreamNewestAt": "2026-11-29T20:33:00.000Z",
+        "lagging": false
+      },
+      {
+        "id": "err-en",
+        "name": "ERR News",
+        "feedUrl": "https://news.err.ee/rss",
+        "active": true,
+        "language": "en",
+        "region": "world",
+        "category": "world",
+        "lastAttemptAt": "2026-11-29T21:00:00.043Z",
+        "lastSuccessAt": "2026-11-29T21:00:01.157Z",
+        "lastError": "\nInvalid `db.feedFetch.update()` invocation in\nC:\\Users\\radev\\OneDrive\\vsc projects\\project\\backend\\src\\services\\news.ts:222:28\n\n  219     { timeout: 30000, maxWait: 30000 },\n  220   ),\n  221 );\n→ 222 await db.feedFetch.update(\nSocket timeo",
+        "lastErrorAt": "2026-11-29T20:55:35.054Z",
+        "newArticles24h": 50,
+        "newestArticleAt": "2026-11-29T11:34:00.000Z",
+        "upstreamNewestAt": "2026-11-29T11:34:00.000Z",
+        "lagging": false
+      },
+      {
+        "id": "err-et",
+        "name": "ERR Uudised",
+        "feedUrl": "https://www.err.ee/rss",
+        "active": true,
+        "language": "et",
+        "region": "ee",
+        "category": "world",
+        "lastAttemptAt": "2026-11-29T21:00:00.043Z",
+        "lastSuccessAt": "2026-11-29T21:00:01.918Z",
+        "lastError": null,
+        "lastErrorAt": null,
+        "newArticles24h": 50,
+        "newestArticleAt": "2026-11-29T20:52:00.000Z",
+        "upstreamNewestAt": "2026-11-29T20:52:00.000Z",
+        "lagging": false
+      },
+      {
+        "id": "france24",
+        "name": "France 24",
+        "feedUrl": "https://www.france24.com/en/rss",
+        "active": true,
+        "language": "en",
+        "region": "world",
+        "category": "world",
+        "lastAttemptAt": "2026-11-29T21:00:00.043Z",
+        "lastSuccessAt": "2026-11-29T21:00:00.679Z",
+        "lastError": null,
+        "lastErrorAt": null,
+        "newArticles24h": 25,
+        "newestArticleAt": "2026-11-29T20:50:13.000Z",
+        "upstreamNewestAt": "2026-11-29T20:50:13.000Z",
+        "lagging": false
+      },
+      {
+        "id": "guardian",
+        "name": "The Guardian World",
+        "feedUrl": "https://www.theguardian.com/world/rss",
+        "active": true,
+        "language": "en",
+        "region": "world",
+        "category": "world",
+        "lastAttemptAt": "2026-11-29T21:00:00.043Z",
+        "lastSuccessAt": "2026-11-29T21:00:01.469Z",
+        "lastError": null,
+        "lastErrorAt": null,
+        "newArticles24h": 46,
+        "newestArticleAt": "2026-11-29T20:53:16.000Z",
+        "upstreamNewestAt": "2026-11-29T20:54:39.000Z",
+        "lagging": false
+      },
+      {
+        "id": "npr",
+        "name": "NPR World",
+        "feedUrl": "https://feeds.npr.org/1004/rss.xml",
+        "active": true,
+        "language": "en",
+        "region": "world",
+        "category": "world",
+        "lastAttemptAt": "2026-11-29T21:00:00.043Z",
+        "lastSuccessAt": "2026-11-29T21:00:00.918Z",
+        "lastError": "Socket timeout (the database failed to respond to a query within the configured timeout— see https://pris.ly/d/sqlite-connector for more details).",
+        "lastErrorAt": "2026-11-29T20:38:14.074Z",
+        "newArticles24h": 10,
+        "newestArticleAt": "2026-11-29T11:46:08.000Z",
+        "upstreamNewestAt": "2026-11-29T11:46:08.000Z",
+        "lagging": false
+      },
+      {
+        "id": "postimees",
+        "name": "Postimees",
+        "feedUrl": "https://www.postimees.ee/rss",
+        "active": true,
+        "language": "et",
+        "region": "ee",
+        "category": "world",
+        "lastAttemptAt": "2026-11-29T21:00:00.043Z",
+        "lastSuccessAt": "2026-11-29T21:00:00.862Z",
+        "lastError": null,
+        "lastErrorAt": null,
+        "newArticles24h": 25,
+        "newestArticleAt": "2026-11-29T20:00:00.000Z",
+        "upstreamNewestAt": "2026-11-29T20:00:00.000Z",
+        "lagging": false
+      },
+      {
+        "id": "verge",
+        "name": "The Verge",
+        "feedUrl": "https://www.theverge.com/rss/index.xml",
+        "active": true,
+        "language": "en",
+        "region": "world",
+        "category": "tech",
+        "lastAttemptAt": "2026-11-29T21:00:00.044Z",
+        "lastSuccessAt": "2026-11-29T21:00:00.502Z",
+        "lastError": "\nInvalid `db.feedFetch.update()` invocation in\nC:\\Users\\radev\\OneDrive\\vsc projects\\project\\backend\\src\\services\\news.ts:222:28\n\n  219     { timeout: 30000, maxWait: 30000 },\n  220   ),\n  221 );\n→ 222 await db.feedFetch.update(\nSocket timeo",
+        "lastErrorAt": "2026-11-29T20:55:35.893Z",
+        "newArticles24h": 11,
+        "newestArticleAt": "2026-11-29T20:30:00.000Z",
+        "upstreamNewestAt": "2026-11-29T20:30:00.000Z",
+        "lagging": false
+      }
+    ],
+    "updatedAt": "2026-11-29T21:00:23.490Z",
+    "stale": false
+  },
+  "jobs": [
+    {
+      "id": "cmx2boyoe000xigm8zhvsbpi4",
+      "name": "markets",
+      "startedAt": "2026-11-29T21:00:00.014Z",
+      "finishedAt": "2026-11-29T21:00:02.778Z",
+      "status": "success",
+      "error": null,
+      "trigger": "cron"
+    },
+    {
+      "id": "cmx2boyod000wigm8bvjpsl2b",
+      "name": "news",
+      "startedAt": "2026-11-29T21:00:00.014Z",
+      "finishedAt": "2026-11-29T21:00:02.252Z",
+      "status": "success",
+      "error": null,
+      "trigger": "cron"
+    },
+    {
+      "id": "cmx2bij6v0015igl078kia6ef",
+      "name": "markets",
+      "startedAt": "2026-11-29T20:55:00.008Z",
+      "finishedAt": "2026-11-29T20:55:00.728Z",
+      "status": "success",
+      "error": null,
+      "trigger": "cron"
+    },
+    {
+      "id": "cmx2bc3pt0012igu4do3baxix",
+      "name": "markets",
+      "startedAt": "2026-11-29T20:50:00.017Z",
+      "finishedAt": "2026-11-29T20:50:04.008Z",
+      "status": "success",
+      "error": null,
+      "trigger": "cron"
+    },
+    {
+      "id": "cmx2bc3ps0011igu40qllg0jo",
+      "name": "news",
+      "startedAt": "2026-11-29T20:50:00.017Z",
+      "finishedAt": "2026-11-29T20:50:02.809Z",
+      "status": "success",
+      "error": null,
+      "trigger": "cron"
+    },
+    {
+      "id": "cmx2b5o8e000vigq8r1vfpsjk",
+      "name": "markets",
+      "startedAt": "2026-11-29T20:45:00.014Z",
+      "finishedAt": "2026-11-29T20:45:02.333Z",
+      "status": "success",
+      "error": null,
+      "trigger": "cron"
+    },
+    {
+      "id": "cmx2az8qu005zigt87b2z7jy3",
+      "name": "markets",
+      "startedAt": "2026-11-29T20:40:00.006Z",
+      "finishedAt": "2026-11-29T20:40:03.073Z",
+      "status": "success",
+      "error": null,
+      "trigger": "cron"
+    },
+    {
+      "id": "cmx2az8qt005yigt8d6i8ty36",
+      "name": "news",
+      "startedAt": "2026-11-29T20:40:00.006Z",
+      "finishedAt": "2026-11-29T20:40:02.873Z",
+      "status": "success",
+      "error": null,
+      "trigger": "cron"
+    },
+    {
+      "id": "cmx2ast9t000zigm0237jnqrw",
+      "name": "markets",
+      "startedAt": "2026-11-29T20:35:00.017Z",
+      "finishedAt": "2026-11-29T20:35:00.758Z",
+      "status": "success",
+      "error": null,
+      "trigger": "cron"
+    }
+  ]
+}

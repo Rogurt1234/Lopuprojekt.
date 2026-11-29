@@ -117,7 +117,7 @@ describe('public API contract', () => {
       .parse(response.body);
   });
   it('GET /news paginates without repeats and filters', async () => {
-    const response = await request(app).get('/api/v1/news?limit=3').expect(200);
+    const response = await request(app).get('/api/v1/news?limit=3&sort=latest').expect(200);
     const page = z
       .object({ items: z.array(article).length(3), nextCursor: z.string().nullable(), ...metadata })
       .strict()
@@ -126,7 +126,7 @@ describe('public API contract', () => {
     expect(page.nextCursor).toBeTruthy();
     const next = await request(app)
       .get('/api/v1/news')
-      .query({ limit: 3, cursor: page.nextCursor })
+      .query({ limit: 3, cursor: page.nextCursor, sort: 'latest' })
       .expect(200);
     expect(
       next.body.items.some((item: { id: string }) =>
@@ -395,9 +395,9 @@ describe('authentication and per-user data', () => {
       .strict()
       .parse(saved.body);
     expect(saved.body.items[0].saved).toBe(true);
-    const news = await agent.get('/api/v1/news').expect(200);
+    const news = await agent.get('/api/v1/news?sort=latest').expect(200);
     expect(news.body.items.find((item: { id: string }) => item.id === articleId).saved).toBe(true);
-    const guest = await request(app).get('/api/v1/news').expect(200);
+    const guest = await request(app).get('/api/v1/news?sort=latest').expect(200);
     expect(guest.body.items.every((item: { saved: boolean }) => !item.saved)).toBe(true);
     await agent.delete(`/api/v1/me/saved/${articleId}`).expect(204);
     const empty = await agent.get('/api/v1/me/saved').expect(200);

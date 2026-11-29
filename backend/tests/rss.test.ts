@@ -4,6 +4,7 @@ import {
   deduplicateArticles,
   parseFeed,
   type NewsCandidate,
+  textOnly,
 } from '../src/services/news.js';
 const article = (guid: string, url: string): NewsCandidate => ({
   guid,
@@ -15,6 +16,12 @@ const article = (guid: string, url: string): NewsCandidate => ({
   publishedAt: new Date('2026-11-29T10:00:00Z'),
 });
 describe('RSS normalization and deduplication', () => {
+  it('returns plain Unicode text rather than HTML entity sequences', () => {
+    expect(textOnly('S&amp;P &quot;Eesti&quot; &#245;unad')).toBe('S&P "Eesti" õunad');
+    expect(textOnly('&lt;script&gt;alert(1)&lt;/script&gt;<b>Safe &amp; sound</b>')).toBe(
+      'Safe & sound',
+    );
+  });
   it('deduplicates by guid or canonical URL', () => {
     const rows = [
       article('a', 'https://example.com/a?utm_source=rss'),

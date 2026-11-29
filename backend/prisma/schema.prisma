@@ -24,6 +24,7 @@ model User {
   favoriteStops FavoriteStop[]
   digests Digest[]
   readingHistory ReadingHistory[]
+  newsFilters NewsFilter[]
 }
 
 model Session {
@@ -61,6 +62,9 @@ model Article {
   topic       String?
   publishedAt DateTime
   fetchedAt   DateTime @default(now())
+  firstSeenAt DateTime @default(now())
+  reEmittedAt DateTime?
+  origin String @default("real")
   normalizedUrl String? @unique
   normalizedTitle String @default("")
   region String @default("ee")
@@ -200,6 +204,7 @@ model JobRun {
   finishedAt DateTime?
   status String @default("running")
   error String?
+  trigger String @default("manual")
   @@index([startedAt])
   @@index([status,finishedAt])
 }
@@ -229,6 +234,7 @@ model NewsSource {
   region      String @default("ee")
   category    String @default("world")
   articles    Article[]
+  fetches FeedFetch[]
 }
 
 model City {
@@ -254,6 +260,40 @@ model ApiCache {
   payload   Json
   fetchedAt DateTime
   expiresAt DateTime
+  origin String @default("real")
+}
+
+model FeedFetch {
+  id String @id @default(cuid())
+  sourceId String
+  startedAt DateTime @default(now())
+  finishedAt DateTime?
+  status String @default("running")
+  createdCount Int @default(0)
+  upstreamNewestAt DateTime?
+  error String?
+  source NewsSource @relation(fields:[sourceId],references:[id],onDelete:Cascade)
+  @@index([sourceId,startedAt])
+}
+
+model NewsFilter {
+  id String @id @default(cuid())
+  userId String
+  kind String
+  value String
+  createdAt DateTime @default(now())
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  @@unique([userId,kind,value])
+}
+
+model NewsRanking {
+  id String @id @default(cuid())
+  userId String?
+  fingerprint String
+  payload Json
+  createdAt DateTime @default(now())
+  expiresAt DateTime
+  @@index([expiresAt])
 }
 
 model QuoteObservation {

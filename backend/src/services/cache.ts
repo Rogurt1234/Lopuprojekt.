@@ -2,6 +2,7 @@ import { Prisma } from '@prisma/client';
 import { db } from '../db/client.js';
 import { AppError } from '../lib/errors.js';
 import { logger } from '../logger.js';
+import { config } from '../config.js';
 
 const flights = new Map<string, Promise<unknown>>();
 const retryAfter = new Map<string, number>();
@@ -12,12 +13,18 @@ export async function singleFlight<T>(key: string, load: () => Promise<T>): Prom
   flights.set(key, promise);
   return promise;
 }
-export async function writeCache(key: string, payload: unknown, ttlMs: number) {
+export async function writeCache(
+  key: string,
+  payload: unknown,
+  ttlMs: number,
+  origin: 'real' | 'fixture' = 'real',
+) {
   const fetchedAt = new Date();
   const data = {
     payload: JSON.parse(JSON.stringify(payload)) as Prisma.InputJsonValue,
     fetchedAt,
     expiresAt: new Date(fetchedAt.getTime() + ttlMs),
+    origin,
   };
   await db.apiCache.upsert({ where: { key }, create: { key, ...data }, update: data });
   return fetchedAt;
@@ -29,7 +36,11 @@ export async function cached<T>(
   load: () => Promise<T>,
 ): Promise<{ data: T; updatedAt: string; stale: boolean }> {
   return singleFlight(key, async () => {
-    const entry = await db.apiCache.findUnique({ where: { key } });
+    const stored = await db.apiCache.findUnique({ where: { key } });
+    const entry =
+      stored?.origin === 'fixture' && !config.MOCK_MODE && config.NODE_ENV !== 'test'
+        ? null
+        : stored;
     if (entry && entry.expiresAt.getTime() > Date.now())
       return { data: parse(entry.payload), updatedAt: entry.fetchedAt.toISOString(), stale: false };
     try {

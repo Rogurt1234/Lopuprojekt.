@@ -3,10 +3,11 @@ import { db } from './db/client.js';
 import { config } from './config.js';
 import { logger } from './logger.js';
 import { startJobs } from './jobs/index.js';
+import { assertMockLauncher, assertDatabaseMode } from './services/runtime.js';
 
 await db.$connect();
-if (!config.MOCK_MODE && (await db.apiCache.findUnique({ where: { key: 'system:fixtures' } })))
-  throw new Error('This database contains fixtures. Start it only in explicit mock mode.');
+assertMockLauncher();
+await assertDatabaseMode();
 let fixtureTimer: ReturnType<typeof setInterval> | undefined;
 if (config.MOCK_MODE) {
   if (!/[\\/](?:mock|demo)\.db$/.test(config.DATABASE_URL))

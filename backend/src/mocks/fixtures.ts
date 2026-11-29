@@ -1,7 +1,9 @@
 import { DateTime } from 'luxon';
 import { db } from '../db/client.js';
 import { CITIES, SOURCES } from '../db/seed.js';
-import { writeCache } from '../services/cache.js';
+import { writeCache as saveCache } from '../services/cache.js';
+const writeCache = (key: string, payload: unknown, ttl: number) =>
+  saveCache(key, payload, ttl, 'fixture');
 import { dayRange, ZONE } from '../lib/time.js';
 import { INSTRUMENTS } from '../db/symbols.js';
 import {
@@ -37,10 +39,11 @@ export async function loadFixtures() {
         fetchedAt: new Date(),
       };
       Object.assign(data, {
+        origin: 'fixture',
         normalizedUrl: normalizeArticleUrl(data.url),
         normalizedTitle: normalizeTitle(data.title),
         region: source.region ?? 'ee',
-        category: source.category ?? categoryForTopic(data.topic),
+        category: categoryForTopic(data.topic),
       });
       await db.article.upsert({ where: { id }, create: { id, ...data }, update: data });
     }

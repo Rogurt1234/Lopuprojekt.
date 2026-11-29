@@ -13,10 +13,16 @@ import { checkPriceAlerts } from '../services/electricity-tools.js';
 import { buildDailyDigests } from '../services/digest.js';
 import { z } from 'zod';
 import { monitoredJob } from '../services/monitoring.js';
+import { logFeedHealth } from '../services/feed-health.js';
+import { AppError } from '../lib/errors.js';
 
-async function report(name: string, work: () => Promise<unknown>) {
+async function report(
+  name: string,
+  work: () => Promise<unknown>,
+  trigger: 'manual' | 'startup' | 'cron' = 'manual',
+) {
   try {
-    await monitoredJob(name, work);
+    await monitoredJob(name, work, trigger);
   } catch (error) {
     logger.error({ job: name, err: error }, 'Scheduled job failed');
   }
@@ -32,25 +38,34 @@ async function refreshWatchlists() {
   await marketQuotes(symbols);
 }
 async function cleanup() {
+  await db.newsRanking.deleteMany({ where: { expiresAt: { lt: new Date() } } });
   await db.session.deleteMany({ where: { expiresAt: { lt: new Date() } } });
   await db.quoteObservation.deleteMany({
     where: { observedAt: { lt: new Date(Date.now() - 30 * 86400_000) } },
   });
 }
-export async function runJobs() {
+async function ingestNewsJob() {
+  const results = await refreshNews(undefined, true);
+  await clusterStories();
+  await logFeedHealth();
+  if (results.some((result) => result.status === 'rejected' || result.value.stale))
+    throw new AppError(503, 'FEED_REFRESH_FAILED', 'One or more feeds could not be refreshed.');
+}
+export async function runJobs(trigger: 'manual' | 'startup' = 'manual') {
   await Promise.allSettled([
-    report('news', async () => {
-      await refreshNews();
-      await clusterStories();
-    }),
-    report('electricity', async () => {
-      await getElectricity('today');
-      await getElectricity('tomorrow');
-      await checkPriceAlerts();
-    }),
-    report('currency', getCurrency),
-    report('markets', refreshWatchlists),
-    report('cleanup', cleanup),
+    report('news', ingestNewsJob, trigger),
+    report(
+      'electricity',
+      async () => {
+        await getElectricity('today');
+        await getElectricity('tomorrow');
+        await checkPriceAlerts();
+      },
+      trigger,
+    ),
+    report('currency', getCurrency, trigger),
+    report('markets', refreshWatchlists, trigger),
+    report('cleanup', cleanup, trigger),
   ]);
 }
 export function startJobs() {
@@ -60,12 +75,9 @@ export function startJobs() {
     name: string,
     work: () => Promise<unknown>,
     timezone = ZONE,
-  ) => cron.schedule(expression, () => report(name, work), { timezone, noOverlap: true });
+  ) => cron.schedule(expression, () => report(name, work, 'cron'), { timezone, noOverlap: true });
   const tasks = [
-    schedule('*/10 * * * *', 'news', async () => {
-      await refreshNews();
-      await clusterStories();
-    }),
+    schedule('*/10 * * * *', 'news', ingestNewsJob),
     schedule('5 * * * *', 'electricity', async () => {
       await getElectricity('today');
       await getElectricity('tomorrow');
@@ -85,7 +97,7 @@ export function startJobs() {
     schedule('15 3 * * *', 'cleanup', cleanup),
   ];
   tasks.push(schedule(`0 ${config.DIGEST_HOUR} * * *`, 'digests', buildDailyDigests));
-  void runJobs();
+  void runJobs('startup');
   return () => {
     for (const task of tasks) void task.stop();
   };

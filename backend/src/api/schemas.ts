@@ -10,7 +10,7 @@ const timestamp = z.iso.datetime({ offset: true }),
   text = z.string(),
   nullableNumber = number.nullable();
 const meta = { updatedAt: timestamp, stale: z.boolean() };
-const errorResponseSchema = object({ error: object({ code: text, message: text }) });
+export const errorResponseSchema = object({ error: object({ code: text, message: text }) });
 const city = object({ id: text, name: text, lat: number, lon: number });
 const region = z.enum(['ee', 'world']),
   category = z.enum(['politics', 'economy', 'tech', 'science', 'sport', 'culture', 'world']);
@@ -165,6 +165,8 @@ const notification = object({
   alertId: text.nullable(),
 });
 export const healthSchema = object({
+  mode: z.enum(['real', 'mock']),
+  jobsEnabled: z.boolean(),
   status: z.enum(['ok', 'degraded']),
   database: z.enum(['ok', 'error']),
   upstreams: z.array(
@@ -224,6 +226,68 @@ const empty = object({}),
 export const endpoints: Endpoint[] = [
   {
     method: 'get',
+    path: '/admin/feeds',
+    auth: true,
+    admin: true,
+    response: object({
+      feeds: z.array(
+        object({
+          id: text,
+          name: text,
+          feedUrl: text,
+          active: z.boolean(),
+          language: z.enum(['et', 'en']),
+          region,
+          category,
+          lastAttemptAt: timestamp.nullable(),
+          lastSuccessAt: timestamp.nullable(),
+          lastError: text.nullable(),
+          lastErrorAt: timestamp.nullable(),
+          newArticles24h: number,
+          newestArticleAt: timestamp.nullable(),
+          upstreamNewestAt: timestamp.nullable(),
+          lagging: z.boolean(),
+        }),
+      ),
+      ...meta,
+    }),
+  },
+  {
+    method: 'get',
+    path: '/me/news-filters',
+    auth: true,
+    response: object({
+      filters: z.array(
+        object({
+          id: text,
+          kind: z.enum(['source', 'category', 'keyword']),
+          value: text,
+          createdAt: timestamp,
+        }),
+      ),
+    }),
+  },
+  {
+    method: 'post',
+    path: '/me/news-filters',
+    auth: true,
+    status: 201,
+    body: object({
+      kind: z.enum(['source', 'category', 'keyword']),
+      value: text.trim().min(2).max(100),
+    }),
+    response: object({
+      filter: object({
+        id: text,
+        kind: z.enum(['source', 'category', 'keyword']),
+        value: text,
+        createdAt: timestamp,
+      }),
+    }),
+  },
+  { method: 'delete', path: '/me/news-filters/:id', auth: true, status: 204 },
+  {
+    method: 'get',
     path: '/dashboard',
     response: object({ layout: panels, city, sources: z.array(text), watchlist: z.array(text) }),
   },
@@ -233,6 +297,7 @@ export const endpoints: Endpoint[] = [
     query: object({
       source: text.optional(),
       topic: topicSchema.optional(),
+      sort: z.enum(['top', 'latest']).optional(),
       region: region.optional(),
       category: category.optional(),
       cursor: text.optional(),
@@ -643,6 +708,7 @@ export const endpoints: Endpoint[] = [
           startedAt: timestamp,
           finishedAt: timestamp.nullable(),
           status: z.enum(['running', 'success', 'failed']),
+          trigger: z.enum(['manual', 'startup', 'cron', 'audit']),
           error: text.nullable(),
         }),
       ),

@@ -10,8 +10,64 @@ import { dailyDigest } from '../services/digest.js';
 import { recordRead, readingHistory, recommendations } from '../services/reading.js';
 import { pushEnabled } from '../services/delivery.js';
 import { transportStops } from '../services/transport.js';
+import { normalizeTitle } from '../lib/news-normalization.js';
+import { categorySchema } from '../validation.js';
 export const personalRouter = Router();
 personalRouter.use(requireUser);
+const filterShape = (filter: { id: string; kind: string; value: string; createdAt: Date }) => ({
+  id: filter.id,
+  kind: filter.kind,
+  value: filter.value,
+  createdAt: filter.createdAt.toISOString(),
+});
+personalRouter.get('/news-filters', async (req, res) => {
+  res.json({
+    filters: (
+      await db.newsFilter.findMany({
+        where: { userId: req.user!.id },
+        orderBy: { createdAt: 'desc' },
+      })
+    ).map(filterShape),
+  });
+});
+personalRouter.post('/news-filters', async (req, res) => {
+  const input = z
+      .object({
+        kind: z.enum(['source', 'category', 'keyword']),
+        value: z.string().trim().min(2).max(100),
+      })
+      .strict()
+      .parse(req.body),
+    userId = req.user!.id;
+  const value = input.kind === 'keyword' ? normalizeTitle(input.value) : input.value.toLowerCase();
+  if (value.length < 2)
+    throw new AppError(
+      400,
+      'INVALID_FILTER',
+      'Filter must contain at least two letters or digits.',
+    );
+  if (input.kind === 'category') categorySchema.parse(value);
+  if (
+    input.kind === 'source' &&
+    !(await db.newsSource.findFirst({ where: { id: value, active: true } }))
+  )
+    throw new AppError(400, 'INVALID_SOURCE', 'Unknown source.');
+  const key = { userId, kind: input.kind, value };
+  const existing = await db.newsFilter.findUnique({ where: { userId_kind_value: key } });
+  if (!existing && (await db.newsFilter.count({ where: { userId } })) >= 100)
+    throw new AppError(409, 'FILTER_LIMIT', 'Maximum 100 news filters.');
+  const filter = await db.newsFilter.upsert({
+    where: { userId_kind_value: key },
+    create: key,
+    update: {},
+  });
+  res.status(201).json({ filter: filterShape(filter) });
+});
+personalRouter.delete('/news-filters/:id', async (req, res) => {
+  const filterId = z.string().min(1).max(100).parse(req.params.id);
+  await db.newsFilter.deleteMany({ where: { id: filterId, userId: req.user!.id } });
+  res.sendStatus(204);
+});
 const id = (value: unknown) => z.string().min(1).max(100).parse(value);
 const alertPublic = (row: {
   id: string;

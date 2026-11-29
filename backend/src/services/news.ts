@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import Parser from 'rss-parser';
 import sanitize from 'sanitize-html';
+import { decodeHTML } from 'entities';
 import { z } from 'zod';
 import type { Prisma, NewsSource } from '@prisma/client';
 import { db } from '../db/client.js';
@@ -12,11 +13,28 @@ import {
   normalizeArticleUrl,
   normalizeTitle,
   titleSimilarity,
-  categoryForTopic,
+  classifyCategory,
 } from '../lib/news-normalization.js';
+import { rankArticles, rankingFingerprint, matchesSuppression } from './news-ranking.js';
+import { clusterStories } from './stories.js';
+import { config } from '../config.js';
+
+let feedWrites: Promise<unknown> = Promise.resolve();
+function persistFeed<T>(work: () => Promise<T>): Promise<T> {
+  if (!config.DATABASE_URL.startsWith('file:')) return work();
+  const pending = feedWrites.then(work, work);
+  // SQLite has one writer; fetching remains parallel while article transactions queue.
+  feedWrites = pending.then(
+    () => undefined,
+    () => undefined,
+  );
+  return pending;
+}
 
 export const textOnly = (html: string) =>
-  sanitize(html, { allowedTags: [], allowedAttributes: {} }).replace(/\s+/g, ' ').trim();
+  decodeHTML(sanitize(decodeHTML(html), { allowedTags: [], allowedAttributes: {} }))
+    .replace(/\s+/g, ' ')
+    .trim();
 export function safeUrl(value: string | undefined) {
   if (!value) return null;
   try {
@@ -120,72 +138,121 @@ export async function ingestFeed(source: NewsSource) {
     10 * 60_000,
     z.object({ count: z.number() }).parse,
     async () => {
-      const candidates = await parseFeed(await fetchText(source.feedUrl), source.id);
-      if (!candidates.length) throw new Error(`Feed ${source.id} has no valid articles`);
-      await db.$transaction(
-        async (tx) => {
-          for (const item of candidates) {
-            const existing = await tx.article.findFirst({
-              where: {
-                OR: [
-                  { guid: item.guid },
-                  { normalizedUrl: canonicalUrl(item.url) },
-                  { sourceId: source.id, normalizedTitle: normalizeTitle(item.title) },
-                ],
-              },
-            });
-            if (existing) {
-              if (existing.sourceId === source.id) {
-                const { guid: _guid, url: _url, ...content } = item;
-                await tx.article.update({
-                  where: { id: existing.id },
-                  data: {
-                    ...content,
-                    fetchedAt: new Date(),
-                    normalizedTitle: normalizeTitle(item.title),
-                    region: source.region,
-                    category:
-                      source.category === 'world' ? categoryForTopic(item.topic) : source.category,
+      const attempt = await db.feedFetch.create({ data: { sourceId: source.id } });
+      let upstreamNewestAt: Date | null = null,
+        createdCount = 0;
+      try {
+        const candidates = await parseFeed(await fetchText(source.feedUrl), source.id);
+        if (!candidates.length) throw new Error(`Feed ${source.id} has no valid articles`);
+        upstreamNewestAt = new Date(
+          Math.max(...candidates.map((item) => item.publishedAt.getTime())),
+        );
+        await persistFeed(() =>
+          db.$transaction(
+            async (tx) => {
+              for (const item of candidates) {
+                const existing = await tx.article.findFirst({
+                  where: {
+                    OR: [
+                      { guid: item.guid },
+                      { normalizedUrl: canonicalUrl(item.url) },
+                      { sourceId: source.id, normalizedTitle: normalizeTitle(item.title) },
+                    ],
                   },
                 });
+                if (existing) {
+                  if (existing.sourceId === source.id) {
+                    const { guid: _guid, url: _url, publishedAt, ...content } = item;
+                    await tx.article.update({
+                      where: { id: existing.id },
+                      data: {
+                        ...content,
+                        publishedAt: new Date(
+                          Math.min(existing.publishedAt.getTime(), publishedAt.getTime()),
+                        ),
+                        reEmittedAt:
+                          publishedAt.getTime() > existing.publishedAt.getTime() + 5 * 60_000
+                            ? new Date()
+                            : existing.reEmittedAt,
+                        fetchedAt: new Date(),
+                        normalizedTitle: normalizeTitle(item.title),
+                        region: source.region,
+                        category: classifyCategory(
+                          item.title + ' ' + item.summary,
+                          item.topic,
+                          source.category,
+                        ),
+                      },
+                    });
+                  }
+                } else {
+                  const recent = await tx.article.findMany({
+                    where: {
+                      sourceId: source.id,
+                      publishedAt: {
+                        gte: new Date(item.publishedAt.getTime() - 48 * 3600_000),
+                        lte: new Date(item.publishedAt.getTime() + 48 * 3600_000),
+                      },
+                    },
+                    select: { title: true },
+                  });
+                  if (recent.some((article) => titleSimilarity(article.title, item.title) > 0.85))
+                    continue;
+                  await tx.article.create({
+                    data: {
+                      ...item,
+                      sourceId: source.id,
+                      normalizedUrl: canonicalUrl(item.url),
+                      normalizedTitle: normalizeTitle(item.title),
+                      region: source.region,
+                      category: classifyCategory(
+                        item.title + ' ' + item.summary,
+                        item.topic,
+                        source.category,
+                      ),
+                    },
+                  });
+                  createdCount++;
+                }
               }
-            } else {
-              const recent = await tx.article.findMany({
-                where: {
-                  sourceId: source.id,
-                  publishedAt: {
-                    gte: new Date(item.publishedAt.getTime() - 48 * 3600_000),
-                    lte: new Date(item.publishedAt.getTime() + 48 * 3600_000),
-                  },
-                },
-                select: { title: true },
-              });
-              if (recent.some((article) => titleSimilarity(article.title, item.title) > 0.85))
-                continue;
-              await tx.article.create({
-                data: {
-                  ...item,
-                  sourceId: source.id,
-                  normalizedUrl: canonicalUrl(item.url),
-                  normalizedTitle: normalizeTitle(item.title),
-                  region: source.region,
-                  category:
-                    source.category === 'world' ? categoryForTopic(item.topic) : source.category,
-                },
-              });
-            }
-          }
-        },
-        { timeout: 30000, maxWait: 30000 },
-      );
-      return { count: candidates.length };
+            },
+            { timeout: 30000, maxWait: 30000 },
+          ),
+        );
+        await db.feedFetch.update({
+          where: { id: attempt.id },
+          data: { status: 'success', finishedAt: new Date(), upstreamNewestAt, createdCount },
+        });
+        return { count: candidates.length };
+      } catch (error) {
+        await db.feedFetch.update({
+          where: { id: attempt.id },
+          data: {
+            status: 'failed',
+            finishedAt: new Date(),
+            upstreamNewestAt,
+            error:
+              error instanceof AppError
+                ? error.code
+                : error instanceof Error
+                  ? error.message.slice(0, 240)
+                  : 'RSS_FETCH_FAILED',
+          },
+        });
+        throw error;
+      }
     },
   );
 }
-export async function refreshNews(sourceIds?: string[]) {
+export async function refreshNews(sourceIds?: string[], force = false) {
   const sources = await db.newsSource.findMany({
     where: { active: true, ...(sourceIds ? { id: { in: sourceIds } } : {}) },
   });
+  if (force)
+    await db.apiCache.updateMany({
+      where: { key: { in: sources.map((source) => `rss:${source.id}`) } },
+      data: { expiresAt: new Date(0) },
+    });
   const results = await Promise.allSettled(sources.map(ingestFeed));
   results.forEach((result, index) => {
     if (result.status === 'rejected')
@@ -239,10 +306,15 @@ export async function getNews(
     limit: number;
     region?: string;
     category?: string;
+    sort?: 'top' | 'latest';
   },
   userId?: string,
 ) {
-  const cursor = query.cursor ? decodeCursor(query.cursor) : null;
+  const sort = query.sort ?? 'top';
+  const cursor = sort === 'latest' && query.cursor ? decodeCursor(query.cursor) : null;
+  const filters = userId
+    ? await db.newsFilter.findMany({ where: { userId }, select: { kind: true, value: true } })
+    : [];
   if (
     query.source &&
     !(await db.newsSource.findFirst({ where: { id: query.source, active: true } }))
@@ -263,6 +335,13 @@ export async function getNews(
     ...(query.topic ? { topic: query.topic } : {}),
     ...(query.region ? { region: query.region } : {}),
     ...(query.category ? { category: query.category } : {}),
+    NOT: filters.flatMap<Prisma.ArticleWhereInput>((filter) =>
+      filter.kind === 'source'
+        ? [{ sourceId: filter.value }]
+        : filter.kind === 'category'
+          ? [{ category: filter.value }]
+          : [],
+    ),
     ...(cursor
       ? {
           OR: [
@@ -272,10 +351,102 @@ export async function getNews(
         }
       : {}),
   };
+  if (sort === 'top') {
+    const fingerprint = rankingFingerprint(
+      {
+        source: query.source ?? null,
+        topic: query.topic ?? null,
+        region: query.region ?? null,
+        category: query.category ?? null,
+      },
+      userId,
+      filters,
+    );
+    const storedSchema = z.object({ ids: z.array(z.string()) });
+    let snapshot: Awaited<ReturnType<typeof db.newsRanking.findUnique>>;
+    let offset = 0;
+    if (query.cursor) {
+      let decoded: { snapshotId: string; offset: number };
+      try {
+        decoded = z
+          .object({
+            kind: z.literal('top'),
+            snapshotId: z.string().min(1),
+            offset: z.number().int().min(0).max(5000),
+          })
+          .strict()
+          .parse(JSON.parse(Buffer.from(query.cursor, 'base64url').toString('utf8')) as unknown);
+      } catch {
+        throw new AppError(400, 'INVALID_CURSOR', 'Invalid ranked news cursor.');
+      }
+      snapshot = await db.newsRanking.findUnique({ where: { id: decoded.snapshotId } });
+      offset = decoded.offset;
+      if (
+        !snapshot ||
+        snapshot.userId !== (userId ?? null) ||
+        snapshot.fingerprint !== fingerprint ||
+        snapshot.expiresAt.getTime() < Date.now()
+      )
+        throw new AppError(
+          400,
+          'CURSOR_EXPIRED',
+          'News cursor expired or its filters changed; refresh the first page.',
+        );
+    } else {
+      await clusterStories();
+      const candidates = await db.article.findMany({
+        where,
+        orderBy: [{ publishedAt: 'desc' }, { id: 'desc' }],
+        take: 2000,
+        include: { source: true },
+      });
+      const ranked = rankArticles(candidates, filters, {
+        explicitTopic: Boolean(query.category || query.topic),
+      });
+      if (!candidates.length && !results.some((result) => result.status === 'fulfilled'))
+        throw new AppError(503, 'UPSTREAM_UNAVAILABLE', 'News providers are unavailable.');
+      snapshot = await db.newsRanking.create({
+        data: {
+          userId: userId ?? null,
+          fingerprint,
+          payload: { ids: ranked.map((article) => article.id) },
+          expiresAt: new Date(Date.now() + 30 * 60_000),
+        },
+      });
+    }
+    const ids = storedSchema.parse(snapshot.payload).ids;
+    const pageIds = ids.slice(offset, offset + query.limit),
+      rows = await db.article.findMany({
+        where: { id: { in: pageIds } },
+        include: {
+          source: true,
+          saved: { where: { userId: userId ?? '' }, select: { userId: true } },
+        },
+      }),
+      byId = new Map(rows.map((row) => [row.id, row]));
+    return {
+      items: pageIds.flatMap((id) => (byId.has(id) ? [serializeArticle(byId.get(id)!)] : [])),
+      nextCursor:
+        offset + query.limit < ids.length
+          ? Buffer.from(
+              JSON.stringify({
+                kind: 'top',
+                snapshotId: snapshot.id,
+                offset: offset + query.limit,
+              }),
+            ).toString('base64url')
+          : null,
+      updatedAt:
+        results
+          .flatMap((result) => (result.status === 'fulfilled' ? [result.value.updatedAt] : []))
+          .sort()[0] ?? snapshot.createdAt.toISOString(),
+      stale: results.some((result) => result.status === 'rejected' || result.value.stale),
+    };
+  }
   const rows = await db.article.findMany({
     where,
     orderBy: [{ publishedAt: 'desc' }, { id: 'desc' }],
-    take: query.limit + 1,
+    take: filters.some((filter) => filter.kind === 'keyword') ? 2000 : query.limit + 1,
     include: { source: true, saved: { where: { userId: userId ?? '' }, select: { userId: true } } },
   });
   const successful = results.flatMap((result) =>
@@ -283,16 +454,21 @@ export async function getNews(
   );
   if (!successful.length && !rows.length)
     throw new AppError(503, 'UPSTREAM_UNAVAILABLE', 'News providers are unavailable.');
-  const last = rows[query.limit - 1];
+  const visible = rows.filter((row) => !matchesSuppression(row, filters));
+  const last =
+    visible.length > query.limit
+      ? visible[query.limit - 1]
+      : rows.length === 2000 && filters.some((filter) => filter.kind === 'keyword')
+        ? rows.at(-1)
+        : undefined;
   const stamps = successful.map((result) => result.updatedAt).sort();
   return {
-    items: rows.slice(0, query.limit).map(serializeArticle),
-    nextCursor:
-      rows.length > query.limit && last
-        ? Buffer.from(
-            JSON.stringify({ publishedAt: last.publishedAt.toISOString(), id: last.id }),
-          ).toString('base64url')
-        : null,
+    items: visible.slice(0, query.limit).map(serializeArticle),
+    nextCursor: last
+      ? Buffer.from(
+          JSON.stringify({ publishedAt: last.publishedAt.toISOString(), id: last.id }),
+        ).toString('base64url')
+      : null,
     updatedAt: stamps[0] ?? rows[0]!.fetchedAt.toISOString(),
     stale: results.some((result) => result.status === 'rejected' || result.value.stale),
   };

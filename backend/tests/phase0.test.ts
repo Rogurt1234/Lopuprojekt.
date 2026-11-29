@@ -99,7 +99,13 @@ describe('phase 0 regressions', () => {
     do {
       const result = await request(app)
         .get('/api/v1/news')
-        .query({ source: 'err-et', category: 'economy', limit: 19, ...(cursor ? { cursor } : {}) })
+        .query({
+          source: 'err-et',
+          category: 'economy',
+          sort: 'latest',
+          limit: 19,
+          ...(cursor ? { cursor } : {}),
+        })
         .expect(200);
       ids.push(...result.body.items.map((item: { id: string }) => item.id));
       cursor = result.body.nextCursor as string | null;
@@ -108,7 +114,9 @@ describe('phase 0 regressions', () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
   it('serves explicit world news and a broad searchable market catalog', async () => {
-    const news = await request(app).get('/api/v1/news?region=world&limit=100').expect(200);
+    const news = await request(app)
+      .get('/api/v1/news?region=world&limit=100&sort=latest')
+      .expect(200);
     expect(news.body.items.length).toBeGreaterThan(5);
     expect(news.body.items.every((item: { region: string }) => item.region === 'world')).toBe(true);
     const search = await request(app).get('/api/v1/markets/search?q=apple').expect(200);

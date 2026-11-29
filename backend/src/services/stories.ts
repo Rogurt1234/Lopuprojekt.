@@ -1,6 +1,8 @@
 import { db } from '../db/client.js';
 import { serializeArticle } from './news.js';
-import { normalizeTitle } from '../lib/news-normalization.js';
+import { normalizeTitle, eventSignature, sameHeadlineEvent } from '../lib/news-normalization.js';
+import { singleFlight } from './cache.js';
+import { outletId } from './news-ranking.js';
 export const STOPWORDS = new Set(
   'the and that this with from have has are was were for into over after before will said says their they its our your about news eesti ning kui see on et ka aga või kes mis üks oma üle alla seda selle olnud aasta täna uus uue tõttu eest seda veel kui siis läbi'.split(
     ' ',
@@ -40,40 +42,62 @@ export function cosineSimilarity(left: Map<string, number>, right: Map<string, n
   return a && b ? dot / Math.sqrt(a * b) : 0;
 }
 export async function clusterStories() {
-  const rows = await db.article.findMany({
-    where: { publishedAt: { gte: new Date(Date.now() - 36 * 3600_000) }, source: { active: true } },
-    orderBy: [{ publishedAt: 'desc' }, { id: 'desc' }],
-    take: 1000,
-  });
-  const vectors = tfidfVectors(rows.map((row) => `${row.title} ${row.title} ${row.summary}`));
-  const parents = rows.map((_, i) => i);
-  const root = (i: number): number => (parents[i] === i ? i : (parents[i] = root(parents[i]!)));
-  for (let i = 0; i < rows.length; i++)
-    for (let j = i + 1; j < rows.length; j++)
-      if (
-        rows[i]!.sourceId !== rows[j]!.sourceId &&
-        rows[i]!.region === rows[j]!.region &&
-        cosineSimilarity(vectors[i]!, vectors[j]!) >= 0.32
-      )
-        parents[root(j)] = root(i);
-  const groups = new Map<number, typeof rows>();
-  for (let i = 0; i < rows.length; i++) {
-    const key = root(i);
-    groups.set(key, [...(groups.get(key) ?? []), rows[i]!]);
-  }
-  for (const group of groups.values()) {
-    if (new Set(group.map((row) => row.sourceId)).size < 2) continue;
-    const existing = group
-      .map((row) => row.storyId)
-      .filter((id): id is string => id !== null)
-      .sort()[0];
-    const story = existing ? await db.story.findUnique({ where: { id: existing } }) : null;
-    const saved = story ?? (await db.story.create({ data: { title: group[0]!.title } }));
-    await db.article.updateMany({
-      where: { id: { in: group.map((row) => row.id) } },
-      data: { storyId: saved.id },
+  return singleFlight('story-clustering', async () => {
+    const rows = await db.article.findMany({
+      where: {
+        publishedAt: { gte: new Date(Date.now() - 36 * 3600_000) },
+        source: { active: true },
+      },
+      orderBy: [{ publishedAt: 'desc' }, { id: 'desc' }],
+      take: 1000,
     });
-  }
+    const vectors = tfidfVectors(rows.map((row) => `${row.title} ${row.title} ${row.summary}`));
+    const titles = tfidfVectors(rows.map((row) => row.title));
+    const events = rows.map((row) => eventSignature(row.title));
+    const groups: number[][] = [];
+    for (let i = 0; i < rows.length; i++) {
+      const group = groups.find((indices) => {
+        const lead = indices[0]!;
+        return (
+          rows[i]!.region === rows[lead]!.region &&
+          rows[i]!.category === rows[lead]!.category &&
+          indices.every(
+            (index) =>
+              (cosineSimilarity(titles[i]!, titles[index]!) >= 0.35 &&
+                cosineSimilarity(vectors[i]!, vectors[index]!) >= 0.5) ||
+              sameHeadlineEvent(events[i]!, events[index]!),
+          )
+        );
+      });
+      if (group) group.push(i);
+      else groups.push([i]);
+    }
+    const used = new Set<string>();
+    await db.$transaction(
+      async (tx) => {
+        await tx.article.updateMany({
+          where: { id: { in: rows.map((row) => row.id) } },
+          data: { storyId: null },
+        });
+        for (const indices of groups) {
+          const group = indices.map((index) => rows[index]!);
+          if (new Set(group.map((row) => outletId(row.sourceId))).size < 2) continue;
+          const existing = group
+            .map((row) => row.storyId)
+            .filter((id): id is string => id !== null && !used.has(id))
+            .sort()[0];
+          const story = existing ? await tx.story.findUnique({ where: { id: existing } }) : null;
+          const saved = story ?? (await tx.story.create({ data: { title: group[0]!.title } }));
+          used.add(saved.id);
+          await tx.article.updateMany({
+            where: { id: { in: group.map((row) => row.id) } },
+            data: { storyId: saved.id },
+          });
+        }
+      },
+      { timeout: 30000, maxWait: 30000 },
+    );
+  });
 }
 export async function getStories(limit = 20, region?: string, userId?: string) {
   await clusterStories();
@@ -88,7 +112,11 @@ export async function getStories(limit = 20, region?: string, userId?: string) {
     },
     include: {
       articles: {
-        where: { source: { active: true }, ...(region ? { region } : {}) },
+        where: {
+          source: { active: true },
+          publishedAt: { gte: new Date(Date.now() - 36 * 3600_000) },
+          ...(region ? { region } : {}),
+        },
         orderBy: [{ publishedAt: 'desc' }, { id: 'desc' }],
         include: {
           source: true,
@@ -100,7 +128,7 @@ export async function getStories(limit = 20, region?: string, userId?: string) {
   const stories = rows
     .flatMap((row) => {
       const articles = row.articles.map(serializeArticle),
-        outletCount = new Set(articles.map((article) => article.source)).size;
+        outletCount = new Set(articles.map((article) => outletId(article.source))).size;
       if (outletCount < 2) return [];
       return [
         {

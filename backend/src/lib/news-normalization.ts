@@ -50,3 +50,43 @@ export const categoryForTopic = (topic: string | null): string =>
     health: 'science',
     world: 'world',
   })[topic ?? ''] ?? 'world';
+export function classifyCategory(text: string, topic: string | null, fallback = 'world') {
+  if (
+    /politic|parliament|election|government|minister|president|riigikogu|valitsus|valimi|poliitik|trump|zelensk|putin/i.test(
+      text,
+    )
+  )
+    return 'politics';
+  return topic ? categoryForTopic(topic) : fallback;
+}
+
+const EVENT_STOPWORDS = new Set(
+  'about after again also before from have into latest live more news over report reports says said some that their them then there these they this those today update updates what when where which while will with would your'.split(
+    ' ',
+  ),
+);
+export function eventSignature(title: string) {
+  const terms = new Set(
+    normalizeTitle(title)
+      .split(' ')
+      .filter((term) => term.length >= 4 && !EVENT_STOPWORDS.has(term)),
+  );
+  const names = new Set(
+    (title.match(/\p{Lu}[\p{L}\p{M}-]{3,}/gu) ?? [])
+      .map(normalizeTitle)
+      .filter((term) => terms.has(term)),
+  );
+  return { terms, names };
+}
+export function sameHeadlineEvent(
+  left: ReturnType<typeof eventSignature>,
+  right: ReturnType<typeof eventSignature>,
+) {
+  const shared = [...left.terms].filter((term) => right.terms.has(term));
+  return (
+    shared.length >= 4 &&
+    shared.length / Math.min(left.terms.size, right.terms.size) >= 0.5 &&
+    shared.length / (left.terms.size + right.terms.size - shared.length) >= 0.3 &&
+    shared.some((term) => left.names.has(term) && right.names.has(term))
+  );
+}

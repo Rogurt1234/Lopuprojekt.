@@ -1,0 +1,267 @@
+[
+  {
+    "symbol": "AKO1L",
+    "name": "Akola Group",
+    "exchange": "VLN"
+  },
+  {
+    "symbol": "APG1L",
+    "name": "Apranga",
+    "exchange": "VLN"
+  },
+  {
+    "symbol": "ARC1T",
+    "name": "Arco Vara",
+    "exchange": "TLN"
+  },
+  {
+    "symbol": "CPA1T",
+    "name": "Coop Pank",
+    "exchange": "TLN"
+  },
+  {
+    "symbol": "DGR1R",
+    "name": "DelfinGroup !LP",
+    "exchange": "RIG"
+  },
+  {
+    "symbol": "EFT1T",
+    "name": "EfTEN Real Estate Fund",
+    "exchange": "TLN"
+  },
+  {
+    "symbol": "ELEVR",
+    "name": "Eleving Group",
+    "exchange": "RIG"
+  },
+  {
+    "symbol": "GRG1L",
+    "name": "Grigeo Group",
+    "exchange": "VLN"
+  },
+  {
+    "symbol": "HAE1T",
+    "name": "Harju Elekter Group",
+    "exchange": "TLN"
+  },
+  {
+    "symbol": "HPR1T",
+    "name": "Hepsor",
+    "exchange": "TLN"
+  },
+  {
+    "symbol": "IDX1R",
+    "name": "INDEXO",
+    "exchange": "RIG"
+  },
+  {
+    "symbol": "IGN1L",
+    "name": "Ignitis grupė",
+    "exchange": "VLN"
+  },
+  {
+    "symbol": "IGR1R",
+    "name": "LAU Infra Grupa",
+    "exchange": "RIG"
+  },
+  {
+    "symbol": "INF1T",
+    "name": "Infortar",
+    "exchange": "TLN"
+  },
+  {
+    "symbol": "KNE1L",
+    "name": "KN Energies",
+    "exchange": "VLN"
+  },
+  {
+    "symbol": "LHV1T",
+    "name": "LHV Group",
+    "exchange": "TLN"
+  },
+  {
+    "symbol": "LVN1T",
+    "name": "Liven",
+    "exchange": "TLN"
+  },
+  {
+    "symbol": "MRK1T",
+    "name": "Merko Ehitus",
+    "exchange": "TLN"
+  },
+  {
+    "symbol": "NCN1T",
+    "name": "Nordecon",
+    "exchange": "TLN"
+  },
+  {
+    "symbol": "NTU1L",
+    "name": "Novaturas",
+    "exchange": "VLN"
+  },
+  {
+    "symbol": "PKG1T",
+    "name": "Pro Kapital Grupp",
+    "exchange": "TLN"
+  },
+  {
+    "symbol": "PZV1L",
+    "name": "Pieno žvaigždės",
+    "exchange": "VLN"
+  },
+  {
+    "symbol": "ROE1L",
+    "name": "Artea Bankas",
+    "exchange": "VLN"
+  },
+  {
+    "symbol": "RSU1L",
+    "name": "Rokiškio sūris",
+    "exchange": "VLN"
+  },
+  {
+    "symbol": "SAF1R",
+    "name": "SAF Tehnika",
+    "exchange": "RIG"
+  },
+  {
+    "symbol": "SFG1T",
+    "name": "Silvano Fashion Group !",
+    "exchange": "TLN"
+  },
+  {
+    "symbol": "TAL1T",
+    "name": "Tallink Grupp",
+    "exchange": "TLN"
+  },
+  {
+    "symbol": "TEL1L",
+    "name": "Telia Lietuva",
+    "exchange": "VLN"
+  },
+  {
+    "symbol": "TKM1T",
+    "name": "TKM Grupp",
+    "exchange": "TLN"
+  },
+  {
+    "symbol": "TSM1T",
+    "name": "Tallinna Sadam",
+    "exchange": "TLN"
+  },
+  {
+    "symbol": "TVE1T",
+    "name": "Tallinna Vesi",
+    "exchange": "TLN"
+  },
+  {
+    "symbol": "VLP1L",
+    "name": "Vilkyškių pieninė",
+    "exchange": "VLN"
+  },
+  {
+    "symbol": "AMG1L",
+    "name": "Amber Grid",
+    "exchange": "VLN"
+  },
+  {
+    "symbol": "AUG1L",
+    "name": "AUGA group !",
+    "exchange": "VLN"
+  },
+  {
+    "symbol": "BAL1R",
+    "name": "Amber Latvijas balzams !",
+    "exchange": "RIG"
+  },
+  {
+    "symbol": "INC1L",
+    "name": "INVL Technology",
+    "exchange": "VLN"
+  },
+  {
+    "symbol": "INL1L",
+    "name": "INVL Baltic Farmland",
+    "exchange": "VLN"
+  },
+  {
+    "symbol": "INR1L",
+    "name": "INVL Baltic Real Estate",
+    "exchange": "VLN"
+  },
+  {
+    "symbol": "IVL1L",
+    "name": "Invalda INVL",
+    "exchange": "VLN"
+  },
+  {
+    "symbol": "KNR1L",
+    "name": "Kauno energija",
+    "exchange": "VLN"
+  },
+  {
+    "symbol": "LGD1L",
+    "name": "LITGRID",
+    "exchange": "VLN"
+  },
+  {
+    "symbol": "PRF1T",
+    "name": "PRFoods !",
+    "exchange": "TLN"
+  },
+  {
+    "symbol": "RKB1R",
+    "name": "Rīgas kuģu būvētava !",
+    "exchange": "RIG"
+  },
+  {
+    "symbol": "SCM1R",
+    "name": "Siguldas ciltslietu un mākslīgās apsēklošanas stacija",
+    "exchange": "RIG"
+  },
+  {
+    "symbol": "SKN1T",
+    "name": "Nordic Fibreboard",
+    "exchange": "TLN"
+  },
+  {
+    "symbol": "TPD1T",
+    "name": "Trigon Property Development",
+    "exchange": "TLN"
+  },
+  {
+    "symbol": "UTR1L",
+    "name": "Utenos trikotažas !",
+    "exchange": "VLN"
+  },
+  {
+    "symbol": "VBL1L",
+    "name": "Vilniaus baldai",
+    "exchange": "VLN"
+  },
+  {
+    "symbol": "ZMP1L",
+    "name": "Žemaitijos pienas",
+    "exchange": "VLN"
+  },
+  {
+    "symbol": "AIR",
+    "name": "Airobot Technologies !",
+    "exchange": "TLN"
+  },
+  {
+    "symbol": "EWA1L",
+    "name": "East West Agro",
+    "exchange": "VLN"
+  },
+  {
+    "symbol": "MOLNR",
+    "name": "J. Molner",
+    "exchange": "TLN"
+  },
+  {
+    "symbol": "CTS1L",
+    "name": "City Service",
+    "exchange": "VLN"
+  }
+]

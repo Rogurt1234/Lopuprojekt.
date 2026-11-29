@@ -3,6 +3,8 @@ import { db } from '../db/client.js';
 import { fetchJson } from '../lib/http.js';
 import { dayRange } from '../lib/time.js';
 import { cached } from './cache.js';
+import { config } from '../config.js';
+import { hourlyAverages, withUnits, windowUnits } from './electricity-pricing.js';
 
 export type PriceSlot = { from: string; to: string; price: number };
 export function cheapestWindow(prices: readonly PriceSlot[], hours: number) {
@@ -101,13 +103,16 @@ export async function getElectricity(day: 'today' | 'tomorrow') {
   const now = Date.now();
   const current =
     prices.find((slot) => Date.parse(slot.from) <= now && Date.parse(slot.to) > now) ?? null;
+  const cheapest = cheapestWindow(prices, 3);
   return {
     area: 'ee' as const,
     unit: 'EUR/MWh' as const,
     resolutionMinutes: refresh.data.resolutionMinutes,
-    current,
-    prices,
-    cheapestWindow: cheapestWindow(prices, 3),
+    vatRate: config.ELECTRICITY_VAT_RATE,
+    current: current ? withUnits(current) : null,
+    prices: prices.map(withUnits),
+    hourlyAverage: hourlyAverages(prices),
+    cheapestWindow: cheapest ? { ...cheapest, ...windowUnits(cheapest.avgPrice) } : null,
     available: prices.length > 0,
     updatedAt: refresh.updatedAt,
     stale: refresh.stale,

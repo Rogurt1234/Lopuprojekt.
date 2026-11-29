@@ -1,0 +1,189 @@
+{
+  "checkedAt": "2026-11-29T15:09:01.007Z",
+  "results": [
+    {
+      "name": "guardian",
+      "url": "https://www.theguardian.com/world/rss",
+      "status": 200,
+      "contentType": "text/xml; charset=UTF-8",
+      "bytes": 153179,
+      "sample": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n<rss xmlns:media=\"http://search.yahoo.com/mrss/\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" version=\"2.0\">\r\n  <channel>\r\n    <title>World news | The Guardian</title>\r\n    <link>ht"
+    },
+    {
+      "name": "aljazeera",
+      "url": "https://www.aljazeera.com/xml/rss/all.xml",
+      "status": 200,
+      "contentType": "application/rss+xml; charset=UTF-8",
+      "bytes": 17085,
+      "sample": "<rss version=\"2.0\" xmlns:content=\"http://purl.org/rss/1.0/modules/content/\" xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:media=\"http://search.yahoo.com/mrss/\"\n\t>\n\t<channel>\n\t\t<atom:link href=\"https://www.aljazeera.com/"
+    },
+    {
+      "name": "dw",
+      "url": "https://rss.dw.com/rdf/rss-en-all",
+      "status": 200,
+      "contentType": "text/xml; charset=UTF-8",
+      "bytes": 134215,
+      "sample": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<rdf:RDF xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\" xmlns=\"http://purl.org/rss/1.0/\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:sy=\"http://purl.org/rss/modules/s"
+    },
+    {
+      "name": "france24",
+      "url": "https://www.france24.com/en/rss",
+      "status": 200,
+      "contentType": "application/rss+xml; charset=utf-8",
+      "bytes": 25205,
+      "sample": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<rss version=\"2.0\" xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:media=\"http://search.yahoo.com/mrss/\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\"><channel><language>en</language><"
+    },
+    {
+      "name": "npr",
+      "url": "https://feeds.npr.org/1004/rss.xml",
+      "status": 200,
+      "contentType": "text/xml;charset=UTF-8",
+      "bytes": 14049,
+      "sample": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<rss xmlns:npr=\"https://www.npr.org/rss/\" xmlns:nprml=\"https://api.npr.org/nprml\" xmlns:itunes=\"http://www.itunes.com/dtds/podcast-1.0.dtd\" xmlns:content=\"http://purl.org/rss/1.0/mo"
+    },
+    {
+      "name": "ars",
+      "url": "https://feeds.arstechnica.com/arstechnica/index",
+      "status": 200,
+      "contentType": "application/rss+xml; charset=UTF-8",
+      "bytes": 75815,
+      "sample": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><rss version=\"2.0\" xmlns:content=\"http://purl.org/rss/1.0/modules/content/\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:sy=\"http://purl"
+    },
+    {
+      "name": "verge",
+      "url": "https://www.theverge.com/rss/index.xml",
+      "status": 200,
+      "contentType": "application/xml; charset=UTF-8",
+      "bytes": 306246,
+      "sample": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><feed\n\txmlns=\"http://www.w3.org/2005/Atom\"\n\txmlns:thr=\"http://purl.org/syndication/thread/1.0\"\n\txml:lang=\"en-US\"\n\t>\n\t<title type=\"text\">The Verge</title>\n\t<subtitle type=\"text\">The V"
+    },
+    {
+      "name": "bbcBusiness",
+      "url": "https://feeds.bbci.co.uk/news/business/rss.xml",
+      "status": 200,
+      "contentType": "text/xml; charset=utf-8",
+      "bytes": 39463,
+      "sample": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><rss xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:content=\"http://purl.org/rss/1.0/modules/content/\" xmlns:atom=\"http://www.w3.org/2005/Atom\" version=\"2.0\" xmlns:media=\"http://s"
+    },
+    {
+      "name": "yahoo",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/AAPL?range=1mo&interval=1d",
+      "status": 200,
+      "contentType": "application/json;charset=utf-8",
+      "bytes": 3546,
+      "sample": "{\"chart\":{\"result\":[{\"meta\":{\"currency\":\"USD\",\"symbol\":\"AAPL\",\"exchangeName\":\"NMS\",\"fullExchangeName\":\"NasdaqGS\",\"instrumentType\":\"EQUITY\",\"firstTradeDate\":345479400,\"regularMarketTime\":1795802401,\"hasPrePostMarketData\":"
+    },
+    {
+      "name": "yahooCrypto",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/BTC-USD?range=1mo&interval=1d",
+      "status": 200,
+      "contentType": "application/json;charset=utf-8",
+      "bytes": 4071,
+      "sample": "{\"chart\":{\"result\":[{\"meta\":{\"currency\":\"USD\",\"symbol\":\"BTC-USD\",\"exchangeName\":\"CCC\",\"fullExchangeName\":\"CCC\",\"instrumentType\":\"CRYPTOCURRENCY\",\"firstTradeDate\":1410912000,\"regularMarketTime\":1795964934,\"hasPrePostMarke"
+    },
+    {
+      "name": "yahooGold",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/GC%3DF?range=1mo&interval=1d",
+      "status": 200,
+      "contentType": "application/json;charset=utf-8",
+      "bytes": 3092,
+      "sample": "{\"chart\":{\"result\":[{\"meta\":{\"currency\":\"USD\",\"symbol\":\"GC=F\",\"exchangeName\":\"CMX\",\"fullExchangeName\":\"COMEX\",\"instrumentType\":\"FUTURE\",\"firstTradeDate\":967608000,\"regularMarketTime\":1795808698,\"hasPrePostMarketData\":fal"
+    },
+    {
+      "name": "coingecko",
+      "url": "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana&vs_currencies=eur&include_24hr_change=true",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "bytes": 182,
+      "sample": "{\"bitcoin\":{\"eur\":54673,\"eur_24h_change\":0.9228253555304187},\"ethereum\":{\"eur\":1512.8,\"eur_24h_change\":0.5376976111275105},\"solana\":{\"eur\":65.69,\"eur_24h_change\":2.0182456542395406}}"
+    },
+    {
+      "name": "stops",
+      "url": "https://transport.tallinn.ee/data/stops.xml",
+      "status": 404,
+      "contentType": "text/html; charset=iso-8859-1",
+      "bytes": 878,
+      "sample": "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01//EN\" \"http://www.w3.org/TR/html4/strict.dtd\">\n<html><head>\n<title>404 Not Found</title>\n</head><body>\n<h1>Not Found</h1>\n<p>The requested URL was not found on this server.</p>"
+    },
+    {
+      "name": "departures",
+      "url": "https://transport.tallinn.ee/siri-stop-departures.php?stopid=1627",
+      "status": 200,
+      "contentType": "text/plain; charset=UTF-8",
+      "bytes": 952,
+      "sample": "Transport,RouteNum,ExpectedTimeInSeconds,ScheduleTimeInSeconds,61740,version20201024\nstop,1627\nbus,42,61774,61722,Priisle,34,Z\nbus,35,61837,61797,Seli,97,Z\ntrol,83,61862,61852,Kaubamaja,122,\nbus,20,62262,61974,Viru kesku"
+    },
+    {
+      "name": "gtfs",
+      "url": "https://transport.tallinn.ee/data/gtfs.zip",
+      "status": 200,
+      "contentType": "application/zip",
+      "bytes": 20,
+      "sample": "binary 2640840 bytes"
+    },
+    {
+      "name": "airQuality",
+      "url": "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=59.437&longitude=24.7536&current=pm2_5,pm10,european_aqi,alder_pollen,birch_pollen,grass_pollen",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "bytes": 502,
+      "sample": "{\"latitude\":59.4,\"longitude\":24.8,\"generationtime_ms\":0.3428459167480469,\"utc_offset_seconds\":0,\"timezone\":\"GMT\",\"timezone_abbreviation\":\"GMT\",\"elevation\":10.0,\"current_units\":{\"time\":\"iso8601\",\"interval\":\"seconds\",\"pm2_"
+    },
+    {
+      "name": "uv",
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=59.437&longitude=24.7536&daily=uv_index_max,sunrise,sunset&timezone=Europe%2FTallinn&forecast_days=1",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "bytes": 391,
+      "sample": "{\"latitude\":59.439518,\"longitude\":24.75708,\"generationtime_ms\":0.07200241088867188,\"utc_offset_seconds\":7200,\"timezone\":\"Europe/Tallinn\",\"timezone_abbreviation\":\"GMT+2\",\"elevation\":10.0,\"daily_units\":{\"time\":\"iso8601\",\"u"
+    },
+    {
+      "name": "warnings",
+      "url": "https://www.ilmateenistus.ee/ilma_andmed/xml/hoiatus.php",
+      "status": 200,
+      "contentType": "application/xml; charset=utf-8",
+      "bytes": 2487,
+      "sample": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<warnings>\n  <warning>\n    <timestamp>1795958744</timestamp>\n    <area_est>Peipsi järv</area_est>\n    <area_eng>Lake Peipus</area_eng>\n    <content_est>Edela- ja lõunatuul 10, puhan"
+    },
+    {
+      "name": "meteoalarm",
+      "url": "https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-rss-estonia",
+      "status": 200,
+      "contentType": "application/rss+xml; charset=utf-8",
+      "bytes": 666,
+      "sample": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<rss version=\"2.0\" xmlns:atom=\"http://www.w3.org/2005/Atom\">\n  <channel>\n    <title>MeteoAlarm Estonia</title>\n    <link>https://meteoalarm.org?region=EE</link>\n    <description>Thi"
+    },
+    {
+      "name": "historicElectricity",
+      "url": "https://dashboard.elering.ee/api/nps/price?start=2026-11-26T22%3A00%3A00Z&end=2026-11-27T22%3A00%3A00Z",
+      "status": 200,
+      "contentType": "application/json",
+      "bytes": 16348,
+      "sample": "{\"success\":true,\"data\":{\"ee\":[{\"timestamp\":1795730400,\"price\":208.2200},{\"timestamp\":1795731300,\"price\":188.0900},{\"timestamp\":1795732200,\"price\":176.9300},{\"timestamp\":1795733100,\"price\":167.9000},{\"timestamp\":179573400"
+    },
+    {
+      "name": "historicElectricityCsv",
+      "url": "https://dashboard.elering.ee/api/nps/price/csv?fields=ee&start=2026-11-26T22%3A00%3A00Z&end=2026-11-27T22%3A00%3A00Z",
+      "status": 200,
+      "contentType": "application/octet-stream;charset=iso-8859-1",
+      "bytes": 4004,
+      "sample": "\"Ajatempel (UTC)\";\"Kuup�ev (Eesti aeg)\";\"NPS Eesti\"\n\"1795730400\";\"27.11.2026 00:00\";\"208,22\"\n\"1795731300\";\"27.11.2026 00:15\";\"188,09\"\n\"1795732200\";\"27.11.2026 00:30\";\"176,93\"\n\"1795733100\";\"27.11.2026 00:45\";\"167,9\"\n\"1795"
+    },
+    {
+      "name": "currencyHistory",
+      "url": "https://api.frankfurter.dev/v1/2026-10-30..2026-11-29?base=EUR&symbols=USD,GBP,SEK,NOK,PLN",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "bytes": 1791,
+      "sample": "{\"amount\":1.0,\"base\":\"EUR\",\"start_date\":\"2026-10-30\",\"end_date\":\"2026-11-27\",\"rates\":{\"2026-10-30\":{\"GBP\":0.8338,\"NOK\":10.312,\"PLN\":4.4038,\"SEK\":10.978,\"USD\":1.1172},\"2026-11-02\":{\"GBP\":0.8358,\"NOK\":10.3775,\"PLN\":4.4185,"
+    },
+    {
+      "name": "baltic",
+      "url": "https://nasdaqbaltic.com/statistics/en/shares",
+      "status": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "bytes": 216942,
+      "sample": "\n<!DOCTYPE html>\n<!--[if IE 8 ]><html class=\"no-js oldie ie8\"> <![endif]-->\n<!--[if IE 9 ]><html class=\"no-js oldie ie9\"> <![endif]-->\n<!--[if (gte IE 9)|!(IE)]><!--><html class=\"no-js\" lang=\"en\"> <!--<![endif]-->\n<head>"
+    }
+  ]
+}

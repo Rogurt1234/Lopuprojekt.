@@ -11,7 +11,17 @@ export const topicSchema = z.enum([
   'science',
   'health',
 ]);
-export const symbolSchema = z.string().regex(/^[A-Z][A-Z0-9.-]{0,14}$/);
+export const symbolSchema = z.string().regex(/^[A-Z^][A-Z0-9.^=-]{0,19}$/);
+export const regionSchema = z.enum(['ee', 'world']);
+export const categorySchema = z.enum([
+  'politics',
+  'economy',
+  'tech',
+  'science',
+  'sport',
+  'culture',
+  'world',
+]);
 export const citySchema = z
   .object({
     id: z.string().min(1).max(50),
@@ -30,7 +40,7 @@ export const preferencesSchema = z
     city: citySchema,
     sources: uniqueStrings(z.string().min(1).max(50), 20),
     topics: uniqueStrings(topicSchema, 8),
-    watchlist: uniqueStrings(symbolSchema, 10),
+    watchlist: uniqueStrings(symbolSchema, 100),
     layout: uniqueStrings(panelSchema, 5),
     language: z.enum(['et', 'en']),
   })

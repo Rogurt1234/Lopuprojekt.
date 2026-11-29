@@ -1,8 +1,14 @@
 import { DateTime } from 'luxon';
 import { db } from '../db/client.js';
-import { CITIES, SOURCES, DEFAULT_WATCHLIST } from '../db/seed.js';
+import { CITIES, SOURCES } from '../db/seed.js';
 import { writeCache } from '../services/cache.js';
 import { dayRange, ZONE } from '../lib/time.js';
+import { INSTRUMENTS } from '../db/symbols.js';
+import {
+  normalizeArticleUrl,
+  normalizeTitle,
+  categoryForTopic,
+} from '../lib/news-normalization.js';
 
 export async function loadFixtures() {
   const now = DateTime.now().setZone(ZONE),
@@ -29,6 +35,12 @@ export async function loadFixtures() {
         publishedAt: now.minus({ minutes: index * 30 + SOURCES.indexOf(source) }).toJSDate(),
         fetchedAt: new Date(),
       };
+      Object.assign(data, {
+        normalizedUrl: normalizeArticleUrl(data.url),
+        normalizedTitle: normalizeTitle(data.title),
+        region: source.region ?? 'ee',
+        category: source.category ?? categoryForTopic(data.topic),
+      });
       await db.article.upsert({ where: { id }, create: { id, ...data }, update: data });
     }
     await writeCache(`rss:${source.id}`, { count: 5 }, ttl);
@@ -100,32 +112,32 @@ export async function loadFixtures() {
     },
     ttl,
   );
-  for (const [index, symbol] of [...DEFAULT_WATCHLIST, 'AAPL', 'MSFT', 'IBM'].entries()) {
-    const price = [0.607, 3.165, 2.375, 225.8, 423.7, 245.62][index]!;
-    const baltic = index < 3;
-    await writeCache(
-      `quote:${symbol}`,
-      {
-        symbol,
-        name: [
-          'Tallink Grupp',
-          'LHV Group',
-          'Coop Pank',
-          'Apple Inc.',
-          'Microsoft Corporation',
-          'International Business Machines',
-        ][index],
-        exchange: baltic ? 'TLN' : 'NASDAQ',
-        currency: baltic ? 'EUR' : 'USD',
-        price,
-        change: price * 0.012,
-        changePct: 1.2146,
-        sparkline: Array.from(
-          { length: 24 },
-          (_, i) => Math.round(price * (0.985 + (i * 0.015) / 23) * 10000) / 10000,
-        ),
-      },
-      ttl,
-    );
+  for (const [index, instrument] of INSTRUMENTS.entries()) {
+    const price = instrument.kind === 'crypto' ? [55000, 1800, 80][index % 3]! : 20 + index * 3.17;
+    const quote = {
+      symbol: instrument.symbol,
+      name: instrument.name,
+      exchange: instrument.exchange,
+      currency: instrument.currency,
+      price,
+      change: price * 0.01,
+      changePct: 1,
+      sparkline: Array.from({ length: 24 }, (_, i) => price * (0.98 + i / 1200)),
+    };
+    await writeCache(`quote:${instrument.symbol}`, quote, ttl);
+    await writeCache(`market:v2:${instrument.symbol}`, quote, ttl);
+    const history = Array.from({ length: 30 }, (_, i) => ({
+      time: now
+        .minus({ days: 29 - i })
+        .toUTC()
+        .toISO(),
+      open: price * (0.97 + i / 1000),
+      high: price * (1 + i / 1000),
+      low: price * (0.95 + i / 1000),
+      close: price * (0.98 + i / 1000),
+      volume: 10000 + i * 100,
+    }));
+    for (const range of ['intraday', '1M', '6M', '1Y', '5Y'])
+      await writeCache(`history:${instrument.symbol}:${range}`, history, ttl);
   }
 }

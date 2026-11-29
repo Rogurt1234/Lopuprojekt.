@@ -8,6 +8,12 @@ import { fetchText } from '../lib/http.js';
 import { AppError } from '../lib/errors.js';
 import { cached } from './cache.js';
 import { logger } from '../logger.js';
+import {
+  normalizeArticleUrl,
+  normalizeTitle,
+  titleSimilarity,
+  categoryForTopic,
+} from '../lib/news-normalization.js';
 
 export const textOnly = (html: string) =>
   sanitize(html, { allowedTags: [], allowedAttributes: {} }).replace(/\s+/g, ' ').trim();
@@ -21,12 +27,7 @@ export function safeUrl(value: string | undefined) {
   }
 }
 export function canonicalUrl(value: string) {
-  const url = new URL(value);
-  url.hash = '';
-  for (const key of [...url.searchParams.keys()])
-    if (/^(utm_|fbclid$|gclid$)/.test(key)) url.searchParams.delete(key);
-  url.searchParams.sort();
-  return url.toString();
+  return normalizeArticleUrl(value);
 }
 export type NewsCandidate = {
   guid: string;
@@ -40,13 +41,26 @@ export type NewsCandidate = {
 export function deduplicateArticles(items: readonly NewsCandidate[]) {
   const guids = new Set<string>(),
     urls = new Set<string>();
-  return items.filter((item) => {
-    const url = canonicalUrl(item.url);
-    if (guids.has(item.guid) || urls.has(url)) return false;
-    guids.add(item.guid);
-    urls.add(url);
-    return true;
-  });
+  return items
+    .filter((item) => {
+      const url = canonicalUrl(item.url);
+      if (guids.has(item.guid) || urls.has(url)) return false;
+      guids.add(item.guid);
+      urls.add(url);
+      return true;
+    })
+    .filter(
+      (item, index, all) =>
+        !all
+          .slice(0, index)
+          .some(
+            (previous) =>
+              normalizeTitle(previous.title) === normalizeTitle(item.title) ||
+              (Math.abs(previous.publishedAt.getTime() - item.publishedAt.getTime()) <=
+                48 * 3600_000 &&
+                titleSimilarity(previous.title, item.title) > 0.85),
+          ),
+    );
 }
 export function classifyTopic(value: string): string | null {
   const rules: [string, RegExp][] = [
@@ -112,17 +126,54 @@ export async function ingestFeed(source: NewsSource) {
         async (tx) => {
           for (const item of candidates) {
             const existing = await tx.article.findFirst({
-              where: { OR: [{ guid: item.guid }, { url: item.url }] },
+              where: {
+                OR: [
+                  { guid: item.guid },
+                  { normalizedUrl: canonicalUrl(item.url) },
+                  { sourceId: source.id, normalizedTitle: normalizeTitle(item.title) },
+                ],
+              },
             });
             if (existing) {
               if (existing.sourceId === source.id) {
                 const { guid: _guid, url: _url, ...content } = item;
                 await tx.article.update({
                   where: { id: existing.id },
-                  data: { ...content, fetchedAt: new Date() },
+                  data: {
+                    ...content,
+                    fetchedAt: new Date(),
+                    normalizedTitle: normalizeTitle(item.title),
+                    region: source.region,
+                    category:
+                      source.category === 'world' ? categoryForTopic(item.topic) : source.category,
+                  },
                 });
               }
-            } else await tx.article.create({ data: { ...item, sourceId: source.id } });
+            } else {
+              const recent = await tx.article.findMany({
+                where: {
+                  sourceId: source.id,
+                  publishedAt: {
+                    gte: new Date(item.publishedAt.getTime() - 48 * 3600_000),
+                    lte: new Date(item.publishedAt.getTime() + 48 * 3600_000),
+                  },
+                },
+                select: { title: true },
+              });
+              if (recent.some((article) => titleSimilarity(article.title, item.title) > 0.85))
+                continue;
+              await tx.article.create({
+                data: {
+                  ...item,
+                  sourceId: source.id,
+                  normalizedUrl: canonicalUrl(item.url),
+                  normalizedTitle: normalizeTitle(item.title),
+                  region: source.region,
+                  category:
+                    source.category === 'world' ? categoryForTopic(item.topic) : source.category,
+                },
+              });
+            }
           }
         },
         { timeout: 15000 },
@@ -175,10 +226,20 @@ export function serializeArticle(row: ArticleRow) {
     publishedAt: row.publishedAt.toISOString(),
     imageUrl: row.imageUrl,
     saved: row.saved.length > 0,
+    region: row.region,
+    category: row.category,
+    storyId: row.storyId,
   };
 }
 export async function getNews(
-  query: { source?: string; topic?: string; cursor?: string; limit: number },
+  query: {
+    source?: string;
+    topic?: string;
+    cursor?: string;
+    limit: number;
+    region?: string;
+    category?: string;
+  },
   userId?: string,
 ) {
   const cursor = query.cursor ? decodeCursor(query.cursor) : null;
@@ -187,11 +248,21 @@ export async function getNews(
     !(await db.newsSource.findFirst({ where: { id: query.source, active: true } }))
   )
     throw new AppError(400, 'INVALID_SOURCE', 'Unknown or inactive source.');
-  const results = await refreshNews(query.source ? [query.source] : undefined);
+  const selected = await db.newsSource.findMany({
+    where: {
+      active: true,
+      ...(query.source ? { id: query.source } : {}),
+      ...(query.region ? { region: query.region } : {}),
+    },
+    select: { id: true },
+  });
+  const results = await refreshNews(selected.map((source) => source.id));
   const where: Prisma.ArticleWhereInput = {
     source: { active: true },
     ...(query.source ? { sourceId: query.source } : {}),
     ...(query.topic ? { topic: query.topic } : {}),
+    ...(query.region ? { region: query.region } : {}),
+    ...(query.category ? { category: query.category } : {}),
     ...(cursor
       ? {
           OR: [

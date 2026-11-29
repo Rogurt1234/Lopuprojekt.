@@ -8,7 +8,7 @@ import {
 const article = (guid: string, url: string): NewsCandidate => ({
   guid,
   url,
-  title: 'A title',
+  title: 'A title ' + guid,
   summary: 'Summary',
   imageUrl: null,
   topic: null,

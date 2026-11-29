@@ -9,3 +9,4 @@ coverage/
 cookies.txt
 verification/*.txt
 .verification-tools/
+verification/v2-raw/

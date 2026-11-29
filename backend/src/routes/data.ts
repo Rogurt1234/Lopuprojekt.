@@ -1,7 +1,14 @@
 import { Router } from 'express';
 import { z } from 'zod';
 import { db } from '../db/client.js';
-import { dayQuery, dateSchema, symbolSchema, topicSchema } from '../validation.js';
+import {
+  dayQuery,
+  dateSchema,
+  symbolSchema,
+  topicSchema,
+  regionSchema,
+  categorySchema,
+} from '../validation.js';
 import { localDate } from '../lib/time.js';
 import { AppError } from '../lib/errors.js';
 import { getPreferences } from '../services/preferences.js';
@@ -9,7 +16,13 @@ import { getNews } from '../services/news.js';
 import { getWeather } from '../services/weather.js';
 import { cheapestWindow, getElectricity } from '../services/electricity.js';
 import { getCurrency } from '../services/currency.js';
-import { getMarkets } from '../services/markets.js';
+import {
+  marketQuotes,
+  instrumentSearch,
+  marketDetail,
+  rangeSchema,
+} from '../services/market-data.js';
+import { windowUnits } from '../services/electricity-pricing.js';
 
 export const dataRouter = Router();
 const noQuery = z.object({}).strict();
@@ -23,7 +36,7 @@ dataRouter.get('/news/sources', async (req, res) => {
   res.json({
     sources: await db.newsSource.findMany({
       where: { active: true },
-      select: { id: true, name: true, language: true },
+      select: { id: true, name: true, language: true, region: true, category: true },
       orderBy: { id: 'asc' },
     }),
   });
@@ -33,6 +46,8 @@ dataRouter.get('/news', async (req, res) => {
     .object({
       source: z.string().min(1).max(50).optional(),
       topic: topicSchema.optional(),
+      region: regionSchema.optional(),
+      category: categorySchema.optional(),
       cursor: z.string().min(1).max(512).optional(),
       limit: z.coerce.number().int().min(1).max(100).default(20),
     })
@@ -70,21 +85,41 @@ dataRouter.get('/electricity/window', async (req, res) => {
       'WINDOW_UNAVAILABLE',
       'No consecutive window is available for this duration.',
     );
-  res.json({ from: window.from, to: window.to, avgPrice: window.avgPrice });
+  res.json({
+    from: window.from,
+    to: window.to,
+    avgPrice: window.avgPrice,
+    ...windowUnits(window.avgPrice),
+  });
 });
 dataRouter.get('/markets', async (req, res) => {
   const query = z
-    .object({ symbols: z.string().min(1).max(160).optional() })
+    .object({ symbols: z.string().min(1).max(2200).optional() })
     .strict()
     .parse(req.query);
   const symbols = query.symbols
     ? z
         .array(symbolSchema)
-        .max(10)
+        .max(100)
         .transform((values) => [...new Set(values)])
         .parse(query.symbols.split(','))
     : (await getPreferences(req.user?.id)).watchlist;
-  res.json(await getMarkets(symbols));
+  res.json(await marketQuotes(symbols));
+});
+dataRouter.get('/markets/search', async (req, res) => {
+  const { q } = z
+    .object({ q: z.string().max(100).default('') })
+    .strict()
+    .parse(req.query);
+  res.json(await instrumentSearch(q));
+});
+dataRouter.get('/markets/:symbol', async (req, res) => {
+  const symbol = symbolSchema.parse(req.params.symbol),
+    { range } = z
+      .object({ range: rangeSchema.default('1M') })
+      .strict()
+      .parse(req.query);
+  res.json(await marketDetail(symbol, range));
 });
 dataRouter.get('/currency', async (req, res) => {
   noQuery.parse(req.query);

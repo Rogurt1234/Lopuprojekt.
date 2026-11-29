@@ -3,7 +3,7 @@ import request from 'supertest';
 import { z } from 'zod';
 import { createApp } from '../src/app.js';
 import { db } from '../src/db/client.js';
-import { seed } from '../src/db/seed.js';
+import { seed, SOURCES } from '../src/db/seed.js';
 import { loadFixtures } from '../src/mocks/fixtures.js';
 import { dayRange } from '../src/lib/time.js';
 import { cached } from '../src/services/cache.js';
@@ -27,6 +27,9 @@ const article = z
     publishedAt: instant,
     imageUrl: z.url().nullable(),
     saved: z.boolean(),
+    region: z.enum(['ee', 'world']),
+    category: z.string(),
+    storyId: z.string().nullable(),
   })
   .strict();
 const preferences = z
@@ -39,8 +42,26 @@ const preferences = z
     language: z.enum(['et', 'en']),
   })
   .strict();
-const slot = z.object({ from: instant, to: instant, price: z.number() }).strict();
-const window = z.object({ from: instant, to: instant, avgPrice: z.number() }).strict();
+const slot = z
+  .object({
+    from: instant,
+    to: instant,
+    price: z.number(),
+    priceEurMwh: z.number(),
+    priceCentsKwh: z.number(),
+    priceCentsKwhWithVat: z.number(),
+  })
+  .strict();
+const window = z
+  .object({
+    from: instant,
+    to: instant,
+    avgPrice: z.number(),
+    avgPriceEurMwh: z.number(),
+    avgPriceCentsKwh: z.number(),
+    avgPriceCentsKwhWithVat: z.number(),
+  })
+  .strict();
 const user = z
   .object({
     user: z.object({ id: z.string(), email: z.email(), displayName: z.string() }).strict(),
@@ -71,16 +92,24 @@ describe('public API contract', () => {
       .strict()
       .parse(response.body);
     expect(response.body.city.id).toBe('tallinn');
-    expect(response.body.sources).toHaveLength(5);
+    expect(response.body.sources).toHaveLength(SOURCES.length);
   });
   it('GET /news/sources returns all five verified sources', async () => {
     const response = await request(app).get('/api/v1/news/sources').expect(200);
     z.object({
       sources: z
         .array(
-          z.object({ id: z.string(), name: z.string(), language: z.enum(['et', 'en']) }).strict(),
+          z
+            .object({
+              id: z.string(),
+              name: z.string(),
+              language: z.enum(['et', 'en']),
+              region: z.string(),
+              category: z.string(),
+            })
+            .strict(),
         )
-        .length(5),
+        .length(SOURCES.length),
     })
       .strict()
       .parse(response.body);
@@ -169,6 +198,8 @@ describe('public API contract', () => {
         area: z.literal('ee'),
         unit: z.literal('EUR/MWh'),
         resolutionMinutes: z.union([z.literal(15), z.literal(60)]),
+        vatRate: z.number(),
+        hourlyAverage: z.array(slot),
         current: slot.nullable(),
         prices: z.array(slot).min(92),
         cheapestWindow: window.extend({ hours: z.number() }).nullable(),

@@ -20,6 +20,7 @@ const schema = z.object({
   MARKET_MIN_INTERVAL_MS: z.coerce.number().int().min(0).default(12000),
   SESSION_DAYS: z.coerce.number().int().min(1).max(90).default(30),
   TRUST_PROXY_HOPS: z.coerce.number().int().min(0).max(5).default(0),
+  ELECTRICITY_VAT_RATE: z.coerce.number().min(0).max(1).default(0.24),
 });
 export const config = schema.parse(process.env);
 if (

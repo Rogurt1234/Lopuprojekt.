@@ -1,10 +1,21 @@
 import { db } from './client.js';
 import namedays from '../../prisma/data/namedays.json' with { type: 'json' };
+import { INSTRUMENTS } from './symbols.js';
+import { backfillArticles } from './backfill.js';
 
 export const DEFAULT_LAYOUT = ['news', 'weather', 'electricity', 'markets', 'currency'];
-export const DEFAULT_WATCHLIST = ['TAL1T', 'LHV1T', 'CPA1T'];
+export const DEFAULT_WATCHLIST = INSTRUMENTS.filter((item) => item.active).map(
+  (item) => item.symbol,
+);
 export const SOURCES = [
-  { id: 'err-en', name: 'ERR News', feedUrl: 'https://news.err.ee/rss', language: 'en' },
+  {
+    id: 'err-en',
+    name: 'ERR News',
+    feedUrl: 'https://news.err.ee/rss',
+    language: 'en',
+    region: 'world',
+    category: 'world',
+  },
   { id: 'err-et', name: 'ERR Uudised', feedUrl: 'https://www.err.ee/rss', language: 'et' },
   { id: 'postimees', name: 'Postimees', feedUrl: 'https://www.postimees.ee/rss', language: 'et' },
   {
@@ -19,6 +30,72 @@ export const SOURCES = [
     name: 'BBC World',
     feedUrl: 'https://feeds.bbci.co.uk/news/world/rss.xml',
     language: 'en',
+    region: 'world',
+    category: 'world',
+  },
+  {
+    id: 'guardian',
+    name: 'The Guardian World',
+    feedUrl: 'https://www.theguardian.com/world/rss',
+    language: 'en',
+    region: 'world',
+    category: 'world',
+  },
+  {
+    id: 'aljazeera',
+    name: 'Al Jazeera',
+    feedUrl: 'https://www.aljazeera.com/xml/rss/all.xml',
+    language: 'en',
+    region: 'world',
+    category: 'world',
+  },
+  {
+    id: 'dw',
+    name: 'DW',
+    feedUrl: 'https://rss.dw.com/rdf/rss-en-all',
+    language: 'en',
+    region: 'world',
+    category: 'world',
+  },
+  {
+    id: 'france24',
+    name: 'France 24',
+    feedUrl: 'https://www.france24.com/en/rss',
+    language: 'en',
+    region: 'world',
+    category: 'world',
+  },
+  {
+    id: 'npr',
+    name: 'NPR World',
+    feedUrl: 'https://feeds.npr.org/1004/rss.xml',
+    language: 'en',
+    region: 'world',
+    category: 'world',
+  },
+  {
+    id: 'ars',
+    name: 'Ars Technica',
+    feedUrl: 'https://feeds.arstechnica.com/arstechnica/index',
+    language: 'en',
+    region: 'world',
+    category: 'tech',
+  },
+  {
+    id: 'verge',
+    name: 'The Verge',
+    feedUrl: 'https://www.theverge.com/rss/index.xml',
+    language: 'en',
+    region: 'world',
+    category: 'tech',
+  },
+  {
+    id: 'bbc-business',
+    name: 'BBC Business',
+    feedUrl: 'https://feeds.bbci.co.uk/news/business/rss.xml',
+    language: 'en',
+    region: 'world',
+    category: 'economy',
   },
 ];
 export const CITIES = [
@@ -41,12 +118,17 @@ export const CITIES = [
 export async function seed() {
   for (const city of CITIES)
     await db.city.upsert({ where: { id: city.id }, create: city, update: city });
-  for (const source of SOURCES)
-    await db.newsSource.upsert({ where: { id: source.id }, create: source, update: source });
+  for (const source of SOURCES) {
+    const data = { region: 'ee', category: 'world', ...source };
+    await db.newsSource.upsert({ where: { id: source.id }, create: data, update: data });
+  }
+  for (const item of INSTRUMENTS)
+    await db.instrument.upsert({ where: { symbol: item.symbol }, create: item, update: item });
   for (const day of namedays)
     await db.nameDay.upsert({
       where: { month_day: { month: day.month, day: day.day } },
       create: day,
       update: { names: day.names },
     });
+  await backfillArticles();
 }

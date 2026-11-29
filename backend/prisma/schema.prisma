@@ -1,0 +1,116 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  displayName  String
+  createdAt    DateTime @default(now())
+  sessions     Session[]
+  preferences  Preferences?
+  saved        SavedArticle[]
+}
+
+model Session {
+  id        String   @id
+  userId    String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@index([expiresAt])
+  @@index([userId])
+}
+
+model Preferences {
+  userId    String @id
+  cityId    String @default("tallinn")
+  sources   Json
+  topics    Json
+  watchlist Json
+  layout    Json
+  language  String @default("et")
+  user      User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  city      City @relation(fields: [cityId], references: [id])
+}
+
+model Article {
+  id          String   @id @default(cuid())
+  sourceId    String
+  guid        String   @unique
+  title       String
+  summary     String
+  url         String   @unique
+  imageUrl    String?
+  topic       String?
+  publishedAt DateTime
+  fetchedAt   DateTime @default(now())
+  source      NewsSource @relation(fields: [sourceId], references: [id])
+  saved       SavedArticle[]
+  @@index([publishedAt, id])
+  @@index([sourceId, publishedAt])
+}
+
+model SavedArticle {
+  userId    String
+  articleId String
+  savedAt   DateTime @default(now())
+  user      User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  article   Article @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  @@id([userId, articleId])
+}
+
+model NewsSource {
+  id          String @id
+  name        String
+  feedUrl     String
+  language    String
+  active      Boolean @default(true)
+  articles    Article[]
+}
+
+model City {
+  id          String @id
+  name        String
+  lat         Float
+  lon         Float
+  preferences Preferences[]
+}
+
+model ElectricityPrice {
+  id          String @id @default(cuid())
+  area        String
+  from        DateTime
+  to          DateTime
+  priceEurMwh Float
+  @@unique([area, from])
+  @@index([area, to])
+}
+
+model ApiCache {
+  key       String @id
+  payload   Json
+  fetchedAt DateTime
+  expiresAt DateTime
+}
+
+model QuoteObservation {
+  id         String @id @default(cuid())
+  symbol     String
+  price      Float
+  observedAt DateTime @default(now())
+  @@index([symbol, observedAt])
+}
+
+model NameDay {
+  month Int
+  day   Int
+  names Json
+  @@id([month, day])
+}

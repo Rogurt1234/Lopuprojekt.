@@ -1,0 +1,125 @@
+{
+  "checkedAt": "2026-11-29T14:12:00.353Z",
+  "results": [
+    {
+      "name": "weather",
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=59.437&longitude=24.7536&current=temperature_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m,wind_direction_10m&hourly=temperature_2m,precipitation_probability,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,weather_code,sunrise,sunset&wind_speed_unit=ms&timezone=Europe%2FTallinn&forecast_days=7",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "bytes": 6186,
+      "sample": "{\"latitude\":59.439518,\"longitude\":24.75708,\"generationtime_ms\":0.3656148910522461,\"utc_offset_seconds\":7200,\"timezone\":\"Europe/Tallinn\",\"timezone_abbr"
+    },
+    {
+      "name": "electricity",
+      "url": "https://dashboard.elering.ee/api/nps/price?start=2026-11-29T00%3A00%3A00.000Z&end=2026-12-01T00%3A00%3A00.000Z",
+      "status": 200,
+      "contentType": "application/json",
+      "bytes": 31473,
+      "sample": "{\"success\":true,\"data\":{\"ee\":[{\"timestamp\":1795910400,\"price\":109.1000},{\"timestamp\":1795911300,\"price\":108.4400},{\"timestamp\":1795912200,\"price\":107."
+    },
+    {
+      "name": "currency",
+      "url": "https://api.frankfurter.dev/v1/latest?base=EUR&symbols=USD,GBP,SEK,NOK,PLN",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "bytes": 123,
+      "sample": "{\"amount\":1.0,\"base\":\"EUR\",\"date\":\"2026-11-27\",\"rates\":{\"GBP\":0.83504,\"NOK\":10.685,\"PLN\":4.4678,\"SEK\":11.208,\"USD\":1.0957}}"
+    },
+    {
+      "name": "errEn",
+      "url": "https://news.err.ee/rss",
+      "status": 200,
+      "contentType": "application/xml; charset=utf-8",
+      "bytes": 35455,
+      "sample": "<?xml version=\"1.0\" encoding=\"utf-8\"?><?xml-stylesheet type=\"text/xsl\" href=\"https://news.err.ee/xsl\"?><rss xmlns:media=\"http://search.yahoo.com/mrss/"
+    },
+    {
+      "name": "errEt",
+      "url": "https://www.err.ee/rss",
+      "status": 200,
+      "contentType": "application/xml; charset=utf-8",
+      "bytes": 35110,
+      "sample": "<?xml version=\"1.0\" encoding=\"utf-8\"?><?xml-stylesheet type=\"text/xsl\" href=\"https://www.err.ee/xsl\"?><rss xmlns:media=\"http://search.yahoo.com/mrss/\""
+    },
+    {
+      "name": "currencyHistory",
+      "url": "https://api.frankfurter.dev/v1/2026-11-22?base=EUR&symbols=USD,GBP,SEK,NOK,PLN",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "bytes": 123,
+      "sample": "{\"amount\":1.0,\"base\":\"EUR\",\"date\":\"2026-11-20\",\"rates\":{\"GBP\":0.83735,\"NOK\":10.718,\"PLN\":4.4583,\"SEK\":11.2125,\"USD\":1.099}}"
+    },
+    {
+      "name": "postimees",
+      "url": "https://www.postimees.ee/rss",
+      "status": 200,
+      "contentType": "application/xml; charset=utf-8",
+      "bytes": 20370,
+      "sample": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<rss version=\"2.0\" xmlns:atom=\"http://www.w3.org/2005/Atom\"><channel><atom:link href=\"https://www.postimees.ee/"
+    },
+    {
+      "name": "delfi",
+      "url": "https://api.delfi.ee/content-api-feed-exporter/v1/xml?channel[]=077cde60-2055-11ec-9724-0242c0a88502",
+      "status": 200,
+      "contentType": "application/xml; charset=utf-8",
+      "bytes": 196889,
+      "sample": "<rss xmlns:media=\"http://search.yahoo.com/mrss/\" xmlns:delfi=\"http://delfi.ee/\" xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:dc=\"http://purl.org/dc/"
+    },
+    {
+      "name": "delfiLegacy",
+      "url": "https://www.delfi.ee/misc/export/rss.php",
+      "status": 404,
+      "contentType": "application/json",
+      "bytes": 256,
+      "sample": "{\n  \"error\": true,\n  \"url\": \"http://www.delfi.ee/misc/export/rss.php\",\n  \"statusCode\": 404,\n  \"statusMessage\": \"Page not found: /misc/export/rss.php\","
+    },
+    {
+      "name": "bbc",
+      "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+      "status": 200,
+      "contentType": "text/xml; charset=utf-8",
+      "bytes": 16773,
+      "sample": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><rss xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:content=\"http://purl.org/rss/1.0/modules/content/\" xmlns:"
+    },
+    {
+      "name": "finnhub",
+      "url": "https://finnhub.io/api/v1/quote?symbol=AAPL",
+      "status": 401,
+      "contentType": "application/json; charset=utf-8",
+      "bytes": 34,
+      "sample": "{\"error\":\"Please use an API key.\"}"
+    },
+    {
+      "name": "finnhubProfile",
+      "url": "https://finnhub.io/api/v1/stock/profile2?symbol=AAPL",
+      "status": 401,
+      "contentType": "application/json; charset=utf-8",
+      "bytes": 34,
+      "sample": "{\"error\":\"Please use an API key.\"}"
+    },
+    {
+      "name": "alphaVantage",
+      "url": "https://www.alphavantage.co/query?function=GLOBAL_QUOTE&symbol=IBM&apikey=demo",
+      "status": 200,
+      "contentType": "application/json",
+      "bytes": 383,
+      "sample": "{\n    \"Global Quote\": {\n        \"01. symbol\": \"IBM\",\n        \"02. open\": \"245.6200\",\n        \"03. high\": \"248.9400\",\n        \"04. low\": \"244.2700\",\n  "
+    },
+    {
+      "name": "baltic",
+      "url": "https://nasdaqbaltic.com/statistics/en/shares",
+      "status": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "bytes": 216941,
+      "sample": "\n<!DOCTYPE html>\n<!--[if IE 8 ]><html class=\"no-js oldie ie8\"> <![endif]-->\n<!--[if IE 9 ]><html class=\"no-js oldie ie9\"> <![endif]-->\n<!--[if (gte IE"
+    },
+    {
+      "name": "namedays",
+      "url": "https://www.stat.ee/nimed/NIMEPAEVAD",
+      "status": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "bytes": 137009,
+      "sample": "<!doctype html>\n<html lang=\"et\" class=\"no-js\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"description\" content=\"Nimede statistika\">\n  <meta name=\"v"
+    }
+  ]
+}

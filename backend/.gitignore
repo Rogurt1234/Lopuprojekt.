@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+*.db
+*.db-journal
+.test-*/
+prisma/.generated/
+coverage/
+cookies.txt
+verification/*.txt
+.verification-tools/

@@ -1,0 +1,101 @@
+import { Router } from 'express';
+import { z } from 'zod';
+import { db } from '../db/client.js';
+import { dayQuery, dateSchema, symbolSchema, topicSchema } from '../validation.js';
+import { localDate } from '../lib/time.js';
+import { AppError } from '../lib/errors.js';
+import { getPreferences } from '../services/preferences.js';
+import { getNews } from '../services/news.js';
+import { getWeather } from '../services/weather.js';
+import { cheapestWindow, getElectricity } from '../services/electricity.js';
+import { getCurrency } from '../services/currency.js';
+import { getMarkets } from '../services/markets.js';
+
+export const dataRouter = Router();
+const noQuery = z.object({}).strict();
+dataRouter.get('/dashboard', async (req, res) => {
+  noQuery.parse(req.query);
+  const { layout, city, sources, watchlist } = await getPreferences(req.user?.id);
+  res.json({ layout, city, sources, watchlist });
+});
+dataRouter.get('/news/sources', async (req, res) => {
+  noQuery.parse(req.query);
+  res.json({
+    sources: await db.newsSource.findMany({
+      where: { active: true },
+      select: { id: true, name: true, language: true },
+      orderBy: { id: 'asc' },
+    }),
+  });
+});
+dataRouter.get('/news', async (req, res) => {
+  const query = z
+    .object({
+      source: z.string().min(1).max(50).optional(),
+      topic: topicSchema.optional(),
+      cursor: z.string().min(1).max(512).optional(),
+      limit: z.coerce.number().int().min(1).max(100).default(20),
+    })
+    .strict()
+    .parse(req.query);
+  res.json(await getNews(query, req.user?.id));
+});
+dataRouter.get('/cities', async (req, res) => {
+  noQuery.parse(req.query);
+  res.json({ cities: await db.city.findMany({ orderBy: { name: 'asc' } }) });
+});
+dataRouter.get('/weather', async (req, res) => {
+  const query = z
+    .object({ city: z.string().min(1).max(50).optional() })
+    .strict()
+    .parse(req.query);
+  const preferences = await getPreferences(req.user?.id);
+  const city = await db.city.findUnique({ where: { id: query.city ?? preferences.city.id } });
+  if (!city) throw new AppError(404, 'CITY_NOT_FOUND', 'Unknown city.');
+  res.json(await getWeather(city, preferences.language));
+});
+dataRouter.get('/electricity', async (req, res) => {
+  const { day } = dayQuery.parse(req.query);
+  res.json(await getElectricity(day));
+});
+dataRouter.get('/electricity/window', async (req, res) => {
+  const { day, hours } = dayQuery
+    .extend({ hours: z.coerce.number().int().min(1).max(24).default(3) })
+    .parse(req.query);
+  const data = await getElectricity(day),
+    window = cheapestWindow(data.prices, hours);
+  if (!window)
+    throw new AppError(
+      404,
+      'WINDOW_UNAVAILABLE',
+      'No consecutive window is available for this duration.',
+    );
+  res.json({ from: window.from, to: window.to, avgPrice: window.avgPrice });
+});
+dataRouter.get('/markets', async (req, res) => {
+  const query = z
+    .object({ symbols: z.string().min(1).max(160).optional() })
+    .strict()
+    .parse(req.query);
+  const symbols = query.symbols
+    ? z
+        .array(symbolSchema)
+        .max(10)
+        .transform((values) => [...new Set(values)])
+        .parse(query.symbols.split(','))
+    : (await getPreferences(req.user?.id)).watchlist;
+  res.json(await getMarkets(symbols));
+});
+dataRouter.get('/currency', async (req, res) => {
+  noQuery.parse(req.query);
+  res.json(await getCurrency());
+});
+dataRouter.get('/nameday', async (req, res) => {
+  const { date } = z
+    .object({ date: dateSchema.default(localDate) })
+    .strict()
+    .parse(req.query);
+  const [, month, day] = date.split('-').map(Number);
+  const row = await db.nameDay.findUnique({ where: { month_day: { month: month!, day: day! } } });
+  res.json({ date, names: row?.names ?? [] });
+});

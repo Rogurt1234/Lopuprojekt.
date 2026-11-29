@@ -1,0 +1,33 @@
+import 'dotenv/config';
+import path from 'node:path';
+import { z } from 'zod';
+
+const boolean = z.enum(['true', 'false']).transform((value) => value === 'true');
+const schema = z.object({
+  DATABASE_URL: z.string().default('file:./dev.db'),
+  SESSION_SECRET: z.string().min(32),
+  FINNHUB_KEY: z.string().default(''),
+  ALPHAVANTAGE_KEY: z.string().default(''),
+  PORT: z.coerce.number().int().min(1).max(65535).default(3001),
+  HOST: z.string().default('127.0.0.1'),
+  VITE_ORIGIN: z.url().default('http://localhost:5173'),
+  NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
+  MOCK_MODE: boolean.default(false),
+  JOBS_ENABLED: boolean.default(true),
+  LOG_LEVEL: z.enum(['silent', 'fatal', 'error', 'warn', 'info', 'debug', 'trace']).default('info'),
+  HTTP_TIMEOUT_MS: z.coerce.number().int().min(100).max(60000).default(10000),
+  HTTP_RETRIES: z.coerce.number().int().min(0).max(3).default(2),
+  MARKET_MIN_INTERVAL_MS: z.coerce.number().int().min(0).default(12000),
+  SESSION_DAYS: z.coerce.number().int().min(1).max(90).default(30),
+  TRUST_PROXY_HOPS: z.coerce.number().int().min(0).max(5).default(0),
+});
+export const config = schema.parse(process.env);
+if (
+  config.NODE_ENV === 'production' &&
+  (config.MOCK_MODE || config.SESSION_SECRET.startsWith('replace-'))
+) {
+  throw new Error('Production requires a private SESSION_SECRET and MOCK_MODE=false');
+}
+if (config.DATABASE_URL.startsWith('file:')) {
+  config.DATABASE_URL = `file:${path.resolve(config.DATABASE_URL.slice(5)).replaceAll('\\', '/')}`;
+}

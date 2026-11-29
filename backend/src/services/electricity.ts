@@ -1,0 +1,115 @@
+import { z } from 'zod';
+import { db } from '../db/client.js';
+import { fetchJson } from '../lib/http.js';
+import { dayRange } from '../lib/time.js';
+import { cached } from './cache.js';
+
+export type PriceSlot = { from: string; to: string; price: number };
+export function cheapestWindow(prices: readonly PriceSlot[], hours: number) {
+  if (!Number.isFinite(hours) || hours <= 0) return null;
+  const target = hours * 3600_000;
+  let left = 0,
+    duration = 0,
+    weighted = 0;
+  let best: { hours: number; from: string; to: string; avgPrice: number } | null = null;
+  for (let right = 0; right < prices.length; right++) {
+    const slot = prices[right]!;
+    const length = Date.parse(slot.to) - Date.parse(slot.from);
+    if (![900_000, 3600_000].includes(length) || !Number.isFinite(slot.price)) {
+      left = right + 1;
+      duration = 0;
+      weighted = 0;
+      continue;
+    }
+    if (right > 0 && Date.parse(prices[right - 1]!.to) !== Date.parse(slot.from)) {
+      left = right;
+      duration = 0;
+      weighted = 0;
+    }
+    duration += length;
+    weighted += length * slot.price;
+    while (duration > target && left <= right) {
+      const first = prices[left++]!;
+      const firstLength = Date.parse(first.to) - Date.parse(first.from);
+      duration -= firstLength;
+      weighted -= firstLength * first.price;
+    }
+    if (duration === target && (!best || weighted / duration < best.avgPrice - 1e-10))
+      best = { hours, from: prices[left]!.from, to: slot.to, avgPrice: weighted / duration };
+  }
+  return best;
+}
+const upstream = z.object({
+  success: z.literal(true),
+  data: z.object({ ee: z.array(z.object({ timestamp: z.number().int(), price: z.number() })) }),
+});
+const stamp = z.object({ resolutionMinutes: z.union([z.literal(15), z.literal(60)]) });
+export async function getElectricity(day: 'today' | 'tomorrow') {
+  const { start, end } = dayRange(day);
+  const key = `electricity:${start.toISOString()}`;
+  const refresh = await cached(
+    key,
+    day === 'tomorrow' ? 10 * 60_000 : 60 * 60_000,
+    stamp.parse,
+    async () => {
+      const params = new URLSearchParams({ start: start.toISOString(), end: end.toISOString() });
+      const response = upstream.parse(
+        await fetchJson(`https://dashboard.elering.ee/api/nps/price?${params}`),
+      );
+      const slots = [
+        ...new Map(response.data.ee.map((slot) => [slot.timestamp, slot])).values(),
+      ].sort((a, b) => a.timestamp - b.timestamp);
+      const differences = slots
+        .slice(1)
+        .map((slot, i) => slot.timestamp - slots[i]!.timestamp)
+        .filter((gap) => gap === 900 || gap === 3600);
+      const step = differences.includes(900)
+        ? 900
+        : differences.includes(3600)
+          ? 3600
+          : slots.length && slots[0]!.timestamp >= Date.parse('2025-10-01') / 1000
+            ? 900
+            : 3600;
+      const rows = slots.filter(
+        (slot) => slot.timestamp * 1000 >= start.getTime() && slot.timestamp * 1000 < end.getTime(),
+      );
+      if (rows.length === 0 && day === 'today')
+        throw new Error('Elering returned no prices for today');
+      await db.$transaction(
+        rows.map((slot) => {
+          const from = new Date(slot.timestamp * 1000),
+            to = new Date((slot.timestamp + step) * 1000);
+          return db.electricityPrice.upsert({
+            where: { area_from: { area: 'ee', from } },
+            create: { area: 'ee', from, to, priceEurMwh: slot.price },
+            update: { to, priceEurMwh: slot.price },
+          });
+        }),
+      );
+      return { resolutionMinutes: step === 900 ? (15 as const) : (60 as const) };
+    },
+  );
+  const rows = await db.electricityPrice.findMany({
+    where: { area: 'ee', from: { gte: start, lt: end } },
+    orderBy: { from: 'asc' },
+  });
+  const prices = rows.map((row) => ({
+    from: row.from.toISOString(),
+    to: row.to.toISOString(),
+    price: row.priceEurMwh,
+  }));
+  const now = Date.now();
+  const current =
+    prices.find((slot) => Date.parse(slot.from) <= now && Date.parse(slot.to) > now) ?? null;
+  return {
+    area: 'ee' as const,
+    unit: 'EUR/MWh' as const,
+    resolutionMinutes: refresh.data.resolutionMinutes,
+    current,
+    prices,
+    cheapestWindow: cheapestWindow(prices, 3),
+    available: prices.length > 0,
+    updatedAt: refresh.updatedAt,
+    stale: refresh.stale,
+  };
+}

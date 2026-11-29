@@ -1,0 +1,65 @@
+import { createHmac, randomBytes } from 'node:crypto';
+import type { RequestHandler, Response } from 'express';
+import { db } from '../db/client.js';
+import { config } from '../config.js';
+import { AppError } from '../lib/errors.js';
+
+declare global {
+  namespace Express {
+    interface Request {
+      user?: { id: string; email: string; displayName: string };
+      sessionId?: string;
+    }
+  }
+}
+const COOKIE = 'hommik_session';
+const digest = (token: string) =>
+  createHmac('sha256', config.SESSION_SECRET).update(token).digest('hex');
+const cookieOptions = {
+  httpOnly: true,
+  sameSite: 'lax' as const,
+  secure: config.NODE_ENV === 'production',
+  path: '/api/v1',
+};
+export const authenticate: RequestHandler = async (req, _res, next) => {
+  const token: unknown = (req.cookies as Record<string, unknown> | undefined)?.[COOKIE];
+  if (typeof token === 'string' && /^[a-f0-9]{64}$/.test(token)) {
+    const session = await db.session.findUnique({
+      where: { id: digest(token) },
+      include: { user: { select: { id: true, email: true, displayName: true } } },
+    });
+    if (session && session.expiresAt.getTime() > Date.now()) {
+      req.user = session.user;
+      req.sessionId = session.id;
+    }
+  }
+  next();
+};
+export const requireUser: RequestHandler = (req, _res, next) => {
+  if (!req.user) throw new AppError(401, 'UNAUTHORIZED', 'Please sign in.');
+  next();
+};
+export async function startSession(userId: string, res: Response, previousId?: string) {
+  const token = randomBytes(32).toString('hex');
+  const maxAge = config.SESSION_DAYS * 86400_000;
+  await db.$transaction(async (tx) => {
+    if (previousId) await tx.session.deleteMany({ where: { id: previousId } });
+    await tx.session.create({
+      data: { id: digest(token), userId, expiresAt: new Date(Date.now() + maxAge) },
+    });
+  });
+  res.cookie(COOKIE, token, { ...cookieOptions, maxAge });
+}
+export function clearSessionCookie(res: Response) {
+  res.clearCookie(COOKIE, cookieOptions);
+}
+export const protectOrigin: RequestHandler = (req, _res, next) => {
+  if (!['GET', 'HEAD', 'OPTIONS'].includes(req.method)) {
+    const origin = req.get('origin');
+    if (origin && origin !== new URL(config.VITE_ORIGIN).origin)
+      throw new AppError(403, 'ORIGIN_FORBIDDEN', 'Request origin is not allowed.');
+    if (req.get('sec-fetch-site') === 'cross-site')
+      throw new AppError(403, 'ORIGIN_FORBIDDEN', 'Cross-site mutations are not allowed.');
+  }
+  next();
+};

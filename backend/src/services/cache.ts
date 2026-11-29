@@ -1,0 +1,58 @@
+import { Prisma } from '@prisma/client';
+import { db } from '../db/client.js';
+import { AppError } from '../lib/errors.js';
+import { logger } from '../logger.js';
+
+const flights = new Map<string, Promise<unknown>>();
+const retryAfter = new Map<string, number>();
+export async function singleFlight<T>(key: string, load: () => Promise<T>): Promise<T> {
+  const existing = flights.get(key);
+  if (existing) return existing as Promise<T>;
+  const promise = load().finally(() => flights.delete(key));
+  flights.set(key, promise);
+  return promise;
+}
+export async function writeCache(key: string, payload: unknown, ttlMs: number) {
+  const fetchedAt = new Date();
+  const data = {
+    payload: JSON.parse(JSON.stringify(payload)) as Prisma.InputJsonValue,
+    fetchedAt,
+    expiresAt: new Date(fetchedAt.getTime() + ttlMs),
+  };
+  await db.apiCache.upsert({ where: { key }, create: { key, ...data }, update: data });
+  return fetchedAt;
+}
+export async function cached<T>(
+  key: string,
+  ttlMs: number,
+  parse: (input: unknown) => T,
+  load: () => Promise<T>,
+): Promise<{ data: T; updatedAt: string; stale: boolean }> {
+  return singleFlight(key, async () => {
+    const entry = await db.apiCache.findUnique({ where: { key } });
+    if (entry && entry.expiresAt.getTime() > Date.now())
+      return { data: parse(entry.payload), updatedAt: entry.fetchedAt.toISOString(), stale: false };
+    try {
+      if ((retryAfter.get(key) ?? 0) > Date.now()) throw new Error('Upstream cooldown');
+      const data = await load();
+      const fetchedAt = await writeCache(key, data, ttlMs);
+      retryAfter.delete(key);
+      return { data, updatedAt: fetchedAt.toISOString(), stale: false };
+    } catch (error) {
+      if (retryAfter.size >= 1000) retryAfter.delete(retryAfter.keys().next().value!);
+      retryAfter.set(key, Date.now() + 30000);
+      logger.warn({ key, err: error }, 'Cache refresh failed');
+      if (entry)
+        return {
+          data: parse(entry.payload),
+          updatedAt: entry.fetchedAt.toISOString(),
+          stale: true,
+        };
+      throw new AppError(
+        503,
+        'UPSTREAM_UNAVAILABLE',
+        'The data provider is unavailable. Please try again later.',
+      );
+    }
+  });
+}

@@ -1,0 +1,52 @@
+import { db } from './client.js';
+import namedays from '../../prisma/data/namedays.json' with { type: 'json' };
+
+export const DEFAULT_LAYOUT = ['news', 'weather', 'electricity', 'markets', 'currency'];
+export const DEFAULT_WATCHLIST = ['TAL1T', 'LHV1T', 'CPA1T'];
+export const SOURCES = [
+  { id: 'err-en', name: 'ERR News', feedUrl: 'https://news.err.ee/rss', language: 'en' },
+  { id: 'err-et', name: 'ERR Uudised', feedUrl: 'https://www.err.ee/rss', language: 'et' },
+  { id: 'postimees', name: 'Postimees', feedUrl: 'https://www.postimees.ee/rss', language: 'et' },
+  {
+    id: 'delfi',
+    name: 'Delfi',
+    feedUrl:
+      'https://api.delfi.ee/content-api-feed-exporter/v1/xml?channel[]=077cde60-2055-11ec-9724-0242c0a88502',
+    language: 'et',
+  },
+  {
+    id: 'bbc',
+    name: 'BBC World',
+    feedUrl: 'https://feeds.bbci.co.uk/news/world/rss.xml',
+    language: 'en',
+  },
+];
+export const CITIES = [
+  { id: 'tallinn', name: 'Tallinn', lat: 59.437, lon: 24.7536 },
+  { id: 'tartu', name: 'Tartu', lat: 58.378, lon: 26.729 },
+  { id: 'parnu', name: 'Pärnu', lat: 58.3859, lon: 24.4971 },
+  { id: 'narva', name: 'Narva', lat: 59.3772, lon: 28.1903 },
+  { id: 'kuressaare', name: 'Kuressaare', lat: 58.2481, lon: 22.5039 },
+  { id: 'viljandi', name: 'Viljandi', lat: 58.3639, lon: 25.59 },
+  { id: 'rakvere', name: 'Rakvere', lat: 59.3464, lon: 26.3558 },
+  { id: 'haapsalu', name: 'Haapsalu', lat: 58.9431, lon: 23.5414 },
+  { id: 'voru', name: 'Võru', lat: 57.8339, lon: 27.0194 },
+  { id: 'johvi', name: 'Jõhvi', lat: 59.3592, lon: 27.4211 },
+  { id: 'paide', name: 'Paide', lat: 58.8856, lon: 25.5572 },
+  { id: 'valga', name: 'Valga', lat: 57.7778, lon: 26.0473 },
+  { id: 'kardla', name: 'Kärdla', lat: 58.9978, lon: 22.7492 },
+  { id: 'rapla', name: 'Rapla', lat: 59.0072, lon: 24.7928 },
+  { id: 'polva', name: 'Põlva', lat: 58.0603, lon: 27.0694 },
+];
+export async function seed() {
+  for (const city of CITIES)
+    await db.city.upsert({ where: { id: city.id }, create: city, update: city });
+  for (const source of SOURCES)
+    await db.newsSource.upsert({ where: { id: source.id }, create: source, update: source });
+  for (const day of namedays)
+    await db.nameDay.upsert({
+      where: { month_day: { month: day.month, day: day.day } },
+      create: day,
+      update: { names: day.names },
+    });
+}

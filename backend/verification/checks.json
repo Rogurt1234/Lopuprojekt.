@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-29",
+  "node": "24.21.0",
+  "sqlite": {
+    "migration": "passed",
+    "seed": "passed",
+    "tests": 57,
+    "failed": 0,
+    "livePublicRoutes": "passed"
+  },
+  "postgresql": {
+    "version": "17.12",
+    "encoding": "UTF8",
+    "migration": "passed",
+    "seed": "passed",
+    "tests": 57,
+    "failed": 0,
+    "livePublicRoutes": "passed"
+  },
+  "mockServer": "startup and HTTP request passed",
+  "typecheck": "passed",
+  "build": "passed",
+  "format": "passed",
+  "npmAudit": { "vulnerabilities": 0 },
+  "globalMarkets": "Provider adapters tested with mocked upstream responses; Alpha Vantage IBM public demo verified. Live authenticated tickers require a user-supplied API key."
+}

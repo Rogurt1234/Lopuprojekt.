@@ -4,6 +4,7 @@ import { INSTRUMENTS } from './symbols.js';
 import { backfillArticles } from './backfill.js';
 import { seedHolidays } from '../services/calendar.js';
 import { config } from '../config.js';
+import { seedGazetteer } from './gazetteer.js';
 
 export const DEFAULT_LAYOUT = ['news', 'weather', 'electricity', 'markets', 'currency'];
 export const DEFAULT_WATCHLIST = INSTRUMENTS.filter((item) => item.active).map(
@@ -118,10 +119,31 @@ export const CITIES = [
   { id: 'polva', name: 'Põlva', lat: 58.0603, lon: 27.0694 },
 ];
 export async function seed() {
+  await seedGazetteer();
   for (const city of CITIES)
     await db.city.upsert({ where: { id: city.id }, create: city, update: city });
   for (const source of SOURCES) {
-    const data = { region: 'ee', category: 'world', ...source };
+    const homeCountries: Record<string, string> = {
+      'err-en': 'EE',
+      'err-et': 'EE',
+      postimees: 'EE',
+      delfi: 'EE',
+      bbc: 'GB',
+      'bbc-business': 'GB',
+      guardian: 'GB',
+      npr: 'US',
+      ars: 'US',
+      verge: 'US',
+      france24: 'FR',
+      dw: 'DE',
+      aljazeera: 'QA',
+    };
+    const data = {
+      region: 'ee',
+      category: 'world',
+      ...source,
+      countryIso2: homeCountries[source.id] ?? null,
+    };
     await db.newsSource.upsert({ where: { id: source.id }, create: data, update: data });
   }
   for (const item of INSTRUMENTS)

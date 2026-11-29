@@ -1,0 +1,172 @@
+{
+  "verifiedAt": "2026-11-29T22:08:11.755Z",
+  "base": "http://127.0.0.1:3002",
+  "mode": "mock",
+  "jobsEnabled": false,
+  "countries": 250,
+  "cities": 665,
+  "articles": 75,
+  "geotaggedArticles": 75,
+  "locatedArticles": 51,
+  "events": 11,
+  "candleRows": 0,
+  "fixtureData": {
+    "articles": 75,
+    "caches": 788,
+    "candles": 0,
+    "streamFrames": 10
+  },
+  "streamFrames": [
+    {
+      "_count": 1,
+      "type": "electricity.published",
+      "origin": "fixture"
+    },
+    {
+      "_count": 1,
+      "type": "event.breaking",
+      "origin": "fixture"
+    },
+    {
+      "_count": 5,
+      "type": "event.updated",
+      "origin": "fixture"
+    },
+    {
+      "_count": 3,
+      "type": "price.tick",
+      "origin": "fixture"
+    }
+  ],
+  "finnhubKeyConfigured": false,
+  "traceability": {
+    "steps": 10,
+    "sentences": 38,
+    "allReferencesExist": true
+  },
+  "reconnect": {
+    "first": {
+      "id": "1",
+      "type": "event.updated"
+    },
+    "second": {
+      "id": "2",
+      "type": "event.updated"
+    },
+    "strictlyIncreasing": true
+  },
+  "checks": [
+    {
+      "path": "/events?since=2026-10-29T00:00:00Z",
+      "status": 200,
+      "valid": true,
+      "stale": false
+    },
+    {
+      "path": "/events/cmx2dnl48005gig08njwjmz5s/briefing?language=et",
+      "status": 200,
+      "valid": true,
+      "stale": false
+    },
+    {
+      "path": "/events/cmx2dnl48005gig08njwjmz5s/briefing?language=en",
+      "status": 200,
+      "valid": true,
+      "stale": false
+    },
+    {
+      "path": "/markets/AAPL/candles?range=1D",
+      "status": 200,
+      "valid": true,
+      "stale": false
+    },
+    {
+      "path": "/markets/AAPL/candles?range=5D",
+      "status": 200,
+      "valid": true,
+      "stale": false
+    },
+    {
+      "path": "/markets/AAPL/candles?range=1M",
+      "status": 200,
+      "valid": true,
+      "stale": false
+    },
+    {
+      "path": "/markets/AAPL/candles?range=6M",
+      "status": 200,
+      "valid": true,
+      "stale": false
+    },
+    {
+      "path": "/markets/AAPL/candles?range=1Y",
+      "status": 200,
+      "valid": true,
+      "stale": false
+    },
+    {
+      "path": "/markets/AAPL/candles?range=5Y",
+      "status": 200,
+      "valid": true,
+      "stale": false
+    },
+    {
+      "path": "/markets/heatmap?universe=baltic",
+      "status": 200,
+      "valid": true,
+      "stale": false
+    },
+    {
+      "path": "/markets/heatmap?universe=us",
+      "status": 200,
+      "valid": true,
+      "stale": false
+    },
+    {
+      "path": "/markets/heatmap?universe=eu",
+      "status": 200,
+      "valid": true,
+      "stale": false
+    },
+    {
+      "path": "/markets/movers",
+      "status": 200,
+      "valid": true,
+      "stale": false
+    },
+    {
+      "path": "/markets/AAPL/news",
+      "status": 200,
+      "valid": true,
+      "stale": false
+    },
+    {
+      "path": "/markets/AAPL/profile",
+      "status": 200,
+      "valid": true,
+      "stale": false
+    },
+    {
+      "path": "/markets/compare?symbols=AAPL,MSFT&range=1M",
+      "status": 200,
+      "valid": true,
+      "stale": false
+    },
+    {
+      "path": "/markets/whatif?symbol=AAPL&amount=1000&date=2025-01-02",
+      "status": 200,
+      "valid": true,
+      "stale": false
+    },
+    {
+      "path": "/stream (after 0)",
+      "status": 200,
+      "valid": true
+    },
+    {
+      "path": "/stream (after 1)",
+      "status": 200,
+      "valid": true
+    }
+  ]
+}

@@ -1,4 +1,38 @@
-# Hommik backend v2
+# Hommik backend v3
+
+V3 adds geolocated world events, extractive briefings with sentence-level article citations, durable Server-Sent Events and richer market data. The API base remains `/api/v1`. **Read [CONTRACT.md v3](../CONTRACT.md) before integrating.** All Article responses now include `countries` and nullable `location`; old saved daily digests are upgraded when read. No frontend code is part of this backend change.
+
+## Globe, briefings and live data
+
+- `/events` returns located story clusters with independent-outlet counts, observed growth, source-country diversity and a 0–100 importance score. `/events/:id/briefing?language=et|en` supplies map focus and ordered where/what/sources/context/timeline steps. Every sentence and step includes source article IDs. Connective narration is bilingual; RSS quotations retain their original wording and language. Prefer an available outlet in the requested language. No LLM is called, even if an unrelated LLM key exists in the environment.
+- The offline seeded gazetteer contains 250 countries/territories, 665 cities (the 500 largest GeoNames populated places plus capitals/Estonian towns), English/Estonian country names and English demonyms, with EKI inhabitant/adjectival forms for 237 entries plus curated aliases and inflections. Some uninhabited territories have no separate Estonian inhabitant name. Matching weighs titles above summaries and handles person/place/state/food ambiguities. Country markers are centroids, not event-site coordinates. See [reference sources and licenses](prisma/data/README.md).
+- `/stream?symbols=AAPL,MSFT` sends `event.breaking`, `event.updated`, `price.tick` and `electricity.published`, with a 25-second heartbeat. Use `curl -N` or credentialed EventSource. Resume using `Last-Event-ID`; `lastEventId=0` explicitly replays retained history. IDs and frames live in the database, survive restart and are retained for at least 24 hours. A 409 means snapshots must be refreshed before starting a new stream. Public stream articles always have `saved:false`; personalized REST reads carry the user's own saved flags.
+- Finnhub US trade WebSocket subscriptions require `FINNHUB_KEY` and the corresponding provider entitlement. Without a key, or while the socket is unavailable/idle, actual quotes are polled and marked `live:false`. Ticks are throttled to one per second per symbol and repeated/out-of-order observations are suppressed. A closed market does not create made-up ticks. Reconnect uses exponential backoff, ping/pong liveness and a handshake timeout; missing keys do not trigger connection attempts.
+- One process must own streaming publication. Persistent replay is shared through the database; live fan-out uses an in-process broker. Add shared pub/sub before scaling streaming API replicas. SQLite ingestion transactions share one writer queue; PostgreSQL keeps concurrent transactions. Startup jobs finish before background market polling begins.
+
+| Setting                    | Default / meaning                             |
+| -------------------------- | --------------------------------------------- |
+| EVENT_BREAKING_THRESHOLD   | `70`; importance threshold                    |
+| EVENT_BREAKING_MIN_OUTLETS | `3`; newly observed outlets within 60 minutes |
+| STREAM_POLL_SECONDS        | `60`; poll interval (10–600 seconds)          |
+| STREAM_RETENTION_HOURS     | `24`; retained replay history (24–168 hours)  |
+| STREAM_MAX_CLIENTS         | `100`; concurrent SSE connections per process |
+| FINNHUB_WS_ENABLED         | `true`; effective only with a key             |
+| FINNHUB_WS_MAX_SYMBOLS     | `20`; provider subscription cap (maximum 50)  |
+
+## Rich market data
+
+Use `/markets/:symbol/candles`, `/markets/heatmap`, `/markets/movers`, `/markets/:symbol/news`, `/markets/:symbol/profile`, `/markets/compare` and `/markets/whatif`. [Curl examples](API_EXAMPLES.md) cover every operation. Candle ranges are 1D, 5D, 1M, 6M, 1Y and 5Y. Provider bars are stored separately from legacy quote-observation buckets; missing bars and volumes stay missing. Weekly/monthly bars aggregate real observations using UTC calendar buckets. Other bars retain provider session starts. Cash dividends/adjusted-close values are not silently inserted into OHLC.
+
+Heatmap/mover universes are the current active stock catalog: 23 Baltic listings, 10 US listings and 4 EU listings. They are curated lists, not whole exchanges. Nasdaq's free stock screener and issuer-summary APIs supply available fundamentals; its Baltic capitalization and share tables supply EUR caps, sectors and daily quotes. Yahoo's free chart/saved-screen endpoints supply history/quote metadata and some ratios. Yahoo quoteSummary returned 401 in live verification and is not used. Available keyed Finnhub issuer/metrics data supplements these sources. Unknown fundamentals remain null. Secondary-listing market caps are converted with ECB FX; listing-specific 52-week ranges come from the requested listing. Baltic daily fallback timestamps identify the exchange session date at UTC midnight.
+
+What-if uses the first trading close within seven days of the requested date, fractional split-adjusted share units, latest observed close, ECB FX on purchase/valuation dates and dividend-event-date FX for available cash dividends. It does not reinvest dividends or include fees/tax. Yahoo OHLC and dividend amounts were checked around AAPL's 2020 split and are already split adjusted; split ratios are never applied a second time. Missing dividend events are explicitly `dividendsIncluded:false`, not fabricated zero returns. Pre-1999 non-EUR FX is unavailable. Comparison series normalize their own first observed closes and keep each listing's currency/calendar.
+
+## V3 setup and verification
+
+Run the normal `db:generate`, `db:migrate`, `db:seed` sequence after pulling v3. Migrations 9–10 support both SQLite and PostgreSQL and restore SQLite full-text triggers after adding Article columns. Migration 10 repairs an unquoted SQLite JSON default and any affected existing rows while preserving saved links. Reference data is already committed; startup performs a silent geo/event backfill. To refresh reference facts deliberately, run `npm run db:gazetteer:import`, review the data diff/attributions, seed and restart. Runtime does not download country/city reference dumps.
+
+`npm run dev:mock` supplies every v3 route, all market ranges, all universes, dated FX/dividend examples and durable stream frames without external HTTP/WebSocket calls. Its output says `mode:mock` in health. `npm run dev` keeps real data provenance and rejects fixture-backed databases/candles/stream frames. To audit the running real server, use `npm run audit:api -- --label=v3`; reports are `verification/audit-v3.md` and `.json`, including bounded SSE reconnect checks. Tests include over 30 tricky geotag cases, importance/growth, bilingual briefing traceability, issuer ambiguities, OHLC/calendar aggregation, historical FX/dividends, stream replay/expiry/heartbeat/throttling, a local WebSocket protocol server and real-provider wire-response adapters.
 
 The v2 contract keeps the `/api/v1` base URL and adds explicit electricity units/VAT, hourly averages, deduplicated regional news, 47 market instruments, stories, full-text search, trends, electricity tools, portfolio/FX history, weather extras, transport, holidays, digests and reading history.
 
@@ -7,7 +41,8 @@ The v2 contract keeps the `/api/v1` base URL and adds explicit electricity units
 Use `npm run dev:mock` explicitly when fixtures are wanted. It migrates isolated `mock.db` and creates `mari@hommik.example` (admin) and `juri@hommik.example` (user), both with demo password **`Hommik-demo-2026!`**. Mock serving requires that launcher; setting `MOCK_MODE=true` on another command is rejected. Fixture markers and stored provenance prevent accidentally starting a real server on fixture data.
 
 - [Exact contract](../CONTRACT.md)
-- [Curl examples for all 61 HTTP operations](API_EXAMPLES.md)
+- [V3 implementation, verification and provider limits](V3_NOTES.md)
+- [Curl examples for all 71 HTTP operations](API_EXAMPLES.md)
 - [Backend audit findings and full real-server results](AUDIT_REPORT.md)
 - [Generated OpenAPI 3.1 snapshot](openapi.json); live JSON `/api/openapi.json`, Swagger UI `/api/docs/`
 - [Fixes, historical electricity verification and phase notes](PR_NOTES.md)

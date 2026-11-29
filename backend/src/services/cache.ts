@@ -1,3 +1,4 @@
+import { databaseWrite } from '../db/write.js';
 import { Prisma } from '@prisma/client';
 import { db } from '../db/client.js';
 import { AppError } from '../lib/errors.js';
@@ -26,7 +27,9 @@ export async function writeCache(
     expiresAt: new Date(fetchedAt.getTime() + ttlMs),
     origin,
   };
-  await db.apiCache.upsert({ where: { key }, create: { key, ...data }, update: data });
+  await databaseWrite(() =>
+    db.apiCache.upsert({ where: { key }, create: { key, ...data }, update: data }),
+  );
   return fetchedAt;
 }
 export async function cached<T>(
@@ -46,7 +49,7 @@ export async function cached<T>(
     try {
       if ((retryAfter.get(key) ?? 0) > Date.now()) throw new Error('Upstream cooldown');
       const data = await load();
-      const fetchedAt = await writeCache(key, data, ttlMs);
+      const fetchedAt = await writeCache(key, data, ttlMs, config.MOCK_MODE ? 'fixture' : 'real');
       retryAfter.delete(key);
       return { data, updatedAt: fetchedAt.toISOString(), stale: false };
     } catch (error) {

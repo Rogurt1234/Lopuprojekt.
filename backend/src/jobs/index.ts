@@ -15,6 +15,9 @@ import { z } from 'zod';
 import { monitoredJob } from '../services/monitoring.js';
 import { logFeedHealth } from '../services/feed-health.js';
 import { AppError } from '../lib/errors.js';
+export let startupComplete: Promise<void> = Promise.resolve();
+import { synchronizeEvents } from '../services/events.js';
+import { trimStream } from '../services/stream.js';
 
 async function report(
   name: string,
@@ -38,6 +41,7 @@ async function refreshWatchlists() {
   await marketQuotes(symbols);
 }
 async function cleanup() {
+  await trimStream();
   await db.newsRanking.deleteMany({ where: { expiresAt: { lt: new Date() } } });
   await db.session.deleteMany({ where: { expiresAt: { lt: new Date() } } });
   await db.quoteObservation.deleteMany({
@@ -47,6 +51,7 @@ async function cleanup() {
 async function ingestNewsJob() {
   const results = await refreshNews(undefined, true);
   await clusterStories();
+  await synchronizeEvents({ emit: true });
   await logFeedHealth();
   if (results.some((result) => result.status === 'rejected' || result.value.stale))
     throw new AppError(503, 'FEED_REFRESH_FAILED', 'One or more feeds could not be refreshed.');
@@ -97,7 +102,7 @@ export function startJobs() {
     schedule('15 3 * * *', 'cleanup', cleanup),
   ];
   tasks.push(schedule(`0 ${config.DIGEST_HOUR} * * *`, 'digests', buildDailyDigests));
-  void runJobs('startup');
+  startupComplete = runJobs('startup');
   return () => {
     for (const task of tasks) void task.stop();
   };

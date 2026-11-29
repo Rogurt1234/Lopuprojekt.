@@ -7,6 +7,7 @@ import { db } from '../src/db/client.js';
 import { config } from '../src/config.js';
 import { checkPriceAlerts } from '../src/services/electricity-tools.js';
 import { z } from 'zod';
+import { streamSchemas } from '../src/api/v3-schemas.js';
 
 type Row = {
   endpoint: string;
@@ -64,6 +65,12 @@ function inspect(body: unknown) {
           'hourly',
           'alerts',
           'names',
+          'events',
+          'steps',
+          'candles',
+          'sectors',
+          'series',
+          'gainers',
         ].includes(key)
       )
         arrays.push(value);
@@ -163,6 +170,71 @@ async function call(
 const record = (value: unknown) => z.record(z.string(), z.unknown()).parse(value);
 const responseFor = (method: string, path: string) =>
   endpoints.find((item) => item.method === method.toLowerCase() && item.path === path)?.response;
+async function auditStream(cursor?: string) {
+  const path = '/api/v1/stream?symbols=AAPL,MSFT' + (cursor === undefined ? '&lastEventId=0' : ''),
+    started = performance.now(),
+    controller = new AbortController(),
+    timer = setTimeout(() => controller.abort(), 10000);
+  let status = 0,
+    shape = false,
+    id: string | undefined,
+    newest: string | null = null,
+    note = '';
+  try {
+    const response = await fetch(base + path, {
+      headers: cursor ? { 'Last-Event-ID': cursor } : {},
+      signal: controller.signal,
+    });
+    status = response.status;
+    if (status !== 200 || !response.headers.get('content-type')?.includes('text/event-stream'))
+      throw new Error('Expected SSE response');
+    const reader = response.body!.getReader();
+    let buffer = '';
+    while (!id) {
+      const chunk = await reader.read();
+      if (chunk.done) throw new Error('SSE ended without a replay frame');
+      buffer += new TextDecoder().decode(chunk.value);
+      const frames = buffer.split('\n\n');
+      buffer = frames.pop()!;
+      for (const frame of frames) {
+        const type = /^event: (.+)$/m.exec(frame)?.[1],
+          frameId = /^id: (\d+)$/m.exec(frame)?.[1],
+          data = /^data: (.+)$/m.exec(frame)?.[1];
+        if (!type || !frameId || !data) continue;
+        const key = z
+            .enum(['event.breaking', 'event.updated', 'price.tick', 'electricity.published'])
+            .parse(type),
+          payload = streamSchemas[key].parse(JSON.parse(data) as unknown);
+        if (cursor && Number(frameId) <= Number(cursor)) throw new Error('Duplicate replay frame');
+        shape = true;
+        id = frameId;
+        newest = 'time' in payload ? payload.time : payload.updatedAt;
+        break;
+      }
+    }
+    await reader.cancel();
+    note = cursor
+      ? `Replay strictly after Last-Event-ID ${cursor}`
+      : 'Durable replay; validated typed SSE frame';
+  } catch (error) {
+    note = error instanceof Error ? error.message : 'SSE verification failed';
+  } finally {
+    clearTimeout(timer);
+    controller.abort();
+  }
+  rows.push({
+    endpoint: `GET ${path}`,
+    status,
+    count: id ? 1 : 0,
+    newest,
+    stale: false,
+    milliseconds: Math.round(performance.now() - started),
+    shape,
+    pass: status === 200 && shape,
+    note,
+  });
+  return id;
+}
 try {
   if (config.MOCK_MODE || (await db.apiCache.findUnique({ where: { key: 'system:fixtures' } })))
     throw new Error('Audit refuses a fixture-backed database. Use the real server/environment.');
@@ -395,6 +467,50 @@ try {
     z.object({ openapi: z.literal('3.1.0'), paths: z.record(z.string(), z.unknown()) }),
   );
   await call('GET', '/api/docs/', undefined, 200);
+  const eventResult = await call(
+    'GET',
+    '/api/v1/events',
+    undefined,
+    200,
+    responseFor('get', '/events'),
+  );
+  const located = z
+    .object({ events: z.array(z.object({ id: z.string() })) })
+    .parse(eventResult).events;
+  for (const language of ['et', 'en'])
+    await call(
+      'GET',
+      `/api/v1/events/${located[0]?.id ?? 'missing'}/briefing?language=${language}`,
+      undefined,
+      200,
+      responseFor('get', '/events/:id/briefing'),
+    );
+  for (const range of ['1D', '5D', '1M', '6M', '1Y', '5Y'])
+    await call(
+      'GET',
+      `/api/v1/markets/AAPL/candles?range=${range}`,
+      undefined,
+      200,
+      responseFor('get', '/markets/:symbol/candles'),
+    );
+  for (const universe of ['baltic', 'us', 'eu'])
+    await call(
+      'GET',
+      `/api/v1/markets/heatmap?universe=${universe}`,
+      undefined,
+      200,
+      responseFor('get', '/markets/heatmap'),
+    );
+  for (const [path, contract] of [
+    ['/markets/movers?universe=us', '/markets/movers'],
+    ['/markets/AAPL/news', '/markets/:symbol/news'],
+    ['/markets/AAPL/profile', '/markets/:symbol/profile'],
+    ['/markets/compare?symbols=AAPL,MSFT&range=1M', '/markets/compare'],
+    ['/markets/whatif?symbol=AAPL&amount=1000&date=2025-01-02', '/markets/whatif'],
+  ])
+    await call('GET', '/api/v1' + path, undefined, 200, responseFor('get', contract!));
+  const resume = await auditStream();
+  await auditStream(resume ?? '0');
   const missing = endpoints.filter(
     (endpoint) =>
       !rows.some((row) => {

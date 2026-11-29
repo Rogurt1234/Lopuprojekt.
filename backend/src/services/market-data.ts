@@ -1,3 +1,4 @@
+import { databaseWrite } from '../db/write.js';
 import { z } from 'zod';
 import { db } from '../db/client.js';
 import { cached } from './cache.js';
@@ -141,7 +142,9 @@ async function quoteFor(symbol: string) {
     const { meta, history } = await chart(instrument.providerSymbol, '1M');
     const previous = meta.previousClose ?? history.at(-2)?.close ?? meta.chartPreviousClose;
     if (!previous) throw new Error('Missing previous closing price');
-    await db.quoteObservation.create({ data: { symbol, price: meta.regularMarketPrice } });
+    await databaseWrite(() =>
+      db.quoteObservation.create({ data: { symbol, price: meta.regularMarketPrice } }),
+    );
     return {
       symbol,
       name: meta.longName ?? meta.shortName ?? instrument.name,
@@ -164,15 +167,17 @@ async function quoteFor(symbol: string) {
       const row = await db.priceHistory.findUnique({
         where: { symbol_interval_time: { symbol, interval, time } },
       });
-      await db.priceHistory.upsert({
-        where: { symbol_interval_time: { symbol, interval, time } },
-        create: { symbol, interval, time, open: price, high: price, low: price, close: price },
-        update: {
-          high: Math.max(row?.high ?? price, price),
-          low: Math.min(row?.low ?? price, price),
-          close: price,
-        },
-      });
+      await databaseWrite(() =>
+        db.priceHistory.upsert({
+          where: { symbol_interval_time: { symbol, interval, time } },
+          create: { symbol, interval, time, open: price, high: price, low: price, close: price },
+          update: {
+            high: Math.max(row?.high ?? price, price),
+            low: Math.min(row?.low ?? price, price),
+            close: price,
+          },
+        }),
+      );
     }
   }
   return result;
@@ -215,22 +220,24 @@ export async function marketDetail(symbol: string, range: z.infer<typeof rangeSc
       async () => {
         const data = await chart(instrument.providerSymbol, range);
         for (let offset = 0; offset < data.history.length; offset += 100)
-          await db.$transaction(
-            data.history.slice(offset, offset + 100).map((item) => {
-              const time = new Date(item.time),
-                values = {
-                  open: item.open,
-                  high: item.high,
-                  low: item.low,
-                  close: item.close,
-                  volume: item.volume,
-                };
-              return db.priceHistory.upsert({
-                where: { symbol_interval_time: { symbol, interval: data.interval, time } },
-                create: { symbol, interval: data.interval, time, ...values },
-                update: values,
-              });
-            }),
+          await databaseWrite(() =>
+            db.$transaction(
+              data.history.slice(offset, offset + 100).map((item) => {
+                const time = new Date(item.time),
+                  values = {
+                    open: item.open,
+                    high: item.high,
+                    low: item.low,
+                    close: item.close,
+                    volume: item.volume,
+                  };
+                return db.priceHistory.upsert({
+                  where: { symbol_interval_time: { symbol, interval: data.interval, time } },
+                  create: { symbol, interval: data.interval, time, ...values },
+                  update: values,
+                });
+              }),
+            ),
           );
         return data.history;
       },

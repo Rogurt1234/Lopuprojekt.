@@ -1,3 +1,5 @@
+import { articleSchema } from './article.js';
+import { v3Endpoints } from './v3-schemas.js';
 import { z } from 'zod';
 import type { RequestHandler } from 'express';
 import { logger } from '../logger.js';
@@ -16,21 +18,8 @@ const region = z.enum(['ee', 'world']),
   category = z.enum(['politics', 'economy', 'tech', 'science', 'sport', 'culture', 'world']);
 const panels = z.array(z.enum(['news', 'weather', 'electricity', 'markets', 'currency']));
 const user = object({ id: text, email: z.email(), displayName: text });
-const article = object({
-  id: text,
-  title: text,
-  summary: text,
-  url: z.url(),
-  source: text,
-  sourceName: text,
-  topic: text.nullable(),
-  publishedAt: timestamp,
-  imageUrl: z.url().nullable(),
-  saved: z.boolean(),
-  region,
-  category,
-  storyId: text.nullable(),
-});
+const article = articleSchema;
+
 const prices = { priceEurMwh: number, priceCentsKwh: number, priceCentsKwhWithVat: number };
 const averages = {
   avgPriceEurMwh: number,
@@ -219,11 +208,13 @@ export type Endpoint = {
   status?: number;
   auth?: boolean;
   admin?: boolean;
+  stream?: boolean;
 };
 const empty = object({}),
   limit = z.coerce.number().int().min(1).max(100).optional(),
   day = z.enum(['today', 'tomorrow']).optional();
 export const endpoints: Endpoint[] = [
+  ...v3Endpoints,
   {
     method: 'get',
     path: '/admin/feeds',
@@ -790,6 +781,15 @@ export function openApiDocument() {
         '503': { description: 'Upstream unavailable' },
       },
     };
+    if (endpoint.stream) {
+      const streamOperation = paths[path]![endpoint.method] as {
+        responses: Record<string, unknown>;
+      };
+      streamOperation.responses['200'] = {
+        description: 'Server-Sent Events with durable Last-Event-ID replay; heartbeat every 25s',
+        content: { 'text/event-stream': { schema: { type: 'string' } } },
+      };
+    }
     const operation = paths[path]![endpoint.method] as {
       description?: string;
       responses: Record<string, unknown>;
@@ -828,7 +828,7 @@ export function openApiDocument() {
   };
   return {
     openapi: '3.1.0',
-    info: { title: 'Hommik API', version: '2.0.0' },
+    info: { title: 'Hommik API', version: '3.0.0' },
     servers: [{ url: '/' }],
     components: {
       schemas: { Error: jsonSchema(errorResponseSchema) },

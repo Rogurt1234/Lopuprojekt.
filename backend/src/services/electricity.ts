@@ -1,10 +1,13 @@
 import { z } from 'zod';
+import { DateTime } from 'luxon';
 import { db } from '../db/client.js';
 import { fetchJson } from '../lib/http.js';
 import { dayRange } from '../lib/time.js';
 import { cached } from './cache.js';
 import { config } from '../config.js';
 import { hourlyAverages, withUnits, windowUnits } from './electricity-pricing.js';
+import { publishStream } from './stream.js';
+import { databaseWrite } from '../db/write.js';
 
 export type PriceSlot = { from: string; to: string; price: number };
 export function cheapestWindow(prices: readonly PriceSlot[], hours: number) {
@@ -77,17 +80,39 @@ export async function getElectricity(day: 'today' | 'tomorrow') {
       );
       if (rows.length === 0 && day === 'today')
         throw new Error('Elering returned no prices for today');
-      await db.$transaction(
-        rows.map((slot) => {
-          const from = new Date(slot.timestamp * 1000),
-            to = new Date((slot.timestamp + step) * 1000);
-          return db.electricityPrice.upsert({
-            where: { area_from: { area: 'ee', from } },
-            create: { area: 'ee', from, to, priceEurMwh: slot.price },
-            update: { to, priceEurMwh: slot.price },
-          });
-        }),
+      const previous = await db.electricityPrice.findMany({
+        where: { area: 'ee', from: { gte: start, lt: end } },
+        orderBy: { from: 'asc' },
+      });
+      const changed =
+        previous.length !== rows.length ||
+        previous.some(
+          (row, index) =>
+            row.from.getTime() !== rows[index]!.timestamp * 1000 ||
+            row.priceEurMwh !== rows[index]!.price,
+        );
+      await databaseWrite(() =>
+        db.$transaction(
+          rows.map((slot) => {
+            const from = new Date(slot.timestamp * 1000),
+              to = new Date((slot.timestamp + step) * 1000);
+            return db.electricityPrice.upsert({
+              where: { area_from: { area: 'ee', from } },
+              create: { area: 'ee', from, to, priceEurMwh: slot.price },
+              update: { to, priceEurMwh: slot.price },
+            });
+          }),
+        ),
       );
+      if (changed && rows.length)
+        await publishStream('electricity.published', {
+          area: 'ee',
+          date: DateTime.fromJSDate(start, { zone: 'Europe/Tallinn' }).toISODate(),
+          resolutionMinutes: step === 900 ? 15 : 60,
+          slotCount: rows.length,
+          updatedAt: new Date().toISOString(),
+          stale: false,
+        });
       return { resolutionMinutes: step === 900 ? (15 as const) : (60 as const) };
     },
   );

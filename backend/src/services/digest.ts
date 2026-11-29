@@ -8,6 +8,27 @@ import { getElectricity } from './electricity.js';
 import { dailyPortfolioChange } from './portfolio.js';
 import { sendDigestEmail } from './delivery.js';
 import { singleFlight } from './cache.js';
+import { geotagArticle } from './geotagging.js';
+export async function upgradeDigestArticles(value: Prisma.JsonValue): Promise<Prisma.JsonValue> {
+  if (Array.isArray(value)) return Promise.all(value.map(upgradeDigestArticles));
+  if (value && typeof value === 'object') {
+    if (
+      typeof value.title === 'string' &&
+      typeof value.summary === 'string' &&
+      typeof value.source === 'string' &&
+      typeof value.publishedAt === 'string' &&
+      (!('countries' in value) || !('location' in value))
+    )
+      return { ...value, ...(await geotagArticle(value.title, value.summary)) };
+    const entries = await Promise.all(
+      Object.entries(value).map(
+        async ([key, item]) => [key, await upgradeDigestArticles(item ?? null)] as const,
+      ),
+    );
+    return Object.fromEntries(entries);
+  }
+  return value;
+}
 export async function dailyDigest(userId: string) {
   const date = localDate();
   return singleFlight(`digest:${userId}:${date}`, async () => {
@@ -43,7 +64,7 @@ export async function dailyDigest(userId: string) {
         update: {},
       });
     }
-    const content = digest.content;
+    const content = await upgradeDigestArticles(digest.content);
     return {
       date,
       content,

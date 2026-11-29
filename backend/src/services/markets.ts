@@ -1,3 +1,4 @@
+import { databaseWrite } from '../db/write.js';
 import { z } from 'zod';
 import { setTimeout as delay } from 'node:timers/promises';
 import { db } from '../db/client.js';
@@ -179,7 +180,7 @@ async function getQuote(symbol: string) {
       if (!found) throw new Error('Symbol is not listed on Nasdaq Baltic');
       quote = found;
     } else quote = await globalQuote(symbol);
-    await db.quoteObservation.create({ data: { symbol, price: quote.price } });
+    await databaseWrite(() => db.quoteObservation.create({ data: { symbol, price: quote.price } }));
     const history = await db.quoteObservation.findMany({
       where: { symbol },
       orderBy: { observedAt: 'desc' },

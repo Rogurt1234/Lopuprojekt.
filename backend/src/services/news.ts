@@ -3,7 +3,7 @@ import Parser from 'rss-parser';
 import sanitize from 'sanitize-html';
 import { decodeHTML } from 'entities';
 import { z } from 'zod';
-import type { Prisma, NewsSource } from '@prisma/client';
+import { Prisma, type NewsSource } from '@prisma/client';
 import { db } from '../db/client.js';
 import { fetchText } from '../lib/http.js';
 import { AppError } from '../lib/errors.js';
@@ -17,19 +17,8 @@ import {
 } from '../lib/news-normalization.js';
 import { rankArticles, rankingFingerprint, matchesSuppression } from './news-ranking.js';
 import { clusterStories } from './stories.js';
-import { config } from '../config.js';
-
-let feedWrites: Promise<unknown> = Promise.resolve();
-function persistFeed<T>(work: () => Promise<T>): Promise<T> {
-  if (!config.DATABASE_URL.startsWith('file:')) return work();
-  const pending = feedWrites.then(work, work);
-  // SQLite has one writer; fetching remains parallel while article transactions queue.
-  feedWrites = pending.then(
-    () => undefined,
-    () => undefined,
-  );
-  return pending;
-}
+import { geotagArticle, countryTagsSchema, locationSchema } from './geotagging.js';
+import { databaseWrite as persistFeed } from '../db/write.js';
 
 export const textOnly = (html: string) =>
   decodeHTML(sanitize(decodeHTML(html), { allowedTags: [], allowedAttributes: {} }))
@@ -138,12 +127,29 @@ export async function ingestFeed(source: NewsSource) {
     10 * 60_000,
     z.object({ count: z.number() }).parse,
     async () => {
-      const attempt = await db.feedFetch.create({ data: { sourceId: source.id } });
+      const attempt = await persistFeed(() =>
+        db.feedFetch.create({ data: { sourceId: source.id } }),
+      );
       let upstreamNewestAt: Date | null = null,
         createdCount = 0;
       try {
         const candidates = await parseFeed(await fetchText(source.feedUrl), source.id);
         if (!candidates.length) throw new Error(`Feed ${source.id} has no valid articles`);
+        const geotags = new Map(
+          await Promise.all(
+            candidates.map(async (item) => {
+              const geo = await geotagArticle(item.title, item.summary);
+              return [
+                item.guid,
+                {
+                  countries: geo.countries,
+                  location: geo.location ?? Prisma.DbNull,
+                  geoVersion: 1,
+                },
+              ] as const;
+            }),
+          ),
+        );
         upstreamNewestAt = new Date(
           Math.max(...candidates.map((item) => item.publishedAt.getTime())),
         );
@@ -167,6 +173,7 @@ export async function ingestFeed(source: NewsSource) {
                       where: { id: existing.id },
                       data: {
                         ...content,
+                        ...geotags.get(item.guid),
                         publishedAt: new Date(
                           Math.min(existing.publishedAt.getTime(), publishedAt.getTime()),
                         ),
@@ -201,6 +208,7 @@ export async function ingestFeed(source: NewsSource) {
                   await tx.article.create({
                     data: {
                       ...item,
+                      ...geotags.get(item.guid),
                       sourceId: source.id,
                       normalizedUrl: canonicalUrl(item.url),
                       normalizedTitle: normalizeTitle(item.title),
@@ -219,26 +227,30 @@ export async function ingestFeed(source: NewsSource) {
             { timeout: 30000, maxWait: 30000 },
           ),
         );
-        await db.feedFetch.update({
-          where: { id: attempt.id },
-          data: { status: 'success', finishedAt: new Date(), upstreamNewestAt, createdCount },
-        });
+        await persistFeed(() =>
+          db.feedFetch.update({
+            where: { id: attempt.id },
+            data: { status: 'success', finishedAt: new Date(), upstreamNewestAt, createdCount },
+          }),
+        );
         return { count: candidates.length };
       } catch (error) {
-        await db.feedFetch.update({
-          where: { id: attempt.id },
-          data: {
-            status: 'failed',
-            finishedAt: new Date(),
-            upstreamNewestAt,
-            error:
-              error instanceof AppError
-                ? error.code
-                : error instanceof Error
-                  ? error.message.slice(0, 240)
-                  : 'RSS_FETCH_FAILED',
-          },
-        });
+        await persistFeed(() =>
+          db.feedFetch.update({
+            where: { id: attempt.id },
+            data: {
+              status: 'failed',
+              finishedAt: new Date(),
+              upstreamNewestAt,
+              error:
+                error instanceof AppError
+                  ? error.code
+                  : error instanceof Error
+                    ? error.message.slice(0, 240)
+                    : 'RSS_FETCH_FAILED',
+            },
+          }),
+        );
         throw error;
       }
     },
@@ -249,10 +261,12 @@ export async function refreshNews(sourceIds?: string[], force = false) {
     where: { active: true, ...(sourceIds ? { id: { in: sourceIds } } : {}) },
   });
   if (force)
-    await db.apiCache.updateMany({
-      where: { key: { in: sources.map((source) => `rss:${source.id}`) } },
-      data: { expiresAt: new Date(0) },
-    });
+    await persistFeed(() =>
+      db.apiCache.updateMany({
+        where: { key: { in: sources.map((source) => `rss:${source.id}`) } },
+        data: { expiresAt: new Date(0) },
+      }),
+    );
   const results = await Promise.allSettled(sources.map(ingestFeed));
   results.forEach((result, index) => {
     if (result.status === 'rejected')
@@ -296,6 +310,8 @@ export function serializeArticle(row: ArticleRow) {
     region: row.region,
     category: row.category,
     storyId: row.storyId,
+    countries: countryTagsSchema.parse(row.countries),
+    location: row.location === null ? null : locationSchema.parse(row.location),
   };
 }
 export async function getNews(
@@ -405,14 +421,16 @@ export async function getNews(
       });
       if (!candidates.length && !results.some((result) => result.status === 'fulfilled'))
         throw new AppError(503, 'UPSTREAM_UNAVAILABLE', 'News providers are unavailable.');
-      snapshot = await db.newsRanking.create({
-        data: {
-          userId: userId ?? null,
-          fingerprint,
-          payload: { ids: ranked.map((article) => article.id) },
-          expiresAt: new Date(Date.now() + 30 * 60_000),
-        },
-      });
+      snapshot = await persistFeed(() =>
+        db.newsRanking.create({
+          data: {
+            userId: userId ?? null,
+            fingerprint,
+            payload: { ids: ranked.map((article) => article.id) },
+            expiresAt: new Date(Date.now() + 30 * 60_000),
+          },
+        }),
+      );
     }
     const ids = storedSchema.parse(snapshot.payload).ids;
     const pageIds = ids.slice(offset, offset + query.limit),

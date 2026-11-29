@@ -30,6 +30,8 @@ const article = z
     region: z.enum(['ee', 'world']),
     category: z.string(),
     storyId: z.string().nullable(),
+    countries: z.array(z.object({ iso2: z.string(), confidence: z.number() })),
+    location: z.object({ name: z.string(), lat: z.number(), lon: z.number() }).nullable(),
   })
   .strict();
 const preferences = z

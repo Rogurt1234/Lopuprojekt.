@@ -1,0 +1,128 @@
+import { Router } from 'express';
+import { z } from 'zod';
+import { AppError } from '../lib/errors.js';
+import { getPreferences } from '../services/preferences.js';
+import { getEvents, synchronizeEvents, eventBriefing } from '../services/events.js';
+import { clusterStories } from '../services/stories.js';
+import { backfillGeotags } from '../services/geotagging.js';
+import { marketCandles, requireInstrument } from '../services/market-candles.js';
+import {
+  marketHeatmap,
+  marketMovers,
+  marketNews,
+  marketProfile,
+} from '../services/market-insights.js';
+import { compareMarkets, whatIf } from '../services/investments.js';
+import { marketRangeSchema, candleIntervalSchema } from '../api/v3-schemas.js';
+import { serveStream } from '../services/stream.js';
+import { liveMarkets } from '../services/market-live.js';
+import { config } from '../config.js';
+const symbol = z
+  .string()
+  .trim()
+  .min(1)
+  .max(20)
+  .regex(/^[A-Za-z0-9^.=\-]+$/)
+  .transform((value) => value.toUpperCase());
+export async function parseSymbols(value: string, min = 1, max = 20) {
+  const symbols = z.array(symbol).min(min).max(max).parse(value.split(','));
+  if (new Set(symbols).size !== symbols.length)
+    throw new AppError(400, 'DUPLICATE_SYMBOL', 'Symbols must be distinct.');
+  await Promise.all(symbols.map(requireInstrument));
+  return symbols;
+}
+export const v3Router = Router();
+v3Router.get('/events', async (req, res) => {
+  const input = z
+    .object({
+      since: z.iso.datetime({ offset: true }).optional(),
+      minImportance: z.coerce.number().min(0).max(100).default(0),
+      limit: z.coerce.number().int().min(1).max(200).default(100),
+    })
+    .strict()
+    .parse(req.query);
+  await backfillGeotags();
+  await clusterStories();
+  await synchronizeEvents({ emit: true });
+  res.json(await getEvents(input, req.user?.id));
+});
+v3Router.get('/events/:id/briefing', async (req, res) => {
+  const id = z.string().min(1).max(100).parse(req.params.id),
+    input = z
+      .object({ language: z.enum(['et', 'en']).optional() })
+      .strict()
+      .parse(req.query),
+    preferences = await getPreferences(req.user?.id);
+  res.json(
+    await eventBriefing(id, input.language ?? (preferences.language as 'et' | 'en'), req.user?.id),
+  );
+});
+v3Router.get('/stream', async (req, res) => {
+  const input = z
+    .object({
+      symbols: z.string().optional(),
+      lastEventId: z
+        .string()
+        .regex(/^\d{1,10}$/)
+        .optional(),
+    })
+    .strict()
+    .parse(req.query);
+  const symbols = input.symbols
+    ? await parseSymbols(input.symbols)
+    : (await getPreferences(req.user?.id)).watchlist.slice(0, 20);
+  if (!config.MOCK_MODE) {
+    await liveMarkets.addSymbols(symbols);
+    void liveMarkets.poll();
+  }
+  await serveStream(req, res, symbols);
+});
+v3Router.get('/markets/heatmap', async (req, res) => {
+  const { universe } = z
+    .object({ universe: z.enum(['baltic', 'us', 'eu']).default('baltic') })
+    .strict()
+    .parse(req.query);
+  res.json(await marketHeatmap(universe));
+});
+v3Router.get('/markets/movers', async (req, res) => {
+  const { universe, limit } = z
+    .object({
+      universe: z.enum(['baltic', 'us', 'eu']).default('us'),
+      limit: z.coerce.number().int().min(1).max(20).default(10),
+    })
+    .strict()
+    .parse(req.query);
+  res.json(await marketMovers(universe, limit));
+});
+v3Router.get('/markets/compare', async (req, res) => {
+  const input = z
+    .object({ symbols: z.string(), range: marketRangeSchema.default('1M') })
+    .strict()
+    .parse(req.query);
+  res.json(await compareMarkets(await parseSymbols(input.symbols, 2, 10), input.range));
+});
+v3Router.get('/markets/whatif', async (req, res) => {
+  const input = z
+    .object({ symbol, amount: z.coerce.number().positive().max(1e9), date: z.iso.date() })
+    .strict()
+    .parse(req.query);
+  res.json(await whatIf(input.symbol, input.amount, input.date));
+});
+v3Router.get('/markets/:symbol/candles', async (req, res) => {
+  const name = symbol.parse(req.params.symbol),
+    input = z
+      .object({ range: marketRangeSchema.default('1M'), interval: candleIntervalSchema.optional() })
+      .strict()
+      .parse(req.query);
+  res.json(await marketCandles(name, input.range, input.interval));
+});
+v3Router.get('/markets/:symbol/profile', async (req, res) => {
+  res.json(await marketProfile(symbol.parse(req.params.symbol)));
+});
+v3Router.get('/markets/:symbol/news', async (req, res) => {
+  const { limit } = z
+    .object({ limit: z.coerce.number().int().min(1).max(100).default(20) })
+    .strict()
+    .parse(req.query);
+  res.json(await marketNews(symbol.parse(req.params.symbol), limit, req.user?.id));
+});

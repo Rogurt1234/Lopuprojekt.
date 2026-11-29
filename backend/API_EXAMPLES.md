@@ -4,6 +4,66 @@ Generated from the runtime Zod route registry. Commands use Bash quoting; use `c
 
 Start the real server with `npm run dev`, register using the example request, then log in with that account. Replace the example password before real use. `cookies.txt` stores the session. Replace `ARTICLE_ID` / `ID` with actual IDs from preceding GET/POST responses. Admin routes require an account listed in `ADMIN_EMAILS`. Web Push needs a real browser subscription and configured VAPID; it returns 503 while disabled. SMTP email is off by default. Use `dev:mock` only when fixtures are wanted.
 
+## GET /api/v1/events
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/events?minImportance=30&limit=100'
+```
+
+## GET /api/v1/events/:id/briefing
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/events/ID/briefing?language=et'
+```
+
+## GET /api/v1/stream
+
+```sh
+curl -i -N -X GET 'http://localhost:3001/api/v1/stream?symbols=AAPL,MSFT&lastEventId=0'
+```
+
+## GET /api/v1/markets/heatmap
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/markets/heatmap?universe=baltic'
+```
+
+## GET /api/v1/markets/movers
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/markets/movers?universe=us&limit=10'
+```
+
+## GET /api/v1/markets/compare
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/markets/compare?symbols=AAPL,MSFT&range=1Y'
+```
+
+## GET /api/v1/markets/whatif
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/markets/whatif?symbol=AAPL&amount=1000&date=2025-01-02'
+```
+
+## GET /api/v1/markets/:symbol/candles
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/markets/AAPL/candles?range=1M&interval=1d'
+```
+
+## GET /api/v1/markets/:symbol/news
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/markets/AAPL/news?limit=20'
+```
+
+## GET /api/v1/markets/:symbol/profile
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/markets/AAPL/profile'
+```
+
 ## GET /api/v1/admin/feeds
 
 ```sh

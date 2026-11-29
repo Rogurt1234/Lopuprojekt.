@@ -7,6 +7,15 @@ const queries: Record<string, string> = {
   '/search': '?q=energia',
   '/markets/search': '?q=apple',
   '/markets/:symbol': '?range=1M',
+  '/events': '?minImportance=30&limit=100',
+  '/events/:id/briefing': '?language=et',
+  '/stream': '?symbols=AAPL,MSFT&lastEventId=0',
+  '/markets/:symbol/candles': '?range=1M&interval=1d',
+  '/markets/heatmap': '?universe=baltic',
+  '/markets/movers': '?universe=us&limit=10',
+  '/markets/:symbol/news': '?limit=20',
+  '/markets/compare': '?symbols=AAPL,MSFT&range=1Y',
+  '/markets/whatif': '?symbol=AAPL&amount=1000&date=2025-01-02',
   '/electricity/cost': '?kwh=2&durationMinutes=90&day=today',
   '/electricity/stats': '?period=week',
   '/currency/convert': '?from=EUR&to=USD&amount=100',
@@ -59,7 +68,7 @@ for (const endpoint of endpoints) {
   const auth =
     endpoint.auth || endpoint.path.startsWith('/auth/') ? ' -b cookies.txt -c cookies.txt' : '';
   const body = bodies[`${endpoint.method} ${endpoint.path}`];
-  markdown += `## ${endpoint.method.toUpperCase()} /api/v1${endpoint.path}\n\n\`\`\`sh\ncurl -i${auth} -X ${endpoint.method.toUpperCase()}${body ? ` -H 'Content-Type: application/json' --data '${JSON.stringify(body)}'` : ''} 'http://localhost:3001/api/v1${path}'\n\`\`\`\n\n`;
+  markdown += `## ${endpoint.method.toUpperCase()} /api/v1${endpoint.path}\n\n\`\`\`sh\ncurl -i${endpoint.stream ? ' -N' : ''}${auth} -X ${endpoint.method.toUpperCase()}${body ? ` -H 'Content-Type: application/json' --data '${JSON.stringify(body)}'` : ''} 'http://localhost:3001/api/v1${path}'\n\`\`\`\n\n`;
 }
 for (const path of ['/health', '/api/openapi.json', '/api/docs/'])
   markdown += `## GET ${path}\n\n\`\`\`sh\ncurl -i 'http://localhost:3001${path}'\n\`\`\`\n\n`;

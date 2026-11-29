@@ -2,8 +2,14 @@ import { createApp } from './app.js';
 import { db } from './db/client.js';
 import { config } from './config.js';
 import { logger } from './logger.js';
-import { startJobs } from './jobs/index.js';
+import { startJobs, startupComplete } from './jobs/index.js';
 import { assertMockLauncher, assertDatabaseMode } from './services/runtime.js';
+import { seedGazetteer } from './db/gazetteer.js';
+import { backfillGeotags } from './services/geotagging.js';
+import { clusterStories } from './services/stories.js';
+import { synchronizeEvents } from './services/events.js';
+import { liveMarkets } from './services/market-live.js';
+import { closeStreams } from './services/stream.js';
 
 await db.$connect();
 assertMockLauncher();
@@ -26,6 +32,11 @@ if (config.MOCK_MODE) {
       });
   }, 5 * 60_000);
   fixtureTimer.unref();
+} else {
+  await seedGazetteer();
+  await backfillGeotags();
+  await clusterStories();
+  await synchronizeEvents({ backfill: true });
 }
 const server = createApp().listen(config.PORT, config.HOST, () =>
   logger.info(
@@ -35,10 +46,18 @@ const server = createApp().listen(config.PORT, config.HOST, () =>
 );
 const stopJobs = startJobs();
 let closing = false;
+if (!config.MOCK_MODE)
+  void startupComplete
+    .then(() => {
+      if (!closing) return liveMarkets.start();
+    })
+    .catch(() => logger.error({ provider: 'live-markets' }, 'Market streaming could not start'));
 function shutdown() {
   if (closing) return;
   closing = true;
   stopJobs();
+  liveMarkets.stop();
+  closeStreams();
   if (fixtureTimer) clearInterval(fixtureTimer);
   const timer = setTimeout(() => {
     logger.error('Graceful shutdown timed out');

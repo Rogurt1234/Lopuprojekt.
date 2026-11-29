@@ -1,0 +1,52 @@
+{
+  "verifiedAt": "2026-11-29T22:13:06.855Z",
+  "version": "3.0.0",
+  "node": "24.21.0",
+  "sqlite": {
+    "migrations": 10,
+    "passedTests": 215,
+    "skippedTests": 1
+  },
+  "postgresql": {
+    "majorVersion": 17,
+    "encoding": "UTF8",
+    "migrations": 10,
+    "passedTests": 215,
+    "skippedTests": 1
+  },
+  "coverage": {
+    "statements": 91.83,
+    "branches": 82.53,
+    "functions": 94.71,
+    "lines": 93.73
+  },
+  "coverageThreshold": 80,
+  "geotagCases": 53,
+  "contractOperations": 71,
+  "realAudit": {
+    "passed": 82,
+    "failed": 0,
+    "report": "audit-v3.md"
+  },
+  "mockChecks": 19,
+  "realAdditionalChecks": 19,
+  "fixtureRecordsInRealDatabase": {
+    "articles": 0,
+    "caches": 0,
+    "candles": 0,
+    "streamFrames": 0
+  },
+  "lint": true,
+  "build": true,
+  "generatedDocsStable": true,
+  "productionDependencyVulnerabilities": 0,
+  "realRuntime": {
+    "base": "http://localhost:3001",
+    "mode": "real",
+    "jobsEnabled": true,
+    "database": "ok",
+    "status": "ok"
+  },
+  "finnhubAuthenticatedWebSocketVerified": false,
+  "finnhubLocalWebSocketProtocolTested": true
+}

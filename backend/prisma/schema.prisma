@@ -70,6 +70,9 @@ model Article {
   region String @default("ee")
   category String @default("world")
   storyId String?
+  countries Json @default("[]")
+  location Json?
+  geoVersion Int @default(0)
   source      NewsSource @relation(fields: [sourceId], references: [id])
   saved       SavedArticle[]
   story Story? @relation(fields:[storyId],references:[id],onDelete:SetNull)
@@ -86,6 +89,91 @@ model Story {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   articles Article[]
+  event WorldEvent?
+  outletObservations EventOutlet[]
+}
+
+model GazetteerCountry {
+  iso2 String @id
+  iso3 String
+  nameEn String
+  nameEt String
+  lat Float
+  lon Float
+  capital String?
+  aliases Json
+  demonymsEn Json
+  demonymsEt Json
+  cities GazetteerCity[]
+}
+
+model GazetteerCity {
+  id String @id
+  name String
+  nameEt String
+  countryIso2 String
+  lat Float
+  lon Float
+  population Int
+  isCapital Boolean @default(false)
+  aliases Json
+  country GazetteerCountry @relation(fields:[countryIso2],references:[iso2])
+  @@index([countryIso2])
+}
+
+model WorldEvent {
+  id String @id
+  storyId String @unique
+  title String
+  category String
+  importance Int
+  isBreaking Boolean
+  location Json
+  countries Json
+  articleIds Json
+  outletCount Int
+  startedAt DateTime
+  updatedAt DateTime @default(now())
+  signature String
+  story Story @relation(fields:[storyId],references:[id],onDelete:Cascade)
+  @@index([updatedAt,importance])
+}
+
+model EventOutlet {
+  storyId String
+  outletId String
+  countryIso2 String?
+  firstSeenAt DateTime
+  story Story @relation(fields:[storyId],references:[id],onDelete:Cascade)
+  @@id([storyId,outletId])
+  @@index([firstSeenAt])
+}
+
+model StreamMessage {
+  id Int @id @default(autoincrement())
+  type String
+  payload Json
+  symbol String?
+  createdAt DateTime @default(now())
+  origin String @default("real")
+  @@index([createdAt])
+  @@index([symbol,id])
+}
+
+model MarketCandle {
+  symbol String
+  interval String
+  time DateTime
+  open Float
+  high Float
+  low Float
+  close Float
+  volume Float?
+  currency String
+  provider String
+  fetchedAt DateTime @default(now())
+  origin String @default("real")
+  @@id([symbol,interval,time])
 }
 
 model Appliance {
@@ -233,6 +321,7 @@ model NewsSource {
   active      Boolean @default(true)
   region      String @default("ee")
   category    String @default("world")
+  countryIso2 String?
   articles    Article[]
   fetches FeedFetch[]
 }

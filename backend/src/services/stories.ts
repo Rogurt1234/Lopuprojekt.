@@ -1,3 +1,4 @@
+import { databaseWrite } from '../db/write.js';
 import { db } from '../db/client.js';
 import { serializeArticle } from './news.js';
 import { normalizeTitle, eventSignature, sameHeadlineEvent } from '../lib/news-normalization.js';
@@ -73,29 +74,31 @@ export async function clusterStories() {
       else groups.push([i]);
     }
     const used = new Set<string>();
-    await db.$transaction(
-      async (tx) => {
-        await tx.article.updateMany({
-          where: { id: { in: rows.map((row) => row.id) } },
-          data: { storyId: null },
-        });
-        for (const indices of groups) {
-          const group = indices.map((index) => rows[index]!);
-          if (new Set(group.map((row) => outletId(row.sourceId))).size < 2) continue;
-          const existing = group
-            .map((row) => row.storyId)
-            .filter((id): id is string => id !== null && !used.has(id))
-            .sort()[0];
-          const story = existing ? await tx.story.findUnique({ where: { id: existing } }) : null;
-          const saved = story ?? (await tx.story.create({ data: { title: group[0]!.title } }));
-          used.add(saved.id);
+    await databaseWrite(() =>
+      db.$transaction(
+        async (tx) => {
           await tx.article.updateMany({
-            where: { id: { in: group.map((row) => row.id) } },
-            data: { storyId: saved.id },
+            where: { id: { in: rows.map((row) => row.id) } },
+            data: { storyId: null },
           });
-        }
-      },
-      { timeout: 30000, maxWait: 30000 },
+          for (const indices of groups) {
+            const group = indices.map((index) => rows[index]!);
+            if (new Set(group.map((row) => outletId(row.sourceId))).size < 2) continue;
+            const existing = group
+              .map((row) => row.storyId)
+              .filter((id): id is string => id !== null && !used.has(id))
+              .sort()[0];
+            const story = existing ? await tx.story.findUnique({ where: { id: existing } }) : null;
+            const saved = story ?? (await tx.story.create({ data: { title: group[0]!.title } }));
+            used.add(saved.id);
+            await tx.article.updateMany({
+              where: { id: { in: group.map((row) => row.id) } },
+              data: { storyId: saved.id },
+            });
+          }
+        },
+        { timeout: 30000, maxWait: 30000 },
+      ),
     );
   });
 }

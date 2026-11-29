@@ -1,3 +1,4 @@
+import { databaseWrite } from '../db/write.js';
 import { db } from '../db/client.js';
 import { AppError } from '../lib/errors.js';
 import { config } from '../config.js';
@@ -26,20 +27,22 @@ const DEFAULT_UPSTREAMS = [
 ];
 export async function recordUpstream(name: string, success: boolean) {
   try {
-    await db.upstreamStatus.upsert({
-      where: { name },
-      create: {
-        name,
-        status: success ? 'ok' : 'stale',
-        checkedAt: new Date(),
-        lastSuccessAt: success ? new Date() : null,
-      },
-      update: {
-        status: success ? 'ok' : 'stale',
-        checkedAt: new Date(),
-        ...(success ? { lastSuccessAt: new Date() } : {}),
-      },
-    });
+    await databaseWrite(() =>
+      db.upstreamStatus.upsert({
+        where: { name },
+        create: {
+          name,
+          status: success ? 'ok' : 'stale',
+          checkedAt: new Date(),
+          lastSuccessAt: success ? new Date() : null,
+        },
+        update: {
+          status: success ? 'ok' : 'stale',
+          checkedAt: new Date(),
+          ...(success ? { lastSuccessAt: new Date() } : {}),
+        },
+      }),
+    );
   } catch {
     /* Monitoring must not replace the original data/error. */
   }
@@ -49,23 +52,27 @@ export async function monitoredJob<T>(
   work: () => Promise<T>,
   trigger: 'manual' | 'startup' | 'cron' | 'audit' = 'manual',
 ): Promise<T> {
-  const row = await db.jobRun.create({ data: { name, trigger } });
+  const row = await databaseWrite(() => db.jobRun.create({ data: { name, trigger } }));
   try {
     const result = await work();
-    await db.jobRun.update({
-      where: { id: row.id },
-      data: { status: 'success', finishedAt: new Date() },
-    });
+    await databaseWrite(() =>
+      db.jobRun.update({
+        where: { id: row.id },
+        data: { status: 'success', finishedAt: new Date() },
+      }),
+    );
     return result;
   } catch (error) {
-    await db.jobRun.update({
-      where: { id: row.id },
-      data: {
-        status: 'failed',
-        finishedAt: new Date(),
-        error: error instanceof AppError ? error.code : 'JOB_FAILED',
-      },
-    });
+    await databaseWrite(() =>
+      db.jobRun.update({
+        where: { id: row.id },
+        data: {
+          status: 'failed',
+          finishedAt: new Date(),
+          error: error instanceof AppError ? error.code : 'JOB_FAILED',
+        },
+      }),
+    );
     throw error;
   }
 }

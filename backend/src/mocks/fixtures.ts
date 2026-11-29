@@ -6,6 +6,7 @@ const writeCache = (key: string, payload: unknown, ttl: number) =>
   saveCache(key, payload, ttl, 'fixture');
 import { dayRange, ZONE } from '../lib/time.js';
 import { INSTRUMENTS } from '../db/symbols.js';
+import { loadV3Fixtures } from './v3.js';
 import {
   normalizeArticleUrl,
   normalizeTitle,
@@ -205,4 +206,5 @@ export async function loadFixtures() {
     for (const range of ['intraday', '1M', '6M', '1Y', '5Y'])
       await writeCache(`history:${instrument.symbol}:${range}`, history, ttl);
   }
+  await loadV3Fixtures();
 }

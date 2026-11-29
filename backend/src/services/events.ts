@@ -1,0 +1,352 @@
+import { databaseWrite } from '../db/write.js';
+import { createHash } from 'node:crypto';
+import { z } from 'zod';
+import { db } from '../db/client.js';
+import { config } from '../config.js';
+import { AppError } from '../lib/errors.js';
+import { serializeArticle } from './news.js';
+import { outletId } from './news-ranking.js';
+import { countryTagsSchema, locationSchema } from '../api/article.js';
+import { eventSchema, briefingStepSchema } from '../api/v3-schemas.js';
+import { publishStream } from './stream.js';
+import { singleFlight } from './cache.js';
+import { feedHealth } from './feed-health.js';
+export function eventCategory(text: string, fallback: string) {
+  if (/earthquake|flood|wildfire|tsunami|hurricane|maavärin|üleujutus|tulekahju/i.test(text))
+    return 'disaster';
+  if (/\bwar\b|airstrike|missile|shelling|\battack|sõda|sõja|rünnak|raketi|pommit/i.test(text))
+    return 'conflict';
+  if (/election|referendum|valimi/i.test(text)) return 'elections';
+  if (/recipe|shopping|fashion|sponsored|retsept|sisuturundus/i.test(text)) return 'lifestyle';
+  return fallback;
+}
+export function importanceScore(input: {
+  outlets: number;
+  newOutlets2h: number;
+  outletCountries: number;
+  category: string;
+}) {
+  const weights: Record<string, number> = {
+    conflict: 25,
+    disaster: 25,
+    elections: 22,
+    politics: 14,
+    economy: 10,
+    world: 10,
+    science: 7,
+    tech: 7,
+    culture: 4,
+    sport: 4,
+    lifestyle: 0,
+  };
+  return Math.max(
+    0,
+    Math.min(
+      100,
+      Math.round(
+        Math.min(45, Math.log2(Math.max(0, input.outlets) + 1) * 16) +
+          Math.min(20, Math.max(0, input.newOutlets2h) * 4) +
+          Math.min(15, Math.max(0, input.outletCountries) * 4) +
+          (weights[input.category] ?? 5),
+      ),
+    ),
+  );
+}
+export function isBreakingEvent(
+  importance: number,
+  newOutlets60m: number,
+  threshold = config.EVENT_BREAKING_THRESHOLD,
+  minOutlets = config.EVENT_BREAKING_MIN_OUTLETS,
+) {
+  return importance >= threshold && newOutlets60m >= minOutlets;
+}
+export async function eventById(id: string, userId?: string) {
+  const event = await db.worldEvent.findUnique({ where: { id } });
+  if (!event) throw new AppError(404, 'EVENT_NOT_FOUND', 'Event not found.');
+  const ids = z.array(z.string()).parse(event.articleIds),
+    articles = await db.article.findMany({
+      where: { id: { in: ids } },
+      include: {
+        source: true,
+        saved: { where: { userId: userId ?? '' }, select: { userId: true } },
+      },
+      orderBy: [{ publishedAt: 'desc' }, { id: 'desc' }],
+    });
+  return eventSchema.parse({
+    id: event.id,
+    title: event.title,
+    category: event.category,
+    importance: event.importance,
+    isBreaking: event.isBreaking,
+    location: event.location,
+    countries: event.countries,
+    startedAt: event.startedAt.toISOString(),
+    updatedAt: event.updatedAt.toISOString(),
+    outletCount: event.outletCount,
+    articles: articles.map(serializeArticle),
+  });
+}
+export async function synchronizeEvents(options: { emit?: boolean; backfill?: boolean } = {}) {
+  return singleFlight('events:synchronize', async () => {
+    const now = Date.now(),
+      cutoff = new Date(now - 36 * 3600_000);
+    const stories = await db.story.findMany({
+      where: { articles: { some: { publishedAt: { gte: cutoff }, source: { active: true } } } },
+      include: {
+        articles: {
+          where: { source: { active: true }, publishedAt: { gte: cutoff } },
+          include: { source: true },
+          orderBy: [{ publishedAt: 'desc' }, { id: 'desc' }],
+        },
+      },
+    });
+    const valid: string[] = [];
+    for (const story of stories) {
+      const outlets = new Map<string, { firstSeenAt: Date; countryIso2: string | null }>();
+      const countryScores = new Map<string, number>();
+      for (const article of story.articles) {
+        const outlet = outletId(article.sourceId),
+          seen = options.backfill
+            ? new Date(Math.min(article.firstSeenAt.getTime(), article.publishedAt.getTime()))
+            : article.firstSeenAt,
+          old = outlets.get(outlet);
+        if (!old || seen < old.firstSeenAt)
+          outlets.set(outlet, { firstSeenAt: seen, countryIso2: article.source.countryIso2 });
+        for (const tag of countryTagsSchema.parse(article.countries))
+          countryScores.set(tag.iso2, (countryScores.get(tag.iso2) ?? 0) + tag.confidence);
+      }
+      const primary = [...countryScores].sort(
+        (a, b) => b[1] - a[1] || a[0].localeCompare(b[0]),
+      )[0]?.[0];
+      const lead =
+        story.articles.find(
+          (article) =>
+            article.location !== null &&
+            countryTagsSchema.parse(article.countries)[0]?.iso2 === primary,
+        ) ?? story.articles.find((article) => article.location !== null);
+      if (outlets.size < 2 || !lead) continue;
+      valid.push(story.id);
+      for (const [outlet, observation] of outlets) {
+        await databaseWrite(() =>
+          db.eventOutlet.upsert({
+            where: { storyId_outletId: { storyId: story.id, outletId: outlet } },
+            create: { storyId: story.id, outletId: outlet, ...observation },
+            update: {},
+          }),
+        );
+      }
+      const observations = (await db.eventOutlet.findMany({ where: { storyId: story.id } })).filter(
+        (row) => outlets.has(row.outletId),
+      );
+      const category = eventCategory(
+          story.articles
+            .slice(0, 3)
+            .map((article) => article.title + ' ' + article.summary)
+            .join(' '),
+          lead.category,
+        ),
+        importance = importanceScore({
+          outlets: outlets.size,
+          newOutlets2h: observations.filter(
+            (row) => row.firstSeenAt.getTime() >= now - 2 * 3600_000,
+          ).length,
+          outletCountries: new Set(
+            observations.flatMap((row) => (row.countryIso2 ? [row.countryIso2] : [])),
+          ).size,
+          category,
+        }),
+        breaking = isBreakingEvent(
+          importance,
+          observations.filter((row) => row.firstSeenAt.getTime() >= now - 3600_000).length,
+        );
+      const largest = Math.max(...countryScores.values());
+      const countries = [...countryScores]
+        .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+        .map(([iso2, total]) => ({
+          iso2,
+          confidence: Math.min(0.99, Math.round((0.5 + (0.49 * total) / largest) * 100) / 100),
+        }));
+      const values = {
+        storyId: story.id,
+        title: lead.title,
+        category,
+        importance,
+        isBreaking: breaking,
+        location: locationSchema.parse(lead.location),
+        countries,
+        articleIds: story.articles.map((row) => row.id),
+        outletCount: outlets.size,
+        startedAt: new Date(Math.min(...story.articles.map((row) => row.publishedAt.getTime()))),
+      };
+      const signature = createHash('sha256').update(JSON.stringify(values)).digest('hex'),
+        previous = await db.worldEvent.findUnique({ where: { id: story.id } });
+      if (previous?.signature === signature) continue;
+      await databaseWrite(() =>
+        db.worldEvent.upsert({
+          where: { id: story.id },
+          create: { id: story.id, ...values, signature },
+          update: { ...values, signature, updatedAt: new Date() },
+        }),
+      );
+      if (options.emit) {
+        const dto = await eventById(story.id);
+        await publishStream(
+          breaking && !previous?.isBreaking ? 'event.breaking' : 'event.updated',
+          { event: dto, updatedAt: dto.updatedAt, stale: false },
+        );
+      }
+    }
+    await databaseWrite(() =>
+      db.worldEvent.deleteMany({
+        where: { startedAt: { gte: cutoff }, storyId: { notIn: valid } },
+      }),
+    );
+    return valid.length;
+  });
+}
+export async function getEvents(
+  input: { since?: string; minImportance?: number; limit?: number },
+  userId?: string,
+) {
+  const rows = await db.worldEvent.findMany({
+    where: {
+      updatedAt: { gte: new Date(input.since ?? Date.now() - 86400_000) },
+      importance: { gte: input.minImportance ?? 0 },
+    },
+    orderBy: [{ importance: 'desc' }, { updatedAt: 'desc' }, { id: 'desc' }],
+    take: input.limit ?? 100,
+  });
+  return {
+    events: await Promise.all(rows.map((row) => eventById(row.id, userId))),
+    updatedAt: new Date().toISOString(),
+    stale: await newsIsStale(),
+  };
+}
+async function newsIsStale() {
+  return config.MOCK_MODE ? false : (await feedHealth()).stale;
+}
+type Step = z.infer<typeof briefingStepSchema>;
+export function makeStep(
+  kind: Step['kind'],
+  sentences: Step['sentences'],
+  focus?: Step['focus'],
+): Step {
+  return {
+    kind,
+    text: sentences.map((sentence) => sentence.text).join(' '),
+    sentences,
+    articleIds: [...new Set(sentences.flatMap((sentence) => sentence.articleIds))],
+    ...(focus ? { focus } : {}),
+  };
+}
+export async function eventBriefing(id: string, language: 'et' | 'en', userId?: string) {
+  const event = await eventById(id, userId),
+    sourceLanguages = new Map(
+      (
+        await db.newsSource.findMany({
+          where: { id: { in: event.articles.map((article) => article.source) } },
+        })
+      ).map((source) => [source.id, source.language]),
+    );
+  const lead =
+    event.articles.find(
+      (article) =>
+        sourceLanguages.get(article.source) === language &&
+        article.location?.name === event.location.name,
+    ) ??
+    event.articles.find((article) => sourceLanguages.get(article.source) === language) ??
+    event.articles[0];
+  if (!lead) throw new AppError(404, 'EVENT_NOT_FOUND', 'Event has no source articles.');
+  const et = language === 'et',
+    sources = [
+      ...new Map(event.articles.map((article) => [outletId(article.source), article])).values(),
+    ];
+  const summary = (lead.summary || lead.title)
+    .split(/(?<=[.!?])\s+/u)
+    .filter(Boolean)
+    .slice(0, 2);
+  const place = et
+    ? ((await db.gazetteerCity.findFirst({ where: { name: event.location.name } }))?.nameEt ??
+      (await db.gazetteerCountry.findFirst({ where: { nameEn: event.location.name } }))?.nameEt ??
+      event.location.name)
+    : event.location.name;
+  const locationArticle =
+    event.articles.find((article) => article.location?.name === event.location.name) ?? lead;
+  const steps: Step[] = [
+    makeStep(
+      'where',
+      [{ text: `${et ? 'Asukoht' : 'Location'}: ${place}.`, articleIds: [locationArticle.id] }],
+      { lat: event.location.lat, lon: event.location.lon, zoom: 5 },
+    ),
+    makeStep(
+      'what',
+      summary.map((text) => ({
+        text: `${et ? 'Allika kirjeldus' : 'Source report'}: “${text}”`,
+        articleIds: [lead.id],
+      })),
+    ),
+    makeStep('sources', [
+      {
+        text: et
+          ? `Kajastab ${event.outletCount} sõltumatut väljaannet.`
+          : `Covered by ${event.outletCount} independent outlets.`,
+        articleIds: event.articles.map((article) => article.id),
+      },
+      ...sources.slice(0, 5).map((article) => ({
+        text: `${article.sourceName}: “${article.title}”`,
+        articleIds: [article.id],
+      })),
+    ]),
+  ];
+  const primary = event.countries[0]?.iso2;
+  const earlier = await db.worldEvent.findMany({
+    where: {
+      id: { not: id },
+      startedAt: {
+        lt: new Date(event.startedAt),
+        gte: new Date(Date.parse(event.startedAt) - 30 * 86400_000),
+      },
+    },
+    orderBy: { startedAt: 'desc' },
+    take: 200,
+  });
+  const related = earlier
+    .filter((row) =>
+      countryTagsSchema.parse(row.countries).some((country) => country.iso2 === primary),
+    )
+    .slice(0, 3);
+  const context: Step['sentences'] = [];
+  for (const row of related) {
+    const previous = await eventById(row.id, userId),
+      article = previous.articles[0];
+    if (article)
+      context.push({
+        text: `${et ? 'Varasem kajastus' : 'Earlier coverage'} (${article.publishedAt.slice(0, 10)}): “${article.title}”`,
+        articleIds: [article.id],
+      });
+  }
+  if (context.length) steps.push(makeStep('context', context));
+  steps.push(
+    makeStep(
+      'timeline',
+      [...sources]
+        .sort((a, b) => a.publishedAt.localeCompare(b.publishedAt))
+        .map((article) => ({
+          text: `${new Intl.DateTimeFormat(et ? 'et-EE' : 'en-GB', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/Tallinn' }).format(new Date(article.publishedAt))} (Europe/Tallinn), ${article.sourceName}: “${article.title}”`,
+          articleIds: [article.id],
+        })),
+    ),
+  );
+  const referenced = [...new Set(steps.flatMap((step) => step.articleIds))],
+    existing = await db.article.count({ where: { id: { in: referenced } } });
+  if (existing !== referenced.length)
+    throw new AppError(503, 'BRIEFING_SOURCES_CHANGED', 'Source articles changed; please retry.');
+  return {
+    eventId: id,
+    language,
+    mode: 'extractive' as const,
+    steps,
+    updatedAt: event.updatedAt,
+    stale: await newsIsStale(),
+  };
+}

@@ -8,6 +8,8 @@ import { errorHandler } from './lib/errors.js';
 import { dataRouter } from './routes/data.js';
 import { authRouter } from './routes/auth.js';
 import { meRouter } from './routes/me.js';
+import { featureRouter } from './routes/features.js';
+import { personalRouter } from './routes/personal.js';
 
 export function createApp() {
   const app = express();
@@ -28,6 +30,8 @@ export function createApp() {
   );
   app.use('/api/v1/auth', authRouter);
   app.use('/api/v1/me', meRouter);
+  app.use('/api/v1/me', personalRouter);
+  app.use('/api/v1', featureRouter);
   app.use('/api/v1', dataRouter);
   app.use((_req, res) => {
     res.status(404).json({ error: { code: 'NOT_FOUND', message: 'Endpoint not found.' } });

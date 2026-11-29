@@ -4,6 +4,7 @@ import type { City } from '@prisma/client';
 import { fetchJson } from '../lib/http.js';
 import { cached } from './cache.js';
 import { ZONE } from '../lib/time.js';
+import { weatherExtras } from './weather-extras.js';
 
 const currentSchema = z.object({
   tempC: z.number(),
@@ -142,6 +143,11 @@ export async function getWeather(city: City, language: 'et' | 'en') {
     },
   );
   const hour = DateTime.now().setZone(ZONE).startOf('hour').toMillis();
+  const today = result.data.daily[0]!;
+  const extras = await weatherExtras(city, language, {
+    sunrise: today.sunrise,
+    sunset: today.sunset,
+  });
   return {
     city,
     current: {
@@ -151,6 +157,7 @@ export async function getWeather(city: City, language: 'et' | 'en') {
     hourly: result.data.hourly.filter((entry) => Date.parse(entry.time) >= hour).slice(0, 24),
     daily: result.data.daily,
     updatedAt: result.updatedAt,
-    stale: result.stale,
+    stale: result.stale || extras.stale,
+    extras,
   };
 }

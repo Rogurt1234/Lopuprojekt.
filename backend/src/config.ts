@@ -21,6 +21,16 @@ const schema = z.object({
   SESSION_DAYS: z.coerce.number().int().min(1).max(90).default(30),
   TRUST_PROXY_HOPS: z.coerce.number().int().min(0).max(5).default(0),
   ELECTRICITY_VAT_RATE: z.coerce.number().min(0).max(1).default(0.24),
+  DIGEST_HOUR: z.coerce.number().int().min(0).max(23).default(7),
+  SMTP_HOST: z.string().default(''),
+  SMTP_PORT: z.coerce.number().int().min(1).max(65535).default(587),
+  SMTP_USER: z.string().default(''),
+  SMTP_PASS: z.string().default(''),
+  SMTP_FROM: z.string().default(''),
+  SMTP_SECURE: boolean.default(false),
+  VAPID_PUBLIC_KEY: z.string().default(''),
+  VAPID_PRIVATE_KEY: z.string().default(''),
+  VAPID_SUBJECT: z.string().default(''),
 });
 export const config = schema.parse(process.env);
 if (

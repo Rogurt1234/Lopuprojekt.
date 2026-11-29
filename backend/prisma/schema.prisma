@@ -16,6 +16,13 @@ model User {
   sessions     Session[]
   preferences  Preferences?
   saved        SavedArticle[]
+  alerts PriceAlert[]
+  notifications Notification[]
+  holdings Holding[]
+  pushSubscriptions PushSubscription[]
+  favoriteStops FavoriteStop[]
+  digests Digest[]
+  readingHistory ReadingHistory[]
 }
 
 model Session {
@@ -36,6 +43,8 @@ model Preferences {
   watchlist Json
   layout    Json
   language  String @default("et")
+  readingHistoryEnabled Boolean @default(true)
+  digestEmailEnabled Boolean @default(false)
   user      User @relation(fields: [userId], references: [id], onDelete: Cascade)
   city      City @relation(fields: [cityId], references: [id])
 }
@@ -58,10 +67,129 @@ model Article {
   storyId String?
   source      NewsSource @relation(fields: [sourceId], references: [id])
   saved       SavedArticle[]
+  story Story? @relation(fields:[storyId],references:[id],onDelete:SetNull)
+  opened ReadingHistory[]
   @@index([publishedAt, id])
   @@index([sourceId, publishedAt])
   @@index([sourceId, normalizedTitle])
   @@index([region, category, publishedAt])
+}
+
+model Story {
+  id String @id @default(cuid())
+  title String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  articles Article[]
+}
+
+model Appliance {
+  id String @id
+  name String
+  nameEn String
+  kwh Float
+  durationMinutes Int
+}
+
+model PriceAlert {
+  id String @id @default(cuid())
+  userId String
+  thresholdCentsKwhWithVat Float
+  enabled Boolean @default(true)
+  createdAt DateTime @default(now())
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  notifications Notification[]
+  @@index([userId])
+}
+
+model Notification {
+  id String @id @default(cuid())
+  userId String
+  alertId String?
+  type String @default("electricity")
+  title String
+  body String
+  deliveryDate String
+  createdAt DateTime @default(now())
+  readAt DateTime?
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  alert PriceAlert? @relation(fields:[alertId],references:[id],onDelete:SetNull)
+  @@unique([alertId,deliveryDate])
+  @@index([userId,createdAt])
+}
+
+model PushSubscription {
+  id String @id @default(cuid())
+  userId String
+  endpoint String @unique
+  p256dh String
+  auth String
+  createdAt DateTime @default(now())
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+}
+
+model Holding {
+  id String @id @default(cuid())
+  userId String
+  symbol String
+  quantity Float
+  buyPrice Float
+  currency String
+  boughtAt String
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  @@index([userId])
+}
+
+model CurrencyRate {
+  date String
+  code String
+  rate Float
+  @@id([date,code])
+  @@index([code,date])
+}
+
+model TransportStop {
+  id String @id
+  name String
+  lat Float
+  lon Float
+  code String?
+  favorites FavoriteStop[]
+}
+
+model FavoriteStop {
+  userId String
+  stopId String
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  stop TransportStop @relation(fields:[stopId],references:[id],onDelete:Cascade)
+  @@id([userId,stopId])
+}
+
+model Holiday {
+  date String @id
+  name String
+  nameEn String
+}
+
+model Digest {
+  id String @id @default(cuid())
+  userId String
+  date String
+  content Json
+  createdAt DateTime @default(now())
+  emailedAt DateTime?
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  @@unique([userId,date])
+}
+
+model ReadingHistory {
+  userId String
+  articleId String
+  openedAt DateTime @default(now())
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  article Article @relation(fields:[articleId],references:[id],onDelete:Cascade)
+  @@id([userId,articleId])
+  @@index([userId,openedAt])
 }
 
 model SavedArticle {

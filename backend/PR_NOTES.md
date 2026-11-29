@@ -12,3 +12,13 @@
 - Prisma generation uses a schema/provider-specific output directory and a small client forwarding module. This avoids replacing a locked Windows engine DLL while the frontend's development backend is running. Application imports remain `@prisma/client`.
 
 Verification reports: `verification/upstreams-v2.json`, `verification/baltic-symbols.json`, and `tests/fixtures/electricity-2026-11-27.json`.
+
+## Phase 1
+
+- Added persisted story clusters using TF-IDF/cosine and trending article keywords; different outlets are preserved. SQLite FTS5 and PostgreSQL generated tsvector/GIN search use one repository interface and parameterized queries. Estonian characters are preserved; dates are Tallinn calendar dates.
+- Added appliance presets, constant-load cost comparisons, duration-weighted statistics and coverage, threshold alerts and a deduplicated notification inbox. Push uses opt-in subscriptions and configured VAPID; email is optional SMTP and opt-in. Both stay off by default, retain stored results on delivery failure and never run external delivery in mock mode.
+- Added holdings CRUD, EUR valuation/allocation and profit/loss using ECB rates. Digest portfolio change is daily quote movement converted to EUR, rather than all-time investment profit.
+- Added daily currency history/conversion, PM2.5/PM10/pollen/AQI/UV, sun/day length and Environment Agency warnings. Unprovided warning severity is explicitly `unspecified`; warnings retain their area in the title rather than pretending to be city-specific.
+- GTFS `thoreb_id` maps stop identifiers to the verified SIRI departure feed. Predictions retain scheduled and expected times and identify actual differences. Dates use Tallinn wall-clock arithmetic across midnight and DST.
+- Public holidays follow [the Estonian Public Holidays and Days of National Importance Act](https://www.riigiteataja.ee/et/akt/120122022005), including Good Friday, Easter and Pentecost. Added favourite stops, persisted daily digests, reading history, recommendations and immediate history deletion on opt-out.
+- All new routes use the same isolated mock fixture/persistence infrastructure. The full deterministic suite currently covers 81 cases, including every new route and account isolation.

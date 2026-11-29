@@ -14,7 +14,13 @@ meRouter.get('/preferences', async (req, res) => {
   res.json(await getPreferences(req.user!.id));
 });
 meRouter.put('/preferences', async (req, res) => {
-  const patch = preferencesSchema.partial().parse(req.body);
+  const patch = preferencesSchema
+    .partial()
+    .extend({
+      readingHistoryEnabled: z.boolean().optional(),
+      digestEmailEnabled: z.boolean().optional(),
+    })
+    .parse(req.body);
   res.json(await updatePreferences(req.user!.id, patch));
 });
 meRouter.get('/saved', async (req, res) => {

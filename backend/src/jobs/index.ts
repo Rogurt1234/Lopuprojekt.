@@ -4,12 +4,14 @@ import { config } from '../config.js';
 import { logger } from '../logger.js';
 import { refreshNews } from '../services/news.js';
 import { getElectricity } from '../services/electricity.js';
-import { getMarkets } from '../services/markets.js';
+import { marketQuotes } from '../services/market-data.js';
 import { getCurrency } from '../services/currency.js';
 import { DEFAULT_WATCHLIST } from '../db/seed.js';
 import { ZONE } from '../lib/time.js';
+import { clusterStories } from '../services/stories.js';
+import { checkPriceAlerts } from '../services/electricity-tools.js';
+import { buildDailyDigests } from '../services/digest.js';
 import { z } from 'zod';
-import { setTimeout as delay } from 'node:timers/promises';
 
 async function report(name: string, work: () => Promise<unknown>) {
   try {
@@ -26,11 +28,7 @@ async function refreshWatchlists() {
       ...preferences.flatMap((row) => z.array(z.string()).parse(row.watchlist)),
     ]),
   ];
-  for (const symbol of symbols) {
-    await report(`markets:${symbol}`, () => getMarkets([symbol]));
-    if (!/\d[TLR]$/.test(symbol) && (config.FINNHUB_KEY || config.ALPHAVANTAGE_KEY))
-      await delay(config.MARKET_MIN_INTERVAL_MS * 2);
-  }
+  await marketQuotes(symbols);
 }
 async function cleanup() {
   await db.session.deleteMany({ where: { expiresAt: { lt: new Date() } } });
@@ -40,10 +38,14 @@ async function cleanup() {
 }
 export async function runJobs() {
   await Promise.allSettled([
-    report('news', () => refreshNews()),
+    report('news', async () => {
+      await refreshNews();
+      await clusterStories();
+    }),
     report('electricity', async () => {
       await getElectricity('today');
       await getElectricity('tomorrow');
+      await checkPriceAlerts();
     }),
     report('currency', getCurrency),
     report('markets', refreshWatchlists),
@@ -59,16 +61,29 @@ export function startJobs() {
     timezone = ZONE,
   ) => cron.schedule(expression, () => report(name, work), { timezone, noOverlap: true });
   const tasks = [
-    schedule('*/10 * * * *', 'news', () => refreshNews()),
+    schedule('*/10 * * * *', 'news', async () => {
+      await refreshNews();
+      await clusterStories();
+    }),
     schedule('5 * * * *', 'electricity', async () => {
       await getElectricity('today');
       await getElectricity('tomorrow');
+      await checkPriceAlerts();
     }),
-    schedule('*/10 14-16 * * *', 'tomorrow', () => getElectricity('tomorrow'), 'Europe/Berlin'),
+    schedule(
+      '*/10 14-16 * * *',
+      'tomorrow',
+      async () => {
+        await getElectricity('tomorrow');
+        await checkPriceAlerts();
+      },
+      'Europe/Berlin',
+    ),
     schedule('0 */6 * * *', 'currency', getCurrency),
     schedule('*/5 * * * *', 'markets', refreshWatchlists),
     schedule('15 3 * * *', 'cleanup', cleanup),
   ];
+  tasks.push(schedule(`0 ${config.DIGEST_HOUR} * * *`, 'digests', buildDailyDigests));
   void runJobs();
   return () => {
     for (const task of tasks) void task.stop();

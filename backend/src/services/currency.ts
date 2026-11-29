@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { DateTime } from 'luxon';
 import { fetchJson } from '../lib/http.js';
 import { cached } from './cache.js';
+import { db } from '../db/client.js';
 
 const CODES = ['USD', 'GBP', 'SEK', 'NOK', 'PLN'] as const;
 const upstream = z.object({
@@ -33,6 +34,17 @@ export async function getCurrency() {
       const previousDate = DateTime.fromISO(latest.date).minus({ days: 1 }).toISODate();
       const previous = upstream.parse(
         await fetchJson(`https://api.frankfurter.dev/v1/${previousDate}${suffix}`),
+      );
+      await db.$transaction(
+        [latest, previous].flatMap((day) =>
+          CODES.map((code) =>
+            db.currencyRate.upsert({
+              where: { date_code: { date: day.date, code } },
+              create: { date: day.date, code, rate: day.rates[code] },
+              update: { rate: day.rates[code] },
+            }),
+          ),
+        ),
       );
       if (previous.date >= latest.date)
         throw new Error('Currency provider returned no previous business day');

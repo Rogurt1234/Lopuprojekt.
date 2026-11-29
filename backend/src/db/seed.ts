@@ -2,6 +2,7 @@ import { db } from './client.js';
 import namedays from '../../prisma/data/namedays.json' with { type: 'json' };
 import { INSTRUMENTS } from './symbols.js';
 import { backfillArticles } from './backfill.js';
+import { seedHolidays } from '../services/calendar.js';
 
 export const DEFAULT_LAYOUT = ['news', 'weather', 'electricity', 'markets', 'currency'];
 export const DEFAULT_WATCHLIST = INSTRUMENTS.filter((item) => item.active).map(
@@ -131,4 +132,31 @@ export async function seed() {
       update: { names: day.names },
     });
   await backfillArticles();
+  for (const appliance of [
+    {
+      id: 'washing-machine',
+      name: 'Pesumasin',
+      nameEn: 'Washing machine',
+      kwh: 0.8,
+      durationMinutes: 120,
+    },
+    {
+      id: 'dishwasher',
+      name: 'Nõudepesumasin',
+      nameEn: 'Dishwasher',
+      kwh: 1.1,
+      durationMinutes: 180,
+    },
+    { id: 'ev', name: 'Elektriauto laadimine', nameEn: 'EV charge', kwh: 18, durationMinutes: 360 },
+    { id: 'sauna', name: 'Elektrisaun', nameEn: 'Electric sauna', kwh: 8, durationMinutes: 120 },
+    { id: 'oven', name: 'Praeahi', nameEn: 'Oven', kwh: 1.5, durationMinutes: 60 },
+  ])
+    await db.appliance.upsert({
+      where: { id: appliance.id },
+      create: appliance,
+      update: appliance,
+    });
+  const year = new Date().getUTCFullYear();
+  await seedHolidays(year);
+  await seedHolidays(year + 1);
 }

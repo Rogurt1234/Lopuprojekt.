@@ -30,6 +30,8 @@ export async function getPreferences(userId?: string) {
         watchlist: row.watchlist,
         layout: row.layout,
         language: row.language,
+        readingHistoryEnabled: row.readingHistoryEnabled,
+        digestEmailEnabled: row.digestEmailEnabled,
       })
     : defaultPreferences();
 }
@@ -53,5 +55,6 @@ export async function updatePreferences(
   const { city: selectedCity, ...values } = merged;
   const data = { ...values, cityId: selectedCity.id };
   await db.preferences.upsert({ where: { userId }, create: { userId, ...data }, update: data });
+  if (!merged.readingHistoryEnabled) await db.readingHistory.deleteMany({ where: { userId } });
   return merged;
 }

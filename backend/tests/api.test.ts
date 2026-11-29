@@ -40,6 +40,8 @@ const preferences = z
     watchlist: z.array(z.string()),
     layout: z.array(z.enum(['news', 'weather', 'electricity', 'markets', 'currency'])),
     language: z.enum(['et', 'en']),
+    readingHistoryEnabled: z.boolean(),
+    digestEmailEnabled: z.boolean(),
   })
   .strict();
 const slot = z
@@ -186,6 +188,13 @@ describe('public API contract', () => {
         )
         .length(7),
       ...metadata,
+      extras: z.object({
+        airQuality: z.object({}).passthrough(),
+        sun: z.object({}).passthrough(),
+        warnings: z.array(z.object({}).passthrough()),
+        warningsAvailable: z.boolean(),
+        stale: z.boolean(),
+      }),
     })
       .strict()
       .parse(response.body);

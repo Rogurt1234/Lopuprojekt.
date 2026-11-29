@@ -47,6 +47,12 @@ export async function loadFixtures() {
   }
   for (const city of CITIES) {
     await writeCache(
+      `air:${city.id}`,
+      { pm25: 5.2, pm10: 9.8, europeanAqi: 22, alderPollen: 0, birchPollen: 0, grassPollen: 0 },
+      ttl,
+    );
+    await writeCache(`uv:${city.id}`, { uvIndexMax: 0.8 }, ttl);
+    await writeCache(
       `weather:${city.id}`,
       {
         current: {
@@ -79,6 +85,25 @@ export async function loadFixtures() {
       ttl,
     );
   }
+  for (const language of ['et', 'en']) await writeCache(`warnings:${language}`, [], ttl);
+  const stop = { id: '1627', name: 'Estonia', lat: 59.4329, lon: 24.7503, code: '21201-1' };
+  await db.transportStop.upsert({ where: { id: stop.id }, create: stop, update: stop });
+  await writeCache('transport:stops', { count: 1 }, ttl);
+  await writeCache(
+    'transport:departures:1627',
+    [
+      {
+        route: '18',
+        mode: 'bus',
+        destination: 'Viru keskus',
+        scheduledAt: now.plus({ minutes: 4 }).toUTC().toISO(),
+        expectedAt: now.plus({ minutes: 5 }).toUTC().toISO(),
+        delaySeconds: 60,
+        realtime: true,
+      },
+    ],
+    ttl,
+  );
   for (const day of ['today', 'tomorrow'] as const) {
     const { start, end } = dayRange(day);
     const slots = Array.from({ length: (end.getTime() - start.getTime()) / 900_000 }, (_, i) => ({
@@ -112,6 +137,42 @@ export async function loadFixtures() {
     },
     ttl,
   );
+  const rateHistory: Record<string, Record<string, number>> = {};
+  for (let i = 29; i >= 0; i--) {
+    const date = now.minus({ days: i });
+    if (date.weekday > 5) continue;
+    const key = date.toISODate()!;
+    rateHistory[key] = {
+      USD: 1.09 + i / 10000,
+      GBP: 0.83 + i / 10000,
+      SEK: 11.2 + i / 1000,
+      NOK: 10.6 + i / 1000,
+      PLN: 4.4 + i / 1000,
+    };
+  }
+  for (const [date, rates] of Object.entries(rateHistory))
+    await db.$transaction(
+      Object.entries(rates).map(([code, rate]) =>
+        db.currencyRate.upsert({
+          where: { date_code: { date, code } },
+          create: { date, code, rate },
+          update: { rate },
+        }),
+      ),
+    );
+  for (const code of ['USD', 'GBP', 'SEK', 'NOK', 'PLN'])
+    for (const days of [7, 30, 365, 1826])
+      await writeCache(
+        `currency:history:${code}:${days}:${now.toISODate()}`,
+        {
+          rates: Object.fromEntries(
+            Object.entries(rateHistory)
+              .slice(-days)
+              .map(([date, rates]) => [date, { [code]: rates[code] }]),
+          ),
+        },
+        ttl,
+      );
   for (const [index, instrument] of INSTRUMENTS.entries()) {
     const price = instrument.kind === 'crypto' ? [55000, 1800, 80][index % 3]! : 20 + index * 3.17;
     const quote = {

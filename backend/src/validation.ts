@@ -43,6 +43,8 @@ export const preferencesSchema = z
     watchlist: uniqueStrings(symbolSchema, 100),
     layout: uniqueStrings(panelSchema, 5),
     language: z.enum(['et', 'en']),
+    readingHistoryEnabled: z.boolean().default(true),
+    digestEmailEnabled: z.boolean().default(false),
   })
   .strict();
 export const dayQuery = z.object({ day: z.enum(['today', 'tomorrow']).default('today') }).strict();

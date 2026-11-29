@@ -10,7 +10,11 @@ export class UpstreamError extends Error {
     super(`Upstream ${host} failed${status ? ` (${status})` : ''}`);
   }
 }
-export async function fetchText(url: string, headers?: Record<string, string>): Promise<string> {
+async function fetchResource<T extends { length: number }>(
+  url: string,
+  read: (response: Response) => Promise<T>,
+  headers?: Record<string, string>,
+): Promise<T> {
   if (config.MOCK_MODE) throw new Error('External requests are disabled in mock mode.');
   const host = new URL(url).host;
   for (let attempt = 0; attempt <= config.HTTP_RETRIES; attempt++) {
@@ -23,7 +27,7 @@ export async function fetchText(url: string, headers?: Record<string, string>): 
         await response.body?.cancel();
         throw new UpstreamError(host, response.status);
       }
-      const body = await response.text();
+      const body = await read(response);
       if (body.length > 5_000_000) throw new UpstreamError(host);
       return body;
     } catch (error) {
@@ -43,6 +47,12 @@ export async function fetchText(url: string, headers?: Record<string, string>): 
     }
   }
   throw new UpstreamError(host);
+}
+export function fetchText(url: string, headers?: Record<string, string>) {
+  return fetchResource(url, (response) => response.text(), headers);
+}
+export function fetchBytes(url: string) {
+  return fetchResource(url, async (response) => new Uint8Array(await response.arrayBuffer()));
 }
 export async function fetchJson(url: string, headers?: Record<string, string>): Promise<unknown> {
   return JSON.parse(await fetchText(url, headers)) as unknown;

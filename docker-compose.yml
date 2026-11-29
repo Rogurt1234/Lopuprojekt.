@@ -1,0 +1,37 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: hommik
+      POSTGRES_USER: hommik
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in the environment}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hommik -d hommik"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  api:
+    build: ./backend
+    env_file:
+      - ./backend/.env
+    environment:
+      DATABASE_URL: postgresql://hommik:${POSTGRES_PASSWORD}@postgres:5432/hommik
+      SESSION_SECRET: ${SESSION_SECRET:?Set a private SESSION_SECRET of at least 32 characters}
+      HOST: 0.0.0.0
+      NODE_ENV: production
+      MOCK_MODE: "false"
+      VITE_ORIGIN: ${VITE_ORIGIN:-http://localhost:5173}
+      ADMIN_EMAILS: ${ADMIN_EMAILS:-}
+      FINNHUB_KEY: ${FINNHUB_KEY:-}
+      ALPHAVANTAGE_KEY: ${ALPHAVANTAGE_KEY:-}
+      ELECTRICITY_VAT_RATE: ${ELECTRICITY_VAT_RATE:-0.24}
+    ports:
+      - "127.0.0.1:3001:3001"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+volumes:
+  postgres_data:

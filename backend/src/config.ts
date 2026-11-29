@@ -4,6 +4,17 @@ import { z } from 'zod';
 
 const boolean = z.enum(['true', 'false']).transform((value) => value === 'true');
 const schema = z.object({
+  ADMIN_EMAILS: z
+    .string()
+    .default('')
+    .transform((value) =>
+      value
+        .split(',')
+        .map((email) => email.trim().toLowerCase())
+        .filter(Boolean),
+    ),
+  API_RATE_LIMIT: z.coerce.number().int().min(1).default(300),
+  USER_RATE_LIMIT: z.coerce.number().int().min(1).default(600),
   DATABASE_URL: z.string().default('file:./dev.db'),
   SESSION_SECRET: z.string().min(32),
   FINNHUB_KEY: z.string().default(''),
@@ -39,6 +50,8 @@ if (
 ) {
   throw new Error('Production requires a private SESSION_SECRET and MOCK_MODE=false');
 }
+if (config.NODE_ENV === 'production' && /(?:^|[\\/])(?:demo|mock)\.db$/.test(config.DATABASE_URL))
+  throw new Error('Production cannot serve a demo/mock fixture database.');
 if (config.DATABASE_URL.startsWith('file:')) {
   config.DATABASE_URL = `file:${path.resolve(config.DATABASE_URL.slice(5)).replaceAll('\\', '/')}`;
 }

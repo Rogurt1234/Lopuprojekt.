@@ -12,10 +12,11 @@ import { clusterStories } from '../services/stories.js';
 import { checkPriceAlerts } from '../services/electricity-tools.js';
 import { buildDailyDigests } from '../services/digest.js';
 import { z } from 'zod';
+import { monitoredJob } from '../services/monitoring.js';
 
 async function report(name: string, work: () => Promise<unknown>) {
   try {
-    await work();
+    await monitoredJob(name, work);
   } catch (error) {
     logger.error({ job: name, err: error }, 'Scheduled job failed');
   }

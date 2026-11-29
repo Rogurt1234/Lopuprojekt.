@@ -9,6 +9,7 @@ declare global {
     interface Request {
       user?: { id: string; email: string; displayName: string };
       sessionId?: string;
+      role?: string;
     }
   }
 }
@@ -26,10 +27,15 @@ export const authenticate: RequestHandler = async (req, _res, next) => {
   if (typeof token === 'string' && /^[a-f0-9]{64}$/.test(token)) {
     const session = await db.session.findUnique({
       where: { id: digest(token) },
-      include: { user: { select: { id: true, email: true, displayName: true } } },
+      include: { user: { select: { id: true, email: true, displayName: true, role: true } } },
     });
     if (session && session.expiresAt.getTime() > Date.now()) {
-      req.user = session.user;
+      req.user = {
+        id: session.user.id,
+        email: session.user.email,
+        displayName: session.user.displayName,
+      };
+      req.role = session.user.role;
       req.sessionId = session.id;
     }
   }

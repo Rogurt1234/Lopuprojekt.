@@ -11,6 +11,7 @@ import {
 } from '../lib/news-normalization.js';
 
 export async function loadFixtures() {
+  await writeCache('system:fixtures', { mode: 'fixtures' }, 365 * 86400_000);
   const now = DateTime.now().setZone(ZONE),
     hour = now.startOf('hour');
   const ttl = 24 * 60 * 60_000;

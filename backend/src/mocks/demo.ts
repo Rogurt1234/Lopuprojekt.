@@ -1,0 +1,85 @@
+import bcrypt from 'bcryptjs';
+import { DateTime } from 'luxon';
+import { db } from '../db/client.js';
+import { config } from '../config.js';
+import { seed } from '../db/seed.js';
+import { loadFixtures } from './fixtures.js';
+import { defaultPreferences } from '../services/preferences.js';
+import { ZONE } from '../lib/time.js';
+export async function seedDemo() {
+  if (config.NODE_ENV === 'production' || !/[\\/](?:demo|mock)\.db$/.test(config.DATABASE_URL))
+    throw new Error(
+      'Demo seeding requires the isolated demo.db or mock.db database and refuses production.',
+    );
+  await seed();
+  await loadFixtures();
+  const defaults = await defaultPreferences(),
+    { city, ...preferences } = defaults,
+    passwordHash = await bcrypt.hash('Hommik-demo-2026!', 12);
+  for (const [email, displayName, role] of [
+    ['mari@hommik.example', 'Mari', 'admin'],
+    ['juri@hommik.example', 'Jüri', 'user'],
+  ] as const) {
+    const user = await db.user.upsert({
+      where: { email },
+      create: {
+        email,
+        displayName,
+        passwordHash,
+        role,
+        preferences: { create: { ...preferences, cityId: city.id } },
+      },
+      update: { displayName, passwordHash, role },
+    });
+    const holdingId = `demo-holding-${user.id}`;
+    await db.holding.upsert({
+      where: { id: holdingId },
+      create: {
+        id: holdingId,
+        userId: user.id,
+        symbol: 'AAPL',
+        quantity: 4,
+        buyPrice: 120,
+        currency: 'USD',
+        boughtAt: '2026-01-05',
+      },
+      update: {},
+    });
+    const alertId = `demo-alert-${user.id}`;
+    await db.priceAlert.upsert({
+      where: { id: alertId },
+      create: { id: alertId, userId: user.id, thresholdCentsKwhWithVat: 5 },
+      update: {},
+    });
+    const articles = await db.article.findMany({ take: 3, orderBy: { publishedAt: 'desc' } });
+    for (const article of articles)
+      await db.savedArticle.upsert({
+        where: { userId_articleId: { userId: user.id, articleId: article.id } },
+        create: { userId: user.id, articleId: article.id },
+        update: {},
+      });
+  }
+  const now = DateTime.now().setZone(ZONE);
+  for (let offset = 29; offset >= 0; offset--) {
+    const start = now.startOf('day').minus({ days: offset }),
+      end = start.plus({ days: 1 });
+    const slots = Array.from({ length: (end.toMillis() - start.toMillis()) / 900000 }, (_, i) => {
+      const from = start.plus({ minutes: 15 * i }).toJSDate();
+      return {
+        area: 'ee',
+        from,
+        to: new Date(from.getTime() + 900000),
+        priceEurMwh: Math.round((35 + offset * 0.7 + 25 * Math.sin((i - 20) / 13)) * 100) / 100,
+      };
+    });
+    await db.$transaction(
+      slots.map((slot) =>
+        db.electricityPrice.upsert({
+          where: { area_from: { area: 'ee', from: slot.from } },
+          create: slot,
+          update: { priceEurMwh: slot.priceEurMwh, to: slot.to },
+        }),
+      ),
+    );
+  }
+}

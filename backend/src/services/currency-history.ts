@@ -81,15 +81,13 @@ export async function currencyHistory(
         );
         for (let offset = 0; offset < rows.length; offset += 100)
           await db.$transaction(
-            rows
-              .slice(offset, offset + 100)
-              .map((row) =>
-                db.currencyRate.upsert({
-                  where: { date_code: { date: row.date, code } },
-                  create: row,
-                  update: { rate: row.rate },
-                }),
-              ),
+            rows.slice(offset, offset + 100).map((row) =>
+              db.currencyRate.upsert({
+                where: { date_code: { date: row.date, code } },
+                create: row,
+                update: { rate: row.rate },
+              }),
+            ),
           );
         return response;
       },

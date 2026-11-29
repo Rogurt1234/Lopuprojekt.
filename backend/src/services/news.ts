@@ -176,7 +176,7 @@ export async function ingestFeed(source: NewsSource) {
             }
           }
         },
-        { timeout: 15000 },
+        { timeout: 30000, maxWait: 30000 },
       );
       return { count: candidates.length };
     },

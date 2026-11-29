@@ -61,11 +61,9 @@ personalRouter.post('/alerts', async (req, res) => {
     .parse(req.body);
   if ((await db.priceAlert.count({ where: { userId: req.user!.id } })) >= 20)
     throw new AppError(409, 'ALERT_LIMIT', 'Maximum 20 alerts.');
-  res
-    .status(201)
-    .json({
-      alert: alertPublic(await db.priceAlert.create({ data: { userId: req.user!.id, ...input } })),
-    });
+  res.status(201).json({
+    alert: alertPublic(await db.priceAlert.create({ data: { userId: req.user!.id, ...input } })),
+  });
 });
 personalRouter.delete('/alerts/:id', async (req, res) => {
   await db.priceAlert.deleteMany({ where: { id: id(req.params.id), userId: req.user!.id } });
@@ -170,11 +168,9 @@ personalRouter.get('/portfolio', async (req, res) => {
 personalRouter.post('/portfolio', async (req, res) => {
   const input = holdingSchema.parse(req.body);
   await checkInstrument(input.symbol);
-  res
-    .status(201)
-    .json({
-      holding: publicHolding(await db.holding.create({ data: { userId: req.user!.id, ...input } })),
-    });
+  res.status(201).json({
+    holding: publicHolding(await db.holding.create({ data: { userId: req.user!.id, ...input } })),
+  });
 });
 personalRouter.put('/portfolio/:id', async (req, res) => {
   const input = holdingSchema.partial().parse(req.body),

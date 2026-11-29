@@ -1,30 +1,17 @@
 import { Router } from 'express';
 import bcrypt from 'bcryptjs';
-import rateLimit from 'express-rate-limit';
 import { z } from 'zod';
 import { db } from '../db/client.js';
 import { emailSchema, passwordSchema } from '../validation.js';
 import { AppError } from '../lib/errors.js';
 import { clearSessionCookie, requireUser, startSession } from '../middleware/auth.js';
 import { defaultPreferences } from '../services/preferences.js';
+import { config } from '../config.js';
 
 const publicUser = { id: true, email: true, displayName: true } as const;
 const invalidHash = bcrypt.hashSync('hommik-dummy-password-compare', 12);
-const limit = () =>
-  rateLimit({
-    windowMs: 15 * 60_000,
-    limit: 20,
-    standardHeaders: 'draft-8',
-    legacyHeaders: false,
-    message: {
-      error: {
-        code: 'RATE_LIMITED',
-        message: 'Too many authentication attempts. Please try again later.',
-      },
-    },
-  });
 export const authRouter = Router();
-authRouter.post('/register', limit(), async (req, res) => {
+authRouter.post('/register', async (req, res) => {
   const input = z
     .object({
       email: emailSchema,
@@ -43,6 +30,7 @@ authRouter.post('/register', limit(), async (req, res) => {
       email: input.email,
       passwordHash,
       displayName: input.displayName,
+      role: config.ADMIN_EMAILS.includes(input.email) ? 'admin' : 'user',
       preferences: { create: { ...preferences, cityId: city.id } },
     },
     select: publicUser,
@@ -50,7 +38,7 @@ authRouter.post('/register', limit(), async (req, res) => {
   await startSession(user.id, res, req.sessionId);
   res.status(201).json({ user });
 });
-authRouter.post('/login', limit(), async (req, res) => {
+authRouter.post('/login', async (req, res) => {
   const input = z.object({ email: emailSchema, password: passwordSchema }).strict().parse(req.body);
   const row = await db.user.findUnique({ where: { email: input.email } });
   const valid = await bcrypt.compare(input.password, row?.passwordHash ?? invalidHash);

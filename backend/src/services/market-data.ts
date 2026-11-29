@@ -101,7 +101,7 @@ export async function instrumentSearch(q: string) {
   };
 }
 async function quoteFor(symbol: string) {
-  return cached(`market:v2:${symbol}`, 5 * 60_000, quoteSchema.parse, async () => {
+  const result = await cached(`market:v2:${symbol}`, 5 * 60_000, quoteSchema.parse, async () => {
     const instrument = await db.instrument.findUnique({ where: { symbol } });
     if (!instrument || !instrument.active) throw new Error('Instrument unavailable');
     if (instrument.kind === 'crypto') {
@@ -139,7 +139,7 @@ async function quoteFor(symbol: string) {
       }
     }
     const { meta, history } = await chart(instrument.providerSymbol, '1M');
-    const previous = meta.previousClose ?? meta.chartPreviousClose ?? history.at(-2)?.close;
+    const previous = meta.previousClose ?? history.at(-2)?.close ?? meta.chartPreviousClose;
     if (!previous) throw new Error('Missing previous closing price');
     await db.quoteObservation.create({ data: { symbol, price: meta.regularMarketPrice } });
     return {
@@ -153,6 +153,29 @@ async function quoteFor(symbol: string) {
       sparkline: history.slice(-24).map((item) => item.close),
     };
   });
+  if (!result.stale) {
+    const observed = Date.parse(result.updatedAt);
+    for (const [interval, size] of [
+      ['5m', 300000],
+      ['1d', 86400000],
+    ] as const) {
+      const time = new Date(Math.floor(observed / size) * size),
+        price = result.data.price;
+      const row = await db.priceHistory.findUnique({
+        where: { symbol_interval_time: { symbol, interval, time } },
+      });
+      await db.priceHistory.upsert({
+        where: { symbol_interval_time: { symbol, interval, time } },
+        create: { symbol, interval, time, open: price, high: price, low: price, close: price },
+        update: {
+          high: Math.max(row?.high ?? price, price),
+          low: Math.min(row?.low ?? price, price),
+          close: price,
+        },
+      });
+    }
+  }
+  return result;
 }
 export async function marketQuotes(symbols: string[]) {
   const results: Awaited<ReturnType<typeof quoteFor>>[] = [];

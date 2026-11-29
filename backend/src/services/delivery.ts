@@ -1,4 +1,4 @@
-import webPush from 'web-push';
+import * as webPush from 'web-push';
 import nodemailer from 'nodemailer';
 import { setTimeout as delay } from 'node:timers/promises';
 import { config } from '../config.js';

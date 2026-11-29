@@ -1,0 +1,49 @@
+name: Backend CI
+on:
+  push:
+    paths:
+      [
+        "backend/**",
+        "CONTRACT.md",
+        ".github/workflows/backend.yml",
+        "docker-compose.yml",
+      ]
+  pull_request:
+    paths:
+      [
+        "backend/**",
+        "CONTRACT.md",
+        ".github/workflows/backend.yml",
+        "docker-compose.yml",
+      ]
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      SESSION_SECRET: ci-session-secret-with-more-than-32-characters
+      DATABASE_URL: file:./ci.db
+      JOBS_ENABLED: "false"
+      NODE_ENV: test
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: npm ci
+      - run: npm run db:generate
+      - run: npm run docs:generate
+      - run: git diff --exit-code -- openapi.json API_EXAMPLES.md
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run test:coverage
+      - run: npm run build
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: backend-coverage
+          path: backend/coverage

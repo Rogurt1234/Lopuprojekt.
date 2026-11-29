@@ -23,7 +23,7 @@ try {
   for (const args of [
     ['scripts/database.mjs', 'generate'],
     ['scripts/database.mjs', 'migrate'],
-    ['node_modules/vitest/vitest.mjs', 'run'],
+    ['node_modules/vitest/vitest.mjs', 'run', ...process.argv.slice(2)],
   ]) {
     const result = spawnSync(process.execPath, args, { stdio: 'inherit', env });
     if (result.status !== 0) {

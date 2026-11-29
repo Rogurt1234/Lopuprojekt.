@@ -22,3 +22,14 @@ Verification reports: `verification/upstreams-v2.json`, `verification/baltic-sym
 - GTFS `thoreb_id` maps stop identifiers to the verified SIRI departure feed. Predictions retain scheduled and expected times and identify actual differences. Dates use Tallinn wall-clock arithmetic across midnight and DST.
 - Public holidays follow [the Estonian Public Holidays and Days of National Importance Act](https://www.riigiteataja.ee/et/akt/120122022005), including Good Friday, Easter and Pentecost. Added favourite stops, persisted daily digests, reading history, recommendations and immediate history deletion on opt-out.
 - All new routes use the same isolated mock fixture/persistence infrastructure. The full deterministic suite currently covers 81 cases, including every new route and account isolation.
+
+## Phase 2
+
+- Generated OpenAPI 3.1 and all endpoint curl examples from shared Zod definitions; the same definitions validate runtime request and successful response shapes. Added Swagger UI, generated-document drift checks, and schema validation in tests.
+- Added database/upstream health, last successful job time, a persistent JobRun table, admin-only job inspection, configurable IP/user limits, pre-validation authentication limits, request-size limits and structured request logs.
+- Added an explicit, guarded demo seed with two demo users, holdings, alerts, saved articles and 30 days of electricity/currency data. A fixture marker prevents accidentally starting a demo database as live. Demo data never appears as an upstream fallback in live mode.
+- Added a non-root Docker image, PostgreSQL Compose service and healthchecks, plus GitHub Actions lint/typecheck/coverage/build. The Docker CLI/daemon is unavailable here, so container execution is not claimed. YAML is parsed by tests and PostgreSQL itself is tested independently.
+- PostgreSQL's minimal C locale exposed a Unicode full-text search difference. A follow-up generated-vector migration explicitly folds Estonian uppercase letters, and query input uses Unicode normalization. Full integration tests pass on UTF-8 PostgreSQL 17, including Õ/Š/Ž search.
+- Final edge tests cover concurrent alert deduplication, missing FX, delisted holdings, incomplete electricity intervals, and malformed/expired transport predictions. Explicit times after 24:00 are rolled forward once, and ambiguous autumn times choose the nearest valid departure instant. Coverage thresholds enforce at least 80% across service lines, statements, functions and branches.
+- Corrected Yahoo daily change to use the previous trading close rather than the beginning of a multi-day chart, and persist observed quote buckets so unsupported historical endpoints can still accumulate real history.
+- The initial phase commits are `c239676` (Phase 0) and `7acfe41` (Phase 1); Phase 2 is recorded as the final engineering commit. The frontend working tree is excluded from these commits.

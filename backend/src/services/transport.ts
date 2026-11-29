@@ -70,7 +70,8 @@ export async function transportStops(q: string) {
   };
 }
 export function transportTime(seconds: number, clock: number, now = DateTime.now().setZone(ZONE)) {
-  const days = Math.floor(seconds / 86400) + (seconds % 86400 < clock - 6 * 3600 ? 1 : 0),
+  const explicitDays = Math.floor(seconds / 86400);
+  const days = explicitDays + (explicitDays === 0 && seconds % 86400 < clock - 6 * 3600 ? 1 : 0),
     wall = ((seconds % 86400) + 86400) % 86400,
     date = now.plus({ days });
   const value = DateTime.fromObject(
@@ -103,7 +104,8 @@ export function parseDepartures(text: string, now = DateTime.now().setZone(ZONE)
       if (!['bus', 'tram', 'trol', 'train'].includes(mode ?? '')) return [];
       const e = Number(expected),
         s = Number(schedule);
-      if (!Number.isFinite(e) || !Number.isFinite(s) || !route || !destination) return [];
+      if (!Number.isFinite(e) || !Number.isFinite(s) || e < 0 || s < 0 || !route || !destination)
+        return [];
       const expectedAt = transportTime(e, clock, now),
         scheduledAt = transportTime(s, clock, now);
       if (Date.parse(expectedAt) < now.toMillis() - 60_000) return [];

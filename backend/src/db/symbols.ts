@@ -51,7 +51,9 @@ export const INSTRUMENTS = rows.map(
   ([original, name, exchange, currency, kind, originalProvider]) => {
     const symbol = original === 'DGR1T' ? 'DGR1R' : original === 'SAB1L' ? 'ROE1L' : original;
     const providerSymbol =
-      originalProvider ??
+      (kind === 'stock' && ['TLN', 'RIG', 'VLN'].includes(exchange)
+        ? undefined
+        : originalProvider) ??
       (exchange === 'TLN'
         ? symbol + '.TL'
         : exchange === 'RIG'

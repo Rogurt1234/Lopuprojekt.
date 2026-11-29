@@ -4,6 +4,7 @@ import { db } from './client.js';
 import { config } from '../config.js';
 import { ZONE } from '../lib/time.js';
 import { serializeArticle } from '../services/news.js';
+import { normalizeTitle } from '../lib/news-normalization.js';
 export type SearchInput = { q: string; from?: string; to?: string; source?: string; limit: number };
 interface ArticleSearchRepository {
   search(input: SearchInput): Promise<{ ids: string[]; total: number }>;
@@ -29,6 +30,7 @@ class SqliteSearch implements ArticleSearchRepository {
 }
 class PostgresSearch implements ArticleSearchRepository {
   async search(input: SearchInput) {
+    input = { ...input, q: normalizeTitle(input.q) };
     const rows = await db.$queryRaw<{ id: string; total: bigint }[]>(
       Prisma.sql`SELECT a."id",COUNT(*) OVER() AS total FROM "Article" a JOIN "NewsSource" s ON s.id=a."sourceId" WHERE a."searchVector" @@ plainto_tsquery('simple',${input.q}) ${filters(input)} ORDER BY ts_rank(a."searchVector",plainto_tsquery('simple',${input.q})) DESC,a."publishedAt" DESC,a.id DESC LIMIT ${input.limit}`,
     );

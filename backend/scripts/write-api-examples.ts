@@ -1,0 +1,71 @@
+import { writeFile } from 'node:fs/promises';
+import { format, resolveConfig } from 'prettier';
+process.env.SESSION_SECRET ??= 'documentation-generator-secret-over-32-characters';
+const { endpoints, openApiDocument } = await import('../src/api/schemas.js');
+const queries: Record<string, string> = {
+  '/news': '?region=world&limit=20',
+  '/search': '?q=energia',
+  '/markets/search': '?q=apple',
+  '/markets/:symbol': '?range=1M',
+  '/electricity/cost': '?kwh=2&durationMinutes=90&day=today',
+  '/electricity/stats': '?period=week',
+  '/currency/convert': '?from=EUR&to=USD&amount=100',
+  '/currency/history': '?code=USD&days=30',
+  '/weather/compare': '?cities=tallinn,tartu',
+  '/transport/stops': '?q=Estonia',
+  '/transport/departures': '?stopId=1627',
+};
+const bodies: Record<string, object> = {
+  'post /auth/register': {
+    email: 'new.person@example.com',
+    password: 'a-private-password-123',
+    displayName: 'Mari',
+  },
+  'post /auth/login': { email: 'mari@hommik.example', password: 'Hommik-demo-2026!' },
+  'put /me/preferences': {
+    language: 'et',
+    readingHistoryEnabled: true,
+    digestEmailEnabled: false,
+    layout: ['electricity', 'news', 'weather'],
+  },
+  'post /me/saved': { articleId: 'ARTICLE_ID' },
+  'post /me/history': { articleId: 'ARTICLE_ID' },
+  'post /me/alerts': { thresholdCentsKwhWithVat: 5, enabled: true },
+  'patch /me/notifications/:id': { read: true },
+  'post /me/portfolio': {
+    symbol: 'AAPL',
+    quantity: 2,
+    buyPrice: 150,
+    currency: 'USD',
+    boughtAt: '2026-01-05',
+  },
+  'put /me/portfolio/:id': { quantity: 3 },
+  'post /me/stops': { stopId: '1627' },
+  'post /me/push-subscriptions': {
+    endpoint: 'https://fcm.googleapis.com/fcm/send/REAL_BROWSER_ENDPOINT',
+    keys: { p256dh: 'REAL_BROWSER_P256DH_KEY', auth: 'REAL_BROWSER_AUTH_KEY' },
+  },
+};
+let markdown =
+  '# Every Hommik endpoint: curl examples\n\nGenerated from the runtime Zod route registry. Commands use Bash quoting; use `curl.exe` on Windows and JSON files with `--data-binary @body.json` if native quoting interferes.\n\nStart `npm run dev:mock`, then log in with the demo account. `cookies.txt` stores the session. Replace `ARTICLE_ID` / `ID` with actual IDs from preceding GET/POST responses. Web Push needs a real browser subscription and configured VAPID; it returns 503 while disabled. SMTP email is off by default.\n\n';
+for (const endpoint of endpoints) {
+  const path =
+    endpoint.path
+      .replace(':symbol', 'AAPL')
+      .replace(':articleId', 'ARTICLE_ID')
+      .replace(':stopId', '1627')
+      .replace(':id', 'ID') + (queries[endpoint.path] ?? '');
+  const auth =
+    endpoint.auth || endpoint.path.startsWith('/auth/') ? ' -b cookies.txt -c cookies.txt' : '';
+  const body = bodies[`${endpoint.method} ${endpoint.path}`];
+  markdown += `## ${endpoint.method.toUpperCase()} /api/v1${endpoint.path}\n\n\`\`\`sh\ncurl -i${auth} -X ${endpoint.method.toUpperCase()}${body ? ` -H 'Content-Type: application/json' --data '${JSON.stringify(body)}'` : ''} 'http://localhost:3001/api/v1${path}'\n\`\`\`\n\n`;
+}
+for (const path of ['/health', '/api/openapi.json', '/api/docs/'])
+  markdown += `## GET ${path}\n\n\`\`\`sh\ncurl -i 'http://localhost:3001${path}'\n\`\`\`\n\n`;
+const options = (await resolveConfig('API_EXAMPLES.md')) ?? {};
+await writeFile('API_EXAMPLES.md', await format(markdown, { ...options, parser: 'markdown' }));
+await writeFile(
+  'openapi.json',
+  await format(JSON.stringify(openApiDocument()), { ...options, parser: 'json' }),
+);
+console.log(`Generated ${endpoints.length + 3} endpoint examples and OpenAPI 3.1.`);

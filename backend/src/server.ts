@@ -3,16 +3,17 @@ import { db } from './db/client.js';
 import { config } from './config.js';
 import { logger } from './logger.js';
 import { startJobs } from './jobs/index.js';
-import { seed } from './db/seed.js';
 
 await db.$connect();
+if (!config.MOCK_MODE && (await db.apiCache.findUnique({ where: { key: 'system:fixtures' } })))
+  throw new Error('This database contains fixtures. Start it only in explicit mock mode.');
 let fixtureTimer: ReturnType<typeof setInterval> | undefined;
 if (config.MOCK_MODE) {
-  if (!config.DATABASE_URL.endsWith('/mock.db'))
+  if (!/[\\/](?:mock|demo)\.db$/.test(config.DATABASE_URL))
     throw new Error('Mock server must use its isolated mock.db database.');
-  await seed();
+  const { seedDemo } = await import('./mocks/demo.js');
+  await seedDemo();
   const { loadFixtures } = await import('./mocks/fixtures.js');
-  await loadFixtures();
   let refreshing = false;
   fixtureTimer = setInterval(() => {
     if (refreshing) return;

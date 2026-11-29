@@ -1,4 +1,63 @@
-# Hommik backend
+# Hommik backend v2
+
+The v2 contract keeps the `/api/v1` base URL and adds explicit electricity units/VAT, hourly averages, deduplicated regional news, 47 market instruments, stories, full-text search, trends, electricity tools, portfolio/FX history, weather extras, transport, holidays, digests and reading history.
+
+**Start the frontend development API:** `npm run dev:mock`. It migrates the isolated `mock.db`, seeds 30 days of demo electricity/currency history, and creates `mari@hommik.example` (admin) and `juri@hommik.example` (user), both with password **`Hommik-demo-2026!`**. These are explicitly demo-only accounts. Regular registration also works. Reference-only `db:seed` never creates demo users or prices. Fixture databases are internally marked and refused by a live/production server.
+
+- [Exact contract](../CONTRACT.md)
+- [Curl examples for all 57 HTTP operations](API_EXAMPLES.md)
+- [Generated OpenAPI 3.1 snapshot](openapi.json); live JSON `/api/openapi.json`, Swagger UI `/api/docs/`
+- [Fixes, historical electricity verification and phase notes](PR_NOTES.md)
+
+`npm run db:seed:demo` creates a separate `demo.db` with the same demo accounts, holdings, alerts, saved articles and history. It refuses production and other filenames. To inspect that database through the API, start the server with `DATABASE_URL=file:./demo.db`, `MOCK_MODE=true`, and a private `SESSION_SECRET`; using `dev:mock` directly is simpler.
+
+Quality commands are `npm run lint`, `npm run typecheck`, `npm run test:coverage`, `npm run test:live`, `npm run build`, and `npm audit`. Deterministic tests use an isolated database and mocked upstream responses; `test:live` separately checks the historical Elering day. Coverage thresholds require at least 80% of service lines, statements, functions and branches. `npm run docs:generate` refreshes the checked OpenAPI and curl documents from the same Zod schemas used for request/response validation.
+
+## New environment variables
+
+Existing variables are listed in the table further below; `.env.example` includes all old and new variables.
+
+| Variable                                             | Default / purpose                                                     |
+| ---------------------------------------------------- | --------------------------------------------------------------------- |
+| ELECTRICITY_VAT_RATE                                 | `0.24`; multiplier is `1 + rate`, applied after EUR/MWh ÷ 10          |
+| ADMIN_EMAILS                                         | Empty; comma-separated emails promoted by registration/reference seed |
+| API_RATE_LIMIT                                       | `300` requests per IP per 15 minutes, before JSON processing          |
+| USER_RATE_LIMIT                                      | `600` requests per authenticated user per 15 minutes                  |
+| DIGEST_HOUR                                          | `7`; daily digest job in Europe/Tallinn                               |
+| SMTP_HOST / SMTP_PORT                                | Empty / `587`; empty host disables email                              |
+| SMTP_USER / SMTP_PASS                                | Optional SMTP credentials                                             |
+| SMTP_FROM / SMTP_SECURE                              | Empty / `false`; sender required for delivery                         |
+| VAPID_PUBLIC_KEY / VAPID_PRIVATE_KEY / VAPID_SUBJECT | Empty; all three required to enable opt-in Web Push                   |
+| LIVE_UPSTREAM_TESTS                                  | `false`; enabled by `npm run test:live`                               |
+| POSTGRES_PASSWORD                                    | Docker Compose database password; not an application API key          |
+
+Push and email are off by default and never send in mock mode. Enable digest email per user with `digestEmailEnabled`; a successful delivery sets `Digest.emailedAt`. Inbox notifications remain stored if push fails. Browser push endpoints are restricted to supported public push vendors; internal/loopback targets are rejected. Reading opt-out deletes the user's recorded history immediately.
+
+`GET /health` reports the database, each observed upstream host and the last successful job. It returns 503 only when the database fails; provider degradation remains a 200 response with `status: degraded`. `GET /api/v1/admin/jobs` requires a real admin role, regardless of the frontend. Login/register also have their own 20-attempt IP limit. Limiters/coalescing are process-local; use one scheduler process for this deployment size.
+
+## Docker and CI
+
+From the repository root, configure private `SESSION_SECRET` and `POSTGRES_PASSWORD`, then run:
+
+```sh
+docker compose --env-file backend/.env up --build
+```
+
+The API image runs as the `node` user, waits for the PostgreSQL healthcheck, generates the selected Prisma client, deploys PostgreSQL migrations, seeds reference data and starts the server. Health probes call `/health`. HTTPS is required for production browser sessions. The Compose database password should be URL-safe (for example a random hexadecimal string).
+
+Compose also passes the application settings from `backend/.env`, including optional SMTP/VAPID configuration; the database URL and production/mock flags are set explicitly by Compose. For a compiled one-shot worker, use `node dist/src/jobs/run.js` with the same environment and set `JOBS_ENABLED=false` on API replicas when another process owns scheduling.
+
+GitHub Actions runs formatting/lint, typecheck, service coverage tests, documentation drift checks and build. Docker was not executable in this workspace because no Docker CLI/daemon was installed; Compose/CI YAML are parsed in tests, and the application/migrations are independently exercised against PostgreSQL.
+
+## v2 behavior notes
+
+- New clients should use `priceCentsKwh` or `priceCentsKwhWithVat` directly. Legacy `price`/`avgPrice` remain EUR/MWh. Full hourly averages are separate from raw quarter-hour slots and preserve repeated DST hours.
+- Source filters accept `region=ee|world` and the v2 category vocabulary. Old topic filters remain supported. Story clustering preserves different outlets; near-duplicate suppression is source-scoped.
+- History contains real provider candles or aggregates of backend-observed quotes. Incomplete history is returned as the available series, with a stale flag after failed refresh. No history is synthesized in live mode.
+- Public Yahoo charts are a verified independent fallback for global markets and futures. CoinGecko batches BTC/ETH/SOL. Provider rate limits and unavailable symbols yield cached/partial results.
+- Air-quality pollen and warning times may be null. Warning titles identify the affected area; the official XML does not supply severity, which remains `unspecified`. Stop IDs come from GTFS `thoreb_id`, not guessed platform codes.
+
+## Basic setup
 
 Node.js 20.19+ (or 22.12+), TypeScript, Express 5, Prisma 6, Zod, node-cron. This directory contains no frontend code. The shared API is documented in [CONTRACT.md](../CONTRACT.md).
 
@@ -106,13 +165,13 @@ npm audit
 npm run verify:upstreams
 ```
 
-`npm test` creates an isolated SQLite database, deploys the committed migration, runs Vitest/Supertest, disconnects and removes that database, then restores the client selected by the current `.env`. Tests cover all routes, session expiry, CSRF/CORS, per-user data, validation, auth limits, pagination, stale/partial/empty responses, RSS deduplication, provider mapping, and electricity windows including missing slots and DST. Tests never call external services. Avoid running tests while a Windows server process holds the generated Prisma engine DLL open.
+`npm test` creates an isolated SQLite database, deploys committed migrations, runs Vitest/Supertest, disconnects and removes that database, then restores the client selected by the current `.env`. Tests cover all routes, session expiry, CSRF/CORS, per-user data, validation, auth limits, pagination, stale/partial/empty responses, RSS deduplication, provider mapping, and electricity windows including missing slots and DST. Deterministic tests never call external services. Schema/provider-specific generated engine directories avoid replacing a DLL held by a running Windows backend.
 
 The upstream probe writes [verification/upstreams.json](verification/upstreams.json). It checks the actual public endpoints with timeouts and retries. Finnhub's unauthenticated 401 establishes reachability, not entitlement to market data; Alpha Vantage's IBM demo establishes the quote shape. Authenticated global tickers must be verified with your own key. The old Delfi feed returned 404 and was replaced with the working publisher-hosted feed recorded in CONTRACT.md.
 
 The package overrides patch vulnerable Prisma CLI transitive dependencies while retaining Prisma 6's compatible SQLite/PostgreSQL API. Keep `package-lock.json` and use `npm ci` for reproducible installation.
 
-Verified on 2026-11-29 with Node 24: migrations, seed, all public live-data routes and all 57 integration/unit tests passed against SQLite and a temporary UTF-8 PostgreSQL 17 instance. PostgreSQL was started only for verification; local development defaults to SQLite. See [verification/checks.json](verification/checks.json).
+The v2 verification record is in [verification/checks.json](verification/checks.json). Public data routes are checked against live providers separately from deterministic integration tests; the PostgreSQL checks use a temporary UTF-8 PostgreSQL 17 instance. Local development defaults to SQLite.
 
 ## Every endpoint with curl
 

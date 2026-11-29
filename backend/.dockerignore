@@ -1,0 +1,9 @@
+node_modules
+dist
+coverage
+.env
+*.db*
+.test-*
+.verification-tools
+verification/v2-raw
+prisma/.generated

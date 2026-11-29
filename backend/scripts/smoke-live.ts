@@ -18,6 +18,21 @@ try {
     '/currency',
     '/markets?symbols=TAL1T,LHV1T,CPA1T',
     '/nameday',
+    '/news?region=world&limit=2',
+    '/news/stories?limit=2',
+    '/news/trending',
+    '/search?q=Eesti',
+    '/electricity/appliances',
+    '/electricity/cost?kwh=2&durationMinutes=90',
+    '/electricity/stats?period=week',
+    '/markets/search?q=apple',
+    '/markets/AAPL?range=1M',
+    '/currency/convert?from=EUR&to=USD&amount=10',
+    '/currency/history?code=USD&days=30',
+    '/weather/compare?cities=tallinn,tartu',
+    '/transport/stops?q=Estonia',
+    '/transport/departures?stopId=1627',
+    '/calendar/today',
   ]) {
     const result = await request(app).get('/api/v1' + path);
     console.log(

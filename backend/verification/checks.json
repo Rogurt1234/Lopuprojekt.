@@ -1,10 +1,11 @@
 {
   "date": "2026-11-29",
+  "version": "2.0.0",
   "node": "24.21.0",
   "sqlite": {
     "migration": "passed",
     "seed": "passed",
-    "tests": 57,
+    "tests": 102,
     "failed": 0,
     "livePublicRoutes": "passed"
   },
@@ -13,14 +14,30 @@
     "encoding": "UTF8",
     "migration": "passed",
     "seed": "passed",
-    "tests": 57,
+    "tests": 102,
     "failed": 0,
     "livePublicRoutes": "passed"
   },
-  "mockServer": "startup and HTTP request passed",
+  "mockServer": "source and compiled startup, login, portfolio, admin, digest and OpenAPI HTTP checks passed",
+  "liveHistoricalElectricity": {
+    "tests": 1,
+    "failed": 0,
+    "date": "2026-11-27",
+    "slotsCompared": 96
+  },
+  "serviceCoverage": {
+    "linesPct": 96.32,
+    "statementsPct": 94.61,
+    "functionsPct": 98.07,
+    "branchesPct": 82.21,
+    "requiredPct": 80
+  },
+  "documentedHttpOperations": 57,
   "typecheck": "passed",
   "build": "passed",
   "format": "passed",
   "npmAudit": { "vulnerabilities": 0 },
-  "globalMarkets": "Provider adapters tested with mocked upstream responses; Alpha Vantage IBM public demo verified. Live authenticated tickers require a user-supplied API key."
+  "globalMarkets": "Nasdaq Baltic, Yahoo chart/history and CoinGecko verified live. Keyed Finnhub/Alpha Vantage adapters have deterministic provider tests; Alpha Vantage IBM public demo verified.",
+  "docker": "Dockerfile and Compose provided; YAML parsed in tests. Docker CLI/daemon unavailable, so image execution was not tested.",
+  "ci": "GitHub Actions workflow provided and YAML parsed locally; no remote CI execution claimed."
 }

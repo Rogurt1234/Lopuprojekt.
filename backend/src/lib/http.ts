@@ -1,6 +1,7 @@
 import { setTimeout as delay } from 'node:timers/promises';
 import { config } from '../config.js';
 import { logger } from '../logger.js';
+import { recordUpstream } from '../services/monitoring.js';
 
 export class UpstreamError extends Error {
   constructor(
@@ -29,6 +30,7 @@ async function fetchResource<T extends { length: number }>(
       }
       const body = await read(response);
       if (body.length > 5_000_000) throw new UpstreamError(host);
+      await recordUpstream(host, true);
       return body;
     } catch (error) {
       const retryable =
@@ -37,6 +39,7 @@ async function fetchResource<T extends { length: number }>(
         error.status === 429 ||
         error.status >= 500;
       if (!retryable || attempt === config.HTTP_RETRIES) {
+        await recordUpstream(host, false);
         logger.warn(
           { host, attempt, status: error instanceof UpstreamError ? error.status : undefined },
           'Upstream request failed',

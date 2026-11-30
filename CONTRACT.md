@@ -1,3 +1,69 @@
+# Hommik API contract v5
+
+## v5: final electricity prices and global viewports
+
+This revision is documented before implementation. Base URL is still `/api/v1`; errors and freshness metadata retain the previous conventions. Rates below are selected from dated database rows, never numeric constants in pricing logic. Dates are half-open `[validFrom,validTo)` and interpreted by the electricity slot instant; operator clock rules use their named IANA time zone, including DST and Estonian public holidays. Missing mandatory tariffs return 503 `TARIFF_UNAVAILABLE` and a contextual server warning, rather than a made-up final price.
+
+```ts
+type EnergySettings = {
+  operator: string; package: string; fuseAmps: number; phaseCount: 1|3;
+  contract: 'spot'|'fixed'; sellerMarginCentsKwh: number;
+  fixedPriceCentsKwh: number|null; monthlyConsumptionKwh: number|null; showVat: true;
+};
+type TariffComponent = {
+  id:string; code:'renewable'|'supplySecurity'|'balancing'|'excise'|'vat';
+  name_et:string; name_en:string; unit:'c/kWh'|'€/month'|'%';
+  valueExVat:number; validFrom:Timestamp; validTo:Timestamp|null; sourceUrl:string;
+};
+type NetworkRule = {
+  months:number[]; weekdays:number[]; from:string; to:string;
+  clock:'local'|'standard'; holidays:boolean;
+};
+type NetworkTariff = {
+  id:string; operator:string; operatorName:string; package:string; packageName:string;
+  dayRate:number; nightRate:number; peakRate:number|null; weekendPeakRate:number|null;
+  monthlyFee:{phaseCount:1|3;fromAmps:number;toAmps:number;fixedEur:number;perAmpEur:number}[];
+  rules:{timezone:string;day:NetworkRule[];peak:NetworkRule[];weekendPeak:NetworkRule[]};
+  validFrom:Timestamp;validTo:Timestamp|null;sourceUrl:string;approvedSourceUrl:string;
+};
+type PriceBreakdown = {energy:number;sellerMargin:number;network:number;renewable:number;supplySecurity:number;balancing:number;excise:number;vat:number};
+type FinalSlot = {
+  from:Timestamp;to:Timestamp;spotCentsKwh:number;breakdown:PriceBreakdown;
+  finalCentsKwh:number;networkPeriod:'day'|'night';networkBand:'day'|'night'|'peak'|'weekend-peak';
+  price:number;priceEurMwh:number;priceCentsKwh:number;priceCentsKwhWithVat:number;
+};
+```
+
+All energy-setting prices and network rates are **excluding VAT**, in cents/kWh. `phaseCount` is explicit because fuse-based monthly charges can differ for one- and three-phase connections; default is 3. Default guest/account settings: Elektrilevi `elektrilevi`, package `vork-2`, 25 A, spot, zero seller margin, no fixed price or assumed monthly consumption, VAT shown. A fixed contract requires `fixedPriceCentsKwh`. The VAT row uses unit `%` and `valueExVat` as percentage points; the extra unit is necessary to represent a tax rate correctly. Other component rows use `c/kWh`. No business exemptions, solar netting or seller monthly subscriptions are implied.
+
+- `GET /me/energy-settings` → `EnergySettings` (requires login).
+- `PUT /me/energy-settings` partial `EnergySettings` → the updated complete settings; requires login. Unknown/inactive operator/package/fuse combinations are 400, invalid fixed-price settings 400. Account settings are the source for electricity REST, previews, alerts and paired displays.
+- `GET /electricity/tariffs?at=ISO8601` → `{components:TariffComponent[],networks:NetworkTariff[],updatedAt,stale:false}`; default now, public reference catalog.
+- `POST /admin/tariffs/components` → 201 `{component:TariffComponent}`. Body is the component without `id`, plus optional `supersedePrevious:boolean=false`. Admin only; overlapping periods are 409. Superseding atomically closes the immediately preceding row at the new start.
+- `POST /admin/tariffs/network` → 201 `{tariff:NetworkTariff}`. Body is the network tariff without `id`, plus the same superseding option. Admin only; rules, effective dates, rates and source URLs are validated. Historical rows are retained.
+- `GET /electricity?day=today|tomorrow` retains `{area:'ee',unit:'EUR/MWh',resolutionMinutes,vatRate,current,prices,hourlyAverage,cheapestWindow,available,updatedAt,stale}`; current/prices/hourlyAverage are now `FinalSlot` values. It adds `energySettings:EnergySettings` and `monthlyFixedCosts:{networkExVatEur:number,vatEur:number,totalEur:number}` for the selected package/fuse at the selected day. VAT is applied once to the sum of all seven ex-VAT variable components, including negative energy. Monthly network charges are shown separately and never silently divided into the slot price. `networkBand` exposes peak exceptions; a weekend peak can have `networkPeriod:'night'` but a separately priced band.
+- `cheapestWindow` keeps its previous fields and adds `{avgFinalCentsKwh:number,avgBreakdown:PriceBreakdown}`. Selection uses duration-weighted **final** prices over consecutive slots. Its legacy spot-price aliases still describe the exchange price in the chosen window, and never mean a second VAT addition to `avgFinalCentsKwh`. `/electricity/window` uses the same selection and adds those two fields to its existing response.
+- Legacy slot aliases remain exchange-only: `price`/`priceEurMwh` are EUR/MWh; `priceCentsKwh` is spot ex-VAT; `priceCentsKwhWithVat` is spot with that slot's VAT. Applications must use `finalCentsKwh` for the payable variable price. Fixed contracts use the configured fixed ex-VAT energy component while retaining the real market reference in `spotCentsKwh`.
+- `GET /electricity/monthly-estimate?month=YYYY-MM` → `{month:string,consumptionKwh:number,estimated:true,assumptions:string[],spotReference:{from:Timestamp,to:Timestamp,avgSpotCentsKwh:number,observedSlots:number},breakdownEur:PriceBreakdown,networkFixedExVatEur:number,networkFixedVatEur:number,totalEur:number,updatedAt,stale}`. Login is optional; a configured monthly consumption is required, otherwise 400 `CONSUMPTION_REQUIRED`. Consumption is assumed uniform over actual local calendar durations, not an invented meter profile. Observed real spot history supplies an explicitly labeled reference for unobserved slots; this is an estimate, never a forecast or actual invoice. Variable VAT is in `breakdownEur.vat`; fixed VAT is separate. Sum rounding happens at invoice-category boundaries, not at every intermediate kWh component.
+
+The seed stores verified official 2026 fee and operator price-list facts with source URLs and verification evidence. Conflicting dated publications must be reconciled against the current EMTA rate table/law; an older announcement is not sufficient to impose a later tax increase. New rates can begin mid-year. The electrician/household comparison report includes at least five independently calculated slots, including weekend, negative-price and DST cases, and records the exact Elektrikell comparison or its availability limitations.
+
+### Global traffic and map rendering
+
+All Baltic-only viewport restrictions are removed. A missing bbox means `[-180,-90,180,90]`; positive-area WGS84 boxes and existing date-range rules remain. Queries crossing the antimeridian use two boxes. Source coverage is disclosed: accepting a global bbox does not fabricate detections in uncovered areas or turn regional infrastructure references into surveyed global assets.
+
+- `GET /layers/:id?bbox=&zoom=&from=&to=&limit=` retains `GeoCollection`, adding `rendering:{zoom:number,mode:'grid'|'features',cellSizeDegrees:number|null,pointCount:number}`. Zoom is 0–22, default 2. At zoom <5, point traffic is returned as grid-cell polygon features with `properties.data={aggregate:true,count:number,dominantType:string,types:Record<string,number>,cell:BBox}`. Cell IDs are stable for layer/zoom/grid coordinates. At zoom ≥5, individual features are capped at 5,000, ordered by severity, most recent observation, then ID. Truncation remains explicit. Low-zoom snapshots are cached in memory and published atomically so a world view never serializes tens of thousands of raw positions.
+- Ships subscribe to the global AISStream bbox. In memory, one position per MMSI is retained, including `{mmsi,name,shipType,flag:string|null,speedKnots,heading:number|null,course:number|null}`. Flag derives from a cited MID registry when available and is null otherwise. Positions silent for >60 minutes are purged; persistent snapshots run every five minutes. Coordinate-free chokepoint/hour presence supports seven-day statistics. Receiver coverage remains incomplete and the free server key is never sent to clients.
+- Flights use OpenSky global state vectors, cache 60 seconds and expose the source observation time. `OPENSKY_CLIENT_ID`/`OPENSKY_CLIENT_SECRET` enable current OAuth client credentials; legacy passwords are not treated as an entitlement. Daily credits, Retry-After and source quotas override cache expiry. **OpenSky's current operational terms require a written license for a live product**: `OPENSKY_LICENSED=true` records that configuration. Without it, the adapter is unavailable with `LICENSE_REQUIRED`, not silently enabled or replaced with fixtures. [Official terms](https://opensky-network.org/about/terms-of-use), [API documentation](https://openskynetwork.github.io/opensky-api/rest.html).
+- `/stream?bbox=&zoom=` adds viewport-limited `positions.updated` messages, at most one batch per second per connection. Payload `{layer:'ships'|'flights',collection:GeoCollection,reset:boolean,updatedAt,stale}`. Positions are volatile snapshots: on reconnect, a fresh reset snapshot is sent for the current viewport; durable news/price/alert replay still follows Last-Event-ID. A stream without bbox does not subscribe to high-volume position batches. Public position data never includes another user's alerts.
+- `GET /presets` → `{presets:{id:'baltic'|'europe'|'middle-east'|'east-asia'|'americas'|'world',name_et:string,name_en:string,bbox:BBox,zoom:number}[],updatedAt,stale:false}`.
+- `GET /chokepoints` → `{chokepoints:{id:string,name_et:string,name_en:string,geometry:Geometry,currentVesselCount:number,average7d:number|null,observedHours:number,complete7d:boolean,updatedAt:Timestamp}[],available:boolean,updatedAt,stale}`. Suez, Panama, Hormuz, Malacca, Bab-el-Mandeb, Bosporus, Danish straits and Gulf of Finland use cited schematic geographic polygons. The average is computed from actual retained hourly snapshots; missing history stays null/incomplete, not a fictional seven-day average.
+- News-source coverage expands with verified Asia/Africa/Latin America/Oceania feeds. Existing outlet deduplication, geotagging and personal filters still apply. Dead/restricted feeds are replaced with a verified publisher feed and attribution is retained in the source catalog.
+
+Global scene/load tests exercise at least 50,000 synthetic traffic positions **only in isolated test/mock paths**, validate aggregation/bbox caps and measure warmed world-zoom HTTP latency against the 300 ms target. Production warm-up, source availability and test-machine characteristics are recorded separately.
+
+---
+
 # Hommik API contract v4
 
 ## v4: map layers, Baltic Sea, countries, signals, rules and history

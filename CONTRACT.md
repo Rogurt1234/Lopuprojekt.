@@ -1,4 +1,215 @@
-# Hommik API contract v3
+# Hommik API contract v4
+
+## v4: map layers, Baltic Sea, countries, signals, rules and history
+
+This section is written before endpoint implementation. Base URL remains `/api/v1`. Existing v3 endpoints remain supported, with the explicit extensions below. JSON numbers are unformatted; timestamps are ISO 8601 UTC. Errors remain `{error:{code:string,message:string}}`. A missing key, an unavailable provider or an unverified observation never produces fixture data in real mode. Optional unavailable sources return a valid empty/null result with `available:false`; cached real observations may be returned with `stale:true`. Empty successful feeds are available, not errors. Mock mode supplies all endpoints without network access.
+
+### Geographic types, filters and layer API
+
+`LayerId = 'earthquakes'|'natural'|'disasters'|'wildfires'|'news-events'|'conflict'|'weather-alerts'|'flights'|'ships'|'cables'|'energy'`.
+
+`BBox=[west,south,east,north]`, WGS84 longitude/latitude, finite numbers, -180≤west<east≤180 and -90≤south<north≤90. Antimeridian-crossing boxes require two requests. Query encoding is `bbox=west,south,east,north`. `from`/`to` accept timestamps or dates (dates mean UTC midnight); intervals are `[from,to)`, maximum 366 days. Default is the last 24 hours; static/ongoing features overlap that interval. `from>=to` is 400. Historical queries read retained observations, not an assertion that a complete upstream archive has been imported. Layer geometry filtering uses intersecting geometry bounding boxes. Coordinates use `[lon,lat]`, never `[lat,lon]`.
+
+```ts
+type Geometry =
+  | { type: "Point"; coordinates: [number, number] }
+  | { type: "MultiPoint" | "LineString"; coordinates: [number, number][] }
+  | { type: "MultiLineString" | "Polygon"; coordinates: [number, number][][] }
+  | { type: "MultiPolygon"; coordinates: [number, number][][][] };
+type GeoFeature = {
+  type: "Feature";
+  id: string;
+  geometry: Geometry;
+  properties: {
+    id: string;
+    layer: LayerId;
+    title: string;
+    severity: number;
+    startedAt: Timestamp;
+    updatedAt: Timestamp;
+    source: string;
+    sourceUrl: string;
+    data: Record<string, JSONValue>;
+  };
+};
+type GeoCollection = {
+  type: "FeatureCollection";
+  features: GeoFeature[];
+  bbox?: BBox;
+  layer: LayerId | null;
+  query: { bbox: BBox | null; from: Timestamp; to: Timestamp };
+  total: number;
+  limit: number;
+  truncated: boolean;
+  coverage: { earliest: Timestamp | null; latest: Timestamp | null };
+  available: boolean;
+  attribution: string;
+  updatedAt: Timestamp;
+  stale: boolean;
+};
+type Layer = {
+  id: LayerId;
+  name_et: string;
+  name_en: string;
+  category: string;
+  updateInterval: number;
+  attribution: string;
+  available: boolean;
+  sourceIds: string[];
+};
+```
+
+`JSONValue` is JSON null/boolean/number/string/array/object. Common feature metadata lives in GeoJSON `properties` so map renderers retain it; provider-specific properties are `properties.data`. GeoJSON `bbox`, when present, encloses the returned geometries and may have zero width/height for a point; query boxes require positive width/height. Severity is an application display score, not an official warning scale. Polygon rings are closed. Point collections use two-dimensional coordinates.
+
+- `GET /layers` → `{layers:Layer[],updatedAt,stale}`. `updateInterval` is seconds; zero means a static reference layer. Availability reflects configuration and the latest source attempt. Cached/history features may remain readable while a layer is unavailable.
+- `GET /layers/:id?bbox=&from=&to=&limit=1000` → `GeoCollection`; limit 1–5000, deterministic severity/time/id order, `truncated` explicitly marks a limited result. Unknown layer: 404 `LAYER_NOT_FOUND`.
+- Flights require a bbox wholly inside `[14,53,32,66]`; missing/oversized boxes return 400 `FLIGHT_BBOX_REQUIRED`/`BBOX_TOO_LARGE` before any external call. Responses cache 30 seconds. The free replacement provider has a 500-request/day anonymous budget: a persisted shared daily budget and minimum 180-second refresh interval take precedence over cache expiry. Cached observations disclose age and staleness; no global aircraft download. A free higher-quota key can be configured explicitly.
+- Ships cover the Baltic bbox `[9,53,32,66]` only. Default reads return the latest position per vessel. Positions older than 30 minutes are excluded and purged; ship position history is deliberately limited to that retention. Distinct-vessel/type presence records, without position tracks, last 25 hours for traffic statistics. Flights retain sampled observations for 24 hours. Other dynamic history starts when ingestion starts.
+- Conflict features are **country/day aggregates**, rendered as country polygons/multipolygons, never individual incident pins. `data` includes `{iso2,date,eventCount,topHeadlines:{title:string|null,url:string,articleId:string|null}[],sampled:true}`. GDELT counts are machine-coded observed reports from collected export files, not verified incident/casualty totals. Missing RSS headline matches remain null; headlines are not invented from URLs.
+- Cables include Estlink 1/2, Balticconnector, EE–FI telecom connections and landing regions. Energy includes Baltic plants, substations and power interconnectors. Static routes are explicitly schematic connections between referenced terminal regions (`data.geometryAccuracy:'schematic-regional-marker'`), not surveyed cable tracks or navigation data. Where a precise site coordinate was not verified, substation and plant markers use a clearly labeled town region. `startedAt='1970-01-01T00:00:00Z'` is a timeless-reference sentinel, not a construction date. No paid TeleGeography geometry is copied.
+- Severity mappings: USGS `clamp(magnitude×12.5,0,100)`; GDACS green/orange/red = 25/60/90; CAP minor/moderate/severe/extreme = 25/50/75/100. EONET uses category weights; FIRMS uses fire radiative power and clustered detection count. These are documented heuristic display scores. Ships/static assets default to zero; news uses existing event importance.
+- The `natural` layer prefers NASA EONET and its cached real observations. During NASA outages with no cached EONET data, GDACS storm/flood/volcano/wildfire/drought alerts provide a free, explicitly credited fallback (`properties.source='gdacs'`, `data.fallbackFor='eonet'`). NASA's source health remains unavailable. GDELT can publish a manifest before its export is reachable; ingestion checks at most eight preceding 15-minute exports and records the actual file and observation time.
+
+### Baltic Sea
+
+- `GET /baltic/interconnectors` → `{interconnectors:{id:'estlink-1'|'estlink-2'|'ee-lv',name,from:'EE',to:'FI'|'LV',flowMw:number|null,nominalCapacityMw:number|null,capacityExportMw:number|null,capacityImportMw:number|null,status:'normal'|'reduced'|'outage'|null,statusBasis:string,observedAt:Timestamp|null,available:boolean}[],source:string,sourceUrl:string,available:boolean,updatedAt,stale}`. Positive flow is export from Estonia; negative is import. Per-cable measured Estlink flows come from Elering, not an allocation of the aggregate. Border capacities are not silently divided between cables. Unknown per-link capacity/status stays null; zero flow alone never establishes an outage. Status is inferred only from an identified capacity/outage observation, with `statusBasis` explaining its scope.
+- `GET /baltic/grid` → `{country:'EE',observedAt:Timestamp|null,productionMw:number|null,consumptionMw:number|null,importMw:number|null,exportMw:number|null,systemBalanceMw:number|null,mix:{id,name_et,name_en,mw:number,derived:boolean}[],source,sourceUrl,available,updatedAt,stale}`. Mix includes only observed categories and labeled arithmetic residuals, not invented fuel breakdowns. Border exchange and grid balance may have different observation times; `observedAt` is the system observation time.
+- `GET /baltic/incidents` → `{incidents:{id,title,assetIds:string[],startedAt:Timestamp,endedAt:Timestamp|null,severity:number,status:'historical'|'reported',source,sourceUrl,articleIds:string[],location:{name,lat,lon}|null}[],available,updatedAt,stale}`. Historical seed entries have cited factual sources. News matches need asset-name/context matches and incident language; they are reports, not independent confirmation or attribution of responsibility.
+- `GET /baltic/ships` → `{area:'gulf-of-finland',from:Timestamp,to:Timestamp,totalVessels:number,byType:{code:number|null,name_et,name_en,count:number}[],coverageStartedAt:Timestamp|null,complete24h:boolean,available,updatedAt,stale}`. Counts distinct vessels observed inside `[22,59,31,61]` in the last 24 hours. Unknown vessel types are explicit. `complete24h:false` covers startup, gaps and missing keys; zero observations are not claimed to prove no vessels.
+
+### Country pages
+
+```ts
+type SectionMeta = { available: boolean; updatedAt: Timestamp; stale: boolean };
+type Indicator = {
+  id: string;
+  name: string;
+  unit: string;
+  values: { year: number; value: number | null }[];
+};
+type CountryPage = {
+  iso2: string;
+  name_et: string;
+  name_en: string;
+  profile: {
+    capital: string | null;
+    population: number | null;
+    populationYear: number | null;
+    currencies: { code: string; name: string | null }[];
+    languages: string[];
+    flagSvgUrl: string | null;
+    lat: number;
+    lon: number;
+    source: string;
+    sourceUrl: string;
+  } & SectionMeta;
+  indicators: {
+    items: Indicator[];
+    source: string;
+    sourceUrl: string;
+  } & SectionMeta;
+  exchangeRate: {
+    base: "EUR";
+    code: string | null;
+    rate: number | null;
+    date: Date | null;
+    source: string;
+  } & SectionMeta;
+  weather: {
+    capital: string | null;
+    tempC: number | null;
+    windMs: number | null;
+    code: number | null;
+    description_et: string | null;
+    description_en: string | null;
+    observedAt: Timestamp | null;
+    source: string;
+  } & SectionMeta;
+  events: Event[];
+  layers: GeoCollection;
+  estonia: {
+    trade: {
+      year: number | null;
+      exportsEur: number | null;
+      importsEur: number | null;
+      source: string;
+      sourceUrl: string;
+    } & SectionMeta;
+    travelAdvisory: {
+      exists: boolean | null;
+      title: string | null;
+      url: string | null;
+      source: string;
+    } & SectionMeta;
+  };
+  available: boolean;
+  updatedAt: Timestamp;
+  stale: boolean;
+};
+```
+
+- `GET /countries/:iso2` → `CountryPage`; case insensitive ISO2, 404 `COUNTRY_NOT_FOUND` when unknown. Includes up to ten top events and 100 active retained layer features associated with that country. Source-provided country tags take precedence; otherwise simplified Natural Earth boundaries assign point/geometry countries. This is not a precise cadastral/coastline test. Stable profile, World Bank indicators, trade and advisory metadata cache 24h; capital weather caches 15m and events/layers are composed from current stored observations. World Bank series are GDP (current USD), real GDP growth %, CPI inflation % and unemployment %, latest five available years with nulls retained. Population uses World Bank's latest available value. EUR identity is 1; unsupported ECB currencies return null. Trade with Estonia is not applicable to Estonia itself and returns unavailable/null without an upstream failure. Advisory presence is not a risk rating and an unavailable source yields `exists:null`.
+- `GET /countries/:iso2/timeline?from=&to=&limit=100` → `{iso2,from:Timestamp,to:Timestamp,events:Event[],news:Article[],truncated:boolean,available,updatedAt,stale}`; limit 1–500 per list. Uses event start/publication timestamps and stored country tags, descending time/id, not current-ranking pagination. Historical scope follows the shared range rules.
+
+### Signals
+
+- `GET /signals/central-banks` → `{banks:{id:'ecb'|'fed'|'boe',name:string,rates:{id:string,name:string,ratePct:number,from:Date|null}[],nextMeeting:Date|null,meetingSourceUrl:string,available,source:string,sourceUrl:string,updatedAt,stale}[],available,updatedAt,stale}`. Fed target lower/upper bounds remain a range. Rate from is the date of the source row: a daily observation date for ECB and a listed change date for Fed/BoE; it is not a fabricated ECB policy-change date. Meeting dates come from published official calendars; missing/unparseable dates are null, never projected from a meeting cadence. Cache six hours.
+- `GET /signals/commodities` → `{items:{id:'brent'|'ttf'|'gold'|'wheat',symbol,name_et,name_en,price:number|null,currency,unit,changePct:number|null,observedAt:Timestamp|null,available,source,sourceUrl,attribution,updatedAt,stale}[],available,updatedAt,stale}`. Free chart observations for Brent, Dutch TTF, gold and wheat **futures**, with currency/units and exchange quote time; not an assertion of physical spot prices. Cache five minutes.
+- `GET /signals/predictions` → `{markets:{id:string,provider:'polymarket'|'manifold',title:string,probability:number,change7d:number|null,observedAt:Timestamp}[],informationalOnly:true,attribution:string,available,updatedAt,stale}`. Probability and change are fractions (0.03 change = 3 percentage points). Only selected world-event binary markets; no betting/deposit/trade links or transaction endpoints. The verified free Manifold API is the default replacement for Polymarket connection failures in this environment. `PREDICTIONS_PROVIDER=polymarket` enables the public Polymarket adapter, with labeled Manifold fallback. Missing seven-day baselines stay null. Cache 15m.
+- `GET /signals/macro?region=ee|eu` → `{region:'ee'|'eu',geo:'EE'|'EU27_2020',indicators:{id:'inflation'|'unemployment'|'gdp-growth',name_et,name_en,unit:string,frequency:'month'|'quarter',values:{period:string,value:number|null}[],available,updatedAt,stale}[],source:'Eurostat',sourceUrl:string,available,updatedAt,stale}`. Default ee; last 12 monthly / 8 quarterly observations. GDP uses quarter-on-quarter seasonally/calendar-adjusted real growth, unemployment harmonized seasonally adjusted %, inflation all-items HICP annual %. Reference period is always returned; a discontinued series is never labeled current. Cache six hours. HTML outage pages with HTTP 200 fail validation.
+
+### Alert rules and private notifications
+
+`AlertRule={id:string,type:'layer'|'country'|'keyword'|'interconnector'|'price',params:RuleParams,minSeverity:number,enabled:boolean,createdAt:Timestamp,updatedAt:Timestamp,lastEvaluatedAt:Timestamp|null}`; severity is 0–100. `RuleParams` is discriminated by rule type:
+
+- layer: `{layer:LayerId,bbox?:BBox}`;
+- country: `{iso2:string}`;
+- keyword: `{keyword:string}` (2–100 characters; matches normalized stored feature/news text);
+- interconnector: `{id:'estlink-1'|'estlink-2'|'ee-lv',statuses:('reduced'|'outage')[]}`;
+- price: `{kind:'market',symbol:string,direction:'above'|'below',threshold:number}` or `{kind:'electricity',direction:'above'|'below',threshold:number}`. Market thresholds use listing currency; electricity thresholds use EUR cents/kWh including configured VAT. Price matches have severity 100; reduced/outage interconnector matches have severity 60/100. Unknown/stale current prices or unknown status do not trigger.
+
+- Authenticated `GET /me/alert-rules` → `{rules:AlertRule[],updatedAt,stale:false}`.
+- Authenticated `POST /me/alert-rules` accepts `{type,params,minSeverity?:number,enabled?:boolean}` → 201 `{rule:AlertRule}`; defaults 50/true; maximum 100 rules per user.
+- Authenticated `PUT /me/alert-rules` accepts `{id:string,type?,params?,minSeverity?,enabled?}` → `{rule:AlertRule}`; partial update, resulting params must match resulting type.
+- Authenticated `DELETE /me/alert-rules` accepts `{id:string}` → 204. Owner scoped; unknown/foreign ID returns 404.
+- Conventional member aliases: authenticated `PUT /me/alert-rules/:id` accepts the same partial fields without body id → `{rule}`; authenticated `DELETE /me/alert-rules/:id` → 204.
+- Existing authenticated `GET /me/notifications` remains `{notifications:Notification[],updatedAt,stale}`. V4 extends each `Notification` to `{id,type:'electricity'|'layer'|'country'|'keyword'|'interconnector'|'price',title,body,createdAt,readAt:Timestamp|null,alertId:string|null,ruleId:string|null,severity:number|null,data:Record<string,JSONValue>|null}`. Existing electricity notifications have null new fields. Existing PATCH read behavior is retained with this same DTO.
+- Authenticated `POST /me/notifications/:id/read` → `{notification:Notification}`; idempotent, owner scoped, unknown/foreign ID 404.
+- Every five minutes a recorded job evaluates enabled rules. New layer/news matches must be observed after rule creation. Deduplication persists across restarts; a price/status rule rearms after an observed nonmatching state, rather than alerting on every poll. Repeated feature matches do not resend unless severity moves into a higher band. Inbox persistence precedes optional Web Push; delivery failure leaves the inbox intact.
+- `/stream` adds `alert.triggered` → `{ruleId:string,notification:Notification,updatedAt:Timestamp,stale:false}`. These frames are **recipient private**, including durable replay: unauthenticated/other-user streams never receive them. Public v3 frames remain public. Deleting a user removes private stream records.
+
+### Time travel and source health
+
+- Existing `GET /events` adds `from`/`to`, filtering event `startedAt` in `[from,to)`. Existing `since` still filters `updatedAt`; its implicit 24h default applies only when no historical range is supplied. Existing response shape is unchanged.
+- `GET /timeline/summary?from=&to=&bucket=hour|day` → `{from:Timestamp,to:Timestamp,bucket:'hour'|'day',buckets:{from:Timestamp,to:Timestamp,counts:Record<LayerId,number>}[],available,updatedAt,stale}`. Default day/last 24h; maximum 31 days for hourly and 366 days for daily. Dense UTC buckets include zeros for every layer and count retained feature starts/observations once, not each refresh. Static assets count at their documented reference start. Ephemeral flight/ship retention also limits their historical histogram.
+- `/health` retains all existing fields and adds `dataSources:{id,name,available:boolean,configured:boolean,lastAttemptAt:Timestamp|null,lastSuccessAt:Timestamp|null,lastError:string|null,attribution:string,licenseUrl:string}[]`. Missing optional keys are explicit, not provider successes. Every source module uses bounded requests/reconnect, retry/backoff, persistent cache/real fallback, provenance and a health record. A valid empty feed is distinct from a failed fetch. Rate budgets/cooldowns persist so restarting cannot reset a provider quota.
+
+### Sources, access and attribution (v4)
+
+Endpoint checks include content/shape, not just HTTP status. Verification results are retained in `backend/verification/upstreams-v4.json` and the release report. Licenses below apply to data, separately from application code. Keep attribution visible with layers/panels and retain database-license notices with redistributed extracts. No commercial-data permission is inferred merely from a public URL.
+
+| Source / selected access                                                                                                                                                                                                                                                                                                                          | Access and reuse requirements                                                                                                                                                                                                                                                                                                                                                                                                          |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [USGS GeoJSON](https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php), `.../summary/all_day.geojson` (verified JSON)                                                                                                                                                                                                                      | US government public-domain earthquake data; credit U.S. Geological Survey, link original event. [USGS copyright](https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits). Five-minute shared cache.                                                                                                                                                                                                        |
+| [NASA EONET v3](https://eonet.gsfc.nasa.gov/docs/v3), `api/v3/events` (initially verified JSON; final probe HTTP 500, credited GDACS fallback)                                                                                                                                                                                                    | NASA metadata is openly available; credit NASA EONET and linked original event sources, whose own rights still apply. [Disclaimer](https://eonet.gsfc.nasa.gov/docs/v3#disclaimer). Fifteen-minute cache.                                                                                                                                                                                                                              |
+| [GDACS](https://www.gdacs.org/gdacsapi/swagger/index.html), `api/events/geteventlist/MAP?eventtype=EQ` and separate TC/FL/VO/WF/DR requests (verified)                                                                                                                                                                                            | Free; acknowledge “Global Disaster Awareness and Coordination System, GDACS”. [Terms](https://www.gdacs.org/documents/2025/GDACS_Terms_of_use_Mar_25.pdf); alerts are advisory and not a replacement for national authorities. Multi-type MAP requests are invalid; fetch types separately.                                                                                                                                            |
+| [NASA FIRMS](https://firms.modaps.eosdis.nasa.gov/api/area/), VIIRS CSV area API                                                                                                                                                                                                                                                                  | Free registered `FIRMS_MAP_KEY` required; documentation verified, authenticated data cannot be verified without a key. NASA/LANCE/FIRMS acknowledgement and [data citation](https://www.earthdata.nasa.gov/data/tools/firms/citation) required. No anonymous fake detections. Fifteen-minute global shared cache; cluster detections rather than treating every pixel as a separate incident.                                          |
+| [GDELT exports](https://data.gdeltproject.org/gdeltv2/lastupdate.txt) (verified manifest)                                                                                                                                                                                                                                                         | Free/unrestricted data reuse with citation/link to [GDELT Project terms](https://www.gdeltproject.org/about.html). Download the listed small event export or at most eight preceding 15-minute exports if it is not published yet; validate hostname/path, deduplicate event IDs and aggregate country/day. Respect original publisher rights for linked headlines. Fifteen-minute shared ingestion.                                   |
+| [Estonian Environment Agency warnings](https://www.ilmateenistus.ee/ilma_andmed/xml/hoiatus.php) and [Meteoalarm feeds](https://feeds.meteoalarm.org/) (verified country Atom/CAP feeds)                                                                                                                                                          | Credit Keskkonnaagentuur and originating national meteorological services/EUMETNET. Meteoalarm [CC BY 4.0 license and API portal](https://api.meteoalarm.org/) and [terms](https://meteoalarm.org/en/live/page/terms-and-conditions) apply; retain source, issue/expiry times, severity and attribution, do not claim to issue official warnings. Europe-wide guessed Atom URL was 404; use published country feeds. Ten-minute cache. |
+| Flights: [adsb.lol API](https://www.adsb.lol/docs/open-data/api), bounded `/v2/point/lat/lon/radius` (verified)                                                                                                                                                                                                                                   | ODbL 1.0: credit adsb.lol contributors, link license, share-alike duties for redistributed adapted databases. Anonymous 500/day; optional free key, no quota evasion. [OpenSky terms](https://opensky-network.org/about/terms-of-use) require written permission for operational REST use; OpenSky is replaced rather than silently relying on educational exemption.                                                                  |
+| Ships: [AISStream documentation](https://aisstream.io/documentation), `wss://stream.aisstream.io/v0/stream`                                                                                                                                                                                                                                       | Free registered `AISSTREAM_KEY` required; docs/protocol verified, authenticated feed cannot be verified without a key. Provider terms apply; no blanket open-data redistribution license is asserted. Credit AISStream and review its current API terms before public redistribution. Subscribe only to the Baltic rectangle, authenticate server-side, minimize stored positions and respect connection limits.                       |
+| Static cables/energy: operator facts (Elering/Gasgrid/telecom operators), [OpenStreetMap](https://www.openstreetmap.org/copyright) terminal/plant locations                                                                                                                                                                                       | Credit operators for reference facts and © OpenStreetMap contributors; OSM-derived reference databases/extracts retain ODbL 1.0 terms. Schematic lines are identified as such. TeleGeography's freely visible map does not grant a free geometry redistribution license and is not imported.                                                                                                                                          |
+| [Natural Earth boundaries](https://www.naturalearthdata.com/about/terms-of-use/), 1:110m admin-0 GeoJSON (verified)                                                                                                                                                                                                                               | Public domain; attribution retained voluntarily. Simplified boundaries omit some small territories and are not navigation/cadastral boundaries. Existing country/city gazetteer attribution remains in force.                                                                                                                                                                                                                          |
+| [Elering Live](https://dashboard.elering.ee/), `/api/transmission/cross-border/latest`, `/api/system/with-plan` (verified JSON)                                                                                                                                                                                                                   | Free public access; credit Elering AS, preserve observation time and units. Provider terms apply; no unrestricted commercial redistribution license is asserted. Border capacity observations are kept separate from nameplate ratings. Five-minute shared cache.                                                                                                                                                                      |
+| Country facts: [mledoze countries](https://github.com/mledoze/countries) + [World Bank API](https://api.worldbank.org/v2/) (verified)                                                                                                                                                                                                             | Country reference database ODbL 1.0; World Bank generally CC BY 4.0, subject to indicator-specific metadata/third-party exceptions and [additional terms](https://data.worldbank.org/summary-terms-of-use). Credit both. REST Countries v3 returns a deprecation object (HTTP 200), and is replaced; no paid v5 assumption. [Flagcdn](https://flagcdn.com/) SVG URLs are links, not repackaged artwork.                                |
+| Estonia relations: [Statistics Estonia PxWeb API](https://andmed.stat.ee/api/v1/en/stat/) (verified catalog) and [Reisi Targalt / MFA](https://reisitargalt.vm.ee/) (verified country page)                                                                                                                                                       | Credit Statistics Estonia and retain table/period; [reuse conditions](https://www.stat.ee/en/about-statistics/principles-and-legal-basis/terms-use). Travel pages retain MFA copyright; return a factual presence flag, short title and source link, not copied full advice. Unsupported country/table data remains null.                                                                                                              |
+| Central banks: [ECB SDMX](https://data-api.ecb.europa.eu/service/data/FM/D.U2.EUR.4F.KR.DFR.LEV?format=csvdata&lastNObservations=1), [Federal Reserve](https://www.federalreserve.gov/monetarypolicy/openmarket.htm), [Bank of England](https://www.bankofengland.co.uk/boeapps/database/Bank-Rate.asp) and official meeting calendars (verified) | Quote sources, units and effective/reference dates. ECB [statistics reuse policy](https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html); Fed public government material with credits; BoE [terms](https://www.bankofengland.co.uk/legal) apply. No implied central-bank endorsement.                                                                                              |
+| Commodity futures: free Yahoo chart observations (`BZ=F`, `TTF=F`, `GC=F`, `ZW=F`)                                                                                                                                                                                                                                                                | Existing chart adapter/provider terms apply; public accessibility is not an open redistribution license. Intended for this personal/noncommercial school dashboard; credit Yahoo Finance and underlying exchanges, retain quote time/currency/unit. No paid-only API is required, no bulk commercial redistribution grant is claimed.                                                                                                  |
+| Predictions: [Polymarket public API documentation](https://docs.polymarket.com/) / [Manifold API](https://docs.manifold.markets/api)                                                                                                                                                                                                              | Read-only informational fields only. Polymarket endpoints failed connection checks in this environment; the verified Manifold API is the labeled free fallback. Manifold permits personal/noncommercial integrations under provider terms, 500 requests/minute maximum; commercial data/AI-training licensing is separate. Attribute the actual provider; no market/trading links, no authenticated trading actions.                   |
+| [Eurostat Statistics API](https://ec.europa.eu/eurostat/web/user-guides/data-browser/api-data-access/api-introduction) (uppercase codes and explicit `format=JSON` verified)                                                                                                                                                                      | European Commission reuse policy / CC BY 4.0 attribution: source Eurostat, dataset and reference period. HTTP-200 maintenance HTML is rejected. HICP classification changes/discontinued series must retain their real periods rather than fabricate 2026 values. Six-hour cache.                                                                                                                                                      |
+| Capital weather / FX                                                                                                                                                                                                                                                                                                                              | Existing Open-Meteo CC BY 4.0 attribution and free/noncommercial endpoint terms, Frankfurter/ECB terms and source dates remain in force.                                                                                                                                                                                                                                                                                               |
+
+New configuration is documented in `.env.example`: `FIRMS_MAP_KEY`, `AISSTREAM_KEY`, optional `ADSB_LOL_KEY`, `ADSB_DAILY_REQUEST_LIMIT` (480 default), `ADSB_MIN_INTERVAL_SECONDS` (180 default), `PREDICTIONS_PROVIDER=manifold`, `MAP_JOBS_ENABLED`, and source timeout/retention settings. Keys never enter responses, URLs in logs, source-health errors or fixtures. No front-end code is part of this backend revision.
 
 ## v3: globe events, traceable briefings, streaming and richer markets
 

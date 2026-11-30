@@ -66,8 +66,8 @@ it('rejects invalid GeoJSON and viewport bounds', () => {
     expect(geometrySchema.safeParse(value).success).toBe(false);
   expect(bboxSchema.safeParse([1, 2, 1, 3]).success).toBe(false);
   expect(() => queryBox('bad')).toThrow();
-  expect(() => flightBox()).toThrow();
-  expect(() => flightBox([-180, -90, 180, 90])).toThrow();
+  expect(flightBox()).toEqual([-180, -90, 180, 90]);
+  expect(flightBox([-180, -90, 180, 90])).toEqual([-180, -90, 180, 90]);
   expect(
     extent({
       type: 'MultiPolygon',
@@ -177,11 +177,27 @@ it('parses CAP coordinates and retains future onset separately from issue time',
 it('does not expose out-of-box or old aircraft positions', () => {
   const rows = parseFlights(
     {
-      now: Date.now(),
-      ac: [
-        { hex: 'abc', lat: 59.5, lon: 25, flight: ' TEST ', squawk: '7700' },
-        { hex: 'old', lat: 59.5, lon: 25, seen_pos: 301 },
-        { hex: 'far', lat: 0, lon: 0 },
+      time: Math.floor(Date.now() / 1000),
+      states: [
+        [
+          'abc',
+          ' TEST ',
+          'Estonia',
+          Math.floor(Date.now() / 1000),
+          null,
+          25,
+          59.5,
+          null,
+          false,
+          null,
+          null,
+          null,
+          null,
+          null,
+          '7700',
+        ],
+        ['old', null, null, Math.floor(Date.now() / 1000) - 301, null, 25, 59.5],
+        ['far', null, null, Math.floor(Date.now() / 1000), null, 0, 0],
       ],
     },
     [24, 59, 26, 61],
@@ -199,7 +215,7 @@ it('validates AIS MMSI, positions, metadata and UTC timestamps', () => {
   expect(parseAis(value)?.position?.speed).toBe(12);
   expect(parseAis({ ...value, MetaData: { MMSI: 1 } })).toBeNull();
   expect(
-    parseAis({ ...value, Message: { PositionReport: { Latitude: 0, Longitude: 0 } } }),
+    parseAis({ ...value, Message: { PositionReport: { Latitude: 91, Longitude: 0 } } }),
   ).toBeNull();
   expect(
     parseAis({

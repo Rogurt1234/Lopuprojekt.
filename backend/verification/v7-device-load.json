@@ -1,0 +1,36 @@
+{
+  "checkedAt": "2026-11-30T23:35:16.903Z",
+  "host": {
+    "platform": "win32",
+    "arch": "x64",
+    "node": "v24.21.0",
+    "cpu": "Intel(R) Core(TM) i7-10870H CPU @ 2.20GHz",
+    "logicalCpus": 16
+  },
+  "isolated": true,
+  "devices": 1000,
+  "connected": 1000,
+  "connectionRampBatchSize": 100,
+  "connectMs": 1728.1659999999997,
+  "targetedDeliveryMs": 15.040399999999863,
+  "publicDelivered": 1000,
+  "publicMaxDeliveryMs": 82.01450000000023,
+  "privateLeaks": 0,
+  "rssBeforeMiB": 257.69921875,
+  "rssAfterMiB": 681.2890625,
+  "traffic": {
+    "ships": {
+      "p50Ms": 73.23149999999987,
+      "p95Ms": 87.90530000000035,
+      "maxMs": 108.95080000000053,
+      "features": 2048
+    },
+    "flights": {
+      "p50Ms": 70.91629999999986,
+      "p95Ms": 86.53440000000046,
+      "maxMs": 89.69650000000001,
+      "features": 2048
+    }
+  },
+  "passed": true
+}

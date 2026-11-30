@@ -1,0 +1,66 @@
+{
+  "checkedAt": "2026-11-30T22:30:34.309Z",
+  "feeds": [
+    {
+      "id": "nhk",
+      "url": "https://www3.nhk.or.jp/nhkworld/en/news/feeds/2026.xml",
+      "error": "HTTP 404"
+    },
+    {
+      "id": "nhk-official",
+      "url": "https://www3.nhk.or.jp/rss/news/cat0.xml",
+      "status": 200,
+      "items": 7,
+      "newest": "2026-08-08T12:54:30.000Z",
+      "title": "NHKニュース"
+    },
+    {
+      "id": "the-hindu",
+      "url": "https://www.thehindu.com/news/international/feeder/default.rss",
+      "status": 200,
+      "items": 60,
+      "newest": "2026-11-30T21:19:07.000Z",
+      "title": "World News: Latest International News & Updates | The Hindu"
+    },
+    {
+      "id": "allafrica",
+      "url": "https://allafrica.com/tools/headlines/rdf/latest/headlines.rdf",
+      "status": 200,
+      "items": 33,
+      "newest": "2026-11-30T12:20:59.000Z",
+      "title": "AllAfrica News: Latest"
+    },
+    {
+      "id": "buenosaires",
+      "url": "https://www.batimes.com.ar/feed",
+      "status": 200,
+      "items": 100,
+      "newest": "2026-11-30T20:06:48.000Z",
+      "title": "Buenos Aires Times"
+    },
+    {
+      "id": "abc-australia",
+      "url": "https://www.abc.net.au/news/feed/51120/rss.xml",
+      "status": 200,
+      "items": 25,
+      "newest": "2026-11-30T22:03:50.000Z",
+      "title": "Just In"
+    },
+    {
+      "id": "cna",
+      "url": "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=6311",
+      "status": 200,
+      "items": 20,
+      "newest": "2026-11-30T21:59:00.000Z",
+      "title": "Latest News"
+    },
+    {
+      "id": "mercopress",
+      "url": "https://en.mercopress.com/rss",
+      "status": 200,
+      "items": 10,
+      "newest": "2026-11-30T19:18:00.000Z",
+      "title": "MercoPress"
+    }
+  ]
+}

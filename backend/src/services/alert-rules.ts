@@ -147,9 +147,9 @@ async function candidates(rule: AlertRule): Promise<RuleCandidate[]> {
         },
       ];
     }
-    const power = await getElectricity('today');
+    const power = await getElectricity('today', rule.userId);
     if (power.stale || !power.current) return [];
-    const value = power.current.priceCentsKwhWithVat;
+    const value = power.current.finalCentsKwh;
     return [
       {
         key: 'electricity',
@@ -157,7 +157,7 @@ async function candidates(rule: AlertRule): Promise<RuleCandidate[]> {
         body: `${value.toFixed(2)} EUR cents/kWh (VAT included)`,
         severity: 100,
         matched: priceMatches(value, params.threshold, params.direction),
-        data: { priceCentsKwhWithVat: value, from: power.current.from, to: power.current.to },
+        data: { finalCentsKwh: value, from: power.current.from, to: power.current.to },
       },
     ];
   }

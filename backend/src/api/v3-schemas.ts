@@ -1,7 +1,8 @@
 import { z } from 'zod';
 import type { Endpoint } from './schemas.js';
 import { articleSchema, countryTagsSchema, locationSchema } from './article.js';
-import { alertTriggeredSchema } from './v4-types.js';
+import { alertTriggeredSchema, collectionSchema } from './v4-types.js';
+import { deviceStreamSchemas } from './device-types.js';
 const object = <T extends z.ZodRawShape>(shape: T) => z.object(shape).strict();
 const time = z.iso.datetime({ offset: true }),
   date = z.iso.date(),
@@ -58,6 +59,14 @@ export const electricityPublishedSchema = object({
   stale: z.literal(false),
 });
 export const streamSchemas = {
+  'positions.updated': object({
+    layer: z.enum(['ships', 'flights']),
+    collection: collectionSchema,
+    reset: z.boolean(),
+    updatedAt: time,
+    stale: z.boolean(),
+  }),
+  ...deviceStreamSchemas,
   'alert.triggered': alertTriggeredSchema,
   'event.breaking': object({ event: eventSchema, ...meta, stale: z.literal(false) }),
   'event.updated': object({ event: eventSchema, ...meta, stale: z.literal(false) }),
@@ -110,6 +119,8 @@ export const v3Endpoints: Endpoint[] = [
     stream: true,
     query: object({
       symbols: symbols.optional(),
+      bbox: text.optional(),
+      zoom: z.coerce.number().int().min(0).max(22).optional(),
       lastEventId: text.regex(/^\d{1,10}$/).optional(),
     }),
   },

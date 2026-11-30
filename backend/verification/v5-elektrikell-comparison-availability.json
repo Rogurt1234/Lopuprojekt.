@@ -1,0 +1,29 @@
+{
+  "checkedAt": "2026-11-30T22:30:36.372Z",
+  "url": "https://www.elektrikell.ee/",
+  "errors": [],
+  "responses": [
+    {
+      "url": "https://www.elektrikell.ee/assets/index-l4u0Yb_p.css",
+      "status": 200,
+      "type": "text/css"
+    },
+    {
+      "url": "https://www.elektrikell.ee/assets/index-w7qzYBbS.js",
+      "status": 200,
+      "type": "application/javascript"
+    },
+    {
+      "url": "https://www.elektrikell.ee/assets/gridio-banner-v2-BQ44GFE7.png",
+      "status": 200,
+      "type": "image/png"
+    }
+  ],
+  "observation": {
+    "displayedCurrentSpotIncludingVatCentsKwh": 13.53,
+    "packageSelectorPresent": false,
+    "methodology": "The site describes exchange prices plus VAT. Its explanation explicitly excludes network charges and excise; it does not offer a same-package final-bill comparison.",
+    "shortExcerpt": "ei sisalda muid elektriarve tasusid",
+    "sourceUrl": "https://www.elektrikell.ee/"
+  }
+}

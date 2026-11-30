@@ -11,6 +11,7 @@ import { flights } from './flights.js';
 import { saveObservations, storedFeatures, type Observation } from './store.js';
 import { synchronizeEvents } from '../events.js';
 import { countryTagsSchema, locationSchema } from '../../api/article.js';
+import { trafficPositions, renderViewport } from './traffic.js';
 const names: Record<LayerId, [string, string, string, number, SourceId[]]> = {
   earthquakes: ['Maavärinad', 'Earthquakes', 'hazards', 300, ['usgs']],
   natural: ['Loodussündmused', 'Natural events', 'hazards', 900, ['eonet', 'gdacs']],
@@ -25,7 +26,7 @@ const names: Record<LayerId, [string, string, string, number, SourceId[]]> = {
     600,
     ['weather-ee', 'meteoalarm'],
   ],
-  flights: ['Lennuliiklus', 'Flights', 'transport', 30, ['adsb-lol']],
+  flights: ['Lennuliiklus', 'Flights', 'transport', 60, ['opensky']],
   ships: ['Laevaliiklus', 'Ships', 'transport', 5, ['aisstream']],
   cables: [
     'Merekaablid ja torud',
@@ -109,61 +110,81 @@ async function newsObservations() {
 export async function refreshLayer(id: LayerId, bbox?: BBox) {
   if (id === 'flights') flightBox(bbox);
   if (config.MOCK_MODE || ['ships', 'cables', 'energy'].includes(id)) return;
-  return singleFlight(`map-refresh:${id}:${bbox?.join(',') ?? 'all'}`, async () => {
-    const result =
-      id === 'earthquakes'
-        ? await earthquakes()
-        : id === 'natural'
-          ? await natural()
-          : id === 'disasters'
-            ? await disasters()
-            : id === 'wildfires'
-              ? await wildfires()
-              : id === 'conflict'
-                ? await conflict()
-                : id === 'flights'
-                  ? await flights(bbox)
-                  : id === 'news-events'
-                    ? await newsObservations()
-                    : await (async () => {
-                        const [ee, eu] = await Promise.all([
-                          estonianWarnings(),
-                          europeanWarnings(),
-                        ]);
-                        return {
-                          data: [...(ee.data ?? []), ...(eu.data ?? [])],
-                          available: ee.available || eu.available,
-                          updatedAt: [ee.updatedAt, eu.updatedAt].sort()[0]!,
-                          stale: ee.stale || eu.stale,
-                        };
-                      })();
-    const key = `v4:layer-persisted:${id}:${id === 'flights' ? bbox?.join(',') : 'all'}`,
-      old = await db.apiCache.findUnique({ where: { key } });
-    if (
-      result.data &&
-      !result.stale &&
-      JSON.stringify(old?.payload) !== JSON.stringify({ updatedAt: result.updatedAt })
-    ) {
-      await saveObservations(id, result.data);
-      await writeCache(key, { updatedAt: result.updatedAt }, 86400_000);
-    }
-  });
+  return singleFlight(
+    `map-refresh:${id}:${id === 'flights' ? 'global' : (bbox?.join(',') ?? 'all')}`,
+    async () => {
+      const result =
+        id === 'earthquakes'
+          ? await earthquakes()
+          : id === 'natural'
+            ? await natural()
+            : id === 'disasters'
+              ? await disasters()
+              : id === 'wildfires'
+                ? await wildfires()
+                : id === 'conflict'
+                  ? await conflict()
+                  : id === 'flights'
+                    ? await flights(bbox)
+                    : id === 'news-events'
+                      ? await newsObservations()
+                      : await (async () => {
+                          const [ee, eu] = await Promise.all([
+                            estonianWarnings(),
+                            europeanWarnings(),
+                          ]);
+                          return {
+                            data: [...(ee.data ?? []), ...(eu.data ?? [])],
+                            available: ee.available || eu.available,
+                            updatedAt: [ee.updatedAt, eu.updatedAt].sort()[0]!,
+                            stale: ee.stale || eu.stale,
+                          };
+                        })();
+      const key = `v4:layer-persisted:${id}:all`,
+        old = await db.apiCache.findUnique({ where: { key } });
+      if (
+        result.data &&
+        !result.stale &&
+        JSON.stringify(old?.payload) !== JSON.stringify({ updatedAt: result.updatedAt })
+      ) {
+        await saveObservations(id, result.data);
+        await writeCache(key, { updatedAt: result.updatedAt }, 86400_000);
+      }
+    },
+  );
 }
 export async function layerCollection(
   id: LayerId,
-  input: { bbox?: BBox; from?: string; to?: string; limit?: number },
+  input: { bbox?: BBox; from?: string; to?: string; limit?: number; zoom?: number },
 ) {
   const range = timeRange(input);
   if (id === 'flights') flightBox(input.bbox);
   if (!input.to || +range.to > Date.now() - 300_000) await refreshLayer(id, input.bbox);
-  const metadata = (await listLayers()).layers.find((layer) => layer.id === id)!,
-    data = await storedFeatures({
-      layer: id,
-      ...range,
-      bbox: input.bbox,
-      limit: input.limit ?? 1000,
-      current: !input.from && !input.to,
-    });
+  const metadata = (await listLayers()).layers.find((layer) => layer.id === id)!;
+  const live =
+    (id === 'ships' || id === 'flights') && !input.from && !input.to ? trafficPositions(id) : null;
+  const stored = live?.size
+    ? null
+    : await storedFeatures({
+        layer: id,
+        ...range,
+        bbox: input.bbox,
+        limit:
+          input.zoom !== undefined && input.zoom < 5 ? 25000 : Math.min(input.limit ?? 5000, 5000),
+        current: !input.from && !input.to,
+      });
+  const rendered = renderViewport(
+      live?.size ? live.values() : (stored?.features ?? []),
+      input.zoom ?? 5,
+      input.bbox,
+      input.limit ?? 5000,
+    ),
+    data = {
+      ...stored,
+      ...rendered,
+      limit: Math.min(input.limit ?? 5000, 5000),
+      coverage: stored?.coverage ?? { earliest: null, latest: null },
+    };
   const health = await sourceHealth(),
     states = health.filter((row) => metadata.sourceIds.includes(row.id));
   return {
@@ -176,9 +197,11 @@ export async function layerCollection(
     updatedAt:
       states.map((s) => s.lastSuccessAt ?? s.lastAttemptAt ?? new Date().toISOString()).sort()[0] ??
       new Date().toISOString(),
-    stale: states.some(
-      (s) => s.configured && s.lastError !== null && s.lastError !== 'KEY_NOT_CONFIGURED',
-    ),
+    stale:
+      (data.features.length > 0 && !metadata.available) ||
+      states.some(
+        (s) => s.configured && s.lastError !== null && s.lastError !== 'KEY_NOT_CONFIGURED',
+      ),
   };
 }
 export async function timelineSummary(input: {

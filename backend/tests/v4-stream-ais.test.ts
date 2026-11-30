@@ -139,7 +139,7 @@ it('ends a private stream when its user logs out', async () => {
   expect(result.done).toBe(true);
   expect(other).toBeTruthy();
 });
-it('persists only the latest Baltic vessel position and purges after 30 minutes without losing 24h counts', async () => {
+it('persists only the latest global vessel position and purges after 60 minutes without losing 24h counts', async () => {
   const service = new AisService(),
     now = new Date(),
     mmsi = '276123456';
@@ -165,7 +165,7 @@ it('persists only the latest Baltic vessel position and purges after 30 minutes 
   expect((await db.aisVessel.findUniqueOrThrow({ where: { mmsi } })).lon).toBe(25.1);
   expect(await db.geoEvent.count({ where: { layer: 'ships', externalId: mmsi } })).toBe(1);
   expect((await shipStats()).byType.some((t) => t.code === 70 && t.count > 0)).toBe(true);
-  await purgeAis(new Date(+now + 1800_000));
+  await purgeAis(new Date(+now + 3600_000));
   expect(await db.aisVessel.findUnique({ where: { mmsi } })).toBeNull();
   expect(await db.geoEvent.count({ where: { layer: 'ships', externalId: mmsi } })).toBe(0);
   expect(await db.shipPresence.count({ where: { mmsi } })).toBe(1);
@@ -174,23 +174,22 @@ it('persists only the latest Baltic vessel position and purges after 30 minutes 
   service.stop();
 });
 it('persists the anonymous flight request budget and minimum interval across callers', async () => {
-  const now = new Date('2040-01-01T00:00:00Z'),
-    limit = config.ADSB_DAILY_REQUEST_LIMIT;
-  config.ADSB_DAILY_REQUEST_LIMIT = 2;
+  const now = new Date('2040-01-01T00:00:00Z');
   await db.dataSourceState.update({
-    where: { id: 'adsb-lol' },
-    data: { nextRequestAt: null, requestCount: 0, requestDay: null },
+    where: { id: 'opensky' },
+    data: { nextRequestAt: null, requestCount: 98, requestDay: '2040-01-01' },
   });
   try {
     expect(await reserveFlightRequest(now)).toBe(true);
     expect(await reserveFlightRequest(now)).toBe(false);
-    expect(
-      await reserveFlightRequest(new Date(+now + config.ADSB_MIN_INTERVAL_SECONDS * 1000)),
-    ).toBe(true);
+    expect(await reserveFlightRequest(new Date(+now + 864000))).toBe(true);
     expect(await reserveFlightRequest(new Date(+now + 86400_000 - 1))).toBe(false);
     expect(await reserveFlightRequest(new Date(+now + 86400_000))).toBe(true);
   } finally {
-    config.ADSB_DAILY_REQUEST_LIMIT = limit;
+    await db.dataSourceState.update({
+      where: { id: 'opensky' },
+      data: { requestCount: 0, nextRequestAt: null },
+    });
   }
 });
 async function eventually(check: () => Promise<boolean>) {
@@ -203,16 +202,16 @@ async function eventually(check: () => Promise<boolean>) {
 it('allows one atomic flight reservation across concurrent viewport requests', async () => {
   const now = new Date('2041-01-01T00:00:00Z');
   await db.dataSourceState.update({
-    where: { id: 'adsb-lol' },
+    where: { id: 'opensky' },
     data: { requestDay: null, requestCount: 0, nextRequestAt: null },
   });
   const claims = await Promise.all(Array.from({ length: 8 }, () => reserveFlightRequest(now)));
   expect(claims.filter(Boolean)).toHaveLength(1);
   expect(
-    (await db.dataSourceState.findUniqueOrThrow({ where: { id: 'adsb-lol' } })).requestCount,
+    (await db.dataSourceState.findUniqueOrThrow({ where: { id: 'opensky' } })).requestCount,
   ).toBe(1);
 });
-it('authenticates a bounded AIS subscription, flushes frames, reconnects and shuts down cleanly', async () => {
+it('authenticates a global AIS subscription, flushes frames, reconnects and shuts down cleanly', async () => {
   const wss = new WebSocketServer({ host: '127.0.0.1', port: 0 });
   await once(wss, 'listening');
   const a = wss.address();
@@ -246,8 +245,8 @@ it('authenticates a bounded AIS subscription, flushes frames, reconnects and shu
     expect(await db.aisVessel.findUnique({ where: { mmsi: '276999999' } })).toBeTruthy();
     expect(subscriptions[0]!.BoundingBoxes).toEqual([
       [
-        [53, 9],
-        [66, 32],
+        [-90, -180],
+        [90, 180],
       ],
     ]);
     expect(subscriptions[0]!.FilterMessageTypes).toContain('PositionReport');

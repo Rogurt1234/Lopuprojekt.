@@ -1,12 +1,29 @@
 import { articleSchema } from './article.js';
-import { v3Endpoints } from './v3-schemas.js';
+import { v3Endpoints, eventSchema } from './v3-schemas.js';
+import { configureSceneSchemas, newsSceneDataSchema } from './device-types.js';
 import { v4Endpoints } from './v4-schemas.js';
+import { v5Endpoints } from './v5-schemas.js';
+import { v6Endpoints } from './v6-schemas.js';
+import { v7Endpoints } from './v7-schemas.js';
+import {
+  userSchema,
+  preferencesDocumentSchema,
+  preferencesPatchSchema,
+} from './preferences-types.js';
+import { strongPassword } from '../services/account-security.js';
+import {
+  finalSlotSchema,
+  finalWindowSchema,
+  energySettingsSchema,
+  fixedCostsSchema,
+  breakdownSchema,
+} from './energy-types.js';
 import { notificationSchema, sourceHealthSchema } from './v4-types.js';
 import { z } from 'zod';
 import type { RequestHandler } from 'express';
 import { logger } from '../logger.js';
 import { AppError } from '../lib/errors.js';
-import { passwordSchema, topicSchema } from '../validation.js';
+import { panelSchema, topicSchema } from '../validation.js';
 const object = <T extends z.ZodRawShape>(shape: T) => z.object(shape).strict();
 const timestamp = z.iso.datetime({ offset: true }),
   date = z.iso.date(),
@@ -18,23 +35,23 @@ export const errorResponseSchema = object({ error: object({ code: text, message:
 const city = object({ id: text, name: text, lat: number, lon: number });
 const region = z.enum(['ee', 'world']),
   category = z.enum(['politics', 'economy', 'tech', 'science', 'sport', 'culture', 'world']);
-const panels = z.array(z.enum(['news', 'weather', 'electricity', 'markets', 'currency']));
-const user = object({ id: text, email: z.email(), displayName: text });
+const panels = z.array(panelSchema);
+const user = userSchema;
 const article = articleSchema;
 
-const prices = { priceEurMwh: number, priceCentsKwh: number, priceCentsKwhWithVat: number };
 const averages = {
   avgPriceEurMwh: number,
   avgPriceCentsKwh: number,
   avgPriceCentsKwhWithVat: number,
 };
-const priceSlot = object({ from: timestamp, to: timestamp, price: number, ...prices });
 const window = object({
   hours: number,
   from: timestamp,
   to: timestamp,
   avgPrice: number,
   ...averages,
+  avgFinalCentsKwh: number.optional(),
+  avgBreakdown: breakdownSchema.optional(),
 });
 const quote = object({
   symbol: text,
@@ -128,16 +145,7 @@ const story = object({
   outletCount: number,
   updatedAt: timestamp,
 });
-const preferences = object({
-  city,
-  sources: z.array(text),
-  topics: z.array(text),
-  watchlist: z.array(text),
-  layout: panels,
-  language: z.enum(['et', 'en']),
-  readingHistoryEnabled: z.boolean(),
-  digestEmailEnabled: z.boolean(),
-});
+const preferences = preferencesDocumentSchema;
 const stop = object({ id: text, name: text, lat: number, lon: number, code: text.nullable() });
 const holiday = object({ date, name: text, nameEn: text });
 const alert = object({
@@ -209,6 +217,9 @@ const empty = object({}),
   limit = z.coerce.number().int().min(1).max(100).optional(),
   day = z.enum(['today', 'tomorrow']).optional();
 export const endpoints: Endpoint[] = [
+  ...v7Endpoints,
+  ...v6Endpoints,
+  ...v5Endpoints,
   ...v4Endpoints,
   ...v3Endpoints,
   {
@@ -356,10 +367,12 @@ export const endpoints: Endpoint[] = [
       unit: z.literal('EUR/MWh'),
       resolutionMinutes: z.union([z.literal(15), z.literal(60)]),
       vatRate: number,
-      current: priceSlot.nullable(),
-      prices: z.array(priceSlot),
-      hourlyAverage: z.array(priceSlot),
-      cheapestWindow: window.nullable(),
+      current: finalSlotSchema.nullable(),
+      prices: z.array(finalSlotSchema),
+      hourlyAverage: z.array(finalSlotSchema),
+      cheapestWindow: finalWindowSchema.nullable(),
+      energySettings: energySettingsSchema,
+      monthlyFixedCosts: fixedCostsSchema,
       available: z.boolean(),
       ...meta,
     }),
@@ -368,7 +381,14 @@ export const endpoints: Endpoint[] = [
     method: 'get',
     path: '/electricity/window',
     query: object({ day, hours: z.coerce.number().int().min(1).max(24).optional() }),
-    response: object({ from: timestamp, to: timestamp, avgPrice: number, ...averages }),
+    response: object({
+      from: timestamp,
+      to: timestamp,
+      avgPrice: number,
+      ...averages,
+      avgFinalCentsKwh: number,
+      avgBreakdown: breakdownSchema,
+    }),
   },
   {
     method: 'get',
@@ -534,28 +554,35 @@ export const endpoints: Endpoint[] = [
     status: 201,
     body: object({
       email: z.email().max(254),
-      password: passwordSchema.describe('10–72 UTF-8 bytes'),
+      password: strongPassword,
       displayName: text.min(1).max(80),
+      guestSessionId: text.optional(),
     }),
-    response: object({ user }),
+    response: object({ user, redirectTo: z.enum(['/', '/alusta']) }),
   },
   {
     method: 'post',
     path: '/auth/login',
     body: object({
       email: z.email().max(254),
-      password: passwordSchema.describe('10–72 UTF-8 bytes'),
+      password: text.min(1).max(1024),
+      guestSessionId: text.optional(),
     }),
-    response: object({ user }),
+    response: object({ user, redirectTo: z.literal('/') }),
   },
   { method: 'post', path: '/auth/logout', status: 204, body: empty.optional() },
-  { method: 'get', path: '/auth/me', auth: true, response: object({ user }) },
+  {
+    method: 'get',
+    path: '/auth/me',
+    auth: true,
+    response: object({ user, redirectTo: z.literal('/') }),
+  },
   { method: 'get', path: '/me/preferences', auth: true, response: preferences },
   {
     method: 'put',
     path: '/me/preferences',
     auth: true,
-    body: preferences.partial(),
+    body: preferencesPatchSchema,
     response: preferences,
   },
   { method: 'get', path: '/me/saved', auth: true, response: object({ items: z.array(article) }) },
@@ -702,6 +729,35 @@ export const endpoints: Endpoint[] = [
     }),
   },
 ];
+const sceneResponse = (path: string) => {
+  const schema = endpoints.find((e) => e.method === 'get' && e.path === path)?.response;
+  if (!schema) throw new Error('Missing scene response schema: ' + path);
+  return schema;
+};
+configureSceneSchemas({
+  news: newsSceneDataSchema,
+  weather: sceneResponse('/weather'),
+  electricity: sceneResponse('/electricity'),
+  markets: sceneResponse('/markets'),
+  'world-event': eventSchema,
+  baltic: object({
+    grid: sceneResponse('/baltic/grid').nullable(),
+    interconnectors: sceneResponse('/baltic/interconnectors').nullable(),
+    incidents: sceneResponse('/baltic/incidents').nullable(),
+  }),
+  transport: object({
+    stops: z.array(
+      object({ id: text, name: text, departures: sceneResponse('/transport/departures') }),
+    ),
+  }),
+  calendar: sceneResponse('/calendar/today'),
+  digest: sceneResponse('/me/digest/today'),
+  signals: object({
+    centralBanks: sceneResponse('/signals/central-banks').nullable(),
+    commodities: sceneResponse('/signals/commodities').nullable(),
+    macro: sceneResponse('/signals/macro').nullable(),
+  }),
+});
 const matcher = (path: string) => new RegExp('^' + path.replace(/:[A-Za-z]+/g, '[^/]+') + '/?$');
 const routes = endpoints.map((endpoint) => ({ ...endpoint, matcher: matcher(endpoint.path) }));
 export const contractMiddleware: RequestHandler = (req, res, next) => {
@@ -754,7 +810,16 @@ export function openApiDocument() {
       summary: `${endpoint.method.toUpperCase()} ${endpoint.path}`,
       tags: [endpoint.path.split('/')[1]],
       parameters,
-      ...(endpoint.auth ? { security: [{ cookieSession: [] }] } : {}),
+      ...(endpoint.auth
+        ? { security: [{ cookieSession: [] }] }
+        : endpoint.path.startsWith('/devices/') && endpoint.path !== '/devices/register'
+          ? {
+              security: [
+                { deviceToken: [] },
+                ...(endpoint.path.endsWith('/display-settings') ? [{ cookieSession: [] }] : []),
+              ],
+            }
+          : {}),
       ...(endpoint.body
         ? {
             requestBody: {
@@ -791,6 +856,21 @@ export function openApiDocument() {
       responses: Record<string, unknown>;
     };
     if (endpoint.admin) operation.description = 'Requires an administrator session.';
+    if (endpoint.path === '/media/:key.webp')
+      operation.responses['200'] = {
+        description: 'Resized publisher image',
+        content: { 'image/webp': { schema: { type: 'string', format: 'binary' } } },
+      };
+    if (endpoint.path === '/s/:code')
+      operation.responses['302'] = {
+        description: 'Redirect to the original article',
+        headers: {
+          Location: {
+            description: 'Original publisher URL',
+            schema: { type: 'string', format: 'uri' },
+          },
+        },
+      };
     for (const [status, description] of Object.entries({
       '400': 'Validation error',
       '401': 'Authentication required',
@@ -824,11 +904,14 @@ export function openApiDocument() {
   };
   return {
     openapi: '3.1.0',
-    info: { title: 'Hommik API', version: '4.0.0' },
+    info: { title: 'Hommik API', version: '7.0.0' },
     servers: [{ url: '/' }],
     components: {
       schemas: { Error: jsonSchema(errorResponseSchema) },
-      securitySchemes: { cookieSession: { type: 'apiKey', in: 'cookie', name: 'hommik_session' } },
+      securitySchemes: {
+        cookieSession: { type: 'apiKey', in: 'cookie', name: 'hommik_session' },
+        deviceToken: { type: 'http', scheme: 'bearer', bearerFormat: 'Hommik device token' },
+      },
     },
     paths,
   };

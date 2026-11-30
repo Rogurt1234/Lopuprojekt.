@@ -4,7 +4,7 @@ import { db } from '../db/client.js';
 import { config } from '../config.js';
 import { seed } from '../db/seed.js';
 import { loadFixtures } from './fixtures.js';
-import { defaultPreferences } from '../services/preferences.js';
+import { defaultPreferences, persistPreferences } from '../services/preferences.js';
 import { ZONE } from '../lib/time.js';
 export async function seedDemo() {
   if (config.NODE_ENV === 'production' || !/[\\/](?:demo|mock)\.db$/.test(config.DATABASE_URL))
@@ -14,7 +14,6 @@ export async function seedDemo() {
   await seed();
   await loadFixtures();
   const defaults = await defaultPreferences(),
-    { city, ...preferences } = defaults,
     passwordHash = await bcrypt.hash('Hommik-demo-2026!', 12);
   for (const [email, displayName, role] of [
     ['mari@hommik.example', 'Mari', 'admin'],
@@ -27,10 +26,10 @@ export async function seedDemo() {
         displayName,
         passwordHash,
         role,
-        preferences: { create: { ...preferences, cityId: city.id } },
       },
       update: { displayName, passwordHash, role },
     });
+    await persistPreferences(user.id, defaults);
     const holdingId = `demo-holding-${user.id}`;
     await db.holding.upsert({
       where: { id: holdingId },

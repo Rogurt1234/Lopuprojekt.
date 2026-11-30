@@ -51,6 +51,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
   config.MOCK_MODE = mode;
+  config.OPENSKY_LICENSED = false;
   config.FIRMS_MAP_KEY = key;
   config.PREDICTIONS_PROVIDER = predict;
 });
@@ -223,14 +224,15 @@ it('downloads GDELT exports, skips not-yet-published files and aggregates by cou
   expect(r.data?.[0]?.data.aggregate).toBe('country-day');
   expect(r.data?.[0]?.data.exportFile).toContain('20261130114500');
 });
-it('retrieves bounded flights, caches the result and never requests a global airspace feed', async () => {
+it('retrieves licensed global OpenSky flights once and reuses the 60-second cache', async () => {
   mock.mockResolvedValue(
-    json({ now, ac: [{ hex: 'wireflight', lat: 59.5, lon: 25, flight: 'WIRE' }] }),
+    json({ time: unix, states: [['wireflight', 'WIRE', 'Estonia', unix, null, 25, 59.5]] }),
   );
+  config.OPENSKY_LICENSED = true;
   const r = await flights([24, 59, 26, 61]);
   expect(r.available).toBe(true);
   expect(r.data).toHaveLength(1);
-  expect(String(mock.mock.calls[0]![0])).toContain('/v2/point/60.000/25.000/');
+  expect(String(mock.mock.calls[0]![0])).toContain('/api/states/all?extended=1');
   expect((await flights([24, 59, 26, 61])).data).toHaveLength(1);
   expect(mock).toHaveBeenCalledTimes(1);
 });

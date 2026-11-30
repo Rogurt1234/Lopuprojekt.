@@ -28,8 +28,9 @@ v4Router.get('/layers/:id', async (req, res) => {
   const input = z
     .object({
       bbox: z.string().optional(),
+      zoom: z.coerce.number().int().min(0).max(22).default(2),
       ...range,
-      limit: z.coerce.number().int().min(1).max(5000).default(1000),
+      limit: z.coerce.number().int().min(1).max(5000).default(5000),
     })
     .strict()
     .parse(req.query);

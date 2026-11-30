@@ -75,6 +75,12 @@ export const collectionSchema = strict({
   coverage: strict({ earliest: timestamp.nullable(), latest: timestamp.nullable() }),
   ...sectionMeta,
   attribution: z.string(),
+  rendering: strict({
+    zoom: z.number(),
+    mode: z.enum(['grid', 'features']),
+    cellSizeDegrees: z.number().nullable(),
+    pointCount: z.number().int().nonnegative(),
+  }).optional(),
 });
 export const layerSchema = strict({
   id: layerIdSchema,
@@ -88,7 +94,7 @@ export const layerSchema = strict({
 });
 export const notificationSchema = strict({
   id: z.string(),
-  type: z.enum(['electricity', 'layer', 'country', 'keyword', 'interconnector', 'price']),
+  type: z.enum(['electricity', 'layer', 'country', 'keyword', 'interconnector', 'price', 'digest']),
   title: z.string(),
   body: z.string(),
   createdAt: timestamp,

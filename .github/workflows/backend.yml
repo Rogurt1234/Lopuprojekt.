@@ -4,6 +4,7 @@ on:
     paths:
       [
         "backend/**",
+        "device/**",
         "CONTRACT.md",
         ".github/workflows/backend.yml",
         "docker-compose.yml",
@@ -12,6 +13,7 @@ on:
     paths:
       [
         "backend/**",
+        "device/**",
         "CONTRACT.md",
         ".github/workflows/backend.yml",
         "docker-compose.yml",
@@ -40,6 +42,9 @@ jobs:
       - run: git diff --exit-code -- openapi.json API_EXAMPLES.md
       - run: npm run lint
       - run: npm run typecheck
+      - run: npm run test:devices
+      - run: npm --prefix ../device run check
+      - run: find ../device -type f -name '*.sh' -print0 | xargs -0 -n1 bash -n
       - run: npm run test:coverage
       - run: npm run build
       - uses: actions/upload-artifact@v7

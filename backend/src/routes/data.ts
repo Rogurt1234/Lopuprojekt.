@@ -14,7 +14,7 @@ import { AppError } from '../lib/errors.js';
 import { getPreferences } from '../services/preferences.js';
 import { getNews } from '../services/news.js';
 import { getWeather } from '../services/weather.js';
-import { cheapestWindow, getElectricity } from '../services/electricity.js';
+import { getElectricity } from '../services/electricity.js';
 import { getCurrency } from '../services/currency.js';
 import {
   marketQuotes,
@@ -23,6 +23,7 @@ import {
   rangeSchema,
 } from '../services/market-data.js';
 import { windowUnits } from '../services/electricity-pricing.js';
+import { finalWindow } from '../services/energy.js';
 
 export const dataRouter = Router();
 const noQuery = z.object({}).strict();
@@ -72,14 +73,14 @@ dataRouter.get('/weather', async (req, res) => {
 });
 dataRouter.get('/electricity', async (req, res) => {
   const { day } = dayQuery.parse(req.query);
-  res.json(await getElectricity(day));
+  res.json(await getElectricity(day, req.user?.id));
 });
 dataRouter.get('/electricity/window', async (req, res) => {
   const { day, hours } = dayQuery
     .extend({ hours: z.coerce.number().int().min(1).max(24).default(3) })
     .parse(req.query);
-  const data = await getElectricity(day),
-    window = cheapestWindow(data.prices, hours);
+  const data = await getElectricity(day, req.user?.id),
+    window = finalWindow(data.prices, hours);
   if (!window)
     throw new AppError(
       404,
@@ -90,6 +91,8 @@ dataRouter.get('/electricity/window', async (req, res) => {
     from: window.from,
     to: window.to,
     avgPrice: window.avgPrice,
+    avgFinalCentsKwh: window.avgFinalCentsKwh,
+    avgBreakdown: window.avgBreakdown,
     ...windowUnits(window.avgPrice),
   });
 });

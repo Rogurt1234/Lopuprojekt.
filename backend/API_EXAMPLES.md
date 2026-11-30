@@ -4,6 +4,290 @@ Generated from the runtime Zod route registry. Commands use Bash quoting; use `c
 
 Start the real server with `npm run dev`, register using the example request, then log in with that account. Replace the example password before real use. `cookies.txt` stores the session. Replace `ARTICLE_ID` / `ID` with actual IDs from preceding GET/POST responses. Admin routes require an account listed in `ADMIN_EMAILS`. Web Push needs a real browser subscription and configured VAPID; it returns 503 while disabled. SMTP email is off by default. Use `dev:mock` only when fixtures are wanted.
 
+For a display, save `deviceToken` from registration as `DEVICE_TOKEN` in your shell and replace `ID` in device paths with its `deviceId`. The phone uses account cookies to pair and edit settings. Replace code/token/action/scene IDs and the engagement timestamp with fresh values. Tariff creation examples intentionally overlap seeded current rows and return 409; use newly verified values and validity periods to publish a change. The release example needs a real approved HTTPS host, archive size and checksum before it can be accepted. Media is binary WebP and short links return a 302 Location; these are the two documented JSON exceptions.
+
+## POST /api/v1/devices/register
+
+```sh
+curl -i -X POST -H 'Content-Type: application/json' --data '{"hardwareSerial":"YOUR_HARDWARE_SERIAL","appVersion":"7.0.0","osVersion":"Raspberry Pi OS Trixie"}' 'http://localhost:3001/api/v1/devices/register'
+```
+
+## POST /api/v1/devices/pairing-code
+
+```sh
+curl -i -H "Authorization: Bearer $DEVICE_TOKEN" -X POST 'http://localhost:3001/api/v1/devices/pairing-code'
+```
+
+## POST /api/v1/devices/pair
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -X POST -H 'Content-Type: application/json' --data '{"code":"K7Q-4MP"}' 'http://localhost:3001/api/v1/devices/pair'
+```
+
+## GET /api/v1/devices/:id/status
+
+```sh
+curl -i -H "Authorization: Bearer $DEVICE_TOKEN" -X GET 'http://localhost:3001/api/v1/devices/ID/status'
+```
+
+## GET /api/v1/me/devices
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -X GET 'http://localhost:3001/api/v1/me/devices'
+```
+
+## PATCH /api/v1/me/devices/:id
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -X PATCH -H 'Content-Type: application/json' --data '{"name":"Köögi Hommik","room":"Köök"}' 'http://localhost:3001/api/v1/me/devices/ID'
+```
+
+## DELETE /api/v1/me/devices/:id
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -X DELETE 'http://localhost:3001/api/v1/me/devices/ID'
+```
+
+## GET /api/v1/devices/:id/display-settings
+
+```sh
+curl -i -H "Authorization: Bearer $DEVICE_TOKEN" -X GET 'http://localhost:3001/api/v1/devices/ID/display-settings'
+```
+
+## PUT /api/v1/devices/:id/display-settings
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -X PUT -H 'Content-Type: application/json' --data '{"dayBrightness":80,"nightMode":{"brightness":10}}' 'http://localhost:3001/api/v1/devices/ID/display-settings'
+```
+
+## GET /api/v1/devices/:id/feed
+
+```sh
+curl -i -H "Authorization: Bearer $DEVICE_TOKEN" -X GET 'http://localhost:3001/api/v1/devices/ID/feed'
+```
+
+## POST /api/v1/devices/:id/events
+
+```sh
+curl -i -H "Authorization: Bearer $DEVICE_TOKEN" -X POST -H 'Content-Type: application/json' --data '{"events":[{"id":"UNIQUE_EVENT_ID","type":"scene.shown","sceneId":"SCENE_ID","occurredAt":"2026-12-01T08:00:00Z"}]}' 'http://localhost:3001/api/v1/devices/ID/events'
+```
+
+## POST /api/v1/devices/:id/heartbeat
+
+```sh
+curl -i -H "Authorization: Bearer $DEVICE_TOKEN" -X POST -H 'Content-Type: application/json' --data '{"appVersion":"7.0.0","osVersion":"Raspberry Pi OS Trixie","uptimeSec":3600,"cpuTempC":48,"freeDiskBytes":8000000000,"wifiSignalDbm":-52,"currentScene":null,"lastError":null}' 'http://localhost:3001/api/v1/devices/ID/heartbeat'
+```
+
+## GET /api/v1/admin/devices
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -X GET 'http://localhost:3001/api/v1/admin/devices'
+```
+
+## POST /api/v1/devices/:id/actions
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -X POST -H 'Content-Type: application/json' --data '{"type":"identify"}' 'http://localhost:3001/api/v1/devices/ID/actions'
+```
+
+## GET /api/v1/devices/:id/actions
+
+```sh
+curl -i -H "Authorization: Bearer $DEVICE_TOKEN" -X GET 'http://localhost:3001/api/v1/devices/ID/actions'
+```
+
+## POST /api/v1/devices/:id/actions/:actionId/ack
+
+```sh
+curl -i -H "Authorization: Bearer $DEVICE_TOKEN" -X POST -H 'Content-Type: application/json' --data '{"status":"completed"}' 'http://localhost:3001/api/v1/devices/ID/actions/ACTION_ID/ack'
+```
+
+## GET /api/v1/devices/:id/update
+
+```sh
+curl -i -H "Authorization: Bearer $DEVICE_TOKEN" -X GET 'http://localhost:3001/api/v1/devices/ID/update?version=7.0.0&channel=stable'
+```
+
+## POST /api/v1/admin/device-releases
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -X POST -H 'Content-Type: application/json' --data '{"version":"7.0.1","channel":"stable","downloadUrl":"https://YOUR_APPROVED_UPDATE_HOST/hommik-7.0.1.tar.gz","sha256":"REPLACE_WITH_64_CHARACTER_SHA256","sizeBytes":1048576,"rolloutPercent":0}' 'http://localhost:3001/api/v1/admin/device-releases'
+```
+
+## GET /api/v1/admin/device-releases
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -X GET 'http://localhost:3001/api/v1/admin/device-releases'
+```
+
+## PATCH /api/v1/admin/device-releases/:id
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -X PATCH -H 'Content-Type: application/json' --data '{"rolloutPercent":10}' 'http://localhost:3001/api/v1/admin/device-releases/ID'
+```
+
+## GET /api/v1/media/:key.webp
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/media/WEBP_SHA256.webp'
+```
+
+## GET /api/v1/s/:code
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/s/SHORT_CODE'
+```
+
+## POST /api/v1/auth/verify-email
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -X POST -H 'Content-Type: application/json' --data '{"token":"EMAIL_TOKEN"}' 'http://localhost:3001/api/v1/auth/verify-email'
+```
+
+## POST /api/v1/auth/resend-verification
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -X POST -H 'Content-Type: application/json' --data '{"email":"new.person@example.com"}' 'http://localhost:3001/api/v1/auth/resend-verification'
+```
+
+## POST /api/v1/auth/forgot
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -X POST -H 'Content-Type: application/json' --data '{"email":"new.person@example.com"}' 'http://localhost:3001/api/v1/auth/forgot'
+```
+
+## POST /api/v1/auth/reset
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -X POST -H 'Content-Type: application/json' --data '{"token":"RESET_TOKEN","password":"River-7!Cedar_Moss_39"}' 'http://localhost:3001/api/v1/auth/reset'
+```
+
+## GET /api/v1/onboarding
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -X GET 'http://localhost:3001/api/v1/onboarding'
+```
+
+## PUT /api/v1/onboarding/steps/:stepId
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -X PUT -H 'Content-Type: application/json' --data '{"data":{"language":"et","theme":"dark"}}' 'http://localhost:3001/api/v1/onboarding/steps/display'
+```
+
+## POST /api/v1/onboarding/complete
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -X POST 'http://localhost:3001/api/v1/onboarding/complete'
+```
+
+## POST /api/v1/onboarding/skip
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -X POST 'http://localhost:3001/api/v1/onboarding/skip'
+```
+
+## POST /api/v1/onboarding/preview
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -X POST -H 'Content-Type: application/json' --data '{"preferences":{"news":{"regionBalance":60}}}' 'http://localhost:3001/api/v1/onboarding/preview'
+```
+
+## GET /api/v1/catalog/features
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/catalog/features'
+```
+
+## GET /api/v1/catalog/news
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/catalog/news'
+```
+
+## GET /api/v1/catalog/markets/presets
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/catalog/markets/presets'
+```
+
+## GET /api/v1/catalog/energy
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/catalog/energy'
+```
+
+## GET /api/v1/catalog/map
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/catalog/map'
+```
+
+## GET /api/v1/cities/nearest
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/cities/nearest?lat=59.437&lon=24.7536'
+```
+
+## GET /api/v1/me/export
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -X GET 'http://localhost:3001/api/v1/me/export'
+```
+
+## DELETE /api/v1/me
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -X DELETE -H 'Content-Type: application/json' --data '{"password":"a-private-password-123"}' 'http://localhost:3001/api/v1/me'
+```
+
+## GET /api/v1/presets
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/presets'
+```
+
+## GET /api/v1/chokepoints
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/chokepoints'
+```
+
+## GET /api/v1/me/energy-settings
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -X GET 'http://localhost:3001/api/v1/me/energy-settings'
+```
+
+## PUT /api/v1/me/energy-settings
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -X PUT -H 'Content-Type: application/json' --data '{"operator":"elektrilevi","package":"vork-2","fuseAmps":25,"monthlyConsumptionKwh":250}' 'http://localhost:3001/api/v1/me/energy-settings'
+```
+
+## GET /api/v1/electricity/tariffs
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/electricity/tariffs'
+```
+
+## POST /api/v1/admin/tariffs/components
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -X POST -H 'Content-Type: application/json' --data '{"code":"renewable","name_et":"Taastuvenergia tasu","name_en":"Renewable energy fee","unit":"c/kWh","valueExVat":0.84,"validFrom":"2025-12-31T22:00:00Z","validTo":"2026-12-31T22:00:00Z","sourceUrl":"https://www.elering.ee/taastuvenergia-tasu"}' 'http://localhost:3001/api/v1/admin/tariffs/components'
+```
+
+## POST /api/v1/admin/tariffs/network
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -X POST -H 'Content-Type: application/json' --data '{"operator":"elektrilevi","operatorName":"Elektrilevi","package":"vork-2","packageName":"Võrk 2","dayRate":6.07,"nightRate":3.51,"peakRate":null,"weekendPeakRate":null,"monthlyFee":[{"phaseCount":3,"fromAmps":25,"toAmps":25,"fixedEur":9.83,"perAmpEur":0}],"rules":{"timezone":"Europe/Tallinn","day":[{"months":[1,2,3,4,5,6,7,8,9,10,11,12],"weekdays":[1,2,3,4,5],"from":"07:00","to":"22:00","clock":"local","holidays":false}],"peak":[],"weekendPeak":[]},"validFrom":"2026-05-31T21:00:00Z","validTo":null,"sourceUrl":"https://www.elektrilevi.ee/et/hinnakirjad","approvedSourceUrl":"https://www.konkurentsiamet.ee/"}' 'http://localhost:3001/api/v1/admin/tariffs/network'
+```
+
+## GET /api/v1/electricity/monthly-estimate
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/electricity/monthly-estimate'
+```
+
 ## GET /api/v1/layers
 
 ```sh
@@ -13,7 +297,7 @@ curl -i -X GET 'http://localhost:3001/api/v1/layers'
 ## GET /api/v1/layers/:id
 
 ```sh
-curl -i -X GET 'http://localhost:3001/api/v1/layers/earthquakes?bbox=20,53,32,66'
+curl -i -X GET 'http://localhost:3001/api/v1/layers/earthquakes?bbox=20,53,32,66&zoom=5'
 ```
 
 ## GET /api/v1/baltic/interconnectors

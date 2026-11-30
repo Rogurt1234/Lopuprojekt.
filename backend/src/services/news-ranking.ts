@@ -8,6 +8,7 @@ import {
 export type RankArticle = {
   id: string;
   sourceId: string;
+  region?: string;
   title: string;
   summary: string;
   publishedAt: Date;
@@ -58,16 +59,32 @@ export function rankingScore(article: RankArticle, outlets: number, now = Date.n
 export function rankArticles<T extends RankArticle>(
   articles: readonly T[],
   filters: readonly Suppression[] = [],
-  options: { now?: number; explicitTopic?: boolean } = {},
+  options: {
+    now?: number;
+    explicitTopic?: boolean;
+    boost?: (article: T) => number;
+    regionBalance?: number;
+    limit?: number;
+  } = {},
 ) {
-  const available = articles.filter((article) => !matchesSuppression(article, filters));
+  const available = articles.filter(
+    (article) =>
+      !matchesSuppression(article, filters) &&
+      (article.region === undefined ||
+        ((options.regionBalance !== 0 || article.region === 'ee') &&
+          (options.regionBalance !== 100 || article.region === 'world'))),
+  );
   const groups = new Map<string, Set<string>>();
   for (const article of articles) {
     const key = article.storyId ?? headline(article);
     groups.set(key, new Set([...(groups.get(key) ?? []), outletId(article.sourceId)]));
   }
   const score = (article: T) =>
-    rankingScore(article, groups.get(article.storyId ?? headline(article))?.size ?? 1, options.now);
+    rankingScore(
+      article,
+      groups.get(article.storyId ?? headline(article))?.size ?? 1,
+      options.now,
+    ) * (options.boost?.(article) ?? 1);
   const signatures = new Map(
     available.map((article) => [
       article.id,
@@ -110,15 +127,16 @@ export function rankArticles<T extends RankArticle>(
     categoryCounts = new Map<string, number>(),
     topicCounts = new Map<string, number>(),
     seenClusters = new Set<string>(),
-    seenUrls = new Set<string>();
-  while (candidates.length) {
-    const index = candidates.findIndex(({ article }) => {
+    seenUrls = new Set<string>(),
+    duplicateIds = new Set<string>();
+  while (candidates.length && selected.length < (options.limit ?? 5000)) {
+    const eligible = ({ article }: (typeof candidates)[number]) => {
       if (
         (article.storyId && seenClusters.has(article.storyId)) ||
         (article.normalizedUrl && seenUrls.has(article.normalizedUrl))
       )
         return false;
-      if (selected.some((previous) => nearDuplicate(previous, article))) return false;
+      if (duplicateIds.has(article.id)) return false;
       if (selected.length < 20 && (sourceCounts.get(article.sourceId) ?? 0) >= 3) return false;
       if (
         selected.length >= 2 &&
@@ -132,10 +150,28 @@ export function rankArticles<T extends RankArticle>(
         ((categoryCounts.get(article.category) ?? 0) < 2 &&
           (topicCounts.get(article.topic ?? article.category) ?? 0) < 2)
       );
-    });
+    };
+    const desired =
+      options.regionBalance === undefined
+        ? null
+        : Math.round(((selected.length + 1) * options.regionBalance) / 100) >
+            selected.filter((a) => a.region === 'world').length
+          ? 'world'
+          : 'ee';
+    let index =
+      desired === null
+        ? -1
+        : candidates.findIndex(
+            (c) => eligible(c) && 'region' in c.article && c.article.region === desired,
+          );
+    if (index < 0) index = candidates.findIndex(eligible);
     if (index < 0) break;
     const article = candidates.splice(index, 1)[0]!.article;
     selected.push(article);
+    if (selected.length >= (options.limit ?? 5000)) break;
+    for (const candidate of candidates)
+      if (!duplicateIds.has(candidate.article.id) && nearDuplicate(article, candidate.article))
+        duplicateIds.add(candidate.article.id);
     sourceCounts.set(article.sourceId, (sourceCounts.get(article.sourceId) ?? 0) + 1);
     categoryCounts.set(article.category, (categoryCounts.get(article.category) ?? 0) + 1);
     topicCounts.set(

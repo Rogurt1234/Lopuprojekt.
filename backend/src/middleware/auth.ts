@@ -45,13 +45,23 @@ export const requireUser: RequestHandler = (req, _res, next) => {
   if (!req.user) throw new AppError(401, 'UNAUTHORIZED', 'Please sign in.');
   next();
 };
-export async function startSession(userId: string, res: Response, previousId?: string) {
+export async function startSession(
+  userId: string,
+  res: Response,
+  previousId?: string,
+  onboardingEligible = false,
+) {
   const token = randomBytes(32).toString('hex');
   const maxAge = config.SESSION_DAYS * 86400_000;
   await db.$transaction(async (tx) => {
     if (previousId) await tx.session.deleteMany({ where: { id: previousId } });
     await tx.session.create({
-      data: { id: digest(token), userId, expiresAt: new Date(Date.now() + maxAge) },
+      data: {
+        id: digest(token),
+        userId,
+        expiresAt: new Date(Date.now() + maxAge),
+        onboardingEligible,
+      },
     });
   });
   res.cookie(COOKIE, token, { ...cookieOptions, maxAge });
@@ -62,7 +72,10 @@ export function clearSessionCookie(res: Response) {
 export const protectOrigin: RequestHandler = (req, _res, next) => {
   if (!['GET', 'HEAD', 'OPTIONS'].includes(req.method)) {
     const origin = req.get('origin');
-    if (origin && origin !== new URL(config.VITE_ORIGIN).origin)
+    if (
+      origin &&
+      ![new URL(config.VITE_ORIGIN).origin, new URL(config.PUBLIC_APP_URL).origin].includes(origin)
+    )
       throw new AppError(403, 'ORIGIN_FORBIDDEN', 'Request origin is not allowed.');
     if (req.get('sec-fetch-site') === 'cross-site')
       throw new AppError(403, 'ORIGIN_FORBIDDEN', 'Cross-site mutations are not allowed.');

@@ -1,0 +1,134 @@
+import { readFile, unlink, mkdir, readdir, stat } from "node:fs/promises";
+import path from "node:path";
+import {
+  hash,
+  readJson,
+  writeJson,
+  clearDirectory,
+  atomicWrite,
+} from "./storage.mjs";
+export class OfflineCache {
+  constructor(dir, state, clock = Date.now) {
+    this.dir = path.resolve(dir);
+    this.state = state;
+    this.clock = clock;
+    this.epoch = 0;
+  }
+  async purge() {
+    this.epoch++;
+    await this.state.update({
+      paired: false,
+      ownerLeaseExpiresAt: null,
+      generation: null,
+    });
+    await clearDirectory(this.dir);
+  }
+  valid() {
+    const s = this.state.value;
+    return (
+      s.paired === true &&
+      s.ownerLeaseExpiresAt &&
+      Date.parse(s.ownerLeaseExpiresAt) > this.clock()
+    );
+  }
+  async claim(feed) {
+    const now = this.clock(),
+      lease = Math.min(Date.parse(feed.ownerLeaseExpiresAt), now + 86400000);
+    if (
+      !Number.isFinite(lease) ||
+      lease <= now ||
+      !Number.isInteger(feed.generation)
+    )
+      throw new Error("Invalid owner lease");
+    if (
+      this.state.value.generation !== null &&
+      this.state.value.generation !== undefined &&
+      this.state.value.generation !== feed.generation
+    )
+      await this.purge();
+    await this.state.update({
+      paired: true,
+      generation: feed.generation,
+      ownerLeaseExpiresAt: new Date(lease).toISOString(),
+    });
+  }
+  async put(key, body, headers = {}, asOf) {
+    if (!this.valid()) return;
+    const epoch = this.epoch,
+      entry = {
+        body,
+        headers,
+        asOf:
+          asOf ??
+          body?.updatedAt ??
+          body?.generatedAt ??
+          new Date(this.clock()).toISOString(),
+        generation: this.state.value.generation,
+        deviceId: this.state.value.deviceId,
+      };
+    await mkdir(this.dir, { recursive: true, mode: 0o700 });
+    const file = path.join(this.dir, hash(key) + ".json");
+    await writeJson(file, entry);
+    await this.trim(".json", 32 * 1024 * 1024, 64);
+    if (epoch !== this.epoch) await unlink(file).catch(() => {});
+  }
+  async get(key) {
+    if (!this.valid()) {
+      await this.purge();
+      return null;
+    }
+    const entry = await readJson(path.join(this.dir, hash(key) + ".json"));
+    return entry &&
+      entry.generation === this.state.value.generation &&
+      entry.deviceId === this.state.value.deviceId
+      ? entry
+      : null;
+  }
+  async putImage(key, buffer) {
+    if (
+      !this.valid() ||
+      !/^[a-f0-9]{64}$/.test(key) ||
+      buffer.length > 2 * 1024 * 1024
+    )
+      return;
+    const epoch = this.epoch;
+    await mkdir(this.dir, { recursive: true, mode: 0o700 });
+    const file = path.join(this.dir, key + ".webp");
+    await atomicWrite(file, buffer);
+    await this.trim(".webp", 128 * 1024 * 1024, 300);
+    if (epoch !== this.epoch) await unlink(file).catch(() => {});
+  }
+  async image(key) {
+    if (!this.valid() || !/^[a-f0-9]{64}$/.test(key)) return null;
+    try {
+      return await readFile(path.join(this.dir, key + ".webp"));
+    } catch (e) {
+      if (e.code === "ENOENT") return null;
+      throw e;
+    }
+  }
+  async trim(extension, budget, cap) {
+    const names = (await readdir(this.dir)).filter(
+        (n) => n.endsWith(extension) && /^[a-f0-9]{64}\.(?:json|webp)$/.test(n),
+      ),
+      files = (
+        await Promise.all(
+          names.map(async (name) => {
+            const file = path.join(this.dir, name),
+              info = await stat(file).catch(() => null);
+            return info ? { file, bytes: info.size, time: info.mtimeMs } : null;
+          }),
+        )
+      )
+        .filter(Boolean)
+        .sort((a, b) => a.time - b.time);
+    let bytes = files.reduce((s, f) => s + f.bytes, 0),
+      count = files.length;
+    for (const f of files) {
+      if (bytes <= budget && count <= cap) break;
+      await unlink(f.file).catch(() => {});
+      bytes -= f.bytes;
+      count--;
+    }
+  }
+}

@@ -32,6 +32,10 @@ beforeAll(async () => {
     })
     .expect(201);
   userId = result.body.user.id as string;
+  await agent
+    .put('/api/v1/me/preferences')
+    .send({ notifications: { quietHours: { from: '00:00', to: '00:00' } } })
+    .expect(200);
 });
 afterEach(() => {
   vi.restoreAllMocks();

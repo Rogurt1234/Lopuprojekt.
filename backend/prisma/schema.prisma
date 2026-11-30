@@ -14,6 +14,14 @@ model User {
   displayName  String
   createdAt    DateTime @default(now())
   role String @default("user")
+  emailVerified Boolean @default(false)
+  onboardingStatus String @default("pending")
+  onboardingCompletedAt DateTime?
+  onboardingSkippedAt DateTime?
+  onboardingProgress Json?
+  tokens AccountToken[]
+  devices Device[]
+  interests InterestWeight[]
   sessions     Session[]
   preferences  Preferences?
   saved        SavedArticle[]
@@ -35,6 +43,7 @@ model Session {
   expiresAt DateTime
   createdAt DateTime @default(now())
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  onboardingEligible Boolean @default(false)
   @@index([expiresAt])
   @@index([userId])
 }
@@ -49,6 +58,9 @@ model Preferences {
   language  String @default("et")
   readingHistoryEnabled Boolean @default(true)
   digestEmailEnabled Boolean @default(false)
+  energy Json?
+  document Json?
+  revision Int @default(0)
   user      User @relation(fields: [userId], references: [id], onDelete: Cascade)
   city      City @relation(fields: [cityId], references: [id])
 }
@@ -160,8 +172,11 @@ model StreamMessage {
   createdAt DateTime @default(now())
   origin String @default("real")
   recipientUserId String?
+  recipientDeviceId String?
+  deviceGeneration Int?
   recipient User? @relation(fields:[recipientUserId],references:[id],onDelete:Cascade)
   @@index([recipientUserId,id])
+  @@index([recipientDeviceId,deviceGeneration,id])
   @@index([createdAt])
   @@index([symbol,id])
 }
@@ -188,6 +203,143 @@ model Appliance {
   nameEn String
   kwh Float
   durationMinutes Int
+}
+
+model GuestSession {
+  id String @id
+  preferences Json
+  status String @default("pending")
+  progress Json?
+  promptedAt DateTime?
+  expiresAt DateTime
+  consumedAt DateTime?
+  @@index([expiresAt])
+}
+
+model AccountToken {
+  id String @id
+  userId String
+  kind String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  @@index([userId,kind])
+  @@index([expiresAt])
+}
+
+model Device {
+  id String @id @default(cuid())
+  serialHash String @unique
+  serialSuffix String
+  tokenHash String @unique
+  ownerId String?
+  generation Int @default(0)
+  name String @default("Hommik")
+  room String?
+  settings Json
+  health Json?
+  lastSeenAt DateTime?
+  createdAt DateTime @default(now())
+  owner User? @relation(fields:[ownerId],references:[id],onDelete:SetNull)
+  codes PairingCode[]
+  plans DevicePlan[]
+  actions DeviceAction[]
+  events DeviceEngagement[]
+  shown DeviceShown[]
+  links ShortLink[]
+  @@index([ownerId])
+  @@index([lastSeenAt,id])
+}
+
+model PairingCode {
+  hash String @id
+  deviceId String
+  expiresAt DateTime
+  device Device @relation(fields:[deviceId],references:[id],onDelete:Cascade)
+  @@index([deviceId])
+}
+
+model DevicePlan {
+  id String @id @default(cuid())
+  deviceId String
+  generation Int
+  cacheKey String
+  payload Json
+  expiresAt DateTime
+  device Device @relation(fields:[deviceId],references:[id],onDelete:Cascade)
+  @@index([deviceId,generation,cacheKey,expiresAt])
+}
+
+model DeviceAction {
+  id String @id @default(cuid())
+  deviceId String
+  generation Int
+  type String
+  createdAt DateTime @default(now())
+  expiresAt DateTime
+  status String?
+  error String?
+  device Device @relation(fields:[deviceId],references:[id],onDelete:Cascade)
+  @@index([deviceId,generation,expiresAt])
+}
+
+model DeviceRelease {
+  id String @id @default(cuid())
+  version String
+  channel String
+  downloadUrl String
+  sha256 String
+  sizeBytes Int
+  rolloutPercent Int
+  rollback Boolean @default(false)
+  active Boolean @default(true)
+  createdAt DateTime @default(now())
+  @@unique([version,channel])
+}
+
+model DeviceEngagement {
+  id String @id
+  deviceId String
+  generation Int
+  type String
+  sceneId String
+  articleId String?
+  occurredAt DateTime
+  device Device @relation(fields:[deviceId],references:[id],onDelete:Cascade)
+  @@index([deviceId,generation,occurredAt])
+}
+
+model DeviceShown {
+  deviceId String
+  generation Int
+  storyKey String
+  shownAt DateTime
+  outletCount Int
+  importance Int
+  isBreaking Boolean
+  device Device @relation(fields:[deviceId],references:[id],onDelete:Cascade)
+  @@id([deviceId,generation,storyKey])
+}
+
+model InterestWeight {
+  userId String
+  kind String
+  value String
+  weight Float
+  updatedAt DateTime
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  @@id([userId,kind,value])
+}
+
+model ShortLink {
+  code String @id
+  deviceId String
+  generation Int
+  articleId String
+  scannedAt DateTime?
+  createdAt DateTime @default(now())
+  device Device @relation(fields:[deviceId],references:[id],onDelete:Cascade)
+  @@index([deviceId,generation])
 }
 
 model PriceAlert {
@@ -515,6 +667,8 @@ model AisVessel {
   mmsi String @id
   name String?
   shipType Int?
+  flag String?
+  heading Float?
   lat Float?
   lon Float?
   speedKnots Float?
@@ -523,6 +677,62 @@ model AisVessel {
   updatedAt DateTime @updatedAt
   origin String @default("real")
   @@index([positionAt])
+}
+
+model TariffComponent {
+  id String @id @default(cuid())
+  code String
+  nameEt String
+  nameEn String
+  unit String
+  valueExVat Float
+  validFrom DateTime
+  validTo DateTime?
+  sourceUrl String
+  verifiedAt DateTime
+  @@unique([code,validFrom])
+  @@index([code,validFrom,validTo])
+}
+
+model NetworkTariff {
+  id String @id @default(cuid())
+  operator String
+  operatorName String
+  package String
+  packageName String
+  dayRate Float
+  nightRate Float
+  peakRate Float?
+  weekendPeakRate Float?
+  monthlyFee Json
+  rules Json
+  validFrom DateTime
+  validTo DateTime?
+  sourceUrl String
+  approvedSourceUrl String
+  verifiedAt DateTime
+  @@unique([operator,package,validFrom])
+  @@index([operator,package,validFrom,validTo])
+}
+
+model Chokepoint {
+  id String @id
+  nameEt String
+  nameEn String
+  geometry Json
+  sourceUrl String
+  observations ChokepointObservation[]
+}
+
+model ChokepointObservation {
+  chokepointId String
+  hour DateTime
+  vesselCount Int
+  observedAt DateTime
+  origin String @default("real")
+  chokepoint Chokepoint @relation(fields:[chokepointId],references:[id],onDelete:Cascade)
+  @@id([chokepointId,hour])
+  @@index([hour])
 }
 
 model ShipPresence {

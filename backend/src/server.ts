@@ -16,6 +16,8 @@ import { startMapJobs } from './jobs/maps.js';
 await db.$connect();
 assertMockLauncher();
 await assertDatabaseMode();
+await (await import('./db/energy-seed.js')).seedEnergy();
+await (await import('./db/chokepoints.js')).seedChokepoints();
 let fixtureTimer: ReturnType<typeof setInterval> | undefined;
 if (config.MOCK_MODE) {
   if (!/[\\/](?:mock|demo)\.db$/.test(config.DATABASE_URL))
@@ -41,7 +43,7 @@ if (config.MOCK_MODE) {
   await clusterStories();
   await synchronizeEvents({ backfill: true });
 }
-const server = createApp().listen(config.PORT, config.HOST, () =>
+const server = createApp().listen({ port: config.PORT, host: config.HOST, backlog: 2048 }, () =>
   logger.info(
     { host: config.HOST, port: config.PORT, mock: config.MOCK_MODE },
     'Hommik backend listening',

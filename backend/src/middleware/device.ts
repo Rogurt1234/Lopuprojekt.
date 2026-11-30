@@ -1,0 +1,62 @@
+import type { RequestHandler, Request } from 'express';
+import { db } from '../db/client.js';
+import { tokenHash } from '../services/account-security.js';
+import { AppError } from '../lib/errors.js';
+declare global {
+  namespace Express {
+    interface Request {
+      device?: { id: string; generation: number; ownerId: string | null };
+    }
+  }
+}
+export const authenticateDevice: RequestHandler = async (req, _res, next) => {
+  const auth = req.get('authorization');
+  if (!auth) return next();
+  if (!/^Bearer [a-f0-9]{64}$/.test(auth))
+    throw new AppError(401, 'DEVICE_TOKEN_INVALID', 'Invalid device credential.');
+  const row = await db.device.findUnique({
+    where: { tokenHash: tokenHash(auth.slice(7)) },
+    select: { id: true, generation: true, ownerId: true },
+  });
+  if (!row) throw new AppError(401, 'DEVICE_TOKEN_INVALID', 'Invalid device credential.');
+  req.device = row;
+  req.user = undefined;
+  req.role = undefined;
+  req.sessionId = undefined;
+  const allowed =
+    req.path === '/devices/register' ||
+    req.path === '/devices/pairing-code' ||
+    req.path === '/stream' ||
+    req.path.startsWith(`/devices/${row.id}/`) ||
+    (req.method === 'GET' &&
+      /^\/(weather|electricity(?:\/window)?|markets|currency|nameday|calendar\/today|layers(?:\/[a-z-]+)?|presets|media\/[^/]+\.webp)$/.test(
+        req.path,
+      ));
+  if (!allowed)
+    throw new AppError(
+      403,
+      'DEVICE_SCOPE_FORBIDDEN',
+      'This device credential cannot access account APIs.',
+    );
+  if (
+    !row.ownerId &&
+    !['/devices/register', '/devices/pairing-code', '/stream'].includes(req.path) &&
+    !/^\/devices\/[^/]+\/(status|heartbeat|update|actions(?:\/[^/]+\/ack)?)$/.test(req.path)
+  )
+    throw new AppError(403, 'DEVICE_UNPAIRED', 'Pair this display first.');
+  next();
+};
+export const requireDevice: RequestHandler = (req, _res, next) => {
+  if (!req.device)
+    throw new AppError(401, 'DEVICE_AUTH_REQUIRED', 'Device authentication required.');
+  next();
+};
+export async function ownedDevice(req: Request, id: string, allowAdmin = false) {
+  const row = await db.device.findUnique({ where: { id } });
+  if (
+    !row ||
+    !(req.device?.id === id || req.user?.id === row.ownerId || (allowAdmin && req.role === 'admin'))
+  )
+    throw new AppError(404, 'DEVICE_NOT_FOUND', 'Display not found.');
+  return row;
+}

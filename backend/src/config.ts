@@ -21,9 +21,6 @@ const schema = z.object({
   FIRMS_MAP_KEY: z.string().default(''),
   PREDICTIONS_PROVIDER: z.enum(['manifold', 'polymarket']).default('manifold'),
   AISSTREAM_KEY: z.string().default(''),
-  ADSB_LOL_KEY: z.string().default(''),
-  ADSB_DAILY_REQUEST_LIMIT: z.coerce.number().int().min(1).max(7200).default(480),
-  ADSB_MIN_INTERVAL_SECONDS: z.coerce.number().int().min(30).max(86400).default(180),
   MAP_JOBS_ENABLED: boolean.default(true),
   MAP_HTTP_TIMEOUT_MS: z.coerce.number().int().min(100).max(30000).default(8000),
   MAP_HISTORY_DAYS: z.coerce.number().int().min(31).max(3660).default(366),
@@ -33,11 +30,17 @@ const schema = z.object({
   EVENT_BREAKING_MIN_OUTLETS: z.coerce.number().int().min(1).max(20).default(3),
   STREAM_POLL_SECONDS: z.coerce.number().int().min(10).max(600).default(60),
   STREAM_RETENTION_HOURS: z.coerce.number().int().min(24).max(168).default(24),
-  STREAM_MAX_CLIENTS: z.coerce.number().int().min(1).max(1000).default(100),
+  STREAM_MAX_CLIENTS: z.coerce.number().int().min(1).max(10000).default(2000),
   ALPHAVANTAGE_KEY: z.string().default(''),
   PORT: z.coerce.number().int().min(1).max(65535).default(3001),
   HOST: z.string().default('127.0.0.1'),
   VITE_ORIGIN: z.url().default('http://localhost:5173'),
+  PUBLIC_APP_URL: z.url().default('http://localhost:5173'),
+  MEDIA_DIR: z.string().default('./var/media'),
+  DEVICE_RELEASE_HOSTS: z.string().default(''),
+  OPENSKY_LICENSED: boolean.default(false),
+  OPENSKY_CLIENT_ID: z.string().default(''),
+  OPENSKY_CLIENT_SECRET: z.string().default(''),
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   MOCK_MODE: boolean.default(false),
   JOBS_ENABLED: boolean.default(true),
@@ -60,6 +63,8 @@ const schema = z.object({
   VAPID_SUBJECT: z.string().default(''),
 });
 export const config = schema.parse(process.env);
+if (config.NODE_ENV === 'production' && new URL(config.PUBLIC_APP_URL).protocol !== 'https:')
+  throw new Error('Production PUBLIC_APP_URL must use HTTPS.');
 if (
   config.NODE_ENV === 'production' &&
   (config.MOCK_MODE || config.SESSION_SECRET.startsWith('replace-'))

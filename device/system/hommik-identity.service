@@ -1,0 +1,14 @@
+[Unit]
+Description=Create unique Hommik identity and printed setup secret on first boot
+After=local-fs.target
+Before=hommik-seal-root.service
+RequiresMountsFor=/var/lib/hommik
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/node /usr/local/libexec/hommik-identity.mjs
+ExecStart=/usr/bin/ssh-keygen -A
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

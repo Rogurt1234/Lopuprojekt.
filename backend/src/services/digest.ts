@@ -1,14 +1,15 @@
 import { Prisma } from '@prisma/client';
 import { db } from '../db/client.js';
-import { localDate } from '../lib/time.js';
 import { getPreferences } from './preferences.js';
 import { getStories } from './stories.js';
 import { getWeather } from './weather.js';
 import { getElectricity } from './electricity.js';
 import { dailyPortfolioChange } from './portfolio.js';
-import { sendDigestEmail } from './delivery.js';
+import { sendDigestEmail, deliverNotification } from './delivery.js';
+import { databaseWrite } from '../db/write.js';
 import { singleFlight } from './cache.js';
 import { geotagArticle } from './geotagging.js';
+import { DateTime } from 'luxon';
 export async function upgradeDigestArticles(value: Prisma.JsonValue): Promise<Prisma.JsonValue> {
   if (Array.isArray(value)) return Promise.all(value.map(upgradeDigestArticles));
   if (value && typeof value === 'object') {
@@ -30,7 +31,9 @@ export async function upgradeDigestArticles(value: Prisma.JsonValue): Promise<Pr
   return value;
 }
 export async function dailyDigest(userId: string) {
-  const date = localDate();
+  const date = DateTime.now()
+    .setZone((await getPreferences(userId)).location.timezone)
+    .toISODate()!;
   return singleFlight(`digest:${userId}:${date}`, async () => {
     let digest = await db.digest.findUnique({ where: { userId_date: { userId, date } } });
     if (!digest) {
@@ -38,7 +41,7 @@ export async function dailyDigest(userId: string) {
         results = await Promise.allSettled([
           getStories(5, undefined, userId),
           getWeather(preferences.city, preferences.language),
-          getElectricity('today'),
+          getElectricity('today', userId),
           dailyPortfolioChange(userId),
         ]);
       const [stories, weather, electricity, holdings] = results,
@@ -82,17 +85,47 @@ export async function dailyDigest(userId: string) {
 export async function buildDailyDigests() {
   const users = await db.user.findMany({ include: { preferences: true } });
   for (const user of users) {
+    const preferences = await getPreferences(user.id),
+      schedule = preferences.notifications.digest;
+    if (
+      !schedule.enabled ||
+      DateTime.now().setZone(preferences.location.timezone).toFormat('HH:mm') !== schedule.time
+    )
+      continue;
     const result = await dailyDigest(user.id),
       row = await db.digest.findUniqueOrThrow({
         where: { userId_date: { userId: user.id, date: result.date } },
       });
-    if (user.preferences?.digestEmailEnabled && !row.emailedAt) {
+    if (schedule.channel === 'email' && user.emailVerified && !row.emailedAt) {
       const sent = await sendDigestEmail(
         user.email,
         `Hommik · ${result.date}`,
         JSON.stringify(result.content, null, 2),
       );
       if (sent) await db.digest.update({ where: { id: row.id }, data: { emailedAt: new Date() } });
+    }
+    if (schedule.channel !== 'email') {
+      const notification = await databaseWrite(() =>
+        db.$transaction(async (tx) => {
+          const id = 'digest:' + row.id;
+          if (await tx.notification.findUnique({ where: { id } })) return null;
+          return tx.notification.create({
+            data: {
+              id,
+              userId: user.id,
+              type: 'digest',
+              deliveryDate: result.date,
+              title:
+                preferences.language === 'et'
+                  ? 'Sinu hommikukokkuvõte on valmis'
+                  : 'Your morning briefing is ready',
+              body: result.date,
+              data: { date: result.date },
+            },
+          });
+        }),
+      );
+      if (notification && schedule.channel === 'push') await deliverNotification(notification);
     }
   }
 }

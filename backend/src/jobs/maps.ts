@@ -62,6 +62,17 @@ export function startMapJobs() {
     }
   };
   const tasks = [
+    cron.schedule(
+      '0 * * * *',
+      () =>
+        report('chokepoints', async () => {
+          await (await import('../services/maps/chokepoints.js')).observeChokepoints();
+        }),
+      { noOverlap: true },
+    ),
+    cron.schedule('* * * * *', () => report('global-flights', () => refreshLayer('flights')), {
+      noOverlap: true,
+    }),
     cron.schedule('* * * * *', () => report('map-layers', ingestMapLayers), { noOverlap: true }),
     cron.schedule(
       '*/5 * * * *',

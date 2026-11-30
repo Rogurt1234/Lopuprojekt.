@@ -1,25 +1,111 @@
 # Hommik API contract v7
 
+V7 also extends the existing Notification `type` union with `digest`. A scheduled in-app/push digest creates one owner-scoped inbox item per user/date with `data:{date:YYYY-MM-DD}`; configured push uses that same item and respects quiet hours. Email remains verification-gated. Digest notifications do not masquerade as alert-rule matches.
+
+QR short links remain usable for up to seven days, or until the display is unpaired. Expired scene plans are retained for 24 hours for offline feedback validation; engagement records for 30 days, repeat history/actions for seven days and expired pairing/account/guest tokens until the next cleanup. The daily cleanup also removes learning rows untouched for 180 days. Position streams send at most one snapshot batch per layer per second per connection.
+
 ## v7: paired wall displays and Raspberry Pi agent
 
 This revision is documented before device fixtures and implementation. It incorporates v5 and v6 below; existing account APIs remain under `/api/v1`. Device tokens are distinct from account sessions and cannot call private account, auth, export, delete or administrator APIs. Owner routes require a cookie account session. Bearer device credentials authorize only that device's allowed operations. An unpaired device receives no current or previous owner's data.
 
+In `dev:mock` only, `maps@hommik.example` / `Hommik-demo-2026!` is the fixture administrator and owns `fixture-wall-display`. Its fixture device bearer token is documented in `backend/src/mocks/data/v7.json`. These public development credentials never seed a real database.
+
 ```ts
-type ScreenSize={widthPx:number,heightPx:number,diagonalInch:number|null};
-type SceneType='news'|'weather'|'electricity'|'markets'|'world-event'|'baltic'|'transport'|'calendar'|'digest'|'signals';
-type DeviceDisplaySettings={
- orientation:'portrait'|'landscape';rotationDegrees:0|90|180|270;screenSize:ScreenSize;
- scenes:{type:SceneType,enabled:boolean,durationSec:number}[];sceneOrder:'smart'|'fixed';
- fixedZones:{top:'clock-weather-electricity',bottom:'ticker'|'none'};idleReturnSec:number;
- nightMode:{enabled:boolean,from:string,to:string,behaviour:'dim'|'clock-only'|'off',brightness:number};
- dayBrightness:number;performance:'auto'|'full'|'lite';burnInProtection:boolean;
- revision:number;updatedAt:Timestamp;
+type ScreenSize = {
+  widthPx: number;
+  heightPx: number;
+  diagonalInch: number | null;
 };
-type DeviceHealth={appVersion:string,osVersion:string,uptimeSec:number,cpuTempC:number|null,freeDiskBytes:number|null,wifiSignalDbm:number|null,currentScene:string|null,lastError:string|null};
-type Device={id:string,name:string,room:string|null,serialSuffix:string,paired:boolean,createdAt:Timestamp,lastSeenAt:Timestamp|null,offline:boolean,health:DeviceHealth|null,displaySettings:DeviceDisplaySettings};
-type NewsSceneData={articleId:string,storyId:string|null,headline:string,summary:string,summarySentences:{text:string,articleId:string}[],source:string,sourceName:string,time:Timestamp,imageUrl:string|null,shortUrl:string,importance:number};
-type DisplayScene={id:string,type:SceneType,durationSec:number,createdAt:Timestamp,expiresAt:Timestamp,majorUpdate:boolean,articleIds:string[],data:JSONValue};
-type DeviceFeed={deviceId:string,generation:number,planId:string,scenes:DisplayScene[],displaySettings:DeviceDisplaySettings,generatedAt:Timestamp,validUntil:Timestamp,ownerLeaseExpiresAt:Timestamp,available:boolean,updatedAt:Timestamp,stale:boolean};
+type SceneType =
+  | "news"
+  | "weather"
+  | "electricity"
+  | "markets"
+  | "world-event"
+  | "baltic"
+  | "transport"
+  | "calendar"
+  | "digest"
+  | "signals";
+type DeviceDisplaySettings = {
+  orientation: "portrait" | "landscape";
+  rotationDegrees: 0 | 90 | 180 | 270;
+  screenSize: ScreenSize;
+  scenes: { type: SceneType; enabled: boolean; durationSec: number }[];
+  sceneOrder: "smart" | "fixed";
+  fixedZones: { top: "clock-weather-electricity"; bottom: "ticker" | "none" };
+  idleReturnSec: number;
+  nightMode: {
+    enabled: boolean;
+    from: string;
+    to: string;
+    behaviour: "dim" | "clock-only" | "off";
+    brightness: number;
+  };
+  dayBrightness: number;
+  performance: "auto" | "full" | "lite";
+  burnInProtection: boolean;
+  revision: number;
+  updatedAt: Timestamp;
+};
+type DeviceHealth = {
+  appVersion: string;
+  osVersion: string;
+  uptimeSec: number;
+  cpuTempC: number | null;
+  freeDiskBytes: number | null;
+  wifiSignalDbm: number | null;
+  currentScene: string | null;
+  lastError: string | null;
+};
+type Device = {
+  id: string;
+  name: string;
+  room: string | null;
+  serialSuffix: string;
+  paired: boolean;
+  createdAt: Timestamp;
+  lastSeenAt: Timestamp | null;
+  offline: boolean;
+  health: DeviceHealth | null;
+  displaySettings: DeviceDisplaySettings;
+};
+type NewsSceneData = {
+  articleId: string;
+  storyId: string | null;
+  headline: string;
+  summary: string;
+  summarySentences: { text: string; articleId: string }[];
+  source: string;
+  sourceName: string;
+  time: Timestamp;
+  imageUrl: string | null;
+  shortUrl: string;
+  importance: number;
+};
+type DisplayScene = {
+  id: string;
+  type: SceneType;
+  durationSec: number;
+  createdAt: Timestamp;
+  expiresAt: Timestamp;
+  majorUpdate: boolean;
+  articleIds: string[];
+  data: JSONValue;
+};
+type DeviceFeed = {
+  deviceId: string;
+  generation: number;
+  planId: string;
+  scenes: DisplayScene[];
+  displaySettings: DeviceDisplaySettings;
+  generatedAt: Timestamp;
+  validUntil: Timestamp;
+  ownerLeaseExpiresAt: Timestamp;
+  available: boolean;
+  updatedAt: Timestamp;
+  stale: boolean;
+};
 ```
 
 Scene data is the corresponding existing response DTO: news uses NewsSceneData; weather uses WeatherResponse; electricity uses the complete v5 electricity response; markets uses MarketsResponse; world-event uses Event; baltic uses `{grid:GridResponse|null,interconnectors:InterconnectorsResponse|null,incidents:IncidentsResponse|null}`; transport uses `{stops:{id:string,name:string,departures:DeparturesResponse}[]}`; calendar uses CalendarResponse; digest uses DigestResponse; signals uses `{centralBanks:CentralBanksResponse|null,commodities:CommoditiesResponse|null,macro:MacroResponse|null}`. These names refer to the exact earlier endpoint shapes. No arbitrary client-selected HTML or executable scene content is accepted.
@@ -52,6 +138,8 @@ Scene data is the corresponding existing response DTO: news uses NewsSceneData; 
 
 ### Local Raspberry Pi agent contract (localhost:8787)
 
+`GET /local/status` additionally returns `deviceId:string|null`, needed to address the registered display without exposing its remote credential. The local proxy forbids browser access to `/devices/register`; registration and credential rotation are agent-internal. Cached proxy responses keep their API shape, set stale true where supported, and carry offline/as-of headers; `/local/status` supplies the translated indicator. Hotspot provisioning runs on the separate AP interface at `192.168.88.1:8080`, with DNS/DHCP captive-portal metadata and the printed setup secret; it is not the privileged loopback service.
+
 The agent binds loopback only, validates Host/Origin and requires a distinct local bearer token or httpOnly SameSite=Strict bootstrap cookie for API operations. It never gives the browser the remote device token. A normal local document request bootstraps the same-origin cookie. Backend/API origins and update-download hosts are configured, not derived from untrusted Host headers. The cached frontend build is supplied by the frontend owner; the agent serves it at `/ekraan` without editing application UI source.
 
 - `GET /local/status` → `{online:boolean,lastSuccessAt:Timestamp|null,lastDataAt:Timestamp|null,offline:boolean,statusText_et:string,statusText_en:string,paired:boolean,update:JSONValue|null}`. Offline text includes the real cached time. The agent proxies permitted `/api/v1` calls with its remote device token. Only successful safe GETs are cached; transport/5xx failures can use the last valid cache, marked stale/offline with original data timestamp and `X-Hommik-Offline`/`X-Data-As-Of` headers. Auth/ownership failures never fall back to personal cache. Personal cache expires with the feed's owner lease, at most 24 hours, and is wiped on observed unpair/factory reset.
@@ -80,25 +168,105 @@ Pi commands and flags are linked to current official Raspberry Pi/labwc/NetworkM
 This revision is documented before its fixtures and implementation. It builds on v5; base URL is `/api/v1`. A login never re-enters onboarding. All nullable fields below are returned explicitly, unless an input is described as partial. Every preferences document has server defaults; clients do not need to guess missing settings.
 
 ```ts
-type PanelId = 'news'|'weather'|'electricity'|'markets'|'currency'|'map'|'baltic'|'signals'|'transport'|'digest';
-type OnboardingStatus = 'pending'|'in_progress'|'completed'|'skipped';
-type StepId = 'location'|'features'|'news'|'energy'|'markets'|'map'|'transport'|'notifications'|'display';
+type PanelId =
+  | "news"
+  | "weather"
+  | "electricity"
+  | "markets"
+  | "currency"
+  | "map"
+  | "baltic"
+  | "signals"
+  | "transport"
+  | "digest";
+type OnboardingStatus = "pending" | "in_progress" | "completed" | "skipped";
+type StepId =
+  | "location"
+  | "features"
+  | "news"
+  | "energy"
+  | "markets"
+  | "map"
+  | "transport"
+  | "notifications"
+  | "display";
 type PreferencesDocument = {
- version:6;
- location:{cityId:string,lat:number,lon:number,timezone:string,useGeolocation:boolean};
- features:{enabled:PanelId[],hidden:PanelId[]};
- news:{regionBalance:number,categories:string[],sources:string[],languages:('et'|'en'|'ru')[],mutedKeywords:string[],mutedSources:string[],mutedCategories:string[]};
- energy:EnergySettings&{paysForElectricity:boolean};
- markets:{watchlist:string[],presets:string[],showCrypto:boolean,showCommodities:boolean,baseCurrency:string};
- map:{layers:LayerId[],regionsOfInterest:string[],defaultView:{bbox:BBox,zoom:number}};
- transport:{favouriteStops:string[]};
- notifications:{electricityBelowCents:number|null,electricityAboveCents:number|null,breakingMinImportance:number|null,quietHours:{from:string,to:string},digest:{enabled:boolean,time:string,channel:'email'|'push'|'in-app'}};
- display:{language:'et'|'en',theme:'light'|'dark'|'system',density:'compact'|'comfortable',reducedMotion:'system'|'on'|'off',narrationVoice:string|null};
- readingHistoryEnabled:boolean;digestEmailEnabled:boolean;
- city:City;sources:string[];topics:string[];watchlist:string[];layout:PanelId[];language:'et'|'en';
+  version: 6;
+  location: {
+    cityId: string;
+    lat: number;
+    lon: number;
+    timezone: string;
+    useGeolocation: boolean;
+  };
+  features: { enabled: PanelId[]; hidden: PanelId[] };
+  news: {
+    regionBalance: number;
+    categories: string[];
+    sources: string[];
+    languages: ("et" | "en" | "ru")[];
+    mutedKeywords: string[];
+    mutedSources: string[];
+    mutedCategories: string[];
+  };
+  energy: EnergySettings & { paysForElectricity: boolean };
+  markets: {
+    watchlist: string[];
+    presets: string[];
+    showCrypto: boolean;
+    showCommodities: boolean;
+    baseCurrency: string;
+  };
+  map: {
+    layers: LayerId[];
+    regionsOfInterest: string[];
+    defaultView: { bbox: BBox; zoom: number };
+  };
+  transport: { favouriteStops: string[] };
+  notifications: {
+    electricityBelowCents: number | null;
+    electricityAboveCents: number | null;
+    breakingMinImportance: number | null;
+    quietHours: { from: string; to: string };
+    digest: {
+      enabled: boolean;
+      time: string;
+      channel: "email" | "push" | "in-app";
+    };
+  };
+  display: {
+    language: "et" | "en";
+    theme: "light" | "dark" | "system";
+    density: "compact" | "comfortable";
+    reducedMotion: "system" | "on" | "off";
+    narrationVoice: string | null;
+  };
+  readingHistoryEnabled: boolean;
+  digestEmailEnabled: boolean;
+  city: City;
+  sources: string[];
+  topics: string[];
+  watchlist: string[];
+  layout: PanelId[];
+  language: "et" | "en";
 };
-type User = {id:string,email:string,displayName:string,emailVerified:boolean,onboardingStatus:OnboardingStatus,onboardingCompletedAt:Timestamp|null,onboardingSkippedAt:Timestamp|null};
-type OnboardingState={status:OnboardingStatus,currentStep:StepId|null,completedSteps:StepId[],skippedSteps:StepId[],shouldPrompt:boolean,guestSessionId:string|null};
+type User = {
+  id: string;
+  email: string;
+  displayName: string;
+  emailVerified: boolean;
+  onboardingStatus: OnboardingStatus;
+  onboardingCompletedAt: Timestamp | null;
+  onboardingSkippedAt: Timestamp | null;
+};
+type OnboardingState = {
+  status: OnboardingStatus;
+  currentStep: StepId | null;
+  completedSteps: StepId[];
+  skippedSteps: StepId[];
+  shouldPrompt: boolean;
+  guestSessionId: string | null;
+};
 ```
 
 The sectioned document is canonical. Top-level city/sources/topics/watchlist/layout/language and the two existing reading/digest flags are compatibility projections; clients must not treat them as independent settings. `/me/preferences` returns this document; PUT accepts a deep partial sectioned document or the previous flat patch and atomically updates the canonical document and legacy projections. Unknown fields, duplicate panels/sources and enabled/hidden overlap are 400. Version 6 is the preferences schema version even when the API contract later advances. The old relational preference fields are migrated, not discarded. Accounts existing before the migration become onboarding-completed and never receive a new onboarding prompt.
@@ -144,35 +312,95 @@ All endpoints have mock fixtures. Tests cover each terminal/abandoned/legacy log
 
 ## v5: final electricity prices and global viewports
 
+Verified 30 Nov/1 Dec 2026: The Hindu World, CNA, AllAfrica, Buenos Aires Times, ABC Australia and MercoPress RSS returned HTTP 200 with current articles (verification record: `backend/verification/v5-feed-verification.json`). Their original publishers retain headline/summary/image rights; retain source names and original links, and do not infer a blanket republication license from public RSS access. NHK World's suggested English path returned 404; the Japanese feed was months old and outside the supported language catalog, so CNA/The Hindu supply current Asian coverage instead. Vessel flag administration uses the [ITU MID allocation table](https://www.itu.int/gladapp/Allocation/MIDs), imported as factual reference; unmatched administrations remain null. Chokepoint polygons are schematic monitoring windows based on named geography in the [U.S. EIA chokepoint reference](https://www.eia.gov/international/analysis/special-topics/World_Oil_Transit_Chokepoints), not navigation boundaries. Existing regional providers retain their actual documented coverage while the API accepts global viewports.
+
+The live comparison also checked [Elektrikell](https://www.elektrikell.ee/). Its explanation excludes network fees/excise and its UI has no network-package selector. Its spot-plus-VAT figures can be compared with the legacy spot aliases; it cannot establish a same-package final-bill match. Hommik's additional fees are checked against operator/EMTA/Elering sources independently. The final-price hand calculations and that limitation are recorded in the verification report.
+
+Network fuse selection uses `fuseAmps:0` exclusively for Elektrilevi's published apartment/shared-connection fee (allocated main fuse ≤16 A); positive values select the next published fuse band. Unsupported commercial demand-based packages are excluded. Imatra's low-consumption minimum invoice is disclosed in its catalog hint and is not represented as a recurring fixed charge or included in this estimate. Estimates explicitly exclude such minimum-invoice adjustments. Tariff seed provenance is recorded in `backend/prisma/data/tariff-sources.json`; the current EMTA rate table and October 2026 ministry breakdown take precedence over a superseded announcement of a planned May excise increase.
+
 This revision is documented before implementation. Base URL is still `/api/v1`; errors and freshness metadata retain the previous conventions. Rates below are selected from dated database rows, never numeric constants in pricing logic. Dates are half-open `[validFrom,validTo)` and interpreted by the electricity slot instant; operator clock rules use their named IANA time zone, including DST and Estonian public holidays. Missing mandatory tariffs return 503 `TARIFF_UNAVAILABLE` and a contextual server warning, rather than a made-up final price.
 
 ```ts
 type EnergySettings = {
-  operator: string; package: string; fuseAmps: number; phaseCount: 1|3;
-  contract: 'spot'|'fixed'; sellerMarginCentsKwh: number;
-  fixedPriceCentsKwh: number|null; monthlyConsumptionKwh: number|null; showVat: true;
+  operator: string;
+  package: string;
+  fuseAmps: number;
+  phaseCount: 1 | 3;
+  contract: "spot" | "fixed";
+  sellerMarginCentsKwh: number;
+  fixedPriceCentsKwh: number | null;
+  monthlyConsumptionKwh: number | null;
+  showVat: true;
 };
 type TariffComponent = {
-  id:string; code:'renewable'|'supplySecurity'|'balancing'|'excise'|'vat';
-  name_et:string; name_en:string; unit:'c/kWh'|'€/month'|'%';
-  valueExVat:number; validFrom:Timestamp; validTo:Timestamp|null; sourceUrl:string;
+  id: string;
+  code: "renewable" | "supplySecurity" | "balancing" | "excise" | "vat";
+  name_et: string;
+  name_en: string;
+  unit: "c/kWh" | "€/month" | "%";
+  valueExVat: number;
+  validFrom: Timestamp;
+  validTo: Timestamp | null;
+  sourceUrl: string;
 };
 type NetworkRule = {
-  months:number[]; weekdays:number[]; from:string; to:string;
-  clock:'local'|'standard'; holidays:boolean;
+  months: number[];
+  weekdays: number[];
+  from: string;
+  to: string;
+  clock: "local" | "standard";
+  holidays: boolean;
 };
 type NetworkTariff = {
-  id:string; operator:string; operatorName:string; package:string; packageName:string;
-  dayRate:number; nightRate:number; peakRate:number|null; weekendPeakRate:number|null;
-  monthlyFee:{phaseCount:1|3;fromAmps:number;toAmps:number;fixedEur:number;perAmpEur:number}[];
-  rules:{timezone:string;day:NetworkRule[];peak:NetworkRule[];weekendPeak:NetworkRule[]};
-  validFrom:Timestamp;validTo:Timestamp|null;sourceUrl:string;approvedSourceUrl:string;
+  id: string;
+  operator: string;
+  operatorName: string;
+  package: string;
+  packageName: string;
+  dayRate: number;
+  nightRate: number;
+  peakRate: number | null;
+  weekendPeakRate: number | null;
+  monthlyFee: {
+    phaseCount: 1 | 3;
+    fromAmps: number;
+    toAmps: number;
+    fixedEur: number;
+    perAmpEur: number;
+  }[];
+  rules: {
+    timezone: string;
+    day: NetworkRule[];
+    peak: NetworkRule[];
+    weekendPeak: NetworkRule[];
+  };
+  validFrom: Timestamp;
+  validTo: Timestamp | null;
+  sourceUrl: string;
+  approvedSourceUrl: string;
 };
-type PriceBreakdown = {energy:number;sellerMargin:number;network:number;renewable:number;supplySecurity:number;balancing:number;excise:number;vat:number};
+type PriceBreakdown = {
+  energy: number;
+  sellerMargin: number;
+  network: number;
+  renewable: number;
+  supplySecurity: number;
+  balancing: number;
+  excise: number;
+  vat: number;
+};
 type FinalSlot = {
-  from:Timestamp;to:Timestamp;spotCentsKwh:number;breakdown:PriceBreakdown;
-  finalCentsKwh:number;networkPeriod:'day'|'night';networkBand:'day'|'night'|'peak'|'weekend-peak';
-  price:number;priceEurMwh:number;priceCentsKwh:number;priceCentsKwhWithVat:number;
+  from: Timestamp;
+  to: Timestamp;
+  spotCentsKwh: number;
+  breakdown: PriceBreakdown;
+  finalCentsKwh: number;
+  networkPeriod: "day" | "night";
+  networkBand: "day" | "night" | "peak" | "weekend-peak";
+  price: number;
+  priceEurMwh: number;
+  priceCentsKwh: number;
+  priceCentsKwhWithVat: number;
 };
 ```
 

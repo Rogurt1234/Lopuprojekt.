@@ -1,6 +1,13 @@
 import { afterAll, beforeAll, describe, it, expect, vi } from 'vitest';
 import request from 'supertest';
 import { z } from 'zod';
+import { preferencesDocumentSchema, userSchema } from '../src/api/preferences-types.js';
+import {
+  finalSlotSchema,
+  finalWindowSchema,
+  energySettingsSchema,
+  fixedCostsSchema,
+} from '../src/api/energy-types.js';
 import { createApp } from '../src/app.js';
 import { db } from '../src/db/client.js';
 import { seed, SOURCES } from '../src/db/seed.js';
@@ -34,43 +41,10 @@ const article = z
     location: z.object({ name: z.string(), lat: z.number(), lon: z.number() }).nullable(),
   })
   .strict();
-const preferences = z
-  .object({
-    city,
-    sources: z.array(z.string()),
-    topics: z.array(z.string()),
-    watchlist: z.array(z.string()),
-    layout: z.array(z.enum(['news', 'weather', 'electricity', 'markets', 'currency'])),
-    language: z.enum(['et', 'en']),
-    readingHistoryEnabled: z.boolean(),
-    digestEmailEnabled: z.boolean(),
-  })
-  .strict();
-const slot = z
-  .object({
-    from: instant,
-    to: instant,
-    price: z.number(),
-    priceEurMwh: z.number(),
-    priceCentsKwh: z.number(),
-    priceCentsKwhWithVat: z.number(),
-  })
-  .strict();
-const window = z
-  .object({
-    from: instant,
-    to: instant,
-    avgPrice: z.number(),
-    avgPriceEurMwh: z.number(),
-    avgPriceCentsKwh: z.number(),
-    avgPriceCentsKwhWithVat: z.number(),
-  })
-  .strict();
-const user = z
-  .object({
-    user: z.object({ id: z.string(), email: z.email(), displayName: z.string() }).strict(),
-  })
-  .strict();
+const preferences = preferencesDocumentSchema;
+const slot = finalSlotSchema;
+const window = finalWindowSchema.omit({ hours: true });
+const user = z.object({ user: userSchema, redirectTo: z.enum(['/', '/alusta']) }).strict();
 const fetchMock = vi.fn<typeof fetch>();
 let articleId = '',
   cookie = '';
@@ -210,6 +184,8 @@ describe('public API contract', () => {
         unit: z.literal('EUR/MWh'),
         resolutionMinutes: z.union([z.literal(15), z.literal(60)]),
         vatRate: z.number(),
+        energySettings: energySettingsSchema,
+        monthlyFixedCosts: fixedCostsSchema,
         hourlyAverage: z.array(slot),
         current: slot.nullable(),
         prices: z.array(slot).min(92),

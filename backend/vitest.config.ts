@@ -5,6 +5,7 @@ export default defineConfig({
       provider: 'v8',
       include: ['src/services/**/*.ts'],
       reporter: ['text', 'json-summary', 'html'],
+      reportOnFailure: true,
       thresholds: { lines: 80, statements: 80, functions: 80, branches: 80 },
     },
     include: ['tests/**/*.test.ts'],

@@ -8,6 +8,7 @@ import { dayRange, ZONE } from '../lib/time.js';
 import { INSTRUMENTS } from '../db/symbols.js';
 import { loadV3Fixtures } from './v3.js';
 import { loadV4Fixtures } from './v4.js';
+import { loadV7Fixtures } from './v7.js';
 import {
   normalizeArticleUrl,
   normalizeTitle,
@@ -209,4 +210,5 @@ export async function loadFixtures() {
   }
   await loadV3Fixtures();
   await loadV4Fixtures();
+  await loadV7Fixtures();
 }

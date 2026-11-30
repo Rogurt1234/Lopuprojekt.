@@ -1,6 +1,17 @@
 import { z } from 'zod';
 import { DateTime } from 'luxon';
-export const panelSchema = z.enum(['news', 'weather', 'electricity', 'markets', 'currency']);
+export const panelSchema = z.enum([
+  'news',
+  'weather',
+  'electricity',
+  'markets',
+  'currency',
+  'map',
+  'baltic',
+  'signals',
+  'transport',
+  'digest',
+]);
 export const topicSchema = z.enum([
   'estonia',
   'world',
@@ -38,10 +49,10 @@ export const uniqueStrings = <T extends z.ZodType<string>>(item: T, max: number)
 export const preferencesSchema = z
   .object({
     city: citySchema,
-    sources: uniqueStrings(z.string().min(1).max(50), 20),
+    sources: uniqueStrings(z.string().min(1).max(50), 100),
     topics: uniqueStrings(topicSchema, 8),
     watchlist: uniqueStrings(symbolSchema, 100),
-    layout: uniqueStrings(panelSchema, 5),
+    layout: uniqueStrings(panelSchema, 10),
     language: z.enum(['et', 'en']),
     readingHistoryEnabled: z.boolean().default(true),
     digestEmailEnabled: z.boolean().default(false),

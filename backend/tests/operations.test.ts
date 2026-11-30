@@ -111,7 +111,7 @@ describe('operations, schema documentation and monitoring', () => {
     await request(userLimited).get('/api/v1/auth/me').set('Cookie', cookie).expect(429);
     await request(app)
       .post('/api/v1/auth/login')
-      .send({ email: 'x'.repeat(20000) })
+      .send({ email: 'x'.repeat(70000) })
       .expect(413);
   });
 });

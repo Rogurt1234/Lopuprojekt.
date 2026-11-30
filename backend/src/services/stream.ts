@@ -10,11 +10,39 @@ import { AppError } from '../lib/errors.js';
 import { logger } from '../logger.js';
 import { singleFlight } from './cache.js';
 import { streamSchemas, tickSchema, type StreamType } from '../api/v3-schemas.js';
+import { queryBox } from './maps/geo.js';
+import { trafficRevision } from './maps/traffic.js';
+import { layerCollection } from './maps/layers.js';
 const bus = new EventEmitter();
 bus.setMaxListeners(0);
 let clients = 0;
 const responses = new Set<Response>();
 const recipients = new Map<Response, string>();
+const deviceRecipients = new Map<Response, string>();
+export function closeDeviceStreams(id: string) {
+  for (const [response, deviceId] of deviceRecipients) if (id === deviceId) response.end();
+}
+export async function publishDeviceStream(
+  type: Extract<StreamType, `device.${string}`>,
+  payload: unknown,
+  deviceId: string,
+  generation: number,
+) {
+  const parsed = streamSchemas[type].parse(payload);
+  const message = await databaseWrite(() =>
+    db.streamMessage.create({
+      data: {
+        type,
+        payload: parsed as Prisma.InputJsonValue,
+        recipientDeviceId: deviceId,
+        deviceGeneration: generation,
+        origin: config.MOCK_MODE ? 'fixture' : 'real',
+      },
+    }),
+  );
+  bus.emit('message', message);
+  return message;
+}
 export function closeUserStreams(userId: string) {
   for (const [response, id] of recipients) if (id === userId) response.end();
 }
@@ -30,6 +58,8 @@ export async function publishStream(
   origin: 'real' | 'fixture' = config.MOCK_MODE ? 'fixture' : 'real',
   recipientUserId?: string,
 ) {
+  if (type.startsWith('device.') || type === 'positions.updated')
+    throw new Error('Use the scoped device or volatile position publisher');
   if (type === 'alert.triggered' && !recipientUserId)
     throw new Error('Alert streams require a recipient.');
   const parsed = streamSchemas[type].parse(payload);
@@ -76,6 +106,8 @@ export async function trimStream() {
   );
 }
 export async function serveStream(req: Request, res: Response, symbols: string[]) {
+  const viewport = queryBox(req.query.bbox ? String(req.query.bbox) : undefined),
+    zoom = Number(req.query.zoom ?? 5);
   if (clients >= config.STREAM_MAX_CLIENTS)
     throw new AppError(503, 'STREAM_CAPACITY', 'Stream connection limit reached.');
   const raw = req.get('Last-Event-ID') ?? req.query.lastEventId;
@@ -98,7 +130,13 @@ export async function serveStream(req: Request, res: Response, symbols: string[]
   let replaying = true,
     lastSent = 0,
     closed = false;
+  let generation = req.device?.generation;
   const allowed = (message: StreamMessage) =>
+    (message.recipientDeviceId === null ||
+      (message.recipientDeviceId === req.device?.id &&
+        (message.deviceGeneration === generation ||
+          (['device.paired', 'device.unpaired'].includes(message.type) &&
+            message.deviceGeneration === (generation ?? -2) + 1)))) &&
     (message.recipientUserId === null ||
       (message.recipientUserId === req.user?.id && Date.now() < expires)) &&
     (message.symbol === null || symbols.includes(message.symbol));
@@ -109,17 +147,14 @@ export async function serveStream(req: Request, res: Response, symbols: string[]
       return;
     }
     const type = z
-      .enum([
-        'event.breaking',
-        'event.updated',
-        'price.tick',
-        'electricity.published',
-        'alert.triggered',
-      ])
+      .enum(Object.keys(streamSchemas) as [StreamType, ...StreamType[]])
       .parse(message.type);
     const payload = streamSchemas[type].parse(message.payload);
     res.write(`id: ${message.id}\nevent: ${type}\ndata: ${JSON.stringify(payload)}\n\n`);
     lastSent = message.id;
+    if (message.recipientDeviceId && message.deviceGeneration !== null)
+      generation = message.deviceGeneration;
+    if (type === 'device.unpaired') res.end();
   };
   const listener = (message: StreamMessage) => {
     if (!allowed(message)) return;
@@ -140,13 +175,17 @@ export async function serveStream(req: Request, res: Response, symbols: string[]
   clients++;
   responses.add(res);
   if (req.user) recipients.set(res, req.user.id);
+  if (req.device) deviceRecipients.set(res, req.device.id);
   let heartbeat: ReturnType<typeof setInterval> | undefined;
+  let positionTimer: ReturnType<typeof setInterval> | undefined;
   const close = () => {
     if (heartbeat) clearInterval(heartbeat);
+    if (positionTimer) clearInterval(positionTimer);
     closed = true;
     bus.off('message', listener);
     responses.delete(res);
     recipients.delete(res);
+    deviceRecipients.delete(res);
     clients--;
   };
   res.once('close', close);
@@ -194,6 +233,19 @@ export async function serveStream(req: Request, res: Response, symbols: string[]
             AND: [
               {
                 OR: [
+                  { recipientDeviceId: null },
+                  ...(req.device
+                    ? [
+                        {
+                          recipientDeviceId: req.device.id,
+                          deviceGeneration: req.device.generation,
+                        },
+                      ]
+                    : []),
+                ],
+              },
+              {
+                OR: [
                   { recipientUserId: null },
                   ...(req.user ? [{ recipientUserId: req.user.id }] : []),
                 ],
@@ -221,6 +273,44 @@ export async function serveStream(req: Request, res: Response, symbols: string[]
       if (!res.writableEnded) res.write(': heartbeat\n\n');
     }, 25000);
     heartbeat.unref();
+    if (viewport) {
+      let sending = false,
+        revision = -1,
+        reset = true;
+      const positions = async () => {
+        if (sending || closed || (revision === trafficRevision() && !reset)) return;
+        sending = true;
+        try {
+          for (const layer of ['ships', 'flights'] as const) {
+            const collection = await layerCollection(layer, { bbox: viewport, zoom });
+            if (closed || res.writableEnded) return;
+            if (res.writableLength > 262144) {
+              res.end();
+              return;
+            }
+            const payload = streamSchemas['positions.updated'].parse({
+              layer,
+              collection,
+              reset,
+              updatedAt: collection.updatedAt,
+              stale: collection.stale,
+            });
+            res.write(`event: positions.updated\ndata: ${JSON.stringify(payload)}\n\n`);
+          }
+          revision = trafficRevision();
+          reset = false;
+        } catch {
+          res.end();
+        } finally {
+          sending = false;
+        }
+      };
+      void positions();
+      positionTimer = setInterval(() => {
+        void positions();
+      }, 1000);
+      positionTimer.unref();
+    }
   } catch (error) {
     bus.off('message', listener);
     if (res.headersSent) {
@@ -230,6 +320,7 @@ export async function serveStream(req: Request, res: Response, symbols: string[]
       res.off('close', close);
       responses.delete(res);
       recipients.delete(res);
+      deviceRecipients.delete(res);
       clients--;
       throw error;
     }

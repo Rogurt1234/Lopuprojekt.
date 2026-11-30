@@ -51,15 +51,15 @@ export const definitions = [
     'https://meteoalarm.org/en/live/page/terms-and-conditions',
   ],
   [
-    'adsb-lol',
-    'adsb.lol',
-    'adsb.lol contributors — ODbL 1.0',
-    'https://www.adsb.lol/docs/open-data/api',
+    'opensky',
+    'OpenSky Network',
+    'OpenSky Network contributors; written operational license required',
+    'https://opensky-network.org/about/terms-of-use',
   ],
   [
     'aisstream',
     'AISStream',
-    'AISStream — provider API terms; Baltic receiver coverage is incomplete',
+    'AISStream — provider API terms; global receiver coverage is incomplete',
     'https://aisstream.io/documentation',
   ],
   [
@@ -161,9 +161,11 @@ export function sourceConfigured(id: string) {
       ? config.PREDICTIONS_PROVIDER === 'polymarket'
       : id === 'firms'
         ? Boolean(config.FIRMS_MAP_KEY)
-        : id === 'aisstream'
-          ? Boolean(config.AISSTREAM_KEY)
-          : true)
+        : id === 'opensky'
+          ? config.OPENSKY_LICENSED
+          : id === 'aisstream'
+            ? Boolean(config.AISSTREAM_KEY)
+            : true)
   );
 }
 export async function seedSources() {
@@ -188,7 +190,12 @@ export async function seedSources() {
           ...(!configured
             ? {
                 available: false,
-                lastError: id === 'polymarket' ? 'SOURCE_NOT_SELECTED' : 'KEY_NOT_CONFIGURED',
+                lastError:
+                  id === 'opensky'
+                    ? 'LICENSE_REQUIRED'
+                    : id === 'polymarket'
+                      ? 'SOURCE_NOT_SELECTED'
+                      : 'KEY_NOT_CONFIGURED',
               }
             : {}),
         },
@@ -236,9 +243,11 @@ export async function sourceHealth() {
       lastSuccessAt: row?.lastSuccessAt?.toISOString() ?? null,
       lastError: sourceConfigured(id)
         ? (row?.lastError ?? null)
-        : id === 'polymarket'
-          ? 'SOURCE_NOT_SELECTED'
-          : 'KEY_NOT_CONFIGURED',
+        : id === 'opensky'
+          ? 'LICENSE_REQUIRED'
+          : id === 'polymarket'
+            ? 'SOURCE_NOT_SELECTED'
+            : 'KEY_NOT_CONFIGURED',
     };
   });
 }

@@ -80,7 +80,13 @@ describe('globe event and extractive briefing contract', () => {
     expect(kyiv.outletCount).toBe(3);
     expect(kyiv.countries.some((country) => country.iso2 === 'UA')).toBe(true);
     expect(kyiv.articles.every((article) => article.countries.length > 0)).toBe(true);
-    expect(new Set((await db.streamMessage.findMany()).map((frame) => frame.type))).toEqual(
+    expect(
+      new Set(
+        (await db.streamMessage.findMany({ where: { recipientDeviceId: null } })).map(
+          (frame) => frame.type,
+        ),
+      ),
+    ).toEqual(
       new Set([
         'event.breaking',
         'event.updated',

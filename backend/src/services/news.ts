@@ -15,10 +15,17 @@ import {
   titleSimilarity,
   classifyCategory,
 } from '../lib/news-normalization.js';
-import { rankArticles, rankingFingerprint, matchesSuppression } from './news-ranking.js';
+import {
+  rankArticles,
+  rankingFingerprint,
+  matchesSuppression,
+  type RankArticle,
+} from './news-ranking.js';
 import { clusterStories } from './stories.js';
 import { geotagArticle, countryTagsSchema, locationSchema } from './geotagging.js';
 import { databaseWrite as persistFeed } from '../db/write.js';
+import { getPreferences } from './preferences.js';
+import type { PreferencesDocument } from '../api/preferences-types.js';
 
 export const textOnly = (html: string) =>
   decodeHTML(sanitize(decodeHTML(html), { allowedTags: [], allowedAttributes: {} }))
@@ -325,12 +332,24 @@ export async function getNews(
     sort?: 'top' | 'latest';
   },
   userId?: string,
+  options: {
+    cacheOnly?: boolean;
+    preferences?: PreferencesDocument;
+    boost?: (article: RankArticle) => number;
+  } = {},
 ) {
   const sort = query.sort ?? 'top';
   const cursor = sort === 'latest' && query.cursor ? decodeCursor(query.cursor) : null;
+  const preferences = options.preferences ?? (userId ? await getPreferences(userId) : null);
   const filters = userId
     ? await db.newsFilter.findMany({ where: { userId }, select: { kind: true, value: true } })
     : [];
+  if (preferences)
+    filters.push(
+      ...preferences.news.mutedSources.map((value) => ({ kind: 'source', value })),
+      ...preferences.news.mutedCategories.map((value) => ({ kind: 'category', value })),
+      ...preferences.news.mutedKeywords.map((value) => ({ kind: 'keyword', value })),
+    );
   if (
     query.source &&
     !(await db.newsSource.findFirst({ where: { id: query.source, active: true } }))
@@ -339,14 +358,38 @@ export async function getNews(
   const selected = await db.newsSource.findMany({
     where: {
       active: true,
+      ...(preferences
+        ? { id: { in: preferences.news.sources }, language: { in: preferences.news.languages } }
+        : {}),
       ...(query.source ? { id: query.source } : {}),
-      ...(query.region ? { region: query.region } : {}),
+      ...(query.region
+        ? { region: query.region }
+        : preferences?.news.regionBalance === 0
+          ? { region: 'ee' }
+          : preferences?.news.regionBalance === 100
+            ? { region: 'world' }
+            : {}),
     },
     select: { id: true },
   });
-  const results = await refreshNews(selected.map((source) => source.id));
+  if (!selected.length)
+    return { items: [], nextCursor: null, updatedAt: new Date().toISOString(), stale: false };
+  const results = options.cacheOnly ? [] : await refreshNews(selected.map((source) => source.id));
   const where: Prisma.ArticleWhereInput = {
     source: { active: true },
+    AND: [
+      { sourceId: { in: selected.map((s) => s.id) } },
+      ...(preferences?.news.categories.length
+        ? [
+            {
+              OR: [
+                { category: { in: preferences.news.categories } },
+                { topic: { in: preferences.news.categories } },
+              ],
+            },
+          ]
+        : []),
+    ],
     ...(query.source ? { sourceId: query.source } : {}),
     ...(query.topic ? { topic: query.topic } : {}),
     ...(query.region ? { region: query.region } : {}),
@@ -374,6 +417,7 @@ export async function getNews(
         topic: query.topic ?? null,
         region: query.region ?? null,
         category: query.category ?? null,
+        preferences: preferences?.news ?? null,
       },
       userId,
       filters,
@@ -409,17 +453,34 @@ export async function getNews(
           'News cursor expired or its filters changed; refresh the first page.',
         );
     } else {
-      await clusterStories();
+      if (!options.cacheOnly) await clusterStories();
       const candidates = await db.article.findMany({
         where,
         orderBy: [{ publishedAt: 'desc' }, { id: 'desc' }],
         take: 2000,
-        include: { source: true },
+        include: {
+          source: true,
+          saved: { where: { userId: userId ?? '' }, select: { userId: true } },
+        },
       });
       const ranked = rankArticles(candidates, filters, {
         explicitTopic: Boolean(query.category || query.topic),
+        regionBalance: preferences?.news.regionBalance,
+        boost: options.boost,
+        ...(options.cacheOnly ? { limit: query.limit } : {}),
       });
-      if (!candidates.length && !results.some((result) => result.status === 'fulfilled'))
+      if (options.cacheOnly)
+        return {
+          items: ranked.slice(0, query.limit).map(serializeArticle),
+          nextCursor: null,
+          updatedAt: candidates[0]?.fetchedAt.toISOString() ?? new Date().toISOString(),
+          stale: candidates.some((a) => Date.now() - +a.fetchedAt > 3600000),
+        };
+      if (
+        !options.cacheOnly &&
+        !candidates.length &&
+        !results.some((result) => result.status === 'fulfilled')
+      )
         throw new AppError(503, 'UPSTREAM_UNAVAILABLE', 'News providers are unavailable.');
       snapshot = await persistFeed(() =>
         db.newsRanking.create({
@@ -470,7 +531,7 @@ export async function getNews(
   const successful = results.flatMap((result) =>
     result.status === 'fulfilled' ? [result.value] : [],
   );
-  if (!successful.length && !rows.length)
+  if (!options.cacheOnly && !successful.length && !rows.length)
     throw new AppError(503, 'UPSTREAM_UNAVAILABLE', 'News providers are unavailable.');
   const visible = rows.filter((row) => !matchesSuppression(row, filters));
   const last =

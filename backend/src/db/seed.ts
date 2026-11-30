@@ -13,6 +13,54 @@ export const DEFAULT_WATCHLIST = INSTRUMENTS.filter((item) => item.active).map(
 );
 export const SOURCES = [
   {
+    id: 'the-hindu',
+    name: 'The Hindu World',
+    feedUrl: 'https://www.thehindu.com/news/international/feeder/default.rss',
+    language: 'en',
+    region: 'world',
+    category: 'world',
+  },
+  {
+    id: 'cna',
+    name: 'CNA Asia',
+    feedUrl: 'https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=6311',
+    language: 'en',
+    region: 'world',
+    category: 'world',
+  },
+  {
+    id: 'allafrica',
+    name: 'AllAfrica',
+    feedUrl: 'https://allafrica.com/tools/headlines/rdf/latest/headlines.rdf',
+    language: 'en',
+    region: 'world',
+    category: 'world',
+  },
+  {
+    id: 'buenosaires',
+    name: 'Buenos Aires Times',
+    feedUrl: 'https://www.batimes.com.ar/feed',
+    language: 'en',
+    region: 'world',
+    category: 'world',
+  },
+  {
+    id: 'abc-australia',
+    name: 'ABC Australia',
+    feedUrl: 'https://www.abc.net.au/news/feed/51120/rss.xml',
+    language: 'en',
+    region: 'world',
+    category: 'world',
+  },
+  {
+    id: 'mercopress',
+    name: 'MercoPress',
+    feedUrl: 'https://en.mercopress.com/rss',
+    language: 'en',
+    region: 'world',
+    category: 'world',
+  },
+  {
     id: 'err-en',
     name: 'ERR News',
     feedUrl: 'https://news.err.ee/rss',
@@ -120,6 +168,8 @@ export const CITIES = [
   { id: 'polva', name: 'Põlva', lat: 58.0603, lon: 27.0694 },
 ];
 export async function seed() {
+  await (await import('./energy-seed.js')).seedEnergy();
+  await (await import('./chokepoints.js')).seedChokepoints();
   await seedGazetteer();
   await seedMapReference();
   for (const city of CITIES)
@@ -139,6 +189,11 @@ export async function seed() {
       france24: 'FR',
       dw: 'DE',
       aljazeera: 'QA',
+      'the-hindu': 'IN',
+      cna: 'SG',
+      buenosaires: 'AR',
+      'abc-australia': 'AU',
+      mercopress: 'UY',
     };
     const data = {
       region: 'ee',

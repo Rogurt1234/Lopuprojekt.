@@ -9,6 +9,7 @@ import { checkPriceAlerts } from '../src/services/electricity-tools.js';
 import { z } from 'zod';
 import { streamSchemas } from '../src/api/v3-schemas.js';
 import { evaluateAlertRules } from '../src/services/alert-rules.js';
+import { auditV7 } from './audit-v7.js';
 
 type Row = {
   endpoint: string;
@@ -83,6 +84,15 @@ function inspect(body: unknown) {
           'indicators',
           'rules',
           'buckets',
+          'scenes',
+          'devices',
+          'presets',
+          'chokepoints',
+          'components',
+          'networks',
+          'operators',
+          'releases',
+          'actions',
         ].includes(key)
       )
         arrays.push(value);
@@ -134,6 +144,7 @@ async function call(
   expected = 200,
   schema?: z.ZodType,
   note = '',
+  extraHeaders: Record<string, string> = {},
 ) {
   const started = performance.now();
   let status = 0,
@@ -143,13 +154,14 @@ async function call(
   try {
     const response = await fetch(base + path, {
       method,
-      redirect: 'follow',
+      redirect: expected === 302 ? 'manual' : 'follow',
       signal: AbortSignal.timeout(120000),
       headers: {
         ...(body !== undefined ? { 'Content-Type': 'application/json' } : {}),
         ...(cookies.size
           ? { Cookie: [...cookies].map(([key, value]) => `${key}=${value}`).join('; ') }
           : {}),
+        ...extraHeaders,
       },
       ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
     });
@@ -159,31 +171,47 @@ async function call(
         index = first.indexOf('=');
       cookies.set(first.slice(0, index), first.slice(index + 1));
     }
-    const content = await response.text();
-    payload =
-      content && response.headers.get('content-type')?.includes('json')
-        ? (JSON.parse(content) as unknown)
-        : content || null;
-    valid =
-      status === 204 || (status === 201 && payload === null)
-        ? !schema
-        : schema
-          ? schema.safeParse(payload).success
-          : status >= 400
-            ? errorResponseSchema.safeParse(payload).success
-            : typeof payload === 'string' && payload.includes('swagger');
+    if (response.headers.get('content-type')?.includes('image/webp')) {
+      const bytes = Buffer.from(await response.arrayBuffer());
+      valid =
+        bytes.subarray(0, 4).toString() === 'RIFF' && bytes.subarray(8, 12).toString() === 'WEBP';
+      payload = null;
+    } else {
+      const content = await response.text();
+      payload =
+        content && response.headers.get('content-type')?.includes('json')
+          ? (JSON.parse(content) as unknown)
+          : content || null;
+      valid =
+        status === 302
+          ? Boolean(
+              response.headers.get('location') &&
+                /^https?:/.test(response.headers.get('location')!),
+            )
+          : status === 204 || (status === 201 && payload === null)
+            ? !schema
+            : schema
+              ? schema.safeParse(payload).success
+              : status >= 400
+                ? errorResponseSchema.safeParse(payload).success
+                : typeof payload === 'string' && payload.includes('swagger');
+    }
   } catch (caught) {
     error = caught instanceof Error ? caught.message : 'Request failed';
   }
   const details = inspect(payload);
+  const milliseconds = Math.round(performance.now() - started),
+    slowPreview = path.split('?')[0] === '/api/v1/onboarding/preview' && milliseconds >= 300;
   rows.push({
     endpoint: `${method} ${path}`,
     status,
     ...details,
-    milliseconds: Math.round(performance.now() - started),
+    milliseconds,
     shape: valid,
-    pass: status === expected && valid,
-    note: note || error,
+    pass: status === expected && valid && !slowPreview,
+    note: [note || error, ...(slowPreview ? ['Preview exceeds the 300 ms limit.'] : [])]
+      .filter(Boolean)
+      .join(' '),
   });
   return payload;
 }
@@ -592,6 +620,7 @@ try {
       ),
     ).rule.id;
   await call('DELETE', '/api/v1/me/alert-rules/' + secondRule, undefined, 204);
+  await auditV7({ call, responseFor, userId: ownedUsers[0]!, email });
   await call('POST', '/api/v1/auth/logout', undefined, 204);
   await call(
     'GET',

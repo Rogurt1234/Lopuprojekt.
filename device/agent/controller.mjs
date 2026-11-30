@@ -1,0 +1,354 @@
+import {
+  randomBytes,
+  createCipheriv,
+  createDecipheriv,
+  createHash,
+} from "node:crypto";
+import path from "node:path";
+import { clearDirectory } from "./storage.mjs";
+import { deviceInfo, heartbeatHealth } from "./hardware.mjs";
+import { run } from "./commands.mjs";
+import { shouldProvision } from "./provisioning.mjs";
+export class Controller {
+  constructor(
+    config,
+    state,
+    backend,
+    {
+      wifi,
+      brightness,
+      rotation,
+      updater,
+      provisioning,
+      runner = run,
+      clock = Date.now,
+    },
+  ) {
+    Object.assign(this, {
+      config,
+      state,
+      backend,
+      wifi,
+      brightness,
+      rotation,
+      updater,
+      provisioning,
+      run: runner,
+      clock,
+    });
+    this.uiHeartbeat = 0;
+    this.touchResponsive = false;
+    this.offlineSince = null;
+    this.challenges = new Map();
+    this.lastHeartbeat = 0;
+    this.busy = false;
+    this.lastBrightness = null;
+    backend.on("settings", (settings) => {
+      void this.applySettings(settings).catch(() => {});
+    });
+    backend.on("unpaired", () => {
+      void this.state.update({ displaySettings: null, currentScene: null });
+    });
+    backend.on("action", (action) => {
+      void this.action(action);
+    });
+    backend.on("paired", () => {
+      void this.refresh().catch(() => {});
+    });
+  }
+  seal(value) {
+    const key = createHash("sha256").update(this.config.localToken).digest(),
+      iv = randomBytes(12),
+      cipher = createCipheriv("aes-256-gcm", key, iv),
+      body = Buffer.concat([
+        cipher.update(JSON.stringify(value), "utf8"),
+        cipher.final(),
+      ]);
+    return {
+      iv: iv.toString("hex"),
+      tag: cipher.getAuthTag().toString("hex"),
+      body: body.toString("hex"),
+    };
+  }
+  unseal(value) {
+    const key = createHash("sha256").update(this.config.localToken).digest(),
+      decipher = createDecipheriv(
+        "aes-256-gcm",
+        key,
+        Buffer.from(value.iv, "hex"),
+      );
+    decipher.setAuthTag(Buffer.from(value.tag, "hex"));
+    return JSON.parse(
+      Buffer.concat([
+        decipher.update(Buffer.from(value.body, "hex")),
+        decipher.final(),
+      ]).toString("utf8"),
+    );
+  }
+  async register() {
+    if (this.state.value.deviceToken) return;
+    const info = await deviceInfo(this.config, this.run);
+    let response;
+    if (this.state.value.pendingReset) {
+      const pending = this.unseal(this.state.value.pendingReset),
+        r = await this.backend.fetch(
+          new URL("/api/v1/devices/register", this.config.backendUrl),
+          {
+            method: "POST",
+            signal: AbortSignal.timeout(8000),
+            headers: {
+              Authorization: "Bearer " + pending.token,
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              hardwareSerial: pending.serial,
+              reset: true,
+            }),
+          },
+        );
+      if (!r.ok)
+        throw new Error(
+          "Pending factory reset could not clear remote ownership",
+        );
+      response = await r.json();
+    } else
+      response = await this.backend.json("/api/v1/devices/register", {
+        method: "POST",
+        body: {
+          hardwareSerial: info.serial,
+          appVersion: this.config.agentVersion,
+          osVersion: info.osVersion,
+        },
+      });
+    if (
+      typeof response.deviceId !== "string" ||
+      !/^[a-f0-9]{64}$/.test(response.deviceToken ?? "")
+    )
+      throw new Error("Invalid registration response");
+    await this.state.update({
+      deviceId: response.deviceId,
+      deviceToken: response.deviceToken,
+      pendingReset: null,
+      paired: false,
+      generation: null,
+      lastEventId: null,
+    });
+    this.backend.streamAbort?.abort();
+  }
+  async refresh() {
+    if (!this.state.value.deviceToken) return;
+    const id = this.state.value.deviceId,
+      status = await this.backend.json(`/api/v1/devices/${id}/status`);
+    if (status.device.paired) {
+      await this.backend.json(`/api/v1/devices/${id}/feed`);
+      await this.applySettings(status.device.displaySettings);
+    }
+  }
+  async applySettings(settings) {
+    if (!settings) return;
+    await this.state.update({ displaySettings: settings });
+    if (this.rotation.rotation !== settings.rotationDegrees)
+      await this.rotation.apply(settings.rotationDegrees);
+    await this.nightBrightness();
+  }
+  async nightBrightness() {
+    const s = this.state.value.displaySettings;
+    if (!s) return;
+    const time = new Intl.DateTimeFormat("en-GB", {
+        hour: "2-digit",
+        minute: "2-digit",
+        hourCycle: "h23",
+        timeZone: this.config.timezone,
+      }).format(new Date(this.clock())),
+      night =
+        s.nightMode.enabled &&
+        (s.nightMode.from > s.nightMode.to
+          ? time >= s.nightMode.from || time < s.nightMode.to
+          : time >= s.nightMode.from && time < s.nightMode.to),
+      level = night
+        ? s.nightMode.behaviour === "off"
+          ? 0
+          : s.nightMode.brightness
+        : s.dayBrightness;
+    if (this.lastBrightness !== level) {
+      await this.brightness.set(level);
+      this.lastBrightness = level;
+    }
+  }
+  async action(action) {
+    if (
+      !action ||
+      !["reload", "reboot", "identify"].includes(action.type) ||
+      Date.parse(action.expiresAt) <= this.clock()
+    )
+      return;
+    try {
+      if (action.type === "reload")
+        await this.run("systemctl", [
+          "--user",
+          "restart",
+          "hommik-browser.service",
+        ]);
+      else if (action.type === "identify") {
+        const previous = await this.brightness.get();
+        try {
+          for (const level of [10, 100, 10, 100]) {
+            await this.brightness.set(level);
+            await new Promise((resolve) => setTimeout(resolve, 300));
+          }
+        } finally {
+          await this.brightness.set(previous.brightness);
+        }
+      }
+      await this.backend.json(
+        `/api/v1/devices/${this.state.value.deviceId}/actions/${action.id}/ack`,
+        { method: "POST", body: { status: "completed" } },
+      );
+      if (action.type === "reboot")
+        await this.run("sudo", ["-n", "/usr/bin/systemctl", "reboot"]);
+    } catch {
+      await this.backend
+        .json(
+          `/api/v1/devices/${this.state.value.deviceId}/actions/${action.id}/ack`,
+          {
+            method: "POST",
+            body: {
+              status: "failed",
+              error: "The fixed device action failed.",
+            },
+          },
+        )
+        .catch(() => {});
+    }
+  }
+  challenge() {
+    const challenge = randomBytes(32).toString("hex"),
+      at = this.clock();
+    this.challenges.clear();
+    this.challenges.set(challenge, at);
+    return {
+      challenge,
+      notBefore: new Date(at + 4000).toISOString(),
+      expiresAt: new Date(at + 30000).toISOString(),
+      requiredHoldMs: 4000,
+    };
+  }
+  async reset(input) {
+    const at = this.challenges.get(input.challenge);
+    this.challenges.delete(input.challenge);
+    if (
+      at === undefined ||
+      this.clock() - at < 4000 ||
+      this.clock() - at > 30000 ||
+      !Number.isFinite(input.heldMs) ||
+      input.heldMs < 4000
+    )
+      throw Object.assign(
+        new Error("Hold the confirmation for at least four seconds"),
+        { status: 400 },
+      );
+    const info = await deviceInfo(this.config, this.run),
+      token = this.state.value.deviceToken,
+      pendingReset = token
+        ? this.seal({ token, serial: info.serial })
+        : this.state.value.pendingReset;
+    await this.backend.cache.purge();
+    this.backend.frames = [];
+    await this.state.update({
+      deviceId: null,
+      deviceToken: null,
+      pendingReset,
+      paired: false,
+      displaySettings: null,
+      currentScene: null,
+      lastEventId: null,
+      lastDataAt: null,
+      update: null,
+    });
+    this.backend.streamAbort?.abort();
+    // Revoke remote ownership before forgetting the working Wi-Fi connection.
+    // If offline, the sealed credential is used only to finish this reset later.
+    if (pendingReset) await this.register().catch(() => {});
+    await this.wifi.forgetAll();
+    await this.run("systemctl", [
+      "--user",
+      "stop",
+      "hommik-browser.service",
+    ]).catch(() => {});
+    await clearDirectory(path.join(this.config.dataDir, "chromium"));
+    setTimeout(() => {
+      void this.run("systemctl", [
+        "--user",
+        "start",
+        "hommik-browser.service",
+      ]).catch(() => {});
+    }, 1000);
+    return { reset: true };
+  }
+  ui(input) {
+    if (
+      typeof input.touchResponsive !== "boolean" ||
+      typeof input.appVersion !== "string" ||
+      input.appVersion.length > 80
+    )
+      throw Object.assign(new Error("Invalid renderer heartbeat"), {
+        status: 400,
+      });
+    this.uiHeartbeat = this.clock();
+    this.touchResponsive = input.touchResponsive;
+    void this.state.update({ appVersion: input.appVersion });
+    return { accepted: true };
+  }
+  async tick() {
+    if (this.busy) return;
+    this.busy = true;
+    try {
+      const wifi = await this.wifi.status();
+      if (wifi.connected) {
+        this.offlineSince = null;
+        if (this.provisioning.server) await this.provisioning.stop();
+      } else this.offlineSince ??= this.clock();
+      if (
+        shouldProvision({
+          offlineSince: this.offlineSince,
+          now: this.clock(),
+          touchResponsive: this.touchResponsive,
+          lastUiHeartbeat: this.uiHeartbeat,
+          online: this.backend.online,
+        })
+      )
+        await this.provisioning.start();
+      await this.register();
+      if (this.clock() - this.lastHeartbeat >= 60000) {
+        this.lastHeartbeat = this.clock();
+        const result = await this.backend.json(
+          `/api/v1/devices/${this.state.value.deviceId}/heartbeat`,
+          {
+            method: "POST",
+            body: await heartbeatHealth(
+              this.config,
+              this.state.value,
+              this.run,
+            ),
+          },
+        );
+        if (!result.paired) {
+          await this.backend.cache.purge();
+          this.backend.frames = [];
+        }
+        for (const action of result.actions ?? []) await this.action(action);
+      }
+      await this.nightBrightness();
+      if (this.state.value.lastError)
+        await this.state.update({ lastError: null });
+    } catch (error) {
+      await this.state
+        .update({
+          lastError: `DEVICE_SYNC_FAILED${Number.isInteger(error?.status) ? ":" + error.status : ""}`,
+        })
+        .catch(() => {});
+    } finally {
+      this.busy = false;
+    }
+  }
+}

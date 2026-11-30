@@ -4,6 +4,7 @@ import { setTimeout as delay } from 'node:timers/promises';
 import { config } from '../config.js';
 import { db } from '../db/client.js';
 import { logger } from '../logger.js';
+import { DateTime } from 'luxon';
 export const pushEnabled = () =>
   Boolean(
     config.VAPID_PUBLIC_KEY &&
@@ -17,6 +18,16 @@ export async function deliverNotification(notification: {
   body: string;
 }) {
   if (!pushEnabled()) return;
+  const preferences = await (await import('./preferences.js')).getPreferences(notification.userId),
+    time = DateTime.now().setZone(preferences.location.timezone).toFormat('HH:mm'),
+    quiet = preferences.notifications.quietHours;
+  if (
+    quiet.from !== quiet.to &&
+    (quiet.from > quiet.to
+      ? time >= quiet.from || time < quiet.to
+      : time >= quiet.from && time < quiet.to)
+  )
+    return;
   const subscriptions = await db.pushSubscription.findMany({
     where: { userId: notification.userId },
   });

@@ -65,6 +65,8 @@ v3Router.get('/stream', async (req, res) => {
   const input = z
     .object({
       symbols: z.string().optional(),
+      bbox: z.string().optional(),
+      zoom: z.coerce.number().int().min(0).max(22).optional(),
       lastEventId: z
         .string()
         .regex(/^\d{1,10}$/)
@@ -74,8 +76,10 @@ v3Router.get('/stream', async (req, res) => {
     .parse(req.query);
   const symbols = input.symbols
     ? await parseSymbols(input.symbols)
-    : (await getPreferences(req.user?.id)).watchlist.slice(0, 20);
-  if (!config.MOCK_MODE) {
+    : req.device
+      ? []
+      : (await getPreferences(req.user?.id)).watchlist.slice(0, 20);
+  if (!config.MOCK_MODE && symbols.length) {
     await liveMarkets.addSymbols(symbols);
     void liveMarkets.poll();
   }

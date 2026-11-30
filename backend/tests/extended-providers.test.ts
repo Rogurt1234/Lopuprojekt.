@@ -10,6 +10,7 @@ import { transportStops, transportDepartures } from '../src/services/transport.j
 import { marketQuotes, marketDetail } from '../src/services/market-data.js';
 import { dailyPortfolioChange, portfolio } from '../src/services/portfolio.js';
 import { buildDailyDigests } from '../src/services/digest.js';
+import { updatePreferences } from '../src/services/preferences.js';
 import { config } from '../src/config.js';
 import { writeCache } from '../src/services/cache.js';
 const mock = vi.fn<typeof fetch>();
@@ -203,7 +204,18 @@ describe('cold and failed upstream behavior', () => {
     expect((await portfolio(user.id)).partial).toBe(false);
     vi.stubGlobal('fetch', mock.mockRejectedValue(new Error('offline')));
     config.SMTP_HOST = '';
+    await updatePreferences(user.id, {
+      notifications: {
+        digest: {
+          enabled: true,
+          time: DateTime.now().setZone('Europe/Tallinn').toFormat('HH:mm'),
+          channel: 'in-app',
+        },
+      },
+    });
     await buildDailyDigests();
+    await buildDailyDigests();
+    expect(await db.notification.count({ where: { userId: user.id, type: 'digest' } })).toBe(1);
     expect(
       await db.digest.findUnique({
         where: {

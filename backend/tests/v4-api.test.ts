@@ -75,7 +75,7 @@ it('filters points by bbox and half-open historical time ranges', async () => {
       data: {},
     },
   ]);
-  const query = '?from=2026-01-01&to=2026-01-02&bbox=9,19,11,21';
+  const query = '?from=2026-01-01&to=2026-01-02&bbox=9,19,11,21&zoom=5';
   expect(
     (
       await request(app)
@@ -117,8 +117,8 @@ it('returns country timeline news belonging only to that country and supports ev
 });
 it.each([
   ['/layers/unknown', 404],
-  ['/layers/flights', 400],
-  ['/layers/flights?bbox=-180,-90,180,90', 400],
+  ['/layers/flights?zoom=23', 400],
+  ['/layers/flights?bbox=181,-90,182,90', 400],
   ['/layers/ships?bbox=1,2,1,3', 400],
   ['/layers/natural?bbox=bad', 400],
   ['/layers/natural?from=2026-02-30', 400],

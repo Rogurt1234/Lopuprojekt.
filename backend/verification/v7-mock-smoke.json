@@ -1,0 +1,197 @@
+{
+  "mode": "mock",
+  "checkedAt": "2026-11-30T23:41:25.751Z",
+  "passed": 27,
+  "failed": 0,
+  "rows": [
+    {
+      "path": "/catalog/features",
+      "method": "get",
+      "status": 200,
+      "shape": true,
+      "pass": true
+    },
+    {
+      "path": "/catalog/news",
+      "method": "get",
+      "status": 200,
+      "shape": true,
+      "pass": true
+    },
+    {
+      "path": "/catalog/energy",
+      "method": "get",
+      "status": 200,
+      "shape": true,
+      "pass": true
+    },
+    {
+      "path": "/catalog/markets/presets",
+      "method": "get",
+      "status": 200,
+      "shape": true,
+      "pass": true
+    },
+    {
+      "path": "/catalog/map",
+      "method": "get",
+      "status": 200,
+      "shape": true,
+      "pass": true
+    },
+    {
+      "path": "/presets",
+      "method": "get",
+      "status": 200,
+      "shape": true,
+      "pass": true
+    },
+    {
+      "path": "/chokepoints",
+      "method": "get",
+      "status": 200,
+      "shape": true,
+      "pass": true
+    },
+    {
+      "path": "/onboarding",
+      "method": "get",
+      "status": 200,
+      "shape": true,
+      "pass": true
+    },
+    {
+      "path": "/electricity/tariffs",
+      "method": "get",
+      "status": 200,
+      "shape": true,
+      "pass": true
+    },
+    {
+      "path": "/me/energy-settings",
+      "method": "get",
+      "status": 200,
+      "shape": true,
+      "pass": true
+    },
+    {
+      "path": "/me/preferences",
+      "method": "get",
+      "status": 200,
+      "shape": true,
+      "pass": true
+    },
+    {
+      "path": "/me/devices",
+      "method": "get",
+      "status": 200,
+      "shape": true,
+      "pass": true
+    },
+    {
+      "path": "/admin/devices",
+      "method": "get",
+      "status": 200,
+      "shape": true,
+      "pass": true
+    },
+    {
+      "path": "/admin/device-releases",
+      "method": "get",
+      "status": 200,
+      "shape": true,
+      "pass": true
+    },
+    {
+      "path": "/me/export",
+      "method": "get",
+      "status": 200,
+      "shape": true,
+      "pass": true
+    },
+    {
+      "path": "/cities/nearest?lat=59.437&lon=24.75",
+      "method": "get",
+      "status": 200,
+      "shape": true,
+      "pass": true
+    },
+    {
+      "path": "/me/energy-settings",
+      "method": "put",
+      "status": 200,
+      "shape": true,
+      "pass": true
+    },
+    {
+      "path": "/electricity/monthly-estimate",
+      "method": "get",
+      "status": 200,
+      "shape": true,
+      "pass": true
+    },
+    {
+      "path": "/onboarding/preview",
+      "method": "post",
+      "status": 200,
+      "shape": true,
+      "pass": true
+    },
+    {
+      "path": "/devices/fixture-wall-display/status",
+      "method": "get",
+      "status": 200,
+      "shape": true,
+      "pass": true
+    },
+    {
+      "path": "/devices/fixture-wall-display/display-settings",
+      "method": "get",
+      "status": 200,
+      "shape": true,
+      "pass": true
+    },
+    {
+      "path": "/devices/fixture-wall-display/feed",
+      "method": "get",
+      "status": 200,
+      "shape": true,
+      "pass": true
+    },
+    {
+      "path": "/devices/fixture-wall-display/actions",
+      "method": "get",
+      "status": 200,
+      "shape": true,
+      "pass": true
+    },
+    {
+      "path": "/devices/fixture-wall-display/update?version=7.0.0",
+      "method": "get",
+      "status": 200,
+      "shape": true,
+      "pass": true
+    },
+    {
+      "path": "/layers/ships?zoom=2",
+      "method": "get",
+      "status": 200,
+      "shape": true,
+      "pass": true
+    },
+    {
+      "path": "/layers/ships?bbox=100,0,110,5&zoom=6",
+      "method": "get",
+      "status": 200,
+      "shape": true,
+      "pass": true
+    },
+    {
+      "path": "/layers/flights?zoom=2",
+      "method": "get",
+      "status": 200,
+      "shape": true,
+      "pass": true
+    }
+  ]
+}

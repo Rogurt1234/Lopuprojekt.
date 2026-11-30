@@ -251,6 +251,7 @@ export const v4Endpoints: Endpoint[] = [
     path: '/layers/:id',
     query: o({
       bbox: s.optional(),
+      zoom: z.coerce.number().int().min(0).max(22).optional(),
       ...rangeQuery,
       limit: z.coerce.number().int().min(1).max(5000).optional(),
     }),

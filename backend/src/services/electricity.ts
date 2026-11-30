@@ -4,10 +4,10 @@ import { db } from '../db/client.js';
 import { fetchJson } from '../lib/http.js';
 import { dayRange } from '../lib/time.js';
 import { cached } from './cache.js';
-import { config } from '../config.js';
-import { hourlyAverages, withUnits, windowUnits } from './electricity-pricing.js';
+import { hourlyAverages } from './electricity-pricing.js';
 import { publishStream } from './stream.js';
 import { databaseWrite } from '../db/write.js';
+import { energySettings, priceFinal, finalWindow } from './energy.js';
 
 export type PriceSlot = { from: string; to: string; price: number };
 export function cheapestWindow(prices: readonly PriceSlot[], hours: number) {
@@ -49,7 +49,7 @@ const upstream = z.object({
   data: z.object({ ee: z.array(z.object({ timestamp: z.number().int(), price: z.number() })) }),
 });
 const stamp = z.object({ resolutionMinutes: z.union([z.literal(15), z.literal(60)]) });
-export async function getElectricity(day: 'today' | 'tomorrow') {
+export async function getElectricity(day: 'today' | 'tomorrow', userId?: string) {
   const { start, end } = dayRange(day);
   const key = `electricity:${start.toISOString()}`;
   const refresh = await cached(
@@ -125,19 +125,46 @@ export async function getElectricity(day: 'today' | 'tomorrow') {
     to: row.to.toISOString(),
     price: row.priceEurMwh,
   }));
+  const settings = await energySettings(userId),
+    final = await priceFinal(prices, settings, start);
   const now = Date.now();
   const current =
-    prices.find((slot) => Date.parse(slot.from) <= now && Date.parse(slot.to) > now) ?? null;
-  const cheapest = cheapestWindow(prices, 3);
+    final.prices.find((slot) => Date.parse(slot.from) <= now && Date.parse(slot.to) > now) ?? null;
+  const cheapest = finalWindow(final.prices, 3);
+  const hourly = hourlyAverages(prices).map((h) => {
+    const rows = final.prices.filter((p) => p.from >= h.from && p.to <= h.to);
+    const first = rows[0]!;
+    const avg = (key: keyof typeof first.breakdown) =>
+      rows.reduce((s, p) => s + p.breakdown[key] * (Date.parse(p.to) - Date.parse(p.from)), 0) /
+      3600000;
+    return {
+      ...first,
+      ...h,
+      priceCentsKwhWithVat:
+        rows.reduce(
+          (s, p) => s + p.priceCentsKwhWithVat * (Date.parse(p.to) - Date.parse(p.from)),
+          0,
+        ) / 3600000,
+      spotCentsKwh: h.price / 10,
+      breakdown: Object.fromEntries(
+        Object.keys(first.breakdown).map((k) => [k, avg(k as keyof typeof first.breakdown)]),
+      ),
+      finalCentsKwh:
+        rows.reduce((s, p) => s + p.finalCentsKwh * (Date.parse(p.to) - Date.parse(p.from)), 0) /
+        3600000,
+    };
+  });
   return {
     area: 'ee' as const,
     unit: 'EUR/MWh' as const,
     resolutionMinutes: refresh.data.resolutionMinutes,
-    vatRate: config.ELECTRICITY_VAT_RATE,
-    current: current ? withUnits(current) : null,
-    prices: prices.map(withUnits),
-    hourlyAverage: hourlyAverages(prices),
-    cheapestWindow: cheapest ? { ...cheapest, ...windowUnits(cheapest.avgPrice) } : null,
+    vatRate: final.vatRate,
+    energySettings: settings,
+    monthlyFixedCosts: final.monthlyFixedCosts,
+    current,
+    prices: final.prices,
+    hourlyAverage: hourly,
+    cheapestWindow: cheapest,
     available: prices.length > 0,
     updatedAt: refresh.updatedAt,
     stale: refresh.stale,

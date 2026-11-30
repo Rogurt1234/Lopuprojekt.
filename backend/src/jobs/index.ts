@@ -18,6 +18,7 @@ import { AppError } from '../lib/errors.js';
 export let startupComplete: Promise<void> = Promise.resolve();
 import { synchronizeEvents } from '../services/events.js';
 import { trimStream } from '../services/stream.js';
+import { databaseWrite } from '../db/write.js';
 
 async function report(
   name: string,
@@ -42,11 +43,24 @@ async function refreshWatchlists() {
 }
 async function cleanup() {
   await trimStream();
-  await db.newsRanking.deleteMany({ where: { expiresAt: { lt: new Date() } } });
-  await db.session.deleteMany({ where: { expiresAt: { lt: new Date() } } });
-  await db.quoteObservation.deleteMany({
-    where: { observedAt: { lt: new Date(Date.now() - 30 * 86400_000) } },
-  });
+  const now = new Date(),
+    daysAgo = (days: number) => new Date(+now - days * 86400000);
+  await databaseWrite(() =>
+    db.$transaction([
+      db.newsRanking.deleteMany({ where: { expiresAt: { lt: now } } }),
+      db.session.deleteMany({ where: { expiresAt: { lt: now } } }),
+      db.quoteObservation.deleteMany({ where: { observedAt: { lt: daysAgo(30) } } }),
+      db.guestSession.deleteMany({ where: { expiresAt: { lt: now } } }),
+      db.accountToken.deleteMany({ where: { expiresAt: { lt: now } } }),
+      db.pairingCode.deleteMany({ where: { expiresAt: { lt: now } } }),
+      db.devicePlan.deleteMany({ where: { expiresAt: { lt: daysAgo(1) } } }),
+      db.deviceEngagement.deleteMany({ where: { occurredAt: { lt: daysAgo(30) } } }),
+      db.deviceShown.deleteMany({ where: { shownAt: { lt: daysAgo(7) } } }),
+      db.deviceAction.deleteMany({ where: { expiresAt: { lt: daysAgo(7) } } }),
+      db.shortLink.deleteMany({ where: { createdAt: { lt: daysAgo(7) } } }),
+      db.interestWeight.deleteMany({ where: { updatedAt: { lt: daysAgo(180) } } }),
+    ]),
+  );
 }
 async function ingestNewsJob() {
   const results = await refreshNews(undefined, true);
@@ -101,7 +115,7 @@ export function startJobs() {
     schedule('*/5 * * * *', 'markets', refreshWatchlists),
     schedule('15 3 * * *', 'cleanup', cleanup),
   ];
-  tasks.push(schedule(`0 ${config.DIGEST_HOUR} * * *`, 'digests', buildDailyDigests));
+  tasks.push(schedule('* * * * *', 'digests', buildDailyDigests));
   startupComplete = runJobs('startup');
   return () => {
     for (const task of tasks) void task.stop();

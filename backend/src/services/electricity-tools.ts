@@ -141,9 +141,10 @@ export async function checkPriceAlerts() {
   if (!data.available || data.stale) return;
   const alerts = await db.priceAlert.findMany({ where: { enabled: true } });
   for (const alert of alerts) {
-    const cheapest = data.prices
-      .filter((slot) => slot.priceCentsKwhWithVat <= alert.thresholdCentsKwhWithVat)
-      .sort((a, b) => a.price - b.price)[0];
+    const personal = await getElectricity('tomorrow', alert.userId);
+    const cheapest = personal.prices
+      .filter((slot) => slot.finalCentsKwh <= alert.thresholdCentsKwhWithVat)
+      .sort((a, b) => a.finalCentsKwh - b.finalCentsKwh)[0];
     if (!cheapest) continue;
     const deliveryDate = DateTime.fromISO(cheapest.from).setZone(ZONE).toISODate() ?? localDate();
     const exists = await db.notification.findUnique({
@@ -157,7 +158,7 @@ export async function checkPriceAlerts() {
           alertId: alert.id,
           deliveryDate,
           title: 'Soodne elektrihind',
-          body: `${DateTime.fromISO(cheapest.from).setZone(ZONE).toFormat('dd.MM HH:mm')}: ${cheapest.priceCentsKwhWithVat.toFixed(2)} s/kWh (käibemaksuga)`,
+          body: `${DateTime.fromISO(cheapest.from).setZone(ZONE).toFormat('dd.MM HH:mm')}: ${cheapest.finalCentsKwh.toFixed(2)} s/kWh (lõpphind, käibemaksuga)`,
         },
       });
       await deliverNotification(notification);

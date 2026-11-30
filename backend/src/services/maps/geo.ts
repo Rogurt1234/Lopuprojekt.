@@ -3,7 +3,6 @@ import { AppError } from '../../lib/errors.js';
 import { bboxSchema, geometrySchema, type BBox, type Geometry } from '../../api/v4-types.js';
 import rawBoundaries from '../../../prisma/data/map-countries.json' with { type: 'json' };
 export const BALTIC: BBox = [9, 53, 32, 66],
-  FLIGHT_BALTIC: BBox = [14, 53, 32, 66],
   GULF: BBox = [22, 59, 31, 61];
 export function positions(geometry: Geometry): [number, number][] {
   switch (geometry.type) {
@@ -37,18 +36,7 @@ export function queryBox(value?: string) {
   return value === undefined ? undefined : bboxSchema.parse(value.split(',').map(Number));
 }
 export function flightBox(value?: BBox) {
-  if (!value)
-    throw new AppError(400, 'FLIGHT_BBOX_REQUIRED', 'Flights require a bounded Baltic viewport.');
-  if (
-    !insideBox([value[0], value[1]], FLIGHT_BALTIC) ||
-    !insideBox([value[2], value[3]], FLIGHT_BALTIC)
-  )
-    throw new AppError(
-      400,
-      'BBOX_TOO_LARGE',
-      'Flight viewport must stay within the Baltic region.',
-    );
-  return value;
+  return value ?? ([-180, -90, 180, 90] as BBox);
 }
 export function timeRange(input: { from?: string; to?: string }, maxDays = 366) {
   const parse = (s: string) => {

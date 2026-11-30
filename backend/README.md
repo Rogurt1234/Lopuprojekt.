@@ -1,4 +1,32 @@
-# Hommik backend v4
+# Hommik backend v7
+
+V7 adds paired wall displays, independent display settings, ranked scene plans, engagement learning, private device streams, fleet health and staged update manifests. V6 adds one-time onboarding and account recovery; v5 adds dated final electricity prices and global traffic views. Read [CONTRACT.md](../CONTRACT.md) for exact shapes, [API_EXAMPLES.md](API_EXAMPLES.md) for every curl command, [V7_NOTES.md](V7_NOTES.md) for verification and [the device README](../device/README.md) for the Pi agent/image setup. Dashboard frontend code is maintained separately.
+
+## Current setup and operation
+
+Use the setup commands below. Migrations 13–14 add dated energy/network tariffs, chokepoints, versioned preferences, guest/account tokens, device credentials, pairing, engagement, release manifests and device-scoped stream replay. Both SQLite and PostgreSQL migration sets are included. Existing users migrate to completed onboarding; existing preferences retain their values and are projected into the versioned document when read.
+
+The public application origin is `PUBLIC_APP_URL` (Vite defaults to `http://localhost:5173`). Set it to the real HTTPS phone/frontend origin in production. Device QR links use that origin. The local Pi agent uses its separate device bearer credential; account cookies never grant that bearer access to account/export/admin APIs. Pairing codes last ten minutes. Unpairing invalidates the device generation, clears personal plans/media links/history and closes its stream. Owner settings publish immediately to that device's stream. Keep one publishing process or introduce shared pub/sub before adding replicas.
+
+`GET /electricity` now prices each slot with dated database fees, the user's seller contract and network package. The default is Elektrilevi Võrk 2, 25 A, three phases, spot and zero seller margin. Monthly network charges remain separate. Choose a monthly consumption value with `PUT /me/energy-settings` before requesting `/electricity/monthly-estimate`. The estimate assumes uniform consumption and uses observed historical spot prices, with its assumptions in the response. [Tariff provenance](prisma/data/tariff-sources.json) records official sources and validity. Add verified future tariff rows through admin endpoints; missing future rows cause an explicit error and log warning. Do not copy today's rates into a future period without verification.
+
+Onboarding autosaves its own section. Only a fresh registration session or a first guest visit can request the initial prompt; login and `/auth/me` always return `/`. Guest sessions are anonymous, hashed, expiring and consumed once on merge. Passwords require the server's zxcvbn strength check. Verification and reset links use SMTP when configured and development logs otherwise. Email digests require a verified address. `GET /me/export` excludes credential hashes; password-confirmed `DELETE /me` also unpairs owned displays.
+
+Global ship data needs `AISSTREAM_KEY`; latest positions expire after 60 minutes and snapshot every five minutes. Global OpenSky data needs `OPENSKY_LICENSED=true` only after obtaining the required permission; optional `OPENSKY_CLIENT_ID` / `OPENSKY_CLIENT_SECRET` enable OAuth. A credential alone does not establish a redistribution license. OpenSky snapshots cache for 60 seconds, with a persistent daily budget and conservative request spacing. Missing permission/key means `available:false`, never synthetic traffic. `/layers/:id?zoom=2` returns aggregate grid cells, while zoom ≥5 returns at most 5,000 features. `/stream?bbox=...&zoom=...` batches positions at most once per second. `/presets` includes six global views; `/chokepoints` reports actual observed history and does not invent a seven-day baseline.
+
+All environment variables and defaults are listed in [.env.example](.env.example). Additional v7 settings are `MEDIA_DIR` for resized WebP storage, `DEVICE_RELEASE_HOSTS` for approved HTTPS bundle hosts and `STREAM_MAX_CLIENTS` (default 2,000). Keep private media storage writable, protect database backups and configure the public URL before pairing. No release is offered until an administrator registers a real, checksum-verified bundle; staged rollout starts at the explicitly supplied percentage.
+
+```sh
+npm run typecheck
+npm test
+npm run test:devices
+npm run audit:api -- --label=v7-after
+npm run load:devices
+npm run docs:generate
+npm run build
+```
+
+The load test creates an isolated database and software devices. It never writes a synthetic fleet or position set into the real database. For frontend development run `npm run dev:mock` on a separate port/database. It includes a paired fixture device with the token documented in `src/mocks/data/v7.json`; fixture credentials are public development data and are rejected by real startup safeguards. No real integration falls back to fixtures.
 
 V4 adds eleven map layers, Baltic grid/traffic/incident data, country pages, economic signals and personal map/price alerts. [CONTRACT.md v4](../CONTRACT.md) specifies every JSON/GeoJSON shape and source license. [API_EXAMPLES.md](API_EXAMPLES.md) contains a curl command for every operation. The API remains `/api/v1`; this change contains backend code only.
 
@@ -17,17 +45,17 @@ Migrations 11–12 add geographic history, source health, AIS presence, alert ru
 
 `npm run dev:mock` uses its own `mock.db`, disables external calls and supplies every v4 endpoint. Set a different PORT when a real server is already running. The mock-only account `maps@hommik.example` / `Hommik-demo-2026!` has an alert rule, notification and private `alert.triggered` replay frame. Existing Mari/Jüri demo accounts remain available. Fixtures are never an upstream fallback in real mode; real startup refuses fixture-marked geographic, AIS, cache, article, candle or stream records.
 
-| Variable                  | Default and purpose                                                                 |
-| ------------------------- | ----------------------------------------------------------------------------------- |
-| FIRMS_MAP_KEY             | Empty; obtain a free NASA FIRMS MAP_KEY to enable fire ingestion                    |
-| AISSTREAM_KEY             | Empty; obtain a free AISStream key to enable Baltic AIS subscription                |
-| ADSB_LOL_KEY              | Empty; anonymous adsb.lol access is supported                                       |
-| ADSB_DAILY_REQUEST_LIMIT  | 480; persisted per-day request budget, below the anonymous 500/day limit            |
-| ADSB_MIN_INTERVAL_SECONDS | 180; shared minimum interval takes precedence over the 30-second response cache     |
-| MAP_JOBS_ENABLED          | true; effective together with JOBS_ENABLED and real mode                            |
-| MAP_HTTP_TIMEOUT_MS       | 8000; each map/signal HTTP attempt, one retry with backoff                          |
-| MAP_HISTORY_DAYS          | 366; dynamic geographic/GDELT history retention                                     |
-| PREDICTIONS_PROVIDER      | manifold; optional polymarket tries Gamma first, then the verified free replacement |
+| Variable              | Default and purpose                                                                 |
+| --------------------- | ----------------------------------------------------------------------------------- |
+| FIRMS_MAP_KEY         | Empty; obtain a free NASA FIRMS MAP_KEY to enable fire ingestion                    |
+| AISSTREAM_KEY         | Empty; obtain a free AISStream key to enable global AIS subscription                |
+| OPENSKY_LICENSED      | false; enable only with the required OpenSky permission                             |
+| OPENSKY_CLIENT_ID     | Empty; optional OpenSky OAuth client ID                                             |
+| OPENSKY_CLIENT_SECRET | Empty; optional OpenSky OAuth client secret                                         |
+| MAP_JOBS_ENABLED      | true; effective together with JOBS_ENABLED and real mode                            |
+| MAP_HTTP_TIMEOUT_MS   | 8000; each map/signal HTTP attempt, one retry with backoff                          |
+| MAP_HISTORY_DAYS      | 366; dynamic geographic/GDELT history retention                                     |
+| PREDICTIONS_PROVIDER  | manifold; optional polymarket tries Gamma first, then the verified free replacement |
 
 Free access does not establish unrestricted redistribution rights. The contract records ODbL/CC BY requirements and provider-specific personal/noncommercial terms, including commodity quotes, prediction data and Open-Meteo's free endpoint. Missing FIRMS/AIS keys return `available:false` with null/empty data; authenticated ingestion was not live-verified without those keys. NASA EONET returned HTTP 500 during final verification, so the natural layer uses a credited GDACS fallback when it has no cached real NASA observations. Sea-ice events depend on EONET recovering. Historical records describe observations actually retained since ingestion began, rather than a complete upstream archive.
 
@@ -35,7 +63,7 @@ Free access does not establish unrestricted redistribution rights. The contract 
 
 Use `/layers` to discover names, attribution, source IDs, refresh intervals and availability. `/layers/:id` returns GeoJSON with WGS84 `[longitude,latitude]` positions and common metadata inside feature `properties`. Query `bbox=west,south,east,north` and UTC `from`/`to` for history; ranges are half-open and at most 366 days. Indexed coordinate bounds and time columns keep the implementation portable between SQLite and PostgreSQL. GDELT conflict coverage is aggregated into country/day polygons; counts are sampled machine-coded reports, not independently confirmed incidents.
 
-Flights require a viewport inside `[14,53,32,66]`; requests without it fail before contacting the provider. Ships are limited to `[9,53,32,66]`. Only the latest vessel position is stored and it expires after 30 minutes. Coordinate-free hourly presence records support distinct vessel/type counts for the Gulf of Finland over 24 hours. Coverage gaps and startup produce `complete24h:false`. Ship and flight history have shorter retention than other layers.
+Flights and ships support the whole world. Latest ship positions expire after 60 minutes; coordinate-free hourly presence records separately support distinct vessel/type counts for the Gulf of Finland over 24 hours. Coverage gaps and startup produce `complete24h:false`. Ship and flight position history has shorter retention than other layers.
 
 `/baltic/interconnectors` preserves Elering's separate cable flows and aggregate border capacities. Unknown per-cable capacity/status stays null; zero flow alone is not classified as an outage. `/baltic/grid` returns measured production, consumption and available renewable/solar categories, with arithmetic residuals labeled as derived. `/baltic/incidents` combines cited historical database rows with recent asset-name/incident-language news matches. News matches are labeled reported.
 
@@ -63,15 +91,15 @@ V3 adds geolocated world events, extractive briefings with sentence-level articl
 - Finnhub US trade WebSocket subscriptions require `FINNHUB_KEY` and the corresponding provider entitlement. Without a key, or while the socket is unavailable/idle, actual quotes are polled and marked `live:false`. Ticks are throttled to one per second per symbol and repeated/out-of-order observations are suppressed. A closed market does not create made-up ticks. Reconnect uses exponential backoff, ping/pong liveness and a handshake timeout; missing keys do not trigger connection attempts.
 - One process must own streaming publication. Persistent replay is shared through the database; live fan-out uses an in-process broker. Add shared pub/sub before scaling streaming API replicas. SQLite ingestion transactions share one writer queue; PostgreSQL keeps concurrent transactions. Startup jobs finish before background market polling begins.
 
-| Setting                    | Default / meaning                             |
-| -------------------------- | --------------------------------------------- |
-| EVENT_BREAKING_THRESHOLD   | `70`; importance threshold                    |
-| EVENT_BREAKING_MIN_OUTLETS | `3`; newly observed outlets within 60 minutes |
-| STREAM_POLL_SECONDS        | `60`; poll interval (10–600 seconds)          |
-| STREAM_RETENTION_HOURS     | `24`; retained replay history (24–168 hours)  |
-| STREAM_MAX_CLIENTS         | `100`; concurrent SSE connections per process |
-| FINNHUB_WS_ENABLED         | `true`; effective only with a key             |
-| FINNHUB_WS_MAX_SYMBOLS     | `20`; provider subscription cap (maximum 50)  |
+| Setting                    | Default / meaning                              |
+| -------------------------- | ---------------------------------------------- |
+| EVENT_BREAKING_THRESHOLD   | `70`; importance threshold                     |
+| EVENT_BREAKING_MIN_OUTLETS | `3`; newly observed outlets within 60 minutes  |
+| STREAM_POLL_SECONDS        | `60`; poll interval (10–600 seconds)           |
+| STREAM_RETENTION_HOURS     | `24`; retained replay history (24–168 hours)   |
+| STREAM_MAX_CLIENTS         | `2000`; concurrent SSE connections per process |
+| FINNHUB_WS_ENABLED         | `true`; effective only with a key              |
+| FINNHUB_WS_MAX_SYMBOLS     | `20`; provider subscription cap (maximum 50)   |
 
 ## Rich market data
 
@@ -270,7 +298,9 @@ The upstream probe writes [verification/upstreams.json](verification/upstreams.j
 
 The package overrides patch vulnerable Prisma CLI transitive dependencies while retaining Prisma 6's compatible SQLite/PostgreSQL API. Keep `package-lock.json` and use `npm ci` for reproducible installation.
 
-The v2 verification record is in [verification/checks.json](verification/checks.json). Public data routes are checked against live providers separately from deterministic integration tests; the PostgreSQL checks use a temporary UTF-8 PostgreSQL 17 instance. Local development defaults to SQLite.
+To repeat the PostgreSQL suite, point `DATABASE_URL` at a separate disposable UTF-8 test database, export `NODE_ENV=test`, `JOBS_ENABLED=false`, `HTTP_TIMEOUT_MS=200`, `HTTP_RETRIES=0` and `MARKET_MIN_INTERVAL_MS=0`, run `db:generate` and `db:migrate`, then `npx vitest run`. The suite seeds fixtures; use a separate database from the running app. `npm test` always chooses its own isolated SQLite database. Restore the normal environment and run `db:generate` before restarting the app with its usual provider.
+
+The v2 verification record is in [verification/checks.json](verification/checks.json). Public data routes are checked against live providers separately from deterministic integration tests; the PostgreSQL checks use a temporary UTF-8 PostgreSQL 17 instance. Local development defaults to SQLite. Current v7 results are in [V7_NOTES.md](V7_NOTES.md).
 
 ## Every endpoint with curl
 

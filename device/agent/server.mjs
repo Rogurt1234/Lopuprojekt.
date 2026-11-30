@@ -1,0 +1,382 @@
+import { createServer } from "node:http";
+import { readFile, realpath, stat } from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { loadConfig } from "./config.mjs";
+import { StateStore, equal } from "./storage.mjs";
+import { Backend } from "./backend.mjs";
+import { Wifi } from "./wifi.mjs";
+import { Brightness, deviceInfo } from "./hardware.mjs";
+import { Rotation } from "./rotation.mjs";
+import { Updater } from "./ota.mjs";
+import { Controller } from "./controller.mjs";
+import { Provisioning } from "./provisioning.mjs";
+import { run } from "./commands.mjs";
+const mime = {
+  ".html": "text/html; charset=utf-8",
+  ".js": "text/javascript; charset=utf-8",
+  ".css": "text/css; charset=utf-8",
+  ".json": "application/json",
+  ".webp": "image/webp",
+  ".png": "image/png",
+  ".svg": "image/svg+xml",
+  ".woff2": "font/woff2",
+  ".ico": "image/x-icon",
+};
+async function body(req) {
+  let text = "";
+  for await (const chunk of req) {
+    text += chunk;
+    if (Buffer.byteLength(text) > 65536)
+      throw Object.assign(new Error("Request too large"), { status: 413 });
+  }
+  if (!text) return {};
+  try {
+    const value = JSON.parse(text);
+    if (!value || typeof value !== "object" || Array.isArray(value))
+      throw new Error();
+    return value;
+  } catch {
+    throw Object.assign(new Error("Invalid JSON body"), { status: 400 });
+  }
+}
+const json = (res, status, value, headers = {}) => {
+  res.writeHead(status, {
+    "Content-Type": "application/json; charset=utf-8",
+    "Cache-Control": "no-store",
+    ...headers,
+  });
+  res.end(JSON.stringify(value));
+};
+export async function createAgent(
+  config,
+  { fetcher = fetch, runner = run, clock = Date.now, background = true } = {},
+) {
+  const state = await StateStore.open(path.join(config.dataDir, "state.json")),
+    backend = new Backend(config, state, { fetcher, clock }),
+    wifi = new Wifi(config, runner),
+    brightness = new Brightness(runner),
+    rotation = new Rotation(config, runner),
+    updater = new Updater(config, state, fetcher),
+    provisioning = new Provisioning(config, wifi, runner),
+    controller = new Controller(config, state, backend, {
+      wifi,
+      brightness,
+      rotation,
+      updater,
+      provisioning,
+      runner,
+      clock,
+    }),
+    localOrigins = () => [
+      `http://localhost:${config.port}`,
+      `http://127.0.0.1:${config.port}`,
+    ],
+    cookie = "hommik_local";
+  const server = createServer(async (req, res) => {
+    res.setHeader("X-Content-Type-Options", "nosniff");
+    res.setHeader("Referrer-Policy", "no-referrer");
+    try {
+      const origins = localOrigins(),
+        hosts = origins.map((o) => new URL(o).host);
+      if (
+        !hosts.includes(req.headers.host) ||
+        (req.headers.origin && !origins.includes(req.headers.origin)) ||
+        req.headers["sec-fetch-site"] === "cross-site"
+      )
+        throw Object.assign(new Error("Local origin required"), {
+          status: 403,
+        });
+      const url = new URL(req.url, origins[0]),
+        route = decodeURIComponent(url.pathname),
+        cookies = Object.fromEntries(
+          (req.headers.cookie ?? "").split(";").map((s) => s.trim().split("=")),
+        );
+      const authorized =
+        equal(req.headers.authorization, "Bearer " + config.localToken) ||
+        equal(cookies[cookie], config.localToken);
+      if (route.startsWith("/local/") || route.startsWith("/api/")) {
+        if (!authorized)
+          throw Object.assign(
+            new Error("Local device authentication required"),
+            { status: 401 },
+          );
+      }
+      if (route === "/local/status" && req.method === "GET")
+        return json(res, 200, backend.status(await updater.status()));
+      if (route === "/local/wifi/scan" && req.method === "GET")
+        return json(res, 200, await wifi.scan());
+      if (route === "/local/wifi/status" && req.method === "GET")
+        return json(res, 200, await wifi.status());
+      if (route === "/local/wifi/connect" && req.method === "POST") {
+        const input = await body(req);
+        return json(res, 200, await wifi.connect(input.ssid, input.password));
+      }
+      if (
+        /^\/local\/wifi\/networks\/[^/]+$/.test(route) &&
+        req.method === "DELETE"
+      ) {
+        await wifi.forget(route.split("/").at(-1));
+        res.writeHead(204);
+        return res.end();
+      }
+      if (route === "/local/brightness" && req.method === "GET")
+        return json(res, 200, await brightness.get());
+      if (route === "/local/brightness" && req.method === "PUT")
+        return json(
+          res,
+          200,
+          await brightness.set((await body(req)).brightness),
+        );
+      if (route === "/local/rotation" && req.method === "PUT")
+        return json(
+          res,
+          200,
+          await rotation.apply((await body(req)).rotationDegrees),
+        );
+      if (route === "/local/device-info" && req.method === "GET")
+        return json(res, 200, await deviceInfo(config, runner));
+      if (route === "/local/reboot" && req.method === "POST") {
+        json(res, 202, { accepted: true });
+        setTimeout(() => {
+          void runner("sudo", ["-n", "/usr/bin/systemctl", "reboot"]).catch(
+            () => {},
+          );
+        }, 100);
+        return;
+      }
+      if (route === "/local/factory-reset/challenge" && req.method === "POST")
+        return json(res, 200, controller.challenge());
+      if (route === "/local/factory-reset" && req.method === "POST")
+        return json(res, 202, await controller.reset(await body(req)));
+      if (route === "/local/heartbeat" && req.method === "POST")
+        return json(res, 200, controller.ui(await body(req)));
+      if (route === "/local/update/check" && req.method === "POST")
+        return json(
+          res,
+          200,
+          await updater.check((...args) => backend.json(...args)),
+        );
+      if (route === "/local/update/install" && req.method === "POST") {
+        const input = await body(req);
+        if (!updater.release || input.releaseId !== updater.release.id)
+          throw Object.assign(
+            new Error("Select an available server release first"),
+            { status: 400 },
+          );
+        json(res, 202, { accepted: true });
+        void updater
+          .install(input.releaseId)
+          .catch(() => state.update({ update: { status: "failed" } }));
+        return;
+      }
+      if (route === "/local/update/healthy" && req.method === "POST")
+        return json(res, 200, await updater.healthy((await body(req)).version));
+      if (route.startsWith("/api/v1/")) {
+        const id = state.value.deviceId;
+        if (!id)
+          throw Object.assign(new Error("Device is waiting for registration"), {
+            status: 503,
+          });
+        const pathIn = route.slice("/api/v1".length),
+          permitted =
+            (pathIn === "/devices/pairing-code" && req.method === "POST") ||
+            (pathIn.startsWith("/devices/" + id + "/") &&
+              /\/(?:status|feed|display-settings|heartbeat|events|actions(?:\/[^/]+\/ack)?|update)$/.test(
+                pathIn,
+              )) ||
+            (req.method === "GET" &&
+              /^\/(weather|electricity(?:\/window)?|markets|currency|nameday|calendar\/today|layers(?:\/[a-z-]+)?|presets|media\/[a-f0-9]{64}\.webp|stream)$/.test(
+                pathIn,
+              ));
+        if (!permitted)
+          throw Object.assign(
+            new Error("Endpoint is outside the local device scope"),
+            { status: 403 },
+          );
+        if (pathIn === "/stream" && req.method === "GET") {
+          res.writeHead(200, {
+            "Content-Type": "text/event-stream",
+            "Cache-Control": "no-cache",
+            Connection: "keep-alive",
+          });
+          res.write(": local device stream\n\n");
+          const send = (frame) => {
+            if (res.writableLength > 262144) {
+              res.end();
+              return;
+            }
+            res.write(
+              `${frame.id ? "id: " + frame.id + "\n" : ""}event: ${frame.event}\ndata: ${JSON.stringify(frame.data)}\n\n`,
+            );
+          };
+          const cursor = Number(
+            req.headers["last-event-id"] ??
+              url.searchParams.get("lastEventId") ??
+              Infinity,
+          );
+          for (const frame of backend.frames)
+            if (frame.id && Number(frame.id) > cursor) send(frame);
+          backend.on("frame", send);
+          const pulse = setInterval(() => res.write(": heartbeat\n\n"), 25000);
+          res.once("close", () => {
+            clearInterval(pulse);
+            backend.off("frame", send);
+          });
+          return;
+        }
+        const image = /^\/media\/([a-f0-9]{64})\.webp$/.exec(pathIn);
+        if (image) {
+          let buffer = await backend.cache.image(image[1]);
+          if (!buffer) {
+            await backend.prefetchImage(image[1]);
+            buffer = await backend.cache.image(image[1]);
+          }
+          if (!buffer)
+            throw Object.assign(new Error("Image unavailable"), {
+              status: 404,
+            });
+          res.writeHead(200, {
+            "Content-Type": "image/webp",
+            "Cache-Control": "no-store",
+            ...(!backend.online
+              ? {
+                  "X-Hommik-Offline": "true",
+                  "X-Data-As-Of": backend.lastDataAt ?? "",
+                }
+              : {}),
+          });
+          return res.end(buffer);
+        }
+        const requestBody = ["GET", "HEAD"].includes(req.method)
+          ? undefined
+          : await body(req);
+        const response = await backend.request(route + url.search, {
+          method: req.method,
+          body: requestBody,
+        });
+        if (pathIn.endsWith("/events") && response.status === 202) {
+          const feed = await backend.cache.get(`/api/v1/devices/${id}/feed`);
+          const shown = requestBody?.events?.findLast(
+            (event) => event.type === "scene.shown",
+          );
+          if (
+            feed &&
+            shown &&
+            feed.body.scenes.some((scene) => scene.id === shown.sceneId)
+          )
+            await state.update({
+              currentScene: shown.sceneId,
+            });
+        }
+        return json(res, response.status, response.body, response.headers);
+      }
+      if (req.method !== "GET")
+        throw Object.assign(new Error("Route not found"), { status: 404 });
+      if (route === "/" || route === "/ekraan")
+        res.setHeader(
+          "Set-Cookie",
+          `${cookie}=${config.localToken}; HttpOnly; SameSite=Strict; Path=/; Max-Age=2592000`,
+        );
+      const candidate = path.resolve(
+          config.frontendDir,
+          route === "/" || route === "/ekraan" ? "index.html" : "." + route,
+        ),
+        root = path.resolve(config.frontendDir);
+      if (!candidate.startsWith(root + path.sep))
+        throw Object.assign(new Error("Route not found"), { status: 404 });
+      let actual;
+      try {
+        actual = await realpath(candidate);
+      } catch {
+        throw Object.assign(new Error("Frontend build is not installed"), {
+          status: 503,
+        });
+      }
+      if (!actual.startsWith((await realpath(root)) + path.sep))
+        throw Object.assign(new Error("Unsafe asset"), { status: 403 });
+      if ((await stat(actual)).size > 20000000)
+        throw new Error("Asset too large");
+      res.writeHead(200, {
+        "Content-Type":
+          mime[path.extname(actual)] ?? "application/octet-stream",
+        "Cache-Control":
+          path.extname(actual) === ".html"
+            ? "no-cache"
+            : "public, max-age=86400",
+      });
+      res.end(await readFile(actual));
+    } catch (error) {
+      if (!res.headersSent)
+        json(res, error.status ?? 500, {
+          error: {
+            code:
+              error.status === 401
+                ? "LOCAL_UNAUTHORIZED"
+                : error.status === 403
+                  ? "LOCAL_FORBIDDEN"
+                  : "LOCAL_REQUEST_FAILED",
+            message:
+              error.status && error.status < 500
+                ? error.message
+                : "The local device service could not complete this request.",
+          },
+        });
+      else res.end();
+    }
+  });
+  let tick, refresh, notify;
+  if (background) {
+    void backend.stream();
+    void controller.tick();
+    tick = setInterval(() => void controller.tick(), 15000);
+    refresh = setInterval(
+      () => void controller.refresh().catch(() => {}),
+      300000,
+    );
+    if (process.env.NOTIFY_SOCKET) {
+      server.once("listening", () => {
+        void runner("systemd-notify", [
+          "--ready",
+          "--status=Hommik local agent ready",
+        ]).catch(() => server.close());
+      });
+      notify = setInterval(() => {
+        void runner("systemd-notify", ["WATCHDOG=1"]).catch(() => {});
+      }, 15000);
+    }
+  }
+  return {
+    server,
+    state,
+    backend,
+    controller,
+    wifi,
+    brightness,
+    rotation,
+    updater,
+    async close() {
+      clearInterval(tick);
+      clearInterval(refresh);
+      clearInterval(notify);
+      backend.stop();
+      if (provisioning.server) await provisioning.stop();
+      await new Promise((resolve) => {
+        server.close(resolve);
+        server.closeAllConnections();
+      });
+    },
+  };
+}
+if (
+  process.argv[1] &&
+  path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)
+) {
+  const config = await loadConfig(),
+    agent = await createAgent(config);
+  agent.server.listen(config.port, config.host);
+  for (const event of ["SIGINT", "SIGTERM"])
+    process.on(event, () => {
+      void agent.close().then(() => process.exit(0));
+    });
+}

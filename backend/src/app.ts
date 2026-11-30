@@ -10,7 +10,8 @@ import { authRouter } from './routes/auth.js';
 import { meRouter } from './routes/me.js';
 import { featureRouter } from './routes/features.js';
 import { personalRouter } from './routes/personal.js';
-import rateLimit from 'express-rate-limit';
+import rateLimit, { ipKeyGenerator } from 'express-rate-limit';
+import { authenticateDevice } from './middleware/device.js';
 import swaggerUi from 'swagger-ui-express';
 import { contractMiddleware, openApiDocument, healthSchema } from './api/schemas.js';
 import { healthStatus } from './services/monitoring.js';
@@ -18,8 +19,13 @@ import { operationsRouter } from './routes/operations.js';
 import { logger } from './logger.js';
 import { v3Router } from './routes/v3.js';
 import { v4Router } from './routes/v4.js';
+import { v5Router } from './routes/v5.js';
+import { v6Router } from './routes/v6.js';
+import { v7Router } from './routes/v7.js';
 
 export function createApp() {
+  const apiLimit = config.API_RATE_LIMIT,
+    userLimit = config.USER_RATE_LIMIT;
   const app = express();
   app.disable('x-powered-by');
   app.set('trust proxy', config.TRUST_PROXY_HOPS);
@@ -40,19 +46,16 @@ export function createApp() {
     next();
   });
   app.use(cors({ origin: new URL(config.VITE_ORIGIN).origin, credentials: true }));
-  app.use(
-    '/api/v1',
-    rateLimit({
-      windowMs: 15 * 60_000,
-      limit: config.API_RATE_LIMIT,
-      standardHeaders: 'draft-8',
-      legacyHeaders: false,
-      message: {
-        error: { code: 'RATE_LIMITED', message: 'Too many requests. Please retry later.' },
-      },
-    }),
-  );
-  for (const path of ['/api/v1/auth/login', '/api/v1/auth/register'])
+  for (const path of [
+    '/api/v1/auth/login',
+    '/api/v1/auth/register',
+    '/api/v1/auth/forgot',
+    '/api/v1/auth/resend-verification',
+    '/api/v1/auth/reset',
+    '/api/v1/devices/register',
+    '/api/v1/devices/pair',
+    '/api/v1/devices/pairing-code',
+  ])
     app.use(
       path,
       rateLimit({
@@ -68,7 +71,7 @@ export function createApp() {
         },
       }),
     );
-  app.use(express.json({ limit: '16kb' }));
+  app.use(express.json({ limit: '64kb' }));
   app.use(cookieParser());
   app.get('/health', async (_req, res) => {
     const status = healthSchema.parse(await healthStatus());
@@ -88,20 +91,28 @@ export function createApp() {
     },
     protectOrigin,
     authenticate,
+    authenticateDevice,
   );
   app.use(
     '/api/v1',
     rateLimit({
       windowMs: 15 * 60_000,
-      limit: config.USER_RATE_LIMIT,
-      keyGenerator: (req) => req.user?.id ?? 'guest',
-      skip: (req) => !req.user,
+      limit: (req) => (req.user || req.device ? userLimit : apiLimit),
+      keyGenerator: (req) =>
+        req.device
+          ? 'device:' + req.device.id
+          : req.user
+            ? 'user:' + req.user.id
+            : ipKeyGenerator(req.ip ?? '127.0.0.1'),
       standardHeaders: 'draft-8',
       legacyHeaders: false,
       message: { error: { code: 'RATE_LIMITED', message: 'Account request limit reached.' } },
     }),
     contractMiddleware,
   );
+  app.use('/api/v1', v7Router);
+  app.use('/api/v1', v6Router);
+  app.use('/api/v1', v5Router);
   app.use('/api/v1/admin', operationsRouter);
   app.use('/api/v1/auth', authRouter);
   app.use('/api/v1/me', meRouter);

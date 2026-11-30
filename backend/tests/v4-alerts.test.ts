@@ -126,6 +126,6 @@ it('evaluates negative-capable electricity thresholds in VAT-inclusive cents per
     where: { userId, ruleId: rule.id },
   });
   expect(notification.severity).toBe(100);
-  expect(notification.data).toHaveProperty('priceCentsKwhWithVat');
+  expect(notification.data).toHaveProperty('finalCentsKwh');
   expect((await evaluateAlertRules(userId)).created).toBe(0);
 });

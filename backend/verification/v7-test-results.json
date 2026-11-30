@@ -1,0 +1,60 @@
+{
+  "checkedAt": "2026-11-30T23:53:52.382Z",
+  "sqlite": {
+    "passed": 364,
+    "skipped": 1,
+    "total": 365
+  },
+  "postgres": {
+    "passed": 364,
+    "skipped": 1,
+    "total": 365
+  },
+  "agent": {
+    "passed": 15,
+    "skipped": 0
+  },
+  "coverage": {
+    "lines": {
+      "total": 3617,
+      "covered": 3383,
+      "skipped": 0,
+      "pct": 93.53
+    },
+    "statements": {
+      "total": 4073,
+      "covered": 3720,
+      "skipped": 0,
+      "pct": 91.33
+    },
+    "functions": {
+      "total": 1052,
+      "covered": 987,
+      "skipped": 0,
+      "pct": 93.82
+    },
+    "branches": {
+      "total": 3629,
+      "covered": 2931,
+      "skipped": 0,
+      "pct": 80.76
+    },
+    "branchesTrue": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "mock": {
+    "passed": 27,
+    "failed": 0
+  },
+  "realAudit": {
+    "passed": 176,
+    "failed": 0,
+    "operations": 138
+  },
+  "productionBuild": true,
+  "productionDependencyVulnerabilities": 0
+}

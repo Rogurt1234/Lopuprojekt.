@@ -34,6 +34,11 @@ const examples: RankArticle[] = fixture.flatMap((item, index) =>
     storyId: item.cluster ?? null,
   })),
 );
+it('returns the same leading stories when ranking is bounded for a small preview', () => {
+  const complete = rankArticles(examples, [], { now });
+  expect(complete.length).toBeGreaterThan(5);
+  expect(rankArticles(examples, [], { now, limit: 5 })).toEqual(complete.slice(0, 5));
+});
 const row = (id: string, sourceId = 'err-et', category = 'world'): RankArticle => ({
   id,
   sourceId,

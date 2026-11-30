@@ -1,0 +1,13 @@
+{
+  "checkedAt": "2026-11-30T23:46:03.540Z",
+  "version": "7.0.0",
+  "artifact": "device/dist/hommik-7.0.0.tar.gz",
+  "sha256": "4a56b4721e8afe7f6fa83c187e5b6835a7cfe0fc298431f408cb023eb2cfdef0",
+  "sizeBytes": 1522247,
+  "entries": 88,
+  "deterministic": true,
+  "archiveValidated": true,
+  "frontendInput": "Existing compiled frontend/dist; frontend source was not modified and its UI behaviour was not verified.",
+  "imageBuilt": false,
+  "hardwareTested": false
+}

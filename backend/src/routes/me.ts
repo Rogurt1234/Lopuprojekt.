@@ -2,7 +2,7 @@ import { Router } from 'express';
 import { z } from 'zod';
 import { db } from '../db/client.js';
 import { requireUser } from '../middleware/auth.js';
-import { preferencesSchema } from '../validation.js';
+import { preferencesPatchSchema } from '../api/preferences-types.js';
 import { getPreferences, updatePreferences } from '../services/preferences.js';
 import { serializeArticle } from '../services/news.js';
 import { AppError } from '../lib/errors.js';
@@ -14,13 +14,7 @@ meRouter.get('/preferences', async (req, res) => {
   res.json(await getPreferences(req.user!.id));
 });
 meRouter.put('/preferences', async (req, res) => {
-  const patch = preferencesSchema
-    .partial()
-    .extend({
-      readingHistoryEnabled: z.boolean().optional(),
-      digestEmailEnabled: z.boolean().optional(),
-    })
-    .parse(req.body);
+  const patch = preferencesPatchSchema.parse(req.body);
   res.json(await updatePreferences(req.user!.id, patch));
 });
 meRouter.get('/saved', async (req, res) => {

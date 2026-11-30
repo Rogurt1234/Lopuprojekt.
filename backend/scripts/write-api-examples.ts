@@ -3,7 +3,9 @@ import { format, resolveConfig } from 'prettier';
 process.env.SESSION_SECRET ??= 'documentation-generator-secret-over-32-characters';
 const { endpoints, openApiDocument } = await import('../src/api/schemas.js');
 const queries: Record<string, string> = {
-  '/layers/:id': '?bbox=20,53,32,66',
+  '/layers/:id': '?bbox=20,53,32,66&zoom=5',
+  '/cities/nearest': '?lat=59.437&lon=24.7536',
+  '/devices/:id/update': '?version=7.0.0&channel=stable',
   '/countries/:iso2/timeline': '?from=2026-11-01&to=2026-12-01',
   '/signals/macro': '?region=ee',
   '/timeline/summary': '?from=2026-11-29&to=2026-12-01&bucket=hour',
@@ -29,6 +31,98 @@ const queries: Record<string, string> = {
   '/transport/departures': '?stopId=1627',
 };
 const bodies: Record<string, object> = {
+  'post /auth/verify-email': { token: 'EMAIL_TOKEN' },
+  'post /auth/resend-verification': { email: 'new.person@example.com' },
+  'post /auth/forgot': { email: 'new.person@example.com' },
+  'post /auth/reset': { token: 'RESET_TOKEN', password: 'River-7!Cedar_Moss_39' },
+  'delete /me': { password: 'a-private-password-123' },
+  'put /onboarding/steps/:stepId': { data: { language: 'et', theme: 'dark' } },
+  'post /onboarding/preview': { preferences: { news: { regionBalance: 60 } } },
+  'put /me/energy-settings': {
+    operator: 'elektrilevi',
+    package: 'vork-2',
+    fuseAmps: 25,
+    monthlyConsumptionKwh: 250,
+  },
+  'post /admin/tariffs/components': {
+    code: 'renewable',
+    name_et: 'Taastuvenergia tasu',
+    name_en: 'Renewable energy fee',
+    unit: 'c/kWh',
+    valueExVat: 0.84,
+    validFrom: '2025-12-31T22:00:00Z',
+    validTo: '2026-12-31T22:00:00Z',
+    sourceUrl: 'https://www.elering.ee/taastuvenergia-tasu',
+  },
+  'post /admin/tariffs/network': {
+    operator: 'elektrilevi',
+    operatorName: 'Elektrilevi',
+    package: 'vork-2',
+    packageName: 'Võrk 2',
+    dayRate: 6.07,
+    nightRate: 3.51,
+    peakRate: null,
+    weekendPeakRate: null,
+    monthlyFee: [{ phaseCount: 3, fromAmps: 25, toAmps: 25, fixedEur: 9.83, perAmpEur: 0 }],
+    rules: {
+      timezone: 'Europe/Tallinn',
+      day: [
+        {
+          months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+          weekdays: [1, 2, 3, 4, 5],
+          from: '07:00',
+          to: '22:00',
+          clock: 'local',
+          holidays: false,
+        },
+      ],
+      peak: [],
+      weekendPeak: [],
+    },
+    validFrom: '2026-05-31T21:00:00Z',
+    validTo: null,
+    sourceUrl: 'https://www.elektrilevi.ee/et/hinnakirjad',
+    approvedSourceUrl: 'https://www.konkurentsiamet.ee/',
+  },
+  'post /devices/register': {
+    hardwareSerial: 'YOUR_HARDWARE_SERIAL',
+    appVersion: '7.0.0',
+    osVersion: 'Raspberry Pi OS Trixie',
+  },
+  'post /devices/pair': { code: 'K7Q-4MP' },
+  'patch /me/devices/:id': { name: 'Köögi Hommik', room: 'Köök' },
+  'put /devices/:id/display-settings': { dayBrightness: 80, nightMode: { brightness: 10 } },
+  'post /devices/:id/events': {
+    events: [
+      {
+        id: 'UNIQUE_EVENT_ID',
+        type: 'scene.shown',
+        sceneId: 'SCENE_ID',
+        occurredAt: '2026-12-01T08:00:00Z',
+      },
+    ],
+  },
+  'post /devices/:id/heartbeat': {
+    appVersion: '7.0.0',
+    osVersion: 'Raspberry Pi OS Trixie',
+    uptimeSec: 3600,
+    cpuTempC: 48,
+    freeDiskBytes: 8000000000,
+    wifiSignalDbm: -52,
+    currentScene: null,
+    lastError: null,
+  },
+  'post /devices/:id/actions': { type: 'identify' },
+  'post /devices/:id/actions/:actionId/ack': { status: 'completed' },
+  'post /admin/device-releases': {
+    version: '7.0.1',
+    channel: 'stable',
+    downloadUrl: 'https://YOUR_APPROVED_UPDATE_HOST/hommik-7.0.1.tar.gz',
+    sha256: 'REPLACE_WITH_64_CHARACTER_SHA256',
+    sizeBytes: 1048576,
+    rolloutPercent: 0,
+  },
+  'patch /admin/device-releases/:id': { rolloutPercent: 10 },
   'post /me/alert-rules': {
     type: 'layer',
     params: { layer: 'earthquakes', bbox: [20, 53, 32, 66] },
@@ -70,6 +164,8 @@ const bodies: Record<string, object> = {
 };
 let markdown =
   '# Every Hommik endpoint: curl examples\n\nGenerated from the runtime Zod route registry. Commands use Bash quoting; use `curl.exe` on Windows and JSON files with `--data-binary @body.json` if native quoting interferes.\n\nStart the real server with `npm run dev`, register using the example request, then log in with that account. Replace the example password before real use. `cookies.txt` stores the session. Replace `ARTICLE_ID` / `ID` with actual IDs from preceding GET/POST responses. Admin routes require an account listed in `ADMIN_EMAILS`. Web Push needs a real browser subscription and configured VAPID; it returns 503 while disabled. SMTP email is off by default. Use `dev:mock` only when fixtures are wanted.\n\n';
+markdown +=
+  'For a display, save `deviceToken` from registration as `DEVICE_TOKEN` in your shell and replace `ID` in device paths with its `deviceId`. The phone uses account cookies to pair and edit settings. Replace code/token/action/scene IDs and the engagement timestamp with fresh values. Tariff creation examples intentionally overlap seeded current rows and return 409; use newly verified values and validity periods to publish a change. The release example needs a real approved HTTPS host, archive size and checksum before it can be accepted. Media is binary WebP and short links return a 302 Location; these are the two documented JSON exceptions.\n\n';
 for (const endpoint of endpoints) {
   const path =
     endpoint.path
@@ -77,10 +173,21 @@ for (const endpoint of endpoints) {
       .replace(':articleId', 'ARTICLE_ID')
       .replace(':stopId', '1627')
       .replace(':iso2', 'FI')
+      .replace(':stepId', 'display')
+      .replace(':actionId', 'ACTION_ID')
+      .replace(':key', 'WEBP_SHA256')
+      .replace(':code', 'SHORT_CODE')
       .replace(/:id(?=\?|$)/, endpoint.path === '/layers/:id' ? 'earthquakes' : 'ID')
       .replace(':id', 'ID') + (queries[endpoint.path] ?? '');
-  const auth =
-    endpoint.auth || endpoint.path.startsWith('/auth/') ? ' -b cookies.txt -c cookies.txt' : '';
+  const deviceAuth =
+    endpoint.path.startsWith('/devices/') &&
+    !endpoint.auth &&
+    endpoint.path !== '/devices/register';
+  const auth = deviceAuth
+    ? ' -H "Authorization: Bearer $DEVICE_TOKEN"'
+    : endpoint.auth || endpoint.path.startsWith('/auth/') || endpoint.path.startsWith('/onboarding')
+      ? ' -b cookies.txt -c cookies.txt'
+      : '';
   const body = bodies[`${endpoint.method} ${endpoint.path}`];
   markdown += `## ${endpoint.method.toUpperCase()} /api/v1${endpoint.path}\n\n\`\`\`sh\ncurl -i${endpoint.stream ? ' -N' : ''}${auth} -X ${endpoint.method.toUpperCase()}${body ? ` -H 'Content-Type: application/json' --data '${JSON.stringify(body)}'` : ''} 'http://localhost:3001/api/v1${path}'\n\`\`\`\n\n`;
 }

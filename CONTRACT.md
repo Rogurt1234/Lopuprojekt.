@@ -1,3 +1,70 @@
+# Hommik API contract v6
+
+## v6: once-only onboarding, versioned preferences and account lifecycle
+
+This revision is documented before its fixtures and implementation. It builds on v5; base URL is `/api/v1`. A login never re-enters onboarding. All nullable fields below are returned explicitly, unless an input is described as partial. Every preferences document has server defaults; clients do not need to guess missing settings.
+
+```ts
+type PanelId = 'news'|'weather'|'electricity'|'markets'|'currency'|'map'|'baltic'|'signals'|'transport'|'digest';
+type OnboardingStatus = 'pending'|'in_progress'|'completed'|'skipped';
+type StepId = 'location'|'features'|'news'|'energy'|'markets'|'map'|'transport'|'notifications'|'display';
+type PreferencesDocument = {
+ version:6;
+ location:{cityId:string,lat:number,lon:number,timezone:string,useGeolocation:boolean};
+ features:{enabled:PanelId[],hidden:PanelId[]};
+ news:{regionBalance:number,categories:string[],sources:string[],languages:('et'|'en'|'ru')[],mutedKeywords:string[],mutedSources:string[],mutedCategories:string[]};
+ energy:EnergySettings&{paysForElectricity:boolean};
+ markets:{watchlist:string[],presets:string[],showCrypto:boolean,showCommodities:boolean,baseCurrency:string};
+ map:{layers:LayerId[],regionsOfInterest:string[],defaultView:{bbox:BBox,zoom:number}};
+ transport:{favouriteStops:string[]};
+ notifications:{electricityBelowCents:number|null,electricityAboveCents:number|null,breakingMinImportance:number|null,quietHours:{from:string,to:string},digest:{enabled:boolean,time:string,channel:'email'|'push'|'in-app'}};
+ display:{language:'et'|'en',theme:'light'|'dark'|'system',density:'compact'|'comfortable',reducedMotion:'system'|'on'|'off',narrationVoice:string|null};
+ readingHistoryEnabled:boolean;digestEmailEnabled:boolean;
+ city:City;sources:string[];topics:string[];watchlist:string[];layout:PanelId[];language:'et'|'en';
+};
+type User = {id:string,email:string,displayName:string,emailVerified:boolean,onboardingStatus:OnboardingStatus,onboardingCompletedAt:Timestamp|null,onboardingSkippedAt:Timestamp|null};
+type OnboardingState={status:OnboardingStatus,currentStep:StepId|null,completedSteps:StepId[],skippedSteps:StepId[],shouldPrompt:boolean,guestSessionId:string|null};
+```
+
+The sectioned document is canonical. Top-level city/sources/topics/watchlist/layout/language and the two existing reading/digest flags are compatibility projections; clients must not treat them as independent settings. `/me/preferences` returns this document; PUT accepts a deep partial sectioned document or the previous flat patch and atomically updates the canonical document and legacy projections. Unknown fields, duplicate panels/sources and enabled/hidden overlap are 400. Version 6 is the preferences schema version even when the API contract later advances. The old relational preference fields are migrated, not discarded. Accounts existing before the migration become onboarding-completed and never receive a new onboarding prompt.
+
+Defaults: canonical Tallinn/Europe-Tallinn location with geolocation off; five original panels enabled in their prior order; balanced 50/50 Estonia/world news, all active sources, et/en languages, no mutes; v5 energy defaults with paysForElectricity true; existing/default watchlist, no market presets, crypto/commodities off, EUR base; news-events/earthquakes/natural map layers and Baltic preset; no favourite stops; price/breaking notifications off, quiet hours 23:00–07:00, in-app digest disabled at 07:00; Estonian/system/comfortable/system display preferences and no selected voice. Dates/times use validated IANA zones and HH:mm strings. Coordinates are normalized to the selected canonical city unless useGeolocation is true; `/cities/nearest` never persists the raw query coordinates.
+
+### Auth and guest lifecycle
+
+- `POST /auth/register` `{email,password,displayName,guestSessionId?:string}` → 201 `{user:User,redirectTo:'/alusta'|'/'}`. New accounts are pending with a one-use onboarding invitation. Exception: a completed/skipped guest session transfers its final status and goes directly to `/` so onboarding is not repeated. Passwords require at least 10 characters, at most 72 UTF-8 bytes, a zxcvbn strength score of at least 3 and rejection by the bundled common-password dictionary. Rate limiting remains enabled.
+- `POST /auth/login` `{email,password,guestSessionId?:string}` → `{user:User,redirectTo:'/'}` **always**. Login accepts existing valid passwords without imposing the new-registration strength test. `GET /auth/me` → the same shape with redirectTo `/` always. An abandoned in-progress or pending status never produces a login redirect or popup.
+- `POST /auth/verify-email` `{token:string}` → `{user:User,verified:true}`. `POST /auth/resend-verification` `{email:string}` → 202 `{accepted:true}` for both existing/absent accounts. One-use hashed tokens expire after 24 hours; SMTP sends the link when configured, development-only logging otherwise. Unverified users retain application access; email digests require verified email.
+- `POST /auth/forgot` `{email:string}` → 202 `{accepted:true}` without disclosing account existence. `POST /auth/reset` `{token:string,password:string}` → `{reset:true}`; hashed reset tokens expire after 30 minutes, are consumed atomically and revoke existing sessions/private streams. Reset passwords obey the registration strength rules.
+- Guests use a random anonymous session token in an httpOnly SameSite=Lax cookie. GET onboarding creates it only when needed. `guestSessionId` is the opaque possession token, not a sequential database ID; expiry and prior consumption are checked. Registration/login merges it at most once and rotates/deletes the guest session. A new account inherits guest choices. For existing accounts, account scalar values win; collection values preserve account order and append nonconflicting guest values; mutually exclusive panel selections honor the account. Guest completion never resets an account's final onboarding status or causes a second forced flow.
+- `GET /me/export` → `{exportedAt:Timestamp,user:User,preferences:PreferencesDocument,savedArticles:Article[],history:JSONValue[],holdings:JSONValue[],alerts:JSONValue[],notifications:JSONValue[],engagement:JSONValue[],devices:JSONValue[]}`. Requires a cookie-authenticated account; tokens/password hashes are excluded.
+- `DELETE /me` `{password:string}` → 204; verifies the password, deletes personal data/sessions/tokens/ranking caches and clears the cookie. Paired devices are unpaired and their private cached feeds/learning data are removed. A device token alone cannot export/delete an account.
+
+### Onboarding endpoints
+
+The nine supported steps include transport as a conditional section in addition to the eight explicitly named screen steps. This makes its feature-skipping rule executable without inventing a separate account-creation step.
+
+- `GET /onboarding` → `OnboardingState`. For the freshly registered session or a guest's first opening, shouldPrompt is true once; reading the state consumes that invitation. Later login sessions have shouldPrompt false regardless of saved status. A completed/skipped account always has currentStep null and shouldPrompt false. Guests receive their session token so it can be passed explicitly during auth; the cookie remains the normal transport.
+- `PUT /onboarding/steps/:stepId` `{data:object}` → `{preferences:PreferencesDocument,onboarding:OnboardingState,nextStep:StepId|null}`. Only that section is validated/merged; changes save immediately. Pending becomes in_progress. Final statuses remain final, so these requests become ordinary settings edits. Disabled electricity/markets/map/transport panels make their corresponding step not applicable and record it as skipped. Explicitly navigating settings is allowed after abandonment; login does not navigate there automatically.
+- `POST /onboarding/complete` empty body → `{preferences:PreferencesDocument,onboarding:OnboardingState,redirectTo:'/'}`. All document defaults/sections are valid before marking completed; repeat completion is idempotent and never resets an earlier final status.
+- `POST /onboarding/skip` empty body → the same shape, final skipped status. Completed cannot become skipped and skipped cannot become pending/in_progress/completed through a forced flow. Existing choices survive skipping.
+- `POST /onboarding/preview` `{preferences:DeepPartial<PreferencesDocument>}` → `{news:{items:Article[],available:boolean},weather:JSONValue|null,electricity:FinalSlot|null,markets:JSONValue|null,enabled:PanelId[],updatedAt,stale:boolean,cacheOnly:true}`. It validates a draft over server defaults/current preferences, does not save it, and reads only available real cached/stored data; no upstream request is made in this hot path. Up to five ranked news items respect sources/languages/categories/balance/mutes. Empty/uncached sections are null/unavailable, not fixtures. The latency target is under 300 ms on a warmed server.
+
+News and price preferences are used by public account data routes, owned notifications and display feeds. Notification thresholds create managed rules; quiet hours suppress outbound delivery rather than losing the stored inbox notification. Digest schedules use the saved location timezone and requested channel; email additionally requires verification.
+
+### Localised catalogs (public; metadata includes updatedAt/stale)
+
+- `GET /catalog/features` → `{features:{id:PanelId,name_et:string,name_en:string,description_et:string,description_en:string,requirements:string[],sample:JSONValue|null}[],updatedAt,stale}`. Samples come from actual stored data; absent samples remain null.
+- `GET /catalog/news` → `{categories:{id,name_et,name_en}[],sources:{id,name,region:'ee'|'world',language:'et'|'en'|'ru',initials:string,logoUrl:string|null,articlesPerDay:number}[],suggestedMutedTopics:{keyword:string,count:number}[],updatedAt,stale}`. Suggestions describe recent observed frequency and do not silently mute anything.
+- `GET /catalog/markets/presets` → `{presets:{id:string,name_et:string,name_en:string,symbols:string[]}[],updatedAt,stale:false}`. Includes Tallinn, Baltic, US technology, European large caps, indices, crypto and commodities; symbols match the instrument catalog.
+- `GET /catalog/energy` → `{operators:{id:string,name:string,billHint_et:string,billHint_en:string,packages:NetworkTariff[]}[],components:TariffComponent[],updatedAt,stale}`. Price periods and day/night/peak rules are explicit; no guessed package prices are supplied.
+- `GET /catalog/map` → `{layers:Layer[],presets:MapPreset[],updatedAt,stale}`; MapPreset is the v5 preset element.
+- `GET /cities/nearest?lat=&lon=` → `{city:City,timezone:string,distanceKm:number,updatedAt,stale:false}`. Finite coordinates and geographic bounds are validated; distance is great-circle distance to a supported city, not a claim that the input point is inside its municipality. Raw coordinates are not written to preferences or query logs.
+
+All endpoints have mock fixtures. Tests cover each terminal/abandoned/legacy login case, step isolation/skipping/resume, guest ownership and one-time merge, preference migration, reset/verification token reuse, export/delete ownership and filtered cache-only preview timing.
+
+---
+
 # Hommik API contract v5
 
 ## v5: final electricity prices and global viewports

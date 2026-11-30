@@ -2,6 +2,7 @@ import { databaseWrite } from '../db/write.js';
 import { db } from '../db/client.js';
 import { AppError } from '../lib/errors.js';
 import { config } from '../config.js';
+import { sourceHealth } from './maps/sources.js';
 const DEFAULT_UPSTREAMS = [
   'api.open-meteo.com',
   'air-quality-api.open-meteo.com',
@@ -96,6 +97,7 @@ export async function healthStatus() {
       return { name, status, lastSuccessAt: row?.lastSuccessAt?.toISOString() ?? null };
     });
     return {
+      dataSources: await sourceHealth(),
       mode: config.MOCK_MODE ? ('mock' as const) : ('real' as const),
       jobsEnabled: config.JOBS_ENABLED && !config.MOCK_MODE,
       status: upstreams.every((item) => item.status === 'ok')
@@ -107,6 +109,7 @@ export async function healthStatus() {
     };
   } catch {
     return {
+      dataSources: [],
       mode: config.MOCK_MODE ? ('mock' as const) : ('real' as const),
       jobsEnabled: config.JOBS_ENABLED && !config.MOCK_MODE,
       status: 'degraded' as const,

@@ -1,0 +1,126 @@
+# Real backend endpoint audit (v4-final)
+
+| Endpoint | HTTP | Items | Newest item timestamp | Stale | ms | Zod | Result |
+|---|---:|---:|---|---|---:|---|---|
+| GET /health | 200 | — | — | — | 43 | pass | pass · Real server; provenance checked in local database |
+| GET /api/v1/dashboard | 200 | 13 | — | — | 15 | pass | pass |
+| GET /api/v1/news/sources | 200 | 13 | — | — | 7 | pass | pass |
+| GET /api/v1/cities | 200 | 15 | — | — | 6 | pass | pass |
+| GET /api/v1/news?limit=20 | 200 | 20 | 2026-11-30T17:22:08.000Z | false | 2255 | pass | pass |
+| GET /api/v1/news?sort=latest&limit=20 | 200 | 20 | 2026-11-30T17:34:00.000Z | false | 18 | pass | pass |
+| GET /api/v1/weather?city=tallinn | 200 | 24 | 2026-12-06 | false | 253 | pass | pass |
+| GET /api/v1/electricity?day=today | 200 | 96 | 2026-11-30T21:45:00.000Z | false | 23 | pass | pass |
+| GET /api/v1/electricity?day=tomorrow | 200 | 96 | 2026-12-01T21:45:00.000Z | false | 15 | pass | pass |
+| GET /api/v1/electricity/window?hours=3 | 200 | — | — | — | 16 | pass | pass |
+| GET /api/v1/markets?symbols=TAL1T,AAPL | 200 | 2 | — | false | 13 | pass | pass |
+| GET /api/v1/markets/search?q=apple | 200 | 1 | — | false | 6 | pass | pass |
+| GET /api/v1/markets/AAPL?range=1M | 200 | 21 | 2026-11-30T14:30:00.000Z | false | 11 | pass | pass |
+| GET /api/v1/currency | 200 | 5 | 2026-11-30 | false | 4 | pass | pass |
+| GET /api/v1/nameday | 200 | 9 | 2026-11-30 | — | 4 | pass | pass |
+| GET /api/v1/news/stories | 200 | 20 | 2026-11-30T17:19:48.000Z | false | 169 | pass | pass |
+| GET /api/v1/news/trending | 200 | 20 | — | false | 54 | pass | pass |
+| GET /api/v1/search?q=Eesti | 200 | 20 | 2026-11-30T16:55:00.000Z | false | 13 | pass | pass |
+| GET /api/v1/electricity/appliances | 200 | 5 | — | false | 6 | pass | pass |
+| GET /api/v1/electricity/cost?kwh=2&durationMinutes=90 | 200 | — | — | false | 20 | pass | pass |
+| GET /api/v1/electricity/stats?period=week | 200 | — | — | false | 18 | pass | pass |
+| GET /api/v1/currency/convert?from=EUR&to=USD&amount=100 | 200 | — | 2026-11-30 | false | 6 | pass | pass |
+| GET /api/v1/currency/history?code=USD&days=30 | 200 | 21 | 2026-11-30 | false | 9 | pass | pass |
+| GET /api/v1/weather/compare?cities=tallinn,tartu | 200 | 2 | 2026-12-01T14:00:00.000+02:00 | false | 18 | pass | pass |
+| GET /api/v1/transport/stops?q=Estonia | 200 | 6 | — | false | 24 | pass | pass |
+| GET /api/v1/transport/departures?stopId=1627 | 200 | 30 | — | false | 128 | pass | pass |
+| GET /api/v1/calendar/today | 200 | 9 | 2026-12-24 | false | 129 | pass | pass |
+| GET /api/v1/push/key | 200 | — | — | — | 2 | pass | pass |
+| POST /api/v1/auth/register | 201 | — | — | — | 337 | pass | pass |
+| POST /api/v1/auth/login | 200 | — | — | — | 310 | pass | pass |
+| GET /api/v1/auth/me | 200 | — | — | — | 4 | pass | pass |
+| GET /api/v1/me/preferences | 200 | 13 | — | — | 8 | pass | pass |
+| PUT /api/v1/me/preferences | 200 | 13 | — | — | 12 | pass | pass |
+| POST /api/v1/me/saved | 201 | — | — | — | 13 | pass | pass |
+| GET /api/v1/me/saved | 200 | 1 | 2026-11-30T17:34:00.000Z | — | 7 | pass | pass |
+| DELETE /api/v1/me/saved/cmx3jzmni003wigu4zx5p1x1u | 204 | — | — | — | 8 | pass | pass |
+| POST /api/v1/me/alerts | 201 | — | 2026-11-30T17:43:18.647Z | — | 13 | pass | pass |
+| GET /api/v1/me/alerts | 200 | 1 | 2026-11-30T17:43:18.647Z | — | 5 | pass | pass |
+| GET /api/v1/me/notifications | 200 | 1 | 2026-11-30T17:43:18.705Z | false | 6 | pass | pass |
+| PATCH /api/v1/me/notifications/cmx3k3ve90001igsc43yn077f | 200 | — | 2026-11-30T17:43:18.705Z | — | 12 | pass | pass |
+| DELETE /api/v1/me/alerts/cmx3k3vcn0013ig5g3gjjp4fx | 204 | — | — | — | 9 | pass | pass |
+| POST /api/v1/me/push-subscriptions | 503 | — | — | — | 7 | pass | pass · Expected PUSH_DISABLED: outbound push is intentionally unconfigured |
+| DELETE /api/v1/me/push-subscriptions/audit-none | 204 | — | — | — | 4 | pass | pass |
+| POST /api/v1/me/portfolio | 201 | — | — | — | 15 | pass | pass |
+| GET /api/v1/me/portfolio | 200 | 1 | — | false | 13 | pass | pass |
+| PUT /api/v1/me/portfolio/cmx3k3vfo0015ig5gbev5n158 | 200 | — | — | — | 10 | pass | pass |
+| DELETE /api/v1/me/portfolio/cmx3k3vfo0015ig5gbev5n158 | 204 | — | — | — | 8 | pass | pass |
+| POST /api/v1/me/stops | 201 | — | — | — | 10 | pass | pass |
+| GET /api/v1/me/stops | 200 | 1 | — | — | 5 | pass | pass |
+| DELETE /api/v1/me/stops/1627 | 204 | — | — | — | 9 | pass | pass |
+| GET /api/v1/me/digest/today | 200 | — | 2026-12-06 | false | 184 | pass | pass |
+| POST /api/v1/me/history | 201 | — | — | — | 21 | pass | pass |
+| GET /api/v1/me/history | 200 | 1 | 2026-11-30T17:43:19.016Z | — | 11 | pass | pass |
+| GET /api/v1/me/recommendations | 200 | 20 | 2026-11-30T17:23:00.000Z | false | 35 | pass | pass |
+| DELETE /api/v1/me/history | 204 | — | — | — | 8 | pass | pass |
+| POST /api/v1/me/news-filters | 201 | — | 2026-11-30T17:43:19.083Z | — | 12 | pass | pass |
+| GET /api/v1/me/news-filters | 200 | 1 | 2026-11-30T17:43:19.083Z | — | 5 | pass | pass |
+| DELETE /api/v1/me/news-filters/cmx3k3vor0019ig5gcici72nn | 204 | — | — | — | 7 | pass | pass |
+| GET /api/v1/admin/jobs | 200 | 50 | 2026-11-30T17:43:00.010Z | — | 7 | pass | pass |
+| GET /api/v1/admin/feeds | 200 | 13 | 2026-11-30T17:34:00.000Z | false | 68 | pass | pass |
+| GET /api/v1/layers | 200 | 11 | — | true | 6 | pass | pass |
+| GET /api/v1/layers/earthquakes | 200 | 279 | 2026-11-30T17:35:52.236Z | false | 51 | pass | pass |
+| GET /api/v1/layers/natural | 200 | 301 | 2026-11-27T01:00:00.000Z | true | 62 | pass | pass |
+| GET /api/v1/layers/disasters | 200 | 5 | 2026-11-30T13:36:01.000Z | false | 81 | pass | pass |
+| GET /api/v1/layers/wildfires | 200 | 0 | — | false | 13 | pass | pass |
+| GET /api/v1/layers/news-events | 200 | 24 | 2026-11-30T15:44:01.000Z | false | 177 | pass | pass |
+| GET /api/v1/layers/conflict | 200 | 48 | 2026-11-30T00:00:00.000Z | false | 63 | pass | pass |
+| GET /api/v1/layers/weather-alerts | 200 | 191 | 2026-11-30T17:39:13.000Z | false | 129 | pass | pass |
+| GET /api/v1/layers/ships | 200 | 0 | — | false | 10 | pass | pass |
+| GET /api/v1/layers/cables | 200 | 15 | 1970-01-01T00:00:00.000Z | false | 11 | pass | pass |
+| GET /api/v1/layers/energy | 200 | 9 | 1970-01-01T00:00:00.000Z | false | 11 | pass | pass |
+| GET /api/v1/layers/flights?bbox=24,59,26,61 | 200 | 10 | 2026-11-30T17:43:19.501Z | false | 236 | pass | pass |
+| GET /api/v1/layers/earthquakes?bbox=20,50,32,66&from=2026-11-29&to=2026-12-01 | 200 | 0 | — | false | 15 | pass | pass |
+| GET /api/v1/baltic/interconnectors | 200 | 3 | 2026-11-30T16:55:00.000Z | false | 9 | pass | pass |
+| GET /api/v1/baltic/grid | 200 | — | 2026-11-30T16:45:00.000Z | false | 9 | pass | pass |
+| GET /api/v1/baltic/incidents | 200 | 3 | 2024-12-25T10:26:00.000Z | false | 47 | pass | pass |
+| GET /api/v1/baltic/ships | 200 | 0 | — | false | 14 | pass | pass |
+| GET /api/v1/countries/FI | 200 | 0 | 2026-11-30T17:43:19.501Z | false | 210 | pass | pass |
+| GET /api/v1/countries/EE | 200 | 1 | 2026-11-30T17:43:19.501Z | false | 138 | pass | pass |
+| GET /api/v1/countries/UA/timeline | 200 | 1 | 2026-11-30T17:19:48.000Z | false | 45 | pass | pass |
+| GET /api/v1/signals/central-banks | 200 | 3 | 2026-11-30 | false | 8 | pass | pass |
+| GET /api/v1/signals/commodities | 200 | 4 | 2026-11-30T17:33:18.000Z | false | 204 | pass | pass |
+| GET /api/v1/signals/predictions | 200 | 12 | 2026-11-30T17:09:27.741Z | false | 2253 | pass | pass |
+| GET /api/v1/signals/macro?region=ee | 200 | 3 | — | false | 13 | pass | pass |
+| GET /api/v1/signals/macro?region=eu | 200 | 3 | — | false | 6 | pass | pass |
+| GET /api/v1/timeline/summary?bucket=hour | 200 | 25 | 2026-11-30T17:00:00.000Z | true | 16 | pass | pass |
+| GET /api/v1/timeline/summary?bucket=day | 200 | 2 | 2026-11-30T00:00:00.000Z | true | 10 | pass | pass |
+| GET /api/v1/events?from=2026-11-29&to=2026-12-01 | 200 | 24 | 2026-11-30T17:19:48.000Z | false | 348 | pass | pass |
+| POST /api/v1/me/alert-rules | 201 | — | 2026-11-30T17:43:23.383Z | — | 18 | pass | pass |
+| GET /api/v1/me/alert-rules | 200 | 1 | 2026-11-30T17:43:23.383Z | false | 5 | pass | pass |
+| PUT /api/v1/me/alert-rules | 200 | — | 2026-11-30T17:43:23.383Z | — | 14 | pass | pass |
+| PUT /api/v1/me/alert-rules/cmx3k3z07001big5gki2y7x4b | 200 | — | 2026-11-30T17:43:23.383Z | — | 11 | pass | pass |
+| GET /api/v1/me/notifications | 200 | 2 | 2026-11-30T17:43:23.436Z | false | 4 | pass | pass |
+| POST /api/v1/me/notifications/cmx3k3z1o0003igscpnii3s3x/read | 200 | — | 2026-11-30T17:43:23.436Z | — | 10 | pass | pass |
+| GET /api/v1/stream?symbols=AAPL,MSFT | 200 | 1 | 2026-11-30T17:43:23.436Z | false | 16 | pass | pass · Replay strictly after Last-Event-ID 649 |
+| DELETE /api/v1/me/alert-rules | 204 | — | — | — | 11 | pass | pass |
+| POST /api/v1/me/alert-rules | 201 | — | 2026-11-30T17:43:23.502Z | — | 12 | pass | pass |
+| DELETE /api/v1/me/alert-rules/cmx3k3z3i001dig5gj5t73z5u | 204 | — | — | — | 9 | pass | pass |
+| POST /api/v1/auth/logout | 204 | — | — | — | 21 | pass | pass |
+| GET /api/openapi.json | 200 | — | — | — | 32 | pass | pass |
+| GET /api/docs/ | 200 | — | — | — | 3 | pass | pass |
+| GET /api/v1/events | 200 | 27 | 2026-11-30T17:19:48.000Z | false | 385 | pass | pass |
+| GET /api/v1/events/cmx3grrlj01gvig08wp38mk7t/briefing?language=et | 200 | 4 | — | false | 94 | pass | pass |
+| GET /api/v1/events/cmx3grrlj01gvig08wp38mk7t/briefing?language=en | 200 | 4 | — | false | 60 | pass | pass |
+| GET /api/v1/markets/AAPL/candles?range=1D | 200 | 40 | 2026-11-30T17:42:46.000Z | false | 8 | pass | pass |
+| GET /api/v1/markets/AAPL/candles?range=5D | 200 | 107 | 2026-11-30T17:43:20.000Z | false | 178 | pass | pass |
+| GET /api/v1/markets/AAPL/candles?range=1M | 200 | 21 | 2026-11-30T14:30:00.000Z | false | 5 | pass | pass |
+| GET /api/v1/markets/AAPL/candles?range=6M | 200 | 127 | 2026-11-30T14:30:00.000Z | false | 7 | pass | pass |
+| GET /api/v1/markets/AAPL/candles?range=1Y | 200 | 251 | 2026-11-30T14:30:00.000Z | false | 7 | pass | pass |
+| GET /api/v1/markets/AAPL/candles?range=5Y | 200 | 1255 | 2026-11-30T14:30:00.000Z | false | 16 | pass | pass |
+| GET /api/v1/markets/heatmap?universe=baltic | 200 | 7 | — | true | 1250 | pass | pass |
+| GET /api/v1/markets/heatmap?universe=us | 200 | 4 | — | true | 64 | pass | pass |
+| GET /api/v1/markets/heatmap?universe=eu | 200 | 3 | — | false | 385 | pass | pass |
+| GET /api/v1/markets/movers?universe=us | 200 | 6 | — | true | 65 | pass | pass |
+| GET /api/v1/markets/AAPL/news | 200 | 4 | 2026-11-30T17:21:28.000Z | false | 150 | pass | pass |
+| GET /api/v1/markets/AAPL/profile | 200 | — | — | true | 6 | pass | pass |
+| GET /api/v1/markets/compare?symbols=AAPL,MSFT&range=1M | 200 | 2 | 2026-11-30T14:30:00.000Z | false | 11 | pass | pass |
+| GET /api/v1/markets/whatif?symbol=AAPL&amount=1000&date=2025-01-02 | 200 | — | — | false | 19 | pass | pass |
+| GET /api/v1/stream?symbols=AAPL,MSFT&lastEventId=0 | 200 | 1 | 2026-11-27T18:00:01.000Z | false | 29 | pass | pass · Durable replay; validated typed SSE frame |
+| GET /api/v1/stream?symbols=AAPL,MSFT | 200 | 1 | 2026-11-27T18:00:01.000Z | false | 46 | pass | pass · Replay strictly after Last-Event-ID 1 |
+
+Passed 120/120. Disabled outbound push and absent notification checks are explicitly labeled expected errors.

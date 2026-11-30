@@ -19,6 +19,8 @@ model User {
   saved        SavedArticle[]
   alerts PriceAlert[]
   notifications Notification[]
+  alertRules AlertRule[]
+  privateStreams StreamMessage[]
   holdings Holding[]
   pushSubscriptions PushSubscription[]
   favoriteStops FavoriteStop[]
@@ -105,6 +107,7 @@ model GazetteerCountry {
   demonymsEn Json
   demonymsEt Json
   cities GazetteerCity[]
+  geoEvents GeoEventCountry[]
 }
 
 model GazetteerCity {
@@ -156,6 +159,9 @@ model StreamMessage {
   symbol String?
   createdAt DateTime @default(now())
   origin String @default("real")
+  recipientUserId String?
+  recipient User? @relation(fields:[recipientUserId],references:[id],onDelete:Cascade)
+  @@index([recipientUserId,id])
   @@index([createdAt])
   @@index([symbol,id])
 }
@@ -205,6 +211,10 @@ model Notification {
   deliveryDate String
   createdAt DateTime @default(now())
   readAt DateTime?
+  ruleId String?
+  severity Int?
+  data Json?
+  rule AlertRule? @relation(fields:[ruleId],references:[id],onDelete:SetNull)
   user User @relation(fields:[userId],references:[id],onDelete:Cascade)
   alert PriceAlert? @relation(fields:[alertId],references:[id],onDelete:SetNull)
   @@unique([alertId,deliveryDate])
@@ -421,4 +431,133 @@ model PriceHistory {
   volume Float?
   @@id([symbol, interval, time])
   @@index([symbol, time])
+}
+
+model GeoEvent {
+  id String @id
+  layer String
+  externalId String
+  title String
+  geometry Json
+  properties Json
+  severity Int
+  startedAt DateTime
+  endedAt DateTime?
+  updatedAt DateTime
+  fetchedAt DateTime @default(now())
+  expiresAt DateTime?
+  source String
+  sourceUrl String
+  lat Float
+  lon Float
+  minLat Float
+  maxLat Float
+  minLon Float
+  maxLon Float
+  origin String @default("real")
+  countries GeoEventCountry[]
+  @@unique([layer,externalId])
+  @@index([layer,startedAt])
+  @@index([layer,lat,lon])
+  @@index([layer,minLon,maxLon,minLat,maxLat])
+  @@index([expiresAt])
+}
+
+model BalticIncident {
+  id String @id
+  title String
+  assetIds Json
+  startedAt DateTime
+  endedAt DateTime?
+  severity Int
+  source String
+  sourceUrl String
+  location Json?
+  @@index([startedAt])
+}
+
+model GeoEventCountry {
+  eventId String
+  iso2 String
+  event GeoEvent @relation(fields:[eventId],references:[id],onDelete:Cascade)
+  country GazetteerCountry @relation(fields:[iso2],references:[iso2])
+  @@id([eventId,iso2])
+  @@index([iso2,eventId])
+}
+
+model DataSourceState {
+  id String @id
+  name String
+  attribution String
+  licenseUrl String
+  configured Boolean @default(true)
+  available Boolean @default(false)
+  lastAttemptAt DateTime?
+  lastSuccessAt DateTime?
+  lastError String?
+  nextRequestAt DateTime?
+  requestDay String?
+  requestCount Int @default(0)
+  stats Json?
+}
+
+model GdeltReport {
+  id String @id
+  iso2 String
+  day String
+  rootCode String
+  sourceUrl String
+  observedAt DateTime
+  @@index([day,iso2])
+}
+
+model AisVessel {
+  mmsi String @id
+  name String?
+  shipType Int?
+  lat Float?
+  lon Float?
+  speedKnots Float?
+  course Float?
+  positionAt DateTime?
+  updatedAt DateTime @updatedAt
+  origin String @default("real")
+  @@index([positionAt])
+}
+
+model ShipPresence {
+  mmsi String
+  hour DateTime
+  shipType Int?
+  lastSeenAt DateTime
+  origin String @default("real")
+  @@id([mmsi,hour])
+  @@index([lastSeenAt])
+}
+
+model AlertRule {
+  id String @id @default(cuid())
+  userId String
+  type String
+  params Json
+  minSeverity Int @default(50)
+  enabled Boolean @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  lastEvaluatedAt DateTime?
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  matches AlertRuleMatch[]
+  notifications Notification[]
+  @@index([userId,createdAt])
+  @@index([enabled])
+}
+
+model AlertRuleMatch {
+  ruleId String
+  key String
+  active Boolean
+  severity Int
+  lastNotifiedAt DateTime?
+  rule AlertRule @relation(fields:[ruleId],references:[id],onDelete:Cascade)
+  @@id([ruleId,key])
 }

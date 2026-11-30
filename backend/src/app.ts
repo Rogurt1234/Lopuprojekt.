@@ -17,6 +17,7 @@ import { healthStatus } from './services/monitoring.js';
 import { operationsRouter } from './routes/operations.js';
 import { logger } from './logger.js';
 import { v3Router } from './routes/v3.js';
+import { v4Router } from './routes/v4.js';
 
 export function createApp() {
   const app = express();
@@ -105,6 +106,7 @@ export function createApp() {
   app.use('/api/v1/auth', authRouter);
   app.use('/api/v1/me', meRouter);
   app.use('/api/v1/me', personalRouter);
+  app.use('/api/v1', v4Router);
   app.use('/api/v1', v3Router);
   app.use('/api/v1', featureRouter);
   app.use('/api/v1', dataRouter);

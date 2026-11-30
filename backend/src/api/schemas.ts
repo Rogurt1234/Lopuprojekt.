@@ -1,5 +1,7 @@
 import { articleSchema } from './article.js';
 import { v3Endpoints } from './v3-schemas.js';
+import { v4Endpoints } from './v4-schemas.js';
+import { notificationSchema, sourceHealthSchema } from './v4-types.js';
 import { z } from 'zod';
 import type { RequestHandler } from 'express';
 import { logger } from '../logger.js';
@@ -144,16 +146,9 @@ const alert = object({
   enabled: z.boolean(),
   createdAt: timestamp,
 });
-const notification = object({
-  id: text,
-  type: z.literal('electricity'),
-  title: text,
-  body: text,
-  createdAt: timestamp,
-  readAt: timestamp.nullable(),
-  alertId: text.nullable(),
-});
+const notification = notificationSchema;
 export const healthSchema = object({
+  dataSources: z.array(sourceHealthSchema),
   mode: z.enum(['real', 'mock']),
   jobsEnabled: z.boolean(),
   status: z.enum(['ok', 'degraded']),
@@ -214,6 +209,7 @@ const empty = object({}),
   limit = z.coerce.number().int().min(1).max(100).optional(),
   day = z.enum(['today', 'tomorrow']).optional();
 export const endpoints: Endpoint[] = [
+  ...v4Endpoints,
   ...v3Endpoints,
   {
     method: 'get',
@@ -588,7 +584,7 @@ export const endpoints: Endpoint[] = [
     method: 'get',
     path: '/me/notifications',
     auth: true,
-    response: object({ notifications: z.array(notification) }),
+    response: object({ notifications: z.array(notification), ...meta }),
   },
   {
     method: 'patch',
@@ -828,7 +824,7 @@ export function openApiDocument() {
   };
   return {
     openapi: '3.1.0',
-    info: { title: 'Hommik API', version: '3.0.0' },
+    info: { title: 'Hommik API', version: '4.0.0' },
     servers: [{ url: '/' }],
     components: {
       schemas: { Error: jsonSchema(errorResponseSchema) },

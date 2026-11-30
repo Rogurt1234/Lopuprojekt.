@@ -5,6 +5,7 @@ import { backfillArticles } from './backfill.js';
 import { seedHolidays } from '../services/calendar.js';
 import { config } from '../config.js';
 import { seedGazetteer } from './gazetteer.js';
+import { seedMapReference } from './v4-seed.js';
 
 export const DEFAULT_LAYOUT = ['news', 'weather', 'electricity', 'markets', 'currency'];
 export const DEFAULT_WATCHLIST = INSTRUMENTS.filter((item) => item.active).map(
@@ -120,6 +121,7 @@ export const CITIES = [
 ];
 export async function seed() {
   await seedGazetteer();
+  await seedMapReference();
   for (const city of CITIES)
     await db.city.upsert({ where: { id: city.id }, create: city, update: city });
   for (const source of SOURCES) {

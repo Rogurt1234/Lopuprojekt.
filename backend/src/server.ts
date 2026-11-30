@@ -10,6 +10,8 @@ import { clusterStories } from './services/stories.js';
 import { synchronizeEvents } from './services/events.js';
 import { liveMarkets } from './services/market-live.js';
 import { closeStreams } from './services/stream.js';
+import { seedMapReference } from './db/v4-seed.js';
+import { startMapJobs } from './jobs/maps.js';
 
 await db.$connect();
 assertMockLauncher();
@@ -34,6 +36,7 @@ if (config.MOCK_MODE) {
   fixtureTimer.unref();
 } else {
   await seedGazetteer();
+  await seedMapReference();
   await backfillGeotags();
   await clusterStories();
   await synchronizeEvents({ backfill: true });
@@ -45,6 +48,7 @@ const server = createApp().listen(config.PORT, config.HOST, () =>
   ),
 );
 const stopJobs = startJobs();
+const stopMapJobs = startMapJobs();
 let closing = false;
 if (!config.MOCK_MODE)
   void startupComplete
@@ -56,6 +60,7 @@ function shutdown() {
   if (closing) return;
   closing = true;
   stopJobs();
+  stopMapJobs();
   liveMarkets.stop();
   closeStreams();
   if (fixtureTimer) clearInterval(fixtureTimer);

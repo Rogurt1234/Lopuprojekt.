@@ -1,4 +1,57 @@
-# Hommik backend v3
+# Hommik backend v4
+
+V4 adds eleven map layers, Baltic grid/traffic/incident data, country pages, economic signals and personal map/price alerts. [CONTRACT.md v4](../CONTRACT.md) specifies every JSON/GeoJSON shape and source license. [API_EXAMPLES.md](API_EXAMPLES.md) contains a curl command for every operation. The API remains `/api/v1`; this change contains backend code only.
+
+## V4 setup
+
+```sh
+npm ci
+# Copy .env.example to .env and set a private SESSION_SECRET.
+npm run db:generate
+npm run db:migrate
+npm run db:seed
+npm run dev
+```
+
+Migrations 11–12 add geographic history, source health, AIS presence, alert rules, private stream recipients and the Baltic incident history table on both SQLite and PostgreSQL. The existing connection-string switch selects the matching migration set and generated client. Reference country boundaries, ISO/FIPS mappings and infrastructure facts seed offline. `npm run db:maps:import` refreshes the downloadable reference assets; review the data diff before seeding. Infrastructure geometry is explicitly schematic: some plant/substation markers identify the town region, and cable lines connect terminal regions. They are unsuitable for navigation or locating physical assets.
+
+`npm run dev:mock` uses its own `mock.db`, disables external calls and supplies every v4 endpoint. Set a different PORT when a real server is already running. The mock-only account `maps@hommik.example` / `Hommik-demo-2026!` has an alert rule, notification and private `alert.triggered` replay frame. Existing Mari/Jüri demo accounts remain available. Fixtures are never an upstream fallback in real mode; real startup refuses fixture-marked geographic, AIS, cache, article, candle or stream records.
+
+| Variable                  | Default and purpose                                                                 |
+| ------------------------- | ----------------------------------------------------------------------------------- |
+| FIRMS_MAP_KEY             | Empty; obtain a free NASA FIRMS MAP_KEY to enable fire ingestion                    |
+| AISSTREAM_KEY             | Empty; obtain a free AISStream key to enable Baltic AIS subscription                |
+| ADSB_LOL_KEY              | Empty; anonymous adsb.lol access is supported                                       |
+| ADSB_DAILY_REQUEST_LIMIT  | 480; persisted per-day request budget, below the anonymous 500/day limit            |
+| ADSB_MIN_INTERVAL_SECONDS | 180; shared minimum interval takes precedence over the 30-second response cache     |
+| MAP_JOBS_ENABLED          | true; effective together with JOBS_ENABLED and real mode                            |
+| MAP_HTTP_TIMEOUT_MS       | 8000; each map/signal HTTP attempt, one retry with backoff                          |
+| MAP_HISTORY_DAYS          | 366; dynamic geographic/GDELT history retention                                     |
+| PREDICTIONS_PROVIDER      | manifold; optional polymarket tries Gamma first, then the verified free replacement |
+
+Free access does not establish unrestricted redistribution rights. The contract records ODbL/CC BY requirements and provider-specific personal/noncommercial terms, including commodity quotes, prediction data and Open-Meteo's free endpoint. Missing FIRMS/AIS keys return `available:false` with null/empty data; authenticated ingestion was not live-verified without those keys. NASA EONET returned HTTP 500 during final verification, so the natural layer uses a credited GDACS fallback when it has no cached real NASA observations. Sea-ice events depend on EONET recovering. Historical records describe observations actually retained since ingestion began, rather than a complete upstream archive.
+
+## Maps, Baltic data and country pages
+
+Use `/layers` to discover names, attribution, source IDs, refresh intervals and availability. `/layers/:id` returns GeoJSON with WGS84 `[longitude,latitude]` positions and common metadata inside feature `properties`. Query `bbox=west,south,east,north` and UTC `from`/`to` for history; ranges are half-open and at most 366 days. Indexed coordinate bounds and time columns keep the implementation portable between SQLite and PostgreSQL. GDELT conflict coverage is aggregated into country/day polygons; counts are sampled machine-coded reports, not independently confirmed incidents.
+
+Flights require a viewport inside `[14,53,32,66]`; requests without it fail before contacting the provider. Ships are limited to `[9,53,32,66]`. Only the latest vessel position is stored and it expires after 30 minutes. Coordinate-free hourly presence records support distinct vessel/type counts for the Gulf of Finland over 24 hours. Coverage gaps and startup produce `complete24h:false`. Ship and flight history have shorter retention than other layers.
+
+`/baltic/interconnectors` preserves Elering's separate cable flows and aggregate border capacities. Unknown per-cable capacity/status stays null; zero flow alone is not classified as an outage. `/baltic/grid` returns measured production, consumption and available renewable/solar categories, with arithmetic residuals labeled as derived. `/baltic/incidents` combines cited historical database rows with recent asset-name/incident-language news matches. News matches are labeled reported.
+
+`/countries/:iso2` composes offline country facts, five annual World Bank observations per indicator, Statistics Estonia trade, MFA destination-page presence, capital weather, ECB FX, stored map features and news clusters. Stable upstream country data caches for 24 hours; weather remains on a 15-minute cache. Each section reports availability and staleness independently. A destination page's existence is not a risk rating. Unsupported currencies, indicators, trade partners and capitals keep null values. `/countries/:iso2/timeline` and `/events` accept `from`/`to`; `/timeline/summary` counts feature starts per layer per hour/day, including empty buckets. Static assets use a 1970 reference sentinel, never a claimed construction date.
+
+## Signals, rules and live updates
+
+`/signals/central-banks` reads official ECB/Fed/BoE rates and meeting calendars. `/signals/commodities` returns Brent, TTF gas, gold and wheat futures with explicit quote units. `/signals/predictions` exposes informational probabilities and seven-day probability changes without trading links. `/signals/macro?region=ee|eu` uses current Eurostat classifications and retains missing observations as null. Source checks validate content as well as HTTP status: HTML error pages returned with 200 cannot become valid economic data.
+
+Authenticated users manage layer/country/keyword/interconnector/price rules through `/me/alert-rules`. Market thresholds use the instrument's quoted currency; electricity thresholds use VAT-inclusive EUR cents/kWh. Rules run every five minutes, persist deduplication, rearm after an observed nonmatch and can notify again after a severity-band increase. Notifications stay in `/me/notifications`; `POST /me/notifications/:id/read` is idempotent and scoped to its owner. Configured Web Push reuses the existing subscription and VAPID setup.
+
+`alert.triggered` is the fifth SSE type. It is delivered only to an authenticated owner, including durable replay; public clients and other users cannot read it. Logout closes that user's open streams. Heartbeats still run every 25 seconds and `Last-Event-ID` resumes retained history. Use one scheduler/streaming process: live fanout, evaluation serialization and anonymous-flight rate coordination are designed for this deployment. Add shared pub/sub and distributed leases before using multiple publishing replicas.
+
+Map ingestion checks provider caches every minute, alert evaluation runs every five minutes, and retention/purge runs every minute. `JobRun` records completion/errors. `/health` exposes a `dataSources` entry for each v4 source, including configuration, availability, last attempt/success/error and attribution/license URL. `npm run jobs` performs one ingestion/evaluation/cleanup cycle; a required source failure is recorded as a failed job. `MAP_JOBS_ENABLED=false` disables automatic map work independently of existing jobs.
+
+Verify with `npm run verify:maps`, `npm run audit:api -- --label=v4-final`, `npm run test:coverage`, `npm run lint` and `npm run build`. The [v4 release report](V4_NOTES.md) records actual results, source limitations and the complete audit table. The sections below retain the v3/MVP setup and implementation details.
 
 V3 adds geolocated world events, extractive briefings with sentence-level article citations, durable Server-Sent Events and richer market data. The API base remains `/api/v1`. **Read [CONTRACT.md v3](../CONTRACT.md) before integrating.** All Article responses now include `countries` and nullable `location`; old saved daily digests are upgraded when read. No frontend code is part of this backend change.
 

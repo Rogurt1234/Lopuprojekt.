@@ -12,6 +12,7 @@ import { pushEnabled } from '../services/delivery.js';
 import { transportStops } from '../services/transport.js';
 import { normalizeTitle } from '../lib/news-normalization.js';
 import { categorySchema } from '../validation.js';
+import { serializeNotification } from '../services/notifications.js';
 export const personalRouter = Router();
 personalRouter.use(requireUser);
 const filterShape = (filter: { id: string; kind: string; value: string; createdAt: Date }) => ({
@@ -80,23 +81,7 @@ const alertPublic = (row: {
   enabled: row.enabled,
   createdAt: row.createdAt.toISOString(),
 });
-const notificationPublic = (row: {
-  id: string;
-  type: string;
-  title: string;
-  body: string;
-  createdAt: Date;
-  readAt: Date | null;
-  alertId: string | null;
-}) => ({
-  id: row.id,
-  type: row.type,
-  title: row.title,
-  body: row.body,
-  createdAt: row.createdAt.toISOString(),
-  readAt: row.readAt?.toISOString() ?? null,
-  alertId: row.alertId,
-});
+const notificationPublic = serializeNotification;
 personalRouter.get('/alerts', async (req, res) => {
   res.json({
     alerts: (
@@ -127,6 +112,8 @@ personalRouter.delete('/alerts/:id', async (req, res) => {
 });
 personalRouter.get('/notifications', async (req, res) => {
   res.json({
+    updatedAt: new Date().toISOString(),
+    stale: false,
     notifications: (
       await db.notification.findMany({
         where: { userId: req.user!.id },

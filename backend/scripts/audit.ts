@@ -8,6 +8,7 @@ import { config } from '../src/config.js';
 import { checkPriceAlerts } from '../src/services/electricity-tools.js';
 import { z } from 'zod';
 import { streamSchemas } from '../src/api/v3-schemas.js';
+import { evaluateAlertRules } from '../src/services/alert-rules.js';
 
 type Row = {
   endpoint: string;
@@ -40,6 +41,7 @@ function inspect(body: unknown) {
   let stale: boolean | null = null;
   function visit(value: unknown, key = '', depth = 0) {
     if (depth > 8) return;
+    if (['query', 'coverage', 'data'].includes(key)) return;
     if (Array.isArray(value)) {
       if (
         depth === 1 &&
@@ -71,6 +73,16 @@ function inspect(body: unknown) {
           'sectors',
           'series',
           'gainers',
+          'layers',
+          'features',
+          'interconnectors',
+          'incidents',
+          'byType',
+          'banks',
+          'markets',
+          'indicators',
+          'rules',
+          'buckets',
         ].includes(key)
       )
         arrays.push(value);
@@ -87,12 +99,20 @@ function inspect(body: unknown) {
             'date',
             'createdAt',
             'openedAt',
-            'from',
             'startedAt',
             'newestArticleAt',
+            'observedAt',
+            'lastSeenAt',
           ].includes(name) &&
           typeof item === 'string' &&
           /^\d{4}-/.test(item) &&
+          Number.isFinite(Date.parse(item))
+        )
+          times.push(item);
+        if (
+          name === 'from' &&
+          depth >= 2 &&
+          typeof item === 'string' &&
           Number.isFinite(Date.parse(item))
         )
           times.push(item);
@@ -170,7 +190,7 @@ async function call(
 const record = (value: unknown) => z.record(z.string(), z.unknown()).parse(value);
 const responseFor = (method: string, path: string) =>
   endpoints.find((item) => item.method === method.toLowerCase() && item.path === path)?.response;
-async function auditStream(cursor?: string) {
+async function auditStream(cursor?: string, authenticated = false) {
   const path = '/api/v1/stream?symbols=AAPL,MSFT' + (cursor === undefined ? '&lastEventId=0' : ''),
     started = performance.now(),
     controller = new AbortController(),
@@ -182,7 +202,12 @@ async function auditStream(cursor?: string) {
     note = '';
   try {
     const response = await fetch(base + path, {
-      headers: cursor ? { 'Last-Event-ID': cursor } : {},
+      headers: {
+        ...(cursor ? { 'Last-Event-ID': cursor } : {}),
+        ...(authenticated
+          ? { Cookie: [...cookies].map(([key, value]) => `${key}=${value}`).join('; ') }
+          : {}),
+      },
       signal: controller.signal,
     });
     status = response.status;
@@ -202,7 +227,13 @@ async function auditStream(cursor?: string) {
           data = /^data: (.+)$/m.exec(frame)?.[1];
         if (!type || !frameId || !data) continue;
         const key = z
-            .enum(['event.breaking', 'event.updated', 'price.tick', 'electricity.published'])
+            .enum([
+              'event.breaking',
+              'event.updated',
+              'price.tick',
+              'electricity.published',
+              'alert.triggered',
+            ])
             .parse(type),
           payload = streamSchemas[key].parse(JSON.parse(data) as unknown);
         if (cursor && Number(frameId) <= Number(cursor)) throw new Error('Duplicate replay frame');
@@ -458,6 +489,109 @@ try {
   await call('GET', '/api/v1/admin/jobs', undefined, 200, responseFor('get', '/admin/jobs'));
   if (endpoints.some((item) => item.path === '/admin/feeds'))
     await call('GET', '/api/v1/admin/feeds', undefined, 200, responseFor('get', '/admin/feeds'));
+  for (const [path, contract] of [
+    ['/layers', '/layers'],
+    ...[
+      'earthquakes',
+      'natural',
+      'disasters',
+      'wildfires',
+      'news-events',
+      'conflict',
+      'weather-alerts',
+      'ships',
+      'cables',
+      'energy',
+    ].map((id) => [`/layers/${id}`, '/layers/:id']),
+    ['/layers/flights?bbox=24,59,26,61', '/layers/:id'],
+    ['/layers/earthquakes?bbox=20,50,32,66&from=2026-11-29&to=2026-12-01', '/layers/:id'],
+    ['/baltic/interconnectors', '/baltic/interconnectors'],
+    ['/baltic/grid', '/baltic/grid'],
+    ['/baltic/incidents', '/baltic/incidents'],
+    ['/baltic/ships', '/baltic/ships'],
+    ['/countries/FI', '/countries/:iso2'],
+    ['/countries/EE', '/countries/:iso2'],
+    ['/countries/UA/timeline', '/countries/:iso2/timeline'],
+    ['/signals/central-banks', '/signals/central-banks'],
+    ['/signals/commodities', '/signals/commodities'],
+    ['/signals/predictions', '/signals/predictions'],
+    ['/signals/macro?region=ee', '/signals/macro'],
+    ['/signals/macro?region=eu', '/signals/macro'],
+    ['/timeline/summary?bucket=hour', '/timeline/summary'],
+    ['/timeline/summary?bucket=day', '/timeline/summary'],
+    ['/events?from=2026-11-29&to=2026-12-01', '/events'],
+  ])
+    await call('GET', '/api/v1' + path, undefined, 200, responseFor('get', contract!));
+  const newRule = z.object({ rule: z.object({ id: z.string() }) }).parse(
+    await call(
+      'POST',
+      '/api/v1/me/alert-rules',
+      {
+        type: 'price',
+        params: { kind: 'market', symbol: 'AAPL', direction: 'above', threshold: 0.001 },
+      },
+      201,
+      responseFor('post', '/me/alert-rules'),
+    ),
+  ).rule.id;
+  await call(
+    'GET',
+    '/api/v1/me/alert-rules',
+    undefined,
+    200,
+    responseFor('get', '/me/alert-rules'),
+  );
+  await call(
+    'PUT',
+    '/api/v1/me/alert-rules',
+    { id: newRule, minSeverity: 60 },
+    200,
+    responseFor('put', '/me/alert-rules'),
+  );
+  await call(
+    'PUT',
+    '/api/v1/me/alert-rules/' + newRule,
+    { enabled: true },
+    200,
+    responseFor('put', '/me/alert-rules/:id'),
+  );
+  await evaluateAlertRules(ownedUsers[0]);
+  const triggered = await db.notification.findFirstOrThrow({
+    where: { userId: ownedUsers[0], ruleId: newRule },
+    orderBy: { createdAt: 'desc' },
+  });
+  await call(
+    'GET',
+    '/api/v1/me/notifications',
+    undefined,
+    200,
+    responseFor('get', '/me/notifications'),
+  );
+  await call(
+    'POST',
+    `/api/v1/me/notifications/${triggered.id}/read`,
+    undefined,
+    200,
+    responseFor('post', '/me/notifications/:id/read'),
+  );
+  const privateFrame = await db.streamMessage.findFirstOrThrow({
+    where: { recipientUserId: ownedUsers[0], type: 'alert.triggered' },
+    orderBy: { id: 'desc' },
+  });
+  await auditStream(String(privateFrame.id - 1), true);
+  await call('DELETE', '/api/v1/me/alert-rules', { id: newRule }, 204);
+  const secondRule = z
+    .object({ rule: z.object({ id: z.string() }) })
+    .parse(
+      await call(
+        'POST',
+        '/api/v1/me/alert-rules',
+        { type: 'keyword', params: { keyword: 'audit-unused-keyword' } },
+        201,
+        responseFor('post', '/me/alert-rules'),
+      ),
+    ).rule.id;
+  await call('DELETE', '/api/v1/me/alert-rules/' + secondRule, undefined, 204);
   await call('POST', '/api/v1/auth/logout', undefined, 204);
   await call(
     'GET',

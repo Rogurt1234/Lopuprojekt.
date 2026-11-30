@@ -14,6 +14,10 @@ const bus = new EventEmitter();
 bus.setMaxListeners(0);
 let clients = 0;
 const responses = new Set<Response>();
+const recipients = new Map<Response, string>();
+export function closeUserStreams(userId: string) {
+  for (const [response, id] of recipients) if (id === userId) response.end();
+}
 export function closeStreams() {
   for (const response of responses) response.end();
 }
@@ -24,11 +28,20 @@ export async function publishStream(
   payload: unknown,
   symbol?: string,
   origin: 'real' | 'fixture' = config.MOCK_MODE ? 'fixture' : 'real',
+  recipientUserId?: string,
 ) {
+  if (type === 'alert.triggered' && !recipientUserId)
+    throw new Error('Alert streams require a recipient.');
   const parsed = streamSchemas[type].parse(payload);
   const message = await databaseWrite(() =>
     db.streamMessage.create({
-      data: { type, payload: parsed as Prisma.InputJsonValue, symbol: symbol ?? null, origin },
+      data: {
+        type,
+        payload: parsed as Prisma.InputJsonValue,
+        symbol: symbol ?? null,
+        origin,
+        recipientUserId: recipientUserId ?? null,
+      },
     }),
   );
   bus.emit('message', message);
@@ -66,6 +79,12 @@ export async function serveStream(req: Request, res: Response, symbols: string[]
   if (clients >= config.STREAM_MAX_CLIENTS)
     throw new AppError(503, 'STREAM_CAPACITY', 'Stream connection limit reached.');
   const raw = req.get('Last-Event-ID') ?? req.query.lastEventId;
+  const session = req.sessionId
+    ? await db.session.findUnique({ where: { id: req.sessionId }, select: { expiresAt: true } })
+    : null;
+  if (req.sessionId && (!session || +session.expiresAt <= Date.now()))
+    throw new AppError(401, 'SESSION_EXPIRED', 'Please sign in again.');
+  const expires = session ? +session.expiresAt : Infinity;
   const cursor =
     raw === undefined
       ? undefined
@@ -80,7 +99,9 @@ export async function serveStream(req: Request, res: Response, symbols: string[]
     lastSent = 0,
     closed = false;
   const allowed = (message: StreamMessage) =>
-    message.symbol === null || symbols.includes(message.symbol);
+    (message.recipientUserId === null ||
+      (message.recipientUserId === req.user?.id && Date.now() < expires)) &&
+    (message.symbol === null || symbols.includes(message.symbol));
   const send = (message: StreamMessage) => {
     if (closed || res.writableEnded || message.id <= lastSent || !allowed(message)) return;
     if (res.writableLength > 256 * 1024) {
@@ -88,7 +109,13 @@ export async function serveStream(req: Request, res: Response, symbols: string[]
       return;
     }
     const type = z
-      .enum(['event.breaking', 'event.updated', 'price.tick', 'electricity.published'])
+      .enum([
+        'event.breaking',
+        'event.updated',
+        'price.tick',
+        'electricity.published',
+        'alert.triggered',
+      ])
       .parse(message.type);
     const payload = streamSchemas[type].parse(message.payload);
     res.write(`id: ${message.id}\nevent: ${type}\ndata: ${JSON.stringify(payload)}\n\n`);
@@ -112,12 +139,14 @@ export async function serveStream(req: Request, res: Response, symbols: string[]
   bus.on('message', listener);
   clients++;
   responses.add(res);
+  if (req.user) recipients.set(res, req.user.id);
   let heartbeat: ReturnType<typeof setInterval> | undefined;
   const close = () => {
     if (heartbeat) clearInterval(heartbeat);
     closed = true;
     bus.off('message', listener);
     responses.delete(res);
+    recipients.delete(res);
     clients--;
   };
   res.once('close', close);
@@ -162,7 +191,15 @@ export async function serveStream(req: Request, res: Response, symbols: string[]
           where: {
             ...streamOrigin(),
             id: { gt: scanned, lte: high },
-            OR: [{ symbol: null }, { symbol: { in: symbols } }],
+            AND: [
+              {
+                OR: [
+                  { recipientUserId: null },
+                  ...(req.user ? [{ recipientUserId: req.user.id }] : []),
+                ],
+              },
+              { OR: [{ symbol: null }, { symbol: { in: symbols } }] },
+            ],
           },
           orderBy: { id: 'asc' },
           take: 200,
@@ -177,6 +214,10 @@ export async function serveStream(req: Request, res: Response, symbols: string[]
     pending.length = 0;
     if (closed || res.writableEnded) return;
     heartbeat = setInterval(() => {
+      if (Date.now() >= expires) {
+        res.end();
+        return;
+      }
       if (!res.writableEnded) res.write(': heartbeat\n\n');
     }, 25000);
     heartbeat.unref();
@@ -188,6 +229,7 @@ export async function serveStream(req: Request, res: Response, symbols: string[]
     } else {
       res.off('close', close);
       responses.delete(res);
+      recipients.delete(res);
       clients--;
       throw error;
     }

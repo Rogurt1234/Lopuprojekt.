@@ -1,0 +1,445 @@
+{
+  "verifiedAt": "2026-11-30T17:43:55.171Z",
+  "mode": "real",
+  "fixtureCounts": {
+    "geo": 0,
+    "vessels": 0,
+    "presence": 0,
+    "cache": 0,
+    "streams": 0
+  },
+  "geographicRecords": [
+    {
+      "_count": 15,
+      "layer": "cables",
+      "origin": "real"
+    },
+    {
+      "_count": 48,
+      "layer": "conflict",
+      "origin": "real"
+    },
+    {
+      "_count": 19,
+      "layer": "disasters",
+      "origin": "real"
+    },
+    {
+      "_count": 287,
+      "layer": "earthquakes",
+      "origin": "real"
+    },
+    {
+      "_count": 9,
+      "layer": "energy",
+      "origin": "real"
+    },
+    {
+      "_count": 52,
+      "layer": "flights",
+      "origin": "real"
+    },
+    {
+      "_count": 313,
+      "layer": "natural",
+      "origin": "real"
+    },
+    {
+      "_count": 24,
+      "layer": "news-events",
+      "origin": "real"
+    },
+    {
+      "_count": 348,
+      "layer": "weather-alerts",
+      "origin": "real"
+    }
+  ],
+  "jobs": [
+    {
+      "id": "cmx3k3gyx000zig5gtth3bmvp",
+      "name": "map-retention",
+      "startedAt": "2026-11-30T17:43:00.010Z",
+      "finishedAt": "2026-11-30T17:43:00.087Z",
+      "status": "success",
+      "error": null,
+      "trigger": "cron"
+    },
+    {
+      "id": "cmx3k3gys000yig5g6oolapex",
+      "name": "map-layers",
+      "startedAt": "2026-11-30T17:43:00.004Z",
+      "finishedAt": "2026-11-30T17:43:02.117Z",
+      "status": "success",
+      "error": null,
+      "trigger": "cron"
+    },
+    {
+      "id": "cmx3k26on000xig5gzdrhnixt",
+      "name": "map-retention",
+      "startedAt": "2026-11-30T17:42:00.023Z",
+      "finishedAt": "2026-11-30T17:42:00.097Z",
+      "status": "success",
+      "error": null,
+      "trigger": "cron"
+    },
+    {
+      "id": "cmx3k26oc000wig5g8qg00lha",
+      "name": "map-layers",
+      "startedAt": "2026-11-30T17:42:00.012Z",
+      "finishedAt": "2026-11-30T17:42:00.365Z",
+      "status": "success",
+      "error": null,
+      "trigger": "cron"
+    },
+    {
+      "id": "cmx3k0wfb004yigu43o3yr3o6",
+      "name": "map-layers",
+      "startedAt": "2026-11-30T17:41:00.072Z",
+      "finishedAt": "2026-11-30T17:41:15.273Z",
+      "status": "success",
+      "error": null,
+      "trigger": "cron"
+    },
+    {
+      "id": "cmx3k0wdl004xigu4hsvnqczw",
+      "name": "map-retention",
+      "startedAt": "2026-11-30T17:41:00.009Z",
+      "finishedAt": "2026-11-30T17:41:00.129Z",
+      "status": "success",
+      "error": null,
+      "trigger": "cron"
+    },
+    {
+      "id": "cmx3jzm3r0034igu4zbhov7yv",
+      "name": "map-layers",
+      "startedAt": "2026-11-30T17:40:00.040Z",
+      "finishedAt": "2026-11-30T17:40:14.654Z",
+      "status": "success",
+      "error": null,
+      "trigger": "cron"
+    },
+    {
+      "id": "cmx3jzm3m0033igu4bbhfdclw",
+      "name": "map-retention",
+      "startedAt": "2026-11-30T17:40:00.035Z",
+      "finishedAt": "2026-11-30T17:40:00.299Z",
+      "status": "success",
+      "error": null,
+      "trigger": "cron"
+    },
+    {
+      "id": "cmx3jzm3h0032igu4qa5zrhm5",
+      "name": "map-alerts",
+      "startedAt": "2026-11-30T17:40:00.030Z",
+      "finishedAt": "2026-11-30T17:40:01.127Z",
+      "status": "success",
+      "error": null,
+      "trigger": "cron"
+    },
+    {
+      "id": "cmx3jybsd002zigu4smfi0hjt",
+      "name": "map-layers",
+      "startedAt": "2026-11-30T17:39:00.014Z",
+      "finishedAt": "2026-11-30T17:39:04.239Z",
+      "status": "success",
+      "error": null,
+      "trigger": "cron"
+    },
+    {
+      "id": "cmx3jybs7002yigu44xtz5gkv",
+      "name": "map-retention",
+      "startedAt": "2026-11-30T17:39:00.008Z",
+      "finishedAt": "2026-11-30T17:39:00.083Z",
+      "status": "success",
+      "error": null,
+      "trigger": "cron"
+    },
+    {
+      "id": "cmx3jx1hs002xigu4gmh10mez",
+      "name": "map-layers",
+      "startedAt": "2026-11-30T17:38:00.016Z",
+      "finishedAt": "2026-11-30T17:38:00.339Z",
+      "status": "success",
+      "error": null,
+      "trigger": "cron"
+    }
+  ],
+  "dataSources": [
+    {
+      "id": "news-events",
+      "name": "Hommik news events",
+      "available": true,
+      "configured": true,
+      "lastAttemptAt": "2026-11-30T17:43:19.478Z",
+      "lastSuccessAt": "2026-11-30T17:43:19.478Z",
+      "lastError": null,
+      "attribution": "Hommik; original RSS publishers retain their rights",
+      "licenseUrl": "https://news.err.ee/"
+    },
+    {
+      "id": "usgs",
+      "name": "USGS",
+      "available": true,
+      "configured": true,
+      "lastAttemptAt": "2026-11-30T17:41:00.315Z",
+      "lastSuccessAt": "2026-11-30T17:41:00.315Z",
+      "lastError": null,
+      "attribution": "U.S. Geological Survey — public domain",
+      "licenseUrl": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits"
+    },
+    {
+      "id": "eonet",
+      "name": "NASA EONET",
+      "available": false,
+      "configured": true,
+      "lastAttemptAt": "2026-11-30T17:43:02.105Z",
+      "lastSuccessAt": "2026-11-30T17:24:00.935Z",
+      "lastError": "HTTP_500",
+      "attribution": "NASA EONET; retain original event-source credits",
+      "licenseUrl": "https://eonet.gsfc.nasa.gov/docs/v3"
+    },
+    {
+      "id": "gdacs",
+      "name": "GDACS",
+      "available": true,
+      "configured": true,
+      "lastAttemptAt": "2026-11-30T17:39:02.285Z",
+      "lastSuccessAt": "2026-11-30T17:39:02.285Z",
+      "lastError": null,
+      "attribution": "Global Disaster Awareness and Coordination System, GDACS",
+      "licenseUrl": "https://www.gdacs.org/documents/2025/GDACS_Terms_of_use_Mar_25.pdf"
+    },
+    {
+      "id": "firms",
+      "name": "NASA FIRMS",
+      "available": false,
+      "configured": false,
+      "lastAttemptAt": "2026-11-30T17:43:19.379Z",
+      "lastSuccessAt": null,
+      "lastError": "KEY_NOT_CONFIGURED",
+      "attribution": "NASA/LANCE/FIRMS; NASA VIIRS active fire detections",
+      "licenseUrl": "https://www.earthdata.nasa.gov/data/tools/firms/citation"
+    },
+    {
+      "id": "gdelt",
+      "name": "GDELT",
+      "available": true,
+      "configured": true,
+      "lastAttemptAt": "2026-11-30T17:41:32.876Z",
+      "lastSuccessAt": "2026-11-30T17:41:32.876Z",
+      "lastError": null,
+      "attribution": "GDELT Project — https://www.gdeltproject.org/",
+      "licenseUrl": "https://www.gdeltproject.org/about.html"
+    },
+    {
+      "id": "weather-ee",
+      "name": "Keskkonnaagentuur",
+      "available": true,
+      "configured": true,
+      "lastAttemptAt": "2026-11-30T17:40:00.745Z",
+      "lastSuccessAt": "2026-11-30T17:40:00.745Z",
+      "lastError": null,
+      "attribution": "Keskkonnaagentuur / Estonian Environment Agency",
+      "licenseUrl": "https://www.ilmateenistus.ee/teenused/avaandmed/"
+    },
+    {
+      "id": "meteoalarm",
+      "name": "Meteoalarm",
+      "available": true,
+      "configured": true,
+      "lastAttemptAt": "2026-11-30T17:40:13.084Z",
+      "lastSuccessAt": "2026-11-30T17:40:13.084Z",
+      "lastError": null,
+      "attribution": "EUMETNET / Meteoalarm and originating national meteorological services — CC BY 4.0",
+      "licenseUrl": "https://meteoalarm.org/en/live/page/terms-and-conditions"
+    },
+    {
+      "id": "adsb-lol",
+      "name": "adsb.lol",
+      "available": true,
+      "configured": true,
+      "lastAttemptAt": "2026-11-30T17:43:19.971Z",
+      "lastSuccessAt": "2026-11-30T17:43:19.971Z",
+      "lastError": null,
+      "attribution": "adsb.lol contributors — ODbL 1.0",
+      "licenseUrl": "https://www.adsb.lol/docs/open-data/api"
+    },
+    {
+      "id": "aisstream",
+      "name": "AISStream",
+      "available": false,
+      "configured": false,
+      "lastAttemptAt": "2026-11-30T17:41:44.768Z",
+      "lastSuccessAt": null,
+      "lastError": "KEY_NOT_CONFIGURED",
+      "attribution": "AISStream — provider API terms; Baltic receiver coverage is incomplete",
+      "licenseUrl": "https://aisstream.io/documentation"
+    },
+    {
+      "id": "infrastructure",
+      "name": "Baltic infrastructure",
+      "available": true,
+      "configured": true,
+      "lastAttemptAt": "2026-11-30T17:20:21.178Z",
+      "lastSuccessAt": "2026-11-30T17:20:21.178Z",
+      "lastError": null,
+      "attribution": "Operator reference facts; © OpenStreetMap contributors — ODbL 1.0; schematic routes",
+      "licenseUrl": "https://www.openstreetmap.org/copyright"
+    },
+    {
+      "id": "country-reference",
+      "name": "Country reference",
+      "available": true,
+      "configured": true,
+      "lastAttemptAt": "2026-11-30T17:43:20.334Z",
+      "lastSuccessAt": "2026-11-30T17:43:20.334Z",
+      "lastError": null,
+      "attribution": "mledoze countries — ODbL 1.0; GeoNames — CC BY 4.0; Natural Earth — public domain",
+      "licenseUrl": "https://github.com/mledoze/countries"
+    },
+    {
+      "id": "worldbank",
+      "name": "World Bank",
+      "available": true,
+      "configured": true,
+      "lastAttemptAt": "2026-11-30T17:14:13.828Z",
+      "lastSuccessAt": "2026-11-30T17:14:13.828Z",
+      "lastError": null,
+      "attribution": "World Bank WDI — CC BY 4.0, indicator-specific terms apply",
+      "licenseUrl": "https://data.worldbank.org/summary-terms-of-use"
+    },
+    {
+      "id": "stat-ee",
+      "name": "Statistics Estonia",
+      "available": true,
+      "configured": true,
+      "lastAttemptAt": "2026-11-30T17:36:17.579Z",
+      "lastSuccessAt": "2026-11-30T17:36:17.579Z",
+      "lastError": null,
+      "attribution": "Source: Statistics Estonia; VKK12; retain reference period",
+      "licenseUrl": "https://www.stat.ee/en/about-statistics/principles-and-legal-basis/terms-use"
+    },
+    {
+      "id": "mfa",
+      "name": "Estonian MFA",
+      "available": true,
+      "configured": true,
+      "lastAttemptAt": "2026-11-30T17:14:13.455Z",
+      "lastSuccessAt": "2026-11-30T17:14:13.455Z",
+      "lastError": null,
+      "attribution": "Estonian Ministry of Foreign Affairs / Reisi Targalt — source links and presence metadata only",
+      "licenseUrl": "https://reisitargalt.vm.ee/"
+    },
+    {
+      "id": "elering",
+      "name": "Elering",
+      "available": true,
+      "configured": true,
+      "lastAttemptAt": "2026-11-30T17:40:00.186Z",
+      "lastSuccessAt": "2026-11-30T17:40:00.186Z",
+      "lastError": null,
+      "attribution": "Source: Elering AS / Elering Live; public dashboard provider terms",
+      "licenseUrl": "https://dashboard.elering.ee/"
+    },
+    {
+      "id": "ecb",
+      "name": "European Central Bank",
+      "available": true,
+      "configured": true,
+      "lastAttemptAt": "2026-11-30T17:08:06.216Z",
+      "lastSuccessAt": "2026-11-30T17:08:06.216Z",
+      "lastError": null,
+      "attribution": "Source: ECB — statistics reuse policy",
+      "licenseUrl": "https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html"
+    },
+    {
+      "id": "fed",
+      "name": "Federal Reserve",
+      "available": true,
+      "configured": true,
+      "lastAttemptAt": "2026-11-30T17:08:02.593Z",
+      "lastSuccessAt": "2026-11-30T17:08:02.593Z",
+      "lastError": null,
+      "attribution": "Source: Board of Governors of the Federal Reserve System",
+      "licenseUrl": "https://www.federalreserve.gov/"
+    },
+    {
+      "id": "boe",
+      "name": "Bank of England",
+      "available": true,
+      "configured": true,
+      "lastAttemptAt": "2026-11-30T17:08:02.745Z",
+      "lastSuccessAt": "2026-11-30T17:08:02.745Z",
+      "lastError": null,
+      "attribution": "Source: Bank of England — provider terms",
+      "licenseUrl": "https://www.bankofengland.co.uk/legal"
+    },
+    {
+      "id": "commodities",
+      "name": "Commodity futures",
+      "available": true,
+      "configured": true,
+      "lastAttemptAt": "2026-11-30T17:43:20.682Z",
+      "lastSuccessAt": "2026-11-30T17:43:20.682Z",
+      "lastError": null,
+      "attribution": "Yahoo Finance and underlying exchanges; personal/noncommercial provider terms",
+      "licenseUrl": "https://legal.yahoo.com/us/en/yahoo/terms/otos/index.html"
+    },
+    {
+      "id": "polymarket",
+      "name": "Polymarket",
+      "available": false,
+      "configured": false,
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "lastError": "SOURCE_NOT_SELECTED",
+      "attribution": "Polymarket — public read-only market data; provider terms",
+      "licenseUrl": "https://docs.polymarket.com/"
+    },
+    {
+      "id": "manifold",
+      "name": "Manifold",
+      "available": true,
+      "configured": true,
+      "lastAttemptAt": "2026-11-30T17:43:22.961Z",
+      "lastSuccessAt": "2026-11-30T17:43:22.961Z",
+      "lastError": null,
+      "attribution": "Manifold — informational API data; personal/noncommercial provider terms",
+      "licenseUrl": "https://docs.manifold.markets/api"
+    },
+    {
+      "id": "eurostat",
+      "name": "Eurostat",
+      "available": true,
+      "configured": true,
+      "lastAttemptAt": "2026-11-30T17:33:13.274Z",
+      "lastSuccessAt": "2026-11-30T17:33:13.274Z",
+      "lastError": null,
+      "attribution": "Source: Eurostat / European Commission — CC BY 4.0; retain dataset and period",
+      "licenseUrl": "https://ec.europa.eu/eurostat/about-us/policies/copyright"
+    },
+    {
+      "id": "capital-weather",
+      "name": "Open-Meteo",
+      "available": true,
+      "configured": true,
+      "lastAttemptAt": "2026-11-30T17:43:20.303Z",
+      "lastSuccessAt": "2026-11-30T17:43:20.303Z",
+      "lastError": null,
+      "attribution": "Weather data by Open-Meteo.com — CC BY 4.0; noncommercial endpoint terms",
+      "licenseUrl": "https://open-meteo.com/en/terms"
+    },
+    {
+      "id": "ecb-fx",
+      "name": "Frankfurter / ECB",
+      "available": true,
+      "configured": true,
+      "lastAttemptAt": "2026-11-30T17:27:04.830Z",
+      "lastSuccessAt": "2026-11-30T17:27:04.830Z",
+      "lastError": null,
+      "attribution": "Frankfurter / European Central Bank reference rates",
+      "licenseUrl": "https://frankfurter.dev/"
+    }
+  ]
+}

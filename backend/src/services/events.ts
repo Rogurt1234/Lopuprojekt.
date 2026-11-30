@@ -11,6 +11,7 @@ import { eventSchema, briefingStepSchema } from '../api/v3-schemas.js';
 import { publishStream } from './stream.js';
 import { singleFlight } from './cache.js';
 import { feedHealth } from './feed-health.js';
+import { timeRange } from './maps/geo.js';
 export function eventCategory(text: string, fallback: string) {
   if (/earthquake|flood|wildfire|tsunami|hurricane|maavärin|üleujutus|tulekahju/i.test(text))
     return 'disaster';
@@ -205,12 +206,16 @@ export async function synchronizeEvents(options: { emit?: boolean; backfill?: bo
   });
 }
 export async function getEvents(
-  input: { since?: string; minImportance?: number; limit?: number },
+  input: { since?: string; minImportance?: number; limit?: number; from?: string; to?: string },
   userId?: string,
 ) {
+  const range = input.from || input.to ? timeRange(input) : null;
   const rows = await db.worldEvent.findMany({
     where: {
-      updatedAt: { gte: new Date(input.since ?? Date.now() - 86400_000) },
+      ...(input.since || !range
+        ? { updatedAt: { gte: new Date(input.since ?? Date.now() - 86400_000) } }
+        : {}),
+      ...(range ? { startedAt: { gte: range.from, lt: range.to } } : {}),
       importance: { gte: input.minImportance ?? 0 },
     },
     orderBy: [{ importance: 'desc' }, { updatedAt: 'desc' }, { id: 'desc' }],

@@ -1,0 +1,225 @@
+import { db } from '../../db/client.js';
+import { config } from '../../config.js';
+import { writeCache, singleFlight } from '../cache.js';
+import { layerIds, type LayerId, type BBox } from '../../api/v4-types.js';
+import { sourceHealth, recordSource, definitions, type SourceId } from './sources.js';
+import { timeRange, flightBox } from './geo.js';
+import { earthquakes, natural, disasters, wildfires } from './hazards.js';
+import { conflict } from './conflict.js';
+import { europeanWarnings, estonianWarnings } from './warnings.js';
+import { flights } from './flights.js';
+import { saveObservations, storedFeatures, type Observation } from './store.js';
+import { synchronizeEvents } from '../events.js';
+import { countryTagsSchema, locationSchema } from '../../api/article.js';
+const names: Record<LayerId, [string, string, string, number, SourceId[]]> = {
+  earthquakes: ['Maavärinad', 'Earthquakes', 'hazards', 300, ['usgs']],
+  natural: ['Loodussündmused', 'Natural events', 'hazards', 900, ['eonet', 'gdacs']],
+  disasters: ['Katastroofihoiatused', 'Disaster alerts', 'hazards', 900, ['gdacs']],
+  wildfires: ['Tulekahjud', 'Active fires', 'hazards', 900, ['firms']],
+  'news-events': ['Uudissündmused', 'News events', 'news', 60, ['news-events']],
+  conflict: ['Konfliktide kajastus', 'Conflict coverage', 'news', 900, ['gdelt']],
+  'weather-alerts': [
+    'Ilmahoiatused',
+    'Weather warnings',
+    'weather',
+    600,
+    ['weather-ee', 'meteoalarm'],
+  ],
+  flights: ['Lennuliiklus', 'Flights', 'transport', 30, ['adsb-lol']],
+  ships: ['Laevaliiklus', 'Ships', 'transport', 5, ['aisstream']],
+  cables: [
+    'Merekaablid ja torud',
+    'Subsea cables and pipelines',
+    'infrastructure',
+    0,
+    ['infrastructure'],
+  ],
+  energy: ['Energiataristu', 'Energy infrastructure', 'infrastructure', 0, ['infrastructure']],
+};
+export async function listLayers() {
+  const health = await sourceHealth(),
+    byId = new Map(health.map((row) => [row.id, row]));
+  return {
+    layers: layerIds.map((id) => ({
+      id,
+      name_et: names[id][0],
+      name_en: names[id][1],
+      category: names[id][2],
+      updateInterval: names[id][3],
+      sourceIds: names[id][4],
+      attribution: names[id][4]
+        .map((source) => definitions.find((d) => d[0] === source)?.[2] ?? source)
+        .join('; '),
+      available: names[id][4].some((source) => byId.get(source)?.available),
+    })),
+    updatedAt: new Date().toISOString(),
+    stale: health.some(
+      (row) => row.configured && row.lastError !== null && row.lastError !== 'KEY_NOT_CONFIGURED',
+    ),
+  };
+}
+async function newsObservations() {
+  await synchronizeEvents();
+  const rows = await db.worldEvent.findMany({
+    where: { startedAt: { gte: new Date(Date.now() - 36 * 3600_000) } },
+  });
+  const articles = await db.article.findMany({
+    where: {
+      id: {
+        in: rows.flatMap((row) =>
+          Array.isArray(row.articleIds)
+            ? row.articleIds.filter((id): id is string => typeof id === 'string')
+            : [],
+        ),
+      },
+    },
+    select: { id: true, url: true },
+  });
+  const urls = new Map(articles.map((row) => [row.id, row.url]));
+  const observations: Observation[] = rows.map((row) => {
+    const location = locationSchema.parse(row.location);
+    return {
+      externalId: row.id,
+      title: row.title,
+      geometry: { type: 'Point', coordinates: [location.lon, location.lat] },
+      severity: row.importance,
+      startedAt: row.startedAt,
+      endedAt: new Date(+row.startedAt + 36 * 3600_000),
+      updatedAt: row.updatedAt,
+      expiresAt: new Date(+row.startedAt + 36 * 3600_000),
+      source: 'news-events',
+      sourceUrl: Array.isArray(row.articleIds)
+        ? (row.articleIds
+            .map((id) => (typeof id === 'string' ? urls.get(id) : undefined))
+            .find((url): url is string => Boolean(url)) ?? 'https://news.err.ee/')
+        : 'https://news.err.ee/',
+      countries: countryTagsSchema.parse(row.countries).map((tag) => tag.iso2),
+      data: {
+        eventId: row.id,
+        outletCount: row.outletCount,
+        isBreaking: row.isBreaking,
+        category: row.category,
+        articleIds: row.articleIds,
+      },
+    };
+  });
+  await recordSource('news-events', true);
+  return { data: observations, available: true, updatedAt: new Date().toISOString(), stale: false };
+}
+export async function refreshLayer(id: LayerId, bbox?: BBox) {
+  if (id === 'flights') flightBox(bbox);
+  if (config.MOCK_MODE || ['ships', 'cables', 'energy'].includes(id)) return;
+  return singleFlight(`map-refresh:${id}:${bbox?.join(',') ?? 'all'}`, async () => {
+    const result =
+      id === 'earthquakes'
+        ? await earthquakes()
+        : id === 'natural'
+          ? await natural()
+          : id === 'disasters'
+            ? await disasters()
+            : id === 'wildfires'
+              ? await wildfires()
+              : id === 'conflict'
+                ? await conflict()
+                : id === 'flights'
+                  ? await flights(bbox)
+                  : id === 'news-events'
+                    ? await newsObservations()
+                    : await (async () => {
+                        const [ee, eu] = await Promise.all([
+                          estonianWarnings(),
+                          europeanWarnings(),
+                        ]);
+                        return {
+                          data: [...(ee.data ?? []), ...(eu.data ?? [])],
+                          available: ee.available || eu.available,
+                          updatedAt: [ee.updatedAt, eu.updatedAt].sort()[0]!,
+                          stale: ee.stale || eu.stale,
+                        };
+                      })();
+    const key = `v4:layer-persisted:${id}:${id === 'flights' ? bbox?.join(',') : 'all'}`,
+      old = await db.apiCache.findUnique({ where: { key } });
+    if (
+      result.data &&
+      !result.stale &&
+      JSON.stringify(old?.payload) !== JSON.stringify({ updatedAt: result.updatedAt })
+    ) {
+      await saveObservations(id, result.data);
+      await writeCache(key, { updatedAt: result.updatedAt }, 86400_000);
+    }
+  });
+}
+export async function layerCollection(
+  id: LayerId,
+  input: { bbox?: BBox; from?: string; to?: string; limit?: number },
+) {
+  const range = timeRange(input);
+  if (id === 'flights') flightBox(input.bbox);
+  if (!input.to || +range.to > Date.now() - 300_000) await refreshLayer(id, input.bbox);
+  const metadata = (await listLayers()).layers.find((layer) => layer.id === id)!,
+    data = await storedFeatures({
+      layer: id,
+      ...range,
+      bbox: input.bbox,
+      limit: input.limit ?? 1000,
+      current: !input.from && !input.to,
+    });
+  const health = await sourceHealth(),
+    states = health.filter((row) => metadata.sourceIds.includes(row.id));
+  return {
+    type: 'FeatureCollection' as const,
+    ...data,
+    layer: id,
+    query: { bbox: input.bbox ?? null, from: range.from.toISOString(), to: range.to.toISOString() },
+    available: metadata.available,
+    attribution: metadata.attribution,
+    updatedAt:
+      states.map((s) => s.lastSuccessAt ?? s.lastAttemptAt ?? new Date().toISOString()).sort()[0] ??
+      new Date().toISOString(),
+    stale: states.some(
+      (s) => s.configured && s.lastError !== null && s.lastError !== 'KEY_NOT_CONFIGURED',
+    ),
+  };
+}
+export async function timelineSummary(input: {
+  from?: string;
+  to?: string;
+  bucket?: 'hour' | 'day';
+}) {
+  const bucket = input.bucket ?? 'day',
+    range = timeRange(input, bucket === 'hour' ? 31 : 366),
+    size = bucket === 'hour' ? 3600_000 : 86400_000,
+    rows = await db.geoEvent.findMany({
+      where: {
+        startedAt: { gte: range.from, lt: range.to },
+        ...(!config.MOCK_MODE && config.NODE_ENV !== 'test' ? { origin: 'real' } : {}),
+      },
+      select: { layer: true, startedAt: true },
+    }),
+    counts = new Map<number, Record<LayerId, number>>();
+  for (const row of rows) {
+    const time = Math.floor(+row.startedAt / size) * size,
+      entry =
+        counts.get(time) ??
+        (Object.fromEntries(layerIds.map((id) => [id, 0])) as Record<LayerId, number>);
+    if (layerIds.includes(row.layer as LayerId)) entry[row.layer as LayerId]++;
+    counts.set(time, entry);
+  }
+  const buckets = [];
+  for (let stamp = Math.floor(+range.from / size) * size; stamp < +range.to; stamp += size)
+    buckets.push({
+      from: new Date(Math.max(stamp, +range.from)).toISOString(),
+      to: new Date(Math.min(stamp + size, +range.to)).toISOString(),
+      counts: counts.get(stamp) ?? Object.fromEntries(layerIds.map((id) => [id, 0])),
+    });
+  const health = await sourceHealth();
+  return {
+    from: range.from.toISOString(),
+    to: range.to.toISOString(),
+    bucket,
+    buckets,
+    available: true,
+    updatedAt: new Date().toISOString(),
+    stale: health.some((source) => source.configured && source.lastSuccessAt && source.lastError),
+  };
+}

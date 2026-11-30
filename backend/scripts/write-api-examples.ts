@@ -3,6 +3,10 @@ import { format, resolveConfig } from 'prettier';
 process.env.SESSION_SECRET ??= 'documentation-generator-secret-over-32-characters';
 const { endpoints, openApiDocument } = await import('../src/api/schemas.js');
 const queries: Record<string, string> = {
+  '/layers/:id': '?bbox=20,53,32,66',
+  '/countries/:iso2/timeline': '?from=2026-11-01&to=2026-12-01',
+  '/signals/macro': '?region=ee',
+  '/timeline/summary': '?from=2026-11-29&to=2026-12-01&bucket=hour',
   '/news': '?sort=top&region=world&limit=20',
   '/search': '?q=energia',
   '/markets/search': '?q=apple',
@@ -25,6 +29,14 @@ const queries: Record<string, string> = {
   '/transport/departures': '?stopId=1627',
 };
 const bodies: Record<string, object> = {
+  'post /me/alert-rules': {
+    type: 'layer',
+    params: { layer: 'earthquakes', bbox: [20, 53, 32, 66] },
+    minSeverity: 60,
+  },
+  'put /me/alert-rules': { id: 'RULE_ID', enabled: false },
+  'put /me/alert-rules/:id': { enabled: true },
+  'delete /me/alert-rules': { id: 'RULE_ID' },
   'post /auth/register': {
     email: 'new.person@example.com',
     password: 'a-private-password-123',
@@ -64,6 +76,8 @@ for (const endpoint of endpoints) {
       .replace(':symbol', 'AAPL')
       .replace(':articleId', 'ARTICLE_ID')
       .replace(':stopId', '1627')
+      .replace(':iso2', 'FI')
+      .replace(/:id(?=\?|$)/, endpoint.path === '/layers/:id' ? 'earthquakes' : 'ID')
       .replace(':id', 'ID') + (queries[endpoint.path] ?? '');
   const auth =
     endpoint.auth || endpoint.path.startsWith('/auth/') ? ' -b cookies.txt -c cookies.txt' : '';

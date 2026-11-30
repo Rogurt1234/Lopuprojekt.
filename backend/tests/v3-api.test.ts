@@ -81,7 +81,13 @@ describe('globe event and extractive briefing contract', () => {
     expect(kyiv.countries.some((country) => country.iso2 === 'UA')).toBe(true);
     expect(kyiv.articles.every((article) => article.countries.length > 0)).toBe(true);
     expect(new Set((await db.streamMessage.findMany()).map((frame) => frame.type))).toEqual(
-      new Set(['event.breaking', 'event.updated', 'price.tick', 'electricity.published']),
+      new Set([
+        'event.breaking',
+        'event.updated',
+        'price.tick',
+        'electricity.published',
+        'alert.triggered',
+      ]),
     );
     expect((await request(app).get('/api/v1/events?minImportance=100')).body.events).toEqual([]);
     expect(

@@ -17,6 +17,7 @@ import { marketRangeSchema, candleIntervalSchema } from '../api/v3-schemas.js';
 import { serveStream } from '../services/stream.js';
 import { liveMarkets } from '../services/market-live.js';
 import { config } from '../config.js';
+import { timeRange } from '../services/maps/geo.js';
 const symbol = z
   .string()
   .trim()
@@ -36,11 +37,14 @@ v3Router.get('/events', async (req, res) => {
   const input = z
     .object({
       since: z.iso.datetime({ offset: true }).optional(),
+      from: z.string().optional(),
+      to: z.string().optional(),
       minImportance: z.coerce.number().min(0).max(100).default(0),
       limit: z.coerce.number().int().min(1).max(200).default(100),
     })
     .strict()
     .parse(req.query);
+  if (input.from || input.to) timeRange(input);
   await backfillGeotags();
   await clusterStories();
   await synchronizeEvents({ emit: true });

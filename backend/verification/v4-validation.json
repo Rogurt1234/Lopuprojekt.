@@ -1,0 +1,70 @@
+{
+  "verifiedAt": "2026-11-30T17:46:21.610Z",
+  "sqlite": {
+    "passed": true,
+    "tests": 320,
+    "skipped": 1,
+    "migrations": 12,
+    "coverage": {
+      "lines": {
+        "total": 2747,
+        "covered": 2600,
+        "skipped": 0,
+        "pct": 94.64
+      },
+      "statements": {
+        "total": 3097,
+        "covered": 2855,
+        "skipped": 0,
+        "pct": 92.18
+      },
+      "functions": {
+        "total": 808,
+        "covered": 768,
+        "skipped": 0,
+        "pct": 95.04
+      },
+      "branches": {
+        "total": 2764,
+        "covered": 2247,
+        "skipped": 0,
+        "pct": 81.29
+      },
+      "branchesTrue": {
+        "total": 0,
+        "covered": 0,
+        "skipped": 0,
+        "pct": 100
+      }
+    }
+  },
+  "postgresql17": {
+    "passed": true,
+    "fullSuiteTests": 319,
+    "finalFocusedTests": 28,
+    "uniqueTests": 320,
+    "skipped": 1,
+    "migrations": 12
+  },
+  "realAudit": {
+    "passed": 120,
+    "total": 120,
+    "operations": 91
+  },
+  "mock": {
+    "passed": 31,
+    "total": 31,
+    "privateSseFixture": true
+  },
+  "sourceChecks": 49,
+  "lint": true,
+  "build": true,
+  "productionDependencyVulnerabilities": 0,
+  "provenance": {
+    "geo": 0,
+    "vessels": 0,
+    "presence": 0,
+    "cache": 0,
+    "streams": 0
+  }
+}

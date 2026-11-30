@@ -7,6 +7,7 @@ import { AppError } from '../lib/errors.js';
 import { clearSessionCookie, requireUser, startSession } from '../middleware/auth.js';
 import { defaultPreferences } from '../services/preferences.js';
 import { config } from '../config.js';
+import { closeUserStreams } from '../services/stream.js';
 
 const publicUser = { id: true, email: true, displayName: true } as const;
 const invalidHash = bcrypt.hashSync('hommik-dummy-password-compare', 12);
@@ -35,6 +36,7 @@ authRouter.post('/register', async (req, res) => {
     },
     select: publicUser,
   });
+  if (req.user) closeUserStreams(req.user.id);
   await startSession(user.id, res, req.sessionId);
   res.status(201).json({ user });
 });
@@ -44,6 +46,7 @@ authRouter.post('/login', async (req, res) => {
   const valid = await bcrypt.compare(input.password, row?.passwordHash ?? invalidHash);
   if (!row || !valid)
     throw new AppError(401, 'INVALID_CREDENTIALS', 'Email or password is incorrect.');
+  if (req.user) closeUserStreams(req.user.id);
   await startSession(row.id, res, req.sessionId);
   res.json({ user: { id: row.id, email: row.email, displayName: row.displayName } });
 });
@@ -52,6 +55,7 @@ authRouter.post('/logout', async (req, res) => {
     .strict()
     .parse(req.body ?? {});
   if (req.sessionId) await db.session.deleteMany({ where: { id: req.sessionId } });
+  if (req.user) closeUserStreams(req.user.id);
   clearSessionCookie(res);
   res.sendStatus(204);
 });

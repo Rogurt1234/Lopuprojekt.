@@ -4,6 +4,126 @@ Generated from the runtime Zod route registry. Commands use Bash quoting; use `c
 
 Start the real server with `npm run dev`, register using the example request, then log in with that account. Replace the example password before real use. `cookies.txt` stores the session. Replace `ARTICLE_ID` / `ID` with actual IDs from preceding GET/POST responses. Admin routes require an account listed in `ADMIN_EMAILS`. Web Push needs a real browser subscription and configured VAPID; it returns 503 while disabled. SMTP email is off by default. Use `dev:mock` only when fixtures are wanted.
 
+## GET /api/v1/layers
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/layers'
+```
+
+## GET /api/v1/layers/:id
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/layers/earthquakes?bbox=20,53,32,66'
+```
+
+## GET /api/v1/baltic/interconnectors
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/baltic/interconnectors'
+```
+
+## GET /api/v1/baltic/grid
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/baltic/grid'
+```
+
+## GET /api/v1/baltic/incidents
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/baltic/incidents'
+```
+
+## GET /api/v1/baltic/ships
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/baltic/ships'
+```
+
+## GET /api/v1/countries/:iso2
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/countries/FI'
+```
+
+## GET /api/v1/countries/:iso2/timeline
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/countries/FI/timeline?from=2026-11-01&to=2026-12-01'
+```
+
+## GET /api/v1/signals/central-banks
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/signals/central-banks'
+```
+
+## GET /api/v1/signals/commodities
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/signals/commodities'
+```
+
+## GET /api/v1/signals/predictions
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/signals/predictions'
+```
+
+## GET /api/v1/signals/macro
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/signals/macro?region=ee'
+```
+
+## GET /api/v1/me/alert-rules
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -X GET 'http://localhost:3001/api/v1/me/alert-rules'
+```
+
+## POST /api/v1/me/alert-rules
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -X POST -H 'Content-Type: application/json' --data '{"type":"layer","params":{"layer":"earthquakes","bbox":[20,53,32,66]},"minSeverity":60}' 'http://localhost:3001/api/v1/me/alert-rules'
+```
+
+## PUT /api/v1/me/alert-rules
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -X PUT -H 'Content-Type: application/json' --data '{"id":"RULE_ID","enabled":false}' 'http://localhost:3001/api/v1/me/alert-rules'
+```
+
+## DELETE /api/v1/me/alert-rules
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -X DELETE -H 'Content-Type: application/json' --data '{"id":"RULE_ID"}' 'http://localhost:3001/api/v1/me/alert-rules'
+```
+
+## PUT /api/v1/me/alert-rules/:id
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -X PUT -H 'Content-Type: application/json' --data '{"enabled":true}' 'http://localhost:3001/api/v1/me/alert-rules/ID'
+```
+
+## DELETE /api/v1/me/alert-rules/:id
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -X DELETE 'http://localhost:3001/api/v1/me/alert-rules/ID'
+```
+
+## POST /api/v1/me/notifications/:id/read
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -X POST 'http://localhost:3001/api/v1/me/notifications/ID/read'
+```
+
+## GET /api/v1/timeline/summary
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/timeline/summary?from=2026-11-29&to=2026-12-01&bucket=hour'
+```
+
 ## GET /api/v1/events
 
 ```sh

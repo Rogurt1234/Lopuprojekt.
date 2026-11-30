@@ -1,0 +1,450 @@
+{
+  "verifiedAt": "2026-11-30T17:18:54.807Z",
+  "licenseRequirements": "See CONTRACT.md v4 source table and prisma/data/v4-reference-sources.json",
+  "notes": [
+    "NASA HTTP 500: use explicitly credited GDACS natural-event fallback when no real NASA cache exists.",
+    "Polymarket unreachable here: default Manifold public read-only data.",
+    "REST Countries v3 deprecated: mledoze/GeoNames/World Bank reference replacement.",
+    "OpenSky operational license required: adsb.lol ODbL replacement with persisted rate budget."
+  ],
+  "probes": [
+    {
+      "id": "adsb-license",
+      "url": "https://www.adsb.lol/docs/open-data/api",
+      "status": 200,
+      "bytes": 11388,
+      "shape": true,
+      "available": true,
+      "milliseconds": 149
+    },
+    {
+      "id": "adsb-lol",
+      "url": "https://api.adsb.lol/v2/point/59/25/250",
+      "status": 200,
+      "bytes": 33787,
+      "shape": true,
+      "available": true,
+      "milliseconds": 178
+    },
+    {
+      "id": "ais-authenticated-websocket",
+      "available": false,
+      "status": null,
+      "shape": null,
+      "reason": "AISSTREAM_KEY not supplied; documentation verified, authenticated live ingestion remains unverified."
+    },
+    {
+      "id": "ais-documentation",
+      "url": "https://aisstream.io/documentation",
+      "status": 200,
+      "bytes": 80356,
+      "shape": true,
+      "available": true,
+      "milliseconds": 914
+    },
+    {
+      "id": "boe-meetings",
+      "url": "https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates",
+      "status": 200,
+      "bytes": 79188,
+      "shape": true,
+      "available": true,
+      "milliseconds": 155
+    },
+    {
+      "id": "boe-rates",
+      "url": "https://www.bankofengland.co.uk/boeapps/database/Bank-Rate.asp",
+      "status": 200,
+      "bytes": 55720,
+      "shape": true,
+      "available": true,
+      "milliseconds": 170
+    },
+    {
+      "id": "commodity-BZ=F",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/BZ%3DF?range=5d&interval=1d",
+      "status": 200,
+      "bytes": 1618,
+      "shape": true,
+      "available": true,
+      "milliseconds": 293
+    },
+    {
+      "id": "commodity-GC=F",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/GC%3DF?range=5d&interval=1d",
+      "status": 200,
+      "bytes": 1550,
+      "shape": true,
+      "available": true,
+      "milliseconds": 114
+    },
+    {
+      "id": "commodity-TTF=F",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/TTF%3DF?range=5d&interval=1d",
+      "status": 200,
+      "bytes": 1593,
+      "shape": true,
+      "available": true,
+      "milliseconds": 132
+    },
+    {
+      "id": "commodity-ZW=F",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/ZW%3DF?range=5d&interval=1d",
+      "status": 200,
+      "bytes": 1369,
+      "shape": true,
+      "available": true,
+      "milliseconds": 118
+    },
+    {
+      "id": "countries-data",
+      "url": "https://raw.githubusercontent.com/mledoze/countries/master/countries.json",
+      "status": 200,
+      "bytes": 1398218,
+      "shape": true,
+      "available": true,
+      "milliseconds": 268
+    },
+    {
+      "id": "country-boundaries",
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_admin_0_countries.geojson",
+      "status": 200,
+      "bytes": 838726,
+      "shape": true,
+      "available": true,
+      "milliseconds": 289
+    },
+    {
+      "id": "ecb-meetings",
+      "url": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html",
+      "status": 200,
+      "bytes": 106065,
+      "shape": true,
+      "available": true,
+      "milliseconds": 770
+    },
+    {
+      "id": "ecb-rate-DFR",
+      "url": "https://data-api.ecb.europa.eu/service/data/FM/D.U2.EUR.4F.KR.DFR.LEV?format=csvdata&lastNObservations=1",
+      "status": 200,
+      "bytes": 745,
+      "shape": true,
+      "available": true,
+      "milliseconds": 3855
+    },
+    {
+      "id": "ecb-rate-MLFR",
+      "url": "https://data-api.ecb.europa.eu/service/data/FM/D.U2.EUR.4F.KR.MLFR.LEV?format=csvdata&lastNObservations=1",
+      "status": 200,
+      "bytes": 765,
+      "shape": true,
+      "available": true,
+      "milliseconds": 2716
+    },
+    {
+      "id": "ecb-rate-MRR_FR",
+      "url": "https://data-api.ecb.europa.eu/service/data/FM/D.U2.EUR.4F.KR.MRR_FR.LEV?format=csvdata&lastNObservations=1",
+      "status": 200,
+      "bytes": 820,
+      "shape": true,
+      "available": true,
+      "milliseconds": 4260
+    },
+    {
+      "id": "elering-capacity-fi",
+      "url": "https://dashboard.elering.ee/api/transmission/cross-border-capacity/fi?start=2026-11-30T15:18:24.313Z&end=2026-11-30T17:18:24.313Z",
+      "status": 200,
+      "bytes": 827,
+      "shape": true,
+      "available": true,
+      "milliseconds": 50
+    },
+    {
+      "id": "elering-capacity-lv",
+      "url": "https://dashboard.elering.ee/api/transmission/cross-border-capacity/lv?start=2026-11-30T15:18:24.313Z&end=2026-11-30T17:18:24.313Z",
+      "status": 200,
+      "bytes": 809,
+      "shape": true,
+      "available": true,
+      "milliseconds": 46
+    },
+    {
+      "id": "elering-flows",
+      "url": "https://dashboard.elering.ee/api/transmission/cross-border/latest",
+      "status": 200,
+      "bytes": 173,
+      "shape": true,
+      "available": true,
+      "milliseconds": 40
+    },
+    {
+      "id": "elering-system",
+      "url": "https://dashboard.elering.ee/api/system/with-plan?start=2026-11-30T15:18:24.313Z&end=2026-11-30T17:18:24.313Z",
+      "status": 200,
+      "bytes": 3722,
+      "shape": true,
+      "available": true,
+      "milliseconds": 42
+    },
+    {
+      "id": "eonet",
+      "url": "https://eonet.gsfc.nasa.gov/api/v3/events?status=open&limit=300",
+      "status": 500,
+      "bytes": 6665,
+      "shape": false,
+      "available": false,
+      "milliseconds": 1256
+    },
+    {
+      "id": "estonia-warnings",
+      "url": "https://www.ilmateenistus.ee/ilma_andmed/xml/hoiatus.php",
+      "status": 200,
+      "bytes": 5803,
+      "shape": true,
+      "available": true,
+      "milliseconds": 183
+    },
+    {
+      "id": "eurostat-gdp",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/NAMQ_10_GDP?format=JSON&lang=EN&geo=EE&na_item=B1GQ&unit=CLV_PCH_PRE&s_adj=SCA&lastTimePeriod=8",
+      "status": 200,
+      "bytes": 3395,
+      "shape": true,
+      "available": true,
+      "milliseconds": 180,
+      "verifiedAt": "2026-11-30T17:32:20.234Z",
+      "unitLabel": {
+        "CLV_PCH_PRE": "Chain linked volumes, percentage change on previous period"
+      }
+    },
+    {
+      "id": "eurostat-inflation",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/TEICP000?format=JSON&lang=EN&geo=EE&unit=PCH_M12&lastTimePeriod=12",
+      "status": 200,
+      "bytes": 5493,
+      "shape": true,
+      "available": true,
+      "milliseconds": 2635
+    },
+    {
+      "id": "eurostat-unemployment",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/UNE_RT_M?format=JSON&lang=EN&geo=EE&age=TOTAL&sex=T&unit=PC_ACT&s_adj=SA&lastTimePeriod=12",
+      "status": 200,
+      "bytes": 4040,
+      "shape": true,
+      "available": true,
+      "milliseconds": 171
+    },
+    {
+      "id": "fed-meetings",
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "status": 200,
+      "bytes": 166356,
+      "shape": true,
+      "available": true,
+      "milliseconds": 188
+    },
+    {
+      "id": "fed-rates",
+      "url": "https://www.federalreserve.gov/monetarypolicy/openmarket.htm",
+      "status": 200,
+      "bytes": 106393,
+      "shape": true,
+      "available": true,
+      "milliseconds": 189
+    },
+    {
+      "id": "firms-authenticated-data",
+      "available": false,
+      "status": null,
+      "shape": null,
+      "reason": "FIRMS_MAP_KEY not supplied; documentation verified, authenticated live ingestion remains unverified."
+    },
+    {
+      "id": "firms-documentation",
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/",
+      "status": 200,
+      "bytes": 25596,
+      "shape": true,
+      "available": true,
+      "milliseconds": 1176
+    },
+    {
+      "id": "gdacs-DR",
+      "url": "https://www.gdacs.org/gdacsapi/api/events/geteventlist/MAP?eventtype=DR",
+      "status": 200,
+      "bytes": 1350521,
+      "shape": true,
+      "available": true,
+      "milliseconds": 1132
+    },
+    {
+      "id": "gdacs-EQ",
+      "url": "https://www.gdacs.org/gdacsapi/api/events/geteventlist/MAP?eventtype=EQ",
+      "status": 200,
+      "bytes": 35207,
+      "shape": true,
+      "available": true,
+      "milliseconds": 289
+    },
+    {
+      "id": "gdacs-FL",
+      "url": "https://www.gdacs.org/gdacsapi/api/events/geteventlist/MAP?eventtype=FL",
+      "status": 200,
+      "bytes": 21845,
+      "shape": true,
+      "available": true,
+      "milliseconds": 264
+    },
+    {
+      "id": "gdacs-TC",
+      "url": "https://www.gdacs.org/gdacsapi/api/events/geteventlist/MAP?eventtype=TC",
+      "status": 200,
+      "bytes": 56,
+      "shape": true,
+      "available": true,
+      "milliseconds": 261
+    },
+    {
+      "id": "gdacs-VO",
+      "url": "https://www.gdacs.org/gdacsapi/api/events/geteventlist/MAP?eventtype=VO",
+      "status": 200,
+      "bytes": 56,
+      "shape": true,
+      "available": true,
+      "milliseconds": 172
+    },
+    {
+      "id": "gdacs-WF",
+      "url": "https://www.gdacs.org/gdacsapi/api/events/geteventlist/MAP?eventtype=WF",
+      "status": 200,
+      "bytes": 46753,
+      "shape": true,
+      "available": true,
+      "milliseconds": 403
+    },
+    {
+      "id": "gdelt-export",
+      "url": "https://data.gdeltproject.org/gdeltv2/20261130163000.export.CSV.zip",
+      "status": 200,
+      "shape": true,
+      "available": true,
+      "bytes": 80840
+    },
+    {
+      "id": "gdelt-manifest",
+      "url": "https://data.gdeltproject.org/gdeltv2/lastupdate.txt",
+      "status": 200,
+      "bytes": 320,
+      "shape": true,
+      "available": true,
+      "milliseconds": 490
+    },
+    {
+      "id": "geonames-crosswalk",
+      "url": "https://download.geonames.org/export/dump/countryInfo.txt",
+      "status": 200,
+      "bytes": 32112,
+      "shape": true,
+      "available": true,
+      "milliseconds": 364
+    },
+    {
+      "id": "manifold",
+      "url": "https://api.manifold.markets/v0/search-markets?term=Ukraine&filter=open&contractType=BINARY&limit=5",
+      "status": 200,
+      "bytes": 4712,
+      "shape": true,
+      "available": true,
+      "milliseconds": 252
+    },
+    {
+      "id": "manifold-history",
+      "url": "https://api.manifold.markets/v0/bets?contractId=RiB3ECnJ48CXPeRVKKu7&beforeTime=1795454304314&limit=1",
+      "status": 200,
+      "bytes": 657,
+      "shape": true,
+      "available": true,
+      "milliseconds": 621
+    },
+    {
+      "id": "meteoalarm-estonia",
+      "url": "https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-estonia",
+      "status": 200,
+      "bytes": 95905,
+      "shape": true,
+      "available": true,
+      "milliseconds": 290
+    },
+    {
+      "id": "meteoalarm-finland",
+      "url": "https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-finland",
+      "status": 200,
+      "bytes": 157984,
+      "shape": true,
+      "available": true,
+      "milliseconds": 345
+    },
+    {
+      "id": "mfa",
+      "url": "https://reisitargalt.vm.ee/sihtkoht/soome/",
+      "status": 200,
+      "bytes": 360277,
+      "shape": true,
+      "available": true,
+      "milliseconds": 103
+    },
+    {
+      "id": "polymarket-optional",
+      "url": "https://gamma-api.polymarket.com/markets?active=true&closed=false&limit=5",
+      "status": null,
+      "shape": false,
+      "available": false,
+      "error": "TimeoutError",
+      "milliseconds": 16027
+    },
+    {
+      "id": "stat-trade",
+      "url": "https://andmed.stat.ee/api/v1/en/statsql/majandus/valiskaubandus/kaupade_vk/VKK12",
+      "status": 200,
+      "bytes": 11291,
+      "shape": true,
+      "available": true,
+      "milliseconds": 202
+    },
+    {
+      "id": "usgs",
+      "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson",
+      "status": 200,
+      "bytes": 201538,
+      "shape": true,
+      "available": true,
+      "milliseconds": 139
+    },
+    {
+      "id": "worldbank",
+      "url": "https://api.worldbank.org/v2/country/FI/indicator/NY.GDP.MKTP.CD;NY.GDP.MKTP.KD.ZG;FP.CPI.TOTL.ZG;SL.UEM.TOTL.ZS;SP.POP.TOTL?source=2&format=json&date=2021:2025&per_page=100",
+      "status": 200,
+      "bytes": 5539,
+      "shape": true,
+      "available": true,
+      "milliseconds": 5393
+    },
+    {
+      "id": "capital-weather",
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=60.17&longitude=24.94&current=temperature_2m,wind_speed_10m,weather_code&wind_speed_unit=ms&timeformat=unixtime&timezone=UTC",
+      "status": 200,
+      "shape": true,
+      "available": true,
+      "verifiedAt": "2026-11-30T17:43:55.337Z"
+    },
+    {
+      "id": "ecb-fx",
+      "url": "https://api.frankfurter.dev/v1/latest?base=EUR",
+      "status": 200,
+      "shape": true,
+      "available": true,
+      "verifiedAt": "2026-11-30T17:43:55.395Z"
+    }
+  ]
+}

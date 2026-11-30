@@ -1,5 +1,9 @@
 # Gazetteer reference data
 
+V4 adds `map-countries.json` (175 simplified Natural Earth 1:110m country geometries, public domain), `country-extras.json` (250 mledoze country/territory entries under ODbL 1.0, with GeoNames FIPS/ISO crosswalk under CC BY 4.0) and `v4-reference-sources.json` (exact source URLs, checksums and licenses). The derived country reference files remain available under ODbL 1.0; credit mledoze countries, GeoNames and Natural Earth when redistributing them. Refresh these assets with `npm run db:maps:import`.
+
+Static infrastructure is seeded by `src/db/v4-seed.ts` from cited operator facts and OpenStreetMap building/site or town-region references. Credit © OpenStreetMap contributors, ODbL 1.0. Each feature carries its source URL and coordinate-accuracy label. Schematic cable lines do not reproduce a surveyed route. Harku/Püssi/Espoo/Anttila/Elektrėnai regional markers are identified as such; they do not assert a precise substation or plant location. The seeded Baltic incident table cites Elering and Gasgrid factual reports; no protected article text or paid infrastructure geometry is copied.
+
 These files contain reference facts, never news or market observations. They seed `GazetteerCountry` and `GazetteerCity` offline. `gazetteer-sources.json` records import time, exact source URLs, SHA-256 checksums and selection counts.
 
 - Country names, ISO codes, centroids, capitals, translations and English demonyms: [mledoze/countries](https://github.com/mledoze/countries), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The derived country dataset in this folder is made available under ODbL 1.0; its attribution is retained separately from application code. It includes ISO territories and Kosovo's commonly used XK code; the 250 entries are not a list of 250 sovereign states.

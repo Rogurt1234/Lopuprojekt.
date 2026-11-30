@@ -1,0 +1,289 @@
+import bcrypt from 'bcryptjs';
+import { db } from '../db/client.js';
+import { config } from '../config.js';
+import { writeCache } from '../services/cache.js';
+import { seedMapReference } from '../db/v4-seed.js';
+import { definitions } from '../services/maps/sources.js';
+import { saveObservations } from '../services/maps/store.js';
+import { countryGeometry } from '../services/maps/geo.js';
+import { layerIds, type LayerId } from '../api/v4-types.js';
+import { publishStream } from '../services/stream.js';
+import { serializeNotification } from '../services/notifications.js';
+const ttl = 86400_000;
+const cache = (key: string, data: unknown) => writeCache(`v4:${key}`, data, ttl, 'fixture');
+function dataset(periods: string[], values: number[]) {
+  return {
+    class: 'dataset',
+    id: ['time'],
+    size: [periods.length],
+    dimension: { time: { category: { index: Object.fromEntries(periods.map((p, i) => [p, i])) } } },
+    value: values,
+  };
+}
+export async function loadV4Fixtures() {
+  if (!config.MOCK_MODE && config.NODE_ENV !== 'test')
+    throw new Error('V4 fixtures require mock mode or tests.');
+  await seedMapReference();
+  const now = new Date(),
+    stamp = now.toISOString(),
+    past = new Date(+now - 3600_000),
+    later = new Date(+now + 86400_000),
+    date = stamp.slice(0, 10);
+  for (const [id] of definitions)
+    await db.dataSourceState.update({
+      where: { id },
+      data: {
+        configured: true,
+        available: true,
+        lastAttemptAt: now,
+        lastSuccessAt: now,
+        lastError: null,
+      },
+    });
+  for (const layer of layerIds.filter((id) => !['cables', 'energy'].includes(id))) {
+    const geometry =
+      layer === 'conflict'
+        ? countryGeometry('UA')!
+        : {
+            type: 'Point' as const,
+            coordinates:
+              layer === 'earthquakes'
+                ? ([23.7, 37.9] as [number, number])
+                : ([24.8, 59.7] as [number, number]),
+          };
+    const source: Record<string, string> = {
+      earthquakes: 'usgs',
+      natural: 'eonet',
+      disasters: 'gdacs',
+      wildfires: 'firms',
+      'news-events': 'news-events',
+      conflict: 'gdelt',
+      'weather-alerts': 'meteoalarm',
+      flights: 'adsb-lol',
+      ships: 'aisstream',
+    };
+    await saveObservations(layer as LayerId, [
+      {
+        externalId: `fixture-v4-${layer}`,
+        title: `Demo: ${layer}`,
+        geometry,
+        severity: ['flights', 'ships'].includes(layer) ? 0 : 65,
+        startedAt: past,
+        endedAt: later,
+        updatedAt: now,
+        expiresAt: later,
+        source: source[layer]!,
+        sourceUrl: 'https://example.org/fixture',
+        countries: [layer === 'conflict' ? 'UA' : layer === 'earthquakes' ? 'GR' : 'EE'],
+        data: {
+          fixture: true,
+          count: 12,
+          icao24: 'fixture',
+          shipType: 70,
+          topHeadlines:
+            layer === 'conflict'
+              ? [{ title: 'Demo coverage', url: 'https://example.org/fixture', articleId: null }]
+              : undefined,
+        },
+      },
+    ]);
+  }
+  for (const region of ['ee', 'eu'])
+    for (const id of ['inflation', 'unemployment', 'gdp-growth'])
+      await cache(
+        `macro:${region}:${id}:v3`,
+        dataset(
+          id === 'gdp-growth' ? ['2026-Q1', '2026-Q2'] : ['2026-09', '2026-10'],
+          id === 'inflation' ? [3.2, 3.1] : id === 'unemployment' ? [6.7, 6.5] : [0.4, 0.7],
+        ),
+      );
+  for (const [id, value] of [
+    ['brent', 76.2],
+    ['ttf', 33.8],
+    ['gold', 2800],
+    ['wheat', 550],
+  ] as const)
+    await cache(`commodity:${id}`, {
+      price: value,
+      currency: id === 'ttf' ? 'EUR' : 'USD',
+      changePct: 1.2,
+      observedAt: stamp,
+    });
+  for (const [id, rate] of [
+    ['ecb', 2.5],
+    ['fed', 4],
+    ['boe', 4],
+  ] as const)
+    await cache(`central-bank:${id}`, {
+      rates: [{ id: 'policy', name: 'Policy rate', ratePct: rate, from: date }],
+      nextMeeting: new Date(+now + 14 * 86400_000).toISOString().slice(0, 10),
+    });
+  await cache('predictions:manifold', [
+    {
+      id: 'fixture-world-market',
+      provider: 'manifold',
+      title: 'Demo: Will a ceasefire be announced this year?',
+      probability: 0.61,
+      change7d: 0.03,
+      observedAt: stamp,
+    },
+  ]);
+  await cache('country:fx', {
+    base: 'EUR',
+    date,
+    rates: { USD: 1.08, GBP: 0.85, SEK: 11.1, NOK: 11.6, PLN: 4.3, JPY: 173.91 },
+  });
+  const ts = Math.floor(+now / 1000);
+  await cache('baltic:flows', {
+    success: true,
+    data: [{ timestamp: ts, finland: -800, latvia: 300, estlink_1: -300, estlink_2: -500 }],
+  });
+  for (const country of ['fi', 'lv'])
+    await cache(`baltic:capacity:${country}`, {
+      success: true,
+      data: [
+        {
+          timestamp: ts,
+          in_ntc: country === 'fi' ? 1016 : 800,
+          out_ntc: country === 'fi' ? 1016 : 800,
+          in_atc: 800,
+          out_atc: 800,
+        },
+      ],
+    });
+  await cache('baltic:system', {
+    success: true,
+    data: {
+      real: [
+        {
+          timestamp: ts,
+          production: 950,
+          consumption: 1100,
+          system_balance: -150,
+          production_renewable: 420,
+          solar_energy_production: 20,
+        },
+      ],
+    },
+  });
+  for (const iso of ['EE', 'FI', 'UA', 'GB', 'US', 'LV', 'LT', 'DE']) {
+    const capital =
+      (await db.gazetteerCountry.findUnique({ where: { iso2: iso } }))?.capital ?? null;
+    const ids = [
+      'NY.GDP.MKTP.CD',
+      'NY.GDP.MKTP.KD.ZG',
+      'FP.CPI.TOTL.ZG',
+      'SL.UEM.TOTL.ZS',
+      'SP.POP.TOTL',
+    ];
+    await cache(`country:wb:${iso}`, [
+      { page: 1 },
+      ids.flatMap((id, index) =>
+        Array.from({ length: 5 }, (_, i) => ({
+          indicator: { id, value: id },
+          date: String(now.getUTCFullYear() - 1 - i),
+          value:
+            index === 0 ? 40000000000 * (1 - i * 0.02) : index === 4 ? 1300000 : index + 0.1 * i,
+        })),
+      ),
+    ]);
+    await cache(`country:trade:${iso}`, {
+      year: now.getUTCFullYear() - 1,
+      exportsEur: 230000000,
+      importsEur: 180000000,
+    });
+    await cache(`country:advisory:${iso}`, {
+      exists: iso !== 'EE',
+      title: iso === 'EE' ? null : `Demo: ${iso}`,
+      url: iso === 'EE' ? null : 'https://reisitargalt.vm.ee/',
+    });
+    await cache(`country:weather:${iso}`, {
+      capital,
+      tempC: 2.5,
+      windMs: 4.1,
+      code: 3,
+      description_et: 'Pilves',
+      description_en: 'Overcast',
+      observedAt: stamp,
+    });
+  }
+  await db.shipPresence.upsert({
+    where: {
+      mmsi_hour: { mmsi: '276000001', hour: new Date(Math.floor(+now / 3600_000) * 3600_000) },
+    },
+    create: {
+      mmsi: '276000001',
+      hour: new Date(Math.floor(+now / 3600_000) * 3600_000),
+      shipType: 70,
+      lastSeenAt: now,
+      origin: 'fixture',
+    },
+    update: { lastSeenAt: now },
+  });
+  await db.dataSourceState.update({
+    where: { id: 'aisstream' },
+    data: { stats: { connected: true, coverageSince: past.toISOString() } },
+  });
+  const user = await db.user.upsert({
+    where: { email: 'maps@hommik.example' },
+    create: {
+      id: 'fixture-v4-reader',
+      email: 'maps@hommik.example',
+      displayName: 'Map reader',
+      passwordHash: await bcrypt.hash('Hommik-demo-2026!', 10),
+    },
+    update: {},
+  });
+  await db.preferences.upsert({
+    where: { userId: user.id },
+    create: {
+      userId: user.id,
+      cityId: 'tallinn',
+      sources: ['err-et', 'err-en', 'bbc'],
+      topics: [],
+      watchlist: ['TAL1T', 'AAPL'],
+      layout: ['news', 'weather', 'electricity', 'markets', 'currency'],
+      language: 'et',
+    },
+    update: {},
+  });
+  const rule = await db.alertRule.upsert({
+    where: { id: 'fixture-v4-rule' },
+    create: {
+      id: 'fixture-v4-rule',
+      userId: user.id,
+      type: 'layer',
+      params: { layer: 'earthquakes' },
+      minSeverity: 50,
+    },
+    update: {},
+  });
+  const old = await db.notification.findUnique({ where: { id: 'fixture-v4-notification' } });
+  if (!old) {
+    const notification = await db.notification.create({
+      data: {
+        id: 'fixture-v4-notification',
+        userId: user.id,
+        ruleId: rule.id,
+        type: 'layer',
+        title: 'Demo: earthquake alert',
+        body: 'Fixture notification for the map demo.',
+        deliveryDate: date,
+        severity: 65,
+        data: { layer: 'earthquakes' },
+      },
+    });
+    await publishStream(
+      'alert.triggered',
+      {
+        ruleId: rule.id,
+        notification: serializeNotification(notification),
+        updatedAt: stamp,
+        stale: false,
+      },
+      undefined,
+      'fixture',
+      user.id,
+    );
+  }
+}

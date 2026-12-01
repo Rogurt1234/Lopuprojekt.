@@ -19,7 +19,7 @@ const original = {
   MOCK_MODE: config.MOCK_MODE,
 };
 const app = createApp(),
-  agent = request.agent(app);
+  agent = request.agent(app).set('Origin', 'http://localhost:5173');
 let userId = '';
 beforeAll(async () => {
   await seed();

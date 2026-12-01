@@ -1,9 +1,14 @@
 node_modules
 dist
 coverage
-.env
+.env*
+cookies.txt
+*.pem
+*.key
 *.db*
 .test-*
 .verification-tools
-verification/v2-raw
+verification
+test-results
+playwright-report
 prisma/.generated

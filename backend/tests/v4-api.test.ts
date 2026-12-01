@@ -12,8 +12,8 @@ import { saveObservations } from '../src/services/maps/store.js';
 import { evaluateAlertRules } from '../src/services/alert-rules.js';
 import { writeCache } from '../src/services/cache.js';
 const app = createApp(),
-  member = request.agent(app),
-  stranger = request.agent(app),
+  member = request.agent(app).set('Origin', 'http://localhost:5173'),
+  stranger = request.agent(app).set('Origin', 'http://localhost:5173'),
   mode = config.MOCK_MODE,
   network = vi.fn<typeof fetch>();
 let userId = '',

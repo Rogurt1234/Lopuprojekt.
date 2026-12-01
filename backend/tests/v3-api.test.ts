@@ -11,7 +11,7 @@ import { synchronizeEvents } from '../src/services/events.js';
 import { upgradeDigestArticles } from '../src/services/digest.js';
 import { z } from 'zod';
 const app = createApp(),
-  member = request.agent(app),
+  member = request.agent(app).set('Origin', 'http://localhost:5173'),
   fetchMock = vi.fn<typeof fetch>();
 let eventId = '';
 const original = config.MOCK_MODE;

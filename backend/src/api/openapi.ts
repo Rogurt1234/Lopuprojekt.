@@ -1,0 +1,196 @@
+import { z } from 'zod';
+import type { Endpoint } from './schemas.js';
+const jsonSchema = (schema: z.ZodType) => z.toJSONSchema(schema, { target: 'draft-2020-12' });
+export function createOpenApiDocument(
+  endpoints: Endpoint[],
+  healthSchema: z.ZodType,
+  errorResponseSchema: z.ZodType,
+) {
+  const paths: Record<string, Record<string, unknown>> = {};
+  for (const endpoint of endpoints) {
+    const path = '/api/v1' + endpoint.path.replace(/:([A-Za-z]+)/g, '{$1}'),
+      parameters: Record<string, unknown>[] = [];
+    for (const match of endpoint.path.matchAll(/:([A-Za-z]+)/g))
+      parameters.push({ name: match[1], in: 'path', required: true, schema: { type: 'string' } });
+    if (endpoint.query) {
+      const schema = jsonSchema(endpoint.query);
+      for (const [name, value] of Object.entries(schema.properties ?? {}))
+        parameters.push({
+          name,
+          in: 'query',
+          required: (schema.required ?? []).includes(name),
+          schema: value,
+        });
+    }
+    paths[path] ??= {};
+    paths[path]![endpoint.method] = {
+      summary: `${endpoint.method.toUpperCase()} ${endpoint.path}`,
+      tags: [endpoint.path.split('/')[1]],
+      parameters,
+      ...(endpoint.auth
+        ? { security: [{ cookieSession: [] }] }
+        : endpoint.path.startsWith('/devices/') && endpoint.path !== '/devices/register'
+          ? {
+              security: [
+                { deviceToken: [] },
+                ...(endpoint.path.endsWith('/display-settings') ? [{ cookieSession: [] }] : []),
+              ],
+            }
+          : {}),
+      ...(endpoint.body
+        ? {
+            requestBody: {
+              required: !endpoint.body.isOptional(),
+              content: { 'application/json': { schema: jsonSchema(endpoint.body) } },
+            },
+          }
+        : {}),
+      responses: {
+        [endpoint.status ?? 200]: {
+          description: 'Success',
+          ...(endpoint.response
+            ? { content: { 'application/json': { schema: jsonSchema(endpoint.response) } } }
+            : {}),
+        },
+        '400': { description: 'Validation error' },
+        '401': { description: 'Authentication required' },
+        '403': { description: 'Forbidden' },
+        '429': { description: 'Rate limited' },
+        '503': { description: 'Upstream unavailable' },
+      },
+    };
+    if (endpoint.stream) {
+      const streamOperation = paths[path]![endpoint.method] as {
+        responses: Record<string, unknown>;
+      };
+      streamOperation.responses['200'] = {
+        description: 'Server-Sent Events with durable Last-Event-ID replay; heartbeat every 25s',
+        content: { 'text/event-stream': { schema: { type: 'string' } } },
+      };
+    }
+    const operation = paths[path]![endpoint.method] as {
+      description?: string;
+      responses: Record<string, unknown>;
+    };
+    if (endpoint.admin) operation.description = 'Requires an administrator session.';
+    if (endpoint.path === '/media/:key.webp')
+      operation.responses['200'] = {
+        description: 'Resized publisher image',
+        content: { 'image/webp': { schema: { type: 'string', format: 'binary' } } },
+      };
+    if (endpoint.path === '/s/:code')
+      operation.responses['302'] = {
+        description: 'Redirect to the original article',
+        headers: {
+          Location: {
+            description: 'Original publisher URL',
+            schema: { type: 'string', format: 'uri' },
+          },
+        },
+      };
+    for (const [status, description] of Object.entries({
+      '400': 'Validation error',
+      '401': 'Authentication required',
+      '403': 'Forbidden',
+      '404': 'Not found',
+      '409': 'Conflict',
+      '413': 'Request body too large',
+      '429': 'Rate limited',
+      '500': 'Internal error',
+      '503': 'Upstream unavailable',
+    }))
+      operation.responses[status] = {
+        description,
+        content: { 'application/json': { schema: { $ref: '#/components/schemas/Error' } } },
+      };
+    if (endpoint.path === '/me/history' && endpoint.method === 'post')
+      operation.responses['204'] = { description: 'Tracking disabled; nothing recorded' };
+  }
+  const healthContent = { 'application/json': { schema: jsonSchema(healthSchema) } };
+  paths['/health'] = {
+    get: {
+      summary: 'Database, upstream and job health',
+      responses: {
+        '200': {
+          description: 'Database reachable; upstream status may be degraded',
+          content: healthContent,
+        },
+        '503': { description: 'Database unavailable', content: healthContent },
+      },
+    },
+  };
+  paths['/live'] = {
+    get: {
+      summary: 'Process liveness',
+      responses: {
+        '200': {
+          description: 'Alive',
+          content: {
+            'application/json': {
+              schema: jsonSchema(
+                z.object({ status: z.literal('ok'), uptimeSeconds: z.number() }).strict(),
+              ),
+            },
+          },
+        },
+      },
+    },
+  };
+  paths['/ready'] = {
+    get: {
+      summary: 'Database readiness and drain state',
+      responses: {
+        '200': {
+          description: 'Ready',
+          content: {
+            'application/json': {
+              schema: jsonSchema(z.object({ status: z.literal('ready') }).strict()),
+            },
+          },
+        },
+        '503': {
+          description: 'Starting, draining or database unavailable',
+          content: {
+            'application/json': {
+              schema: jsonSchema(
+                z
+                  .object({
+                    status: z.literal('not-ready'),
+                    reason: z.enum(['starting', 'draining', 'database']),
+                  })
+                  .strict(),
+              ),
+            },
+          },
+        },
+      },
+    },
+  };
+  paths['/metrics'] = {
+    get: {
+      summary: 'Private Prometheus metrics',
+      security: [{ metricsToken: [] }, { cookieSession: [] }],
+      responses: {
+        '200': {
+          description: 'Prometheus exposition',
+          content: { 'text/plain': { schema: { type: 'string' } } },
+        },
+        '403': { description: 'Metrics token or explicit admin cookie required' },
+      },
+    },
+  };
+  return {
+    openapi: '3.1.0',
+    info: { title: 'Hommik API', version: '8.0.0' },
+    servers: [{ url: '/' }],
+    components: {
+      schemas: { Error: jsonSchema(errorResponseSchema) },
+      securitySchemes: {
+        cookieSession: { type: 'apiKey', in: 'cookie', name: 'hommik_session' },
+        deviceToken: { type: 'http', scheme: 'bearer', bearerFormat: 'Hommik device token' },
+        metricsToken: { type: 'http', scheme: 'bearer', bearerFormat: 'METRICS_TOKEN' },
+      },
+    },
+    paths,
+  };
+}

@@ -7,6 +7,25 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+model JobLease {
+  name String @id
+  owner String
+  expiresAt DateTime
+  @@index([expiresAt])
+}
+
+model FetchFailure {
+  id String @id @default(cuid())
+  fingerprint String @unique
+  provider String
+  operation String
+  code String
+  attempts Int @default(1)
+  firstFailedAt DateTime @default(now())
+  lastFailedAt DateTime @default(now())
+  @@index([lastFailedAt,id])
+}
+
 model User {
   id           String   @id @default(cuid())
   email        String   @unique

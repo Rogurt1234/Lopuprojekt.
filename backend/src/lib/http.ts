@@ -2,6 +2,7 @@ import { setTimeout as delay } from 'node:timers/promises';
 import { config } from '../config.js';
 import { logger } from '../logger.js';
 import { recordUpstream } from '../services/monitoring.js';
+import { publicFetch } from './public-url.js';
 
 export class UpstreamError extends Error {
   constructor(
@@ -20,7 +21,7 @@ async function fetchResource<T extends { length: number }>(
   const host = new URL(url).host;
   for (let attempt = 0; attempt <= config.HTTP_RETRIES; attempt++) {
     try {
-      const response = await fetch(url, {
+      const response = await publicFetch(url, {
         signal: AbortSignal.timeout(config.HTTP_TIMEOUT_MS),
         headers: { 'User-Agent': 'Hommik/1.0', ...headers },
       });

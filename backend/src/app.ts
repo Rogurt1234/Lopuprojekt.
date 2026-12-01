@@ -22,6 +22,11 @@ import { v4Router } from './routes/v4.js';
 import { v5Router } from './routes/v5.js';
 import { v6Router } from './routes/v6.js';
 import { v7Router } from './routes/v7.js';
+import { randomUUID } from 'node:crypto';
+import { requestContext } from './lib/request-context.js';
+import { increment, observe } from './services/metrics.js';
+import { observabilityRouter, adminStatusRouter } from './routes/observability.js';
+import { lifecycle } from './services/readiness.js';
 
 export function createApp() {
   const apiLimit = config.API_RATE_LIMIT,
@@ -31,21 +36,46 @@ export function createApp() {
   app.set('trust proxy', config.TRUST_PROXY_HOPS);
   app.use(helmet());
   app.use((req, res, next) => {
+    const requestId = randomUUID();
+    res.set('X-Request-ID', requestId);
     const start = Date.now();
-    res.once('finish', () =>
+    res.once('finish', () => {
+      const labels = {
+        method: req.method,
+        route: String(res.locals.routeName ?? 'unmatched'),
+        status: String(res.statusCode),
+      };
+      increment('hommik_http_requests_total', labels);
+      observe('hommik_http_request_duration_seconds', labels, (Date.now() - start) / 1000);
       logger.info(
         {
           method: req.method,
-          path: req.path,
+          path: req.originalUrl.split('?')[0],
+          requestId,
           statusCode: res.statusCode,
           durationMs: Date.now() - start,
         },
         'HTTP request',
-      ),
-    );
+      );
+    });
+    requestContext.run({ requestId }, next);
+  });
+  app.use(
+    cors({
+      origin: [new URL(config.VITE_ORIGIN).origin, new URL(config.PUBLIC_APP_URL).origin],
+      credentials: true,
+      exposedHeaders: ['X-Request-ID'],
+    }),
+  );
+  app.use((req, res, next) => {
+    if (lifecycle.draining && req.path.startsWith('/api/v1')) {
+      res
+        .status(503)
+        .json({ error: { code: 'DRAINING', message: 'Server is draining; reconnect shortly.' } });
+      return;
+    }
     next();
   });
-  app.use(cors({ origin: new URL(config.VITE_ORIGIN).origin, credentials: true }));
   for (const path of [
     '/api/v1/auth/login',
     '/api/v1/auth/register',
@@ -73,6 +103,7 @@ export function createApp() {
     );
   app.use(express.json({ limit: '64kb' }));
   app.use(cookieParser());
+  app.use(observabilityRouter);
   app.get('/health', async (_req, res) => {
     const status = healthSchema.parse(await healthStatus());
     res.status(status.database === 'ok' ? 200 : 503).json(status);
@@ -108,8 +139,23 @@ export function createApp() {
       legacyHeaders: false,
       message: { error: { code: 'RATE_LIMITED', message: 'Account request limit reached.' } },
     }),
+    rateLimit({
+      windowMs: 60000,
+      limit: config.WRITE_RATE_LIMIT,
+      skip: (req) => ['GET', 'HEAD', 'OPTIONS'].includes(req.method),
+      keyGenerator: (req) =>
+        req.device
+          ? 'device:' + req.device.id
+          : req.user
+            ? 'user:' + req.user.id
+            : ipKeyGenerator(req.ip ?? '127.0.0.1'),
+      standardHeaders: 'draft-8',
+      legacyHeaders: false,
+      message: { error: { code: 'RATE_LIMITED', message: 'Too many write requests.' } },
+    }),
     contractMiddleware,
   );
+  app.use('/api/v1/admin', adminStatusRouter);
   app.use('/api/v1', v7Router);
   app.use('/api/v1', v6Router);
   app.use('/api/v1', v5Router);

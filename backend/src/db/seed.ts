@@ -3,7 +3,6 @@ import namedays from '../../prisma/data/namedays.json' with { type: 'json' };
 import { INSTRUMENTS } from './symbols.js';
 import { backfillArticles } from './backfill.js';
 import { seedHolidays } from '../services/calendar.js';
-import { config } from '../config.js';
 import { seedGazetteer } from './gazetteer.js';
 import { seedMapReference } from './v4-seed.js';
 
@@ -239,9 +238,4 @@ export async function seed() {
   const year = new Date().getUTCFullYear();
   await seedHolidays(year);
   await seedHolidays(year + 1);
-  if (config.ADMIN_EMAILS.length)
-    await db.user.updateMany({
-      where: { email: { in: config.ADMIN_EMAILS } },
-      data: { role: 'admin' },
-    });
 }

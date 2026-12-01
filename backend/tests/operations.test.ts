@@ -11,8 +11,8 @@ import SwaggerParser from '@apidevtools/swagger-parser';
 import { readFile } from 'node:fs/promises';
 import { parse as parseYaml } from 'yaml';
 const app = createApp(),
-  admin = request.agent(app),
-  ordinary = request.agent(app);
+  admin = request.agent(app).set('Origin', 'http://localhost:5173'),
+  ordinary = request.agent(app).set('Origin', 'http://localhost:5173');
 let cookie = '';
 beforeAll(async () => {
   await seed();
@@ -23,6 +23,10 @@ beforeAll(async () => {
     .send({ email: 'admin@hommik.test', password: 'a-private-test-password', displayName: 'Admin' })
     .expect(201);
   cookie = String(login.headers['set-cookie']).split(';')[0]!;
+  await db.user.update({
+    where: { email: 'admin@hommik.test' },
+    data: { role: 'admin', emailVerified: true },
+  });
   await ordinary
     .post('/api/v1/auth/register')
     .send({
@@ -45,7 +49,7 @@ describe('operations, schema documentation and monitoring', () => {
         (sum, value) => sum + Object.keys(value).length,
         0,
       ),
-    ).toBe(endpoints.length + 1);
+    ).toBe(endpoints.length + 4);
     await SwaggerParser.validate(result.body);
     expect(
       result.body.paths['/api/v1/electricity'].get.responses['200'].content['application/json']
@@ -54,7 +58,9 @@ describe('operations, schema documentation and monitoring', () => {
     await request(app).get('/api/docs/').expect(200).expect('Content-Type', /html/);
   });
   it('keeps Docker Compose and CI configurations parseable', async () => {
-    const compose: unknown = parseYaml(await readFile('../docker-compose.yml', 'utf8')),
+    const compose: unknown = parseYaml(await readFile('../docker-compose.yml', 'utf8'), {
+        merge: true,
+      }),
       workflow: unknown = parseYaml(await readFile('../.github/workflows/backend.yml', 'utf8'));
     expect(compose).toHaveProperty('services.postgres');
     expect(compose).toHaveProperty('services.api.depends_on.postgres.condition', 'service_healthy');

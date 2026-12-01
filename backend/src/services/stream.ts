@@ -1,3 +1,4 @@
+import { appendMessage } from './stream-write.js';
 import { databaseWrite } from '../db/write.js';
 import { EventEmitter } from 'node:events';
 import type { Request, Response } from 'express';
@@ -19,6 +20,61 @@ let clients = 0;
 const responses = new Set<Response>();
 const recipients = new Map<Response, string>();
 const deviceRecipients = new Map<Response, string>();
+const sessionRecipients = new Map<Response, string>();
+export const streamClientCount = () => clients;
+let brokerTimer: ReturnType<typeof setInterval> | undefined,
+  brokerBusy = false,
+  brokerCursor = 0,
+  brokerCycles = 0;
+let brokerPending: Promise<void> | undefined;
+function emitMessage(message: StreamMessage) {
+  if (!brokerTimer) bus.emit('message', message);
+}
+export async function startStreamBroker() {
+  if (brokerTimer) return async () => {};
+  brokerCursor = (await db.streamMessage.aggregate({ _max: { id: true } }))._max.id ?? 0;
+  brokerTimer = setInterval(() => {
+    if (brokerBusy) return;
+    brokerBusy = true;
+    brokerPending = (async () => {
+      if (!clients) {
+        brokerCursor = (await db.streamMessage.aggregate({ _max: { id: true } }))._max.id ?? 0;
+        return;
+      }
+      const messages = await db.streamMessage.findMany({
+        where: { id: { gt: brokerCursor }, ...streamOrigin() },
+        orderBy: { id: 'asc' },
+        take: 500,
+      });
+      for (const message of messages) {
+        bus.emit('message', message);
+        brokerCursor = message.id;
+      }
+      if (++brokerCycles % 4 === 0 && sessionRecipients.size) {
+        const ids = [...new Set(sessionRecipients.values())],
+          valid = new Set(
+            (
+              await db.session.findMany({
+                where: { id: { in: ids }, expiresAt: { gt: new Date() } },
+                select: { id: true },
+              })
+            ).map((s) => s.id),
+          );
+        for (const [response, id] of sessionRecipients) if (!valid.has(id)) response.end();
+      }
+    })()
+      .catch((error) => logger.error({ err: error }, 'Stream broker poll failed'))
+      .finally(() => {
+        brokerBusy = false;
+      });
+  }, config.SSE_BROKER_MS);
+  brokerTimer.unref();
+  return async () => {
+    clearInterval(brokerTimer);
+    brokerTimer = undefined;
+    await brokerPending;
+  };
+}
 export function closeDeviceStreams(id: string) {
   for (const [response, deviceId] of deviceRecipients) if (id === deviceId) response.end();
 }
@@ -29,18 +85,14 @@ export async function publishDeviceStream(
   generation: number,
 ) {
   const parsed = streamSchemas[type].parse(payload);
-  const message = await databaseWrite(() =>
-    db.streamMessage.create({
-      data: {
-        type,
-        payload: parsed as Prisma.InputJsonValue,
-        recipientDeviceId: deviceId,
-        deviceGeneration: generation,
-        origin: config.MOCK_MODE ? 'fixture' : 'real',
-      },
-    }),
-  );
-  bus.emit('message', message);
+  const message = await appendMessage({
+    type,
+    payload: parsed as Prisma.InputJsonValue,
+    recipientDeviceId: deviceId,
+    deviceGeneration: generation,
+    origin: config.MOCK_MODE ? 'fixture' : 'real',
+  });
+  emitMessage(message);
   return message;
 }
 export function closeUserStreams(userId: string) {
@@ -63,18 +115,14 @@ export async function publishStream(
   if (type === 'alert.triggered' && !recipientUserId)
     throw new Error('Alert streams require a recipient.');
   const parsed = streamSchemas[type].parse(payload);
-  const message = await databaseWrite(() =>
-    db.streamMessage.create({
-      data: {
-        type,
-        payload: parsed as Prisma.InputJsonValue,
-        symbol: symbol ?? null,
-        origin,
-        recipientUserId: recipientUserId ?? null,
-      },
-    }),
-  );
-  bus.emit('message', message);
+  const message = await appendMessage({
+    type,
+    payload: parsed as Prisma.InputJsonValue,
+    symbol: symbol ?? null,
+    origin,
+    recipientUserId: recipientUserId ?? null,
+  });
+  emitMessage(message);
   return message;
 }
 export async function publishPriceTick(
@@ -176,11 +224,13 @@ export async function serveStream(req: Request, res: Response, symbols: string[]
   responses.add(res);
   if (req.user) recipients.set(res, req.user.id);
   if (req.device) deviceRecipients.set(res, req.device.id);
+  if (req.sessionId) sessionRecipients.set(res, req.sessionId);
   let heartbeat: ReturnType<typeof setInterval> | undefined;
   let positionTimer: ReturnType<typeof setInterval> | undefined;
   const close = () => {
     if (heartbeat) clearInterval(heartbeat);
     if (positionTimer) clearInterval(positionTimer);
+    sessionRecipients.delete(res);
     closed = true;
     bus.off('message', listener);
     responses.delete(res);

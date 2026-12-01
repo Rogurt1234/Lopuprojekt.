@@ -6,7 +6,6 @@ import { z } from 'zod';
 import { db } from '../db/client.js';
 import { databaseWrite } from '../db/write.js';
 import { config } from '../config.js';
-import { logger } from '../logger.js';
 import { sendDigestEmail } from './delivery.js';
 import { userSchema } from '../api/preferences-types.js';
 export const tokenHash = (token: string) =>
@@ -65,11 +64,6 @@ export async function issueAccountToken(userId: string, kind: 'verify' | 'reset'
       user.email,
       kind === 'verify' ? 'Hommik: kinnita e-post' : 'Hommik: parooli taastamine',
       link.href,
-    );
-  else if (config.NODE_ENV === 'development' && !config.MOCK_MODE)
-    logger.info(
-      { link: link.href, expiresAt },
-      'Development-only account link (SMTP is not configured)',
     );
   return token;
 }

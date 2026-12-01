@@ -7,7 +7,6 @@ import { emailSchema } from '../validation.js';
 import { AppError } from '../lib/errors.js';
 import { clearSessionCookie, requireUser, startSession } from '../middleware/auth.js';
 import { defaultPreferences, persistPreferences } from '../services/preferences.js';
-import { config } from '../config.js';
 import { closeUserStreams } from '../services/stream.js';
 import {
   strongPassword,
@@ -50,7 +49,7 @@ authRouter.post('/register', async (req, res) => {
           email: input.email,
           passwordHash,
           displayName: input.displayName,
-          role: config.ADMIN_EMAILS.includes(input.email) ? 'admin' : 'user',
+          role: 'user',
         },
       }),
     );

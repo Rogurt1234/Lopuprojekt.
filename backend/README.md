@@ -1,16 +1,18 @@
-# Hommik backend v7
+# Hommik backend v8
+
+V8 phase 1 hardens public HTTP requests, cookie writes, job execution, stream replication and the device agent. Read [REVIEW.md](REVIEW.md), [SECURITY.md](SECURITY.md) and [the operations guide](../ops/README.md) for the findings, controls, backups and staged deployment. New operational endpoints are `/live`, `/ready`, authenticated `/metrics`, `/api/v1/admin/status` and `/api/v1/admin/dead-letters`. Contract definitions and fixtures were added before their handlers.
 
 V7 adds paired wall displays, independent display settings, ranked scene plans, engagement learning, private device streams, fleet health and staged update manifests. V6 adds one-time onboarding and account recovery; v5 adds dated final electricity prices and global traffic views. Read [CONTRACT.md](../CONTRACT.md) for exact shapes, [API_EXAMPLES.md](API_EXAMPLES.md) for every curl command, [V7_NOTES.md](V7_NOTES.md) for verification and [the device README](../device/README.md) for the Pi agent/image setup. Dashboard frontend code is maintained separately.
 
 ## Current setup and operation
 
-Use the setup commands below. Migrations 13–14 add dated energy/network tariffs, chokepoints, versioned preferences, guest/account tokens, device credentials, pairing, engagement, release manifests and device-scoped stream replay. Both SQLite and PostgreSQL migration sets are included. Existing users migrate to completed onboarding; existing preferences retain their values and are projected into the versioned document when read.
+Use the setup commands below. Migrations 13–16 add dated energy/network tariffs, chokepoints, versioned preferences, guest/account tokens, device credentials, pairing, engagement, release manifests and device-scoped stream replay. Both SQLite and PostgreSQL migration sets are included. Existing users migrate to completed onboarding; existing preferences retain their values and are projected into the versioned document when read.
 
-The public application origin is `PUBLIC_APP_URL` (Vite defaults to `http://localhost:5173`). Set it to the real HTTPS phone/frontend origin in production. Device QR links use that origin. The local Pi agent uses its separate device bearer credential; account cookies never grant that bearer access to account/export/admin APIs. Pairing codes last ten minutes. Unpairing invalidates the device generation, clears personal plans/media links/history and closes its stream. Owner settings publish immediately to that device's stream. Keep one publishing process or introduce shared pub/sub before adding replicas.
+The public application origin is `PUBLIC_APP_URL` (Vite defaults to `http://localhost:5173`). Set it to the real HTTPS phone/frontend origin in production. Device QR links use that origin. The local Pi agent uses its separate device bearer credential; account cookies never grant that bearer access to account/export/admin APIs. Pairing codes last ten minutes. Unpairing invalidates the device generation, clears personal plans/media links/history and closes its stream. Owner settings publish immediately to that device's stream. Database-backed polling fans durable events out across replicas; renewable leases elect scheduled jobs and live provider connections.
 
 `GET /electricity` now prices each slot with dated database fees, the user's seller contract and network package. The default is Elektrilevi Võrk 2, 25 A, three phases, spot and zero seller margin. Monthly network charges remain separate. Choose a monthly consumption value with `PUT /me/energy-settings` before requesting `/electricity/monthly-estimate`. The estimate assumes uniform consumption and uses observed historical spot prices, with its assumptions in the response. [Tariff provenance](prisma/data/tariff-sources.json) records official sources and validity. Add verified future tariff rows through admin endpoints; missing future rows cause an explicit error and log warning. Do not copy today's rates into a future period without verification.
 
-Onboarding autosaves its own section. Only a fresh registration session or a first guest visit can request the initial prompt; login and `/auth/me` always return `/`. Guest sessions are anonymous, hashed, expiring and consumed once on merge. Passwords require the server's zxcvbn strength check. Verification and reset links use SMTP when configured and development logs otherwise. Email digests require a verified address. `GET /me/export` excludes credential hashes; password-confirmed `DELETE /me` also unpairs owned displays.
+Onboarding autosaves its own section. Only a fresh registration session or a first guest visit can request the initial prompt; login and `/auth/me` always return `/`. Guest sessions are anonymous, hashed, expiring and consumed once on merge. Passwords require the server's zxcvbn strength check. Verification and reset links require configured SMTP and are never logged. Email digests require a verified address. `GET /me/export` excludes credential hashes; password-confirmed `DELETE /me` also unpairs owned displays.
 
 Global ship data needs `AISSTREAM_KEY`; latest positions expire after 60 minutes and snapshot every five minutes. Global OpenSky data needs `OPENSKY_LICENSED=true` only after obtaining the required permission; optional `OPENSKY_CLIENT_ID` / `OPENSKY_CLIENT_SECRET` enable OAuth. A credential alone does not establish a redistribution license. OpenSky snapshots cache for 60 seconds, with a persistent daily budget and conservative request spacing. Missing permission/key means `available:false`, never synthetic traffic. `/layers/:id?zoom=2` returns aggregate grid cells, while zoom ≥5 returns at most 5,000 features. `/stream?bbox=...&zoom=...` batches positions at most once per second. `/presets` includes six global views; `/chokepoints` reports actual observed history and does not invent a seven-day baseline.
 
@@ -134,7 +136,7 @@ Use `npm run dev:mock` explicitly when fixtures are wanted. It migrates isolated
 
 With the real server running against the same `.env`/database, run `npm run audit:api -- --label=after`. The script exercises every contract operation, including authenticated writes with its own temporary account, and validates responses against runtime Zod schemas. Reports go to `verification/audit-after.md` and `.json`. Outbound SMTP and Web Push must be disabled for the audit; their disabled behavior is explicitly reported. The script checks registry coverage and refuses mock mode. It deletes only its audit-owned account and related data.
 
-`npm run audit:evidence` records feed health, provenance counts and actual cron-triggered JobRun rows. Admins can inspect `GET /api/v1/admin/feeds` and `/api/v1/admin/jobs`; configure their account email in `ADMIN_EMAILS`. Each RSS attempt records its last success, last historical error, upstream newest date and number of first insertions in 24 hours. An old publication date alone does not mean ingestion is broken: compare upstream freshness and `lagging`. Cron news refresh forces a real fetch every ten minutes even when the on-demand cache is warm.
+`npm run audit:evidence` records feed health, provenance counts and actual cron-triggered JobRun rows. Admins can inspect `GET /api/v1/admin/feeds` and `/api/v1/admin/jobs`; verify their email, list it in `ADMIN_EMAILS`, then grant the role with `npm run admin:grant -- ADDRESS`. Each RSS attempt records its last success, last historical error, upstream newest date and number of first insertions in 24 hours. An old publication date alone does not mean ingestion is broken: compare upstream freshness and `lagging`. Cron news refresh forces a real fetch every ten minutes even when the on-demand cache is warm.
 
 `GET /api/v1/news` defaults to `sort=top`: independent outlet coverage squared, six-hour recency half-life, duplicate collapse, promotional/old re-emission penalties, at most two per category/topic in the top ten, three per source in the top twenty and two consecutive items per source. ERR language feeds and BBC feeds each count as one outlet for importance. Ranking considers the newest 2,000 candidates; similarity clustering examines 36 hours. Explicit category/topic filters waive their broad topic cap. Ranked pagination uses persisted 30-minute snapshots bound to filters and user; an expired/changed cursor returns 400 `CURSOR_EXPIRED`. Refresh from page one then. `sort=latest` retains strict publication/id pagination and chronological outlet coverage. Both modes apply stored source/category/keyword exclusions through `/me/news-filters` (GET/POST/DELETE). An existing article's publication date never advances when a feed re-emits it.
 
@@ -144,19 +146,18 @@ Quality commands are `npm run lint`, `npm run typecheck`, `npm run test:coverage
 
 Existing variables are listed in the table further below; `.env.example` includes all old and new variables.
 
-| Variable                                             | Default / purpose                                                     |
-| ---------------------------------------------------- | --------------------------------------------------------------------- |
-| ELECTRICITY_VAT_RATE                                 | `0.24`; multiplier is `1 + rate`, applied after EUR/MWh ÷ 10          |
-| ADMIN_EMAILS                                         | Empty; comma-separated emails promoted by registration/reference seed |
-| API_RATE_LIMIT                                       | `300` requests per IP per 15 minutes, before JSON processing          |
-| USER_RATE_LIMIT                                      | `600` requests per authenticated user per 15 minutes                  |
-| DIGEST_HOUR                                          | `7`; daily digest job in Europe/Tallinn                               |
-| SMTP_HOST / SMTP_PORT                                | Empty / `587`; empty host disables email                              |
-| SMTP_USER / SMTP_PASS                                | Optional SMTP credentials                                             |
-| SMTP_FROM / SMTP_SECURE                              | Empty / `false`; sender required for delivery                         |
-| VAPID_PUBLIC_KEY / VAPID_PRIVATE_KEY / VAPID_SUBJECT | Empty; all three required to enable opt-in Web Push                   |
-| LIVE_UPSTREAM_TESTS                                  | `false`; enabled by `npm run test:live`                               |
-| POSTGRES_PASSWORD                                    | Docker Compose database password; not an application API key          |
+| Variable                                             | Default / purpose                                                   |
+| ---------------------------------------------------- | ------------------------------------------------------------------- |
+| ELECTRICITY_VAT_RATE                                 | `0.24`; multiplier is `1 + rate`, applied after EUR/MWh ÷ 10        |
+| ADMIN_EMAILS                                         | Empty; operator CLI eligibility allowlist; no automatic role grants |
+| API_RATE_LIMIT                                       | `300` requests per IP per 15 minutes, before JSON processing        |
+| USER_RATE_LIMIT                                      | `600` requests per authenticated user per 15 minutes                |
+| SMTP_HOST / SMTP_PORT                                | Empty / `587`; empty host disables email                            |
+| SMTP_USER / SMTP_PASS                                | Optional SMTP credentials                                           |
+| SMTP_FROM / SMTP_SECURE                              | Empty / `false`; sender required for delivery                       |
+| VAPID_PUBLIC_KEY / VAPID_PRIVATE_KEY / VAPID_SUBJECT | Empty; all three required to enable opt-in Web Push                 |
+| LIVE_UPSTREAM_TESTS                                  | `false`; enabled by `npm run test:live`                             |
+| POSTGRES_PASSWORD                                    | Docker Compose database password; not an application API key        |
 
 Push and email are off by default and never send in mock mode. Enable digest email per user with `digestEmailEnabled`; a successful delivery sets `Digest.emailedAt`. Inbox notifications remain stored if push fails. Browser push endpoints are restricted to supported public push vendors; internal/loopback targets are rejected. Reading opt-out deletes the user's recorded history immediately.
 
@@ -346,3 +347,7 @@ curl -i -X POST -b cookies.txt -c cookies.txt 'http://localhost:3001/api/v1/auth
 ```
 
 News pagination: take `nextCursor` from the first response, then request `/news?limit=20&cursor=VALUE` with the same filters. Weather descriptions follow the signed-in user's language; guests get Estonian. Complete city objects for preference updates come from `/cities`.
+
+## V8 operational configuration
+
+`WRITE_RATE_LIMIT` defaults to 120 writes/minute per authenticated identity or IP per replica. PostgreSQL uses `DB_POOL_SIZE=10` and `DB_POOL_TIMEOUT_SECONDS=10` unless connection-string options override them. SQLite serializes ingestion writes. `CIRCUIT_FAILURE_THRESHOLD=5` and `CIRCUIT_RESET_MS=30000` bound failed-provider retries. `SSE_BROKER_MS=250` controls cross-replica delivery polling. `METRICS_TOKEN` is a private bearer secret of at least 32 characters; empty means only an explicit admin cookie can authorize metrics. `SENTRY_DSN` is empty by default. See `ops/README.md` for `BACKUP_DIR`, `RESTORE_DATABASE_URL`, `PG_BIN`, deployment origins and secrets.

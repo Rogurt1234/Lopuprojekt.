@@ -59,6 +59,9 @@ async function cleanup() {
       db.deviceAction.deleteMany({ where: { expiresAt: { lt: daysAgo(7) } } }),
       db.shortLink.deleteMany({ where: { createdAt: { lt: daysAgo(7) } } }),
       db.interestWeight.deleteMany({ where: { updatedAt: { lt: daysAgo(180) } } }),
+      db.fetchFailure.deleteMany({ where: { lastFailedAt: { lt: daysAgo(14) } } }),
+      db.jobRun.deleteMany({ where: { startedAt: { lt: daysAgo(30) } } }),
+      db.jobLease.deleteMany({ where: { expiresAt: { lt: daysAgo(1) } } }),
     ]),
   );
 }

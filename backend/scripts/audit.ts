@@ -157,6 +157,7 @@ async function call(
       redirect: expected === 302 ? 'manual' : 'follow',
       signal: AbortSignal.timeout(120000),
       headers: {
+        Origin: new URL(config.PUBLIC_APP_URL).origin,
         ...(body !== undefined ? { 'Content-Type': 'application/json' } : {}),
         ...(cookies.size
           ? { Cookie: [...cookies].map(([key, value]) => `${key}=${value}`).join('; ') }
@@ -194,7 +195,10 @@ async function call(
               ? schema.safeParse(payload).success
               : status >= 400
                 ? errorResponseSchema.safeParse(payload).success
-                : typeof payload === 'string' && payload.includes('swagger');
+                : typeof payload === 'string' &&
+                  (path === '/metrics'
+                    ? payload.includes('# TYPE hommik_sse_clients gauge')
+                    : payload.includes('swagger'));
     }
   } catch (caught) {
     error = caught instanceof Error ? caught.message : 'Request failed';
@@ -369,7 +373,10 @@ try {
   if (parsedUser.success) {
     ownedUsers.push(parsedUser.data.user.id);
     registered = true;
-    await db.user.update({ where: { id: parsedUser.data.user.id }, data: { role: 'admin' } });
+    await db.user.update({
+      where: { id: parsedUser.data.user.id },
+      data: { role: 'admin', emailVerified: true },
+    });
   }
   await call(
     'POST',
@@ -515,6 +522,23 @@ try {
     );
   }
   await call('GET', '/api/v1/admin/jobs', undefined, 200, responseFor('get', '/admin/jobs'));
+  await call('GET', '/api/v1/admin/status', undefined, 200, responseFor('get', '/admin/status'));
+  await call(
+    'GET',
+    '/api/v1/admin/dead-letters',
+    undefined,
+    200,
+    responseFor('get', '/admin/dead-letters'),
+  );
+  await call(
+    'GET',
+    '/live',
+    undefined,
+    200,
+    z.object({ status: z.literal('ok'), uptimeSeconds: z.number() }).strict(),
+  );
+  await call('GET', '/ready', undefined, 200, z.object({ status: z.literal('ready') }).strict());
+  await call('GET', '/metrics', undefined, 200);
   if (endpoints.some((item) => item.path === '/admin/feeds'))
     await call('GET', '/api/v1/admin/feeds', undefined, 200, responseFor('get', '/admin/feeds'));
   for (const [path, contract] of [
@@ -708,7 +732,7 @@ try {
     date: new Date().toISOString(),
     base,
     mode: 'real',
-    contractOperations: endpoints.length + 3,
+    contractOperations: endpoints.length + 6,
     rows,
     passed: rows.filter((row) => row.pass).length,
     failed: rows.filter((row) => !row.pass).length,

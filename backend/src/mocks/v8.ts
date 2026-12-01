@@ -1,0 +1,20 @@
+import { createHash } from 'node:crypto';
+import { db } from '../db/client.js';
+import { deadLetterSchema } from '../api/v8-operations.js';
+import { config } from '../config.js';
+import raw from './data/v8-phase1.json' with { type: 'json' };
+export async function loadV8Fixtures() {
+  if (!config.MOCK_MODE && config.NODE_ENV !== 'test')
+    throw new Error('Fixtures require dev:mock or an isolated test process');
+  const fixture = raw;
+  for (const item of fixture.deadLetters.items) {
+    const row = deadLetterSchema.parse(item);
+    const data = {
+      ...row,
+      firstFailedAt: new Date(),
+      lastFailedAt: new Date(),
+      fingerprint: createHash('sha256').update(row.id).digest('hex'),
+    };
+    await db.fetchFailure.upsert({ where: { id: row.id }, create: data, update: data });
+  }
+}

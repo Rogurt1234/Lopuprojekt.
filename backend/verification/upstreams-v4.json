@@ -1,5 +1,5 @@
 {
-  "verifiedAt": "2026-11-30T17:18:54.807Z",
+  "verifiedAt": "2026-12-01T06:47:45.857Z",
   "licenseRequirements": "See CONTRACT.md v4 source table and prisma/data/v4-reference-sources.json",
   "notes": [
     "NASA HTTP 500: use explicitly credited GDACS natural-event fallback when no real NASA cache exists.",
@@ -21,10 +21,10 @@
       "id": "adsb-lol",
       "url": "https://api.adsb.lol/v2/point/59/25/250",
       "status": 200,
-      "bytes": 33787,
+      "bytes": 26965,
       "shape": true,
       "available": true,
-      "milliseconds": 178
+      "milliseconds": 150
     },
     {
       "id": "ais-authenticated-websocket",
@@ -37,19 +37,19 @@
       "id": "ais-documentation",
       "url": "https://aisstream.io/documentation",
       "status": 200,
-      "bytes": 80356,
+      "bytes": 81035,
       "shape": true,
       "available": true,
-      "milliseconds": 914
+      "milliseconds": 491
     },
     {
       "id": "boe-meetings",
       "url": "https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates",
       "status": 200,
-      "bytes": 79188,
+      "bytes": 79143,
       "shape": true,
       "available": true,
-      "milliseconds": 155
+      "milliseconds": 67
     },
     {
       "id": "boe-rates",
@@ -58,43 +58,52 @@
       "bytes": 55720,
       "shape": true,
       "available": true,
-      "milliseconds": 170
+      "milliseconds": 176
+    },
+    {
+      "id": "capital-weather",
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=60.17&longitude=24.94&current=temperature_2m,wind_speed_10m,weather_code&wind_speed_unit=ms&timeformat=unixtime&timezone=UTC",
+      "status": 200,
+      "bytes": 404,
+      "shape": true,
+      "available": true,
+      "milliseconds": 231
     },
     {
       "id": "commodity-BZ=F",
       "url": "https://query1.finance.yahoo.com/v8/finance/chart/BZ%3DF?range=5d&interval=1d",
       "status": 200,
-      "bytes": 1618,
-      "shape": true,
-      "available": true,
-      "milliseconds": 293
-    },
-    {
-      "id": "commodity-GC=F",
-      "url": "https://query1.finance.yahoo.com/v8/finance/chart/GC%3DF?range=5d&interval=1d",
-      "status": 200,
-      "bytes": 1550,
+      "bytes": 1607,
       "shape": true,
       "available": true,
       "milliseconds": 114
     },
     {
+      "id": "commodity-GC=F",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/GC%3DF?range=5d&interval=1d",
+      "status": 200,
+      "bytes": 1537,
+      "shape": true,
+      "available": true,
+      "milliseconds": 113
+    },
+    {
       "id": "commodity-TTF=F",
       "url": "https://query1.finance.yahoo.com/v8/finance/chart/TTF%3DF?range=5d&interval=1d",
       "status": 200,
-      "bytes": 1593,
+      "bytes": 1541,
       "shape": true,
       "available": true,
-      "milliseconds": 132
+      "milliseconds": 121
     },
     {
       "id": "commodity-ZW=F",
       "url": "https://query1.finance.yahoo.com/v8/finance/chart/ZW%3DF?range=5d&interval=1d",
       "status": 200,
-      "bytes": 1369,
+      "bytes": 1366,
       "shape": true,
       "available": true,
-      "milliseconds": 118
+      "milliseconds": 145
     },
     {
       "id": "countries-data",
@@ -103,7 +112,7 @@
       "bytes": 1398218,
       "shape": true,
       "available": true,
-      "milliseconds": 268
+      "milliseconds": 265
     },
     {
       "id": "country-boundaries",
@@ -112,7 +121,16 @@
       "bytes": 838726,
       "shape": true,
       "available": true,
-      "milliseconds": 289
+      "milliseconds": 125
+    },
+    {
+      "id": "ecb-fx",
+      "url": "https://api.frankfurter.dev/v1/latest?base=EUR",
+      "status": 200,
+      "bytes": 440,
+      "shape": true,
+      "available": true,
+      "milliseconds": 126
     },
     {
       "id": "ecb-meetings",
@@ -121,7 +139,7 @@
       "bytes": 106065,
       "shape": true,
       "available": true,
-      "milliseconds": 770
+      "milliseconds": 523
     },
     {
       "id": "ecb-rate-DFR",
@@ -130,7 +148,7 @@
       "bytes": 745,
       "shape": true,
       "available": true,
-      "milliseconds": 3855
+      "milliseconds": 4444
     },
     {
       "id": "ecb-rate-MLFR",
@@ -139,7 +157,7 @@
       "bytes": 765,
       "shape": true,
       "available": true,
-      "milliseconds": 2716
+      "milliseconds": 2704
     },
     {
       "id": "ecb-rate-MRR_FR",
@@ -148,25 +166,25 @@
       "bytes": 820,
       "shape": true,
       "available": true,
-      "milliseconds": 4260
+      "milliseconds": 3690
     },
     {
       "id": "elering-capacity-fi",
-      "url": "https://dashboard.elering.ee/api/transmission/cross-border-capacity/fi?start=2026-11-30T15:18:24.313Z&end=2026-11-30T17:18:24.313Z",
+      "url": "https://dashboard.elering.ee/api/transmission/cross-border-capacity/fi?start=2026-12-01T04:47:16.415Z&end=2026-12-01T06:47:16.415Z",
       "status": 200,
-      "bytes": 827,
+      "bytes": 825,
       "shape": true,
       "available": true,
-      "milliseconds": 50
+      "milliseconds": 23
     },
     {
       "id": "elering-capacity-lv",
-      "url": "https://dashboard.elering.ee/api/transmission/cross-border-capacity/lv?start=2026-11-30T15:18:24.313Z&end=2026-11-30T17:18:24.313Z",
+      "url": "https://dashboard.elering.ee/api/transmission/cross-border-capacity/lv?start=2026-12-01T04:47:16.415Z&end=2026-12-01T06:47:16.415Z",
       "status": 200,
-      "bytes": 809,
+      "bytes": 815,
       "shape": true,
       "available": true,
-      "milliseconds": 46
+      "milliseconds": 22
     },
     {
       "id": "elering-flows",
@@ -175,47 +193,43 @@
       "bytes": 173,
       "shape": true,
       "available": true,
-      "milliseconds": 40
+      "milliseconds": 54
     },
     {
       "id": "elering-system",
-      "url": "https://dashboard.elering.ee/api/system/with-plan?start=2026-11-30T15:18:24.313Z&end=2026-11-30T17:18:24.313Z",
+      "url": "https://dashboard.elering.ee/api/system/with-plan?start=2026-12-01T04:47:16.415Z&end=2026-12-01T06:47:16.415Z",
       "status": 200,
-      "bytes": 3722,
+      "bytes": 3289,
       "shape": true,
       "available": true,
-      "milliseconds": 42
+      "milliseconds": 49
     },
     {
       "id": "eonet",
       "url": "https://eonet.gsfc.nasa.gov/api/v3/events?status=open&limit=300",
-      "status": 500,
-      "bytes": 6665,
-      "shape": false,
-      "available": false,
-      "milliseconds": 1256
+      "status": 200,
+      "bytes": 206350,
+      "shape": true,
+      "available": true,
+      "milliseconds": 1808
     },
     {
       "id": "estonia-warnings",
       "url": "https://www.ilmateenistus.ee/ilma_andmed/xml/hoiatus.php",
       "status": 200,
-      "bytes": 5803,
+      "bytes": 5753,
       "shape": true,
       "available": true,
-      "milliseconds": 183
+      "milliseconds": 266
     },
     {
       "id": "eurostat-gdp",
       "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/NAMQ_10_GDP?format=JSON&lang=EN&geo=EE&na_item=B1GQ&unit=CLV_PCH_PRE&s_adj=SCA&lastTimePeriod=8",
       "status": 200,
-      "bytes": 3395,
+      "bytes": 3375,
       "shape": true,
       "available": true,
-      "milliseconds": 180,
-      "verifiedAt": "2026-11-30T17:32:20.234Z",
-      "unitLabel": {
-        "CLV_PCH_PRE": "Chain linked volumes, percentage change on previous period"
-      }
+      "milliseconds": 270
     },
     {
       "id": "eurostat-inflation",
@@ -224,7 +238,7 @@
       "bytes": 5493,
       "shape": true,
       "available": true,
-      "milliseconds": 2635
+      "milliseconds": 260
     },
     {
       "id": "eurostat-unemployment",
@@ -233,7 +247,7 @@
       "bytes": 4040,
       "shape": true,
       "available": true,
-      "milliseconds": 171
+      "milliseconds": 286
     },
     {
       "id": "fed-meetings",
@@ -242,7 +256,7 @@
       "bytes": 166356,
       "shape": true,
       "available": true,
-      "milliseconds": 188
+      "milliseconds": 175
     },
     {
       "id": "fed-rates",
@@ -251,7 +265,7 @@
       "bytes": 106393,
       "shape": true,
       "available": true,
-      "milliseconds": 189
+      "milliseconds": 166
     },
     {
       "id": "firms-authenticated-data",
@@ -267,7 +281,7 @@
       "bytes": 25596,
       "shape": true,
       "available": true,
-      "milliseconds": 1176
+      "milliseconds": 811
     },
     {
       "id": "gdacs-DR",
@@ -276,25 +290,25 @@
       "bytes": 1350521,
       "shape": true,
       "available": true,
-      "milliseconds": 1132
+      "milliseconds": 2134
     },
     {
       "id": "gdacs-EQ",
       "url": "https://www.gdacs.org/gdacsapi/api/events/geteventlist/MAP?eventtype=EQ",
       "status": 200,
-      "bytes": 35207,
+      "bytes": 35185,
       "shape": true,
       "available": true,
-      "milliseconds": 289
+      "milliseconds": 1724
     },
     {
       "id": "gdacs-FL",
       "url": "https://www.gdacs.org/gdacsapi/api/events/geteventlist/MAP?eventtype=FL",
       "status": 200,
-      "bytes": 21845,
+      "bytes": 17477,
       "shape": true,
       "available": true,
-      "milliseconds": 264
+      "milliseconds": 434
     },
     {
       "id": "gdacs-TC",
@@ -303,7 +317,7 @@
       "bytes": 56,
       "shape": true,
       "available": true,
-      "milliseconds": 261
+      "milliseconds": 500
     },
     {
       "id": "gdacs-VO",
@@ -312,33 +326,33 @@
       "bytes": 56,
       "shape": true,
       "available": true,
-      "milliseconds": 172
+      "milliseconds": 501
     },
     {
       "id": "gdacs-WF",
       "url": "https://www.gdacs.org/gdacsapi/api/events/geteventlist/MAP?eventtype=WF",
       "status": 200,
-      "bytes": 46753,
+      "bytes": 15209,
       "shape": true,
       "available": true,
-      "milliseconds": 403
+      "milliseconds": 498
     },
     {
       "id": "gdelt-export",
-      "url": "https://data.gdeltproject.org/gdeltv2/20261130163000.export.CSV.zip",
+      "url": "https://data.gdeltproject.org/gdeltv2/20261201064500.export.CSV.zip",
       "status": 200,
       "shape": true,
       "available": true,
-      "bytes": 80840
+      "bytes": 90361
     },
     {
       "id": "gdelt-manifest",
       "url": "https://data.gdeltproject.org/gdeltv2/lastupdate.txt",
       "status": 200,
-      "bytes": 320,
+      "bytes": 319,
       "shape": true,
       "available": true,
-      "milliseconds": 490
+      "milliseconds": 610
     },
     {
       "id": "geonames-crosswalk",
@@ -347,43 +361,43 @@
       "bytes": 32112,
       "shape": true,
       "available": true,
-      "milliseconds": 364
+      "milliseconds": 360
     },
     {
       "id": "manifold",
       "url": "https://api.manifold.markets/v0/search-markets?term=Ukraine&filter=open&contractType=BINARY&limit=5",
       "status": 200,
-      "bytes": 4712,
+      "bytes": 4505,
       "shape": true,
       "available": true,
-      "milliseconds": 252
+      "milliseconds": 293
     },
     {
       "id": "manifold-history",
-      "url": "https://api.manifold.markets/v0/bets?contractId=RiB3ECnJ48CXPeRVKKu7&beforeTime=1795454304314&limit=1",
+      "url": "https://api.manifold.markets/v0/bets?contractId=RiB3ECnJ48CXPeRVKKu7&beforeTime=1795502836417&limit=1",
       "status": 200,
-      "bytes": 657,
+      "bytes": 513,
       "shape": true,
       "available": true,
-      "milliseconds": 621
+      "milliseconds": 544
     },
     {
       "id": "meteoalarm-estonia",
       "url": "https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-estonia",
       "status": 200,
-      "bytes": 95905,
+      "bytes": 84915,
       "shape": true,
       "available": true,
-      "milliseconds": 290
+      "milliseconds": 289
     },
     {
       "id": "meteoalarm-finland",
       "url": "https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-finland",
       "status": 200,
-      "bytes": 157984,
+      "bytes": 146802,
       "shape": true,
       "available": true,
-      "milliseconds": 345
+      "milliseconds": 349
     },
     {
       "id": "mfa",
@@ -392,7 +406,7 @@
       "bytes": 360277,
       "shape": true,
       "available": true,
-      "milliseconds": 103
+      "milliseconds": 82
     },
     {
       "id": "polymarket-optional",
@@ -401,7 +415,7 @@
       "shape": false,
       "available": false,
       "error": "TimeoutError",
-      "milliseconds": 16027
+      "milliseconds": 16015
     },
     {
       "id": "stat-trade",
@@ -410,16 +424,16 @@
       "bytes": 11291,
       "shape": true,
       "available": true,
-      "milliseconds": 202
+      "milliseconds": 397
     },
     {
       "id": "usgs",
       "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson",
       "status": 200,
-      "bytes": 201538,
+      "bytes": 204315,
       "shape": true,
       "available": true,
-      "milliseconds": 139
+      "milliseconds": 81
     },
     {
       "id": "worldbank",
@@ -428,23 +442,7 @@
       "bytes": 5539,
       "shape": true,
       "available": true,
-      "milliseconds": 5393
-    },
-    {
-      "id": "capital-weather",
-      "url": "https://api.open-meteo.com/v1/forecast?latitude=60.17&longitude=24.94&current=temperature_2m,wind_speed_10m,weather_code&wind_speed_unit=ms&timeformat=unixtime&timezone=UTC",
-      "status": 200,
-      "shape": true,
-      "available": true,
-      "verifiedAt": "2026-11-30T17:43:55.337Z"
-    },
-    {
-      "id": "ecb-fx",
-      "url": "https://api.frankfurter.dev/v1/latest?base=EUR",
-      "status": 200,
-      "shape": true,
-      "available": true,
-      "verifiedAt": "2026-11-30T17:43:55.395Z"
+      "milliseconds": 81
     }
   ]
 }

@@ -16,7 +16,7 @@ export async function loadV7Fixtures() {
   await seedChokepoints();
   const owner = await db.user.update({
     where: { email: 'maps@hommik.example' },
-    data: { role: 'admin' },
+    data: { role: 'admin', emailVerified: true },
   });
   await db.notification.upsert({
     where: { id: 'fixture-digest-notification' },

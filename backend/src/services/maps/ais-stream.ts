@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { db } from '../../db/client.js';
 import { databaseWrite } from '../../db/write.js';
 import { config } from '../../config.js';
+import { withCircuit, circuitStatus } from '../../lib/circuit.js';
 import { logger } from '../../logger.js';
 import { GULF, insideBox } from './geo.js';
 import { saveObservations, type Observation } from './store.js';
@@ -177,6 +178,7 @@ export class AisService {
     private readonly factory: () => WebSocket = () =>
       new WebSocket('wss://stream.aisstream.io/v0/stream', {
         handshakeTimeout: 10000,
+        maxPayload: 1000000,
         perMessageDeflate: true,
       }),
   ) {}
@@ -295,10 +297,20 @@ export class AisService {
   }
   private connect() {
     if (this.stopped) return;
+    const circuit = circuitStatus().find((s) => s.provider === 'stream.aisstream.io');
+    if (circuit?.retryAt && Date.parse(circuit.retryAt) > Date.now()) {
+      this.retry = setTimeout(
+        () => this.connect(),
+        Math.max(1000, Date.parse(circuit.retryAt) - Date.now()),
+      );
+      this.retry.unref();
+      return;
+    }
     const socket = this.factory();
     this.socket = socket;
     this.alive = true;
     socket.on('open', () => {
+      void withCircuit('https://stream.aisstream.io', async () => true).catch(() => undefined);
       socket.send(
         JSON.stringify({
           APIKey: config.AISSTREAM_KEY,
@@ -338,7 +350,12 @@ export class AisService {
     socket.on('pong', () => {
       this.alive = true;
     });
-    socket.on('error', () => socket.terminate());
+    socket.on('error', () => {
+      void withCircuit('https://stream.aisstream.io', async () => {
+        throw new Error('WEBSOCKET_UNAVAILABLE');
+      }).catch(() => undefined);
+      socket.terminate();
+    });
     socket.on('close', () => {
       void this.connected(false).catch(() => undefined);
       if (!this.stopped) {

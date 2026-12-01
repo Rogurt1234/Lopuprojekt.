@@ -8,6 +8,8 @@ on:
         "CONTRACT.md",
         ".github/workflows/backend.yml",
         "docker-compose.yml",
+        "ops/**",
+        "frontend/**",
       ]
   pull_request:
     paths:
@@ -17,6 +19,8 @@ on:
         "CONTRACT.md",
         ".github/workflows/backend.yml",
         "docker-compose.yml",
+        "ops/**",
+        "frontend/**",
       ]
 jobs:
   quality:
@@ -47,8 +51,62 @@ jobs:
       - run: find ../device -type f -name '*.sh' -print0 | xargs -0 -n1 bash -n
       - run: npm run test:coverage
       - run: npm run build
+      - name: Require the frontend owner's committed source for browser tests
+        run: test -f ../frontend/package-lock.json || { echo 'Frontend owner must commit the current frontend and lockfile before CI can run product E2E'; exit 1; }
+      - run: npm --prefix ../frontend ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
       - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: backend-coverage
           path: backend/coverage
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: product-e2e
+          path: |
+            backend/verification/e2e-v8.json
+            backend/test-results
+  postgres:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: hommik_test
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: ci-isolated-database-password
+        ports: [5432:5432]
+        options: >-
+          --health-cmd "pg_isready -U postgres -d hommik_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://postgres:ci-isolated-database-password@127.0.0.1:5432/hommik_test
+      BACKUP_TEST_DATABASE_URL: postgresql://postgres:ci-isolated-database-password@127.0.0.1:5432/postgres
+      SESSION_SECRET: ci-postgres-session-secret-over-32-characters
+      JOBS_ENABLED: "false"
+      NODE_ENV: test
+      HTTP_RETRIES: "0"
+      HTTP_TIMEOUT_MS: "200"
+      MARKET_MIN_INTERVAL_MS: "0"
+      LOG_LEVEL: silent
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run db:generate && npm run db:migrate
+      - run: npx vitest run
+      - run: docker build -f Dockerfile.backup -t hommik-backup-test .
+      - name: Exercise PostgreSQL dump and restore with matching client tools
+        run: docker run --rm --network host -v "$PWD:/app" -e NODE_ENV -e BACKUP_TEST_DATABASE_URL hommik-backup-test node scripts/test-backup.mjs
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: backup-restore-evidence
+          path: backend/verification/backup-v8.json

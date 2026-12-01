@@ -46,16 +46,7 @@ export async function cached<T>(
         : stored;
     if (entry && entry.expiresAt.getTime() > Date.now())
       return { data: parse(entry.payload), updatedAt: entry.fetchedAt.toISOString(), stale: false };
-    try {
-      if ((retryAfter.get(key) ?? 0) > Date.now()) throw new Error('Upstream cooldown');
-      const data = await load();
-      const fetchedAt = await writeCache(key, data, ttlMs, config.MOCK_MODE ? 'fixture' : 'real');
-      retryAfter.delete(key);
-      return { data, updatedAt: fetchedAt.toISOString(), stale: false };
-    } catch (error) {
-      if (retryAfter.size >= 1000) retryAfter.delete(retryAfter.keys().next().value!);
-      retryAfter.set(key, Date.now() + 30000);
-      logger.warn({ key, err: error }, 'Cache refresh failed');
+    const fallback = () => {
       if (entry)
         return {
           data: parse(entry.payload),
@@ -67,6 +58,18 @@ export async function cached<T>(
         'UPSTREAM_UNAVAILABLE',
         'The data provider is unavailable. Please try again later.',
       );
+    };
+    if ((retryAfter.get(key) ?? 0) > Date.now()) return fallback();
+    try {
+      const data = await load();
+      const fetchedAt = await writeCache(key, data, ttlMs, config.MOCK_MODE ? 'fixture' : 'real');
+      retryAfter.delete(key);
+      return { data, updatedAt: fetchedAt.toISOString(), stale: false };
+    } catch (error) {
+      if (retryAfter.size >= 1000) retryAfter.delete(retryAfter.keys().next().value!);
+      retryAfter.set(key, Date.now() + 30000);
+      logger.warn({ key, err: error }, 'Cache refresh failed');
+      return fallback();
     }
   });
 }

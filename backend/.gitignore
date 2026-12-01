@@ -10,4 +10,7 @@ cookies.txt
 verification/*.txt
 .verification-tools/
 var/
+test-results/
+playwright-report/
+verification/soak-v8.json
 verification/v2-raw/

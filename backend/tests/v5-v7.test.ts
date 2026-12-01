@@ -25,8 +25,8 @@ import { endpoints } from '../src/api/schemas.js';
 import fixtureV7 from '../src/mocks/data/v7.json' with { type: 'json' };
 import { bboxSchema } from '../src/api/v4-types.js';
 const app = createApp(),
-  owner = request.agent(app),
-  other = request.agent(app),
+  owner = request.agent(app).set('Origin', 'http://localhost:5173'),
+  other = request.agent(app).set('Origin', 'http://localhost:5173'),
   password = 'Hommik-7!Cedar_River_92',
   network = vi.fn<typeof fetch>(),
   mode = config.MOCK_MODE;
@@ -100,7 +100,7 @@ beforeAll(async () => {
   await loadFixtures();
   userId = (await register(owner, 'v7owner')).user.id;
   otherId = (await register(other, 'v7other')).user.id;
-  await db.user.update({ where: { id: userId }, data: { role: 'admin' } });
+  await db.user.update({ where: { id: userId }, data: { role: 'admin', emailVerified: true } });
   server = app.listen(0, '127.0.0.1');
   await once(server, 'listening');
 });
@@ -250,14 +250,14 @@ it('skips conditional steps, validates sections in isolation and keeps final sta
   );
 });
 it('merges a skipped guest once and inherits its completed choice without another forced flow', async () => {
-  const guest = request.agent(app),
+  const guest = request.agent(app).set('Origin', 'http://localhost:5173'),
     token = (await guest.get('/api/v1/onboarding').expect(200)).body.guestSessionId;
   await guest
     .put('/api/v1/onboarding/steps/display')
     .send({ data: { language: 'en', theme: 'dark' } })
     .expect(200);
   await guest.post('/api/v1/onboarding/skip').expect(200);
-  const auth = request.agent(app),
+  const auth = request.agent(app).set('Origin', 'http://localhost:5173'),
     email = `guest-${randomUUID()}@example.com`,
     result = await auth
       .post('/api/v1/auth/register')
@@ -276,7 +276,7 @@ it('merges a guest into an existing account without losing saved sections or rev
     .put('/api/v1/me/preferences')
     .send({ display: { theme: 'dark', language: 'et' }, markets: { watchlist: ['TAL1T'] } })
     .expect(200);
-  const guest = request.agent(app),
+  const guest = request.agent(app).set('Origin', 'http://localhost:5173'),
     token = (await guest.get('/api/v1/onboarding')).body.guestSessionId;
   await guest
     .put('/api/v1/onboarding/steps/display')

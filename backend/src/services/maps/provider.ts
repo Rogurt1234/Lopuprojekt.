@@ -5,6 +5,7 @@ import { recordUpstream } from '../monitoring.js';
 import { recordSource, sourceConfigured, type SourceId } from './sources.js';
 import { db } from '../../db/client.js';
 import { databaseWrite } from '../../db/write.js';
+import { publicFetch } from '../../lib/public-url.js';
 class RateLimit extends Error {
   constructor(public until: Date) {
     super('HTTP_429');
@@ -24,7 +25,8 @@ export async function sourceText(
   let last: unknown;
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
-      const response = await fetch(url, {
+      const response = await publicFetch(url, {
+        maxBytes: options.maxBytes ?? 5_000_000,
         method: options.method ?? 'GET',
         signal: AbortSignal.timeout(config.MAP_HTTP_TIMEOUT_MS),
         headers: {

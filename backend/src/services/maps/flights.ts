@@ -9,6 +9,7 @@ import { insideBox } from './geo.js';
 import type { BBox } from '../../api/v4-types.js';
 import type { Observation } from './store.js';
 import { replaceTraffic } from './traffic.js';
+import { publicFetch } from '../../lib/public-url.js';
 export function parseFlights(value: unknown, box: BBox = [-180, -90, 180, 90]): Observation[] {
   const data = z
     .object({ time: z.number(), states: z.array(z.array(z.unknown())).nullable() })
@@ -85,7 +86,7 @@ async function headers(): Promise<Record<string, string>> {
     return { Authorization: 'Bearer ' + authToken.value };
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
-      const r = await fetch(
+      const r = await publicFetch(
         'https://auth.opensky-network.org/auth/realms/opensky-network/protocol/openid-connect/token',
         {
           method: 'POST',
@@ -145,10 +146,14 @@ export async function flights(_input?: BBox) {
       if (!(await reserveFlightRequest())) throw new Error('RATE_BUDGET');
       for (let attempt = 0; attempt < 2; attempt++) {
         try {
-          const response = await fetch('https://opensky-network.org/api/states/all?extended=1', {
-            headers: await headers(),
-            signal: AbortSignal.timeout(config.MAP_HTTP_TIMEOUT_MS),
-          });
+          const response = await publicFetch(
+            'https://opensky-network.org/api/states/all?extended=1',
+            {
+              maxBytes: 25_000_000,
+              headers: await headers(),
+              signal: AbortSignal.timeout(config.MAP_HTTP_TIMEOUT_MS),
+            },
+          );
           if (response.status === 401) {
             authToken = undefined;
             if (!attempt) continue;

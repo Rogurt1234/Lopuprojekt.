@@ -2,9 +2,21 @@
 
 Generated from the runtime Zod route registry. Commands use Bash quoting; use `curl.exe` on Windows and JSON files with `--data-binary @body.json` if native quoting interferes.
 
-Start the real server with `npm run dev`, register using the example request, then log in with that account. Replace the example password before real use. `cookies.txt` stores the session. Replace `ARTICLE_ID` / `ID` with actual IDs from preceding GET/POST responses. Admin routes require an account listed in `ADMIN_EMAILS`. Web Push needs a real browser subscription and configured VAPID; it returns 503 while disabled. SMTP email is off by default. Use `dev:mock` only when fixtures are wanted.
+Start the real server with `npm run dev`, register using the example request, then log in with that account. Replace the example password before real use. `cookies.txt` stores the session. Replace `ARTICLE_ID` / `ID` with actual IDs from preceding GET/POST responses. Admin routes require verified email and an operator-granted role using admin:grant; eligibility is listed in `ADMIN_EMAILS`. Web Push needs a real browser subscription and configured VAPID; it returns 503 while disabled. SMTP email is off by default. Use `dev:mock` only when fixtures are wanted.
 
 For a display, save `deviceToken` from registration as `DEVICE_TOKEN` in your shell and replace `ID` in device paths with its `deviceId`. The phone uses account cookies to pair and edit settings. Replace code/token/action/scene IDs and the engagement timestamp with fresh values. Tariff creation examples intentionally overlap seeded current rows and return 409; use newly verified values and validity periods to publish a change. The release example needs a real approved HTTPS host, archive size and checksum before it can be accepted. Media is binary WebP and short links return a 302 Location; these are the two documented JSON exceptions.
+
+## GET /api/v1/admin/status
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/admin/status'
+```
+
+## GET /api/v1/admin/dead-letters
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/admin/dead-letters'
+```
 
 ## POST /api/v1/devices/register
 
@@ -21,7 +33,7 @@ curl -i -H "Authorization: Bearer $DEVICE_TOKEN" -X POST 'http://localhost:3001/
 ## POST /api/v1/devices/pair
 
 ```sh
-curl -i -b cookies.txt -c cookies.txt -X POST -H 'Content-Type: application/json' --data '{"code":"K7Q-4MP"}' 'http://localhost:3001/api/v1/devices/pair'
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST -H 'Content-Type: application/json' --data '{"code":"K7Q-4MP"}' 'http://localhost:3001/api/v1/devices/pair'
 ```
 
 ## GET /api/v1/devices/:id/status
@@ -33,19 +45,19 @@ curl -i -H "Authorization: Bearer $DEVICE_TOKEN" -X GET 'http://localhost:3001/a
 ## GET /api/v1/me/devices
 
 ```sh
-curl -i -b cookies.txt -c cookies.txt -X GET 'http://localhost:3001/api/v1/me/devices'
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/me/devices'
 ```
 
 ## PATCH /api/v1/me/devices/:id
 
 ```sh
-curl -i -b cookies.txt -c cookies.txt -X PATCH -H 'Content-Type: application/json' --data '{"name":"Köögi Hommik","room":"Köök"}' 'http://localhost:3001/api/v1/me/devices/ID'
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X PATCH -H 'Content-Type: application/json' --data '{"name":"Köögi Hommik","room":"Köök"}' 'http://localhost:3001/api/v1/me/devices/ID'
 ```
 
 ## DELETE /api/v1/me/devices/:id
 
 ```sh
-curl -i -b cookies.txt -c cookies.txt -X DELETE 'http://localhost:3001/api/v1/me/devices/ID'
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X DELETE 'http://localhost:3001/api/v1/me/devices/ID'
 ```
 
 ## GET /api/v1/devices/:id/display-settings
@@ -57,7 +69,7 @@ curl -i -H "Authorization: Bearer $DEVICE_TOKEN" -X GET 'http://localhost:3001/a
 ## PUT /api/v1/devices/:id/display-settings
 
 ```sh
-curl -i -b cookies.txt -c cookies.txt -X PUT -H 'Content-Type: application/json' --data '{"dayBrightness":80,"nightMode":{"brightness":10}}' 'http://localhost:3001/api/v1/devices/ID/display-settings'
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X PUT -H 'Content-Type: application/json' --data '{"dayBrightness":80,"nightMode":{"brightness":10}}' 'http://localhost:3001/api/v1/devices/ID/display-settings'
 ```
 
 ## GET /api/v1/devices/:id/feed
@@ -81,13 +93,13 @@ curl -i -H "Authorization: Bearer $DEVICE_TOKEN" -X POST -H 'Content-Type: appli
 ## GET /api/v1/admin/devices
 
 ```sh
-curl -i -b cookies.txt -c cookies.txt -X GET 'http://localhost:3001/api/v1/admin/devices'
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/admin/devices'
 ```
 
 ## POST /api/v1/devices/:id/actions
 
 ```sh
-curl -i -b cookies.txt -c cookies.txt -X POST -H 'Content-Type: application/json' --data '{"type":"identify"}' 'http://localhost:3001/api/v1/devices/ID/actions'
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST -H 'Content-Type: application/json' --data '{"type":"identify"}' 'http://localhost:3001/api/v1/devices/ID/actions'
 ```
 
 ## GET /api/v1/devices/:id/actions
@@ -111,19 +123,19 @@ curl -i -H "Authorization: Bearer $DEVICE_TOKEN" -X GET 'http://localhost:3001/a
 ## POST /api/v1/admin/device-releases
 
 ```sh
-curl -i -b cookies.txt -c cookies.txt -X POST -H 'Content-Type: application/json' --data '{"version":"7.0.1","channel":"stable","downloadUrl":"https://YOUR_APPROVED_UPDATE_HOST/hommik-7.0.1.tar.gz","sha256":"REPLACE_WITH_64_CHARACTER_SHA256","sizeBytes":1048576,"rolloutPercent":0}' 'http://localhost:3001/api/v1/admin/device-releases'
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST -H 'Content-Type: application/json' --data '{"version":"7.0.1","channel":"stable","downloadUrl":"https://YOUR_APPROVED_UPDATE_HOST/hommik-7.0.1.tar.gz","sha256":"REPLACE_WITH_64_CHARACTER_SHA256","sizeBytes":1048576,"rolloutPercent":0}' 'http://localhost:3001/api/v1/admin/device-releases'
 ```
 
 ## GET /api/v1/admin/device-releases
 
 ```sh
-curl -i -b cookies.txt -c cookies.txt -X GET 'http://localhost:3001/api/v1/admin/device-releases'
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/admin/device-releases'
 ```
 
 ## PATCH /api/v1/admin/device-releases/:id
 
 ```sh
-curl -i -b cookies.txt -c cookies.txt -X PATCH -H 'Content-Type: application/json' --data '{"rolloutPercent":10}' 'http://localhost:3001/api/v1/admin/device-releases/ID'
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X PATCH -H 'Content-Type: application/json' --data '{"rolloutPercent":10}' 'http://localhost:3001/api/v1/admin/device-releases/ID'
 ```
 
 ## GET /api/v1/media/:key.webp
@@ -141,55 +153,55 @@ curl -i -X GET 'http://localhost:3001/api/v1/s/SHORT_CODE'
 ## POST /api/v1/auth/verify-email
 
 ```sh
-curl -i -b cookies.txt -c cookies.txt -X POST -H 'Content-Type: application/json' --data '{"token":"EMAIL_TOKEN"}' 'http://localhost:3001/api/v1/auth/verify-email'
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST -H 'Content-Type: application/json' --data '{"token":"EMAIL_TOKEN"}' 'http://localhost:3001/api/v1/auth/verify-email'
 ```
 
 ## POST /api/v1/auth/resend-verification
 
 ```sh
-curl -i -b cookies.txt -c cookies.txt -X POST -H 'Content-Type: application/json' --data '{"email":"new.person@example.com"}' 'http://localhost:3001/api/v1/auth/resend-verification'
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST -H 'Content-Type: application/json' --data '{"email":"new.person@example.com"}' 'http://localhost:3001/api/v1/auth/resend-verification'
 ```
 
 ## POST /api/v1/auth/forgot
 
 ```sh
-curl -i -b cookies.txt -c cookies.txt -X POST -H 'Content-Type: application/json' --data '{"email":"new.person@example.com"}' 'http://localhost:3001/api/v1/auth/forgot'
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST -H 'Content-Type: application/json' --data '{"email":"new.person@example.com"}' 'http://localhost:3001/api/v1/auth/forgot'
 ```
 
 ## POST /api/v1/auth/reset
 
 ```sh
-curl -i -b cookies.txt -c cookies.txt -X POST -H 'Content-Type: application/json' --data '{"token":"RESET_TOKEN","password":"River-7!Cedar_Moss_39"}' 'http://localhost:3001/api/v1/auth/reset'
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST -H 'Content-Type: application/json' --data '{"token":"RESET_TOKEN","password":"River-7!Cedar_Moss_39"}' 'http://localhost:3001/api/v1/auth/reset'
 ```
 
 ## GET /api/v1/onboarding
 
 ```sh
-curl -i -b cookies.txt -c cookies.txt -X GET 'http://localhost:3001/api/v1/onboarding'
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/onboarding'
 ```
 
 ## PUT /api/v1/onboarding/steps/:stepId
 
 ```sh
-curl -i -b cookies.txt -c cookies.txt -X PUT -H 'Content-Type: application/json' --data '{"data":{"language":"et","theme":"dark"}}' 'http://localhost:3001/api/v1/onboarding/steps/display'
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X PUT -H 'Content-Type: application/json' --data '{"data":{"language":"et","theme":"dark"}}' 'http://localhost:3001/api/v1/onboarding/steps/display'
 ```
 
 ## POST /api/v1/onboarding/complete
 
 ```sh
-curl -i -b cookies.txt -c cookies.txt -X POST 'http://localhost:3001/api/v1/onboarding/complete'
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST 'http://localhost:3001/api/v1/onboarding/complete'
 ```
 
 ## POST /api/v1/onboarding/skip
 
 ```sh
-curl -i -b cookies.txt -c cookies.txt -X POST 'http://localhost:3001/api/v1/onboarding/skip'
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST 'http://localhost:3001/api/v1/onboarding/skip'
 ```
 
 ## POST /api/v1/onboarding/preview
 
 ```sh
-curl -i -b cookies.txt -c cookies.txt -X POST -H 'Content-Type: application/json' --data '{"preferences":{"news":{"regionBalance":60}}}' 'http://localhost:3001/api/v1/onboarding/preview'
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST -H 'Content-Type: application/json' --data '{"preferences":{"news":{"regionBalance":60}}}' 'http://localhost:3001/api/v1/onboarding/preview'
 ```
 
 ## GET /api/v1/catalog/features
@@ -231,13 +243,13 @@ curl -i -X GET 'http://localhost:3001/api/v1/cities/nearest?lat=59.437&lon=24.75
 ## GET /api/v1/me/export
 
 ```sh
-curl -i -b cookies.txt -c cookies.txt -X GET 'http://localhost:3001/api/v1/me/export'
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/me/export'
 ```
 
 ## DELETE /api/v1/me
 
 ```sh
-curl -i -b cookies.txt -c cookies.txt -X DELETE -H 'Content-Type: application/json' --data '{"password":"a-private-password-123"}' 'http://localhost:3001/api/v1/me'
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X DELETE -H 'Content-Type: application/json' --data '{"password":"a-private-password-123"}' 'http://localhost:3001/api/v1/me'
 ```
 
 ## GET /api/v1/presets
@@ -255,13 +267,13 @@ curl -i -X GET 'http://localhost:3001/api/v1/chokepoints'
 ## GET /api/v1/me/energy-settings
 
 ```sh
-curl -i -b cookies.txt -c cookies.txt -X GET 'http://localhost:3001/api/v1/me/energy-settings'
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/me/energy-settings'
 ```
 
 ## PUT /api/v1/me/energy-settings
 
 ```sh
-curl -i -b cookies.txt -c cookies.txt -X PUT -H 'Content-Type: application/json' --data '{"operator":"elektrilevi","package":"vork-2","fuseAmps":25,"monthlyConsumptionKwh":250}' 'http://localhost:3001/api/v1/me/energy-settings'
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X PUT -H 'Content-Type: application/json' --data '{"operator":"elektrilevi","package":"vork-2","fuseAmps":25,"monthlyConsumptionKwh":250}' 'http://localhost:3001/api/v1/me/energy-settings'
 ```
 
 ## GET /api/v1/electricity/tariffs
@@ -273,13 +285,13 @@ curl -i -X GET 'http://localhost:3001/api/v1/electricity/tariffs'
 ## POST /api/v1/admin/tariffs/components
 
 ```sh
-curl -i -b cookies.txt -c cookies.txt -X POST -H 'Content-Type: application/json' --data '{"code":"renewable","name_et":"Taastuvenergia tasu","name_en":"Renewable energy fee","unit":"c/kWh","valueExVat":0.84,"validFrom":"2025-12-31T22:00:00Z","validTo":"2026-12-31T22:00:00Z","sourceUrl":"https://www.elering.ee/taastuvenergia-tasu"}' 'http://localhost:3001/api/v1/admin/tariffs/components'
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST -H 'Content-Type: application/json' --data '{"code":"renewable","name_et":"Taastuvenergia tasu","name_en":"Renewable energy fee","unit":"c/kWh","valueExVat":0.84,"validFrom":"2025-12-31T22:00:00Z","validTo":"2026-12-31T22:00:00Z","sourceUrl":"https://www.elering.ee/taastuvenergia-tasu"}' 'http://localhost:3001/api/v1/admin/tariffs/components'
 ```
 
 ## POST /api/v1/admin/tariffs/network
 
 ```sh
-curl -i -b cookies.txt -c cookies.txt -X POST -H 'Content-Type: application/json' --data '{"operator":"elektrilevi","operatorName":"Elektrilevi","package":"vork-2","packageName":"Võrk 2","dayRate":6.07,"nightRate":3.51,"peakRate":null,"weekendPeakRate":null,"monthlyFee":[{"phaseCount":3,"fromAmps":25,"toAmps":25,"fixedEur":9.83,"perAmpEur":0}],"rules":{"timezone":"Europe/Tallinn","day":[{"months":[1,2,3,4,5,6,7,8,9,10,11,12],"weekdays":[1,2,3,4,5],"from":"07:00","to":"22:00","clock":"local","holidays":false}],"peak":[],"weekendPeak":[]},"validFrom":"2026-05-31T21:00:00Z","validTo":null,"sourceUrl":"https://www.elektrilevi.ee/et/hinnakirjad","approvedSourceUrl":"https://www.konkurentsiamet.ee/"}' 'http://localhost:3001/api/v1/admin/tariffs/network'
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST -H 'Content-Type: application/json' --data '{"operator":"elektrilevi","operatorName":"Elektrilevi","package":"vork-2","packageName":"Võrk 2","dayRate":6.07,"nightRate":3.51,"peakRate":null,"weekendPeakRate":null,"monthlyFee":[{"phaseCount":3,"fromAmps":25,"toAmps":25,"fixedEur":9.83,"perAmpEur":0}],"rules":{"timezone":"Europe/Tallinn","day":[{"months":[1,2,3,4,5,6,7,8,9,10,11,12],"weekdays":[1,2,3,4,5],"from":"07:00","to":"22:00","clock":"local","holidays":false}],"peak":[],"weekendPeak":[]},"validFrom":"2026-05-31T21:00:00Z","validTo":null,"sourceUrl":"https://www.elektrilevi.ee/et/hinnakirjad","approvedSourceUrl":"https://www.konkurentsiamet.ee/"}' 'http://localhost:3001/api/v1/admin/tariffs/network'
 ```
 
 ## GET /api/v1/electricity/monthly-estimate
@@ -363,43 +375,43 @@ curl -i -X GET 'http://localhost:3001/api/v1/signals/macro?region=ee'
 ## GET /api/v1/me/alert-rules
 
 ```sh
-curl -i -b cookies.txt -c cookies.txt -X GET 'http://localhost:3001/api/v1/me/alert-rules'
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/me/alert-rules'
 ```
 
 ## POST /api/v1/me/alert-rules
 
 ```sh
-curl -i -b cookies.txt -c cookies.txt -X POST -H 'Content-Type: application/json' --data '{"type":"layer","params":{"layer":"earthquakes","bbox":[20,53,32,66]},"minSeverity":60}' 'http://localhost:3001/api/v1/me/alert-rules'
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST -H 'Content-Type: application/json' --data '{"type":"layer","params":{"layer":"earthquakes","bbox":[20,53,32,66]},"minSeverity":60}' 'http://localhost:3001/api/v1/me/alert-rules'
 ```
 
 ## PUT /api/v1/me/alert-rules
 
 ```sh
-curl -i -b cookies.txt -c cookies.txt -X PUT -H 'Content-Type: application/json' --data '{"id":"RULE_ID","enabled":false}' 'http://localhost:3001/api/v1/me/alert-rules'
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X PUT -H 'Content-Type: application/json' --data '{"id":"RULE_ID","enabled":false}' 'http://localhost:3001/api/v1/me/alert-rules'
 ```
 
 ## DELETE /api/v1/me/alert-rules
 
 ```sh
-curl -i -b cookies.txt -c cookies.txt -X DELETE -H 'Content-Type: application/json' --data '{"id":"RULE_ID"}' 'http://localhost:3001/api/v1/me/alert-rules'
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X DELETE -H 'Content-Type: application/json' --data '{"id":"RULE_ID"}' 'http://localhost:3001/api/v1/me/alert-rules'
 ```
 
 ## PUT /api/v1/me/alert-rules/:id
 
 ```sh
-curl -i -b cookies.txt -c cookies.txt -X PUT -H 'Content-Type: application/json' --data '{"enabled":true}' 'http://localhost:3001/api/v1/me/alert-rules/ID'
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X PUT -H 'Content-Type: application/json' --data '{"enabled":true}' 'http://localhost:3001/api/v1/me/alert-rules/ID'
 ```
 
 ## DELETE /api/v1/me/alert-rules/:id
 
 ```sh
-curl -i -b cookies.txt -c cookies.txt -X DELETE 'http://localhost:3001/api/v1/me/alert-rules/ID'
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X DELETE 'http://localhost:3001/api/v1/me/alert-rules/ID'
 ```
 
 ## POST /api/v1/me/notifications/:id/read
 
 ```sh
-curl -i -b cookies.txt -c cookies.txt -X POST 'http://localhost:3001/api/v1/me/notifications/ID/read'
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST 'http://localhost:3001/api/v1/me/notifications/ID/read'
 ```
 
 ## GET /api/v1/timeline/summary
@@ -471,25 +483,25 @@ curl -i -X GET 'http://localhost:3001/api/v1/markets/AAPL/profile'
 ## GET /api/v1/admin/feeds
 
 ```sh
-curl -i -b cookies.txt -c cookies.txt -X GET 'http://localhost:3001/api/v1/admin/feeds'
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/admin/feeds'
 ```
 
 ## GET /api/v1/me/news-filters
 
 ```sh
-curl -i -b cookies.txt -c cookies.txt -X GET 'http://localhost:3001/api/v1/me/news-filters'
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/me/news-filters'
 ```
 
 ## POST /api/v1/me/news-filters
 
 ```sh
-curl -i -b cookies.txt -c cookies.txt -X POST -H 'Content-Type: application/json' --data '{"kind":"keyword","value":"horoskoop"}' 'http://localhost:3001/api/v1/me/news-filters'
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST -H 'Content-Type: application/json' --data '{"kind":"keyword","value":"horoskoop"}' 'http://localhost:3001/api/v1/me/news-filters'
 ```
 
 ## DELETE /api/v1/me/news-filters/:id
 
 ```sh
-curl -i -b cookies.txt -c cookies.txt -X DELETE 'http://localhost:3001/api/v1/me/news-filters/ID'
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X DELETE 'http://localhost:3001/api/v1/me/news-filters/ID'
 ```
 
 ## GET /api/v1/dashboard
@@ -645,181 +657,193 @@ curl -i -X GET 'http://localhost:3001/api/v1/push/key'
 ## POST /api/v1/auth/register
 
 ```sh
-curl -i -b cookies.txt -c cookies.txt -X POST -H 'Content-Type: application/json' --data '{"email":"new.person@example.com","password":"a-private-password-123","displayName":"Mari"}' 'http://localhost:3001/api/v1/auth/register'
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST -H 'Content-Type: application/json' --data '{"email":"new.person@example.com","password":"a-private-password-123","displayName":"Mari"}' 'http://localhost:3001/api/v1/auth/register'
 ```
 
 ## POST /api/v1/auth/login
 
 ```sh
-curl -i -b cookies.txt -c cookies.txt -X POST -H 'Content-Type: application/json' --data '{"email":"new.person@example.com","password":"a-private-password-123"}' 'http://localhost:3001/api/v1/auth/login'
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST -H 'Content-Type: application/json' --data '{"email":"new.person@example.com","password":"a-private-password-123"}' 'http://localhost:3001/api/v1/auth/login'
 ```
 
 ## POST /api/v1/auth/logout
 
 ```sh
-curl -i -b cookies.txt -c cookies.txt -X POST 'http://localhost:3001/api/v1/auth/logout'
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST 'http://localhost:3001/api/v1/auth/logout'
 ```
 
 ## GET /api/v1/auth/me
 
 ```sh
-curl -i -b cookies.txt -c cookies.txt -X GET 'http://localhost:3001/api/v1/auth/me'
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/auth/me'
 ```
 
 ## GET /api/v1/me/preferences
 
 ```sh
-curl -i -b cookies.txt -c cookies.txt -X GET 'http://localhost:3001/api/v1/me/preferences'
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/me/preferences'
 ```
 
 ## PUT /api/v1/me/preferences
 
 ```sh
-curl -i -b cookies.txt -c cookies.txt -X PUT -H 'Content-Type: application/json' --data '{"language":"et","readingHistoryEnabled":true,"digestEmailEnabled":false,"layout":["electricity","news","weather"]}' 'http://localhost:3001/api/v1/me/preferences'
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X PUT -H 'Content-Type: application/json' --data '{"language":"et","readingHistoryEnabled":true,"digestEmailEnabled":false,"layout":["electricity","news","weather"]}' 'http://localhost:3001/api/v1/me/preferences'
 ```
 
 ## GET /api/v1/me/saved
 
 ```sh
-curl -i -b cookies.txt -c cookies.txt -X GET 'http://localhost:3001/api/v1/me/saved'
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/me/saved'
 ```
 
 ## POST /api/v1/me/saved
 
 ```sh
-curl -i -b cookies.txt -c cookies.txt -X POST -H 'Content-Type: application/json' --data '{"articleId":"ARTICLE_ID"}' 'http://localhost:3001/api/v1/me/saved'
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST -H 'Content-Type: application/json' --data '{"articleId":"ARTICLE_ID"}' 'http://localhost:3001/api/v1/me/saved'
 ```
 
 ## DELETE /api/v1/me/saved/:articleId
 
 ```sh
-curl -i -b cookies.txt -c cookies.txt -X DELETE 'http://localhost:3001/api/v1/me/saved/ARTICLE_ID'
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X DELETE 'http://localhost:3001/api/v1/me/saved/ARTICLE_ID'
 ```
 
 ## GET /api/v1/me/alerts
 
 ```sh
-curl -i -b cookies.txt -c cookies.txt -X GET 'http://localhost:3001/api/v1/me/alerts'
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/me/alerts'
 ```
 
 ## POST /api/v1/me/alerts
 
 ```sh
-curl -i -b cookies.txt -c cookies.txt -X POST -H 'Content-Type: application/json' --data '{"thresholdCentsKwhWithVat":5,"enabled":true}' 'http://localhost:3001/api/v1/me/alerts'
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST -H 'Content-Type: application/json' --data '{"thresholdCentsKwhWithVat":5,"enabled":true}' 'http://localhost:3001/api/v1/me/alerts'
 ```
 
 ## DELETE /api/v1/me/alerts/:id
 
 ```sh
-curl -i -b cookies.txt -c cookies.txt -X DELETE 'http://localhost:3001/api/v1/me/alerts/ID'
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X DELETE 'http://localhost:3001/api/v1/me/alerts/ID'
 ```
 
 ## GET /api/v1/me/notifications
 
 ```sh
-curl -i -b cookies.txt -c cookies.txt -X GET 'http://localhost:3001/api/v1/me/notifications'
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/me/notifications'
 ```
 
 ## PATCH /api/v1/me/notifications/:id
 
 ```sh
-curl -i -b cookies.txt -c cookies.txt -X PATCH -H 'Content-Type: application/json' --data '{"read":true}' 'http://localhost:3001/api/v1/me/notifications/ID'
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X PATCH -H 'Content-Type: application/json' --data '{"read":true}' 'http://localhost:3001/api/v1/me/notifications/ID'
 ```
 
 ## POST /api/v1/me/push-subscriptions
 
 ```sh
-curl -i -b cookies.txt -c cookies.txt -X POST -H 'Content-Type: application/json' --data '{"endpoint":"https://fcm.googleapis.com/fcm/send/REAL_BROWSER_ENDPOINT","keys":{"p256dh":"REAL_BROWSER_P256DH_KEY","auth":"REAL_BROWSER_AUTH_KEY"}}' 'http://localhost:3001/api/v1/me/push-subscriptions'
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST -H 'Content-Type: application/json' --data '{"endpoint":"https://fcm.googleapis.com/fcm/send/REAL_BROWSER_ENDPOINT","keys":{"p256dh":"REAL_BROWSER_P256DH_KEY","auth":"REAL_BROWSER_AUTH_KEY"}}' 'http://localhost:3001/api/v1/me/push-subscriptions'
 ```
 
 ## DELETE /api/v1/me/push-subscriptions/:id
 
 ```sh
-curl -i -b cookies.txt -c cookies.txt -X DELETE 'http://localhost:3001/api/v1/me/push-subscriptions/ID'
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X DELETE 'http://localhost:3001/api/v1/me/push-subscriptions/ID'
 ```
 
 ## GET /api/v1/me/portfolio
 
 ```sh
-curl -i -b cookies.txt -c cookies.txt -X GET 'http://localhost:3001/api/v1/me/portfolio'
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/me/portfolio'
 ```
 
 ## POST /api/v1/me/portfolio
 
 ```sh
-curl -i -b cookies.txt -c cookies.txt -X POST -H 'Content-Type: application/json' --data '{"symbol":"AAPL","quantity":2,"buyPrice":150,"currency":"USD","boughtAt":"2026-01-05"}' 'http://localhost:3001/api/v1/me/portfolio'
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST -H 'Content-Type: application/json' --data '{"symbol":"AAPL","quantity":2,"buyPrice":150,"currency":"USD","boughtAt":"2026-01-05"}' 'http://localhost:3001/api/v1/me/portfolio'
 ```
 
 ## PUT /api/v1/me/portfolio/:id
 
 ```sh
-curl -i -b cookies.txt -c cookies.txt -X PUT -H 'Content-Type: application/json' --data '{"quantity":3}' 'http://localhost:3001/api/v1/me/portfolio/ID'
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X PUT -H 'Content-Type: application/json' --data '{"quantity":3}' 'http://localhost:3001/api/v1/me/portfolio/ID'
 ```
 
 ## DELETE /api/v1/me/portfolio/:id
 
 ```sh
-curl -i -b cookies.txt -c cookies.txt -X DELETE 'http://localhost:3001/api/v1/me/portfolio/ID'
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X DELETE 'http://localhost:3001/api/v1/me/portfolio/ID'
 ```
 
 ## GET /api/v1/me/stops
 
 ```sh
-curl -i -b cookies.txt -c cookies.txt -X GET 'http://localhost:3001/api/v1/me/stops'
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/me/stops'
 ```
 
 ## POST /api/v1/me/stops
 
 ```sh
-curl -i -b cookies.txt -c cookies.txt -X POST -H 'Content-Type: application/json' --data '{"stopId":"1627"}' 'http://localhost:3001/api/v1/me/stops'
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST -H 'Content-Type: application/json' --data '{"stopId":"1627"}' 'http://localhost:3001/api/v1/me/stops'
 ```
 
 ## DELETE /api/v1/me/stops/:stopId
 
 ```sh
-curl -i -b cookies.txt -c cookies.txt -X DELETE 'http://localhost:3001/api/v1/me/stops/1627'
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X DELETE 'http://localhost:3001/api/v1/me/stops/1627'
 ```
 
 ## GET /api/v1/me/digest/today
 
 ```sh
-curl -i -b cookies.txt -c cookies.txt -X GET 'http://localhost:3001/api/v1/me/digest/today'
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/me/digest/today'
 ```
 
 ## POST /api/v1/me/history
 
 ```sh
-curl -i -b cookies.txt -c cookies.txt -X POST -H 'Content-Type: application/json' --data '{"articleId":"ARTICLE_ID"}' 'http://localhost:3001/api/v1/me/history'
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST -H 'Content-Type: application/json' --data '{"articleId":"ARTICLE_ID"}' 'http://localhost:3001/api/v1/me/history'
 ```
 
 ## GET /api/v1/me/history
 
 ```sh
-curl -i -b cookies.txt -c cookies.txt -X GET 'http://localhost:3001/api/v1/me/history'
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/me/history'
 ```
 
 ## DELETE /api/v1/me/history
 
 ```sh
-curl -i -b cookies.txt -c cookies.txt -X DELETE 'http://localhost:3001/api/v1/me/history'
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X DELETE 'http://localhost:3001/api/v1/me/history'
 ```
 
 ## GET /api/v1/me/recommendations
 
 ```sh
-curl -i -b cookies.txt -c cookies.txt -X GET 'http://localhost:3001/api/v1/me/recommendations'
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/me/recommendations'
 ```
 
 ## GET /api/v1/admin/jobs
 
 ```sh
-curl -i -b cookies.txt -c cookies.txt -X GET 'http://localhost:3001/api/v1/admin/jobs'
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/admin/jobs'
 ```
 
 ## GET /health
 
 ```sh
 curl -i 'http://localhost:3001/health'
+```
+
+## GET /live
+
+```sh
+curl -i 'http://localhost:3001/live'
+```
+
+## GET /ready
+
+```sh
+curl -i 'http://localhost:3001/ready'
 ```
 
 ## GET /api/openapi.json
@@ -832,4 +856,10 @@ curl -i 'http://localhost:3001/api/openapi.json'
 
 ```sh
 curl -i 'http://localhost:3001/api/docs/'
+```
+
+## GET /metrics
+
+```sh
+curl -i -H "Authorization: Bearer $METRICS_TOKEN" 'http://localhost:3001/metrics'
 ```

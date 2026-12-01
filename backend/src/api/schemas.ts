@@ -1,3 +1,5 @@
+import { createContractMiddleware } from './contract.js';
+import { createOpenApiDocument } from './openapi.js';
 import { articleSchema } from './article.js';
 import { v3Endpoints, eventSchema } from './v3-schemas.js';
 import { configureSceneSchemas, newsSceneDataSchema } from './device-types.js';
@@ -5,6 +7,7 @@ import { v4Endpoints } from './v4-schemas.js';
 import { v5Endpoints } from './v5-schemas.js';
 import { v6Endpoints } from './v6-schemas.js';
 import { v7Endpoints } from './v7-schemas.js';
+import { v8Operations } from './v8-operations.js';
 import {
   userSchema,
   preferencesDocumentSchema,
@@ -20,9 +23,6 @@ import {
 } from './energy-types.js';
 import { notificationSchema, sourceHealthSchema } from './v4-types.js';
 import { z } from 'zod';
-import type { RequestHandler } from 'express';
-import { logger } from '../logger.js';
-import { AppError } from '../lib/errors.js';
 import { panelSchema, topicSchema } from '../validation.js';
 const object = <T extends z.ZodRawShape>(shape: T) => z.object(shape).strict();
 const timestamp = z.iso.datetime({ offset: true }),
@@ -217,6 +217,7 @@ const empty = object({}),
   limit = z.coerce.number().int().min(1).max(100).optional(),
   day = z.enum(['today', 'tomorrow']).optional();
 export const endpoints: Endpoint[] = [
+  ...v8Operations,
   ...v7Endpoints,
   ...v6Endpoints,
   ...v5Endpoints,
@@ -721,7 +722,7 @@ export const endpoints: Endpoint[] = [
           name: text,
           startedAt: timestamp,
           finishedAt: timestamp.nullable(),
-          status: z.enum(['running', 'success', 'failed']),
+          status: z.enum(['running', 'success', 'failed', 'skipped']),
           trigger: z.enum(['manual', 'startup', 'cron', 'audit']),
           error: text.nullable(),
         }),
@@ -758,161 +759,6 @@ configureSceneSchemas({
     macro: sceneResponse('/signals/macro').nullable(),
   }),
 });
-const matcher = (path: string) => new RegExp('^' + path.replace(/:[A-Za-z]+/g, '[^/]+') + '/?$');
-const routes = endpoints.map((endpoint) => ({ ...endpoint, matcher: matcher(endpoint.path) }));
-export const contractMiddleware: RequestHandler = (req, res, next) => {
-  const endpoint = routes.find(
-    (item) => item.method === req.method.toLowerCase() && item.matcher.test(req.path),
-  );
-  if (!endpoint) {
-    next();
-    return;
-  }
-  (endpoint.query ?? empty).parse(req.query);
-  if (endpoint.body) endpoint.body.parse(req.body);
-  const json = res.json.bind(res);
-  res.json = (body: unknown) => {
-    if (res.statusCode < 400 && endpoint.response) {
-      const parsed = endpoint.response.safeParse(body);
-      if (!parsed.success) {
-        logger.error(
-          { path: req.path, issues: parsed.error.issues },
-          'Response contract violation',
-        );
-        throw new AppError(500, 'RESPONSE_SCHEMA_ERROR', 'Unexpected response from the server.');
-      }
-      return json(parsed.data);
-    }
-    return json(body);
-  };
-  next();
-};
-const jsonSchema = (schema: z.ZodType) => z.toJSONSchema(schema, { target: 'draft-2020-12' });
-export function openApiDocument() {
-  const paths: Record<string, Record<string, unknown>> = {};
-  for (const endpoint of endpoints) {
-    const path = '/api/v1' + endpoint.path.replace(/:([A-Za-z]+)/g, '{$1}'),
-      parameters: Record<string, unknown>[] = [];
-    for (const match of endpoint.path.matchAll(/:([A-Za-z]+)/g))
-      parameters.push({ name: match[1], in: 'path', required: true, schema: { type: 'string' } });
-    if (endpoint.query) {
-      const schema = jsonSchema(endpoint.query);
-      for (const [name, value] of Object.entries(schema.properties ?? {}))
-        parameters.push({
-          name,
-          in: 'query',
-          required: (schema.required ?? []).includes(name),
-          schema: value,
-        });
-    }
-    paths[path] ??= {};
-    paths[path]![endpoint.method] = {
-      summary: `${endpoint.method.toUpperCase()} ${endpoint.path}`,
-      tags: [endpoint.path.split('/')[1]],
-      parameters,
-      ...(endpoint.auth
-        ? { security: [{ cookieSession: [] }] }
-        : endpoint.path.startsWith('/devices/') && endpoint.path !== '/devices/register'
-          ? {
-              security: [
-                { deviceToken: [] },
-                ...(endpoint.path.endsWith('/display-settings') ? [{ cookieSession: [] }] : []),
-              ],
-            }
-          : {}),
-      ...(endpoint.body
-        ? {
-            requestBody: {
-              required: !endpoint.body.isOptional(),
-              content: { 'application/json': { schema: jsonSchema(endpoint.body) } },
-            },
-          }
-        : {}),
-      responses: {
-        [endpoint.status ?? 200]: {
-          description: 'Success',
-          ...(endpoint.response
-            ? { content: { 'application/json': { schema: jsonSchema(endpoint.response) } } }
-            : {}),
-        },
-        '400': { description: 'Validation error' },
-        '401': { description: 'Authentication required' },
-        '403': { description: 'Forbidden' },
-        '429': { description: 'Rate limited' },
-        '503': { description: 'Upstream unavailable' },
-      },
-    };
-    if (endpoint.stream) {
-      const streamOperation = paths[path]![endpoint.method] as {
-        responses: Record<string, unknown>;
-      };
-      streamOperation.responses['200'] = {
-        description: 'Server-Sent Events with durable Last-Event-ID replay; heartbeat every 25s',
-        content: { 'text/event-stream': { schema: { type: 'string' } } },
-      };
-    }
-    const operation = paths[path]![endpoint.method] as {
-      description?: string;
-      responses: Record<string, unknown>;
-    };
-    if (endpoint.admin) operation.description = 'Requires an administrator session.';
-    if (endpoint.path === '/media/:key.webp')
-      operation.responses['200'] = {
-        description: 'Resized publisher image',
-        content: { 'image/webp': { schema: { type: 'string', format: 'binary' } } },
-      };
-    if (endpoint.path === '/s/:code')
-      operation.responses['302'] = {
-        description: 'Redirect to the original article',
-        headers: {
-          Location: {
-            description: 'Original publisher URL',
-            schema: { type: 'string', format: 'uri' },
-          },
-        },
-      };
-    for (const [status, description] of Object.entries({
-      '400': 'Validation error',
-      '401': 'Authentication required',
-      '403': 'Forbidden',
-      '404': 'Not found',
-      '409': 'Conflict',
-      '413': 'Request body too large',
-      '429': 'Rate limited',
-      '500': 'Internal error',
-      '503': 'Upstream unavailable',
-    }))
-      operation.responses[status] = {
-        description,
-        content: { 'application/json': { schema: { $ref: '#/components/schemas/Error' } } },
-      };
-    if (endpoint.path === '/me/history' && endpoint.method === 'post')
-      operation.responses['204'] = { description: 'Tracking disabled; nothing recorded' };
-  }
-  const healthContent = { 'application/json': { schema: jsonSchema(healthSchema) } };
-  paths['/health'] = {
-    get: {
-      summary: 'Database, upstream and job health',
-      responses: {
-        '200': {
-          description: 'Database reachable; upstream status may be degraded',
-          content: healthContent,
-        },
-        '503': { description: 'Database unavailable', content: healthContent },
-      },
-    },
-  };
-  return {
-    openapi: '3.1.0',
-    info: { title: 'Hommik API', version: '7.0.0' },
-    servers: [{ url: '/' }],
-    components: {
-      schemas: { Error: jsonSchema(errorResponseSchema) },
-      securitySchemes: {
-        cookieSession: { type: 'apiKey', in: 'cookie', name: 'hommik_session' },
-        deviceToken: { type: 'http', scheme: 'bearer', bearerFormat: 'Hommik device token' },
-      },
-    },
-    paths,
-  };
-}
+export const contractMiddleware = createContractMiddleware(endpoints);
+export const openApiDocument = () =>
+  createOpenApiDocument(endpoints, healthSchema, errorResponseSchema);

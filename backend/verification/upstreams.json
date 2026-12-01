@@ -1,36 +1,36 @@
 {
-  "checkedAt": "2026-11-29T14:12:00.353Z",
+  "checkedAt": "2026-12-01T06:47:17.044Z",
   "results": [
     {
       "name": "weather",
       "url": "https://api.open-meteo.com/v1/forecast?latitude=59.437&longitude=24.7536&current=temperature_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m,wind_direction_10m&hourly=temperature_2m,precipitation_probability,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,weather_code,sunrise,sunset&wind_speed_unit=ms&timezone=Europe%2FTallinn&forecast_days=7",
       "status": 200,
       "contentType": "application/json; charset=utf-8",
-      "bytes": 6186,
-      "sample": "{\"latitude\":59.439518,\"longitude\":24.75708,\"generationtime_ms\":0.3656148910522461,\"utc_offset_seconds\":7200,\"timezone\":\"Europe/Tallinn\",\"timezone_abbr"
+      "bytes": 6211,
+      "sample": "{\"latitude\":59.439518,\"longitude\":24.75708,\"generationtime_ms\":0.31876564025878906,\"utc_offset_seconds\":7200,\"timezone\":\"Europe/Tallinn\",\"timezone_abb"
     },
     {
       "name": "electricity",
-      "url": "https://dashboard.elering.ee/api/nps/price?start=2026-11-29T00%3A00%3A00.000Z&end=2026-12-01T00%3A00%3A00.000Z",
+      "url": "https://dashboard.elering.ee/api/nps/price?start=2026-12-01T00%3A00%3A00.000Z&end=2026-12-03T00%3A00%3A00.000Z",
       "status": 200,
       "contentType": "application/json",
-      "bytes": 31473,
-      "sample": "{\"success\":true,\"data\":{\"ee\":[{\"timestamp\":1795910400,\"price\":109.1000},{\"timestamp\":1795911300,\"price\":108.4400},{\"timestamp\":1795912200,\"price\":107."
+      "bytes": 15382,
+      "sample": "{\"success\":true,\"data\":{\"ee\":[{\"timestamp\":1796083200,\"price\":96.6800},{\"timestamp\":1796084100,\"price\":84.0500},{\"timestamp\":1796085000,\"price\":83.200"
     },
     {
       "name": "currency",
       "url": "https://api.frankfurter.dev/v1/latest?base=EUR&symbols=USD,GBP,SEK,NOK,PLN",
       "status": 200,
       "contentType": "application/json; charset=utf-8",
-      "bytes": 123,
-      "sample": "{\"amount\":1.0,\"base\":\"EUR\",\"date\":\"2026-11-27\",\"rates\":{\"GBP\":0.83504,\"NOK\":10.685,\"PLN\":4.4678,\"SEK\":11.208,\"USD\":1.0957}}"
+      "bytes": 122,
+      "sample": "{\"amount\":1.0,\"base\":\"EUR\",\"date\":\"2026-11-30\",\"rates\":{\"GBP\":0.8349,\"NOK\":10.7135,\"PLN\":4.474,\"SEK\":11.232,\"USD\":1.0894}}"
     },
     {
       "name": "errEn",
       "url": "https://news.err.ee/rss",
       "status": 200,
       "contentType": "application/xml; charset=utf-8",
-      "bytes": 35455,
+      "bytes": 35702,
       "sample": "<?xml version=\"1.0\" encoding=\"utf-8\"?><?xml-stylesheet type=\"text/xsl\" href=\"https://news.err.ee/xsl\"?><rss xmlns:media=\"http://search.yahoo.com/mrss/"
     },
     {
@@ -38,23 +38,23 @@
       "url": "https://www.err.ee/rss",
       "status": 200,
       "contentType": "application/xml; charset=utf-8",
-      "bytes": 35110,
+      "bytes": 35068,
       "sample": "<?xml version=\"1.0\" encoding=\"utf-8\"?><?xml-stylesheet type=\"text/xsl\" href=\"https://www.err.ee/xsl\"?><rss xmlns:media=\"http://search.yahoo.com/mrss/\""
     },
     {
       "name": "currencyHistory",
-      "url": "https://api.frankfurter.dev/v1/2026-11-22?base=EUR&symbols=USD,GBP,SEK,NOK,PLN",
+      "url": "https://api.frankfurter.dev/v1/2026-11-24?base=EUR&symbols=USD,GBP,SEK,NOK,PLN",
       "status": 200,
       "contentType": "application/json; charset=utf-8",
-      "bytes": 123,
-      "sample": "{\"amount\":1.0,\"base\":\"EUR\",\"date\":\"2026-11-20\",\"rates\":{\"GBP\":0.83735,\"NOK\":10.718,\"PLN\":4.4583,\"SEK\":11.2125,\"USD\":1.099}}"
+      "bytes": 121,
+      "sample": "{\"amount\":1.0,\"base\":\"EUR\",\"date\":\"2026-11-24\",\"rates\":{\"GBP\":0.837,\"NOK\":10.735,\"PLN\":4.4599,\"SEK\":11.221,\"USD\":1.0963}}"
     },
     {
       "name": "postimees",
       "url": "https://www.postimees.ee/rss",
       "status": 200,
       "contentType": "application/xml; charset=utf-8",
-      "bytes": 20370,
+      "bytes": 21482,
       "sample": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<rss version=\"2.0\" xmlns:atom=\"http://www.w3.org/2005/Atom\"><channel><atom:link href=\"https://www.postimees.ee/"
     },
     {
@@ -62,7 +62,7 @@
       "url": "https://api.delfi.ee/content-api-feed-exporter/v1/xml?channel[]=077cde60-2055-11ec-9724-0242c0a88502",
       "status": 200,
       "contentType": "application/xml; charset=utf-8",
-      "bytes": 196889,
+      "bytes": 216501,
       "sample": "<rss xmlns:media=\"http://search.yahoo.com/mrss/\" xmlns:delfi=\"http://delfi.ee/\" xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:dc=\"http://purl.org/dc/"
     },
     {
@@ -78,7 +78,7 @@
       "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
       "status": 200,
       "contentType": "text/xml; charset=utf-8",
-      "bytes": 16773,
+      "bytes": 17508,
       "sample": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><rss xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:content=\"http://purl.org/rss/1.0/modules/content/\" xmlns:"
     },
     {
@@ -102,15 +102,15 @@
       "url": "https://www.alphavantage.co/query?function=GLOBAL_QUOTE&symbol=IBM&apikey=demo",
       "status": 200,
       "contentType": "application/json",
-      "bytes": 383,
-      "sample": "{\n    \"Global Quote\": {\n        \"01. symbol\": \"IBM\",\n        \"02. open\": \"245.6200\",\n        \"03. high\": \"248.9400\",\n        \"04. low\": \"244.2700\",\n  "
+      "bytes": 385,
+      "sample": "{\n    \"Global Quote\": {\n        \"01. symbol\": \"IBM\",\n        \"02. open\": \"247.0000\",\n        \"03. high\": \"248.7100\",\n        \"04. low\": \"245.0500\",\n  "
     },
     {
       "name": "baltic",
       "url": "https://nasdaqbaltic.com/statistics/en/shares",
       "status": 200,
       "contentType": "text/html; charset=UTF-8",
-      "bytes": 216941,
+      "bytes": 216945,
       "sample": "\n<!DOCTYPE html>\n<!--[if IE 8 ]><html class=\"no-js oldie ie8\"> <![endif]-->\n<!--[if IE 9 ]><html class=\"no-js oldie ie9\"> <![endif]-->\n<!--[if (gte IE"
     },
     {
@@ -118,7 +118,7 @@
       "url": "https://www.stat.ee/nimed/NIMEPAEVAD",
       "status": 200,
       "contentType": "text/html; charset=UTF-8",
-      "bytes": 137009,
+      "bytes": 137070,
       "sample": "<!doctype html>\n<html lang=\"et\" class=\"no-js\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"description\" content=\"Nimede statistika\">\n  <meta name=\"v"
     }
   ]

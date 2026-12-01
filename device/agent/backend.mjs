@@ -2,6 +2,7 @@ import { EventEmitter } from "node:events";
 import { setTimeout as delay } from "node:timers/promises";
 import { OfflineCache } from "./cache.mjs";
 import path from "node:path";
+import { responseJson } from "./http.mjs";
 export class Backend extends EventEmitter {
   constructor(config, state, { fetcher = fetch, clock = Date.now } = {}) {
     super();
@@ -20,11 +21,17 @@ export class Backend extends EventEmitter {
     this.running = false;
     this.streamAbort = null;
     this.frames = [];
+    this.failures = 0;
+    this.retryAt = 0;
   }
   async request(route, { method = "GET", body } = {}) {
     const epoch = this.cache.epoch;
     let failure;
     for (let attempt = 0; attempt < (method === "GET" ? 2 : 1); attempt++) {
+      if (this.retryAt > this.clock()) {
+        failure = new Error("Backend circuit is open");
+        break;
+      }
       try {
         const response = await this.fetch(
           new URL(route, this.config.backendUrl),
@@ -46,7 +53,7 @@ export class Backend extends EventEmitter {
         );
         let payload;
         try {
-          payload = await response.json();
+          payload = await responseJson(response);
         } catch {
           throw new Error("Invalid backend response");
         }
@@ -79,6 +86,8 @@ export class Backend extends EventEmitter {
             offline: false,
           };
         this.online = true;
+        this.failures = 0;
+        this.retryAt = 0;
         this.lastSuccessAt = new Date(this.clock()).toISOString();
         if (response.ok && route.endsWith("/status") && payload?.device) {
           if (
@@ -135,6 +144,7 @@ export class Backend extends EventEmitter {
       } catch (e) {
         failure = e;
         this.online = false;
+        if (++this.failures >= 5) this.retryAt = this.clock() + 30000;
         if (attempt === 0 && method === "GET") await delay(200);
       }
     }
@@ -211,18 +221,25 @@ export class Backend extends EventEmitter {
           continue;
         }
         this.streamAbort = new AbortController();
-        const response = await this.fetch(
-          new URL("/api/v1/stream", this.config.backendUrl),
-          {
-            signal: this.streamAbort.signal,
-            headers: {
-              Authorization: "Bearer " + this.state.value.deviceToken,
-              ...(this.state.value.lastEventId
-                ? { "Last-Event-ID": String(this.state.value.lastEventId) }
-                : {}),
+        const handshake = setTimeout(() => this.streamAbort?.abort(), 8000);
+        let response;
+        try {
+          response = await this.fetch(
+            new URL("/api/v1/stream", this.config.backendUrl),
+            {
+              signal: this.streamAbort.signal,
+              redirect: "error",
+              headers: {
+                Authorization: "Bearer " + this.state.value.deviceToken,
+                ...(this.state.value.lastEventId
+                  ? { "Last-Event-ID": String(this.state.value.lastEventId) }
+                  : {}),
+              },
             },
-          },
-        );
+          );
+        } finally {
+          clearTimeout(handshake);
+        }
         if ([401, 403].includes(response.status)) {
           await this.cache.purge();
           this.emit("unpaired");

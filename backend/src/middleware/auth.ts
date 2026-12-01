@@ -27,7 +27,11 @@ export const authenticate: RequestHandler = async (req, _res, next) => {
   if (typeof token === 'string' && /^[a-f0-9]{64}$/.test(token)) {
     const session = await db.session.findUnique({
       where: { id: digest(token) },
-      include: { user: { select: { id: true, email: true, displayName: true, role: true } } },
+      include: {
+        user: {
+          select: { id: true, email: true, displayName: true, role: true, emailVerified: true },
+        },
+      },
     });
     if (session && session.expiresAt.getTime() > Date.now()) {
       req.user = {
@@ -35,7 +39,8 @@ export const authenticate: RequestHandler = async (req, _res, next) => {
         email: session.user.email,
         displayName: session.user.displayName,
       };
-      req.role = session.user.role;
+      req.role =
+        session.user.role === 'admin' && !session.user.emailVerified ? 'user' : session.user.role;
       req.sessionId = session.id;
     }
   }
@@ -72,6 +77,16 @@ export function clearSessionCookie(res: Response) {
 export const protectOrigin: RequestHandler = (req, _res, next) => {
   if (!['GET', 'HEAD', 'OPTIONS'].includes(req.method)) {
     const origin = req.get('origin');
+    const cookieMutation = Boolean(
+      (req.cookies as Record<string, unknown> | undefined)?.[COOKIE] ||
+        (req.cookies as Record<string, unknown> | undefined)?.hommik_guest,
+    );
+    if (cookieMutation && !req.get('authorization')?.startsWith('Bearer ') && !origin)
+      throw new AppError(
+        403,
+        'ORIGIN_REQUIRED',
+        'Cookie-authenticated mutations require an Origin header.',
+      );
     if (
       origin &&
       ![new URL(config.VITE_ORIGIN).origin, new URL(config.PUBLIC_APP_URL).origin].includes(origin)

@@ -137,6 +137,14 @@ it('caps concurrent image downloads at four and single-flights duplicate request
   expect(upstream.request).toHaveBeenCalledTimes(8);
   expect(peak).toBeLessThanOrEqual(4);
 });
+it('rejects SVG bodies even when a publisher labels them as a permitted raster MIME type', async () => {
+  const body = Buffer.from(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"><rect width="10" height="10"/></svg>',
+  );
+  plans.push({ body }, { body });
+  expect(await prefetchMedia('https://publisher.example/spoofed.png', 10, 10)).toBeNull();
+  expect(await readdir(directory)).toEqual([]);
+});
 it.each([
   'file:///secret',
   'https://user:password@publisher.example/image',

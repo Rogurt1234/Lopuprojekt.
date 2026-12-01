@@ -5,6 +5,9 @@ import { config } from '../config.js';
 import { db } from '../db/client.js';
 import { logger } from '../logger.js';
 import { DateTime } from 'luxon';
+import { Agent } from 'node:https';
+import { publicDestination } from '../lib/public-url.js';
+import { withCircuit } from '../lib/circuit.js';
 export const pushEnabled = () =>
   Boolean(
     config.VAPID_PUBLIC_KEY &&
@@ -34,22 +37,39 @@ export async function deliverNotification(notification: {
   for (const subscription of subscriptions)
     for (let attempt = 0; attempt < 2; attempt++) {
       try {
-        await webPush.sendNotification(
-          {
-            endpoint: subscription.endpoint,
-            keys: { p256dh: subscription.p256dh, auth: subscription.auth },
-          },
-          JSON.stringify({ title: notification.title, body: notification.body }),
-          {
-            timeout: 5000,
-            TTL: 3600,
-            vapidDetails: {
-              subject: config.VAPID_SUBJECT,
-              publicKey: config.VAPID_PUBLIC_KEY,
-              privateKey: config.VAPID_PRIVATE_KEY,
-            },
-          },
+        const { address } = await publicDestination(
+          subscription.endpoint,
+          AbortSignal.timeout(5000),
         );
+        const agent = new Agent({
+          lookup: (_host, options, callback) => {
+            if (options.all) callback(null, [address]);
+            else callback(null, address.address, address.family);
+          },
+        });
+        try {
+          await withCircuit(subscription.endpoint, () =>
+            webPush.sendNotification(
+              {
+                endpoint: subscription.endpoint,
+                keys: { p256dh: subscription.p256dh, auth: subscription.auth },
+              },
+              JSON.stringify({ title: notification.title, body: notification.body }),
+              {
+                timeout: 5000,
+                agent,
+                TTL: 3600,
+                vapidDetails: {
+                  subject: config.VAPID_SUBJECT,
+                  publicKey: config.VAPID_PUBLIC_KEY,
+                  privateKey: config.VAPID_PRIVATE_KEY,
+                },
+              },
+            ),
+          );
+        } finally {
+          agent.destroy();
+        }
         break;
       } catch (error) {
         const expired =
@@ -83,7 +103,9 @@ export async function sendDigestEmail(to: string, subject: string, text: string)
   });
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
-      await transport.sendMail({ from: config.SMTP_FROM, to, subject, text });
+      await withCircuit('https://' + config.SMTP_HOST, () =>
+        transport.sendMail({ from: config.SMTP_FROM, to, subject, text }),
+      );
       transport.close();
       return true;
     } catch {

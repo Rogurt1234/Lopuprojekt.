@@ -3,6 +3,8 @@ import { db } from '../db/client.js';
 import { AppError } from '../lib/errors.js';
 import { config } from '../config.js';
 import { sourceHealth } from './maps/sources.js';
+import { acquireJobLease, renewJobLease, releaseJobLease } from './job-leases.js';
+import { startTimer } from './metrics.js';
 const DEFAULT_UPSTREAMS = [
   'api.open-meteo.com',
   'air-quality-api.open-meteo.com',
@@ -48,33 +50,75 @@ export async function recordUpstream(name: string, success: boolean) {
     /* Monitoring must not replace the original data/error. */
   }
 }
-export async function monitoredJob<T>(
+const activeJobs = new Set<Promise<unknown>>();
+export async function drainJobs() {
+  await Promise.allSettled([...activeJobs]);
+}
+export function monitoredJob<T>(
   name: string,
   work: () => Promise<T>,
   trigger: 'manual' | 'startup' | 'cron' | 'audit' = 'manual',
-): Promise<T> {
-  const row = await databaseWrite(() => db.jobRun.create({ data: { name, trigger } }));
+) {
+  const task = runMonitoredJob(name, work, trigger);
+  activeJobs.add(task);
+  void task.finally(() => activeJobs.delete(task)).catch(() => undefined);
+  return task;
+}
+async function runMonitoredJob<T>(
+  name: string,
+  work: () => Promise<T>,
+  trigger: 'manual' | 'startup' | 'cron' | 'audit' = 'manual',
+): Promise<T | undefined> {
+  const lease = await acquireJobLease(name);
+  if (!lease) {
+    await databaseWrite(() =>
+      db.jobRun.create({
+        data: { name, trigger, status: 'skipped', finishedAt: new Date(), error: 'LEASE_HELD' },
+      }),
+    );
+    return undefined;
+  }
+  let owned = true;
+  const renewal = setInterval(() => {
+    void renewJobLease(lease)
+      .then((value) => {
+        owned = value;
+      })
+      .catch(() => {
+        owned = false;
+      });
+  }, 30000);
+  renewal.unref();
+  const stopTimer = startTimer('hommik_job_duration_seconds', { job: name });
+  let row: { id: string } | undefined;
   try {
+    row = await databaseWrite(() => db.jobRun.create({ data: { name, trigger } }));
     const result = await work();
+    if (!owned) throw new AppError(503, 'JOB_LEASE_LOST', 'The job lease was lost.');
     await databaseWrite(() =>
       db.jobRun.update({
-        where: { id: row.id },
+        where: { id: row!.id },
         data: { status: 'success', finishedAt: new Date() },
       }),
     );
     return result;
   } catch (error) {
-    await databaseWrite(() =>
-      db.jobRun.update({
-        where: { id: row.id },
-        data: {
-          status: 'failed',
-          finishedAt: new Date(),
-          error: error instanceof AppError ? error.code : 'JOB_FAILED',
-        },
-      }),
-    );
+    if (row)
+      await databaseWrite(() =>
+        db.jobRun.update({
+          where: { id: row!.id },
+          data: {
+            status: 'failed',
+            finishedAt: new Date(),
+            error: error instanceof AppError ? error.code : 'JOB_FAILED',
+          },
+        }),
+      );
     throw error;
+  } finally {
+    clearInterval(renewal);
+    stopTimer();
+    await releaseJobLease(lease).catch(() => undefined);
   }
 }
 export async function healthStatus() {

@@ -69,7 +69,7 @@ describe('authenticated global market providers', () => {
       changePct: 4.1667,
       sparkline: [125],
     });
-    expect(mock.mock.calls[0]![1]!.headers).toMatchObject({ 'X-Finnhub-Token': 'test-key' });
+    expect(new Headers(mock.mock.calls[0]![1]!.headers).get('X-Finnhub-Token')).toBe('test-key');
     await getMarkets(['TESTFH']);
     expect(mock).toHaveBeenCalledTimes(2);
     await db.apiCache.update({ where: { key: 'quote:TESTFH' }, data: { expiresAt: new Date(0) } });

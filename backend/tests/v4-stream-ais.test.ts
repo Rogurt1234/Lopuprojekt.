@@ -134,7 +134,10 @@ it('ends a private stream when its user logs out', async () => {
   const response = await fetch(base + '/api/v1/stream', { headers: { Cookie: otherCookie } }),
     reader = response.body!.getReader();
   await reader.read();
-  await fetch(base + '/api/v1/auth/logout', { method: 'POST', headers: { Cookie: otherCookie } });
+  await fetch(base + '/api/v1/auth/logout', {
+    method: 'POST',
+    headers: { Cookie: otherCookie, Origin: config.PUBLIC_APP_URL },
+  });
   const result = await reader.read();
   expect(result.done).toBe(true);
   expect(other).toBeTruthy();

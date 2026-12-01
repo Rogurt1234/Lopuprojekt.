@@ -50,8 +50,8 @@ const row = (id: string, sourceId = 'err-et', category = 'world'): RankArticle =
   storyId: null,
 });
 const app = createApp(),
-  member = request.agent(app),
-  other = request.agent(app);
+  member = request.agent(app).set('Origin', 'http://localhost:5173'),
+  other = request.agent(app).set('Origin', 'http://localhost:5173');
 beforeAll(async () => {
   await seed();
   await loadFixtures();
@@ -521,7 +521,7 @@ describe('ranking pagination and per-user show less API', () => {
     const user = await db.user.findUniqueOrThrow({
       where: { email: 'ranking-member@hommik.test' },
     });
-    await db.user.update({ where: { id: user.id }, data: { role: 'admin' } });
+    await db.user.update({ where: { id: user.id }, data: { role: 'admin', emailVerified: true } });
     await member.get('/api/v1/admin/feeds').expect(200);
   });
 });

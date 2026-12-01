@@ -1,5 +1,4 @@
 import { lookup } from 'node:dns/promises';
-import { BlockList, isIP } from 'node:net';
 import { request as httpsRequest } from 'node:https';
 import { request as httpRequest } from 'node:http';
 import { createHash, randomBytes } from 'node:crypto';
@@ -9,7 +8,6 @@ import sharp from 'sharp';
 import { setTimeout as delay } from 'node:timers/promises';
 import { config } from '../config.js';
 import { singleFlight } from './cache.js';
-const blocked = new BlockList();
 const mediaWaiters: Array<() => void> = [];
 let activeMedia = 0;
 async function mediaPermit<T>(load: () => Promise<T>): Promise<T> {
@@ -23,30 +21,13 @@ async function mediaPermit<T>(load: () => Promise<T>): Promise<T> {
     else activeMedia--;
   }
 }
-for (const [ip, bits] of [
-  ['0.0.0.0', 8],
-  ['10.0.0.0', 8],
-  ['100.64.0.0', 10],
-  ['127.0.0.0', 8],
-  ['169.254.0.0', 16],
-  ['172.16.0.0', 12],
-  ['192.0.0.0', 24],
-  ['192.168.0.0', 16],
-  ['192.0.2.0', 24],
-  ['198.18.0.0', 15],
-  ['198.51.100.0', 24],
-  ['203.0.113.0', 24],
-  ['224.0.0.0', 4],
-  ['240.0.0.0', 4],
-] as const)
-  blocked.addSubnet(ip, bits, 'ipv4');
-export function publicAddress(ip: string) {
-  const family = isIP(ip);
-  return family === 4
-    ? !blocked.check(ip, 'ipv4')
-    : family === 6 && /^[23][a-f0-9]{0,3}:/i.test(ip) && !/^2001:(?:db8|0):/i.test(ip);
-}
+import { publicAddress } from '../lib/public-url.js';
+import { withCircuit } from '../lib/circuit.js';
+export { publicAddress } from '../lib/public-url.js';
 export async function fetchPublicImage(value: string, redirects = 0): Promise<Buffer> {
+  return withCircuit(value, () => requestPublicImage(value, redirects));
+}
+async function requestPublicImage(value: string, redirects: number): Promise<Buffer> {
   const url = new URL(value);
   if (
     !['http:', 'https:'].includes(url.protocol) ||
@@ -83,10 +64,10 @@ export async function fetchPublicImage(value: string, redirects = 0): Promise<Bu
         if ([301, 302, 303, 307, 308].includes(response.statusCode ?? 0)) {
           response.resume();
           if (!response.headers.location) return reject(new Error('Invalid image redirect'));
-          void fetchPublicImage(new URL(response.headers.location, url).href, redirects + 1).then(
-            resolve,
-            reject,
-          );
+          const target = new URL(response.headers.location, url);
+          if (url.protocol === 'https:' && target.protocol !== 'https:')
+            return reject(new Error('Insecure image redirect rejected'));
+          void requestPublicImage(target.href, redirects + 1).then(resolve, reject);
           return;
         }
         if (
@@ -140,16 +121,20 @@ export async function prefetchMedia(url: string | null, width: number, height: n
         let temp: string | undefined;
         try {
           const bytes = await fetchPublicImage(url),
-            output = await sharp(bytes, { limitInputPixels: 25000000, animated: false })
-              .rotate()
-              .resize({
-                width: Math.min(width, 1920),
-                height: Math.min(height, 1920),
-                fit: 'inside',
-                withoutEnlargement: true,
-              })
-              .webp({ quality: 78 })
-              .toBuffer();
+            input = sharp(bytes, { limitInputPixels: 25000000, animated: false }),
+            metadata = await input.metadata();
+          if (!['jpeg', 'png', 'webp', 'heif'].includes(metadata.format ?? ''))
+            throw new Error('Unsupported raster image');
+          const output = await input
+            .rotate()
+            .resize({
+              width: Math.min(width, 1920),
+              height: Math.min(height, 1920),
+              fit: 'inside',
+              withoutEnlargement: true,
+            })
+            .webp({ quality: 78 })
+            .toBuffer();
           if (output.length > 2 * 1024 * 1024) throw new Error('Resized image exceeds limit');
           await mkdir(path.dirname(file), { recursive: true });
           temp = file + '.' + randomBytes(4).toString('hex') + '.tmp';

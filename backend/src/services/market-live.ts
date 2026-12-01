@@ -5,6 +5,7 @@ import { config } from '../config.js';
 import { logger } from '../logger.js';
 import { marketObservation } from './market-candles.js';
 import { publishPriceTick, trimStream } from './stream.js';
+import { withCircuit, circuitStatus } from '../lib/circuit.js';
 const tradeMessage = z.object({
   type: z.literal('trade'),
   data: z
@@ -36,6 +37,7 @@ export class LiveMarketService {
     private readonly factory: () => WebSocket = () =>
       new WebSocket(`wss://ws.finnhub.io?token=${encodeURIComponent(config.FINNHUB_KEY)}`, {
         handshakeTimeout: 10000,
+        maxPayload: 1000000,
       }),
   ) {}
   async addSymbols(symbols: string[]) {
@@ -61,10 +63,20 @@ export class LiveMarketService {
   }
   private connect() {
     if (this.stopped || !config.FINNHUB_KEY || !config.FINNHUB_WS_ENABLED) return;
+    const circuit = circuitStatus().find((s) => s.provider === 'ws.finnhub.io');
+    if (circuit?.retryAt && Date.parse(circuit.retryAt) > Date.now()) {
+      this.reconnect = setTimeout(
+        () => this.connect(),
+        Math.max(1000, Date.parse(circuit.retryAt) - Date.now()),
+      );
+      this.reconnect.unref();
+      return;
+    }
     const socket = this.factory();
     this.socket = socket;
     this.alive = true;
     socket.on('open', () => {
+      void withCircuit('https://ws.finnhub.io', async () => true).catch(() => undefined);
       this.subscribe();
     });
     socket.on('pong', () => {
@@ -111,6 +123,9 @@ export class LiveMarketService {
       }
     });
     socket.on('error', () => {
+      void withCircuit('https://ws.finnhub.io', async () => {
+        throw new Error('WEBSOCKET_UNAVAILABLE');
+      }).catch(() => undefined);
       logger.warn({ provider: 'finnhub' }, 'Trade connection unavailable; polling remains enabled');
       socket.terminate();
     });

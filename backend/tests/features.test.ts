@@ -18,8 +18,8 @@ import { holidaysForYear, easterSunday } from '../src/services/calendar.js';
 import { parseWarnings } from '../src/services/weather-extras.js';
 import { parseGtfsStops, parseDepartures, transportTime } from '../src/services/transport.js';
 const app = createApp(),
-  agent = request.agent(app),
-  other = request.agent(app);
+  agent = request.agent(app).set('Origin', 'http://localhost:5173'),
+  other = request.agent(app).set('Origin', 'http://localhost:5173');
 let articleId = '',
   userId = '';
 beforeAll(async () => {

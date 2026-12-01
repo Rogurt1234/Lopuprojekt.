@@ -1,0 +1,202 @@
+{
+  "status": "short-run",
+  "startedAt": "2026-12-01T07:20:56.175Z",
+  "targetHours": 0.03,
+  "elapsedSeconds": 110.6028934,
+  "completed24Hours": false,
+  "passed": false,
+  "host": {
+    "platform": "win32",
+    "node": "v24.21.0"
+  },
+  "scope": "Isolated API and hardware-simulated agent in one Node process; actual headless Chromium display; real wall-clock duration.",
+  "samples": [
+    {
+      "at": "2026-12-01T07:20:56.188Z",
+      "ready": true,
+      "offline": false,
+      "agent": {
+        "rss": 410001408,
+        "heapTotal": 285106176,
+        "heapUsed": 194567744,
+        "external": 18610562,
+        "arrayBuffers": 11760489
+      },
+      "cpu": {
+        "user": 12125000,
+        "system": 4062000
+      },
+      "sseClients": 1,
+      "resources": 17,
+      "upstreamConnections": 1,
+      "upstreamReconnects": 0,
+      "display": {
+        "rotations": 1,
+        "connections": 1,
+        "reconnects": 0,
+        "errors": 0,
+        "requests": 1
+      },
+      "jsHeapBytes": 3084500,
+      "processes": {
+        "fileDescriptors": null,
+        "windowsHandles": 3602,
+        "rss": 863485952
+      },
+      "browserCpuSeconds": 3.549218
+    },
+    {
+      "at": "2026-12-01T07:21:26.657Z",
+      "ready": true,
+      "offline": false,
+      "agent": {
+        "rss": 242282496,
+        "heapTotal": 119640064,
+        "heapUsed": 98236384,
+        "external": 17280148,
+        "arrayBuffers": 10497115
+      },
+      "cpu": {
+        "user": 12765000,
+        "system": 4218000
+      },
+      "sseClients": 1,
+      "resources": 17,
+      "upstreamConnections": 1,
+      "upstreamReconnects": 0,
+      "display": {
+        "rotations": 31,
+        "connections": 1,
+        "reconnects": 0,
+        "errors": 0,
+        "requests": 2
+      },
+      "jsHeapBytes": 3666432,
+      "processes": {
+        "fileDescriptors": null,
+        "windowsHandles": 3716,
+        "rss": 705421312
+      },
+      "browserCpuSeconds": 4.163374999999999
+    },
+    {
+      "at": "2026-12-01T07:22:03.357Z",
+      "ready": true,
+      "offline": false,
+      "agent": {
+        "rss": 251953152,
+        "heapTotal": 127369216,
+        "heapUsed": 102930352,
+        "external": 18370484,
+        "arrayBuffers": 11592920
+      },
+      "cpu": {
+        "user": 13296000,
+        "system": 4281000
+      },
+      "sseClients": 1,
+      "resources": 15,
+      "upstreamConnections": 2,
+      "upstreamReconnects": 1,
+      "display": {
+        "rotations": 68,
+        "connections": 1,
+        "reconnects": 0,
+        "errors": 0,
+        "requests": 3
+      },
+      "jsHeapBytes": 3646256,
+      "processes": {
+        "fileDescriptors": null,
+        "windowsHandles": 3715,
+        "rss": 717496320
+      },
+      "browserCpuSeconds": 4.731986
+    },
+    {
+      "at": "2026-12-01T07:22:40.095Z",
+      "ready": true,
+      "offline": false,
+      "agent": {
+        "rss": 251584512,
+        "heapTotal": 122023936,
+        "heapUsed": 96742816,
+        "external": 17273409,
+        "arrayBuffers": 10497158
+      },
+      "cpu": {
+        "user": 13750000,
+        "system": 4343000
+      },
+      "sseClients": 1,
+      "resources": 15,
+      "upstreamConnections": 3,
+      "upstreamReconnects": 2,
+      "display": {
+        "rotations": 104,
+        "connections": 1,
+        "reconnects": 0,
+        "errors": 0,
+        "requests": 4
+      },
+      "jsHeapBytes": 4718084,
+      "processes": {
+        "fileDescriptors": null,
+        "windowsHandles": 3711,
+        "rss": 724750336
+      },
+      "browserCpuSeconds": 5.290959999999999
+    }
+  ],
+  "faults": [
+    {
+      "at": "2026-12-01T07:21:27.072Z",
+      "kind": "test-network-outage",
+      "seconds": 5,
+      "upstreamConnectionsBefore": 1,
+      "recovered": true,
+      "offlineCache": true,
+      "upstreamConnectionsAfter": 2
+    },
+    {
+      "at": "2026-12-01T07:22:03.805Z",
+      "kind": "test-network-outage",
+      "seconds": 5,
+      "upstreamConnectionsBefore": 2,
+      "recovered": true,
+      "offlineCache": true,
+      "upstreamConnectionsAfter": 3
+    },
+    {
+      "at": "2026-12-01T07:22:40.492Z",
+      "kind": "test-network-outage",
+      "seconds": 5,
+      "upstreamConnectionsBefore": 3,
+      "recovered": true,
+      "offlineCache": true,
+      "upstreamConnectionsAfter": 4
+    }
+  ],
+  "sourceHashes": {
+    "backend.mjs": "23e56bb4180e92223bcfb7600cd5104f0518358620bd5b929d3d32e03a4fb4d7",
+    "cache.mjs": "d46cccb54797e048be304d94dbbaf2879a543e6504dfd751ee4ab9327179a280",
+    "commands.mjs": "82c713848513b1c875ff09f25ddc1ff782f4029697f6b714880a94f0b4c4cd53",
+    "config.mjs": "d9eb0bd284629838ecf1fac84c2b3f42cc12ea21dcfa78891e3f24c83eb37ded",
+    "controller.mjs": "77e9a9f548c12e09e6685e1506a2596a6ed237f5aa095a02a16e877934ecf8a9",
+    "hardware.mjs": "cec1fd2febc73f11b0597747fa750557dbcd2fbad1c36254100b9a1d3653e460",
+    "http.mjs": "d37f43de58a433b076b91a23b9439a9e584a8044cd8b99ed4b3cb2db40bf1343",
+    "ota.mjs": "df9967f7d118368264a2524323c17dfeb5850e8be7c79dc40d569c2f6896109b",
+    "provisioning.mjs": "238ef28e6ae8a3e93670fbcda357749d2f7d25fe49b1bed38f496a3384adf20b",
+    "rotation.mjs": "1b65f0a3e8de367125c36130e936c2772bdf9f5926283d53b18e67b581f79676",
+    "server.mjs": "12fd4248b84d3b39109cdae64aa85cd41c3f1ec79f6f4e48a717bd8c86746889",
+    "storage.mjs": "aaa6ae4ca8f54802505d2f00fd5ba8b3e675c77011a251df932a568041b8510f",
+    "wifi.mjs": "0633ab06877d41337441330241602f8bd5c288ea4aa19f32c020e08d646b4cb0"
+  },
+  "faultFrequencySeconds": 30,
+  "growth": {
+    "nodeRssBytes": -368640,
+    "chromiumHeapBytes": 1071828,
+    "handles": -4,
+    "fileDescriptors": null
+  }
+}

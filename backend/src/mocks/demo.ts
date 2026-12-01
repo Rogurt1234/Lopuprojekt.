@@ -26,8 +26,9 @@ export async function seedDemo() {
         displayName,
         passwordHash,
         role,
+        emailVerified: true,
       },
-      update: { displayName, passwordHash, role },
+      update: { displayName, passwordHash, role, emailVerified: true },
     });
     await persistPreferences(user.id, defaults);
     const holdingId = `demo-holding-${user.id}`;

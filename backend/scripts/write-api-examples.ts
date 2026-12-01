@@ -163,7 +163,7 @@ const bodies: Record<string, object> = {
   },
 };
 let markdown =
-  '# Every Hommik endpoint: curl examples\n\nGenerated from the runtime Zod route registry. Commands use Bash quoting; use `curl.exe` on Windows and JSON files with `--data-binary @body.json` if native quoting interferes.\n\nStart the real server with `npm run dev`, register using the example request, then log in with that account. Replace the example password before real use. `cookies.txt` stores the session. Replace `ARTICLE_ID` / `ID` with actual IDs from preceding GET/POST responses. Admin routes require an account listed in `ADMIN_EMAILS`. Web Push needs a real browser subscription and configured VAPID; it returns 503 while disabled. SMTP email is off by default. Use `dev:mock` only when fixtures are wanted.\n\n';
+  '# Every Hommik endpoint: curl examples\n\nGenerated from the runtime Zod route registry. Commands use Bash quoting; use `curl.exe` on Windows and JSON files with `--data-binary @body.json` if native quoting interferes.\n\nStart the real server with `npm run dev`, register using the example request, then log in with that account. Replace the example password before real use. `cookies.txt` stores the session. Replace `ARTICLE_ID` / `ID` with actual IDs from preceding GET/POST responses. Admin routes require verified email and an operator-granted role using admin:grant; eligibility is listed in `ADMIN_EMAILS`. Web Push needs a real browser subscription and configured VAPID; it returns 503 while disabled. SMTP email is off by default. Use `dev:mock` only when fixtures are wanted.\n\n';
 markdown +=
   'For a display, save `deviceToken` from registration as `DEVICE_TOKEN` in your shell and replace `ID` in device paths with its `deviceId`. The phone uses account cookies to pair and edit settings. Replace code/token/action/scene IDs and the engagement timestamp with fresh values. Tariff creation examples intentionally overlap seeded current rows and return 409; use newly verified values and validity periods to publish a change. The release example needs a real approved HTTPS host, archive size and checksum before it can be accepted. Media is binary WebP and short links return a 302 Location; these are the two documented JSON exceptions.\n\n';
 for (const endpoint of endpoints) {
@@ -186,17 +186,18 @@ for (const endpoint of endpoints) {
   const auth = deviceAuth
     ? ' -H "Authorization: Bearer $DEVICE_TOKEN"'
     : endpoint.auth || endpoint.path.startsWith('/auth/') || endpoint.path.startsWith('/onboarding')
-      ? ' -b cookies.txt -c cookies.txt'
+      ? ' -b cookies.txt -c cookies.txt -H \"Origin: http://localhost:5173\"'
       : '';
   const body = bodies[`${endpoint.method} ${endpoint.path}`];
   markdown += `## ${endpoint.method.toUpperCase()} /api/v1${endpoint.path}\n\n\`\`\`sh\ncurl -i${endpoint.stream ? ' -N' : ''}${auth} -X ${endpoint.method.toUpperCase()}${body ? ` -H 'Content-Type: application/json' --data '${JSON.stringify(body)}'` : ''} 'http://localhost:3001/api/v1${path}'\n\`\`\`\n\n`;
 }
-for (const path of ['/health', '/api/openapi.json', '/api/docs/'])
+for (const path of ['/health', '/live', '/ready', '/api/openapi.json', '/api/docs/'])
   markdown += `## GET ${path}\n\n\`\`\`sh\ncurl -i 'http://localhost:3001${path}'\n\`\`\`\n\n`;
+markdown += `## GET /metrics\n\n\`\`\`sh\ncurl -i -H "Authorization: Bearer $METRICS_TOKEN" 'http://localhost:3001/metrics'\n\`\`\`\n\n`;
 const options = (await resolveConfig('API_EXAMPLES.md')) ?? {};
 await writeFile('API_EXAMPLES.md', await format(markdown, { ...options, parser: 'markdown' }));
 await writeFile(
   'openapi.json',
   await format(JSON.stringify(openApiDocument()), { ...options, parser: 'json' }),
 );
-console.log(`Generated ${endpoints.length + 3} endpoint examples and OpenAPI 3.1.`);
+console.log(`Generated ${endpoints.length + 6} endpoint examples and OpenAPI 3.1.`);

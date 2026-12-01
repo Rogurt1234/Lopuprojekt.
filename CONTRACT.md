@@ -1,4 +1,67 @@
-# Hommik API contract v7
+# Hommik API contract v8
+
+## v8 phase 1: hardening and operations
+
+Documented before implementation. Existing v1–v7 paths and JSON shapes are preserved except the explicit security rules below. API errors retain `{error:{code:string,message:string}}`. Every response adds `X-Request-ID` (a server-generated UUID); it is also present in structured request/error logs. No request bodies, authorization headers or URL query strings are sent to error tracking.
+
+- Cookie-authenticated and guest-cookie mutations require an `Origin` matching `PUBLIC_APP_URL` or `VITE_ORIGIN`. Non-browser clients must send that header. Cross-site requests remain forbidden. Device bearer requests do not borrow cookie identity. All write routes, including local-agent controls, are rate limited. The raw Stripe webhook added in phase 5 will use its own signature authentication rather than cookies.
+- CORS allows the configured web origins with credentials. Untrusted origins never receive credentialed access. Upstream redirects are explicitly followed only after public-address/DNS validation; credentials are never forwarded to another origin. Public fetches reject private, link-local, reserved and metadata destinations. Locally connected home devices will use the explicitly registered LAN bridge introduced in phase 2.
+- SSE durable messages use database fanout between API replicas. Delivery remains scoped by owner/device generation and reconnect cursor. A deployment drains existing connections before stopping the old replica; clients reconnect using the existing protocol.
+- PostgreSQL stream appends take a transaction-level advisory lock so sequence IDs follow commit order; SQLite uses its serialized writer. When the broker is active, both local and remote durable messages pass through its ordered polling path. This prevents a local newer message from moving a client's cursor past an earlier remote message. The broker advances its idle cursor while no clients are connected.
+- Public registration always creates a regular user. `ADMIN_EMAILS` is the eligibility allowlist for the operator-only `admin:grant` CLI; registering an allowlisted address does not grant privileges. The CLI requires a verified email, and administrator sessions require both the stored role and verified email. Seed jobs no longer promote accounts. Verification/reset links are delivered by configured SMTP and are never written to server logs, including development logs.
+
+All timestamps below are ISO8601. The operational types are:
+
+```ts
+type JobRun = {
+  id: string;
+  name: string;
+  status: "running" | "success" | "failed" | "skipped";
+  trigger: string;
+  startedAt: Timestamp;
+  finishedAt: Timestamp | null;
+  error: string | null;
+};
+type Circuit = {
+  provider: string;
+  state: "closed" | "open" | "half-open";
+  failures: number;
+  retryAt: Timestamp | null;
+};
+type DeadLetter = {
+  id: string;
+  provider: string;
+  operation: string;
+  code: string;
+  attempts: number;
+  firstFailedAt: Timestamp;
+  lastFailedAt: Timestamp;
+};
+type ReadyFailure = {
+  status: "not-ready";
+  reason: "starting" | "draining" | "database";
+};
+type DeadLetterPage = {
+  items: DeadLetter[];
+  nextCursor: string | null;
+  updatedAt: Timestamp;
+  stale: false;
+};
+```
+
+Operations contain a hash of the URL path, never credentials, query strings or response bodies.
+
+| Endpoint                                          | Authentication                                                        | Exact success response                                                                                                                                                                                                                                                                     |
+| ------------------------------------------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `GET /live`                                       | public                                                                | 200 `{status:'ok',uptimeSeconds:number}`                                                                                                                                                                                                                                                   |
+| `GET /ready`                                      | public                                                                | 200 `{status:'ready'}`; 503 `ReadyFailure` while starting, draining or disconnected                                                                                                                                                                                                        |
+| `GET /metrics`                                    | bearer `METRICS_TOKEN` or an explicitly supplied administrator cookie | Prometheus text, `Content-Type:text/plain;version=0.0.4;charset=utf-8`; counters/histograms `hommik_http_requests_total`, `hommik_http_request_duration_seconds`, `hommik_job_duration_seconds`, `hommik_upstream_failures_total`; gauges `hommik_connected_devices`, `hommik_sse_clients` |
+| `GET /api/v1/admin/status`                        | administrator session                                                 | `{version:'8.0.0',node:string,uptimeSeconds:number,ready:boolean,draining:boolean,sseClients:number,connectedDevices:number,deadLetterCount:number,locks:{name:string,expiresAt:Timestamp}[],circuits:Circuit[],jobs:JobRun[],updatedAt:Timestamp,stale:false}`                            |
+| `GET /api/v1/admin/dead-letters?cursor=&limit=50` | administrator session                                                 | `DeadLetterPage`; limit 1–200; cursor is the last returned ID, newest failure then ID ordering                                                                                                                                                                                             |
+
+The error hook is disabled without `SENTRY_DSN`; it implements Sentry's documented envelope protocol and sends sanitized server exceptions only. Prometheus access is disabled to anonymous callers even when no metrics token is configured. Mock operational fixtures use real fixture counts and deterministic circuit/failure examples; they never become production fallback data. Job leases and renewal use the database, and repeated ingestion writes remain upserts. Backup/deploy/soak scripts are operator tooling, not public API endpoints. A soak report says `running` until at least 86,400 real elapsed seconds have been observed; shortened runs never count as a 24-hour pass.
+
+## Earlier v7 contract
 
 V7 also extends the existing Notification `type` union with `digest`. A scheduled in-app/push digest creates one owner-scoped inbox item per user/date with `data:{date:YYYY-MM-DD}`; configured push uses that same item and respects quiet hours. Email remains verification-gated. Digest notifications do not masquerade as alert-rule matches.
 

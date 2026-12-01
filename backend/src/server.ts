@@ -9,7 +9,11 @@ import { backfillGeotags } from './services/geotagging.js';
 import { clusterStories } from './services/stories.js';
 import { synchronizeEvents } from './services/events.js';
 import { liveMarkets } from './services/market-live.js';
-import { closeStreams } from './services/stream.js';
+import { closeStreams, startStreamBroker } from './services/stream.js';
+import { lifecycle } from './services/readiness.js';
+import { leaderService } from './services/leader-service.js';
+import { ais } from './services/maps/ais.js';
+import { drainJobs } from './services/monitoring.js';
 import { seedMapReference } from './db/v4-seed.js';
 import { startMapJobs } from './jobs/maps.js';
 
@@ -51,32 +55,56 @@ const server = createApp().listen({ port: config.PORT, host: config.HOST, backlo
 );
 const stopJobs = startJobs();
 const stopMapJobs = startMapJobs();
+const stopBroker = await startStreamBroker();
+let stopLeader: (() => Promise<void>) | undefined;
 let closing = false;
 if (!config.MOCK_MODE)
   void startupComplete
     .then(() => {
-      if (!closing) return liveMarkets.start();
+      if (!closing)
+        stopLeader = leaderService(
+          'live-connections',
+          async () => {
+            await ais.start();
+            await liveMarkets.start();
+          },
+          () => {
+            ais.stop();
+            liveMarkets.stop();
+          },
+        );
     })
     .catch(() => logger.error({ provider: 'live-markets' }, 'Market streaming could not start'));
-function shutdown() {
+async function shutdown() {
   if (closing) return;
   closing = true;
+  lifecycle.draining = true;
   stopJobs();
   stopMapJobs();
   liveMarkets.stop();
   closeStreams();
+  const brokerClosed = stopBroker();
+  server.closeIdleConnections();
   if (fixtureTimer) clearInterval(fixtureTimer);
   const timer = setTimeout(() => {
     logger.error('Graceful shutdown timed out');
     process.exit(1);
-  }, 10000);
+  }, 60000);
   timer.unref();
-  server.close(() => {
-    void db.$disconnect().finally(() => {
-      clearTimeout(timer);
-      process.exit(0);
-    });
-  });
+  await Promise.all([
+    new Promise<void>((resolve) => server.close(() => resolve())),
+    stopLeader?.(),
+    brokerClosed,
+    drainJobs(),
+  ]);
+  await db.$disconnect();
+  clearTimeout(timer);
+  process.exit(0);
 }
-process.on('SIGTERM', shutdown);
-process.on('SIGINT', shutdown);
+const stop = () =>
+  void shutdown().catch((error) => {
+    logger.error({ err: error }, 'Shutdown failed');
+    process.exit(1);
+  });
+process.on('SIGTERM', stop);
+process.on('SIGINT', stop);

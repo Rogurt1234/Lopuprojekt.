@@ -16,7 +16,7 @@ import { dayRange } from '../src/lib/time.js';
 import { cached } from '../src/services/cache.js';
 
 const app = createApp(),
-  agent = request.agent(app);
+  agent = request.agent(app).set('Origin', 'http://localhost:5173');
 const instant = z.iso.datetime({ offset: true });
 const metadata = { updatedAt: instant, stale: z.boolean() };
 const city = z

@@ -6,7 +6,7 @@ import { logger } from '../logger.js';
 import { monitoredJob } from '../services/monitoring.js';
 import { refreshLayer, listLayers } from '../services/maps/layers.js';
 import { sourceConfigured } from '../services/maps/sources.js';
-import { ais, purgeAis } from '../services/maps/ais.js';
+import { purgeAis } from '../services/maps/ais.js';
 import { evaluateAlertRules } from '../services/alert-rules.js';
 import { interconnectors, grid } from '../services/maps/baltic.js';
 export async function ingestMapLayers() {
@@ -86,11 +86,7 @@ export function startMapJobs() {
     cron.schedule('* * * * *', () => report('map-retention', cleanupMaps), { noOverlap: true }),
   ];
   void report('map-layers', ingestMapLayers, 'startup');
-  void ais
-    .start()
-    .catch((error) => logger.error({ source: 'aisstream', err: error }, 'AIS startup failed'));
   return () => {
     for (const task of tasks) void task.stop();
-    ais.stop();
   };
 }

@@ -23,31 +23,7 @@ const mime = {
   ".woff2": "font/woff2",
   ".ico": "image/x-icon",
 };
-async function body(req) {
-  let text = "";
-  for await (const chunk of req) {
-    text += chunk;
-    if (Buffer.byteLength(text) > 65536)
-      throw Object.assign(new Error("Request too large"), { status: 413 });
-  }
-  if (!text) return {};
-  try {
-    const value = JSON.parse(text);
-    if (!value || typeof value !== "object" || Array.isArray(value))
-      throw new Error();
-    return value;
-  } catch {
-    throw Object.assign(new Error("Invalid JSON body"), { status: 400 });
-  }
-}
-const json = (res, status, value, headers = {}) => {
-  res.writeHead(status, {
-    "Content-Type": "application/json; charset=utf-8",
-    "Cache-Control": "no-store",
-    ...headers,
-  });
-  res.end(JSON.stringify(value));
-};
+import { readJsonBody as body, sendJson as json } from "./http.mjs";
 export async function createAgent(
   config,
   { fetcher = fetch, runner = run, clock = Date.now, background = true } = {},
@@ -73,6 +49,8 @@ export async function createAgent(
       `http://127.0.0.1:${config.port}`,
     ],
     cookie = "hommik_local";
+  let writeWindow = 0,
+    writeCount = 0;
   const server = createServer(async (req, res) => {
     res.setHeader("X-Content-Type-Options", "nosniff");
     res.setHeader("Referrer-Policy", "no-referrer");
@@ -101,6 +79,16 @@ export async function createAgent(
             new Error("Local device authentication required"),
             { status: 401 },
           );
+      }
+      if (!["GET", "HEAD", "OPTIONS"].includes(req.method)) {
+        if (clock() - writeWindow >= 60000) {
+          writeWindow = clock();
+          writeCount = 0;
+        }
+        if (++writeCount > 120)
+          throw Object.assign(new Error("Too many local writes"), {
+            status: 429,
+          });
       }
       if (route === "/local/status" && req.method === "GET")
         return json(res, 200, backend.status(await updater.status()));

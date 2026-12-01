@@ -2,6 +2,8 @@ import type { ErrorRequestHandler } from 'express';
 import { Prisma } from '@prisma/client';
 import { ZodError } from 'zod';
 import { logger } from '../logger.js';
+import { trackError } from '../services/error-tracking.js';
+import { requestContext } from './request-context.js';
 
 export class AppError extends Error {
   constructor(
@@ -49,6 +51,7 @@ export const errorHandler: ErrorRequestHandler = (error: unknown, req, res, _nex
     return;
   }
   logger.error({ err: error, path: req.path, method: req.method }, 'Request failed');
+  void trackError(error, requestContext.getStore()?.requestId);
   res
     .status(500)
     .json({ error: { code: 'INTERNAL_ERROR', message: 'An unexpected error occurred.' } });

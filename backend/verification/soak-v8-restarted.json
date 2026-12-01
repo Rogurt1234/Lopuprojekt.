@@ -1,0 +1,342 @@
+{
+  "status": "interrupted",
+  "startedAt": "2026-12-01T06:34:51.456Z",
+  "targetHours": 24,
+  "elapsedSeconds": 544.3833705000001,
+  "completed24Hours": false,
+  "passed": false,
+  "host": {
+    "platform": "win32",
+    "node": "v24.21.0"
+  },
+  "scope": "Isolated API and hardware-simulated agent in one Node process; actual headless Chromium display; real wall-clock duration.",
+  "samples": [
+    {
+      "at": "2026-12-01T06:34:51.469Z",
+      "ready": true,
+      "offline": false,
+      "agent": {
+        "rss": 398450688,
+        "heapTotal": 286031872,
+        "heapUsed": 164552760,
+        "external": 18614092,
+        "arrayBuffers": 11762189
+      },
+      "cpu": {
+        "user": 14750000,
+        "system": 3812000
+      },
+      "sseClients": 1,
+      "resources": 15,
+      "display": {
+        "rotations": 1,
+        "reconnects": 1,
+        "errors": 0,
+        "requests": 1
+      },
+      "jsHeapBytes": 3093244,
+      "processes": {
+        "fileDescriptors": null,
+        "windowsHandles": 3584,
+        "rss": 847556608
+      },
+      "browserCpuSeconds": 3.526467
+    },
+    {
+      "at": "2026-12-01T06:35:51.953Z",
+      "ready": true,
+      "offline": false,
+      "agent": {
+        "rss": 232034304,
+        "heapTotal": 117833728,
+        "heapUsed": 94665184,
+        "external": 17276549,
+        "arrayBuffers": 10497595
+      },
+      "cpu": {
+        "user": 15828000,
+        "system": 3953000
+      },
+      "sseClients": 1,
+      "resources": 15,
+      "display": {
+        "rotations": 61,
+        "reconnects": 1,
+        "errors": 0,
+        "requests": 3
+      },
+      "jsHeapBytes": 3619952,
+      "processes": {
+        "fileDescriptors": null,
+        "windowsHandles": 3696,
+        "rss": 695279616
+      },
+      "browserCpuSeconds": 4.595125
+    },
+    {
+      "at": "2026-12-01T06:36:52.378Z",
+      "ready": true,
+      "offline": false,
+      "agent": {
+        "rss": 234254336,
+        "heapTotal": 117821440,
+        "heapUsed": 94835112,
+        "external": 17275236,
+        "arrayBuffers": 10497595
+      },
+      "cpu": {
+        "user": 16531000,
+        "system": 4156000
+      },
+      "sseClients": 1,
+      "resources": 15,
+      "display": {
+        "rotations": 121,
+        "reconnects": 1,
+        "errors": 0,
+        "requests": 5
+      },
+      "jsHeapBytes": 5709800,
+      "processes": {
+        "fileDescriptors": null,
+        "windowsHandles": 3699,
+        "rss": 709509120
+      },
+      "browserCpuSeconds": 5.4396379999999995
+    },
+    {
+      "at": "2026-12-01T06:37:52.803Z",
+      "ready": true,
+      "offline": false,
+      "agent": {
+        "rss": 235999232,
+        "heapTotal": 118779904,
+        "heapUsed": 92685608,
+        "external": 17339367,
+        "arrayBuffers": 10563131
+      },
+      "cpu": {
+        "user": 17437000,
+        "system": 4281000
+      },
+      "sseClients": 1,
+      "resources": 15,
+      "display": {
+        "rotations": 182,
+        "reconnects": 1,
+        "errors": 0,
+        "requests": 7
+      },
+      "jsHeapBytes": 3701968,
+      "processes": {
+        "fileDescriptors": null,
+        "windowsHandles": 3684,
+        "rss": 713961472
+      },
+      "browserCpuSeconds": 6.289089000000001
+    },
+    {
+      "at": "2026-12-01T06:38:53.228Z",
+      "ready": true,
+      "offline": false,
+      "agent": {
+        "rss": 243793920,
+        "heapTotal": 121229312,
+        "heapUsed": 95329288,
+        "external": 17339367,
+        "arrayBuffers": 10563131
+      },
+      "cpu": {
+        "user": 18062000,
+        "system": 4390000
+      },
+      "sseClients": 1,
+      "resources": 15,
+      "display": {
+        "rotations": 242,
+        "reconnects": 1,
+        "errors": 0,
+        "requests": 9
+      },
+      "jsHeapBytes": 5822460,
+      "processes": {
+        "fileDescriptors": null,
+        "windowsHandles": 3675,
+        "rss": 730697728
+      },
+      "browserCpuSeconds": 7.0693850000000005
+    },
+    {
+      "at": "2026-12-01T06:39:53.776Z",
+      "ready": true,
+      "offline": false,
+      "agent": {
+        "rss": 259547136,
+        "heapTotal": 141643776,
+        "heapUsed": 100399048,
+        "external": 18567561,
+        "arrayBuffers": 9599677
+      },
+      "cpu": {
+        "user": 20546000,
+        "system": 5515000
+      },
+      "sseClients": 1,
+      "resources": 14,
+      "display": {
+        "rotations": 303,
+        "reconnects": 1,
+        "errors": 0,
+        "requests": 11
+      },
+      "jsHeapBytes": 3661840,
+      "processes": {
+        "fileDescriptors": null,
+        "windowsHandles": 3673,
+        "rss": 745070592
+      },
+      "browserCpuSeconds": 7.8482270000000005
+    },
+    {
+      "at": "2026-12-01T06:40:54.285Z",
+      "ready": true,
+      "offline": false,
+      "agent": {
+        "rss": 385200128,
+        "heapTotal": 255766528,
+        "heapUsed": 130220472,
+        "external": 19533659,
+        "arrayBuffers": 12757423
+      },
+      "cpu": {
+        "user": 31593000,
+        "system": 6656000
+      },
+      "sseClients": 1,
+      "resources": 14,
+      "display": {
+        "rotations": 363,
+        "reconnects": 1,
+        "errors": 0,
+        "requests": 13
+      },
+      "jsHeapBytes": 5778364,
+      "processes": {
+        "fileDescriptors": null,
+        "windowsHandles": 3682,
+        "rss": 884752384
+      },
+      "browserCpuSeconds": 8.628995
+    },
+    {
+      "at": "2026-12-01T06:41:54.853Z",
+      "ready": true,
+      "offline": false,
+      "agent": {
+        "rss": 389849088,
+        "heapTotal": 247255040,
+        "heapUsed": 108101680,
+        "external": 22818871,
+        "arrayBuffers": 11659339
+      },
+      "cpu": {
+        "user": 32062000,
+        "system": 6796000
+      },
+      "sseClients": 1,
+      "resources": 14,
+      "display": {
+        "rotations": 424,
+        "reconnects": 1,
+        "errors": 0,
+        "requests": 15
+      },
+      "jsHeapBytes": 3655836,
+      "processes": {
+        "fileDescriptors": null,
+        "windowsHandles": 3672,
+        "rss": 892411904
+      },
+      "browserCpuSeconds": 9.41318
+    },
+    {
+      "at": "2026-12-01T06:42:55.372Z",
+      "ready": true,
+      "offline": false,
+      "agent": {
+        "rss": 226340864,
+        "heapTotal": 135385088,
+        "heapUsed": 96130920,
+        "external": 11859034,
+        "arrayBuffers": 7274446
+      },
+      "cpu": {
+        "user": 32937000,
+        "system": 7046000
+      },
+      "sseClients": 1,
+      "resources": 14,
+      "display": {
+        "rotations": 484,
+        "reconnects": 1,
+        "errors": 0,
+        "requests": 17
+      },
+      "jsHeapBytes": 5781048,
+      "processes": {
+        "fileDescriptors": null,
+        "windowsHandles": 3664,
+        "rss": 735768576
+      },
+      "browserCpuSeconds": 10.176127999999999
+    },
+    {
+      "at": "2026-12-01T06:43:55.839Z",
+      "ready": true,
+      "offline": false,
+      "agent": {
+        "rss": 258543616,
+        "heapTotal": 133550080,
+        "heapUsed": 96359344,
+        "external": 17339511,
+        "arrayBuffers": 10563275
+      },
+      "cpu": {
+        "user": 33656000,
+        "system": 7156000
+      },
+      "sseClients": 1,
+      "resources": 14,
+      "display": {
+        "rotations": 545,
+        "reconnects": 1,
+        "errors": 0,
+        "requests": 19
+      },
+      "jsHeapBytes": 3666700,
+      "processes": {
+        "fileDescriptors": null,
+        "windowsHandles": 3658,
+        "rss": 770621440
+      },
+      "browserCpuSeconds": 10.976857
+    }
+  ],
+  "faults": [],
+  "sourceHashes": {
+    "backend.mjs": "4e44486beb31e9f9645a3291f3a7657621b4bb79636e8858c236f9a69c9fbcad",
+    "cache.mjs": "d46cccb54797e048be304d94dbbaf2879a543e6504dfd751ee4ab9327179a280",
+    "commands.mjs": "82c713848513b1c875ff09f25ddc1ff782f4029697f6b714880a94f0b4c4cd53",
+    "config.mjs": "d9eb0bd284629838ecf1fac84c2b3f42cc12ea21dcfa78891e3f24c83eb37ded",
+    "controller.mjs": "77e9a9f548c12e09e6685e1506a2596a6ed237f5aa095a02a16e877934ecf8a9",
+    "hardware.mjs": "cec1fd2febc73f11b0597747fa750557dbcd2fbad1c36254100b9a1d3653e460",
+    "http.mjs": "968d7c86a692c8a6b0da6abbdd569b30f00ee04ea955fa897c388965a90a40e0",
+    "ota.mjs": "df9967f7d118368264a2524323c17dfeb5850e8be7c79dc40d569c2f6896109b",
+    "provisioning.mjs": "238ef28e6ae8a3e93670fbcda357749d2f7d25fe49b1bed38f496a3384adf20b",
+    "rotation.mjs": "1b65f0a3e8de367125c36130e936c2772bdf9f5926283d53b18e67b581f79676",
+    "server.mjs": "31c2f7066a58770b39c61e2aa3a0009e0ea004fc1bac23c1c2fb419531debdf7",
+    "storage.mjs": "aaa6ae4ca8f54802505d2f00fd5ba8b3e675c77011a251df932a568041b8510f",
+    "wifi.mjs": "0633ab06877d41337441330241602f8bd5c288ea4aa19f32c020e08d646b4cb0"
+  },
+  "note": "Restarted after review found an agent circuit cooldown recovery bug. This is not a completed soak."
+}

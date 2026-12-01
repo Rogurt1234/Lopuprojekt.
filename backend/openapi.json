@@ -25513,6 +25513,85 @@
                       "format": "date-time",
                       "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
                     },
+                    "additionalData": {
+                      "type": "object",
+                      "properties": {
+                        "schemaVersion": { "type": "number", "const": 10 },
+                        "records": {
+                          "minItems": 39,
+                          "maxItems": 39,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "type": "string",
+                                "enum": [
+                                  "account",
+                                  "sessions",
+                                  "securityTokens",
+                                  "newsFilters",
+                                  "newsRankings",
+                                  "interests",
+                                  "favoriteStops",
+                                  "priceAlerts",
+                                  "articleSaves",
+                                  "alertRules",
+                                  "alertMatches",
+                                  "notificationDeliveries",
+                                  "pushSubscriptions",
+                                  "digests",
+                                  "deviceActivity",
+                                  "integrations",
+                                  "homeActions",
+                                  "automationRules",
+                                  "automationPlans",
+                                  "automationActions",
+                                  "automationEnergy",
+                                  "automationRuntime",
+                                  "calendarConnections",
+                                  "calendarSnapshots",
+                                  "calendarMutations",
+                                  "calendarAuthorizations",
+                                  "parcelBookmarks",
+                                  "householdMemberships",
+                                  "households",
+                                  "householdInvitations",
+                                  "householdDevices",
+                                  "sharedLists",
+                                  "sharedItems",
+                                  "householdNotes",
+                                  "householdReminders",
+                                  "householdNotices",
+                                  "forecastSettings",
+                                  "forecastNotices",
+                                  "privateStreamHistory"
+                                ]
+                              },
+                              "items": { "type": "array", "items": {} }
+                            },
+                            "required": ["kind", "items"],
+                            "additionalProperties": false
+                          }
+                        },
+                        "excluded": {
+                          "type": "array",
+                          "prefixItems": [
+                            { "type": "string", "const": "passwordHashes" },
+                            { "type": "string", "const": "authenticationSecrets" },
+                            { "type": "string", "const": "otherUsersPrivateCalendars" },
+                            { "type": "string", "const": "historicalSharedAgenda" },
+                            { "type": "string", "const": "cachedPlaylistPayloads" },
+                            { "type": "string", "const": "privateReplayPayloads" }
+                          ],
+                          "items": false,
+                          "minItems": 6,
+                          "maxItems": 6
+                        }
+                      },
+                      "required": ["schemaVersion", "records", "excluded"],
+                      "additionalProperties": false
+                    },
                     "user": {
                       "type": "object",
                       "properties": {
@@ -26088,6 +26167,7 @@
                   },
                   "required": [
                     "exportedAt",
+                    "additionalData",
                     "user",
                     "preferences",
                     "savedArticles",

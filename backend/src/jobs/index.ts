@@ -24,6 +24,7 @@ import { invalidateDeviceFeeds } from '../services/device-feed-updates.js';
 import { evaluateAlertRules } from '../services/alert-rules.js';
 import { deliverQueuedNotifications } from '../services/notification-email.js';
 import { refreshNationalTransit } from '../services/daily/national-transit.js';
+import { privacyRetention } from '../services/privacy-retention.js';
 
 async function report(
   name: string,
@@ -59,16 +60,16 @@ async function cleanup() {
       db.accountToken.deleteMany({ where: { expiresAt: { lt: now } } }),
       db.pairingCode.deleteMany({ where: { expiresAt: { lt: now } } }),
       db.devicePlan.deleteMany({ where: { expiresAt: { lt: daysAgo(1) } } }),
-      db.deviceEngagement.deleteMany({ where: { occurredAt: { lt: daysAgo(30) } } }),
       db.deviceShown.deleteMany({ where: { shownAt: { lt: daysAgo(7) } } }),
       db.deviceAction.deleteMany({ where: { expiresAt: { lt: daysAgo(7) } } }),
       db.shortLink.deleteMany({ where: { createdAt: { lt: daysAgo(7) } } }),
-      db.interestWeight.deleteMany({ where: { updatedAt: { lt: daysAgo(180) } } }),
+      db.interestWeight.deleteMany({ where: { updatedAt: { lt: daysAgo(90) } } }),
       db.fetchFailure.deleteMany({ where: { lastFailedAt: { lt: daysAgo(14) } } }),
       db.jobRun.deleteMany({ where: { startedAt: { lt: daysAgo(30) } } }),
       db.jobLease.deleteMany({ where: { expiresAt: { lt: daysAgo(1) } } }),
     ]),
   );
+  await privacyRetention(now);
 }
 async function ingestNewsJob() {
   const results = await refreshNews(undefined, true);

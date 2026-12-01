@@ -83,7 +83,7 @@ grep -q '^/var/lib/hommik/network-profiles ' /etc/fstab || printf '%s\n' '/var/l
 install -d /etc/systemd/system/NetworkManager.service.d
 printf '%s\n' '[Unit]' 'RequiresMountsFor=/var/lib/hommik/network-profiles /etc/NetworkManager/system-connections' > /etc/systemd/system/NetworkManager.service.d/hommik.conf
 install -d /etc/systemd/journald.conf.d
-printf '%s\n' '[Journal]' 'Storage=volatile' 'RuntimeMaxUse=32M' > /etc/systemd/journald.conf.d/hommik.conf
+printf '%s\n' '[Journal]' 'Storage=volatile' 'RuntimeMaxUse=32M' 'MaxRetentionSec=14day' > /etc/systemd/journald.conf.d/hommik.conf
 printf '%s\n' 'if [ -z "${WAYLAND_DISPLAY:-}" ] && [ "$(tty)" = /dev/tty1 ]; then exec /usr/local/libexec/hommik-session; fi' > "$DATA_DIR/home/.bash_profile"
 install -d -m 0755 "$DATA_DIR/home/.config/labwc"
 install -m 0755 "$SCRIPT_DIR/system/autostart" "$DATA_DIR/home/.config/labwc/autostart"

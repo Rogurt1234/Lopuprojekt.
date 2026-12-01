@@ -1,5 +1,26 @@
 # Security review and operations
 
+## V10 review, 2026-12-01
+
+The review uses the current [OWASP Top 10:2025](https://top10.owasp.org/2025/0x00_2025-Introduction/) categories. The checks are code/integration tests; they are not a penetration-test certification.
+
+| 2025 category              | Hommik controls/evidence                                                                                                             |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| A01 Access control         | Owner-scoped queries, paired-device ID/generation scope, private SSE, household membership/revocation tests                          |
+| A02 Misconfiguration       | Explicit CORS/Origin, production Secure cookies, non-root container, private database/metrics/readiness, HTTPS ingress configuration |
+| A03 Supply chain           | Locked packages, CI dependency audit, staged checksum-verified device updates; current npm audit: zero findings                      |
+| A04 Cryptography           | bcrypt, HMAC credentials, scoped AES-GCM integration secrets and key rotation; no exported authentication material                   |
+| A05 Injection              | Zod, parameterized SQLite/PostgreSQL search, escaped source text, fixed command argument arrays                                      |
+| A06 Design                 | Runtime limits, official-price execution guard, manual override, one-use pairing/OAuth state, explicit commercial market policy      |
+| A07 Authentication         | Session rotation/expiry, recovery/registration limits, verified administrator grants, device-token revocation                        |
+| A08 Integrity              | Source provenance, strict response contracts, idempotency keys, durable job leases, archive checksums and restore validation         |
+| A09 Logging/alerting       | Request IDs, minimized errors, authenticated metrics, job/dead-letter health and opt-in error reporting                              |
+| A10 Exceptional conditions | Bounded streaming bodies, retry/backoff/circuits, real-cache fallback, shutdown drain and disconnected-stream guards                 |
+
+The v10 stream checks cover cookie logout and remote session revocation after consuming complete SSE messages, rather than assuming TCP chunks correspond to event boundaries. A delayed unread-count query cannot write after the connection closes. Provider outages never select development fixtures. New daily-life downloads enforce bounded ZIP/CSV records, advertised radar hosts/tiles and a shared upstream request budget. Russian translation changes messages only; status codes and authorization decisions remain the same.
+
+Restore evidence: `verification/backup-v10.json` records the successful PostgreSQL 17.12 dump/restore, Unicode/binary, non-empty target, checksum-corruption and retention checks. Dependency evidence is in `verification/dependencies-v10.json`. The final v10 qualification report records test/audit totals and the actual scope of the soak. Hosted deployment and physical Pi verification remain dependent on that infrastructure; no hardware action or public deployment is implied by these workstation checks.
+
 Calendar OAuth uses PKCE and a ten-minute, single-use, session-bound state. Access/refresh tokens, ICS URLs, invitation delivery tokens and saved parcel codes use the scoped AES-GCM integration envelope; acceptance tokens are hashed separately. DTOs and stream messages exclude those credentials. Calendar writes require an explicit operator flag and a newly granted write scope. Public subscription fetches use the existing DNS-pinned SSRF/redirect/size safeguards; recurrence expansion runs in an isolated worker with a bounded queue and no remote timezone or attachment loading.
 
 Family sharing is opt-in. Household owner/member permissions are checked transactionally; devices only receive opted-in owner calendars and the household attached to the current owner. Revocation clears the agent's household/agenda cache and blocks older in-flight responses from repopulating it. Offline data still follows the documented maximum owner lease; a disconnected display cannot observe a server-side revocation immediately. No invitation or OAuth management path is available through the device browser proxy. Email invitations require verified addresses and configured SMTP, use a durable outbox and never expose their raw token in an API response.

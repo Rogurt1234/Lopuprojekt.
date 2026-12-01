@@ -28,6 +28,7 @@ import { closeUserStreams } from '../services/stream.js';
 import { mapPresets } from '../services/maps/presets.js';
 import { assertHouseholdDeletion } from '../services/households/account.js';
 import { guestEnergy } from '../services/request-energy.js';
+import { additionalAccountData } from '../services/account-export.js';
 export const v6Router = Router();
 v6Router.get('/onboarding', async (req, res) => {
   res.json(await onboardingState(await onboardingSubject(req, res), req, true));
@@ -128,6 +129,7 @@ v6Router.get('/me/export', requireUser, async (req, res) => {
     ]);
   res.json({
     exportedAt: new Date().toISOString(),
+    additionalData: await additionalAccountData(userId),
     user: await accountUser(userId),
     preferences: await getPreferences(userId),
     savedArticles: saved.map((s) => serializeArticle(s.article)),
@@ -157,6 +159,7 @@ v6Router.delete('/me', requireUser, async (req, res) => {
       });
       await assertHouseholdDeletion(userId, tx);
       await tx.newsRanking.deleteMany({ where: { userId } });
+      await tx.apiCache.deleteMany({ where: { key: 'device:feed-revision:user:' + userId } });
       await tx.user.delete({ where: { id: userId } });
     }),
   );

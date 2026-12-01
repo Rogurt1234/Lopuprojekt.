@@ -9,7 +9,7 @@ declare global {
     }
   }
 }
-export const authenticateDevice: RequestHandler = async (req, _res, next) => {
+export const authenticateDevice: RequestHandler = async (req, res, next) => {
   const auth = req.get('authorization');
   if (!auth) return next();
   if (!/^Bearer [a-f0-9]{64}$/.test(auth))
@@ -23,6 +23,7 @@ export const authenticateDevice: RequestHandler = async (req, _res, next) => {
   req.user = undefined;
   req.role = undefined;
   req.sessionId = undefined;
+  res.locals.language = undefined;
   const allowed =
     req.path === '/devices/register' ||
     req.path === '/devices/pairing-code' ||

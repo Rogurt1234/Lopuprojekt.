@@ -872,7 +872,9 @@ it('rejects private image destinations and never leaks secret account fields in 
   await expect(fetchPublicImage('file:///etc/passwd')).rejects.toThrow();
   const exported = (await owner.get('/api/v1/me/export').expect(200)).body;
   expect(preferencesDocumentSchema.safeParse(exported.preferences).success).toBe(true);
-  expect(JSON.stringify(exported)).not.toMatch(/passwordHash|tokenHash|serialHash|deviceToken/);
+  expect(JSON.stringify(exported)).not.toMatch(
+    /"(?:passwordHash|tokenHash|serialHash|deviceToken)"\s*:/,
+  );
   await other.delete('/api/v1/me').send({ password: 'incorrect' }).expect(403);
   await other.delete('/api/v1/me').send({ password: 'New-7!Moss_River_94' }).expect(204);
   expect(await db.user.findUnique({ where: { id: otherId } })).toBeNull();

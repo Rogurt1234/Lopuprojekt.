@@ -1,5 +1,11 @@
 # Hommik v10 frontend work
 
+## V10 — account privacy and data controls
+
+- Account settings: download the complete JSON from `GET /me/export`, including its v10 `additionalData` groups; there is no need to render internal record fields. Link the operator's published privacy notice, using PRIVACY.md as the technical inventory.
+- Delete account with `DELETE /me` and `{password}` plus the allowed Origin. On `HOUSEHOLD_TRANSFER_REQUIRED`, offer the existing household transfer/delete flow before retrying. Clear account-scoped queries and browser-private caches after deletion/logout. Explain the offline display owner lease where remote erasure timing matters.
+- Do not display authentication secrets or request a fresh OAuth/API credential merely to export data. An unpaired display and its bearer token cannot use account export/delete endpoints.
+
 ## V10 — Russian across pages and onboarding
 
 - Add Russian to the UI/display language controls (`PUT /me/preferences`, onboarding step data). UI language and `news.languages` are separate choices; selecting Russian does not silently change editorial filters. Consume `GET /catalog/i18n?language=ru` for system/error/status/price-component labels and use returned error codes for behavior. Send `Accept-Language` for anonymous/auth errors.

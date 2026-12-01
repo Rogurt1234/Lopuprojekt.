@@ -40,13 +40,18 @@ export async function invalidateDeviceFeeds(
       expiresAt: new Date(+now + 30 * 86400000),
     };
   await databaseWrite(() =>
-    db.$transaction([
-      db.apiCache.upsert({ where: { key }, create: { key, ...data }, update: data }),
-      db.devicePlan.updateMany({
+    db.$transaction(async (tx) => {
+      if (
+        userId &&
+        !(await tx.user.updateMany({ where: { id: userId }, data: { id: userId } })).count
+      )
+        return;
+      await tx.apiCache.upsert({ where: { key }, create: { key, ...data }, update: data });
+      await tx.devicePlan.updateMany({
         where: { device: devices, expiresAt: { gt: now } },
         data: { expiresAt: now },
-      }),
-    ]),
+      });
+    }),
   );
   let cursor: string | undefined,
     notified = 0;

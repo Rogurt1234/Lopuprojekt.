@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { additionalExportSchema } from './privacy-types.js';
 import type { Endpoint } from './schemas.js';
 import { strict as o, timestamp as t, layerSchema, bboxSchema } from './v4-types.js';
 import {
@@ -173,6 +174,7 @@ export const v6Endpoints: Endpoint[] = [
     auth: true,
     response: o({
       exportedAt: t,
+      additionalData: additionalExportSchema,
       user: userSchema,
       preferences: preferencesDocumentSchema,
       savedArticles: z.array(articleSchema),

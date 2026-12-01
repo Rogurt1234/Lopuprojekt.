@@ -35256,6 +35256,12 @@
             "in": "query",
             "required": false,
             "schema": { "type": "integer", "minimum": 1, "maximum": 100 }
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string", "enum": ["et", "en", "ru"] }
           }
         ],
         "responses": {
@@ -35379,6 +35385,258 @@
                       }
                     },
                     "total": { "type": "number" },
+                    "query": { "type": "string" },
+                    "language": { "type": "string", "enum": ["et", "en", "ru"] },
+                    "groups": {
+                      "type": "object",
+                      "properties": {
+                        "articles": {
+                          "type": "object",
+                          "properties": {
+                            "items": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "id": { "type": "string" },
+                                  "title": { "type": "string" },
+                                  "summary": { "type": "string" },
+                                  "url": { "type": "string", "format": "uri" },
+                                  "source": { "type": "string" },
+                                  "sourceName": { "type": "string" },
+                                  "topic": { "type": ["string", "null"] },
+                                  "publishedAt": {
+                                    "type": "string",
+                                    "format": "date-time",
+                                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                  },
+                                  "publishedAtEstimated": { "type": "boolean" },
+                                  "imageUrl": {
+                                    "anyOf": [
+                                      { "type": "string", "format": "uri" },
+                                      { "type": "null" }
+                                    ]
+                                  },
+                                  "saved": { "type": "boolean" },
+                                  "region": { "type": "string", "enum": ["ee", "world"] },
+                                  "category": {
+                                    "type": "string",
+                                    "enum": [
+                                      "economy",
+                                      "tech",
+                                      "science",
+                                      "health",
+                                      "crime",
+                                      "accident",
+                                      "climate",
+                                      "culture",
+                                      "sport",
+                                      "politics",
+                                      "elections",
+                                      "conflict",
+                                      "muu"
+                                    ]
+                                  },
+                                  "storyId": { "type": ["string", "null"] },
+                                  "countries": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "iso2": { "type": "string", "pattern": "^[A-Z]{2}$" },
+                                        "confidence": {
+                                          "type": "number",
+                                          "minimum": 0,
+                                          "maximum": 1
+                                        }
+                                      },
+                                      "required": ["iso2", "confidence"],
+                                      "additionalProperties": false
+                                    }
+                                  },
+                                  "primaryCountry": {
+                                    "anyOf": [
+                                      { "type": "string", "pattern": "^[A-Z]{2}$" },
+                                      { "type": "null" }
+                                    ]
+                                  },
+                                  "mentionedCountries": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "iso2": { "type": "string", "pattern": "^[A-Z]{2}$" },
+                                        "confidence": {
+                                          "type": "number",
+                                          "minimum": 0,
+                                          "maximum": 1
+                                        }
+                                      },
+                                      "required": ["iso2", "confidence"],
+                                      "additionalProperties": false
+                                    }
+                                  },
+                                  "location": {
+                                    "anyOf": [
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "name": { "type": "string" },
+                                          "lat": {
+                                            "type": "number",
+                                            "minimum": -90,
+                                            "maximum": 90
+                                          },
+                                          "lon": {
+                                            "type": "number",
+                                            "minimum": -180,
+                                            "maximum": 180
+                                          }
+                                        },
+                                        "required": ["name", "lat", "lon"],
+                                        "additionalProperties": false
+                                      },
+                                      { "type": "null" }
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "title",
+                                  "summary",
+                                  "url",
+                                  "source",
+                                  "sourceName",
+                                  "topic",
+                                  "publishedAt",
+                                  "publishedAtEstimated",
+                                  "imageUrl",
+                                  "saved",
+                                  "region",
+                                  "category",
+                                  "storyId",
+                                  "countries",
+                                  "primaryCountry",
+                                  "mentionedCountries",
+                                  "location"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "total": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            "totalExact": { "type": "boolean" },
+                            "match": { "type": "string", "enum": ["exact", "fuzzy", "none"] }
+                          },
+                          "required": ["items", "total", "totalExact", "match"],
+                          "additionalProperties": false
+                        },
+                        "stocks": {
+                          "type": "object",
+                          "properties": {
+                            "items": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "symbol": { "type": "string" },
+                                  "name": { "type": "string" },
+                                  "exchange": { "type": "string" },
+                                  "currency": { "type": "string" },
+                                  "kind": { "type": "string" }
+                                },
+                                "required": ["symbol", "name", "exchange", "currency", "kind"],
+                                "additionalProperties": false
+                              }
+                            },
+                            "total": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            "totalExact": { "type": "boolean" },
+                            "match": { "type": "string", "enum": ["exact", "fuzzy", "none"] }
+                          },
+                          "required": ["items", "total", "totalExact", "match"],
+                          "additionalProperties": false
+                        },
+                        "countries": {
+                          "type": "object",
+                          "properties": {
+                            "items": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "iso2": { "type": "string" },
+                                  "name": { "type": "string" },
+                                  "name_et": { "type": "string" },
+                                  "name_en": { "type": "string" },
+                                  "name_ru": { "type": "string" },
+                                  "capital": { "type": ["string", "null"] },
+                                  "lat": { "type": "number" },
+                                  "lon": { "type": "number" }
+                                },
+                                "required": [
+                                  "iso2",
+                                  "name",
+                                  "name_et",
+                                  "name_en",
+                                  "name_ru",
+                                  "capital",
+                                  "lat",
+                                  "lon"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "total": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            "totalExact": { "type": "boolean" },
+                            "match": { "type": "string", "enum": ["exact", "fuzzy", "none"] }
+                          },
+                          "required": ["items", "total", "totalExact", "match"],
+                          "additionalProperties": false
+                        },
+                        "stops": {
+                          "type": "object",
+                          "properties": {
+                            "items": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "id": { "type": "string" },
+                                  "name": { "type": "string" },
+                                  "lat": { "type": "number" },
+                                  "lon": { "type": "number" },
+                                  "code": { "type": ["string", "null"] }
+                                },
+                                "required": ["id", "name", "lat", "lon", "code"],
+                                "additionalProperties": false
+                              }
+                            },
+                            "total": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            "totalExact": { "type": "boolean" },
+                            "match": { "type": "string", "enum": ["exact", "fuzzy", "none"] }
+                          },
+                          "required": ["items", "total", "totalExact", "match"],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": ["articles", "stocks", "countries", "stops"],
+                      "additionalProperties": false
+                    },
                     "updatedAt": {
                       "type": "string",
                       "format": "date-time",
@@ -35386,7 +35644,15 @@
                     },
                     "stale": { "type": "boolean" }
                   },
-                  "required": ["items", "total", "updatedAt", "stale"],
+                  "required": [
+                    "items",
+                    "total",
+                    "query",
+                    "language",
+                    "groups",
+                    "updatedAt",
+                    "stale"
+                  ],
                   "additionalProperties": false
                 }
               }

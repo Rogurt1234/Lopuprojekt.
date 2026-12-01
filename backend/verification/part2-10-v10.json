@@ -1,0 +1,10 @@
+{
+  "part": "2.10",
+  "contract": "v10",
+  "sqlite": { "passed": 30, "failed": 0 },
+  "postgresql": { "version": 17, "passed": 30, "failed": 0 },
+  "groups": ["articles", "stocks", "countries", "stops"],
+  "articleFuzzyCandidateLimit": 300,
+  "externalCallsBySearch": 0,
+  "fullPartTwoQualificationComplete": false
+}

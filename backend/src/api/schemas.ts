@@ -14,6 +14,12 @@ import { forecastEndpoints } from './v9-schemas.js';
 import { dailyEndpoints } from './daily-types.js';
 import { forecastSummarySchema } from './forecast-types.js';
 import { agendaSchema } from './calendar-types.js';
+import {
+  searchGroup,
+  searchInstrumentSchema,
+  searchCountrySchema,
+  searchStopSchema,
+} from './search-types.js';
 import { stopIdSchema } from '../services/transport.js';
 import {
   userSchema,
@@ -363,8 +369,21 @@ export const endpoints: Endpoint[] = [
       to: date.optional(),
       source: text.optional(),
       limit,
+      language: z.enum(['et', 'en', 'ru']).optional(),
     }),
-    response: object({ items: z.array(article), total: number, ...meta }),
+    response: object({
+      items: z.array(article),
+      total: number,
+      query: text,
+      language: z.enum(['et', 'en', 'ru']),
+      groups: object({
+        articles: searchGroup(article),
+        stocks: searchGroup(searchInstrumentSchema),
+        countries: searchGroup(searchCountrySchema),
+        stops: searchGroup(searchStopSchema),
+      }),
+      ...meta,
+    }),
   },
   { method: 'get', path: '/weather', query: object({ city: text.optional() }), response: weather },
   {

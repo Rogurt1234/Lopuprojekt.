@@ -6,6 +6,12 @@ The market adapter interface supports the existing development providers and Twe
 
 Nightly `news-recluster` runs at 02:00 Tallinn. Maintenance commands `node --import tsx scripts/recluster.ts`, `scripts/reclassify-news.ts` and `scripts/regeotag-news.ts` respectively merge story identities, repair categories and backfill the current geotag version. `node scripts/import-place-translations.mjs` deliberately refreshes reviewed CLDR/GeoNames translations; review the data/license diff before seeding. News reads use materialized rankings and never refresh upstream feeds synchronously. Event and market sector APIs accept `language=et|en|ru`.
 
+## Grouped search
+
+Migration29 adds the SQLite FTS5 title-trigram index/triggers and PostgreSQL pg_trgm GIN index alongside the existing full-text indexes. PostgreSQL's trusted extension requires database CREATE privilege. Locale-independent Estonian/Russian folding fixes uppercase Cyrillic text search under a C locale; the trigram candidate index additionally normalizes to ASCII before the common Unicode scorer checks original words. User-visible text is never transliterated. Index function bodies use built-in operations so PostgreSQL's restricted index-build search path cannot hide a nested user function.
+
+`/search` keeps its article aliases and adds four typed groups. Exact title/summary search covers all stored history; typo search scores at most300 indexed candidates and marks lower-bound totals. Source/date filters apply before candidate ranking, with Tallinn calendar days converted explicitly to UTC. Catalog metadata caches30 seconds and is invalidated after national imports. No external API or paid quote is called by search.
+
 ## National transport and daily-life sources
 
 Migration 28 adds staged national GTFS generations and indexed departures. The core startup/six-hour job imports the verified ZIP64 national feed, service calendars/exceptions and three days of schedules; trips after midnight retain their service day. Previous complete generations survive failed imports and are retained briefly for in-flight readers. Stops, static departures, island ferries and favourites use the existing transport APIs plus `/transport/status` and `/transport/ferries`. Numeric Tallinn IDs retain the existing SIRI path; `gtfs:` IDs are static national timetables.

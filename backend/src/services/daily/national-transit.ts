@@ -198,6 +198,7 @@ export async function importNationalGtfs(bytes: Buffer, now = new Date()) {
       }),
     );
     await recordSource('national-gtfs', true);
+    (await import('../search.js')).resetSearchCatalog();
     await databaseWrite(() =>
       db.transitDeparture.deleteMany({
         where: { generation: { not: generation }, createdAt: { lt: new Date(+now - 86400000) } },

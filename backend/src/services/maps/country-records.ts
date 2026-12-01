@@ -1,10 +1,7 @@
 import { Prisma } from '@prisma/client';
 import { db } from '../../db/client.js';
 import { config } from '../../config.js';
-const databaseDate = (value: Date) =>
-  config.DATABASE_URL.startsWith('file:')
-    ? Prisma.sql`${+value}`
-    : Prisma.sql`(${value.toISOString()}::timestamptz AT TIME ZONE 'UTC')`;
+import { databaseTimestamp as databaseDate } from '../../db/timestamps.js';
 function countryClause(table: 'Article' | 'WorldEvent', iso2: string) {
   const column = Prisma.raw(`"${table}"."countries"`);
   return config.DATABASE_URL.startsWith('file:')

@@ -1,0 +1,94 @@
+import { db } from '../db/client.js';
+import { searchArticles, type SearchInput } from '../db/search.js';
+import { matchCatalog } from '../lib/fuzzy-search.js';
+import { getPreferences } from './preferences.js';
+import { singleFlight } from './cache.js';
+type Language = 'et' | 'en' | 'ru';
+let cached: Awaited<ReturnType<typeof load>> | undefined,
+  cachedAt = 0;
+async function load() {
+  const [instruments, countries, cities, stops] = await Promise.all([
+    db.instrument.findMany({
+      where: { active: true },
+      select: { symbol: true, name: true, exchange: true, currency: true, kind: true },
+      orderBy: { symbol: 'asc' },
+    }),
+    db.gazetteerCountry.findMany({ orderBy: { iso2: 'asc' } }),
+    db.gazetteerCity.findMany(),
+    db.transportStop.findMany({ orderBy: { id: 'asc' } }),
+  ]);
+  return { instruments, countries, cities, stops };
+}
+export function resetSearchCatalog() {
+  cached = undefined;
+  cachedAt = 0;
+}
+async function catalog() {
+  if (!cached || Date.now() - cachedAt > 30000) {
+    cached = await singleFlight('search:catalog', load);
+    cachedAt = Date.now();
+  }
+  return cached;
+}
+export async function groupedSearch(input: SearchInput & { language?: Language }, userId?: string) {
+  const language = input.language ?? (userId ? (await getPreferences(userId)).language : 'et'),
+    [articles, data] = await Promise.all([searchArticles(input, userId), catalog()]);
+  const countries = data.countries.map((country) => {
+    const capital = data.cities.find(
+      (city) =>
+        city.countryIso2 === country.iso2 &&
+        city.name.toLocaleLowerCase('en') === country.capital?.toLocaleLowerCase('en'),
+    );
+    return {
+      iso2: country.iso2,
+      name:
+        language === 'et'
+          ? country.nameEt
+          : language === 'ru'
+            ? country.nameRu || country.nameEn
+            : country.nameEn,
+      name_et: country.nameEt,
+      name_en: country.nameEn,
+      name_ru: country.nameRu || country.nameEn,
+      capital: capital
+        ? language === 'et'
+          ? capital.nameEt
+          : language === 'ru'
+            ? capital.nameRu || capital.name
+            : capital.name
+        : country.capital,
+      lat: country.lat,
+      lon: country.lon,
+    };
+  });
+  const { updatedAt, stale, ...articleGroup } = articles;
+  return {
+    items: articles.items,
+    total: articles.total,
+    query: input.q,
+    language,
+    groups: {
+      articles: articleGroup,
+      stocks: matchCatalog(
+        data.instruments,
+        input.q,
+        input.limit,
+        (row) => `${row.symbol} ${row.name}`,
+      ),
+      countries: matchCatalog(
+        countries,
+        input.q,
+        input.limit,
+        (row) => `${row.iso2} ${row.name_et} ${row.name_en} ${row.name_ru} ${row.capital ?? ''}`,
+      ),
+      stops: matchCatalog(
+        data.stops,
+        input.q,
+        input.limit,
+        (row) => `${row.name} ${row.code ?? ''}`,
+      ),
+    },
+    updatedAt,
+    stale,
+  };
+}

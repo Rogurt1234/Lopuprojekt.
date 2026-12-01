@@ -2,7 +2,7 @@ import { Router } from 'express';
 import { z } from 'zod';
 import { db } from '../db/client.js';
 import { getStories, trendingTopics } from '../services/stories.js';
-import { searchArticles } from '../db/search.js';
+import { groupedSearch } from '../services/search.js';
 import { applianceCosts, electricityStats } from '../services/electricity-tools.js';
 import {
   currencyCodeSchema,
@@ -41,13 +41,14 @@ featureRouter.get('/search', async (req, res) => {
       to: dateSchema.optional(),
       source: z.string().max(50).optional(),
       limit: z.coerce.number().int().min(1).max(100).default(20),
+      language: z.enum(['et', 'en', 'ru']).optional(),
     })
     .strict()
     .refine((input) => !input.from || !input.to || input.from <= input.to, {
       message: 'from must not follow to',
     })
     .parse(req.query);
-  res.json(await searchArticles(input, req.user?.id));
+  res.json(await groupedSearch(input, req.user?.id));
 });
 featureRouter.get('/electricity/appliances', async (req, res) => {
   empty.parse(req.query);

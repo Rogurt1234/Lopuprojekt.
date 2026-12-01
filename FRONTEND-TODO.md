@@ -1,5 +1,10 @@
 # Hommik v10 frontend work
 
+## V10 — unified search
+
+- Use `/search?q=&from=&to=&source=&limit=&language=et|en|ru` for grouped articles, issuer metadata, countries and transport stops. Legacy `items`/`total` alias the article group. Use `groups.<kind>.items`, `match` and `totalExact`; capped fuzzy totals are lower bounds. The limit applies separately to each group. Date/source filters apply only to articles.
+- Preserve original Estonian/Cyrillic text and opaque stop IDs. Country labels follow query/account language. Stock results contain metadata, not prices; request licensed quote endpoints only after selecting an instrument. Route a selected country to its country page and a stop to departures/favourites. Explain typo suggestions separately from exact results and debounce input; search never starts a GTFS download or a quote fetch.
+
 ## V10 — morning digest and display digest scene
 
 - Render `/me/digest/today` content version10: up to five source-filtered story clusters, weather, the shared final-price window, seven-day `forecast`, permitted `agenda`, portfolio change and `unavailable` sections. `outletCount` includes all reporting outlets; each returned headline/article obeys the user's filters. Source text stays verbatim. `content.text` is template narration/plaintext, with et/en/ru labels and actual numbers.

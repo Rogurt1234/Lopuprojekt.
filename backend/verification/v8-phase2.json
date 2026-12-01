@@ -1,0 +1,45 @@
+{
+  "checkedAt": "2026-12-01T08:36:49.097Z",
+  "phase": 2,
+  "contractVersion": 8,
+  "newOperations": 28,
+  "checks": {
+    "sqliteRegressionBeforeFinalDeliveryChanges": {
+      "passed": 426,
+      "skipped": 2,
+      "coverage": {
+        "lines": 92.56,
+        "branches": 80.67
+      }
+    },
+    "sqliteAffectedFinal": {
+      "passed": 75
+    },
+    "postgresqlFinal": {
+      "passed": 428,
+      "skipped": 1
+    },
+    "browserE2eFinal": {
+      "passed": 4,
+      "frontend": "Current local frontend; owner must commit it for CI"
+    },
+    "deviceFinal": {
+      "passed": 28
+    },
+    "realAudit": {
+      "operations": 171,
+      "rows": 212,
+      "passed": 212,
+      "failed": 0,
+      "report": "audit-v8-phase2.md"
+    },
+    "lint": "passed",
+    "typecheck": "passed"
+  },
+  "limitations": [
+    "Authenticated HA/Shelly interoperability and physical relay timing were not verified: no instance credentials or hardware were available.",
+    "The real audit explicitly labels unavailable-hardware guards and never invents observed device state.",
+    "The separate phase-1 24-hour soak remains running until actual elapsed duration is complete.",
+    "Production deployment/TLS remains unverified because Docker is unavailable on this host."
+  ]
+}

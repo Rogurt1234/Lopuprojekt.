@@ -50,9 +50,15 @@ export async function withCircuit<T>(url: string, work: () => Promise<T>): Promi
   }
 }
 export async function recordFetchFailure(url: string, code = 'UPSTREAM_UNAVAILABLE') {
-  const parsed = new URL(url),
-    provider = parsed.hostname,
-    operation = createHash('sha256').update(parsed.pathname).digest('hex').slice(0, 20),
+  const parsed = new URL(url);
+  return recordOperationFailure(parsed.hostname, parsed.pathname, code);
+}
+export async function recordOperationFailure(
+  provider: string,
+  operationName: string,
+  code: string,
+) {
+  const operation = createHash('sha256').update(operationName).digest('hex').slice(0, 20),
     fingerprint = createHash('sha256')
       .update(provider + operation)
       .digest('hex');

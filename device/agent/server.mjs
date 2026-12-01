@@ -11,6 +11,7 @@ import { Rotation } from "./rotation.mjs";
 import { Updater } from "./ota.mjs";
 import { Controller } from "./controller.mjs";
 import { Provisioning } from "./provisioning.mjs";
+import { HomeBridge } from "./home.mjs";
 import { run } from "./commands.mjs";
 const mime = {
   ".html": "text/html; charset=utf-8",
@@ -30,6 +31,7 @@ export async function createAgent(
 ) {
   const state = await StateStore.open(path.join(config.dataDir, "state.json")),
     backend = new Backend(config, state, { fetcher, clock }),
+    home = new HomeBridge(backend, state, runner),
     wifi = new Wifi(config, runner),
     brightness = new Brightness(runner),
     rotation = new Rotation(config, runner),
@@ -170,7 +172,7 @@ export async function createAgent(
           permitted =
             (pathIn === "/devices/pairing-code" && req.method === "POST") ||
             (pathIn.startsWith("/devices/" + id + "/") &&
-              /\/(?:status|feed|display-settings|heartbeat|events|actions(?:\/[^/]+\/ack)?|update)$/.test(
+              /\/(?:status|feed|display-settings|heartbeat|events|actions(?:\/[^/]+\/ack)?|update|home|home\/actions|automations\/[^/]+\/override)$/.test(
                 pathIn,
               )) ||
             (req.method === "GET" &&
@@ -313,11 +315,12 @@ export async function createAgent(
       else res.end();
     }
   });
-  let tick, refresh, notify;
+  let tick, refresh, notify, homeTimer;
   if (background) {
     void backend.stream();
     void controller.tick();
     tick = setInterval(() => void controller.tick(), 15000);
+    homeTimer = setInterval(() => void home.tick(), 5000);
     refresh = setInterval(
       () => void controller.refresh().catch(() => {}),
       300000,
@@ -347,6 +350,8 @@ export async function createAgent(
       clearInterval(tick);
       clearInterval(refresh);
       clearInterval(notify);
+      clearInterval(homeTimer);
+      home.stop();
       backend.stop();
       if (provisioning.server) await provisioning.stop();
       await new Promise((resolve) => {

@@ -10,6 +10,7 @@ import { z } from 'zod';
 import { streamSchemas } from '../src/api/v3-schemas.js';
 import { evaluateAlertRules } from '../src/services/alert-rules.js';
 import { auditV7 } from './audit-v7.js';
+import { auditHome } from './audit-v8-home.js';
 
 type Row = {
   endpoint: string;
@@ -644,6 +645,7 @@ try {
       ),
     ).rule.id;
   await call('DELETE', '/api/v1/me/alert-rules/' + secondRule, undefined, 204);
+  await auditHome({ call, responseFor });
   await auditV7({ call, responseFor, userId: ownedUsers[0]!, email });
   await call('POST', '/api/v1/auth/logout', undefined, 204);
   await call(

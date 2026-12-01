@@ -22,6 +22,8 @@ const schema = z.object({
   CIRCUIT_RESET_MS: z.coerce.number().int().min(1000).max(300000).default(30000),
   METRICS_TOKEN: z.string().default(''),
   SENTRY_DSN: z.union([z.literal(''), z.url()]).default(''),
+  INTEGRATIONS_KEY: z.string().default(''),
+  INTEGRATIONS_PREVIOUS_KEYS: z.string().max(1000).default(''),
   SSE_BROKER_MS: z.coerce.number().int().min(100).max(5000).default(250),
   DATABASE_URL: z.string().default('file:./dev.db'),
   SESSION_SECRET: z.string().min(32),

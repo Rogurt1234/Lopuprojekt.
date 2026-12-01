@@ -6,6 +6,174 @@ Start the real server with `npm run dev`, register using the example request, th
 
 For a display, save `deviceToken` from registration as `DEVICE_TOKEN` in your shell and replace `ID` in device paths with its `deviceId`. The phone uses account cookies to pair and edit settings. Replace code/token/action/scene IDs and the engagement timestamp with fresh values. Tariff creation examples intentionally overlap seeded current rows and return 409; use newly verified values and validity periods to publish a change. The release example needs a real approved HTTPS host, archive size and checksum before it can be accepted. Media is binary WebP and short links return a 302 Location; these are the two documented JSON exceptions.
 
+## GET /api/v1/me/integrations
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/me/integrations'
+```
+
+## GET /api/v1/me/integrations/homeassistant
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/me/integrations/homeassistant'
+```
+
+## PUT /api/v1/me/integrations/homeassistant
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X PUT -H 'Content-Type: application/json' --data '{"url":"http://192.168.1.2:8123/","transport":"agent","deviceId":"DEVICE_ID","token":"YOUR_LONG_LIVED_HA_TOKEN","indoorTemperatureEntityId":"sensor.living_room_temperature","indoorHumidityEntityId":"sensor.living_room_humidity"}' 'http://localhost:3001/api/v1/me/integrations/homeassistant'
+```
+
+## DELETE /api/v1/me/integrations/homeassistant
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X DELETE 'http://localhost:3001/api/v1/me/integrations/homeassistant'
+```
+
+## GET /api/v1/me/integrations/homeassistant/entities
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/me/integrations/homeassistant/entities'
+```
+
+## POST /api/v1/me/integrations/homeassistant/services
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST -H 'Content-Type: application/json' --data '{"requestId":"c890f462-88ee-4cb0-97ec-ddd25d2e195e","entityId":"switch.boiler","action":"toggle"}' 'http://localhost:3001/api/v1/me/integrations/homeassistant/services'
+```
+
+## GET /api/v1/me/integrations/indoor
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/me/integrations/indoor'
+```
+
+## GET /api/v1/me/integrations/shelly
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/me/integrations/shelly'
+```
+
+## POST /api/v1/me/integrations/shelly
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST -H 'Content-Type: application/json' --data '{"deviceId":"DEVICE_ID","url":"http://192.168.1.50/","name":"Boiler"}' 'http://localhost:3001/api/v1/me/integrations/shelly'
+```
+
+## POST /api/v1/me/integrations/shelly/discover
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST -H 'Content-Type: application/json' --data '{"deviceId":"DEVICE_ID"}' 'http://localhost:3001/api/v1/me/integrations/shelly/discover'
+```
+
+## GET /api/v1/me/integrations/shelly/:id
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/me/integrations/shelly/ID'
+```
+
+## DELETE /api/v1/me/integrations/shelly/:id
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X DELETE 'http://localhost:3001/api/v1/me/integrations/shelly/ID'
+```
+
+## POST /api/v1/me/integrations/shelly/:id/switch
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST -H 'Content-Type: application/json' --data '{"requestId":"16c2f727-19f2-4e31-8970-5a5cc2182da5","entityId":"switch:0","action":"off"}' 'http://localhost:3001/api/v1/me/integrations/shelly/ID/switch'
+```
+
+## GET /api/v1/me/integrations/actions/:id
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/me/integrations/actions/ID'
+```
+
+## GET /api/v1/me/automations
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/me/automations'
+```
+
+## POST /api/v1/me/automations
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST -H 'Content-Type: application/json' --data '{"integrationId":"INTEGRATION_ID","entityId":"switch:0","name":"Boiler","kind":"cheapest_hours","params":{"hours":4,"powerKw":2,"minOnMinutesPerDay":30,"maxRuntimeMinutes":120}}' 'http://localhost:3001/api/v1/me/automations'
+```
+
+## GET /api/v1/me/automations/savings
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/me/automations/savings'
+```
+
+## GET /api/v1/me/automations/:id
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/me/automations/ID'
+```
+
+## PATCH /api/v1/me/automations/:id
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X PATCH -H 'Content-Type: application/json' --data '{"name":"Boiler — four cheapest hours","params":{"hours":4}}' 'http://localhost:3001/api/v1/me/automations/ID'
+```
+
+## DELETE /api/v1/me/automations/:id
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X DELETE 'http://localhost:3001/api/v1/me/automations/ID'
+```
+
+## GET /api/v1/me/automations/:id/schedule
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/me/automations/ID/schedule'
+```
+
+## POST /api/v1/me/automations/:id/override
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST -H 'Content-Type: application/json' --data '{"mode":"auto"}' 'http://localhost:3001/api/v1/me/automations/ID/override'
+```
+
+## GET /api/v1/me/automations/:id/actions
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/me/automations/ID/actions'
+```
+
+## GET /api/v1/devices/:id/home
+
+```sh
+curl -i -H "Authorization: Bearer $DEVICE_TOKEN" -X GET 'http://localhost:3001/api/v1/devices/ID/home'
+```
+
+## POST /api/v1/devices/:id/home/actions
+
+```sh
+curl -i -H "Authorization: Bearer $DEVICE_TOKEN" -X POST -H 'Content-Type: application/json' --data '{"integrationId":"INTEGRATION_ID","requestId":"8d9dc9e0-c7bb-4a2d-b1ab-d192a11c9937","entityId":"switch:0","action":"off"}' 'http://localhost:3001/api/v1/devices/ID/home/actions'
+```
+
+## POST /api/v1/devices/:id/automations/:ruleId/override
+
+```sh
+curl -i -H "Authorization: Bearer $DEVICE_TOKEN" -X POST -H 'Content-Type: application/json' --data '{"mode":"auto"}' 'http://localhost:3001/api/v1/devices/ID/automations/RULE_ID/override'
+```
+
+## POST /api/v1/devices/:id/home-commands/claim
+
+```sh
+curl -i -H "Authorization: Bearer $DEVICE_TOKEN" -X POST -H 'Content-Type: application/json' --data '{}' 'http://localhost:3001/api/v1/devices/ID/home-commands/claim'
+```
+
+## POST /api/v1/devices/:id/home-commands/:commandId/result
+
+```sh
+curl -i -H "Authorization: Bearer $DEVICE_TOKEN" -X POST -H 'Content-Type: application/json' --data '{"claimToken":"CLAIM_UUID","success":false,"errorCode":"HOME_PROVIDER_UNAVAILABLE"}' 'http://localhost:3001/api/v1/devices/ID/home-commands/COMMAND_ID/result'
+```
+
 ## GET /api/v1/admin/status
 
 ```sh

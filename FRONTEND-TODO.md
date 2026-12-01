@@ -1,0 +1,29 @@
+# Hommik v8 frontend work
+
+Backend and Pi changes are delivered separately from the UI. Use the existing frontend locally for E2E; its owner must commit its source and lockfile before CI can check it out. No frontend UI files were changed by the backend work. This list will be extended as later backend phases are implemented.
+
+## Smart-home connections and indoor weather
+
+- List connections with `GET /me/integrations`; show recent verification, stale state and provider errors separately from saved configuration.
+- Connect/edit/disconnect HA through `GET/PUT/DELETE /me/integrations/homeassistant`. Offer public HTTPS or an owned device bridge for a LAN instance. Obtain owned devices from `GET /me/devices`. Ask for a long-lived token on first connection and URL changes; never store the token in browser storage.
+- Read `GET /me/integrations/homeassistant/entities`. Show lights, switches, climate and sensors; use actual available/stale flags. Send a fresh UUID with each intentional control to `POST /me/integrations/homeassistant/services`, then poll `GET /me/integrations/actions/:id` for confirmed success or a reported failure. Retries of the same intent reuse its UUID. A queued response is not a confirmed relay state.
+- Let the user select indoor temperature/humidity entity IDs when saving HA settings. Show `GET /me/integrations/indoor` as the weather-panel extra; unknown measurements remain unavailable.
+- List/connect Shelly via `GET/POST /me/integrations/shelly`; inspect/remove via `GET/DELETE /me/integrations/shelly/:id`; control through `POST /me/integrations/shelly/:id/switch`. Discovery uses `POST /me/integrations/shelly/discover` and action polling. A Pi bridge is required; show the discovered private URL and let the owner confirm its connection settings.
+- Subscribe to owner-private `home.updated` on `/stream` and refresh the relevant query. Tokens never appear in these messages. Link HA automation setup to the supplied package instructions; `automationReady:false` means automatic ON is unavailable.
+
+## Electricity automation
+
+- Manage rules using `GET/POST /me/automations` and `GET/PATCH/DELETE /me/automations/:id`. Explain the five-load account limit and immutable target relay.
+- Support cheapest hours, charging target kWh with declared kW, and a FINAL c/kWh cutoff. Expose allowed local time window, daily minimum ON minutes, maximum continuous runtime, and optional energy/power sensor IDs. A cutoff rule can enforce minimum heating even above its price threshold.
+- Draw `GET /me/automations/:id/schedule?date=` using actual timestamps and the returned timezone. Today's intervals show remaining planned consumption after confirmed runtime; tomorrow can be unavailable before prices arrive. Display expected cost, uniform-time baseline and projected savings as projections. Unknown load power leaves those values null.
+- Provide AUTO/ON/OFF overrides through `POST /me/automations/:id/override`. ON/OFF requires an expiry; ON cannot exceed maximum runtime. Explicit OFF takes precedence. Controls should show pending/confirmed/failure states.
+- Show paginated action history from `GET /me/automations/:id/actions?cursor=&limit=`. React to private `automation.updated` messages and automation notifications in `GET /me/notifications`.
+- Show monthly measured results from `GET /me/automations/savings?month=YYYY-MM`. Keep measured kWh/savings separate from projected savings. Missing measurements or unpriced gaps are null, never zero savings. Explain that monetary savings use the documented uniform-consumption comparison.
+
+## Wall display integration
+
+Use the local agent proxy with the paired device paths `GET /devices/:id/home`, `POST /devices/:id/home/actions` and `POST /devices/:id/automations/:ruleId/override`. These provide the current owner's states and bounded screen overrides. The display never receives HA/Shelly credentials. Internal `/devices/:id/home-commands/*` paths are for the agent and deliberately unavailable through its browser proxy. Preserve the existing offline timestamp and owner-expiry behavior when showing cached home snapshots.
+
+Refresh that snapshot on `device.home.updated` from the device's `/stream`. Follow the existing generation and reconnect protocol. OFF commands have priority over routine refresh/discovery work; keep showing the last observed relay state until confirmation arrives.
+
+The operator-only phase-1 pages can use `GET /admin/status` and `GET /admin/dead-letters`; `/metrics` remains a private monitoring endpoint. All DTOs, error shapes and complete curl examples are in `CONTRACT.md` and `backend/API_EXAMPLES.md`.

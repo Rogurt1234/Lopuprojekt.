@@ -9,7 +9,7 @@ export function assertMockLauncher(
 }
 export async function assertDatabaseMode() {
   if (config.MOCK_MODE) return;
-  const [marker, article, cache, candle, frame, geo, vessel, presence] = await Promise.all([
+  const [marker, article, cache, candle, frame, geo, vessel, presence, home] = await Promise.all([
     db.apiCache.findUnique({ where: { key: 'system:fixtures' } }),
     db.article.findFirst({
       where: { OR: [{ origin: 'fixture' }, { id: { startsWith: 'fixture-' } }] },
@@ -21,7 +21,8 @@ export async function assertDatabaseMode() {
     db.geoEvent.findFirst({ where: { origin: 'fixture' }, select: { id: true } }),
     db.aisVessel.findFirst({ where: { origin: 'fixture' }, select: { mmsi: true } }),
     db.shipPresence.findFirst({ where: { origin: 'fixture' }, select: { mmsi: true } }),
+    db.homeIntegration.findFirst({ where: { origin: 'fixture' }, select: { id: true } }),
   ]);
-  if (marker || article || cache || candle || frame || geo || vessel || presence)
+  if (marker || article || cache || candle || frame || geo || vessel || presence || home)
     throw new Error('Refusing fixture-backed data in a real server. Use a clean live database.');
 }

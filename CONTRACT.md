@@ -61,6 +61,268 @@ Operations contain a hash of the URL path, never credentials, query strings or r
 
 The error hook is disabled without `SENTRY_DSN`; it implements Sentry's documented envelope protocol and sends sanitized server exceptions only. Prometheus access is disabled to anonymous callers even when no metrics token is configured. Mock operational fixtures use real fixture counts and deterministic circuit/failure examples; they never become production fallback data. Job leases and renewal use the database, and repeated ingestion writes remain upserts. Backup/deploy/soak scripts are operator tooling, not public API endpoints. A soak report says `running` until at least 86,400 real elapsed seconds have been observed; shortened runs never count as a 24-hour pass.
 
+## v8 phase 2: smart home and final-price automation
+
+This section is written before the phase-2 fixtures and implementation. All routes below use `/api/v1`, the existing error envelope, Origin rules and `updatedAt`/`stale` metadata. Account routes require their owner's cookie session; device routes require the paired device's bearer token and current generation. Secrets never appear in account DTOs, SSE, exports or logs. `INTEGRATIONS_KEY` is a base64-encoded 32-byte encryption key; credentials are encrypted with AES-256-GCM and account/integration-bound authenticated data. The isolated mock launcher uses public fixture credentials only.
+
+Home Assistant supports a public HTTPS origin, or an explicitly owned Pi bridge for private LAN instances. Direct Shelly support uses the free Gen2+ LAN RPC interface through that bridge; it does not depend on Shelly Cloud. The cloud HTTP policy continues to reject private destinations. Agent commands allow only registered HA/Shelly operations, pin private LAN DNS, reject redirects and metadata/loopback addresses, and expire. Discovery uses bounded `_shelly._tcp` mDNS through `avahi-browse`. Device command secrets are HTTPS-only, memory-only at the agent and excluded from its display cache/proxy.
+
+```ts
+type HomeMeta = { updatedAt: Timestamp; stale: boolean };
+type HomeIntegration = {
+  id: string;
+  kind: "homeassistant" | "shelly";
+  name: string;
+  transport: "public" | "agent";
+  url: string;
+  deviceId: string | null;
+  connected: boolean;
+  automationReady: boolean;
+  indoorTemperatureEntityId: string | null;
+  indoorHumidityEntityId: string | null;
+  lastSuccessAt: Timestamp | null;
+  lastError: string | null;
+  createdAt: Timestamp;
+  updatedAt: Timestamp;
+};
+type OptionalHomeIntegration = HomeIntegration | null;
+type OptionalHomeText = string | null;
+type HomeEntity = {
+  integrationId: string;
+  id: string;
+  name: string;
+  domain: "light" | "switch" | "climate" | "sensor";
+  state: string;
+  unit: string | null;
+  deviceClass: string | null;
+  temperatureC: number | null;
+  targetC: number | null;
+  minC: number | null;
+  maxC: number | null;
+  humidityPct: number | null;
+  powerW: number | null;
+  energyKwh: number | null;
+  available: boolean;
+  updatedAt: Timestamp;
+  stale: boolean;
+};
+type DiscoveredHomeDevice = {
+  name: string;
+  url: string;
+  model: string | null;
+  mac: string | null;
+  gen: number | null;
+};
+type HomeActionResult =
+  | null
+  | {
+      kind: "refresh";
+      entities: HomeEntity[];
+      truncated: boolean;
+      automationReady: boolean;
+    }
+  | { kind: "discovery"; devices: DiscoveredHomeDevice[] }
+  | { kind: "service"; entity: HomeEntity };
+type HomeAction = {
+  id: string;
+  integrationId: string | null;
+  entityId: string | null;
+  kind: "refresh" | "switch" | "temperature" | "discover";
+  status: "queued" | "running" | "succeeded" | "failed" | "expired";
+  createdAt: Timestamp;
+  finishedAt: Timestamp | null;
+  error: string | null;
+  result: HomeActionResult;
+};
+type HomeControl = {
+  requestId: UUID;
+  entityId: string;
+  action: "on" | "off" | "toggle" | "temperature";
+  temperatureC?: number;
+};
+type IndoorReadings = HomeMeta & {
+  temperatureC: number | null;
+  humidityPct: number | null;
+  available: boolean;
+  sensors: {
+    integrationId: string;
+    entityId: string;
+    kind: "temperature" | "humidity";
+    available: boolean;
+  }[];
+};
+type AutomationParams = {
+  hours: number | null;
+  targetKwh: number | null;
+  powerKw: number | null;
+  powerEntityId: string | null;
+  energyEntityId: string | null;
+  windowFrom: HHMM;
+  windowTo: HHMM;
+  priceLimitCentsKwh: number | null;
+  minOnMinutesPerDay: number;
+  maxRuntimeMinutes: number;
+};
+type AutomationRule = {
+  id: string;
+  integrationId: string;
+  entityId: string;
+  name: string;
+  kind: "cheapest_hours" | "charge" | "price_limit";
+  enabled: boolean;
+  params: AutomationParams;
+  override: { mode: "auto" | "on" | "off"; until: Timestamp | null };
+  createdAt: Timestamp;
+  updatedAt: Timestamp;
+};
+type AutomationInput = {
+  integrationId: string;
+  entityId: string;
+  name: string;
+  kind: AutomationRule["kind"];
+  enabled?: boolean;
+  params: Partial<AutomationParams>;
+};
+type AutomationSchedule = HomeMeta & {
+  ruleId: string;
+  date: DateOnly;
+  timezone: string;
+  status: "planned" | "unavailable";
+  reason: string | null;
+  intervals: {
+    from: Timestamp;
+    to: Timestamp;
+    avgFinalCentsKwh: number;
+    kwh: number | null;
+    costEur: number | null;
+    reason: "cheapest" | "minimum_runtime";
+  }[];
+  expectedKwh: number | null;
+  totalCostEur: number | null;
+  uniformCostEur: number | null;
+  expectedSavingsEur: number | null;
+};
+type AutomationAction = {
+  id: string;
+  ruleId: string;
+  on: boolean;
+  plannedAt: Timestamp;
+  expiresAt: Timestamp;
+  status:
+    | "queued"
+    | "running"
+    | "succeeded"
+    | "failed"
+    | "expired"
+    | "cancelled";
+  attempts: number;
+  finishedAt: Timestamp | null;
+  error: string | null;
+};
+type AutomationSavings = HomeMeta & {
+  month: YearMonth;
+  rules: {
+    ruleId: string;
+    name: string;
+    measuredKwh: number | null;
+    shiftedKwh: number | null;
+    actualCostEur: number | null;
+    uniformCostEur: number | null;
+    savingsEur: number | null;
+    measurement: "meter" | "power-integration" | "unavailable";
+    coverageMinutes: number;
+    projectedSavingsEur: number | null;
+  }[];
+};
+```
+
+`HHMM` is local `00:00`–`23:59`; equal window endpoints mean the full local day, and an end before its start crosses midnight. `YearMonth` is `YYYY-MM`. `cheapest_hours` requires `hours` in quarter-hour increments; `charge` requires positive `targetKwh` and `powerKw`; `price_limit` requires a threshold. Defaults are the full local day, no minimum and a 120-minute maximum continuous run. Unknown power produces null cost projections rather than an invented load. Plans use the owner's dated FINAL c/kWh, including network bands and VAT, and actual elapsed slot lengths across DST. Random-time comparison means uniform consumption over the allowed window, excluding unchanged monthly fixed charges.
+
+Optional `energyEntityId` or `powerEntityId` selects a sensor from the same integration when HA exposes a plug's meter separately from its relay. An explicit energy meter takes priority over power integration; otherwise a plug's own meter/power is used. A price cap belongs to `price_limit`; duration/charge rules use their target duration and continuous-runtime constraints.
+
+Today's plan is refreshed for the remaining allowed slots using observed ON minutes, so missed cheap hours do not count as completed heating. Gaps longer than five minutes never count as confirmed runtime. Future-day plans cover the whole window. Projection fields describe the remaining planned consumption; measured monthly savings remain separate. Changing an integration's URL or bridge disables its existing rules and cancels pending commands before the new connection is verified.
+
+The supplied HA package serializes switch commands, retains controlled loads across HA restarts, and checks expired loads each minute to recover after script reloads. Its timers require HA to be running; restart cleanup switches tracked loads off when HA returns. Shelly uses its own device timer. [HA scripts](https://www.home-assistant.io/integrations/script/), [persistent input text](https://www.home-assistant.io/integrations/input_text/) and [configuration packages](https://www.home-assistant.io/docs/configuration/packages/) were checked on 2026-12-01; installation and a real relay test are still required for each user's HA instance.
+
+| Endpoint                                           | Exact request and success response                                                                                                                                                                                                                                            |
+| -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GET /me/integrations`                             | `{integrations:HomeIntegration[],...HomeMeta}`                                                                                                                                                                                                                                |
+| `GET /me/integrations/homeassistant`               | `{integration:OptionalHomeIntegration,available:boolean,reason:OptionalHomeText,...HomeMeta}`                                                                                                                                                                                 |
+| `PUT /me/integrations/homeassistant`               | `{url,name?,token?,transport?,deviceId?,indoorTemperatureEntityId?,indoorHumidityEntityId?}` → `{integration:HomeIntegration,action:HomeAction,...HomeMeta}`. First connection and URL changes require a token. Connection remains unconfirmed until a real refresh succeeds. |
+| `DELETE /me/integrations/homeassistant`            | 204; disable its rules and cancel pending ON actions before erasing credentials                                                                                                                                                                                               |
+| `GET /me/integrations/homeassistant/entities`      | `{items:HomeEntity[],truncated:boolean,available:boolean,...HomeMeta}`                                                                                                                                                                                                        |
+| `POST /me/integrations/homeassistant/services`     | `HomeControl` → 202 `{action:HomeAction,...HomeMeta}`; toggle resolves once from fresh state, retries use absolute on/off                                                                                                                                                     |
+| `GET /me/integrations/indoor`                      | `IndoorReadings`                                                                                                                                                                                                                                                              |
+| `GET /me/integrations/shelly`                      | `{integrations:HomeIntegration[],...HomeMeta}`                                                                                                                                                                                                                                |
+| `POST /me/integrations/shelly`                     | `{deviceId,url,name,password?}` → 201 `{integration:HomeIntegration,action:HomeAction,...HomeMeta}`                                                                                                                                                                           |
+| `POST /me/integrations/shelly/discover`            | `{deviceId}` → 202 `{action:HomeAction,...HomeMeta}`                                                                                                                                                                                                                          |
+| `GET /me/integrations/shelly/:id`                  | `{integration:HomeIntegration,items:HomeEntity[],...HomeMeta}`                                                                                                                                                                                                                |
+| `DELETE /me/integrations/shelly/:id`               | 204; same rule/credential cleanup as HA                                                                                                                                                                                                                                       |
+| `POST /me/integrations/shelly/:id/switch`          | `HomeControl` with `entityId` such as `switch:0`; only on/off/toggle → 202 `{action:HomeAction,...HomeMeta}`                                                                                                                                                                  |
+| `GET /me/integrations/actions/:id`                 | `{action:HomeAction,...HomeMeta}`; private action polling, including discovery results                                                                                                                                                                                        |
+| `GET /me/automations`                              | `{rules:AutomationRule[],...HomeMeta}`                                                                                                                                                                                                                                        |
+| `POST /me/automations`                             | `AutomationInput` → 201 `{rule:AutomationRule,...HomeMeta}`                                                                                                                                                                                                                   |
+| `GET /me/automations/:id`                          | `{rule:AutomationRule,...HomeMeta}`                                                                                                                                                                                                                                           |
+| `PATCH /me/automations/:id`                        | partial `AutomationInput` → `{rule:AutomationRule,...HomeMeta}`                                                                                                                                                                                                               |
+| `DELETE /me/automations/:id`                       | 204; disable, cancel pending ONs and request OFF for a load controlled by this rule                                                                                                                                                                                           |
+| `GET /me/automations/:id/schedule?date=`           | `AutomationSchedule`; default today in the owner's timezone; unavailable future prices produce no invented intervals/costs                                                                                                                                                    |
+| `POST /me/automations/:id/override`                | `{mode:'auto' or 'on' or 'off',until?:Timestamp}` → `{rule:AutomationRule,...HomeMeta}`; on/off needs a future expiry, ON remains bounded by maximum runtime                                                                                                                  |
+| `GET /me/automations/:id/actions?cursor=&limit=20` | `{items:AutomationAction[],nextCursor:string or null,...HomeMeta}`; newest planned time then ID, limit 1–100                                                                                                                                                                  |
+| `GET /me/automations/savings?month=`               | `AutomationSavings`; default current local month. Savings use measured consumption against the explicitly modeled uniform baseline. Missing measurements are null.                                                                                                            |
+| `GET /devices/:id/home`                            | device-only `{integrations:HomeIntegration[],entities:HomeEntity[],automations:AutomationRule[],indoor:IndoorReadings,...HomeMeta}` for its current owner                                                                                                                     |
+| `POST /devices/:id/home/actions`                   | `HomeControl & {integrationId:string}` → 202 `{action:HomeAction,...HomeMeta}`                                                                                                                                                                                                |
+| `POST /devices/:id/automations/:ruleId/override`   | same override body/result, scoped to this device's owner                                                                                                                                                                                                                      |
+
+Internal agent transport, excluded from its browser proxy/cache:
+
+```ts
+type HomeCommand = {
+  id: string;
+  claimToken: UUID;
+  generation: number;
+  integrationId: string | null;
+  kind: "homeassistant" | "shelly" | "discover";
+  operation: "refresh" | "switch" | "temperature" | "discover";
+  url: string | null;
+  secret: string | null;
+  entityId: string | null;
+  on: boolean | null;
+  temperatureC: number | null;
+  maxRuntimeSeconds: number | null;
+  preferred: string[];
+  expiresAt: Timestamp;
+  serverTime: Timestamp;
+};
+// POST /devices/:id/home-commands/claim {} → {commands:HomeCommand[],...HomeMeta}
+// POST /devices/:id/home-commands/:commandId/result
+// {claimToken:UUID,success:boolean,observation?:HomeObservation,errorCode?:string} → 204
+type HaState = {
+  entity_id: string;
+  state: string;
+  attributes: Record<string, string | number | boolean | null>;
+};
+type HomeObservation =
+  | {
+      kind: "ha";
+      states: HaState[];
+      temperatureUnit: string;
+      automationReady: boolean;
+      truncated: boolean;
+    }
+  | { kind: "shelly"; status: Record<string, unknown> }
+  | { kind: "discovery"; devices: DiscoveredHomeDevice[] };
+```
+
+Claims are transactional and generation-bound, at most ten commands, with a 60-second execution lease. Each claim has a fresh token; late results from an earlier attempt are rejected. The agent handles one command per claim and completes it within 45 seconds. Results are idempotent and accept at most 100 bounded raw entity observations, normalized centrally by the backend. HA attributes are limited to friendly_name, unit_of_measurement, device_class, temperature_unit, current_temperature, temperature, min_temp, max_temp and current_humidity. Expired ONs never execute. Secrets exist only in the authenticated claim response and encrypted server storage; diagnostic/user action DTOs exclude them. Every control uses a caller UUID for idempotency; reusing it for different input is a conflict. The agent reports observed state rather than treating an HTTP acknowledgement as a measured result.
+
+Automations require a device-side failsafe. Shelly ON uses a flip-back timer reduced to the original absolute expiry on every retry. HA automation requires the supplied `hommik_safe_switch` script and persistent controlled-load helper, including restart cleanup; ordinary HA state/service access remains available without those automation helpers. No automatic ON is issued if the required safety support is absent. Maximum continuous runtime and explicit manual OFF take priority; a configured daily minimum can override a price cap and is labeled `minimum_runtime`. Infeasible constraints or absent prices return an unavailable plan and a private notification. Actions are logged, retried with bounded backoff and failed visibly. Power/energy sampling distinguishes meter readings from power integration; gaps/resets do not become fabricated savings.
+
+New owner-private SSE messages: `home.updated` → `{integrationId:string,entities:HomeEntity[],...HomeMeta}` and `automation.updated` → `{ruleId:string,reason:string,...HomeMeta}`. They require a recipient; broadcasts are rejected. `device.home.updated` has the same payload as `home.updated`, scoped to each currently paired owner device and its generation. Display clients refresh their scoped home snapshot after that event, without acquiring an account cookie or any HA token. Changed schedule fingerprints emit `automation.updated` with reason `schedule`. OFF commands take priority over ON/temperature, refresh and discovery work. LAN fetch failures appear in the existing dead-letter view using generic provider IDs and hashed operations, never private addresses or tokens.
+
+Notification `type` adds `automation`; its existing `data` contains `{ruleId:string,errorCode:string}`. Successful control observations and daily consumption aggregates are retained for 90 days; refresh command results expire after an hour. No raw sensor-history feed or plaintext credential export is introduced.
+
+Sources verified on 2026-12-01: [HA REST API](https://contributors.home-assistant.io/core/internals/rest-api/) and [Shelly authentication](https://shelly-api-docs.shelly.cloud/gen2/General/Authentication/), [Switch RPC](https://shelly-api-docs.shelly.cloud/gen2/ComponentsAndServices/Switch/) and [mDNS](https://shelly-api-docs.shelly.cloud/gen2/General/mDNS/) documentation return successfully. These local interfaces have no paid API tier or redistribution requirement; preserve the Home Assistant/Shelly product attribution. HA credentials and physical Shelly/Pi hardware have not been supplied, so authenticated/physical interoperability remains explicitly unverified rather than claimed from a simulator. No cloud relay, paid Shelly endpoint or public demo data is used as production fallback.
+
 ## Earlier v7 contract
 
 V7 also extends the existing Notification `type` union with `digest`. A scheduled in-app/push digest creates one owner-scoped inbox item per user/date with `data:{date:YYYY-MM-DD}`; configured push uses that same item and respects quiet hours. Email remains verification-gated. Digest notifications do not masquerade as alert-rule matches.

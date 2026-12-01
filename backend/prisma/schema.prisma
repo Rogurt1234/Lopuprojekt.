@@ -54,6 +54,150 @@ model User {
   digests Digest[]
   readingHistory ReadingHistory[]
   newsFilters NewsFilter[]
+  homeIntegrations HomeIntegration[]
+  homeActions HomeAction[]
+  automationRules AutomationRule[]
+}
+
+model HomeIntegration {
+  id String @id @default(cuid())
+  userId String
+  key String @unique
+  kind String
+  name String
+  transport String
+  url String
+  deviceId String?
+  secret String
+  config Json
+  connected Boolean @default(false)
+  automationReady Boolean @default(false)
+  truncated Boolean @default(false)
+  lastSuccessAt DateTime?
+  lastError String?
+  origin String @default("real")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  entities HomeEntity[]
+  actions HomeAction[]
+  rules AutomationRule[]
+  @@index([userId,kind])
+  @@index([deviceId])
+}
+
+model HomeEntity {
+  integrationId String
+  entityId String
+  data Json
+  observedAt DateTime
+  onSinceAt DateTime?
+  integration HomeIntegration @relation(fields:[integrationId],references:[id],onDelete:Cascade)
+  @@id([integrationId,entityId])
+}
+
+model HomeAction {
+  id String @id @default(cuid())
+  userId String
+  integrationId String?
+  entityId String?
+  deviceId String?
+  generation Int?
+  kind String
+  status String @default("queued")
+  priority Int @default(2)
+  requestKey String @unique
+  requestHash String
+  request String
+  result Json?
+  error String?
+  attempts Int @default(0)
+  nextAttemptAt DateTime @default(now())
+  leaseUntil DateTime?
+  claimToken String?
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  finishedAt DateTime?
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  integration HomeIntegration? @relation(fields:[integrationId],references:[id],onDelete:SetNull)
+  @@index([deviceId,generation,status,nextAttemptAt])
+  @@index([status,expiresAt])
+  @@index([status,priority,createdAt])
+  @@index([userId,createdAt])
+}
+
+model AutomationRule {
+  id String @id @default(cuid())
+  userId String
+  integrationId String
+  entityId String
+  name String
+  kind String
+  enabled Boolean @default(true)
+  params Json
+  overrideMode String @default("auto")
+  overrideUntil DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  integration HomeIntegration @relation(fields:[integrationId],references:[id],onDelete:Cascade)
+  plans AutomationPlan[]
+  actions AutomationAction[]
+  energy AutomationEnergyDay[]
+  runtime AutomationRuntimeDay[]
+  @@unique([integrationId,entityId])
+  @@index([userId,enabled])
+}
+
+model AutomationPlan {
+  id String @id @default(cuid())
+  ruleId String
+  date String
+  fingerprint String
+  payload Json
+  updatedAt DateTime @updatedAt
+  rule AutomationRule @relation(fields:[ruleId],references:[id],onDelete:Cascade)
+  @@unique([ruleId,date])
+}
+
+model AutomationAction {
+  id String @id @default(cuid())
+  ruleId String
+  key String @unique
+  on Boolean
+  plannedAt DateTime
+  expiresAt DateTime
+  status String @default("queued")
+  attempts Int @default(0)
+  homeActionId String?
+  error String?
+  finishedAt DateTime?
+  rule AutomationRule @relation(fields:[ruleId],references:[id],onDelete:Cascade)
+  @@index([status,plannedAt])
+  @@index([ruleId,plannedAt,id])
+}
+
+model AutomationEnergyDay {
+  ruleId String
+  date String
+  kwh Float @default(0)
+  shiftedKwh Float @default(0)
+  costEur Float @default(0)
+  uniformCostEur Float @default(0)
+  unpricedKwh Float @default(0)
+  meterReadings Int @default(0)
+  powerReadings Int @default(0)
+  coverageMinutes Float @default(0)
+  rule AutomationRule @relation(fields:[ruleId],references:[id],onDelete:Cascade)
+  @@id([ruleId,date])
+}
+
+model AutomationRuntimeDay {
+  ruleId String
+  date String
+  minutes Float @default(0)
+  rule AutomationRule @relation(fields:[ruleId],references:[id],onDelete:Cascade)
+  @@id([ruleId,date])
 }
 
 model Session {

@@ -3,6 +3,7 @@ import { db } from '../db/client.js';
 import { AppError } from '../lib/errors.js';
 import { config } from '../config.js';
 import { sourceHealth } from './maps/sources.js';
+import { homeHealth } from './home-health.js';
 import { acquireJobLease, renewJobLease, releaseJobLease } from './job-leases.js';
 import { startTimer } from './metrics.js';
 const DEFAULT_UPSTREAMS = [
@@ -141,7 +142,7 @@ export async function healthStatus() {
       return { name, status, lastSuccessAt: row?.lastSuccessAt?.toISOString() ?? null };
     });
     return {
-      dataSources: await sourceHealth(),
+      dataSources: [...(await sourceHealth()), ...(await homeHealth())],
       mode: config.MOCK_MODE ? ('mock' as const) : ('real' as const),
       jobsEnabled: config.JOBS_ENABLED && !config.MOCK_MODE,
       status: upstreams.every((item) => item.status === 'ok')

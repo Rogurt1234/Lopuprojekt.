@@ -23,7 +23,7 @@ mountpoint -q "$DATA_DIR" || { echo 'Mount a dedicated writable ext4 data partit
 [[ $(findmnt -no SOURCE --target "$DATA_DIR") != "$(findmnt -no SOURCE --target /)" ]] || { echo 'Data must be on its own partition.' >&2; exit 1; }
 export DEBIAN_FRONTEND=noninteractive
 apt-get update
-apt-get install -y --no-install-recommends nodejs chromium labwc wlr-randr dbus-user-session dbus-x11 network-manager dnsmasq-base iw nftables ddcutil i2c-tools libinput-tools libpam-systemd sudo openssh-server raspi-config overlayroot ca-certificates fonts-dejavu-core
+apt-get install -y --no-install-recommends nodejs chromium labwc wlr-randr dbus-user-session dbus-x11 network-manager dnsmasq-base iw nftables ddcutil i2c-tools libinput-tools libpam-systemd sudo openssh-server raspi-config overlayroot ca-certificates fonts-dejavu-core avahi-daemon avahi-utils
 node -e 'if(Number(process.versions.node.split(".")[0])<20)process.exit(1)'
 id hommik >/dev/null 2>&1 || useradd --create-home --shell /bin/bash hommik
 passwd -l hommik >/dev/null

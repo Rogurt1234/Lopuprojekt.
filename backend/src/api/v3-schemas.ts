@@ -3,6 +3,7 @@ import type { Endpoint } from './schemas.js';
 import { articleSchema, countryTagsSchema, locationSchema } from './article.js';
 import { alertTriggeredSchema, collectionSchema } from './v4-types.js';
 import { deviceStreamSchemas } from './device-types.js';
+import { homeStreamSchemas } from './home-types.js';
 const object = <T extends z.ZodRawShape>(shape: T) => z.object(shape).strict();
 const time = z.iso.datetime({ offset: true }),
   date = z.iso.date(),
@@ -67,6 +68,7 @@ export const streamSchemas = {
     stale: z.boolean(),
   }),
   ...deviceStreamSchemas,
+  ...homeStreamSchemas,
   'alert.triggered': alertTriggeredSchema,
   'event.breaking': object({ event: eventSchema, ...meta, stale: z.literal(false) }),
   'event.updated': object({ event: eventSchema, ...meta, stale: z.literal(false) }),

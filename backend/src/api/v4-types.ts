@@ -94,7 +94,16 @@ export const layerSchema = strict({
 });
 export const notificationSchema = strict({
   id: z.string(),
-  type: z.enum(['electricity', 'layer', 'country', 'keyword', 'interconnector', 'price', 'digest']),
+  type: z.enum([
+    'electricity',
+    'layer',
+    'country',
+    'keyword',
+    'interconnector',
+    'price',
+    'digest',
+    'automation',
+  ]),
   title: z.string(),
   body: z.string(),
   createdAt: timestamp,

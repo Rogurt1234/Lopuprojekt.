@@ -31,6 +31,52 @@ const queries: Record<string, string> = {
   '/transport/departures': '?stopId=1627',
 };
 const bodies: Record<string, object> = {
+  'put /me/integrations/homeassistant': {
+    url: 'http://192.168.1.2:8123/',
+    transport: 'agent',
+    deviceId: 'DEVICE_ID',
+    token: 'YOUR_LONG_LIVED_HA_TOKEN',
+    indoorTemperatureEntityId: 'sensor.living_room_temperature',
+    indoorHumidityEntityId: 'sensor.living_room_humidity',
+  },
+  'post /me/integrations/homeassistant/services': {
+    requestId: 'c890f462-88ee-4cb0-97ec-ddd25d2e195e',
+    entityId: 'switch.boiler',
+    action: 'toggle',
+  },
+  'post /me/integrations/shelly': {
+    deviceId: 'DEVICE_ID',
+    url: 'http://192.168.1.50/',
+    name: 'Boiler',
+  },
+  'post /me/integrations/shelly/discover': { deviceId: 'DEVICE_ID' },
+  'post /me/integrations/shelly/:id/switch': {
+    requestId: '16c2f727-19f2-4e31-8970-5a5cc2182da5',
+    entityId: 'switch:0',
+    action: 'off',
+  },
+  'post /me/automations': {
+    integrationId: 'INTEGRATION_ID',
+    entityId: 'switch:0',
+    name: 'Boiler',
+    kind: 'cheapest_hours',
+    params: { hours: 4, powerKw: 2, minOnMinutesPerDay: 30, maxRuntimeMinutes: 120 },
+  },
+  'patch /me/automations/:id': { name: 'Boiler — four cheapest hours', params: { hours: 4 } },
+  'post /me/automations/:id/override': { mode: 'auto' },
+  'post /devices/:id/home/actions': {
+    integrationId: 'INTEGRATION_ID',
+    requestId: '8d9dc9e0-c7bb-4a2d-b1ab-d192a11c9937',
+    entityId: 'switch:0',
+    action: 'off',
+  },
+  'post /devices/:id/automations/:ruleId/override': { mode: 'auto' },
+  'post /devices/:id/home-commands/claim': {},
+  'post /devices/:id/home-commands/:commandId/result': {
+    claimToken: 'CLAIM_UUID',
+    success: false,
+    errorCode: 'HOME_PROVIDER_UNAVAILABLE',
+  },
   'post /auth/verify-email': { token: 'EMAIL_TOKEN' },
   'post /auth/resend-verification': { email: 'new.person@example.com' },
   'post /auth/forgot': { email: 'new.person@example.com' },
@@ -175,6 +221,8 @@ for (const endpoint of endpoints) {
       .replace(':iso2', 'FI')
       .replace(':stepId', 'display')
       .replace(':actionId', 'ACTION_ID')
+      .replace(':commandId', 'COMMAND_ID')
+      .replace(':ruleId', 'RULE_ID')
       .replace(':key', 'WEBP_SHA256')
       .replace(':code', 'SHORT_CODE')
       .replace(/:id(?=\?|$)/, endpoint.path === '/layers/:id' ? 'earthquakes' : 'ID')

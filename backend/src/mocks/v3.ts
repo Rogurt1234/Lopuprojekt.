@@ -154,6 +154,7 @@ export async function loadV3Fixtures() {
           title: group.title,
           summary: group.summary,
           publishedAt,
+          publishedAtEstimated: false,
           firstSeenAt: publishedAt,
           origin: 'fixture',
           category: group.category,

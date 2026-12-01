@@ -5,6 +5,7 @@ import { backfillArticles } from './backfill.js';
 import { seedHolidays } from '../services/calendar.js';
 import { seedGazetteer } from './gazetteer.js';
 import { seedMapReference } from './v4-seed.js';
+import { SOURCE_TIMEZONES } from '../lib/publication-date.js';
 
 export const DEFAULT_LAYOUT = ['news', 'weather', 'electricity', 'markets', 'currency'];
 export const DEFAULT_WATCHLIST = INSTRUMENTS.filter((item) => item.active).map(
@@ -199,6 +200,7 @@ export async function seed() {
       category: 'world',
       ...source,
       countryIso2: homeCountries[source.id] ?? null,
+      timeZone: SOURCE_TIMEZONES[source.id] ?? 'UTC',
     };
     await db.newsSource.upsert({ where: { id: source.id }, create: data, update: data });
   }

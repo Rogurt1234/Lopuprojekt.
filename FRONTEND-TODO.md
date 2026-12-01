@@ -6,6 +6,7 @@
 - Store canonical event IDs returned by `/events`; old briefing IDs resolve through aliases after cluster merges. A stale news cursor can require refreshing the first page after an ingestion/re-clustering pass. Collapse refreshed globe markers by event ID.
 - Article responses now include `primaryCountry` (ISO2 or null) and `mentionedCountries` (secondary confidence tags). Use the primary for the principal country badge; retain the others as context. Do not choose an event's country by alphabetically sorting its countries.
 - Request `/events?language=et|en|ru` and `/events/:id/briefing?language=et|en|ru` using the active UI language and include it in query keys. Event and nested article place labels are localized by the backend; do not translate source headlines or summaries. Shared SSE frames use canonical place names, so invalidate/refetch localized event data on updates.
+- Display `publishedAt` in the user's locale/timezone. When `publishedAtEstimated:true`, label the time as first seen/estimated; do not present it as a verified publication time. Do not substitute response `updatedAt` for individual article publication times.
 
 ## V10 — dashboard, /elekter and /seaded
 

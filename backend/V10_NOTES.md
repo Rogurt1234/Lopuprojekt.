@@ -59,3 +59,11 @@ Cause: event records stored canonical English place labels and returned them unc
 Fix: query/account/default language resolution localizes event and nested article places through a cached gazetteer coordinate index. Briefing labels and narration templates support et/en/ru, preserving verbatim cited source text. The importer verified and streamed the GeoNames language-labelled archive and Unicode CLDR country names; evidence hashes and licenses are in `prisma/data/gazetteer-translations.json`. All 250 country entries and 662/665 city spellings have Russian translations, with 188 additional Estonian city names. The three cities without a distinct Russian name use the documented canonical fallback. Shared public SSE records remain canonical, so consumers refetch the desired locale.
 
 Validation: 126 tests passed across localized event/briefing, existing API/traceability, gazetteer and actor suites. Liibanon/Filipiinid and Ливан/Филиппины, default Estonian, explicit English/Russian, unchanged coordinates and Russian citation traceability are checked. Type checking passed.
+
+## Part 1.6 completed
+
+Cause: parsing trusted the RSS parser's host-dependent synthesized ISO date, discarded undated reports, did not retain date certainty and had no persisted source timezone. Existing explicit-date updates already retained the earlier date; that safeguard is now a named, tested merge policy.
+
+Fix: raw publication fields outrank update fields. Luxon handles RFC/ISO dates with explicit offsets and source-local missing zones. Each source stores its IANA timezone. Missing/invalid dates retain first seen with `publishedAtEstimated:true`; later fetches cannot advance a known publication date, and an explicit publication replaces an estimate. Estimated dates are excluded from upstream-newest health measurements. Mock articles declare certainty.
+
+Validation: captured date-only reference snippets from all 19 live feeds (all responded successfully), three per feed, plus offset/DST, missing date, Dublin Core, Atom publication-vs-update and date-merge regressions. No article text is copied into these date fixtures. The repeated 17:01:44 UTC example is an actual The Hindu upstream publication timestamp in the captured reference, not a value the API fabricated.

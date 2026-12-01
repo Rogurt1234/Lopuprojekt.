@@ -20,6 +20,7 @@ export const articleSchema = z
     sourceName: z.string(),
     topic: z.string().nullable(),
     publishedAt: z.iso.datetime({ offset: true }),
+    publishedAtEstimated: z.boolean(),
     imageUrl: z.url().nullable(),
     saved: z.boolean(),
     region: z.enum(['ee', 'world']),

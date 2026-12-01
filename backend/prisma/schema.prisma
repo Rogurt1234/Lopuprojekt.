@@ -551,6 +551,7 @@ model Article {
   imageUrl    String?
   topic       String?
   publishedAt DateTime
+  publishedAtEstimated Boolean @default(false)
   fetchedAt   DateTime @default(now())
   firstSeenAt DateTime @default(now())
   reEmittedAt DateTime?
@@ -968,6 +969,7 @@ model SavedArticle {
 }
 
 model NewsSource {
+  timeZone String @default("UTC")
   id          String @id
   name        String
   feedUrl     String

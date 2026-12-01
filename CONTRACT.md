@@ -36,6 +36,10 @@ A country acting near the start of the headline outranks an object or summary me
 
 Translation reference attribution: Unicode CLDR (Unicode License v3) and GeoNames (CC BY 4.0, attribution “GeoNames”). Verified source URLs: `https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-localenames-full/main/ru/territories.json` and `https://download.geonames.org/export/dump/alternateNamesV2.zip`. Translations alter labels only, not event facts or geographic certainty.
 
+### Part 1.6: publication timestamps
+
+Every `Article` adds `publishedAtEstimated:boolean`. Explicit RSS `pubDate`, Atom `published`, Dublin Core `dc:date`, then `updated`/`isoDate` are tried in that order. RFC 822/2822 and ISO 8601 offsets are preserved; dates without an offset use the source's persisted IANA timezone, never the API host timezone. Invalid/missing dates use the article's first-seen timestamp and set `publishedAtEstimated:true`. Subsequent missing dates preserve that first-seen estimate; explicit dates replace an estimate. An already known explicit publication date can move earlier when corrected, but is never replaced by a later fetch/update timestamp. `fetchedAt` and feed health separately track ingestion time. Existing uncertainty is retained honestly; no historical fetch-time value is retroactively presented as a verified upstream date. Mock articles explicitly carry `publishedAtEstimated:false` unless demonstrating an estimate.
+
 Regression fixtures include captured RSS titles for the Fort Hood/Nidal Hasan stay of execution, Duterte ICC trial, and Israel/Lebanon crimes-against-humanity reports, plus bridge, unrelated-event and time-boundary negatives. Fixture headlines are test data and never replace real upstream data.
 
 ## v9: Estonian electricity forecasts

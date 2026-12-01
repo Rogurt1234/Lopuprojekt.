@@ -22,6 +22,7 @@ import { geotagArticle, countryTagsSchema, locationSchema } from './geotagging.j
 import { databaseWrite as persistFeed } from '../db/write.js';
 import { getPreferences } from './preferences.js';
 import type { PreferencesDocument } from '../api/preferences-types.js';
+import { publicationDate, mergePublication, SOURCE_TIMEZONES } from '../lib/publication-date.js';
 
 export const textOnly = (html: string) =>
   decodeHTML(sanitize(decodeHTML(html), { allowedTags: [], allowedAttributes: {} }))
@@ -47,6 +48,7 @@ export type NewsCandidate = {
   imageUrl: string | null;
   topic: string | null;
   publishedAt: Date;
+  publishedAtEstimated?: boolean;
   category?: string;
 };
 export function deduplicateArticles(items: readonly NewsCandidate[]) {
@@ -87,21 +89,49 @@ export function classifyTopic(value: string): string | null {
   return rules.find(([, rule]) => rule.test(value))?.[0] ?? null;
 }
 type FeedItem = Parser.Item & {
+  rawPubDate?: string;
+  rawPublished?: string;
+  rawUpdated?: string;
+  rawDcDate?: string;
   'media:content'?: { $?: { url?: string } };
   'media:thumbnail'?: { $?: { url?: string } };
 };
 const parser = new Parser<Record<string, never>, FeedItem>({
-  customFields: { item: ['media:content', 'media:thumbnail'] },
+  customFields: {
+    item: [
+      'media:content',
+      'media:thumbnail',
+      ['pubDate', 'rawPubDate'],
+      ['published', 'rawPublished'],
+      ['updated', 'rawUpdated'],
+      ['dc:date', 'rawDcDate'],
+    ],
+  },
 });
-export async function parseFeed(xml: string, sourceId: string): Promise<NewsCandidate[]> {
+export async function parseFeed(
+  xml: string,
+  sourceId: string,
+  options: { timeZone?: string; firstSeenAt?: Date } = {},
+): Promise<NewsCandidate[]> {
   if (/<!DOCTYPE|<!ENTITY/i.test(xml)) throw new Error('RSS document declarations are not allowed');
   const feed = await parser.parseString(xml);
   const candidates: NewsCandidate[] = [];
   for (const item of feed.items.slice(0, 200)) {
     const url = safeUrl(item.link),
       title = textOnly(item.title ?? '').slice(0, 500);
-    const publishedAt = new Date(item.isoDate ?? item.pubDate ?? '');
-    if (!url || !title || !Number.isFinite(publishedAt.getTime())) continue;
+    const publication = publicationDate(
+      [
+        item.rawPubDate,
+        item.rawPublished,
+        item.rawDcDate,
+        item.rawUpdated,
+        item.pubDate,
+        item.isoDate,
+      ],
+      options.timeZone ?? SOURCE_TIMEZONES[sourceId] ?? 'UTC',
+      options.firstSeenAt ?? new Date(),
+    );
+    if (!url || !title) continue;
     const canonical = canonicalUrl(url);
     const rawGuid = item.guid ?? canonical;
     const categories = (item.categories ?? []).flatMap((category) => {
@@ -126,7 +156,7 @@ export async function parseFeed(xml: string, sourceId: string): Promise<NewsCand
         url: canonical,
         feedCategories: categories,
       }).category,
-      publishedAt,
+      ...publication,
     });
   }
   return deduplicateArticles(candidates);
@@ -143,7 +173,10 @@ export async function ingestFeed(source: NewsSource) {
       let upstreamNewestAt: Date | null = null,
         createdCount = 0;
       try {
-        const candidates = await parseFeed(await fetchText(source.feedUrl), source.id);
+        const candidates = await parseFeed(await fetchText(source.feedUrl), source.id, {
+          timeZone: source.timeZone,
+          firstSeenAt: attempt.startedAt,
+        });
         if (!candidates.length) throw new Error(`Feed ${source.id} has no valid articles`);
         const geotags = new Map(
           await Promise.all(
@@ -162,9 +195,10 @@ export async function ingestFeed(source: NewsSource) {
             }),
           ),
         );
-        upstreamNewestAt = new Date(
-          Math.max(...candidates.map((item) => item.publishedAt.getTime())),
-        );
+        const explicitDates = candidates
+          .filter((item) => !item.publishedAtEstimated)
+          .map((item) => +item.publishedAt);
+        upstreamNewestAt = explicitDates.length ? new Date(Math.max(...explicitDates)) : null;
         await persistFeed(() =>
           db.$transaction(
             async (tx) => {
@@ -186,10 +220,13 @@ export async function ingestFeed(source: NewsSource) {
                       data: {
                         ...content,
                         ...geotags.get(item.guid),
-                        publishedAt: new Date(
-                          Math.min(existing.publishedAt.getTime(), publishedAt.getTime()),
-                        ),
+                        ...mergePublication(existing, {
+                          publishedAt,
+                          publishedAtEstimated: item.publishedAtEstimated ?? false,
+                        }),
                         reEmittedAt:
+                          !item.publishedAtEstimated &&
+                          !existing.publishedAtEstimated &&
                           publishedAt.getTime() > existing.publishedAt.getTime() + 5 * 60_000
                             ? new Date()
                             : existing.reEmittedAt,
@@ -323,6 +360,7 @@ export function serializeArticle(row: ArticleRow) {
     sourceName: row.source.name,
     topic: row.topic,
     publishedAt: row.publishedAt.toISOString(),
+    publishedAtEstimated: row.publishedAtEstimated,
     imageUrl: row.imageUrl,
     saved: row.saved.length > 0,
     region: row.region,

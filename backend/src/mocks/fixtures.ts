@@ -41,6 +41,7 @@ export async function loadFixtures() {
         imageUrl: null,
         topic: ['business', 'estonia', 'business', 'science', 'culture'][index]!,
         publishedAt: now.minus({ minutes: index * 30 + SOURCES.indexOf(source) }).toJSDate(),
+        publishedAtEstimated: false,
         fetchedAt: new Date(),
       };
       Object.assign(data, {

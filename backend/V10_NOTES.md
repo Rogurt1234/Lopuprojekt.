@@ -27,3 +27,11 @@ Cause: `/electricity` already used the shared dated final-price calculator for a
 Fix: a bounded read of the opaque guest cookie resolves only unexpired/unconsumed database settings. Account settings take precedence. Price/window routes, forecast scenarios, monthly estimates and catalog samples share that context and the existing `priceFinal` calculation. Device scenes and alert checks already call the same owner-specific price function and are now covered by equality regressions.
 
 Validation: five new pricing regressions and thirteen existing forecast API regressions passed (18 total). They cover a verified numeric fixture, identical slot/breakdown values across preview/catalog/prices, final-price window averages, fixed-contract forecast bounds, user-over-guest precedence, device scenes, alert text and invalid/expired/consumed sessions. UI work is explicitly assigned in FRONTEND-TODO.md.
+
+## Part 1.2 completed
+
+Cause: title-only, category-separated complete-link clustering fragmented multilingual reports and could not merge existing groups when a bridging report arrived. The active window was 36 hours.
+
+Fix: bounded title/lead comparisons use conservative multilingual stems, shared people/organizations and compatible event concepts over 48 hours. Connected components allow bridge merges, with a 48-hour maximum span. Conflicting actions and generic country overlap are rejected. A leased transaction transfers membership and outlet history, preserves discarded IDs as briefing aliases, removes duplicate event/map records and invalidates rankings. A monitored nightly pass runs at 02:00 Tallinn; `node --import tsx scripts/recluster.ts` runs the same repair manually.
+
+Validation: 19 focused tests passed, including captured reports for all three examples, EN/ET equivalence, unrelated actions, a Syrian-general negative case, the 48-hour boundary, persisted bridge merging, old-ID resolution and idempotence. Type checking passed. The real repair processed 1,485 articles and merged 41 existing cluster IDs. All four Hasan reports, all 19 currently stored Duterte reports and all four Israel/Lebanon reports now respectively share one ID; the Syrian arrest retains a separate ID. Evidence is retained locally under `.verification-tools/v10-clusters-after.json`.

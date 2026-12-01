@@ -14,6 +14,12 @@ Settings resolve in this order: a logged-in account's persisted energy settings,
 
 The v10 fixture document starts with a final-price consistency case for an actual seeded 2026 tariff. Its values are development fixtures only. The existing mock launcher remains the sole production-code path permitted to load fixtures.
 
+### Part 1.2: canonical story identity
+
+Article and event JSON shapes are unchanged by this item. Story identity compares bounded title/lead-summary text using Unicode normalization, conservative EN/ET/RU stemming, shared event concepts and named-entity overlap, within a maximum 48-hour cluster span. Region and editorial category are filters, not separate identities for the same story. A new article that strongly links two groups merges them; shared generic politicians/countries without event evidence are insufficient. The canonical ID reuses the oldest stable existing story where possible. Discarded IDs are stored as aliases, so an old `/events/:id/briefing` link resolves to the surviving event. Duplicate event/map records are removed after membership/outlet history is transferred. A monitored nightly `news-recluster` job runs at 02:00 Europe/Tallinn, in addition to ingestion clustering.
+
+Regression fixtures include captured RSS titles for the Fort Hood/Nidal Hasan stay of execution, Duterte ICC trial, and Israel/Lebanon crimes-against-humanity reports, plus bridge, unrelated-event and time-boundary negatives. Fixture headlines are test data and never replace real upstream data.
+
 ## v9: Estonian electricity forecasts
 
 Recorded before v9 fixtures and implementation. Existing v8 paths remain valid. All new public JSON responses include `updatedAt:Timestamp` and `stale:boolean`, and use the existing error envelope/status rules. Forecasts are estimates, never market publications. Prices and uncertainty are spot EUR/MWh excluding VAT unless a field explicitly says final cents/kWh. No forecast fixture or synthetic training observation is served in real mode.

@@ -62,7 +62,8 @@ export function isBreakingEvent(
   return importance >= threshold && newOutlets60m >= minOutlets;
 }
 export async function eventById(id: string, userId?: string) {
-  const event = await db.worldEvent.findUnique({ where: { id } });
+  const alias = await db.storyMerge.findUnique({ where: { id } });
+  const event = await db.worldEvent.findUnique({ where: { id: alias?.canonicalId ?? id } });
   if (!event) throw new AppError(404, 'EVENT_NOT_FOUND', 'Event not found.');
   const ids = z.array(z.string()).parse(event.articleIds),
     articles = await db.article.findMany({
@@ -90,7 +91,7 @@ export async function eventById(id: string, userId?: string) {
 export async function synchronizeEvents(options: { emit?: boolean; backfill?: boolean } = {}) {
   return singleFlight('events:synchronize', async () => {
     const now = Date.now(),
-      cutoff = new Date(now - 36 * 3600_000);
+      cutoff = new Date(now - 48 * 3600_000);
     const stories = await db.story.findMany({
       where: { articles: { some: { publishedAt: { gte: cutoff }, source: { active: true } } } },
       include: {

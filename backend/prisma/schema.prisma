@@ -581,6 +581,15 @@ model Story {
   articles Article[]
   event WorldEvent?
   outletObservations EventOutlet[]
+  aliases StoryMerge[]
+}
+
+model StoryMerge {
+  id String @id
+  canonicalId String
+  mergedAt DateTime @default(now())
+  canonical Story @relation(fields:[canonicalId],references:[id],onDelete:Cascade)
+  @@index([canonicalId])
 }
 
 model GazetteerCountry {

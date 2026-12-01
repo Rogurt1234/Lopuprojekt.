@@ -100,6 +100,10 @@ export function startJobs() {
   ) => cron.schedule(expression, () => report(name, work, 'cron'), { timezone, noOverlap: true });
   const tasks = [
     schedule('*/10 * * * *', 'news', ingestNewsJob),
+    schedule('0 2 * * *', 'news-recluster', async () => {
+      await clusterStories();
+      await synchronizeEvents({ backfill: true, emit: true });
+    }),
     schedule('5 * * * *', 'electricity', async () => {
       await getElectricity('today');
       await getElectricity('tomorrow');

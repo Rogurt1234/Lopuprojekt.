@@ -133,7 +133,12 @@ it('keeps alert SSE private during replay and live fanout, across reconnects', a
 it('ends a private stream when its user logs out', async () => {
   const response = await fetch(base + '/api/v1/stream', { headers: { Cookie: otherCookie } }),
     reader = response.body!.getReader();
-  await reader.read();
+  let initial = '';
+  while (!initial.includes('event: notification.unread\n')) {
+    const chunk = await reader.read();
+    if (chunk.done) throw new Error('Stream closed before unread snapshot');
+    initial += new TextDecoder().decode(chunk.value);
+  }
   await fetch(base + '/api/v1/auth/logout', {
     method: 'POST',
     headers: { Cookie: otherCookie, Origin: config.PUBLIC_APP_URL },

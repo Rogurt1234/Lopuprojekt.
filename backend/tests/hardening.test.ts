@@ -253,7 +253,12 @@ it('fans out rows written by another replica and closes a remotely revoked cooki
     });
     expect(response.status).toBe(200);
     const reader = response.body!.getReader();
-    await reader.read();
+    let initial = '';
+    while (!initial.includes('event: notification.unread\n')) {
+      const chunk = await reader.read();
+      if (chunk.done) throw new Error('Stream closed before unread snapshot');
+      initial += new TextDecoder().decode(chunk.value);
+    }
     const row = await db.streamMessage.create({
       data: {
         type: 'electricity.published',
@@ -268,8 +273,12 @@ it('fans out rows written by another replica and closes a remotely revoked cooki
         origin: 'real',
       },
     });
-    const frame = await reader.read();
-    expect(new TextDecoder().decode(frame.value)).toContain('id: ' + row.id);
+    let frame = '';
+    while (!frame.includes('id: ' + row.id + '\n')) {
+      const chunk = await reader.read();
+      if (chunk.done) throw new Error('Stream closed before replica frame');
+      frame += new TextDecoder().decode(chunk.value);
+    }
     const user = await db.user.findUniqueOrThrow({ where: { email: 'hardening@hommik.test' } });
     await db.session.deleteMany({ where: { userId: user.id } });
     const end = await reader.read();

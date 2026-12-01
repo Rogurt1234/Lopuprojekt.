@@ -264,3 +264,44 @@ it('sends a current private unread snapshot after reconnect and rejects public c
     closeStreams();
   }
 });
+it('does not write a delayed unread snapshot after the private stream has closed', async () => {
+  config.MOCK_MODE = true;
+  const delayedServer = app.listen(0, '127.0.0.1');
+  await once(delayedServer, 'listening');
+  const address = delayedServer.address();
+  if (!address || typeof address === 'string') throw new Error('No test port');
+  let release: () => void = () => {};
+  const pending = Object.defineProperty(
+    new Promise<number>((resolve) => {
+      release = () => resolve(0);
+    }),
+    Symbol.toStringTag,
+    { value: 'PrismaPromise' },
+  ) as Promise<number> & { readonly [Symbol.toStringTag]: 'PrismaPromise' };
+  vi.spyOn(db.notification, 'count').mockReturnValueOnce(pending);
+  const controller = new AbortController(),
+    timeout = setTimeout(() => controller.abort(), 5000);
+  try {
+    const response = await fetch(`http://127.0.0.1:${address.port}/api/v1/stream`, {
+      headers: { cookie },
+      signal: controller.signal,
+    });
+    const reader = response.body!.getReader();
+    let text = new TextDecoder().decode((await reader.read()).value);
+    closeStreams();
+    release();
+    for (;;) {
+      const chunk = await reader.read();
+      if (chunk.done) break;
+      text += new TextDecoder().decode(chunk.value);
+    }
+    expect(text).not.toContain('notification.unread');
+  } finally {
+    release();
+    clearTimeout(timeout);
+    controller.abort();
+    closeStreams();
+    delayedServer.closeAllConnections();
+    await new Promise<void>((resolve) => delayedServer.close(() => resolve()));
+  }
+});

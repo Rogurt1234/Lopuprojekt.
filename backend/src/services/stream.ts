@@ -341,9 +341,10 @@ export async function serveStream(req: Request, res: Response, symbols: string[]
       const unreadCount = await db.notification.count({
         where: { userId: req.user.id, readAt: null },
       });
-      res.write(
-        `event: notification.unread\ndata: ${JSON.stringify({ unreadCount, updatedAt: new Date().toISOString(), stale: false })}\n\n`,
-      );
+      if (!closed && !res.writableEnded)
+        res.write(
+          `event: notification.unread\ndata: ${JSON.stringify({ unreadCount, updatedAt: new Date().toISOString(), stale: false })}\n\n`,
+        );
     }
     if (closed || res.writableEnded) return;
     heartbeat = setInterval(() => {

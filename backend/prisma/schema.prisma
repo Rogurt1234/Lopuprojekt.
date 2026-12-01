@@ -57,6 +57,223 @@ model User {
   homeIntegrations HomeIntegration[]
   homeActions HomeAction[]
   automationRules AutomationRule[]
+  householdsOwned Household[] @relation("HouseholdOwner")
+  householdMemberships HouseholdMember[]
+  householdDevices HouseholdDevice[]
+  householdInvites HouseholdInvite[]
+  sharedLists SharedList[]
+  sharedItems SharedItem[]
+  householdNotes HouseholdNote[]
+  householdReminders HouseholdReminder[]
+  calendarConnections CalendarConnection[]
+  calendarStates CalendarOAuthState[]
+  parcelBookmarks ParcelBookmark[]
+}
+
+model Household {
+  id String @id @default(cuid())
+  name String
+  ownerId String
+  origin String @default("real")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  owner User @relation("HouseholdOwner",fields:[ownerId],references:[id],onDelete:Cascade)
+  members HouseholdMember[]
+  devices HouseholdDevice[]
+  invites HouseholdInvite[]
+  lists SharedList[]
+  notes HouseholdNote[]
+  reminders HouseholdReminder[]
+  notices HouseholdNotice[]
+  calendars CalendarConnection[]
+  parcels ParcelBookmark[]
+  @@index([ownerId])
+}
+model HouseholdMember {
+  householdId String
+  userId String
+  joinedAt DateTime @default(now())
+  household Household @relation(fields:[householdId],references:[id],onDelete:Cascade)
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  @@id([householdId,userId])
+  @@index([userId])
+}
+model HouseholdDevice {
+  deviceId String @id
+  householdId String
+  userId String
+  createdAt DateTime @default(now())
+  household Household @relation(fields:[householdId],references:[id],onDelete:Cascade)
+  device Device @relation(fields:[deviceId],references:[id],onDelete:Cascade)
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  @@index([householdId])
+}
+model HouseholdInvite {
+  id String @id @default(cuid())
+  householdId String
+  inviterId String
+  email String
+  tokenHash String @unique
+  deliverySecret String
+  attempts Int @default(0)
+  nextAttemptAt DateTime @default(now())
+  sentAt DateTime?
+  lastError String?
+  acceptedAt DateTime?
+  revokedAt DateTime?
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  household Household @relation(fields:[householdId],references:[id],onDelete:Cascade)
+  inviter User @relation(fields:[inviterId],references:[id],onDelete:Cascade)
+  @@index([householdId,createdAt])
+  @@index([sentAt,nextAttemptAt])
+}
+model SharedList {
+  id String @id @default(cuid())
+  householdId String
+  authorId String?
+  name String
+  kind String
+  version Int @default(1)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  household Household @relation(fields:[householdId],references:[id],onDelete:Cascade)
+  author User? @relation(fields:[authorId],references:[id],onDelete:SetNull)
+  items SharedItem[]
+  @@index([householdId,createdAt])
+}
+model SharedItem {
+  id String @id @default(cuid())
+  listId String
+  authorId String
+  text String
+  quantity String?
+  done Boolean @default(false)
+  version Int @default(1)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  list SharedList @relation(fields:[listId],references:[id],onDelete:Cascade)
+  author User @relation(fields:[authorId],references:[id],onDelete:Cascade)
+  @@index([listId,createdAt])
+}
+model HouseholdNote {
+  id String @id @default(cuid())
+  householdId String
+  authorId String
+  text String
+  pinned Boolean @default(false)
+  version Int @default(1)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  household Household @relation(fields:[householdId],references:[id],onDelete:Cascade)
+  author User @relation(fields:[authorId],references:[id],onDelete:Cascade)
+  @@index([householdId,updatedAt])
+}
+model HouseholdReminder {
+  id String @id @default(cuid())
+  householdId String
+  authorId String
+  title String
+  schedule Json
+  enabled Boolean @default(true)
+  nextAt DateTime?
+  lastTriggeredAt DateTime?
+  lastError String?
+  version Int @default(1)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  household Household @relation(fields:[householdId],references:[id],onDelete:Cascade)
+  author User @relation(fields:[authorId],references:[id],onDelete:Cascade)
+  notices HouseholdNotice[]
+  @@index([householdId])
+  @@index([enabled,nextAt])
+}
+model HouseholdNotice {
+  id String @id @default(cuid())
+  householdId String
+  reminderId String
+  title String
+  scheduledFor DateTime
+  createdAt DateTime @default(now())
+  readAt DateTime?
+  late Boolean
+  household Household @relation(fields:[householdId],references:[id],onDelete:Cascade)
+  reminder HouseholdReminder @relation(fields:[reminderId],references:[id],onDelete:Cascade)
+  notifications Notification[]
+  @@unique([reminderId,scheduledFor])
+  @@index([householdId,createdAt])
+}
+model CalendarConnection {
+  id String @id @default(cuid())
+  userId String
+  kind String
+  name String
+  color String
+  sourceHost String
+  householdId String?
+  displayOnDevices Boolean @default(false)
+  secret String
+  connected Boolean @default(false)
+  canCreate Boolean @default(false)
+  lastSuccessAt DateTime?
+  lastError String?
+  origin String @default("real")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  household Household? @relation(fields:[householdId],references:[id],onDelete:SetNull)
+  snapshots CalendarSnapshot[]
+  mutations CalendarMutation[]
+  @@index([userId])
+  @@index([householdId])
+}
+model CalendarSnapshot {
+  id String @id @default(cuid())
+  connectionId String
+  from DateTime
+  to DateTime
+  payload Json
+  fetchedAt DateTime @default(now())
+  expiresAt DateTime
+  connection CalendarConnection @relation(fields:[connectionId],references:[id],onDelete:Cascade)
+  @@unique([connectionId,from,to])
+  @@index([connectionId,fetchedAt])
+}
+model CalendarOAuthState {
+  hash String @id
+  userId String
+  sessionId String
+  provider String
+  secret String
+  settings Json
+  expiresAt DateTime
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  session Session @relation(fields:[sessionId],references:[id],onDelete:Cascade)
+  @@index([expiresAt])
+}
+model CalendarMutation {
+  connectionId String
+  requestId String
+  inputHash String
+  result Json?
+  createdAt DateTime @default(now())
+  connection CalendarConnection @relation(fields:[connectionId],references:[id],onDelete:Cascade)
+  @@id([connectionId,requestId])
+}
+model ParcelBookmark {
+  id String @id @default(cuid())
+  userId String
+  householdId String?
+  carrier String
+  label String
+  codeHash String
+  secret String
+  origin String @default("real")
+  createdAt DateTime @default(now())
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  household Household? @relation(fields:[householdId],references:[id],onDelete:SetNull)
+  @@unique([userId,carrier,codeHash])
+  @@index([householdId])
 }
 
 model HomeIntegration {
@@ -207,6 +424,7 @@ model Session {
   createdAt DateTime @default(now())
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   onboardingEligible Boolean @default(false)
+  calendarStates CalendarOAuthState[]
   @@index([expiresAt])
   @@index([userId])
 }
@@ -410,6 +628,7 @@ model Device {
   events DeviceEngagement[]
   shown DeviceShown[]
   links ShortLink[]
+  householdLink HouseholdDevice?
   @@index([ownerId])
   @@index([lastSeenAt,id])
 }
@@ -529,6 +748,8 @@ model Notification {
   ruleId String?
   severity Int?
   data Json?
+  householdNoticeId String?
+  householdNotice HouseholdNotice? @relation(fields:[householdNoticeId],references:[id],onDelete:Cascade)
   rule AlertRule? @relation(fields:[ruleId],references:[id],onDelete:SetNull)
   user User @relation(fields:[userId],references:[id],onDelete:Cascade)
   alert PriceAlert? @relation(fields:[alertId],references:[id],onDelete:SetNull)

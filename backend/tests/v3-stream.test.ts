@@ -76,9 +76,10 @@ const tick = (symbol: string, time = Date.now()) => ({
 });
 describe('durable SSE framing, reconnection and resource limits', () => {
   it('replays only messages after Last-Event-ID and filters symbols across fresh app connections', async () => {
+    const checkpoint = await publishStream('price.tick', tick('MSFT'), 'MSFT', 'fixture');
     const first = await publishStream('price.tick', tick('MSFT'), 'MSFT', 'fixture');
     await publishStream('price.tick', tick('AAPL'), 'AAPL', 'fixture');
-    const response = await open(`/api/v1/stream?symbols=MSFT&lastEventId=${first.id - 1}`);
+    const response = await open(`/api/v1/stream?symbols=MSFT&lastEventId=${checkpoint.id}`);
     expect(response.status).toBe(200);
     expect(response.headers.get('content-type')).toContain('text/event-stream');
     const reader = response.body!.getReader(),

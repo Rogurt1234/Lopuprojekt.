@@ -1,0 +1,168 @@
+{
+  "checkedAt": "2026-12-01T09:39:25.401Z",
+  "mode": "real",
+  "note": "Minute/five-minute jobs observed from cron. Retention was invoked manually through the distributed job runner; its daily cron time has not occurred yet.",
+  "jobs": [
+    {
+      "name": "household-retention",
+      "status": "success",
+      "trigger": "manual",
+      "startedAt": "2026-12-01T09:39:25.380Z",
+      "finishedAt": "2026-12-01T09:39:25.388Z"
+    },
+    {
+      "name": "household-invites",
+      "status": "success",
+      "trigger": "cron",
+      "startedAt": "2026-12-01T09:39:00.069Z",
+      "finishedAt": "2026-12-01T09:39:00.250Z"
+    },
+    {
+      "name": "household-reminders",
+      "status": "success",
+      "trigger": "cron",
+      "startedAt": "2026-12-01T09:39:00.064Z",
+      "finishedAt": "2026-12-01T09:39:00.257Z"
+    },
+    {
+      "name": "household-invites",
+      "status": "success",
+      "trigger": "cron",
+      "startedAt": "2026-12-01T09:38:00.060Z",
+      "finishedAt": "2026-12-01T09:38:00.281Z"
+    },
+    {
+      "name": "household-reminders",
+      "status": "success",
+      "trigger": "cron",
+      "startedAt": "2026-12-01T09:38:00.055Z",
+      "finishedAt": "2026-12-01T09:38:00.286Z"
+    },
+    {
+      "name": "household-invites",
+      "status": "success",
+      "trigger": "cron",
+      "startedAt": "2026-12-01T09:37:00.066Z",
+      "finishedAt": "2026-12-01T09:37:00.199Z"
+    },
+    {
+      "name": "household-reminders",
+      "status": "success",
+      "trigger": "cron",
+      "startedAt": "2026-12-01T09:37:00.061Z",
+      "finishedAt": "2026-12-01T09:37:00.206Z"
+    },
+    {
+      "name": "household-reminders",
+      "status": "success",
+      "trigger": "cron",
+      "startedAt": "2026-12-01T09:36:00.091Z",
+      "finishedAt": "2026-12-01T09:36:00.270Z"
+    },
+    {
+      "name": "household-invites",
+      "status": "success",
+      "trigger": "cron",
+      "startedAt": "2026-12-01T09:36:00.060Z",
+      "finishedAt": "2026-12-01T09:36:00.244Z"
+    },
+    {
+      "name": "calendars",
+      "status": "success",
+      "trigger": "cron",
+      "startedAt": "2026-12-01T09:35:00.286Z",
+      "finishedAt": "2026-12-01T09:35:00.344Z"
+    },
+    {
+      "name": "household-invites",
+      "status": "success",
+      "trigger": "cron",
+      "startedAt": "2026-12-01T09:35:00.094Z",
+      "finishedAt": "2026-12-01T09:35:00.307Z"
+    },
+    {
+      "name": "household-reminders",
+      "status": "success",
+      "trigger": "cron",
+      "startedAt": "2026-12-01T09:35:00.087Z",
+      "finishedAt": "2026-12-01T09:35:00.312Z"
+    },
+    {
+      "name": "household-invites",
+      "status": "success",
+      "trigger": "cron",
+      "startedAt": "2026-12-01T09:34:00.269Z",
+      "finishedAt": "2026-12-01T09:34:00.310Z"
+    },
+    {
+      "name": "household-reminders",
+      "status": "success",
+      "trigger": "cron",
+      "startedAt": "2026-12-01T09:34:00.263Z",
+      "finishedAt": "2026-12-01T09:34:00.316Z"
+    },
+    {
+      "name": "household-invites",
+      "status": "success",
+      "trigger": "cron",
+      "startedAt": "2026-12-01T09:33:00.064Z",
+      "finishedAt": "2026-12-01T09:33:00.264Z"
+    },
+    {
+      "name": "household-reminders",
+      "status": "success",
+      "trigger": "cron",
+      "startedAt": "2026-12-01T09:33:00.059Z",
+      "finishedAt": "2026-12-01T09:33:00.271Z"
+    },
+    {
+      "name": "household-invites",
+      "status": "success",
+      "trigger": "cron",
+      "startedAt": "2026-12-01T09:32:00.122Z",
+      "finishedAt": "2026-12-01T09:32:00.463Z"
+    },
+    {
+      "name": "household-reminders",
+      "status": "success",
+      "trigger": "cron",
+      "startedAt": "2026-12-01T09:32:00.117Z",
+      "finishedAt": "2026-12-01T09:32:00.469Z"
+    },
+    {
+      "name": "household-invites",
+      "status": "success",
+      "trigger": "cron",
+      "startedAt": "2026-12-01T09:31:00.146Z",
+      "finishedAt": "2026-12-01T09:31:00.348Z"
+    },
+    {
+      "name": "household-reminders",
+      "status": "success",
+      "trigger": "cron",
+      "startedAt": "2026-12-01T09:31:00.140Z",
+      "finishedAt": "2026-12-01T09:31:00.356Z"
+    },
+    {
+      "name": "household-invites",
+      "status": "success",
+      "trigger": "cron",
+      "startedAt": "2026-12-01T09:30:00.101Z",
+      "finishedAt": "2026-12-01T09:30:00.330Z"
+    },
+    {
+      "name": "household-reminders",
+      "status": "success",
+      "trigger": "cron",
+      "startedAt": "2026-12-01T09:30:00.095Z",
+      "finishedAt": "2026-12-01T09:30:00.337Z"
+    },
+    {
+      "name": "calendars",
+      "status": "success",
+      "trigger": "cron",
+      "startedAt": "2026-12-01T09:30:00.090Z",
+      "finishedAt": "2026-12-01T09:30:00.322Z"
+    }
+  ]
+}

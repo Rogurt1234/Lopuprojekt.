@@ -103,6 +103,7 @@ export const notificationSchema = strict({
     'price',
     'digest',
     'automation',
+    'reminder',
   ]),
   title: z.string(),
   body: z.string(),

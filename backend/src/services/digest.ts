@@ -5,7 +5,7 @@ import { getStories } from './stories.js';
 import { getWeather } from './weather.js';
 import { getElectricity } from './electricity.js';
 import { dailyPortfolioChange } from './portfolio.js';
-import { sendDigestEmail, deliverNotification } from './delivery.js';
+import { sendEmail, deliverNotification } from './delivery.js';
 import { databaseWrite } from '../db/write.js';
 import { singleFlight } from './cache.js';
 import { geotagArticle } from './geotagging.js';
@@ -97,7 +97,7 @@ export async function buildDailyDigests() {
         where: { userId_date: { userId: user.id, date: result.date } },
       });
     if (schedule.channel === 'email' && user.emailVerified && !row.emailedAt) {
-      const sent = await sendDigestEmail(
+      const sent = await sendEmail(
         user.email,
         `Hommik · ${result.date}`,
         JSON.stringify(result.content, null, 2),

@@ -1,5 +1,9 @@
 # Security review and operations
 
+Calendar OAuth uses PKCE and a ten-minute, single-use, session-bound state. Access/refresh tokens, ICS URLs, invitation delivery tokens and saved parcel codes use the scoped AES-GCM integration envelope; acceptance tokens are hashed separately. DTOs and stream messages exclude those credentials. Calendar writes require an explicit operator flag and a newly granted write scope. Public subscription fetches use the existing DNS-pinned SSRF/redirect/size safeguards; recurrence expansion runs in an isolated worker with a bounded queue and no remote timezone or attachment loading.
+
+Family sharing is opt-in. Household owner/member permissions are checked transactionally; devices only receive opted-in owner calendars and the household attached to the current owner. Revocation clears the agent's household/agenda cache and blocks older in-flight responses from repopulating it. Offline data still follows the documented maximum owner lease; a disconnected display cannot observe a server-side revocation immediately. No invitation or OAuth management path is available through the device browser proxy. Email invitations require verified addresses and configured SMTP, use a durable outbox and never expose their raw token in an API response.
+
 Public registration never grants an administrator role. After SMTP verification, an operator may run `npm run admin:grant -- admin@example.com` with that address explicitly listed in `ADMIN_EMAILS`. This trusted console operation revokes existing sessions; sign in again afterward. Seeding does not promote accounts. Existing unverified administrator grants are removed by migration 16, and the auth middleware independently denies unverified admin roles. Verification/reset links are never written to server logs.
 
 Report suspected issues privately to the repository owner. Do not include device tokens, session cookies, API keys, personal exports or unredacted logs in public issues.

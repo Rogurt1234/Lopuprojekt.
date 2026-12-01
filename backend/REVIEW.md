@@ -1,5 +1,9 @@
 # Backend and device review — v8, phase 1
 
+Phase 3 review added isolated, memory/time-bounded ICS parsing, worker-local VTIMEZONE definitions, UID-scoped recurrence exceptions, gap/fold handling and a bounded parser queue. Calendar adapters strip markup, restrict pagination to the original provider origin/path, encrypt credentials and bind OAuth state to a single session. Outlook all-day dates are reconstructed using original timezone data rather than slicing a UTC date.
+
+Household mutations lock membership before editing and use row versions for shared content. Calendar/parcel sharing takes that same household lock so a concurrent membership removal cannot restore a revoked share. Reminder occurrence records prevent duplicate notices under concurrent evaluation. Ownership transfer revokes pending invitations; account deletion checks shared ownership before device removal and again in its transaction. The agent now invalidates shared content independently of pairing, rejects stale in-flight private responses and keeps permission failures separate from physical unpairing.
+
 Two additional defects were found during review. Public registration promoted any address listed in `ADMIN_EMAILS` without proving ownership; it now always creates a regular user. Administrator grants require a verified account and a deliberate operator CLI command, and migration 16 removes legacy unverified admin grants. Development logs no longer contain account verification/reset links. Error serialization now keeps stack frames only, including for multiline database exceptions.
 
 Both the backend cache and the new agent cooldown could move their retry deadline forward on every blocked read. They now preserve the original deadline, and regression tests poll during the outage and verify recovery afterward. Provider metrics also have bounded series storage to avoid retaining arbitrary host labels indefinitely.

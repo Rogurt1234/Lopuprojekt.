@@ -323,7 +323,263 @@ Notification `type` adds `automation`; its existing `data` contains `{ruleId:str
 
 Sources verified on 2026-12-01: [HA REST API](https://contributors.home-assistant.io/core/internals/rest-api/) and [Shelly authentication](https://shelly-api-docs.shelly.cloud/gen2/General/Authentication/), [Switch RPC](https://shelly-api-docs.shelly.cloud/gen2/ComponentsAndServices/Switch/) and [mDNS](https://shelly-api-docs.shelly.cloud/gen2/General/mDNS/) documentation return successfully. These local interfaces have no paid API tier or redistribution requirement; preserve the Home Assistant/Shelly product attribution. HA credentials and physical Shelly/Pi hardware have not been supplied, so authenticated/physical interoperability remains explicitly unverified rather than claimed from a simulator. No cloud relay, paid Shelly endpoint or public demo data is used as production fallback.
 
+## v8 phase 3: calendars, household space and reminders
+
+Written before fixtures and implementation. New paths use `/api/v1` and the existing error envelope and `updatedAt`/`stale` metadata (`Meta` below). Account routes require a cookie session and the existing Origin checks. Household reads/writes require current membership; membership, invitations, deletion and ownership transfer require the household owner. Members may edit shared lists, notes and reminders, and attach only their own paired devices. Device routes require that device's bearer token and current generation. Secrets, ICS subscription URLs and OAuth tokens are excluded from DTOs, SSE, exports and logs.
+
+```ts
+type Meta = { updatedAt: Timestamp; stale: boolean };
+type CalendarKind = "google" | "outlook" | "ics";
+type CalendarConnection = {
+  id: string;
+  kind: CalendarKind;
+  name: string;
+  color: string;
+  ownerId: string;
+  ownerName: string;
+  householdId: string | null;
+  displayOnDevices: boolean;
+  sourceHost: string;
+  connected: boolean;
+  canCreate: boolean;
+  lastSuccessAt: Timestamp | null;
+  lastError: string | null;
+  createdAt: Timestamp;
+  updatedAt: Timestamp;
+};
+type CalendarView = {
+  id: string;
+  name: string;
+  color: string;
+  ownerId: string;
+  ownerName: string;
+};
+type AgendaEvent = {
+  id: string;
+  calendarIds: string[];
+  title: string;
+  description: string | null;
+  from: Timestamp;
+  to: Timestamp;
+  allDay: boolean;
+  location: string | null;
+  url: string | null;
+};
+type Agenda = Meta & {
+  from: Timestamp;
+  to: Timestamp;
+  timezone: string;
+  calendars: CalendarView[];
+  items: AgendaEvent[];
+  available: boolean;
+  truncated: boolean;
+  unavailableConnectionIds: string[];
+};
+type Household = {
+  id: string;
+  name: string;
+  ownerId: string;
+  role: "owner" | "member";
+  createdAt: Timestamp;
+  updatedAt: Timestamp;
+};
+type HouseholdMember = {
+  userId: string;
+  displayName: string;
+  role: "owner" | "member";
+  joinedAt: Timestamp;
+};
+type HouseholdDevice = {
+  id: string;
+  name: string;
+  room: string | null;
+  ownerId: string;
+};
+type HouseholdInvite = {
+  id: string;
+  email: string;
+  status: "pending" | "accepted" | "revoked" | "expired";
+  delivery: "queued" | "sent" | "failed";
+  lastError: string | null;
+  expiresAt: Timestamp;
+  createdAt: Timestamp;
+};
+type SharedItem = {
+  id: string;
+  listId: string;
+  text: string;
+  quantity: string | null;
+  done: boolean;
+  version: number;
+  createdAt: Timestamp;
+  updatedAt: Timestamp;
+};
+type SharedList = {
+  id: string;
+  householdId: string;
+  name: string;
+  kind: "todo" | "shopping";
+  version: number;
+  createdAt: Timestamp;
+  updatedAt: Timestamp;
+  items: SharedItem[];
+};
+type HouseholdNote = {
+  id: string;
+  householdId: string;
+  text: string;
+  pinned: boolean;
+  version: number;
+  createdAt: Timestamp;
+  updatedAt: Timestamp;
+};
+type ReminderSchedule = {
+  startDate: DateOnly;
+  time: HHMM;
+  timezone: string;
+  repeat: "once" | "daily" | "weekly" | "monthly";
+  weekdays: number[];
+  monthDay: number | null;
+};
+type HouseholdReminder = {
+  id: string;
+  householdId: string;
+  title: string;
+  enabled: boolean;
+  schedule: ReminderSchedule;
+  nextAt: Timestamp | null;
+  lastTriggeredAt: Timestamp | null;
+  lastError: string | null;
+  version: number;
+  createdAt: Timestamp;
+  updatedAt: Timestamp;
+};
+type HouseholdNotice = {
+  id: string;
+  householdId: string;
+  reminderId: string;
+  title: string;
+  scheduledFor: Timestamp;
+  createdAt: Timestamp;
+  readAt: Timestamp | null;
+  late: boolean;
+};
+type ParcelBookmark = {
+  id: string;
+  ownerId: string;
+  householdId: string | null;
+  carrier: "omniva" | "dpd" | "smartposti";
+  label: string;
+  trackingCode: string;
+  trackingUrl: string;
+  mode: "manual";
+  createdAt: Timestamp;
+};
+type HouseholdSpace = Meta & {
+  household: Household | null;
+  lists: SharedList[];
+  notes: HouseholdNote[];
+  reminders: HouseholdReminder[];
+  notices: HouseholdNotice[];
+  parcels: ParcelBookmark[];
+};
+```
+
+Colours are `#RRGGBB`. Calendars are private by default: `householdId:null`, `displayOnDevices:false`. Sharing to a household explicitly makes its events visible to current members and their attached displays. `displayOnDevices:true` separately permits the owner's devices to show an otherwise private calendar. Removing membership detaches that member's calendar/parcel shares and devices; it does not erase their private credentials. Google and Outlook initially use the account's primary/default calendar. OAuth uses a ten-minute single-use state bound to the current session, PKCE and encrypted verifier/tokens. Logout/session replacement invalidates pending authorization. A frontend callback exchanges `{code,state}` with the complete endpoint; provider credentials never pass through the browser.
+
+Calendar subscriptions accept public `https:` URLs; `webcal:` is normalized to HTTPS. Userinfo, private/metadata destinations and unsafe redirects remain forbidden. ICS input is bounded to 1 MB, parsing/recurrence expansion runs in an isolated worker with memory/time limits, and attachments/remote timezone URLs are never fetched. Declared VTIMEZONE definitions stay inside that worker; unknown undeclared timezones fail explicitly. All-day events retain their local dates. Events are merged by UID, times and normalized title; `calendarIds` retains their origins. Results are limited to 1,000 events and identify truncation. Source caches last five minutes and retain real last-good data on failure. `available:false` with no connections is a normal empty state.
+
+Register `PUBLIC_APP_URL + '/connect/calendar/callback'` as the provider redirect URI. The frontend callback sends its code/state to the authenticated complete endpoint and does not store tokens. Each account can connect at most ten calendars. Date queries accept real dates from 2000 through 2100 and return one or seven local calendar days.
+
+New calendar events have a positive duration of at most 31 days. All-day creation requires local midnight boundaries in the account timezone. Creation is disabled unless `CALENDAR_WRITES_ENABLED=true`, and also requires a connection granted the write scope. Household ownership transfers revoke outstanding invitations.
+
+Shared row versions are positive signed 32-bit integers. Calendar expansion uses the calendar owner's timezone for floating times, preserves all-day dates for the viewer, and includes a one-day query buffer on both sides for timezone boundaries. Malformed provider responses return 502 `CALENDAR_SOURCE_INVALID`.
+
+| Endpoint                                             | Exact request and success response                                                                                                                                                                                                      |
+| ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GET /me/calendars/connections`                      | `{connections:CalendarConnection[],providers:{id:CalendarKind,available:boolean,creationEnabled:boolean}[],...Meta}`                                                                                                                    |
+| `POST /me/calendars/ics`                             | `{name,url,color,householdId?,displayOnDevices?}` → 201 `{connection:CalendarConnection,...Meta}`                                                                                                                                       |
+| `POST /me/calendars/oauth/:provider/start`           | provider `google` or `outlook`; `{name,color,householdId?,displayOnDevices?}` → `{authorizationUrl:string,stateExpiresAt:Timestamp,...Meta}`                                                                                            |
+| `POST /me/calendars/oauth/:provider/complete`        | `{code:string,state:string}` → `{connection:CalendarConnection,...Meta}`                                                                                                                                                                |
+| `PATCH /me/calendars/connections/:id`                | `{name?,color?,householdId?,displayOnDevices?}` → `{connection:CalendarConnection,...Meta}`                                                                                                                                             |
+| `DELETE /me/calendars/connections/:id`               | 204; erase credentials and cached events                                                                                                                                                                                                |
+| `GET /me/agenda?date=&days=1`                        | `Agenda`; days is 1 or 7, default date is today in the owner's timezone; includes owned calendars and household shares                                                                                                                  |
+| `POST /me/calendars/connections/:id/events`          | `{requestId:UUID,title,from:Timestamp,to:Timestamp,allDay?:boolean,location?:string}` → 201 `{event:AgendaEvent,...Meta}`; disabled by default; 503 `CALENDAR_WRITES_DISABLED`, or 403 `CALENDAR_READ_ONLY` for ICS/insufficient scopes |
+| `GET /me/households`                                 | `{households:Household[],...Meta}`                                                                                                                                                                                                      |
+| `POST /me/households`                                | `{name:string}` → 201 `{household:Household,...Meta}`                                                                                                                                                                                   |
+| `GET /households/:id`                                | `{household:Household,members:HouseholdMember[],devices:HouseholdDevice[],...Meta}`                                                                                                                                                     |
+| `PATCH /households/:id`                              | owner `{name:string}` → `{household:Household,...Meta}`                                                                                                                                                                                 |
+| `DELETE /households/:id`                             | owner, 204; erase the shared space and detach its devices                                                                                                                                                                               |
+| `POST /households/:id/transfer`                      | owner `{userId:string}` selecting an existing verified member → `{household:Household,...Meta}`; previous owner remains a member                                                                                                        |
+| `GET /households/:id/invites`                        | owner `{invites:HouseholdInvite[],...Meta}`                                                                                                                                                                                             |
+| `POST /households/:id/invites`                       | verified owner `{email:string}` → 202 `{invite:HouseholdInvite,...Meta}`; at most five/hour; 503 `EMAIL_NOT_CONFIGURED` without SMTP; delivery is queued and retried                                                                    |
+| `DELETE /households/:id/invites/:inviteId`           | owner, 204; invalidate an unused invitation                                                                                                                                                                                             |
+| `POST /me/household-invites/accept`                  | verified recipient `{token:string}` → `{household:Household,...Meta}`; email must match, seven-day expiry, single use; token arrives by email only                                                                                      |
+| `DELETE /households/:id/members/:userId`             | owner removes a member, or a member leaves; 204; owner must transfer/delete before leaving                                                                                                                                              |
+| `PUT /households/:id/devices/:deviceId`              | `{}`; attach the caller's paired device → `{household:Household,...Meta}`; a device belongs to one shared space                                                                                                                         |
+| `DELETE /households/:id/devices/:deviceId`           | device owner or household owner, 204; detach shared content without unpairing the device                                                                                                                                                |
+| `GET /households/:id/space`                          | `HouseholdSpace`                                                                                                                                                                                                                        |
+| `POST /households/:id/lists`                         | `{name,kind:'todo' or 'shopping'}` → 201 `{list:SharedList,...Meta}`                                                                                                                                                                    |
+| `PATCH /households/:id/lists/:listId`                | `{name:string,version:number}` → `{list:SharedList,...Meta}`                                                                                                                                                                            |
+| `DELETE /households/:id/lists/:listId`               | 204                                                                                                                                                                                                                                     |
+| `POST /households/:id/lists/:listId/items`           | `{text:string,quantity?:string}` → 201 `{item:SharedItem,...Meta}`                                                                                                                                                                      |
+| `PATCH /households/:id/lists/:listId/items/:itemId`  | `{version:number,text?,quantity?:string or null,done?:boolean}` → `{item:SharedItem,...Meta}`                                                                                                                                           |
+| `DELETE /households/:id/lists/:listId/items/:itemId` | 204                                                                                                                                                                                                                                     |
+| `POST /households/:id/notes`                         | `{text:string,pinned?:boolean}` → 201 `{note:HouseholdNote,...Meta}`                                                                                                                                                                    |
+| `PATCH /households/:id/notes/:noteId`                | `{version:number,text?,pinned?}` → `{note:HouseholdNote,...Meta}`                                                                                                                                                                       |
+| `DELETE /households/:id/notes/:noteId`               | 204                                                                                                                                                                                                                                     |
+| `POST /households/:id/reminders`                     | `{title:string,schedule:ReminderSchedule,enabled?:boolean}` → 201 `{reminder:HouseholdReminder,...Meta}`                                                                                                                                |
+| `PATCH /households/:id/reminders/:reminderId`        | `{version:number,title?,schedule?:ReminderSchedule,enabled?:boolean}` → `{reminder:HouseholdReminder,...Meta}`                                                                                                                          |
+| `DELETE /households/:id/reminders/:reminderId`       | 204                                                                                                                                                                                                                                     |
+| `POST /households/:id/notices/:noticeId/read`        | `{}` → 204; shared display notice acknowledgement; personal inbox read state remains independent                                                                                                                                        |
+| `GET /parcels/carriers`                              | `{carriers:{id:'omniva' or 'dpd' or 'smartposti',name:string,trackingUrl:string,automaticTracking:false,reason:'NO_VERIFIED_FREE_API'}[],...Meta}`                                                                                      |
+| `GET /me/parcels`                                    | `{items:ParcelBookmark[],...Meta}`; owned bookmarks and current household shares                                                                                                                                                        |
+| `POST /me/parcels`                                   | `{carrier,label,trackingCode,householdId?}` → 201 `{parcel:ParcelBookmark,...Meta}`; codes encrypted at rest; explicit household sharing only                                                                                           |
+| `DELETE /me/parcels/:id`                             | bookmark owner, 204                                                                                                                                                                                                                     |
+| `GET /devices/:id/household`                         | `HouseholdSpace`; unlinked displays get `household:null` and empty arrays                                                                                                                                                               |
+| `GET /devices/:id/agenda?date=&days=1`               | `Agenda`, restricted to opted-in owner calendars and its currently attached household                                                                                                                                                   |
+| `POST /devices/:id/household/actions`                | `HouseholdScreenAction` below → `{resource:'item' or 'note' or 'notice',id:string,version:number or null,...Meta}`                                                                                                                      |
+
+```ts
+type HouseholdScreenAction =
+  | { kind: "item.create"; listId: string; text: string; quantity?: string }
+  | {
+      kind: "item.update";
+      listId: string;
+      itemId: string;
+      version: number;
+      text?: string;
+      quantity?: string | null;
+      done?: boolean;
+    }
+  | { kind: "item.delete"; listId: string; itemId: string }
+  | { kind: "note.create"; text: string; pinned?: boolean }
+  | {
+      kind: "note.update";
+      noteId: string;
+      version: number;
+      text?: string;
+      pinned?: boolean;
+    }
+  | { kind: "note.delete"; noteId: string }
+  | { kind: "notice.read"; noticeId: string };
+```
+
+Limit names/titles to 100 characters, list item text to 240, quantities to 40, notes to 1,000, and tracking codes to 6–64 ASCII letters/digits/hyphens. A household supports ten members, ten lists with 100 items each, 50 notes and 100 reminders. An account may own three households and join ten. Versioned mutations return 409 `VERSION_CONFLICT` when another writer changed the row; clients reload before retrying. Calendar/event and list/note text is treated as text, never executable markup.
+
+Reminder weekdays use ISO Monday=1 through Sunday=7. Weekly schedules require weekdays; monthly schedules require `monthDay` 1–31 and skip months without that day. Nonexistent DST wall times move forward by the DST gap; repeated wall times fire once, at the earlier occurrence. A minute job uses unique occurrence records, a durable household notice and personal inbox notifications. Optional push follows existing VAPID/quiet-hour settings. Late notices retain their original `scheduledFor`; occurrences older than 24 hours are skipped with `lastError:'MISSED_WHILE_OFFLINE'`. Notification `type` adds `reminder`, with `data:{householdId,reminderId,scheduledFor}`. Invitations retain only hashed acceptance tokens plus an encrypted delivery envelope; failed delivery is retried and visible in the owner's invite status. There is no plaintext token-return endpoint.
+
+Private SSE additions: `calendar.updated` → `{connectionId:string,...Meta}`; `household.updated` and `device.household.updated` → `{householdId:string,resource:'list'|'item'|'note'|'reminder'|'notice'|'member'|'device'|'calendar'|'parcel'|'deleted',id:string,reset:boolean,...Meta}`; `device.agenda.updated` → `Meta`. Account messages require recipients. Device messages require the current owner/generation; reset events invalidate only the agent's household/agenda cache and pending private responses. Removed members receive a final reset, and no subsequent shared data. These display endpoints are added to its authenticated local proxy; invitation/OAuth/owner-management endpoints are not.
+
+`DELETE /me` additionally returns 409 `HOUSEHOLD_TRANSFER_REQUIRED` when the caller owns a household with other members; transfer ownership or explicitly delete that shared space first. Existing account deletion otherwise remains unchanged. Calendar secrets are encrypted using `INTEGRATIONS_KEY`; snapshots and OAuth states cascade when a connection/account is erased. Shared notices expire after 30 days, sent/expired invitation delivery envelopes after seven days, and pending OAuth states after ten minutes. Calendar event creation remains off unless `CALENDAR_WRITES_ENABLED=true` and new OAuth consent granted write scope; ICS always stays read-only.
+
+Sources checked 2026-12-01: [Google events](https://developers.google.com/workspace/calendar/api/v3/reference/events/list) and [OAuth](https://developers.google.com/identity/protocols/oauth2/web-server); [Microsoft calendarView](https://learn.microsoft.com/en-us/graph/api/calendar-list-calendarview?view=graph-rest-1.0) and [PKCE flow](https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow). Both discovery documents returned 200; authenticated calendar URLs returned the expected 401 without credentials, so authenticated interoperability remains unverified until app credentials and user consent are provided. Google/Microsoft personal calendar APIs require registered OAuth apps; no paid data feed is substituted. User ICS feeds remain subject to their publisher's terms; a [GOV.UK ICS feed](https://www.gov.uk/bank-holidays/england-and-wales.ics) returned 200 for parser qualification and is not a production fallback. The unmodified [ical.js](https://github.com/kewisch/ical.js) parser is MPL-2.0; its license is retained with the dependency.
+
+Automatic Omniva/DPD/SmartPosti status polling is excluded from this delivery: no reusable free public API was verified. [Omniva's customer API](https://developer.omniva.ee/) and [DPD's integration documentation](https://www.dpd.com/ee/en/moduli-dostavki/) describe customer integrations. [SmartPosti's public tracking page](https://www.smartposti.ee/en/tracking) is reachable, but its backing API was not verified. Saved codes open official carrier tracking pages; no shipment state or arrival notification is invented. This is an explicit capability limitation, not a fixture fallback or a claim that the carriers lack working customer systems.
+
 ## Earlier v7 contract
+
+Calendar timezone conversion uses the derived [Unicode CLDR Windows zones mapping](https://github.com/unicode-org/cldr/blob/main/common/supplemental/windowsZones.xml), checked 2026-12-01 under Unicode-3.0. The source hash is retained in `backend/src/data/windows-zones.source.json` and the complete notice in `backend/licenses/CLDR.txt`, including in the API container. This reference dataset has no runtime network dependency. Google and Microsoft event creation follow their documented deterministic event ID / transaction ID mechanisms; no attendee invitations are requested by Hommik.
 
 V7 also extends the existing Notification `type` union with `digest`. A scheduled in-app/push digest creates one owner-scoped inbox item per user/date with `data:{date:YYYY-MM-DD}`; configured push uses that same item and respects quiet hours. Email remains verification-gated. Digest notifications do not masquerade as alert-rule matches.
 

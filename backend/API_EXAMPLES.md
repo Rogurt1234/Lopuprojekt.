@@ -174,6 +174,258 @@ curl -i -H "Authorization: Bearer $DEVICE_TOKEN" -X POST -H 'Content-Type: appli
 curl -i -H "Authorization: Bearer $DEVICE_TOKEN" -X POST -H 'Content-Type: application/json' --data '{"claimToken":"CLAIM_UUID","success":false,"errorCode":"HOME_PROVIDER_UNAVAILABLE"}' 'http://localhost:3001/api/v1/devices/ID/home-commands/COMMAND_ID/result'
 ```
 
+## GET /api/v1/me/calendars/connections
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/me/calendars/connections'
+```
+
+## POST /api/v1/me/calendars/ics
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST -H 'Content-Type: application/json' --data '{"name":"My calendar","url":"https://YOUR_CALENDAR_HOST/private.ics","color":"#10B981","displayOnDevices":false}' 'http://localhost:3001/api/v1/me/calendars/ics'
+```
+
+## POST /api/v1/me/calendars/oauth/:provider/start
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST -H 'Content-Type: application/json' --data '{"name":"My calendar","color":"#3B82F6"}' 'http://localhost:3001/api/v1/me/calendars/oauth/google/start'
+```
+
+## POST /api/v1/me/calendars/oauth/:provider/complete
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST -H 'Content-Type: application/json' --data '{"code":"PROVIDER_CODE","state":"64_HEX_CHAR_STATE_FROM_START"}' 'http://localhost:3001/api/v1/me/calendars/oauth/google/complete'
+```
+
+## PATCH /api/v1/me/calendars/connections/:id
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X PATCH -H 'Content-Type: application/json' --data '{"householdId":null,"displayOnDevices":true}' 'http://localhost:3001/api/v1/me/calendars/connections/ID'
+```
+
+## DELETE /api/v1/me/calendars/connections/:id
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X DELETE 'http://localhost:3001/api/v1/me/calendars/connections/ID'
+```
+
+## GET /api/v1/me/agenda
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/me/agenda?date=2026-12-01&days=7'
+```
+
+## POST /api/v1/me/calendars/connections/:id/events
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST -H 'Content-Type: application/json' --data '{"requestId":"1a009450-e0ed-45fd-b5c6-bc36cc3231ea","title":"Meeting","from":"2026-12-02T10:00:00Z","to":"2026-12-02T11:00:00Z"}' 'http://localhost:3001/api/v1/me/calendars/connections/ID/events'
+```
+
+## GET /api/v1/me/households
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/me/households'
+```
+
+## POST /api/v1/me/households
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST -H 'Content-Type: application/json' --data '{"name":"Our household"}' 'http://localhost:3001/api/v1/me/households'
+```
+
+## GET /api/v1/households/:id
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/households/ID'
+```
+
+## PATCH /api/v1/households/:id
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X PATCH -H 'Content-Type: application/json' --data '{"name":"Our home"}' 'http://localhost:3001/api/v1/households/ID'
+```
+
+## DELETE /api/v1/households/:id
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X DELETE 'http://localhost:3001/api/v1/households/ID'
+```
+
+## POST /api/v1/households/:id/transfer
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST -H 'Content-Type: application/json' --data '{"userId":"VERIFIED_MEMBER_ID"}' 'http://localhost:3001/api/v1/households/ID/transfer'
+```
+
+## GET /api/v1/households/:id/invites
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/households/ID/invites'
+```
+
+## POST /api/v1/households/:id/invites
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST -H 'Content-Type: application/json' --data '{"email":"invited@example.com"}' 'http://localhost:3001/api/v1/households/ID/invites'
+```
+
+## DELETE /api/v1/households/:id/invites/:inviteId
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X DELETE 'http://localhost:3001/api/v1/households/ID/invites/INVITE_ID'
+```
+
+## POST /api/v1/me/household-invites/accept
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST -H 'Content-Type: application/json' --data '{"token":"64_HEX_CHAR_TOKEN_FROM_EMAIL"}' 'http://localhost:3001/api/v1/me/household-invites/accept'
+```
+
+## DELETE /api/v1/households/:id/members/:userId
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X DELETE 'http://localhost:3001/api/v1/households/ID/members/USER_ID'
+```
+
+## PUT /api/v1/households/:id/devices/:deviceId
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X PUT -H 'Content-Type: application/json' --data '{}' 'http://localhost:3001/api/v1/households/ID/devices/DEVICE_ID'
+```
+
+## DELETE /api/v1/households/:id/devices/:deviceId
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X DELETE 'http://localhost:3001/api/v1/households/ID/devices/DEVICE_ID'
+```
+
+## GET /api/v1/households/:id/space
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/households/ID/space'
+```
+
+## POST /api/v1/households/:id/lists
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST -H 'Content-Type: application/json' --data '{"name":"Shopping","kind":"shopping"}' 'http://localhost:3001/api/v1/households/ID/lists'
+```
+
+## PATCH /api/v1/households/:id/lists/:listId
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X PATCH -H 'Content-Type: application/json' --data '{"name":"Groceries","version":1}' 'http://localhost:3001/api/v1/households/ID/lists/LIST_ID'
+```
+
+## DELETE /api/v1/households/:id/lists/:listId
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X DELETE 'http://localhost:3001/api/v1/households/ID/lists/LIST_ID'
+```
+
+## POST /api/v1/households/:id/lists/:listId/items
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST -H 'Content-Type: application/json' --data '{"text":"Milk","quantity":"2 l"}' 'http://localhost:3001/api/v1/households/ID/lists/LIST_ID/items'
+```
+
+## PATCH /api/v1/households/:id/lists/:listId/items/:itemId
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X PATCH -H 'Content-Type: application/json' --data '{"done":true,"version":1}' 'http://localhost:3001/api/v1/households/ID/lists/LIST_ID/items/ITEM_ID'
+```
+
+## DELETE /api/v1/households/:id/lists/:listId/items/:itemId
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X DELETE 'http://localhost:3001/api/v1/households/ID/lists/LIST_ID/items/ITEM_ID'
+```
+
+## POST /api/v1/households/:id/notes
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST -H 'Content-Type: application/json' --data '{"text":"Walk the dog","pinned":true}' 'http://localhost:3001/api/v1/households/ID/notes'
+```
+
+## PATCH /api/v1/households/:id/notes/:noteId
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X PATCH -H 'Content-Type: application/json' --data '{"text":"Dog has been walked","version":1}' 'http://localhost:3001/api/v1/households/ID/notes/NOTE_ID'
+```
+
+## DELETE /api/v1/households/:id/notes/:noteId
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X DELETE 'http://localhost:3001/api/v1/households/ID/notes/NOTE_ID'
+```
+
+## POST /api/v1/households/:id/reminders
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST -H 'Content-Type: application/json' --data '{"title":"Water plants","schedule":{"startDate":"2026-12-01","time":"08:00","timezone":"Europe/Tallinn","repeat":"weekly","weekdays":[1,5],"monthDay":null}}' 'http://localhost:3001/api/v1/households/ID/reminders'
+```
+
+## PATCH /api/v1/households/:id/reminders/:reminderId
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X PATCH -H 'Content-Type: application/json' --data '{"enabled":false,"version":1}' 'http://localhost:3001/api/v1/households/ID/reminders/REMINDER_ID'
+```
+
+## DELETE /api/v1/households/:id/reminders/:reminderId
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X DELETE 'http://localhost:3001/api/v1/households/ID/reminders/REMINDER_ID'
+```
+
+## POST /api/v1/households/:id/notices/:noticeId/read
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST -H 'Content-Type: application/json' --data '{}' 'http://localhost:3001/api/v1/households/ID/notices/NOTICE_ID/read'
+```
+
+## GET /api/v1/parcels/carriers
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/parcels/carriers'
+```
+
+## GET /api/v1/me/parcels
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/me/parcels'
+```
+
+## POST /api/v1/me/parcels
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST -H 'Content-Type: application/json' --data '{"carrier":"omniva","label":"Order","trackingCode":"YOUR_TRACKING_CODE"}' 'http://localhost:3001/api/v1/me/parcels'
+```
+
+## DELETE /api/v1/me/parcels/:id
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X DELETE 'http://localhost:3001/api/v1/me/parcels/ID'
+```
+
+## GET /api/v1/devices/:id/household
+
+```sh
+curl -i -H "Authorization: Bearer $DEVICE_TOKEN" -X GET 'http://localhost:3001/api/v1/devices/ID/household'
+```
+
+## GET /api/v1/devices/:id/agenda
+
+```sh
+curl -i -H "Authorization: Bearer $DEVICE_TOKEN" -X GET 'http://localhost:3001/api/v1/devices/ID/agenda?date=2026-12-01&days=1'
+```
+
+## POST /api/v1/devices/:id/household/actions
+
+```sh
+curl -i -H "Authorization: Bearer $DEVICE_TOKEN" -X POST -H 'Content-Type: application/json' --data '{"kind":"item.update","listId":"LIST_ID","itemId":"ITEM_ID","version":1,"done":true}' 'http://localhost:3001/api/v1/devices/ID/household/actions'
+```
+
 ## GET /api/v1/admin/status
 
 ```sh

@@ -20,6 +20,7 @@ import { accountUser } from '../services/account-security.js';
 import { serializeArticle } from '../services/news.js';
 import { closeUserStreams } from '../services/stream.js';
 import { mapPresets } from '../services/maps/presets.js';
+import { assertHouseholdDeletion } from '../services/households/account.js';
 export const v6Router = Router();
 v6Router.get('/onboarding', async (req, res) => {
   res.json(await onboardingState(await onboardingSubject(req, res), req, true));
@@ -132,11 +133,18 @@ v6Router.delete('/me', requireUser, async (req, res) => {
     row = await db.user.findUniqueOrThrow({ where: { id: userId } });
   if (!(await bcrypt.compare(String(req.body.password), row.passwordHash)))
     throw new AppError(403, 'PASSWORD_INCORRECT', 'Password is incorrect.');
+  await assertHouseholdDeletion(userId);
   const { unpairDevice } = await import('../services/devices.js');
   for (const d of await db.device.findMany({ where: { ownerId: userId } }))
     await unpairDevice(d.id, userId);
   await databaseWrite(() =>
     db.$transaction(async (tx) => {
+      await tx.user.update({ where: { id: userId }, data: { id: userId } });
+      await tx.household.updateMany({
+        where: { ownerId: userId },
+        data: { updatedAt: new Date() },
+      });
+      await assertHouseholdDeletion(userId, tx);
       await tx.newsRanking.deleteMany({ where: { userId } });
       await tx.user.delete({ where: { id: userId } });
     }),

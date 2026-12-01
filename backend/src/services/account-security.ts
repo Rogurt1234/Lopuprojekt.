@@ -6,7 +6,7 @@ import { z } from 'zod';
 import { db } from '../db/client.js';
 import { databaseWrite } from '../db/write.js';
 import { config } from '../config.js';
-import { sendDigestEmail } from './delivery.js';
+import { sendEmail } from './delivery.js';
 import { userSchema } from '../api/preferences-types.js';
 export const tokenHash = (token: string) =>
   createHmac('sha256', config.SESSION_SECRET).update(token).digest('hex');
@@ -60,7 +60,7 @@ export async function issueAccountToken(userId: string, kind: 'verify' | 'reset'
     link = new URL(kind === 'verify' ? '/kinnita-email' : '/taasta-parool', config.PUBLIC_APP_URL);
   link.searchParams.set('token', token);
   if (config.SMTP_HOST)
-    await sendDigestEmail(
+    await sendEmail(
       user.email,
       kind === 'verify' ? 'Hommik: kinnita e-post' : 'Hommik: parooli taastamine',
       link.href,

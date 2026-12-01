@@ -3,6 +3,8 @@ import { format, resolveConfig } from 'prettier';
 process.env.SESSION_SECRET ??= 'documentation-generator-secret-over-32-characters';
 const { endpoints, openApiDocument } = await import('../src/api/schemas.js');
 const queries: Record<string, string> = {
+  '/me/agenda': '?date=2026-12-01&days=7',
+  '/devices/:id/agenda': '?date=2026-12-01&days=1',
   '/layers/:id': '?bbox=20,53,32,66&zoom=5',
   '/cities/nearest': '?lat=59.437&lon=24.7536',
   '/devices/:id/update': '?version=7.0.0&channel=stable',
@@ -31,6 +33,57 @@ const queries: Record<string, string> = {
   '/transport/departures': '?stopId=1627',
 };
 const bodies: Record<string, object> = {
+  'post /me/calendars/ics': {
+    name: 'My calendar',
+    url: 'https://YOUR_CALENDAR_HOST/private.ics',
+    color: '#10B981',
+    displayOnDevices: false,
+  },
+  'post /me/calendars/oauth/:provider/start': { name: 'My calendar', color: '#3B82F6' },
+  'post /me/calendars/oauth/:provider/complete': {
+    code: 'PROVIDER_CODE',
+    state: '64_HEX_CHAR_STATE_FROM_START',
+  },
+  'patch /me/calendars/connections/:id': { householdId: null, displayOnDevices: true },
+  'post /me/calendars/connections/:id/events': {
+    requestId: '1a009450-e0ed-45fd-b5c6-bc36cc3231ea',
+    title: 'Meeting',
+    from: '2026-12-02T10:00:00Z',
+    to: '2026-12-02T11:00:00Z',
+  },
+  'post /me/households': { name: 'Our household' },
+  'patch /households/:id': { name: 'Our home' },
+  'post /households/:id/transfer': { userId: 'VERIFIED_MEMBER_ID' },
+  'post /households/:id/invites': { email: 'invited@example.com' },
+  'post /me/household-invites/accept': { token: '64_HEX_CHAR_TOKEN_FROM_EMAIL' },
+  'put /households/:id/devices/:deviceId': {},
+  'post /households/:id/lists': { name: 'Shopping', kind: 'shopping' },
+  'patch /households/:id/lists/:listId': { name: 'Groceries', version: 1 },
+  'post /households/:id/lists/:listId/items': { text: 'Milk', quantity: '2 l' },
+  'patch /households/:id/lists/:listId/items/:itemId': { done: true, version: 1 },
+  'post /households/:id/notes': { text: 'Walk the dog', pinned: true },
+  'patch /households/:id/notes/:noteId': { text: 'Dog has been walked', version: 1 },
+  'post /households/:id/reminders': {
+    title: 'Water plants',
+    schedule: {
+      startDate: '2026-12-01',
+      time: '08:00',
+      timezone: 'Europe/Tallinn',
+      repeat: 'weekly',
+      weekdays: [1, 5],
+      monthDay: null,
+    },
+  },
+  'patch /households/:id/reminders/:reminderId': { enabled: false, version: 1 },
+  'post /households/:id/notices/:noticeId/read': {},
+  'post /me/parcels': { carrier: 'omniva', label: 'Order', trackingCode: 'YOUR_TRACKING_CODE' },
+  'post /devices/:id/household/actions': {
+    kind: 'item.update',
+    listId: 'LIST_ID',
+    itemId: 'ITEM_ID',
+    version: 1,
+    done: true,
+  },
   'put /me/integrations/homeassistant': {
     url: 'http://192.168.1.2:8123/',
     transport: 'agent',
@@ -226,7 +279,11 @@ for (const endpoint of endpoints) {
       .replace(':key', 'WEBP_SHA256')
       .replace(':code', 'SHORT_CODE')
       .replace(/:id(?=\?|$)/, endpoint.path === '/layers/:id' ? 'earthquakes' : 'ID')
-      .replace(':id', 'ID') + (queries[endpoint.path] ?? '');
+      .replace(':id', 'ID')
+      .replace(':provider', 'google')
+      .replace(/:([A-Za-z]+)/g, (_match, name: string) =>
+        name.replace(/([a-z])([A-Z])/g, '$1_$2').toUpperCase(),
+      ) + (queries[endpoint.path] ?? '');
   const deviceAuth =
     endpoint.path.startsWith('/devices/') &&
     !endpoint.auth &&

@@ -13,9 +13,11 @@ export class OfflineCache {
     this.state = state;
     this.clock = clock;
     this.epoch = 0;
+    this.householdEpoch = 0;
   }
   async purge() {
     this.epoch++;
+    this.householdEpoch++;
     await this.state.update({
       paired: false,
       ownerLeaseExpiresAt: null,
@@ -55,7 +57,9 @@ export class OfflineCache {
   async put(key, body, headers = {}, asOf) {
     if (!this.valid()) return;
     const epoch = this.epoch,
+      householdEpoch = this.householdEpoch,
       entry = {
+        key,
         body,
         headers,
         asOf:
@@ -70,19 +74,43 @@ export class OfflineCache {
     const file = path.join(this.dir, hash(key) + ".json");
     await writeJson(file, entry);
     await this.trim(".json", 32 * 1024 * 1024, 64);
-    if (epoch !== this.epoch) await unlink(file).catch(() => {});
+    if (
+      epoch !== this.epoch ||
+      (this.privateKey(key) && householdEpoch !== this.householdEpoch)
+    )
+      await unlink(file).catch(() => {});
   }
   async get(key) {
+    const householdEpoch = this.householdEpoch;
     if (!this.valid()) {
       await this.purge();
       return null;
     }
     const entry = await readJson(path.join(this.dir, hash(key) + ".json"));
     return entry &&
+      (!this.privateKey(key) || householdEpoch === this.householdEpoch) &&
       entry.generation === this.state.value.generation &&
       entry.deviceId === this.state.value.deviceId
       ? entry
       : null;
+  }
+  privateKey(key) {
+    return /^\/api\/v1\/devices\/[^/]+\/(?:household|agenda)(?:\?|$)/.test(key);
+  }
+  async invalidateHousehold() {
+    this.householdEpoch++;
+    const names = await readdir(this.dir).catch((e) => {
+      if (e.code === "ENOENT") return [];
+      throw e;
+    });
+    for (const name of names.filter((n) => /^[a-f0-9]{64}\.json$/.test(n))) {
+      const file = path.join(this.dir, name),
+        entry = await readJson(file);
+      if (typeof entry?.key === "string" && this.privateKey(entry.key))
+        await unlink(file).catch((e) => {
+          if (e.code !== "ENOENT") throw e;
+        });
+    }
   }
   async putImage(key, buffer) {
     if (

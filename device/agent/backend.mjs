@@ -25,7 +25,22 @@ export class Backend extends EventEmitter {
     this.retryAt = 0;
   }
   async request(route, { method = "GET", body } = {}) {
-    const epoch = this.cache.epoch;
+    const epoch = this.cache.epoch,
+      householdEpoch = this.cache.householdEpoch,
+      privateChanged = () =>
+        this.cache.privateKey(route) &&
+        householdEpoch !== this.cache.householdEpoch,
+      contextChanged = () => ({
+        status: 409,
+        body: {
+          error: {
+            code: "PRIVATE_CONTEXT_CHANGED",
+            message: "Shared content changed; reload it.",
+          },
+        },
+        headers: {},
+        offline: false,
+      });
     let failure;
     for (let attempt = 0; attempt < (method === "GET" ? 2 : 1); attempt++) {
       if (this.retryAt > this.clock()) {
@@ -58,7 +73,14 @@ export class Backend extends EventEmitter {
           throw new Error("Invalid backend response");
         }
         if (
-          [401, 403].includes(response.status) ||
+          response.status === 401 ||
+          (response.status === 403 &&
+            ![
+              "DEVICE_HOUSEHOLD_REQUIRED",
+              "HOUSEHOLD_OWNER_REQUIRED",
+              "HOUSEHOLD_NOT_FOUND",
+              "DEVICE_SCOPE_FORBIDDEN",
+            ].includes(payload?.error?.code)) ||
           (response.status === 409 &&
             payload?.error?.code === "OWNERSHIP_CHANGED")
         ) {
@@ -73,6 +95,7 @@ export class Backend extends EventEmitter {
           };
         }
         if (response.status >= 500) throw new Error("Backend is unavailable");
+        if (privateChanged()) return contextChanged();
         if (response.ok && epoch !== this.cache.epoch)
           return {
             status: 409,
@@ -135,6 +158,7 @@ export class Backend extends EventEmitter {
             await this.state.update({ lastDataAt: this.lastDataAt });
           }
         }
+        if (privateChanged()) return contextChanged();
         return {
           status: response.status,
           body: payload,
@@ -148,6 +172,7 @@ export class Backend extends EventEmitter {
         if (attempt === 0 && method === "GET") await delay(200);
       }
     }
+    if (privateChanged()) return contextChanged();
     if (method === "GET") {
       const entry = await this.cache.get(route);
       if (entry)
@@ -300,6 +325,21 @@ export class Backend extends EventEmitter {
               }
               if (event === "device.action")
                 this.emit("action", payload.action);
+              if (
+                (event === "device.household.updated" &&
+                  payload.reset === true) ||
+                event === "device.agenda.updated"
+              ) {
+                await this.cache.invalidateHousehold();
+                this.frames = this.frames.filter(
+                  (f) =>
+                    ![
+                      "device.household.updated",
+                      "device.agenda.updated",
+                    ].includes(f.event),
+                );
+                this.emit("household-reset");
+              }
               if (id) await this.state.update({ lastEventId: Number(id) });
               const message = { id: id ?? null, event, data: payload };
               this.frames.push(message);

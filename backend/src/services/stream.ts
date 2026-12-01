@@ -112,7 +112,16 @@ export async function publishStream(
 ) {
   if (type.startsWith('device.') || type === 'positions.updated')
     throw new Error('Use the scoped device or volatile position publisher');
-  if (['alert.triggered', 'home.updated', 'automation.updated'].includes(type) && !recipientUserId)
+  if (
+    [
+      'alert.triggered',
+      'home.updated',
+      'automation.updated',
+      'household.updated',
+      'calendar.updated',
+    ].includes(type) &&
+    !recipientUserId
+  )
     throw new Error('Private streams require a recipient.');
   const parsed = streamSchemas[type].parse(payload);
   const message = await appendMessage({

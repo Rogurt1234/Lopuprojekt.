@@ -1,0 +1,66 @@
+{
+  "checkedAt": "2026-12-01T09:40:45.844Z",
+  "phase": 3,
+  "contractVersion": 8,
+  "newOperations": 42,
+  "contractOperations": 213,
+  "sqlite": {
+    "passed": 473,
+    "skipped": 2,
+    "durationSeconds": 313.81
+  },
+  "postgresql": {
+    "passed": 474,
+    "skipped": 1,
+    "durationSeconds": 233.06
+  },
+  "coverage": {
+    "scope": "TypeScript services; isolated ICS worker behavior is additionally checked by explicit parser tests.",
+    "lines": 92.53,
+    "branches": 80.59,
+    "functions": 92.64,
+    "statements": 90.36
+  },
+  "e2e": {
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "durationMs": 10315.931,
+    "frontend": "Current untracked frontend used locally; owner must commit it for CI."
+  },
+  "deviceTests": {
+    "passed": 32,
+    "failed": 0,
+    "hardwareCommandsExecuted": false
+  },
+  "audit": {
+    "passed": 260,
+    "failed": 0,
+    "rows": 260,
+    "mode": "real"
+  },
+  "dependencyAdvisories": 0,
+  "icsQualification": {
+    "http": 200,
+    "events": 3,
+    "truncated": false,
+    "source": "https://www.gov.uk/bank-holidays/england-and-wales.ics"
+  },
+  "jobs": {
+    "names": [
+      "household-retention",
+      "household-invites",
+      "household-reminders",
+      "calendars"
+    ],
+    "recordedRuns": 23,
+    "allSuccessful": true,
+    "note": "Minute/five-minute jobs observed from cron. Retention was invoked manually through the distributed job runner; its daily cron time has not occurred yet."
+  },
+  "limitations": [
+    "Authenticated Google/Outlook interoperability needs app credentials and user consent; unavailable providers are explicit.",
+    "No reusable free parcel-status API was verified; encrypted bookmarks and official tracking links are manual.",
+    "The actual 24-hour soak remains running on its frozen phase-1 source snapshot; no 24-hour pass is claimed.",
+    "No physical Pi, HA/Shelly device or Docker deployment was qualified by these software tests."
+  ]
+}

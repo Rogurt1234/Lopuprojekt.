@@ -23,6 +23,7 @@ import { v5Router } from './routes/v5.js';
 import { v6Router } from './routes/v6.js';
 import { v7Router } from './routes/v7.js';
 import { homeRouter } from './routes/home.js';
+import { householdRouter } from './routes/households.js';
 import { randomUUID } from 'node:crypto';
 import { requestContext } from './lib/request-context.js';
 import { increment, observe } from './services/metrics.js';
@@ -158,6 +159,7 @@ export function createApp() {
   );
   app.use('/api/v1/admin', adminStatusRouter);
   app.use('/api/v1', homeRouter);
+  app.use('/api/v1', householdRouter);
   app.use('/api/v1', v7Router);
   app.use('/api/v1', v6Router);
   app.use('/api/v1', v5Router);

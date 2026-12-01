@@ -24,6 +24,15 @@ const schema = z.object({
   SENTRY_DSN: z.union([z.literal(''), z.url()]).default(''),
   INTEGRATIONS_KEY: z.string().default(''),
   INTEGRATIONS_PREVIOUS_KEYS: z.string().max(1000).default(''),
+  GOOGLE_CALENDAR_CLIENT_ID: z.string().default(''),
+  GOOGLE_CALENDAR_CLIENT_SECRET: z.string().default(''),
+  OUTLOOK_CLIENT_ID: z.string().default(''),
+  OUTLOOK_CLIENT_SECRET: z.string().default(''),
+  OUTLOOK_TENANT: z
+    .string()
+    .regex(/^[A-Za-z0-9.-]+$/)
+    .default('common'),
+  CALENDAR_WRITES_ENABLED: boolean.default(false),
   SSE_BROKER_MS: z.coerce.number().int().min(100).max(5000).default(250),
   DATABASE_URL: z.string().default('file:./dev.db'),
   SESSION_SECRET: z.string().min(32),

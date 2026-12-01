@@ -1,8 +1,31 @@
 # V8 verification and delivery status
 
-Phase 1 implementation includes HTTP/DNS/redirect/size hardening, cookie-write protection, safe administrator bootstrap, distributed job and stream coordination, request-correlated logs, private metrics, fetch dead letters, backups, deployment configuration and browser/device test tooling. Phase 2 adds encrypted HA/Shelly connections, Pi LAN commands, observed states, final-price planning, bounded execution, overrides and measured savings. Phases 3–5 remain outstanding. No frontend UI was edited or staged.
+Phase 1 implementation includes HTTP/DNS/redirect/size hardening, cookie-write protection, safe administrator bootstrap, distributed job and stream coordination, request-correlated logs, private metrics, fetch dead letters, backups, deployment configuration and browser/device test tooling. Phase 2 adds encrypted HA/Shelly connections, Pi LAN commands, observed states, final-price planning, bounded execution, overrides and measured savings. Phase 3 adds calendars, household sharing, lists, notes, reminders and manual parcel bookmarks. Phases 4–5 remain outstanding. No frontend UI was edited or staged.
 
-The current frontend is used locally for browser tests. As requested by its owner, its entirely untracked source is left for that owner to commit. CI requires the source and lockfile, and reports a clear failure if they are missing.
+The current frontend is used locally for browser tests. As requested, its entirely untracked source is left for its owner to commit. CI requires the source and lockfile, and reports a clear failure if they are missing.
+
+## Phase 3 verification
+
+Contract definitions and fixtures preceded the 42 new operations and four private stream types. Migration 18 is applied to the real SQLite server; both providers use the same services. Calendar credentials and subscription URLs are encrypted, consent is session-bound and single-use, and writes stay disabled by default. ICS parsing isolates timezones and bounds recurrence work. All-day dates survive timezone conversion; floating times use the calendar owner's zone. A flag change during OAuth cannot upgrade the scopes that were originally requested, and logout during token exchange prevents a connection from being created.
+
+Household membership is checked under the same lock used for edits and sharing. Owners manage invitations/devices/ownership; shared content uses versions. Reminder occurrences are unique, retain their original scheduled time and skip offline history older than a day. The Pi agent clears household/agenda data independently of pairing and rejects older in-flight private responses. Source failures preserve real cached events, never fixtures.
+
+| Check                                  | Final result                                                                                                                                           |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| SQLite full unit/integration suite     | 473 passed, two intentional skips; 313.81 seconds                                                                                                      |
+| PostgreSQL full suite                  | 474 passed, one opt-in live-provider skip; 233.06 seconds                                                                                              |
+| TypeScript service coverage            | 92.53% lines, 80.59% branches; the isolated ICS worker additionally has explicit behavioral tests                                                      |
+| New backend tests                      | 46 calendar/household cases, including consent/replay/privacy/timezone/reminder failures                                                               |
+| Pi tests                               | 32 passed; no physical hardware commands executed                                                                                                      |
+| Product browser E2E                    | Four passed against the current frontend, including pairing, final electricity totals and offline display rotation                                     |
+| Real API audit                         | [260/260 rows across 213 operations](verification/audit-v8-phase3.md), including explicitly labeled unavailable-provider/hardware guards               |
+| Real ICS qualification                 | [HTTP 200 and three actual holiday events](verification/calendar-ics-v8.json) from GOV.UK; removed after qualification and never a production fallback |
+| Scheduled jobs                         | [Three new jobs observed running from cron](verification/jobs-v8-phase3.json); retention separately passed through the manual distributed job runner   |
+| Dependencies, formatting, types, build | Zero dependency advisories; checks passed                                                                                                              |
+
+The broader regression exposed an SSE test that subtracted one from an event ID and assumed that ID still existed. It now reconnects from an actual checkpoint. The audit's absent-invitation revocation expectation was also corrected to the documented idempotent 204. Neither correction weakens replay or authorization validation.
+
+[Machine-readable evidence](verification/v8-phase3.json), [source probes](verification/upstreams-v8-phase3.json), [curl examples](API_EXAMPLES.md), and the root [frontend handoff](../FRONTEND-TODO.md) are included. Google and Outlook still need configured apps and real user consent for authenticated interoperability qualification. No reusable free parcel-status API was verified: this delivery saves encrypted codes with official carrier links and explicitly reports manual tracking. Automatic parcel statuses/arrival alerts are excluded. The real API uses port 3001 with jobs enabled and no fixture fallback.
 
 Phase-2 checks include 38 new backend tests and 28 Pi tests. The full SQLite regression passed 426 tests with two intentional skips and 92.56% line/80.67% branch coverage before the last delivery changes; a subsequent 75-test SQLite run covered all affected home, provider, stream and hardening cases. The final PostgreSQL full suite passed 428 tests with one opt-in live-suite skip. Four browser E2E tests passed against the current frontend. The [real endpoint audit passed 212/212 rows across all 171 operations](verification/audit-v8-phase2.md).
 

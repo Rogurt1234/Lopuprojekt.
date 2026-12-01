@@ -90,7 +90,7 @@ export async function deliverNotification(notification: {
       }
     }
 }
-export async function sendDigestEmail(to: string, subject: string, text: string) {
+export async function sendEmail(to: string, subject: string, text: string, messageId?: string) {
   if (!config.SMTP_HOST || !config.SMTP_FROM || config.MOCK_MODE) return false;
   const transport = nodemailer.createTransport({
     host: config.SMTP_HOST,
@@ -104,14 +104,20 @@ export async function sendDigestEmail(to: string, subject: string, text: string)
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
       await withCircuit('https://' + config.SMTP_HOST, () =>
-        transport.sendMail({ from: config.SMTP_FROM, to, subject, text }),
+        transport.sendMail({
+          from: config.SMTP_FROM,
+          to,
+          subject,
+          text,
+          ...(messageId ? { messageId } : {}),
+        }),
       );
       transport.close();
       return true;
     } catch {
       if (attempt === 1) {
         transport.close();
-        logger.warn('Digest email delivery failed; stored digest remains available');
+        logger.warn('SMTP email delivery failed');
         return false;
       }
       await delay(300);

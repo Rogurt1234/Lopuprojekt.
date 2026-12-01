@@ -1,0 +1,75 @@
+{
+  "checkedAt": "2026-12-01T08:21:04.590Z",
+  "results": [
+    {
+      "id": "google-discovery",
+      "url": "https://accounts.google.com/.well-known/openid-configuration",
+      "status": 200,
+      "finalUrl": "https://accounts.google.com/.well-known/openid-configuration",
+      "contentType": "application/json",
+      "bytes": 1399,
+      "sha256": "f86b185fd428f81d7efaa83ec256693b3abedb57ddfcc6a826f5f396b4827f02",
+      "authenticated": false
+    },
+    {
+      "id": "google-calendar-auth",
+      "url": "https://www.googleapis.com/calendar/v3/users/me/calendarList",
+      "status": 401,
+      "finalUrl": "https://www.googleapis.com/calendar/v3/users/me/calendarList",
+      "contentType": "application/json; charset=UTF-8",
+      "bytes": 824,
+      "sha256": "8dd0cb3aee45428e05aebcd5f48c6ece98b552e2244cefab0df9833c1009823c",
+      "authenticated": false
+    },
+    {
+      "id": "microsoft-discovery",
+      "url": "https://login.microsoftonline.com/common/v2.0/.well-known/openid-configuration",
+      "status": 200,
+      "finalUrl": "https://login.microsoftonline.com/common/v2.0/.well-known/openid-configuration",
+      "contentType": "application/json; charset=utf-8",
+      "bytes": 1728,
+      "sha256": "a664a5fdc5e713fdc455e0c12f6a8ae4a49e53b4592695c5986945849eb61d22",
+      "authenticated": false
+    },
+    {
+      "id": "outlook-calendar-auth",
+      "url": "https://graph.microsoft.com/v1.0/me/calendarView?startDateTime=2026-12-01T00:00:00Z&endDateTime=2026-12-08T00:00:00Z",
+      "status": 401,
+      "finalUrl": "https://graph.microsoft.com/v1.0/me/calendarView?startDateTime=2026-12-01T00:00:00Z&endDateTime=2026-12-08T00:00:00Z",
+      "contentType": "application/json",
+      "bytes": 237,
+      "sha256": "3fe07f62fdf9ee8890e4b87e80b90b3d13acc53e4f495b948bcba063b7c75b8f",
+      "authenticated": false
+    },
+    {
+      "id": "ics-qualification",
+      "url": "https://www.gov.uk/bank-holidays/england-and-wales.ics",
+      "status": 200,
+      "finalUrl": "https://www.gov.uk/bank-holidays/england-and-wales.ics",
+      "contentType": "text/calendar; charset=utf-8",
+      "bytes": 16466,
+      "sha256": "80d528917e792a0b618b419c321b3ff138e1f54eddfac563271778aeef16bc63",
+      "authenticated": false
+    },
+    {
+      "id": "smartposti-page",
+      "url": "https://www.smartposti.ee/en/tracking",
+      "status": 200,
+      "finalUrl": "https://www.smartposti.ee/en/tracking",
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 116224,
+      "sha256": "4223f553475bae3e43417ca1b6919af9063212213703f455342a395e3ebb2832",
+      "authenticated": false
+    },
+    {
+      "id": "omniva-help",
+      "url": "https://www.omniva.ee/help/manage-shipments-general/how-to-track-your-parcel-ee",
+      "status": 200,
+      "finalUrl": "https://www.omniva.ee/help/manage-shipments-general/how-to-track-your-parcel-ee",
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 89738,
+      "sha256": "6ea81a175571385aa5568b27d5248b15cf7acc62a51c3234b6159ebe84b8b893",
+      "authenticated": false
+    }
+  ]
+}

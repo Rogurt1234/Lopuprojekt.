@@ -6,7 +6,7 @@ import { db } from '../src/db/client.js';
 import { config } from '../src/config.js';
 import { seed } from '../src/db/seed.js';
 import { createApp } from '../src/app.js';
-import { pushEnabled, deliverNotification, sendDigestEmail } from '../src/services/delivery.js';
+import { pushEnabled, deliverNotification, sendEmail } from '../src/services/delivery.js';
 vi.mock('web-push', () => ({ sendNotification: vi.fn() }));
 const original = {
   VAPID_PUBLIC_KEY: config.VAPID_PUBLIC_KEY,
@@ -49,12 +49,12 @@ describe('optional outbound delivery', () => {
     config.VAPID_PUBLIC_KEY = '';
     config.SMTP_HOST = '';
     expect(pushEnabled()).toBe(false);
-    expect(await sendDigestEmail('user@example.com', 'Daily', 'Body')).toBe(false);
+    expect(await sendEmail('user@example.com', 'Daily', 'Body')).toBe(false);
     await deliverNotification({ userId, title: 'Test', body: 'Body' });
     config.SMTP_HOST = 'smtp.example.com';
     config.SMTP_FROM = 'hommik@example.com';
     config.MOCK_MODE = true;
-    expect(await sendDigestEmail('user@example.com', 'Daily', 'Body')).toBe(false);
+    expect(await sendEmail('user@example.com', 'Daily', 'Body')).toBe(false);
   });
   it('accepts trusted opt-in subscriptions, retries delivery and removes expired subscriptions', async () => {
     config.VAPID_PUBLIC_KEY = 'configured-public-key';
@@ -117,11 +117,11 @@ describe('optional outbound delivery', () => {
       sendMail,
       close,
     } as unknown as ReturnType<typeof nodemailer.createTransport>);
-    expect(await sendDigestEmail('reader@example.com', 'Hommik', 'Stored digest')).toBe(true);
+    expect(await sendEmail('reader@example.com', 'Hommik', 'Stored digest')).toBe(true);
     expect(sendMail).toHaveBeenCalledTimes(2);
     expect(close).toHaveBeenCalledTimes(1);
     sendMail.mockRejectedValue(new Error('permanent'));
-    expect(await sendDigestEmail('reader@example.com', 'Hommik', 'Stored digest')).toBe(false);
+    expect(await sendEmail('reader@example.com', 'Hommik', 'Stored digest')).toBe(false);
     expect(close).toHaveBeenCalledTimes(2);
   });
 });

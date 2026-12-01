@@ -11,6 +11,8 @@ import { streamSchemas } from '../src/api/v3-schemas.js';
 import { evaluateAlertRules } from '../src/services/alert-rules.js';
 import { auditV7 } from './audit-v7.js';
 import { auditHome } from './audit-v8-home.js';
+import { auditHouseholds } from './audit-v8-household.js';
+import { setTimeout as delay } from 'node:timers/promises';
 
 type Row = {
   endpoint: string;
@@ -35,6 +37,7 @@ const cookies = new Map<string, string>(),
 let articleId = 'missing',
   city: unknown,
   registered = false;
+let lastWriteAt = 0;
 const password = randomBytes(24).toString('hex'),
   email = `audit-${randomBytes(8).toString('hex')}@hommik.invalid`;
 function inspect(body: unknown) {
@@ -94,6 +97,10 @@ function inspect(body: unknown) {
           'operators',
           'releases',
           'actions',
+          'connections',
+          'households',
+          'carriers',
+          'invites',
         ].includes(key)
       )
         arrays.push(value);
@@ -147,6 +154,10 @@ async function call(
   note = '',
   extraHeaders: Record<string, string> = {},
 ) {
+  if (!['GET', 'HEAD', 'OPTIONS'].includes(method)) {
+    await delay(Math.max(0, 600 - (Date.now() - lastWriteAt)));
+    lastWriteAt = Date.now();
+  }
   const started = performance.now();
   let status = 0,
     payload: unknown = null,
@@ -646,6 +657,7 @@ try {
     ).rule.id;
   await call('DELETE', '/api/v1/me/alert-rules/' + secondRule, undefined, 204);
   await auditHome({ call, responseFor });
+  await auditHouseholds({ call, responseFor, userId: ownedUsers[0]! });
   await auditV7({ call, responseFor, userId: ownedUsers[0]!, email });
   await call('POST', '/api/v1/auth/logout', undefined, 204);
   await call(

@@ -67,6 +67,11 @@ export const v6Endpoints: Endpoint[] = [
     response: o({
       news: o({ items: z.array(articleSchema), available: z.boolean() }),
       weather: json.nullable(),
+      currency: o({
+        base: z.literal('EUR'),
+        date: s,
+        rates: z.array(o({ code: s, rate: z.number(), changePct: z.number() })),
+      }).nullable(),
       electricity: finalSlotSchema.nullable(),
       markets: json.nullable(),
       enabled: z.array(panelSchema),

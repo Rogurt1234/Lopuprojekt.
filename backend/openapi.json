@@ -22580,6 +22580,33 @@
                       "additionalProperties": false
                     },
                     "weather": { "anyOf": [{}, { "type": "null" }] },
+                    "currency": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "base": { "type": "string", "const": "EUR" },
+                            "date": { "type": "string" },
+                            "rates": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "code": { "type": "string" },
+                                  "rate": { "type": "number" },
+                                  "changePct": { "type": "number" }
+                                },
+                                "required": ["code", "rate", "changePct"],
+                                "additionalProperties": false
+                              }
+                            }
+                          },
+                          "required": ["base", "date", "rates"],
+                          "additionalProperties": false
+                        },
+                        { "type": "null" }
+                      ]
+                    },
                     "electricity": {
                       "anyOf": [
                         {
@@ -22679,6 +22706,7 @@
                   "required": [
                     "news",
                     "weather",
+                    "currency",
                     "electricity",
                     "markets",
                     "enabled",

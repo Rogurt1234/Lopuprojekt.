@@ -9,6 +9,10 @@ import { NEWS_CATEGORIES, CATEGORY_LABELS } from '../lib/news-categories.js';
 import { muteSuggestions } from '../lib/mute-suggestions.js';
 import gazetteerCountries from '../../prisma/data/gazetteer-countries.json' with { type: 'json' };
 import gazetteerCities from '../../prisma/data/gazetteer-cities.json' with { type: 'json' };
+import { getPreferences } from './preferences.js';
+import { sampleCache } from './sample-cache.js';
+import { weatherDataSchema } from './weather.js';
+import { currencyDataSchema } from './currency.js';
 const suggestionEntities = [
   ...gazetteerCountries.flatMap((c) => [c.nameEn, c.nameEt, c.nameRu]),
   ...gazetteerCities.flatMap((c) => [c.name, c.nameEt, c.nameRu]),
@@ -68,14 +72,26 @@ const labels = [
   ['Hommikukokkuvõte', 'Morning digest', 'Päeva alguse ülevaade', 'A briefing to start your day'],
 ];
 export async function featureCatalog(userId?: string, guest?: EnergySettings) {
-  const [article, prices, caches, event] = await Promise.all([
-    db.article.findFirst({ orderBy: { publishedAt: 'desc' }, include: { source: true } }),
-    db.electricityPrice.findFirst({ where: { from: { lte: new Date() }, to: { gt: new Date() } } }),
-    db.apiCache.findMany({ orderBy: { fetchedAt: 'desc' }, take: 100 }),
-    db.worldEvent.findFirst({ orderBy: { updatedAt: 'desc' } }),
-  ]);
-  const cachedSample = (prefix: string) =>
-    caches.find((row) => row.key.startsWith(prefix))?.payload ?? null;
+  const preferences = await getPreferences(userId);
+  const [article, prices, event, weather, markets, currency, baltic, signals, transport, digest] =
+    await Promise.all([
+      db.article.findFirst({
+        where: { source: { active: true } },
+        orderBy: { publishedAt: 'desc' },
+        include: { source: true },
+      }),
+      db.electricityPrice.findFirst({
+        where: { area: 'ee', from: { lte: new Date() }, to: { gt: new Date() } },
+      }),
+      db.worldEvent.findFirst({ orderBy: { updatedAt: 'desc' } }),
+      sampleCache('weather:' + preferences.city.id, false, weatherDataSchema),
+      sampleCache('market:v2:', true),
+      sampleCache('currency:EUR', false, currencyDataSchema),
+      sampleCache('v4:baltic:system'),
+      sampleCache('v4:central-bank:', true),
+      sampleCache('transport:departures:', true),
+      userId ? db.digest.findFirst({ where: { userId }, orderBy: { date: 'desc' } }) : null,
+    ]);
   const samples: Record<string, unknown> = {
     news: article
       ? {
@@ -86,7 +102,7 @@ export async function featureCatalog(userId?: string, guest?: EnergySettings) {
           publishedAt: article.publishedAt.toISOString(),
         }
       : null,
-    weather: cachedSample('weather:tallinn'),
+    weather: weather?.payload ?? null,
     electricity: prices
       ? ((
           await priceFinal(
@@ -102,14 +118,15 @@ export async function featureCatalog(userId?: string, guest?: EnergySettings) {
           )
         ).prices[0] ?? null)
       : null,
-    markets: cachedSample('market:v2:'),
-    currency: cachedSample('currency:EUR'),
+    markets: markets?.payload ?? null,
+    currency: currency?.payload ?? null,
     map: event
       ? { title: event.title, location: event.location, importance: event.importance }
       : null,
-    baltic: cachedSample('v4:baltic:system'),
-    signals: cachedSample('v4:central-bank:'),
-    transport: cachedSample('transport:departures:'),
+    baltic: baltic?.payload ?? null,
+    signals: signals?.payload ?? null,
+    transport: transport?.payload ?? null,
+    digest: digest?.content ?? null,
   };
   return {
     features: panelSchema.options.map((id, i) => ({
@@ -123,6 +140,9 @@ export async function featureCatalog(userId?: string, guest?: EnergySettings) {
       sample: samples[id] ?? null,
     })),
     ...meta(),
+    stale: [weather, markets, currency, baltic, signals, transport].some(
+      (row) => row && +row.expiresAt < Date.now(),
+    ),
   };
 }
 export async function newsCatalog() {

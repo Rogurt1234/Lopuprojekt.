@@ -91,3 +91,11 @@ Cause: suggestions counted every repeated word of at least five letters against 
 Fix: shared ET/EN/RU stopwords and generic-title exclusions, seeded place/company/topic recognition, multi-word names and acronyms. A term needs support from at least three distinct articles; repetition inside one title counts once. The existing mock catalog invokes the same extractor.
 
 Validation: three focused regressions passed for “first”/“esimene”/“первый”, recurring people, acronyms, single-title repetition, ordinary sentence-initial capitals, minimum support and Unicode word boundaries.
+
+## Part 1.10 completed
+
+Cause: feature samples searched only the newest 100 arbitrary cache records, so forecast/map/market traffic displaced valid weather and currency rows. Digest had no selector, and onboarding preview had no currency field.
+
+Fix: independent namespace-specific reads select real cache samples without an upstream call, validate weather/currency payloads, respect the configured weather city and surface expired samples as stale. Digest samples are restricted to the requesting account's own stored digest. Preview adds the documented nullable currency response and respects feature enablement. Fixture-backed mock startup uses these same selectors; production selectors reject fixture-origin caches.
+
+Validation: the three new sample regressions passed after correcting the test cache rows to include their required `fetchedAt`. They cover all nine public feature samples despite 125 newer unrelated caches, enabled/disabled preview weather/currency, no external calls and private digest isolation. Existing onboarding/device/pricing suites passed their 34 other tests in the preceding run. Type checking and regenerated OpenAPI passed.

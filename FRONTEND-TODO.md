@@ -14,6 +14,10 @@
 - After `/me/energy-settings`, preference/onboarding energy edits, login/logout or guest merge, invalidate electricity, window, forecast, best-days, monthly estimate, preview and catalog queries. Include user/guest identity and an energy-settings revision in relevant TanStack keys; the current day-only keys retain obsolete package results. Keep credentials on requests so the backend can apply saved guest settings. Show the returned `energySettings`, not an assumed package.
 - `/onboarding/preview` electricity and `/catalog/features` electricity samples now use the same final slot shape. Device electricity scene data uses that same owner pricing; its renderer must choose final fields too. No frontend or touchscreen rendering code was changed by the backend fix.
 
+## V10 — /alusta preview and catalog
+
+- Render the new nullable `currency` field from `POST /onboarding/preview`; it contains EUR reference rates and their reference date. Weather/currency samples in `GET /catalog/features` now survive unrelated cache traffic. A null sample means the relevant real cache is unavailable or the feature is disabled, so keep a clear unavailable state. Respect `stale` and avoid substituting invented sample values.
+
 ## Electricity forecast (v9)
 
 - Add a seven-day view from `GET /electricity/forecast?days=7`. Distinguish official prices from estimates; plot forecast P50 and its P10–P90 band. Use the personalized `finalCentsKwhP50` for cost decisions. Preserve negative prices, Tallinn DST boundaries, missing dates and stale/low-confidence warnings.

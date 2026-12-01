@@ -52,6 +52,10 @@ Every `Article` adds `publishedAtEstimated:boolean`. Explicit RSS `pubDate`, Ato
 
 `GET /news/catalog` keeps `suggestedMutedTopics:{keyword:string,count:number}[]` unchanged. Suggestions must occur in at least three distinct recent headlines, be a known place/company/topic or a multi-word named entity/acronym, and pass ET/EN/RU stopword/generic-word exclusions. Counts measure supporting articles, not repeated words within one article. Suggestions remain optional suppressions; the backend never silently mutes a suggested term. Explicit mock catalog samples use the same extraction and thresholds.
 
+### Part 1.10: real catalog and preview samples
+
+`GET /catalog/features` retains its existing feature list and `sample:JSON|null`. Each sample is selected by its feature's actual cache namespace or database table, independently of unrelated recent cache traffic. The configured city is used for weather. All available features, including the account's own stored digest, have a real-data selector. A genuinely absent/invalid cache remains `null`; real mode excludes fixture-origin caches. The catalog performs no upstream calls. `/onboarding/preview` adds `currency:{base:"EUR",date:string,rates:{code:string,rate:number,changePct:number}[]}|null` to its existing response and uses canonical weather/currency keys; disabled features remain null. Samples are examples, not evidence that a disabled/unconfigured feature has live data. Mock startup supplies explicit cache fixtures for the same selectors.
+
 Regression fixtures include captured RSS titles for the Fort Hood/Nidal Hasan stay of execution, Duterte ICC trial, and Israel/Lebanon crimes-against-humanity reports, plus bridge, unrelated-event and time-boundary negatives. Fixture headlines are test data and never replace real upstream data.
 
 ## v9: Estonian electricity forecasts

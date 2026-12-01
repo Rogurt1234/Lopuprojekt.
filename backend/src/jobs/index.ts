@@ -98,7 +98,7 @@ export async function runJobs(trigger: 'manual' | 'startup' = 'manual') {
     report('market-retention', purgeLicensedMarketData, trigger),
     report('alert-rules', evaluateAlertRules, trigger),
     report('notification-email', deliverQueuedNotifications, trigger),
-    report('national-transit', refreshNationalTransit, trigger),
+    ...(trigger === 'manual' ? [report('national-transit', refreshNationalTransit, trigger)] : []),
   ]);
 }
 export function startJobs() {
@@ -141,6 +141,7 @@ export function startJobs() {
   ];
   tasks.push(schedule('* * * * *', 'digests', buildDailyDigests));
   startupComplete = runJobs('startup');
+  void report('national-transit', refreshNationalTransit, 'startup');
   return () => {
     for (const task of tasks) void task.stop();
   };

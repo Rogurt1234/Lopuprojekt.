@@ -1,9 +1,27 @@
 {
   "part": "2.7",
   "contract": "v10",
-  "sqlite": { "passed": 33, "failed": 0 },
-  "postgresql": { "version": 17, "passed": 27, "failed": 0 },
-  "sourceProbes": { "passed": 13, "artifact": "daily-sources-v10.json" },
-  "realFullImportQualification": "Running separately; final counts will be included in Part 2 qualification",
+  "sqlite": {
+    "passed": 33,
+    "failed": 0
+  },
+  "postgresql": {
+    "version": 17,
+    "passed": 27,
+    "failed": 0
+  },
+  "sourceProbes": {
+    "passed": 13,
+    "artifact": "daily-sources-v10.json"
+  },
+  "realFullImportQualification": {
+    "passed": true,
+    "artifact": "national-transit-v10.json",
+    "stopCount": 18299,
+    "departureCount": 1222873,
+    "durationMs": 534923,
+    "rssAtCompletionBytes": 584192000,
+    "isolatedRealDatabase": true
+  },
   "fullPartTwoQualificationComplete": false
 }

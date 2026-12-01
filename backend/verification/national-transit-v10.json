@@ -1,0 +1,93 @@
+{
+  "verifiedAt": "2026-12-01T19:45:18.167Z",
+  "mode": "real",
+  "isolatedDatabase": true,
+  "status": {
+    "feed": {
+      "id": "national-gtfs",
+      "importedAt": "2026-12-01T19:36:27.818Z",
+      "coverageFrom": "2026-11-30T22:00:00.000Z",
+      "coverageTo": "2026-12-03T22:00:00.000Z",
+      "stopCount": 18299,
+      "departureCount": 1222873
+    },
+    "source": "national-gtfs",
+    "sourceUrl": "https://eu-gtfs.remix.com/estonia_unified_gtfs.zip",
+    "attribution": "Regionaal- ja Põllumajandusministeerium / Peatus; originating transport agencies",
+    "available": true,
+    "updatedAt": "2026-12-01T19:36:27.818Z",
+    "stale": false,
+    "reason": null
+  },
+  "samples": [
+    {
+      "city": "Tartu",
+      "id": "gtfs:33385",
+      "name": "Tartu bussijaam",
+      "lat": 58.3779553,
+      "lon": 26.7321419,
+      "departures": 1007,
+      "realtime": false
+    },
+    {
+      "city": "Pärnu",
+      "id": "gtfs:125934",
+      "name": "Teater",
+      "lat": 58.3865036,
+      "lon": 24.4972426,
+      "departures": 714,
+      "realtime": false
+    },
+    {
+      "city": "Kuivastu",
+      "id": "gtfs:29238",
+      "name": "Kuivastu sadam",
+      "lat": 58.5731054,
+      "lon": 23.3940594,
+      "departures": 72,
+      "realtime": false
+    }
+  ],
+  "ferryRoutes": [
+    {
+      "id": "11f96f4c1b204b727760e7c48784a794",
+      "name": "Virtsu sadam"
+    },
+    {
+      "id": "03a05650210519fab0710d4b872d24fa",
+      "name": "Munalaiu sadam"
+    },
+    {
+      "id": "parnupaatEMO",
+      "name": "Munalaiu sadam"
+    },
+    {
+      "id": "0079a482c2d3a5b4aeabf15bb85231eb",
+      "name": "Munalaiu sadam"
+    },
+    {
+      "id": "d075b7d204f3dbe45108035340ee7d7b",
+      "name": "Heltermaa sadam"
+    },
+    {
+      "id": "1954a33e3eb64556eee0de7c5b712f17",
+      "name": "Manilaiu sadam"
+    }
+  ],
+  "ferryDepartures": 55,
+  "job": {
+    "name": "national-transit",
+    "status": "success",
+    "startedAt": "2026-12-01T19:36:23.273Z",
+    "finishedAt": "2026-12-01T19:45:18.119Z"
+  },
+  "durationMs": 534923,
+  "memory": {
+    "rss": 584192000,
+    "heapTotal": 298803200,
+    "heapUsed": 169138896,
+    "external": 113617221,
+    "arrayBuffers": 107589243
+  },
+  "sampleMethod": "Most-served stop inside each named city/port geographic box, future instants only"
+}

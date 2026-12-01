@@ -5,6 +5,7 @@ import { logger } from './logger.js';
 import { startJobs, startupComplete } from './jobs/index.js';
 import { startHomeJobs } from './jobs/home.js';
 import { startHouseholdJobs } from './jobs/households.js';
+import { startForecastJobs } from './jobs/forecast.js';
 import { assertMockLauncher, assertDatabaseMode } from './services/runtime.js';
 import { seedGazetteer } from './db/gazetteer.js';
 import { backfillGeotags } from './services/geotagging.js';
@@ -58,6 +59,7 @@ const server = createApp().listen({ port: config.PORT, host: config.HOST, backlo
 const stopJobs = startJobs();
 const stopHomeJobs = startHomeJobs();
 const stopHouseholdJobs = startHouseholdJobs();
+const stopForecastJobs = startForecastJobs();
 const stopMapJobs = startMapJobs();
 const stopBroker = await startStreamBroker();
 let stopLeader: (() => Promise<void>) | undefined;
@@ -86,6 +88,7 @@ async function shutdown() {
   stopJobs();
   stopHomeJobs();
   stopHouseholdJobs();
+  stopForecastJobs();
   stopMapJobs();
   liveMarkets.stop();
   closeStreams();

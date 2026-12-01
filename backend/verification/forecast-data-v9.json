@@ -1,0 +1,279 @@
+{
+  "checkedAt": "2026-12-01T15:20:35.029Z",
+  "datasets": [
+    {
+      "kind": "calendar",
+      "area": "EE",
+      "rows": 26520,
+      "from": "2023-12-01T00:00:00.000Z",
+      "to": "2026-12-10T00:00:00.000Z"
+    },
+    {
+      "kind": "calendar",
+      "area": "FI",
+      "rows": 26520,
+      "from": "2023-12-01T00:00:00.000Z",
+      "to": "2026-12-10T00:00:00.000Z"
+    },
+    {
+      "kind": "capacity",
+      "area": "EE-FI",
+      "rows": 56975,
+      "from": "2023-12-01T00:00:00.000Z",
+      "to": "2026-12-01T00:00:00.000Z"
+    },
+    {
+      "kind": "capacity",
+      "area": "EE-LV",
+      "rows": 56975,
+      "from": "2023-12-01T00:00:00.000Z",
+      "to": "2026-12-01T00:00:00.000Z"
+    },
+    {
+      "kind": "flow",
+      "area": "EE",
+      "rows": 314823,
+      "from": "2023-12-01T00:00:00.000Z",
+      "to": "2026-12-01T00:00:00.000Z"
+    },
+    {
+      "kind": "price",
+      "area": "EE",
+      "rows": 57170,
+      "from": "2023-12-01T00:00:00.000Z",
+      "to": "2026-12-02T23:00:00.000Z"
+    },
+    {
+      "kind": "price",
+      "area": "FI",
+      "rows": 57170,
+      "from": "2023-12-01T00:00:00.000Z",
+      "to": "2026-12-02T23:00:00.000Z"
+    },
+    {
+      "kind": "price",
+      "area": "LT",
+      "rows": 57170,
+      "from": "2023-12-01T00:00:00.000Z",
+      "to": "2026-12-02T23:00:00.000Z"
+    },
+    {
+      "kind": "price",
+      "area": "LV",
+      "rows": 57170,
+      "from": "2023-12-01T00:00:00.000Z",
+      "to": "2026-12-02T23:00:00.000Z"
+    },
+    {
+      "kind": "system",
+      "area": "EE",
+      "rows": 56855,
+      "from": "2023-12-01T00:00:00.000Z",
+      "to": "2026-12-01T00:00:00.000Z"
+    },
+    {
+      "kind": "weather-actual",
+      "area": "EE",
+      "rows": 105216,
+      "from": "2023-12-01T00:00:00.000Z",
+      "to": "2026-12-01T00:00:00.000Z"
+    },
+    {
+      "kind": "weather-actual",
+      "area": "FI",
+      "rows": 105216,
+      "from": "2023-12-01T00:00:00.000Z",
+      "to": "2026-12-01T00:00:00.000Z"
+    },
+    {
+      "kind": "weather-actual",
+      "area": "LT",
+      "rows": 26304,
+      "from": "2023-12-01T00:00:00.000Z",
+      "to": "2026-12-01T00:00:00.000Z"
+    },
+    {
+      "kind": "weather-actual",
+      "area": "LV",
+      "rows": 26304,
+      "from": "2023-12-01T00:00:00.000Z",
+      "to": "2026-12-01T00:00:00.000Z"
+    }
+  ],
+  "sources": [
+    {
+      "id": "elering-prices",
+      "name": "Elering day-ahead prices",
+      "configured": true,
+      "available": true,
+      "lastAttemptAt": "2026-12-01T15:14:05.210Z",
+      "lastSuccessAt": "2026-12-01T15:14:05.210Z",
+      "lastError": null,
+      "attribution": "Elering / Nord Pool",
+      "licenseUrl": "https://dashboard.elering.ee/",
+      "gaps": [
+        "SE1/SE3 are not in the Elering response. Historical prices are final snapshots, not a revision archive."
+      ]
+    },
+    {
+      "id": "elering-system",
+      "name": "Elering production and consumption",
+      "configured": true,
+      "available": true,
+      "lastAttemptAt": "2026-12-01T15:09:44.443Z",
+      "lastSuccessAt": "2026-12-01T15:09:44.443Z",
+      "lastError": null,
+      "attribution": "Elering AS",
+      "licenseUrl": "https://dashboard.elering.ee/",
+      "gaps": [
+        "Wind, oil shale and hydro are not separately reported by this endpoint. Historical observations have no verified original publication timestamp."
+      ]
+    },
+    {
+      "id": "elering-capacity",
+      "name": "Elering border capacity and physical flows",
+      "configured": true,
+      "available": true,
+      "lastAttemptAt": "2026-12-01T15:12:25.256Z",
+      "lastSuccessAt": "2026-12-01T15:12:25.256Z",
+      "lastError": null,
+      "attribution": "Elering AS",
+      "licenseUrl": "https://dashboard.elering.ee/",
+      "gaps": [
+        "FI border capacities do not split Estlink 1 and 2. Original issue times and complete maintenance notices are unavailable. Historical capacities are excluded from backtest target-time features."
+      ]
+    },
+    {
+      "id": "entsoe",
+      "name": "ENTSO-E Transparency Platform",
+      "configured": false,
+      "available": false,
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "lastError": "NOT_CONFIGURED_OR_UNAVAILABLE",
+      "attribution": "ENTSO-E Transparency Platform / originating TSOs",
+      "licenseUrl": "https://transparency.entsoe.eu/content/static_content/Static%20content/terms%20and%20conditions/terms%20and%20conditions.html",
+      "gaps": [
+        "A free approved token is required. Authenticated collection has not been verified without that token."
+      ]
+    },
+    {
+      "id": "fingrid",
+      "name": "Fingrid Open Data",
+      "configured": false,
+      "available": false,
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "lastError": "NOT_CONFIGURED_OR_UNAVAILABLE",
+      "attribution": "Source Fingrid / data.fingrid.fi — CC BY 4.0",
+      "licenseUrl": "https://data.fingrid.fi/en/about",
+      "gaps": [
+        "A free x-api-key is required. Authenticated collection has not been verified without that key."
+      ]
+    },
+    {
+      "id": "weather-archive",
+      "name": "Open-Meteo historical weather",
+      "configured": true,
+      "available": true,
+      "lastAttemptAt": "2026-12-01T15:15:57.758Z",
+      "lastSuccessAt": "2026-12-01T15:15:57.758Z",
+      "lastError": null,
+      "attribution": "Open-Meteo / ECMWF ERA5 — CC BY 4.0",
+      "licenseUrl": "https://open-meteo.com/en/terms",
+      "gaps": [
+        "Hosted free API is noncommercial only. Reanalysis is excluded from future-target backtest features."
+      ]
+    },
+    {
+      "id": "weather-runs",
+      "name": "Open-Meteo original GFS forecasts",
+      "configured": true,
+      "available": false,
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "lastError": null,
+      "attribution": "Open-Meteo / NOAA GFS — CC BY 4.0",
+      "licenseUrl": "https://open-meteo.com/en/docs/single-runs-api",
+      "gaps": [
+        "Original single-run archive starts April 2026. Earlier reconstructed hindcasts are excluded. Conservative availability is initialization plus eight hours."
+      ]
+    },
+    {
+      "id": "fuel-carbon",
+      "name": "TTF gas and EU carbon",
+      "configured": false,
+      "available": false,
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "lastError": "NOT_CONFIGURED_OR_UNAVAILABLE",
+      "attribution": "No verified free reusable daily source",
+      "licenseUrl": "https://www.eex.com/en/market-data",
+      "gaps": [
+        "No verified free source with suitable redistribution rights and three-year daily history; excluded from model."
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "id": "cmx4tzv4n0001ig3k8tuvadoz",
+      "kind": "collection",
+      "status": "success",
+      "startedAt": "2026-12-01T15:07:54.071Z",
+      "finishedAt": "2026-12-01T15:17:31.989Z",
+      "error": null,
+      "details": {
+        "written": 1029636,
+        "skipped": 0,
+        "failed": []
+      }
+    }
+  ],
+  "checkpoints": [
+    {
+      "_count": {
+        "_all": 40
+      },
+      "_sum": {
+        "rows": 53040
+      },
+      "kind": "calendar"
+    },
+    {
+      "_count": {
+        "_all": 40
+      },
+      "_sum": {
+        "rows": 428773
+      },
+      "kind": "capacity"
+    },
+    {
+      "_count": {
+        "_all": 40
+      },
+      "_sum": {
+        "rows": 227928
+      },
+      "kind": "prices"
+    },
+    {
+      "_count": {
+        "_all": 40
+      },
+      "_sum": {
+        "rows": 56855
+      },
+      "kind": "system"
+    },
+    {
+      "_count": {
+        "_all": 40
+      },
+      "_sum": {
+        "rows": 263040
+      },
+      "kind": "weather"
+    }
+  ]
+}

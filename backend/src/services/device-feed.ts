@@ -37,7 +37,8 @@ export async function deviceFeed(device: Device) {
         where: { userId: ownerId },
         select: { revision: true },
       }),
-      cacheKey = `${device.generation}:${settings.revision}:${revision.revision}:${marketPolicyId()}:${await deviceFeedRevision(ownerId)}`,
+      feedRevision = await deviceFeedRevision(ownerId),
+      cacheKey = `v10-digest:${device.generation}:${settings.revision}:${revision.revision}:${marketPolicyId()}:${feedRevision}`,
       old = await db.devicePlan.findFirst({
         where: {
           deviceId: device.id,
@@ -229,7 +230,12 @@ export async function deviceFeed(device: Device) {
         }),
       },
       { type: 'calendar', panel: null, load: () => calendarToday() },
-      { type: 'digest', panel: 'digest', applicable: morning, load: () => dailyDigest(ownerId) },
+      {
+        type: 'digest',
+        panel: 'digest',
+        applicable: morning,
+        load: () => dailyDigest(ownerId, device),
+      },
       {
         type: 'signals',
         panel: 'signals',
@@ -323,6 +329,8 @@ export async function deviceFeed(device: Device) {
         });
       }),
     );
+    if ((await deviceFeedRevision(ownerId)) !== feedRevision)
+      throw new AppError(409, 'FEED_CHANGED', 'Display content changed; reload it.');
     return feed;
   });
 }

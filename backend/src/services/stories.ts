@@ -2,6 +2,8 @@ import { db } from '../db/client.js';
 import { serializeArticle } from './news.js';
 import { normalizeTitle } from '../lib/news-normalization.js';
 import { outletId } from './news-ranking.js';
+import { audienceAccepts, newsAudience } from './news-audience.js';
+import { articleSchema } from '../api/article.js';
 export const STOPWORDS = new Set(
   'the and that this with from have has are was were for into over after before will said says their they its our your about news eesti ning kui see on et ka aga või kes mis üks oma üle alla seda selle olnud aasta täna uus uue tõttu eest seda veel kui siis läbi'.split(
     ' ',
@@ -17,6 +19,7 @@ import { clusterStories } from './story-clusters.js';
 export { clusterStories };
 export async function getStories(limit = 20, region?: string, userId?: string) {
   await clusterStories();
+  const audience = userId ? await newsAudience(userId) : null;
   const rows = await db.story.findMany({
     where: {
       articles: {
@@ -43,13 +46,15 @@ export async function getStories(limit = 20, region?: string, userId?: string) {
   });
   const stories = rows
     .flatMap((row) => {
-      const articles = row.articles.map(serializeArticle),
-        outletCount = new Set(articles.map((article) => outletId(article.source))).size;
-      if (outletCount < 2) return [];
+      const articles = row.articles
+          .filter((article) => !audience || audienceAccepts(article, audience))
+          .map((article) => articleSchema.parse(serializeArticle(article))),
+        outletCount = new Set(row.articles.map((article) => outletId(article.sourceId))).size;
+      if (outletCount < 2 || !articles.length) return [];
       return [
         {
           id: row.id,
-          title: row.title,
+          title: articles[0]!.title,
           lead: articles[0]!,
           articles,
           outletCount,

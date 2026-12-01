@@ -6,6 +6,13 @@ import { getPreferences } from './preferences.js';
 import { sendEmail } from './delivery.js';
 import { singleFlight } from './cache.js';
 import { serializeNotification } from './notifications.js';
+import { createHash } from 'node:crypto';
+import { logger } from '../logger.js';
+import type { PreferencesDocument } from '../api/preferences-types.js';
+const emailAllowed = (type: string, p: PreferencesDocument) =>
+  type === 'digest'
+    ? p.notifications.digest.enabled && p.notifications.digest.channel === 'email'
+    : p.notifications.emailEnabled;
 
 export function quietUntil(zone: string, quiet: { from: string; to: string }, now = new Date()) {
   const local = DateTime.fromJSDate(now).setZone(zone),
@@ -28,9 +35,9 @@ export async function queueNotificationEmail(notificationId: string) {
     where: { id: notificationId },
     include: { user: true },
   });
-  if (!row || row.readAt || row.type === 'digest' || !row.user.emailVerified) return;
+  if (!row || row.readAt || !row.user.emailVerified) return;
   const preferences = await getPreferences(row.userId);
-  if (!preferences.notifications.emailEnabled) return;
+  if (!emailAllowed(row.type, preferences)) return;
   await databaseWrite(() =>
     db.notificationDelivery.upsert({
       where: { notificationId },
@@ -64,7 +71,7 @@ export async function deliverQueuedNotifications(now = new Date()) {
           now,
         );
       const cancelled = Boolean(
-        notice.readAt || !notice.user.emailVerified || !preferences.notifications.emailEnabled,
+        notice.readAt || !notice.user.emailVerified || !emailAllowed(notice.type, preferences),
       );
       const claimed = await databaseWrite(() =>
         db.notificationDelivery.updateMany({
@@ -81,13 +88,25 @@ export async function deliverQueuedNotifications(now = new Date()) {
         }),
       );
       if (!claimed.count || cancelled || quiet) continue;
-      const safe = serializeNotification(notice);
-      const success = await sendEmail(
-        notice.user.email,
-        safe.title,
-        safe.body,
-        `<notification-${notice.id}@hommik.invalid>`,
-      );
+      let success = false,
+        digestDate: string | null = null;
+      try {
+        const safe = serializeNotification(notice);
+        if (notice.type === 'digest') {
+          const digest = await (await import('./digest.js')).dailyDigest(notice.userId);
+          safe.title = `Hommik · ${digest.date}`;
+          safe.body = digest.content.text;
+          digestDate = digest.date;
+        }
+        success = await sendEmail(
+          notice.user.email,
+          safe.title,
+          safe.body,
+          `<notification-${createHash('sha256').update(notice.id).digest('hex')}@hommik.invalid>`,
+        );
+      } catch {
+        logger.warn({ notificationId: notice.id }, 'Notification email preparation failed');
+      }
       const attempts = row.attempts + 1,
         status = success ? 'sent' : attempts >= 5 ? 'failed' : 'queued';
       await databaseWrite(() =>
@@ -103,6 +122,13 @@ export async function deliverQueuedNotifications(now = new Date()) {
       );
       if (success) sent++;
       else failed++;
+      if (success && digestDate)
+        await databaseWrite(() =>
+          db.digest.updateMany({
+            where: { userId: notice.userId, date: digestDate },
+            data: { emailedAt: now },
+          }),
+        );
     }
     return { sent, failed };
   });

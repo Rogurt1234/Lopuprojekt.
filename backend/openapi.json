@@ -18695,6 +18695,9 @@
                                   "content": {
                                     "type": "object",
                                     "properties": {
+                                      "schemaVersion": { "type": "number", "const": 10 },
+                                      "language": { "type": "string", "enum": ["et", "en", "ru"] },
+                                      "text": { "type": "string" },
                                       "stories": {
                                         "type": "array",
                                         "items": {
@@ -19278,6 +19281,205 @@
                                           { "type": "null" }
                                         ]
                                       },
+                                      "forecast": {
+                                        "anyOf": [
+                                          {
+                                            "type": "object",
+                                            "properties": {
+                                              "language": {
+                                                "type": "string",
+                                                "enum": ["et", "en", "ru"]
+                                              },
+                                              "days": {
+                                                "type": "array",
+                                                "items": {
+                                                  "type": "object",
+                                                  "properties": {
+                                                    "date": {
+                                                      "type": "string",
+                                                      "format": "date",
+                                                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                                                    },
+                                                    "source": {
+                                                      "type": "string",
+                                                      "enum": ["official", "forecast", "mixed"]
+                                                    },
+                                                    "avgSpotEurMwh": { "type": "number" },
+                                                    "avgFinalCentsKwh": { "type": "number" },
+                                                    "minFinalCentsKwh": { "type": "number" },
+                                                    "maxFinalCentsKwh": { "type": "number" },
+                                                    "confidence": {
+                                                      "type": "string",
+                                                      "enum": ["high", "medium", "low"]
+                                                    },
+                                                    "outlook": {
+                                                      "type": "string",
+                                                      "enum": ["cheap", "typical", "expensive"]
+                                                    },
+                                                    "text": { "type": "string" }
+                                                  },
+                                                  "required": [
+                                                    "date",
+                                                    "source",
+                                                    "avgSpotEurMwh",
+                                                    "avgFinalCentsKwh",
+                                                    "minFinalCentsKwh",
+                                                    "maxFinalCentsKwh",
+                                                    "confidence",
+                                                    "outlook",
+                                                    "text"
+                                                  ],
+                                                  "additionalProperties": false
+                                                }
+                                              },
+                                              "modelVersion": { "type": ["string", "null"] },
+                                              "generatedAt": {
+                                                "anyOf": [
+                                                  {
+                                                    "type": "string",
+                                                    "format": "date-time",
+                                                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                                  },
+                                                  { "type": "null" }
+                                                ]
+                                              },
+                                              "available": { "type": "boolean" },
+                                              "warnings": {
+                                                "type": "array",
+                                                "items": { "type": "string" }
+                                              },
+                                              "updatedAt": {
+                                                "type": "string",
+                                                "format": "date-time",
+                                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                              },
+                                              "stale": { "type": "boolean" }
+                                            },
+                                            "required": [
+                                              "language",
+                                              "days",
+                                              "modelVersion",
+                                              "generatedAt",
+                                              "available",
+                                              "warnings",
+                                              "updatedAt",
+                                              "stale"
+                                            ],
+                                            "additionalProperties": false
+                                          },
+                                          { "type": "null" }
+                                        ]
+                                      },
+                                      "agenda": {
+                                        "anyOf": [
+                                          {
+                                            "type": "object",
+                                            "properties": {
+                                              "from": {
+                                                "type": "string",
+                                                "format": "date-time",
+                                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                              },
+                                              "to": {
+                                                "type": "string",
+                                                "format": "date-time",
+                                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                              },
+                                              "timezone": { "type": "string" },
+                                              "calendars": {
+                                                "type": "array",
+                                                "items": {
+                                                  "type": "object",
+                                                  "properties": {
+                                                    "id": { "type": "string" },
+                                                    "name": { "type": "string" },
+                                                    "color": {
+                                                      "type": "string",
+                                                      "pattern": "^#[a-fA-F0-9]{6}$"
+                                                    },
+                                                    "ownerId": { "type": "string" },
+                                                    "ownerName": { "type": "string" }
+                                                  },
+                                                  "required": [
+                                                    "id",
+                                                    "name",
+                                                    "color",
+                                                    "ownerId",
+                                                    "ownerName"
+                                                  ],
+                                                  "additionalProperties": false
+                                                }
+                                              },
+                                              "items": {
+                                                "type": "array",
+                                                "items": {
+                                                  "type": "object",
+                                                  "properties": {
+                                                    "id": { "type": "string" },
+                                                    "calendarIds": {
+                                                      "type": "array",
+                                                      "items": { "type": "string" }
+                                                    },
+                                                    "title": { "type": "string" },
+                                                    "description": { "type": ["string", "null"] },
+                                                    "from": {
+                                                      "type": "string",
+                                                      "format": "date-time",
+                                                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                                    },
+                                                    "to": {
+                                                      "type": "string",
+                                                      "format": "date-time",
+                                                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                                    },
+                                                    "allDay": { "type": "boolean" },
+                                                    "location": { "type": ["string", "null"] },
+                                                    "url": { "type": ["string", "null"] }
+                                                  },
+                                                  "required": [
+                                                    "id",
+                                                    "calendarIds",
+                                                    "title",
+                                                    "description",
+                                                    "from",
+                                                    "to",
+                                                    "allDay",
+                                                    "location",
+                                                    "url"
+                                                  ],
+                                                  "additionalProperties": false
+                                                }
+                                              },
+                                              "available": { "type": "boolean" },
+                                              "truncated": { "type": "boolean" },
+                                              "unavailableConnectionIds": {
+                                                "type": "array",
+                                                "items": { "type": "string" }
+                                              },
+                                              "updatedAt": {
+                                                "type": "string",
+                                                "format": "date-time",
+                                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                              },
+                                              "stale": { "type": "boolean" }
+                                            },
+                                            "required": [
+                                              "from",
+                                              "to",
+                                              "timezone",
+                                              "calendars",
+                                              "items",
+                                              "available",
+                                              "truncated",
+                                              "unavailableConnectionIds",
+                                              "updatedAt",
+                                              "stale"
+                                            ],
+                                            "additionalProperties": false
+                                          },
+                                          { "type": "null" }
+                                        ]
+                                      },
                                       "portfolioChangeEur": { "type": ["number", "null"] },
                                       "unavailable": {
                                         "type": "array",
@@ -19285,9 +19487,14 @@
                                       }
                                     },
                                     "required": [
+                                      "schemaVersion",
+                                      "language",
+                                      "text",
                                       "stories",
                                       "weather",
                                       "electricity",
+                                      "forecast",
+                                      "agenda",
                                       "portfolioChangeEur",
                                       "unavailable"
                                     ],
@@ -41494,6 +41701,9 @@
                     "content": {
                       "type": "object",
                       "properties": {
+                        "schemaVersion": { "type": "number", "const": 10 },
+                        "language": { "type": "string", "enum": ["et", "en", "ru"] },
+                        "text": { "type": "string" },
                         "stories": {
                           "type": "array",
                           "items": {
@@ -42054,13 +42264,202 @@
                             { "type": "null" }
                           ]
                         },
+                        "forecast": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "language": { "type": "string", "enum": ["et", "en", "ru"] },
+                                "days": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "date": {
+                                        "type": "string",
+                                        "format": "date",
+                                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                                      },
+                                      "source": {
+                                        "type": "string",
+                                        "enum": ["official", "forecast", "mixed"]
+                                      },
+                                      "avgSpotEurMwh": { "type": "number" },
+                                      "avgFinalCentsKwh": { "type": "number" },
+                                      "minFinalCentsKwh": { "type": "number" },
+                                      "maxFinalCentsKwh": { "type": "number" },
+                                      "confidence": {
+                                        "type": "string",
+                                        "enum": ["high", "medium", "low"]
+                                      },
+                                      "outlook": {
+                                        "type": "string",
+                                        "enum": ["cheap", "typical", "expensive"]
+                                      },
+                                      "text": { "type": "string" }
+                                    },
+                                    "required": [
+                                      "date",
+                                      "source",
+                                      "avgSpotEurMwh",
+                                      "avgFinalCentsKwh",
+                                      "minFinalCentsKwh",
+                                      "maxFinalCentsKwh",
+                                      "confidence",
+                                      "outlook",
+                                      "text"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                },
+                                "modelVersion": { "type": ["string", "null"] },
+                                "generatedAt": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "format": "date-time",
+                                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                    },
+                                    { "type": "null" }
+                                  ]
+                                },
+                                "available": { "type": "boolean" },
+                                "warnings": { "type": "array", "items": { "type": "string" } },
+                                "updatedAt": {
+                                  "type": "string",
+                                  "format": "date-time",
+                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                },
+                                "stale": { "type": "boolean" }
+                              },
+                              "required": [
+                                "language",
+                                "days",
+                                "modelVersion",
+                                "generatedAt",
+                                "available",
+                                "warnings",
+                                "updatedAt",
+                                "stale"
+                              ],
+                              "additionalProperties": false
+                            },
+                            { "type": "null" }
+                          ]
+                        },
+                        "agenda": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "from": {
+                                  "type": "string",
+                                  "format": "date-time",
+                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                },
+                                "to": {
+                                  "type": "string",
+                                  "format": "date-time",
+                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                },
+                                "timezone": { "type": "string" },
+                                "calendars": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "id": { "type": "string" },
+                                      "name": { "type": "string" },
+                                      "color": { "type": "string", "pattern": "^#[a-fA-F0-9]{6}$" },
+                                      "ownerId": { "type": "string" },
+                                      "ownerName": { "type": "string" }
+                                    },
+                                    "required": ["id", "name", "color", "ownerId", "ownerName"],
+                                    "additionalProperties": false
+                                  }
+                                },
+                                "items": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "id": { "type": "string" },
+                                      "calendarIds": {
+                                        "type": "array",
+                                        "items": { "type": "string" }
+                                      },
+                                      "title": { "type": "string" },
+                                      "description": { "type": ["string", "null"] },
+                                      "from": {
+                                        "type": "string",
+                                        "format": "date-time",
+                                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                      },
+                                      "to": {
+                                        "type": "string",
+                                        "format": "date-time",
+                                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                      },
+                                      "allDay": { "type": "boolean" },
+                                      "location": { "type": ["string", "null"] },
+                                      "url": { "type": ["string", "null"] }
+                                    },
+                                    "required": [
+                                      "id",
+                                      "calendarIds",
+                                      "title",
+                                      "description",
+                                      "from",
+                                      "to",
+                                      "allDay",
+                                      "location",
+                                      "url"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                },
+                                "available": { "type": "boolean" },
+                                "truncated": { "type": "boolean" },
+                                "unavailableConnectionIds": {
+                                  "type": "array",
+                                  "items": { "type": "string" }
+                                },
+                                "updatedAt": {
+                                  "type": "string",
+                                  "format": "date-time",
+                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                },
+                                "stale": { "type": "boolean" }
+                              },
+                              "required": [
+                                "from",
+                                "to",
+                                "timezone",
+                                "calendars",
+                                "items",
+                                "available",
+                                "truncated",
+                                "unavailableConnectionIds",
+                                "updatedAt",
+                                "stale"
+                              ],
+                              "additionalProperties": false
+                            },
+                            { "type": "null" }
+                          ]
+                        },
                         "portfolioChangeEur": { "type": ["number", "null"] },
                         "unavailable": { "type": "array", "items": { "type": "string" } }
                       },
                       "required": [
+                        "schemaVersion",
+                        "language",
+                        "text",
                         "stories",
                         "weather",
                         "electricity",
+                        "forecast",
+                        "agenda",
                         "portfolioChangeEur",
                         "unavailable"
                       ],

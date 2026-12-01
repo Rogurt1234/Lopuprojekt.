@@ -389,6 +389,8 @@ export class Backend extends EventEmitter {
                 event === "device.agenda.updated"
               ) {
                 await this.cache.invalidateHousehold();
+                this.feedEpoch++;
+                void this.refreshFeed().catch(() => {});
                 this.frames = this.frames.filter(
                   (f) =>
                     ![

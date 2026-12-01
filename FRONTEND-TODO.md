@@ -1,5 +1,11 @@
 # Hommik v10 frontend work
 
+## V10 — morning digest and display digest scene
+
+- Render `/me/digest/today` content version10: up to five source-filtered story clusters, weather, the shared final-price window, seven-day `forecast`, permitted `agenda`, portfolio change and `unavailable` sections. `outletCount` includes all reporting outlets; each returned headline/article obeys the user's filters. Source text stays verbatim. `content.text` is template narration/plaintext, with et/en/ru labels and actual numbers.
+- Manage the local digest time/channel through `/me/preferences`. Email requires verification and SMTP, has a separate digest opt-in and obeys quiet hours through the delivery queue; general alert email is independent. A same-day two-hour catch-up window handles brief downtime. Do not equate a stored digest/queued message with confirmed delivery.
+- Device `digest` scenes use a device-permitted calendar projection. On `device.agenda.updated` or a household reset, clear the currently rendered/cached private scenes immediately and reload the feed. `device.feed.updated` now includes reasons `calendar`/`household`. Agent7.1.1 also clears its private offline feed and rejects old-context responses; deploy that bundle with the frontend's reset handling. Routine public feed updates still retain the last usable offline view.
+
 ## V10 — transport and daily-life page
 
 - Search all Estonia with `/transport/stops?q=`; preserve opaque `gtfs:` stop IDs. Save favourites through `GET/POST /me/stops` and `DELETE /me/stops/:stopId`. Use `/transport/departures?stopId=` for both national static schedules and existing Tallinn realtime IDs. Show `realtime:false` as timetable data; zero delay on a static record is not a live on-time claim. `/transport/status` exposes imported coverage, counts and failed/old imports.

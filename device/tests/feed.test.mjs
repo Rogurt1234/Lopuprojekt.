@@ -46,6 +46,29 @@ test("an overtaken feed response returns FEED_CHANGED and preserves its last off
     await t.cleanup();
   }
 });
+test("an in-flight digest feed cannot restore content after calendar access is revoked", async () => {
+  const t = await temporary();
+  try {
+    let finish;
+    const pending = new Promise((resolve) => {
+        finish = resolve;
+      }),
+      backend = await paired(t.dir, () => pending);
+    await backend.cache.put(route, { ...feed("old"), private: "old calendar" });
+    const request = backend.request(route);
+    await backend.cache.invalidateHousehold();
+    finish(Response.json({ ...feed("outdated"), private: "old calendar" }));
+    const result = await request;
+    assert.equal(result.status, 409);
+    assert.equal(result.body.error.code, "PRIVATE_CONTEXT_CHANGED");
+    assert.equal(JSON.stringify(result).includes("old calendar"), false);
+    assert.equal(await backend.cache.get(route), null);
+    assert.equal(backend.state.value.paired, true);
+  } finally {
+    await t.cleanup();
+  }
+});
+
 test("feed refreshes coalesce and retry once for the latest revision without accepting an old cache write", async () => {
   const t = await temporary();
   try {

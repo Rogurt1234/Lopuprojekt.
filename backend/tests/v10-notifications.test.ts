@@ -152,13 +152,13 @@ it('queues verified opt-in mail once and rechecks quiet hours before sending wit
   config.SMTP_HOST = 'smtp.hommik.test';
   config.SMTP_FROM = 'test@hommik.test';
   await queueNotificationEmail(row.id);
-  expect(await db.notificationDelivery.count()).toBe(0);
+  expect(await db.notificationDelivery.count({ where: { notification: { userId } } })).toBe(0);
   await owner
     .put('/api/v1/me/preferences')
     .send({ notifications: { emailEnabled: true } })
     .expect(200);
   await queueNotificationEmail(row.id);
-  expect(await db.notificationDelivery.count()).toBe(0);
+  expect(await db.notificationDelivery.count({ where: { notification: { userId } } })).toBe(0);
   await db.user.update({ where: { id: userId }, data: { emailVerified: true } });
   await queueNotificationEmail(row.id);
   await queueNotificationEmail(row.id);
@@ -175,7 +175,7 @@ it('queues verified opt-in mail once and rechecks quiet hours before sending wit
     'v10-notices@hommik.test',
     row.title,
     row.body,
-    `<notification-${row.id}@hommik.invalid>`,
+    expect.stringMatching(/^<notification-[a-f0-9]{64}@hommik\.invalid>$/),
   );
   await deliverQueuedNotifications(new Date('2026-12-03T13:00:00Z'));
   expect(send).toHaveBeenCalledTimes(1);

@@ -70,6 +70,7 @@ export async function calendarConnections(userId: string) {
   };
 }
 export async function calendarChanged(row: CalendarConnection, previous?: CalendarConnection) {
+  await (await import('../device-feed-updates.js')).invalidateDeviceFeeds('calendar', row.userId);
   await publishStream(
     'calendar.updated',
     { connectionId: row.id, ...dataMeta() },

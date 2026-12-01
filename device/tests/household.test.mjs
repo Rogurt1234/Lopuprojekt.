@@ -15,7 +15,7 @@ async function paired(dir, fetcher) {
   });
   return new Backend(config(dir), state, { fetcher });
 }
-test("household revocation removes private cached data while preserving the owner lease and public feed", async () => {
+test("household revocation removes private cached data and its digest feed while preserving the owner lease", async () => {
   const t = await temporary();
   try {
     const backend = await paired(t.dir, async () => Response.json({})),
@@ -28,7 +28,7 @@ test("household revocation removes private cached data while preserving the owne
     await backend.cache.invalidateHousehold();
     assert.equal(await backend.cache.get(base + "household"), null);
     assert.equal(await backend.cache.get(base + "agenda?days=7"), null);
-    assert.ok(await backend.cache.get(base + "feed"));
+    assert.equal(await backend.cache.get(base + "feed"), null);
     assert.equal(backend.state.value.paired, true);
     assert.equal(backend.state.value.generation, 2);
   } finally {

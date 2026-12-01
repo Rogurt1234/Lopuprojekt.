@@ -5,6 +5,7 @@ import { dataMeta } from '../../lib/data.js';
 import { logger } from '../../logger.js';
 import { householdStreamSchemas } from '../../api/household-types.js';
 import { publishStream, publishDeviceStream } from '../stream.js';
+import { invalidateDeviceFeeds } from '../device-feed-updates.js';
 type Resource = z.infer<(typeof householdStreamSchemas)['household.updated']>['resource'];
 export async function householdChanged(
   householdId: string,
@@ -34,6 +35,7 @@ export async function householdChanged(
           .map((b) => [b.device.id, b.device] as const),
       ]),
       payload = { householdId, resource, id, reset: options.reset ?? false, ...dataMeta() };
+    for (const userId of users) await invalidateDeviceFeeds('household', userId);
     await Promise.allSettled(
       [...users].map((userId) =>
         publishStream(

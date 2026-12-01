@@ -126,7 +126,7 @@ export class OfflineCache {
       : null;
   }
   privateKey(key) {
-    return /^\/api\/v1\/devices\/[^/]+\/(?:household|agenda)(?:\?|$)/.test(key);
+    return /^\/api\/v1\/devices\/[^/]+\/(?:household|agenda|feed)(?:\?|$)/.test(key);
   }
   async invalidateHousehold() {
     this.householdEpoch++;

@@ -1,0 +1,15 @@
+{
+  "part": "2.9",
+  "contract": "v10",
+  "sqliteFocused": { "passed": 11, "failed": 0 },
+  "sqliteRelatedEarlier": { "passed": 53, "overlapWithFocused": 6 },
+  "postgresql": { "version": 17, "passed": 13, "failed": 0 },
+  "device": {
+    "version": "7.1.1",
+    "passed": 37,
+    "checkedFiles": 55,
+    "physicalCommandsExecuted": false
+  },
+  "realOutboundMessagesSent": 0,
+  "fullPartTwoQualificationComplete": false
+}

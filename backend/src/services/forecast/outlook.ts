@@ -69,20 +69,7 @@ export function dailyOutlook(
           : day.avgFinalCentsKwh >= median + 2
             ? 'expensive'
             : 'typical';
-    const date = DateTime.fromISO(day.date, { zone: 'Europe/Tallinn' })
-        .setLocale(locale[language])
-        .toFormat('cccc, dd.LL'),
-      price = day.avgFinalCentsKwh.toLocaleString(locale[language], { maximumFractionDigits: 1 }),
-      official = day.source === 'official';
-    if (language === 'et')
-      day.text =
-        `${date}: ${official ? 'avaldatud hind' : 'prognoos'}, keskmiselt ${price} s/kWh (${({ cheap: 'soodne', typical: 'tavapärane', expensive: 'kallis' } as const)[day.outlook]}). ${official ? '' : 'Prognoos on ebakindel; tegelik hind võib erineda.'}`.trim();
-    else if (language === 'ru')
-      day.text =
-        `${date}: ${official ? 'опубликованная цена' : 'прогноз'}, в среднем ${price} ц/кВт·ч (${({ cheap: 'дёшево', typical: 'обычно', expensive: 'дорого' } as const)[day.outlook]}). ${official ? '' : 'Прогноз неточен; фактическая цена может отличаться.'}`.trim();
-    else
-      day.text =
-        `${date}: ${official ? 'published price' : 'forecast'}, average ${price} c/kWh (${day.outlook}). ${official ? '' : 'The forecast is uncertain; the actual price may differ.'}`.trim();
+    day.text = outlookDayText(day, language);
   }
   return forecastSummarySchema.parse({
     language,
@@ -94,6 +81,19 @@ export function dailyOutlook(
     updatedAt: data.updatedAt,
     stale: data.stale,
   });
+}
+export function outlookDayText(day: ForecastSummary['days'][number], language: ForecastLanguage) {
+  const date = DateTime.fromISO(day.date, { zone: 'Europe/Tallinn' })
+      .setLocale(locale[language])
+      .toFormat('cccc, dd.LL'),
+    price = day.avgFinalCentsKwh.toLocaleString(locale[language], { maximumFractionDigits: 1 }),
+    official = day.source === 'official';
+  if (language === 'et')
+    return `${date}: ${official ? 'avaldatud hind' : 'prognoos'}, keskmiselt ${price} s/kWh (${({ cheap: 'soodne', typical: 'tavapärane', expensive: 'kallis' } as const)[day.outlook]}). ${official ? '' : 'Prognoos on ebakindel; tegelik hind võib erineda.'}`.trim();
+  else if (language === 'ru')
+    return `${date}: ${official ? 'опубликованная цена' : 'прогноз'}, в среднем ${price} ц/кВт·ч (${({ cheap: 'дёшево', typical: 'обычно', expensive: 'дорого' } as const)[day.outlook]}). ${official ? '' : 'Прогноз неточен; фактическая цена может отличаться.'}`.trim();
+  else
+    return `${date}: ${official ? 'published price' : 'forecast'}, average ${price} c/kWh (${day.outlook}). ${official ? '' : 'The forecast is uncertain; the actual price may differ.'}`.trim();
 }
 export async function forecastSummary(
   days = 7,

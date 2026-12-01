@@ -12,6 +12,8 @@ import { homeEndpoints } from './v8-home.js';
 import { householdEndpoints } from './v8-household.js';
 import { forecastEndpoints } from './v9-schemas.js';
 import { dailyEndpoints } from './daily-types.js';
+import { forecastSummarySchema } from './forecast-types.js';
+import { agendaSchema } from './calendar-types.js';
 import { stopIdSchema } from '../services/transport.js';
 import {
   userSchema,
@@ -207,6 +209,19 @@ const costWindow = object({
   costEur: number,
   costEurWithVat: number,
 });
+export const digestContentSchema = object({
+  schemaVersion: z.literal(10),
+  language: z.enum(['et', 'en', 'ru']),
+  text,
+  stories: z.array(story),
+  weather: weather.nullable(),
+  electricity: window.nullable(),
+  forecast: forecastSummarySchema.nullable(),
+  agenda: agendaSchema.nullable(),
+  portfolioChangeEur: nullableNumber,
+  unavailable: z.array(text),
+});
+export type DigestContent = z.infer<typeof digestContentSchema>;
 export type Endpoint = {
   method: 'get' | 'post' | 'put' | 'patch' | 'delete';
   path: string;
@@ -689,13 +704,7 @@ export const endpoints: Endpoint[] = [
     auth: true,
     response: object({
       date,
-      content: object({
-        stories: z.array(story),
-        weather: weather.nullable(),
-        electricity: window.nullable(),
-        portfolioChangeEur: nullableNumber,
-        unavailable: z.array(text),
-      }),
+      content: digestContentSchema,
       createdAt: timestamp,
       ...meta,
     }),

@@ -20,7 +20,14 @@ export async function deviceFeedRevision(userId: string) {
   return rows.map((row) => row.key + ':' + revisionSchema.parse(row.payload).revision).join('|');
 }
 export async function invalidateDeviceFeeds(
-  reason: 'news' | 'electricity' | 'forecast' | 'preferences' | 'engagement',
+  reason:
+    | 'news'
+    | 'electricity'
+    | 'forecast'
+    | 'preferences'
+    | 'engagement'
+    | 'calendar'
+    | 'household',
   userId?: string,
 ) {
   const now = new Date(),

@@ -206,7 +206,15 @@ export const deviceStreamSchemas = {
   'device.feed.updated': o({
     deviceId: z.string(),
     generation: z.number().int().nonnegative(),
-    reason: z.enum(['news', 'electricity', 'forecast', 'preferences', 'engagement']),
+    reason: z.enum([
+      'news',
+      'electricity',
+      'forecast',
+      'preferences',
+      'engagement',
+      'calendar',
+      'household',
+    ]),
     updatedAt: t,
   }),
   'device.paired': o({

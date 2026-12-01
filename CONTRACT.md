@@ -1,4 +1,18 @@
-# Hommik API contract v9
+# Hommik API contract v10
+
+## v10: audited backend and device corrections
+
+These cumulative changes are documented before their implementation. v1–v9 paths and response fields retain their documented meanings unless explicitly superseded here. Frontend routes and rendering belong to the frontend owner; backend/device fixes and the remaining UI work are tracked in `backend/V10_NOTES.md` and `FRONTEND-TODO.md`. Each numbered review item is committed separately. Further endpoint additions for Part 2 will be specified here before implementation, after Part 1 passes its audit.
+
+### Part 1.1: one final-price calculation and settings precedence
+
+`GET /electricity?day=today|tomorrow` retains the exact v5/v9 response, including `energySettings`, `monthlyFixedCosts`, `current:FinalSlot|null`, `prices:FinalSlot[]`, `hourlyAverage:FinalSlot[]`, `cheapestWindow:FinalWindow|null`, `updatedAt` and `stale`. Every FinalSlot contains `from,to,spotCentsKwh,finalCentsKwh,breakdown:{energy,sellerMargin,network,renewable,supplySecurity,balancing,excise,vat},networkPeriod,networkBand`, plus the existing explicitly spot-denominated compatibility fields. `finalCentsKwh` always includes all variable fees and VAT. No compatibility field is silently relabeled as a final price.
+
+Settings resolve in this order: a logged-in account's persisted energy settings, an unexpired/unconsumed server-side `hommik_guest` session, then Elektrilevi Võrk 2 / spot / zero seller margin. Arbitrary cookie JSON cannot supply tariffs or settings. Guest reads do not create or renew an onboarding session. An account's settings outrank an attached guest cookie. The same precedence applies to forecast final-price conversion, best-day windows and monthly estimates. Account/device notifications always use the owner's stored settings.
+
+`GET /electricity/window?hours=3&day=today|tomorrow` retains `{from:Timestamp,to:Timestamp,avgPrice:number,avgFinalCentsKwh:number,avgBreakdown:Breakdown,avgPriceEurMwh:number,avgPriceCentsKwh:number,avgPriceCentsKwhWithVat:number}`. The selected window minimizes `avgFinalCentsKwh`; `avgPrice` remains the corresponding spot EUR/MWh average. Onboarding preview electricity, feature-catalog electricity samples, device electricity scenes and electricity notifications use the same dated component/network/VAT calculation. Equal settings and slot timestamps produce identical values and breakdowns. No request-time fallback fabricates a spot or final price.
+
+The v10 fixture document starts with a final-price consistency case for an actual seeded 2026 tariff. Its values are development fixtures only. The existing mock launcher remains the sole production-code path permitted to load fixtures.
 
 ## v9: Estonian electricity forecasts
 

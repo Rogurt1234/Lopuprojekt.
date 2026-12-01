@@ -1,0 +1,21 @@
+# V10 review corrections
+
+Scope: backend and device software only. Part 1 must pass before Part 2 implementation begins. Contracts are updated before endpoint changes, fixtures stay explicit, and every numbered item has its own commit. Existing untracked frontend and preserved v8 daily-life preparation are not staged.
+
+| Part 1 item         | Investigation / required result                                                                                                                                                                                                |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 1. Final prices     | Existing API already exposes final slots; public routes ignore guest energy settings, feature samples expose spot-only data, and the UI chooses legacy spot fields. Unify settings context and verify cross-endpoint equality. |
+| 2. Story duplicates | Current 36-hour, category-gated complete-link grouping prevents bridge merges. Replace with conservative multilingual/entity-aware 48-hour connected clustering and nightly maintenance.                                       |
+| 3. Categories       | Current event keyword overrides concatenate several summaries and override feed semantics. Replace with scored evidence, negatives and a low-confidence other category; evaluate at least 60 labels.                           |
+| 4. Geotags          | Verify actor/object precedence, capital metonyms and ambiguous names; store primary and mentioned countries; at least 40 regression headlines.                                                                                 |
+| 5. Place names      | Localize gazetteer-backed event locations in et/en/ru.                                                                                                                                                                         |
+| 6. Timestamps       | Preserve explicit upstream dates and source-local zones; estimate only when absent, preserving first seen.                                                                                                                     |
+| 7. Breaking         | Importance ≥80, ≥3 newly reporting outlets/hour, age <3h, globally capped at two.                                                                                                                                              |
+| 8. News latency     | Request path currently awaits upstream refresh and re-clusters before reading. Measure before/after; move expensive work to ingestion and keep indexed cached pagination.                                                      |
+| 9. Mute suggestions | Replace broad word-frequency suggestions with multilingual stopwords and recurrent entities/topics.                                                                                                                            |
+| 10. Preview samples | Verify actual cache key formats and populate all available catalog samples from real cached data.                                                                                                                              |
+| 11. Company news    | Require ticker/company/key-person evidence in the title or first sentence, suppress weak economics matches.                                                                                                                    |
+| 12. Sectors         | Localize displayed sector names while retaining stable keys.                                                                                                                                                                   |
+| 13. Licensing       | Verify source terms, introduce a commercially licensed provider path, disable restricted providers under commercial mode, document every source.                                                                               |
+
+Verification records, causes, regression counts, performance evidence and commits are appended as items complete. No pending item is reported as fixed.

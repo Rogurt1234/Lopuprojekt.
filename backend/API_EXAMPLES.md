@@ -6,6 +6,48 @@ Start the real server with `npm run dev`, register using the example request, th
 
 For a display, save `deviceToken` from registration as `DEVICE_TOKEN` in your shell and replace `ID` in device paths with its `deviceId`. The phone uses account cookies to pair and edit settings. Replace code/token/action/scene IDs and the engagement timestamp with fresh values. Tariff creation examples intentionally overlap seeded current rows and return 409; use newly verified values and validity periods to publish a change. The release example needs a real approved HTTPS host, archive size and checksum before it can be accepted. Media is binary WebP and short links return a 302 Location; these are the two documented JSON exceptions.
 
+## GET /api/v1/electricity/forecast
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/electricity/forecast?days=7'
+```
+
+## GET /api/v1/electricity/forecast/accuracy
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/electricity/forecast/accuracy'
+```
+
+## GET /api/v1/electricity/forecast/summary
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/electricity/forecast/summary?language=et&days=7'
+```
+
+## GET /api/v1/electricity/forecast/best-days
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/electricity/forecast/best-days?hours=3&kwh=6'
+```
+
+## GET /api/v1/me/forecast-settings
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/me/forecast-settings'
+```
+
+## PUT /api/v1/me/forecast-settings
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X PUT -H 'Content-Type: application/json' --data '{"notifyChanges":true,"minChangeCentsKwh":2,"minChangePercent":25}' 'http://localhost:3001/api/v1/me/forecast-settings'
+```
+
+## GET /api/v1/admin/forecast
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/admin/forecast'
+```
+
 ## GET /api/v1/me/integrations
 
 ```sh

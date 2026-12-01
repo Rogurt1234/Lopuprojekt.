@@ -5,6 +5,7 @@ import { alertTriggeredSchema, collectionSchema } from './v4-types.js';
 import { deviceStreamSchemas } from './device-types.js';
 import { homeStreamSchemas } from './home-types.js';
 import { householdStreamSchemas } from './household-types.js';
+import { forecastUpdatedSchema } from './forecast-types.js';
 const object = <T extends z.ZodRawShape>(shape: T) => z.object(shape).strict();
 const time = z.iso.datetime({ offset: true }),
   date = z.iso.date(),
@@ -61,6 +62,7 @@ export const electricityPublishedSchema = object({
   stale: z.literal(false),
 });
 export const streamSchemas = {
+  'electricity.forecast.updated': forecastUpdatedSchema,
   'positions.updated': object({
     layer: z.enum(['ships', 'flights']),
     collection: collectionSchema,

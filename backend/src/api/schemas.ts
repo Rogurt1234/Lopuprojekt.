@@ -10,6 +10,7 @@ import { v7Endpoints } from './v7-schemas.js';
 import { v8Operations } from './v8-operations.js';
 import { homeEndpoints } from './v8-home.js';
 import { householdEndpoints } from './v8-household.js';
+import { forecastEndpoints } from './v9-schemas.js';
 import {
   userSchema,
   preferencesDocumentSchema,
@@ -219,6 +220,7 @@ const empty = object({}),
   limit = z.coerce.number().int().min(1).max(100).optional(),
   day = z.enum(['today', 'tomorrow']).optional();
 export const endpoints: Endpoint[] = [
+  ...forecastEndpoints,
   ...homeEndpoints,
   ...householdEndpoints,
   ...v8Operations,

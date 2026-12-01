@@ -55,10 +55,11 @@ def activate(root: Path, version: str) -> dict:
                 decisions[key]="AUTO_ROLLBACK_RECENT_REGRESSION";continue
         selected[key]=version;decisions[key]="QUALIFIED"
     from .deployment_report import deployed_metrics
-    metrics=deployed_metrics(root,version,selected)
+    choices={str(row["horizon"]):"yesterday" if (row["yesterday"]["mae"],row["yesterday"]["rmse"])<(row["lastWeek"]["mae"],row["lastWeek"]["rmse"]) else "week" for row in report["metrics"]}
+    metrics,baseline_calibration=deployed_metrics(root,version,selected,choices)
     warnings=list(report["warnings"])
     if any(row["coverageP10P90"] is not None and row["coverageP10P90"]<.75 for row in metrics):
         warnings.append("P10_P90_UNDERCOVERAGE")
-    result={"baselineVersion":version,"horizons":selected,"decisions":decisions,"warnings":list(dict.fromkeys(warnings)),"metrics":metrics}
+    result={"baselineVersion":version,"horizons":selected,"decisions":decisions,"warnings":list(dict.fromkeys(warnings)),"metrics":metrics,"baselineChoice":choices,"baselineCalibration":baseline_calibration}
     temporary=root/"active.tmp.json";temporary.write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8");os.replace(temporary,root/"active.json")
     return result

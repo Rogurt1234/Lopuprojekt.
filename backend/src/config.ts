@@ -39,7 +39,21 @@ const schema = z.object({
   FINNHUB_KEY: z.string().default(''),
   ENTSOE_TOKEN: z.string().default(''),
   FINGRID_API_KEY: z.string().default(''),
-  FORECAST_SERVICE_URL: z.url().default('http://127.0.0.1:8010'),
+  FORECAST_SERVICE_URL: z
+    .url()
+    .refine((value) => {
+      const url = new URL(value);
+      return (
+        ['http:', 'https:'].includes(url.protocol) &&
+        !url.username &&
+        !url.password &&
+        !url.search &&
+        !url.hash &&
+        url.pathname === '/'
+      );
+    }, 'Forecast service URL must be an HTTP(S) origin')
+    .default('http://127.0.0.1:8010'),
+  FORECAST_DATA_DIR: z.string().default('../forecast/var'),
   FORECAST_SERVICE_TOKEN: z.string().default(''),
   FORECAST_ENABLED: boolean.default(true),
   FORECAST_BACKFILL_START: z.iso.date().default('2023-12-01'),

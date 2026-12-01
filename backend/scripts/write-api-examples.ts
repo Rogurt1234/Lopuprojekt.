@@ -3,6 +3,9 @@ import { format, resolveConfig } from 'prettier';
 process.env.SESSION_SECRET ??= 'documentation-generator-secret-over-32-characters';
 const { endpoints, openApiDocument } = await import('../src/api/schemas.js');
 const queries: Record<string, string> = {
+  '/electricity/forecast': '?days=7',
+  '/electricity/forecast/summary': '?language=et&days=7',
+  '/electricity/forecast/best-days': '?hours=3&kwh=6',
   '/me/agenda': '?date=2026-12-01&days=7',
   '/devices/:id/agenda': '?date=2026-12-01&days=1',
   '/layers/:id': '?bbox=20,53,32,66&zoom=5',
@@ -33,6 +36,7 @@ const queries: Record<string, string> = {
   '/transport/departures': '?stopId=1627',
 };
 const bodies: Record<string, object> = {
+  'put /me/forecast-settings': { notifyChanges: true, minChangeCentsKwh: 2, minChangePercent: 25 },
   'post /me/calendars/ics': {
     name: 'My calendar',
     url: 'https://YOUR_CALENDAR_HOST/private.ics',

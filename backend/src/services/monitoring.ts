@@ -5,6 +5,7 @@ import { config } from '../config.js';
 import { sourceHealth } from './maps/sources.js';
 import { homeHealth } from './home-health.js';
 import { calendarHealth } from './calendars/health.js';
+import { forecastHealth } from './forecast/manage.js';
 import { acquireJobLease, renewJobLease, releaseJobLease } from './job-leases.js';
 import { startTimer } from './metrics.js';
 const DEFAULT_UPSTREAMS = [
@@ -150,6 +151,7 @@ export async function healthStatus() {
         ...(await sourceHealth()),
         ...(await homeHealth()),
         ...(await calendarHealth()),
+        ...(await forecastHealth()),
       ],
       mode: config.MOCK_MODE ? ('mock' as const) : ('real' as const),
       jobsEnabled: config.JOBS_ENABLED && !config.MOCK_MODE,

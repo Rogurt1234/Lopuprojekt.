@@ -50,13 +50,13 @@ def fit_at(samples: Samples, cutoff: datetime):
     return models, model_cal, baseline_cal, choice
 
 
-def baseline_calibration(samples: Samples, calibration: np.ndarray):
+def baseline_calibration(samples: Samples, calibration: np.ndarray, choice_override: dict | None = None):
     choice = {}
     for h in range(1, 8):
         mask = calibration & (samples.horizons == h)
         b1 = np.mean(np.abs(samples.y[mask]-samples.yesterday[mask])) if np.any(mask) else np.inf
         b7 = np.mean(np.abs(samples.y[mask]-samples.week[mask])) if np.any(mask) else np.inf
-        choice[str(h)] = "yesterday" if b1 <= b7 else "week"
+        choice[str(h)] = choice_override[str(h)] if choice_override else "yesterday" if b1 <= b7 else "week"
     selected = np.array([samples.yesterday[i] if choice[str(int(samples.horizons[i]))] == "yesterday" else samples.week[i] for i in np.flatnonzero(calibration)])
     baseline_cal = calibrate(samples.y[calibration], selected, samples.horizons[calibration], np.zeros(len(selected), dtype=int))
     return baseline_cal, choice

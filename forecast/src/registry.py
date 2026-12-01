@@ -1,0 +1,57 @@
+"""Compare only matching out-of-sample origins before replacing an incumbent."""
+from __future__ import annotations
+
+import gzip
+import json
+import os
+from pathlib import Path
+
+import numpy as np
+
+from .evaluation import errors
+
+
+def _read_backtest(root: Path, version: str) -> dict:
+    with gzip.open(root/"models"/version/"backtest.json.gz","rt",encoding="utf-8") as source:
+        return json.load(source)
+
+
+def paired_recent_comparison(root: Path, candidate: str, incumbent: str, horizon: int) -> dict:
+    new,old=_read_backtest(root,candidate),_read_backtest(root,incumbent)
+    cutoff=max(new["target"])-30*86400
+    previous={(origin,target,int(h)):i for i,(origin,target,h) in enumerate(zip(old["origin"],old["target"],old["horizon"],strict=True)) if int(h)==horizon and target>=cutoff}
+    pairs=[(i,previous[(origin,target,int(h))]) for i,(origin,target,h) in enumerate(zip(new["origin"],new["target"],new["horizon"],strict=True)) if (origin,target,int(h)) in previous]
+    if len(pairs)<20*24:
+        return {"comparable":False,"reason":"INSUFFICIENT_PAIRED_RECENT_ORIGINS"}
+    ni,oi=np.array(pairs).T
+    actual=np.array(new["y"])[ni]
+    candidate_error=errors(actual,np.array(new["p50"])[ni])
+    old_error=errors(actual,np.array(old["p50"])[oi])
+    b1=errors(actual,np.array(new["yesterday"])[ni]);b7=errors(actual,np.array(new["week"])[ni])
+    return {"comparable":True,"samples":len(pairs),"candidate":candidate_error,"incumbent":old_error,
+            "candidateRegressed":any(candidate_error[key]>old_error[key]+1e-10 for key in ("mae","rmse")),
+            "incumbentBeatsBaselines":all(old_error[key]<min(b1[key],b7[key]) for key in ("mae","rmse"))}
+
+
+def activate(root: Path, version: str) -> dict:
+    report=json.loads((root/"models"/version/"report.json").read_text(encoding="utf-8"))
+    old=json.loads((root/"active.json").read_text(encoding="utf-8")) if (root/"active.json").exists() else {"horizons":{}}
+    selected,decisions={},{}
+    for h in range(1,8):
+        key=str(h);incumbent=old["horizons"].get(key)
+        if h not in report["allowedHorizons"]:
+            decisions[key]=report["reasons"].get(key,"NOT_QUALIFIED")
+            # A fresh failed benchmark falls back to the validated baseline.
+            continue
+        if incumbent and incumbent!=version:
+            comparison=paired_recent_comparison(root,version,incumbent,h)
+            if not comparison["comparable"]:
+                selected[key]=incumbent;decisions[key]=comparison["reason"];continue
+            if comparison["candidateRegressed"]:
+                if comparison["incumbentBeatsBaselines"]:
+                    selected[key]=incumbent
+                decisions[key]="AUTO_ROLLBACK_RECENT_REGRESSION";continue
+        selected[key]=version;decisions[key]="QUALIFIED"
+    result={"baselineVersion":version,"horizons":selected,"decisions":decisions,"warnings":report["warnings"]}
+    temporary=root/"active.tmp.json";temporary.write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8");os.replace(temporary,root/"active.json")
+    return result

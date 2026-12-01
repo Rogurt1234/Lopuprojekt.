@@ -6,6 +6,15 @@ import { listLayers } from './maps/layers.js';
 import { mapPresets } from './maps/presets.js';
 import { INSTRUMENTS } from '../db/symbols.js';
 import { NEWS_CATEGORIES, CATEGORY_LABELS } from '../lib/news-categories.js';
+import { muteSuggestions } from '../lib/mute-suggestions.js';
+import gazetteerCountries from '../../prisma/data/gazetteer-countries.json' with { type: 'json' };
+import gazetteerCities from '../../prisma/data/gazetteer-cities.json' with { type: 'json' };
+const suggestionEntities = [
+  ...gazetteerCountries.flatMap((c) => [c.nameEn, c.nameEt, c.nameRu]),
+  ...gazetteerCities.flatMap((c) => [c.name, c.nameEt, c.nameRu]),
+  ...INSTRUMENTS.map((i) => i.name),
+  ...Object.values(CATEGORY_LABELS).flat(),
+];
 const meta = () => ({ updatedAt: new Date().toISOString(), stale: false as const });
 export const marketPresets = [
   {
@@ -132,34 +141,6 @@ export async function newsCatalog() {
       take: 2000,
       orderBy: { publishedAt: 'desc' },
     });
-  const words = new Map<string, number>(),
-    common = new Set([
-      'about',
-      'after',
-      'their',
-      'there',
-      'would',
-      'which',
-      'could',
-      'these',
-      'today',
-      'years',
-      'people',
-      'against',
-      'kuidas',
-      'eesti',
-      'täna',
-      'selle',
-      'kelle',
-      'kõige',
-      'pärast',
-      'enne',
-      'nende',
-      'aasta',
-    ]);
-  for (const article of headlines)
-    for (const word of new Set(article.title.toLocaleLowerCase().match(/\p{L}{5,}/gu) ?? []))
-      if (!common.has(word)) words.set(word, (words.get(word) ?? 0) + 1);
   const categories = NEWS_CATEGORIES.map((id) => [id, ...CATEGORY_LABELS[id]]);
   return {
     categories: categories.map(([id, name_et, name_en]) => ({
@@ -181,11 +162,10 @@ export async function newsCatalog() {
       logoUrl: null,
       articlesPerDay: counts.find((c) => c.sourceId === s.id)?._count ?? 0,
     })),
-    suggestedMutedTopics: [...words]
-      .filter(([, count]) => count >= 3)
-      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-      .slice(0, 10)
-      .map(([keyword, count]) => ({ keyword, count })),
+    suggestedMutedTopics: muteSuggestions(
+      headlines.map((a) => a.title),
+      suggestionEntities,
+    ),
     ...meta(),
   };
 }

@@ -48,6 +48,10 @@ Every `Article` adds `publishedAtEstimated:boolean`. Explicit RSS `pubDate`, Ato
 
 `GET /news` retains its existing response and cursor formats. Reads never fetch RSS or run clustering. Feed ingestion refreshes data, canonical clusters and materialized rankings. Default, region, category and source combinations are precomputed, along with recently requested personalized combinations; other combinations are materialized from indexed local data on first use and reused. New articles/cluster membership invalidate first-page rankings and old cursors; changing account filters also changes the ranking fingerprint. Cursor pages fetch only their stored IDs and current saved flags, preserving stable ordering and account isolation. `updatedAt` reflects stored feed data; expired/missing feed refresh metadata sets `stale:true`. Empty filtered results remain valid; no stored news with unavailable sources returns 503. Mock mode materializes the same ranking structure from explicit fixtures. No endpoint response is replaced by fixtures in real mode.
 
+### Part 1.9: useful mute suggestions
+
+`GET /news/catalog` keeps `suggestedMutedTopics:{keyword:string,count:number}[]` unchanged. Suggestions must occur in at least three distinct recent headlines, be a known place/company/topic or a multi-word named entity/acronym, and pass ET/EN/RU stopword/generic-word exclusions. Counts measure supporting articles, not repeated words within one article. Suggestions remain optional suppressions; the backend never silently mutes a suggested term. Explicit mock catalog samples use the same extraction and thresholds.
+
 Regression fixtures include captured RSS titles for the Fort Hood/Nidal Hasan stay of execution, Duterte ICC trial, and Israel/Lebanon crimes-against-humanity reports, plus bridge, unrelated-event and time-boundary negatives. Fixture headlines are test data and never replace real upstream data.
 
 ## v9: Estonian electricity forecasts

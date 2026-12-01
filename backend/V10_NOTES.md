@@ -83,3 +83,11 @@ Cause: every first-page request awaited RSS refresh, re-clustered stored article
 Fix: reads use local indexed data and reusable filter/account-bound snapshots. Ingestion precomputes default, region, category, source and recent personalized combinations; new articles or changed membership expire old snapshots/cursors. A new combination is materialized once. Candidate duplicate checks use entity/title indexes and a rare-trigram prefix index; the prefix covers every candidate capable of exceeding the existing 0.85 Jaccard threshold. Saved flags are read live. Feed cache timestamps determine freshness without upstream work. Mock startup materializes the same snapshots. Indexes support snapshot lookup and source/category/date pagination.
 
 Validation: 58 focused tests passed, including no-fetch/no-cluster reads, reuse, stable disjoint pages, account/filter binding, new-article invalidation, stale real data and all original ranking/diversity regressions. Independent article-shape assertions were updated for the documented v10 fields; the saved-flag test now chooses an article inside its account's current filters. Build and type checking passed. Thirty sequential real-server requests before/after measured p50 2358.33/23.80 ms and p95 2856.30/133.99 ms. The post-change maximum was 336.63 ms during startup work; this is a local p95 result, not a production capacity claim. Full samples are in `verification/news-performance-v10-{before,after}.json`.
+
+## Part 1.9 completed
+
+Cause: suggestions counted every repeated word of at least five letters against a short, incomplete stopword set.
+
+Fix: shared ET/EN/RU stopwords and generic-title exclusions, seeded place/company/topic recognition, multi-word names and acronyms. A term needs support from at least three distinct articles; repetition inside one title counts once. The existing mock catalog invokes the same extractor.
+
+Validation: three focused regressions passed for “first”/“esimene”/“первый”, recurring people, acronyms, single-title repetition, ordinary sentence-initial capitals, minimum support and Unicode word boundaries.

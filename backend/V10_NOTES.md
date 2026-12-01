@@ -99,3 +99,11 @@ Cause: feature samples searched only the newest 100 arbitrary cache records, so 
 Fix: independent namespace-specific reads select real cache samples without an upstream call, validate weather/currency payloads, respect the configured weather city and surface expired samples as stale. Digest samples are restricted to the requesting account's own stored digest. Preview adds the documented nullable currency response and respects feature enablement. Fixture-backed mock startup uses these same selectors; production selectors reject fixture-origin caches.
 
 Validation: the three new sample regressions passed after correcting the test cache rows to include their required `fetchedAt`. They cover all nine public feature samples despite 125 newer unrelated caches, enabled/disabled preview weather/currency, no external calls and private digest isolation. Existing onboarding/device/pricing suites passed their 34 other tests in the preceding run. Type checking and regenerated OpenAPI passed.
+
+## Part 1.11 completed
+
+Cause: issuer matching scanned the full summary and accepted product-only aliases, so a passing late paragraph could qualify a generic economy story.
+
+Fix: matching is confined to the title and first summary sentence. Company variants, explicit tickers and verified founder names qualify; generic finance words alone do not. Very short tickers need explicit notation, and fruit/forest/travel meanings have negatives. Product-only iPhone/Azure/AWS aliases no longer independently qualify. Founder references were checked against LHV's official about page and NVIDIA's founder biography. Unmatched results remain empty and existing suppressions still apply.
+
+Validation: 97 tests passed, including twenty new issuer/lead-sentence/false-positive cases and existing company, market API and source regressions. LHV mentioned only in a later sentence is rejected; LHV in the lead and its founders qualify.

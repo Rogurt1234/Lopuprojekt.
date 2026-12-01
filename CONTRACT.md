@@ -56,6 +56,10 @@ Every `Article` adds `publishedAtEstimated:boolean`. Explicit RSS `pubDate`, Ato
 
 `GET /catalog/features` retains its existing feature list and `sample:JSON|null`. Each sample is selected by its feature's actual cache namespace or database table, independently of unrelated recent cache traffic. The configured city is used for weather. All available features, including the account's own stored digest, have a real-data selector. A genuinely absent/invalid cache remains `null`; real mode excludes fixture-origin caches. The catalog performs no upstream calls. `/onboarding/preview` adds `currency:{base:"EUR",date:string,rates:{code:string,rate:number,changePct:number}[]}|null` to its existing response and uses canonical weather/currency keys; disabled features remain null. Samples are examples, not evidence that a disabled/unconfigured feature has live data. Mock startup supplies explicit cache fixtures for the same selectors.
 
+### Part 1.11: precise issuer news
+
+`GET /markets/:symbol/news?limit=` keeps `{symbol,items:Article[],updatedAt,stale}`. A ticker/company variant or verified key-person name must occur in the title or first summary sentence. Later summary mentions cannot qualify an otherwise unrelated story. Short/ambiguous tickers and ordinary meanings of Apple/Amazon/Meta/Visa require explicit issuer/ticker or nearby corporate evidence; generic economics terms and a shared sector never qualify by themselves. Empty matching results return `items:[]`. Account suppressions still apply. Mock fixtures exercise the same matching function.
+
 Regression fixtures include captured RSS titles for the Fort Hood/Nidal Hasan stay of execution, Duterte ICC trial, and Israel/Lebanon crimes-against-humanity reports, plus bridge, unrelated-event and time-boundary negatives. Fixture headlines are test data and never replace real upstream data.
 
 ## v9: Estonian electricity forecasts

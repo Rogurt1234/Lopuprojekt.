@@ -427,32 +427,41 @@ export async function marketMovers(universe: Universe, limit: number) {
   };
 }
 const aliases: Record<string, string[]> = {
-  AAPL: ['Apple', 'iPhone', 'MacBook'],
-  MSFT: ['Microsoft', 'Azure'],
+  AAPL: ['Apple', 'Apple Inc'],
+  MSFT: ['Microsoft'],
   NVDA: ['Nvidia'],
   GOOGL: ['Google', 'Alphabet'],
-  AMZN: ['Amazon', 'Amazon.com', 'AWS'],
-  META: ['Meta', 'Facebook', 'Instagram'],
+  AMZN: ['Amazon', 'Amazon.com'],
+  META: ['Meta', 'Facebook', 'Meta Platforms'],
   TSLA: ['Tesla'],
   IBM: ['IBM', 'International Business Machines'],
   JPM: ['JPMorgan', 'JPMorgan Chase'],
   V: ['Visa'],
   TAL1T: ['Tallink'],
-  LHV1T: ['LHV'],
+  LHV1T: ['LHV', 'LHV Pank', 'LHV Group', 'Lõhmus Haavel Viisemann'],
   CPA1T: ['Coop Pank'],
   'SAP.DE': ['SAP'],
   'ASML.AS': ['ASML'],
   'SIE.DE': ['Siemens'],
   'MC.PA': ['LVMH', 'Louis Vuitton'],
 };
+const keyPeople: Record<string, { names: string[]; sourceUrl: string }> = {
+  LHV1T: { names: ['Rain Lõhmus', 'Andres Viisemann'], sourceUrl: 'https://www.lhv.ee/en/about/' },
+  NVDA: {
+    names: ['Jensen Huang', 'Jen-Hsun Huang'],
+    sourceUrl: 'https://nvidianews.nvidia.com/bios/jensen-huang',
+  },
+};
+const segmenter = new Intl.Segmenter('et', { granularity: 'sentence' });
 function hasTerm(text: string, term: string) {
   const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   return new RegExp(`(?<![\\p{L}\\p{N}])${escaped}(?![\\p{L}\\p{N}])`, 'iu').test(text);
 }
 export function matchesCompany(title: string, summary: string, symbol: string, name: string) {
-  const text = title + ' ' + summary,
+  const firstSentence = segmenter.segment(summary)[Symbol.iterator]().next().value?.segment ?? '';
+  const text = title + ' ' + firstSentence,
     finance =
-      /stock|share|nasdaq|nyse|ticker|earnings|revenue|profit|invest|aktsia|börs|kasum|käive|makse|payment|iphone|ipad|macbook|e commerce|cloud|pilveteenus/i.test(
+      /stock|share|nasdaq|nyse|ticker|earnings|revenue|profit|invest|aktsia|börs|kasum|käive|makse|payment|iphone|ipad|macbook|e commerce|cloud|pilveteenus|акци|выручк|прибыл|банк|платеж|платёж/i.test(
         text,
       );
   if (
@@ -466,7 +475,9 @@ export function matchesCompany(title: string, summary: string, symbol: string, n
     ).test(text)
   )
     return true;
-  if (hasTerm(text, symbol) && finance) return true;
+  if (symbol.length >= 3 && hasTerm(text, symbol) && finance) return true;
+  if (name.length >= 5 && hasTerm(text, name)) return true;
+  if (keyPeople[symbol]?.names.some((person) => hasTerm(text, person))) return true;
   const short = name.replace(/\b(?:Inc|Corporation|Corp|Company|PLC|SE|AG|AS)\b\.?/gi, '').trim();
   return [...(aliases[symbol] ?? []), short]
     .filter((alias) => alias.length >= 3)
@@ -474,7 +485,10 @@ export function matchesCompany(title: string, summary: string, symbol: string, n
       (alias) =>
         hasTerm(text, alias) &&
         (!['Apple', 'Amazon', 'Meta', 'Visa', 'Alphabet'].includes(alias) ||
-          finance ||
+          (finance &&
+            !/apple (?:harvest|pie|orchard)|amazon (?:forest|rainforest)|visa (?:requirements|application|tourist|travel)|meta analysis/iu.test(
+              text,
+            )) ||
           hasTerm(text, alias + ' Inc')),
     );
 }

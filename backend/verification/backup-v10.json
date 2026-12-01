@@ -1,0 +1,14 @@
+{
+  "checkedAt": "2026-12-01T20:18:41.323Z",
+  "postgres": "pg_dump (PostgreSQL) 17.12",
+  "platform": "win32",
+  "checks": {
+    "dump": true,
+    "restore": true,
+    "unicodeAndBinary": true,
+    "nonemptyTargetRejected": true,
+    "corruptArchiveRejected": true,
+    "retention14Days": true
+  },
+  "passed": true
+}

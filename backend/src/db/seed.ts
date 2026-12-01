@@ -203,6 +203,9 @@ export async function seed() {
     const homeCountries: Record<string, string> = {
       'err-en': 'EE',
       'err-et': 'EE',
+      'err-ru': 'EE',
+      'postimees-ru': 'EE',
+      'delfi-ru': 'EE',
       postimees: 'EE',
       delfi: 'EE',
       bbc: 'GB',

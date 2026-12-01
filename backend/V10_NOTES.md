@@ -1,5 +1,15 @@
 # V10 review corrections
 
+## Part 2 qualification
+
+The real server on `http://127.0.0.1:3002` passed **283/283** audit checks across **230 contract operations**, with no omitted operations or fixture fallback. Full results (HTTP/count/time/staleness/schema) are in `verification/audit-v10-part2.md` and its JSON. The existing app process on 3001 was kept running; this report tests the separately launched current real build.
+
+The complete SQLite coverage run passed **807 tests**, with two deliberate skips (live provider and PostgreSQL advisory lock). Coverage: lines **91.83%**, statements **89.78%**, functions **90.22%**, branches **80.43%**. The first complete PostgreSQL run passed 806 tests, skipped the opt-in live test and exposed two old SSE tests that assumed a TCP chunk was one message. After fixing message consumption and adding a delayed-snapshot disconnect guard, all **33** focused PostgreSQL stream/notification/hardening tests passed. SQLite's two older stream suites passed 26 tests; the seven notification tests passed separately after competing import/coverage I/O completed. Two earlier focused SQLite attempts exceeded the 30-second fixture hook under simultaneous full coverage and a million-row import; no endpoint performance threshold was relaxed. Browser E2E **4/4**, device tests **37/37** plus 55-file checks, forecast Python **19/19** and Ruff all passed.
+
+The main real database now has the verified national feed: **18,299 stops and 1,222,873 dated departures**, atomically published by a successful monitored manual job. Its import took **779,376 ms** while qualification was also running; the isolated import measured 534,923 ms. See `national-transit-main-v10.json`. Russian publisher rows are assigned Estonia and language variants share parent-outlet identity. The real article audit found **2,304 real / zero fixture articles**, no duplicate IDs/clusters/headlines/paraphrases in the top 20, and all source/topic/consecutive caps passed. A current cron news JobRun had completed successfully. These checks do not assert that absent provider keys, commercial rights, physical relays or hosted HTTPS were supplied.
+
+Backup/restore passed six checks on PostgreSQL 17.12 (`backup-v10.json`); npm audit returned zero findings (`dependencies-v10.json`). The 24-hour v10 soak remains a Part 3 qualification and is not inferred from the older running soak.
+
 ## Part 2.11 completed
 
 Russian is accepted for account, onboarding and display preferences independently of news-language choices. Added the documented `/catalog/i18n` dictionary with an AST-checked inventory of 175 backend error codes and translated status/component labels. Error envelopes retain their codes/statuses and select explicit language, account language or Accept-Language. Catalog features, categories, presets, energy hints, signals, city/weather/day responses and owned notification/estimate text now have Russian labels. Existing place, event narration, country, digest and forecast templates retain their Russian support; quoted publisher/agency text stays original.

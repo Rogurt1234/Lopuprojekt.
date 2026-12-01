@@ -102,6 +102,11 @@ it('accepts Russian UI and display preferences independently of editorial langua
   const sources = await owner.get('/api/v1/news/sources').expect(200);
   for (const id of fixture.sources)
     expect(sources.body.sources).toContainEqual(expect.objectContaining({ id, language: 'ru' }));
+  expect(
+    (await db.newsSource.findMany({ where: { id: { in: fixture.sources } } })).every(
+      (source) => source.countryIso2 === 'EE',
+    ),
+  ).toBe(true);
 });
 it('serves complete translated catalogs and stable error codes with language precedence', async () => {
   const r = await owner.get('/api/v1/catalog/i18n').expect(200);

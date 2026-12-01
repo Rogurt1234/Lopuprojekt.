@@ -1,0 +1,58 @@
+{
+  "checkedAt": "2026-12-01T20:33:11.277Z",
+  "audit": {
+    "file": "audit-v10-part2.json",
+    "passed": 283,
+    "failed": 0,
+    "contractOperations": 230
+  },
+  "sqlite": {
+    "passed": 807,
+    "skipped": 2,
+    "coverage": {
+      "lines": {
+        "total": 7139,
+        "covered": 6556,
+        "skipped": 0,
+        "pct": 91.83
+      },
+      "statements": {
+        "total": 7972,
+        "covered": 7158,
+        "skipped": 0,
+        "pct": 89.78
+      },
+      "functions": {
+        "total": 1903,
+        "covered": 1717,
+        "skipped": 0,
+        "pct": 90.22
+      },
+      "branches": {
+        "total": 7335,
+        "covered": 5900,
+        "skipped": 0,
+        "pct": 80.43
+      },
+      "branchesTrue": {
+        "total": 0,
+        "covered": 0,
+        "skipped": 0,
+        "pct": 100
+      }
+    }
+  },
+  "postgres": {
+    "initialPassed": 806,
+    "initialFailed": 2,
+    "skipped": 1,
+    "correctedFocusedPassed": 33
+  },
+  "browserE2e": 4,
+  "device": 37,
+  "deviceFiles": 55,
+  "python": 19,
+  "ruff": true,
+  "hardwareActions": false,
+  "publicDeployment": false
+}

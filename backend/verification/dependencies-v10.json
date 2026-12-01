@@ -1,0 +1,23 @@
+{
+  "checkedAt": "2026-12-01T20:29:27.360Z",
+  "command": "npm audit --json",
+  "metadata": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "dependencies": {
+      "prod": 226,
+      "dev": 175,
+      "optional": 83,
+      "peer": 1,
+      "peerOptional": 0,
+      "total": 428
+    }
+  },
+  "vulnerabilities": {}
+}

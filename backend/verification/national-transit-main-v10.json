@@ -1,0 +1,23 @@
+{
+  "verifiedAt": "2026-12-01T20:31:21.087Z",
+  "mode": "real",
+  "isolatedDatabase": false,
+  "status": {
+    "feed": {
+      "id": "national-gtfs",
+      "importedAt": "2026-12-01T20:18:27.527Z",
+      "coverageFrom": "2026-11-30T22:00:00.000Z",
+      "coverageTo": "2026-12-03T22:00:00.000Z",
+      "stopCount": 18299,
+      "departureCount": 1222873
+    },
+    "source": "national-gtfs",
+    "sourceUrl": "https://eu-gtfs.remix.com/estonia_unified_gtfs.zip",
+    "attribution": "Regionaal- ja Põllumajandusministeerium / Peatus; originating transport agencies",
+    "available": true,
+    "updatedAt": "2026-12-01T20:18:27.527Z",
+    "stale": false,
+    "reason": null
+  },
+  "durationMs": 779376
+}

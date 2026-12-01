@@ -46,6 +46,23 @@ describe('forecast collection provenance and time boundaries', () => {
       '2026-06-01T14:00:00.000Z',
     );
   });
+  it('keeps publication metadata stable for received future prices, avoiding hourly duplicate datasets', () => {
+    const from = new Date('2030-01-02T00:00Z'),
+      to = new Date(+from + 3600000),
+      ts = +from / 1000;
+    const data = Object.fromEntries(
+      ['ee', 'fi', 'lv', 'lt'].map((area) => [
+        area,
+        [
+          { timestamp: ts, price: 1 },
+          { timestamp: ts + 3600, price: 2 },
+        ],
+      ]),
+    );
+    const rows = parseEleringPrices({ success: true, data }, from, to);
+    expect(rows[0]!.availableAt).toEqual(pricePublication(from));
+    expect(+rows[0]!.availableAt).toBeGreaterThan(Date.now());
+  });
   it('deduplicates boundary-inclusive provider prices, keeps negatives and all real areas', () => {
     const from = new Date('2023-12-01T00:00:00Z'),
       to = new Date(+from + 3600000),

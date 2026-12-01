@@ -18,13 +18,15 @@ export async function exportForecastDataset() {
   try {
     for (;;) {
       const rows = await db.forecastObservation.findMany({
-        where: { kind: { in: ['price', 'weather-forecast'] }, origin: 'real' },
+        // A primary-key range avoids SQLite sorting every matching payload per page.
+        // Filter provenance after the bounded read, before any bytes enter the dataset.
+        where: { id: { gt: cursor ?? '' } },
         orderBy: { id: 'asc' },
         take: 3000,
-        ...(cursor ? { cursor: { id: cursor }, skip: 1 } : {}),
       });
       if (!rows.length) break;
       for (const row of rows) {
+        if (row.origin !== 'real' || !['price', 'weather-forecast'].includes(row.kind)) continue;
         const line =
           JSON.stringify({
             kind: row.kind,

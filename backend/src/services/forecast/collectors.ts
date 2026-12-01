@@ -69,7 +69,7 @@ export function parseEleringPrices(value: unknown, from: Date, to: Date): Observ
           area: area.toUpperCase(),
           validAt: start,
           to: new Date(+start + step),
-          availableAt: new Date(Math.min(+pricePublication(start), Date.now())),
+          availableAt: pricePublication(start),
           provenance: 'historical-final' as const,
           values: { price: slot.price },
         };

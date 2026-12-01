@@ -277,6 +277,7 @@ async function auditStream(cursor?: string, authenticated = false) {
               'event.updated',
               'price.tick',
               'electricity.published',
+              'electricity.forecast.updated',
               'alert.triggered',
             ])
             .parse(type),

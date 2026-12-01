@@ -9,6 +9,7 @@ from pathlib import Path
 import numpy as np
 
 from .evaluation import errors
+from .evaluation import admission
 
 
 def _read_backtest(root: Path, version: str) -> dict:
@@ -37,10 +38,11 @@ def activate(root: Path, version: str) -> dict:
     report=json.loads((root/"models"/version/"report.json").read_text(encoding="utf-8"))
     old=json.loads((root/"active.json").read_text(encoding="utf-8")) if (root/"active.json").exists() else {"horizons":{}}
     selected,decisions={},{}
+    allowed,reasons=admission(report["metrics"],report["recent30"])
     for h in range(1,8):
         key=str(h);incumbent=old["horizons"].get(key)
-        if h not in report["allowedHorizons"]:
-            decisions[key]=report["reasons"].get(key,"NOT_QUALIFIED")
+        if h not in allowed:
+            decisions[key]=reasons.get(key,"NOT_QUALIFIED")
             # A fresh failed benchmark falls back to the validated baseline.
             continue
         if incumbent and incumbent!=version:
@@ -52,6 +54,11 @@ def activate(root: Path, version: str) -> dict:
                     selected[key]=incumbent
                 decisions[key]="AUTO_ROLLBACK_RECENT_REGRESSION";continue
         selected[key]=version;decisions[key]="QUALIFIED"
-    result={"baselineVersion":version,"horizons":selected,"decisions":decisions,"warnings":report["warnings"]}
+    from .deployment_report import deployed_metrics
+    metrics=deployed_metrics(root,version,selected)
+    warnings=list(report["warnings"])
+    if any(row["coverageP10P90"] is not None and row["coverageP10P90"]<.75 for row in metrics):
+        warnings.append("P10_P90_UNDERCOVERAGE")
+    result={"baselineVersion":version,"horizons":selected,"decisions":decisions,"warnings":list(dict.fromkeys(warnings)),"metrics":metrics}
     temporary=root/"active.tmp.json";temporary.write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8");os.replace(temporary,root/"active.json")
     return result

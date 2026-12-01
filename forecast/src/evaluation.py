@@ -47,7 +47,7 @@ def horizon_metrics(rows: dict[str, np.ndarray]) -> list[dict]:
         b7_hit, _ = window_hit_rate(subset["target"], subset["y"], subset["week"])
         n = len(subset["y"])
         coverage = float(np.mean((subset["y"] >= subset["p10"]) & (subset["y"] <= subset["p90"]))) if n else None
-        beats = bool(n >= 24*330 and days >= 330 and all(point[key] < min(yesterday[key], week[key]) for key in ("mae", "rmse")))
+        beats = bool(n >= 24*330 and days >= 330 and all(point[key] < min(yesterday[key], week[key]) for key in ("mae", "rmse")) and hit is not None and b1_hit is not None and b7_hit is not None and hit >= max(b1_hit,b7_hit))
         output.append({"horizon": horizon, "samples": n, "days": days, **point, "coverageP10P90": coverage,
                        "cheapest3hHitRate": hit, "yesterday": {**yesterday, "cheapest3hHitRate": b1_hit},
                        "lastWeek": {**week, "cheapest3hHitRate": b7_hit}, "beatsBothBaselines": beats,
@@ -61,7 +61,7 @@ def admission(metrics: list[dict], recent: list[dict], incumbent_recent: list[di
         h = row["horizon"]
         last = next(r for r in recent if r["horizon"] == h)
         reason = None
-        if not row["beatsBothBaselines"]:
+        if not row["beatsBothBaselines"] or row.get("cheapest3hHitRate") is None or any(row["cheapest3hHitRate"] < row[key]["cheapest3hHitRate"] for key in ("yesterday","lastWeek")):
             reason = "DOES_NOT_BEAT_BOTH_BASELINES"
         elif last["samples"] < 24*20 or last["mae"] is None or any(last[key] > min(last["yesterday"][key], last["lastWeek"][key]) for key in ("mae", "rmse")):
             reason = "RECENT_BASELINE_REGRESSION"

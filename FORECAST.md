@@ -19,4 +19,37 @@ The initial qualifying model uses price/calendar features. Original weather is c
 
 Run collection with `cd backend` then `node --import tsx scripts/forecast-collect.ts --from 2023-12-01 --to 2026-12-01`. `--kinds prices,system,capacity,weather,calendar` selects sources; `weather-runs` resumes the original daily run archive, with at least 15 seconds between multi-location requests. ENTSO-E and Fingrid are skipped explicitly when unconfigured. `--force` revalidates existing checkpoints. The scheduled job refreshes data at 09:00 UTC and uses the existing renewable distributed job lease.
 
-Final verification, model methodology and measured metrics are added after training and evaluation. Until then this document does not claim a passing model.
+## Measured twelve-month benchmark
+
+Candidate **lgbm-20261201T151505Z-4c21589f61**, dataset SHA-256 `4c21589f61630dab442ac4e1aa76f4f3dfaa50f35643f61ed9631d68b28e9fdb`, evaluated on target dates **2025-12-01 through 2026-11-30**. Each horizon has **8,760 hourly samples and 365 complete local days**, including the 23/25-hour DST days. These are real market observations, not mock fixtures. Artifact hash: `a319e90fe77d8577588026abc1af8554a13034616f23dd70f3156791d0f7b57e`. The reproducible machine report is [forecast-backtest-v9.json](backend/verification/forecast-backtest-v9.json).
+
+| Horizon | Candidate MAE €/MWh | Candidate RMSE €/MWh | Yesterday MAE | Last-week MAE | P10–P90 coverage | Exact cheapest 3h hit | Selected engine |
+| ------- | ------------------- | -------------------- | ------------- | ------------- | ---------------- | --------------------- | --------------- |
+| D+1     | 45.27               | 61.43                | 48.33         | 58.81         | 72.4%            | 17.5%                 | lightgbm        |
+| D+2     | 46.95               | 63.17                | 56.84         | 58.81         | 73.2%            | 16.4%                 | lightgbm        |
+| D+3     | 47.44               | 63.68                | 60.00         | 58.81         | 72.3%            | 15.9%                 | lightgbm        |
+| D+4     | 47.70               | 64.12                | 60.52         | 58.81         | 71.9%            | 17.5%                 | lightgbm        |
+| D+5     | 48.33               | 64.79                | 62.06         | 58.82         | 70.4%            | 14.5%                 | lightgbm        |
+| D+6     | 48.05               | 64.62                | 59.05         | 58.81         | 70.1%            | 14.2%                 | baseline        |
+| D+7     | 48.34               | 64.92                | 58.81         | 58.81         | 69.8%            | 12.6%                 | baseline        |
+
+The model beats both baselines on MAE/RMSE at every horizon. **D+6 and D+7 fail the cheapest-window non-regression check**, so those horizons use a calibrated baseline. D+6 hit rate is 14.25%, against yesterday's 14.52%; D+7 is 12.60%, against 12.88%. This table shows candidate quality; the public accuracy endpoint reports the **actually deployed strategy**, including separately reconstructed out-of-sample baseline quantiles for fallback horizons. It must not advertise candidate error as baseline error.
+
+**The uncertainty bands under-cover:** approximately 70–73% of actual prices fall inside the nominal 80% interval. Forecast confidence is low for those poorly covered horizons, and the API carries P10_P90_UNDERCOVERAGE. An exact-window hit is a strict metric; choosing a nearby inexpensive window still counts as a miss. No guaranteed savings or safe future tariff level is inferred from this result.
+
+## Method and admission
+
+The decision origin is 08:00 UTC. Every feature checks availableAt, even when the underlying price is for a future delivery hour that has already been published. Historical prices use a conservative previous-local-day 14:00 UTC availability assumption; original correction/revision history is unavailable and remains a limitation. Labels enter fitting/calibration only after their publication cutoff. The twelve-month test uses monthly walk-forward fits with a separate preceding 35-day calibration window; operational retraining is weekly. No target-date observed/reanalysis weather or reconstructed hindcast enters these features.
+
+The same-hour-yesterday baseline repeats the latest already-published local-day profile recursively for distant horizons. The last-week baseline matches the target's local hour/fold seven days earlier; missing spring hours fall back only to older published matches. Both baselines obey the same cutoff, rather than looking up future actual prices. Negative prices and spikes are retained. The model uses LightGBM L1 median prediction and separate negative/spike classifiers to route prior-residual quantile calibration. There is no positive-price clipping.
+
+Promotion requires at least 330 evaluated days, MAE and RMSE below both baselines, an exact three-hour-window hit rate at least as high as both, and no last-30-day cost-error regression. When replacing an incumbent, compare matching stored out-of-sample origins from their overlapping recent window; inadequate overlap cannot promote a replacement. A worse candidate keeps the qualifying incumbent or rolls back to the baseline. Model text, reports and prediction evidence are immutable; active selection is an atomic manifest.
+
+## Known limits
+
+- Prices can spike because of outages, bidding behavior or generation constraints absent from free data. This first qualified model is price/calendar-only; weather-enhanced performance is **not** claimed.
+- Free ENTSO-E and Fingrid credentials are absent. SE1/SE3 prices and Finnish production have not been backfilled. Elering does not expose all requested production subtypes.
+- Ten-point historical weather has three years of collection; the original single-run archive is shorter and is collected separately with resumable, rate-limited checkpoints. A three-year original weather-forecast history does not exist in this verified source.
+- Capacity snapshots have no proven original issue timestamp and cannot serve as historical as-issued outage forecasts. No reusable free daily TTF/carbon series was verified.
+- Quantile coverage is empirical and below target. Summing slot quantiles for a task is a scenario cost range, not a simultaneous 80% probability interval.
+- Forecast plans are tentative. Only a fresh official current interval can authorize automatic ON; manual OFF, runtime limits, local failsafes and action logging remain independent.

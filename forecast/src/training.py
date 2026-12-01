@@ -46,7 +46,12 @@ def fit_at(samples: Samples, cutoff: datetime):
     models = fit_models(samples.x[fit], samples.y[fit])
     point, risk = point_and_risk(models, samples.x[calibration])
     model_cal = calibrate(samples.y[calibration], point, samples.horizons[calibration], risk)
-    baseline_cal, choice = {}, {}
+    baseline_cal,choice=baseline_calibration(samples,calibration)
+    return models, model_cal, baseline_cal, choice
+
+
+def baseline_calibration(samples: Samples, calibration: np.ndarray):
+    choice = {}
     for h in range(1, 8):
         mask = calibration & (samples.horizons == h)
         b1 = np.mean(np.abs(samples.y[mask]-samples.yesterday[mask])) if np.any(mask) else np.inf
@@ -54,7 +59,7 @@ def fit_at(samples: Samples, cutoff: datetime):
         choice[str(h)] = "yesterday" if b1 <= b7 else "week"
     selected = np.array([samples.yesterday[i] if choice[str(int(samples.horizons[i]))] == "yesterday" else samples.week[i] for i in np.flatnonzero(calibration)])
     baseline_cal = calibrate(samples.y[calibration], selected, samples.horizons[calibration], np.zeros(len(selected), dtype=int))
-    return models, model_cal, baseline_cal, choice
+    return baseline_cal, choice
 
 
 def walk_forward(samples: Samples, end: date, progress=None) -> tuple[dict, list[dict], list[dict]]:

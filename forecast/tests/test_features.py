@@ -68,12 +68,18 @@ def test_window_metrics_accept_complete_dst_days(day):
 
 
 def test_model_admission_rejects_baseline_and_incumbent_regressions():
-    metrics=[{"horizon":h,"beatsBothBaselines":h!=2} for h in range(1,8)]
+    metrics=[{"horizon":h,"beatsBothBaselines":h!=2,"cheapest3hHitRate":.2,"yesterday":{"cheapest3hHitRate":.1},"lastWeek":{"cheapest3hHitRate":.1}} for h in range(1,8)]
     recent=[{"horizon":h,"samples":700,"mae":10,"rmse":20,"yesterday":{"mae":15,"rmse":25},"lastWeek":{"mae":16,"rmse":26}} for h in range(1,8)]
     old=[{"horizon":h,"mae":9 if h==3 else 11,"rmse":19 if h==3 else 21} for h in range(1,8)]
     allowed,reasons=admission(metrics,recent,old)
     assert allowed==[1,4,5,6,7]
     assert reasons=={"2":"DOES_NOT_BEAT_BOTH_BASELINES","3":"RECENT_INCUMBENT_REGRESSION"}
+
+
+def test_window_regression_rejects_an_otherwise_admitted_horizon():
+    metrics=[{"horizon":h,"beatsBothBaselines":True,"cheapest3hHitRate":.1,"yesterday":{"cheapest3hHitRate":.2},"lastWeek":{"cheapest3hHitRate":.1}} for h in range(1,8)]
+    recent=[{"horizon":h,"samples":700,"mae":1,"rmse":2,"yesterday":{"mae":2,"rmse":3},"lastWeek":{"mae":2,"rmse":3}} for h in range(1,8)]
+    assert admission(metrics,recent)[0]==[]
 
 
 def test_naive_datetimes_and_invalid_horizons_are_rejected():

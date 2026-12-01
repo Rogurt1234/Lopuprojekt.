@@ -49,7 +49,7 @@ def predict(root: Path, dataset_id: str, origin: datetime | None = None) -> dict
             point=np.array([b1[i] if report["baselineChoice"][str(h)]=="yesterday" else b7[i] for i in selected])
             quantiles=bands(point,hs[selected],np.zeros(len(selected),dtype=int),report["baselineCalibration"])
         metric=next(r for r in report["metrics"] if r["horizon"]==h)
-        confidence="medium" if engine=="lightgbm" and h<=3 and metric["coverageP10P90"] is not None and 0.65<=metric["coverageP10P90"]<=0.95 else "low"
+        confidence="medium" if engine=="lightgbm" and h<=3 and metric["coverageP10P90"] is not None and 0.75<=metric["coverageP10P90"]<=0.9 else "low"
         if engine=="lightgbm" and h==1 and metric["mae"] is not None and metric["mae"]<10 and metric["coverageP10P90"] is not None and 0.75<=metric["coverageP10P90"]<=0.88:
             confidence="high"
         for i,q in zip(selected,quantiles,strict=True):

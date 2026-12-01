@@ -104,6 +104,7 @@ async def accuracy():
         raise HTTPException(503,"No completed evaluation")
     active=json.loads((ROOT/"active.json").read_text(encoding="utf-8"))
     report=json.loads((ROOT/"models"/active["baselineVersion"]/"report.json").read_text(encoding="utf-8"))
-    for row in report["metrics"]:
-        row["deployedEngine"]="lightgbm" if str(row["horizon"]) in active["horizons"] else "baseline"
+    report["candidateMetrics"]=report["metrics"]
+    report["metrics"]=active["metrics"]
+    report["warnings"]=active["warnings"]
     return {"active":active,"report":report}

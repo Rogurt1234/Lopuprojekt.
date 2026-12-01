@@ -1,5 +1,17 @@
 # Hommik v10 frontend work
 
+## V10 — transport and daily-life page
+
+- Search all Estonia with `/transport/stops?q=`; preserve opaque `gtfs:` stop IDs. Save favourites through `GET/POST /me/stops` and `DELETE /me/stops/:stopId`. Use `/transport/departures?stopId=` for both national static schedules and existing Tallinn realtime IDs. Show `realtime:false` as timetable data; zero delay on a static record is not a live on-time claim. `/transport/status` exposes imported coverage, counts and failed/old imports.
+- Show island schedules from `/transport/ferries?date=&q=` and TLL boards from `/transport/airport?direction=departures|arrivals&date=`. Ferry capacity is unavailable; dates outside imported/advertised coverage are explicit. Preserve original airport statuses and distinguish scheduled/estimated times.
+- Show `/transport/roads` road temperatures/surfaces, notices and ice-road states with their actual measurement times. Closed, unknown and unavailable are different states; a historical text description is not proof of present-day safety. Respect partial-source `reason` and stale flags.
+
+## V10 — weather, calendar and nature
+
+- Animate observed frames from `/weather/radar` using its same-origin PNG `tileUrl` templates. Respect max zoom7, bounded tile grids and attribution; reuse/cache tiles and avoid preloading every frame. There is no future RainViewer radar. Use `/weather/nowcast?lat=&lon=` for the separate, explicitly labelled two-hour precipitation-model forecast; nullable precipitation is unavailable, not zero.
+- Add `/weather/nature?city=` for air quality, pollen and planetary Kp. Display source/stale timestamps and explain that Kp alone does not guarantee visible aurora. Offer an opt-in `aurora` alert rule with `thresholdKp` through `/me/alert-rules`.
+- Show `/calendar/holidays?year=&language=et|en|ru`, while `/calendar/today` retains today's name days and days until the next holiday. Source/attribution and availability labels are part of these panels. Free hosted weather/radar access has commercial restrictions documented in DATA-SOURCES.md.
+
 ## V10 — notifications and alert settings
 
 - Offer `electricity` rules with `{direction,threshold}` in final VAT-inclusive c/kWh; the legacy price/electricity form remains valid. Existing layer/country/keyword/interconnector/market-price editors use `/me/alert-rules` and its item paths.

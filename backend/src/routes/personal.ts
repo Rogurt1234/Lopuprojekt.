@@ -9,7 +9,7 @@ import { symbolSchema, dateSchema } from '../validation.js';
 import { dailyDigest } from '../services/digest.js';
 import { recordRead, readingHistory, recommendations } from '../services/reading.js';
 import { pushEnabled } from '../services/delivery.js';
-import { transportStops } from '../services/transport.js';
+import { transportStops, stopIdSchema } from '../services/transport.js';
 import { normalizeTitle } from '../lib/news-normalization.js';
 import { categorySchema } from '../validation.js';
 import { canonicalCategory } from '../lib/news-categories.js';
@@ -252,10 +252,7 @@ personalRouter.get('/stops', async (req, res) => {
   res.json({ stops: rows.map((row) => row.stop) });
 });
 personalRouter.post('/stops', async (req, res) => {
-  const { stopId } = z
-    .object({ stopId: z.string().regex(/^\d{1,12}$/) })
-    .strict()
-    .parse(req.body);
+  const { stopId } = z.object({ stopId: stopIdSchema }).strict().parse(req.body);
   if (!(await db.transportStop.findUnique({ where: { id: stopId } }))) await transportStops('');
   if (!(await db.transportStop.findUnique({ where: { id: stopId } })))
     throw new AppError(404, 'STOP_NOT_FOUND', 'Unknown stop.');

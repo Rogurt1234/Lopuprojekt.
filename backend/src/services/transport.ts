@@ -7,6 +7,8 @@ import { cached } from './cache.js';
 import { fetchBytes, fetchText } from '../lib/http.js';
 import { ZONE } from '../lib/time.js';
 import { AppError } from '../lib/errors.js';
+import { nationalDepartures, transitStatus } from './daily/national-transit.js';
+export const stopIdSchema = z.string().regex(/^(?:\d{1,12}|gtfs:[A-Za-z0-9._:-]{1,150})$/);
 const stopSchema = z.object({
   id: z.string(),
   name: z.string(),
@@ -40,7 +42,7 @@ export function parseGtfsStops(bytes: Uint8Array) {
   }
   return [...new Map(rows.map((row) => [row.id, row])).values()];
 }
-export async function transportStops(q: string) {
+export async function tallinnStops(q: string) {
   const result = await cached(
     'transport:stops',
     24 * 3600_000,
@@ -67,6 +69,19 @@ export async function transportStops(q: string) {
       .slice(0, 50),
     updatedAt: result.updatedAt,
     stale: result.stale,
+  };
+}
+export async function transportStops(q: string) {
+  const status = await transitStatus();
+  if (!status.feed.importedAt) return tallinnStops(q);
+  const rows = await db.transportStop.findMany({ orderBy: { name: 'asc' } }),
+    query = q.toLocaleLowerCase('et');
+  return {
+    stops: rows
+      .filter((row) => `${row.name} ${row.code ?? ''}`.toLocaleLowerCase('et').includes(query))
+      .slice(0, 50),
+    updatedAt: status.updatedAt,
+    stale: status.stale || !status.available,
   };
 }
 export function transportTime(seconds: number, clock: number, now = DateTime.now().setZone(ZONE)) {
@@ -134,7 +149,8 @@ const departureSchema = z.object({
   realtime: z.boolean(),
 });
 export async function transportDepartures(stopId: string) {
-  if (!(await db.transportStop.findUnique({ where: { id: stopId } }))) await transportStops('');
+  if (stopId.startsWith('gtfs:')) return nationalDepartures(stopId);
+  if (!(await db.transportStop.findUnique({ where: { id: stopId } }))) await tallinnStops('');
   const stop = await db.transportStop.findUnique({ where: { id: stopId } });
   if (!stop) throw new AppError(404, 'STOP_NOT_FOUND', 'Unknown stop.');
   const result = await cached(

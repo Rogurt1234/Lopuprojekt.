@@ -1,4 +1,5 @@
 import express from 'express';
+import { dailyRouter } from './routes/daily.js';
 import cors from 'cors';
 import helmet from 'helmet';
 import cookieParser from 'cookie-parser';
@@ -172,6 +173,7 @@ export function createApp() {
   app.use('/api/v1', v4Router);
   app.use('/api/v1', v3Router);
   app.use('/api/v1', featureRouter);
+  app.use('/api/v1', dailyRouter);
   app.use('/api/v1', dataRouter);
   app.use((_req, res) => {
     res.status(404).json({ error: { code: 'NOT_FOUND', message: 'Endpoint not found.' } });

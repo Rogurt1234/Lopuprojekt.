@@ -1,0 +1,5 @@
+CREATE TABLE "TransitFeed" ("id" TEXT NOT NULL PRIMARY KEY,"generation" TEXT NOT NULL,"importedAt" DATETIME NOT NULL,"coverageFrom" DATETIME NOT NULL,"coverageTo" DATETIME NOT NULL,"stopCount" INTEGER NOT NULL,"departureCount" INTEGER NOT NULL,"lastError" TEXT,"origin" TEXT NOT NULL DEFAULT 'real');
+CREATE TABLE "TransitDeparture" ("id" TEXT NOT NULL PRIMARY KEY,"generation" TEXT NOT NULL,"stopId" TEXT NOT NULL,"tripKey" TEXT NOT NULL,"routeId" TEXT NOT NULL,"route" TEXT NOT NULL,"mode" TEXT NOT NULL,"destination" TEXT NOT NULL,"scheduledAt" DATETIME NOT NULL,"createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,CONSTRAINT "TransitDeparture_stopId_fkey" FOREIGN KEY ("stopId") REFERENCES "TransportStop"("id") ON DELETE CASCADE ON UPDATE CASCADE);
+CREATE INDEX "TransitDeparture_generation_stopId_scheduledAt_idx" ON "TransitDeparture"("generation","stopId","scheduledAt");
+CREATE INDEX "TransitDeparture_generation_mode_scheduledAt_idx" ON "TransitDeparture"("generation","mode","scheduledAt");
+CREATE INDEX "TransitDeparture_createdAt_idx" ON "TransitDeparture"("createdAt");

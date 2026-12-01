@@ -1,0 +1,114 @@
+{
+  "verifiedAt": "2026-12-01T19:35:34.681Z",
+  "rows": [
+    {
+      "id": "national-gtfs",
+      "url": "https://eu-gtfs.remix.com/estonia_unified_gtfs.zip",
+      "status": 206,
+      "bytes": 2048,
+      "parsedCount": null,
+      "error": null
+    },
+    {
+      "id": "airport",
+      "url": "https://airport.ee/wp-json/airport/v1/flights?id=18&type=&filter=&lang=en",
+      "status": 200,
+      "bytes": 309077,
+      "parsedCount": 125,
+      "error": null
+    },
+    {
+      "id": "roads-weather",
+      "url": "https://tarktee.ee/tarktee/rest/services/tram/road_weather_stations/MapServer/0/query?f=json&where=1%3D1&outFields=*&outSpatialReference=4326",
+      "status": 200,
+      "bytes": 48345,
+      "parsedCount": 118,
+      "error": null
+    },
+    {
+      "id": "roads-warnings",
+      "url": "https://tarktee.ee/tarktee/rest/services/tram/emergency_events/MapServer/0/query?f=json&where=1%3D1&outFields=*&outSpatialReference=4326",
+      "status": 200,
+      "bytes": 1237,
+      "parsedCount": 0,
+      "error": null
+    },
+    {
+      "id": "roads-ice",
+      "url": "https://tarktee.ee/tarktee/rest/services/tram/ice_roads/MapServer/0/query?f=json&where=1%3D1&outFields=*&outSpatialReference=4326",
+      "status": 200,
+      "bytes": 7374,
+      "parsedCount": 6,
+      "error": null
+    },
+    {
+      "id": "radar",
+      "url": "https://api.rainviewer.com/public/weather-maps.json",
+      "status": 200,
+      "bytes": 818,
+      "parsedCount": 13,
+      "error": null
+    },
+    {
+      "id": "kp-observed",
+      "url": "https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json",
+      "status": 200,
+      "bytes": 4788,
+      "parsedCount": null,
+      "error": null
+    },
+    {
+      "id": "kp-forecast",
+      "url": "https://services.swpc.noaa.gov/products/noaa-planetary-k-index-forecast.json",
+      "status": 200,
+      "bytes": 6905,
+      "parsedCount": null,
+      "error": null
+    },
+    {
+      "id": "nowcast",
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=59.437&longitude=24.754&minutely_15=precipitation&forecast_minutely_15=12&timezone=UTC",
+      "status": 200,
+      "bytes": 561,
+      "parsedCount": 12,
+      "error": null
+    },
+    {
+      "id": "air",
+      "url": "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=59.437&longitude=24.754&current=pm2_5,pm10,european_aqi,alder_pollen,birch_pollen,grass_pollen",
+      "status": 200,
+      "bytes": 510,
+      "parsedCount": null,
+      "error": null
+    },
+    {
+      "id": "holidays",
+      "url": "https://www.riigiteataja.ee/akt/P%C3%9CTS",
+      "status": 200,
+      "bytes": 61752,
+      "parsedCount": null,
+      "error": null
+    },
+    {
+      "id": "radar-terms",
+      "url": "https://www.rainviewer.com/api/transition-faq.html",
+      "status": 200,
+      "bytes": 31353,
+      "parsedCount": null,
+      "error": null
+    },
+    {
+      "id": "gtfs-terms",
+      "url": "https://agri.ee/regionaalareng-uhistransport/uhistransport-ja-reisimine/uhistranspordiregistri-avaandmed",
+      "status": 200,
+      "bytes": 133748,
+      "parsedCount": null,
+      "error": null
+    }
+  ],
+  "kp": {
+    "currentAvailable": false,
+    "forecastSlots": 19
+  },
+  "commercialLicenseGrantedByProbe": false
+}

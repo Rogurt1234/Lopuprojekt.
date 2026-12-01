@@ -148,6 +148,16 @@ Agent 7.1.0 coalesces refreshes, rejects overtaken feed responses, preserves usa
 
 Validation: 46 focused SQLite checks passed across the new display, clustering, existing v5–v7 and final-price suites; the new display/clustering suites passed 12 checks on PostgreSQL 17. Agent tests passed 36/36 and device checks covered 55 files with no hardware commands. Type checking, lint and build passed; OpenAPI was regenerated for the same 220 operations. Full Part 2 qualification follows all numbered Part 2 items, as requested.
 
+## Part 2.7 implemented
+
+Added nine documented daily-life operations, explicit mock observations and dual-database national-transit storage. The national ZIP64 importer streams bounded CSV entries, validates service calendars/exceptions/agency timezones, materializes three days including previous-day overnight services, and publishes only a completed generation. Previous generations remain briefly for in-flight readers. Stops/favourites now accept national opaque IDs; numeric Tallinn realtime IDs remain supported. Ferry schedules come from actual national ferry routes, with capacity explicitly unavailable.
+
+Added the official TLL flight board with source-date parsing, independent Tark Tee station/emergency/ice-road observations with EPSG:3301 conversion, observed radar metadata/validated cached PNG tiles with a shared 80-request/minute upstream budget, eight-slot model precipitation, CAMS air/pollen, NOAA observed/predicted Kp and optional threshold alerts, and translated statutory holiday dates. Source failures preserve real cached observations or explicit unavailability. No production service imports fixture data.
+
+Source verification passed all thirteen current probes: national ZIP range HTTP206 with a ZIP signature, all twelve other endpoints/docs HTTP200. The production parsers read 125 board flights, 118 road stations, six ice-road records, a successfully empty emergency list, radar frames and twelve precipitation slots. RainViewer's discontinued future radar is not advertised; the separate two-hour forecast is labelled model data. DATA-SOURCES.md records rights/attribution and commercial gaps. A complete current ZIP64 import is additionally running in an isolated real-data qualification database; its final counts/timing will be included in the Part 2 verification report.
+
+Validation: 33 SQLite tests and 27 PostgreSQL 17 tests passed across new daily-life, existing feature and notification suites. They cover every new JSON/binary operation, static versus realtime semantics, countrywide favourites, invalid inputs, date/coverage boundaries, GTFS calendars/exceptions/overnight/DST, failed-import generation preservation, real-mode fixture rejection, source-date parsing, projected coordinates, closed/unknown ice roads, radar SSRF/rate budget, UTC Kp/alert dedupe and null precipitation. Generated docs now cover 229 operations. Full Part 2 qualification follows all numbered items.
+
 ## Part 2.6 completed
 
 Fixed alert scheduling coupled to MAP_JOBS_ENABLED: rule evaluation is now an independent five-minute core job, including electricity/keyword rules when map ingestion is off. Added the explicit `electricity` alias with validated final-price thresholds while preserving legacy price/electricity rules. Both use the shared personalized final-price service and existing idempotent matches.

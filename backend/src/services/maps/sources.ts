@@ -2,7 +2,9 @@ import { db } from '../../db/client.js';
 import { databaseWrite } from '../../db/write.js';
 import { config } from '../../config.js';
 import { marketEntitlementError } from '../market-policy.js';
+import { dailyDefinitions } from '../daily/definitions.js';
 export const definitions = [
+  ...dailyDefinitions,
   [
     'market-data',
     'Market data',

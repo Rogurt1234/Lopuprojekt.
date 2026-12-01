@@ -4,7 +4,61 @@ Generated from the runtime Zod route registry. Commands use Bash quoting; use `c
 
 Start the real server with `npm run dev`, register using the example request, then log in with that account. Replace the example password before real use. `cookies.txt` stores the session. Replace `ARTICLE_ID` / `ID` with actual IDs from preceding GET/POST responses. Admin routes require verified email and an operator-granted role using admin:grant; eligibility is listed in `ADMIN_EMAILS`. Web Push needs a real browser subscription and configured VAPID; it returns 503 while disabled. SMTP email is off by default. Use `dev:mock` only when fixtures are wanted.
 
-For a display, save `deviceToken` from registration as `DEVICE_TOKEN` in your shell and replace `ID` in device paths with its `deviceId`. The phone uses account cookies to pair and edit settings. Replace code/token/action/scene IDs and the engagement timestamp with fresh values. Tariff creation examples intentionally overlap seeded current rows and return 409; use newly verified values and validity periods to publish a change. The release example needs a real approved HTTPS host, archive size and checksum before it can be accepted. Media is binary WebP and short links return a 302 Location; these are the two documented JSON exceptions.
+For a display, save `deviceToken` from registration as `DEVICE_TOKEN` in your shell and replace `ID` in device paths with its `deviceId`. The phone uses account cookies to pair and edit settings. Replace code/token/action/scene IDs and the engagement timestamp with fresh values. Tariff creation examples intentionally overlap seeded current rows and return 409; use newly verified values and validity periods to publish a change. The release example needs a real approved HTTPS host, archive size and checksum before it can be accepted. Media is binary WebP, radar tiles are PNG and short links return a 302 Location. For radar, use an advertised tileUrl from /weather/radar and substitute z/x/y within zoom 0–7.
+
+## GET /api/v1/transport/status
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/transport/status'
+```
+
+## GET /api/v1/transport/ferries
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/transport/ferries'
+```
+
+## GET /api/v1/transport/airport
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/transport/airport?direction=departures'
+```
+
+## GET /api/v1/transport/roads
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/transport/roads'
+```
+
+## GET /api/v1/weather/radar
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/weather/radar'
+```
+
+## GET /api/v1/weather/radar/tiles/:time/:z/:x/:y.png
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/weather/radar/tiles/TIME/Z/X/Y.png'
+```
+
+## GET /api/v1/weather/nowcast
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/weather/nowcast?lat=59.437&lon=24.754'
+```
+
+## GET /api/v1/weather/nature
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/weather/nature?city=tallinn'
+```
+
+## GET /api/v1/calendar/holidays
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/calendar/holidays?year=2026&language=et'
+```
 
 ## GET /api/v1/electricity/forecast
 

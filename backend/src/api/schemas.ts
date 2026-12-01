@@ -11,6 +11,8 @@ import { v8Operations } from './v8-operations.js';
 import { homeEndpoints } from './v8-home.js';
 import { householdEndpoints } from './v8-household.js';
 import { forecastEndpoints } from './v9-schemas.js';
+import { dailyEndpoints } from './daily-types.js';
+import { stopIdSchema } from '../services/transport.js';
 import {
   userSchema,
   preferencesDocumentSchema,
@@ -215,11 +217,13 @@ export type Endpoint = {
   auth?: boolean;
   admin?: boolean;
   stream?: boolean;
+  binary?: 'image/png';
 };
 const empty = object({}),
   limit = z.coerce.number().int().min(1).max(100).optional(),
   day = z.enum(['today', 'tomorrow']).optional();
 export const endpoints: Endpoint[] = [
+  ...dailyEndpoints,
   ...forecastEndpoints,
   ...homeEndpoints,
   ...householdEndpoints,
@@ -533,7 +537,7 @@ export const endpoints: Endpoint[] = [
   {
     method: 'get',
     path: '/transport/departures',
-    query: object({ stopId: text.regex(/^\d{1,12}$/) }),
+    query: object({ stopId: stopIdSchema }),
     response: object({
       stop,
       departures: z.array(
@@ -676,7 +680,7 @@ export const endpoints: Endpoint[] = [
     path: '/me/stops',
     auth: true,
     status: 201,
-    body: object({ stopId: text.regex(/^\d{1,12}$/) }),
+    body: object({ stopId: stopIdSchema }),
   },
   { method: 'delete', path: '/me/stops/:stopId', auth: true, status: 204 },
   {

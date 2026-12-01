@@ -909,12 +909,42 @@ model CurrencyRate {
 }
 
 model TransportStop {
+  departures TransitDeparture[]
   id String @id
   name String
   lat Float
   lon Float
   code String?
   favorites FavoriteStop[]
+}
+
+model TransitFeed {
+  id String @id
+  generation String
+  importedAt DateTime
+  coverageFrom DateTime
+  coverageTo DateTime
+  stopCount Int
+  departureCount Int
+  lastError String?
+  origin String @default("real")
+}
+
+model TransitDeparture {
+  createdAt DateTime @default(now())
+  id String @id
+  generation String
+  stopId String
+  tripKey String
+  routeId String
+  route String
+  mode String
+  destination String
+  scheduledAt DateTime
+  stop TransportStop @relation(fields:[stopId],references:[id],onDelete:Cascade)
+  @@index([generation,stopId,scheduledAt])
+  @@index([generation,mode,scheduledAt])
+  @@index([createdAt])
 }
 
 model FavoriteStop {

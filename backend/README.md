@@ -6,6 +6,16 @@ The market adapter interface supports the existing development providers and Twe
 
 Nightly `news-recluster` runs at 02:00 Tallinn. Maintenance commands `node --import tsx scripts/recluster.ts`, `scripts/reclassify-news.ts` and `scripts/regeotag-news.ts` respectively merge story identities, repair categories and backfill the current geotag version. `node scripts/import-place-translations.mjs` deliberately refreshes reviewed CLDR/GeoNames translations; review the data/license diff before seeding. News reads use materialized rankings and never refresh upstream feeds synchronously. Event and market sector APIs accept `language=et|en|ru`.
 
+## National transport and daily-life sources
+
+Migration 28 adds staged national GTFS generations and indexed departures. The core startup/six-hour job imports the verified ZIP64 national feed, service calendars/exceptions and three days of schedules; trips after midnight retain their service day. Previous complete generations survive failed imports and are retained briefly for in-flight readers. Stops, static departures, island ferries and favourites use the existing transport APIs plus `/transport/status` and `/transport/ferries`. Numeric Tallinn IDs retain the existing SIRI path; `gtfs:` IDs are static national timetables.
+
+The first full GTFS import downloads about 52 MB and expands roughly 193 MB of stop times, so allow at least 1 GB of backend memory and expect import work to take minutes. API reads continue using the previous published generation. `npm run jobs` also refreshes this feed. Do not copy fixture schedules into a real database. `node --import tsx scripts/verify-daily-sources.ts` records source status/parser evidence without storing source page bodies in Git.
+
+Airport, road conditions/ice roads, radar, model precipitation, air/pollen/Kp and public-holiday endpoints are documented in CONTRACT v10 and API_EXAMPLES.md. Source keys are not required for these additions. RainViewer only supplies past radar after its 2026 transition; max zoom7 and the shared 80-request/minute upstream budget apply. The two-hour precipitation response is explicitly a model forecast. See DATA-SOURCES.md for attributions and commercial-use gaps.
+
+Migration 27 adds durable opt-in alert email. Set SMTP variables from `.env.example`, verify the account and enable `notifications.emailEnabled`; the minute delivery job rechecks opt-in/read state and delays mail through quiet hours. In-app counts use `notification.unread` on the account SSE connection. Mock mode never sends mail or push.
+
 ## Calendars and household setup
 
 Migration 18 adds private calendar connections, encrypted OAuth/ICS credentials, household membership and invitations, lists, notes, recurring reminders, parcel bookmarks and display bindings. Both database providers use the same services. Run `npm run db:migrate` after generating the client.

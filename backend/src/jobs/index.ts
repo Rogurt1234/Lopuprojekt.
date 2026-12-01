@@ -23,6 +23,7 @@ import { purgeLicensedMarketData } from '../services/market-policy.js';
 import { invalidateDeviceFeeds } from '../services/device-feed-updates.js';
 import { evaluateAlertRules } from '../services/alert-rules.js';
 import { deliverQueuedNotifications } from '../services/notification-email.js';
+import { refreshNationalTransit } from '../services/daily/national-transit.js';
 
 async function report(
   name: string,
@@ -97,6 +98,7 @@ export async function runJobs(trigger: 'manual' | 'startup' = 'manual') {
     report('market-retention', purgeLicensedMarketData, trigger),
     report('alert-rules', evaluateAlertRules, trigger),
     report('notification-email', deliverQueuedNotifications, trigger),
+    report('national-transit', refreshNationalTransit, trigger),
   ]);
 }
 export function startJobs() {
@@ -135,6 +137,7 @@ export function startJobs() {
     schedule('15 3 * * *', 'cleanup', cleanup),
     schedule('*/5 * * * *', 'alert-rules', evaluateAlertRules),
     schedule('* * * * *', 'notification-email', deliverQueuedNotifications),
+    schedule('20 */6 * * *', 'national-transit', refreshNationalTransit),
   ];
   tasks.push(schedule('* * * * *', 'digests', buildDailyDigests));
   startupComplete = runJobs('startup');

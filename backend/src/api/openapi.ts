@@ -73,6 +73,11 @@ export function createOpenApiDocument(
       responses: Record<string, unknown>;
     };
     if (endpoint.admin) operation.description = 'Requires an administrator session.';
+    if (endpoint.binary)
+      operation.responses['200'] = {
+        description: 'Radar PNG tile',
+        content: { [endpoint.binary]: { schema: { type: 'string', format: 'binary' } } },
+      };
     if (endpoint.path === '/media/:key.webp')
       operation.responses['200'] = {
         description: 'Resized publisher image',

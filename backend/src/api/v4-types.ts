@@ -111,6 +111,7 @@ export const layerSchema = strict({
 export const notificationSchema = strict({
   id: z.string(),
   type: z.enum([
+    'aurora',
     'electricity',
     'layer',
     'country',
@@ -132,6 +133,7 @@ export const notificationSchema = strict({
   data: jsonObject.nullable(),
 });
 export const alertTypeSchema = z.enum([
+  'aurora',
   'layer',
   'country',
   'keyword',
@@ -141,6 +143,7 @@ export const alertTypeSchema = z.enum([
 ]);
 export const connectorIdSchema = z.enum(['estlink-1', 'estlink-2', 'ee-lv']);
 export const ruleInputSchema = z.discriminatedUnion('type', [
+  strict({ type: z.literal('aurora'), params: strict({ thresholdKp: z.number().min(0).max(9) }) }),
   strict({
     type: z.literal('electricity'),
     params: strict({

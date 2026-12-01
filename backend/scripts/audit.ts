@@ -186,7 +186,11 @@ async function call(
         index = first.indexOf('=');
       cookies.set(first.slice(0, index), first.slice(index + 1));
     }
-    if (response.headers.get('content-type')?.includes('image/webp')) {
+    if (response.headers.get('content-type')?.includes('image/png')) {
+      const bytes = Buffer.from(await response.arrayBuffer());
+      valid = bytes.subarray(0, 8).equals(Buffer.from('89504e470d0a1a0a', 'hex'));
+      payload = null;
+    } else if (response.headers.get('content-type')?.includes('image/webp')) {
       const bytes = Buffer.from(await response.arrayBuffer());
       valid =
         bytes.subarray(0, 4).toString() === 'RIFF' && bytes.subarray(8, 12).toString() === 'WEBP';
@@ -583,6 +587,15 @@ try {
     ['/countries/EE', '/countries/:iso2'],
     ['/countries/UA/timeline', '/countries/:iso2/timeline'],
     ['/signals/central-banks', '/signals/central-banks'],
+    ['/transport/status', '/transport/status'],
+    ['/transport/ferries', '/transport/ferries'],
+    ['/transport/airport?direction=departures', '/transport/airport'],
+    ['/transport/airport?direction=arrivals', '/transport/airport'],
+    ['/transport/roads', '/transport/roads'],
+    ['/weather/radar', '/weather/radar'],
+    ['/weather/nowcast', '/weather/nowcast'],
+    ['/weather/nature', '/weather/nature'],
+    ['/calendar/holidays?language=ru', '/calendar/holidays'],
     ['/signals/commodities', '/signals/commodities'],
     ['/signals/predictions', '/signals/predictions'],
     ['/signals/macro?region=ee', '/signals/macro'],
@@ -592,6 +605,27 @@ try {
     ['/events?from=2026-11-29&to=2026-12-01', '/events'],
   ])
     await call('GET', '/api/v1' + path, undefined, 200, responseFor('get', contract!));
+  const radarData = z
+    .object({ frames: z.array(z.object({ tileUrl: z.string() })), reason: z.string().nullable() })
+    .parse(
+      await call(
+        'GET',
+        '/api/v1/weather/radar',
+        undefined,
+        200,
+        responseFor('get', '/weather/radar'),
+      ),
+    );
+  const tileUrl = radarData.frames[0]?.tileUrl
+    .replace('{z}', '0')
+    .replace('{x}', '0')
+    .replace('{y}', '0');
+  await call(
+    'GET',
+    tileUrl ?? '/api/v1/weather/radar/tiles/1/0/0/0.png',
+    undefined,
+    tileUrl ? 200 : radarData.reason === 'UPSTREAM_UNAVAILABLE' ? 503 : 404,
+  );
   const newRule = z.object({ rule: z.object({ id: z.string() }) }).parse(
     await call(
       'POST',

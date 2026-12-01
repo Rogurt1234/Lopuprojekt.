@@ -43,6 +43,7 @@
     "@zxcvbn-ts/language-common": "4.2.0",
     "@zxcvbn-ts/language-en": "4.1.2",
     "bcryptjs": "3.0.3",
+    "cheerio": "^1.2.0",
     "cookie-parser": "1.4.7",
     "cors": "2.8.6",
     "csv-parse": "7.0.3",
@@ -59,6 +60,7 @@
     "nodemailer": "10.6.1",
     "pino": "9.14.0",
     "prisma": "6.19.0",
+    "proj4": "^2.23.0",
     "rss-parser": "3.13.0",
     "sanitize-html": "2.18.2",
     "semver": "7.8.6",
@@ -67,6 +69,7 @@
     "undici": "7.30.2",
     "web-push": "4.0.0",
     "ws": "8.23.1",
+    "yauzl": "^3.4.0",
     "zod": "4.6.7"
   },
   "overrides": {
@@ -88,6 +91,7 @@
     "@types/swagger-ui-express": "4.1.8",
     "@types/web-push": "3.6.4",
     "@types/ws": "8.18.2",
+    "@types/yauzl": "^3.4.0",
     "@vitest/coverage-v8": "4.1.12",
     "prettier": "3.6.2",
     "supertest": "7.3.2",

@@ -16,6 +16,7 @@ import { marketPolicyId } from './market-policy.js';
 import { publishStream } from './stream.js';
 import { deliverNotification } from './delivery.js';
 import { singleFlight } from './cache.js';
+import { aurora } from './daily/nature.js';
 export const serializeRule = (rule: AlertRule) =>
   ruleSchema.parse({
     id: rule.id,
@@ -127,6 +128,20 @@ const normalized = (text: string) =>
 async function candidates(rule: AlertRule): Promise<RuleCandidate[]> {
   const parsed = await checkedParams(rule.type, rule.params),
     now = new Date();
+  if (parsed.type === 'aurora') {
+    const data = await aurora();
+    if (data.stale || !data.current) return [];
+    return [
+      {
+        key: 'aurora',
+        title: 'Kp',
+        body: `Kp ${data.current.kp}`,
+        severity: Math.round((data.current.kp / 9) * 100),
+        matched: data.current.kp >= parsed.params.thresholdKp,
+        data: { kp: data.current.kp, time: data.current.time, sourceUrl: data.sourceUrl },
+      },
+    ];
+  }
   if (parsed.type === 'price' || parsed.type === 'electricity') {
     const params = parsed.params;
     if ('kind' in params && params.kind === 'market') {

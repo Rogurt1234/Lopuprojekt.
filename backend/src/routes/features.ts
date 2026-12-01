@@ -11,7 +11,7 @@ import {
 } from '../services/currency-history.js';
 import { getWeather } from '../services/weather.js';
 import { getPreferences } from '../services/preferences.js';
-import { transportStops, transportDepartures } from '../services/transport.js';
+import { transportStops, transportDepartures, stopIdSchema } from '../services/transport.js';
 import { calendarToday } from '../services/calendar.js';
 import { pushEnabled } from '../services/delivery.js';
 import { config } from '../config.js';
@@ -141,10 +141,7 @@ featureRouter.get('/transport/stops', async (req, res) => {
   res.json(await transportStops(q));
 });
 featureRouter.get('/transport/departures', async (req, res) => {
-  const { stopId } = z
-    .object({ stopId: z.string().regex(/^\d{1,12}$/) })
-    .strict()
-    .parse(req.query);
+  const { stopId } = z.object({ stopId: stopIdSchema }).strict().parse(req.query);
   res.json(await transportDepartures(stopId));
 });
 featureRouter.get('/calendar/today', async (req, res) => {

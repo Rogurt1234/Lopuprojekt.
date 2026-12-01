@@ -60,6 +60,10 @@ Every `Article` adds `publishedAtEstimated:boolean`. Explicit RSS `pubDate`, Ato
 
 `GET /markets/:symbol/news?limit=` keeps `{symbol,items:Article[],updatedAt,stale}`. A ticker/company variant or verified key-person name must occur in the title or first summary sentence. Later summary mentions cannot qualify an otherwise unrelated story. Short/ambiguous tickers and ordinary meanings of Apple/Amazon/Meta/Visa require explicit issuer/ticker or nearby corporate evidence; generic economics terms and a shared sector never qualify by themselves. Empty matching results return `items:[]`. Account suppressions still apply. Mock fixtures exercise the same matching function.
 
+### Part 1.12: translated market sectors
+
+`GET /markets/:symbol/profile?language=et|en|ru` adds `sectorId:string|null` and `sectorNames:{et:string,en:string,ru:string}|null`; its existing `sector:string|null` is the selected translation. All other fields retain their meanings. `GET /markets/heatmap?universe=baltic|us|eu&language=et|en|ru` keeps its envelope and symbol shapes; each sector group becomes `{sector:string,sectorId:string,sectorNames:{et,en,ru},symbols:[existing symbol objects]}`. Language resolves query → account → `et`. Stable sector IDs include `financials,technology,industrials,utilities,consumer-staples,consumer-discretionary,communication-services,health-care,energy,materials,real-estate,other`. Unknown non-null industries use `other` translated as Muu/Other/Другое; null profile sectors stay null. Canonical provider data remains cached once, so changing language does not fetch again. Mock responses expose the same names/IDs.
+
 Regression fixtures include captured RSS titles for the Fort Hood/Nidal Hasan stay of execution, Duterte ICC trial, and Israel/Lebanon crimes-against-humanity reports, plus bridge, unrelated-event and time-boundary negatives. Fixture headlines are test data and never replace real upstream data.
 
 ## v9: Estonian electricity forecasts

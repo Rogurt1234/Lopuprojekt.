@@ -107,3 +107,11 @@ Cause: issuer matching scanned the full summary and accepted product-only aliase
 Fix: matching is confined to the title and first summary sentence. Company variants, explicit tickers and verified founder names qualify; generic finance words alone do not. Very short tickers need explicit notation, and fruit/forest/travel meanings have negatives. Product-only iPhone/Azure/AWS aliases no longer independently qualify. Founder references were checked against LHV's official about page and NVIDIA's founder biography. Unmatched results remain empty and existing suppressions still apply.
 
 Validation: 97 tests passed, including twenty new issuer/lead-sentence/false-positive cases and existing company, market API and source regressions. LHV mentioned only in a later sentence is rejected; LHV in the lead and its founders qualify.
+
+## Part 1.12 completed
+
+Cause: raw provider sector strings were returned directly, leaving English labels in the Estonian interface.
+
+Fix: profile and heatmap responses expose translated `sector`, stable `sectorId` and et/en/ru `sectorNames`, with explicit language/account/default resolution. Canonical provider data remains cached once. Known industry aliases map to the standard sector groups; unknown non-null sectors use a translated Other label, and null profile sectors stay null.
+
+Validation: 37 tests passed across translations/IDs/aliases, profile and heatmap API language changes without extra network calls, existing market endpoints and provider mappings. Type checking passed; OpenAPI was regenerated.

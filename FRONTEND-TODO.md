@@ -18,6 +18,11 @@
 
 - Render the new nullable `currency` field from `POST /onboarding/preview`; it contains EUR reference rates and their reference date. Weather/currency samples in `GET /catalog/features` now survive unrelated cache traffic. A null sample means the relevant real cache is unavailable or the feature is disabled, so keep a clear unavailable state. Respect `stale` and avoid substituting invented sample values.
 
+## V10 — /turud and instrument pages
+
+- Request `/markets/heatmap?universe=&language=et|en|ru` and `/markets/:symbol/profile?language=et|en|ru`. Render `sector` or `sectorNames[language]`, and use stable `sectorId` values for grouping/colours/query identity. Unknown sectors have an explicit translated Other label; null remains unavailable.
+- Related news from `/markets/:symbol/news` can correctly be empty. It now requires the issuer/ticker/key person in the headline or lead sentence, so do not substitute a generic economy article when nothing matches.
+
 ## Electricity forecast (v9)
 
 - Add a seven-day view from `GET /electricity/forecast?days=7`. Distinguish official prices from estimates; plot forecast P50 and its P10–P90 band. Use the personalized `finalCentsKwhP50` for cost decisions. Preserve negative prices, Tallinn DST boundaries, missing dates and stale/low-confidence warnings.

@@ -85,11 +85,16 @@ v3Router.get('/stream', async (req, res) => {
   await serveStream(req, res, symbols);
 });
 v3Router.get('/markets/heatmap', async (req, res) => {
-  const { universe } = z
-    .object({ universe: z.enum(['baltic', 'us', 'eu']).default('baltic') })
+  const { universe, language } = z
+    .object({
+      universe: z.enum(['baltic', 'us', 'eu']).default('baltic'),
+      language: z.enum(['et', 'en', 'ru']).optional(),
+    })
     .strict()
     .parse(req.query);
-  res.json(await marketHeatmap(universe));
+  res.json(
+    await marketHeatmap(universe, language ?? (await getPreferences(req.user?.id)).language),
+  );
 });
 v3Router.get('/markets/movers', async (req, res) => {
   const { universe, limit } = z
@@ -124,7 +129,16 @@ v3Router.get('/markets/:symbol/candles', async (req, res) => {
   res.json(await marketCandles(name, input.range, input.interval));
 });
 v3Router.get('/markets/:symbol/profile', async (req, res) => {
-  res.json(await marketProfile(symbol.parse(req.params.symbol)));
+  const { language } = z
+    .object({ language: z.enum(['et', 'en', 'ru']).optional() })
+    .strict()
+    .parse(req.query);
+  res.json(
+    await marketProfile(
+      symbol.parse(req.params.symbol),
+      language ?? (await getPreferences(req.user?.id)).language,
+    ),
+  );
 });
 v3Router.get('/markets/:symbol/news', async (req, res) => {
   const { limit } = z

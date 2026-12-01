@@ -10,6 +10,7 @@ import { serializeArticle } from './news.js';
 import { matchesSuppression } from './news-ranking.js';
 import { AppError } from '../lib/errors.js';
 import { feedHealth } from './feed-health.js';
+import { localizedSector, type SectorLanguage } from '../lib/market-sectors.js';
 export type Universe = 'baltic' | 'us' | 'eu';
 const nullable = z.number().nullable();
 const profileData = z.object({
@@ -207,7 +208,7 @@ async function finnhubFacts(symbol: string) {
     },
   );
 }
-export async function marketProfile(symbol: string) {
+export async function marketProfile(symbol: string, language: SectorLanguage = 'en') {
   const instrument = await requireInstrument(symbol);
   const result = await cached(`v3:profile:${symbol}`, 6 * 3600_000, profileData.parse, async () => {
     const us = ['NASDAQ', 'NYSE'].includes(instrument.exchange) && instrument.kind === 'stock',
@@ -290,6 +291,9 @@ export async function marketProfile(symbol: string) {
   const { sourceStale, sourceUpdatedAt, ...profile } = result.data;
   return {
     ...profile,
+    ...(profile.sector
+      ? localizedSector(profile.sector, language)
+      : { sector: null, sectorId: null, sectorNames: null }),
     updatedAt: sourceUpdatedAt ?? result.updatedAt,
     stale: result.stale || sourceStale,
   };
@@ -346,7 +350,10 @@ async function universeQuotes(universe: Universe) {
           symbol: instrument.symbol,
           name: instrument.name,
           currency: meta?.currency ?? instrument.currency,
-          sector: facts?.sector ?? sectorReference[instrument.symbol] ?? 'Unknown',
+          sector: localizedSector(
+            facts?.sector ?? sectorReference[instrument.symbol] ?? 'Unknown',
+            'en',
+          ).sector,
           marketCap: facts?.marketCap ?? null,
           price,
           changePct:
@@ -374,10 +381,10 @@ async function universeQuotes(universe: Universe) {
     stale: rows.some((row) => row.stale),
   };
 }
-export async function marketHeatmap(universe: Universe) {
+export async function marketHeatmap(universe: Universe, language: SectorLanguage = 'en') {
   const { rows, ...meta } = await universeQuotes(universe),
     sectors = [...new Set(rows.map((row) => row.sector))].sort().map((sector) => ({
-      sector,
+      ...localizedSector(sector, language),
       symbols: rows
         .filter((row) => row.sector === sector)
         .sort((a, b) => (b.marketCap ?? 0) - (a.marketCap ?? 0) || a.symbol.localeCompare(b.symbol))

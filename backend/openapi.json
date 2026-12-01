@@ -30981,6 +30981,12 @@
             "in": "query",
             "required": false,
             "schema": { "type": "string", "enum": ["baltic", "us", "eu"] }
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string", "enum": ["et", "en", "ru"] }
           }
         ],
         "responses": {
@@ -30999,6 +31005,17 @@
                         "type": "object",
                         "properties": {
                           "sector": { "type": "string" },
+                          "sectorId": { "type": "string" },
+                          "sectorNames": {
+                            "type": "object",
+                            "properties": {
+                              "et": { "type": "string" },
+                              "en": { "type": "string" },
+                              "ru": { "type": "string" }
+                            },
+                            "required": ["et", "en", "ru"],
+                            "additionalProperties": false
+                          },
                           "symbols": {
                             "type": "array",
                             "items": {
@@ -31023,7 +31040,7 @@
                             }
                           }
                         },
-                        "required": ["sector", "symbols"],
+                        "required": ["sector", "sectorId", "sectorNames", "symbols"],
                         "additionalProperties": false
                       }
                     },
@@ -31893,7 +31910,13 @@
         "summary": "GET /markets/:symbol/profile",
         "tags": ["markets"],
         "parameters": [
-          { "name": "symbol", "in": "path", "required": true, "schema": { "type": "string" } }
+          { "name": "symbol", "in": "path", "required": true, "schema": { "type": "string" } },
+          {
+            "name": "language",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string", "enum": ["et", "en", "ru"] }
+          }
         ],
         "responses": {
           "200": {
@@ -31909,6 +31932,22 @@
                     "exchange": { "type": "string" },
                     "currency": { "type": "string" },
                     "sector": { "type": ["string", "null"] },
+                    "sectorId": { "type": ["string", "null"] },
+                    "sectorNames": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "et": { "type": "string" },
+                            "en": { "type": "string" },
+                            "ru": { "type": "string" }
+                          },
+                          "required": ["et", "en", "ru"],
+                          "additionalProperties": false
+                        },
+                        { "type": "null" }
+                      ]
+                    },
                     "marketCap": { "type": ["number", "null"] },
                     "fiftyTwoWeekLow": { "type": ["number", "null"] },
                     "fiftyTwoWeekHigh": { "type": ["number", "null"] },
@@ -31928,6 +31967,8 @@
                     "exchange",
                     "currency",
                     "sector",
+                    "sectorId",
+                    "sectorNames",
                     "marketCap",
                     "fiftyTwoWeekLow",
                     "fiftyTwoWeekHigh",

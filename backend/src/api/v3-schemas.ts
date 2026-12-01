@@ -134,12 +134,17 @@ export const v3Endpoints: Endpoint[] = [
   {
     method: 'get',
     path: '/markets/heatmap',
-    query: object({ universe: universe.optional() }),
+    query: object({
+      universe: universe.optional(),
+      language: z.enum(['et', 'en', 'ru']).optional(),
+    }),
     response: object({
       universe,
       sectors: z.array(
         object({
           sector: text,
+          sectorId: text,
+          sectorNames: object({ et: text, en: text, ru: text }),
           symbols: z.array(
             object({
               symbol: text,
@@ -244,12 +249,15 @@ export const v3Endpoints: Endpoint[] = [
   {
     method: 'get',
     path: '/markets/:symbol/profile',
+    query: object({ language: z.enum(['et', 'en', 'ru']).optional() }),
     response: object({
       symbol: text,
       name: text,
       exchange: text,
       currency: text,
       sector: text.nullable(),
+      sectorId: text.nullable(),
+      sectorNames: object({ et: text, en: text, ru: text }).nullable(),
       marketCap: nullable,
       fiftyTwoWeekLow: nullable,
       fiftyTwoWeekHigh: nullable,

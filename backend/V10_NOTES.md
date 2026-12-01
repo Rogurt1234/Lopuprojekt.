@@ -148,6 +148,12 @@ Agent 7.1.0 coalesces refreshes, rejects overtaken feed responses, preserves usa
 
 Validation: 46 focused SQLite checks passed across the new display, clustering, existing v5–v7 and final-price suites; the new display/clustering suites passed 12 checks on PostgreSQL 17. Agent tests passed 36/36 and device checks covered 55 files with no hardware commands. Type checking, lint and build passed; OpenAPI was regenerated for the same 220 operations. Full Part 2 qualification follows all numbered Part 2 items, as requested.
 
+## Part 2.5 completed
+
+The requested seven-day forecast and HA/Shelly automation backend is already implemented in v9/v8. Verified the running real API: health, forecast and accuracy returned HTTP 200; the active version remained `lgbm-20261201T151505Z-4c21589f61`, with 243 future/official slots at capture and no stale flag. Existing explicit fixtures cover the same endpoints. The rejected weather candidate was not promoted, and no training or real relay command was requested for this verification.
+
+Validation: 67 PostgreSQL 17 tests passed across eight forecast API/merging/dataset/deadline-planning and smart-home API/unit/provider/energy suites. They verify encrypted/account-bound credentials and rotation, runtime limits, deadline progress, minimum-time fallback, manual overrides, final-price conversion including negative prices/DST, official replacement, forecast-only ON denial, stale/corrected-price guards, notification thresholds and separation of measured savings from projections. Existing FORECAST.md retains the full backtest table, sources and weaknesses. Frontend forecast, integration and automation groups already list the required screens/endpoints. Physical Pi/HA/Shelly acceptance remains unperformed without configured hardware.
+
 ## Part 2.4 completed
 
 Verified the existing official ECB/Fed/BoE rates and calendars, four explicitly labelled commodity futures, single-series Eurostat EE/EU observations and read-only prediction adapters. The December source probe covers these APIs; Polymarket timed out, so the separately credited configured Manifold alternative remains necessary. Commercial mode correctly disables the unlicensed commodity adapter. No paid entitlement or Polymarket availability is asserted.

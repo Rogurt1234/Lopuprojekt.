@@ -116,6 +116,10 @@ Country event selection applies its country predicate before ranking/limits. Tim
 
 Existing `/signals/central-banks`, `/signals/commodities`, `/signals/macro?region=ee|eu` and `/signals/predictions` shapes remain unchanged. Prediction parsers skip malformed individual rows, closed/inactive or non-binary markets, invalid probabilities and out-of-range seven-day changes; an invalid JSON string in one market cannot discard valid markets. `change7d` is an absolute probability difference in [-1,1], not percent. Neither provider emits trading links. Manifold is an explicitly attributed informational alternative when selected or when Polymarket has no usable data; its odds must not be labelled Polymarket. No licensed commercial commodity feed is configured, so commercial mode keeps commodity values unavailable. Missing official meeting dates remain null.
 
+### Part 2.5: forecast and automation verification
+
+Existing v9 forecast and v8 smart-home contracts remain unchanged, including their explicit mock fixtures. Forecast reservations are tentative; only a fresh official current slot can authorize automatic ON. All planning costs use shared final tariffs, while measured savings exclude forecast counterfactuals. A missing integration encryption key or provider credential is an unavailable capability, not a fixture fallback. This verification does not deploy a new model or authorize physical relay commands. Public accuracy remains the active deployed model's measured report, including baseline fallback and interval undercoverage.
+
 ## v9: Estonian electricity forecasts
 
 Recorded before v9 fixtures and implementation. Existing v8 paths remain valid. All new public JSON responses include `updatedAt:Timestamp` and `stale:boolean`, and use the existing error envelope/status rules. Forecasts are estimates, never market publications. Prices and uncertainty are spot EUR/MWh excluding VAT unless a field explicitly says final cents/kWh. No forecast fixture or synthetic training observation is served in real mode.

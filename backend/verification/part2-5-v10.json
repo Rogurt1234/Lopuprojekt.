@@ -1,0 +1,16 @@
+{
+  "part": "2.5",
+  "contract": "v10",
+  "postgresql": { "version": 17, "passed": 67, "failed": 0 },
+  "realApi": {
+    "healthStatus": 200,
+    "forecastStatus": 200,
+    "accuracyStatus": 200,
+    "mode": "real",
+    "modelVersion": "lgbm-20261201T151505Z-4c21589f61",
+    "forecastSlotsAtCapture": 243,
+    "stale": false
+  },
+  "physicalControlsExecuted": false,
+  "fullPartTwoQualificationComplete": false
+}

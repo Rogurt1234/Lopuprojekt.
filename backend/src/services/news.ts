@@ -10,14 +10,14 @@ import { AppError } from '../lib/errors.js';
 import { cached } from './cache.js';
 import { logger } from '../logger.js';
 import { normalizeArticleUrl, normalizeTitle, titleSimilarity } from '../lib/news-normalization.js';
-import { classifyEditorial, canonicalCategory } from '../lib/news-categories.js';
+import { classifyEditorial, canonicalCategory, NEWS_CATEGORIES } from '../lib/news-categories.js';
 import {
   rankArticles,
   rankingFingerprint,
   matchesSuppression,
   type RankArticle,
 } from './news-ranking.js';
-import { clusterStories } from './stories.js';
+import { config } from '../config.js';
 import { geotagArticle, countryTagsSchema, locationSchema } from './geotagging.js';
 import { databaseWrite as persistFeed } from '../db/write.js';
 import { getPreferences } from './preferences.js';
@@ -278,6 +278,8 @@ export async function ingestFeed(source: NewsSource) {
                   createdCount++;
                 }
               }
+              if (createdCount)
+                await tx.newsRanking.updateMany({ data: { expiresAt: new Date(0) } });
             },
             { timeout: 30000, maxWait: 30000 },
           ),
@@ -374,6 +376,78 @@ export function serializeArticle(row: ArticleRow) {
     location: row.location === null ? null : locationSchema.parse(row.location),
   };
 }
+async function newsFreshness(sourceIds: readonly string[]) {
+  const rows = await db.apiCache.findMany({
+    where: {
+      key: { in: sourceIds.map((id) => 'rss:' + id) },
+      ...(!config.MOCK_MODE && config.NODE_ENV !== 'test' ? { origin: 'real' } : {}),
+    },
+    select: { fetchedAt: true, expiresAt: true },
+  });
+  return {
+    updatedAt: rows.map((r) => r.fetchedAt.toISOString()).sort()[0] ?? null,
+    stale: rows.length < sourceIds.length || rows.some((r) => +r.expiresAt < Date.now()),
+  };
+}
+const materializedQuery = z
+  .object({
+    source: z.string().optional(),
+    topic: z.string().optional(),
+    region: z.enum(['ee', 'world']).optional(),
+    category: z.string().optional(),
+  })
+  .strict();
+export async function precomputeNewsRankings() {
+  const [sources, previous] = await Promise.all([
+    db.newsSource.findMany({ where: { active: true }, select: { id: true } }),
+    db.newsRanking.findMany({
+      where: { createdAt: { gte: new Date(Date.now() - 86400000) } },
+      orderBy: { createdAt: 'desc' },
+      take: 300,
+      select: { userId: true, request: true },
+    }),
+  ]);
+  const combinations: { query: z.infer<typeof materializedQuery>; userId?: string }[] = [
+    { query: {} },
+    { query: { region: 'ee' } },
+    { query: { region: 'world' } },
+    ...NEWS_CATEGORIES.map((category) => ({ query: { category } })),
+    ...sources.map((s) => ({ query: { source: s.id } })),
+  ];
+  for (const row of previous) {
+    const parsed = materializedQuery.safeParse(row.request);
+    if (
+      parsed.success &&
+      (!row.userId ||
+        (await db.user.findUnique({ where: { id: row.userId }, select: { id: true } })))
+    )
+      combinations.push({ query: parsed.data, ...(row.userId ? { userId: row.userId } : {}) });
+  }
+  const seen = new Set<string>();
+  let count = 0,
+    unavailable = 0;
+  for (const input of combinations) {
+    const key = JSON.stringify([input.query, input.userId ?? null]);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    try {
+      await getNews({ ...input.query, sort: 'top', limit: 20 }, input.userId);
+      count++;
+    } catch (error) {
+      if (
+        error instanceof AppError &&
+        ['UPSTREAM_UNAVAILABLE', 'INVALID_SOURCE'].includes(error.code)
+      ) {
+        unavailable++;
+        logger.warn(
+          { userId: input.userId, query: input.query, code: error.code },
+          'News ranking unavailable',
+        );
+      } else throw error;
+    }
+  }
+  return { combinations: count, unavailable };
+}
 export async function getNews(
   query: {
     source?: string;
@@ -428,7 +502,7 @@ export async function getNews(
   });
   if (!selected.length)
     return { items: [], nextCursor: null, updatedAt: new Date().toISOString(), stale: false };
-  const results = options.cacheOnly ? [] : await refreshNews(selected.map((source) => source.id));
+  const freshness = await newsFreshness(selected.map((source) => source.id));
   const where: Prisma.ArticleWhereInput = {
     source: { active: true },
     AND: [
@@ -479,7 +553,7 @@ export async function getNews(
       filters,
     );
     const storedSchema = z.object({ ids: z.array(z.string()) });
-    let snapshot: Awaited<ReturnType<typeof db.newsRanking.findUnique>>;
+    let snapshot: Awaited<ReturnType<typeof db.newsRanking.findUnique>> = null;
     let offset = 0;
     if (query.cursor) {
       let decoded: { snapshotId: string; offset: number };
@@ -508,8 +582,12 @@ export async function getNews(
           'CURSOR_EXPIRED',
           'News cursor expired or its filters changed; refresh the first page.',
         );
-    } else {
-      if (!options.cacheOnly) await clusterStories();
+    } else if (!options.cacheOnly)
+      snapshot = await db.newsRanking.findFirst({
+        where: { fingerprint, expiresAt: { gt: new Date() } },
+        orderBy: { createdAt: 'desc' },
+      });
+    if (!snapshot) {
       const candidates = await db.article.findMany({
         where,
         orderBy: [{ publishedAt: 'desc' }, { id: 'desc' }],
@@ -530,12 +608,13 @@ export async function getNews(
           items: ranked.slice(0, query.limit).map(serializeArticle),
           nextCursor: null,
           updatedAt: candidates[0]?.fetchedAt.toISOString() ?? new Date().toISOString(),
-          stale: candidates.some((a) => Date.now() - +a.fetchedAt > 3600000),
+          stale: freshness.stale,
         };
       if (
         !options.cacheOnly &&
         !candidates.length &&
-        !results.some((result) => result.status === 'fulfilled')
+        freshness.stale &&
+        !(await db.article.count({ where: { sourceId: { in: selected.map((s) => s.id) } } }))
       )
         throw new AppError(503, 'UPSTREAM_UNAVAILABLE', 'News providers are unavailable.');
       snapshot = await persistFeed(() =>
@@ -544,6 +623,12 @@ export async function getNews(
             userId: userId ?? null,
             fingerprint,
             payload: { ids: ranked.map((article) => article.id) },
+            request: {
+              ...(query.source ? { source: query.source } : {}),
+              ...(query.topic ? { topic: query.topic } : {}),
+              ...(query.region ? { region: query.region } : {}),
+              ...(query.category ? { category: query.category } : {}),
+            },
             expiresAt: new Date(Date.now() + 30 * 60_000),
           },
         }),
@@ -571,11 +656,8 @@ export async function getNews(
               }),
             ).toString('base64url')
           : null,
-      updatedAt:
-        results
-          .flatMap((result) => (result.status === 'fulfilled' ? [result.value.updatedAt] : []))
-          .sort()[0] ?? snapshot.createdAt.toISOString(),
-      stale: results.some((result) => result.status === 'rejected' || result.value.stale),
+      updatedAt: freshness.updatedAt ?? snapshot.createdAt.toISOString(),
+      stale: freshness.stale,
     };
   }
   const rows = await db.article.findMany({
@@ -584,10 +666,12 @@ export async function getNews(
     take: filters.some((filter) => filter.kind === 'keyword') ? 2000 : query.limit + 1,
     include: { source: true, saved: { where: { userId: userId ?? '' }, select: { userId: true } } },
   });
-  const successful = results.flatMap((result) =>
-    result.status === 'fulfilled' ? [result.value] : [],
-  );
-  if (!options.cacheOnly && !successful.length && !rows.length)
+  if (
+    !options.cacheOnly &&
+    freshness.stale &&
+    !rows.length &&
+    !(await db.article.count({ where: { sourceId: { in: selected.map((s) => s.id) } } }))
+  )
     throw new AppError(503, 'UPSTREAM_UNAVAILABLE', 'News providers are unavailable.');
   const visible = rows.filter((row) => !matchesSuppression(row, filters));
   const last =
@@ -596,7 +680,6 @@ export async function getNews(
       : rows.length === 2000 && filters.some((filter) => filter.kind === 'keyword')
         ? rows.at(-1)
         : undefined;
-  const stamps = successful.map((result) => result.updatedAt).sort();
   return {
     items: visible.slice(0, query.limit).map(serializeArticle),
     nextCursor: last
@@ -604,7 +687,7 @@ export async function getNews(
           JSON.stringify({ publishedAt: last.publishedAt.toISOString(), id: last.id }),
         ).toString('base64url')
       : null,
-    updatedAt: stamps[0] ?? rows[0]!.fetchedAt.toISOString(),
-    stale: results.some((result) => result.status === 'rejected' || result.value.stale),
+    updatedAt: freshness.updatedAt ?? rows[0]?.fetchedAt.toISOString() ?? new Date().toISOString(),
+    stale: freshness.stale,
   };
 }

@@ -1,0 +1,190 @@
+{
+  "at": "2026-12-01T17:29:56.032Z",
+  "label": "before",
+  "count": 30,
+  "p50": 2358.33,
+  "p95": 2856.3,
+  "max": 3492.52,
+  "rows": [
+    {
+      "status": 200,
+      "ms": 2508.68,
+      "items": 20,
+      "stale": false
+    },
+    {
+      "status": 200,
+      "ms": 2370.38,
+      "items": 20,
+      "stale": false
+    },
+    {
+      "status": 200,
+      "ms": 2467.49,
+      "items": 20,
+      "stale": false
+    },
+    {
+      "status": 200,
+      "ms": 2278.77,
+      "items": 20,
+      "stale": false
+    },
+    {
+      "status": 200,
+      "ms": 2292.63,
+      "items": 20,
+      "stale": false
+    },
+    {
+      "status": 200,
+      "ms": 2542.77,
+      "items": 20,
+      "stale": false
+    },
+    {
+      "status": 200,
+      "ms": 2313.13,
+      "items": 20,
+      "stale": false
+    },
+    {
+      "status": 200,
+      "ms": 2601.85,
+      "items": 20,
+      "stale": false
+    },
+    {
+      "status": 200,
+      "ms": 2382.68,
+      "items": 20,
+      "stale": false
+    },
+    {
+      "status": 200,
+      "ms": 3492.52,
+      "items": 20,
+      "stale": false
+    },
+    {
+      "status": 200,
+      "ms": 2569.26,
+      "items": 20,
+      "stale": false
+    },
+    {
+      "status": 200,
+      "ms": 2299.31,
+      "items": 20,
+      "stale": false
+    },
+    {
+      "status": 200,
+      "ms": 2281.88,
+      "items": 20,
+      "stale": false
+    },
+    {
+      "status": 200,
+      "ms": 2792.08,
+      "items": 20,
+      "stale": false
+    },
+    {
+      "status": 200,
+      "ms": 2494.01,
+      "items": 20,
+      "stale": false
+    },
+    {
+      "status": 200,
+      "ms": 2856.3,
+      "items": 20,
+      "stale": false
+    },
+    {
+      "status": 200,
+      "ms": 2358.33,
+      "items": 20,
+      "stale": false
+    },
+    {
+      "status": 200,
+      "ms": 2518.59,
+      "items": 20,
+      "stale": false
+    },
+    {
+      "status": 200,
+      "ms": 2398.43,
+      "items": 20,
+      "stale": false
+    },
+    {
+      "status": 200,
+      "ms": 2253.52,
+      "items": 20,
+      "stale": false
+    },
+    {
+      "status": 200,
+      "ms": 2311.73,
+      "items": 20,
+      "stale": false
+    },
+    {
+      "status": 200,
+      "ms": 2256.91,
+      "items": 20,
+      "stale": false
+    },
+    {
+      "status": 200,
+      "ms": 2265.08,
+      "items": 20,
+      "stale": false
+    },
+    {
+      "status": 200,
+      "ms": 2235.53,
+      "items": 20,
+      "stale": false
+    },
+    {
+      "status": 200,
+      "ms": 2211.69,
+      "items": 20,
+      "stale": false
+    },
+    {
+      "status": 200,
+      "ms": 2254.56,
+      "items": 20,
+      "stale": false
+    },
+    {
+      "status": 200,
+      "ms": 2423.88,
+      "items": 20,
+      "stale": false
+    },
+    {
+      "status": 200,
+      "ms": 2315.6,
+      "items": 20,
+      "stale": false
+    },
+    {
+      "status": 200,
+      "ms": 2245.63,
+      "items": 20,
+      "stale": false
+    },
+    {
+      "status": 200,
+      "ms": 2361.29,
+      "items": 20,
+      "stale": false
+    }
+  ]
+}

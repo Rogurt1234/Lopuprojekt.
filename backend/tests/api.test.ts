@@ -32,12 +32,15 @@ const article = z
     sourceName: z.string(),
     topic: z.string().nullable(),
     publishedAt: instant,
+    publishedAtEstimated: z.boolean(),
     imageUrl: z.url().nullable(),
     saved: z.boolean(),
     region: z.enum(['ee', 'world']),
     category: z.string(),
     storyId: z.string().nullable(),
     countries: z.array(z.object({ iso2: z.string(), confidence: z.number() })),
+    primaryCountry: z.string().nullable(),
+    mentionedCountries: z.array(z.object({ iso2: z.string(), confidence: z.number() })),
     location: z.object({ name: z.string(), lat: z.number(), lon: z.number() }).nullable(),
   })
   .strict();
@@ -365,6 +368,12 @@ describe('authentication and per-user data', () => {
       .expect(400);
   });
   it('POST, GET and DELETE /me/saved preserve per-user flags', async () => {
+    await agent
+      .put('/api/v1/me/preferences')
+      .send({ news: { categories: [] } })
+      .expect(200);
+    const visible = await agent.get('/api/v1/news?sort=latest').expect(200);
+    articleId = visible.body.items[0].id;
     await agent.post('/api/v1/me/saved').send({ articleId: 'missing' }).expect(404);
     await agent.post('/api/v1/me/saved').send({ articleId }).expect(201);
     await agent.post('/api/v1/me/saved').send({ articleId }).expect(201);

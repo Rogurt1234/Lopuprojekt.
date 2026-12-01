@@ -2,7 +2,7 @@ import cron from 'node-cron';
 import { db } from '../db/client.js';
 import { config } from '../config.js';
 import { logger } from '../logger.js';
-import { refreshNews } from '../services/news.js';
+import { refreshNews, precomputeNewsRankings } from '../services/news.js';
 import { getElectricity } from '../services/electricity.js';
 import { marketQuotes } from '../services/market-data.js';
 import { getCurrency } from '../services/currency.js';
@@ -69,6 +69,7 @@ async function ingestNewsJob() {
   const results = await refreshNews(undefined, true);
   await clusterStories();
   await synchronizeEvents({ emit: true });
+  await precomputeNewsRankings();
   await logFeedHealth();
   if (results.some((result) => result.status === 'rejected' || result.value.stale))
     throw new AppError(503, 'FEED_REFRESH_FAILED', 'One or more feeds could not be refreshed.');
@@ -103,6 +104,7 @@ export function startJobs() {
     schedule('0 2 * * *', 'news-recluster', async () => {
       await clusterStories();
       await synchronizeEvents({ backfill: true, emit: true });
+      await precomputeNewsRankings();
     }),
     schedule('5 * * * *', 'electricity', async () => {
       await getElectricity('today');

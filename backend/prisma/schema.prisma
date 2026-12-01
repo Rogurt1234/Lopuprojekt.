@@ -572,6 +572,7 @@ model Article {
   opened ReadingHistory[]
   @@index([publishedAt, id])
   @@index([sourceId, publishedAt])
+  @@index([sourceId,category,publishedAt,id])
   @@index([sourceId, normalizedTitle])
   @@index([region, category, publishedAt])
 }
@@ -1036,9 +1037,11 @@ model NewsRanking {
   userId String?
   fingerprint String
   payload Json
+  request Json @default("{}")
   createdAt DateTime @default(now())
   expiresAt DateTime
   @@index([expiresAt])
+  @@index([fingerprint,expiresAt,createdAt])
 }
 
 model QuoteObservation {

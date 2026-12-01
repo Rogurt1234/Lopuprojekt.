@@ -44,6 +44,10 @@ Every `Article` adds `publishedAtEstimated:boolean`. Explicit RSS `pubDate`, Ato
 
 `Event.isBreaking` is true only for importance at least 80, at least three newly reporting distinct outlets in the preceding 60 minutes and first publication less than three hours old. Configuration may tighten those first two thresholds, never loosen them. At most two events are breaking globally, chosen by importance, then outlet growth, then newest start and stable ID. A region/language/filter does not reset that cap. Synchronization chooses the complete set before atomically persisting it and emitting breaking/update frames. Archived events age out of breaking status, and re-clustering or re-fetching cannot reset their first-publication time. Shapes are unchanged; mock data follows the same eligibility and cap.
 
+### Part 1.8: bounded news reads and materialized rankings
+
+`GET /news` retains its existing response and cursor formats. Reads never fetch RSS or run clustering. Feed ingestion refreshes data, canonical clusters and materialized rankings. Default, region, category and source combinations are precomputed, along with recently requested personalized combinations; other combinations are materialized from indexed local data on first use and reused. New articles/cluster membership invalidate first-page rankings and old cursors; changing account filters also changes the ranking fingerprint. Cursor pages fetch only their stored IDs and current saved flags, preserving stable ordering and account isolation. `updatedAt` reflects stored feed data; expired/missing feed refresh metadata sets `stale:true`. Empty filtered results remain valid; no stored news with unavailable sources returns 503. Mock mode materializes the same ranking structure from explicit fixtures. No endpoint response is replaced by fixtures in real mode.
+
 Regression fixtures include captured RSS titles for the Fort Hood/Nidal Hasan stay of execution, Duterte ICC trial, and Israel/Lebanon crimes-against-humanity reports, plus bridge, unrelated-event and time-boundary negatives. Fixture headlines are test data and never replace real upstream data.
 
 ## v9: Estonian electricity forecasts

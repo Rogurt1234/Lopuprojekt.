@@ -114,6 +114,27 @@ export function rankArticles<T extends RankArticle>(
     for (const gram of a.grams) if (b.grams.has(gram)) overlap++;
     return overlap / (a.grams.size + b.grams.size - overlap) > 0.85;
   }
+  const namedIndex = new Map<string, Set<string>>(),
+    titleIndex = new Map<string, Set<string>>(),
+    gramIndex = new Map<string, Set<string>>(),
+    gramFrequency = new Map<string, number>();
+  for (const signature of signatures.values())
+    for (const gram of signature.grams) gramFrequency.set(gram, (gramFrequency.get(gram) ?? 0) + 1);
+  for (const [id, signature] of signatures) {
+    for (const name of signature.event.names) {
+      if (!namedIndex.has(name)) namedIndex.set(name, new Set());
+      namedIndex.get(name)!.add(id);
+    }
+    if (!titleIndex.has(signature.title)) titleIndex.set(signature.title, new Set());
+    titleIndex.get(signature.title)!.add(id);
+    const prefix = [...signature.grams]
+      .sort((a, b) => gramFrequency.get(a)! - gramFrequency.get(b)! || a.localeCompare(b))
+      .slice(0, Math.floor(signature.grams.size * 0.15) + 1);
+    for (const gram of prefix) {
+      if (!gramIndex.has(gram)) gramIndex.set(gram, new Set());
+      gramIndex.get(gram)!.add(id);
+    }
+  }
   const candidates = available
     .map((article) => ({ article, score: score(article) }))
     .sort(
@@ -169,8 +190,18 @@ export function rankArticles<T extends RankArticle>(
     const article = candidates.splice(index, 1)[0]!.article;
     selected.push(article);
     if (selected.length >= (options.limit ?? 5000)) break;
+    const signature = signatures.get(article.id)!,
+      possible = new Set(titleIndex.get(signature.title) ?? []);
+    for (const name of signature.event.names)
+      for (const id of namedIndex.get(name) ?? []) possible.add(id);
+    for (const gram of signature.grams)
+      for (const id of gramIndex.get(gram) ?? []) possible.add(id);
     for (const candidate of candidates)
-      if (!duplicateIds.has(candidate.article.id) && nearDuplicate(article, candidate.article))
+      if (
+        possible.has(candidate.article.id) &&
+        !duplicateIds.has(candidate.article.id) &&
+        nearDuplicate(article, candidate.article)
+      )
         duplicateIds.add(candidate.article.id);
     sourceCounts.set(article.sourceId, (sourceCounts.get(article.sourceId) ?? 0) + 1);
     categoryCounts.set(article.category, (categoryCounts.get(article.category) ?? 0) + 1);

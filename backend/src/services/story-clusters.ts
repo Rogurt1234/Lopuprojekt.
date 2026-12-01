@@ -116,7 +116,7 @@ export async function clusterStories(options: { now?: Date } = {}) {
                 merged += discarded.length;
               }
             }
-            if (changed) await tx.newsRanking.deleteMany();
+            if (changed) await tx.newsRanking.updateMany({ data: { expiresAt: new Date(0) } });
           },
           { timeout: 60000, maxWait: 30000 },
         ),

@@ -18,7 +18,7 @@ export async function exportForecastDataset() {
   try {
     for (;;) {
       const rows = await db.forecastObservation.findMany({
-        where: { kind: 'price', origin: 'real' },
+        where: { kind: { in: ['price', 'weather-forecast'] }, origin: 'real' },
         orderBy: { id: 'asc' },
         take: 3000,
         ...(cursor ? { cursor: { id: cursor }, skip: 1 } : {}),
@@ -29,9 +29,11 @@ export async function exportForecastDataset() {
           JSON.stringify({
             kind: row.kind,
             area: row.area,
+            pointId: row.pointId,
             from: row.validAt.toISOString(),
             to: row.to.toISOString(),
             availableAt: row.availableAt.toISOString(),
+            issuedAt: row.issuedAt?.toISOString() ?? null,
             provenance: row.provenance,
             values: row.values,
           }) + '\n';
@@ -54,7 +56,7 @@ export async function exportForecastDataset() {
           rows: count,
           createdAt: new Date().toISOString(),
           weatherPolicy: 'as-issued-only',
-          features: 'price-calendar-only',
+          features: 'price-calendar-as-issued-weather',
           warnings: [
             'Historical Elering prices are final snapshots; an original price-revision archive is unavailable.',
             'No reconstructed weather hindcast or observed target weather is exported as a forecast feature.',

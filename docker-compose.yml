@@ -13,8 +13,11 @@ x-api: &api
     SESSION_SECRET: ${SESSION_SECRET:?Set a private SESSION_SECRET}
     TRUST_PROXY_HOPS: 1
     MEDIA_DIR: /app/var/media
+    FORECAST_SERVICE_URL: http://forecast:8010
+    FORECAST_DATA_DIR: /app/var/forecast
+    FORECAST_SERVICE_TOKEN: ${FORECAST_SERVICE_TOKEN:?Set a private FORECAST_SERVICE_TOKEN}
   expose: ["3001"]
-  volumes: [media:/app/var/media]
+  volumes: [media:/app/var/media, forecast_data:/app/var/forecast]
   depends_on:
     postgres:
       condition: service_healthy
@@ -22,6 +25,16 @@ x-api: &api
   stop_grace_period: 70s
   init: true
 services:
+  forecast:
+    build: ./forecast
+    environment:
+      FORECAST_SERVICE_TOKEN: ${FORECAST_SERVICE_TOKEN:?Set a private FORECAST_SERVICE_TOKEN}
+      FORECAST_DATA_DIR: /data
+    volumes: [forecast_data:/data]
+    expose: ["8010"]
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 70s
   postgres:
     image: postgres:17-alpine
     environment:
@@ -71,6 +84,7 @@ services:
         condition: service_healthy
     restart: unless-stopped
 volumes:
+  forecast_data:
   postgres_data:
   media:
   backups:

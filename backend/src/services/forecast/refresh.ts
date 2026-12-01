@@ -47,6 +47,8 @@ export async function registerForecastVersion(version: string, artifactHash?: st
     '/models/activate',
     z.object({
       baselineVersion: versionSchema,
+      rejectedCandidate: versionSchema.optional(),
+      rejectionReasons: z.record(z.string(), z.string()).optional(),
       horizons: z.record(z.string(), versionSchema),
       decisions: z.record(z.string(), z.string()),
       warnings: z.array(z.string()),
@@ -74,7 +76,9 @@ export async function registerForecastVersion(version: string, artifactHash?: st
           trainedThrough: new Date(candidate.trainedThrough),
           reason: 'INCUMBENT_RETAINED_BY_VALIDATION',
           artifactHash: artifactHash!,
-          report: JSON.parse(JSON.stringify(candidate)) as object,
+          report: JSON.parse(
+            JSON.stringify({ ...candidate, activationDecision: active.rejectionReasons }),
+          ) as object,
           horizons: {},
         },
         update: { status: 'rejected', reason: 'INCUMBENT_RETAINED_BY_VALIDATION' },
@@ -86,6 +90,7 @@ export async function registerForecastVersion(version: string, artifactHash?: st
       activated: false,
       horizons: active.horizons,
       metrics: report.metrics,
+      rejectionReasons: active.rejectionReasons ?? {},
     };
   }
   if (report.version !== version) throw new Error('Forecast model activation race');
@@ -102,7 +107,7 @@ export async function registerForecastVersion(version: string, artifactHash?: st
           version,
           status: 'active',
           trainedThrough: new Date(report.trainedThrough),
-          reason: active.decisions['6'] === 'QUALIFIED' ? null : 'SOME_HORIZONS_USE_BASELINE',
+          reason: Object.keys(active.horizons).length < 7 ? 'SOME_HORIZONS_USE_BASELINE' : null,
           artifactHash: artifactHash!,
           report: JSON.parse(JSON.stringify(report)) as object,
           horizons: active.horizons,
@@ -124,9 +129,9 @@ export async function registerForecastVersion(version: string, artifactHash?: st
     metrics: report.metrics,
   };
 }
-export async function refreshForecastSnapshot(datasetId?: string) {
+export async function refreshForecastSnapshot(datasetId?: string, inputsStale = false) {
   if (config.MOCK_MODE) return;
-  if (!datasetId) await collectCurrentForecastInputs();
+  if (!datasetId) inputsStale = (await collectCurrentForecastInputs()).stale;
   const dataset = datasetId ?? (await exportForecastDataset()).id,
     raw = await forecastService('/predict', rawForecastSchema.parse, { datasetId: dataset }),
     old = await db.forecastSnapshot.findFirst({
@@ -137,6 +142,7 @@ export async function refreshForecastSnapshot(datasetId?: string) {
     changed =
       JSON.stringify(prior?.slots) !== JSON.stringify(raw.slots) ||
       prior?.modelVersion !== raw.modelVersion;
+  if (inputsStale) raw.warnings.push('INPUT_REFRESH_FAILED');
   await databaseWrite(() =>
     db.forecastSnapshot.create({
       data: {
@@ -175,7 +181,7 @@ export async function retrainForecast() {
   if (config.MOCK_MODE) throw new Error('Training requires real mode.');
   const row = await databaseWrite(() => db.forecastRun.create({ data: { kind: 'training' } }));
   try {
-    await collectCurrentForecastInputs();
+    const inputs = await collectCurrentForecastInputs();
     const dataset = await exportForecastDataset(),
       reply = await forecastService('/train', trainingReply.parse, { datasetId: dataset.id }),
       deadline = Date.now() + 45 * 60000;
@@ -193,7 +199,7 @@ export async function retrainForecast() {
       if (status.status === 'succeeded') {
         if (!status.version || !status.artifactHash) throw new Error('INVALID_TRAINING_RESULT');
         const result = await registerForecastVersion(status.version, status.artifactHash);
-        await refreshForecastSnapshot(dataset.id);
+        await refreshForecastSnapshot(dataset.id, inputs.stale);
         await databaseWrite(() =>
           db.forecastRun.update({
             where: { id: row.id },

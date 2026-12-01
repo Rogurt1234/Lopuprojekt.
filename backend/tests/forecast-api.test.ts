@@ -112,6 +112,34 @@ it('publishes accuracy only in explicit mock mode and identifies the fixture', a
   expect(data.metrics).toHaveLength(7);
   expect(data.warnings).toContain('MOCK_FIXTURE_NOT_BACKTEST_EVIDENCE');
 });
+it('uses a received official interval even before the conservative historical publication cutoff', async () => {
+  const { DateTime } = await import('luxon');
+  const at = DateTime.now().setZone('Europe/Tallinn').startOf('day').plus({ days: 2 }).toUTC();
+  const id = 'received-official-interval';
+  await db.forecastObservation.create({
+    data: {
+      id,
+      provider: 'elering-prices',
+      kind: 'price',
+      area: 'EE',
+      pointId: '',
+      validAt: at.toJSDate(),
+      to: at.plus({ hours: 1 }).toJSDate(),
+      availableAt: at.toJSDate(),
+      provenance: 'historical-final',
+      values: { price: -12 },
+      origin: 'real',
+    },
+  });
+  try {
+    const data = await getElectricityForecast(7, undefined, false);
+    const official = data.slots.find((slot) => Date.parse(slot.from) === +at)!;
+    expect(official.source).toBe('official');
+    expect([official.p10, official.p50, official.p90]).toEqual([-12, -12, -12]);
+  } finally {
+    await db.forecastObservation.delete({ where: { id } });
+  }
+});
 it.each(['et', 'en', 'ru'])(
   'builds a complete numeric template summary in %s',
   async (language) => {

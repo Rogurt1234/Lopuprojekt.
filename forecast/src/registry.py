@@ -5,11 +5,15 @@ from __future__ import annotations
 import gzip
 import json
 import os
+from datetime import datetime
 from pathlib import Path
 
 import numpy as np
 
 from .evaluation import admission, errors
+from .features import UTC, FeatureBuilder
+from .inference import cached_artifact, cached_book
+from .model import point_and_risk
 
 
 def _read_backtest(root: Path, version: str) -> dict:
@@ -23,7 +27,7 @@ def paired_recent_comparison(
     root: Path, candidate: str, incumbent: str, horizon: int
 ) -> dict:
     new, old = _read_backtest(root, candidate), _read_backtest(root, incumbent)
-    cutoff = max(new["target"]) - 30 * 86400
+    cutoff = max(new["target"]) + 3600 - 30 * 86400
     previous = {
         (origin, target, int(h)): i
         for i, (origin, target, h) in enumerate(
@@ -38,17 +42,60 @@ def paired_recent_comparison(
         )
         if (origin, target, int(h)) in previous
     ]
-    if len(pairs) < 20 * 24:
+    actual = [new["y"][i] for i, _ in pairs]
+    predicted = [new["p50"][i] for i, _ in pairs]
+    retained = [old["p50"][j] for _, j in pairs]
+    yesterday = [new["yesterday"][i] for i, _ in pairs]
+    week = [new["week"][i] for i, _ in pairs]
+    directory = root / "models" / incumbent
+    completed = (directory / "backtest.json.gz").stat().st_mtime
+    replay = [
+        i
+        for i, (origin, target, h) in enumerate(
+            zip(new["origin"], new["target"], new["horizon"], strict=True)
+        )
+        if int(h) == horizon
+        and target >= cutoff
+        and origin > completed
+        and (origin, target, int(h)) not in previous
+    ]
+    if replay:
+        new_report = json.loads(
+            (root / "models" / candidate / "report.json").read_text(encoding="utf-8")
+        )
+        builder = FeatureBuilder(
+            cached_book(root / "datasets" / (new_report["datasetId"] + ".jsonl"))
+        )
+        x = np.array(
+            [
+                builder.build(
+                    datetime.fromtimestamp(new["origin"][i], UTC),
+                    datetime.fromtimestamp(new["target"][i], UTC),
+                    horizon,
+                )[0]
+                for i in replay
+            ],
+            dtype=np.float32,
+        )
+        models, _ = cached_artifact(directory)
+        frozen, _ = point_and_risk(models, x)
+        for i, value in zip(replay, frozen, strict=True):
+            actual.append(new["y"][i])
+            predicted.append(new["p50"][i])
+            retained.append(float(value))
+            yesterday.append(new["yesterday"][i])
+            week.append(new["week"][i])
+    if len(actual) < 20 * 24:
         return {"comparable": False, "reason": "INSUFFICIENT_PAIRED_RECENT_ORIGINS"}
-    ni, oi = np.array(pairs).T
-    actual = np.array(new["y"])[ni]
-    candidate_error = errors(actual, np.array(new["p50"])[ni])
-    old_error = errors(actual, np.array(old["p50"])[oi])
-    b1 = errors(actual, np.array(new["yesterday"])[ni])
-    b7 = errors(actual, np.array(new["week"])[ni])
+    actual = np.array(actual)
+    candidate_error = errors(actual, np.array(predicted))
+    old_error = errors(actual, np.array(retained))
+    b1 = errors(actual, np.array(yesterday))
+    b7 = errors(actual, np.array(week))
     return {
         "comparable": True,
-        "samples": len(pairs),
+        "samples": len(actual),
+        "replayedSamples": len(replay),
         "candidate": candidate_error,
         "incumbent": old_error,
         "candidateRegressed": any(

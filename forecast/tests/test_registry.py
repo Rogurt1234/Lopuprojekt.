@@ -1,4 +1,7 @@
 import json
+import os
+
+import numpy as np
 
 from src import registry
 from src.registry import activate
@@ -66,3 +69,56 @@ def test_worse_paired_recent_error_rolls_back_without_mutating_active_artifacts(
     result = activate(tmp_path, "new")
     assert result["rejectionReasons"] == {"1": "AUTO_ROLLBACK_RECENT_REGRESSION"}
     assert json.loads((tmp_path / "active.json").read_text()) == old
+
+
+def test_recent_comparison_replays_only_origins_after_the_frozen_model_was_available(
+    tmp_path, monkeypatch
+):
+    directory = tmp_path / "models/old"
+    directory.mkdir(parents=True)
+    artifact = directory / "backtest.json.gz"
+    artifact.write_bytes(b"")
+    os.utime(artifact, (1000, 1000))
+    candidate = tmp_path / "models/new"
+    candidate.mkdir()
+    (candidate / "report.json").write_text(json.dumps({"datasetId": "data"}))
+    n = 500
+    rows = {
+        "origin": list(range(1000, 1000 + n)),
+        "target": list(range(10000, 10000 + n)),
+        "horizon": [1] * n,
+        "y": [0] * n,
+        "p50": [1] * n,
+        "yesterday": [3] * n,
+        "week": [4] * n,
+    }
+    old = {key: [] for key in rows}
+    monkeypatch.setattr(
+        registry,
+        "_read_backtest",
+        lambda root, version: rows if version == "new" else old,
+    )
+    origins = []
+
+    class Builder:
+        def __init__(self, book):
+            pass
+
+        def build(self, origin, target, horizon):
+            origins.append(origin.timestamp())
+            return [0.0], 0, 0
+
+    monkeypatch.setattr(registry, "FeatureBuilder", Builder)
+    monkeypatch.setattr(registry, "cached_book", lambda path: object())
+    monkeypatch.setattr(registry, "cached_artifact", lambda path: ({}, {}))
+    monkeypatch.setattr(
+        registry,
+        "point_and_risk",
+        lambda models, x: (np.full(len(x), 2.0), np.zeros(len(x))),
+    )
+    result = registry.paired_recent_comparison(tmp_path, "new", "old", 1)
+    assert result["samples"] == result["replayedSamples"] == 499
+    assert min(origins) > 1000
+    assert result["candidate"]["mae"] == 1
+    assert result["incumbent"]["mae"] == 2
+    assert result["candidateRegressed"] is False

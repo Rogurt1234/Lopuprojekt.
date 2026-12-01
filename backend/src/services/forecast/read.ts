@@ -97,7 +97,12 @@ export async function getElectricityForecast(days = 7, userId?: string, refreshO
     missingDates,
     warnings: [...new Set(warnings)],
     updatedAt: raw?.generatedAt ?? new Date().toISOString(),
-    stale: officialStale || expired || refreshFailed || priceStatus?.available === false,
+    stale:
+      officialStale ||
+      expired ||
+      refreshFailed ||
+      priceStatus?.available === false ||
+      Boolean(raw?.warnings.includes('INPUT_REFRESH_FAILED')),
   });
 }
 export function emptyForecastMetrics(): ForecastMetric[] {

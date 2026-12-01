@@ -379,3 +379,24 @@ See [the HA package](../device/homeassistant/README.md) for automatic-switch hel
 Jobs `home-refresh` (30 seconds), `home-actions` (5 seconds), `automation-plans` (each minute, including after day-ahead publication) and `home-retention` (03:25 Tallinn) use the existing distributed leases and `JobRun` log. Refresh snapshots become stale after 90 seconds. Private `home.updated`/`automation.updated` streams carry no tokens. The device command lease is 60 seconds; execution has a 45-second bound, and retries retain the original absolute ON expiry. Long meter gaps retain known kWh but leave monetary savings unavailable. Short power samples integrate measured watts; declared load power is used only for projections.
 
 Migration `20261201010000_smart_home` is supplied for SQLite and PostgreSQL. All 28 new routes are in [CONTRACT.md](../CONTRACT.md), [OpenAPI](openapi.json) and [curl examples](API_EXAMPLES.md). `dev:mock` seeds `v8-home.json` and executes fixture commands only in that isolated launcher. Real mode never substitutes simulated states. `/health` includes aggregate HA/Shelly availability without disclosing owners or instance URLs.
+
+## Electricity forecast (v9)
+
+Run migrations, then start the private [Python service](../forecast/README.md). `setup:real` generates a private `FORECAST_SERVICE_TOKEN` if missing; set the same value in the service environment. `FORECAST_SERVICE_URL` defaults to `http://127.0.0.1:8010`; `FORECAST_DATA_DIR=../forecast/var` is the shared dataset/model directory. The service must not be exposed through the public proxy. The Docker Compose service shares a persistent volume with the API, uses the same UID and has no published host port. Include that volume in backups. Docker deployment has not been exercised on this Windows host.
+
+`FORECAST_ENABLED=true` enables jobs; `FORECAST_BACKFILL_START=2023-12-01` sets the resumable collection start. External calls use `FORECAST_HTTP_TIMEOUT_MS=60000` and a minimum `FORECAST_WEATHER_INTERVAL_MS=2500`; archived single runs always wait at least 15 seconds. Optional free `ENTSOE_TOKEN` and `FINGRID_API_KEY` unlock otherwise absent datasets. Free hosted Open-Meteo access is noncommercial; arrange separately permitted access for a commercial installation. See [FORECAST.md](../FORECAST.md) for verified endpoints, attribution, measured accuracy and data gaps.
+
+```sh
+node --import tsx scripts/forecast-collect.ts --from 2023-12-01 --to 2026-12-01 --kinds prices,system,capacity,weather,calendar,entsoe,fingrid
+node --import tsx scripts/forecast-collect.ts --from 2026-04-03 --to 2026-12-01 --kinds weather-runs
+node --import tsx scripts/forecast-run.ts --action train
+node --import tsx scripts/forecast-run.ts --action refresh
+```
+
+The compiled production equivalents are `node dist/scripts/forecast-collect.js ...` and `node dist/scripts/forecast-run.js ...`. Collection keeps per-chunk checkpoints. A partial failure retains real records, marks source health unavailable and is visible at authenticated `GET /admin/forecast`. Missing credentials or historical forecasts do not produce synthetic training data. The training job records dataset IDs, selected versions and rejection decisions in `ForecastRun`, with the distributed scheduler entry in `JobRun`.
+
+Jobs use UTC: collection daily 09:00, snapshot refresh hourly at :05, retraining Sunday 03:00, change notices every five minutes and retention daily 03:45. Refresh/retrain first fetch the latest published prices and latest conservatively available original weather run. Snapshots expire after two hours and are omitted after 24 hours; versioned source data and model artifacts are retained. The API remains usable with official prices when the private service fails. Forecast-only automatic switching is forbidden.
+
+Deadline rules use `planning:"deadline"`, an ISO `deadline` within seven days and explicit `allowForecast:true` to plan beyond publication. A single remaining task is optimized across all days; daily views slice it without duplicating energy. Observed ON runtime counts toward completion. Official publication and forecast changes invalidate device plans and re-plan rules. An unavailable optimizer can preserve an official daily minimum but reports a partial plan. Forecast estimates never become measured savings. Change notifications require opt-in at `/me/forecast-settings`; no live push provider is required for in-app notifications.
+
+The seven new public operations and every curl example are in [API_EXAMPLES.md](API_EXAMPLES.md). Run `npm run audit:api` against the real server, `npm run test:coverage`, and `python -m pytest -q` in `/forecast`. Forecast fixtures, including deadline plans and the new `electricity-week` device scene, are restricted to `npm run dev:mock`.

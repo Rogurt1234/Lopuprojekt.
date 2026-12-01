@@ -4,7 +4,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 && rm 
 WORKDIR /app
 COPY requirements.txt ./
 RUN pip install --no-cache-dir --require-hashes -r requirements.txt
-RUN useradd --uid 10001 --create-home hommik && mkdir /data && chown hommik /data
+RUN useradd --uid 1000 --create-home hommik && mkdir /data && chown hommik /data
 COPY src ./src
 USER hommik
 EXPOSE 8010

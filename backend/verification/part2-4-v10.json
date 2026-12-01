@@ -1,0 +1,11 @@
+{
+  "part": "2.4",
+  "contract": "v10",
+  "tests": { "passed": 59, "failed": 0 },
+  "sources": "upstreams-v10.json",
+  "gaps": [
+    "Polymarket timeout; explicitly attributed Manifold alternative",
+    "No commercial commodity entitlement configured"
+  ],
+  "fullPartTwoQualificationComplete": false
+}

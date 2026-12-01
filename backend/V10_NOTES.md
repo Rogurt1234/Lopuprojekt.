@@ -148,6 +148,14 @@ Agent 7.1.0 coalesces refreshes, rejects overtaken feed responses, preserves usa
 
 Validation: 46 focused SQLite checks passed across the new display, clustering, existing v5–v7 and final-price suites; the new display/clustering suites passed 12 checks on PostgreSQL 17. Agent tests passed 36/36 and device checks covered 55 files with no hardware commands. Type checking, lint and build passed; OpenAPI was regenerated for the same 220 operations. Full Part 2 qualification follows all numbered Part 2 items, as requested.
 
+## Part 2.4 completed
+
+Verified the existing official ECB/Fed/BoE rates and calendars, four explicitly labelled commodity futures, single-series Eurostat EE/EU observations and read-only prediction adapters. The December source probe covers these APIs; Polymarket timed out, so the separately credited configured Manifold alternative remains necessary. Commercial mode correctly disables the unlicensed commodity adapter. No paid entitlement or Polymarket availability is asserted.
+
+Fixed per-row prediction validation: malformed JSON or fields previously discarded the whole Polymarket response. Both adapters now skip malformed individual rows, closed/inactive or non-binary markets, invalid probabilities, impossible timestamps and seven-day changes outside [-1,1]. Existing exact response shapes and explicit mocks remain compatible. The new synthetic fixture tests malformed neighbours around a valid row; no fixture is imported into production services.
+
+Validation: 59 tests passed across the new parser/calendar regressions, original provider/unit suites and commercial market policy. They cover official calendar parsing, unknown dates, futures units, Eurostat single-series selection/null observations, cached fallbacks and provider restrictions. Full Part 2 audit/tests follow the remaining items.
+
 ## Part 2.3 completed
 
 Country profiles, indicators, capital weather, EUR rates, country events/layers, Statistics Estonia and MFA source handling already existed. Responses now select Estonian, English or Russian labels for the country, capital, currencies, languages, indicators and WMO conditions. Explicit query language takes precedence over the account preference and Estonian default. Source text is preserved; embedded event/article locations follow the selected language. Seed reference data retains ISO language codes for reproducible CLDR labels; its source hash and attribution are recorded in `country-locales-v10.json`.

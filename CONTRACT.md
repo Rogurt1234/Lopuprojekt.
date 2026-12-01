@@ -112,6 +112,10 @@ The existing free country-reference replacement for deprecated REST Countries re
 
 Country event selection applies its country predicate before ranking/limits. Timelines similarly filter country/time in the database before fetching one extra matching record to determine truncation; unrelated high-volume countries cannot exhaust a global candidate cap. Matching retains all mentioned-country tags, not only the primary country. SQLite and PostgreSQL use equivalent bound JSON predicates.
 
+### Part 2.4: signal validation
+
+Existing `/signals/central-banks`, `/signals/commodities`, `/signals/macro?region=ee|eu` and `/signals/predictions` shapes remain unchanged. Prediction parsers skip malformed individual rows, closed/inactive or non-binary markets, invalid probabilities and out-of-range seven-day changes; an invalid JSON string in one market cannot discard valid markets. `change7d` is an absolute probability difference in [-1,1], not percent. Neither provider emits trading links. Manifold is an explicitly attributed informational alternative when selected or when Polymarket has no usable data; its odds must not be labelled Polymarket. No licensed commercial commodity feed is configured, so commercial mode keeps commodity values unavailable. Missing official meeting dates remain null.
+
 ## v9: Estonian electricity forecasts
 
 Recorded before v9 fixtures and implementation. Existing v8 paths remain valid. All new public JSON responses include `updatedAt:Timestamp` and `stale:boolean`, and use the existing error envelope/status rules. Forecasts are estimates, never market publications. Prices and uncertainty are spot EUR/MWh excluding VAT unless a field explicitly says final cents/kWh. No forecast fixture or synthetic training observation is served in real mode.

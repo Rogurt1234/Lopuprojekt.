@@ -1,5 +1,10 @@
 # Hommik v10 frontend work
 
+## V10 — signals
+
+- Use `/signals/central-banks`, `/signals/commodities`, `/signals/macro?region=ee|eu` and `/signals/predictions`. Show rate ranges and official next-meeting dates; null means unpublished/unavailable. Preserve commodity currency/unit (wheat is US cents/bushel), observation dates and stale flags. Commercial mode can disable these development commodity sources.
+- Display predictions as informational only, with the returned provider attribution. Manifold observations are not Polymarket odds. Probability is a fraction; `change7d` is an absolute difference (multiply by 100 for percentage points). Do not add trading links. Present EE/EU macro series with the returned monthly/quarterly periods and null gaps.
+
 ## V10 — country pages
 
 - Request `GET /countries/:iso2?language=et|en|ru` and `/countries/:iso2/timeline?from=&to=&limit=&language=` with the active language in query keys. Use the returned `name`, localized capital/currency/language/indicator labels and weather `description`. Source article text remains unchanged; event/article locations are localized. Explicit language overrides the account preference; guests default to Estonian.

@@ -1,0 +1,218 @@
+{
+  "checkedAt": "2026-12-01T16:50:36.731Z",
+  "contract": "v9",
+  "node": "v24.21.0",
+  "runtime": {
+    "mode": "real",
+    "database": "ok",
+    "jobsEnabled": true
+  },
+  "checks": {
+    "sqlite": {
+      "command": "npm run test:coverage",
+      "passed": 518,
+      "skipped": 2
+    },
+    "postgres": {
+      "command": "Full Vitest suite on isolated PostgreSQL 17",
+      "passed": 515,
+      "skipped": 1
+    },
+    "postgresExport": {
+      "command": "PostgreSQL export/collection/refresh regressions",
+      "passed": 13,
+      "skipped": 0
+    },
+    "sqliteExport": {
+      "command": "Final clock-independent collection/export regressions",
+      "passed": 10,
+      "skipped": 0
+    },
+    "python": {
+      "command": "python -m pytest -q",
+      "passed": 19
+    },
+    "device": {
+      "command": "npm --prefix ../device test",
+      "passed": 32
+    },
+    "browser": {
+      "command": "npm run test:e2e",
+      "passed": 4,
+      "scope": "Current local frontend and simulated display; frontend source remains untracked by its owner"
+    },
+    "audit": {
+      "passed": 271,
+      "failed": 0,
+      "operations": 220
+    }
+  },
+  "coverage": {
+    "lines": {
+      "total": 6159,
+      "covered": 5703,
+      "skipped": 0,
+      "pct": 92.59
+    },
+    "statements": {
+      "total": 6888,
+      "covered": 6235,
+      "skipped": 0,
+      "pct": 90.51
+    },
+    "functions": {
+      "total": 1633,
+      "covered": 1512,
+      "skipped": 0,
+      "pct": 92.59
+    },
+    "branches": {
+      "total": 6171,
+      "covered": 4956,
+      "skipped": 0,
+      "pct": 80.31
+    },
+    "branchesTrue": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "training": {
+    "kind": "training",
+    "status": "success",
+    "startedAt": "2026-12-01T16:35:26.698Z",
+    "finishedAt": "2026-12-01T16:42:04.318Z",
+    "details": {
+      "version": "lgbm-20261201T163630Z-beae5c0937",
+      "activeVersion": "lgbm-20261201T151505Z-4c21589f61",
+      "activated": false,
+      "horizons": {
+        "1": "lgbm-20261201T151505Z-4c21589f61",
+        "2": "lgbm-20261201T151505Z-4c21589f61",
+        "3": "lgbm-20261201T151505Z-4c21589f61",
+        "4": "lgbm-20261201T151505Z-4c21589f61",
+        "5": "lgbm-20261201T151505Z-4c21589f61"
+      },
+      "datasetId": "beae5c0937a26ec681ccddd9b5a6e8374530b65fcebf86fa9b1bc3b86d69b62f"
+    }
+  },
+  "model": {
+    "active": "lgbm-20261201T151505Z-4c21589f61",
+    "rejectedCandidate": "lgbm-20261201T163630Z-beae5c0937",
+    "activated": false
+  },
+  "jobs": [
+    {
+      "name": "forecast-changes",
+      "status": "success",
+      "trigger": "cron",
+      "startedAt": "2026-12-01T16:50:00.085Z",
+      "finishedAt": "2026-12-01T16:50:00.376Z",
+      "error": null
+    },
+    {
+      "name": "forecast-changes",
+      "status": "success",
+      "trigger": "cron",
+      "startedAt": "2026-12-01T16:45:00.113Z",
+      "finishedAt": "2026-12-01T16:45:00.208Z",
+      "error": null
+    },
+    {
+      "name": "forecast-changes",
+      "status": "success",
+      "trigger": "cron",
+      "startedAt": "2026-12-01T16:40:00.165Z",
+      "finishedAt": "2026-12-01T16:40:00.258Z",
+      "error": null
+    },
+    {
+      "name": "forecast-train",
+      "status": "success",
+      "trigger": "manual",
+      "startedAt": "2026-12-01T16:35:26.693Z",
+      "finishedAt": "2026-12-01T16:42:04.323Z",
+      "error": null
+    },
+    {
+      "name": "forecast-changes",
+      "status": "success",
+      "trigger": "cron",
+      "startedAt": "2026-12-01T16:35:01.159Z",
+      "finishedAt": "2026-12-01T16:35:01.227Z",
+      "error": null
+    },
+    {
+      "name": "forecast-train",
+      "status": "failed",
+      "trigger": "manual",
+      "startedAt": "2026-12-01T16:32:11.157Z",
+      "finishedAt": "2026-12-01T16:35:24.992Z",
+      "error": "EXPORT_QUERY_PLAN_INTERRUPTED"
+    },
+    {
+      "name": "forecast-changes",
+      "status": "success",
+      "trigger": "cron",
+      "startedAt": "2026-12-01T16:30:00.088Z",
+      "finishedAt": "2026-12-01T16:30:00.293Z",
+      "error": null
+    },
+    {
+      "name": "forecast-changes",
+      "status": "success",
+      "trigger": "cron",
+      "startedAt": "2026-12-01T16:25:00.316Z",
+      "finishedAt": "2026-12-01T16:25:00.386Z",
+      "error": null
+    },
+    {
+      "name": "forecast-changes",
+      "status": "success",
+      "trigger": "cron",
+      "startedAt": "2026-12-01T16:20:00.376Z",
+      "finishedAt": "2026-12-01T16:20:00.476Z",
+      "error": null
+    },
+    {
+      "name": "forecast-changes",
+      "status": "success",
+      "trigger": "cron",
+      "startedAt": "2026-12-01T16:15:00.283Z",
+      "finishedAt": "2026-12-01T16:15:00.353Z",
+      "error": null
+    },
+    {
+      "name": "forecast-changes",
+      "status": "success",
+      "trigger": "cron",
+      "startedAt": "2026-12-01T16:10:00.095Z",
+      "finishedAt": "2026-12-01T16:10:00.304Z",
+      "error": null
+    },
+    {
+      "name": "forecast-changes",
+      "status": "success",
+      "trigger": "cron",
+      "startedAt": "2026-12-01T16:05:00.307Z",
+      "finishedAt": "2026-12-01T16:05:00.836Z",
+      "error": null
+    }
+  ],
+  "forecastSse": {
+    "observed": true,
+    "id": 2381,
+    "origin": "real",
+    "shapeValid": true
+  },
+  "limitations": [
+    "ENTSOE_TOKEN and FINGRID_API_KEY absent",
+    "Original weather-run archive begins April 2026",
+    "Hosted Open-Meteo is noncommercial; Elering commercial redistribution rights not established",
+    "Quantile coverage below nominal 80%",
+    "Docker and physical relays not exercised",
+    "No v9 24-hour soak qualification; earlier v8 baseline soak is separate"
+  ]
+}

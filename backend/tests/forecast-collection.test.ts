@@ -47,7 +47,7 @@ describe('forecast collection provenance and time boundaries', () => {
     );
   });
   it('keeps publication metadata stable for received future prices, avoiding hourly duplicate datasets', () => {
-    const from = new Date('2030-01-02T00:00Z'),
+    const from = new Date(Date.UTC(new Date().getUTCFullYear() + 2, 0, 2)),
       to = new Date(+from + 3600000),
       ts = +from / 1000;
     const data = Object.fromEntries(

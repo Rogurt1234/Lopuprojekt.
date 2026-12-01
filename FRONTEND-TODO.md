@@ -10,6 +10,8 @@
 - Add a device renderer/selector for `electricity-week` (“Nädala elekter”). Its data is exactly the forecast summary response and uses the electricity feature permission. The backend skips it when no complete day exists; it supplies no touchscreen UI code.
 - Administrators can inspect real source gaps, coverage, model versions and runs through `GET /admin/forecast`. Never request or display provider/service secrets.
 
+Use the public accuracy endpoint's active model version. The measured weather candidate was rejected; its lower annual errors must not be shown as deployed accuracy. An official-only selection can have `engine:unavailable` because no forecast slot contributes; use `available` and the slot sources when deciding whether prices exist.
+
 These paths use `/api/v1`; curl examples are in `backend/API_EXAMPLES.md`. The current frontend remains local and untracked; its owner must commit it before CI can check it out.
 
 ## Calendars, family and reminders

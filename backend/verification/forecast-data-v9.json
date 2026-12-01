@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-01T15:20:35.029Z",
+  "checkedAt": "2026-12-01T16:43:12.470Z",
   "datasets": [
     {
       "kind": "calendar",
@@ -98,6 +98,34 @@
       "rows": 26304,
       "from": "2023-12-01T00:00:00.000Z",
       "to": "2026-12-01T00:00:00.000Z"
+    },
+    {
+      "kind": "weather-forecast",
+      "area": "EE",
+      "rows": 209952,
+      "from": "2026-04-03T00:00:00.000Z",
+      "to": "2026-12-10T00:00:00.000Z"
+    },
+    {
+      "kind": "weather-forecast",
+      "area": "FI",
+      "rows": 209952,
+      "from": "2026-04-03T00:00:00.000Z",
+      "to": "2026-12-10T00:00:00.000Z"
+    },
+    {
+      "kind": "weather-forecast",
+      "area": "LT",
+      "rows": 52488,
+      "from": "2026-04-03T00:00:00.000Z",
+      "to": "2026-12-10T00:00:00.000Z"
+    },
+    {
+      "kind": "weather-forecast",
+      "area": "LV",
+      "rows": 52488,
+      "from": "2026-04-03T00:00:00.000Z",
+      "to": "2026-12-10T00:00:00.000Z"
     }
   ],
   "sources": [
@@ -106,8 +134,8 @@
       "name": "Elering day-ahead prices",
       "configured": true,
       "available": true,
-      "lastAttemptAt": "2026-12-01T15:14:05.210Z",
-      "lastSuccessAt": "2026-12-01T15:14:05.210Z",
+      "lastAttemptAt": "2026-12-01T16:35:26.813Z",
+      "lastSuccessAt": "2026-12-01T16:35:26.813Z",
       "lastError": null,
       "attribution": "Elering / Nord Pool",
       "licenseUrl": "https://dashboard.elering.ee/",
@@ -189,9 +217,9 @@
       "id": "weather-runs",
       "name": "Open-Meteo original GFS forecasts",
       "configured": true,
-      "available": false,
-      "lastAttemptAt": null,
-      "lastSuccessAt": null,
+      "available": true,
+      "lastAttemptAt": "2026-12-01T16:32:12.372Z",
+      "lastSuccessAt": "2026-12-01T16:32:12.372Z",
       "lastError": null,
       "attribution": "Open-Meteo / NOAA GFS — CC BY 4.0",
       "licenseUrl": "https://open-meteo.com/en/docs/single-runs-api",
@@ -216,17 +244,73 @@
   ],
   "runs": [
     {
-      "id": "cmx4tzv4n0001ig3k8tuvadoz",
+      "id": "cmx4x4g3x0002igkoxevcoxbp",
       "kind": "collection",
       "status": "success",
-      "startedAt": "2026-12-01T15:07:54.071Z",
-      "finishedAt": "2026-12-01T15:17:31.989Z",
+      "startedAt": "2026-12-01T16:35:26.733Z",
+      "finishedAt": "2026-12-01T16:35:27.450Z",
       "error": null,
       "details": {
-        "written": 1029636,
+        "written": 1136,
         "skipped": 0,
         "failed": []
       }
+    },
+    {
+      "id": "cmx4x4g2y0001igkolktf3j5z",
+      "kind": "training",
+      "status": "success",
+      "startedAt": "2026-12-01T16:35:26.698Z",
+      "finishedAt": "2026-12-01T16:42:04.318Z",
+      "error": null,
+      "details": {
+        "version": "lgbm-20261201T163630Z-beae5c0937",
+        "activeVersion": "lgbm-20261201T151505Z-4c21589f61",
+        "activated": false,
+        "horizons": {
+          "1": "lgbm-20261201T151505Z-4c21589f61",
+          "2": "lgbm-20261201T151505Z-4c21589f61",
+          "3": "lgbm-20261201T151505Z-4c21589f61",
+          "4": "lgbm-20261201T151505Z-4c21589f61",
+          "5": "lgbm-20261201T151505Z-4c21589f61"
+        },
+        "datasetId": "beae5c0937a26ec681ccddd9b5a6e8374530b65fcebf86fa9b1bc3b86d69b62f"
+      }
+    },
+    {
+      "id": "cmx4x09sy0003igs0q0ufkemk",
+      "kind": "collection",
+      "status": "success",
+      "startedAt": "2026-12-01T16:32:11.939Z",
+      "finishedAt": "2026-12-01T16:32:28.091Z",
+      "error": null,
+      "details": {
+        "written": 2160,
+        "skipped": 0,
+        "failed": []
+      }
+    },
+    {
+      "id": "cmx4x09880002igs0ym2k31o8",
+      "kind": "collection",
+      "status": "success",
+      "startedAt": "2026-12-01T16:32:11.193Z",
+      "finishedAt": "2026-12-01T16:32:11.924Z",
+      "error": null,
+      "details": {
+        "written": 1136,
+        "skipped": 0,
+        "failed": []
+      }
+    },
+    {
+      "id": "cmx4x097d0001igs0rfc4sf6a",
+      "kind": "training",
+      "status": "failed",
+      "startedAt": "2026-12-01T16:32:11.162Z",
+      "finishedAt": "2026-12-01T16:35:24.966Z",
+      "error": "EXPORT_QUERY_PLAN_INTERRUPTED",
+      "details": null
     }
   ],
   "checkpoints": [
@@ -250,10 +334,10 @@
     },
     {
       "_count": {
-        "_all": 40
+        "_all": 41
       },
       "_sum": {
-        "rows": 227928
+        "rows": 229064
       },
       "kind": "prices"
     },
@@ -274,6 +358,15 @@
         "rows": 263040
       },
       "kind": "weather"
+    },
+    {
+      "_count": {
+        "_all": 243
+      },
+      "_sum": {
+        "rows": 524880
+      },
+      "kind": "weather-runs"
     }
   ]
 }

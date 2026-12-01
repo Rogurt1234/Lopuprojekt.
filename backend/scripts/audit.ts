@@ -220,7 +220,10 @@ async function call(
   const milliseconds = Math.round(performance.now() - started),
     slowPreview = path.split('?')[0] === '/api/v1/onboarding/preview' && milliseconds >= 300;
   rows.push({
-    endpoint: `${method} ${path}`,
+    endpoint: `${method} ${path}`.replace(
+      /([?&](?:token|code|secret|key|state|signature|sig)=)[^&\s]*/gi,
+      '$1[redacted]',
+    ),
     status,
     ...details,
     milliseconds,

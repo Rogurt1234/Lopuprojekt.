@@ -136,7 +136,6 @@ def activate(root: Path, version: str) -> dict:
         return {**old, "rejectedCandidate": version, "rejectionReasons": rollback}
     for h in range(1, 8):
         key = str(h)
-        incumbent = old["horizons"].get(key)
         if h not in allowed:
             decisions[key] = reasons.get(key, "NOT_QUALIFIED")
             # A fresh failed benchmark falls back to the validated baseline.

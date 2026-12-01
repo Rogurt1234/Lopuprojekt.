@@ -20,16 +20,16 @@ Export prices from `backend` with `node --import tsx scripts/forecast-export.ts`
 
 The private API uses strict JSON bodies and `Authorization: Bearer <FORECAST_SERVICE_TOKEN>`:
 
-| Route | Request / response |
-| --- | --- |
-| GET /health | Public liveness with status; no data. |
-| GET /ready | Public ready, modelLoaded and training booleans. |
-| POST /train | A SHA-256 datasetId returns jobId and queued status (202); 409 while busy. |
-| GET /training/:jobId | Queued/running status, completed version/artifactHash/report, or a safe failure code. The Node ForecastRun is the durable record. |
-| POST /models/activate | A version returns the selected baselineVersion, horizons, decisions, warnings and deployed metrics. Failed comparisons retain the incumbent bundle. |
-| POST /predict | A datasetId returns hourly quantile slots, engine, modelVersion, generatedAt and warnings. Spot EUR/MWh; Node applies user tariffs and official overrides. 503 before evaluation. |
-| POST /plan | Final-price quarter-slot arrays, groups/minima, remaining count and runtime bounds documented in CONTRACT v9 return status, selected indices, objective and reason. Two-second exact SciPy/HiGHS solve; independently checked in Node. |
-| GET /accuracy | Selected active manifest and deployed public report. |
+| Route                 | Request / response                                                                                                                                                                                                                     |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| GET /health           | Public liveness with status; no data.                                                                                                                                                                                                  |
+| GET /ready            | Public ready, modelLoaded and training booleans.                                                                                                                                                                                       |
+| POST /train           | A SHA-256 datasetId returns jobId and queued status (202); 409 while busy.                                                                                                                                                             |
+| GET /training/:jobId  | Queued/running status, completed version/artifactHash/report, or a safe failure code. The Node ForecastRun is the durable record.                                                                                                      |
+| POST /models/activate | A version returns the selected baselineVersion, horizons, decisions, warnings and deployed metrics. Failed comparisons retain the incumbent bundle.                                                                                    |
+| POST /predict         | A datasetId returns hourly quantile slots, engine, modelVersion, generatedAt and warnings. Spot EUR/MWh; Node applies user tariffs and official overrides. 503 before evaluation.                                                      |
+| POST /plan            | Final-price quarter-slot arrays, groups/minima, remaining count and runtime bounds documented in CONTRACT v9 return status, selected indices, objective and reason. Two-second exact SciPy/HiGHS solve; independently checked in Node. |
+| GET /accuracy         | Selected active manifest and deployed public report.                                                                                                                                                                                   |
 
 Bodies are bounded to 4 KB (32 KB for `/plan`); dataset IDs and version names cannot select arbitrary filesystem paths. Run one worker: the single training lock and model activation manifest are process-scoped. The Node distributed lease elects one retraining job. Inference is limited to two concurrent calls. Keep the service behind the backend's authenticated internal connection, not a browser.
 

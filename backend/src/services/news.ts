@@ -463,6 +463,7 @@ export async function getNews(
   userId?: string,
   options: {
     cacheOnly?: boolean;
+    candidateLimit?: number;
     preferences?: PreferencesDocument;
     boost?: (article: RankArticle) => number;
   } = {},
@@ -593,7 +594,9 @@ export async function getNews(
       const candidates = await db.article.findMany({
         where,
         orderBy: [{ publishedAt: 'desc' }, { id: 'desc' }],
-        take: 2000,
+        take: options.cacheOnly
+          ? Math.min(2000, Math.max(query.limit, options.candidateLimit ?? 2000))
+          : 2000,
         include: {
           source: true,
           saved: { where: { userId: userId ?? '' }, select: { userId: true } },

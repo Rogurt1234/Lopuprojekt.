@@ -1,0 +1,80 @@
+{
+  "recordedAt": "2026-12-01T18:26:58.297Z",
+  "part": 1,
+  "contract": "v10",
+  "sqlite": {
+    "passed": 717,
+    "skipped": 2,
+    "durationSeconds": 539.38,
+    "command": "npm run test:coverage",
+    "skips": [
+      "PostgreSQL advisory-lock case (passed on PostgreSQL)",
+      "Opt-in live upstream case (passed separately)"
+    ]
+  },
+  "postgresql": {
+    "passed": 718,
+    "skipped": 1,
+    "durationSeconds": 431.77,
+    "command": "vitest run with PostgreSQL 17 and provider-specific generated client",
+    "skips": [
+      "Opt-in live upstream case (passed separately)"
+    ]
+  },
+  "coverage": {
+    "lines": 92.68,
+    "statements": 90.68,
+    "functions": 92.58,
+    "branches": 80.6,
+    "thresholdPercent": 80
+  },
+  "liveUpstream": {
+    "passed": 1,
+    "command": "npm run test:live"
+  },
+  "browser": {
+    "passed": 4,
+    "failed": 0,
+    "flaky": 0,
+    "durationMs": 15582.93,
+    "command": "npm run test:e2e",
+    "frontend": "Current local frontend; no frontend code changed"
+  },
+  "device": {
+    "passed": 32,
+    "filesChecked": 54,
+    "commands": [
+      "npm test",
+      "npm run check"
+    ],
+    "physicalHardwareTested": false
+  },
+  "forecast": {
+    "passed": 19,
+    "commands": [
+      "python -m pytest -q",
+      "ruff check .",
+      "ruff format --check ."
+    ],
+    "formattedFiles": 18,
+    "warnings": [
+      "Existing Starlette TestClient httpx deprecation"
+    ]
+  },
+  "staticChecks": {
+    "lint": "pass",
+    "build": "pass"
+  },
+  "audit": {
+    "passed": 271,
+    "failed": 0,
+    "complete": true,
+    "operations": 220,
+    "mode": "real",
+    "report": "audit-v10-part1.md"
+  },
+  "soak": {
+    "qualifiesThisRevision": false,
+    "reason": "The earlier running soak uses frozen pre-v10 code. A new complete soak is required after Part 3 code freeze."
+  }
+}

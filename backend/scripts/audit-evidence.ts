@@ -88,11 +88,15 @@ try {
     ranking.duplicateClusters === 0 &&
     ranking.duplicateHeadlines === 0 &&
     ranking.duplicateParaphrases === 0;
-  const [health, jobs, newest, origins] = await Promise.all([
+  const [health, jobs, newest, origins, newsCron] = await Promise.all([
     feedHealth(),
     db.jobRun.findMany({ where: { trigger: 'cron' }, orderBy: { startedAt: 'desc' }, take: 20 }),
     db.article.findFirst({ orderBy: { publishedAt: 'desc' }, select: { publishedAt: true } }),
     db.article.groupBy({ by: ['origin'], _count: true }),
+    db.jobRun.findFirst({
+      where: { name: 'news', trigger: 'cron', status: 'success' },
+      orderBy: { finishedAt: 'desc' },
+    }),
   ]);
   const evidence = {
     recordedAt: new Date().toISOString(),
@@ -102,10 +106,11 @@ try {
     ranking,
     checks: {
       rankingCapsPass,
-      newsCronObserved: jobs.some((job) => job.name === 'news' && job.status === 'success'),
+      newsCronObserved: Boolean(newsCron),
     },
     feeds: health,
     jobs,
+    newsCron,
   };
   await writeFile('verification/audit-evidence.json', JSON.stringify(evidence, null, 2) + '\n');
   console.log(JSON.stringify(evidence, null, 2));

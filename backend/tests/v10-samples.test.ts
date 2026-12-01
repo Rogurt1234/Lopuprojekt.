@@ -64,6 +64,33 @@ it('returns weather and currency in an enabled onboarding preview and respects d
   expect(disabled.body.weather).toBeNull();
   expect(network).not.toHaveBeenCalled();
 });
+it('bounds preview news reads without saving a ranking or ignoring draft suppressions', async () => {
+  const articleRead = vi.spyOn(db.article, 'findMany');
+  try {
+    const before = await db.newsRanking.count();
+    const response = await request(app)
+      .post('/api/v1/onboarding/preview')
+      .send({
+        preferences: {
+          features: { enabled: ['news'], hidden: [] },
+          news: { mutedKeywords: ['taastuvenergia'] },
+        },
+      })
+      .expect(200);
+    expect(articleRead.mock.calls.some(([query]) => query?.take === 200)).toBe(true);
+    expect(response.body.news.items.length).toBeGreaterThan(0);
+    expect(response.body.news.items.length).toBeLessThanOrEqual(5);
+    expect(
+      response.body.news.items.every(
+        (article: { title: string }) => !article.title.includes('taastuvenergia'),
+      ),
+    ).toBe(true);
+    expect(await db.newsRanking.count()).toBe(before);
+    expect(network).not.toHaveBeenCalled();
+  } finally {
+    articleRead.mockRestore();
+  }
+});
 it('uses only the requesting account’s own stored digest as a sample', async () => {
   const user = await db.user.create({
     data: { email: 'v10-samples@hommik.test', displayName: 'Test', passwordHash: 'test-only' },

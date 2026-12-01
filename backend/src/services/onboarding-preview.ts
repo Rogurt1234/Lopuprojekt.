@@ -16,7 +16,11 @@ export async function onboardingPreview(
     now = new Date(),
     [news, weather, slot, markets, currency] = await Promise.all([
       enabled.includes('news')
-        ? getNews({ limit: 5, sort: 'top' }, undefined, { cacheOnly: true, preferences })
+        ? getNews({ limit: 5, sort: 'top' }, undefined, {
+            cacheOnly: true,
+            candidateLimit: 200,
+            preferences,
+          })
         : null,
       enabled.includes('weather')
         ? sampleCache(`weather:${preferences.city.id}`, false, weatherDataSchema)

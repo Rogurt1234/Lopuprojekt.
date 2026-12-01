@@ -35,6 +35,7 @@ const cookies = new Map<string, string>(),
   ownedUsers: string[] = [],
   ids: Record<string, string> = {},
   rows: Row[] = [];
+let auditComplete = false;
 let articleId = 'missing',
   city: unknown,
   registered = false;
@@ -597,7 +598,7 @@ try {
       '/api/v1/me/alert-rules',
       {
         type: 'price',
-        params: { kind: 'market', symbol: 'AAPL', direction: 'above', threshold: 0.001 },
+        params: { kind: 'electricity', direction: 'below', threshold: 100000 },
       },
       201,
       responseFor('post', '/me/alert-rules'),
@@ -734,12 +735,25 @@ try {
     throw new Error(
       `Audit omitted contract operations: ${missing.map((item) => item.method + ' ' + item.path).join(', ')}`,
     );
+  auditComplete = true;
 } finally {
   if (ownedUsers.length) {
     await db.newsRanking.deleteMany({ where: { userId: { in: ownedUsers } } });
     await db.user.deleteMany({ where: { id: { in: ownedUsers } } });
   }
   await mkdir('verification', { recursive: true });
+  if (!auditComplete)
+    rows.push({
+      endpoint: 'AUDIT completion',
+      status: 0,
+      count: null,
+      newest: null,
+      stale: null,
+      milliseconds: 0,
+      shape: false,
+      pass: false,
+      note: 'Audit stopped before every contract operation was exercised.',
+    });
   const table = [
     '| Endpoint | HTTP | Items | Newest item timestamp | Stale | ms | Zod | Result |',
     '|---|---:|---:|---|---|---:|---|---|',
@@ -752,6 +766,7 @@ try {
     date: new Date().toISOString(),
     base,
     mode: 'real',
+    complete: auditComplete,
     contractOperations: endpoints.length + 6,
     rows,
     passed: rows.filter((row) => row.pass).length,

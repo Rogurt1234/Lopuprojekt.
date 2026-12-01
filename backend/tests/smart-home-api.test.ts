@@ -427,7 +427,10 @@ it('creates and patches rules without resetting defaults; plans only dated final
     enabled: true,
     params: { hours: 4, minOnMinutesPerDay: 30 },
   });
-  const schedule = await owner.get('/api/v1/me/automations/' + ruleId + '/schedule').expect(200);
+  const tomorrow = DateTime.now().setZone('Europe/Tallinn').plus({ days: 1 }).toISODate()!;
+  const schedule = await owner
+    .get('/api/v1/me/automations/' + ruleId + '/schedule?date=' + tomorrow)
+    .expect(200);
   expect(schedule.body.status).toBe('planned');
   expect(schedule.body.expectedKwh).toBe(8);
   expect(schedule.body.totalCostEur).toBeTypeOf('number');

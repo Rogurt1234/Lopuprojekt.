@@ -1,154 +1,734 @@
 {
-  "recordedAt": "2026-11-29T21:00:23.490Z",
-  "newestArticleAt": "2026-11-29T20:53:16.000Z",
+  "recordedAt": "2026-12-01T18:20:06.795Z",
+  "newestArticleAt": "2026-12-01T18:15:00.000Z",
   "origins": [
     {
-      "_count": 539,
+      "_count": 2116,
       "origin": "real"
     }
   ],
   "runtime": {
+    "dataSources": [
+      {
+        "id": "market-data",
+        "name": "Market data",
+        "available": false,
+        "configured": true,
+        "lastAttemptAt": null,
+        "lastSuccessAt": null,
+        "lastError": null,
+        "attribution": "Data provided by Twelve Data (approved external-display agreement); legacy sources for personal development only",
+        "licenseUrl": "https://twelvedata.com/terms"
+      },
+      {
+        "id": "news-events",
+        "name": "Hommik news events",
+        "available": true,
+        "configured": true,
+        "lastAttemptAt": "2026-12-01T18:19:01.183Z",
+        "lastSuccessAt": "2026-12-01T18:19:01.183Z",
+        "lastError": null,
+        "attribution": "Hommik; original RSS publishers retain their rights",
+        "licenseUrl": "https://news.err.ee/"
+      },
+      {
+        "id": "usgs",
+        "name": "USGS",
+        "available": true,
+        "configured": true,
+        "lastAttemptAt": "2026-12-01T18:15:00.634Z",
+        "lastSuccessAt": "2026-12-01T18:15:00.634Z",
+        "lastError": null,
+        "attribution": "U.S. Geological Survey — public domain",
+        "licenseUrl": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits"
+      },
+      {
+        "id": "eonet",
+        "name": "NASA EONET",
+        "available": true,
+        "configured": true,
+        "lastAttemptAt": "2026-12-01T18:05:01.742Z",
+        "lastSuccessAt": "2026-12-01T18:05:01.742Z",
+        "lastError": null,
+        "attribution": "NASA EONET; retain original event-source credits",
+        "licenseUrl": "https://eonet.gsfc.nasa.gov/docs/v3"
+      },
+      {
+        "id": "gdacs",
+        "name": "GDACS",
+        "available": true,
+        "configured": true,
+        "lastAttemptAt": "2026-12-01T18:05:01.554Z",
+        "lastSuccessAt": "2026-12-01T18:05:01.554Z",
+        "lastError": null,
+        "attribution": "Global Disaster Awareness and Coordination System, GDACS",
+        "licenseUrl": "https://www.gdacs.org/documents/2025/GDACS_Terms_of_use_Mar_25.pdf"
+      },
+      {
+        "id": "firms",
+        "name": "NASA FIRMS",
+        "available": false,
+        "configured": false,
+        "lastAttemptAt": "2026-12-01T18:20:00.149Z",
+        "lastSuccessAt": null,
+        "lastError": "KEY_NOT_CONFIGURED",
+        "attribution": "NASA/LANCE/FIRMS; NASA VIIRS active fire detections",
+        "licenseUrl": "https://www.earthdata.nasa.gov/data/tools/firms/citation"
+      },
+      {
+        "id": "gdelt",
+        "name": "GDELT",
+        "available": true,
+        "configured": true,
+        "lastAttemptAt": "2026-12-01T18:05:06.227Z",
+        "lastSuccessAt": "2026-12-01T18:05:06.227Z",
+        "lastError": null,
+        "attribution": "GDELT Project — https://www.gdeltproject.org/",
+        "licenseUrl": "https://www.gdeltproject.org/about.html"
+      },
+      {
+        "id": "weather-ee",
+        "name": "Keskkonnaagentuur",
+        "available": true,
+        "configured": true,
+        "lastAttemptAt": "2026-12-01T18:11:25.948Z",
+        "lastSuccessAt": "2026-12-01T18:11:25.948Z",
+        "lastError": null,
+        "attribution": "Keskkonnaagentuur / Estonian Environment Agency",
+        "licenseUrl": "https://www.ilmateenistus.ee/teenused/avaandmed/"
+      },
+      {
+        "id": "meteoalarm",
+        "name": "Meteoalarm",
+        "available": true,
+        "configured": true,
+        "lastAttemptAt": "2026-12-01T18:11:37.990Z",
+        "lastSuccessAt": "2026-12-01T18:11:37.990Z",
+        "lastError": null,
+        "attribution": "EUMETNET / Meteoalarm and originating national meteorological services — CC BY 4.0",
+        "licenseUrl": "https://meteoalarm.org/en/live/page/terms-and-conditions"
+      },
+      {
+        "id": "opensky",
+        "name": "OpenSky Network",
+        "available": false,
+        "configured": false,
+        "lastAttemptAt": "2026-12-01T18:20:00.143Z",
+        "lastSuccessAt": null,
+        "lastError": "LICENSE_REQUIRED",
+        "attribution": "OpenSky Network contributors; written operational license required",
+        "licenseUrl": "https://opensky-network.org/about/terms-of-use"
+      },
+      {
+        "id": "aisstream",
+        "name": "AISStream",
+        "available": false,
+        "configured": false,
+        "lastAttemptAt": "2026-12-01T18:18:53.853Z",
+        "lastSuccessAt": null,
+        "lastError": "KEY_NOT_CONFIGURED",
+        "attribution": "AISStream — provider API terms; global receiver coverage is incomplete",
+        "licenseUrl": "https://aisstream.io/documentation"
+      },
+      {
+        "id": "infrastructure",
+        "name": "Baltic infrastructure",
+        "available": true,
+        "configured": true,
+        "lastAttemptAt": "2026-11-30T17:20:21.178Z",
+        "lastSuccessAt": "2026-11-30T17:20:21.178Z",
+        "lastError": null,
+        "attribution": "Operator reference facts; © OpenStreetMap contributors — ODbL 1.0; schematic routes",
+        "licenseUrl": "https://www.openstreetmap.org/copyright"
+      },
+      {
+        "id": "country-reference",
+        "name": "Country reference",
+        "available": true,
+        "configured": true,
+        "lastAttemptAt": "2026-12-01T18:18:59.968Z",
+        "lastSuccessAt": "2026-12-01T18:18:59.968Z",
+        "lastError": null,
+        "attribution": "mledoze countries — ODbL 1.0; GeoNames — CC BY 4.0; Natural Earth — public domain",
+        "licenseUrl": "https://github.com/mledoze/countries"
+      },
+      {
+        "id": "worldbank",
+        "name": "World Bank",
+        "available": true,
+        "configured": true,
+        "lastAttemptAt": "2026-12-01T18:19:07.737Z",
+        "lastSuccessAt": "2026-12-01T18:19:07.737Z",
+        "lastError": null,
+        "attribution": "World Bank WDI — CC BY 4.0, indicator-specific terms apply",
+        "licenseUrl": "https://data.worldbank.org/summary-terms-of-use"
+      },
+      {
+        "id": "stat-ee",
+        "name": "Statistics Estonia",
+        "available": true,
+        "configured": true,
+        "lastAttemptAt": "2026-12-01T18:18:57.537Z",
+        "lastSuccessAt": "2026-12-01T18:18:57.537Z",
+        "lastError": null,
+        "attribution": "Source: Statistics Estonia; VKK12; retain reference period",
+        "licenseUrl": "https://www.stat.ee/en/about-statistics/principles-and-legal-basis/terms-use"
+      },
+      {
+        "id": "mfa",
+        "name": "Estonian MFA",
+        "available": true,
+        "configured": true,
+        "lastAttemptAt": "2026-12-01T18:19:00.251Z",
+        "lastSuccessAt": "2026-12-01T18:19:00.251Z",
+        "lastError": null,
+        "attribution": "Estonian Ministry of Foreign Affairs / Reisi Targalt — source links and presence metadata only",
+        "licenseUrl": "https://reisitargalt.vm.ee/"
+      },
+      {
+        "id": "elering",
+        "name": "Elering",
+        "available": true,
+        "configured": true,
+        "lastAttemptAt": "2026-12-01T18:18:56.445Z",
+        "lastSuccessAt": "2026-12-01T18:18:56.445Z",
+        "lastError": null,
+        "attribution": "Source: Elering AS / Elering Live; public dashboard provider terms",
+        "licenseUrl": "https://dashboard.elering.ee/"
+      },
+      {
+        "id": "ecb",
+        "name": "European Central Bank",
+        "available": true,
+        "configured": true,
+        "lastAttemptAt": "2026-12-01T16:37:22.306Z",
+        "lastSuccessAt": "2026-12-01T16:37:22.306Z",
+        "lastError": null,
+        "attribution": "Source: ECB — statistics reuse policy",
+        "licenseUrl": "https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html"
+      },
+      {
+        "id": "fed",
+        "name": "Federal Reserve",
+        "available": true,
+        "configured": true,
+        "lastAttemptAt": "2026-12-01T16:37:21.109Z",
+        "lastSuccessAt": "2026-12-01T16:37:21.109Z",
+        "lastError": null,
+        "attribution": "Source: Board of Governors of the Federal Reserve System",
+        "licenseUrl": "https://www.federalreserve.gov/"
+      },
+      {
+        "id": "boe",
+        "name": "Bank of England",
+        "available": true,
+        "configured": true,
+        "lastAttemptAt": "2026-12-01T16:37:21.122Z",
+        "lastSuccessAt": "2026-12-01T16:37:21.122Z",
+        "lastError": null,
+        "attribution": "Source: Bank of England — provider terms",
+        "licenseUrl": "https://www.bankofengland.co.uk/legal"
+      },
+      {
+        "id": "commodities",
+        "name": "Commodity futures",
+        "available": true,
+        "configured": true,
+        "lastAttemptAt": "2026-12-01T18:19:08.039Z",
+        "lastSuccessAt": "2026-12-01T18:19:08.039Z",
+        "lastError": null,
+        "attribution": "Yahoo Finance and underlying exchanges; personal/noncommercial provider terms",
+        "licenseUrl": "https://legal.yahoo.com/us/en/yahoo/terms/otos/index.html"
+      },
+      {
+        "id": "polymarket",
+        "name": "Polymarket",
+        "available": false,
+        "configured": false,
+        "lastAttemptAt": null,
+        "lastSuccessAt": null,
+        "lastError": "SOURCE_NOT_SELECTED",
+        "attribution": "Polymarket — public read-only market data; provider terms",
+        "licenseUrl": "https://docs.polymarket.com/"
+      },
+      {
+        "id": "manifold",
+        "name": "Manifold",
+        "available": true,
+        "configured": true,
+        "lastAttemptAt": "2026-12-01T18:19:10.331Z",
+        "lastSuccessAt": "2026-12-01T18:19:10.331Z",
+        "lastError": null,
+        "attribution": "Manifold — informational API data; personal/noncommercial provider terms",
+        "licenseUrl": "https://docs.manifold.markets/api"
+      },
+      {
+        "id": "eurostat",
+        "name": "Eurostat",
+        "available": true,
+        "configured": true,
+        "lastAttemptAt": "2026-12-01T16:37:26.094Z",
+        "lastSuccessAt": "2026-12-01T16:37:26.094Z",
+        "lastError": null,
+        "attribution": "Source: Eurostat / European Commission — CC BY 4.0; retain dataset and period",
+        "licenseUrl": "https://ec.europa.eu/eurostat/help/copyright-notice"
+      },
+      {
+        "id": "capital-weather",
+        "name": "Open-Meteo",
+        "available": true,
+        "configured": true,
+        "lastAttemptAt": "2026-12-01T18:19:00.257Z",
+        "lastSuccessAt": "2026-12-01T18:19:00.257Z",
+        "lastError": null,
+        "attribution": "Weather data by Open-Meteo.com — CC BY 4.0; noncommercial endpoint terms",
+        "licenseUrl": "https://open-meteo.com/en/terms"
+      },
+      {
+        "id": "ecb-fx",
+        "name": "Frankfurter / ECB",
+        "available": true,
+        "configured": true,
+        "lastAttemptAt": "2026-12-01T16:37:20.357Z",
+        "lastSuccessAt": "2026-12-01T16:37:20.357Z",
+        "lastError": null,
+        "attribution": "Frankfurter / European Central Bank reference rates",
+        "licenseUrl": "https://frankfurter.dev/"
+      },
+      {
+        "id": "homeassistant",
+        "name": "Home Assistant",
+        "available": false,
+        "configured": false,
+        "lastAttemptAt": null,
+        "lastSuccessAt": null,
+        "lastError": "NOT_CONNECTED",
+        "attribution": "User-owned Home Assistant instance",
+        "licenseUrl": "https://www.home-assistant.io/"
+      },
+      {
+        "id": "shelly-lan",
+        "name": "Shelly LAN bridge",
+        "available": false,
+        "configured": false,
+        "lastAttemptAt": null,
+        "lastSuccessAt": null,
+        "lastError": "NOT_CONNECTED",
+        "attribution": "Shelly local RPC; user-owned devices",
+        "licenseUrl": "https://shelly-api-docs.shelly.cloud/gen2/"
+      },
+      {
+        "id": "calendar-google",
+        "name": "Google Calendar",
+        "available": false,
+        "configured": false,
+        "lastAttemptAt": null,
+        "lastSuccessAt": null,
+        "lastError": "NOT_CONFIGURED",
+        "attribution": "User-authorized private calendars",
+        "licenseUrl": "https://developers.google.com/workspace/calendar"
+      },
+      {
+        "id": "calendar-outlook",
+        "name": "Microsoft Outlook",
+        "available": false,
+        "configured": false,
+        "lastAttemptAt": null,
+        "lastSuccessAt": null,
+        "lastError": "NOT_CONFIGURED",
+        "attribution": "User-authorized private calendars",
+        "licenseUrl": "https://learn.microsoft.com/en-us/graph/api/resources/calendar"
+      },
+      {
+        "id": "calendar-ics",
+        "name": "ICS subscriptions",
+        "available": false,
+        "configured": true,
+        "lastAttemptAt": null,
+        "lastSuccessAt": null,
+        "lastError": "NOT_CONNECTED",
+        "attribution": "User-authorized private calendars",
+        "licenseUrl": "https://www.rfc-editor.org/rfc/rfc5545"
+      },
+      {
+        "id": "forecast.elering-prices",
+        "name": "Elering day-ahead prices",
+        "available": true,
+        "configured": true,
+        "lastAttemptAt": "2026-12-01T18:05:01.064Z",
+        "lastSuccessAt": "2026-12-01T18:05:01.064Z",
+        "lastError": null,
+        "attribution": "Elering / Nord Pool",
+        "licenseUrl": "https://dashboard.elering.ee/"
+      },
+      {
+        "id": "forecast.elering-system",
+        "name": "Elering production and consumption",
+        "available": true,
+        "configured": true,
+        "lastAttemptAt": "2026-12-01T15:09:44.443Z",
+        "lastSuccessAt": "2026-12-01T15:09:44.443Z",
+        "lastError": null,
+        "attribution": "Elering AS",
+        "licenseUrl": "https://dashboard.elering.ee/"
+      },
+      {
+        "id": "forecast.elering-capacity",
+        "name": "Elering border capacity and physical flows",
+        "available": true,
+        "configured": true,
+        "lastAttemptAt": "2026-12-01T15:12:25.256Z",
+        "lastSuccessAt": "2026-12-01T15:12:25.256Z",
+        "lastError": null,
+        "attribution": "Elering AS",
+        "licenseUrl": "https://dashboard.elering.ee/"
+      },
+      {
+        "id": "forecast.entsoe",
+        "name": "ENTSO-E Transparency Platform",
+        "available": false,
+        "configured": false,
+        "lastAttemptAt": null,
+        "lastSuccessAt": null,
+        "lastError": "NOT_CONFIGURED_OR_UNAVAILABLE",
+        "attribution": "ENTSO-E Transparency Platform / originating TSOs",
+        "licenseUrl": "https://transparency.entsoe.eu/content/static_content/Static%20content/terms%20and%20conditions/terms%20and%20conditions.html"
+      },
+      {
+        "id": "forecast.fingrid",
+        "name": "Fingrid Open Data",
+        "available": false,
+        "configured": false,
+        "lastAttemptAt": null,
+        "lastSuccessAt": null,
+        "lastError": "NOT_CONFIGURED_OR_UNAVAILABLE",
+        "attribution": "Source Fingrid / data.fingrid.fi — CC BY 4.0",
+        "licenseUrl": "https://data.fingrid.fi/en/about"
+      },
+      {
+        "id": "forecast.weather-archive",
+        "name": "Open-Meteo historical weather",
+        "available": true,
+        "configured": true,
+        "lastAttemptAt": "2026-12-01T15:15:57.758Z",
+        "lastSuccessAt": "2026-12-01T15:15:57.758Z",
+        "lastError": null,
+        "attribution": "Open-Meteo / ECMWF ERA5 — CC BY 4.0",
+        "licenseUrl": "https://open-meteo.com/en/terms"
+      },
+      {
+        "id": "forecast.weather-runs",
+        "name": "Open-Meteo original GFS forecasts",
+        "available": true,
+        "configured": true,
+        "lastAttemptAt": "2026-12-01T16:32:12.372Z",
+        "lastSuccessAt": "2026-12-01T16:32:12.372Z",
+        "lastError": null,
+        "attribution": "Open-Meteo / NOAA GFS — CC BY 4.0",
+        "licenseUrl": "https://open-meteo.com/en/docs/single-runs-api"
+      },
+      {
+        "id": "forecast.fuel-carbon",
+        "name": "TTF gas and EU carbon",
+        "available": false,
+        "configured": false,
+        "lastAttemptAt": null,
+        "lastSuccessAt": null,
+        "lastError": "NOT_CONFIGURED_OR_UNAVAILABLE",
+        "attribution": "No verified free reusable daily source",
+        "licenseUrl": "https://www.eex.com/en/market-data"
+      }
+    ],
     "mode": "real",
     "jobsEnabled": true,
-    "status": "ok",
+    "status": "degraded",
     "database": "ok",
     "upstreams": [
       {
+        "name": "calendar.google",
+        "status": "unknown",
+        "lastSuccessAt": null
+      },
+      {
+        "name": "calendar.outlook",
+        "status": "unknown",
+        "lastSuccessAt": null
+      },
+      {
+        "name": "calendar.ics",
+        "status": "ok",
+        "lastSuccessAt": "2026-12-01T18:19:42.254Z"
+      },
+      {
         "name": "api.open-meteo.com",
         "status": "ok",
-        "lastSuccessAt": "2026-11-29T20:43:34.519Z"
+        "lastSuccessAt": "2026-12-01T18:19:00.250Z"
       },
       {
         "name": "air-quality-api.open-meteo.com",
         "status": "ok",
-        "lastSuccessAt": "2026-11-29T20:43:34.583Z"
+        "lastSuccessAt": "2026-12-01T18:18:42.913Z"
       },
       {
         "name": "dashboard.elering.ee",
         "status": "ok",
-        "lastSuccessAt": "2026-11-29T20:51:01.685Z"
+        "lastSuccessAt": "2026-12-01T18:18:56.438Z"
       },
       {
         "name": "api.frankfurter.dev",
         "status": "ok",
-        "lastSuccessAt": "2026-11-29T20:28:07.617Z"
+        "lastSuccessAt": "2026-12-01T16:38:36.026Z"
       },
       {
         "name": "query1.finance.yahoo.com",
         "status": "ok",
-        "lastSuccessAt": "2026-11-29T20:55:37.347Z"
+        "lastSuccessAt": "2026-12-01T18:19:08.033Z"
       },
       {
         "name": "api.coingecko.com",
         "status": "ok",
-        "lastSuccessAt": "2026-11-29T20:55:37.221Z"
+        "lastSuccessAt": "2026-12-01T18:15:03.194Z"
       },
       {
         "name": "nasdaqbaltic.com",
         "status": "ok",
-        "lastSuccessAt": "2026-11-29T20:55:21.011Z"
+        "lastSuccessAt": "2026-12-01T18:15:00.536Z"
       },
       {
         "name": "transport.tallinn.ee",
         "status": "ok",
-        "lastSuccessAt": "2026-11-29T20:51:02.180Z"
+        "lastSuccessAt": "2026-12-01T18:18:43.451Z"
       },
       {
         "name": "www.ilmateenistus.ee",
         "status": "ok",
-        "lastSuccessAt": "2026-11-29T20:48:35.597Z"
+        "lastSuccessAt": "2026-12-01T18:11:25.929Z"
       },
       {
         "name": "news.err.ee",
         "status": "ok",
-        "lastSuccessAt": "2026-11-29T21:00:00.540Z"
+        "lastSuccessAt": "2026-12-01T18:20:01.379Z"
       },
       {
         "name": "www.err.ee",
         "status": "ok",
-        "lastSuccessAt": "2026-11-29T21:00:00.193Z"
+        "lastSuccessAt": "2026-12-01T18:20:00.849Z"
       },
       {
         "name": "www.postimees.ee",
         "status": "ok",
-        "lastSuccessAt": "2026-11-29T21:00:00.513Z"
+        "lastSuccessAt": "2026-12-01T18:20:00.842Z"
       },
       {
         "name": "api.delfi.ee",
         "status": "ok",
-        "lastSuccessAt": "2026-11-29T21:00:00.343Z"
+        "lastSuccessAt": "2026-12-01T18:20:03.608Z"
       },
       {
         "name": "feeds.bbci.co.uk",
         "status": "ok",
-        "lastSuccessAt": "2026-11-29T21:00:00.356Z"
+        "lastSuccessAt": "2026-12-01T18:20:02.338Z"
       },
       {
         "name": "www.theguardian.com",
         "status": "ok",
-        "lastSuccessAt": "2026-11-29T21:00:00.346Z"
+        "lastSuccessAt": "2026-12-01T18:20:01.534Z"
       },
       {
         "name": "www.aljazeera.com",
         "status": "ok",
-        "lastSuccessAt": "2026-11-29T21:00:01.066Z"
+        "lastSuccessAt": "2026-12-01T18:20:01.638Z"
       },
       {
         "name": "rss.dw.com",
         "status": "ok",
-        "lastSuccessAt": "2026-11-29T21:00:01.125Z"
+        "lastSuccessAt": "2026-12-01T18:20:01.966Z"
       },
       {
         "name": "www.france24.com",
         "status": "ok",
-        "lastSuccessAt": "2026-11-29T21:00:00.212Z"
+        "lastSuccessAt": "2026-12-01T18:20:01.854Z"
       },
       {
         "name": "feeds.npr.org",
         "status": "ok",
-        "lastSuccessAt": "2026-11-29T21:00:00.538Z"
+        "lastSuccessAt": "2026-12-01T18:20:01.919Z"
       },
       {
         "name": "feeds.arstechnica.com",
         "status": "ok",
-        "lastSuccessAt": "2026-11-29T21:00:00.470Z"
+        "lastSuccessAt": "2026-12-01T18:20:01.987Z"
       },
       {
         "name": "www.theverge.com",
         "status": "ok",
-        "lastSuccessAt": "2026-11-29T21:00:00.275Z"
+        "lastSuccessAt": "2026-12-01T18:20:02.449Z"
+      },
+      {
+        "name": "api.nasdaq.com",
+        "status": "ok",
+        "lastSuccessAt": "2026-12-01T15:21:58.335Z"
+      },
+      {
+        "name": "earthquake.usgs.gov",
+        "status": "ok",
+        "lastSuccessAt": "2026-12-01T18:15:00.624Z"
+      },
+      {
+        "name": "data.gdeltproject.org",
+        "status": "ok",
+        "lastSuccessAt": "2026-12-01T18:05:01.170Z"
+      },
+      {
+        "name": "www.gdacs.org",
+        "status": "ok",
+        "lastSuccessAt": "2026-12-01T18:05:01.501Z"
+      },
+      {
+        "name": "feeds.meteoalarm.org",
+        "status": "ok",
+        "lastSuccessAt": "2026-12-01T18:11:37.938Z"
+      },
+      {
+        "name": "eonet.gsfc.nasa.gov",
+        "status": "ok",
+        "lastSuccessAt": "2026-12-01T18:05:01.724Z"
+      },
+      {
+        "name": "www.federalreserve.gov",
+        "status": "ok",
+        "lastSuccessAt": "2026-12-01T16:37:21.091Z"
+      },
+      {
+        "name": "www.bankofengland.co.uk",
+        "status": "ok",
+        "lastSuccessAt": "2026-12-01T16:37:21.114Z"
+      },
+      {
+        "name": "www.ecb.europa.eu",
+        "status": "ok",
+        "lastSuccessAt": "2026-12-01T16:37:21.299Z"
+      },
+      {
+        "name": "data-api.ecb.europa.eu",
+        "status": "ok",
+        "lastSuccessAt": "2026-12-01T16:37:22.297Z"
+      },
+      {
+        "name": "ec.europa.eu",
+        "status": "ok",
+        "lastSuccessAt": "2026-12-01T16:37:26.089Z"
+      },
+      {
+        "name": "api.manifold.markets",
+        "status": "ok",
+        "lastSuccessAt": "2026-12-01T18:19:10.325Z"
+      },
+      {
+        "name": "reisitargalt.vm.ee",
+        "status": "ok",
+        "lastSuccessAt": "2026-12-01T18:19:00.245Z"
+      },
+      {
+        "name": "andmed.stat.ee",
+        "status": "ok",
+        "lastSuccessAt": "2026-12-01T18:18:57.525Z"
+      },
+      {
+        "name": "api.worldbank.org",
+        "status": "ok",
+        "lastSuccessAt": "2026-12-01T18:19:07.728Z"
+      },
+      {
+        "name": "api.adsb.lol",
+        "status": "stale",
+        "lastSuccessAt": "2026-11-30T17:43:19.962Z"
+      },
+      {
+        "name": "www.channelnewsasia.com",
+        "status": "ok",
+        "lastSuccessAt": "2026-12-01T18:20:02.577Z"
+      },
+      {
+        "name": "www.thehindu.com",
+        "status": "ok",
+        "lastSuccessAt": "2026-12-01T18:20:02.440Z"
+      },
+      {
+        "name": "allafrica.com",
+        "status": "ok",
+        "lastSuccessAt": "2026-12-01T18:20:03.614Z"
+      },
+      {
+        "name": "www.abc.net.au",
+        "status": "ok",
+        "lastSuccessAt": "2026-12-01T18:20:02.673Z"
+      },
+      {
+        "name": "www.batimes.com.ar",
+        "status": "ok",
+        "lastSuccessAt": "2026-12-01T18:20:03.036Z"
+      },
+      {
+        "name": "en.mercopress.com",
+        "status": "ok",
+        "lastSuccessAt": "2026-12-01T18:20:04.044Z"
+      },
+      {
+        "name": "archive-api.open-meteo.com",
+        "status": "ok",
+        "lastSuccessAt": "2026-12-01T15:15:57.764Z"
+      },
+      {
+        "name": "single-runs-api.open-meteo.com",
+        "status": "ok",
+        "lastSuccessAt": "2026-12-01T16:32:12.380Z"
+      },
+      {
+        "name": "forecast.service",
+        "status": "ok",
+        "lastSuccessAt": "2026-12-01T18:06:13.032Z"
       }
     ],
-    "lastSuccessfulJobAt": "2026-11-29T21:00:02.778Z"
+    "lastSuccessfulJobAt": "2026-12-01T18:20:02.743Z"
   },
   "ranking": {
     "items": 20,
     "topTenCategories": {
-      "politics": 2,
-      "world": 2,
-      "economy": 2,
-      "sport": 2,
+      "economy": 1,
+      "muu": 2,
+      "conflict": 2,
       "culture": 1,
-      "tech": 1
+      "politics": 1,
+      "accident": 1,
+      "health": 1,
+      "crime": 1
     },
     "topTenTopics": {
-      "politics": 2,
+      "business": 1,
       "world": 2,
-      "business": 2,
-      "sports": 2,
+      "conflict": 1,
       "culture": 1,
-      "tech": 1
+      "muu": 1,
+      "politics": 1,
+      "accident": 1,
+      "health": 1,
+      "crime": 1
     },
     "topTwentySources": {
-      "aljazeera": 3,
+      "mercopress": 1,
+      "cna": 1,
+      "the-hindu": 1,
+      "bbc": 2,
       "france24": 3,
-      "guardian": 3,
-      "err-et": 3,
-      "verge": 1,
-      "postimees": 3,
-      "npr": 1,
+      "aljazeera": 3,
+      "guardian": 2,
+      "allafrica": 1,
       "dw": 2,
-      "delfi": 1
+      "err-et": 1,
+      "postimees": 1,
+      "delfi": 1,
+      "err-en": 1
     },
     "maxConsecutiveSource": 2,
     "duplicateIds": 0,
@@ -163,6 +743,23 @@
   "feeds": {
     "feeds": [
       {
+        "id": "abc-australia",
+        "name": "ABC Australia",
+        "feedUrl": "https://www.abc.net.au/news/feed/51120/rss.xml",
+        "active": true,
+        "language": "en",
+        "region": "world",
+        "category": "world",
+        "lastAttemptAt": "2026-12-01T18:20:00.739Z",
+        "lastSuccessAt": "2026-12-01T18:20:06.445Z",
+        "lastError": "Upstream www.abc.net.au failed",
+        "lastErrorAt": "2026-12-01T18:10:22.911Z",
+        "newArticles24h": 91,
+        "newestArticleAt": "2026-12-01T18:08:44.000Z",
+        "upstreamNewestAt": "2026-12-01T18:08:44.000Z",
+        "lagging": false
+      },
+      {
         "id": "aljazeera",
         "name": "Al Jazeera",
         "feedUrl": "https://www.aljazeera.com/xml/rss/all.xml",
@@ -170,13 +767,30 @@
         "language": "en",
         "region": "world",
         "category": "world",
-        "lastAttemptAt": "2026-11-29T21:00:00.043Z",
-        "lastSuccessAt": "2026-11-29T21:00:01.963Z",
+        "lastAttemptAt": "2026-12-01T18:20:00.664Z",
+        "lastSuccessAt": "2026-12-01T18:20:06.356Z",
+        "lastError": "Upstream www.aljazeera.com failed",
+        "lastErrorAt": "2026-11-30T16:07:09.028Z",
+        "newArticles24h": 87,
+        "newestArticleAt": "2026-12-01T18:00:59.000Z",
+        "upstreamNewestAt": "2026-12-01T18:00:59.000Z",
+        "lagging": false
+      },
+      {
+        "id": "allafrica",
+        "name": "AllAfrica",
+        "feedUrl": "https://allafrica.com/tools/headlines/rdf/latest/headlines.rdf",
+        "active": true,
+        "language": "en",
+        "region": "world",
+        "category": "world",
+        "lastAttemptAt": "2026-12-01T18:20:00.724Z",
+        "lastSuccessAt": "2026-12-01T18:18:18.069Z",
         "lastError": null,
         "lastErrorAt": null,
-        "newArticles24h": 27,
-        "newestArticleAt": "2026-11-29T20:17:47.000Z",
-        "upstreamNewestAt": "2026-11-29T20:17:47.000Z",
+        "newArticles24h": 94,
+        "newestArticleAt": "2026-12-01T17:01:03.000Z",
+        "upstreamNewestAt": "2026-12-01T17:01:03.000Z",
         "lagging": false
       },
       {
@@ -187,13 +801,13 @@
         "language": "en",
         "region": "world",
         "category": "tech",
-        "lastAttemptAt": "2026-11-29T21:00:00.043Z",
-        "lastSuccessAt": "2026-11-29T21:00:00.811Z",
-        "lastError": null,
-        "lastErrorAt": null,
-        "newArticles24h": 20,
-        "newestArticleAt": "2026-11-29T18:23:27.000Z",
-        "upstreamNewestAt": "2026-11-29T18:23:27.000Z",
+        "lastAttemptAt": "2026-12-01T18:20:00.692Z",
+        "lastSuccessAt": "2026-12-01T18:20:06.419Z",
+        "lastError": "Upstream feeds.arstechnica.com failed",
+        "lastErrorAt": "2026-11-30T16:07:09.048Z",
+        "newArticles24h": 12,
+        "newestArticleAt": "2026-12-01T18:07:21.000Z",
+        "upstreamNewestAt": "2026-12-01T18:07:21.000Z",
         "lagging": false
       },
       {
@@ -204,13 +818,13 @@
         "language": "en",
         "region": "world",
         "category": "world",
-        "lastAttemptAt": "2026-11-29T21:00:00.043Z",
-        "lastSuccessAt": "2026-11-29T21:00:00.273Z",
-        "lastError": null,
-        "lastErrorAt": null,
-        "newArticles24h": 25,
-        "newestArticleAt": "2026-11-29T17:36:28.000Z",
-        "upstreamNewestAt": "2026-11-29T17:36:28.000Z",
+        "lastAttemptAt": "2026-12-01T18:20:00.652Z",
+        "lastSuccessAt": "2026-12-01T18:20:06.395Z",
+        "lastError": "Upstream feeds.bbci.co.uk failed",
+        "lastErrorAt": "2026-11-30T16:07:09.054Z",
+        "newArticles24h": 31,
+        "newestArticleAt": "2026-12-01T17:47:29.000Z",
+        "upstreamNewestAt": "2026-12-01T17:47:29.000Z",
         "lagging": false
       },
       {
@@ -221,13 +835,47 @@
         "language": "en",
         "region": "world",
         "category": "economy",
-        "lastAttemptAt": "2026-11-29T21:00:00.043Z",
-        "lastSuccessAt": "2026-11-29T21:00:00.635Z",
-        "lastError": "\nInvalid `db.feedFetch.update()` invocation in\nC:\\Users\\radev\\OneDrive\\vsc projects\\project\\backend\\src\\services\\news.ts:222:28\n\n  219     { timeout: 30000, maxWait: 30000 },\n  220   ),\n  221 );\n→ 222 await db.feedFetch.update(\nSocket timeo",
-        "lastErrorAt": "2026-11-29T20:55:35.939Z",
-        "newArticles24h": 54,
-        "newestArticleAt": "2026-11-29T14:37:52.000Z",
-        "upstreamNewestAt": "2026-11-29T14:37:52.000Z",
+        "lastAttemptAt": "2026-12-01T18:20:00.703Z",
+        "lastSuccessAt": "2026-12-01T18:20:06.424Z",
+        "lastError": "Upstream feeds.bbci.co.uk failed",
+        "lastErrorAt": "2026-12-01T18:10:22.895Z",
+        "newArticles24h": 12,
+        "newestArticleAt": "2026-12-01T14:33:23.000Z",
+        "upstreamNewestAt": "2026-12-01T18:19:26.000Z",
+        "lagging": false
+      },
+      {
+        "id": "buenosaires",
+        "name": "Buenos Aires Times",
+        "feedUrl": "https://www.batimes.com.ar/feed",
+        "active": true,
+        "language": "en",
+        "region": "world",
+        "category": "world",
+        "lastAttemptAt": "2026-12-01T18:20:00.729Z",
+        "lastSuccessAt": "2026-12-01T18:20:06.481Z",
+        "lastError": null,
+        "lastErrorAt": null,
+        "newArticles24h": 105,
+        "newestArticleAt": "2026-12-01T17:55:02.000Z",
+        "upstreamNewestAt": "2026-12-01T17:55:02.000Z",
+        "lagging": false
+      },
+      {
+        "id": "cna",
+        "name": "CNA Asia",
+        "feedUrl": "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=6311",
+        "active": true,
+        "language": "en",
+        "region": "world",
+        "category": "world",
+        "lastAttemptAt": "2026-12-01T18:20:00.714Z",
+        "lastSuccessAt": "2026-12-01T18:20:06.440Z",
+        "lastError": "Upstream www.channelnewsasia.com failed",
+        "lastErrorAt": "2026-12-01T18:10:22.901Z",
+        "newArticles24h": 35,
+        "newestArticleAt": "2026-12-01T17:39:01.000Z",
+        "upstreamNewestAt": "2026-12-01T17:39:01.000Z",
         "lagging": false
       },
       {
@@ -238,13 +886,13 @@
         "language": "et",
         "region": "ee",
         "category": "world",
-        "lastAttemptAt": "2026-11-29T21:00:00.043Z",
-        "lastSuccessAt": "2026-11-29T21:00:00.772Z",
-        "lastError": null,
-        "lastErrorAt": null,
-        "newArticles24h": 50,
-        "newestArticleAt": "2026-11-29T19:39:40.000Z",
-        "upstreamNewestAt": "2026-11-29T19:39:40.000Z",
+        "lastAttemptAt": "2026-12-01T18:20:00.646Z",
+        "lastSuccessAt": "2026-12-01T18:20:06.519Z",
+        "lastError": "Upstream api.delfi.ee failed",
+        "lastErrorAt": "2026-11-30T16:07:09.077Z",
+        "newArticles24h": 52,
+        "newestArticleAt": "2026-12-01T17:30:16.000Z",
+        "upstreamNewestAt": "2026-12-01T17:30:16.000Z",
         "lagging": false
       },
       {
@@ -255,13 +903,13 @@
         "language": "en",
         "region": "world",
         "category": "world",
-        "lastAttemptAt": "2026-11-29T21:00:00.043Z",
-        "lastSuccessAt": "2026-11-29T21:00:01.710Z",
-        "lastError": "\nInvalid `db.feedFetch.update()` invocation in\nC:\\Users\\radev\\OneDrive\\vsc projects\\project\\backend\\src\\services\\news.ts:222:28\n\n  219     { timeout: 30000, maxWait: 30000 },\n  220   ),\n  221 );\n→ 222 await db.feedFetch.update(\nSocket timeo",
-        "lastErrorAt": "2026-11-29T20:55:29.823Z",
-        "newArticles24h": 146,
-        "newestArticleAt": "2026-11-29T20:33:00.000Z",
-        "upstreamNewestAt": "2026-11-29T20:33:00.000Z",
+        "lastAttemptAt": "2026-12-01T18:20:00.670Z",
+        "lastSuccessAt": "2026-12-01T18:20:06.414Z",
+        "lastError": "Upstream rss.dw.com failed",
+        "lastErrorAt": "2026-11-30T16:07:09.094Z",
+        "newArticles24h": 35,
+        "newestArticleAt": "2026-12-01T17:47:00.000Z",
+        "upstreamNewestAt": "2026-12-01T17:47:00.000Z",
         "lagging": false
       },
       {
@@ -272,13 +920,13 @@
         "language": "en",
         "region": "world",
         "category": "world",
-        "lastAttemptAt": "2026-11-29T21:00:00.043Z",
-        "lastSuccessAt": "2026-11-29T21:00:01.157Z",
-        "lastError": "\nInvalid `db.feedFetch.update()` invocation in\nC:\\Users\\radev\\OneDrive\\vsc projects\\project\\backend\\src\\services\\news.ts:222:28\n\n  219     { timeout: 30000, maxWait: 30000 },\n  220   ),\n  221 );\n→ 222 await db.feedFetch.update(\nSocket timeo",
-        "lastErrorAt": "2026-11-29T20:55:35.054Z",
-        "newArticles24h": 50,
-        "newestArticleAt": "2026-11-29T11:34:00.000Z",
-        "upstreamNewestAt": "2026-11-29T11:34:00.000Z",
+        "lastAttemptAt": "2026-12-01T18:20:00.629Z",
+        "lastSuccessAt": "2026-12-01T18:20:05.274Z",
+        "lastError": "Upstream news.err.ee failed",
+        "lastErrorAt": "2026-11-30T16:07:09.103Z",
+        "newArticles24h": 32,
+        "newestArticleAt": "2026-12-01T15:46:00.000Z",
+        "upstreamNewestAt": "2026-12-01T15:46:00.000Z",
         "lagging": false
       },
       {
@@ -289,13 +937,13 @@
         "language": "et",
         "region": "ee",
         "category": "world",
-        "lastAttemptAt": "2026-11-29T21:00:00.043Z",
-        "lastSuccessAt": "2026-11-29T21:00:01.918Z",
-        "lastError": null,
-        "lastErrorAt": null,
-        "newArticles24h": 50,
-        "newestArticleAt": "2026-11-29T20:52:00.000Z",
-        "upstreamNewestAt": "2026-11-29T20:52:00.000Z",
+        "lastAttemptAt": "2026-12-01T18:20:00.635Z",
+        "lastSuccessAt": "2026-12-01T18:20:05.267Z",
+        "lastError": "Upstream www.err.ee failed",
+        "lastErrorAt": "2026-11-30T16:07:09.120Z",
+        "newArticles24h": 127,
+        "newestArticleAt": "2026-12-01T18:15:00.000Z",
+        "upstreamNewestAt": "2026-12-01T18:15:00.000Z",
         "lagging": false
       },
       {
@@ -306,13 +954,13 @@
         "language": "en",
         "region": "world",
         "category": "world",
-        "lastAttemptAt": "2026-11-29T21:00:00.043Z",
-        "lastSuccessAt": "2026-11-29T21:00:00.679Z",
-        "lastError": null,
-        "lastErrorAt": null,
-        "newArticles24h": 25,
-        "newestArticleAt": "2026-11-29T20:50:13.000Z",
-        "upstreamNewestAt": "2026-11-29T20:50:13.000Z",
+        "lastAttemptAt": "2026-12-01T18:20:00.675Z",
+        "lastSuccessAt": "2026-12-01T18:20:06.390Z",
+        "lastError": "Upstream www.france24.com failed",
+        "lastErrorAt": "2026-11-30T16:07:09.131Z",
+        "newArticles24h": 62,
+        "newestArticleAt": "2026-12-01T17:45:50.000Z",
+        "upstreamNewestAt": "2026-12-01T17:49:43.000Z",
         "lagging": false
       },
       {
@@ -323,13 +971,30 @@
         "language": "en",
         "region": "world",
         "category": "world",
-        "lastAttemptAt": "2026-11-29T21:00:00.043Z",
-        "lastSuccessAt": "2026-11-29T21:00:01.469Z",
-        "lastError": null,
-        "lastErrorAt": null,
-        "newArticles24h": 46,
-        "newestArticleAt": "2026-11-29T20:53:16.000Z",
-        "upstreamNewestAt": "2026-11-29T20:54:39.000Z",
+        "lastAttemptAt": "2026-12-01T18:20:00.657Z",
+        "lastSuccessAt": "2026-12-01T18:20:05.550Z",
+        "lastError": "Upstream www.theguardian.com failed",
+        "lastErrorAt": "2026-11-30T16:07:09.137Z",
+        "newArticles24h": 75,
+        "newestArticleAt": "2026-12-01T18:07:21.000Z",
+        "upstreamNewestAt": "2026-12-01T18:07:21.000Z",
+        "lagging": false
+      },
+      {
+        "id": "mercopress",
+        "name": "MercoPress",
+        "feedUrl": "https://en.mercopress.com/rss",
+        "active": true,
+        "language": "en",
+        "region": "world",
+        "category": "world",
+        "lastAttemptAt": "2026-12-01T18:20:00.748Z",
+        "lastSuccessAt": "2026-12-01T18:20:06.549Z",
+        "lastError": "Upstream en.mercopress.com failed",
+        "lastErrorAt": "2026-12-01T08:20:32.773Z",
+        "newArticles24h": 16,
+        "newestArticleAt": "2026-12-01T18:04:00.000Z",
+        "upstreamNewestAt": "2026-12-01T18:04:00.000Z",
         "lagging": false
       },
       {
@@ -340,13 +1005,13 @@
         "language": "en",
         "region": "world",
         "category": "world",
-        "lastAttemptAt": "2026-11-29T21:00:00.043Z",
-        "lastSuccessAt": "2026-11-29T21:00:00.918Z",
-        "lastError": "Socket timeout (the database failed to respond to a query within the configured timeout— see https://pris.ly/d/sqlite-connector for more details).",
-        "lastErrorAt": "2026-11-29T20:38:14.074Z",
-        "newArticles24h": 10,
-        "newestArticleAt": "2026-11-29T11:46:08.000Z",
-        "upstreamNewestAt": "2026-11-29T11:46:08.000Z",
+        "lastAttemptAt": "2026-12-01T18:20:00.682Z",
+        "lastSuccessAt": "2026-12-01T18:20:06.400Z",
+        "lastError": "Upstream feeds.npr.org failed",
+        "lastErrorAt": "2026-11-30T16:07:09.145Z",
+        "newArticles24h": 7,
+        "newestArticleAt": "2026-12-01T12:12:59.000Z",
+        "upstreamNewestAt": "2026-12-01T12:12:59.000Z",
         "lagging": false
       },
       {
@@ -357,13 +1022,30 @@
         "language": "et",
         "region": "ee",
         "category": "world",
-        "lastAttemptAt": "2026-11-29T21:00:00.043Z",
-        "lastSuccessAt": "2026-11-29T21:00:00.862Z",
+        "lastAttemptAt": "2026-12-01T18:20:00.640Z",
+        "lastSuccessAt": "2026-12-01T18:20:05.261Z",
+        "lastError": "Upstream www.postimees.ee failed",
+        "lastErrorAt": "2026-11-30T16:07:09.152Z",
+        "newArticles24h": 145,
+        "newestArticleAt": "2026-12-01T18:14:00.000Z",
+        "upstreamNewestAt": "2026-12-01T18:14:00.000Z",
+        "lagging": false
+      },
+      {
+        "id": "the-hindu",
+        "name": "The Hindu World",
+        "feedUrl": "https://www.thehindu.com/news/international/feeder/default.rss",
+        "active": true,
+        "language": "en",
+        "region": "world",
+        "category": "world",
+        "lastAttemptAt": "2026-12-01T18:20:00.709Z",
+        "lastSuccessAt": "2026-12-01T18:20:06.429Z",
         "lastError": null,
         "lastErrorAt": null,
-        "newArticles24h": 25,
-        "newestArticleAt": "2026-11-29T20:00:00.000Z",
-        "upstreamNewestAt": "2026-11-29T20:00:00.000Z",
+        "newArticles24h": 94,
+        "newestArticleAt": "2026-12-01T17:27:36.000Z",
+        "upstreamNewestAt": "2026-12-01T17:27:36.000Z",
         "lagging": false
       },
       {
@@ -374,100 +1056,208 @@
         "language": "en",
         "region": "world",
         "category": "tech",
-        "lastAttemptAt": "2026-11-29T21:00:00.044Z",
-        "lastSuccessAt": "2026-11-29T21:00:00.502Z",
-        "lastError": "\nInvalid `db.feedFetch.update()` invocation in\nC:\\Users\\radev\\OneDrive\\vsc projects\\project\\backend\\src\\services\\news.ts:222:28\n\n  219     { timeout: 30000, maxWait: 30000 },\n  220   ),\n  221 );\n→ 222 await db.feedFetch.update(\nSocket timeo",
-        "lastErrorAt": "2026-11-29T20:55:35.893Z",
-        "newArticles24h": 11,
-        "newestArticleAt": "2026-11-29T20:30:00.000Z",
-        "upstreamNewestAt": "2026-11-29T20:30:00.000Z",
+        "lastAttemptAt": "2026-12-01T18:20:00.697Z",
+        "lastSuccessAt": "2026-12-01T18:20:06.435Z",
+        "lastError": "Upstream www.theverge.com failed",
+        "lastErrorAt": "2026-12-01T18:10:22.889Z",
+        "newArticles24h": 30,
+        "newestArticleAt": "2026-12-01T17:58:48.000Z",
+        "upstreamNewestAt": "2026-12-01T17:58:48.000Z",
         "lagging": false
       }
     ],
-    "updatedAt": "2026-11-29T21:00:23.490Z",
+    "updatedAt": "2026-12-01T18:20:06.795Z",
     "stale": false
   },
   "jobs": [
     {
-      "id": "cmx2boyoe000xigm8zhvsbpi4",
-      "name": "markets",
-      "startedAt": "2026-11-29T21:00:00.014Z",
-      "finishedAt": "2026-11-29T21:00:02.778Z",
+      "id": "cmx50ux0400afig00m5bj5ki7",
+      "name": "home-actions",
+      "startedAt": "2026-12-01T18:20:00.532Z",
+      "finishedAt": "2026-12-01T18:20:02.743Z",
       "status": "success",
       "error": null,
       "trigger": "cron"
     },
     {
-      "id": "cmx2boyod000wigm8bvjpsl2b",
+      "id": "cmx50uwwh00aeig00fczmtizv",
+      "name": "home-refresh",
+      "startedAt": "2026-12-01T18:20:00.155Z",
+      "finishedAt": "2026-12-01T18:20:00.615Z",
+      "status": "success",
+      "error": null,
+      "trigger": "cron"
+    },
+    {
+      "id": "cmx50uwpi00adig0074koptgn",
+      "name": "map-retention",
+      "startedAt": "2026-12-01T18:20:00.150Z",
+      "finishedAt": "2026-12-01T18:20:02.679Z",
+      "status": "success",
+      "error": null,
+      "trigger": "cron"
+    },
+    {
+      "id": "cmx50uwpc00acig001iin9bdh",
+      "name": "map-layers",
+      "startedAt": "2026-12-01T18:20:00.144Z",
+      "finishedAt": null,
+      "status": "running",
+      "error": null,
+      "trigger": "cron"
+    },
+    {
+      "id": "cmx50uwp700abig00j4uvw4er",
+      "name": "global-flights",
+      "startedAt": "2026-12-01T18:20:00.139Z",
+      "finishedAt": "2026-12-01T18:20:00.816Z",
+      "status": "success",
+      "error": null,
+      "trigger": "cron"
+    },
+    {
+      "id": "cmx50uwp200aaig00ws4zx500",
+      "name": "household-invites",
+      "startedAt": "2026-12-01T18:20:00.133Z",
+      "finishedAt": "2026-12-01T18:20:00.590Z",
+      "status": "success",
+      "error": null,
+      "trigger": "cron"
+    },
+    {
+      "id": "cmx50uwow00a9ig00f8arf3fk",
+      "name": "household-reminders",
+      "startedAt": "2026-12-01T18:20:00.127Z",
+      "finishedAt": "2026-12-01T18:20:00.585Z",
+      "status": "success",
+      "error": null,
+      "trigger": "cron"
+    },
+    {
+      "id": "cmx50uwoq00a8ig00z1re1ip8",
+      "name": "automation-plans",
+      "startedAt": "2026-12-01T18:20:00.122Z",
+      "finishedAt": "2026-12-01T18:20:00.580Z",
+      "status": "success",
+      "error": null,
+      "trigger": "cron"
+    },
+    {
+      "id": "cmx50uwok00a7ig00yv1pddkw",
+      "name": "digests",
+      "startedAt": "2026-12-01T18:20:00.117Z",
+      "finishedAt": "2026-12-01T18:20:00.600Z",
+      "status": "success",
+      "error": null,
+      "trigger": "cron"
+    },
+    {
+      "id": "cmx50uwoe00a6ig0096purpnn",
+      "name": "map-alerts",
+      "startedAt": "2026-12-01T18:20:00.109Z",
+      "finishedAt": "2026-12-01T18:20:00.574Z",
+      "status": "success",
+      "error": null,
+      "trigger": "cron"
+    },
+    {
+      "id": "cmx50uwo700a5ig00g2viy1s3",
+      "name": "forecast-changes",
+      "startedAt": "2026-12-01T18:20:00.102Z",
+      "finishedAt": "2026-12-01T18:20:00.569Z",
+      "status": "success",
+      "error": null,
+      "trigger": "cron"
+    },
+    {
+      "id": "cmx50uwo100a4ig00jcbhwpff",
+      "name": "calendars",
+      "startedAt": "2026-12-01T18:20:00.096Z",
+      "finishedAt": "2026-12-01T18:20:00.557Z",
+      "status": "success",
+      "error": null,
+      "trigger": "cron"
+    },
+    {
+      "id": "cmx50uwnv00a3ig008ag3c0ve",
+      "name": "market-retention",
+      "startedAt": "2026-12-01T18:20:00.092Z",
+      "finishedAt": "2026-12-01T18:20:00.623Z",
+      "status": "success",
+      "error": null,
+      "trigger": "cron"
+    },
+    {
+      "id": "cmx50uwnq00a2ig004coh8hx4",
+      "name": "markets",
+      "startedAt": "2026-12-01T18:20:00.087Z",
+      "finishedAt": null,
+      "status": "running",
+      "error": null,
+      "trigger": "cron"
+    },
+    {
+      "id": "cmx50uwnl00a1ig00vb19im1t",
       "name": "news",
-      "startedAt": "2026-11-29T21:00:00.014Z",
-      "finishedAt": "2026-11-29T21:00:02.252Z",
+      "startedAt": "2026-12-01T18:20:00.081Z",
+      "finishedAt": null,
+      "status": "running",
+      "error": null,
+      "trigger": "cron"
+    },
+    {
+      "id": "cmx50usqv00a0ig00nu29wp9p",
+      "name": "home-actions",
+      "startedAt": "2026-12-01T18:19:55.015Z",
+      "finishedAt": "2026-12-01T18:19:55.025Z",
       "status": "success",
       "error": null,
       "trigger": "cron"
     },
     {
-      "id": "cmx2bij6v0015igl078kia6ef",
-      "name": "markets",
-      "startedAt": "2026-11-29T20:55:00.008Z",
-      "finishedAt": "2026-11-29T20:55:00.728Z",
+      "id": "cmx50upnz009zig00cm08qid7",
+      "name": "home-actions",
+      "startedAt": "2026-12-01T18:19:51.023Z",
+      "finishedAt": "2026-12-01T18:19:51.043Z",
       "status": "success",
       "error": null,
       "trigger": "cron"
     },
     {
-      "id": "cmx2bc3pt0012igu4do3baxix",
-      "name": "markets",
-      "startedAt": "2026-11-29T20:50:00.017Z",
-      "finishedAt": "2026-11-29T20:50:04.008Z",
+      "id": "cmx50ul0y009yig00c5uc4sbq",
+      "name": "home-actions",
+      "startedAt": "2026-12-01T18:19:45.010Z",
+      "finishedAt": "2026-12-01T18:19:45.020Z",
       "status": "success",
       "error": null,
       "trigger": "cron"
     },
     {
-      "id": "cmx2bc3ps0011igu40qllg0jo",
-      "name": "news",
-      "startedAt": "2026-11-29T20:50:00.017Z",
-      "finishedAt": "2026-11-29T20:50:02.809Z",
+      "id": "cmx50uh69009tig00f8ryd6te",
+      "name": "home-actions",
+      "startedAt": "2026-12-01T18:19:40.017Z",
+      "finishedAt": "2026-12-01T18:19:40.027Z",
       "status": "success",
       "error": null,
       "trigger": "cron"
     },
     {
-      "id": "cmx2b5o8e000vigq8r1vfpsjk",
-      "name": "markets",
-      "startedAt": "2026-11-29T20:45:00.014Z",
-      "finishedAt": "2026-11-29T20:45:02.333Z",
-      "status": "success",
-      "error": null,
-      "trigger": "cron"
-    },
-    {
-      "id": "cmx2az8qu005zigt87b2z7jy3",
-      "name": "markets",
-      "startedAt": "2026-11-29T20:40:00.006Z",
-      "finishedAt": "2026-11-29T20:40:03.073Z",
-      "status": "success",
-      "error": null,
-      "trigger": "cron"
-    },
-    {
-      "id": "cmx2az8qt005yigt8d6i8ty36",
-      "name": "news",
-      "startedAt": "2026-11-29T20:40:00.006Z",
-      "finishedAt": "2026-11-29T20:40:02.873Z",
-      "status": "success",
-      "error": null,
-      "trigger": "cron"
-    },
-    {
-      "id": "cmx2ast9t000zigm0237jnqrw",
-      "name": "markets",
-      "startedAt": "2026-11-29T20:35:00.017Z",
-      "finishedAt": "2026-11-29T20:35:00.758Z",
+      "id": "cmx50udbd009pig00b25n3euz",
+      "name": "home-actions",
+      "startedAt": "2026-12-01T18:19:35.018Z",
+      "finishedAt": "2026-12-01T18:19:35.028Z",
       "status": "success",
       "error": null,
       "trigger": "cron"
     }
-  ]
+  ],
+  "newsCron": {
+    "id": "cmx5056qf00rwigiwsw3hxxg7",
+    "name": "news",
+    "startedAt": "2026-12-01T18:00:00.087Z",
+    "finishedAt": "2026-12-01T18:00:09.130Z",
+    "status": "success",
+    "error": null,
+    "trigger": "cron"
+  }
 }

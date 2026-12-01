@@ -108,6 +108,14 @@ it('accepts Russian UI and display preferences independently of editorial langua
     ),
   ).toBe(true);
 });
+it('keeps anonymous defaults et/en while allowing an explicit Russian outlet choice', async () => {
+  const defaults = await request(app).get('/api/v1/news?sort=latest&limit=100').expect(200);
+  expect(defaults.body.items.length).toBeGreaterThan(0);
+  for (const article of defaults.body.items) expect(fixture.sources).not.toContain(article.source);
+  const selected = await request(app).get('/api/v1/news?source=err-ru&sort=latest').expect(200);
+  expect(selected.body.items.length).toBeGreaterThan(0);
+  for (const article of selected.body.items) expect(article.source).toBe('err-ru');
+});
 it('serves complete translated catalogs and stable error codes with language precedence', async () => {
   const r = await owner.get('/api/v1/catalog/i18n').expect(200);
   expect(r.body.language).toBe('ru');

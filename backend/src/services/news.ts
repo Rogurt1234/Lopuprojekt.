@@ -491,7 +491,9 @@ export async function getNews(
       active: true,
       ...(preferences
         ? { id: { in: preferences.news.sources }, language: { in: preferences.news.languages } }
-        : {}),
+        : query.source
+          ? {}
+          : { language: { in: ['et', 'en'] } }),
       ...(query.source ? { id: query.source } : {}),
       ...(query.region
         ? { region: query.region }

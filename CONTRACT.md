@@ -36,6 +36,8 @@ Part 2.11 language clarification: `GET /calendar/today?date=YYYY-MM-DD&language=
 
 ## v10: audited backend and device corrections
 
+Anonymous `/news` defaults to et/en editorial sources. An explicit `source=err-ru|postimees-ru|delfi-ru` is an intentional source selection and can return that feed without an account; signed-in source queries retain their intersection with the account's selected sources/languages/mutes. UI language alone does not change those editorial choices.
+
 These cumulative changes are documented before their implementation. v1–v9 paths and response fields retain their documented meanings unless explicitly superseded here. Frontend routes and rendering belong to the frontend owner; backend/device fixes and the remaining UI work are tracked in `backend/V10_NOTES.md` and `FRONTEND-TODO.md`. Each numbered review item is committed separately. Further endpoint additions for Part 2 will be specified here before implementation, after Part 1 passes its audit.
 
 ### Part 1.1: one final-price calculation and settings precedence

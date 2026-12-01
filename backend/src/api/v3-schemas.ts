@@ -100,6 +100,7 @@ export const v3Endpoints: Endpoint[] = [
     path: '/events',
     query: object({
       since: time.optional(),
+      language: z.enum(['et', 'en', 'ru']).optional(),
       from: z.string().optional(),
       to: z.string().optional(),
       minImportance: z.coerce.number().min(0).max(100).optional(),
@@ -110,10 +111,10 @@ export const v3Endpoints: Endpoint[] = [
   {
     method: 'get',
     path: '/events/:id/briefing',
-    query: object({ language: z.enum(['et', 'en']).optional() }),
+    query: object({ language: z.enum(['et', 'en', 'ru']).optional() }),
     response: object({
       eventId: text,
-      language: z.enum(['et', 'en']),
+      language: z.enum(['et', 'en', 'ru']),
       mode: z.literal('extractive'),
       steps: z.array(briefingStepSchema),
       ...meta,

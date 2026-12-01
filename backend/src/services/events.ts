@@ -13,6 +13,8 @@ import { singleFlight } from './cache.js';
 import { feedHealth } from './feed-health.js';
 import { timeRange } from './maps/geo.js';
 import { classifyEditorial, canonicalCategory } from '../lib/news-categories.js';
+import { localizedPlace, type PlaceLanguage } from './place-names.js';
+import { getPreferences } from './preferences.js';
 export function eventCategory(text: string, fallback: string) {
   return classifyEditorial({ title: text, sourceCategory: fallback }).category;
 }
@@ -60,7 +62,7 @@ export function isBreakingEvent(
 ) {
   return importance >= threshold && newOutlets60m >= minOutlets;
 }
-export async function eventById(id: string, userId?: string) {
+export async function eventById(id: string, userId?: string, language: PlaceLanguage = 'en') {
   const alias = await db.storyMerge.findUnique({ where: { id } });
   const event = await db.worldEvent.findUnique({ where: { id: alias?.canonicalId ?? id } });
   if (!event) throw new AppError(404, 'EVENT_NOT_FOUND', 'Event not found.');
@@ -79,12 +81,20 @@ export async function eventById(id: string, userId?: string) {
     category: canonicalCategory(event.category),
     importance: event.importance,
     isBreaking: event.isBreaking,
-    location: event.location,
+    location: await localizedPlace(locationSchema.parse(event.location), language),
     countries: event.countries,
     startedAt: event.startedAt.toISOString(),
     updatedAt: event.updatedAt.toISOString(),
     outletCount: event.outletCount,
-    articles: articles.map(serializeArticle),
+    articles: await Promise.all(
+      articles.map(async (row) => {
+        const article = serializeArticle(row);
+        return {
+          ...article,
+          location: article.location ? await localizedPlace(article.location, language) : null,
+        };
+      }),
+    ),
   });
 }
 export async function synchronizeEvents(options: { emit?: boolean; backfill?: boolean } = {}) {
@@ -208,7 +218,14 @@ export async function synchronizeEvents(options: { emit?: boolean; backfill?: bo
   });
 }
 export async function getEvents(
-  input: { since?: string; minImportance?: number; limit?: number; from?: string; to?: string },
+  input: {
+    since?: string;
+    minImportance?: number;
+    limit?: number;
+    from?: string;
+    to?: string;
+    language?: PlaceLanguage;
+  },
   userId?: string,
 ) {
   const range = input.from || input.to ? timeRange(input) : null;
@@ -223,8 +240,9 @@ export async function getEvents(
     orderBy: [{ importance: 'desc' }, { updatedAt: 'desc' }, { id: 'desc' }],
     take: input.limit ?? 100,
   });
+  const language = input.language ?? (userId ? (await getPreferences(userId)).language : 'et');
   return {
-    events: await Promise.all(rows.map((row) => eventById(row.id, userId))),
+    events: await Promise.all(rows.map((row) => eventById(row.id, userId, language))),
     updatedAt: new Date().toISOString(),
     stale: await newsIsStale(),
   };
@@ -246,8 +264,8 @@ export function makeStep(
     ...(focus ? { focus } : {}),
   };
 }
-export async function eventBriefing(id: string, language: 'et' | 'en', userId?: string) {
-  const event = await eventById(id, userId),
+export async function eventBriefing(id: string, language: PlaceLanguage, userId?: string) {
+  const event = await eventById(id, userId, language),
     sourceLanguages = new Map(
       (
         await db.newsSource.findMany({
@@ -265,6 +283,7 @@ export async function eventBriefing(id: string, language: 'et' | 'en', userId?: 
     event.articles[0];
   if (!lead) throw new AppError(404, 'EVENT_NOT_FOUND', 'Event has no source articles.');
   const et = language === 'et',
+    ru = language === 'ru',
     sources = [
       ...new Map(event.articles.map((article) => [outletId(article.source), article])).values(),
     ];
@@ -272,23 +291,24 @@ export async function eventBriefing(id: string, language: 'et' | 'en', userId?: 
     .split(/(?<=[.!?])\s+/u)
     .filter(Boolean)
     .slice(0, 2);
-  const place = et
-    ? ((await db.gazetteerCity.findFirst({ where: { name: event.location.name } }))?.nameEt ??
-      (await db.gazetteerCountry.findFirst({ where: { nameEn: event.location.name } }))?.nameEt ??
-      event.location.name)
-    : event.location.name;
+  const place = event.location.name;
   const locationArticle =
     event.articles.find((article) => article.location?.name === event.location.name) ?? lead;
   const steps: Step[] = [
     makeStep(
       'where',
-      [{ text: `${et ? 'Asukoht' : 'Location'}: ${place}.`, articleIds: [locationArticle.id] }],
+      [
+        {
+          text: `${et ? 'Asukoht' : ru ? 'Место' : 'Location'}: ${place}.`,
+          articleIds: [locationArticle.id],
+        },
+      ],
       { lat: event.location.lat, lon: event.location.lon, zoom: 5 },
     ),
     makeStep(
       'what',
       summary.map((text) => ({
-        text: `${et ? 'Allika kirjeldus' : 'Source report'}: “${text}”`,
+        text: `${et ? 'Allika kirjeldus' : ru ? 'Сообщение источника' : 'Source report'}: “${text}”`,
         articleIds: [lead.id],
       })),
     ),
@@ -296,7 +316,9 @@ export async function eventBriefing(id: string, language: 'et' | 'en', userId?: 
       {
         text: et
           ? `Kajastab ${event.outletCount} sõltumatut väljaannet.`
-          : `Covered by ${event.outletCount} independent outlets.`,
+          : ru
+            ? `Освещают независимые издания: ${event.outletCount}.`
+            : `Covered by ${event.outletCount} independent outlets.`,
         articleIds: event.articles.map((article) => article.id),
       },
       ...sources.slice(0, 5).map((article) => ({
@@ -328,7 +350,7 @@ export async function eventBriefing(id: string, language: 'et' | 'en', userId?: 
       article = previous.articles[0];
     if (article)
       context.push({
-        text: `${et ? 'Varasem kajastus' : 'Earlier coverage'} (${article.publishedAt.slice(0, 10)}): “${article.title}”`,
+        text: `${et ? 'Varasem kajastus' : ru ? 'Предыдущее освещение' : 'Earlier coverage'} (${article.publishedAt.slice(0, 10)}): “${article.title}”`,
         articleIds: [article.id],
       });
   }
@@ -339,7 +361,7 @@ export async function eventBriefing(id: string, language: 'et' | 'en', userId?: 
       [...sources]
         .sort((a, b) => a.publishedAt.localeCompare(b.publishedAt))
         .map((article) => ({
-          text: `${new Intl.DateTimeFormat(et ? 'et-EE' : 'en-GB', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/Tallinn' }).format(new Date(article.publishedAt))} (Europe/Tallinn), ${article.sourceName}: “${article.title}”`,
+          text: `${new Intl.DateTimeFormat(et ? 'et-EE' : ru ? 'ru-RU' : 'en-GB', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/Tallinn' }).format(new Date(article.publishedAt))} (Europe/Tallinn), ${article.sourceName}: “${article.title}”`,
           articleIds: [article.id],
         })),
     ),

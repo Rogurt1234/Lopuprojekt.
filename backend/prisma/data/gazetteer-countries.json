@@ -15,7 +15,8 @@
     ],
     "demonymsEt": [
       "arubalane"
-    ]
+    ],
+    "nameRu": "Аруба"
   },
   {
     "iso2": "AF",
@@ -40,7 +41,8 @@
       "afganistani",
       "afganistanlane",
       "Afgaani"
-    ]
+    ],
+    "nameRu": "Афганистан"
   },
   {
     "iso2": "AO",
@@ -60,7 +62,8 @@
     ],
     "demonymsEt": [
       "angolalane"
-    ]
+    ],
+    "nameRu": "Ангола"
   },
   {
     "iso2": "AI",
@@ -78,7 +81,8 @@
     ],
     "demonymsEt": [
       "anguillalane"
-    ]
+    ],
+    "nameRu": "Ангилья"
   },
   {
     "iso2": "AX",
@@ -98,7 +102,8 @@
     ],
     "demonymsEt": [
       "ahvenamaalane"
-    ]
+    ],
+    "nameRu": "Аландские о-ва"
   },
   {
     "iso2": "AL",
@@ -121,7 +126,8 @@
       "albaanlane",
       "albaanlased",
       "albaania"
-    ]
+    ],
+    "nameRu": "Албания"
   },
   {
     "iso2": "AD",
@@ -141,7 +147,8 @@
     ],
     "demonymsEt": [
       "andorralane"
-    ]
+    ],
+    "nameRu": "Андорра"
   },
   {
     "iso2": "AE",
@@ -162,7 +169,8 @@
       "emiraatlane",
       "emiraatlased",
       "ühendemiraatlane"
-    ]
+    ],
+    "nameRu": "ОАЭ"
   },
   {
     "iso2": "AR",
@@ -185,7 +193,8 @@
       "argentiinlane",
       "argentiinlased",
       "argentiina"
-    ]
+    ],
+    "nameRu": "Аргентина"
   },
   {
     "iso2": "AM",
@@ -208,7 +217,8 @@
       "armeenlane",
       "armeenlased",
       "armeenia"
-    ]
+    ],
+    "nameRu": "Армения"
   },
   {
     "iso2": "AS",
@@ -229,7 +239,8 @@
     "demonymsEt": [
       "idasamoalane",
       "ida-samoalane"
-    ]
+    ],
+    "nameRu": "Американское Самоа"
   },
   {
     "iso2": "AQ",
@@ -246,7 +257,8 @@
     "demonymsEn": [
       "Antarctican"
     ],
-    "demonymsEt": []
+    "demonymsEt": [],
+    "nameRu": "Антарктида"
   },
   {
     "iso2": "TF",
@@ -264,7 +276,8 @@
     "demonymsEn": [
       "French"
     ],
-    "demonymsEt": []
+    "demonymsEt": [],
+    "nameRu": "Французские Южные территории"
   },
   {
     "iso2": "AG",
@@ -284,7 +297,8 @@
     "demonymsEt": [
       "antigualane",
       "barbudalane"
-    ]
+    ],
+    "nameRu": "Антигуа и Барбуда"
   },
   {
     "iso2": "AU",
@@ -307,7 +321,8 @@
       "austraallane",
       "austraallased",
       "austraalia"
-    ]
+    ],
+    "nameRu": "Австралия"
   },
   {
     "iso2": "AT",
@@ -329,7 +344,8 @@
       "austerlane",
       "austerlased",
       "austria"
-    ]
+    ],
+    "nameRu": "Австрия"
   },
   {
     "iso2": "AZ",
@@ -352,7 +368,8 @@
       "aserbaidžaanlane",
       "aserbaidžaanlased",
       "aseri"
-    ]
+    ],
+    "nameRu": "Азербайджан"
   },
   {
     "iso2": "BI",
@@ -373,7 +390,8 @@
     "demonymsEt": [
       "burundilane",
       "rundi"
-    ]
+    ],
+    "nameRu": "Бурунди"
   },
   {
     "iso2": "BE",
@@ -396,7 +414,8 @@
       "belglane",
       "belglased",
       "belgia"
-    ]
+    ],
+    "nameRu": "Бельгия"
   },
   {
     "iso2": "BJ",
@@ -416,7 +435,8 @@
     ],
     "demonymsEt": [
       "beninlane"
-    ]
+    ],
+    "nameRu": "Бенин"
   },
   {
     "iso2": "BF",
@@ -434,7 +454,8 @@
     ],
     "demonymsEt": [
       "burkinalane"
-    ]
+    ],
+    "nameRu": "Буркина-Фасо"
   },
   {
     "iso2": "BD",
@@ -456,7 +477,8 @@
       "bangladeshlane",
       "bangladeshlased",
       "bangladeshi"
-    ]
+    ],
+    "nameRu": "Бангладеш"
   },
   {
     "iso2": "BG",
@@ -479,7 +501,8 @@
       "bulgaarlane",
       "bulgaarlased",
       "bulgaaria"
-    ]
+    ],
+    "nameRu": "Болгария"
   },
   {
     "iso2": "BH",
@@ -500,7 +523,8 @@
     ],
     "demonymsEt": [
       "bahreinlane"
-    ]
+    ],
+    "nameRu": "Бахрейн"
   },
   {
     "iso2": "BS",
@@ -522,7 +546,8 @@
     ],
     "demonymsEt": [
       "bahamalane"
-    ]
+    ],
+    "nameRu": "Багамы"
   },
   {
     "iso2": "BA",
@@ -544,7 +569,8 @@
       "bosnialased",
       "bosnia",
       "hertsegoviinlane"
-    ]
+    ],
+    "nameRu": "Босния и Герцеговина"
   },
   {
     "iso2": "BL",
@@ -566,7 +592,8 @@
     "demonymsEt": [
       "saintbarthélemylane",
       "saint-barthélemylane"
-    ]
+    ],
+    "nameRu": "Сен-Бартелеми"
   },
   {
     "iso2": "SH",
@@ -583,7 +610,8 @@
     "demonymsEn": [
       "Saint Helenian"
     ],
-    "demonymsEt": []
+    "demonymsEt": [],
+    "nameRu": "о-в Св. Елены"
   },
   {
     "iso2": "BY",
@@ -606,7 +634,8 @@
       "valgevenelane",
       "valgevenelased",
       "valgevene"
-    ]
+    ],
+    "nameRu": "Беларусь"
   },
   {
     "iso2": "BZ",
@@ -624,7 +653,8 @@
     ],
     "demonymsEt": [
       "belize’lane"
-    ]
+    ],
+    "nameRu": "Белиз"
   },
   {
     "iso2": "BM",
@@ -642,7 +672,8 @@
     ],
     "demonymsEt": [
       "bermudalane"
-    ]
+    ],
+    "nameRu": "Бермудские о-ва"
   },
   {
     "iso2": "BO",
@@ -663,7 +694,8 @@
     ],
     "demonymsEt": [
       "boliivlane"
-    ]
+    ],
+    "nameRu": "Боливия"
   },
   {
     "iso2": "BQ",
@@ -685,7 +717,8 @@
       "bonairelane",
       "sinteustatiuslane",
       "sabalane"
-    ]
+    ],
+    "nameRu": "Бонэйр, Синт-Эстатиус и Саба"
   },
   {
     "iso2": "BR",
@@ -708,7 +741,8 @@
       "brasiillane",
       "brasiillased",
       "brasiilia"
-    ]
+    ],
+    "nameRu": "Бразилия"
   },
   {
     "iso2": "BB",
@@ -726,7 +760,8 @@
     ],
     "demonymsEt": [
       "barbadoslane"
-    ]
+    ],
+    "nameRu": "Барбадос"
   },
   {
     "iso2": "BN",
@@ -746,7 +781,8 @@
     ],
     "demonymsEt": [
       "bruneilane"
-    ]
+    ],
+    "nameRu": "Бруней"
   },
   {
     "iso2": "BT",
@@ -766,7 +802,8 @@
     ],
     "demonymsEt": [
       "bhutanlane"
-    ]
+    ],
+    "nameRu": "Бутан"
   },
   {
     "iso2": "BV",
@@ -785,7 +822,8 @@
     ],
     "demonymsEt": [
       "bouvet’lane"
-    ]
+    ],
+    "nameRu": "о-в Буве"
   },
   {
     "iso2": "BW",
@@ -806,7 +844,8 @@
     "demonymsEt": [
       "botswanalane",
       "tsvana"
-    ]
+    ],
+    "nameRu": "Ботсвана"
   },
   {
     "iso2": "CF",
@@ -826,7 +865,8 @@
     "demonymsEt": [
       "keskaafriklane",
       "kesk-aafriklane"
-    ]
+    ],
+    "nameRu": "Центрально-Африканская Республика"
   },
   {
     "iso2": "CA",
@@ -847,7 +887,8 @@
       "kanadalane",
       "kanadalased",
       "kanada"
-    ]
+    ],
+    "nameRu": "Канада"
   },
   {
     "iso2": "CC",
@@ -869,7 +910,8 @@
     ],
     "demonymsEt": [
       "kookossaarlane"
-    ]
+    ],
+    "nameRu": "Кокосовые о-ва"
   },
   {
     "iso2": "CH",
@@ -894,7 +936,8 @@
       "šveitslased",
       "šveitsi",
       "helveetslane"
-    ]
+    ],
+    "nameRu": "Швейцария"
   },
   {
     "iso2": "CL",
@@ -917,7 +960,8 @@
       "tšiillane",
       "tšiillased",
       "tšiili"
-    ]
+    ],
+    "nameRu": "Чили"
   },
   {
     "iso2": "CN",
@@ -941,7 +985,8 @@
       "hiinlane",
       "hiinlased",
       "hiina"
-    ]
+    ],
+    "nameRu": "Китай"
   },
   {
     "iso2": "CI",
@@ -964,7 +1009,8 @@
     "demonymsEt": [
       "elevandiluuranniklane",
       "côte-d’ivoire’lane"
-    ]
+    ],
+    "nameRu": "Кот-д’Ивуар"
   },
   {
     "iso2": "CM",
@@ -985,7 +1031,8 @@
     ],
     "demonymsEt": [
       "kamerunlane"
-    ]
+    ],
+    "nameRu": "Камерун"
   },
   {
     "iso2": "CD",
@@ -1007,7 +1054,8 @@
     "demonymsEn": [
       "Congolese"
     ],
-    "demonymsEt": []
+    "demonymsEt": [],
+    "nameRu": "Конго - Киншаса"
   },
   {
     "iso2": "CG",
@@ -1028,7 +1076,8 @@
     "demonymsEn": [
       "Congolese"
     ],
-    "demonymsEt": []
+    "demonymsEt": [],
+    "nameRu": "Конго - Браззавиль"
   },
   {
     "iso2": "CK",
@@ -1047,7 +1096,8 @@
     ],
     "demonymsEt": [
       "cooklane"
-    ]
+    ],
+    "nameRu": "о-ва Кука"
   },
   {
     "iso2": "CO",
@@ -1072,7 +1122,8 @@
       "colombia",
       "kolumbia",
       "colombialane"
-    ]
+    ],
+    "nameRu": "Колумбия"
   },
   {
     "iso2": "KM",
@@ -1095,7 +1146,8 @@
     "demonymsEt": [
       "komoorlane",
       "Komoori"
-    ]
+    ],
+    "nameRu": "Коморы"
   },
   {
     "iso2": "CV",
@@ -1119,7 +1171,8 @@
       "roheneemlane",
       "caboverdelane",
       "cabo-verdelane"
-    ]
+    ],
+    "nameRu": "Кабо-Верде"
   },
   {
     "iso2": "CR",
@@ -1140,7 +1193,8 @@
     "demonymsEt": [
       "costaricalane",
       "costa-ricalane"
-    ]
+    ],
+    "nameRu": "Коста-Рика"
   },
   {
     "iso2": "CU",
@@ -1163,7 +1217,8 @@
       "kuubalane",
       "kuubalased",
       "kuuba"
-    ]
+    ],
+    "nameRu": "Куба"
   },
   {
     "iso2": "CW",
@@ -1182,7 +1237,8 @@
     ],
     "demonymsEt": [
       "curaçaolane"
-    ]
+    ],
+    "nameRu": "Кюрасао"
   },
   {
     "iso2": "CX",
@@ -1203,7 +1259,8 @@
     ],
     "demonymsEt": [
       "jõulusaarlane"
-    ]
+    ],
+    "nameRu": "о-в Рождества"
   },
   {
     "iso2": "KY",
@@ -1222,7 +1279,8 @@
     ],
     "demonymsEt": [
       "kaimanlane"
-    ]
+    ],
+    "nameRu": "о-ва Кайман"
   },
   {
     "iso2": "CY",
@@ -1243,7 +1301,8 @@
     ],
     "demonymsEt": [
       "küproslane"
-    ]
+    ],
+    "nameRu": "Кипр"
   },
   {
     "iso2": "CZ",
@@ -1267,7 +1326,8 @@
       "tšehh",
       "tšehhid",
       "tšehhi"
-    ]
+    ],
+    "nameRu": "Чехия"
   },
   {
     "iso2": "DE",
@@ -1291,7 +1351,8 @@
       "sakslased",
       "saksa",
       "Saksa"
-    ]
+    ],
+    "nameRu": "Германия"
   },
   {
     "iso2": "DJ",
@@ -1311,7 +1372,8 @@
     ],
     "demonymsEt": [
       "djiboutilane"
-    ]
+    ],
+    "nameRu": "Джибути"
   },
   {
     "iso2": "DM",
@@ -1331,7 +1393,8 @@
     ],
     "demonymsEt": [
       "dominicalane"
-    ]
+    ],
+    "nameRu": "Доминика"
   },
   {
     "iso2": "DK",
@@ -1354,7 +1417,8 @@
       "taanlane",
       "taanlased",
       "taani"
-    ]
+    ],
+    "nameRu": "Дания"
   },
   {
     "iso2": "DO",
@@ -1374,7 +1438,8 @@
     ],
     "demonymsEt": [
       "dominikaanlane"
-    ]
+    ],
+    "nameRu": "Доминиканская Республика"
   },
   {
     "iso2": "DZ",
@@ -1397,7 +1462,8 @@
       "alžeerlane",
       "alžeerlased",
       "alžeeria"
-    ]
+    ],
+    "nameRu": "Алжир"
   },
   {
     "iso2": "EC",
@@ -1417,7 +1483,8 @@
     ],
     "demonymsEt": [
       "ecuadorlane"
-    ]
+    ],
+    "nameRu": "Эквадор"
   },
   {
     "iso2": "EG",
@@ -1440,7 +1507,8 @@
       "egiptlane",
       "egiptlased",
       "egiptuse"
-    ]
+    ],
+    "nameRu": "Египет"
   },
   {
     "iso2": "ER",
@@ -1460,7 +1528,8 @@
     ],
     "demonymsEt": [
       "eritrealane"
-    ]
+    ],
+    "nameRu": "Эритрея"
   },
   {
     "iso2": "EH",
@@ -1481,7 +1550,8 @@
     "demonymsEt": [
       "läänesaharalane",
       "lääne-saharalane"
-    ]
+    ],
+    "nameRu": "Западная Сахара"
   },
   {
     "iso2": "ES",
@@ -1504,7 +1574,8 @@
       "hispaanlane",
       "hispaanlased",
       "hispaania"
-    ]
+    ],
+    "nameRu": "Испания"
   },
   {
     "iso2": "EE",
@@ -1528,7 +1599,8 @@
       "eestlased",
       "eestlaste",
       "eesti"
-    ]
+    ],
+    "nameRu": "Эстония"
   },
   {
     "iso2": "ET",
@@ -1551,7 +1623,8 @@
       "etiooplane",
       "etiooplased",
       "etioopia"
-    ]
+    ],
+    "nameRu": "Эфиопия"
   },
   {
     "iso2": "FI",
@@ -1574,7 +1647,8 @@
       "soomlane",
       "soomlased",
       "soome"
-    ]
+    ],
+    "nameRu": "Финляндия"
   },
   {
     "iso2": "FJ",
@@ -1595,7 +1669,8 @@
     ],
     "demonymsEt": [
       "fidžilane"
-    ]
+    ],
+    "nameRu": "Фиджи"
   },
   {
     "iso2": "FK",
@@ -1612,7 +1687,8 @@
     "demonymsEn": [
       "Falkland Islander"
     ],
-    "demonymsEt": []
+    "demonymsEt": [],
+    "nameRu": "Фолклендские о-ва"
   },
   {
     "iso2": "FR",
@@ -1636,7 +1712,8 @@
       "prantslased",
       "prantsuse",
       "Prantsuse"
-    ]
+    ],
+    "nameRu": "Франция"
   },
   {
     "iso2": "FO",
@@ -1656,7 +1733,8 @@
     "demonymsEt": [
       "fäärlane",
       "Fääri"
-    ]
+    ],
+    "nameRu": "Фарерские о-ва"
   },
   {
     "iso2": "FM",
@@ -1677,7 +1755,8 @@
     ],
     "demonymsEt": [
       "mikroneeslane"
-    ]
+    ],
+    "nameRu": "Федеративные Штаты Микронезии"
   },
   {
     "iso2": "GA",
@@ -1697,7 +1776,8 @@
     ],
     "demonymsEt": [
       "gabonlane"
-    ]
+    ],
+    "nameRu": "Габон"
   },
   {
     "iso2": "GB",
@@ -1731,7 +1811,8 @@
       "inglise",
       "Briti",
       "Inglise"
-    ]
+    ],
+    "nameRu": "Великобритания"
   },
   {
     "iso2": "GE",
@@ -1755,7 +1836,8 @@
       "gruusia",
       "grusiinlane",
       "georglane"
-    ]
+    ],
+    "nameRu": "Грузия"
   },
   {
     "iso2": "GG",
@@ -1775,7 +1857,8 @@
     ],
     "demonymsEt": [
       "guernseylane"
-    ]
+    ],
+    "nameRu": "Гернси"
   },
   {
     "iso2": "GH",
@@ -1795,7 +1878,8 @@
     ],
     "demonymsEt": [
       "ghanalane"
-    ]
+    ],
+    "nameRu": "Гана"
   },
   {
     "iso2": "GI",
@@ -1813,7 +1897,8 @@
     ],
     "demonymsEt": [
       "gibraltarlane"
-    ]
+    ],
+    "nameRu": "Гибралтар"
   },
   {
     "iso2": "GN",
@@ -1833,7 +1918,8 @@
     ],
     "demonymsEt": [
       "guinealane"
-    ]
+    ],
+    "nameRu": "Гвинея"
   },
   {
     "iso2": "GP",
@@ -1852,7 +1938,8 @@
     ],
     "demonymsEt": [
       "guadeloupe’lane"
-    ]
+    ],
+    "nameRu": "Гваделупа"
   },
   {
     "iso2": "GM",
@@ -1872,7 +1959,8 @@
     ],
     "demonymsEt": [
       "gambialane"
-    ]
+    ],
+    "nameRu": "Гамбия"
   },
   {
     "iso2": "GW",
@@ -1893,7 +1981,8 @@
     "demonymsEt": [
       "guineabissaulane",
       "guinea-bissaulane"
-    ]
+    ],
+    "nameRu": "Гвинея-Бисау"
   },
   {
     "iso2": "GQ",
@@ -1915,7 +2004,8 @@
     "demonymsEt": [
       "ekvatoriaalguinealane",
       "ekvatoriaal-guinealane"
-    ]
+    ],
+    "nameRu": "Экваториальная Гвинея"
   },
   {
     "iso2": "GR",
@@ -1938,7 +2028,8 @@
       "kreeklane",
       "kreeklased",
       "kreeka"
-    ]
+    ],
+    "nameRu": "Греция"
   },
   {
     "iso2": "GD",
@@ -1956,7 +2047,8 @@
     ],
     "demonymsEt": [
       "grenadalane"
-    ]
+    ],
+    "nameRu": "Гренада"
   },
   {
     "iso2": "GL",
@@ -1976,7 +2068,8 @@
     "demonymsEt": [
       "gröönlane",
       "Grööni"
-    ]
+    ],
+    "nameRu": "Гренландия"
   },
   {
     "iso2": "GT",
@@ -1996,7 +2089,8 @@
     ],
     "demonymsEt": [
       "guatemalalane"
-    ]
+    ],
+    "nameRu": "Гватемала"
   },
   {
     "iso2": "GF",
@@ -2017,7 +2111,8 @@
     ],
     "demonymsEt": [
       "Prantsuse guajaanlane"
-    ]
+    ],
+    "nameRu": "Французская Гвиана"
   },
   {
     "iso2": "GU",
@@ -2036,7 +2131,8 @@
     ],
     "demonymsEt": [
       "guamlane"
-    ]
+    ],
+    "nameRu": "Гуам"
   },
   {
     "iso2": "GY",
@@ -2056,7 +2152,8 @@
     ],
     "demonymsEt": [
       "guyanalane"
-    ]
+    ],
+    "nameRu": "Гайана"
   },
   {
     "iso2": "HK",
@@ -2077,7 +2174,8 @@
     ],
     "demonymsEt": [
       "hongkonglane"
-    ]
+    ],
+    "nameRu": "Гонконг (САР)"
   },
   {
     "iso2": "HM",
@@ -2095,7 +2193,8 @@
     "demonymsEn": [
       "Heard and McDonald Islander"
     ],
-    "demonymsEt": []
+    "demonymsEt": [],
+    "nameRu": "о-ва Херд и Макдональд"
   },
   {
     "iso2": "HN",
@@ -2115,7 +2214,8 @@
     ],
     "demonymsEt": [
       "honduraslane"
-    ]
+    ],
+    "nameRu": "Гондурас"
   },
   {
     "iso2": "HR",
@@ -2138,7 +2238,8 @@
       "horvaat",
       "horvaadid",
       "horvaatia"
-    ]
+    ],
+    "nameRu": "Хорватия"
   },
   {
     "iso2": "HT",
@@ -2158,7 +2259,8 @@
     ],
     "demonymsEt": [
       "haitilane"
-    ]
+    ],
+    "nameRu": "Гаити"
   },
   {
     "iso2": "HU",
@@ -2179,7 +2281,8 @@
       "ungarlane",
       "ungarlased",
       "ungari"
-    ]
+    ],
+    "nameRu": "Венгрия"
   },
   {
     "iso2": "ID",
@@ -2202,7 +2305,8 @@
       "indoneeslane",
       "indoneeslased",
       "indoneesia"
-    ]
+    ],
+    "nameRu": "Индонезия"
   },
   {
     "iso2": "IM",
@@ -2221,7 +2325,8 @@
     ],
     "demonymsEt": [
       "manlane"
-    ]
+    ],
+    "nameRu": "о-в Мэн"
   },
   {
     "iso2": "IN",
@@ -2243,7 +2348,8 @@
       "indialane",
       "indialased",
       "india"
-    ]
+    ],
+    "nameRu": "Индия"
   },
   {
     "iso2": "IO",
@@ -2260,7 +2366,8 @@
     "demonymsEn": [
       "Indian"
     ],
-    "demonymsEt": []
+    "demonymsEt": [],
+    "nameRu": "Британская территория в Индийском океане"
   },
   {
     "iso2": "IE",
@@ -2283,7 +2390,8 @@
       "iirlane",
       "iirlased",
       "iiri"
-    ]
+    ],
+    "nameRu": "Ирландия"
   },
   {
     "iso2": "IR",
@@ -2306,7 +2414,8 @@
       "iraanlane",
       "iraanlased",
       "iraani"
-    ]
+    ],
+    "nameRu": "Иран"
   },
   {
     "iso2": "IQ",
@@ -2329,7 +2438,8 @@
       "iraaklane",
       "iraaklased",
       "iraagi"
-    ]
+    ],
+    "nameRu": "Ирак"
   },
   {
     "iso2": "IS",
@@ -2351,7 +2461,8 @@
       "islandlane",
       "islandlased",
       "islandi"
-    ]
+    ],
+    "nameRu": "Исландия"
   },
   {
     "iso2": "IL",
@@ -2374,7 +2485,8 @@
       "iisraellane",
       "iisraellased",
       "iisraeli"
-    ]
+    ],
+    "nameRu": "Израиль"
   },
   {
     "iso2": "IT",
@@ -2397,7 +2509,8 @@
       "itaallane",
       "itaallased",
       "itaalia"
-    ]
+    ],
+    "nameRu": "Италия"
   },
   {
     "iso2": "JM",
@@ -2417,7 +2530,8 @@
     "demonymsEt": [
       "jamaicalane",
       "jamaikalane"
-    ]
+    ],
+    "nameRu": "Ямайка"
   },
   {
     "iso2": "JE",
@@ -2437,7 +2551,8 @@
     ],
     "demonymsEt": [
       "jerseylane"
-    ]
+    ],
+    "nameRu": "Джерси"
   },
   {
     "iso2": "JO",
@@ -2460,7 +2575,8 @@
       "jordaanlane",
       "jordaanlased",
       "jordaania"
-    ]
+    ],
+    "nameRu": "Иордания"
   },
   {
     "iso2": "JP",
@@ -2481,7 +2597,8 @@
       "jaapanlane",
       "jaapanlased",
       "jaapani"
-    ]
+    ],
+    "nameRu": "Япония"
   },
   {
     "iso2": "KZ",
@@ -2506,7 +2623,8 @@
       "kasahhi",
       "kasahstanlane",
       "Kasahhi"
-    ]
+    ],
+    "nameRu": "Казахстан"
   },
   {
     "iso2": "KE",
@@ -2530,7 +2648,8 @@
       "keenialased",
       "keenia",
       "kenyalane"
-    ]
+    ],
+    "nameRu": "Кения"
   },
   {
     "iso2": "KG",
@@ -2554,7 +2673,8 @@
       "kirgiis",
       "kõrgõzstanlane",
       "Kirgiisi"
-    ]
+    ],
+    "nameRu": "Киргизия"
   },
   {
     "iso2": "KH",
@@ -2575,7 +2695,8 @@
     ],
     "demonymsEt": [
       "kambodžalane"
-    ]
+    ],
+    "nameRu": "Камбоджа"
   },
   {
     "iso2": "KI",
@@ -2595,7 +2716,8 @@
     ],
     "demonymsEt": [
       "kiribati"
-    ]
+    ],
+    "nameRu": "Кирибати"
   },
   {
     "iso2": "KN",
@@ -2618,7 +2740,8 @@
       "saintkittslane",
       "saint-kittslane",
       "nevislane"
-    ]
+    ],
+    "nameRu": "Сент-Китс и Невис"
   },
   {
     "iso2": "KR",
@@ -2642,7 +2765,8 @@
       "lõunakorealased",
       "lõuna-korea",
       "lõuna-korealane"
-    ]
+    ],
+    "nameRu": "Республика Корея"
   },
   {
     "iso2": "XK",
@@ -2662,7 +2786,8 @@
     ],
     "demonymsEt": [
       "kosovlane"
-    ]
+    ],
+    "nameRu": "Косово"
   },
   {
     "iso2": "KW",
@@ -2683,7 +2808,8 @@
     ],
     "demonymsEt": [
       "kuveitlane"
-    ]
+    ],
+    "nameRu": "Кувейт"
   },
   {
     "iso2": "LA",
@@ -2704,7 +2830,8 @@
     "demonymsEt": [
       "laoslane",
       "lao"
-    ]
+    ],
+    "nameRu": "Лаос"
   },
   {
     "iso2": "LB",
@@ -2727,7 +2854,8 @@
       "liibanonlane",
       "liibanonlased",
       "liibanoni"
-    ]
+    ],
+    "nameRu": "Ливан"
   },
   {
     "iso2": "LR",
@@ -2748,7 +2876,8 @@
     ],
     "demonymsEt": [
       "libeerlane"
-    ]
+    ],
+    "nameRu": "Либерия"
   },
   {
     "iso2": "LY",
@@ -2770,7 +2899,8 @@
       "liibüalane",
       "liibüalased",
       "liibüa"
-    ]
+    ],
+    "nameRu": "Ливия"
   },
   {
     "iso2": "LC",
@@ -2789,7 +2919,8 @@
     "demonymsEt": [
       "saintlucialane",
       "saint-lucialane"
-    ]
+    ],
+    "nameRu": "Сент-Люсия"
   },
   {
     "iso2": "LI",
@@ -2809,7 +2940,8 @@
     ],
     "demonymsEt": [
       "liechtensteinlane"
-    ]
+    ],
+    "nameRu": "Лихтенштейн"
   },
   {
     "iso2": "LK",
@@ -2830,7 +2962,8 @@
     "demonymsEt": [
       "srilankalane",
       "sri-lankalane"
-    ]
+    ],
+    "nameRu": "Шри-Ланка"
   },
   {
     "iso2": "LS",
@@ -2851,7 +2984,8 @@
     "demonymsEt": [
       "lesotholane",
       "sotho"
-    ]
+    ],
+    "nameRu": "Лесото"
   },
   {
     "iso2": "LT",
@@ -2874,7 +3008,8 @@
       "leedulane",
       "leedulased",
       "leedu"
-    ]
+    ],
+    "nameRu": "Литва"
   },
   {
     "iso2": "LU",
@@ -2895,7 +3030,8 @@
     ],
     "demonymsEt": [
       "luksemburglane"
-    ]
+    ],
+    "nameRu": "Люксембург"
   },
   {
     "iso2": "LV",
@@ -2918,7 +3054,8 @@
       "lätlane",
       "lätlased",
       "läti"
-    ]
+    ],
+    "nameRu": "Латвия"
   },
   {
     "iso2": "MO",
@@ -2939,7 +3076,8 @@
     "demonymsEt": [
       "macaulane",
       "aomenlane"
-    ]
+    ],
+    "nameRu": "Макао (САР)"
   },
   {
     "iso2": "MF",
@@ -2960,7 +3098,8 @@
     "demonymsEt": [
       "saintmartinlane",
       "saint-martinlane"
-    ]
+    ],
+    "nameRu": "Сен-Мартен"
   },
   {
     "iso2": "MA",
@@ -2983,7 +3122,8 @@
       "marokolane",
       "marokolased",
       "maroko"
-    ]
+    ],
+    "nameRu": "Марокко"
   },
   {
     "iso2": "MC",
@@ -3003,7 +3143,8 @@
     ],
     "demonymsEt": [
       "monacolane"
-    ]
+    ],
+    "nameRu": "Монако"
   },
   {
     "iso2": "MD",
@@ -3025,7 +3166,8 @@
     "demonymsEt": [
       "moldovlane",
       "moldaavlane"
-    ]
+    ],
+    "nameRu": "Молдова"
   },
   {
     "iso2": "MG",
@@ -3046,7 +3188,8 @@
     ],
     "demonymsEt": [
       "madagaskarlane"
-    ]
+    ],
+    "nameRu": "Мадагаскар"
   },
   {
     "iso2": "MV",
@@ -3068,7 +3211,8 @@
     "demonymsEt": [
       "maldiivlane",
       "Maldiivi"
-    ]
+    ],
+    "nameRu": "Мальдивы"
   },
   {
     "iso2": "MX",
@@ -3091,7 +3235,8 @@
       "mehhiklane",
       "mehhiklased",
       "mehhiko"
-    ]
+    ],
+    "nameRu": "Мексика"
   },
   {
     "iso2": "MH",
@@ -3112,7 +3257,8 @@
     ],
     "demonymsEt": [
       "marshalllane"
-    ]
+    ],
+    "nameRu": "Маршалловы о-ва"
   },
   {
     "iso2": "MK",
@@ -3135,7 +3281,8 @@
       "põhjamakedoonlane",
       "põhja-makedoonlane",
       "makedoonlane"
-    ]
+    ],
+    "nameRu": "Северная Македония"
   },
   {
     "iso2": "ML",
@@ -3155,7 +3302,8 @@
     ],
     "demonymsEt": [
       "malilane"
-    ]
+    ],
+    "nameRu": "Мали"
   },
   {
     "iso2": "MT",
@@ -3175,7 +3323,8 @@
     ],
     "demonymsEt": [
       "maltalane"
-    ]
+    ],
+    "nameRu": "Мальта"
   },
   {
     "iso2": "MM",
@@ -3198,7 +3347,8 @@
     "demonymsEt": [
       "myanmarlane",
       "birmalane"
-    ]
+    ],
+    "nameRu": "Мьянма (Бирма)"
   },
   {
     "iso2": "ME",
@@ -3216,7 +3366,8 @@
     ],
     "demonymsEt": [
       "montenegrolane"
-    ]
+    ],
+    "nameRu": "Черногория"
   },
   {
     "iso2": "MN",
@@ -3238,7 +3389,8 @@
       "mongolid",
       "mongoli",
       "mongoollane"
-    ]
+    ],
+    "nameRu": "Монголия"
   },
   {
     "iso2": "MP",
@@ -3261,7 +3413,8 @@
       "põhjamariaanlane",
       "põhja-mariaanlane",
       "Põhja-Mariaani"
-    ]
+    ],
+    "nameRu": "Северные Марианские о-ва"
   },
   {
     "iso2": "MZ",
@@ -3282,7 +3435,8 @@
     ],
     "demonymsEt": [
       "mosambiiklane"
-    ]
+    ],
+    "nameRu": "Мозамбик"
   },
   {
     "iso2": "MR",
@@ -3303,7 +3457,8 @@
     ],
     "demonymsEt": [
       "mauritaanlane"
-    ]
+    ],
+    "nameRu": "Мавритания"
   },
   {
     "iso2": "MS",
@@ -3321,7 +3476,8 @@
     ],
     "demonymsEt": [
       "montserratlane"
-    ]
+    ],
+    "nameRu": "Монтсеррат"
   },
   {
     "iso2": "MQ",
@@ -3340,7 +3496,8 @@
     ],
     "demonymsEt": [
       "martinique’lane"
-    ]
+    ],
+    "nameRu": "Мартиника"
   },
   {
     "iso2": "MU",
@@ -3360,7 +3517,8 @@
     ],
     "demonymsEt": [
       "mauritiuslane"
-    ]
+    ],
+    "nameRu": "Маврикий"
   },
   {
     "iso2": "MW",
@@ -3380,7 +3538,8 @@
     ],
     "demonymsEt": [
       "malawilane"
-    ]
+    ],
+    "nameRu": "Малави"
   },
   {
     "iso2": "MY",
@@ -3401,7 +3560,8 @@
       "malaislane",
       "malaislased",
       "malaisia"
-    ]
+    ],
+    "nameRu": "Малайзия"
   },
   {
     "iso2": "YT",
@@ -3420,7 +3580,8 @@
     ],
     "demonymsEt": [
       "mayotte’lane"
-    ]
+    ],
+    "nameRu": "Майотта"
   },
   {
     "iso2": "NA",
@@ -3441,7 +3602,8 @@
     ],
     "demonymsEt": [
       "namiiblane"
-    ]
+    ],
+    "nameRu": "Намибия"
   },
   {
     "iso2": "NC",
@@ -3461,7 +3623,8 @@
     "demonymsEt": [
       "uuskaledoonlane",
       "uus-kaledoonlane"
-    ]
+    ],
+    "nameRu": "Новая Каледония"
   },
   {
     "iso2": "NE",
@@ -3483,7 +3646,8 @@
       "nigerlane",
       "nigerlased",
       "nigeri"
-    ]
+    ],
+    "nameRu": "Нигер"
   },
   {
     "iso2": "NF",
@@ -3504,7 +3668,8 @@
     ],
     "demonymsEt": [
       "norfolklane"
-    ]
+    ],
+    "nameRu": "о-в Норфолк"
   },
   {
     "iso2": "NG",
@@ -3527,7 +3692,8 @@
       "nigeerlane",
       "nigeerlased",
       "nigeeria"
-    ]
+    ],
+    "nameRu": "Нигерия"
   },
   {
     "iso2": "NI",
@@ -3547,7 +3713,8 @@
     ],
     "demonymsEt": [
       "nicaragualane"
-    ]
+    ],
+    "nameRu": "Никарагуа"
   },
   {
     "iso2": "NU",
@@ -3565,7 +3732,8 @@
     ],
     "demonymsEt": [
       "niuelane"
-    ]
+    ],
+    "nameRu": "Ниуэ"
   },
   {
     "iso2": "NL",
@@ -3590,7 +3758,8 @@
       "hollandlased",
       "hollandi",
       "madalmaalane"
-    ]
+    ],
+    "nameRu": "Нидерланды"
   },
   {
     "iso2": "NO",
@@ -3613,7 +3782,8 @@
       "norralane",
       "norralased",
       "norra"
-    ]
+    ],
+    "nameRu": "Норвегия"
   },
   {
     "iso2": "NP",
@@ -3635,7 +3805,8 @@
     "demonymsEt": [
       "nepallane",
       "nepaallane"
-    ]
+    ],
+    "nameRu": "Непал"
   },
   {
     "iso2": "NR",
@@ -3654,7 +3825,8 @@
     "demonymsEn": [
       "Nauruan"
     ],
-    "demonymsEt": []
+    "demonymsEt": [],
+    "nameRu": "Науру"
   },
   {
     "iso2": "NZ",
@@ -3675,7 +3847,8 @@
       "uusmeremaalane",
       "uusmeremaalased",
       "uus-meremaalane"
-    ]
+    ],
+    "nameRu": "Новая Зеландия"
   },
   {
     "iso2": "OM",
@@ -3696,7 +3869,8 @@
     ],
     "demonymsEt": [
       "omaanlane"
-    ]
+    ],
+    "nameRu": "Оман"
   },
   {
     "iso2": "PK",
@@ -3718,7 +3892,8 @@
       "pakistanlane",
       "pakistanlased",
       "pakistani"
-    ]
+    ],
+    "nameRu": "Пакистан"
   },
   {
     "iso2": "PA",
@@ -3738,7 +3913,8 @@
     ],
     "demonymsEt": [
       "panamalane"
-    ]
+    ],
+    "nameRu": "Панама"
   },
   {
     "iso2": "PN",
@@ -3759,7 +3935,8 @@
     ],
     "demonymsEt": [
       "pitcairnlane"
-    ]
+    ],
+    "nameRu": "о-ва Питкэрн"
   },
   {
     "iso2": "PE",
@@ -3782,7 +3959,8 @@
       "peruulane",
       "peruulased",
       "peruu"
-    ]
+    ],
+    "nameRu": "Перу"
   },
   {
     "iso2": "PH",
@@ -3806,7 +3984,8 @@
       "filipiinlased",
       "filipiini",
       "Filipiini"
-    ]
+    ],
+    "nameRu": "Филиппины"
   },
   {
     "iso2": "PW",
@@ -3828,7 +4007,8 @@
     "demonymsEt": [
       "belaulane",
       "palaulane"
-    ]
+    ],
+    "nameRu": "Палау"
   },
   {
     "iso2": "PG",
@@ -3847,7 +4027,8 @@
     "demonymsEn": [
       "Papua New Guinean"
     ],
-    "demonymsEt": []
+    "demonymsEt": [],
+    "nameRu": "Папуа — Новая Гвинея"
   },
   {
     "iso2": "PL",
@@ -3870,7 +4051,8 @@
       "poolakas",
       "poolakad",
       "poola"
-    ]
+    ],
+    "nameRu": "Польша"
   },
   {
     "iso2": "PR",
@@ -3891,7 +4073,8 @@
     "demonymsEt": [
       "puertoricolane",
       "puerto-ricolane"
-    ]
+    ],
+    "nameRu": "Пуэрто-Рико"
   },
   {
     "iso2": "KP",
@@ -3915,7 +4098,8 @@
       "põhjakorealased",
       "põhja-korea",
       "põhja-korealane"
-    ]
+    ],
+    "nameRu": "КНДР"
   },
   {
     "iso2": "PT",
@@ -3937,7 +4121,8 @@
       "portugallane",
       "portugallased",
       "portugali"
-    ]
+    ],
+    "nameRu": "Португалия"
   },
   {
     "iso2": "PY",
@@ -3959,7 +4144,8 @@
     "demonymsEt": [
       "paraguaylane",
       "paraguailane"
-    ]
+    ],
+    "nameRu": "Парагвай"
   },
   {
     "iso2": "PS",
@@ -3985,7 +4171,8 @@
       "palestiinlane",
       "palestiinlased",
       "palestiina"
-    ]
+    ],
+    "nameRu": "Палестинские территории"
   },
   {
     "iso2": "PF",
@@ -4004,7 +4191,8 @@
     ],
     "demonymsEt": [
       "Prantsuse polüneeslane"
-    ]
+    ],
+    "nameRu": "Французская Полинезия"
   },
   {
     "iso2": "QA",
@@ -4025,7 +4213,8 @@
     ],
     "demonymsEt": [
       "katarlane"
-    ]
+    ],
+    "nameRu": "Катар"
   },
   {
     "iso2": "RE",
@@ -4045,7 +4234,8 @@
     ],
     "demonymsEt": [
       "réunionlane"
-    ]
+    ],
+    "nameRu": "Реюньон"
   },
   {
     "iso2": "RO",
@@ -4066,7 +4256,8 @@
       "rumeenlane",
       "rumeenlased",
       "rumeenia"
-    ]
+    ],
+    "nameRu": "Румыния"
   },
   {
     "iso2": "RU",
@@ -4093,7 +4284,8 @@
       "venemaalane",
       "vene",
       "Vene"
-    ]
+    ],
+    "nameRu": "Россия"
   },
   {
     "iso2": "RW",
@@ -4114,7 +4306,8 @@
     ],
     "demonymsEt": [
       "rwandalane"
-    ]
+    ],
+    "nameRu": "Руанда"
   },
   {
     "iso2": "SA",
@@ -4138,7 +4331,8 @@
       "saudiaraablased",
       "saudi",
       "saudi-araablane"
-    ]
+    ],
+    "nameRu": "Саудовская Аравия"
   },
   {
     "iso2": "SD",
@@ -4161,7 +4355,8 @@
       "sudaanlane",
       "sudaanlased",
       "sudaani"
-    ]
+    ],
+    "nameRu": "Судан"
   },
   {
     "iso2": "SN",
@@ -4181,7 +4376,8 @@
     ],
     "demonymsEt": [
       "senegallane"
-    ]
+    ],
+    "nameRu": "Сенегал"
   },
   {
     "iso2": "SG",
@@ -4204,7 +4400,8 @@
       "singapurlane",
       "singapurlased",
       "singapuri"
-    ]
+    ],
+    "nameRu": "Сингапур"
   },
   {
     "iso2": "GS",
@@ -4227,7 +4424,8 @@
       "lõuna-georglane",
       "lõunasandwichlane",
       "lõuna-sandwichlane"
-    ]
+    ],
+    "nameRu": "Южная Георгия и Южные Сандвичевы о-ва"
   },
   {
     "iso2": "SJ",
@@ -4249,7 +4447,8 @@
     "demonymsEt": [
       "svalbardlane",
       "teravmäelane"
-    ]
+    ],
+    "nameRu": "Шпицберген и Ян-Майен"
   },
   {
     "iso2": "SB",
@@ -4268,7 +4467,8 @@
     ],
     "demonymsEt": [
       "saalomonlane"
-    ]
+    ],
+    "nameRu": "Соломоновы о-ва"
   },
   {
     "iso2": "SL",
@@ -4289,7 +4489,8 @@
     "demonymsEt": [
       "sierraleonelane",
       "sierra-leonelane"
-    ]
+    ],
+    "nameRu": "Сьерра-Леоне"
   },
   {
     "iso2": "SV",
@@ -4310,7 +4511,8 @@
     ],
     "demonymsEt": [
       "salvadorlane"
-    ]
+    ],
+    "nameRu": "Сальвадор"
   },
   {
     "iso2": "SM",
@@ -4331,7 +4533,8 @@
     "demonymsEt": [
       "sanmarinolane",
       "san-marinolane"
-    ]
+    ],
+    "nameRu": "Сан-Марино"
   },
   {
     "iso2": "SO",
@@ -4355,7 +4558,8 @@
       "somaallased",
       "somaalia",
       "Somaali"
-    ]
+    ],
+    "nameRu": "Сомали"
   },
   {
     "iso2": "PM",
@@ -4377,7 +4581,8 @@
       "saintpierre’lane",
       "saint-pierre’lane",
       "miquelonlane"
-    ]
+    ],
+    "nameRu": "Сен-Пьер и Микелон"
   },
   {
     "iso2": "RS",
@@ -4399,7 +4604,8 @@
       "serblane",
       "serblased",
       "serbia"
-    ]
+    ],
+    "nameRu": "Сербия"
   },
   {
     "iso2": "SS",
@@ -4422,7 +4628,8 @@
       "lõunasudaanlane",
       "lõunasudaanlased",
       "lõuna-sudaanlane"
-    ]
+    ],
+    "nameRu": "Южный Судан"
   },
   {
     "iso2": "ST",
@@ -4445,7 +4652,8 @@
       "sãotomélane",
       "são-tomélane",
       "príncipelane"
-    ]
+    ],
+    "nameRu": "Сан-Томе и Принсипи"
   },
   {
     "iso2": "SR",
@@ -4465,7 +4673,8 @@
     ],
     "demonymsEt": [
       "surinamelane"
-    ]
+    ],
+    "nameRu": "Суринам"
   },
   {
     "iso2": "SK",
@@ -4489,7 +4698,8 @@
       "slovakid",
       "slovaki",
       "Slovaki"
-    ]
+    ],
+    "nameRu": "Словакия"
   },
   {
     "iso2": "SI",
@@ -4513,7 +4723,8 @@
       "sloveenid",
       "sloveenia",
       "Sloveeni"
-    ]
+    ],
+    "nameRu": "Словения"
   },
   {
     "iso2": "SE",
@@ -4536,7 +4747,8 @@
       "rootslane",
       "rootslased",
       "rootsi"
-    ]
+    ],
+    "nameRu": "Швеция"
   },
   {
     "iso2": "SZ",
@@ -4556,7 +4768,8 @@
     "demonymsEn": [
       "Swazi"
     ],
-    "demonymsEt": []
+    "demonymsEt": [],
+    "nameRu": "Эсватини"
   },
   {
     "iso2": "SX",
@@ -4575,7 +4788,8 @@
     "demonymsEt": [
       "sintmaartenlane",
       "sint-maartenlane"
-    ]
+    ],
+    "nameRu": "Синт-Мартен"
   },
   {
     "iso2": "SC",
@@ -4597,7 +4811,8 @@
     "demonymsEt": [
       "seišelllane",
       "Seišelli"
-    ]
+    ],
+    "nameRu": "Сейшельские о-ва"
   },
   {
     "iso2": "SY",
@@ -4620,7 +4835,8 @@
       "süürlane",
       "süürlased",
       "süüria"
-    ]
+    ],
+    "nameRu": "Сирия"
   },
   {
     "iso2": "TC",
@@ -4641,7 +4857,8 @@
     "demonymsEt": [
       "turkslane",
       "caicoslane"
-    ]
+    ],
+    "nameRu": "Тёркс и Кайкос"
   },
   {
     "iso2": "TD",
@@ -4664,7 +4881,8 @@
       "tšaadlane",
       "tšaadlased",
       "tšaadi"
-    ]
+    ],
+    "nameRu": "Чад"
   },
   {
     "iso2": "TG",
@@ -4684,7 +4902,8 @@
     ],
     "demonymsEt": [
       "togolane"
-    ]
+    ],
+    "nameRu": "Того"
   },
   {
     "iso2": "TH",
@@ -4709,7 +4928,8 @@
       "tailased",
       "tai",
       "taimaalane"
-    ]
+    ],
+    "nameRu": "Таиланд"
   },
   {
     "iso2": "TJ",
@@ -4732,7 +4952,8 @@
       "tadžikk",
       "tadžikistanlane",
       "Tadžiki"
-    ]
+    ],
+    "nameRu": "Таджикистан"
   },
   {
     "iso2": "TK",
@@ -4751,7 +4972,8 @@
     ],
     "demonymsEt": [
       "tokelaulane"
-    ]
+    ],
+    "nameRu": "Токелау"
   },
   {
     "iso2": "TM",
@@ -4773,7 +4995,8 @@
       "türkmeen",
       "türkmenistanlane",
       "Türkmeeni"
-    ]
+    ],
+    "nameRu": "Туркменистан"
   },
   {
     "iso2": "TL",
@@ -4797,7 +5020,8 @@
       "ida-timorlane",
       "timorlestelane",
       "timor-lestelane"
-    ]
+    ],
+    "nameRu": "Восточный Тимор"
   },
   {
     "iso2": "TO",
@@ -4817,7 +5041,8 @@
     ],
     "demonymsEt": [
       "tongalane"
-    ]
+    ],
+    "nameRu": "Тонга"
   },
   {
     "iso2": "TT",
@@ -4839,7 +5064,8 @@
     "demonymsEt": [
       "trinidadlane",
       "tobagolane"
-    ]
+    ],
+    "nameRu": "Тринидад и Тобаго"
   },
   {
     "iso2": "TN",
@@ -4862,7 +5088,8 @@
       "tuneeslane",
       "tuneeslased",
       "tuneesia"
-    ]
+    ],
+    "nameRu": "Тунис"
   },
   {
     "iso2": "TR",
@@ -4887,7 +5114,8 @@
       "türklane",
       "türklased",
       "türgi"
-    ]
+    ],
+    "nameRu": "Турция"
   },
   {
     "iso2": "TV",
@@ -4905,7 +5133,8 @@
     ],
     "demonymsEt": [
       "tuvalu"
-    ]
+    ],
+    "nameRu": "Тувалу"
   },
   {
     "iso2": "TW",
@@ -4927,7 +5156,8 @@
       "taiwanlane",
       "taiwanlased",
       "taiwani"
-    ]
+    ],
+    "nameRu": "Тайвань"
   },
   {
     "iso2": "TZ",
@@ -4950,7 +5180,8 @@
       "tansaanlane",
       "tansaanlased",
       "tansaania"
-    ]
+    ],
+    "nameRu": "Танзания"
   },
   {
     "iso2": "UG",
@@ -4972,7 +5203,8 @@
       "ugandalane",
       "ugandalased",
       "uganda"
-    ]
+    ],
+    "nameRu": "Уганда"
   },
   {
     "iso2": "UA",
@@ -4996,7 +5228,8 @@
       "ukrainlasi",
       "ukrainlast",
       "ukraina"
-    ]
+    ],
+    "nameRu": "Украина"
   },
   {
     "iso2": "UM",
@@ -5014,7 +5247,8 @@
     "demonymsEn": [
       "American Islander"
     ],
-    "demonymsEt": []
+    "demonymsEt": [],
+    "nameRu": "Внешние малые о-ва (США)"
   },
   {
     "iso2": "UY",
@@ -5036,7 +5270,8 @@
     "demonymsEt": [
       "uruguaylane",
       "uruguailane"
-    ]
+    ],
+    "nameRu": "Уругвай"
   },
   {
     "iso2": "US",
@@ -5063,7 +5298,8 @@
       "ameeriklaste",
       "ameerika",
       "ühendriiklane"
-    ]
+    ],
+    "nameRu": "Соединенные Штаты"
   },
   {
     "iso2": "UZ",
@@ -5088,7 +5324,8 @@
       "usbeki",
       "usbekistanlane",
       "Usbeki"
-    ]
+    ],
+    "nameRu": "Узбекистан"
   },
   {
     "iso2": "VA",
@@ -5110,7 +5347,8 @@
     ],
     "demonymsEt": [
       "vatikanlane"
-    ]
+    ],
+    "nameRu": "Ватикан"
   },
   {
     "iso2": "VC",
@@ -5131,7 +5369,8 @@
     "demonymsEt": [
       "saintvincentlane",
       "saint-vincentlane"
-    ]
+    ],
+    "nameRu": "Сент-Винсент и Гренадины"
   },
   {
     "iso2": "VE",
@@ -5155,7 +5394,8 @@
       "venezuelalased",
       "venezuela",
       "venetsueellane"
-    ]
+    ],
+    "nameRu": "Венесуэла"
   },
   {
     "iso2": "VG",
@@ -5176,7 +5416,8 @@
     ],
     "demonymsEt": [
       "Briti neitsisaarlane"
-    ]
+    ],
+    "nameRu": "Виргинские о-ва (Великобритания)"
   },
   {
     "iso2": "VI",
@@ -5195,7 +5436,8 @@
     "demonymsEn": [
       "Virgin Islander"
     ],
-    "demonymsEt": []
+    "demonymsEt": [],
+    "nameRu": "Виргинские о-ва (США)"
   },
   {
     "iso2": "VN",
@@ -5217,7 +5459,8 @@
       "vietnamlane",
       "vietnamlased",
       "vietnami"
-    ]
+    ],
+    "nameRu": "Вьетнам"
   },
   {
     "iso2": "VU",
@@ -5237,7 +5480,8 @@
     ],
     "demonymsEt": [
       "vanuatulane"
-    ]
+    ],
+    "nameRu": "Вануату"
   },
   {
     "iso2": "WF",
@@ -5259,7 +5503,8 @@
     "demonymsEt": [
       "wallislane",
       "futunalane"
-    ]
+    ],
+    "nameRu": "Уоллис и Футуна"
   },
   {
     "iso2": "WS",
@@ -5279,7 +5524,8 @@
     ],
     "demonymsEt": [
       "samoalane"
-    ]
+    ],
+    "nameRu": "Самоа"
   },
   {
     "iso2": "YE",
@@ -5300,7 +5546,8 @@
     ],
     "demonymsEt": [
       "jeemenlane"
-    ]
+    ],
+    "nameRu": "Йемен"
   },
   {
     "iso2": "ZA",
@@ -5323,7 +5570,8 @@
       "lõuna-aafriklased",
       "lõunaaafriklane",
       "Lõuna-Aafrika"
-    ]
+    ],
+    "nameRu": "Южно-Африканская Республика"
   },
   {
     "iso2": "ZM",
@@ -5344,7 +5592,8 @@
     ],
     "demonymsEt": [
       "sambialane"
-    ]
+    ],
+    "nameRu": "Замбия"
   },
   {
     "iso2": "ZW",
@@ -5364,6 +5613,7 @@
     ],
     "demonymsEt": [
       "zimbabwelane"
-    ]
+    ],
+    "nameRu": "Зимбабве"
   }
 ]

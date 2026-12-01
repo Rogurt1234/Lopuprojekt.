@@ -10,7 +10,8 @@
     "isCapital": false,
     "aliases": [
       "Shanghai"
-    ]
+    ],
+    "nameRu": "Шанхай"
   },
   {
     "id": "1814906",
@@ -23,7 +24,8 @@
     "isCapital": false,
     "aliases": [
       "Chongqing"
-    ]
+    ],
+    "nameRu": "Чунцин"
   },
   {
     "id": "1815286",
@@ -36,7 +38,8 @@
     "isCapital": false,
     "aliases": [
       "Chengdu"
-    ]
+    ],
+    "nameRu": "Чэнду"
   },
   {
     "id": "1816670",
@@ -50,7 +53,8 @@
     "aliases": [
       "Beijing",
       "Peking"
-    ]
+    ],
+    "nameRu": "Пекин"
   },
   {
     "id": "1809858",
@@ -63,7 +67,8 @@
     "isCapital": false,
     "aliases": [
       "Guangzhou"
-    ]
+    ],
+    "nameRu": "Гуанчжоу"
   },
   {
     "id": "1795565",
@@ -76,7 +81,8 @@
     "isCapital": false,
     "aliases": [
       "Shenzhen"
-    ]
+    ],
+    "nameRu": "Шэньчжэнь"
   },
   {
     "id": "2314302",
@@ -89,7 +95,8 @@
     "isCapital": true,
     "aliases": [
       "Kinshasa"
-    ]
+    ],
+    "nameRu": "Киншаса"
   },
   {
     "id": "745044",
@@ -103,7 +110,8 @@
     "aliases": [
       "Istanbul",
       "İstanbul"
-    ]
+    ],
+    "nameRu": "Стамбул"
   },
   {
     "id": "2332459",
@@ -116,7 +124,8 @@
     "isCapital": false,
     "aliases": [
       "Lagos"
-    ]
+    ],
+    "nameRu": "Лагос"
   },
   {
     "id": "1566083",
@@ -129,7 +138,8 @@
     "isCapital": false,
     "aliases": [
       "Ho Chi Minh City"
-    ]
+    ],
+    "nameRu": "Хошимин"
   },
   {
     "id": "1792947",
@@ -142,7 +152,8 @@
     "isCapital": false,
     "aliases": [
       "Tianjin"
-    ]
+    ],
+    "nameRu": "Тяньцзинь"
   },
   {
     "id": "1791247",
@@ -155,7 +166,8 @@
     "isCapital": false,
     "aliases": [
       "Wuhan"
-    ]
+    ],
+    "nameRu": "Ухань"
   },
   {
     "id": "1172451",
@@ -168,7 +180,8 @@
     "isCapital": false,
     "aliases": [
       "Lahore"
-    ]
+    ],
+    "nameRu": "Лахор"
   },
   {
     "id": "1790630",
@@ -182,7 +195,8 @@
     "aliases": [
       "Xi’an",
       "Xi'an"
-    ]
+    ],
+    "nameRu": "Сиань"
   },
   {
     "id": "1275339",
@@ -195,7 +209,8 @@
     "isCapital": false,
     "aliases": [
       "Mumbai"
-    ]
+    ],
+    "nameRu": "Мумбаи"
   },
   {
     "id": "3448439",
@@ -209,7 +224,8 @@
     "aliases": [
       "São Paulo",
       "Sao Paulo"
-    ]
+    ],
+    "nameRu": "Сан-Паулу"
   },
   {
     "id": "3530597",
@@ -224,12 +240,13 @@
       "Mexico City",
       "México",
       "Ciudad de México"
-    ]
+    ],
+    "nameRu": "Мехико"
   },
   {
     "id": "1808926",
     "name": "Hangzhou",
-    "nameEt": "Hangzhou",
+    "nameEt": "Hangzhou Shi",
     "countryIso2": "CN",
     "lat": 30.29365,
     "lon": 120.16142,
@@ -237,7 +254,8 @@
     "isCapital": false,
     "aliases": [
       "Hangzhou"
-    ]
+    ],
+    "nameRu": "Ханчжоу"
   },
   {
     "id": "1174872",
@@ -250,7 +268,8 @@
     "isCapital": false,
     "aliases": [
       "Karachi"
-    ]
+    ],
+    "nameRu": "Карачи"
   },
   {
     "id": "1273294",
@@ -264,7 +283,8 @@
     "aliases": [
       "Delhi",
       "New Delhi"
-    ]
+    ],
+    "nameRu": "Дели"
   },
   {
     "id": "524901",
@@ -278,7 +298,8 @@
     "aliases": [
       "Moscow",
       "Moskva"
-    ]
+    ],
+    "nameRu": "Москва"
   },
   {
     "id": "1185241",
@@ -291,7 +312,8 @@
     "isCapital": true,
     "aliases": [
       "Dhaka"
-    ]
+    ],
+    "nameRu": "Дакка"
   },
   {
     "id": "1835848",
@@ -305,7 +327,8 @@
     "aliases": [
       "Seoul",
       "Soul"
-    ]
+    ],
+    "nameRu": "Сеул"
   },
   {
     "id": "2037013",
@@ -318,12 +341,13 @@
     "isCapital": false,
     "aliases": [
       "Harbin"
-    ]
+    ],
+    "nameRu": "Харбин"
   },
   {
     "id": "1850147",
     "name": "Tokyo",
-    "nameEt": "Tokyo",
+    "nameEt": "Tōkyō",
     "countryIso2": "JP",
     "lat": 35.6895,
     "lon": 139.69171,
@@ -332,7 +356,8 @@
     "aliases": [
       "Tokyo",
       "Tokio"
-    ]
+    ],
+    "nameRu": "Токио"
   },
   {
     "id": "1812545",
@@ -345,7 +370,8 @@
     "isCapital": false,
     "aliases": [
       "Dongguan"
-    ]
+    ],
+    "nameRu": "Дунгуань"
   },
   {
     "id": "360630",
@@ -359,7 +385,8 @@
     "aliases": [
       "Cairo",
       "Kairo"
-    ]
+    ],
+    "nameRu": "Каир"
   },
   {
     "id": "1808722",
@@ -372,7 +399,8 @@
     "isCapital": false,
     "aliases": [
       "Hefei"
-    ]
+    ],
+    "nameRu": "Хэфэй"
   },
   {
     "id": "993800",
@@ -385,7 +413,8 @@
     "isCapital": false,
     "aliases": [
       "Johannesburg"
-    ]
+    ],
+    "nameRu": "Йоханнесбург"
   },
   {
     "id": "1791681",
@@ -398,12 +427,13 @@
     "isCapital": false,
     "aliases": [
       "Weifang"
-    ]
+    ],
+    "nameRu": "Вэйфан"
   },
   {
     "id": "1799962",
     "name": "Nanjing",
-    "nameEt": "Nanjing",
+    "nameEt": "Nanjing Shi",
     "countryIso2": "CN",
     "lat": 32.06167,
     "lon": 118.77778,
@@ -411,7 +441,8 @@
     "isCapital": false,
     "aliases": [
       "Nanjing"
-    ]
+    ],
+    "nameRu": "Нанкин"
   },
   {
     "id": "2034937",
@@ -424,7 +455,8 @@
     "isCapital": false,
     "aliases": [
       "Shenyang"
-    ]
+    ],
+    "nameRu": "Шэньян"
   },
   {
     "id": "1811103",
@@ -437,7 +469,8 @@
     "isCapital": false,
     "aliases": [
       "Foshan"
-    ]
+    ],
+    "nameRu": "Фошань"
   },
   {
     "id": "2643743",
@@ -450,12 +483,13 @@
     "isCapital": true,
     "aliases": [
       "London"
-    ]
+    ],
+    "nameRu": "Лондон"
   },
   {
     "id": "5128581",
     "name": "New York City",
-    "nameEt": "New York City",
+    "nameEt": "New York",
     "countryIso2": "US",
     "lat": 40.71427,
     "lon": -74.00597,
@@ -463,7 +497,8 @@
     "isCapital": false,
     "aliases": [
       "New York City"
-    ]
+    ],
+    "nameRu": "Нью-Йорк"
   },
   {
     "id": "1642911",
@@ -476,7 +511,8 @@
     "isCapital": true,
     "aliases": [
       "Jakarta"
-    ]
+    ],
+    "nameRu": "Джакарта"
   },
   {
     "id": "1277333",
@@ -489,7 +525,8 @@
     "isCapital": false,
     "aliases": [
       "Bengaluru"
-    ]
+    ],
+    "nameRu": "Бангалор"
   },
   {
     "id": "1805753",
@@ -502,7 +539,8 @@
     "isCapital": false,
     "aliases": [
       "Jinan"
-    ]
+    ],
+    "nameRu": "Цзинань"
   },
   {
     "id": "1581130",
@@ -515,7 +553,8 @@
     "isCapital": true,
     "aliases": [
       "Hanoi"
-    ]
+    ],
+    "nameRu": "Ханой"
   },
   {
     "id": "1668341",
@@ -529,7 +568,8 @@
     "aliases": [
       "Taipei",
       "Taibei"
-    ]
+    ],
+    "nameRu": "Тайбэй"
   },
   {
     "id": "3936456",
@@ -542,7 +582,8 @@
     "isCapital": true,
     "aliases": [
       "Lima"
-    ]
+    ],
+    "nameRu": "Лима"
   },
   {
     "id": "3688689",
@@ -556,7 +597,8 @@
     "aliases": [
       "Bogotá",
       "Bogota"
-    ]
+    ],
+    "nameRu": "Богота"
   },
   {
     "id": "1814087",
@@ -569,7 +611,8 @@
     "isCapital": false,
     "aliases": [
       "Dalian"
-    ]
+    ],
+    "nameRu": "Далянь"
   },
   {
     "id": "1819729",
@@ -582,7 +625,8 @@
     "isCapital": true,
     "aliases": [
       "Hong Kong"
-    ]
+    ],
+    "nameRu": "Гонконг"
   },
   {
     "id": "98182",
@@ -596,7 +640,8 @@
     "aliases": [
       "Baghdad",
       "Bagdad"
-    ]
+    ],
+    "nameRu": "Багдад"
   },
   {
     "id": "1790842",
@@ -609,12 +654,13 @@
     "isCapital": false,
     "aliases": [
       "Wuzhong"
-    ]
+    ],
+    "nameRu": "Учжун"
   },
   {
     "id": "1797929",
     "name": "Qingdao",
-    "nameEt": "Qingdao",
+    "nameEt": "Qingdao Shi",
     "countryIso2": "CN",
     "lat": 36.06488,
     "lon": 120.38042,
@@ -622,7 +668,8 @@
     "isCapital": false,
     "aliases": [
       "Qingdao"
-    ]
+    ],
+    "nameRu": "Циндао"
   },
   {
     "id": "112931",
@@ -636,7 +683,8 @@
     "aliases": [
       "Tehran",
       "Teheran"
-    ]
+    ],
+    "nameRu": "Тегеран"
   },
   {
     "id": "1787093",
@@ -649,7 +697,8 @@
     "isCapital": false,
     "aliases": [
       "Yantai"
-    ]
+    ],
+    "nameRu": "Яньтай"
   },
   {
     "id": "1269843",
@@ -662,7 +711,8 @@
     "isCapital": false,
     "aliases": [
       "Hyderabad"
-    ]
+    ],
+    "nameRu": "Хайдарабад"
   },
   {
     "id": "3451190",
@@ -675,7 +725,8 @@
     "isCapital": false,
     "aliases": [
       "Rio de Janeiro"
-    ]
+    ],
+    "nameRu": "Рио-де-Жанейро"
   },
   {
     "id": "1886760",
@@ -688,7 +739,8 @@
     "isCapital": false,
     "aliases": [
       "Suzhou"
-    ]
+    ],
+    "nameRu": "Сучжоу"
   },
   {
     "id": "11072148",
@@ -701,12 +753,13 @@
     "isCapital": false,
     "aliases": [
       "Puxi"
-    ]
+    ],
+    "nameRu": "Пуси"
   },
   {
     "id": "1784658",
     "name": "Zhengzhou",
-    "nameEt": "Zhengzhou",
+    "nameEt": "Zhengzhou Shi",
     "countryIso2": "CN",
     "lat": 34.75778,
     "lon": 113.64861,
@@ -714,7 +767,8 @@
     "isCapital": false,
     "aliases": [
       "Zhengzhou"
-    ]
+    ],
+    "nameRu": "Чжэнчжоу"
   },
   {
     "id": "1279233",
@@ -727,7 +781,8 @@
     "isCapital": false,
     "aliases": [
       "Ahmedabad"
-    ]
+    ],
+    "nameRu": "Ахмадабад"
   },
   {
     "id": "2293538",
@@ -740,7 +795,8 @@
     "isCapital": false,
     "aliases": [
       "Abidjan"
-    ]
+    ],
+    "nameRu": "Абиджан"
   },
   {
     "id": "1799869",
@@ -753,7 +809,8 @@
     "isCapital": false,
     "aliases": [
       "Nanning"
-    ]
+    ],
+    "nameRu": "Наньнин"
   },
   {
     "id": "1804651",
@@ -766,7 +823,8 @@
     "isCapital": false,
     "aliases": [
       "Kunming"
-    ]
+    ],
+    "nameRu": "Куньмин"
   },
   {
     "id": "1795270",
@@ -779,7 +837,8 @@
     "isCapital": false,
     "aliases": [
       "Shijiazhuang"
-    ]
+    ],
+    "nameRu": "Шицзячжуан"
   },
   {
     "id": "2038180",
@@ -792,7 +851,8 @@
     "isCapital": false,
     "aliases": [
       "Changchun"
-    ]
+    ],
+    "nameRu": "Чанчунь"
   },
   {
     "id": "1798524",
@@ -805,7 +865,8 @@
     "isCapital": false,
     "aliases": [
       "Pudong"
-    ]
+    ],
+    "nameRu": "Пудун"
   },
   {
     "id": "2147714",
@@ -818,7 +879,8 @@
     "isCapital": false,
     "aliases": [
       "Sydney"
-    ]
+    ],
+    "nameRu": "Сидней"
   },
   {
     "id": "1880252",
@@ -832,7 +894,8 @@
     "aliases": [
       "Singapore",
       "Singapur"
-    ]
+    ],
+    "nameRu": "Сингапур"
   },
   {
     "id": "2158177",
@@ -845,7 +908,8 @@
     "isCapital": false,
     "aliases": [
       "Melbourne"
-    ]
+    ],
+    "nameRu": "Мельбурн"
   },
   {
     "id": "160263",
@@ -858,7 +922,8 @@
     "isCapital": false,
     "aliases": [
       "Dar es Salaam"
-    ]
+    ],
+    "nameRu": "Дар-эс-Салам"
   },
   {
     "id": "498817",
@@ -873,7 +938,8 @@
       "Saint Petersburg",
       "St Petersburg",
       "Peterburi"
-    ]
+    ],
+    "nameRu": "Санкт-Петербург"
   },
   {
     "id": "1793511",
@@ -886,12 +952,13 @@
     "isCapital": false,
     "aliases": [
       "Taiyuan"
-    ]
+    ],
+    "nameRu": "Тайюань"
   },
   {
     "id": "361058",
     "name": "Alexandria",
-    "nameEt": "Alexandria",
+    "nameEt": "Aleksandria",
     "countryIso2": "EG",
     "lat": 31.20176,
     "lon": 29.91582,
@@ -899,7 +966,8 @@
     "isCapital": false,
     "aliases": [
       "Alexandria"
-    ]
+    ],
+    "nameRu": "Александрия"
   },
   {
     "id": "1609350",
@@ -912,7 +980,8 @@
     "isCapital": true,
     "aliases": [
       "Bangkok"
-    ]
+    ],
+    "nameRu": "Бангкок"
   },
   {
     "id": "2335204",
@@ -925,7 +994,8 @@
     "isCapital": false,
     "aliases": [
       "Kano"
-    ]
+    ],
+    "nameRu": "Кано"
   },
   {
     "id": "3871336",
@@ -938,7 +1008,8 @@
     "isCapital": true,
     "aliases": [
       "Santiago"
-    ]
+    ],
+    "nameRu": "Сантьяго"
   },
   {
     "id": "3369157",
@@ -952,7 +1023,8 @@
     "aliases": [
       "Cape Town",
       "Kaplinn"
-    ]
+    ],
+    "nameRu": "Кейптаун"
   },
   {
     "id": "1168197",
@@ -965,7 +1037,8 @@
     "isCapital": false,
     "aliases": [
       "Peshawar"
-    ]
+    ],
+    "nameRu": "Пешавар"
   },
   {
     "id": "1785286",
@@ -978,12 +1051,13 @@
     "isCapital": false,
     "aliases": [
       "Zibo"
-    ]
+    ],
+    "nameRu": "Цзыбо"
   },
   {
     "id": "105343",
     "name": "Jeddah",
-    "nameEt": "Jeddah",
+    "nameEt": "Jiddah",
     "countryIso2": "SA",
     "lat": 21.49012,
     "lon": 39.18624,
@@ -991,7 +1065,8 @@
     "isCapital": false,
     "aliases": [
       "Jeddah"
-    ]
+    ],
+    "nameRu": "Джидда"
   },
   {
     "id": "1264527",
@@ -1004,7 +1079,8 @@
     "isCapital": false,
     "aliases": [
       "Chennai"
-    ]
+    ],
+    "nameRu": "Ченнаи"
   },
   {
     "id": "1275004",
@@ -1017,7 +1093,8 @@
     "isCapital": false,
     "aliases": [
       "Kolkata"
-    ]
+    ],
+    "nameRu": "Колката"
   },
   {
     "id": "1790645",
@@ -1030,7 +1107,8 @@
     "isCapital": false,
     "aliases": [
       "Xiamen"
-    ]
+    ],
+    "nameRu": "Сямэнь"
   },
   {
     "id": "1255364",
@@ -1043,7 +1121,8 @@
     "isCapital": false,
     "aliases": [
       "Surat"
-    ]
+    ],
+    "nameRu": "Сурат"
   },
   {
     "id": "1787227",
@@ -1056,7 +1135,8 @@
     "isCapital": false,
     "aliases": [
       "Yangzhou"
-    ]
+    ],
+    "nameRu": "Янчжоу"
   },
   {
     "id": "1797873",
@@ -1069,7 +1149,8 @@
     "isCapital": false,
     "aliases": [
       "Huai'an"
-    ]
+    ],
+    "nameRu": "Хуайань"
   },
   {
     "id": "1809461",
@@ -1082,7 +1163,8 @@
     "isCapital": false,
     "aliases": [
       "Guiyang"
-    ]
+    ],
+    "nameRu": "Гуйян"
   },
   {
     "id": "1298824",
@@ -1095,7 +1177,8 @@
     "isCapital": false,
     "aliases": [
       "Yangon"
-    ]
+    ],
+    "nameRu": "Янгон"
   },
   {
     "id": "13308620",
@@ -1108,7 +1191,8 @@
     "isCapital": false,
     "aliases": [
       "Bao'an"
-    ]
+    ],
+    "nameRu": "Баоань"
   },
   {
     "id": "1138958",
@@ -1121,7 +1205,8 @@
     "isCapital": true,
     "aliases": [
       "Kabul"
-    ]
+    ],
+    "nameRu": "Кабул"
   },
   {
     "id": "184745",
@@ -1134,7 +1219,8 @@
     "isCapital": true,
     "aliases": [
       "Nairobi"
-    ]
+    ],
+    "nameRu": "Найроби"
   },
   {
     "id": "1790923",
@@ -1147,7 +1233,8 @@
     "isCapital": false,
     "aliases": [
       "Wuxi"
-    ]
+    ],
+    "nameRu": "Уси"
   },
   {
     "id": "360995",
@@ -1160,7 +1247,8 @@
     "isCapital": false,
     "aliases": [
       "Giza"
-    ]
+    ],
+    "nameRu": "Гиза"
   },
   {
     "id": "1804430",
@@ -1173,7 +1261,8 @@
     "isCapital": false,
     "aliases": [
       "Lanzhou"
-    ]
+    ],
+    "nameRu": "Ланьчжоу"
   },
   {
     "id": "2460596",
@@ -1186,7 +1275,8 @@
     "isCapital": true,
     "aliases": [
       "Bamako"
-    ]
+    ],
+    "nameRu": "Бамако"
   },
   {
     "id": "108410",
@@ -1200,7 +1290,8 @@
     "aliases": [
       "Riyadh",
       "Ar-Riyāḑ"
-    ]
+    ],
+    "nameRu": "Эр-Рияд"
   },
   {
     "id": "1810821",
@@ -1213,7 +1304,8 @@
     "isCapital": false,
     "aliases": [
       "Fuzhou"
-    ]
+    ],
+    "nameRu": "Фучжоу"
   },
   {
     "id": "1529102",
@@ -1227,7 +1319,8 @@
     "aliases": [
       "Ürümqi",
       "UEruemqi"
-    ]
+    ],
+    "nameRu": "Урумчи"
   },
   {
     "id": "12908892",
@@ -1240,7 +1333,8 @@
     "isCapital": false,
     "aliases": [
       "New Taipei City"
-    ]
+    ],
+    "nameRu": "Новый Тайбэй"
   },
   {
     "id": "12747063",
@@ -1253,12 +1347,13 @@
     "isCapital": false,
     "aliases": [
       "New Territories"
-    ]
+    ],
+    "nameRu": "Новые Территории"
   },
   {
     "id": "1205733",
     "name": "Chattogram",
-    "nameEt": "Chattogram",
+    "nameEt": "Chittagong",
     "countryIso2": "BD",
     "lat": 22.3384,
     "lon": 91.83168,
@@ -1266,7 +1361,8 @@
     "isCapital": false,
     "aliases": [
       "Chattogram"
-    ]
+    ],
+    "nameRu": "Читтагонг"
   },
   {
     "id": "344979",
@@ -1280,7 +1376,8 @@
     "aliases": [
       "Addis Ababa",
       "Addis Abeba"
-    ]
+    ],
+    "nameRu": "Аддис-Абеба"
   },
   {
     "id": "1785453",
@@ -1293,7 +1390,8 @@
     "isCapital": false,
     "aliases": [
       "Zaozhuang"
-    ]
+    ],
+    "nameRu": "Цзаочжуан"
   },
   {
     "id": "6986104",
@@ -1306,7 +1404,8 @@
     "isCapital": false,
     "aliases": [
       "Zhongshan"
-    ]
+    ],
+    "nameRu": "Чжуншань"
   },
   {
     "id": "1795940",
@@ -1319,7 +1418,8 @@
     "isCapital": false,
     "aliases": [
       "Shantou"
-    ]
+    ],
+    "nameRu": "Шаньтоу"
   },
   {
     "id": "5368361",
@@ -1332,7 +1432,8 @@
     "isCapital": false,
     "aliases": [
       "Los Angeles"
-    ]
+    ],
+    "nameRu": "Лос-Анджелес"
   },
   {
     "id": "1179400",
@@ -1345,12 +1446,13 @@
     "isCapital": false,
     "aliases": [
       "Faisalabad"
-    ]
+    ],
+    "nameRu": "Фейсалабад"
   },
   {
     "id": "292223",
     "name": "Dubai",
-    "nameEt": "Dubai",
+    "nameEt": "Dubai emiraat",
     "countryIso2": "AE",
     "lat": 25.07725,
     "lon": 55.30927,
@@ -1358,7 +1460,8 @@
     "isCapital": false,
     "aliases": [
       "Dubai"
-    ]
+    ],
+    "nameRu": "Дубай"
   },
   {
     "id": "1848354",
@@ -1371,7 +1474,8 @@
     "isCapital": false,
     "aliases": [
       "Yokohama"
-    ]
+    ],
+    "nameRu": "Иокогама"
   },
   {
     "id": "1799397",
@@ -1384,7 +1488,8 @@
     "isCapital": false,
     "aliases": [
       "Ningbo"
-    ]
+    ],
+    "nameRu": "Нинбо"
   },
   {
     "id": "1912214",
@@ -1397,7 +1502,8 @@
     "isCapital": false,
     "aliases": [
       "Nanhai"
-    ]
+    ],
+    "nameRu": "Наньхай"
   },
   {
     "id": "2553604",
@@ -1410,7 +1516,8 @@
     "isCapital": false,
     "aliases": [
       "Casablanca"
-    ]
+    ],
+    "nameRu": "Касабланка"
   },
   {
     "id": "2339354",
@@ -1423,7 +1530,8 @@
     "isCapital": false,
     "aliases": [
       "Ibadan"
-    ]
+    ],
+    "nameRu": "Ибадан"
   },
   {
     "id": "1798425",
@@ -1436,7 +1544,8 @@
     "isCapital": false,
     "aliases": [
       "Puyang"
-    ]
+    ],
+    "nameRu": "Пуян"
   },
   {
     "id": "323786",
@@ -1449,7 +1558,8 @@
     "isCapital": true,
     "aliases": [
       "Ankara"
-    ]
+    ],
+    "nameRu": "Анкара"
   },
   {
     "id": "1794903",
@@ -1462,7 +1572,8 @@
     "isCapital": false,
     "aliases": [
       "Shiyan"
-    ]
+    ],
+    "nameRu": "Шиянь"
   },
   {
     "id": "2036892",
@@ -1475,7 +1586,8 @@
     "isCapital": false,
     "aliases": [
       "Hohhot"
-    ]
+    ],
+    "nameRu": "Хух-Хото"
   },
   {
     "id": "2950159",
@@ -1489,7 +1601,8 @@
     "aliases": [
       "Berlin",
       "Berliin"
-    ]
+    ],
+    "nameRu": "Берлин"
   },
   {
     "id": "1793346",
@@ -1502,12 +1615,13 @@
     "isCapital": false,
     "aliases": [
       "Tangshan"
-    ]
+    ],
+    "nameRu": "Таншань"
   },
   {
     "id": "1166993",
     "name": "Rawalpindi",
-    "nameEt": "Rawalpindi",
+    "nameEt": "Rāwalpindi",
     "countryIso2": "PK",
     "lat": 33.59733,
     "lon": 73.0479,
@@ -1515,7 +1629,8 @@
     "isCapital": false,
     "aliases": [
       "Rawalpindi"
-    ]
+    ],
+    "nameRu": "Равалпинди"
   },
   {
     "id": "13512505",
@@ -1529,7 +1644,8 @@
     "aliases": [
       "Lüliang",
       "Lueliang"
-    ]
+    ],
+    "nameRu": "Люйлян"
   },
   {
     "id": "1007311",
@@ -1542,12 +1658,13 @@
     "isCapital": false,
     "aliases": [
       "Durban"
-    ]
+    ],
+    "nameRu": "Дурбан"
   },
   {
     "id": "2038632",
     "name": "Anshan",
-    "nameEt": "Anshan",
+    "nameEt": "Anshan Shi",
     "countryIso2": "CN",
     "lat": 41.12361,
     "lon": 122.99,
@@ -1555,7 +1672,8 @@
     "isCapital": false,
     "aliases": [
       "Anshan"
-    ]
+    ],
+    "nameRu": "Аньшань"
   },
   {
     "id": "1815456",
@@ -1568,7 +1686,8 @@
     "isCapital": false,
     "aliases": [
       "Changzhou"
-    ]
+    ],
+    "nameRu": "Чанчжоу"
   },
   {
     "id": "1838524",
@@ -1581,7 +1700,8 @@
     "isCapital": false,
     "aliases": [
       "Busan"
-    ]
+    ],
+    "nameRu": "Пусан"
   },
   {
     "id": "3117735",
@@ -1594,12 +1714,13 @@
     "isCapital": true,
     "aliases": [
       "Madrid"
-    ]
+    ],
+    "nameRu": "Мадрид"
   },
   {
     "id": "1871859",
     "name": "Pyongyang",
-    "nameEt": "Pyongyang",
+    "nameEt": "P'yŏngyang",
     "countryIso2": "KP",
     "lat": 39.03385,
     "lon": 125.75432,
@@ -1607,7 +1728,8 @@
     "isCapital": true,
     "aliases": [
       "Pyongyang"
-    ]
+    ],
+    "nameRu": "Пхеньян"
   },
   {
     "id": "1259229",
@@ -1620,7 +1742,8 @@
     "isCapital": false,
     "aliases": [
       "Pune"
-    ]
+    ],
+    "nameRu": "Пуна"
   },
   {
     "id": "2037799",
@@ -1633,7 +1756,8 @@
     "isCapital": false,
     "aliases": [
       "Datong"
-    ]
+    ],
+    "nameRu": "Датун"
   },
   {
     "id": "750269",
@@ -1646,7 +1770,8 @@
     "isCapital": false,
     "aliases": [
       "Bursa"
-    ]
+    ],
+    "nameRu": "Бурса"
   },
   {
     "id": "1815577",
@@ -1659,7 +1784,8 @@
     "isCapital": false,
     "aliases": [
       "Changsha"
-    ]
+    ],
+    "nameRu": "Чанша"
   },
   {
     "id": "1692192",
@@ -1672,7 +1798,8 @@
     "isCapital": false,
     "aliases": [
       "Quezon City"
-    ]
+    ],
+    "nameRu": "Кесон-Сити"
   },
   {
     "id": "1269515",
@@ -1685,7 +1812,8 @@
     "isCapital": false,
     "aliases": [
       "Jaipur"
-    ]
+    ],
+    "nameRu": "Джайпур"
   },
   {
     "id": "1807681",
@@ -1698,7 +1826,8 @@
     "isCapital": false,
     "aliases": [
       "Huainan"
-    ]
+    ],
+    "nameRu": "Хуайнань"
   },
   {
     "id": "1625822",
@@ -1711,12 +1840,13 @@
     "isCapital": false,
     "aliases": [
       "Surabaya"
-    ]
+    ],
+    "nameRu": "Сурабая"
   },
   {
     "id": "1843564",
     "name": "Incheon",
-    "nameEt": "Incheon",
+    "nameEt": "Inch'ŏn",
     "countryIso2": "KR",
     "lat": 37.45646,
     "lon": 126.70515,
@@ -1724,7 +1854,8 @@
     "isCapital": false,
     "aliases": [
       "Incheon"
-    ]
+    ],
+    "nameRu": "Инчхон"
   },
   {
     "id": "1809078",
@@ -1737,7 +1868,8 @@
     "isCapital": false,
     "aliases": [
       "Haikou"
-    ]
+    ],
+    "nameRu": "Хайкоу"
   },
   {
     "id": "3646738",
@@ -1750,7 +1882,8 @@
     "isCapital": true,
     "aliases": [
       "Caracas"
-    ]
+    ],
+    "nameRu": "Каракас"
   },
   {
     "id": "703448",
@@ -1765,7 +1898,8 @@
       "Kyiv",
       "Kiiev",
       "Kiev"
-    ]
+    ],
+    "nameRu": "Киев"
   },
   {
     "id": "311046",
@@ -1779,7 +1913,8 @@
     "aliases": [
       "İzmir",
       "Izmir"
-    ]
+    ],
+    "nameRu": "Измир"
   },
   {
     "id": "1806776",
@@ -1792,7 +1927,8 @@
     "isCapital": false,
     "aliases": [
       "Huizhou"
-    ]
+    ],
+    "nameRu": "Хуэйчжоу"
   },
   {
     "id": "3435910",
@@ -1805,7 +1941,8 @@
     "isCapital": true,
     "aliases": [
       "Buenos Aires"
-    ]
+    ],
+    "nameRu": "Буэнос-Айрес"
   },
   {
     "id": "1786657",
@@ -1818,7 +1955,8 @@
     "isCapital": false,
     "aliases": [
       "Yinchuan"
-    ]
+    ],
+    "nameRu": "Иньчуань"
   },
   {
     "id": "1668399",
@@ -1831,7 +1969,8 @@
     "isCapital": false,
     "aliases": [
       "Taichung"
-    ]
+    ],
+    "nameRu": "Тайчжун"
   },
   {
     "id": "1267995",
@@ -1844,7 +1983,8 @@
     "isCapital": false,
     "aliases": [
       "Kanpur"
-    ]
+    ],
+    "nameRu": "Канпур"
   },
   {
     "id": "6167865",
@@ -1857,7 +1997,8 @@
     "isCapital": false,
     "aliases": [
       "Toronto"
-    ]
+    ],
+    "nameRu": "Торонто"
   },
   {
     "id": "3652462",
@@ -1870,7 +2011,8 @@
     "isCapital": true,
     "aliases": [
       "Quito"
-    ]
+    ],
+    "nameRu": "Кито"
   },
   {
     "id": "2174003",
@@ -1883,7 +2025,8 @@
     "isCapital": false,
     "aliases": [
       "Brisbane"
-    ]
+    ],
+    "nameRu": "Брисбен"
   },
   {
     "id": "2240449",
@@ -1896,7 +2039,8 @@
     "isCapital": true,
     "aliases": [
       "Luanda"
-    ]
+    ],
+    "nameRu": "Луанда"
   },
   {
     "id": "2038432",
@@ -1909,12 +2053,13 @@
     "isCapital": false,
     "aliases": [
       "Baotou"
-    ]
+    ],
+    "nameRu": "Баотоу"
   },
   {
     "id": "1853909",
     "name": "Osaka",
-    "nameEt": "Osaka",
+    "nameEt": "Ōsaka",
     "countryIso2": "JP",
     "lat": 34.69379,
     "lon": 135.50107,
@@ -1922,7 +2067,8 @@
     "isCapital": false,
     "aliases": [
       "Osaka"
-    ]
+    ],
+    "nameRu": "Осака"
   },
   {
     "id": "1803318",
@@ -1935,7 +2081,8 @@
     "isCapital": false,
     "aliases": [
       "Linyi"
-    ]
+    ],
+    "nameRu": "Линьи"
   },
   {
     "id": "1816971",
@@ -1948,7 +2095,8 @@
     "isCapital": false,
     "aliases": [
       "Baoding"
-    ]
+    ],
+    "nameRu": "Баодин"
   },
   {
     "id": "1673820",
@@ -1961,7 +2109,8 @@
     "isCapital": false,
     "aliases": [
       "Kaohsiung"
-    ]
+    ],
+    "nameRu": "Гаосюн"
   },
   {
     "id": "5110302",
@@ -1974,7 +2123,8 @@
     "isCapital": false,
     "aliases": [
       "Brooklyn"
-    ]
+    ],
+    "nameRu": "Бруклин"
   },
   {
     "id": "3657509",
@@ -1987,7 +2137,8 @@
     "isCapital": false,
     "aliases": [
       "Guayaquil"
-    ]
+    ],
+    "nameRu": "Гуаякиль"
   },
   {
     "id": "3470127",
@@ -2000,7 +2151,8 @@
     "isCapital": false,
     "aliases": [
       "Belo Horizonte"
-    ]
+    ],
+    "nameRu": "Белу-Оризонти"
   },
   {
     "id": "1800480",
@@ -2013,7 +2165,8 @@
     "isCapital": false,
     "aliases": [
       "Minhang"
-    ]
+    ],
+    "nameRu": "Минхан"
   },
   {
     "id": "11995100",
@@ -2026,7 +2179,8 @@
     "isCapital": false,
     "aliases": [
       "Bazhong"
-    ]
+    ],
+    "nameRu": "Бачжун"
   },
   {
     "id": "3450554",
@@ -2039,7 +2193,8 @@
     "isCapital": false,
     "aliases": [
       "Salvador"
-    ]
+    ],
+    "nameRu": "Салвадор"
   },
   {
     "id": "2352778",
@@ -2052,7 +2207,8 @@
     "isCapital": true,
     "aliases": [
       "Abuja"
-    ]
+    ],
+    "nameRu": "Абуджа"
   },
   {
     "id": "1200109",
@@ -2065,7 +2221,8 @@
     "isCapital": false,
     "aliases": [
       "Gazipur"
-    ]
+    ],
+    "nameRu": "Газипур"
   },
   {
     "id": "4887398",
@@ -2078,12 +2235,13 @@
     "isCapital": false,
     "aliases": [
       "Chicago"
-    ]
+    ],
+    "nameRu": "Чикаго"
   },
   {
     "id": "1791388",
     "name": "Wenzhou",
-    "nameEt": "Wenzhou",
+    "nameEt": "Wenzhou Shi",
     "countryIso2": "CN",
     "lat": 27.99942,
     "lon": 120.66682,
@@ -2091,7 +2249,8 @@
     "isCapital": false,
     "aliases": [
       "Wenzhou"
-    ]
+    ],
+    "nameRu": "Вэньчжоу"
   },
   {
     "id": "1649378",
@@ -2104,7 +2263,8 @@
     "isCapital": false,
     "aliases": [
       "Bekasi"
-    ]
+    ],
+    "nameRu": "Бекаси"
   },
   {
     "id": "2253354",
@@ -2117,7 +2277,8 @@
     "isCapital": true,
     "aliases": [
       "Dakar"
-    ]
+    ],
+    "nameRu": "Дакар"
   },
   {
     "id": "1581298",
@@ -2130,7 +2291,8 @@
     "isCapital": false,
     "aliases": [
       "Haiphong"
-    ]
+    ],
+    "nameRu": "Хайфон"
   },
   {
     "id": "1785725",
@@ -2143,7 +2305,8 @@
     "isCapital": false,
     "aliases": [
       "Yunfu"
-    ]
+    ],
+    "nameRu": "Юньфу"
   },
   {
     "id": "6619347",
@@ -2156,7 +2319,8 @@
     "isCapital": false,
     "aliases": [
       "Navi Mumbai"
-    ]
+    ],
+    "nameRu": "Нави Мумбаи"
   },
   {
     "id": "53654",
@@ -2170,7 +2334,8 @@
     "aliases": [
       "Mogadishu",
       "Muqdisho"
-    ]
+    ],
+    "nameRu": "Могадишо"
   },
   {
     "id": "2298890",
@@ -2183,7 +2348,8 @@
     "isCapital": false,
     "aliases": [
       "Kumasi"
-    ]
+    ],
+    "nameRu": "Кумаси"
   },
   {
     "id": "1650357",
@@ -2196,7 +2362,8 @@
     "isCapital": false,
     "aliases": [
       "Bandung"
-    ]
+    ],
+    "nameRu": "Бандунг"
   },
   {
     "id": "1177662",
@@ -2209,7 +2376,8 @@
     "isCapital": false,
     "aliases": [
       "Gujranwala"
-    ]
+    ],
+    "nameRu": "Гайранвала"
   },
   {
     "id": "1214520",
@@ -2222,7 +2390,8 @@
     "isCapital": false,
     "aliases": [
       "Medan"
-    ]
+    ],
+    "nameRu": "Медан"
   },
   {
     "id": "1264733",
@@ -2235,7 +2404,8 @@
     "isCapital": false,
     "aliases": [
       "Lucknow"
-    ]
+    ],
+    "nameRu": "Лакхнау"
   },
   {
     "id": "1788852",
@@ -2248,7 +2418,8 @@
     "isCapital": false,
     "aliases": [
       "Xining"
-    ]
+    ],
+    "nameRu": "Синин"
   },
   {
     "id": "2357048",
@@ -2261,7 +2432,8 @@
     "isCapital": true,
     "aliases": [
       "Ouagadougou"
-    ]
+    ],
+    "nameRu": "Уагадугу"
   },
   {
     "id": "1262180",
@@ -2274,7 +2446,8 @@
     "isCapital": false,
     "aliases": [
       "Nagpur"
-    ]
+    ],
+    "nameRu": "Нагпур"
   },
   {
     "id": "3399415",
@@ -2287,7 +2460,8 @@
     "isCapital": false,
     "aliases": [
       "Fortaleza"
-    ]
+    ],
+    "nameRu": "Форталеза"
   },
   {
     "id": "3687925",
@@ -2300,7 +2474,8 @@
     "isCapital": false,
     "aliases": [
       "Cali"
-    ]
+    ],
+    "nameRu": "Кали"
   },
   {
     "id": "2063523",
@@ -2313,7 +2488,8 @@
     "isCapital": false,
     "aliases": [
       "Perth"
-    ]
+    ],
+    "nameRu": "Перт"
   },
   {
     "id": "1835329",
@@ -2326,7 +2502,8 @@
     "isCapital": false,
     "aliases": [
       "Daegu"
-    ]
+    ],
+    "nameRu": "Тэгу"
   },
   {
     "id": "2507480",
@@ -2340,7 +2517,8 @@
     "aliases": [
       "Algiers",
       "Alžiir"
-    ]
+    ],
+    "nameRu": "Алжир"
   },
   {
     "id": "1800163",
@@ -2353,7 +2531,8 @@
     "isCapital": false,
     "aliases": [
       "Nanchang"
-    ]
+    ],
+    "nameRu": "Наньчан"
   },
   {
     "id": "587084",
@@ -2367,7 +2546,8 @@
     "aliases": [
       "Baku",
       "Bakuu"
-    ]
+    ],
+    "nameRu": "Баку"
   },
   {
     "id": "1856057",
@@ -2380,7 +2560,8 @@
     "isCapital": false,
     "aliases": [
       "Nagoya"
-    ]
+    ],
+    "nameRu": "Нагоя"
   },
   {
     "id": "3169070",
@@ -2394,7 +2575,8 @@
     "aliases": [
       "Rome",
       "Rooma"
-    ]
+    ],
+    "nameRu": "Рим"
   },
   {
     "id": "5133273",
@@ -2407,7 +2589,8 @@
     "isCapital": false,
     "aliases": [
       "Queens"
-    ]
+    ],
+    "nameRu": "Куинс"
   },
   {
     "id": "4699066",
@@ -2420,7 +2603,8 @@
     "isCapital": false,
     "aliases": [
       "Houston"
-    ]
+    ],
+    "nameRu": "Хьюстон"
   },
   {
     "id": "124665",
@@ -2433,7 +2617,8 @@
     "isCapital": false,
     "aliases": [
       "Mashhad"
-    ]
+    ],
+    "nameRu": "Мешхед"
   },
   {
     "id": "1795855",
@@ -2446,7 +2631,8 @@
     "isCapital": false,
     "aliases": [
       "Shaoxing"
-    ]
+    ],
+    "nameRu": "Шаосин"
   },
   {
     "id": "1799722",
@@ -2459,7 +2645,8 @@
     "isCapital": false,
     "aliases": [
       "Nantong"
-    ]
+    ],
+    "nameRu": "Наньтун"
   },
   {
     "id": "1816917",
@@ -2472,7 +2659,8 @@
     "isCapital": false,
     "aliases": [
       "Baoshan"
-    ]
+    ],
+    "nameRu": "Баошан"
   },
   {
     "id": "1819609",
@@ -2485,7 +2673,8 @@
     "isCapital": false,
     "aliases": [
       "Kowloon"
-    ]
+    ],
+    "nameRu": "Цзюлун"
   },
   {
     "id": "314830",
@@ -2498,7 +2687,8 @@
     "isCapital": false,
     "aliases": [
       "Gaziantep"
-    ]
+    ],
+    "nameRu": "Газиантеп"
   },
   {
     "id": "922704",
@@ -2511,7 +2701,8 @@
     "isCapital": false,
     "aliases": [
       "Lubumbashi"
-    ]
+    ],
+    "nameRu": "Лубумбаши"
   },
   {
     "id": "3663517",
@@ -2524,7 +2715,8 @@
     "isCapital": false,
     "aliases": [
       "Manaus"
-    ]
+    ],
+    "nameRu": "Манаус"
   },
   {
     "id": "909137",
@@ -2537,7 +2729,8 @@
     "isCapital": true,
     "aliases": [
       "Lusaka"
-    ]
+    ],
+    "nameRu": "Лусака"
   },
   {
     "id": "3469058",
@@ -2551,7 +2744,8 @@
     "aliases": [
       "Brasília",
       "Brasilia"
-    ]
+    ],
+    "nameRu": "Бразилия"
   },
   {
     "id": "1790437",
@@ -2564,7 +2758,8 @@
     "isCapital": false,
     "aliases": [
       "Zhuhai"
-    ]
+    ],
+    "nameRu": "Чжухай"
   },
   {
     "id": "3492908",
@@ -2577,7 +2772,8 @@
     "isCapital": true,
     "aliases": [
       "Santo Domingo"
-    ]
+    ],
+    "nameRu": "Санто-Доминго"
   },
   {
     "id": "2365267",
@@ -2591,7 +2787,8 @@
     "aliases": [
       "Lomé",
       "Lome"
-    ]
+    ],
+    "nameRu": "Ломе"
   },
   {
     "id": "1169825",
@@ -2604,7 +2801,8 @@
     "isCapital": false,
     "aliases": [
       "Multan"
-    ]
+    ],
+    "nameRu": "Мултан"
   },
   {
     "id": "3553478",
@@ -2618,7 +2816,8 @@
     "aliases": [
       "Havana",
       "Havanna"
-    ]
+    ],
+    "nameRu": "Гавана"
   },
   {
     "id": "1645524",
@@ -2631,7 +2830,8 @@
     "isCapital": false,
     "aliases": [
       "Depok"
-    ]
+    ],
+    "nameRu": "Депок"
   },
   {
     "id": "8347664",
@@ -2644,7 +2844,8 @@
     "isCapital": false,
     "aliases": [
       "Ordos"
-    ]
+    ],
+    "nameRu": "Ордос"
   },
   {
     "id": "2988507",
@@ -2658,7 +2859,8 @@
     "aliases": [
       "Paris",
       "Pariis"
-    ]
+    ],
+    "nameRu": "Париж"
   },
   {
     "id": "1273865",
@@ -2671,7 +2873,8 @@
     "isCapital": false,
     "aliases": [
       "Coimbatore"
-    ]
+    ],
+    "nameRu": "Коимбатур"
   },
   {
     "id": "12359313",
@@ -2684,7 +2887,8 @@
     "isCapital": false,
     "aliases": [
       "Qingyang"
-    ]
+    ],
+    "nameRu": "Цинъян"
   },
   {
     "id": "2324774",
@@ -2697,7 +2901,8 @@
     "isCapital": false,
     "aliases": [
       "Port Harcourt"
-    ]
+    ],
+    "nameRu": "Порт-Харкорт"
   },
   {
     "id": "964137",
@@ -2710,7 +2915,8 @@
     "isCapital": true,
     "aliases": [
       "Pretoria"
-    ]
+    ],
+    "nameRu": "Претория"
   },
   {
     "id": "3860259",
@@ -2724,7 +2930,8 @@
     "aliases": [
       "Córdoba",
       "Cordoba"
-    ]
+    ],
+    "nameRu": "Кордова"
   },
   {
     "id": "209228",
@@ -2737,12 +2944,13 @@
     "isCapital": false,
     "aliases": [
       "Mbuji-Mayi"
-    ]
+    ],
+    "nameRu": "Мбужи-Майи"
   },
   {
     "id": "170063",
     "name": "Aleppo",
-    "nameEt": "Aleppo",
+    "nameEt": "Ḩalab",
     "countryIso2": "SY",
     "lat": 36.20124,
     "lon": 37.16117,
@@ -2750,7 +2958,8 @@
     "isCapital": false,
     "aliases": [
       "Aleppo"
-    ]
+    ],
+    "nameRu": "Халеб"
   },
   {
     "id": "1785623",
@@ -2763,7 +2972,8 @@
     "isCapital": false,
     "aliases": [
       "Kunshan"
-    ]
+    ],
+    "nameRu": "Куньшань"
   },
   {
     "id": "99071",
@@ -2777,7 +2987,8 @@
     "aliases": [
       "Al Mawşil al Jadīdah",
       "Al Mawsil al Jadidah"
-    ]
+    ],
+    "nameRu": "Ал Мавсил Ал Джадидах"
   },
   {
     "id": "1783621",
@@ -2790,7 +3001,8 @@
     "isCapital": false,
     "aliases": [
       "Zunyi"
-    ]
+    ],
+    "nameRu": "Цзуньи"
   },
   {
     "id": "3911925",
@@ -2803,7 +3015,8 @@
     "isCapital": false,
     "aliases": [
       "La Paz"
-    ]
+    ],
+    "nameRu": "Ла-Пас"
   },
   {
     "id": "10859300",
@@ -2816,7 +3029,8 @@
     "isCapital": false,
     "aliases": [
       "Lianyungang"
-    ]
+    ],
+    "nameRu": "Ляньюньган"
   },
   {
     "id": "3674962",
@@ -2830,7 +3044,8 @@
     "aliases": [
       "Medellín",
       "Medellin"
-    ]
+    ],
+    "nameRu": "Медельин"
   },
   {
     "id": "1802940",
@@ -2843,7 +3058,8 @@
     "isCapital": false,
     "aliases": [
       "Puning"
-    ]
+    ],
+    "nameRu": "Пунин"
   },
   {
     "id": "1269743",
@@ -2856,7 +3072,8 @@
     "isCapital": false,
     "aliases": [
       "Indore"
-    ]
+    ],
+    "nameRu": "Индор"
   },
   {
     "id": "2260535",
@@ -2869,7 +3086,8 @@
     "isCapital": true,
     "aliases": [
       "Brazzaville"
-    ]
+    ],
+    "nameRu": "Браззавиль"
   },
   {
     "id": "1512569",
@@ -2883,7 +3101,8 @@
     "aliases": [
       "Tashkent",
       "Taškent"
-    ]
+    ],
+    "nameRu": "Ташкент"
   },
   {
     "id": "1810638",
@@ -2896,12 +3115,13 @@
     "isCapital": false,
     "aliases": [
       "Ganzhou"
-    ]
+    ],
+    "nameRu": "Ганьчжоу"
   },
   {
     "id": "1526384",
     "name": "Almaty",
-    "nameEt": "Almaty",
+    "nameEt": "Almatõ",
     "countryIso2": "KZ",
     "lat": 43.25249,
     "lon": 76.9115,
@@ -2909,7 +3129,8 @@
     "isCapital": false,
     "aliases": [
       "Almaty"
-    ]
+    ],
+    "nameRu": "Алматы"
   },
   {
     "id": "379252",
@@ -2923,7 +3144,8 @@
     "aliases": [
       "Khartoum",
       "Hartum"
-    ]
+    ],
+    "nameRu": "Хартум"
   },
   {
     "id": "2911298",
@@ -2936,7 +3158,8 @@
     "isCapital": false,
     "aliases": [
       "Hamburg"
-    ]
+    ],
+    "nameRu": "Гамбург"
   },
   {
     "id": "2128295",
@@ -2949,7 +3172,8 @@
     "isCapital": false,
     "aliases": [
       "Sapporo"
-    ]
+    ],
+    "nameRu": "Саппоро"
   },
   {
     "id": "1794035",
@@ -2962,7 +3186,8 @@
     "isCapital": false,
     "aliases": [
       "Songjiang"
-    ]
+    ],
+    "nameRu": "Сунцзян"
   },
   {
     "id": "2306104",
@@ -2975,7 +3200,8 @@
     "isCapital": true,
     "aliases": [
       "Accra"
-    ]
+    ],
+    "nameRu": "Аккра"
   },
   {
     "id": "3464975",
@@ -2988,7 +3214,8 @@
     "isCapital": false,
     "aliases": [
       "Curitiba"
-    ]
+    ],
+    "nameRu": "Куритиба"
   },
   {
     "id": "71137",
@@ -3002,7 +3229,8 @@
     "aliases": [
       "Sanaa",
       "Sana'a"
-    ]
+    ],
+    "nameRu": "Сана"
   },
   {
     "id": "2422465",
@@ -3015,7 +3243,8 @@
     "isCapital": true,
     "aliases": [
       "Conakry"
-    ]
+    ],
+    "nameRu": "Конакри"
   },
   {
     "id": "1625084",
@@ -3028,7 +3257,8 @@
     "isCapital": false,
     "aliases": [
       "Tangerang"
-    ]
+    ],
+    "nameRu": "Тангеранг"
   },
   {
     "id": "3981609",
@@ -3041,7 +3271,8 @@
     "isCapital": false,
     "aliases": [
       "Tijuana"
-    ]
+    ],
+    "nameRu": "Тихуана"
   },
   {
     "id": "1176734",
@@ -3054,7 +3285,8 @@
     "isCapital": false,
     "aliases": [
       "Hyderabad"
-    ]
+    ],
+    "nameRu": "Хайдарабад"
   },
   {
     "id": "276781",
@@ -3067,7 +3299,8 @@
     "isCapital": true,
     "aliases": [
       "Beirut"
-    ]
+    ],
+    "nameRu": "Бейрут"
   },
   {
     "id": "1797121",
@@ -3080,12 +3313,13 @@
     "isCapital": false,
     "aliases": [
       "Jieyang"
-    ]
+    ],
+    "nameRu": "Цзеян"
   },
   {
     "id": "2036502",
     "name": "Jilin",
-    "nameEt": "Jilin",
+    "nameEt": "Jilin Shi",
     "countryIso2": "CN",
     "lat": 43.84652,
     "lon": 126.5608,
@@ -3093,7 +3327,8 @@
     "isCapital": false,
     "aliases": [
       "Jilin"
-    ]
+    ],
+    "nameRu": "Цзилинь"
   },
   {
     "id": "1806508",
@@ -3106,7 +3341,8 @@
     "isCapital": false,
     "aliases": [
       "Jiading"
-    ]
+    ],
+    "nameRu": "Цзядин"
   },
   {
     "id": "683506",
@@ -3120,7 +3356,8 @@
     "aliases": [
       "Bucharest",
       "Bukarest"
-    ]
+    ],
+    "nameRu": "Бухарест"
   },
   {
     "id": "2422488",
@@ -3133,7 +3370,8 @@
     "isCapital": false,
     "aliases": [
       "Camayenne"
-    ]
+    ],
+    "nameRu": "Камаенне"
   },
   {
     "id": "195272",
@@ -3146,7 +3384,8 @@
     "isCapital": false,
     "aliases": [
       "Kakamega"
-    ]
+    ],
+    "nameRu": "Какамеге"
   },
   {
     "id": "1796134",
@@ -3159,7 +3398,8 @@
     "isCapital": false,
     "aliases": [
       "Shangqiu"
-    ]
+    ],
+    "nameRu": "Шанциу"
   },
   {
     "id": "1800146",
@@ -3172,7 +3412,8 @@
     "isCapital": false,
     "aliases": [
       "Nanchong"
-    ]
+    ],
+    "nameRu": "Наньчун"
   },
   {
     "id": "1668355",
@@ -3185,7 +3426,8 @@
     "isCapital": false,
     "aliases": [
       "Tainan"
-    ]
+    ],
+    "nameRu": "Тайнань"
   },
   {
     "id": "2335727",
@@ -3198,12 +3440,13 @@
     "isCapital": false,
     "aliases": [
       "Kaduna"
-    ]
+    ],
+    "nameRu": "Кадуна"
   },
   {
     "id": "365137",
     "name": "Omdurman",
-    "nameEt": "Omdurman",
+    "nameEt": "Umm Durmān",
     "countryIso2": "SD",
     "lat": 15.64453,
     "lon": 32.47773,
@@ -3211,7 +3454,8 @@
     "isCapital": false,
     "aliases": [
       "Omdurman"
-    ]
+    ],
+    "nameRu": "Омдурман"
   },
   {
     "id": "1715348",
@@ -3224,7 +3468,8 @@
     "isCapital": false,
     "aliases": [
       "Davao"
-    ]
+    ],
+    "nameRu": "Давао"
   },
   {
     "id": "1254661",
@@ -3238,7 +3483,8 @@
     "aliases": [
       "Thāne",
       "Thane"
-    ]
+    ],
+    "nameRu": "Тхана"
   },
   {
     "id": "3526683",
@@ -3251,7 +3497,8 @@
     "isCapital": false,
     "aliases": [
       "Iztapalapa"
-    ]
+    ],
+    "nameRu": "Истапалапа"
   },
   {
     "id": "316541",
@@ -3265,7 +3512,8 @@
     "aliases": [
       "Diyarbakır",
       "Diyarbakir"
-    ]
+    ],
+    "nameRu": "Диярбакыр"
   },
   {
     "id": "3904906",
@@ -3278,7 +3526,8 @@
     "isCapital": false,
     "aliases": [
       "Santa Cruz de la Sierra"
-    ]
+    ],
+    "nameRu": "Санта-Крус-де-ла-Сиерра"
   },
   {
     "id": "1253573",
@@ -3291,7 +3540,8 @@
     "isCapital": false,
     "aliases": [
       "Vadodara"
-    ]
+    ],
+    "nameRu": "Вадодара"
   },
   {
     "id": "325363",
@@ -3304,7 +3554,8 @@
     "isCapital": false,
     "aliases": [
       "Adana"
-    ]
+    ],
+    "nameRu": "Адана"
   },
   {
     "id": "1799629",
@@ -3317,12 +3568,13 @@
     "isCapital": false,
     "aliases": [
       "Nanyang"
-    ]
+    ],
+    "nameRu": "Наньян"
   },
   {
     "id": "292968",
     "name": "Abu Dhabi",
-    "nameEt": "Abu Dhabi",
+    "nameEt": "Abu Dhabi emiraat",
     "countryIso2": "AE",
     "lat": 24.45118,
     "lon": 54.39696,
@@ -3330,7 +3582,8 @@
     "isCapital": true,
     "aliases": [
       "Abu Dhabi"
-    ]
+    ],
+    "nameRu": "Абу-Даби"
   },
   {
     "id": "1633070",
@@ -3343,12 +3596,13 @@
     "isCapital": false,
     "aliases": [
       "Palembang"
-    ]
+    ],
+    "nameRu": "Палембанг"
   },
   {
     "id": "292672",
     "name": "Sharjah",
-    "nameEt": "Sharjah",
+    "nameEt": "Ash-Shāriqah emiraat",
     "countryIso2": "AE",
     "lat": 25.3342,
     "lon": 55.41221,
@@ -3356,7 +3610,8 @@
     "isCapital": false,
     "aliases": [
       "Sharjah"
-    ]
+    ],
+    "nameRu": "Шарджа"
   },
   {
     "id": "1275841",
@@ -3369,7 +3624,8 @@
     "isCapital": false,
     "aliases": [
       "Bhopal"
-    ]
+    ],
+    "nameRu": "Бхопал"
   },
   {
     "id": "1806299",
@@ -3382,7 +3638,8 @@
     "isCapital": false,
     "aliases": [
       "Jiangmen"
-    ]
+    ],
+    "nameRu": "Цзянмэнь"
   },
   {
     "id": "2347283",
@@ -3395,7 +3652,8 @@
     "isCapital": false,
     "aliases": [
       "Benin City"
-    ]
+    ],
+    "nameRu": "Бенин-Сити"
   },
   {
     "id": "1815251",
@@ -3408,7 +3666,8 @@
     "isCapital": false,
     "aliases": [
       "Jiangyin"
-    ]
+    ],
+    "nameRu": "Цзянъинь"
   },
   {
     "id": "1810845",
@@ -3421,7 +3680,8 @@
     "isCapital": false,
     "aliases": [
       "Fuyang"
-    ]
+    ],
+    "nameRu": "Фуян"
   },
   {
     "id": "6077243",
@@ -3435,7 +3695,8 @@
     "aliases": [
       "Montréal",
       "Montreal"
-    ]
+    ],
+    "nameRu": "Монреаль"
   },
   {
     "id": "11838258",
@@ -3448,7 +3709,8 @@
     "isCapital": false,
     "aliases": [
       "Bayan Nur"
-    ]
+    ],
+    "nameRu": "Баян Нур"
   },
   {
     "id": "1793036",
@@ -3461,7 +3723,8 @@
     "isCapital": false,
     "aliases": [
       "Chengtangcun"
-    ]
+    ],
+    "nameRu": "Тэнчжоу"
   },
   {
     "id": "3633009",
@@ -3474,7 +3737,8 @@
     "isCapital": false,
     "aliases": [
       "Maracaibo"
-    ]
+    ],
+    "nameRu": "Маракайбо"
   },
   {
     "id": "1815395",
@@ -3487,7 +3751,8 @@
     "isCapital": false,
     "aliases": [
       "Chaozhou"
-    ]
+    ],
+    "nameRu": "Чаочжоу"
   },
   {
     "id": "625144",
@@ -3500,7 +3765,8 @@
     "isCapital": true,
     "aliases": [
       "Minsk"
-    ]
+    ],
+    "nameRu": "Минск"
   },
   {
     "id": "3054643",
@@ -3513,7 +3779,8 @@
     "isCapital": true,
     "aliases": [
       "Budapest"
-    ]
+    ],
+    "nameRu": "Будапешт"
   },
   {
     "id": "1797945",
@@ -3526,7 +3793,8 @@
     "isCapital": false,
     "aliases": [
       "Qingyuan"
-    ]
+    ],
+    "nameRu": "Цинъюань"
   },
   {
     "id": "1793724",
@@ -3540,7 +3808,8 @@
     "aliases": [
       "Tai’an",
       "Tai'an"
-    ]
+    ],
+    "nameRu": "Тайань"
   },
   {
     "id": "1258393",
@@ -3554,7 +3823,8 @@
     "aliases": [
       "Rasapūdipalem",
       "Rasapudipalem"
-    ]
+    ],
+    "nameRu": "Расапудипалем"
   },
   {
     "id": "7626690",
@@ -3567,7 +3837,8 @@
     "isCapital": false,
     "aliases": [
       "Pimpri-Chinchwad"
-    ]
+    ],
+    "nameRu": "Пимпри-Чинчвад"
   },
   {
     "id": "1720151",
@@ -3580,7 +3851,8 @@
     "isCapital": false,
     "aliases": [
       "Caloocan"
-    ]
+    ],
+    "nameRu": "Калоокан"
   },
   {
     "id": "756135",
@@ -3594,7 +3866,8 @@
     "aliases": [
       "Warsaw",
       "Varssavi"
-    ]
+    ],
+    "nameRu": "Варшава"
   },
   {
     "id": "953781",
@@ -3607,7 +3880,8 @@
     "isCapital": false,
     "aliases": [
       "Soweto"
-    ]
+    ],
+    "nameRu": "Соуэто"
   },
   {
     "id": "1627896",
@@ -3620,7 +3894,8 @@
     "isCapital": false,
     "aliases": [
       "Semarang"
-    ]
+    ],
+    "nameRu": "Семаранг"
   },
   {
     "id": "3521081",
@@ -3633,7 +3908,8 @@
     "isCapital": false,
     "aliases": [
       "Puebla"
-    ]
+    ],
+    "nameRu": "Пуэбла-де-Сарагоса"
   },
   {
     "id": "2761369",
@@ -3647,7 +3923,8 @@
     "aliases": [
       "Vienna",
       "Viin"
-    ]
+    ],
+    "nameRu": "Вена"
   },
   {
     "id": "3128760",
@@ -3660,7 +3937,8 @@
     "isCapital": false,
     "aliases": [
       "Barcelona"
-    ]
+    ],
+    "nameRu": "Барселона"
   },
   {
     "id": "1260086",
@@ -3673,7 +3951,8 @@
     "isCapital": false,
     "aliases": [
       "Patna"
-    ]
+    ],
+    "nameRu": "Патна"
   },
   {
     "id": "99072",
@@ -3686,7 +3965,8 @@
     "isCapital": false,
     "aliases": [
       "Mosul"
-    ]
+    ],
+    "nameRu": "Мосул"
   },
   {
     "id": "12165956",
@@ -3699,7 +3979,8 @@
     "isCapital": false,
     "aliases": [
       "Kallakurichi"
-    ]
+    ],
+    "nameRu": "Каллакурикхи"
   },
   {
     "id": "232422",
@@ -3712,7 +3993,8 @@
     "isCapital": true,
     "aliases": [
       "Kampala"
-    ]
+    ],
+    "nameRu": "Кампала"
   },
   {
     "id": "7283386",
@@ -3725,7 +4007,8 @@
     "isCapital": false,
     "aliases": [
       "Changshu"
-    ]
+    ],
+    "nameRu": "Чаншу"
   },
   {
     "id": "2538475",
@@ -3738,7 +4021,8 @@
     "isCapital": true,
     "aliases": [
       "Rabat"
-    ]
+    ],
+    "nameRu": "Рабат"
   },
   {
     "id": "3390760",
@@ -3751,7 +4035,8 @@
     "isCapital": false,
     "aliases": [
       "Recife"
-    ]
+    ],
+    "nameRu": "Ресифи"
   },
   {
     "id": "5308655",
@@ -3764,7 +4049,8 @@
     "isCapital": false,
     "aliases": [
       "Phoenix"
-    ]
+    ],
+    "nameRu": "Финикс"
   },
   {
     "id": "1793743",
@@ -3777,7 +4063,8 @@
     "isCapital": false,
     "aliases": [
       "Suzhou"
-    ]
+    ],
+    "nameRu": "Сучжоу"
   },
   {
     "id": "3529612",
@@ -3790,7 +4077,8 @@
     "isCapital": false,
     "aliases": [
       "Ecatepec de Morelos"
-    ]
+    ],
+    "nameRu": "Экатепек-де-Морелос"
   },
   {
     "id": "1802206",
@@ -3804,7 +4092,8 @@
     "aliases": [
       "Lu’an",
       "Lu'an"
-    ]
+    ],
+    "nameRu": "Луань"
   },
   {
     "id": "3625549",
@@ -3817,7 +4106,8 @@
     "isCapital": false,
     "aliases": [
       "Valencia"
-    ]
+    ],
+    "nameRu": "Валенсия"
   },
   {
     "id": "1264728",
@@ -3830,7 +4120,8 @@
     "isCapital": false,
     "aliases": [
       "Ludhiana"
-    ]
+    ],
+    "nameRu": "Лудхияна"
   },
   {
     "id": "1787746",
@@ -3843,7 +4134,8 @@
     "isCapital": false,
     "aliases": [
       "Yancheng"
-    ]
+    ],
+    "nameRu": "Яньчэн"
   },
   {
     "id": "1496747",
@@ -3856,7 +4148,8 @@
     "isCapital": false,
     "aliases": [
       "Novosibirsk"
-    ]
+    ],
+    "nameRu": "Новосибирск"
   },
   {
     "id": "95446",
@@ -3869,7 +4162,8 @@
     "isCapital": false,
     "aliases": [
       "Erbil"
-    ]
+    ],
+    "nameRu": "Эрбиль"
   },
   {
     "id": "1863967",
@@ -3882,7 +4176,8 @@
     "isCapital": false,
     "aliases": [
       "Fukuoka"
-    ]
+    ],
+    "nameRu": "Фукуока"
   },
   {
     "id": "1793505",
@@ -3895,7 +4190,8 @@
     "isCapital": false,
     "aliases": [
       "Taizhou"
-    ]
+    ],
+    "nameRu": "Тайчжоу"
   },
   {
     "id": "2037860",
@@ -3908,7 +4204,8 @@
     "isCapital": false,
     "aliases": [
       "Daqing"
-    ]
+    ],
+    "nameRu": "Дацин"
   },
   {
     "id": "212730",
@@ -3921,7 +4218,8 @@
     "isCapital": false,
     "aliases": [
       "Kisangani"
-    ]
+    ],
+    "nameRu": "Кисангани"
   },
   {
     "id": "1701668",
@@ -3934,7 +4232,8 @@
     "isCapital": true,
     "aliases": [
       "Manila"
-    ]
+    ],
+    "nameRu": "Манила"
   },
   {
     "id": "1791236",
@@ -3947,7 +4246,8 @@
     "isCapital": false,
     "aliases": [
       "Wuhu"
-    ]
+    ],
+    "nameRu": "Уху"
   },
   {
     "id": "3991164",
@@ -3961,7 +4261,8 @@
     "aliases": [
       "Santiago de Querétaro",
       "Santiago de Queretaro"
-    ]
+    ],
+    "nameRu": "Керетаро"
   },
   {
     "id": "1813325",
@@ -3974,7 +4275,8 @@
     "isCapital": false,
     "aliases": [
       "Dazhou"
-    ]
+    ],
+    "nameRu": "Дачжоу"
   },
   {
     "id": "3998655",
@@ -3988,12 +4290,13 @@
     "aliases": [
       "León de los Aldama",
       "Leon de los Aldama"
-    ]
+    ],
+    "nameRu": "Леон-де-лос-Альдама"
   },
   {
     "id": "104515",
     "name": "Makkah",
-    "nameEt": "Makkah",
+    "nameEt": "Meka",
     "countryIso2": "SA",
     "lat": 21.42664,
     "lon": 39.82563,
@@ -4001,7 +4304,8 @@
     "isCapital": false,
     "aliases": [
       "Makkah"
-    ]
+    ],
+    "nameRu": "Мекка"
   },
   {
     "id": "4560349",
@@ -4014,7 +4318,8 @@
     "isCapital": false,
     "aliases": [
       "Philadelphia"
-    ]
+    ],
+    "nameRu": "Филадельфия"
   },
   {
     "id": "1821306",
@@ -4027,12 +4332,13 @@
     "isCapital": true,
     "aliases": [
       "Phnom Penh"
-    ]
+    ],
+    "nameRu": "Пномпень"
   },
   {
     "id": "1809498",
     "name": "Guilin",
-    "nameEt": "Guilin",
+    "nameEt": "Guilin Shi",
     "countryIso2": "CN",
     "lat": 25.28022,
     "lon": 110.29639,
@@ -4040,7 +4346,8 @@
     "isCapital": false,
     "aliases": [
       "Guilin"
-    ]
+    ],
+    "nameRu": "Гуйлинь"
   },
   {
     "id": "170654",
@@ -4054,7 +4361,8 @@
     "aliases": [
       "Damascus",
       "Damaskus"
-    ]
+    ],
+    "nameRu": "Дамаск"
   },
   {
     "id": "1167528",
@@ -4067,7 +4375,8 @@
     "isCapital": false,
     "aliases": [
       "Quetta"
-    ]
+    ],
+    "nameRu": "Кветта"
   },
   {
     "id": "1784853",
@@ -4080,7 +4389,8 @@
     "isCapital": false,
     "aliases": [
       "Zhaoqing"
-    ]
+    ],
+    "nameRu": "Чжаоцин"
   },
   {
     "id": "2326016",
@@ -4093,12 +4403,13 @@
     "isCapital": false,
     "aliases": [
       "Onitsha"
-    ]
+    ],
+    "nameRu": "Онича"
   },
   {
     "id": "1800627",
     "name": "Mianyang",
-    "nameEt": "Mianyang",
+    "nameEt": "Mianyang Shi",
     "countryIso2": "CN",
     "lat": 31.46784,
     "lon": 104.68168,
@@ -4106,7 +4417,8 @@
     "isCapital": false,
     "aliases": [
       "Mianyang"
-    ]
+    ],
+    "nameRu": "Мяньян"
   },
   {
     "id": "2193733",
@@ -4119,7 +4431,8 @@
     "isCapital": false,
     "aliases": [
       "Auckland"
-    ]
+    ],
+    "nameRu": "Окленд"
   },
   {
     "id": "418863",
@@ -4132,7 +4445,8 @@
     "isCapital": false,
     "aliases": [
       "Isfahan"
-    ]
+    ],
+    "nameRu": "Исфахан"
   },
   {
     "id": "12358576",
@@ -4145,7 +4459,8 @@
     "isCapital": false,
     "aliases": [
       "Wanzhou"
-    ]
+    ],
+    "nameRu": "Ванжоу"
   },
   {
     "id": "1526273",
@@ -4158,7 +4473,8 @@
     "isCapital": true,
     "aliases": [
       "Astana"
-    ]
+    ],
+    "nameRu": "Астана"
   },
   {
     "id": "890299",
@@ -4171,7 +4487,8 @@
     "isCapital": true,
     "aliases": [
       "Harare"
-    ]
+    ],
+    "nameRu": "Хараре"
   },
   {
     "id": "2274895",
@@ -4184,12 +4501,13 @@
     "isCapital": true,
     "aliases": [
       "Monrovia"
-    ]
+    ],
+    "nameRu": "Монровия"
   },
   {
     "id": "1798449",
     "name": "Putian",
-    "nameEt": "Putian",
+    "nameEt": "Putian Shi",
     "countryIso2": "CN",
     "lat": 25.43944,
     "lon": 119.01028,
@@ -4197,7 +4515,8 @@
     "isCapital": false,
     "aliases": [
       "Putian"
-    ]
+    ],
+    "nameRu": "Путянь"
   },
   {
     "id": "1859642",
@@ -4210,7 +4529,8 @@
     "isCapital": false,
     "aliases": [
       "Kawasaki"
-    ]
+    ],
+    "nameRu": "Кавасаки"
   },
   {
     "id": "3462377",
@@ -4224,7 +4544,8 @@
     "aliases": [
       "Goiânia",
       "Goiania"
-    ]
+    ],
+    "nameRu": "Гояния"
   },
   {
     "id": "4726206",
@@ -4237,12 +4558,13 @@
     "isCapital": false,
     "aliases": [
       "San Antonio"
-    ]
+    ],
+    "nameRu": "Сан-Антонио"
   },
   {
     "id": "1859171",
     "name": "Kobe",
-    "nameEt": "Kobe",
+    "nameEt": "Kōbe",
     "countryIso2": "JP",
     "lat": 34.6913,
     "lon": 135.183,
@@ -4250,7 +4572,8 @@
     "isCapital": false,
     "aliases": [
       "Kobe"
-    ]
+    ],
+    "nameRu": "Кобе"
   },
   {
     "id": "2036427",
@@ -4263,7 +4586,8 @@
     "isCapital": false,
     "aliases": [
       "Jinzhou"
-    ]
+    ],
+    "nameRu": "Цзиньчжоу"
   },
   {
     "id": "2673730",
@@ -4276,7 +4600,8 @@
     "isCapital": true,
     "aliases": [
       "Stockholm"
-    ]
+    ],
+    "nameRu": "Стокгольм"
   },
   {
     "id": "4013708",
@@ -4290,7 +4615,8 @@
     "aliases": [
       "Ciudad Juárez",
       "Ciudad Juarez"
-    ]
+    ],
+    "nameRu": "Сьюдад-Хуарес"
   },
   {
     "id": "1586203",
@@ -4304,12 +4630,13 @@
     "aliases": [
       "Cần Thơ",
       "Can Tho"
-    ]
+    ],
+    "nameRu": "Кан Тхо"
   },
   {
     "id": "2867714",
     "name": "Munich",
-    "nameEt": "Munich",
+    "nameEt": "München",
     "countryIso2": "DE",
     "lat": 48.13743,
     "lon": 11.57549,
@@ -4317,7 +4644,8 @@
     "isCapital": false,
     "aliases": [
       "Munich"
-    ]
+    ],
+    "nameRu": "Мюнхен"
   },
   {
     "id": "1336135",
@@ -4330,7 +4658,8 @@
     "isCapital": false,
     "aliases": [
       "Khulna"
-    ]
+    ],
+    "nameRu": "Кхулна"
   },
   {
     "id": "3405870",
@@ -4344,12 +4673,13 @@
     "aliases": [
       "Belém",
       "Belem"
-    ]
+    ],
+    "nameRu": "Белен"
   },
   {
     "id": "1486209",
     "name": "Yekaterinburg",
-    "nameEt": "Yekaterinburg",
+    "nameEt": "Jekaterinburg",
     "countryIso2": "RU",
     "lat": 56.85733,
     "lon": 60.61529,
@@ -4357,7 +4687,8 @@
     "isCapital": false,
     "aliases": [
       "Yekaterinburg"
-    ]
+    ],
+    "nameRu": "Екатеринбург"
   },
   {
     "id": "3452925",
@@ -4370,7 +4701,8 @@
     "isCapital": false,
     "aliases": [
       "Porto Alegre"
-    ]
+    ],
+    "nameRu": "Порту-Алегри"
   },
   {
     "id": "5125771",
@@ -4383,7 +4715,8 @@
     "isCapital": false,
     "aliases": [
       "Manhattan"
-    ]
+    ],
+    "nameRu": "Манхеттен"
   },
   {
     "id": "1261731",
@@ -4396,7 +4729,8 @@
     "isCapital": false,
     "aliases": [
       "Nashik"
-    ]
+    ],
+    "nameRu": "Насик"
   },
   {
     "id": "8400694",
@@ -4409,7 +4743,8 @@
     "isCapital": false,
     "aliases": [
       "Taizhou"
-    ]
+    ],
+    "nameRu": "Тайчжоу"
   },
   {
     "id": "3439389",
@@ -4423,7 +4758,8 @@
     "aliases": [
       "Asunción",
       "Asuncion"
-    ]
+    ],
+    "nameRu": "Асунсьон"
   },
   {
     "id": "1814870",
@@ -4436,7 +4772,8 @@
     "isCapital": false,
     "aliases": [
       "Yiwu"
-    ]
+    ],
+    "nameRu": "Иу"
   },
   {
     "id": "3979770",
@@ -4449,7 +4786,8 @@
     "isCapital": false,
     "aliases": [
       "Zapopan"
-    ]
+    ],
+    "nameRu": "Сапопан"
   },
   {
     "id": "1622786",
@@ -4462,7 +4800,8 @@
     "isCapital": false,
     "aliases": [
       "Makassar"
-    ]
+    ],
+    "nameRu": "Макассар"
   },
   {
     "id": "2078025",
@@ -4475,7 +4814,8 @@
     "isCapital": false,
     "aliases": [
       "Adelaide"
-    ]
+    ],
+    "nameRu": "Аделаида"
   },
   {
     "id": "1797353",
@@ -4488,7 +4828,8 @@
     "isCapital": false,
     "aliases": [
       "Quanzhou"
-    ]
+    ],
+    "nameRu": "Цюаньчжоу"
   },
   {
     "id": "1264521",
@@ -4501,7 +4842,8 @@
     "isCapital": false,
     "aliases": [
       "Madurai"
-    ]
+    ],
+    "nameRu": "Мадурай"
   },
   {
     "id": "1805528",
@@ -4514,12 +4856,13 @@
     "isCapital": false,
     "aliases": [
       "Jinhua"
-    ]
+    ],
+    "nameRu": "Цзиньхуа"
   },
   {
     "id": "1857910",
     "name": "Kyoto",
-    "nameEt": "Kyoto",
+    "nameEt": "Kyōto",
     "countryIso2": "JP",
     "lat": 35.02107,
     "lon": 135.75385,
@@ -4527,7 +4870,8 @@
     "isCapital": false,
     "aliases": [
       "Kyoto"
-    ]
+    ],
+    "nameRu": "Киото"
   },
   {
     "id": "1806602",
@@ -4540,7 +4884,8 @@
     "isCapital": false,
     "aliases": [
       "Cixi"
-    ]
+    ],
+    "nameRu": "Цыси"
   },
   {
     "id": "1791121",
@@ -4553,7 +4898,8 @@
     "isCapital": false,
     "aliases": [
       "Changde"
-    ]
+    ],
+    "nameRu": "Чандэ"
   },
   {
     "id": "1735161",
@@ -4566,7 +4912,8 @@
     "isCapital": true,
     "aliases": [
       "Kuala Lumpur"
-    ]
+    ],
+    "nameRu": "Куала-Лумпур"
   },
   {
     "id": "308464",
@@ -4579,7 +4926,8 @@
     "isCapital": false,
     "aliases": [
       "Kayseri"
-    ]
+    ],
+    "nameRu": "Кайсери"
   },
   {
     "id": "1804879",
@@ -4592,7 +4940,8 @@
     "isCapital": false,
     "aliases": [
       "Kaifeng"
-    ]
+    ],
+    "nameRu": "Кайфэн"
   },
   {
     "id": "128747",
@@ -4605,7 +4954,8 @@
     "isCapital": false,
     "aliases": [
       "Karaj"
-    ]
+    ],
+    "nameRu": "Карай"
   },
   {
     "id": "1283240",
@@ -4619,7 +4969,8 @@
     "aliases": [
       "Kathmandu",
       "Katmandu"
-    ]
+    ],
+    "nameRu": "Катманду"
   },
   {
     "id": "1835235",
@@ -4632,7 +4983,8 @@
     "isCapital": false,
     "aliases": [
       "Daejeon"
-    ]
+    ],
+    "nameRu": "Тэджон"
   },
   {
     "id": "10942359",
@@ -4645,7 +4997,8 @@
     "isCapital": false,
     "aliases": [
       "Baoji"
-    ]
+    ],
+    "nameRu": "Баоцзи"
   },
   {
     "id": "1793771",
@@ -4658,7 +5011,8 @@
     "isCapital": false,
     "aliases": [
       "Suqian"
-    ]
+    ],
+    "nameRu": "Суцянь"
   },
   {
     "id": "1803300",
@@ -4671,7 +5025,8 @@
     "isCapital": false,
     "aliases": [
       "Liuzhou"
-    ]
+    ],
+    "nameRu": "Лючжоу"
   },
   {
     "id": "1254361",
@@ -4684,7 +5039,8 @@
     "isCapital": false,
     "aliases": [
       "Tirunelveli"
-    ]
+    ],
+    "nameRu": "Тирунелвели"
   },
   {
     "id": "306571",
@@ -4697,7 +5053,8 @@
     "isCapital": false,
     "aliases": [
       "Konya"
-    ]
+    ],
+    "nameRu": "Конья"
   },
   {
     "id": "1787331",
@@ -4710,7 +5067,8 @@
     "isCapital": false,
     "aliases": [
       "Zhangjiagang"
-    ]
+    ],
+    "nameRu": "Чжанцзяган"
   },
   {
     "id": "1279259",
@@ -4723,7 +5081,8 @@
     "isCapital": false,
     "aliases": [
       "Agra"
-    ]
+    ],
+    "nameRu": "Агра"
   },
   {
     "id": "8581443",
@@ -4736,7 +5095,8 @@
     "isCapital": false,
     "aliases": [
       "South Tangerang"
-    ]
+    ],
+    "nameRu": "Тангеранг-Селатан"
   },
   {
     "id": "113646",
@@ -4749,12 +5109,13 @@
     "isCapital": false,
     "aliases": [
       "Tabriz"
-    ]
+    ],
+    "nameRu": "Тебриз"
   },
   {
     "id": "706483",
     "name": "Kharkiv",
-    "nameEt": "Kharkiv",
+    "nameEt": "Harkiv",
     "countryIso2": "UA",
     "lat": 49.98177,
     "lon": 36.25475,
@@ -4762,7 +5123,8 @@
     "isCapital": false,
     "aliases": [
       "Kharkiv"
-    ]
+    ],
+    "nameRu": "Харьков"
   },
   {
     "id": "1788534",
@@ -4775,7 +5137,8 @@
     "isCapital": false,
     "aliases": [
       "Xinyang"
-    ]
+    ],
+    "nameRu": "Цзинань"
   },
   {
     "id": "1797658",
@@ -4788,7 +5151,8 @@
     "isCapital": false,
     "aliases": [
       "Jinjiang"
-    ]
+    ],
+    "nameRu": "Цзиньцзян"
   },
   {
     "id": "1271951",
@@ -4801,7 +5165,8 @@
     "isCapital": false,
     "aliases": [
       "Faridabad"
-    ]
+    ],
+    "nameRu": "Фаридабад"
   },
   {
     "id": "1816234",
@@ -4814,7 +5179,8 @@
     "isCapital": false,
     "aliases": [
       "Bozhou"
-    ]
+    ],
+    "nameRu": "Бочжоу"
   },
   {
     "id": "1797318",
@@ -4827,7 +5193,8 @@
     "isCapital": false,
     "aliases": [
       "Qujing"
-    ]
+    ],
+    "nameRu": "Цюйцзин"
   },
   {
     "id": "5391811",
@@ -4840,7 +5207,8 @@
     "isCapital": false,
     "aliases": [
       "San Diego"
-    ]
+    ],
+    "nameRu": "Сан-Диего"
   },
   {
     "id": "1841811",
@@ -4853,7 +5221,8 @@
     "isCapital": false,
     "aliases": [
       "Gwangju"
-    ]
+    ],
+    "nameRu": "Кванджу"
   },
   {
     "id": "1784990",
@@ -4866,7 +5235,8 @@
     "isCapital": false,
     "aliases": [
       "Zhanjiang"
-    ]
+    ],
+    "nameRu": "Чжаньцзян"
   },
   {
     "id": "2037355",
@@ -4879,7 +5249,8 @@
     "isCapital": false,
     "aliases": [
       "Fushun"
-    ]
+    ],
+    "nameRu": "Фушунь"
   },
   {
     "id": "1258847",
@@ -4893,7 +5264,8 @@
     "aliases": [
       "Rājkot",
       "Rajkot"
-    ]
+    ],
+    "nameRu": "Раджкот"
   },
   {
     "id": "1801792",
@@ -4906,7 +5278,8 @@
     "isCapital": false,
     "aliases": [
       "Luoyang"
-    ]
+    ],
+    "nameRu": "Лоян"
   },
   {
     "id": "4005539",
@@ -4919,7 +5292,8 @@
     "isCapital": false,
     "aliases": [
       "Guadalajara"
-    ]
+    ],
+    "nameRu": "Гвадалахара"
   },
   {
     "id": "5110266",
@@ -4932,7 +5306,8 @@
     "isCapital": false,
     "aliases": [
       "The Bronx"
-    ]
+    ],
+    "nameRu": "Бронкс"
   },
   {
     "id": "1802875",
@@ -4945,7 +5320,8 @@
     "isCapital": false,
     "aliases": [
       "Guankou"
-    ]
+    ],
+    "nameRu": "Лиуянг"
   },
   {
     "id": "1580240",
@@ -4959,12 +5335,13 @@
     "aliases": [
       "Huế",
       "Hue"
-    ]
+    ],
+    "nameRu": "Хюэ"
   },
   {
     "id": "3173435",
     "name": "Milan",
-    "nameEt": "Milan",
+    "nameEt": "Milano",
     "countryIso2": "IT",
     "lat": 45.46427,
     "lon": 9.18951,
@@ -4972,7 +5349,8 @@
     "isCapital": false,
     "aliases": [
       "Milan"
-    ]
+    ],
+    "nameRu": "Милан"
   },
   {
     "id": "1262111",
@@ -4985,7 +5363,8 @@
     "isCapital": false,
     "aliases": [
       "Najafgarh"
-    ]
+    ],
+    "nameRu": "Наджафгарх"
   },
   {
     "id": "1804120",
@@ -4998,7 +5377,8 @@
     "isCapital": false,
     "aliases": [
       "Lianjiang"
-    ]
+    ],
+    "nameRu": "Ляньцзян"
   },
   {
     "id": "2427123",
@@ -5012,7 +5392,8 @@
     "aliases": [
       "N'Djamena",
       "N’Djamena"
-    ]
+    ],
+    "nameRu": "Нджамена"
   },
   {
     "id": "1808963",
@@ -5025,7 +5406,8 @@
     "isCapital": false,
     "aliases": [
       "Handan"
-    ]
+    ],
+    "nameRu": "Ханьдань"
   },
   {
     "id": "1183460",
@@ -5038,7 +5420,8 @@
     "isCapital": false,
     "aliases": [
       "Bannu"
-    ]
+    ],
+    "nameRu": "Банну"
   },
   {
     "id": "1786764",
@@ -5051,7 +5434,8 @@
     "isCapital": false,
     "aliases": [
       "Yichang"
-    ]
+    ],
+    "nameRu": "Ичан"
   },
   {
     "id": "1070940",
@@ -5064,7 +5448,8 @@
     "isCapital": true,
     "aliases": [
       "Antananarivo"
-    ]
+    ],
+    "nameRu": "Антананариву"
   },
   {
     "id": "1808198",
@@ -5077,7 +5462,8 @@
     "isCapital": false,
     "aliases": [
       "Heze"
-    ]
+    ],
+    "nameRu": "Хэцзэ"
   },
   {
     "id": "3461786",
@@ -5090,7 +5476,8 @@
     "isCapital": false,
     "aliases": [
       "Guarulhos"
-    ]
+    ],
+    "nameRu": "Гуарульюс"
   },
   {
     "id": "2293521",
@@ -5103,7 +5490,8 @@
     "isCapital": false,
     "aliases": [
       "Abobo"
-    ]
+    ],
+    "nameRu": "Абобо"
   },
   {
     "id": "1269300",
@@ -5116,7 +5504,8 @@
     "isCapital": false,
     "aliases": [
       "Jamshedpur"
-    ]
+    ],
+    "nameRu": "Джамшедпур"
   },
   {
     "id": "2232593",
@@ -5129,7 +5518,8 @@
     "isCapital": false,
     "aliases": [
       "Douala"
-    ]
+    ],
+    "nameRu": "Дуала"
   },
   {
     "id": "323777",
@@ -5142,7 +5532,8 @@
     "isCapital": false,
     "aliases": [
       "Antalya"
-    ]
+    ],
+    "nameRu": "Анталия"
   },
   {
     "id": "99532",
@@ -5155,7 +5546,8 @@
     "isCapital": false,
     "aliases": [
       "Basrah"
-    ]
+    ],
+    "nameRu": "Басра"
   },
   {
     "id": "4684888",
@@ -5168,7 +5560,8 @@
     "isCapital": false,
     "aliases": [
       "Dallas"
-    ]
+    ],
+    "nameRu": "Даллас"
   },
   {
     "id": "6940394",
@@ -5181,7 +5574,8 @@
     "isCapital": false,
     "aliases": [
       "Saitama"
-    ]
+    ],
+    "nameRu": "Саитама"
   },
   {
     "id": "2440485",
@@ -5194,7 +5588,8 @@
     "isCapital": true,
     "aliases": [
       "Niamey"
-    ]
+    ],
+    "nameRu": "Ниамей"
   },
   {
     "id": "8533133",
@@ -5207,7 +5602,8 @@
     "isCapital": false,
     "aliases": [
       "Liupanshui"
-    ]
+    ],
+    "nameRu": "Люпаньшуй"
   },
   {
     "id": "1684308",
@@ -5220,7 +5616,8 @@
     "isCapital": false,
     "aliases": [
       "Taguig"
-    ]
+    ],
+    "nameRu": "Тагиг"
   },
   {
     "id": "1801180",
@@ -5233,7 +5630,8 @@
     "isCapital": false,
     "aliases": [
       "Maoming"
-    ]
+    ],
+    "nameRu": "Маомин"
   },
   {
     "id": "5913490",
@@ -5246,7 +5644,8 @@
     "isCapital": false,
     "aliases": [
       "Calgary"
-    ]
+    ],
+    "nameRu": "Калгари"
   },
   {
     "id": "2210247",
@@ -5259,12 +5658,13 @@
     "isCapital": true,
     "aliases": [
       "Tripoli"
-    ]
+    ],
+    "nameRu": "Триполи"
   },
   {
     "id": "109223",
     "name": "Madinah",
-    "nameEt": "Madinah",
+    "nameEt": "Mediina",
     "countryIso2": "SA",
     "lat": 24.46861,
     "lon": 39.61417,
@@ -5272,7 +5672,8 @@
     "isCapital": false,
     "aliases": [
       "Madinah"
-    ]
+    ],
+    "nameRu": "Медина"
   },
   {
     "id": "2220957",
@@ -5286,7 +5687,8 @@
     "aliases": [
       "Yaoundé",
       "Yaounde"
-    ]
+    ],
+    "nameRu": "Яунде"
   },
   {
     "id": "6295587",
@@ -5299,7 +5701,8 @@
     "isCapital": false,
     "aliases": [
       "Batam"
-    ]
+    ],
+    "nameRu": "Батам"
   },
   {
     "id": "1797551",
@@ -5312,7 +5715,8 @@
     "isCapital": false,
     "aliases": [
       "Qinzhou"
-    ]
+    ],
+    "nameRu": "Циньчжоу"
   },
   {
     "id": "1801934",
@@ -5325,7 +5729,8 @@
     "isCapital": false,
     "aliases": [
       "Luohe"
-    ]
+    ],
+    "nameRu": "Лохэ"
   },
   {
     "id": "1790587",
@@ -5338,7 +5743,8 @@
     "isCapital": false,
     "aliases": [
       "Xiangyang"
-    ]
+    ],
+    "nameRu": "Сянъян"
   },
   {
     "id": "1806408",
@@ -5351,7 +5757,8 @@
     "isCapital": false,
     "aliases": [
       "Yangjiang"
-    ]
+    ],
+    "nameRu": "Янцзян"
   },
   {
     "id": "1786760",
@@ -5364,7 +5771,8 @@
     "isCapital": false,
     "aliases": [
       "Yixing"
-    ]
+    ],
+    "nameRu": "Исин"
   },
   {
     "id": "1259652",
@@ -5377,7 +5785,8 @@
     "isCapital": false,
     "aliases": [
       "Pimpri"
-    ]
+    ],
+    "nameRu": "Пимпри"
   },
   {
     "id": "1583992",
@@ -5390,12 +5799,13 @@
     "isCapital": false,
     "aliases": [
       "Da Nang"
-    ]
+    ],
+    "nameRu": "Дананг"
   },
   {
     "id": "250441",
     "name": "Amman",
-    "nameEt": "Amman",
+    "nameEt": "‘Ammān",
     "countryIso2": "JO",
     "lat": 31.95522,
     "lon": 35.94503,
@@ -5403,7 +5813,8 @@
     "isCapital": true,
     "aliases": [
       "Amman"
-    ]
+    ],
+    "nameRu": "Амман"
   },
   {
     "id": "1723510",
@@ -5416,7 +5827,8 @@
     "isCapital": false,
     "aliases": [
       "Budta"
-    ]
+    ],
+    "nameRu": "Будта"
   },
   {
     "id": "792680",
@@ -5430,7 +5842,8 @@
     "aliases": [
       "Belgrade",
       "Belgrad"
-    ]
+    ],
+    "nameRu": "Белград"
   },
   {
     "id": "1587923",
@@ -5444,7 +5857,8 @@
     "aliases": [
       "Biên Hòa",
       "Bien Hoa"
-    ]
+    ],
+    "nameRu": "Бьен Хоа"
   },
   {
     "id": "214481",
@@ -5457,7 +5871,8 @@
     "isCapital": false,
     "aliases": [
       "Kananga"
-    ]
+    ],
+    "nameRu": "Кананга"
   },
   {
     "id": "1797798",
@@ -5470,7 +5885,8 @@
     "isCapital": false,
     "aliases": [
       "Qingpu"
-    ]
+    ],
+    "nameRu": "Цинпу"
   },
   {
     "id": "3441575",
@@ -5483,7 +5899,8 @@
     "isCapital": true,
     "aliases": [
       "Montevideo"
-    ]
+    ],
+    "nameRu": "Монтевидео"
   },
   {
     "id": "1788046",
@@ -5496,7 +5913,8 @@
     "isCapital": false,
     "aliases": [
       "Xuchang"
-    ]
+    ],
+    "nameRu": "Сюйчан"
   },
   {
     "id": "1268295",
@@ -5510,7 +5928,8 @@
     "aliases": [
       "Kalyān",
       "Kalyan"
-    ]
+    ],
+    "nameRu": "Кальян"
   },
   {
     "id": "1783745",
@@ -5523,7 +5942,8 @@
     "isCapital": false,
     "aliases": [
       "Zigong"
-    ]
+    ],
+    "nameRu": "Цзыгун"
   },
   {
     "id": "520555",
@@ -5536,7 +5956,8 @@
     "isCapital": false,
     "aliases": [
       "Nizhniy Novgorod"
-    ]
+    ],
+    "nameRu": "Нижний Новгород"
   },
   {
     "id": "1642548",
@@ -5549,7 +5970,8 @@
     "isCapital": false,
     "aliases": [
       "Jepara"
-    ]
+    ],
+    "nameRu": "Джепара"
   },
   {
     "id": "1040652",
@@ -5562,7 +5984,8 @@
     "isCapital": true,
     "aliases": [
       "Maputo"
-    ]
+    ],
+    "nameRu": "Мапуту"
   },
   {
     "id": "10630003",
@@ -5575,7 +5998,8 @@
     "isCapital": false,
     "aliases": [
       "Xuzhou"
-    ]
+    ],
+    "nameRu": "Сюйчжоу"
   },
   {
     "id": "110336",
@@ -5588,7 +6012,8 @@
     "isCapital": false,
     "aliases": [
       "Dammam"
-    ]
+    ],
+    "nameRu": "Даммам"
   },
   {
     "id": "268743",
@@ -5602,7 +6027,8 @@
     "aliases": [
       "Ra’s Bayrūt",
       "Ra's Bayrut"
-    ]
+    ],
+    "nameRu": "Рас-Бейрут"
   },
   {
     "id": "1799491",
@@ -5615,12 +6041,13 @@
     "isCapital": false,
     "aliases": [
       "Neijiang"
-    ]
+    ],
+    "nameRu": "Нэйцзян"
   },
   {
     "id": "115019",
     "name": "Shiraz",
-    "nameEt": "Shiraz",
+    "nameEt": "Shīrāz",
     "countryIso2": "IR",
     "lat": 29.61031,
     "lon": 52.53113,
@@ -5628,7 +6055,8 @@
     "isCapital": false,
     "aliases": [
       "Shiraz"
-    ]
+    ],
+    "nameRu": "Шираз"
   },
   {
     "id": "1808316",
@@ -5641,7 +6069,8 @@
     "isCapital": false,
     "aliases": [
       "Heshan"
-    ]
+    ],
+    "nameRu": "Иян"
   },
   {
     "id": "1272423",
@@ -5654,12 +6083,13 @@
     "isCapital": false,
     "aliases": [
       "Dombivali"
-    ]
+    ],
+    "nameRu": "Домбивли"
   },
   {
     "id": "551487",
     "name": "Kazan",
-    "nameEt": "Kazan",
+    "nameEt": "Kaasan",
     "countryIso2": "RU",
     "lat": 55.78874,
     "lon": 49.12214,
@@ -5667,7 +6097,8 @@
     "isCapital": false,
     "aliases": [
       "Kazan"
-    ]
+    ],
+    "nameRu": "Казань"
   },
   {
     "id": "1805518",
@@ -5680,7 +6111,8 @@
     "isCapital": false,
     "aliases": [
       "Jining"
-    ]
+    ],
+    "nameRu": "Цзинин"
   },
   {
     "id": "3648522",
@@ -5693,7 +6125,8 @@
     "isCapital": false,
     "aliases": [
       "Barquisimeto"
-    ]
+    ],
+    "nameRu": "Баркисимето"
   },
   {
     "id": "349076",
@@ -5707,7 +6140,8 @@
     "aliases": [
       "Shubrā al Khaymah",
       "Shubra al Khaymah"
-    ]
+    ],
+    "nameRu": "Шубра-Эль-Хейма"
   },
   {
     "id": "1798439",
@@ -5720,7 +6154,8 @@
     "isCapital": false,
     "aliases": [
       "Putuo"
-    ]
+    ],
+    "nameRu": "Путуо"
   },
   {
     "id": "3718426",
@@ -5733,7 +6168,8 @@
     "isCapital": true,
     "aliases": [
       "Port-au-Prince"
-    ]
+    ],
+    "nameRu": "Порт-о-Пренс"
   },
   {
     "id": "1835553",
@@ -5746,7 +6182,8 @@
     "isCapital": false,
     "aliases": [
       "Suwon"
-    ]
+    ],
+    "nameRu": "Сувон"
   },
   {
     "id": "1803834",
@@ -5759,7 +6196,8 @@
     "isCapital": false,
     "aliases": [
       "Liaocheng"
-    ]
+    ],
+    "nameRu": "Ляочэн"
   },
   {
     "id": "10942283",
@@ -5772,7 +6210,8 @@
     "isCapital": false,
     "aliases": [
       "Jinzhong"
-    ]
+    ],
+    "nameRu": "Цзиньчжун"
   },
   {
     "id": "3946083",
@@ -5785,7 +6224,8 @@
     "isCapital": false,
     "aliases": [
       "Callao"
-    ]
+    ],
+    "nameRu": "Кальяо"
   },
   {
     "id": "1263214",
@@ -5798,7 +6238,8 @@
     "isCapital": false,
     "aliases": [
       "Meerut"
-    ]
+    ],
+    "nameRu": "Меерут"
   },
   {
     "id": "1253133",
@@ -5812,7 +6253,8 @@
     "aliases": [
       "Virār",
       "Virar"
-    ]
+    ],
+    "nameRu": "Вирар"
   },
   {
     "id": "1261162",
@@ -5825,12 +6267,13 @@
     "isCapital": false,
     "aliases": [
       "Nowrangapur"
-    ]
+    ],
+    "nameRu": "Набарангпур"
   },
   {
     "id": "94824",
     "name": "Karbala",
-    "nameEt": "Karbala",
+    "nameEt": "Karbalā’",
     "countryIso2": "IQ",
     "lat": 32.61603,
     "lon": 44.02488,
@@ -5838,7 +6281,8 @@
     "isCapital": false,
     "aliases": [
       "Karbala"
-    ]
+    ],
+    "nameRu": "Кербела"
   },
   {
     "id": "1808956",
@@ -5851,7 +6295,8 @@
     "isCapital": false,
     "aliases": [
       "Changzhi"
-    ]
+    ],
+    "nameRu": "Чанчжи"
   },
   {
     "id": "1792892",
@@ -5864,7 +6309,8 @@
     "isCapital": false,
     "aliases": [
       "Tianshui"
-    ]
+    ],
+    "nameRu": "Тяньшуй"
   },
   {
     "id": "7802746",
@@ -5877,7 +6323,8 @@
     "isCapital": false,
     "aliases": [
       "Sadr City"
-    ]
+    ],
+    "nameRu": "Мадинат-эс-Садр"
   },
   {
     "id": "1787375",
@@ -5890,7 +6337,8 @@
     "isCapital": false,
     "aliases": [
       "Yangpu"
-    ]
+    ],
+    "nameRu": "Янпу"
   },
   {
     "id": "186301",
@@ -5903,12 +6351,13 @@
     "isCapital": false,
     "aliases": [
       "Mombasa"
-    ]
+    ],
+    "nameRu": "Момбаса"
   },
   {
     "id": "1311874",
     "name": "Mandalay",
-    "nameEt": "Mandalay",
+    "nameEt": "Mandalay piirkond",
     "countryIso2": "MM",
     "lat": 21.97473,
     "lon": 96.08359,
@@ -5916,7 +6365,8 @@
     "isCapital": false,
     "aliases": [
       "Mandalay"
-    ]
+    ],
+    "nameRu": "Мандалай"
   },
   {
     "id": "1255634",
@@ -5929,7 +6379,8 @@
     "isCapital": false,
     "aliases": [
       "Srinagar"
-    ]
+    ],
+    "nameRu": "Шринагар"
   },
   {
     "id": "3689147",
@@ -5942,12 +6393,13 @@
     "isCapital": false,
     "aliases": [
       "Barranquilla"
-    ]
+    ],
+    "nameRu": "Барранкилья"
   },
   {
     "id": "1508291",
     "name": "Chelyabinsk",
-    "nameEt": "Chelyabinsk",
+    "nameEt": "Tšeljabinsk",
     "countryIso2": "RU",
     "lat": 55.1611,
     "lon": 61.42877,
@@ -5955,7 +6407,8 @@
     "isCapital": false,
     "aliases": [
       "Chelyabinsk"
-    ]
+    ],
+    "nameRu": "Челябинск"
   },
   {
     "id": "3523349",
@@ -5969,7 +6422,8 @@
     "aliases": [
       "Mérida",
       "Merida"
-    ]
+    ],
+    "nameRu": "Мерида"
   },
   {
     "id": "1862415",
@@ -5982,7 +6436,8 @@
     "isCapital": false,
     "aliases": [
       "Hiroshima"
-    ]
+    ],
+    "nameRu": "Хиросима"
   },
   {
     "id": "3492914",
@@ -5995,12 +6450,13 @@
     "isCapital": false,
     "aliases": [
       "Santiago de los Caballeros"
-    ]
+    ],
+    "nameRu": "Сантьяго-де-лос-Кабальерос"
   },
   {
     "id": "1518980",
     "name": "Shymkent",
-    "nameEt": "Shymkent",
+    "nameEt": "Šõmkent",
     "countryIso2": "KZ",
     "lat": 42.30988,
     "lon": 69.60042,
@@ -6008,7 +6464,8 @@
     "isCapital": false,
     "aliases": [
       "Shymkent"
-    ]
+    ],
+    "nameRu": "Шымкент"
   },
   {
     "id": "1791636",
@@ -6021,7 +6478,8 @@
     "isCapital": false,
     "aliases": [
       "Weinan"
-    ]
+    ],
+    "nameRu": "Вэйнань"
   },
   {
     "id": "1271308",
@@ -6035,7 +6493,8 @@
     "aliases": [
       "Ghāziābād",
       "Ghaziabad"
-    ]
+    ],
+    "nameRu": "Газиабад"
   },
   {
     "id": "1039854",
@@ -6048,7 +6507,8 @@
     "isCapital": false,
     "aliases": [
       "Matola"
-    ]
+    ],
+    "nameRu": "Матола"
   },
   {
     "id": "1272979",
@@ -6061,7 +6521,8 @@
     "isCapital": false,
     "aliases": [
       "Dhanbad"
-    ]
+    ],
+    "nameRu": "Дханбад"
   },
   {
     "id": "3947322",
@@ -6074,7 +6535,8 @@
     "isCapital": false,
     "aliases": [
       "Arequipa"
-    ]
+    ],
+    "nameRu": "Арекипа"
   },
   {
     "id": "12747064",
@@ -6087,7 +6549,8 @@
     "isCapital": false,
     "aliases": [
       "Hong Kong Island"
-    ]
+    ],
+    "nameRu": "Остров Гонконг"
   },
   {
     "id": "2548885",
@@ -6100,7 +6563,8 @@
     "isCapital": false,
     "aliases": [
       "Fes"
-    ]
+    ],
+    "nameRu": "Фес"
   },
   {
     "id": "3514674",
@@ -6113,7 +6577,8 @@
     "isCapital": false,
     "aliases": [
       "Gustavo Adolfo Madero"
-    ]
+    ],
+    "nameRu": "Густаво Адолфо Мадеро"
   },
   {
     "id": "2377450",
@@ -6126,7 +6591,8 @@
     "isCapital": true,
     "aliases": [
       "Nouakchott"
-    ]
+    ],
+    "nameRu": "Нуакшот"
   },
   {
     "id": "1805953",
@@ -6139,7 +6605,8 @@
     "isCapital": false,
     "aliases": [
       "Jiaxing"
-    ]
+    ],
+    "nameRu": "Цзясин"
   },
   {
     "id": "1278149",
@@ -6152,7 +6619,8 @@
     "isCapital": false,
     "aliases": [
       "Aurangabad"
-    ]
+    ],
+    "nameRu": "Аурангабад"
   },
   {
     "id": "1784285",
@@ -6165,7 +6633,8 @@
     "isCapital": false,
     "aliases": [
       "Zhongwei"
-    ]
+    ],
+    "nameRu": "Чжунвэй"
   },
   {
     "id": "1496153",
@@ -6178,7 +6647,8 @@
     "isCapital": false,
     "aliases": [
       "Omsk"
-    ]
+    ],
+    "nameRu": "Омск"
   },
   {
     "id": "2246678",
@@ -6191,7 +6661,8 @@
     "isCapital": false,
     "aliases": [
       "Pikine"
-    ]
+    ],
+    "nameRu": "Пикин"
   },
   {
     "id": "1631761",
@@ -6204,7 +6675,8 @@
     "isCapital": false,
     "aliases": [
       "Pekanbaru"
-    ]
+    ],
+    "nameRu": "Пеканбару"
   },
   {
     "id": "10794003",
@@ -6217,7 +6689,8 @@
     "isCapital": false,
     "aliases": [
       "Panjin"
-    ]
+    ],
+    "nameRu": "Паньцзинь"
   },
   {
     "id": "3067696",
@@ -6231,7 +6704,8 @@
     "aliases": [
       "Prague",
       "Praha"
-    ]
+    ],
+    "nameRu": "Прага"
   },
   {
     "id": "1253405",
@@ -6244,7 +6718,8 @@
     "isCapital": false,
     "aliases": [
       "Varanasi"
-    ]
+    ],
+    "nameRu": "Варанаси"
   },
   {
     "id": "1805179",
@@ -6257,7 +6732,8 @@
     "isCapital": false,
     "aliases": [
       "Jiujiang"
-    ]
+    ],
+    "nameRu": "Цзюцзян"
   },
   {
     "id": "499099",
@@ -6270,7 +6746,8 @@
     "isCapital": false,
     "aliases": [
       "Samara"
-    ]
+    ],
+    "nameRu": "Самара"
   },
   {
     "id": "2353151",
@@ -6283,7 +6760,8 @@
     "isCapital": false,
     "aliases": [
       "Aba"
-    ]
+    ],
+    "nameRu": "Аба"
   },
   {
     "id": "1278710",
@@ -6296,7 +6774,8 @@
     "isCapital": false,
     "aliases": [
       "Amritsar"
-    ]
+    ],
+    "nameRu": "Амритсар"
   },
   {
     "id": "2655603",
@@ -6309,7 +6788,8 @@
     "isCapital": false,
     "aliases": [
       "Birmingham"
-    ]
+    ],
+    "nameRu": "Бирмингем"
   },
   {
     "id": "2618425",
@@ -6323,7 +6803,8 @@
     "aliases": [
       "Copenhagen",
       "Kopenhaagen"
-    ]
+    ],
+    "nameRu": "Копенгаген"
   },
   {
     "id": "727011",
@@ -6336,7 +6817,8 @@
     "isCapital": true,
     "aliases": [
       "Sofia"
-    ]
+    ],
+    "nameRu": "София"
   },
   {
     "id": "1785294",
@@ -6349,7 +6831,8 @@
     "isCapital": false,
     "aliases": [
       "Anyang"
-    ]
+    ],
+    "nameRu": "Аньянг"
   },
   {
     "id": "616052",
@@ -6363,7 +6846,8 @@
     "aliases": [
       "Yerevan",
       "Jerevan"
-    ]
+    ],
+    "nameRu": "Ереван"
   },
   {
     "id": "13405906",
@@ -6376,7 +6860,8 @@
     "isCapital": false,
     "aliases": [
       "Luohu District"
-    ]
+    ],
+    "nameRu": "Район Луоху"
   },
   {
     "id": "1253184",
@@ -6389,7 +6874,8 @@
     "isCapital": false,
     "aliases": [
       "Vijayawada"
-    ]
+    ],
+    "nameRu": "Виджаявада"
   },
   {
     "id": "13608002",
@@ -6402,7 +6888,8 @@
     "isCapital": false,
     "aliases": [
       "Fengxiang"
-    ]
+    ],
+    "nameRu": "Фэнсян"
   },
   {
     "id": "1816373",
@@ -6415,7 +6902,8 @@
     "isCapital": false,
     "aliases": [
       "Bijie"
-    ]
+    ],
+    "nameRu": "Бицзе"
   },
   {
     "id": "3995465",
@@ -6428,7 +6916,8 @@
     "isCapital": false,
     "aliases": [
       "Monterrey"
-    ]
+    ],
+    "nameRu": "Монтеррей"
   },
   {
     "id": "202061",
@@ -6441,12 +6930,13 @@
     "isCapital": true,
     "aliases": [
       "Kigali"
-    ]
+    ],
+    "nameRu": "Кигали"
   },
   {
     "id": "501175",
     "name": "Rostov-on-Don",
-    "nameEt": "Rostov-on-Don",
+    "nameEt": "Rostov Doni ääres",
     "countryIso2": "RU",
     "lat": 47.21997,
     "lon": 39.70769,
@@ -6454,7 +6944,8 @@
     "isCapital": false,
     "aliases": [
       "Rostov-on-Don"
-    ]
+    ],
+    "nameRu": "Ростов-на-Дону"
   },
   {
     "id": "1783763",
@@ -6467,7 +6958,8 @@
     "isCapital": false,
     "aliases": [
       "Zhuzhou"
-    ]
+    ],
+    "nameRu": "Чжучжоу"
   },
   {
     "id": "1797063",
@@ -6481,7 +6973,8 @@
     "aliases": [
       "Rui’an",
       "Rui'an"
-    ]
+    ],
+    "nameRu": "Жуйань"
   },
   {
     "id": "1978681",
@@ -6494,7 +6987,8 @@
     "isCapital": false,
     "aliases": [
       "Malingao"
-    ]
+    ],
+    "nameRu": "Малингао"
   },
   {
     "id": "2244322",
@@ -6507,7 +7001,8 @@
     "isCapital": false,
     "aliases": [
       "Touba"
-    ]
+    ],
+    "nameRu": "Туба"
   },
   {
     "id": "479561",
@@ -6520,12 +7015,13 @@
     "isCapital": false,
     "aliases": [
       "Ufa"
-    ]
+    ],
+    "nameRu": "Уфа"
   },
   {
     "id": "1258526",
     "name": "Ranchi",
-    "nameEt": "Ranchi",
+    "nameEt": "Rānchi",
     "countryIso2": "IN",
     "lat": 23.34316,
     "lon": 85.3094,
@@ -6533,7 +7029,8 @@
     "isCapital": false,
     "aliases": [
       "Ranchi"
-    ]
+    ],
+    "nameRu": "Ранчи"
   },
   {
     "id": "1783633",
@@ -6546,7 +7043,8 @@
     "isCapital": false,
     "aliases": [
       "Zoucheng"
-    ]
+    ],
+    "nameRu": "Цзоучэн"
   },
   {
     "id": "1787858",
@@ -6559,7 +7057,8 @@
     "isCapital": false,
     "aliases": [
       "Shangrao"
-    ]
+    ],
+    "nameRu": "Шанжао"
   },
   {
     "id": "927967",
@@ -6572,7 +7071,8 @@
     "isCapital": true,
     "aliases": [
       "Lilongwe"
-    ]
+    ],
+    "nameRu": "Лилонгве"
   },
   {
     "id": "3143244",
@@ -6585,7 +7085,8 @@
     "isCapital": true,
     "aliases": [
       "Oslo"
-    ]
+    ],
+    "nameRu": "Осло"
   },
   {
     "id": "611717",
@@ -6599,7 +7100,8 @@
     "aliases": [
       "Tbilisi",
       "Thbilisi"
-    ]
+    ],
+    "nameRu": "Тбилиси"
   },
   {
     "id": "162183",
@@ -6613,7 +7115,8 @@
     "aliases": [
       "Ashgabat",
       "Aşgabat"
-    ]
+    ],
+    "nameRu": "Ашхабад"
   },
   {
     "id": "2964574",
@@ -6626,7 +7129,8 @@
     "isCapital": true,
     "aliases": [
       "Dublin"
-    ]
+    ],
+    "nameRu": "Дублин"
   },
   {
     "id": "2800866",
@@ -6640,7 +7144,8 @@
     "aliases": [
       "Brussels",
       "Brüssel"
-    ]
+    ],
+    "nameRu": "Брюссель"
   },
   {
     "id": "6094817",
@@ -6653,7 +7158,8 @@
     "isCapital": true,
     "aliases": [
       "Ottawa"
-    ]
+    ],
+    "nameRu": "Оттава"
   },
   {
     "id": "3598132",
@@ -6668,7 +7174,8 @@
       "Guatemala City",
       "Guatemala",
       "Ciudad de Guatemala"
-    ]
+    ],
+    "nameRu": "Гватемала"
   },
   {
     "id": "3617763",
@@ -6681,7 +7188,8 @@
     "isCapital": true,
     "aliases": [
       "Managua"
-    ]
+    ],
+    "nameRu": "Манагуа"
   },
   {
     "id": "3489854",
@@ -6694,7 +7202,8 @@
     "isCapital": true,
     "aliases": [
       "Kingston"
-    ]
+    ],
+    "nameRu": "Кингстон"
   },
   {
     "id": "6611854",
@@ -6708,7 +7217,8 @@
     "aliases": [
       "Nay Pyi Taw",
       "Naypyidaw"
-    ]
+    ],
+    "nameRu": "Нейпьидо"
   },
   {
     "id": "1528675",
@@ -6722,7 +7232,8 @@
     "aliases": [
       "Bishkek",
       "Biškek"
-    ]
+    ],
+    "nameRu": "Бишкек"
   },
   {
     "id": "3600949",
@@ -6735,7 +7246,8 @@
     "isCapital": true,
     "aliases": [
       "Tegucigalpa"
-    ]
+    ],
+    "nameRu": "Тегусигальпа"
   },
   {
     "id": "2399697",
@@ -6748,7 +7260,8 @@
     "isCapital": true,
     "aliases": [
       "Libreville"
-    ]
+    ],
+    "nameRu": "Либревиль"
   },
   {
     "id": "2028462",
@@ -6762,12 +7275,13 @@
     "aliases": [
       "Ulan Bator",
       "Ulaanbaatar"
-    ]
+    ],
+    "nameRu": "Улан-Батор"
   },
   {
     "id": "1651944",
     "name": "Vientiane",
-    "nameEt": "Vientiane",
+    "nameEt": "Viangchan",
     "countryIso2": "LA",
     "lat": 17.96667,
     "lon": 102.6,
@@ -6775,7 +7289,8 @@
     "isCapital": true,
     "aliases": [
       "Vientiane"
-    ]
+    ],
+    "nameRu": "Вьентьян"
   },
   {
     "id": "2389853",
@@ -6788,7 +7303,8 @@
     "isCapital": true,
     "aliases": [
       "Bangui"
-    ]
+    ],
+    "nameRu": "Банги"
   },
   {
     "id": "2409306",
@@ -6801,7 +7317,8 @@
     "isCapital": true,
     "aliases": [
       "Freetown"
-    ]
+    ],
+    "nameRu": "Фритаун"
   },
   {
     "id": "287286",
@@ -6815,7 +7332,8 @@
     "aliases": [
       "Muscat",
       "Masqaţ"
-    ]
+    ],
+    "nameRu": "Маскат"
   },
   {
     "id": "160196",
@@ -6828,7 +7346,8 @@
     "isCapital": true,
     "aliases": [
       "Dodoma"
-    ]
+    ],
+    "nameRu": "Додома"
   },
   {
     "id": "456172",
@@ -6842,7 +7361,8 @@
     "aliases": [
       "Riga",
       "Riia"
-    ]
+    ],
+    "nameRu": "Рига"
   },
   {
     "id": "2759794",
@@ -6855,7 +7375,8 @@
     "isCapital": true,
     "aliases": [
       "Amsterdam"
-    ]
+    ],
+    "nameRu": "Амстердам"
   },
   {
     "id": "3191281",
@@ -6868,7 +7389,8 @@
     "isCapital": true,
     "aliases": [
       "Sarajevo"
-    ]
+    ],
+    "nameRu": "Сараево"
   },
   {
     "id": "2464470",
@@ -6881,7 +7403,8 @@
     "isCapital": true,
     "aliases": [
       "Tunis"
-    ]
+    ],
+    "nameRu": "Тунис"
   },
   {
     "id": "4140963",
@@ -6896,7 +7419,8 @@
       "Washington",
       "Washington D.C.",
       "Washington DC"
-    ]
+    ],
+    "nameRu": "Вашингтон"
   },
   {
     "id": "1221874",
@@ -6910,7 +7434,8 @@
     "aliases": [
       "Dushanbe",
       "Dušanbe"
-    ]
+    ],
+    "nameRu": "Душанбе"
   },
   {
     "id": "264371",
@@ -6924,7 +7449,8 @@
     "aliases": [
       "Athens",
       "Ateena"
-    ]
+    ],
+    "nameRu": "Афины"
   },
   {
     "id": "3186886",
@@ -6937,7 +7463,8 @@
     "isCapital": true,
     "aliases": [
       "Zagreb"
-    ]
+    ],
+    "nameRu": "Загреб"
   },
   {
     "id": "658225",
@@ -6951,7 +7478,8 @@
     "aliases": [
       "Helsinki",
       "Helsingi"
-    ]
+    ],
+    "nameRu": "Хельсинки"
   },
   {
     "id": "1821274",
@@ -6964,7 +7492,8 @@
     "isCapital": true,
     "aliases": [
       "Macau"
-    ]
+    ],
+    "nameRu": "Макао"
   },
   {
     "id": "1248991",
@@ -6977,12 +7506,13 @@
     "isCapital": true,
     "aliases": [
       "Colombo"
-    ]
+    ],
+    "nameRu": "Коломбо"
   },
   {
     "id": "618426",
     "name": "Chișinău",
-    "nameEt": "Chișinău",
+    "nameEt": "Chişinău",
     "countryIso2": "MD",
     "lat": 47.00902,
     "lon": 28.85938,
@@ -6991,7 +7521,8 @@
     "aliases": [
       "Chisinau",
       "Chișinău"
-    ]
+    ],
+    "nameRu": "Кишинёв"
   },
   {
     "id": "223817",
@@ -7004,7 +7535,8 @@
     "isCapital": true,
     "aliases": [
       "Djibouti"
-    ]
+    ],
+    "nameRu": "Джибути"
   },
   {
     "id": "1176615",
@@ -7017,7 +7549,8 @@
     "isCapital": true,
     "aliases": [
       "Islamabad"
-    ]
+    ],
+    "nameRu": "Исламабад"
   },
   {
     "id": "343300",
@@ -7030,7 +7563,8 @@
     "isCapital": true,
     "aliases": [
       "Asmara"
-    ]
+    ],
+    "nameRu": "Асмэра"
   },
   {
     "id": "786714",
@@ -7045,7 +7579,8 @@
       "Pristina",
       "Prishtina",
       "Priština"
-    ]
+    ],
+    "nameRu": "Приштина"
   },
   {
     "id": "593116",
@@ -7058,7 +7593,8 @@
     "isCapital": true,
     "aliases": [
       "Vilnius"
-    ]
+    ],
+    "nameRu": "Вильнюс"
   },
   {
     "id": "3583361",
@@ -7071,7 +7607,8 @@
     "isCapital": true,
     "aliases": [
       "San Salvador"
-    ]
+    ],
+    "nameRu": "Сан-Сальвадор"
   },
   {
     "id": "2267057",
@@ -7085,7 +7622,8 @@
     "aliases": [
       "Lisbon",
       "Lissabon"
-    ]
+    ],
+    "nameRu": "Лиссабон"
   },
   {
     "id": "785842",
@@ -7098,7 +7636,8 @@
     "isCapital": true,
     "aliases": [
       "Skopje"
-    ]
+    ],
+    "nameRu": "Скопье"
   },
   {
     "id": "373303",
@@ -7111,7 +7650,8 @@
     "isCapital": true,
     "aliases": [
       "Juba"
-    ]
+    ],
+    "nameRu": "Джуба"
   },
   {
     "id": "2374775",
@@ -7124,7 +7664,8 @@
     "isCapital": true,
     "aliases": [
       "Bissau"
-    ]
+    ],
+    "nameRu": "Бисау"
   },
   {
     "id": "3060972",
@@ -7137,7 +7678,8 @@
     "isCapital": true,
     "aliases": [
       "Bratislava"
-    ]
+    ],
+    "nameRu": "Братислава"
   },
   {
     "id": "3183875",
@@ -7150,7 +7692,8 @@
     "isCapital": true,
     "aliases": [
       "Tirana"
-    ]
+    ],
+    "nameRu": "Тирана"
   },
   {
     "id": "4568127",
@@ -7163,7 +7706,8 @@
     "isCapital": true,
     "aliases": [
       "San Juan"
-    ]
+    ],
+    "nameRu": "Сан-Хуан"
   },
   {
     "id": "3703443",
@@ -7177,7 +7721,8 @@
     "aliases": [
       "Panama City",
       "Panamá"
-    ]
+    ],
+    "nameRu": "Панама"
   },
   {
     "id": "588409",
@@ -7192,7 +7737,8 @@
       "Tallinn",
       "Tallinnas",
       "Tallinna"
-    ]
+    ],
+    "nameRu": "Таллин"
   },
   {
     "id": "3352136",
@@ -7205,7 +7751,8 @@
     "isCapital": true,
     "aliases": [
       "Windhoek"
-    ]
+    ],
+    "nameRu": "Виндхук"
   },
   {
     "id": "2179537",
@@ -7218,7 +7765,8 @@
     "isCapital": true,
     "aliases": [
       "Wellington"
-    ]
+    ],
+    "nameRu": "Веллингтон"
   },
   {
     "id": "2172517",
@@ -7231,7 +7779,8 @@
     "isCapital": true,
     "aliases": [
       "Canberra"
-    ]
+    ],
+    "nameRu": "Канберра"
   },
   {
     "id": "932505",
@@ -7244,12 +7793,13 @@
     "isCapital": true,
     "aliases": [
       "Maseru"
-    ]
+    ],
+    "nameRu": "Масеру"
   },
   {
     "id": "290030",
     "name": "Doha",
-    "nameEt": "Doha",
+    "nameEt": "Ad-Dawḩah",
     "countryIso2": "QA",
     "lat": 25.28545,
     "lon": 51.53096,
@@ -7257,7 +7807,8 @@
     "isCapital": true,
     "aliases": [
       "Doha"
-    ]
+    ],
+    "nameRu": "Доха"
   },
   {
     "id": "3621849",
@@ -7271,7 +7822,8 @@
     "aliases": [
       "San José",
       "San Jose"
-    ]
+    ],
+    "nameRu": "Сан-Хосе"
   },
   {
     "id": "1261481",
@@ -7284,7 +7836,8 @@
     "isCapital": true,
     "aliases": [
       "New Delhi"
-    ]
+    ],
+    "nameRu": "Нью-Дели"
   },
   {
     "id": "2088122",
@@ -7297,7 +7850,8 @@
     "isCapital": true,
     "aliases": [
       "Port Moresby"
-    ]
+    ],
+    "nameRu": "Порт-Морсби"
   },
   {
     "id": "2279755",
@@ -7310,7 +7864,8 @@
     "isCapital": true,
     "aliases": [
       "Yamoussoukro"
-    ]
+    ],
+    "nameRu": "Ямусукро"
   },
   {
     "id": "3196359",
@@ -7323,7 +7878,8 @@
     "isCapital": true,
     "aliases": [
       "Ljubljana"
-    ]
+    ],
+    "nameRu": "Любляна"
   },
   {
     "id": "2392087",
@@ -7336,7 +7892,8 @@
     "isCapital": true,
     "aliases": [
       "Porto-Novo"
-    ]
+    ],
+    "nameRu": "Порто-Ново"
   },
   {
     "id": "933773",
@@ -7349,7 +7906,8 @@
     "isCapital": true,
     "aliases": [
       "Gaborone"
-    ]
+    ],
+    "nameRu": "Габороне"
   },
   {
     "id": "3193044",
@@ -7362,7 +7920,8 @@
     "isCapital": true,
     "aliases": [
       "Podgorica"
-    ]
+    ],
+    "nameRu": "Подгорица"
   },
   {
     "id": "3378644",
@@ -7375,7 +7934,8 @@
     "isCapital": true,
     "aliases": [
       "Georgetown"
-    ]
+    ],
+    "nameRu": "Джорджтаун"
   },
   {
     "id": "3571824",
@@ -7388,7 +7948,8 @@
     "isCapital": true,
     "aliases": [
       "Nassau"
-    ]
+    ],
+    "nameRu": "Нассау"
   },
   {
     "id": "3903987",
@@ -7401,7 +7962,8 @@
     "isCapital": true,
     "aliases": [
       "Sucre"
-    ]
+    ],
+    "nameRu": "Сукре"
   },
   {
     "id": "3383330",
@@ -7414,7 +7976,8 @@
     "isCapital": true,
     "aliases": [
       "Paramaribo"
-    ]
+    ],
+    "nameRu": "Парамарибо"
   },
   {
     "id": "146268",
@@ -7428,7 +7991,8 @@
     "aliases": [
       "Nicosia",
       "Nikosia"
-    ]
+    ],
+    "nameRu": "Никосия"
   },
   {
     "id": "934154",
@@ -7441,7 +8005,8 @@
     "isCapital": true,
     "aliases": [
       "Port Louis"
-    ]
+    ],
+    "nameRu": "Порт-Луи"
   },
   {
     "id": "935264",
@@ -7454,7 +8019,8 @@
     "isCapital": true,
     "aliases": [
       "Saint-Denis"
-    ]
+    ],
+    "nameRu": "Сен-Дени"
   },
   {
     "id": "1645457",
@@ -7467,12 +8033,13 @@
     "isCapital": true,
     "aliases": [
       "Dili"
-    ]
+    ],
+    "nameRu": "Дили"
   },
   {
     "id": "290340",
     "name": "Manama",
-    "nameEt": "Manama",
+    "nameEt": "Al-Manāmah",
     "countryIso2": "BH",
     "lat": 26.22787,
     "lon": 50.58565,
@@ -7480,7 +8047,8 @@
     "isCapital": true,
     "aliases": [
       "Manama"
-    ]
+    ],
+    "nameRu": "Манама"
   },
   {
     "id": "3374333",
@@ -7493,7 +8061,8 @@
     "isCapital": true,
     "aliases": [
       "Praia"
-    ]
+    ],
+    "nameRu": "Прая"
   },
   {
     "id": "3513090",
@@ -7506,7 +8075,8 @@
     "isCapital": true,
     "aliases": [
       "Willemstad"
-    ]
+    ],
+    "nameRu": "Виллемстад"
   },
   {
     "id": "2661552",
@@ -7519,7 +8089,8 @@
     "isCapital": true,
     "aliases": [
       "Bern"
-    ]
+    ],
+    "nameRu": "Берн"
   },
   {
     "id": "3413829",
@@ -7533,7 +8104,8 @@
     "aliases": [
       "Reykjavík",
       "Reykjavik"
-    ]
+    ],
+    "nameRu": "Рейкьявик"
   },
   {
     "id": "590775",
@@ -7547,7 +8119,8 @@
     "aliases": [
       "Lasnamäe",
       "Lasnamaee"
-    ]
+    ],
+    "nameRu": "Ласнамяэ"
   },
   {
     "id": "1282027",
@@ -7561,7 +8134,8 @@
     "aliases": [
       "Male",
       "Malé"
-    ]
+    ],
+    "nameRu": "Мале"
   },
   {
     "id": "1252416",
@@ -7574,7 +8148,8 @@
     "isCapital": true,
     "aliases": [
       "Thimphu"
-    ]
+    ],
+    "nameRu": "Тхимпху"
   },
   {
     "id": "3374036",
@@ -7587,7 +8162,8 @@
     "isCapital": true,
     "aliases": [
       "Bridgetown"
-    ]
+    ],
+    "nameRu": "Бриджтаун"
   },
   {
     "id": "2139521",
@@ -7601,7 +8177,8 @@
     "aliases": [
       "Nouméa",
       "Noumea"
-    ]
+    ],
+    "nameRu": "Нумеа"
   },
   {
     "id": "588335",
@@ -7615,7 +8192,8 @@
     "aliases": [
       "Tartu",
       "Tartus"
-    ]
+    ],
+    "nameRu": "Тарту"
   },
   {
     "id": "3570675",
@@ -7628,7 +8206,8 @@
     "isCapital": true,
     "aliases": [
       "Fort-de-France"
-    ]
+    ],
+    "nameRu": "Форт-де-Франс"
   },
   {
     "id": "2198148",
@@ -7641,7 +8220,8 @@
     "isCapital": true,
     "aliases": [
       "Suva"
-    ]
+    ],
+    "nameRu": "Сува"
   },
   {
     "id": "2960316",
@@ -7654,7 +8234,8 @@
     "isCapital": true,
     "aliases": [
       "Luxembourg"
-    ]
+    ],
+    "nameRu": "Люксембург"
   },
   {
     "id": "934985",
@@ -7667,7 +8248,8 @@
     "isCapital": true,
     "aliases": [
       "Mbabane"
-    ]
+    ],
+    "nameRu": "Мбабане"
   },
   {
     "id": "921772",
@@ -7680,7 +8262,8 @@
     "isCapital": true,
     "aliases": [
       "Moroni"
-    ]
+    ],
+    "nameRu": "Морони"
   },
   {
     "id": "794965",
@@ -7694,12 +8277,13 @@
     "aliases": [
       "Mustamäe",
       "Mustamaee"
-    ]
+    ],
+    "nameRu": "Мустамяэ"
   },
   {
     "id": "795155",
     "name": "Kesklinn",
-    "nameEt": "Kesklinn",
+    "nameEt": "Kesklinna linnaosa",
     "countryIso2": "EE",
     "lat": 59.4355,
     "lon": 24.75748,
@@ -7707,7 +8291,8 @@
     "isCapital": false,
     "aliases": [
       "Kesklinn"
-    ]
+    ],
+    "nameRu": "Кесклинн"
   },
   {
     "id": "426272",
@@ -7720,7 +8305,8 @@
     "isCapital": true,
     "aliases": [
       "Gitega"
-    ]
+    ],
+    "nameRu": "Гитеге"
   },
   {
     "id": "1820906",
@@ -7733,7 +8319,8 @@
     "isCapital": true,
     "aliases": [
       "Bandar Seri Begawan"
-    ]
+    ],
+    "nameRu": "Бандар-Сери-Бегаван"
   },
   {
     "id": "8435741",
@@ -7747,7 +8334,8 @@
     "aliases": [
       "Põhja-Tallinn",
       "Pohja-Tallinn"
-    ]
+    ],
+    "nameRu": "Пыхья-Таллинн"
   },
   {
     "id": "3382160",
@@ -7760,7 +8348,8 @@
     "isCapital": true,
     "aliases": [
       "Cayenne"
-    ]
+    ],
+    "nameRu": "Кайенна"
   },
   {
     "id": "285787",
@@ -7774,7 +8363,8 @@
     "aliases": [
       "Kuwait City",
       "Al-Kuwayt"
-    ]
+    ],
+    "nameRu": "Эль-Кувейт"
   },
   {
     "id": "2108502",
@@ -7787,7 +8377,8 @@
     "isCapital": true,
     "aliases": [
       "Honiara"
-    ]
+    ],
+    "nameRu": "Хониара"
   },
   {
     "id": "921815",
@@ -7800,7 +8391,8 @@
     "isCapital": true,
     "aliases": [
       "Mamoudzou"
-    ]
+    ],
+    "nameRu": "Мамудзу"
   },
   {
     "id": "590031",
@@ -7814,7 +8406,8 @@
     "aliases": [
       "Narva",
       "Narvas"
-    ]
+    ],
+    "nameRu": "Нарва"
   },
   {
     "id": "2410763",
@@ -7828,7 +8421,8 @@
     "aliases": [
       "São Tomé",
       "Sao Tome"
-    ]
+    ],
+    "nameRu": "Сан-Томе"
   },
   {
     "id": "3576022",
@@ -7842,12 +8436,13 @@
     "aliases": [
       "Saint John’s",
       "Saint John's"
-    ]
+    ],
+    "nameRu": "Сент-Джонс"
   },
   {
     "id": "8435738",
     "name": "Haabersti",
-    "nameEt": "Haabersti",
+    "nameEt": "Haabersti linnaosa",
     "countryIso2": "EE",
     "lat": 59.42334,
     "lon": 24.64654,
@@ -7855,7 +8450,8 @@
     "isCapital": false,
     "aliases": [
       "Haabersti"
-    ]
+    ],
+    "nameRu": "Хааберсти"
   },
   {
     "id": "3573890",
@@ -7868,7 +8464,8 @@
     "isCapital": true,
     "aliases": [
       "Port of Spain"
-    ]
+    ],
+    "nameRu": "Порт-оф-Спейн"
   },
   {
     "id": "7828758",
@@ -7881,7 +8478,8 @@
     "isCapital": true,
     "aliases": [
       "Saipan"
-    ]
+    ],
+    "nameRu": "Сайпан"
   },
   {
     "id": "4035413",
@@ -7894,7 +8492,8 @@
     "isCapital": true,
     "aliases": [
       "Apia"
-    ]
+    ],
+    "nameRu": "Апиа"
   },
   {
     "id": "2110257",
@@ -7908,7 +8507,8 @@
     "aliases": [
       "Tarawa",
       "South Tarawa"
-    ]
+    ],
+    "nameRu": "Южная Тарава"
   },
   {
     "id": "589580",
@@ -7923,7 +8523,8 @@
       "Pärnu",
       "Paernu",
       "Pärnus"
-    ]
+    ],
+    "nameRu": "Пярну"
   },
   {
     "id": "589947",
@@ -7937,7 +8538,8 @@
     "aliases": [
       "Nõmme",
       "Nomme"
-    ]
+    ],
+    "nameRu": "Нымме"
   },
   {
     "id": "2413876",
@@ -7950,7 +8552,8 @@
     "isCapital": true,
     "aliases": [
       "Banjul"
-    ]
+    ],
+    "nameRu": "Банжул"
   },
   {
     "id": "2135171",
@@ -7964,7 +8567,8 @@
     "aliases": [
       "Port-Vila",
       "Port Vila"
-    ]
+    ],
+    "nameRu": "Порт-Вила"
   },
   {
     "id": "591260",
@@ -7978,7 +8582,8 @@
     "aliases": [
       "Kohtla-Järve",
       "Kohtla-Jaerve"
-    ]
+    ],
+    "nameRu": "Кохтла-Ярве"
   },
   {
     "id": "8435739",
@@ -7991,7 +8596,8 @@
     "isCapital": false,
     "aliases": [
       "Kristiine"
-    ]
+    ],
+    "nameRu": "Кристийне"
   },
   {
     "id": "2993458",
@@ -8004,7 +8610,8 @@
     "isCapital": true,
     "aliases": [
       "Monaco"
-    ]
+    ],
+    "nameRu": "Монако"
   },
   {
     "id": "3577154",
@@ -8017,7 +8624,8 @@
     "isCapital": true,
     "aliases": [
       "Oranjestad"
-    ]
+    ],
+    "nameRu": "Ораньестад"
   },
   {
     "id": "3580661",
@@ -8030,7 +8638,8 @@
     "isCapital": true,
     "aliases": [
       "George Town"
-    ]
+    ],
+    "nameRu": "Джорджтаун"
   },
   {
     "id": "3042091",
@@ -8043,7 +8652,8 @@
     "isCapital": true,
     "aliases": [
       "Saint Helier"
-    ]
+    ],
+    "nameRu": "Сент-Хельер"
   },
   {
     "id": "2411585",
@@ -8056,7 +8666,8 @@
     "isCapital": true,
     "aliases": [
       "Gibraltar"
-    ]
+    ],
+    "nameRu": "Гибралтар"
   },
   {
     "id": "4033936",
@@ -8069,7 +8680,8 @@
     "isCapital": true,
     "aliases": [
       "Papeete"
-    ]
+    ],
+    "nameRu": "Папеэте"
   },
   {
     "id": "3042237",
@@ -8082,7 +8694,8 @@
     "isCapital": true,
     "aliases": [
       "Douglas"
-    ]
+    ],
+    "nameRu": "Дуглас"
   },
   {
     "id": "2113779",
@@ -8095,7 +8708,8 @@
     "isCapital": true,
     "aliases": [
       "Majuro"
-    ]
+    ],
+    "nameRu": "Маджуро"
   },
   {
     "id": "3577887",
@@ -8108,7 +8722,8 @@
     "isCapital": true,
     "aliases": [
       "Kingstown"
-    ]
+    ],
+    "nameRu": "Кингстаун"
   },
   {
     "id": "241131",
@@ -8121,7 +8736,8 @@
     "isCapital": true,
     "aliases": [
       "Victoria"
-    ]
+    ],
+    "nameRu": "Виктория"
   },
   {
     "id": "4032402",
@@ -8135,7 +8751,8 @@
     "aliases": [
       "Nuku‘alofa",
       "Nuku'alofa"
-    ]
+    ],
+    "nameRu": "Нукуалофа"
   },
   {
     "id": "3041563",
@@ -8148,7 +8765,8 @@
     "isCapital": true,
     "aliases": [
       "Andorra la Vella"
-    ]
+    ],
+    "nameRu": "Андорра-ла-Велья"
   },
   {
     "id": "3576812",
@@ -8161,7 +8779,8 @@
     "isCapital": true,
     "aliases": [
       "Castries"
-    ]
+    ],
+    "nameRu": "Кастри"
   },
   {
     "id": "4795467",
@@ -8174,12 +8793,13 @@
     "isCapital": true,
     "aliases": [
       "Charlotte Amalie"
-    ]
+    ],
+    "nameRu": "Шарлота Амалия"
   },
   {
     "id": "589426",
     "name": "Pirita",
-    "nameEt": "Pirita",
+    "nameEt": "Pirita linnaosa",
     "countryIso2": "EE",
     "lat": 59.469,
     "lon": 24.838,
@@ -8187,7 +8807,8 @@
     "isCapital": false,
     "aliases": [
       "Pirita"
-    ]
+    ],
+    "nameRu": "Пирита"
   },
   {
     "id": "587577",
@@ -8200,7 +8821,8 @@
     "isCapital": false,
     "aliases": [
       "Viljandi"
-    ]
+    ],
+    "nameRu": "Вильянди"
   },
   {
     "id": "590447",
@@ -8213,7 +8835,8 @@
     "isCapital": false,
     "aliases": [
       "Maardu"
-    ]
+    ],
+    "nameRu": "Маарду"
   },
   {
     "id": "3575635",
@@ -8226,7 +8849,8 @@
     "isCapital": true,
     "aliases": [
       "Roseau"
-    ]
+    ],
+    "nameRu": "Розо"
   },
   {
     "id": "3042287",
@@ -8240,7 +8864,8 @@
     "aliases": [
       "Saint Peter Port",
       "St. Peter Port"
-    ]
+    ],
+    "nameRu": "Сент-Питер-Порт"
   },
   {
     "id": "3421319",
@@ -8253,7 +8878,8 @@
     "isCapital": true,
     "aliases": [
       "Nuuk"
-    ]
+    ],
+    "nameRu": "Нуук"
   },
   {
     "id": "3582672",
@@ -8266,7 +8892,8 @@
     "isCapital": true,
     "aliases": [
       "Belmopan"
-    ]
+    ],
+    "nameRu": "Бельмопан"
   },
   {
     "id": "4035715",
@@ -8279,7 +8906,8 @@
     "isCapital": true,
     "aliases": [
       "Avarua"
-    ]
+    ],
+    "nameRu": "Аваруа"
   },
   {
     "id": "2611396",
@@ -8293,7 +8921,8 @@
     "aliases": [
       "Tórshavn",
       "Torshavn"
-    ]
+    ],
+    "nameRu": "Торсхавн"
   },
   {
     "id": "3575551",
@@ -8306,7 +8935,8 @@
     "isCapital": true,
     "aliases": [
       "Basseterre"
-    ]
+    ],
+    "nameRu": "Бастер"
   },
   {
     "id": "5881576",
@@ -8319,7 +8949,8 @@
     "isCapital": true,
     "aliases": [
       "Pago Pago"
-    ]
+    ],
+    "nameRu": "Пагопаго"
   },
   {
     "id": "3579732",
@@ -8332,7 +8963,8 @@
     "isCapital": true,
     "aliases": [
       "Basse-Terre"
-    ]
+    ],
+    "nameRu": "Бас-Тер"
   },
   {
     "id": "3041732",
@@ -8346,7 +8978,8 @@
     "aliases": [
       "Mariehamn",
       "Maarianhamina"
-    ]
+    ],
+    "nameRu": "Мариехамн"
   },
   {
     "id": "3513563",
@@ -8359,7 +8992,8 @@
     "isCapital": true,
     "aliases": [
       "Kralendijk"
-    ]
+    ],
+    "nameRu": "Кралендейк"
   },
   {
     "id": "3577430",
@@ -8372,7 +9006,8 @@
     "isCapital": true,
     "aliases": [
       "Road Town"
-    ]
+    ],
+    "nameRu": "Род-Таун"
   },
   {
     "id": "3579925",
@@ -8387,7 +9022,8 @@
       "Saint George's",
       "St. George's",
       "Saint George’s"
-    ]
+    ],
+    "nameRu": "Сент-Джоржес"
   },
   {
     "id": "2081986",
@@ -8400,7 +9036,8 @@
     "isCapital": true,
     "aliases": [
       "Palikir"
-    ]
+    ],
+    "nameRu": "Паликир"
   },
   {
     "id": "2562305",
@@ -8413,7 +9050,8 @@
     "isCapital": true,
     "aliases": [
       "Valletta"
-    ]
+    ],
+    "nameRu": "Валлетта"
   },
   {
     "id": "2110394",
@@ -8426,7 +9064,8 @@
     "isCapital": true,
     "aliases": [
       "Funafuti"
-    ]
+    ],
+    "nameRu": "Funafuti"
   },
   {
     "id": "3424934",
@@ -8439,7 +9078,8 @@
     "isCapital": true,
     "aliases": [
       "Saint-Pierre"
-    ]
+    ],
+    "nameRu": "Saint-Pierre"
   },
   {
     "id": "3579132",
@@ -8452,7 +9092,8 @@
     "isCapital": true,
     "aliases": [
       "Gustavia"
-    ]
+    ],
+    "nameRu": "Густавия"
   },
   {
     "id": "3578851",
@@ -8465,7 +9106,8 @@
     "isCapital": true,
     "aliases": [
       "Marigot"
-    ]
+    ],
+    "nameRu": "Мариго"
   },
   {
     "id": "3042030",
@@ -8478,7 +9120,8 @@
     "isCapital": true,
     "aliases": [
       "Vaduz"
-    ]
+    ],
+    "nameRu": "Вадуц"
   },
   {
     "id": "3168070",
@@ -8492,7 +9135,8 @@
     "aliases": [
       "San Marino",
       "City of San Marino"
-    ]
+    ],
+    "nameRu": "Сан-Марино"
   },
   {
     "id": "3576994",
@@ -8505,7 +9149,8 @@
     "isCapital": true,
     "aliases": [
       "Cockburn Town"
-    ]
+    ],
+    "nameRu": "Коберн-Таун"
   },
   {
     "id": "2729907",
@@ -8518,7 +9163,8 @@
     "isCapital": true,
     "aliases": [
       "Longyearbyen"
-    ]
+    ],
+    "nameRu": "Лонгйир"
   },
   {
     "id": "3426691",
@@ -8531,7 +9177,8 @@
     "isCapital": true,
     "aliases": [
       "Stanley"
-    ]
+    ],
+    "nameRu": "Порт-Стэнли"
   },
   {
     "id": "3573374",
@@ -8544,7 +9191,8 @@
     "isCapital": true,
     "aliases": [
       "The Valley"
-    ]
+    ],
+    "nameRu": "Валли"
   },
   {
     "id": "12226438",
@@ -8557,7 +9205,8 @@
     "isCapital": true,
     "aliases": [
       "Ciudad de la Paz"
-    ]
+    ],
+    "nameRu": "Сьюдад-де-ла-Пас"
   },
   {
     "id": "3513392",
@@ -8570,7 +9219,8 @@
     "isCapital": true,
     "aliases": [
       "Philipsburg"
-    ]
+    ],
+    "nameRu": "Филипсбург"
   },
   {
     "id": "2078127",
@@ -8583,7 +9233,8 @@
     "isCapital": true,
     "aliases": [
       "Flying Fish Cove"
-    ]
+    ],
+    "nameRu": "Флайинг-Фиш-Коув"
   },
   {
     "id": "4034821",
@@ -8597,12 +9248,13 @@
     "aliases": [
       "Mata-Utu",
       "Mata Utu"
-    ]
+    ],
+    "nameRu": "Мата-Уту"
   },
   {
     "id": "7626461",
     "name": "Yaren",
-    "nameEt": "Yaren",
+    "nameEt": "Yareni ringkond",
     "countryIso2": "NR",
     "lat": -0.55085,
     "lon": 166.9252,
@@ -8610,7 +9262,8 @@
     "isCapital": true,
     "aliases": [
       "Yaren"
-    ]
+    ],
+    "nameRu": "Ярен"
   },
   {
     "id": "4044012",
@@ -8624,7 +9277,8 @@
     "aliases": [
       "Hagåtña",
       "Hagatna"
-    ]
+    ],
+    "nameRu": "Хагатна"
   },
   {
     "id": "3573197",
@@ -8637,7 +9291,8 @@
     "isCapital": true,
     "aliases": [
       "Hamilton"
-    ]
+    ],
+    "nameRu": "Гамильтон"
   },
   {
     "id": "2161314",
@@ -8650,7 +9305,8 @@
     "isCapital": true,
     "aliases": [
       "Kingston"
-    ]
+    ],
+    "nameRu": "Кингстон"
   },
   {
     "id": "6691831",
@@ -8663,7 +9319,8 @@
     "isCapital": true,
     "aliases": [
       "Vatican City"
-    ]
+    ],
+    "nameRu": "Ватикан"
   },
   {
     "id": "3370903",
@@ -8676,7 +9333,8 @@
     "isCapital": true,
     "aliases": [
       "Jamestown"
-    ]
+    ],
+    "nameRu": "Джеймстаун"
   },
   {
     "id": "4036284",
@@ -8689,7 +9347,8 @@
     "isCapital": true,
     "aliases": [
       "Alofi"
-    ]
+    ],
+    "nameRu": "Алофи"
   },
   {
     "id": "7304591",
@@ -8702,7 +9361,8 @@
     "isCapital": true,
     "aliases": [
       "West Island"
-    ]
+    ],
+    "nameRu": "West Island"
   },
   {
     "id": "4030723",
@@ -8715,7 +9375,8 @@
     "isCapital": true,
     "aliases": [
       "Adamstown"
-    ]
+    ],
+    "nameRu": "Адамстаун"
   },
   {
     "id": "1546102",
@@ -8729,7 +9390,8 @@
     "aliases": [
       "Port-aux-Français",
       "Port-aux-Francais"
-    ]
+    ],
+    "nameRu": "Порт-о-Франсэ"
   },
   {
     "id": "3426466",
@@ -8742,7 +9404,8 @@
     "isCapital": true,
     "aliases": [
       "Grytviken"
-    ]
+    ],
+    "nameRu": "Грютвикен"
   },
   {
     "id": "3578069",
@@ -8755,7 +9418,8 @@
     "isCapital": true,
     "aliases": [
       "Plymouth"
-    ]
+    ],
+    "nameRu": "Плимут"
   },
   {
     "id": "8063361",
@@ -8768,6 +9432,7 @@
     "isCapital": true,
     "aliases": [
       "Ngerulmud"
-    ]
+    ],
+    "nameRu": "Нгерулмуд"
   }
 ]

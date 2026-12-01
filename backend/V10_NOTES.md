@@ -51,3 +51,11 @@ Cause: geotags summed headline and summary mentions, so an object country plus a
 Fix: explicit headline actor evidence outranks object mentions; title evidence outranks summary repetition. Governmental capital metonyms use country centroids, while literal cities and city-hosted events retain coordinates. Washington surnames, ambiguous names/food and Congo variants have context guards. Articles persist and serialize `primaryCountry` and secondary `mentionedCountries`; event aggregation weights article primaries. Matcher version 2 permits a complete stored-data repair using `scripts/regeotag-news.ts`. Mock data carries the new fields.
 
 Validation: 45 labelled tricky headlines plus actor/summary and capital/literal regressions; the prior gazetteer, event/briefing and cluster suites run alongside them. The regression run also exposed generic development-label words joining unrelated mock events; those words are now excluded from named-entity evidence. Type checking passed.
+
+## Part 1.5 completed
+
+Cause: event records stored canonical English place labels and returned them unchanged; only the Estonian narration had a partial name lookup.
+
+Fix: query/account/default language resolution localizes event and nested article places through a cached gazetteer coordinate index. Briefing labels and narration templates support et/en/ru, preserving verbatim cited source text. The importer verified and streamed the GeoNames language-labelled archive and Unicode CLDR country names; evidence hashes and licenses are in `prisma/data/gazetteer-translations.json`. All 250 country entries and 662/665 city spellings have Russian translations, with 188 additional Estonian city names. The three cities without a distinct Russian name use the documented canonical fallback. Shared public SSE records remain canonical, so consumers refetch the desired locale.
+
+Validation: 126 tests passed across localized event/briefing, existing API/traceability, gazetteer and actor suites. Liibanon/Filipiinid and Ливан/Филиппины, default Estonian, explicit English/Russian, unchanged coordinates and Russian citation traceability are checked. Type checking passed.

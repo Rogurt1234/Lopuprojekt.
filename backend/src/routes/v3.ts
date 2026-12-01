@@ -37,6 +37,7 @@ v3Router.get('/events', async (req, res) => {
   const input = z
     .object({
       since: z.iso.datetime({ offset: true }).optional(),
+      language: z.enum(['et', 'en', 'ru']).optional(),
       from: z.string().optional(),
       to: z.string().optional(),
       minImportance: z.coerce.number().min(0).max(100).default(0),
@@ -53,13 +54,11 @@ v3Router.get('/events', async (req, res) => {
 v3Router.get('/events/:id/briefing', async (req, res) => {
   const id = z.string().min(1).max(100).parse(req.params.id),
     input = z
-      .object({ language: z.enum(['et', 'en']).optional() })
+      .object({ language: z.enum(['et', 'en', 'ru']).optional() })
       .strict()
       .parse(req.query),
     preferences = await getPreferences(req.user?.id);
-  res.json(
-    await eventBriefing(id, input.language ?? (preferences.language as 'et' | 'en'), req.user?.id),
-  );
+  res.json(await eventBriefing(id, input.language ?? preferences.language, req.user?.id));
 });
 v3Router.get('/stream', async (req, res) => {
   const input = z

@@ -5,6 +5,7 @@
 - Use all thirteen categories from `GET /news/catalog`; the fallback is `muu`. Existing English IDs remain stable, with the added health/crime/accident/climate/elections/conflict categories. Use the catalog's translated labels rather than deriving them from IDs. `/news?category=` accepts Estonian aliases; `world` is a deprecated alias for `muu`, while `region=world` filters international news. Refresh news/event caches after this upgrade.
 - Store canonical event IDs returned by `/events`; old briefing IDs resolve through aliases after cluster merges. A stale news cursor can require refreshing the first page after an ingestion/re-clustering pass. Collapse refreshed globe markers by event ID.
 - Article responses now include `primaryCountry` (ISO2 or null) and `mentionedCountries` (secondary confidence tags). Use the primary for the principal country badge; retain the others as context. Do not choose an event's country by alphabetically sorting its countries.
+- Request `/events?language=et|en|ru` and `/events/:id/briefing?language=et|en|ru` using the active UI language and include it in query keys. Event and nested article place labels are localized by the backend; do not translate source headlines or summaries. Shared SSE frames use canonical place names, so invalidate/refetch localized event data on updates.
 
 ## V10 — dashboard, /elekter and /seaded
 

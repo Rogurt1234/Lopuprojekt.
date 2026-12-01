@@ -30,6 +30,12 @@ Every `Article` adds `primaryCountry:ISO2|null` and `mentionedCountries:{iso2:IS
 
 A country acting near the start of the headline outranks an object or summary mention. A capital acting as a metonym (for example “Moscow says”) supplies country-level evidence and a country centroid; it does not falsely locate the reported action at a city. Literal place references can still produce city coordinates. Washington as a surname, ambiguous first names, food and bare ambiguous Congo/Korea names do not produce unsupported tags. Event country aggregation gives primary article countries priority over secondary mentions. Explicit mock articles carry the same fields.
 
+### Part 1.5: localized event places
+
+`GET /events` adds optional `language:et|en|ru`, resolved from the query, account language, then `et`. Its exact existing response shape stays unchanged; `events[].location.name` and its nested article location names are resolved through gazetteer identifiers/coordinates without moving their coordinates. `GET /events/:id/briefing?language=et|en|ru` supports the same languages and returns the existing `{eventId,language,mode:"extractive",steps,updatedAt,stale}`; only template/label text is translated, while quoted source text remains verbatim and cited. Country names use seeded Unicode CLDR names; city names use GeoNames language-labelled current/preferred names, falling back to the canonical gazetteer spelling when no translation exists. Country/city translations are stored in the gazetteer. Public shared SSE event records retain their canonical English place spelling; clients refetch localized events by ID. Mock events use these same gazetteer translations.
+
+Translation reference attribution: Unicode CLDR (Unicode License v3) and GeoNames (CC BY 4.0, attribution “GeoNames”). Verified source URLs: `https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-localenames-full/main/ru/territories.json` and `https://download.geonames.org/export/dump/alternateNamesV2.zip`. Translations alter labels only, not event facts or geographic certainty.
+
 Regression fixtures include captured RSS titles for the Fort Hood/Nidal Hasan stay of execution, Duterte ICC trial, and Israel/Lebanon crimes-against-humanity reports, plus bridge, unrelated-event and time-boundary negatives. Fixture headlines are test data and never replace real upstream data.
 
 ## v9: Estonian electricity forecasts

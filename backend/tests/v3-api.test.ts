@@ -69,7 +69,7 @@ describe('globe event and extractive briefing contract', () => {
     expect(parsed.stories[0]!.lead.countries[0]!.iso2).toBe('UA');
   });
   it('returns located events, real outlet counts, growth and filters', async () => {
-    const result = await request(app).get('/api/v1/events').expect(200);
+    const result = await request(app).get('/api/v1/events?language=en').expect(200);
     expect(result.body.stale).toBe(false);
     expect(result.body.events.length).toBeGreaterThanOrEqual(2);
     const events = (result.body.events as unknown[]).map((row) => eventSchema.parse(row)),

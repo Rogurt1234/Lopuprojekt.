@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { NEWS_CATEGORIES } from '../lib/news-categories.js';
 export const countryTagsSchema = z.array(
   z.object({ iso2: z.string().regex(/^[A-Z]{2}$/), confidence: z.number().min(0).max(1) }).strict(),
 );
@@ -22,7 +23,7 @@ export const articleSchema = z
     imageUrl: z.url().nullable(),
     saved: z.boolean(),
     region: z.enum(['ee', 'world']),
-    category: z.enum(['politics', 'economy', 'tech', 'science', 'sport', 'culture', 'world']),
+    category: z.enum(NEWS_CATEGORIES),
     storyId: z.string().nullable(),
     countries: countryTagsSchema,
     location: locationSchema.nullable(),

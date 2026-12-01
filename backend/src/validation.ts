@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { DateTime } from 'luxon';
+import { NEWS_CATEGORIES } from './lib/news-categories.js';
 export const panelSchema = z.enum([
   'news',
   'weather',
@@ -25,13 +26,19 @@ export const topicSchema = z.enum([
 export const symbolSchema = z.string().regex(/^[A-Z^][A-Z0-9.^=-]{0,19}$/);
 export const regionSchema = z.enum(['ee', 'world']);
 export const categorySchema = z.enum([
-  'politics',
-  'economy',
-  'tech',
-  'science',
-  'sport',
-  'culture',
+  ...NEWS_CATEGORIES,
   'world',
+  'majandus',
+  'tehnoloogia',
+  'teadus',
+  'tervis',
+  'krimi',
+  'õnnetus',
+  'kliima',
+  'kultuur',
+  'poliitika',
+  'valimised',
+  'konflikt',
 ]);
 export const citySchema = z
   .object({

@@ -12,14 +12,9 @@ import { publishStream } from './stream.js';
 import { singleFlight } from './cache.js';
 import { feedHealth } from './feed-health.js';
 import { timeRange } from './maps/geo.js';
+import { classifyEditorial, canonicalCategory } from '../lib/news-categories.js';
 export function eventCategory(text: string, fallback: string) {
-  if (/earthquake|flood|wildfire|tsunami|hurricane|maavärin|üleujutus|tulekahju/i.test(text))
-    return 'disaster';
-  if (/\bwar\b|airstrike|missile|shelling|\battack|sõda|sõja|rünnak|raketi|pommit/i.test(text))
-    return 'conflict';
-  if (/election|referendum|valimi/i.test(text)) return 'elections';
-  if (/recipe|shopping|fashion|sponsored|retsept|sisuturundus/i.test(text)) return 'lifestyle';
-  return fallback;
+  return classifyEditorial({ title: text, sourceCategory: fallback }).category;
 }
 export function importanceScore(input: {
   outlets: number;
@@ -30,6 +25,10 @@ export function importanceScore(input: {
   const weights: Record<string, number> = {
     conflict: 25,
     disaster: 25,
+    accident: 25,
+    climate: 12,
+    crime: 8,
+    health: 9,
     elections: 22,
     politics: 14,
     economy: 10,
@@ -77,7 +76,7 @@ export async function eventById(id: string, userId?: string) {
   return eventSchema.parse({
     id: event.id,
     title: event.title,
-    category: event.category,
+    category: canonicalCategory(event.category),
     importance: event.importance,
     isBreaking: event.isBreaking,
     location: event.location,
@@ -140,13 +139,7 @@ export async function synchronizeEvents(options: { emit?: boolean; backfill?: bo
       const observations = (await db.eventOutlet.findMany({ where: { storyId: story.id } })).filter(
         (row) => outlets.has(row.outletId),
       );
-      const category = eventCategory(
-          story.articles
-            .slice(0, 3)
-            .map((article) => article.title + ' ' + article.summary)
-            .join(' '),
-          lead.category,
-        ),
+      const category = canonicalCategory(lead.category),
         importance = importanceScore({
           outlets: outlets.size,
           newOutlets2h: observations.filter(

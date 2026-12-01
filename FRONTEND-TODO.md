@@ -1,5 +1,10 @@
 # Hommik v8/v9 frontend work
 
+## V10 — /uudised, /maailm and news settings
+
+- Use all thirteen categories from `GET /news/catalog`; the fallback is `muu`. Existing English IDs remain stable, with the added health/crime/accident/climate/elections/conflict categories. Use the catalog's translated labels rather than deriving them from IDs. `/news?category=` accepts Estonian aliases; `world` is a deprecated alias for `muu`, while `region=world` filters international news. Refresh news/event caches after this upgrade.
+- Store canonical event IDs returned by `/events`; old briefing IDs resolve through aliases after cluster merges. A stale news cursor can require refreshing the first page after an ingestion/re-clustering pass. Collapse refreshed globe markers by event ID.
+
 ## V10 — dashboard, /elekter and /seaded
 
 - Plot and display `current.finalCentsKwh`, `prices[].finalCentsKwh`, `hourlyAverage[].finalCentsKwh` and `cheapestWindow.avgFinalCentsKwh` from `/electricity`; use `avgFinalCentsKwh` from `/electricity/window`. Show `breakdown`/`avgBreakdown` in details. Existing `price`, `priceCentsKwh` and `priceCentsKwhWithVat` retain their explicitly spot-only meanings. Replace the “Börsihind ilma käibemaksu ja võrgutasuta” primary label with final-price wording in all languages; an optional spot comparison must be labelled separately.

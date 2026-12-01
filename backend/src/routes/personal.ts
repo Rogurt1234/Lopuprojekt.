@@ -12,6 +12,7 @@ import { pushEnabled } from '../services/delivery.js';
 import { transportStops } from '../services/transport.js';
 import { normalizeTitle } from '../lib/news-normalization.js';
 import { categorySchema } from '../validation.js';
+import { canonicalCategory } from '../lib/news-categories.js';
 import { serializeNotification } from '../services/notifications.js';
 export const personalRouter = Router();
 personalRouter.use(requireUser);
@@ -40,7 +41,12 @@ personalRouter.post('/news-filters', async (req, res) => {
       .strict()
       .parse(req.body),
     userId = req.user!.id;
-  const value = input.kind === 'keyword' ? normalizeTitle(input.value) : input.value.toLowerCase();
+  const value =
+    input.kind === 'category'
+      ? canonicalCategory(categorySchema.parse(input.value.toLowerCase()))
+      : input.kind === 'keyword'
+        ? normalizeTitle(input.value)
+        : input.value.toLowerCase();
   if (value.length < 2)
     throw new AppError(
       400,

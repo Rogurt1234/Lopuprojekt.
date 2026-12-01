@@ -9,12 +9,8 @@ import { fetchText } from '../lib/http.js';
 import { AppError } from '../lib/errors.js';
 import { cached } from './cache.js';
 import { logger } from '../logger.js';
-import {
-  normalizeArticleUrl,
-  normalizeTitle,
-  titleSimilarity,
-  classifyCategory,
-} from '../lib/news-normalization.js';
+import { normalizeArticleUrl, normalizeTitle, titleSimilarity } from '../lib/news-normalization.js';
+import { classifyEditorial, canonicalCategory } from '../lib/news-categories.js';
 import {
   rankArticles,
   rankingFingerprint,
@@ -51,6 +47,7 @@ export type NewsCandidate = {
   imageUrl: string | null;
   topic: string | null;
   publishedAt: Date;
+  category?: string;
 };
 export function deduplicateArticles(items: readonly NewsCandidate[]) {
   const guids = new Set<string>(),
@@ -123,6 +120,12 @@ export async function parseFeed(xml: string, sourceId: string): Promise<NewsCand
           (item.enclosure?.type?.startsWith('image/') ? item.enclosure.url : undefined),
       ),
       topic: classifyTopic([...categories, title].join(' ')),
+      category: classifyEditorial({
+        title,
+        summary: textOnly(item.content ?? item.summary ?? item.contentSnippet ?? ''),
+        url: canonical,
+        feedCategories: categories,
+      }).category,
       publishedAt,
     });
   }
@@ -191,11 +194,14 @@ export async function ingestFeed(source: NewsSource) {
                         fetchedAt: new Date(),
                         normalizedTitle: normalizeTitle(item.title),
                         region: source.region,
-                        category: classifyCategory(
-                          item.title + ' ' + item.summary,
-                          item.topic,
-                          source.category,
-                        ),
+                        category:
+                          item.category ??
+                          classifyEditorial({
+                            title: item.title,
+                            summary: item.summary,
+                            url: item.url,
+                            sourceCategory: source.category,
+                          }).category,
                       },
                     });
                   }
@@ -220,11 +226,14 @@ export async function ingestFeed(source: NewsSource) {
                       normalizedUrl: canonicalUrl(item.url),
                       normalizedTitle: normalizeTitle(item.title),
                       region: source.region,
-                      category: classifyCategory(
-                        item.title + ' ' + item.summary,
-                        item.topic,
-                        source.category,
-                      ),
+                      category:
+                        item.category ??
+                        classifyEditorial({
+                          title: item.title,
+                          summary: item.summary,
+                          url: item.url,
+                          sourceCategory: source.category,
+                        }).category,
                     },
                   });
                   createdCount++;
@@ -315,7 +324,7 @@ export function serializeArticle(row: ArticleRow) {
     imageUrl: row.imageUrl,
     saved: row.saved.length > 0,
     region: row.region,
-    category: row.category,
+    category: canonicalCategory(row.category),
     storyId: row.storyId,
     countries: countryTagsSchema.parse(row.countries),
     location: row.location === null ? null : locationSchema.parse(row.location),
@@ -339,6 +348,7 @@ export async function getNews(
   } = {},
 ) {
   const sort = query.sort ?? 'top';
+  if (query.category) query = { ...query, category: canonicalCategory(query.category) };
   const cursor = sort === 'latest' && query.cursor ? decodeCursor(query.cursor) : null;
   const preferences = options.preferences ?? (userId ? await getPreferences(userId) : null);
   const filters = userId
@@ -393,7 +403,9 @@ export async function getNews(
     ...(query.source ? { sourceId: query.source } : {}),
     ...(query.topic ? { topic: query.topic } : {}),
     ...(query.region ? { region: query.region } : {}),
-    ...(query.category ? { category: query.category } : {}),
+    ...(query.category
+      ? { category: { in: query.category === 'muu' ? ['muu', 'world'] : [query.category] } }
+      : {}),
     NOT: filters.flatMap<Prisma.ArticleWhereInput>((filter) =>
       filter.kind === 'source'
         ? [{ sourceId: filter.value }]

@@ -5,6 +5,7 @@ import type { EnergySettings } from '../api/energy-types.js';
 import { listLayers } from './maps/layers.js';
 import { mapPresets } from './maps/presets.js';
 import { INSTRUMENTS } from '../db/symbols.js';
+import { NEWS_CATEGORIES, CATEGORY_LABELS } from '../lib/news-categories.js';
 const meta = () => ({ updatedAt: new Date().toISOString(), stale: false as const });
 export const marketPresets = [
   {
@@ -159,15 +160,7 @@ export async function newsCatalog() {
   for (const article of headlines)
     for (const word of new Set(article.title.toLocaleLowerCase().match(/\p{L}{5,}/gu) ?? []))
       if (!common.has(word)) words.set(word, (words.get(word) ?? 0) + 1);
-  const categories = [
-    ['politics', 'Poliitika', 'Politics'],
-    ['economy', 'Majandus', 'Economy'],
-    ['tech', 'Tehnoloogia', 'Technology'],
-    ['science', 'Teadus', 'Science'],
-    ['sport', 'Sport', 'Sport'],
-    ['culture', 'Kultuur', 'Culture'],
-    ['world', 'Maailm', 'World'],
-  ];
+  const categories = NEWS_CATEGORIES.map((id) => [id, ...CATEGORY_LABELS[id]]);
   return {
     categories: categories.map(([id, name_et, name_en]) => ({
       id: id!,

@@ -119,7 +119,7 @@ export async function loadV3Fixtures() {
       title: 'Development example: Kyiv emergency teams respond after missile attack',
       summary:
         'Fictional development fixture: Kyiv emergency teams in Ukraine report a missile attack and begin rescue work.',
-      category: 'world',
+      category: 'conflict',
     },
     {
       id: 'paris',

@@ -26,7 +26,7 @@ import {
 } from './energy-types.js';
 import { notificationSchema, sourceHealthSchema } from './v4-types.js';
 import { z } from 'zod';
-import { panelSchema, topicSchema } from '../validation.js';
+import { panelSchema, topicSchema, categorySchema } from '../validation.js';
 const object = <T extends z.ZodRawShape>(shape: T) => z.object(shape).strict();
 const timestamp = z.iso.datetime({ offset: true }),
   date = z.iso.date(),
@@ -37,7 +37,7 @@ const meta = { updatedAt: timestamp, stale: z.boolean() };
 export const errorResponseSchema = object({ error: object({ code: text, message: text }) });
 const city = object({ id: text, name: text, lat: number, lon: number });
 const region = z.enum(['ee', 'world']),
-  category = z.enum(['politics', 'economy', 'tech', 'science', 'sport', 'culture', 'world']);
+  category = categorySchema;
 const panels = z.array(panelSchema);
 const user = userSchema;
 const article = articleSchema;

@@ -1,3 +1,4 @@
+import { canonicalCategory, classifyEditorial } from './news-categories.js';
 export function normalizeTitle(title: string) {
   return title
     .normalize('NFKC')
@@ -39,25 +40,12 @@ export function titleSimilarity(a: string, b: string) {
   const intersection = [...left].filter((term) => right.has(term)).length;
   return intersection / (left.size + right.size - intersection);
 }
-export const categoryForTopic = (topic: string | null): string =>
-  ({
-    sports: 'sport',
-    business: 'economy',
-    technology: 'tech',
-    science: 'science',
-    culture: 'culture',
-    estonia: 'politics',
-    health: 'science',
-    world: 'world',
-  })[topic ?? ''] ?? 'world';
+export const categoryForTopic = (topic: string | null): string => canonicalCategory(topic ?? '');
 export function classifyCategory(text: string, topic: string | null, fallback = 'world') {
-  if (
-    /politic|parliament|election|government|minister|president|riigikogu|valitsus|valimi|poliitik|trump|zelensk|putin/i.test(
-      text,
-    )
-  )
-    return 'politics';
-  return topic ? categoryForTopic(topic) : fallback;
+  return classifyEditorial({
+    title: text,
+    sourceCategory: topic ? categoryForTopic(topic) : fallback,
+  }).category;
 }
 
 const EVENT_STOPWORDS = new Set(

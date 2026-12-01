@@ -1,6 +1,22 @@
 import 'dotenv/config';
 import { createServer } from 'node:net';
-for (const port of [3119, 8798, 8799])
+const portArgument = (name, fallback) =>
+  Number(
+    process.argv.find((arg) => arg.startsWith('--' + name + '='))?.slice(name.length + 3) ??
+      fallback,
+  );
+const apiPort = portArgument('api-port', 3119),
+  agentPort = portArgument('agent-port', 8798),
+  controlPort = portArgument('control-port', 8799);
+if (
+  new Set([apiPort, agentPort, controlPort]).size !== 3 ||
+  [apiPort, agentPort, controlPort].some(
+    (port) => !Number.isInteger(port) || port < 1024 || port > 65535,
+  )
+)
+  throw new Error('Soak ports must be distinct integers from 1024 to 65535');
+const controlBase = 'http://127.0.0.1:' + controlPort;
+for (const port of [apiPort, agentPort, controlPort])
   await new Promise((resolve, reject) => {
     const probe = createServer();
     probe.once('error', () => reject(new Error(`Soak port ${port} is already in use`)));
@@ -37,13 +53,14 @@ const env = {
   SESSION_SECRET: 'isolated-soak-secret-over-32-characters',
   NODE_ENV: 'test',
   MOCK_MODE: 'true',
+  INTEGRATIONS_KEY: Buffer.alloc(32, 7).toString('base64'),
   JOBS_ENABLED: 'false',
   MAP_JOBS_ENABLED: 'false',
   PUBLIC_APP_URL: 'http://127.0.0.1:4180',
   VITE_ORIGIN: 'http://127.0.0.1:4180',
-  E2E_API_PORT: '3119',
-  E2E_AGENT_PORT: '8798',
-  E2E_CONTROL_PORT: '8799',
+  E2E_API_PORT: String(apiPort),
+  E2E_AGENT_PORT: String(agentPort),
+  E2E_CONTROL_PORT: String(controlPort),
   SOAK: 'true',
   LOG_LEVEL: 'warn',
   HTTP_TIMEOUT_MS: '200',
@@ -64,13 +81,35 @@ const report = {
   samples: [],
   faults: [],
   sourceHashes: {},
+  frozenCommit: process.env.SOAK_FROZEN_COMMIT ?? null,
+  snapshot: process.env.SOAK_SNAPSHOT ?? null,
+  ports: { api: apiPort, agent: agentPort, control: controlPort },
   faultFrequencySeconds: faultSeconds,
 };
-for (const name of await readdir('../device/agent'))
-  if (name.endsWith('.mjs'))
-    report.sourceHashes[name] = createHash('sha256')
-      .update(await readFile('../device/agent/' + name))
-      .digest('hex');
+async function sourceHashes() {
+  const hashes = {};
+  async function walk(directory) {
+    for (const entry of await readdir(directory, { withFileTypes: true })) {
+      const file = path.join(directory, entry.name);
+      if (entry.isDirectory()) await walk(file);
+      else
+        hashes[path.relative(path.resolve('..'), file).replaceAll('\\', '/')] = createHash('sha256')
+          .update(await readFile(file))
+          .digest('hex');
+    }
+  }
+  for (const directory of [
+    'src',
+    'scripts',
+    'tests',
+    'prisma/data',
+    '../device/agent',
+    '../device/system',
+  ])
+    await walk(path.resolve(directory));
+  return hashes;
+}
+report.sourceHashes = await sourceHashes();
 const save = () => writeFile(output, JSON.stringify(report, null, 2) + '\n');
 let server,
   browser,
@@ -130,7 +169,7 @@ try {
   });
   for (let i = 0; i < 120; i++) {
     try {
-      if ((await fetch('http://127.0.0.1:8799/health')).ok) break;
+      if ((await fetch(controlBase + '/health')).ok) break;
     } catch {}
     await pause(500);
     if (i === 119) throw new Error('Soak simulation failed to boot');
@@ -141,7 +180,7 @@ try {
   });
   session = await browser.newBrowserCDPSession();
   const page = await browser.newPage();
-  await page.goto('http://127.0.0.1:8798/ekraan');
+  await page.goto('http://127.0.0.1:' + agentPort + '/ekraan');
   await page.waitForFunction(() => window.displayTest.rotations > 0);
   start = performance.now();
   report.startedAt = new Date().toISOString();
@@ -160,7 +199,7 @@ try {
       stopping = true;
       break;
     }
-    const health = await fetch('http://127.0.0.1:8799/health').then((r) => r.json()),
+    const health = await fetch(controlBase + '/health').then((r) => r.json()),
       display = await page.evaluate(() => window.displayTest),
       performanceMetrics = await cdp.send('Performance.getMetrics'),
       processes = await session.send('SystemInfo.getProcessInfo');
@@ -188,16 +227,16 @@ try {
         offlineCache: false,
       };
       report.faults.push(fault);
-      await fetch('http://127.0.0.1:8799/offline', { method: 'POST' });
+      await fetch(controlBase + '/offline', { method: 'POST' });
       fault.offlineCache = await page.evaluate(async () => {
         const status = await fetch('/local/status').then((r) => r.json()),
           response = await fetch('/api/v1/devices/' + status.deviceId + '/feed');
         return response.ok && response.headers.get('X-Hommik-Offline') === 'true';
       });
       await pause(5000);
-      await fetch('http://127.0.0.1:8799/online', { method: 'POST' });
+      await fetch(controlBase + '/online', { method: 'POST' });
       for (let attempt = 0; attempt < 90; attempt++) {
-        const current = await fetch('http://127.0.0.1:8799/health').then((r) => r.json());
+        const current = await fetch(controlBase + '/health').then((r) => r.json());
         if (current.upstreamConnections > health.upstreamConnections) {
           fault.recovered = true;
           fault.upstreamConnectionsAfter = current.upstreamConnections;
@@ -214,6 +253,8 @@ try {
   }
   report.elapsedSeconds = (performance.now() - start) / 1000;
   report.completed24Hours = report.elapsedSeconds >= 86400;
+  report.sourcesUnchanged =
+    JSON.stringify(report.sourceHashes) === JSON.stringify(await sourceHashes());
   report.status = stopping ? 'interrupted' : report.completed24Hours ? 'complete' : 'short-run';
   const warm = report.samples.slice(Math.min(5, Math.floor(report.samples.length / 2))),
     first = warm[0],
@@ -233,8 +274,27 @@ try {
               : last.processes.fileDescriptors - first.processes.fileDescriptors,
         }
       : null;
+  const sampledSeconds = first && last ? (Date.parse(last.at) - Date.parse(first.at)) / 1000 : 0;
+  report.resources = {
+    samples: report.samples.length,
+    peakNodeRssBytes: Math.max(...report.samples.map((sample) => sample.agent.rss)),
+    peakProcessTreeRssBytes: Math.max(...report.samples.map((sample) => sample.processes.rss)),
+    nodeCpuPercentOneCore:
+      sampledSeconds > 0
+        ? ((last.cpu.user + last.cpu.system - first.cpu.user - first.cpu.system) /
+            1e6 /
+            sampledSeconds) *
+          100
+        : null,
+    browserCpuPercentOneCore:
+      sampledSeconds > 0
+        ? ((last.browserCpuSeconds - first.browserCpuSeconds) / sampledSeconds) * 100
+        : null,
+  };
   report.passed =
     report.completed24Hours &&
+    Boolean(report.frozenCommit) &&
+    report.sourcesUnchanged &&
     !stopping &&
     Boolean(last?.display.rotations > 100) &&
     Boolean(last?.upstreamReconnects > 0) &&

@@ -19654,6 +19654,7 @@
                                                 "symbol": { "type": "string" },
                                                 "name_et": { "type": "string" },
                                                 "name_en": { "type": "string" },
+                                                "name_ru": { "type": "string" },
                                                 "price": { "type": ["number", "null"] },
                                                 "currency": { "type": "string" },
                                                 "unit": { "type": "string" },
@@ -19684,6 +19685,7 @@
                                                 "symbol",
                                                 "name_et",
                                                 "name_en",
+                                                "name_ru",
                                                 "price",
                                                 "currency",
                                                 "unit",
@@ -19735,6 +19737,7 @@
                                                 },
                                                 "name_et": { "type": "string" },
                                                 "name_en": { "type": "string" },
+                                                "name_ru": { "type": "string" },
                                                 "unit": { "type": "string" },
                                                 "frequency": {
                                                   "type": "string",
@@ -19764,6 +19767,7 @@
                                                 "id",
                                                 "name_et",
                                                 "name_en",
+                                                "name_ru",
                                                 "unit",
                                                 "frequency",
                                                 "values",
@@ -21670,6 +21674,103 @@
         }
       }
     },
+    "/api/v1/catalog/i18n": {
+      "get": {
+        "summary": "GET /catalog/i18n",
+        "tags": ["catalog"],
+        "parameters": [
+          {
+            "name": "language",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string", "enum": ["et", "en", "ru"] }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "language": { "type": "string", "enum": ["et", "en", "ru"] },
+                    "messages": {
+                      "type": "object",
+                      "propertyNames": { "type": "string" },
+                      "additionalProperties": { "type": "string" }
+                    },
+                    "updatedAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                    },
+                    "stale": { "type": "boolean" }
+                  },
+                  "required": ["language", "messages", "updatedAt", "stale"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation error",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "413": {
+            "description": "Request body too large",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "500": {
+            "description": "Internal error",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "503": {
+            "description": "Upstream unavailable",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/auth/verify-email": {
       "post": {
         "summary": "POST /auth/verify-email",
@@ -22588,7 +22689,7 @@
                         "display": {
                           "type": "object",
                           "properties": {
-                            "language": { "type": "string", "enum": ["et", "en"] },
+                            "language": { "type": "string", "enum": ["et", "en", "ru"] },
                             "theme": { "type": "string", "enum": ["light", "dark", "system"] },
                             "density": { "type": "string", "enum": ["compact", "comfortable"] },
                             "reducedMotion": { "type": "string", "enum": ["system", "on", "off"] },
@@ -22662,7 +22763,7 @@
                             ]
                           }
                         },
-                        "language": { "type": "string", "enum": ["et", "en"] },
+                        "language": { "type": "string", "enum": ["et", "en", "ru"] },
                         "readingHistoryEnabled": { "default": true, "type": "boolean" },
                         "digestEmailEnabled": { "default": false, "type": "boolean" }
                       },
@@ -23179,7 +23280,7 @@
                         "display": {
                           "type": "object",
                           "properties": {
-                            "language": { "type": "string", "enum": ["et", "en"] },
+                            "language": { "type": "string", "enum": ["et", "en", "ru"] },
                             "theme": { "type": "string", "enum": ["light", "dark", "system"] },
                             "density": { "type": "string", "enum": ["compact", "comfortable"] },
                             "reducedMotion": { "type": "string", "enum": ["system", "on", "off"] },
@@ -23253,7 +23354,7 @@
                             ]
                           }
                         },
-                        "language": { "type": "string", "enum": ["et", "en"] },
+                        "language": { "type": "string", "enum": ["et", "en", "ru"] },
                         "readingHistoryEnabled": { "default": true, "type": "boolean" },
                         "digestEmailEnabled": { "default": false, "type": "boolean" }
                       },
@@ -23752,7 +23853,7 @@
                         "display": {
                           "type": "object",
                           "properties": {
-                            "language": { "type": "string", "enum": ["et", "en"] },
+                            "language": { "type": "string", "enum": ["et", "en", "ru"] },
                             "theme": { "type": "string", "enum": ["light", "dark", "system"] },
                             "density": { "type": "string", "enum": ["compact", "comfortable"] },
                             "reducedMotion": { "type": "string", "enum": ["system", "on", "off"] },
@@ -23826,7 +23927,7 @@
                             ]
                           }
                         },
-                        "language": { "type": "string", "enum": ["et", "en"] },
+                        "language": { "type": "string", "enum": ["et", "en", "ru"] },
                         "readingHistoryEnabled": { "default": true, "type": "boolean" },
                         "digestEmailEnabled": { "default": false, "type": "boolean" }
                       },
@@ -24376,6 +24477,8 @@
                           },
                           "name_et": { "type": "string" },
                           "name_en": { "type": "string" },
+                          "name_ru": { "type": "string" },
+                          "description_ru": { "type": "string" },
                           "description_et": { "type": "string" },
                           "description_en": { "type": "string" },
                           "requirements": { "type": "array", "items": { "type": "string" } },
@@ -24385,6 +24488,8 @@
                           "id",
                           "name_et",
                           "name_en",
+                          "name_ru",
+                          "description_ru",
                           "description_et",
                           "description_en",
                           "requirements",
@@ -24484,9 +24589,10 @@
                         "properties": {
                           "id": { "type": "string" },
                           "name_et": { "type": "string" },
-                          "name_en": { "type": "string" }
+                          "name_en": { "type": "string" },
+                          "name_ru": { "type": "string" }
                         },
-                        "required": ["id", "name_et", "name_en"],
+                        "required": ["id", "name_et", "name_en", "name_ru"],
                         "additionalProperties": false
                       }
                     },
@@ -24625,9 +24731,10 @@
                           "id": { "type": "string" },
                           "name_et": { "type": "string" },
                           "name_en": { "type": "string" },
+                          "name_ru": { "type": "string" },
                           "symbols": { "type": "array", "items": { "type": "string" } }
                         },
-                        "required": ["id", "name_et", "name_en", "symbols"],
+                        "required": ["id", "name_et", "name_en", "name_ru", "symbols"],
                         "additionalProperties": false
                       }
                     },
@@ -24724,6 +24831,7 @@
                           "name": { "type": "string" },
                           "billHint_et": { "type": "string" },
                           "billHint_en": { "type": "string" },
+                          "billHint_ru": { "type": "string" },
                           "packages": {
                             "type": "array",
                             "items": {
@@ -24953,7 +25061,14 @@
                             }
                           }
                         },
-                        "required": ["id", "name", "billHint_et", "billHint_en", "packages"],
+                        "required": [
+                          "id",
+                          "name",
+                          "billHint_et",
+                          "billHint_en",
+                          "billHint_ru",
+                          "packages"
+                        ],
                         "additionalProperties": false
                       }
                     },
@@ -25173,6 +25288,7 @@
                           "id": { "type": "string" },
                           "name_et": { "type": "string" },
                           "name_en": { "type": "string" },
+                          "name_ru": { "type": "string" },
                           "bbox": {
                             "type": "array",
                             "prefixItems": [
@@ -25187,7 +25303,7 @@
                           },
                           "zoom": { "type": "number" }
                         },
-                        "required": ["id", "name_et", "name_en", "bbox", "zoom"],
+                        "required": ["id", "name_et", "name_en", "name_ru", "bbox", "zoom"],
                         "additionalProperties": false
                       }
                     },
@@ -25277,6 +25393,12 @@
             "in": "query",
             "required": true,
             "schema": { "type": "number", "minimum": -180, "maximum": 180 }
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string", "enum": ["et", "en", "ru"] }
           }
         ],
         "responses": {
@@ -25746,7 +25868,7 @@
                         "display": {
                           "type": "object",
                           "properties": {
-                            "language": { "type": "string", "enum": ["et", "en"] },
+                            "language": { "type": "string", "enum": ["et", "en", "ru"] },
                             "theme": { "type": "string", "enum": ["light", "dark", "system"] },
                             "density": { "type": "string", "enum": ["compact", "comfortable"] },
                             "reducedMotion": { "type": "string", "enum": ["system", "on", "off"] },
@@ -25820,7 +25942,7 @@
                             ]
                           }
                         },
-                        "language": { "type": "string", "enum": ["et", "en"] },
+                        "language": { "type": "string", "enum": ["et", "en", "ru"] },
                         "readingHistoryEnabled": { "default": true, "type": "boolean" },
                         "digestEmailEnabled": { "default": false, "type": "boolean" }
                       },
@@ -26141,6 +26263,7 @@
                           "id": { "type": "string" },
                           "name_et": { "type": "string" },
                           "name_en": { "type": "string" },
+                          "name_ru": { "type": "string" },
                           "bbox": {
                             "type": "array",
                             "prefixItems": [
@@ -26155,7 +26278,7 @@
                           },
                           "zoom": { "type": "number" }
                         },
-                        "required": ["id", "name_et", "name_en", "bbox", "zoom"],
+                        "required": ["id", "name_et", "name_en", "name_ru", "bbox", "zoom"],
                         "additionalProperties": false
                       }
                     },
@@ -30469,7 +30592,14 @@
       "get": {
         "summary": "GET /signals/central-banks",
         "tags": ["signals"],
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "language",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string", "enum": ["et", "en", "ru"] }
+          }
+        ],
         "responses": {
           "200": {
             "description": "Success",
@@ -30639,6 +30769,7 @@
                           "symbol": { "type": "string" },
                           "name_et": { "type": "string" },
                           "name_en": { "type": "string" },
+                          "name_ru": { "type": "string" },
                           "price": { "type": ["number", "null"] },
                           "currency": { "type": "string" },
                           "unit": { "type": "string" },
@@ -30669,6 +30800,7 @@
                           "symbol",
                           "name_et",
                           "name_en",
+                          "name_ru",
                           "price",
                           "currency",
                           "unit",
@@ -30910,6 +31042,7 @@
                           },
                           "name_et": { "type": "string" },
                           "name_en": { "type": "string" },
+                          "name_ru": { "type": "string" },
                           "unit": { "type": "string" },
                           "frequency": { "type": "string", "enum": ["month", "quarter"] },
                           "values": {
@@ -30936,6 +31069,7 @@
                           "id",
                           "name_et",
                           "name_en",
+                          "name_ru",
                           "unit",
                           "frequency",
                           "values",
@@ -33833,7 +33967,7 @@
                           "name": { "type": "string" },
                           "feedUrl": { "type": "string" },
                           "active": { "type": "boolean" },
-                          "language": { "type": "string", "enum": ["et", "en"] },
+                          "language": { "type": "string", "enum": ["et", "en", "ru"] },
                           "region": { "type": "string", "enum": ["ee", "world"] },
                           "category": {
                             "type": "string",
@@ -34683,7 +34817,7 @@
                         "properties": {
                           "id": { "type": "string" },
                           "name": { "type": "string" },
-                          "language": { "type": "string", "enum": ["et", "en"] },
+                          "language": { "type": "string", "enum": ["et", "en", "ru"] },
                           "region": { "type": "string", "enum": ["ee", "world"] },
                           "category": {
                             "type": "string",
@@ -35720,7 +35854,13 @@
         "summary": "GET /weather",
         "tags": ["weather"],
         "parameters": [
-          { "name": "city", "in": "query", "required": false, "schema": { "type": "string" } }
+          { "name": "city", "in": "query", "required": false, "schema": { "type": "string" } },
+          {
+            "name": "language",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string", "enum": ["et", "en", "ru"] }
+          }
         ],
         "responses": {
           "200": {
@@ -35993,6 +36133,12 @@
             "in": "query",
             "required": true,
             "schema": { "type": "string", "minLength": 1, "maxLength": 260 }
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string", "enum": ["et", "en", "ru"] }
           }
         ],
         "responses": {
@@ -36236,7 +36382,14 @@
       "get": {
         "summary": "GET /cities",
         "tags": ["cities"],
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "language",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string", "enum": ["et", "en", "ru"] }
+          }
+        ],
         "responses": {
           "200": {
             "description": "Success",
@@ -38211,6 +38364,12 @@
               "format": "date",
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
             }
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string", "enum": ["et", "en", "ru"] }
           }
         ],
         "responses": {
@@ -39480,7 +39639,7 @@
                     "display": {
                       "type": "object",
                       "properties": {
-                        "language": { "type": "string", "enum": ["et", "en"] },
+                        "language": { "type": "string", "enum": ["et", "en", "ru"] },
                         "theme": { "type": "string", "enum": ["light", "dark", "system"] },
                         "density": { "type": "string", "enum": ["compact", "comfortable"] },
                         "reducedMotion": { "type": "string", "enum": ["system", "on", "off"] },
@@ -39554,7 +39713,7 @@
                         ]
                       }
                     },
-                    "language": { "type": "string", "enum": ["et", "en"] },
+                    "language": { "type": "string", "enum": ["et", "en", "ru"] },
                     "readingHistoryEnabled": { "default": true, "type": "boolean" },
                     "digestEmailEnabled": { "default": false, "type": "boolean" }
                   },
@@ -39968,7 +40127,7 @@
                     "display": {
                       "type": "object",
                       "properties": {
-                        "language": { "type": "string", "enum": ["et", "en"] },
+                        "language": { "type": "string", "enum": ["et", "en", "ru"] },
                         "theme": { "type": "string", "enum": ["light", "dark", "system"] },
                         "density": { "type": "string", "enum": ["compact", "comfortable"] },
                         "reducedMotion": { "type": "string", "enum": ["system", "on", "off"] },
@@ -40042,7 +40201,7 @@
                         ]
                       }
                     },
-                    "language": { "type": "string", "enum": ["et", "en"] },
+                    "language": { "type": "string", "enum": ["et", "en", "ru"] },
                     "readingHistoryEnabled": { "default": true, "type": "boolean" },
                     "digestEmailEnabled": { "default": false, "type": "boolean" }
                   },

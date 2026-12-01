@@ -1,0 +1,60 @@
+{
+  "verifiedAt": "2026-12-01T19:56:32.852Z",
+  "rows": [
+    {
+      "id": "err-ru",
+      "url": "https://rus.err.ee/rss",
+      "status": 200,
+      "contentType": "application/xml; charset=utf-8",
+      "bytes": 49693,
+      "xml": true,
+      "items": 50
+    },
+    {
+      "id": "postimees-ru",
+      "url": "https://rus.postimees.ee/rss",
+      "status": 200,
+      "contentType": "application/xml; charset=utf-8",
+      "bytes": 29721,
+      "xml": true,
+      "items": 25
+    },
+    {
+      "id": "delfi-ru",
+      "url": "https://rus.delfi.ee/rss",
+      "status": 404,
+      "contentType": "application/json",
+      "bytes": 192,
+      "xml": false,
+      "items": 0
+    },
+    {
+      "id": "delfi-ru-rssphp",
+      "url": "https://rus.delfi.ee/rss.php",
+      "status": 404,
+      "contentType": "application/json",
+      "bytes": 208,
+      "xml": false,
+      "items": 0
+    },
+    {
+      "id": "delfi-ru-feed",
+      "url": "https://rus.delfi.ee/misc/export/rss.php",
+      "status": 404,
+      "contentType": "application/json",
+      "bytes": 256,
+      "xml": false,
+      "items": 0
+    },
+    {
+      "id": "delfi-ru-official-exporter",
+      "url": "https://api.delfi.ee/content-api-feed-exporter/v1/xml?channel[]=077cea2d-2055-11ec-9724-0242c0a88502",
+      "status": 200,
+      "contentType": "application/xml; charset=utf-8",
+      "bytes": 344938,
+      "xml": true,
+      "items": 50,
+      "discovery": "Official public channel configuration identifies Delfi RUS / rudelfi / ru and this UUID"
+    }
+  ]
+}

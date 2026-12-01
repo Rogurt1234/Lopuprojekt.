@@ -1,3 +1,4 @@
+import { localizedCity } from '../lib/localization.js';
 import { Prisma } from '@prisma/client';
 import { db } from '../db/client.js';
 import { databaseWrite } from '../db/write.js';
@@ -126,7 +127,11 @@ export async function normalizePreferences(
   if (!city) throw new AppError(400, 'INVALID_CITY', 'Choose a supported city.');
   if (patch.city) {
     const c = preferencesSchema.shape.city.parse(patch.city);
-    if (c.name !== city.name || c.lat !== city.lat || c.lon !== city.lon)
+    if (
+      ![city.name, localizedCity(city, 'ru').name].includes(c.name) ||
+      c.lat !== city.lat ||
+      c.lon !== city.lon
+    )
       throw new AppError(400, 'INVALID_CITY', 'Choose a canonical city.');
   }
   if (!merged.location.useGeolocation) {
@@ -153,6 +158,7 @@ export async function normalizePreferences(
   merged.language = merged.display.language;
   merged.digestEmailEnabled =
     merged.notifications.digest.enabled && merged.notifications.digest.channel === 'email';
+  merged.city = localizedCity(city, merged.language);
   return preferencesDocumentSchema.parse(merged);
 }
 export async function getPreferences(userId?: string): Promise<PreferencesDocument> {
@@ -178,6 +184,7 @@ export async function getPreferences(userId?: string): Promise<PreferencesDocume
     ...energySettingsSchema.parse(row.energy ?? defaultEnergy),
     paysForElectricity: merged.energy.paysForElectricity,
   };
+  merged.city = localizedCity(row.city, merged.language);
   return merged;
 }
 export async function persistPreferences(userId: string, document: PreferencesDocument) {

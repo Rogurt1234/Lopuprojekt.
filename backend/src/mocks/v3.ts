@@ -3,7 +3,7 @@ import { Prisma } from '@prisma/client';
 import { db } from '../db/client.js';
 import { config } from '../config.js';
 import { writeCache } from '../services/cache.js';
-import { geotagArticle, backfillGeotags } from '../services/geotagging.js';
+import { GEOTAG_VERSION, geotagArticle, backfillGeotags } from '../services/geotagging.js';
 import { clusterStories } from '../services/stories.js';
 import { synchronizeEvents, eventById } from '../services/events.js';
 import { publishStream, publishPriceTick } from '../services/stream.js';
@@ -163,7 +163,7 @@ export async function loadV3Fixtures() {
           primaryCountry: geo.primaryCountry,
           mentionedCountries: geo.mentionedCountries,
           location: geo.location ?? Prisma.DbNull,
-          geoVersion: 2,
+          geoVersion: GEOTAG_VERSION,
         };
       await db.article.upsert({ where: { id }, create: { id, ...data }, update: data });
     }
@@ -189,7 +189,7 @@ export async function loadV3Fixtures() {
       primaryCountry: geo.primaryCountry,
       mentionedCountries: geo.mentionedCountries,
       location: geo.location ?? Prisma.DbNull,
-      geoVersion: 2,
+      geoVersion: GEOTAG_VERSION,
     },
     update: { publishedAt: now.minus({ minutes: 20 }).toJSDate() },
   });

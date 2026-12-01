@@ -1,3 +1,4 @@
+import type { Language } from '../../lib/localization.js';
 import { z } from 'zod';
 import { DateTime } from 'luxon';
 import { parse } from 'csv-parse/sync';
@@ -133,7 +134,33 @@ const definitions = [
     meetingSourceUrl: 'https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates',
   },
 ];
-export async function centralBanks() {
+const bankLabels: Record<string, readonly [string, string, string]> = {
+  ecb: ['Euroopa Keskpank', 'European Central Bank', 'Европейский центральный банк'],
+  fed: ['USA Föderaalreserv', 'Federal Reserve', 'Федеральная резервная система США'],
+  boe: ['Inglismaa Pank', 'Bank of England', 'Банк Англии'],
+};
+const rateLabels: Record<string, readonly [string, string, string]> = {
+  deposit: ['Hoiustamise püsivõimalus', 'Deposit facility', 'Депозитная ставка'],
+  refinancing: [
+    'Põhilised refinantseerimisoperatsioonid',
+    'Main refinancing operations',
+    'Основная ставка рефинансирования',
+  ],
+  marginal: ['Laenamise püsivõimalus', 'Marginal lending facility', 'Предельная кредитная ставка'],
+  'target-lower': [
+    'Sihtvahemiku alampiir',
+    'Federal funds target lower bound',
+    'Нижняя граница целевого диапазона',
+  ],
+  'target-upper': [
+    'Sihtvahemiku ülempiir',
+    'Federal funds target upper bound',
+    'Верхняя граница целевого диапазона',
+  ],
+  'bank-rate': ['Põhiintressimäär', 'Bank Rate', 'Ключевая ставка'],
+};
+export async function centralBanks(language: Language = 'et') {
+  const index = language === 'et' ? 0 : language === 'en' ? 1 : 2;
   const banks = await Promise.all(
     definitions.map(async (definition) => {
       const result = await provider(
@@ -183,8 +210,11 @@ export async function centralBanks() {
       );
       return {
         id: definition.id,
-        name: definition.name,
-        rates: result.data?.rates ?? [],
+        name: bankLabels[definition.id]![index],
+        rates: (result.data?.rates ?? []).map((rate) => ({
+          ...rate,
+          name: rateLabels[rate.id]?.[index] ?? rate.name,
+        })),
         nextMeeting: result.data?.nextMeeting ?? null,
         meetingSourceUrl: definition.meetingSourceUrl,
         source: definition.name,

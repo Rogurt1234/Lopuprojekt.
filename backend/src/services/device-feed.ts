@@ -38,7 +38,7 @@ export async function deviceFeed(device: Device) {
         select: { revision: true },
       }),
       feedRevision = await deviceFeedRevision(ownerId),
-      cacheKey = `v10-digest:${device.generation}:${settings.revision}:${revision.revision}:${marketPolicyId()}:${feedRevision}`,
+      cacheKey = `v10-russian:${device.generation}:${settings.revision}:${revision.revision}:${marketPolicyId()}:${feedRevision}`,
       old = await db.devicePlan.findFirst({
         where: {
           deviceId: device.id,
@@ -229,7 +229,7 @@ export async function deviceFeed(device: Device) {
           ),
         }),
       },
-      { type: 'calendar', panel: null, load: () => calendarToday() },
+      { type: 'calendar', panel: null, load: () => calendarToday(undefined, preferences.language) },
       {
         type: 'digest',
         panel: 'digest',
@@ -240,7 +240,11 @@ export async function deviceFeed(device: Device) {
         type: 'signals',
         panel: 'signals',
         load: async () => {
-          const r = await Promise.allSettled([centralBanks(), commodities(), macro('ee')]);
+          const r = await Promise.allSettled([
+            centralBanks(preferences.language),
+            commodities(),
+            macro('ee'),
+          ]);
           return {
             centralBanks: r[0].status === 'fulfilled' ? r[0].value : null,
             commodities: r[1].status === 'fulfilled' ? r[1].value : null,

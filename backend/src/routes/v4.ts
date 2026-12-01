@@ -1,3 +1,4 @@
+import { requestLanguage } from '../lib/localization.js';
 import { Router } from 'express';
 import { z } from 'zod';
 import { requireUser } from '../middleware/auth.js';
@@ -66,8 +67,8 @@ v4Router.get('/countries/:iso2', async (req, res) => {
     .parse(req.query);
   res.json(await countryPage(id(req.params.iso2), req.user?.id, language));
 });
-v4Router.get('/signals/central-banks', async (_req, res) => {
-  res.json(await centralBanks());
+v4Router.get('/signals/central-banks', async (req, res) => {
+  res.json(await centralBanks(requestLanguage(req, res)));
 });
 v4Router.get('/signals/commodities', async (_req, res) => {
   res.json(await commodities());

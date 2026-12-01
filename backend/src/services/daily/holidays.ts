@@ -1,6 +1,6 @@
 import { DateTime } from 'luxon';
 import { holidaysForYear } from '../calendar.js';
-const russian: Record<string, string> = {
+export const russianHolidays: Record<string, string> = {
   Uusaasta: 'Новый год',
   Iseseisvuspäev: 'День независимости',
   Kevadpüha: 'Праздник весны',
@@ -21,7 +21,7 @@ export function publicHolidays(
   return {
     year,
     holidays: holidaysForYear(year).map((row) => {
-      const name_ru = russian[row.name] ?? row.name;
+      const name_ru = russianHolidays[row.name] ?? row.name;
       return {
         date: row.date,
         name: language === 'et' ? row.name : language === 'en' ? row.nameEn : name_ru,

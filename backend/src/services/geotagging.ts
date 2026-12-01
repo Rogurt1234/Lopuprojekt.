@@ -1,4 +1,6 @@
 import { databaseWrite } from '../db/write.js';
+import { russianPlaceForms, russianCountryAliases } from '../lib/russian-place-forms.js';
+export const GEOTAG_VERSION = 3;
 import { Prisma } from '@prisma/client';
 import { z } from 'zod';
 import { db } from '../db/client.js';
@@ -8,6 +10,7 @@ type Country = {
   iso2: string;
   nameEn: string;
   nameEt: string;
+  nameRu?: string;
   lat: number;
   lon: number;
   aliases: unknown;
@@ -17,6 +20,7 @@ type Country = {
 type City = {
   name: string;
   nameEt: string;
+  nameRu?: string;
   countryIso2: string;
   lat: number;
   lon: number;
@@ -67,6 +71,8 @@ export function createGeotagger(countries: readonly Country[], cities: readonly 
     'esse',
   ];
   for (const country of countries) {
+    for (const name of [country.nameRu ?? '', ...(russianCountryAliases[country.iso2] ?? [])])
+      for (const alias of russianPlaceForms(name)) add(alias, country.iso2, 'country');
     for (const alias of [...list(country.aliases), country.nameEn, country.nameEt])
       add(alias, country.iso2, 'country');
     for (const suffix of suffixes) add(country.nameEt + suffix, country.iso2, 'country');
@@ -82,7 +88,13 @@ export function createGeotagger(countries: readonly Country[], cities: readonly 
     }
   }
   for (const city of cities)
-    for (const alias of [...list(city.aliases), city.name, city.nameEt]) {
+    for (const alias of [
+      ...list(city.aliases),
+      city.name,
+      city.nameEt,
+      ...russianPlaceForms(city.nameRu ?? ''),
+      ...(city.name === 'Tallinn' ? russianPlaceForms('Таллинн') : []),
+    ]) {
       add(alias, city.countryIso2, 'city', city);
       for (const suffix of ['s', 'as', 'is', 'st', 'ast', 'ist', 'sse', 'asse', 'isse', 'ga'])
         add(alias + suffix, city.countryIso2, 'city', city);
@@ -95,6 +107,18 @@ export function createGeotagger(countries: readonly Country[], cities: readonly 
         );
     function allowed(entry: Alias) {
       const alias = normal(entry.raw);
+      if (
+        entry.kind === 'city' &&
+        alias.startsWith('вашингтон') &&
+        /(?:джордж|дензел|керри|букер т) вашингтон/u.test(context)
+      )
+        return false;
+      if (
+        entry.iso2 === 'CG' &&
+        /(?:демократическ\p{L}* республик\p{L}* конго|др конго)/u.test(context)
+      )
+        return false;
+      if (entry.iso2 === 'TD' && /чад (?:мюррей|смiт|смит)/u.test(context)) return false;
       if (
         alias === 'american' &&
         /\b(south american|latin american|central american)\b/.test(context)
@@ -235,18 +259,20 @@ export function createGeotagger(countries: readonly Country[], cities: readonly 
         const next = tokens.slice(match.end, match.end + 5).join(' '),
           prefix = tokens.slice(0, match.start).join(' ');
         const active =
-          /^(?:s |government |parliament |president |minister |king |valitsus |parlament |president |kuningas )?(?:closes?|opens?|rejects?|accuses?|attacks?|signs?|sends?|warns?|condemns?|approves?|announces?|says?|said|demands?|raises?|launches?|reports?|meets?|hosts?|sulgeb|avab|süüdistab|teatab|ütleb|kinnitab|kiidab|toetab|nõuab|закрыва|заяв|обвин|открыва)/u.test(
+          /^(?:s |government |parliament |president |minister |king |valitsus |parlament |president |kuningas |правительство |парламент |президент |министр )?(?:closes?|opens?|rejects?|accuses?|attacks?|signs?|sends?|warns?|condemns?|approves?|announces?|says?|said|demands?|raises?|launches?|reports?|meets?|hosts?|sulgeb|avab|süüdistab|teatab|ütleb|kinnitab|kiidab|toetab|nõuab|закры|заяв|обвин|откры|сообщ|говор|одобр|отверг|подпис|атак|предупред|объяв|треб|постав)/u.test(
             next,
           );
         const subject =
           inTitle &&
           match.start <= 3 &&
-          !/^(?:in|at|near|outside|from|to|of|during)\b/.test(prefix) &&
+          !/^(?:in|at|near|outside|from|to|of|during|в|во|на|из|под|у|около|с|со|для)(?:\s|$)/u.test(
+            prefix,
+          ) &&
           active;
         const metonym =
           subject &&
           match.entry.city?.isCapital &&
-          /^(?:s )?(?:says?|said|warns?|rejects?|accuses?|condemns?|demands?|teatab|ütleb|kinnitab|nõuab|süüdistab|заяв|обвин)/u.test(
+          /^(?:s )?(?:says?|said|warns?|rejects?|accuses?|condemns?|demands?|teatab|ütleb|kinnitab|nõuab|süüdistab|заяв|обвин|сообщ|говор|предупред|объяв|треб)/u.test(
             next,
           );
         hit(match.entry.iso2, score, inTitle, subject ? 10 - match.start : 0);
@@ -311,7 +337,7 @@ export async function geotagArticle(title: string, summary: string) {
 }
 export async function backfillGeotags() {
   const rows = await db.article.findMany({
-    where: { geoVersion: { lt: 2 } },
+    where: { geoVersion: { lt: GEOTAG_VERSION } },
     select: { id: true, title: true, summary: true },
   });
   for (const row of rows) {
@@ -319,7 +345,7 @@ export async function backfillGeotags() {
     await databaseWrite(() =>
       db.article.update({
         where: { id: row.id },
-        data: { ...geo, location: geo.location ?? Prisma.DbNull, geoVersion: 2 },
+        data: { ...geo, location: geo.location ?? Prisma.DbNull, geoVersion: GEOTAG_VERSION },
       }),
     );
   }

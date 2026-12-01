@@ -24,10 +24,17 @@ export const presetSchema = o({
   id: s,
   name_et: s,
   name_en: s,
+  name_ru: s,
   bbox: bboxSchema,
   zoom: z.number(),
 });
 export const v6Endpoints: Endpoint[] = [
+  {
+    method: 'get',
+    path: '/catalog/i18n',
+    query: o({ language: z.enum(['et', 'en', 'ru']).optional() }),
+    response: o({ language: z.enum(['et', 'en', 'ru']), messages: z.record(s, s), ...meta }),
+  },
   {
     method: 'post',
     path: '/auth/verify-email',
@@ -88,6 +95,8 @@ export const v6Endpoints: Endpoint[] = [
           id: panelSchema,
           name_et: s,
           name_en: s,
+          name_ru: s,
+          description_ru: s,
           description_et: s,
           description_en: s,
           requirements: z.array(s),
@@ -101,7 +110,7 @@ export const v6Endpoints: Endpoint[] = [
     method: 'get',
     path: '/catalog/news',
     response: o({
-      categories: z.array(o({ id: s, name_et: s, name_en: s })),
+      categories: z.array(o({ id: s, name_et: s, name_en: s, name_ru: s })),
       sources: z.array(
         o({
           id: s,
@@ -121,7 +130,7 @@ export const v6Endpoints: Endpoint[] = [
     method: 'get',
     path: '/catalog/markets/presets',
     response: o({
-      presets: z.array(o({ id: s, name_et: s, name_en: s, symbols: z.array(s) })),
+      presets: z.array(o({ id: s, name_et: s, name_en: s, name_ru: s, symbols: z.array(s) })),
       ...meta,
     }),
   },
@@ -130,7 +139,14 @@ export const v6Endpoints: Endpoint[] = [
     path: '/catalog/energy',
     response: o({
       operators: z.array(
-        o({ id: s, name: s, billHint_et: s, billHint_en: s, packages: z.array(networkSchema) }),
+        o({
+          id: s,
+          name: s,
+          billHint_et: s,
+          billHint_en: s,
+          billHint_ru: s,
+          packages: z.array(networkSchema),
+        }),
       ),
       components: z.array(componentSchema),
       ...meta,
@@ -147,6 +163,7 @@ export const v6Endpoints: Endpoint[] = [
     query: o({
       lat: z.coerce.number().min(-90).max(90),
       lon: z.coerce.number().min(-180).max(180),
+      language: z.enum(['et', 'en', 'ru']).optional(),
     }),
     response: o({ city: citySchema, timezone: s, distanceKm: z.number(), ...meta }),
   },

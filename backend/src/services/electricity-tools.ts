@@ -6,6 +6,7 @@ import { priceUnits } from './electricity-pricing.js';
 import { ZONE, localDate } from '../lib/time.js';
 import { deliverNotification } from './delivery.js';
 import { Prisma } from '@prisma/client';
+import { getPreferences } from './preferences.js';
 
 export function costWindow(
   prices: readonly PriceSlot[],
@@ -141,6 +142,7 @@ export async function checkPriceAlerts() {
   if (!data.available || data.stale) return;
   const alerts = await db.priceAlert.findMany({ where: { enabled: true } });
   for (const alert of alerts) {
+    const language = (await getPreferences(alert.userId)).language;
     const personal = await getElectricity('tomorrow', alert.userId);
     const cheapest = personal.prices
       .filter((slot) => slot.finalCentsKwh <= alert.thresholdCentsKwhWithVat)
@@ -157,8 +159,13 @@ export async function checkPriceAlerts() {
           userId: alert.userId,
           alertId: alert.id,
           deliveryDate,
-          title: 'Soodne elektrihind',
-          body: `${DateTime.fromISO(cheapest.from).setZone(ZONE).toFormat('dd.MM HH:mm')}: ${cheapest.finalCentsKwh.toFixed(2)} s/kWh (lõpphind, käibemaksuga)`,
+          title:
+            language === 'ru'
+              ? 'Низкая цена электричества'
+              : language === 'en'
+                ? 'Low electricity price'
+                : 'Soodne elektrihind',
+          body: `${DateTime.fromISO(cheapest.from).setZone(ZONE).toFormat('dd.MM HH:mm')}: ${cheapest.finalCentsKwh.toFixed(2)} ${language === 'ru' ? 'евроцента/кВт·ч (итоговая цена с НДС)' : language === 'en' ? 'EUR cents/kWh (final price, VAT included)' : 's/kWh (lõpphind, käibemaksuga)'}`,
         },
       });
       await deliverNotification(notification);

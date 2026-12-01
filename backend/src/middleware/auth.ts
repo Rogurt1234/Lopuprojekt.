@@ -22,14 +22,21 @@ const cookieOptions = {
   secure: config.NODE_ENV === 'production',
   path: '/api/v1',
 };
-export const authenticate: RequestHandler = async (req, _res, next) => {
+export const authenticate: RequestHandler = async (req, res, next) => {
   const token: unknown = (req.cookies as Record<string, unknown> | undefined)?.[COOKIE];
   if (typeof token === 'string' && /^[a-f0-9]{64}$/.test(token)) {
     const session = await db.session.findUnique({
       where: { id: digest(token) },
       include: {
         user: {
-          select: { id: true, email: true, displayName: true, role: true, emailVerified: true },
+          select: {
+            id: true,
+            email: true,
+            displayName: true,
+            role: true,
+            emailVerified: true,
+            preferences: { select: { language: true } },
+          },
         },
       },
     });
@@ -42,6 +49,7 @@ export const authenticate: RequestHandler = async (req, _res, next) => {
       req.role =
         session.user.role === 'admin' && !session.user.emailVerified ? 'user' : session.user.role;
       req.sessionId = session.id;
+      res.locals.language = session.user.preferences?.language;
     }
   }
   next();

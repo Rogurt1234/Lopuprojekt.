@@ -84,7 +84,7 @@ describe('public API contract', () => {
             .object({
               id: z.string(),
               name: z.string(),
-              language: z.enum(['et', 'en']),
+              language: z.enum(['et', 'en', 'ru']),
               region: z.string(),
               category: z.string(),
             })

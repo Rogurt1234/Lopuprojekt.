@@ -17,6 +17,8 @@ import { publishStream } from './stream.js';
 import { deliverNotification } from './delivery.js';
 import { singleFlight } from './cache.js';
 import { aurora } from './daily/nature.js';
+import { getPreferences } from './preferences.js';
+import { message } from '../lib/localization.js';
 export const serializeRule = (rule: AlertRule) =>
   ruleSchema.parse({
     id: rule.id,
@@ -128,13 +130,14 @@ const normalized = (text: string) =>
 async function candidates(rule: AlertRule): Promise<RuleCandidate[]> {
   const parsed = await checkedParams(rule.type, rule.params),
     now = new Date();
+  const language = (await getPreferences(rule.userId)).language;
   if (parsed.type === 'aurora') {
     const data = await aurora();
     if (data.stale || !data.current) return [];
     return [
       {
         key: 'aurora',
-        title: 'Kp',
+        title: message('alert.aurora', language),
         body: `Kp ${data.current.kp}`,
         severity: Math.round((data.current.kp / 9) * 100),
         matched: data.current.kp >= parsed.params.thresholdKp,
@@ -171,8 +174,8 @@ async function candidates(rule: AlertRule): Promise<RuleCandidate[]> {
     return [
       {
         key: 'electricity',
-        title: 'Elektrihinna teavitus / Electricity price alert',
-        body: `${value.toFixed(2)} EUR cents/kWh (VAT included)`,
+        title: message('alert.electricity', language),
+        body: `${value.toFixed(2)} ${language === 'ru' ? 'евроцента/кВт·ч (с НДС)' : language === 'et' ? 's/kWh (käibemaksuga)' : 'EUR cents/kWh (VAT included)'}`,
         severity: 100,
         matched: priceMatches(value, params.threshold, params.direction),
         data: { finalCentsKwh: value, from: power.current.from, to: power.current.to },
@@ -187,7 +190,7 @@ async function candidates(rule: AlertRule): Promise<RuleCandidate[]> {
     return [
       {
         key: `interconnector:${link.id}`,
-        title: `${link.name}: ${link.status}`,
+        title: `${link.name}: ${message('connector.' + link.status, language)}`,
         body: link.statusBasis,
         severity: link.status === 'outage' ? 100 : link.status === 'reduced' ? 60 : 0,
         matched: link.status !== 'normal' && parsed.params.statuses.includes(link.status),

@@ -31,7 +31,7 @@
     "test:coverage": "node scripts/test.mjs --coverage",
     "lint": "npm run format:check && tsc --noEmit",
     "test:unit": "vitest run tests/electricity.test.ts tests/rss.test.ts",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsx scripts/check-localization.ts",
     "format:check": "prettier --check src tests scripts prisma/seed.ts prisma/demo.ts README.md PR_NOTES.md V7_NOTES.md V8_NOTES.md REVIEW.md SECURITY.md API_EXAMPLES.md openapi.json package.json tsconfig.json tsconfig.build.json vitest.config.ts ../CONTRACT.md ../docker-compose.yml ../.github/workflows/backend.yml ../FORECAST.md ../FRONTEND-TODO.md ../forecast/README.md V10_NOTES.md ../DATA-SOURCES.md",
     "test:e2e": "node scripts/e2e.mjs",
     "soak": "node scripts/soak.mjs",

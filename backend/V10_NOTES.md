@@ -1,5 +1,13 @@
 # V10 review corrections
 
+## Part 2.11 completed
+
+Russian is accepted for account, onboarding and display preferences independently of news-language choices. Added the documented `/catalog/i18n` dictionary with an AST-checked inventory of 175 backend error codes and translated status/component labels. Error envelopes retain their codes/statuses and select explicit language, account language or Accept-Language. Catalog features, categories, presets, energy hints, signals, city/weather/day responses and owned notification/estimate text now have Russian labels. Existing place, event narration, country, digest and forecast templates retain their Russian support; quoted publisher/agency text stays original.
+
+Added the three verified Russian Estonian feeds, corrected Delfi's dead legacy URL to its current official exporter, and mapped language variants to their parent outlets. Health probes returned 200 with ERR 50/Postimees 25/Delfi 50 items. Reuse restrictions remain explicit in DATA-SOURCES.md. Geotag version 3 uses seeded Russian country/city names, conservative case forms and demonyms, headline actors, capital metonyms and person exclusions. Thirty-six new Cyrillic cases cover these rules; an Israel soft-sign inflection failure was caught and fixed. Mock mode has explicit Russian catalog expectations and Russian sample headlines; no fixtures enter real mode.
+
+Validation: the corrected Russian/device/existing-feature SQLite run passed 63 tests; Russian plus existing geography passed 87 tests on PostgreSQL 17. The earlier six-suite run passed 102/103 before the corrected inflection; all remaining old suites in that run passed. Full Part 2 qualification follows this item.
+
 Scope: backend and device software only. Part 1 must pass before Part 2 implementation begins. Contracts are updated before endpoint changes, fixtures stay explicit, and every numbered item has its own commit. Existing untracked frontend and preserved v8 daily-life preparation are not staged.
 
 | Part 1 item         | Investigation / required result                                                                                                                                                                                                |

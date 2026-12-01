@@ -27,7 +27,7 @@ const warningSchema = z.object({
   to: z.string().nullable(),
   severity: z.string(),
 });
-export function parseWarnings(xml: string, language: 'et' | 'en') {
+export function parseWarnings(xml: string, language: 'et' | 'en' | 'ru') {
   if (/<!DOCTYPE|<!ENTITY/i.test(xml)) throw new Error('Unsafe warning XML');
   const parsed: unknown = new XMLParser({ parseTagValue: false, processEntities: false }).parse(
     xml,
@@ -72,7 +72,7 @@ export function parseWarnings(xml: string, language: 'et' | 'en') {
 }
 export async function weatherExtras(
   city: City,
-  language: 'et' | 'en',
+  language: 'et' | 'en' | 'ru',
   sun: { sunrise: string; sunset: string },
 ) {
   const results = await Promise.allSettled([

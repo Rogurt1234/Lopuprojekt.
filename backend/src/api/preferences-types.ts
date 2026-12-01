@@ -66,7 +66,7 @@ export const preferencesDocumentSchema = o({
     digest: o({ enabled: z.boolean(), time, channel: z.enum(['email', 'push', 'in-app']) }),
   }),
   display: o({
-    language: z.enum(['et', 'en']),
+    language: z.enum(['et', 'en', 'ru']),
     theme: z.enum(['light', 'dark', 'system']),
     density: z.enum(['compact', 'comfortable']),
     reducedMotion: z.enum(['system', 'on', 'off']),

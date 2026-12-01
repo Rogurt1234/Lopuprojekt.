@@ -666,6 +666,12 @@ curl -i -X GET 'http://localhost:3001/api/v1/media/WEBP_SHA256.webp'
 curl -i -X GET 'http://localhost:3001/api/v1/s/SHORT_CODE'
 ```
 
+## GET /api/v1/catalog/i18n
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/catalog/i18n'
+```
+
 ## POST /api/v1/auth/verify-email
 
 ```sh

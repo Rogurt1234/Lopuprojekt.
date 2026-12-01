@@ -30,15 +30,20 @@ export async function loadFixtures() {
       const data = {
         sourceId: source.id,
         guid: id,
-        title: [
-          `${source.name}: Eesti taastuvenergia tootmine kasvas`,
-          `${source.name}: Tallinnas avatakse uus trammiliin`,
-          `${source.name}: Euroopa turud alustasid päeva tõusuga`,
-          `${source.name}: Tartu teadlased tutvustavad uut uuringut`,
-          `${source.name}: Nädalavahetuse kultuurisündmused`,
-        ][index]!,
+        title:
+          source.language === 'ru'
+            ? `${source.name}: ${['В Эстонии выросло производство возобновляемой энергии', 'В Таллине откроют новую трамвайную линию', 'Европейские рынки начали день ростом', 'Учёные Тарту представили новое исследование', 'Культурные события выходных'][index]}`
+            : [
+                `${source.name}: Eesti taastuvenergia tootmine kasvas`,
+                `${source.name}: Tallinnas avatakse uus trammiliin`,
+                `${source.name}: Euroopa turud alustasid päeva tõusuga`,
+                `${source.name}: Tartu teadlased tutvustavad uut uuringut`,
+                `${source.name}: Nädalavahetuse kultuurisündmused`,
+              ][index]!,
         summary:
-          'Arendusrežiimi näidisartikkel Hommiku uudisvoo, filtrite ja salvestamise katsetamiseks.',
+          source.language === 'ru'
+            ? 'Пример статьи для проверки ленты, фильтров и сохранения в режиме разработки.'
+            : 'Arendusrežiimi näidisartikkel Hommiku uudisvoo, filtrite ja salvestamise katsetamiseks.',
         url: `https://example.com/hommik/${id}`,
         imageUrl: null,
         topic: ['business', 'estonia', 'business', 'science', 'culture'][index]!,

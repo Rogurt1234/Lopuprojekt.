@@ -13,6 +13,31 @@ export const DEFAULT_WATCHLIST = INSTRUMENTS.filter((item) => item.active).map(
 );
 export const SOURCES = [
   {
+    id: 'err-ru',
+    name: 'ERR на русском',
+    feedUrl: 'https://rus.err.ee/rss',
+    language: 'ru',
+    region: 'ee',
+    category: 'world',
+  },
+  {
+    id: 'postimees-ru',
+    name: 'Postimees на русском',
+    feedUrl: 'https://rus.postimees.ee/rss',
+    language: 'ru',
+    region: 'ee',
+    category: 'world',
+  },
+  {
+    id: 'delfi-ru',
+    name: 'Delfi RUS',
+    feedUrl:
+      'https://api.delfi.ee/content-api-feed-exporter/v1/xml?channel[]=077cea2d-2055-11ec-9724-0242c0a88502',
+    language: 'ru',
+    region: 'ee',
+    category: 'world',
+  },
+  {
     id: 'the-hindu',
     name: 'The Hindu World',
     feedUrl: 'https://www.thehindu.com/news/international/feeder/default.rss',

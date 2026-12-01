@@ -1,6 +1,8 @@
 import { DateTime } from 'luxon';
 import { db } from '../db/client.js';
 import { ZONE, localDate } from '../lib/time.js';
+import type { Language } from '../lib/localization.js';
+import { russianHolidays } from './daily/holidays.js';
 export function easterSunday(year: number) {
   const a = year % 19,
     b = Math.floor(year / 100),
@@ -50,7 +52,7 @@ export async function seedHolidays(year: number) {
   for (const item of holidaysForYear(year))
     await db.holiday.upsert({ where: { date: item.date }, create: item, update: item });
 }
-export async function calendarToday(date = localDate()) {
+export async function calendarToday(date = localDate(), language: Language = 'et') {
   const year = Number(date.slice(0, 4));
   await seedHolidays(year);
   await seedHolidays(year + 1);
@@ -61,11 +63,20 @@ export async function calendarToday(date = localDate()) {
       where: { date: { gte: date } },
       orderBy: { date: 'asc' },
     });
+  const localize = (holiday: typeof nextHoliday) => ({
+    ...holiday,
+    name:
+      language === 'ru'
+        ? (russianHolidays[holiday.name] ?? holiday.name)
+        : language === 'en'
+          ? holiday.nameEn
+          : holiday.name,
+  });
   return {
     date,
     names: nameday?.names ?? [],
-    holidays,
-    nextHoliday,
+    holidays: holidays.map(localize),
+    nextHoliday: localize(nextHoliday),
     daysUntilNextHoliday: Math.round(
       DateTime.fromISO(nextHoliday.date, { zone: ZONE }).diff(
         DateTime.fromISO(date, { zone: ZONE }),

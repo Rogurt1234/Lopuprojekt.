@@ -18,7 +18,7 @@ import {
   type RankArticle,
 } from './news-ranking.js';
 import { config } from '../config.js';
-import { geotagArticle, countryTagsSchema, locationSchema } from './geotagging.js';
+import { GEOTAG_VERSION, geotagArticle, countryTagsSchema, locationSchema } from './geotagging.js';
 import { databaseWrite as persistFeed } from '../db/write.js';
 import { getPreferences } from './preferences.js';
 import type { PreferencesDocument } from '../api/preferences-types.js';
@@ -191,7 +191,7 @@ export async function ingestFeed(source: NewsSource) {
                   primaryCountry: geo.primaryCountry,
                   mentionedCountries: geo.mentionedCountries,
                   location: geo.location ?? Prisma.DbNull,
-                  geoVersion: 2,
+                  geoVersion: GEOTAG_VERSION,
                 },
               ] as const;
             }),

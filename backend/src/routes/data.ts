@@ -1,3 +1,4 @@
+import { languageSchema, localizedCity, requestLanguage } from '../lib/localization.js';
 import { Router } from 'express';
 import { z } from 'zod';
 import { db } from '../db/client.js';
@@ -59,18 +60,22 @@ dataRouter.get('/news', async (req, res) => {
   res.json(await getNews(query, req.user?.id));
 });
 dataRouter.get('/cities', async (req, res) => {
-  noQuery.parse(req.query);
-  res.json({ cities: await db.city.findMany({ orderBy: { name: 'asc' } }) });
+  z.object({ language: languageSchema.optional() }).strict().parse(req.query);
+  res.json({
+    cities: (await db.city.findMany({ orderBy: { name: 'asc' } })).map((city) =>
+      localizedCity(city, requestLanguage(req, res)),
+    ),
+  });
 });
 dataRouter.get('/weather', async (req, res) => {
   const query = z
-    .object({ city: z.string().min(1).max(50).optional() })
+    .object({ city: z.string().min(1).max(50).optional(), language: languageSchema.optional() })
     .strict()
     .parse(req.query);
   const preferences = await getPreferences(req.user?.id);
   const city = await db.city.findUnique({ where: { id: query.city ?? preferences.city.id } });
   if (!city) throw new AppError(404, 'CITY_NOT_FOUND', 'Unknown city.');
-  res.json(await getWeather(city, preferences.language));
+  res.json(await getWeather(city, query.language ?? preferences.language));
 });
 dataRouter.get('/electricity', async (req, res) => {
   const { day } = dayQuery.parse(req.query);

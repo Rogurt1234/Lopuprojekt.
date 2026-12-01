@@ -1,3 +1,4 @@
+import { localizedCity } from '../lib/localization.js';
 import { z } from 'zod';
 import { DateTime } from 'luxon';
 import type { City } from '@prisma/client';
@@ -122,7 +123,7 @@ export function describeWeather(code: number, language: 'et' | 'en' | 'ru') {
   };
   return (descriptions[code] ?? ['Teadmata', 'Unknown'])[language === 'et' ? 0 : 1];
 }
-export async function getWeather(city: City, language: 'et' | 'en') {
+export async function getWeather(city: City, language: 'et' | 'en' | 'ru') {
   const result = await cached(
     `weather:${city.id}`,
     15 * 60_000,
@@ -182,7 +183,7 @@ export async function getWeather(city: City, language: 'et' | 'en') {
     sunset: today.sunset,
   });
   return {
-    city,
+    city: localizedCity(city, language),
     current: {
       ...result.data.current,
       description: describeWeather(result.data.current.code, language),

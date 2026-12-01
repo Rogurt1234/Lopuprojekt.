@@ -345,6 +345,7 @@ try {
   for (const path of [
     '/news/sources',
     '/cities',
+    '/catalog/i18n?language=ru',
     '/news?limit=20',
     '/news?sort=latest&limit=20',
     '/weather?city=tallinn',

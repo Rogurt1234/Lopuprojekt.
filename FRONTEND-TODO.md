@@ -1,5 +1,13 @@
 # Hommik v10 frontend work
 
+## V10 — Russian across pages and onboarding
+
+- Add Russian to the UI/display language controls (`PUT /me/preferences`, onboarding step data). UI language and `news.languages` are separate choices; selecting Russian does not silently change editorial filters. Consume `GET /catalog/i18n?language=ru` for system/error/status/price-component labels and use returned error codes for behavior. Send `Accept-Language` for anonymous/auth errors.
+- Catalog/onboarding/settings: consume `name_ru`/`description_ru` in `/catalog/features`, category `name_ru` in `/catalog/news`, preset `name_ru` in `/catalog/markets/presets`, `/catalog/map` and `/presets`, and `billHint_ru` in `/catalog/energy`. Select the verified `err-ru`, `postimees-ru`, `delfi-ru` sources using the existing source controls.
+- Weather/cities/calendar: pass optional `language=ru` to `/weather`, `/weather/compare`, `/cities`, `/cities/nearest`, `/calendar/today` and `/calendar/holidays`. Account defaults also apply. City names and WMO conditions are localized; source warning quotations can remain in the agency's actual language.
+- Signals: use commodity/macro `name_ru` fields and `/signals/central-banks?language=ru`. Event/country/search/briefing/forecast/digest language behavior remains documented in their page groups. Keep original source quotations and mandatory attribution visible; never machine-translate a quotation without labeling it.
+- Device scenes now use owner-language weather, day, bank and forecast text. Automation/electricity/aurora/interconnector notification labels follow that language; the existing renderer should consume the API text.
+
 ## V10 — unified search
 
 - Use `/search?q=&from=&to=&source=&limit=&language=et|en|ru` for grouped articles, issuer metadata, countries and transport stops. Legacy `items`/`total` alias the article group. Use `groups.<kind>.items`, `match` and `totalExact`; capped fuzzy totals are lower bounds. The limit applies separately to each group. Date/source filters apply only to articles.

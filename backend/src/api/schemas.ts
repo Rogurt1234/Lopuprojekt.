@@ -266,7 +266,7 @@ export const endpoints: Endpoint[] = [
           name: text,
           feedUrl: text,
           active: z.boolean(),
-          language: z.enum(['et', 'en']),
+          language: z.enum(['et', 'en', 'ru']),
           region,
           category,
           lastAttemptAt: timestamp.nullable(),
@@ -340,7 +340,7 @@ export const endpoints: Endpoint[] = [
     path: '/news/sources',
     response: object({
       sources: z.array(
-        object({ id: text, name: text, language: z.enum(['et', 'en']), region, category }),
+        object({ id: text, name: text, language: z.enum(['et', 'en', 'ru']), region, category }),
       ),
     }),
   },
@@ -385,11 +385,19 @@ export const endpoints: Endpoint[] = [
       ...meta,
     }),
   },
-  { method: 'get', path: '/weather', query: object({ city: text.optional() }), response: weather },
+  {
+    method: 'get',
+    path: '/weather',
+    query: object({ city: text.optional(), language: z.enum(['et', 'en', 'ru']).optional() }),
+    response: weather,
+  },
   {
     method: 'get',
     path: '/weather/compare',
-    query: object({ cities: text.min(1).max(260) }),
+    query: object({
+      cities: text.min(1).max(260),
+      language: z.enum(['et', 'en', 'ru']).optional(),
+    }),
     response: object({
       cities: z.array(
         object({
@@ -402,7 +410,12 @@ export const endpoints: Endpoint[] = [
       ...meta,
     }),
   },
-  { method: 'get', path: '/cities', response: object({ cities: z.array(city) }) },
+  {
+    method: 'get',
+    path: '/cities',
+    query: object({ language: z.enum(['et', 'en', 'ru']).optional() }),
+    response: object({ cities: z.array(city) }),
+  },
   {
     method: 'get',
     path: '/electricity',
@@ -552,7 +565,7 @@ export const endpoints: Endpoint[] = [
   {
     method: 'get',
     path: '/calendar/today',
-    query: object({ date: date.optional() }),
+    query: object({ date: date.optional(), language: z.enum(['et', 'en', 'ru']).optional() }),
     response: object({
       date,
       names: z.array(text),

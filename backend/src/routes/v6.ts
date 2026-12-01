@@ -1,3 +1,9 @@
+import {
+  localizationCatalog,
+  languageSchema,
+  localizedCity,
+  requestLanguage,
+} from '../lib/localization.js';
 import { Router } from 'express';
 import { z } from 'zod';
 import bcrypt from 'bcryptjs';
@@ -55,6 +61,10 @@ v6Router.post('/onboarding/preview', async (req, res) => {
     await onboardingPreview(base, z.record(z.string(), z.unknown()).parse(req.body.preferences)),
   );
 });
+v6Router.get('/catalog/i18n', (req, res) => {
+  const { language } = z.object({ language: languageSchema.optional() }).strict().parse(req.query);
+  res.json(localizationCatalog(language ?? requestLanguage(req, res)));
+});
 v6Router.get('/catalog/features', async (req, res) => {
   res.json(await featureCatalog(req.user?.id, await guestEnergy(req)));
 });
@@ -92,7 +102,7 @@ v6Router.get('/cities/nearest', async (req, res) => {
     cities = await db.city.findMany(),
     city = cities.sort((a, b) => distance(a) - distance(b))[0]!;
   res.json({
-    city,
+    city: localizedCity(city, requestLanguage(req, res)),
     timezone: 'Europe/Tallinn',
     distanceKm: distance(city),
     updatedAt: new Date().toISOString(),

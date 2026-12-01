@@ -24,14 +24,25 @@ import { officialExecutionPrice } from './forecast/execution.js';
 async function failure(row: AutomationRule, id: string, code: string) {
   const existing = await db.notification.findUnique({ where: { id: 'automation:' + id } });
   if (existing) return;
+  const language = (await getPreferences(row.userId)).language;
   const notice = await databaseWrite(() =>
     db.notification.create({
       data: {
         id: 'automation:' + id,
         userId: row.userId,
         type: 'automation',
-        title: 'Hommik: automation needs attention',
-        body: 'The load could not be controlled safely. Check its connection and local runtime failsafe.',
+        title:
+          language === 'ru'
+            ? 'Hommik: проверьте автоматику'
+            : language === 'et'
+              ? 'Hommik: automaatika vajab tähelepanu'
+              : 'Hommik: automation needs attention',
+        body:
+          language === 'ru'
+            ? 'Не удалось безопасно управлять нагрузкой. Проверьте подключение и локальное ограничение времени работы.'
+            : language === 'et'
+              ? 'Koormust ei saanud ohutult juhtida. Kontrolli ühendust ja kohalikku tööaja kaitset.'
+              : 'The load could not be controlled safely. Check its connection and local runtime failsafe.',
         deliveryDate: new Date().toISOString().slice(0, 10),
         severity: 70,
         data: { ruleId: row.id, errorCode: code },

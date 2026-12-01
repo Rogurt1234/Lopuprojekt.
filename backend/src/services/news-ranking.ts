@@ -34,9 +34,13 @@ export function matchesSuppression(article: RankArticle, filters: readonly Suppr
 export function outletId(sourceId: string) {
   return sourceId === 'bbc-business'
     ? 'bbc'
-    : sourceId === 'err-en' || sourceId === 'err-et'
+    : sourceId === 'err-en' || sourceId === 'err-et' || sourceId === 'err-ru'
       ? 'err'
-      : sourceId;
+      : sourceId === 'postimees-ru'
+        ? 'postimees'
+        : sourceId === 'delfi-ru'
+          ? 'delfi'
+          : sourceId;
 }
 function headline(article: RankArticle) {
   const prefix = article.source?.name + ':';

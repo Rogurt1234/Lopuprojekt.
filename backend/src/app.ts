@@ -1,4 +1,5 @@
 import express from 'express';
+import { localizeErrorBody } from './lib/localization.js';
 import { dailyRouter } from './routes/daily.js';
 import cors from 'cors';
 import helmet from 'helmet';
@@ -39,6 +40,11 @@ export function createApp() {
   app.disable('x-powered-by');
   app.set('trust proxy', config.TRUST_PROXY_HOPS);
   app.use(helmet());
+  app.use((req, res, next) => {
+    const json = res.json.bind(res);
+    res.json = (body: unknown) => json(localizeErrorBody(body, req, res));
+    next();
+  });
   app.use((req, res, next) => {
     const requestId = randomUUID();
     res.set('X-Request-ID', requestId);

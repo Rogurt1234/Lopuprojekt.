@@ -1,3 +1,4 @@
+import { languageSchema, localizedCity } from '../lib/localization.js';
 import { Router } from 'express';
 import { z } from 'zod';
 import { db } from '../db/client.js';
@@ -96,8 +97,9 @@ featureRouter.get('/currency/history', async (req, res) => {
   res.json(await currencyHistory(code, days));
 });
 featureRouter.get('/weather/compare', async (req, res) => {
-  const { cities } = z
+  const { cities, language } = z
     .object({
+      language: languageSchema.optional(),
       cities: z
         .string()
         .min(1)
@@ -115,16 +117,22 @@ featureRouter.get('/weather/compare', async (req, res) => {
     cities.map(async (id) => {
       const city = rows.find((row) => row.id === id)!;
       try {
-        const result = await getWeather(city, preferences.language);
+        const result = await getWeather(city, language ?? preferences.language);
         return {
-          city,
+          city: result.city,
           current: result.current,
           extras: result.extras,
           error: null,
           stale: result.stale,
         };
       } catch {
-        return { city, current: null, extras: null, error: 'WEATHER_UNAVAILABLE', stale: true };
+        return {
+          city: localizedCity(city, language ?? preferences.language),
+          current: null,
+          extras: null,
+          error: 'WEATHER_UNAVAILABLE',
+          stale: true,
+        };
       }
     }),
   );
@@ -146,8 +154,11 @@ featureRouter.get('/transport/departures', async (req, res) => {
   res.json(await transportDepartures(stopId));
 });
 featureRouter.get('/calendar/today', async (req, res) => {
-  const { date } = z.object({ date: dateSchema.optional() }).strict().parse(req.query);
-  res.json(await calendarToday(date));
+  const { date, language } = z
+    .object({ date: dateSchema.optional(), language: languageSchema.optional() })
+    .strict()
+    .parse(req.query);
+  res.json(await calendarToday(date, language ?? (await getPreferences(req.user?.id)).language));
 });
 featureRouter.get('/push/key', (_req, res) => {
   const enabled = pushEnabled();

@@ -1,0 +1,10 @@
+{
+  "part": "2.8",
+  "contract": "v10",
+  "tests": { "passed": 46, "failed": 0 },
+  "fixtureOperations": 42,
+  "fixtureStreams": 4,
+  "liveOAuthConsentPerformed": false,
+  "carrierTracking": "Manual bookmarks; no verified free authorized status API",
+  "fullPartTwoQualificationComplete": false
+}

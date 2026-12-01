@@ -148,6 +148,12 @@ Agent 7.1.0 coalesces refreshes, rejects overtaken feed responses, preserves usa
 
 Validation: 46 focused SQLite checks passed across the new display, clustering, existing v5–v7 and final-price suites; the new display/clustering suites passed 12 checks on PostgreSQL 17. Agent tests passed 36/36 and device checks covered 55 files with no hardware commands. Type checking, lint and build passed; OpenAPI was regenerated for the same 220 operations. Full Part 2 qualification follows all numbered Part 2 items, as requested.
 
+## Part 2.8 completed
+
+Verified the existing household/calendar implementation rather than duplicating it: Google/Outlook session-bound PKCE, read-only-by-default event access, encrypted ICS/OAuth secrets, private and opt-in display/family agendas, email-bound single-use invites, separate owner/member rights, versioned lists/notes, private account/device SSE, timezone-aware recurring reminders and encrypted manual parcel bookmarks. Existing v8 fixtures cover all 42 operations and four stream payloads. The frontend household/calendar group already documents all screens and endpoint bindings.
+
+Validation: 46 tests passed across household API/unit/reconnect, provider and bounded ICS parsing suites. They cover unrelated-user/device isolation, consent replay/scope changes, arbitrary next-link rejection, shared access removal, stale real agenda data, deduplication, recurrence/DST/short months, missed reminder windows, encrypted delivery tokens/codes and ownership transfer/deletion. No real OAuth exchange, invitation email or carrier lookup was sent. Live Google/Microsoft acceptance remains credential/consent-dependent. No verified free carrier tracking API exists in this installation, so manual status capability is explicit rather than fabricated.
+
 ## Part 2.7 implemented
 
 Added nine documented daily-life operations, explicit mock observations and dual-database national-transit storage. The national ZIP64 importer streams bounded CSV entries, validates service calendars/exceptions/agency timezones, materializes three days including previous-day overnight services, and publishes only a completed generation. Previous generations remain briefly for in-flight readers. Stops/favourites now accept national opaque IDs; numeric Tallinn realtime IDs remain supported. Ferry schedules come from actual national ferry routes, with capacity explicitly unavailable.

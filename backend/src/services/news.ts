@@ -553,6 +553,7 @@ export async function getNews(
         region: query.region ?? null,
         category: query.category ?? null,
         preferences: preferences?.news ?? null,
+        sourceIds: selected.map((source) => source.id).sort(),
       },
       userId,
       filters,

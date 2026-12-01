@@ -109,12 +109,30 @@ it('accepts Russian UI and display preferences independently of editorial langua
   ).toBe(true);
 });
 it('keeps anonymous defaults et/en while allowing an explicit Russian outlet choice', async () => {
-  const defaults = await request(app).get('/api/v1/news?sort=latest&limit=100').expect(200);
-  expect(defaults.body.items.length).toBeGreaterThan(0);
-  for (const article of defaults.body.items) expect(fixture.sources).not.toContain(article.source);
+  for (const sort of ['top', 'latest']) {
+    const defaults = await request(app).get(`/api/v1/news?sort=${sort}&limit=100`).expect(200);
+    expect(defaults.body.items.length).toBeGreaterThan(0);
+    for (const article of defaults.body.items)
+      expect(fixture.sources).not.toContain(article.source);
+  }
   const selected = await request(app).get('/api/v1/news?source=err-ru&sort=latest').expect(200);
   expect(selected.body.items.length).toBeGreaterThan(0);
   for (const article of selected.body.items) expect(article.source).toBe('err-ru');
+});
+it('invalidates a cached public ranking when an outlet becomes unavailable', async () => {
+  const first = await request(app).get('/api/v1/news?sort=top&limit=1').expect(200),
+    source = first.body.items[0].source as string;
+  await db.newsSource.update({ where: { id: source }, data: { active: false } });
+  try {
+    const next = await request(app).get('/api/v1/news?sort=top&limit=100').expect(200);
+    expect(next.body.items.every((article: { source: string }) => article.source !== source)).toBe(
+      true,
+    );
+    if (first.body.nextCursor)
+      await request(app).get('/api/v1/news').query({ cursor: first.body.nextCursor }).expect(400);
+  } finally {
+    await db.newsSource.update({ where: { id: source }, data: { active: true } });
+  }
 });
 it('serves complete translated catalogs and stable error codes with language precedence', async () => {
   const r = await owner.get('/api/v1/catalog/i18n').expect(200);

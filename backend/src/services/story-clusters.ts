@@ -5,6 +5,7 @@ import { singleFlight } from './cache.js';
 import { outletId } from './news-ranking.js';
 import { storyGroups } from '../lib/story-matching.js';
 import { acquireJobLease, releaseJobLease } from './job-leases.js';
+import { mergeDisplayStoryHistory } from './device-story-history.js';
 export async function clusterStories(options: { now?: Date } = {}) {
   return singleFlight('story-clustering', async () => {
     const lease = await acquireJobLease('story-clustering', 180000);
@@ -48,6 +49,10 @@ export async function clusterStories(options: { now?: Date } = {}) {
                 oldIds[0] ?? (await tx.story.create({ data: { title: articles[0]!.title } })).id;
               for (const id of [canonical, ...oldIds]) used.add(id);
               if (articles.some((a) => a.storyId !== canonical)) {
+                await mergeDisplayStoryHistory(tx, canonical, [
+                  ...oldIds,
+                  ...articles.map((a) => a.id),
+                ]);
                 changed = true;
                 await tx.article.updateMany({
                   where: { id: { in: articles.map((a) => a.id) } },

@@ -1,8 +1,6 @@
-import { db } from '../db/client.js';
-import { databaseWrite } from '../db/write.js';
-export async function invalidateElectricityPlans() {
-  const now = new Date();
-  await databaseWrite(() =>
-    db.devicePlan.updateMany({ where: { expiresAt: { gt: now } }, data: { expiresAt: now } }),
-  );
+import { invalidateDeviceFeeds } from './device-feed-updates.js';
+export async function invalidateElectricityPlans(
+  reason: 'electricity' | 'forecast' = 'electricity',
+) {
+  await invalidateDeviceFeeds(reason);
 }

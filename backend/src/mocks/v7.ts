@@ -9,6 +9,8 @@ import { seedEnergy } from '../db/energy-seed.js';
 import { seedChokepoints } from '../db/chokepoints.js';
 import { saveObservations, feature } from '../services/maps/store.js';
 import { replaceTraffic } from '../services/maps/traffic.js';
+import deviceUpdates from './data/v10-device.json' with { type: 'json' };
+import { publishDeviceStream } from '../services/stream.js';
 export async function loadV7Fixtures() {
   if (!config.MOCK_MODE && config.NODE_ENV !== 'test')
     throw new Error('V5–V7 fixtures require isolated mock/test mode.');
@@ -90,4 +92,11 @@ export async function loadV7Fixtures() {
       layer,
       (await db.geoEvent.findMany({ where: { layer, expiresAt: { gt: now } } })).map(feature),
     );
+  const update = deviceUpdates.stream['device.feed.updated'];
+  await publishDeviceStream(
+    'device.feed.updated',
+    { ...update, updatedAt: now.toISOString() },
+    update.deviceId,
+    update.generation,
+  );
 }

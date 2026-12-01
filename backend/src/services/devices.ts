@@ -14,6 +14,7 @@ import {
 } from '../api/device-types.js';
 import { deepMerge } from './preferences.js';
 import { publishDeviceStream, closeDeviceStreams } from './stream.js';
+import { invalidateDeviceFeeds } from './device-feed-updates.js';
 export function deviceDto(row: Device) {
   return deviceSchema.parse({
     id: row.id,
@@ -84,12 +85,15 @@ export async function pairDevice(code: string, userId: string) {
           'PAIRING_CODE_INVALID',
           'Pairing code is invalid, expired or already used.',
         );
+      const registered = await tx.device.findUniqueOrThrow({ where: { id: c.deviceId } });
       const changed = await tx.device.updateMany({
         where: { id: c.deviceId, ownerId: null },
         data: {
           ownerId: userId,
           generation: { increment: 1 },
-          settings: defaultDisplaySettings() as Prisma.InputJsonValue,
+          settings: defaultDisplaySettings(
+            displaySettingsSchema.parse(registered.settings).screenSize,
+          ) as Prisma.InputJsonValue,
         },
       });
       if (changed.count !== 1)
@@ -125,7 +129,9 @@ export async function unpairDevice(id: string, ownerId?: string) {
           name: 'Hommik',
           room: null,
           health: Prisma.DbNull,
-          settings: defaultDisplaySettings() as Prisma.InputJsonValue,
+          settings: defaultDisplaySettings(
+            displaySettingsSchema.parse(old.settings).screenSize,
+          ) as Prisma.InputJsonValue,
         },
       });
       await tx.pairingCode.deleteMany({ where: { deviceId: id } });
@@ -182,5 +188,6 @@ export async function updateDisplay(device: Device, patch: Record<string, unknow
     device.id,
     device.generation,
   );
+  if (device.ownerId) await invalidateDeviceFeeds('preferences', device.ownerId);
   return result;
 }

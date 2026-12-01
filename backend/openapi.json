@@ -18507,7 +18507,15 @@
                         "id": { "type": "string", "pattern": "^[A-Za-z0-9_-]{8,100}$" },
                         "type": {
                           "type": "string",
-                          "enum": ["scene.shown", "tap", "qr.scanned", "show-less", "swipe-away"]
+                          "enum": [
+                            "scene.shown",
+                            "tap",
+                            "qr.shown",
+                            "qr.scanned",
+                            "show-more",
+                            "show-less",
+                            "swipe-away"
+                          ]
                         },
                         "sceneId": { "type": "string", "minLength": 1, "maxLength": 100 },
                         "articleId": { "type": "string", "maxLength": 100 },

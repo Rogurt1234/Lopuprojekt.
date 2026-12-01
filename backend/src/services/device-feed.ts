@@ -25,6 +25,8 @@ import { centralBanks } from './signals/central-banks.js';
 import { commodities } from './signals/commodities.js';
 import { macro } from './signals/macro.js';
 import { marketPolicyId } from './market-policy.js';
+import { deviceFeedRevision } from './device-feed-updates.js';
+import { displayStoryHistory } from './device-story-history.js';
 export async function deviceFeed(device: Device) {
   if (!device.ownerId) throw new AppError(403, 'DEVICE_UNPAIRED', 'Pair this display first.');
   return singleFlight('device-feed:' + device.id, async () => {
@@ -35,7 +37,7 @@ export async function deviceFeed(device: Device) {
         where: { userId: ownerId },
         select: { revision: true },
       }),
-      cacheKey = `${device.generation}:${settings.revision}:${revision.revision}:${marketPolicyId()}`,
+      cacheKey = `${device.generation}:${settings.revision}:${revision.revision}:${marketPolicyId()}:${await deviceFeedRevision(ownerId)}`,
       old = await db.devicePlan.findFirst({
         where: {
           deviceId: device.id,
@@ -73,12 +75,13 @@ export async function deviceFeed(device: Device) {
           expiresAt: validUntil,
         });
     };
-    const enabled = (type: DisplayScene['type'], panel: string) =>
+    const enabled = (type: DisplayScene['type'], panel: string | null) =>
       Boolean(
         settings.scenes.find((s) => s.type === type)?.enabled &&
-          preferences.features.enabled.includes(
-            panel as (typeof preferences.features.enabled)[number],
-          ),
+          (panel === null ||
+            preferences.features.enabled.includes(
+              panel as (typeof preferences.features.enabled)[number],
+            )),
       );
     if (enabled('news', 'news')) {
       const news = await getNews({ limit: 40, sort: 'top' }, ownerId, {
@@ -96,7 +99,7 @@ export async function deviceFeed(device: Device) {
         worlds = await db.worldEvent.findMany({
           where: { storyId: { in: news.items.flatMap((a) => (a.storyId ? [a.storyId] : [])) } },
         }),
-        shown = new Map(history.map((h) => [h.storyKey, h])),
+        shown = await displayStoryHistory(history),
         world = new Map(worlds.map((w) => [w.storyId, w]));
       for (const article of news.items) {
         const event = article.storyId ? world.get(article.storyId) : null,
@@ -156,7 +159,7 @@ export async function deviceFeed(device: Device) {
     }
     const tasks: {
       type: DisplayScene['type'];
-      panel: string;
+      panel: string | null;
       load: () => Promise<unknown>;
       applicable?: boolean;
     }[] = [
@@ -225,7 +228,7 @@ export async function deviceFeed(device: Device) {
           ),
         }),
       },
-      { type: 'calendar', panel: 'news', load: () => calendarToday() },
+      { type: 'calendar', panel: null, load: () => calendarToday() },
       { type: 'digest', panel: 'digest', applicable: morning, load: () => dailyDigest(ownerId) },
       {
         type: 'signals',

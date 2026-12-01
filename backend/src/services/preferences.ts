@@ -7,6 +7,7 @@ import { preferencesDocumentSchema, type PreferencesDocument } from '../api/pref
 import { defaultEnergy, energySettingsSchema } from '../api/energy-types.js';
 import { validateEnergy } from './energy.js';
 import { AppError } from '../lib/errors.js';
+import { invalidateDeviceFeeds } from './device-feed-updates.js';
 export function deepMerge(base: unknown, patch: unknown): unknown {
   if (
     !base ||
@@ -202,6 +203,7 @@ export async function persistPreferences(userId: string, document: PreferencesDo
       await applyPreferenceEffects(tx, userId, document);
     }),
   );
+  await invalidateDeviceFeeds('preferences', userId);
   return document;
 }
 const preferenceWrites = new Map<string, Promise<unknown>>();

@@ -6,6 +6,7 @@ import { AppError } from '../lib/errors.js';
 import { normalizeTitle } from '../lib/news-normalization.js';
 import { deviceFeedSchema, engagementSchema } from '../api/device-types.js';
 import type { RankArticle } from './news-ranking.js';
+import { invalidateDeviceFeeds } from './device-feed-updates.js';
 export const decayWeight = (weight: number, updatedAt: Date, now = Date.now()) =>
   weight * 2 ** (-Math.max(0, now - +updatedAt) / (14 * 86400000));
 export function learningKeys(a: Pick<Article, 'category' | 'sourceId' | 'title'>) {
@@ -92,13 +93,14 @@ export async function acceptEngagement(device: Device, input: z.infer<typeof eng
     if (!scene || (e.articleId && !scene.articleIds.includes(e.articleId)))
       throw new AppError(400, 'SCENE_INVALID', 'Unknown scene or article.');
   }
-  return databaseWrite(() =>
+  const result = await databaseWrite(() =>
     db.$transaction(
       async (tx) => {
         const current = await tx.device.findUniqueOrThrow({ where: { id: device.id } });
         if (current.ownerId !== device.ownerId || current.generation !== device.generation)
           throw new AppError(409, 'OWNERSHIP_CHANGED', 'Display ownership changed.');
         let accepted = 0,
+          learned = false,
           duplicates = 0;
         for (const e of input.events) {
           const prior = await tx.deviceEngagement.findUnique({ where: { id: e.id } });
@@ -154,15 +156,17 @@ export async function acceptEngagement(device: Device, input: z.infer<typeof eng
               });
             }
             const delta =
-              e.type === 'tap'
-                ? 1
-                : e.type === 'show-less'
-                  ? -4
-                  : e.type === 'swipe-away' && e.durationMs !== undefined && e.durationMs <= 2000
-                    ? -0.5
-                    : e.type === 'qr.scanned'
-                      ? 3
-                      : 0;
+              e.type === 'show-more'
+                ? 2
+                : e.type === 'tap'
+                  ? 1
+                  : e.type === 'show-less'
+                    ? -4
+                    : e.type === 'swipe-away' && e.durationMs !== undefined && e.durationMs <= 2000
+                      ? -0.5
+                      : e.type === 'qr.scanned'
+                        ? 3
+                        : 0;
             if (e.type === 'qr.scanned') {
               const scanned = await tx.shortLink.updateMany({
                 where: {
@@ -173,14 +177,22 @@ export async function acceptEngagement(device: Device, input: z.infer<typeof eng
                 },
                 data: { scannedAt: new Date() },
               });
-              if (scanned.count) await applyInterest(tx, device.ownerId!, article, delta);
-            } else if (delta) await applyInterest(tx, device.ownerId!, article, delta);
+              if (scanned.count) {
+                await applyInterest(tx, device.ownerId!, article, delta);
+                learned = true;
+              }
+            } else if (delta) {
+              await applyInterest(tx, device.ownerId!, article, delta);
+              learned = true;
+            }
           }
           accepted++;
         }
-        return { accepted, duplicates };
+        return { accepted, duplicates, learned };
       },
       { timeout: 30000, maxWait: 30000 },
     ),
   );
+  if (result.learned) await invalidateDeviceFeeds('engagement', device.ownerId);
+  return { accepted: result.accepted, duplicates: result.duplicates };
 }

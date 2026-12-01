@@ -23,9 +23,26 @@ export class Backend extends EventEmitter {
     this.frames = [];
     this.failures = 0;
     this.retryAt = 0;
+    this.feedEpoch = 0;
+    this.feedRefresh = null;
+  }
+  async refreshFeed() {
+    if (this.feedRefresh) return this.feedRefresh;
+    if (!this.state.value.paired || !this.state.value.deviceId) return;
+    this.feedRefresh = (async () => {
+      let revision;
+      do {
+        revision = this.feedEpoch;
+        await this.request(`/api/v1/devices/${this.state.value.deviceId}/feed`);
+      } while (revision !== this.feedEpoch && this.state.value.paired);
+    })().finally(() => {
+      this.feedRefresh = null;
+    });
+    return this.feedRefresh;
   }
   async request(route, { method = "GET", body } = {}) {
     const epoch = this.cache.epoch,
+      feedEpoch = this.feedEpoch,
       householdEpoch = this.cache.householdEpoch,
       privateChanged = () =>
         this.cache.privateKey(route) &&
@@ -95,6 +112,22 @@ export class Backend extends EventEmitter {
           };
         }
         if (response.status >= 500) throw new Error("Backend is unavailable");
+        if (
+          method === "GET" &&
+          route.endsWith("/feed") &&
+          feedEpoch !== this.feedEpoch
+        )
+          return {
+            status: 409,
+            body: {
+              error: {
+                code: "FEED_CHANGED",
+                message: "The playlist changed; reload it.",
+              },
+            },
+            headers: {},
+            offline: false,
+          };
         if (privateChanged()) return contextChanged();
         if (response.ok && epoch !== this.cache.epoch)
           return {
@@ -152,12 +185,29 @@ export class Backend extends EventEmitter {
               payload,
               {},
               payload.updatedAt ?? payload.generatedAt,
+              route.endsWith("/feed") ? feedEpoch : undefined,
             );
             this.lastDataAt =
               payload.updatedAt ?? payload.generatedAt ?? this.lastSuccessAt;
             await this.state.update({ lastDataAt: this.lastDataAt });
           }
         }
+        if (
+          method === "GET" &&
+          route.endsWith("/feed") &&
+          feedEpoch !== this.feedEpoch
+        )
+          return {
+            status: 409,
+            body: {
+              error: {
+                code: "FEED_CHANGED",
+                message: "The playlist changed; reload it.",
+              },
+            },
+            headers: {},
+            offline: false,
+          };
         if (privateChanged()) return contextChanged();
         return {
           status: response.status,
@@ -325,6 +375,14 @@ export class Backend extends EventEmitter {
               }
               if (event === "device.action")
                 this.emit("action", payload.action);
+              if (
+                event === "device.feed.updated" &&
+                payload.deviceId === this.state.value.deviceId &&
+                payload.generation === this.state.value.generation
+              ) {
+                this.feedEpoch++;
+                void this.refreshFeed().catch(() => {});
+              }
               if (
                 (event === "device.household.updated" &&
                   payload.reset === true) ||

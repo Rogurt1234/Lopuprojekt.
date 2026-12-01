@@ -20,6 +20,7 @@ import { synchronizeEvents } from '../services/events.js';
 import { trimStream } from '../services/stream.js';
 import { databaseWrite } from '../db/write.js';
 import { purgeLicensedMarketData } from '../services/market-policy.js';
+import { invalidateDeviceFeeds } from '../services/device-feed-updates.js';
 
 async function report(
   name: string,
@@ -71,6 +72,7 @@ async function ingestNewsJob() {
   await clusterStories();
   await synchronizeEvents({ emit: true });
   await precomputeNewsRankings();
+  await invalidateDeviceFeeds('news');
   await logFeedHealth();
   if (results.some((result) => result.status === 'rejected' || result.value.stale))
     throw new AppError(503, 'FEED_REFRESH_FAILED', 'One or more feeds could not be refreshed.');
@@ -107,6 +109,7 @@ export function startJobs() {
       await clusterStories();
       await synchronizeEvents({ backfill: true, emit: true });
       await precomputeNewsRankings();
+      await invalidateDeviceFeeds('news');
     }),
     schedule('5 * * * *', 'electricity', async () => {
       await getElectricity('today');

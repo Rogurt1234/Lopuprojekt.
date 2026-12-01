@@ -2,6 +2,8 @@
 
 This directory contains the Pi agent, an independent OTA rollback supervisor and image/setup tooling. The dashboard frontend remains owned by the frontend project. Supply its compiled Vite build to the bundle command; no dashboard UI is generated here. The small hotspot page only provisions Wi-Fi.
 
+Agent 7.1.0 adds scoped playlist refreshes, coalesced cache fetches and guards against outdated/previous-owner cache writes. Build a distinct release with `--version 7.1.0`; its frontend bundle still comes from the frontend owner. Feed changes preserve the last usable offline data and owner lease. The display renderer consumes the forwarded `device.feed.updated` frame and retries local `FEED_CHANGED` responses. Explicit show-more and QR-display interactions use `/api/v1/devices/:id/events`; showing a QR code does not constitute a scan.
+
 The current official image checked on 1 December 2026 is Raspberry Pi OS Lite 64-bit, Debian 13 Trixie, released 30 November 2026. Its URL and published SHA-256 are pinned in [base-image.json](image/base-image.json). The setup accepts Bookworm or newer and uses Wayland/labwc. The image download, ARM64 image build, Pi 5 GPU, physical touch, DSI/DDC brightness and watchdog recovery **have not been exercised on Pi hardware from this Windows workspace**. Run the acceptance procedure before shipping devices. See [official images](https://www.raspberrypi.com/software/operating-systems/), [Raspberry Pi kiosk tutorial](https://www.raspberrypi.com/tutorials/how-to-use-a-raspberry-pi-in-kiosk-mode/) and the [current Trixie raspi-config source](https://github.com/RPi-Distro/raspi-config/blob/trixie/raspi-config).
 
 ## Build and install

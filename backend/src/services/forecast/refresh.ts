@@ -154,7 +154,7 @@ export async function refreshForecastSnapshot(datasetId?: string, inputsStale = 
       },
     }),
   );
-  if (changed) await invalidateElectricityPlans();
+  if (changed) await invalidateElectricityPlans('forecast');
   if (changed)
     await publishStream('electricity.forecast.updated', {
       area: 'ee',

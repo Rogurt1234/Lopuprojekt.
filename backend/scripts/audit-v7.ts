@@ -179,6 +179,13 @@ export async function auditV7({
             ...(scene.articleIds[0] ? { articleId: scene.articleIds[0] } : {}),
             occurredAt: new Date().toISOString(),
           },
+          ...(['show-more', 'qr.shown'] as const).map((type) => ({
+            id: randomBytes(16).toString('hex'),
+            type,
+            sceneId: scene.id,
+            ...(scene.articleIds[0] ? { articleId: scene.articleIds[0] } : {}),
+            occurredAt: new Date().toISOString(),
+          })),
         ],
       },
       202,

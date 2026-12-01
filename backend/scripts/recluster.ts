@@ -3,6 +3,7 @@ import { monitoredJob } from '../src/services/monitoring.js';
 import { clusterStories } from '../src/services/stories.js';
 import { synchronizeEvents } from '../src/services/events.js';
 import { precomputeNewsRankings } from '../src/services/news.js';
+import { invalidateDeviceFeeds } from '../src/services/device-feed-updates.js';
 try {
   const result = await monitoredJob(
     'news-recluster',
@@ -10,6 +11,7 @@ try {
       const result = await clusterStories();
       await synchronizeEvents({ backfill: true, emit: true });
       await precomputeNewsRankings();
+      await invalidateDeviceFeeds('news');
       return result;
     },
     'manual',

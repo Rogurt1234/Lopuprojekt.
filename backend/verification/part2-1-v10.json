@@ -1,0 +1,23 @@
+{
+  "part": "2.1",
+  "contract": "v10",
+  "agentVersion": "7.1.0",
+  "sqlite": {
+    "passed": 46,
+    "failed": 0,
+    "files": ["v10-device", "v10-clustering", "v5-v7", "v10-pricing"]
+  },
+  "postgresql": {
+    "version": 17,
+    "passed": 12,
+    "failed": 0,
+    "files": ["v10-device", "v10-clustering"]
+  },
+  "agent": { "passed": 36, "failed": 0, "filesChecked": 55 },
+  "typecheck": "pass",
+  "lint": "pass",
+  "build": "pass",
+  "physicalHardwareTested": false,
+  "otaPublished": false,
+  "fullPartTwoQualificationComplete": false
+}

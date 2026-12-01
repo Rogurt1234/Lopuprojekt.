@@ -24,6 +24,12 @@
 - Related news from `/markets/:symbol/news` can correctly be empty. It now requires the issuer/ticker/key person in the headline or lead sentence, so do not substitute a generic economy article when nothing matches.
 - Display source attribution from the selected profile/candle provider. Approved Twelve Data output needs “Data provided by Twelve Data” linked to `https://twelvedata.com/` plus agreement-specific exchange credits. Commercial mode can deliberately return unavailable quotes or an empty market sample for missing permissions, unsupported symbols or rate limits; do not replace them with Yahoo/other browser-side requests. Use `/health` source status for configuration feedback. The app-wide source/licence inventory is `DATA-SOURCES.md`; weather/news/image rights are separate from market-provider approval.
 
+## V10 — wall display and /seadmed
+
+- Refresh and replace the playlist on device-scoped `device.feed.updated` from `/stream`; honor its `generation`, and keep the last usable offline feed while a fresh request is pending. The Pi agent coalesces its cache refreshes. Retry local 409 `FEED_CHANGED` without unpairing or erasing the owner lease. Settings/ownership events retain their existing handling.
+- Send `show-more` and `qr.shown` through `POST /devices/:id/events`, using a stable unique event ID for each interaction and reusing that ID on retries. QR display is distinct from a scan; opening the backend short URL records actual scans. Existing tap/swipe/show-less/scene-shown events remain supported. Report scene-shown only when displayed, and retain six-hour history across playlist replacements; `majorUpdate` remains the explicit repeat exception.
+- The calendar/day scene can be enabled independently of the news panel. Device settings, pairing, multiple displays, scenes/durations, orientation/rotation, brightness/night behavior, performance and burn-in controls use the existing `/me/devices`, `/devices/pair` and `/devices/:id/display-settings` APIs. The backend and agent provide data/control only; touchscreen rendering remains frontend work.
+
 ## Electricity forecast (v9)
 
 - Add a seven-day view from `GET /electricity/forecast?days=7`. Distinguish official prices from estimates; plot forecast P50 and its P10–P90 band. Use the personalized `finalCentsKwhP50` for cost decisions. Preserve negative prices, Tallinn DST boundaries, missing dates and stale/low-confidence warnings.

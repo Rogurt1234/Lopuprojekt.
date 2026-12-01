@@ -1,5 +1,6 @@
 import { readFile, unlink, mkdir, readdir, stat } from "node:fs/promises";
 import path from "node:path";
+import { randomUUID } from "node:crypto";
 import {
   hash,
   readJson,
@@ -14,6 +15,8 @@ export class OfflineCache {
     this.clock = clock;
     this.epoch = 0;
     this.householdEpoch = 0;
+    this.feedSession = randomUUID();
+    this.feedWrites = Promise.resolve();
   }
   async purge() {
     this.epoch++;
@@ -54,24 +57,51 @@ export class OfflineCache {
       ownerLeaseExpiresAt: new Date(lease).toISOString(),
     });
   }
-  async put(key, body, headers = {}, asOf) {
-    if (!this.valid()) return;
-    const epoch = this.epoch,
-      householdEpoch = this.householdEpoch,
-      entry = {
-        key,
-        body,
-        headers,
-        asOf:
-          asOf ??
-          body?.updatedAt ??
-          body?.generatedAt ??
-          new Date(this.clock()).toISOString(),
-        generation: this.state.value.generation,
-        deviceId: this.state.value.deviceId,
-      };
-    await mkdir(this.dir, { recursive: true, mode: 0o700 });
+  async put(key, body, headers = {}, asOf, feedRevision) {
+    const context = { epoch: this.epoch, householdEpoch: this.householdEpoch };
+    if (feedRevision === undefined)
+      return this.putEntry(key, body, headers, asOf, undefined, context);
+    const write = () =>
+        this.putEntry(key, body, headers, asOf, feedRevision, context),
+      pending = this.feedWrites.then(write, write);
+    this.feedWrites = pending.catch(() => {});
+    return pending;
+  }
+  async putEntry(key, body, headers, asOf, feedRevision, context) {
+    if (
+      !this.valid() ||
+      context.epoch !== this.epoch ||
+      (this.privateKey(key) && context.householdEpoch !== this.householdEpoch)
+    )
+      return false;
+    const epoch = context.epoch,
+      householdEpoch = context.householdEpoch;
     const file = path.join(this.dir, hash(key) + ".json");
+    if (feedRevision !== undefined) {
+      const current = await readJson(file);
+      if (
+        current?.feedSession === this.feedSession &&
+        current.feedRevision > feedRevision
+      )
+        return false;
+    }
+    if (epoch !== this.epoch || !this.valid()) return false;
+    const entry = {
+      key,
+      body,
+      headers,
+      asOf:
+        asOf ??
+        body?.updatedAt ??
+        body?.generatedAt ??
+        new Date(this.clock()).toISOString(),
+      generation: this.state.value.generation,
+      deviceId: this.state.value.deviceId,
+      ...(feedRevision === undefined
+        ? {}
+        : { feedSession: this.feedSession, feedRevision }),
+    };
+    await mkdir(this.dir, { recursive: true, mode: 0o700 });
     await writeJson(file, entry);
     await this.trim(".json", 32 * 1024 * 1024, 64);
     if (
@@ -79,6 +109,7 @@ export class OfflineCache {
       (this.privateKey(key) && householdEpoch !== this.householdEpoch)
     )
       await unlink(file).catch(() => {});
+    return true;
   }
   async get(key) {
     const householdEpoch = this.householdEpoch;

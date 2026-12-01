@@ -78,6 +78,18 @@ Market-price notification `data` is `{symbol,price,currency,observedAt,provider,
 
 Regression fixtures include captured RSS titles for the Fort Hood/Nidal Hasan stay of execution, Duterte ICC trial, and Israel/Lebanon crimes-against-humanity reports, plus bridge, unrelated-event and time-boundary negatives. Fixture headlines are test data and never replace real upstream data.
 
+### Part 2.1: complete display updates and engagement
+
+Existing registration/pairing/status/settings/feed/heartbeat/fleet/OTA/short-link paths retain their documented shapes. `POST /devices/:id/events` retains `{events:{id,type,sceneId,articleId?,durationMs?,occurredAt}[]}` → 202 `{accepted:number,duplicates:number}` and adds `type:'show-more'|'qr.shown'` to `scene.shown|tap|qr.scanned|show-less|swipe-away`. QR display is recorded without implying a scan or changing interests. Explicit show-more contributes +2, tap +1, verified first QR scan +3, show-less −4 and a swipe within two seconds −0.5; weights retain the existing bounds and fourteen-day half-life. Duplicate event IDs never apply learning twice.
+
+`GET /stream` adds device-scoped `device.feed.updated` with exact data `{deviceId:string,generation:number,reason:'news'|'electricity'|'forecast'|'preferences'|'engagement',updatedAt:Timestamp}`. It uses the same durable IDs/replay and device/generation isolation as `device.settings`; accounts and other displays cannot read it. News ingestion/re-clustering, changed official electricity prices and changed forecast snapshots invalidate the global playlist revision. Saved preferences and learning changes invalidate only the owner's revision. Notifications are sent to paired displays seen within 24 hours; any later feed request still observes the new revision. Cached and in-flight old-revision plans cannot become the next reusable plan.
+
+The Pi agent refreshes its feed cache on that message without discarding the last usable offline feed or owner lease; concurrent refreshes coalesce, and a response overtaken by a feed signal returns 409 `{error:{code:'FEED_CHANGED',message:string}}` instead of replacing the newer cache. The existing display frontend must refetch its playlist on the forwarded event. The public feed shape stays unchanged.
+
+Six-hour repeat history follows canonical story merges and newly clustered article IDs, retaining the most recent shown state per display/generation. Existing explicitly marked major-update exceptions remain as documented in v7. A calendar/day scene is controlled by its display scene setting independently of whether the news panel is enabled. All source and device data still uses the shared real services and permissions; no hardware acceptance or production deployment is implied by local agent tests. Explicit v10 device fixtures cover both new engagement values and the new SSE payload.
+
+Pairing/unpairing preserves registered physical `screenSize` while resetting the previous owner's orientation/rotation, scene and brightness choices to the portrait defaults. Physical screen dimensions are device metadata, not a previous owner's preference. Ownership generation and private-cache invalidation remain unchanged.
+
 ## v9: Estonian electricity forecasts
 
 Recorded before v9 fixtures and implementation. Existing v8 paths remain valid. All new public JSON responses include `updatedAt:Timestamp` and `stale:boolean`, and use the existing error envelope/status rules. Forecasts are estimates, never market publications. Prices and uncertainty are spot EUR/MWh excluding VAT unless a field explicitly says final cents/kWh. No forecast fixture or synthetic training observation is served in real mode.

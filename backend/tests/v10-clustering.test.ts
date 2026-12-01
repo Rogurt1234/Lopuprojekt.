@@ -5,12 +5,15 @@ import { clusterStories } from '../src/services/stories.js';
 import { synchronizeEvents, eventById } from '../src/services/events.js';
 import { config } from '../src/config.js';
 import fixture from './fixtures/v10-clusters.json' with { type: 'json' };
+import { defaultDisplaySettings } from '../src/api/device-types.js';
+import { displayStoryHistory } from '../src/services/device-story-history.js';
 const now = new Date(),
   mode = config.MOCK_MODE;
 beforeAll(() => {
   config.MOCK_MODE = true;
 });
 afterAll(async () => {
+  await db.device.deleteMany({ where: { id: 'v10-cluster-display' } });
   await db.article.deleteMany({ where: { sourceId: { startsWith: 'v10-cluster-' } } });
   await db.newsSource.deleteMany({ where: { id: { startsWith: 'v10-cluster-' } } });
   await db.story.deleteMany({ where: { id: { startsWith: 'v10-bridge-' } } });
@@ -100,10 +103,57 @@ it('merges existing clusters through a new bridge, keeps alias links and is idem
   await add(b, 3, 'v10-bridge-z');
   await synchronizeEvents({ backfill: true });
   await add(bridge, 4, null);
+  const bridgeArticle = await db.article.findFirstOrThrow({ where: { sourceId: 'v10-cluster-4' } });
+  await db.device.create({
+    data: {
+      id: 'v10-cluster-display',
+      serialHash: 'v10-cluster-serial',
+      serialSuffix: 'TEST',
+      tokenHash: 'v10-cluster-token',
+      settings: defaultDisplaySettings(),
+    },
+  });
+  const latestShown = new Date(+now - 180000);
+  await db.deviceShown.createMany({
+    data: [
+      { storyKey: 'v10-bridge-a', shownAt: new Date(+now - 3600000) },
+      { storyKey: 'v10-bridge-z', shownAt: new Date(+now - 600000) },
+      { storyKey: bridgeArticle.id, shownAt: latestShown },
+    ].map((row) => ({
+      ...row,
+      deviceId: 'v10-cluster-display',
+      generation: 1,
+      outletCount: 4,
+      importance: 70,
+      isBreaking: false,
+    })),
+  });
   const first = await clusterStories({ now });
   expect(first!.merged).toBe(1);
   const rows = await db.article.findMany({ where: { sourceId: { startsWith: 'v10-cluster-' } } });
   expect(new Set(rows.map((a) => a.storyId))).toEqual(new Set(['v10-bridge-a']));
+  const history = await db.deviceShown.findMany({ where: { deviceId: 'v10-cluster-display' } });
+  expect(history).toHaveLength(1);
+  expect(history[0]).toMatchObject({ storyKey: 'v10-bridge-a', shownAt: latestShown });
+  const lateShown = new Date(+now - 30000);
+  await db.deviceShown.createMany({
+    data: [
+      { storyKey: 'v10-bridge-z', shownAt: new Date(+now - 60000) },
+      { storyKey: bridgeArticle.id, shownAt: lateShown },
+    ].map((row) => ({
+      ...row,
+      deviceId: 'v10-cluster-display',
+      generation: 1,
+      outletCount: 4,
+      importance: 70,
+      isBreaking: false,
+    })),
+  });
+  const lateHistory = await displayStoryHistory(
+    await db.deviceShown.findMany({ where: { deviceId: 'v10-cluster-display' } }),
+  );
+  expect([...lateHistory.keys()]).toEqual(['v10-bridge-a']);
+  expect(lateHistory.get('v10-bridge-a')!.shownAt).toEqual(lateShown);
   await synchronizeEvents({ backfill: true });
   expect((await eventById('v10-bridge-z')).id).toBe('v10-bridge-a');
   expect((await clusterStories({ now }))!.changed).toBe(false);

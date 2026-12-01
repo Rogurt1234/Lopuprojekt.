@@ -184,7 +184,15 @@ export const engagementSchema = o({
     .array(
       o({
         id: z.string().regex(/^[A-Za-z0-9_-]{8,100}$/),
-        type: z.enum(['scene.shown', 'tap', 'qr.scanned', 'show-less', 'swipe-away']),
+        type: z.enum([
+          'scene.shown',
+          'tap',
+          'qr.shown',
+          'qr.scanned',
+          'show-more',
+          'show-less',
+          'swipe-away',
+        ]),
         sceneId: z.string().min(1).max(100),
         articleId: z.string().max(100).optional(),
         durationMs: z.number().int().min(0).max(3600000).optional(),
@@ -195,6 +203,12 @@ export const engagementSchema = o({
     .max(100),
 });
 export const deviceStreamSchemas = {
+  'device.feed.updated': o({
+    deviceId: z.string(),
+    generation: z.number().int().nonnegative(),
+    reason: z.enum(['news', 'electricity', 'forecast', 'preferences', 'engagement']),
+    updatedAt: t,
+  }),
   'device.paired': o({
     deviceId: z.string(),
     generation: z.number(),

@@ -67,3 +67,11 @@ Cause: parsing trusted the RSS parser's host-dependent synthesized ISO date, dis
 Fix: raw publication fields outrank update fields. Luxon handles RFC/ISO dates with explicit offsets and source-local missing zones. Each source stores its IANA timezone. Missing/invalid dates retain first seen with `publishedAtEstimated:true`; later fetches cannot advance a known publication date, and an explicit publication replaces an estimate. Estimated dates are excluded from upstream-newest health measurements. Mock articles declare certainty.
 
 Validation: captured date-only reference snippets from all 19 live feeds (all responded successfully), three per feed, plus offset/DST, missing date, Dublin Core, Atom publication-vs-update and date-merge regressions. No article text is copied into these date fixtures. The repeated 17:01:44 UTC example is an actual The Hindu upstream publication timestamp in the captured reference, not a value the API fabricated.
+
+## Part 1.7 completed
+
+Cause: the default importance threshold was 70, eligibility omitted age, and each event independently became breaking without a global cap.
+
+Fix: enforce minimum importance 80, three distinct newly reporting outlets/hour, age under three hours and a deterministic global top-two cap. Synchronization prepares all events before one transaction assigns flags, then emits frames. Reads suppress aged flags between job runs. Original starts survive rolling windows and cluster merges; configuration can only tighten thresholds.
+
+Validation: 85 tests passed across breaking thresholds/global persistence/aging, event/briefing, original gazetteer/scoring and cluster regressions; type checking passed. The stored-event test supplies five qualifying clusters and verifies that only two remain breaking and that refreshing an older cluster does not make it new again.

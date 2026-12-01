@@ -56,6 +56,15 @@ export async function clusterStories(options: { now?: Date } = {}) {
               }
               const discarded = oldIds.slice(1);
               if (discarded.length) {
+                const events = await tx.worldEvent.findMany({
+                  where: { id: { in: [canonical, ...discarded] } },
+                  select: { startedAt: true },
+                });
+                if (events.length)
+                  await tx.worldEvent.updateMany({
+                    where: { id: canonical },
+                    data: { startedAt: new Date(Math.min(...events.map((e) => +e.startedAt))) },
+                  });
                 const observations = await tx.eventOutlet.findMany({
                   where: { storyId: { in: [canonical, ...discarded] } },
                 });

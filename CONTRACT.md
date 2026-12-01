@@ -40,6 +40,10 @@ Translation reference attribution: Unicode CLDR (Unicode License v3) and GeoName
 
 Every `Article` adds `publishedAtEstimated:boolean`. Explicit RSS `pubDate`, Atom `published`, Dublin Core `dc:date`, then `updated`/`isoDate` are tried in that order. RFC 822/2822 and ISO 8601 offsets are preserved; dates without an offset use the source's persisted IANA timezone, never the API host timezone. Invalid/missing dates use the article's first-seen timestamp and set `publishedAtEstimated:true`. Subsequent missing dates preserve that first-seen estimate; explicit dates replace an estimate. An already known explicit publication date can move earlier when corrected, but is never replaced by a later fetch/update timestamp. `fetchedAt` and feed health separately track ingestion time. Existing uncertainty is retained honestly; no historical fetch-time value is retroactively presented as a verified upstream date. Mock articles explicitly carry `publishedAtEstimated:false` unless demonstrating an estimate.
 
+### Part 1.7: rare breaking events
+
+`Event.isBreaking` is true only for importance at least 80, at least three newly reporting distinct outlets in the preceding 60 minutes and first publication less than three hours old. Configuration may tighten those first two thresholds, never loosen them. At most two events are breaking globally, chosen by importance, then outlet growth, then newest start and stable ID. A region/language/filter does not reset that cap. Synchronization chooses the complete set before atomically persisting it and emitting breaking/update frames. Archived events age out of breaking status, and re-clustering or re-fetching cannot reset their first-publication time. Shapes are unchanged; mock data follows the same eligibility and cap.
+
 Regression fixtures include captured RSS titles for the Fort Hood/Nidal Hasan stay of execution, Duterte ICC trial, and Israel/Lebanon crimes-against-humanity reports, plus bridge, unrelated-event and time-boundary negatives. Fixture headlines are test data and never replace real upstream data.
 
 ## v9: Estonian electricity forecasts

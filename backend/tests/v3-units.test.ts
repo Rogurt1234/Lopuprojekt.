@@ -43,9 +43,9 @@ describe('event importance and breaking criteria', () => {
     expect(
       importanceScore({ outlets: 0, newOutlets2h: 0, outletCountries: 0, category: 'lifestyle' }),
     ).toBe(0);
-    expect(isBreakingEvent(95, 2, 70, 3)).toBe(false);
-    expect(isBreakingEvent(65, 5, 70, 3)).toBe(false);
-    expect(isBreakingEvent(70, 3, 70, 3)).toBe(true);
+    expect(isBreakingEvent(95, 2, new Date())).toBe(false);
+    expect(isBreakingEvent(65, 5, new Date())).toBe(false);
+    expect(isBreakingEvent(80, 3, new Date())).toBe(true);
   });
 });
 describe('candle aggregation and investment arithmetic', () => {

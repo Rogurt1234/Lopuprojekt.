@@ -67,7 +67,7 @@ const schema = z.object({
   MAP_HISTORY_DAYS: z.coerce.number().int().min(31).max(3660).default(366),
   FINNHUB_WS_ENABLED: boolean.default(true),
   FINNHUB_WS_MAX_SYMBOLS: z.coerce.number().int().min(1).max(50).default(20),
-  EVENT_BREAKING_THRESHOLD: z.coerce.number().int().min(0).max(100).default(70),
+  EVENT_BREAKING_THRESHOLD: z.coerce.number().int().min(0).max(100).default(80),
   EVENT_BREAKING_MIN_OUTLETS: z.coerce.number().int().min(1).max(20).default(3),
   STREAM_POLL_SECONDS: z.coerce.number().int().min(10).max(600).default(60),
   STREAM_RETENTION_HOURS: z.coerce.number().int().min(24).max(168).default(24),

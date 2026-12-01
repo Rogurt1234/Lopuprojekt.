@@ -57,10 +57,34 @@ export function importanceScore(input: {
 export function isBreakingEvent(
   importance: number,
   newOutlets60m: number,
-  threshold = config.EVENT_BREAKING_THRESHOLD,
-  minOutlets = config.EVENT_BREAKING_MIN_OUTLETS,
+  firstArticleAt: Date | number,
+  now = Date.now(),
 ) {
-  return importance >= threshold && newOutlets60m >= minOutlets;
+  const age = now - +firstArticleAt;
+  return (
+    importance >= Math.max(80, config.EVENT_BREAKING_THRESHOLD) &&
+    newOutlets60m >= Math.max(3, config.EVENT_BREAKING_MIN_OUTLETS) &&
+    age >= 0 &&
+    age < 3 * 3600000
+  );
+}
+export function breakingWinners(
+  rows: readonly { id: string; importance: number; growth: number; startedAt: Date }[],
+  now = Date.now(),
+) {
+  return new Set(
+    rows
+      .filter((r) => isBreakingEvent(r.importance, r.growth, r.startedAt, now))
+      .sort(
+        (a, b) =>
+          b.importance - a.importance ||
+          b.growth - a.growth ||
+          +b.startedAt - +a.startedAt ||
+          a.id.localeCompare(b.id),
+      )
+      .slice(0, 2)
+      .map((r) => r.id),
+  );
 }
 export async function eventById(id: string, userId?: string, language: PlaceLanguage = 'en') {
   const alias = await db.storyMerge.findUnique({ where: { id } });
@@ -80,7 +104,10 @@ export async function eventById(id: string, userId?: string, language: PlaceLang
     title: event.title,
     category: canonicalCategory(event.category),
     importance: event.importance,
-    isBreaking: event.isBreaking,
+    isBreaking:
+      event.isBreaking &&
+      +event.startedAt <= Date.now() &&
+      Date.now() - +event.startedAt < 3 * 3600000,
     location: await localizedPlace(locationSchema.parse(event.location), language),
     countries: event.countries,
     startedAt: event.startedAt.toISOString(),
@@ -112,6 +139,11 @@ export async function synchronizeEvents(options: { emit?: boolean; backfill?: bo
       },
     });
     const valid: string[] = [];
+    const pending: {
+      values: Parameters<typeof db.worldEvent.upsert>[0]['create'];
+      previous: Awaited<ReturnType<typeof db.worldEvent.findUnique>>;
+      growth: number;
+    }[] = [];
     for (const story of stories) {
       const outlets = new Map<string, { firstSeenAt: Date; countryIso2: string | null }>();
       const countryScores = new Map<string, number>();
@@ -167,11 +199,11 @@ export async function synchronizeEvents(options: { emit?: boolean; backfill?: bo
             observations.flatMap((row) => (row.countryIso2 ? [row.countryIso2] : [])),
           ).size,
           category,
-        }),
-        breaking = isBreakingEvent(
-          importance,
-          observations.filter((row) => row.firstSeenAt.getTime() >= now - 3600_000).length,
-        );
+        });
+      const previous = await db.worldEvent.findUnique({ where: { id: story.id } }),
+        growth = observations.filter(
+          (row) => +row.firstSeenAt >= now - 3600000 && +row.firstSeenAt <= now,
+        ).length;
       const largest = Math.max(...countryScores.values());
       const countries = [...countryScores]
         .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
@@ -180,40 +212,71 @@ export async function synchronizeEvents(options: { emit?: boolean; backfill?: bo
           confidence: Math.min(0.99, Math.round((0.5 + (0.49 * total) / largest) * 100) / 100),
         }));
       const values = {
+        id: story.id,
         storyId: story.id,
         title: lead.title,
         category,
         importance,
-        isBreaking: breaking,
+        isBreaking: false,
         location: locationSchema.parse(lead.location),
         countries,
         articleIds: story.articles.map((row) => row.id),
         outletCount: outlets.size,
-        startedAt: new Date(Math.min(...story.articles.map((row) => row.publishedAt.getTime()))),
+        startedAt: new Date(
+          Math.min(
+            previous ? +previous.startedAt : Infinity,
+            ...story.articles.map((row) => row.publishedAt.getTime()),
+          ),
+        ),
+        signature: '',
       };
-      const signature = createHash('sha256').update(JSON.stringify(values)).digest('hex'),
-        previous = await db.worldEvent.findUnique({ where: { id: story.id } });
-      if (previous?.signature === signature) continue;
-      await databaseWrite(() =>
-        db.worldEvent.upsert({
-          where: { id: story.id },
-          create: { id: story.id, ...values, signature },
-          update: { ...values, signature, updatedAt: new Date() },
-        }),
-      );
-      if (options.emit) {
-        const dto = await eventById(story.id);
+      pending.push({ values, previous, growth });
+    }
+    const winners = breakingWinners(
+        pending.map((r) => ({
+          id: r.values.id,
+          importance: r.values.importance,
+          growth: r.growth,
+          startedAt: new Date(r.values.startedAt),
+        })),
+        now,
+      ),
+      changed: typeof pending = [];
+    await databaseWrite(() =>
+      db.$transaction(
+        async (tx) => {
+          for (const row of pending) {
+            const values = { ...row.values, isBreaking: winners.has(row.values.id) };
+            values.signature = createHash('sha256')
+              .update(JSON.stringify({ ...values, signature: undefined }))
+              .digest('hex');
+            if (row.previous?.signature === values.signature) continue;
+            await tx.worldEvent.upsert({
+              where: { id: values.id },
+              create: values,
+              update: { ...values, updatedAt: new Date() },
+            });
+            changed.push({ ...row, values });
+          }
+          await tx.worldEvent.updateMany({
+            where: { isBreaking: true, id: { notIn: [...winners] } },
+            data: { isBreaking: false },
+          });
+          await tx.worldEvent.deleteMany({
+            where: { startedAt: { gte: cutoff }, storyId: { notIn: valid } },
+          });
+        },
+        { timeout: 60000, maxWait: 30000 },
+      ),
+    );
+    if (options.emit)
+      for (const row of changed) {
+        const dto = await eventById(row.values.id);
         await publishStream(
-          breaking && !previous?.isBreaking ? 'event.breaking' : 'event.updated',
+          dto.isBreaking && !row.previous?.isBreaking ? 'event.breaking' : 'event.updated',
           { event: dto, updatedAt: dto.updatedAt, stale: false },
         );
       }
-    }
-    await databaseWrite(() =>
-      db.worldEvent.deleteMany({
-        where: { startedAt: { gte: cutoff }, storyId: { notIn: valid } },
-      }),
-    );
     return valid.length;
   });
 }

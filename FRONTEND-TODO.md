@@ -1,5 +1,11 @@
 # Hommik v8/v9 frontend work
 
+## V10 — dashboard, /elekter and /seaded
+
+- Plot and display `current.finalCentsKwh`, `prices[].finalCentsKwh`, `hourlyAverage[].finalCentsKwh` and `cheapestWindow.avgFinalCentsKwh` from `/electricity`; use `avgFinalCentsKwh` from `/electricity/window`. Show `breakdown`/`avgBreakdown` in details. Existing `price`, `priceCentsKwh` and `priceCentsKwhWithVat` retain their explicitly spot-only meanings. Replace the “Börsihind ilma käibemaksu ja võrgutasuta” primary label with final-price wording in all languages; an optional spot comparison must be labelled separately.
+- After `/me/energy-settings`, preference/onboarding energy edits, login/logout or guest merge, invalidate electricity, window, forecast, best-days, monthly estimate, preview and catalog queries. Include user/guest identity and an energy-settings revision in relevant TanStack keys; the current day-only keys retain obsolete package results. Keep credentials on requests so the backend can apply saved guest settings. Show the returned `energySettings`, not an assumed package.
+- `/onboarding/preview` electricity and `/catalog/features` electricity samples now use the same final slot shape. Device electricity scene data uses that same owner pricing; its renderer must choose final fields too. No frontend or touchscreen rendering code was changed by the backend fix.
+
 ## Electricity forecast (v9)
 
 - Add a seven-day view from `GET /electricity/forecast?days=7`. Distinguish official prices from estimates; plot forecast P50 and its P10–P90 band. Use the personalized `finalCentsKwhP50` for cost decisions. Preserve negative prices, Tallinn DST boundaries, missing dates and stale/low-confidence warnings.

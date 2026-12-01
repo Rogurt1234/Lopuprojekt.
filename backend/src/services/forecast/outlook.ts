@@ -9,6 +9,7 @@ import {
 } from '../../api/forecast-types.js';
 import { cheapestWindow } from '../electricity.js';
 import { priceFinal, energySettings } from '../energy.js';
+import type { EnergySettings } from '../../api/energy-types.js';
 export type ForecastLanguage = 'et' | 'en' | 'ru';
 const locale = { et: 'et-EE', en: 'en-GB', ru: 'ru-RU' };
 export function dailyOutlook(
@@ -98,14 +99,16 @@ export async function forecastSummary(
   days = 7,
   userId?: string,
   language: ForecastLanguage = 'et',
+  guest?: EnergySettings,
 ) {
-  return dailyOutlook(await getElectricityForecast(days, userId), language);
+  return dailyOutlook(await getElectricityForecast(days, userId, true, guest), language);
 }
 export async function bestForecastWindows(
   hours = 3,
   kwh?: number,
   userId?: string,
   data?: ForecastData,
+  guest?: EnergySettings,
 ): Promise<{
   windows: ForecastWindow[];
   modelVersion: string | null;
@@ -115,10 +118,10 @@ export async function bestForecastWindows(
   updatedAt: string;
   stale: boolean;
 }> {
-  const forecast = data ?? (await getElectricityForecast(7, userId)),
+  const forecast = data ?? (await getElectricityForecast(7, userId, true, guest)),
     { start, end } = forecastRange(7),
     windows: ForecastWindow[] = [],
-    settings = await energySettings(userId);
+    settings = await energySettings(userId, guest);
   const scenarios = forecast.slots.length
       ? await Promise.all(
           ['p10', 'p90'].map((key) =>

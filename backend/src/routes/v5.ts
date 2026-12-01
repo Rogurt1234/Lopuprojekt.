@@ -8,6 +8,7 @@ import { componentInput, networkInput } from '../api/v5-schemas.js';
 import { energySettingsSchema } from '../api/energy-types.js';
 import { tariffCatalog, energySettings, updateEnergy } from '../services/energy.js';
 import { monthlyEstimate } from '../services/monthly-estimate.js';
+import { guestEnergy } from '../services/request-energy.js';
 export const v5Router = Router();
 v5Router.get('/chokepoints', async (_req, res) => {
   res.json(await (await import('../services/maps/chokepoints.js')).chokepoints());
@@ -32,6 +33,7 @@ v5Router.get('/electricity/monthly-estimate', async (req, res) => {
     await monthlyEstimate(
       String(req.query.month ?? DateTime.now().setZone('Europe/Tallinn').toFormat('yyyy-MM')),
       req.user?.id,
+      await guestEnergy(req),
     ),
   );
 });

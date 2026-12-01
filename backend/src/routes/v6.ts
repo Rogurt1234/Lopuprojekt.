@@ -21,6 +21,7 @@ import { serializeArticle } from '../services/news.js';
 import { closeUserStreams } from '../services/stream.js';
 import { mapPresets } from '../services/maps/presets.js';
 import { assertHouseholdDeletion } from '../services/households/account.js';
+import { guestEnergy } from '../services/request-energy.js';
 export const v6Router = Router();
 v6Router.get('/onboarding', async (req, res) => {
   res.json(await onboardingState(await onboardingSubject(req, res), req, true));
@@ -54,8 +55,8 @@ v6Router.post('/onboarding/preview', async (req, res) => {
     await onboardingPreview(base, z.record(z.string(), z.unknown()).parse(req.body.preferences)),
   );
 });
-v6Router.get('/catalog/features', async (_req, res) => {
-  res.json(await featureCatalog());
+v6Router.get('/catalog/features', async (req, res) => {
+  res.json(await featureCatalog(req.user?.id, await guestEnergy(req)));
 });
 v6Router.get('/catalog/news', async (_req, res) => {
   res.json(await newsCatalog());

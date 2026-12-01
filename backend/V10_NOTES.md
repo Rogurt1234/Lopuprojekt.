@@ -19,3 +19,11 @@ Scope: backend and device software only. Part 1 must pass before Part 2 implemen
 | 13. Licensing       | Verify source terms, introduce a commercially licensed provider path, disable restricted providers under commercial mode, document every source.                                                                               |
 
 Verification records, causes, regression counts, performance evidence and commits are appended as items complete. No pending item is reported as fixed.
+
+## Part 1.1 completed
+
+Cause: `/electricity` already used the shared dated final-price calculator for accounts, but ignored the onboarding guest cookie. Catalog electricity samples contained spot-only data. Read-only inspection also confirmed the frontend's spot-only label and price query keys without an energy-settings revision. The backend preserves explicitly spot-denominated compatibility fields rather than silently changing their meaning.
+
+Fix: a bounded read of the opaque guest cookie resolves only unexpired/unconsumed database settings. Account settings take precedence. Price/window routes, forecast scenarios, monthly estimates and catalog samples share that context and the existing `priceFinal` calculation. Device scenes and alert checks already call the same owner-specific price function and are now covered by equality regressions.
+
+Validation: five new pricing regressions and thirteen existing forecast API regressions passed (18 total). They cover a verified numeric fixture, identical slot/breakdown values across preview/catalog/prices, final-price window averages, fixed-contract forecast bounds, user-over-guest precedence, device scenes, alert text and invalid/expired/consumed sessions. UI work is explicitly assigned in FRONTEND-TODO.md.

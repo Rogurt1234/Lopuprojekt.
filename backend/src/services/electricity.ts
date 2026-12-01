@@ -9,6 +9,7 @@ import { publishStream } from './stream.js';
 import { databaseWrite } from '../db/write.js';
 import { energySettings, priceFinal, finalWindow } from './energy.js';
 import { invalidateElectricityPlans } from './electricity-plans.js';
+import type { EnergySettings } from '../api/energy-types.js';
 
 export type PriceSlot = { from: string; to: string; price: number };
 export function cheapestWindow(prices: readonly PriceSlot[], hours: number) {
@@ -50,7 +51,11 @@ const upstream = z.object({
   data: z.object({ ee: z.array(z.object({ timestamp: z.number().int(), price: z.number() })) }),
 });
 const stamp = z.object({ resolutionMinutes: z.union([z.literal(15), z.literal(60)]) });
-export async function getElectricity(day: 'today' | 'tomorrow', userId?: string) {
+export async function getElectricity(
+  day: 'today' | 'tomorrow',
+  userId?: string,
+  guest?: EnergySettings,
+) {
   const { start, end } = dayRange(day);
   const key = `electricity:${start.toISOString()}`;
   const refresh = await cached(
@@ -127,7 +132,7 @@ export async function getElectricity(day: 'today' | 'tomorrow', userId?: string)
     to: row.to.toISOString(),
     price: row.priceEurMwh,
   }));
-  const settings = await energySettings(userId),
+  const settings = await energySettings(userId, guest),
     final = await priceFinal(prices, settings, start);
   const now = Date.now();
   const current =

@@ -1,6 +1,7 @@
 import { db } from '../db/client.js';
 import { panelSchema } from '../validation.js';
-import { tariffCatalog } from './energy.js';
+import { tariffCatalog, priceFinal, energySettings } from './energy.js';
+import type { EnergySettings } from '../api/energy-types.js';
 import { listLayers } from './maps/layers.js';
 import { mapPresets } from './maps/presets.js';
 import { INSTRUMENTS } from '../db/symbols.js';
@@ -56,7 +57,7 @@ const labels = [
   ['Transport', 'Transport', 'Valitud peatuste väljumised', 'Selected stop departures'],
   ['Hommikukokkuvõte', 'Morning digest', 'Päeva alguse ülevaade', 'A briefing to start your day'],
 ];
-export async function featureCatalog() {
+export async function featureCatalog(userId?: string, guest?: EnergySettings) {
   const [article, prices, caches, event] = await Promise.all([
     db.article.findFirst({ orderBy: { publishedAt: 'desc' }, include: { source: true } }),
     db.electricityPrice.findFirst({ where: { from: { lte: new Date() }, to: { gt: new Date() } } }),
@@ -77,11 +78,19 @@ export async function featureCatalog() {
       : null,
     weather: cachedSample('weather:tallinn'),
     electricity: prices
-      ? {
-          from: prices.from.toISOString(),
-          to: prices.to.toISOString(),
-          spotCentsKwh: prices.priceEurMwh / 10,
-        }
+      ? ((
+          await priceFinal(
+            [
+              {
+                from: prices.from.toISOString(),
+                to: prices.to.toISOString(),
+                price: prices.priceEurMwh,
+              },
+            ],
+            await energySettings(userId, guest),
+            prices.from,
+          )
+        ).prices[0] ?? null)
       : null,
     markets: cachedSample('market:v2:'),
     currency: cachedSample('currency:EUR'),

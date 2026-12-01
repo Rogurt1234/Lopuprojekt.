@@ -14,11 +14,11 @@ import { holidaysForYear } from './calendar.js';
 import { cheapestWindow, type PriceSlot } from './electricity.js';
 import { windowUnits } from './electricity-pricing.js';
 import { databaseWrite } from '../db/write.js';
-export async function energySettings(userId?: string) {
+export async function energySettings(userId?: string, guest?: EnergySettings) {
   const row = userId
     ? await db.preferences.findUnique({ where: { userId }, select: { energy: true } })
     : null;
-  return energySettingsSchema.parse(row?.energy ?? defaultEnergy);
+  return energySettingsSchema.parse(row?.energy ?? guest ?? defaultEnergy);
 }
 const validAt = (at: Date) => ({
   validFrom: { lte: at },

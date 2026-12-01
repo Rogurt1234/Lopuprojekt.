@@ -24,6 +24,7 @@ import {
 } from '../services/market-data.js';
 import { windowUnits } from '../services/electricity-pricing.js';
 import { finalWindow } from '../services/energy.js';
+import { guestEnergy } from '../services/request-energy.js';
 
 export const dataRouter = Router();
 const noQuery = z.object({}).strict();
@@ -73,13 +74,13 @@ dataRouter.get('/weather', async (req, res) => {
 });
 dataRouter.get('/electricity', async (req, res) => {
   const { day } = dayQuery.parse(req.query);
-  res.json(await getElectricity(day, req.user?.id));
+  res.json(await getElectricity(day, req.user?.id, await guestEnergy(req)));
 });
 dataRouter.get('/electricity/window', async (req, res) => {
   const { day, hours } = dayQuery
     .extend({ hours: z.coerce.number().int().min(1).max(24).default(3) })
     .parse(req.query);
-  const data = await getElectricity(day, req.user?.id),
+  const data = await getElectricity(day, req.user?.id, await guestEnergy(req)),
     window = finalWindow(data.prices, hours);
   if (!window)
     throw new AppError(

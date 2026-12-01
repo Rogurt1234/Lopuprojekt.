@@ -2,8 +2,9 @@ import { DateTime } from 'luxon';
 import { db } from '../db/client.js';
 import { AppError } from '../lib/errors.js';
 import { energySettings, priceFinal } from './energy.js';
-export async function monthlyEstimate(month: string, userId?: string) {
-  const settings = await energySettings(userId);
+import type { EnergySettings } from '../api/energy-types.js';
+export async function monthlyEstimate(month: string, userId?: string, guest?: EnergySettings) {
+  const settings = await energySettings(userId, guest);
   if (settings.monthlyConsumptionKwh === null)
     throw new AppError(
       400,

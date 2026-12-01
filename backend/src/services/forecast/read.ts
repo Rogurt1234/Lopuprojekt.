@@ -12,18 +12,24 @@ import {
 } from '../../api/forecast-types.js';
 import { completeRange, mergeOfficialPrices } from './merge.js';
 import { officialElectricityPrices } from './official.js';
+import type { EnergySettings } from '../../api/energy-types.js';
 const ZONE = 'Europe/Tallinn';
 export function forecastRange(days = 7, now = new Date()) {
   const start = DateTime.fromJSDate(now, { zone: ZONE }).startOf('day').plus({ days: 1 }),
     end = start.plus({ days });
   return { start, end };
 }
-export async function getElectricityForecast(days = 7, userId?: string, refreshOfficial = true) {
+export async function getElectricityForecast(
+  days = 7,
+  userId?: string,
+  refreshOfficial = true,
+  guest?: EnergySettings,
+) {
   const { start, end } = forecastRange(days);
   let officialStale = false;
   if (refreshOfficial)
     try {
-      officialStale = (await getElectricity('tomorrow', userId)).stale;
+      officialStale = (await getElectricity('tomorrow', userId, guest)).stale;
     } catch {
       officialStale = true;
     }
@@ -58,7 +64,7 @@ export async function getElectricityForecast(days = 7, userId?: string, refreshO
       ? (
           await priceFinal(
             merged.map((row) => ({ from: row.from, to: row.to, price: row.p50 })),
-            await energySettings(userId),
+            await energySettings(userId, guest),
             start.toJSDate(),
           )
         ).prices

@@ -11,9 +11,17 @@ import { getPreferences } from '../services/preferences.js';
 import { forecastDays, forecastHours } from '../api/v9-schemas.js';
 import { requireUser } from '../middleware/auth.js';
 import { AppError } from '../lib/errors.js';
+import { guestEnergy } from '../services/request-energy.js';
 export const forecastRouter = Router();
 forecastRouter.get('/electricity/forecast', async (req, res) =>
-  res.json(await getElectricityForecast(forecastDays.parse(req.query.days), req.user?.id)),
+  res.json(
+    await getElectricityForecast(
+      forecastDays.parse(req.query.days),
+      req.user?.id,
+      true,
+      await guestEnergy(req),
+    ),
+  ),
 );
 forecastRouter.get('/electricity/forecast/accuracy', async (_req, res) =>
   res.json(await forecastAccuracy()),
@@ -22,7 +30,14 @@ forecastRouter.get('/electricity/forecast/summary', async (req, res) => {
   const language = z
     .enum(['et', 'en', 'ru'])
     .parse(req.query.language ?? (await getPreferences(req.user?.id)).language);
-  res.json(await forecastSummary(forecastDays.parse(req.query.days), req.user?.id, language));
+  res.json(
+    await forecastSummary(
+      forecastDays.parse(req.query.days),
+      req.user?.id,
+      language,
+      await guestEnergy(req),
+    ),
+  );
 });
 forecastRouter.get('/electricity/forecast/best-days', async (req, res) =>
   res.json(
@@ -32,6 +47,8 @@ forecastRouter.get('/electricity/forecast/best-days', async (req, res) =>
         ? undefined
         : z.coerce.number().positive().max(1000).parse(req.query.kwh),
       req.user?.id,
+      undefined,
+      await guestEnergy(req),
     ),
   ),
 );

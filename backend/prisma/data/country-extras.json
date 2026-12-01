@@ -14,7 +14,11 @@
       "Dutch",
       "Papiamento"
     ],
-    "flagSvgUrl": "https://flagcdn.com/aw.svg"
+    "flagSvgUrl": "https://flagcdn.com/aw.svg",
+    "languageCodes": [
+      "nld",
+      "pap"
+    ]
   },
   {
     "iso2": "AF",
@@ -32,7 +36,12 @@
       "Pashto",
       "Turkmen"
     ],
-    "flagSvgUrl": "https://flagcdn.com/af.svg"
+    "flagSvgUrl": "https://flagcdn.com/af.svg",
+    "languageCodes": [
+      "prs",
+      "pus",
+      "tuk"
+    ]
   },
   {
     "iso2": "AO",
@@ -48,7 +57,10 @@
     "languages": [
       "Portuguese"
     ],
-    "flagSvgUrl": "https://flagcdn.com/ao.svg"
+    "flagSvgUrl": "https://flagcdn.com/ao.svg",
+    "languageCodes": [
+      "por"
+    ]
   },
   {
     "iso2": "AI",
@@ -64,7 +76,10 @@
     "languages": [
       "English"
     ],
-    "flagSvgUrl": "https://flagcdn.com/ai.svg"
+    "flagSvgUrl": "https://flagcdn.com/ai.svg",
+    "languageCodes": [
+      "eng"
+    ]
   },
   {
     "iso2": "AX",
@@ -80,7 +95,10 @@
     "languages": [
       "Swedish"
     ],
-    "flagSvgUrl": "https://flagcdn.com/ax.svg"
+    "flagSvgUrl": "https://flagcdn.com/ax.svg",
+    "languageCodes": [
+      "swe"
+    ]
   },
   {
     "iso2": "AL",
@@ -96,7 +114,10 @@
     "languages": [
       "Albanian"
     ],
-    "flagSvgUrl": "https://flagcdn.com/al.svg"
+    "flagSvgUrl": "https://flagcdn.com/al.svg",
+    "languageCodes": [
+      "sqi"
+    ]
   },
   {
     "iso2": "AD",
@@ -112,7 +133,10 @@
     "languages": [
       "Catalan"
     ],
-    "flagSvgUrl": "https://flagcdn.com/ad.svg"
+    "flagSvgUrl": "https://flagcdn.com/ad.svg",
+    "languageCodes": [
+      "cat"
+    ]
   },
   {
     "iso2": "AE",
@@ -128,7 +152,10 @@
     "languages": [
       "Arabic"
     ],
-    "flagSvgUrl": "https://flagcdn.com/ae.svg"
+    "flagSvgUrl": "https://flagcdn.com/ae.svg",
+    "languageCodes": [
+      "ara"
+    ]
   },
   {
     "iso2": "AR",
@@ -145,7 +172,11 @@
       "Guaraní",
       "Spanish"
     ],
-    "flagSvgUrl": "https://flagcdn.com/ar.svg"
+    "flagSvgUrl": "https://flagcdn.com/ar.svg",
+    "languageCodes": [
+      "grn",
+      "spa"
+    ]
   },
   {
     "iso2": "AM",
@@ -161,7 +192,10 @@
     "languages": [
       "Armenian"
     ],
-    "flagSvgUrl": "https://flagcdn.com/am.svg"
+    "flagSvgUrl": "https://flagcdn.com/am.svg",
+    "languageCodes": [
+      "hye"
+    ]
   },
   {
     "iso2": "AS",
@@ -178,7 +212,11 @@
       "English",
       "Samoan"
     ],
-    "flagSvgUrl": "https://flagcdn.com/as.svg"
+    "flagSvgUrl": "https://flagcdn.com/as.svg",
+    "languageCodes": [
+      "eng",
+      "smo"
+    ]
   },
   {
     "iso2": "AQ",
@@ -188,7 +226,8 @@
     "currencies": [],
     "currencyNames": {},
     "languages": [],
-    "flagSvgUrl": "https://flagcdn.com/aq.svg"
+    "flagSvgUrl": "https://flagcdn.com/aq.svg",
+    "languageCodes": []
   },
   {
     "iso2": "TF",
@@ -204,7 +243,10 @@
     "languages": [
       "French"
     ],
-    "flagSvgUrl": "https://flagcdn.com/tf.svg"
+    "flagSvgUrl": "https://flagcdn.com/tf.svg",
+    "languageCodes": [
+      "fra"
+    ]
   },
   {
     "iso2": "AG",
@@ -220,7 +262,10 @@
     "languages": [
       "English"
     ],
-    "flagSvgUrl": "https://flagcdn.com/ag.svg"
+    "flagSvgUrl": "https://flagcdn.com/ag.svg",
+    "languageCodes": [
+      "eng"
+    ]
   },
   {
     "iso2": "AU",
@@ -236,7 +281,10 @@
     "languages": [
       "English"
     ],
-    "flagSvgUrl": "https://flagcdn.com/au.svg"
+    "flagSvgUrl": "https://flagcdn.com/au.svg",
+    "languageCodes": [
+      "eng"
+    ]
   },
   {
     "iso2": "AT",
@@ -252,7 +300,10 @@
     "languages": [
       "Austro-Bavarian German"
     ],
-    "flagSvgUrl": "https://flagcdn.com/at.svg"
+    "flagSvgUrl": "https://flagcdn.com/at.svg",
+    "languageCodes": [
+      "bar"
+    ]
   },
   {
     "iso2": "AZ",
@@ -269,7 +320,11 @@
       "Azerbaijani",
       "Russian"
     ],
-    "flagSvgUrl": "https://flagcdn.com/az.svg"
+    "flagSvgUrl": "https://flagcdn.com/az.svg",
+    "languageCodes": [
+      "aze",
+      "rus"
+    ]
   },
   {
     "iso2": "BI",
@@ -286,7 +341,11 @@
       "French",
       "Kirundi"
     ],
-    "flagSvgUrl": "https://flagcdn.com/bi.svg"
+    "flagSvgUrl": "https://flagcdn.com/bi.svg",
+    "languageCodes": [
+      "fra",
+      "run"
+    ]
   },
   {
     "iso2": "BE",
@@ -304,7 +363,12 @@
       "French",
       "Dutch"
     ],
-    "flagSvgUrl": "https://flagcdn.com/be.svg"
+    "flagSvgUrl": "https://flagcdn.com/be.svg",
+    "languageCodes": [
+      "deu",
+      "fra",
+      "nld"
+    ]
   },
   {
     "iso2": "BJ",
@@ -320,7 +384,10 @@
     "languages": [
       "French"
     ],
-    "flagSvgUrl": "https://flagcdn.com/bj.svg"
+    "flagSvgUrl": "https://flagcdn.com/bj.svg",
+    "languageCodes": [
+      "fra"
+    ]
   },
   {
     "iso2": "BF",
@@ -336,7 +403,10 @@
     "languages": [
       "French"
     ],
-    "flagSvgUrl": "https://flagcdn.com/bf.svg"
+    "flagSvgUrl": "https://flagcdn.com/bf.svg",
+    "languageCodes": [
+      "fra"
+    ]
   },
   {
     "iso2": "BD",
@@ -352,7 +422,10 @@
     "languages": [
       "Bengali"
     ],
-    "flagSvgUrl": "https://flagcdn.com/bd.svg"
+    "flagSvgUrl": "https://flagcdn.com/bd.svg",
+    "languageCodes": [
+      "ben"
+    ]
   },
   {
     "iso2": "BG",
@@ -368,7 +441,10 @@
     "languages": [
       "Bulgarian"
     ],
-    "flagSvgUrl": "https://flagcdn.com/bg.svg"
+    "flagSvgUrl": "https://flagcdn.com/bg.svg",
+    "languageCodes": [
+      "bul"
+    ]
   },
   {
     "iso2": "BH",
@@ -384,7 +460,10 @@
     "languages": [
       "Arabic"
     ],
-    "flagSvgUrl": "https://flagcdn.com/bh.svg"
+    "flagSvgUrl": "https://flagcdn.com/bh.svg",
+    "languageCodes": [
+      "ara"
+    ]
   },
   {
     "iso2": "BS",
@@ -402,7 +481,10 @@
     "languages": [
       "English"
     ],
-    "flagSvgUrl": "https://flagcdn.com/bs.svg"
+    "flagSvgUrl": "https://flagcdn.com/bs.svg",
+    "languageCodes": [
+      "eng"
+    ]
   },
   {
     "iso2": "BA",
@@ -420,7 +502,12 @@
       "Croatian",
       "Serbian"
     ],
-    "flagSvgUrl": "https://flagcdn.com/ba.svg"
+    "flagSvgUrl": "https://flagcdn.com/ba.svg",
+    "languageCodes": [
+      "bos",
+      "hrv",
+      "srp"
+    ]
   },
   {
     "iso2": "BL",
@@ -436,7 +523,10 @@
     "languages": [
       "French"
     ],
-    "flagSvgUrl": "https://flagcdn.com/bl.svg"
+    "flagSvgUrl": "https://flagcdn.com/bl.svg",
+    "languageCodes": [
+      "fra"
+    ]
   },
   {
     "iso2": "SH",
@@ -454,7 +544,10 @@
     "languages": [
       "English"
     ],
-    "flagSvgUrl": "https://flagcdn.com/sh.svg"
+    "flagSvgUrl": "https://flagcdn.com/sh.svg",
+    "languageCodes": [
+      "eng"
+    ]
   },
   {
     "iso2": "BY",
@@ -471,7 +564,11 @@
       "Belarusian",
       "Russian"
     ],
-    "flagSvgUrl": "https://flagcdn.com/by.svg"
+    "flagSvgUrl": "https://flagcdn.com/by.svg",
+    "languageCodes": [
+      "bel",
+      "rus"
+    ]
   },
   {
     "iso2": "BZ",
@@ -489,7 +586,12 @@
       "English",
       "Spanish"
     ],
-    "flagSvgUrl": "https://flagcdn.com/bz.svg"
+    "flagSvgUrl": "https://flagcdn.com/bz.svg",
+    "languageCodes": [
+      "bjz",
+      "eng",
+      "spa"
+    ]
   },
   {
     "iso2": "BM",
@@ -505,7 +607,10 @@
     "languages": [
       "English"
     ],
-    "flagSvgUrl": "https://flagcdn.com/bm.svg"
+    "flagSvgUrl": "https://flagcdn.com/bm.svg",
+    "languageCodes": [
+      "eng"
+    ]
   },
   {
     "iso2": "BO",
@@ -524,7 +629,13 @@
       "Quechua",
       "Spanish"
     ],
-    "flagSvgUrl": "https://flagcdn.com/bo.svg"
+    "flagSvgUrl": "https://flagcdn.com/bo.svg",
+    "languageCodes": [
+      "aym",
+      "grn",
+      "que",
+      "spa"
+    ]
   },
   {
     "iso2": "BQ",
@@ -542,7 +653,12 @@
       "Dutch",
       "Papiamento"
     ],
-    "flagSvgUrl": "https://flagcdn.com/bq.svg"
+    "flagSvgUrl": "https://flagcdn.com/bq.svg",
+    "languageCodes": [
+      "eng",
+      "nld",
+      "pap"
+    ]
   },
   {
     "iso2": "BR",
@@ -558,7 +674,10 @@
     "languages": [
       "Portuguese"
     ],
-    "flagSvgUrl": "https://flagcdn.com/br.svg"
+    "flagSvgUrl": "https://flagcdn.com/br.svg",
+    "languageCodes": [
+      "por"
+    ]
   },
   {
     "iso2": "BB",
@@ -574,7 +693,10 @@
     "languages": [
       "English"
     ],
-    "flagSvgUrl": "https://flagcdn.com/bb.svg"
+    "flagSvgUrl": "https://flagcdn.com/bb.svg",
+    "languageCodes": [
+      "eng"
+    ]
   },
   {
     "iso2": "BN",
@@ -592,7 +714,10 @@
     "languages": [
       "Malay"
     ],
-    "flagSvgUrl": "https://flagcdn.com/bn.svg"
+    "flagSvgUrl": "https://flagcdn.com/bn.svg",
+    "languageCodes": [
+      "msa"
+    ]
   },
   {
     "iso2": "BT",
@@ -610,7 +735,10 @@
     "languages": [
       "Dzongkha"
     ],
-    "flagSvgUrl": "https://flagcdn.com/bt.svg"
+    "flagSvgUrl": "https://flagcdn.com/bt.svg",
+    "languageCodes": [
+      "dzo"
+    ]
   },
   {
     "iso2": "BV",
@@ -622,7 +750,10 @@
     "languages": [
       "Norwegian"
     ],
-    "flagSvgUrl": "https://flagcdn.com/bv.svg"
+    "flagSvgUrl": "https://flagcdn.com/bv.svg",
+    "languageCodes": [
+      "nor"
+    ]
   },
   {
     "iso2": "BW",
@@ -639,7 +770,11 @@
       "English",
       "Tswana"
     ],
-    "flagSvgUrl": "https://flagcdn.com/bw.svg"
+    "flagSvgUrl": "https://flagcdn.com/bw.svg",
+    "languageCodes": [
+      "eng",
+      "tsn"
+    ]
   },
   {
     "iso2": "CF",
@@ -656,7 +791,11 @@
       "French",
       "Sango"
     ],
-    "flagSvgUrl": "https://flagcdn.com/cf.svg"
+    "flagSvgUrl": "https://flagcdn.com/cf.svg",
+    "languageCodes": [
+      "fra",
+      "sag"
+    ]
   },
   {
     "iso2": "CA",
@@ -673,7 +812,11 @@
       "English",
       "French"
     ],
-    "flagSvgUrl": "https://flagcdn.com/ca.svg"
+    "flagSvgUrl": "https://flagcdn.com/ca.svg",
+    "languageCodes": [
+      "eng",
+      "fra"
+    ]
   },
   {
     "iso2": "CC",
@@ -689,7 +832,10 @@
     "languages": [
       "English"
     ],
-    "flagSvgUrl": "https://flagcdn.com/cc.svg"
+    "flagSvgUrl": "https://flagcdn.com/cc.svg",
+    "languageCodes": [
+      "eng"
+    ]
   },
   {
     "iso2": "CH",
@@ -708,7 +854,13 @@
       "Italian",
       "Romansh"
     ],
-    "flagSvgUrl": "https://flagcdn.com/ch.svg"
+    "flagSvgUrl": "https://flagcdn.com/ch.svg",
+    "languageCodes": [
+      "fra",
+      "gsw",
+      "ita",
+      "roh"
+    ]
   },
   {
     "iso2": "CL",
@@ -724,7 +876,10 @@
     "languages": [
       "Spanish"
     ],
-    "flagSvgUrl": "https://flagcdn.com/cl.svg"
+    "flagSvgUrl": "https://flagcdn.com/cl.svg",
+    "languageCodes": [
+      "spa"
+    ]
   },
   {
     "iso2": "CN",
@@ -740,7 +895,10 @@
     "languages": [
       "Chinese"
     ],
-    "flagSvgUrl": "https://flagcdn.com/cn.svg"
+    "flagSvgUrl": "https://flagcdn.com/cn.svg",
+    "languageCodes": [
+      "zho"
+    ]
   },
   {
     "iso2": "CI",
@@ -756,7 +914,10 @@
     "languages": [
       "French"
     ],
-    "flagSvgUrl": "https://flagcdn.com/ci.svg"
+    "flagSvgUrl": "https://flagcdn.com/ci.svg",
+    "languageCodes": [
+      "fra"
+    ]
   },
   {
     "iso2": "CM",
@@ -773,7 +934,11 @@
       "English",
       "French"
     ],
-    "flagSvgUrl": "https://flagcdn.com/cm.svg"
+    "flagSvgUrl": "https://flagcdn.com/cm.svg",
+    "languageCodes": [
+      "eng",
+      "fra"
+    ]
   },
   {
     "iso2": "CD",
@@ -793,7 +958,14 @@
       "Tshiluba",
       "Swahili"
     ],
-    "flagSvgUrl": "https://flagcdn.com/cd.svg"
+    "flagSvgUrl": "https://flagcdn.com/cd.svg",
+    "languageCodes": [
+      "fra",
+      "kon",
+      "lin",
+      "lua",
+      "swa"
+    ]
   },
   {
     "iso2": "CG",
@@ -811,7 +983,12 @@
       "Kikongo",
       "Lingala"
     ],
-    "flagSvgUrl": "https://flagcdn.com/cg.svg"
+    "flagSvgUrl": "https://flagcdn.com/cg.svg",
+    "languageCodes": [
+      "fra",
+      "kon",
+      "lin"
+    ]
   },
   {
     "iso2": "CK",
@@ -830,7 +1007,11 @@
       "English",
       "Cook Islands Māori"
     ],
-    "flagSvgUrl": "https://flagcdn.com/ck.svg"
+    "flagSvgUrl": "https://flagcdn.com/ck.svg",
+    "languageCodes": [
+      "eng",
+      "rar"
+    ]
   },
   {
     "iso2": "CO",
@@ -846,7 +1027,10 @@
     "languages": [
       "Spanish"
     ],
-    "flagSvgUrl": "https://flagcdn.com/co.svg"
+    "flagSvgUrl": "https://flagcdn.com/co.svg",
+    "languageCodes": [
+      "spa"
+    ]
   },
   {
     "iso2": "KM",
@@ -864,7 +1048,12 @@
       "French",
       "Comorian"
     ],
-    "flagSvgUrl": "https://flagcdn.com/km.svg"
+    "flagSvgUrl": "https://flagcdn.com/km.svg",
+    "languageCodes": [
+      "ara",
+      "fra",
+      "zdj"
+    ]
   },
   {
     "iso2": "CV",
@@ -880,7 +1069,10 @@
     "languages": [
       "Portuguese"
     ],
-    "flagSvgUrl": "https://flagcdn.com/cv.svg"
+    "flagSvgUrl": "https://flagcdn.com/cv.svg",
+    "languageCodes": [
+      "por"
+    ]
   },
   {
     "iso2": "CR",
@@ -896,7 +1088,10 @@
     "languages": [
       "Spanish"
     ],
-    "flagSvgUrl": "https://flagcdn.com/cr.svg"
+    "flagSvgUrl": "https://flagcdn.com/cr.svg",
+    "languageCodes": [
+      "spa"
+    ]
   },
   {
     "iso2": "CU",
@@ -912,7 +1107,10 @@
     "languages": [
       "Spanish"
     ],
-    "flagSvgUrl": "https://flagcdn.com/cu.svg"
+    "flagSvgUrl": "https://flagcdn.com/cu.svg",
+    "languageCodes": [
+      "spa"
+    ]
   },
   {
     "iso2": "CW",
@@ -930,7 +1128,12 @@
       "Dutch",
       "Papiamento"
     ],
-    "flagSvgUrl": "https://flagcdn.com/cw.svg"
+    "flagSvgUrl": "https://flagcdn.com/cw.svg",
+    "languageCodes": [
+      "eng",
+      "nld",
+      "pap"
+    ]
   },
   {
     "iso2": "CX",
@@ -946,7 +1149,10 @@
     "languages": [
       "English"
     ],
-    "flagSvgUrl": "https://flagcdn.com/cx.svg"
+    "flagSvgUrl": "https://flagcdn.com/cx.svg",
+    "languageCodes": [
+      "eng"
+    ]
   },
   {
     "iso2": "KY",
@@ -962,7 +1168,10 @@
     "languages": [
       "English"
     ],
-    "flagSvgUrl": "https://flagcdn.com/ky.svg"
+    "flagSvgUrl": "https://flagcdn.com/ky.svg",
+    "languageCodes": [
+      "eng"
+    ]
   },
   {
     "iso2": "CY",
@@ -979,7 +1188,11 @@
       "Greek",
       "Turkish"
     ],
-    "flagSvgUrl": "https://flagcdn.com/cy.svg"
+    "flagSvgUrl": "https://flagcdn.com/cy.svg",
+    "languageCodes": [
+      "ell",
+      "tur"
+    ]
   },
   {
     "iso2": "CZ",
@@ -996,7 +1209,11 @@
       "Czech",
       "Slovak"
     ],
-    "flagSvgUrl": "https://flagcdn.com/cz.svg"
+    "flagSvgUrl": "https://flagcdn.com/cz.svg",
+    "languageCodes": [
+      "ces",
+      "slk"
+    ]
   },
   {
     "iso2": "DE",
@@ -1012,7 +1229,10 @@
     "languages": [
       "German"
     ],
-    "flagSvgUrl": "https://flagcdn.com/de.svg"
+    "flagSvgUrl": "https://flagcdn.com/de.svg",
+    "languageCodes": [
+      "deu"
+    ]
   },
   {
     "iso2": "DJ",
@@ -1029,7 +1249,11 @@
       "Arabic",
       "French"
     ],
-    "flagSvgUrl": "https://flagcdn.com/dj.svg"
+    "flagSvgUrl": "https://flagcdn.com/dj.svg",
+    "languageCodes": [
+      "ara",
+      "fra"
+    ]
   },
   {
     "iso2": "DM",
@@ -1045,7 +1269,10 @@
     "languages": [
       "English"
     ],
-    "flagSvgUrl": "https://flagcdn.com/dm.svg"
+    "flagSvgUrl": "https://flagcdn.com/dm.svg",
+    "languageCodes": [
+      "eng"
+    ]
   },
   {
     "iso2": "DK",
@@ -1061,7 +1288,10 @@
     "languages": [
       "Danish"
     ],
-    "flagSvgUrl": "https://flagcdn.com/dk.svg"
+    "flagSvgUrl": "https://flagcdn.com/dk.svg",
+    "languageCodes": [
+      "dan"
+    ]
   },
   {
     "iso2": "DO",
@@ -1077,7 +1307,10 @@
     "languages": [
       "Spanish"
     ],
-    "flagSvgUrl": "https://flagcdn.com/do.svg"
+    "flagSvgUrl": "https://flagcdn.com/do.svg",
+    "languageCodes": [
+      "spa"
+    ]
   },
   {
     "iso2": "DZ",
@@ -1093,7 +1326,10 @@
     "languages": [
       "Arabic"
     ],
-    "flagSvgUrl": "https://flagcdn.com/dz.svg"
+    "flagSvgUrl": "https://flagcdn.com/dz.svg",
+    "languageCodes": [
+      "ara"
+    ]
   },
   {
     "iso2": "EC",
@@ -1109,7 +1345,10 @@
     "languages": [
       "Spanish"
     ],
-    "flagSvgUrl": "https://flagcdn.com/ec.svg"
+    "flagSvgUrl": "https://flagcdn.com/ec.svg",
+    "languageCodes": [
+      "spa"
+    ]
   },
   {
     "iso2": "EG",
@@ -1125,7 +1364,10 @@
     "languages": [
       "Arabic"
     ],
-    "flagSvgUrl": "https://flagcdn.com/eg.svg"
+    "flagSvgUrl": "https://flagcdn.com/eg.svg",
+    "languageCodes": [
+      "ara"
+    ]
   },
   {
     "iso2": "ER",
@@ -1143,7 +1385,12 @@
       "English",
       "Tigrinya"
     ],
-    "flagSvgUrl": "https://flagcdn.com/er.svg"
+    "flagSvgUrl": "https://flagcdn.com/er.svg",
+    "languageCodes": [
+      "ara",
+      "eng",
+      "tir"
+    ]
   },
   {
     "iso2": "EH",
@@ -1165,7 +1412,12 @@
       "Hassaniya",
       "Spanish"
     ],
-    "flagSvgUrl": "https://flagcdn.com/eh.svg"
+    "flagSvgUrl": "https://flagcdn.com/eh.svg",
+    "languageCodes": [
+      "ber",
+      "mey",
+      "spa"
+    ]
   },
   {
     "iso2": "ES",
@@ -1181,7 +1433,10 @@
     "languages": [
       "Spanish"
     ],
-    "flagSvgUrl": "https://flagcdn.com/es.svg"
+    "flagSvgUrl": "https://flagcdn.com/es.svg",
+    "languageCodes": [
+      "spa"
+    ]
   },
   {
     "iso2": "EE",
@@ -1197,7 +1452,10 @@
     "languages": [
       "Estonian"
     ],
-    "flagSvgUrl": "https://flagcdn.com/ee.svg"
+    "flagSvgUrl": "https://flagcdn.com/ee.svg",
+    "languageCodes": [
+      "est"
+    ]
   },
   {
     "iso2": "ET",
@@ -1213,7 +1471,10 @@
     "languages": [
       "Amharic"
     ],
-    "flagSvgUrl": "https://flagcdn.com/et.svg"
+    "flagSvgUrl": "https://flagcdn.com/et.svg",
+    "languageCodes": [
+      "amh"
+    ]
   },
   {
     "iso2": "FI",
@@ -1230,7 +1491,11 @@
       "Finnish",
       "Swedish"
     ],
-    "flagSvgUrl": "https://flagcdn.com/fi.svg"
+    "flagSvgUrl": "https://flagcdn.com/fi.svg",
+    "languageCodes": [
+      "fin",
+      "swe"
+    ]
   },
   {
     "iso2": "FJ",
@@ -1248,7 +1513,12 @@
       "Fijian",
       "Fiji Hindi"
     ],
-    "flagSvgUrl": "https://flagcdn.com/fj.svg"
+    "flagSvgUrl": "https://flagcdn.com/fj.svg",
+    "languageCodes": [
+      "eng",
+      "fij",
+      "hif"
+    ]
   },
   {
     "iso2": "FK",
@@ -1264,7 +1534,10 @@
     "languages": [
       "English"
     ],
-    "flagSvgUrl": "https://flagcdn.com/fk.svg"
+    "flagSvgUrl": "https://flagcdn.com/fk.svg",
+    "languageCodes": [
+      "eng"
+    ]
   },
   {
     "iso2": "FR",
@@ -1280,7 +1553,10 @@
     "languages": [
       "French"
     ],
-    "flagSvgUrl": "https://flagcdn.com/fr.svg"
+    "flagSvgUrl": "https://flagcdn.com/fr.svg",
+    "languageCodes": [
+      "fra"
+    ]
   },
   {
     "iso2": "FO",
@@ -1299,7 +1575,11 @@
       "Danish",
       "Faroese"
     ],
-    "flagSvgUrl": "https://flagcdn.com/fo.svg"
+    "flagSvgUrl": "https://flagcdn.com/fo.svg",
+    "languageCodes": [
+      "dan",
+      "fao"
+    ]
   },
   {
     "iso2": "FM",
@@ -1311,7 +1591,10 @@
     "languages": [
       "English"
     ],
-    "flagSvgUrl": "https://flagcdn.com/fm.svg"
+    "flagSvgUrl": "https://flagcdn.com/fm.svg",
+    "languageCodes": [
+      "eng"
+    ]
   },
   {
     "iso2": "GA",
@@ -1327,7 +1610,10 @@
     "languages": [
       "French"
     ],
-    "flagSvgUrl": "https://flagcdn.com/ga.svg"
+    "flagSvgUrl": "https://flagcdn.com/ga.svg",
+    "languageCodes": [
+      "fra"
+    ]
   },
   {
     "iso2": "GB",
@@ -1343,7 +1629,10 @@
     "languages": [
       "English"
     ],
-    "flagSvgUrl": "https://flagcdn.com/gb.svg"
+    "flagSvgUrl": "https://flagcdn.com/gb.svg",
+    "languageCodes": [
+      "eng"
+    ]
   },
   {
     "iso2": "GE",
@@ -1359,7 +1648,10 @@
     "languages": [
       "Georgian"
     ],
-    "flagSvgUrl": "https://flagcdn.com/ge.svg"
+    "flagSvgUrl": "https://flagcdn.com/ge.svg",
+    "languageCodes": [
+      "kat"
+    ]
   },
   {
     "iso2": "GG",
@@ -1379,7 +1671,12 @@
       "French",
       "Guernésiais"
     ],
-    "flagSvgUrl": "https://flagcdn.com/gg.svg"
+    "flagSvgUrl": "https://flagcdn.com/gg.svg",
+    "languageCodes": [
+      "eng",
+      "fra",
+      "nfr"
+    ]
   },
   {
     "iso2": "GH",
@@ -1395,7 +1692,10 @@
     "languages": [
       "English"
     ],
-    "flagSvgUrl": "https://flagcdn.com/gh.svg"
+    "flagSvgUrl": "https://flagcdn.com/gh.svg",
+    "languageCodes": [
+      "eng"
+    ]
   },
   {
     "iso2": "GI",
@@ -1411,7 +1711,10 @@
     "languages": [
       "English"
     ],
-    "flagSvgUrl": "https://flagcdn.com/gi.svg"
+    "flagSvgUrl": "https://flagcdn.com/gi.svg",
+    "languageCodes": [
+      "eng"
+    ]
   },
   {
     "iso2": "GN",
@@ -1427,7 +1730,10 @@
     "languages": [
       "French"
     ],
-    "flagSvgUrl": "https://flagcdn.com/gn.svg"
+    "flagSvgUrl": "https://flagcdn.com/gn.svg",
+    "languageCodes": [
+      "fra"
+    ]
   },
   {
     "iso2": "GP",
@@ -1443,7 +1749,10 @@
     "languages": [
       "French"
     ],
-    "flagSvgUrl": "https://flagcdn.com/gp.svg"
+    "flagSvgUrl": "https://flagcdn.com/gp.svg",
+    "languageCodes": [
+      "fra"
+    ]
   },
   {
     "iso2": "GM",
@@ -1459,7 +1768,10 @@
     "languages": [
       "English"
     ],
-    "flagSvgUrl": "https://flagcdn.com/gm.svg"
+    "flagSvgUrl": "https://flagcdn.com/gm.svg",
+    "languageCodes": [
+      "eng"
+    ]
   },
   {
     "iso2": "GW",
@@ -1476,7 +1788,11 @@
       "Portuguese",
       "Upper Guinea Creole"
     ],
-    "flagSvgUrl": "https://flagcdn.com/gw.svg"
+    "flagSvgUrl": "https://flagcdn.com/gw.svg",
+    "languageCodes": [
+      "por",
+      "pov"
+    ]
   },
   {
     "iso2": "GQ",
@@ -1494,7 +1810,12 @@
       "Portuguese",
       "Spanish"
     ],
-    "flagSvgUrl": "https://flagcdn.com/gq.svg"
+    "flagSvgUrl": "https://flagcdn.com/gq.svg",
+    "languageCodes": [
+      "fra",
+      "por",
+      "spa"
+    ]
   },
   {
     "iso2": "GR",
@@ -1510,7 +1831,10 @@
     "languages": [
       "Greek"
     ],
-    "flagSvgUrl": "https://flagcdn.com/gr.svg"
+    "flagSvgUrl": "https://flagcdn.com/gr.svg",
+    "languageCodes": [
+      "ell"
+    ]
   },
   {
     "iso2": "GD",
@@ -1526,7 +1850,10 @@
     "languages": [
       "English"
     ],
-    "flagSvgUrl": "https://flagcdn.com/gd.svg"
+    "flagSvgUrl": "https://flagcdn.com/gd.svg",
+    "languageCodes": [
+      "eng"
+    ]
   },
   {
     "iso2": "GL",
@@ -1542,7 +1869,10 @@
     "languages": [
       "Greenlandic"
     ],
-    "flagSvgUrl": "https://flagcdn.com/gl.svg"
+    "flagSvgUrl": "https://flagcdn.com/gl.svg",
+    "languageCodes": [
+      "kal"
+    ]
   },
   {
     "iso2": "GT",
@@ -1558,7 +1888,10 @@
     "languages": [
       "Spanish"
     ],
-    "flagSvgUrl": "https://flagcdn.com/gt.svg"
+    "flagSvgUrl": "https://flagcdn.com/gt.svg",
+    "languageCodes": [
+      "spa"
+    ]
   },
   {
     "iso2": "GF",
@@ -1574,7 +1907,10 @@
     "languages": [
       "French"
     ],
-    "flagSvgUrl": "https://flagcdn.com/gf.svg"
+    "flagSvgUrl": "https://flagcdn.com/gf.svg",
+    "languageCodes": [
+      "fra"
+    ]
   },
   {
     "iso2": "GU",
@@ -1592,7 +1928,12 @@
       "English",
       "Spanish"
     ],
-    "flagSvgUrl": "https://flagcdn.com/gu.svg"
+    "flagSvgUrl": "https://flagcdn.com/gu.svg",
+    "languageCodes": [
+      "cha",
+      "eng",
+      "spa"
+    ]
   },
   {
     "iso2": "GY",
@@ -1608,7 +1949,10 @@
     "languages": [
       "English"
     ],
-    "flagSvgUrl": "https://flagcdn.com/gy.svg"
+    "flagSvgUrl": "https://flagcdn.com/gy.svg",
+    "languageCodes": [
+      "eng"
+    ]
   },
   {
     "iso2": "HK",
@@ -1625,7 +1969,11 @@
       "English",
       "Chinese"
     ],
-    "flagSvgUrl": "https://flagcdn.com/hk.svg"
+    "flagSvgUrl": "https://flagcdn.com/hk.svg",
+    "languageCodes": [
+      "eng",
+      "zho"
+    ]
   },
   {
     "iso2": "HM",
@@ -1637,7 +1985,10 @@
     "languages": [
       "English"
     ],
-    "flagSvgUrl": "https://flagcdn.com/hm.svg"
+    "flagSvgUrl": "https://flagcdn.com/hm.svg",
+    "languageCodes": [
+      "eng"
+    ]
   },
   {
     "iso2": "HN",
@@ -1653,7 +2004,10 @@
     "languages": [
       "Spanish"
     ],
-    "flagSvgUrl": "https://flagcdn.com/hn.svg"
+    "flagSvgUrl": "https://flagcdn.com/hn.svg",
+    "languageCodes": [
+      "spa"
+    ]
   },
   {
     "iso2": "HR",
@@ -1669,7 +2023,10 @@
     "languages": [
       "Croatian"
     ],
-    "flagSvgUrl": "https://flagcdn.com/hr.svg"
+    "flagSvgUrl": "https://flagcdn.com/hr.svg",
+    "languageCodes": [
+      "hrv"
+    ]
   },
   {
     "iso2": "HT",
@@ -1686,7 +2043,11 @@
       "French",
       "Haitian Creole"
     ],
-    "flagSvgUrl": "https://flagcdn.com/ht.svg"
+    "flagSvgUrl": "https://flagcdn.com/ht.svg",
+    "languageCodes": [
+      "fra",
+      "hat"
+    ]
   },
   {
     "iso2": "HU",
@@ -1702,7 +2063,10 @@
     "languages": [
       "Hungarian"
     ],
-    "flagSvgUrl": "https://flagcdn.com/hu.svg"
+    "flagSvgUrl": "https://flagcdn.com/hu.svg",
+    "languageCodes": [
+      "hun"
+    ]
   },
   {
     "iso2": "ID",
@@ -1718,7 +2082,10 @@
     "languages": [
       "Indonesian"
     ],
-    "flagSvgUrl": "https://flagcdn.com/id.svg"
+    "flagSvgUrl": "https://flagcdn.com/id.svg",
+    "languageCodes": [
+      "ind"
+    ]
   },
   {
     "iso2": "IM",
@@ -1737,7 +2104,11 @@
       "English",
       "Manx"
     ],
-    "flagSvgUrl": "https://flagcdn.com/im.svg"
+    "flagSvgUrl": "https://flagcdn.com/im.svg",
+    "languageCodes": [
+      "eng",
+      "glv"
+    ]
   },
   {
     "iso2": "IN",
@@ -1755,7 +2126,12 @@
       "Hindi",
       "Tamil"
     ],
-    "flagSvgUrl": "https://flagcdn.com/in.svg"
+    "flagSvgUrl": "https://flagcdn.com/in.svg",
+    "languageCodes": [
+      "eng",
+      "hin",
+      "tam"
+    ]
   },
   {
     "iso2": "IO",
@@ -1771,7 +2147,10 @@
     "languages": [
       "English"
     ],
-    "flagSvgUrl": "https://flagcdn.com/io.svg"
+    "flagSvgUrl": "https://flagcdn.com/io.svg",
+    "languageCodes": [
+      "eng"
+    ]
   },
   {
     "iso2": "IE",
@@ -1788,7 +2167,11 @@
       "English",
       "Irish"
     ],
-    "flagSvgUrl": "https://flagcdn.com/ie.svg"
+    "flagSvgUrl": "https://flagcdn.com/ie.svg",
+    "languageCodes": [
+      "eng",
+      "gle"
+    ]
   },
   {
     "iso2": "IR",
@@ -1804,7 +2187,10 @@
     "languages": [
       "Persian (Farsi)"
     ],
-    "flagSvgUrl": "https://flagcdn.com/ir.svg"
+    "flagSvgUrl": "https://flagcdn.com/ir.svg",
+    "languageCodes": [
+      "fas"
+    ]
   },
   {
     "iso2": "IQ",
@@ -1822,7 +2208,12 @@
       "Aramaic",
       "Sorani"
     ],
-    "flagSvgUrl": "https://flagcdn.com/iq.svg"
+    "flagSvgUrl": "https://flagcdn.com/iq.svg",
+    "languageCodes": [
+      "ara",
+      "arc",
+      "ckb"
+    ]
   },
   {
     "iso2": "IS",
@@ -1838,7 +2229,10 @@
     "languages": [
       "Icelandic"
     ],
-    "flagSvgUrl": "https://flagcdn.com/is.svg"
+    "flagSvgUrl": "https://flagcdn.com/is.svg",
+    "languageCodes": [
+      "isl"
+    ]
   },
   {
     "iso2": "IL",
@@ -1855,7 +2249,11 @@
       "Arabic",
       "Hebrew"
     ],
-    "flagSvgUrl": "https://flagcdn.com/il.svg"
+    "flagSvgUrl": "https://flagcdn.com/il.svg",
+    "languageCodes": [
+      "ara",
+      "heb"
+    ]
   },
   {
     "iso2": "IT",
@@ -1871,7 +2269,10 @@
     "languages": [
       "Italian"
     ],
-    "flagSvgUrl": "https://flagcdn.com/it.svg"
+    "flagSvgUrl": "https://flagcdn.com/it.svg",
+    "languageCodes": [
+      "ita"
+    ]
   },
   {
     "iso2": "JM",
@@ -1888,7 +2289,11 @@
       "English",
       "Jamaican Patois"
     ],
-    "flagSvgUrl": "https://flagcdn.com/jm.svg"
+    "flagSvgUrl": "https://flagcdn.com/jm.svg",
+    "languageCodes": [
+      "eng",
+      "jam"
+    ]
   },
   {
     "iso2": "JE",
@@ -1908,7 +2313,12 @@
       "French",
       "Jèrriais"
     ],
-    "flagSvgUrl": "https://flagcdn.com/je.svg"
+    "flagSvgUrl": "https://flagcdn.com/je.svg",
+    "languageCodes": [
+      "eng",
+      "fra",
+      "nrf"
+    ]
   },
   {
     "iso2": "JO",
@@ -1924,7 +2334,10 @@
     "languages": [
       "Arabic"
     ],
-    "flagSvgUrl": "https://flagcdn.com/jo.svg"
+    "flagSvgUrl": "https://flagcdn.com/jo.svg",
+    "languageCodes": [
+      "ara"
+    ]
   },
   {
     "iso2": "JP",
@@ -1940,7 +2353,10 @@
     "languages": [
       "Japanese"
     ],
-    "flagSvgUrl": "https://flagcdn.com/jp.svg"
+    "flagSvgUrl": "https://flagcdn.com/jp.svg",
+    "languageCodes": [
+      "jpn"
+    ]
   },
   {
     "iso2": "KZ",
@@ -1957,7 +2373,11 @@
       "Kazakh",
       "Russian"
     ],
-    "flagSvgUrl": "https://flagcdn.com/kz.svg"
+    "flagSvgUrl": "https://flagcdn.com/kz.svg",
+    "languageCodes": [
+      "kaz",
+      "rus"
+    ]
   },
   {
     "iso2": "KE",
@@ -1974,7 +2394,11 @@
       "English",
       "Swahili"
     ],
-    "flagSvgUrl": "https://flagcdn.com/ke.svg"
+    "flagSvgUrl": "https://flagcdn.com/ke.svg",
+    "languageCodes": [
+      "eng",
+      "swa"
+    ]
   },
   {
     "iso2": "KG",
@@ -1991,7 +2415,11 @@
       "Kyrgyz",
       "Russian"
     ],
-    "flagSvgUrl": "https://flagcdn.com/kg.svg"
+    "flagSvgUrl": "https://flagcdn.com/kg.svg",
+    "languageCodes": [
+      "kir",
+      "rus"
+    ]
   },
   {
     "iso2": "KH",
@@ -2009,7 +2437,10 @@
     "languages": [
       "Khmer"
     ],
-    "flagSvgUrl": "https://flagcdn.com/kh.svg"
+    "flagSvgUrl": "https://flagcdn.com/kh.svg",
+    "languageCodes": [
+      "khm"
+    ]
   },
   {
     "iso2": "KI",
@@ -2028,7 +2459,11 @@
       "English",
       "Gilbertese"
     ],
-    "flagSvgUrl": "https://flagcdn.com/ki.svg"
+    "flagSvgUrl": "https://flagcdn.com/ki.svg",
+    "languageCodes": [
+      "eng",
+      "gil"
+    ]
   },
   {
     "iso2": "KN",
@@ -2044,7 +2479,10 @@
     "languages": [
       "English"
     ],
-    "flagSvgUrl": "https://flagcdn.com/kn.svg"
+    "flagSvgUrl": "https://flagcdn.com/kn.svg",
+    "languageCodes": [
+      "eng"
+    ]
   },
   {
     "iso2": "KR",
@@ -2060,7 +2498,10 @@
     "languages": [
       "Korean"
     ],
-    "flagSvgUrl": "https://flagcdn.com/kr.svg"
+    "flagSvgUrl": "https://flagcdn.com/kr.svg",
+    "languageCodes": [
+      "kor"
+    ]
   },
   {
     "iso2": "XK",
@@ -2077,7 +2518,11 @@
       "Albanian",
       "Serbian"
     ],
-    "flagSvgUrl": "https://flagcdn.com/xk.svg"
+    "flagSvgUrl": "https://flagcdn.com/xk.svg",
+    "languageCodes": [
+      "sqi",
+      "srp"
+    ]
   },
   {
     "iso2": "KW",
@@ -2093,7 +2538,10 @@
     "languages": [
       "Arabic"
     ],
-    "flagSvgUrl": "https://flagcdn.com/kw.svg"
+    "flagSvgUrl": "https://flagcdn.com/kw.svg",
+    "languageCodes": [
+      "ara"
+    ]
   },
   {
     "iso2": "LA",
@@ -2109,7 +2557,10 @@
     "languages": [
       "Lao"
     ],
-    "flagSvgUrl": "https://flagcdn.com/la.svg"
+    "flagSvgUrl": "https://flagcdn.com/la.svg",
+    "languageCodes": [
+      "lao"
+    ]
   },
   {
     "iso2": "LB",
@@ -2126,7 +2577,11 @@
       "Arabic",
       "French"
     ],
-    "flagSvgUrl": "https://flagcdn.com/lb.svg"
+    "flagSvgUrl": "https://flagcdn.com/lb.svg",
+    "languageCodes": [
+      "ara",
+      "fra"
+    ]
   },
   {
     "iso2": "LR",
@@ -2142,7 +2597,10 @@
     "languages": [
       "English"
     ],
-    "flagSvgUrl": "https://flagcdn.com/lr.svg"
+    "flagSvgUrl": "https://flagcdn.com/lr.svg",
+    "languageCodes": [
+      "eng"
+    ]
   },
   {
     "iso2": "LY",
@@ -2158,7 +2616,10 @@
     "languages": [
       "Arabic"
     ],
-    "flagSvgUrl": "https://flagcdn.com/ly.svg"
+    "flagSvgUrl": "https://flagcdn.com/ly.svg",
+    "languageCodes": [
+      "ara"
+    ]
   },
   {
     "iso2": "LC",
@@ -2174,7 +2635,10 @@
     "languages": [
       "English"
     ],
-    "flagSvgUrl": "https://flagcdn.com/lc.svg"
+    "flagSvgUrl": "https://flagcdn.com/lc.svg",
+    "languageCodes": [
+      "eng"
+    ]
   },
   {
     "iso2": "LI",
@@ -2190,7 +2654,10 @@
     "languages": [
       "German"
     ],
-    "flagSvgUrl": "https://flagcdn.com/li.svg"
+    "flagSvgUrl": "https://flagcdn.com/li.svg",
+    "languageCodes": [
+      "deu"
+    ]
   },
   {
     "iso2": "LK",
@@ -2207,7 +2674,11 @@
       "Sinhala",
       "Tamil"
     ],
-    "flagSvgUrl": "https://flagcdn.com/lk.svg"
+    "flagSvgUrl": "https://flagcdn.com/lk.svg",
+    "languageCodes": [
+      "sin",
+      "tam"
+    ]
   },
   {
     "iso2": "LS",
@@ -2226,7 +2697,11 @@
       "English",
       "Sotho"
     ],
-    "flagSvgUrl": "https://flagcdn.com/ls.svg"
+    "flagSvgUrl": "https://flagcdn.com/ls.svg",
+    "languageCodes": [
+      "eng",
+      "sot"
+    ]
   },
   {
     "iso2": "LT",
@@ -2242,7 +2717,10 @@
     "languages": [
       "Lithuanian"
     ],
-    "flagSvgUrl": "https://flagcdn.com/lt.svg"
+    "flagSvgUrl": "https://flagcdn.com/lt.svg",
+    "languageCodes": [
+      "lit"
+    ]
   },
   {
     "iso2": "LU",
@@ -2260,7 +2738,12 @@
       "French",
       "Luxembourgish"
     ],
-    "flagSvgUrl": "https://flagcdn.com/lu.svg"
+    "flagSvgUrl": "https://flagcdn.com/lu.svg",
+    "languageCodes": [
+      "deu",
+      "fra",
+      "ltz"
+    ]
   },
   {
     "iso2": "LV",
@@ -2276,7 +2759,10 @@
     "languages": [
       "Latvian"
     ],
-    "flagSvgUrl": "https://flagcdn.com/lv.svg"
+    "flagSvgUrl": "https://flagcdn.com/lv.svg",
+    "languageCodes": [
+      "lav"
+    ]
   },
   {
     "iso2": "MO",
@@ -2293,7 +2779,11 @@
       "Portuguese",
       "Chinese"
     ],
-    "flagSvgUrl": "https://flagcdn.com/mo.svg"
+    "flagSvgUrl": "https://flagcdn.com/mo.svg",
+    "languageCodes": [
+      "por",
+      "zho"
+    ]
   },
   {
     "iso2": "MF",
@@ -2309,7 +2799,10 @@
     "languages": [
       "French"
     ],
-    "flagSvgUrl": "https://flagcdn.com/mf.svg"
+    "flagSvgUrl": "https://flagcdn.com/mf.svg",
+    "languageCodes": [
+      "fra"
+    ]
   },
   {
     "iso2": "MA",
@@ -2326,7 +2819,11 @@
       "Arabic",
       "Berber"
     ],
-    "flagSvgUrl": "https://flagcdn.com/ma.svg"
+    "flagSvgUrl": "https://flagcdn.com/ma.svg",
+    "languageCodes": [
+      "ara",
+      "ber"
+    ]
   },
   {
     "iso2": "MC",
@@ -2342,7 +2839,10 @@
     "languages": [
       "French"
     ],
-    "flagSvgUrl": "https://flagcdn.com/mc.svg"
+    "flagSvgUrl": "https://flagcdn.com/mc.svg",
+    "languageCodes": [
+      "fra"
+    ]
   },
   {
     "iso2": "MD",
@@ -2358,7 +2858,10 @@
     "languages": [
       "Moldavian"
     ],
-    "flagSvgUrl": "https://flagcdn.com/md.svg"
+    "flagSvgUrl": "https://flagcdn.com/md.svg",
+    "languageCodes": [
+      "ron"
+    ]
   },
   {
     "iso2": "MG",
@@ -2375,7 +2878,11 @@
       "French",
       "Malagasy"
     ],
-    "flagSvgUrl": "https://flagcdn.com/mg.svg"
+    "flagSvgUrl": "https://flagcdn.com/mg.svg",
+    "languageCodes": [
+      "fra",
+      "mlg"
+    ]
   },
   {
     "iso2": "MV",
@@ -2391,7 +2898,10 @@
     "languages": [
       "Maldivian"
     ],
-    "flagSvgUrl": "https://flagcdn.com/mv.svg"
+    "flagSvgUrl": "https://flagcdn.com/mv.svg",
+    "languageCodes": [
+      "div"
+    ]
   },
   {
     "iso2": "MX",
@@ -2407,7 +2917,10 @@
     "languages": [
       "Spanish"
     ],
-    "flagSvgUrl": "https://flagcdn.com/mx.svg"
+    "flagSvgUrl": "https://flagcdn.com/mx.svg",
+    "languageCodes": [
+      "spa"
+    ]
   },
   {
     "iso2": "MH",
@@ -2424,7 +2937,11 @@
       "English",
       "Marshallese"
     ],
-    "flagSvgUrl": "https://flagcdn.com/mh.svg"
+    "flagSvgUrl": "https://flagcdn.com/mh.svg",
+    "languageCodes": [
+      "eng",
+      "mah"
+    ]
   },
   {
     "iso2": "MK",
@@ -2440,7 +2957,10 @@
     "languages": [
       "Macedonian"
     ],
-    "flagSvgUrl": "https://flagcdn.com/mk.svg"
+    "flagSvgUrl": "https://flagcdn.com/mk.svg",
+    "languageCodes": [
+      "mkd"
+    ]
   },
   {
     "iso2": "ML",
@@ -2456,7 +2976,10 @@
     "languages": [
       "French"
     ],
-    "flagSvgUrl": "https://flagcdn.com/ml.svg"
+    "flagSvgUrl": "https://flagcdn.com/ml.svg",
+    "languageCodes": [
+      "fra"
+    ]
   },
   {
     "iso2": "MT",
@@ -2473,7 +2996,11 @@
       "English",
       "Maltese"
     ],
-    "flagSvgUrl": "https://flagcdn.com/mt.svg"
+    "flagSvgUrl": "https://flagcdn.com/mt.svg",
+    "languageCodes": [
+      "eng",
+      "mlt"
+    ]
   },
   {
     "iso2": "MM",
@@ -2489,7 +3016,10 @@
     "languages": [
       "Burmese"
     ],
-    "flagSvgUrl": "https://flagcdn.com/mm.svg"
+    "flagSvgUrl": "https://flagcdn.com/mm.svg",
+    "languageCodes": [
+      "mya"
+    ]
   },
   {
     "iso2": "ME",
@@ -2505,7 +3035,10 @@
     "languages": [
       "Montenegrin"
     ],
-    "flagSvgUrl": "https://flagcdn.com/me.svg"
+    "flagSvgUrl": "https://flagcdn.com/me.svg",
+    "languageCodes": [
+      "cnr"
+    ]
   },
   {
     "iso2": "MN",
@@ -2521,7 +3054,10 @@
     "languages": [
       "Mongolian"
     ],
-    "flagSvgUrl": "https://flagcdn.com/mn.svg"
+    "flagSvgUrl": "https://flagcdn.com/mn.svg",
+    "languageCodes": [
+      "mon"
+    ]
   },
   {
     "iso2": "MP",
@@ -2539,7 +3075,12 @@
       "Chamorro",
       "English"
     ],
-    "flagSvgUrl": "https://flagcdn.com/mp.svg"
+    "flagSvgUrl": "https://flagcdn.com/mp.svg",
+    "languageCodes": [
+      "cal",
+      "cha",
+      "eng"
+    ]
   },
   {
     "iso2": "MZ",
@@ -2555,7 +3096,10 @@
     "languages": [
       "Portuguese"
     ],
-    "flagSvgUrl": "https://flagcdn.com/mz.svg"
+    "flagSvgUrl": "https://flagcdn.com/mz.svg",
+    "languageCodes": [
+      "por"
+    ]
   },
   {
     "iso2": "MR",
@@ -2571,7 +3115,10 @@
     "languages": [
       "Arabic"
     ],
-    "flagSvgUrl": "https://flagcdn.com/mr.svg"
+    "flagSvgUrl": "https://flagcdn.com/mr.svg",
+    "languageCodes": [
+      "ara"
+    ]
   },
   {
     "iso2": "MS",
@@ -2587,7 +3134,10 @@
     "languages": [
       "English"
     ],
-    "flagSvgUrl": "https://flagcdn.com/ms.svg"
+    "flagSvgUrl": "https://flagcdn.com/ms.svg",
+    "languageCodes": [
+      "eng"
+    ]
   },
   {
     "iso2": "MQ",
@@ -2603,7 +3153,10 @@
     "languages": [
       "French"
     ],
-    "flagSvgUrl": "https://flagcdn.com/mq.svg"
+    "flagSvgUrl": "https://flagcdn.com/mq.svg",
+    "languageCodes": [
+      "fra"
+    ]
   },
   {
     "iso2": "MU",
@@ -2621,7 +3174,12 @@
       "French",
       "Mauritian Creole"
     ],
-    "flagSvgUrl": "https://flagcdn.com/mu.svg"
+    "flagSvgUrl": "https://flagcdn.com/mu.svg",
+    "languageCodes": [
+      "eng",
+      "fra",
+      "mfe"
+    ]
   },
   {
     "iso2": "MW",
@@ -2638,7 +3196,11 @@
       "English",
       "Chewa"
     ],
-    "flagSvgUrl": "https://flagcdn.com/mw.svg"
+    "flagSvgUrl": "https://flagcdn.com/mw.svg",
+    "languageCodes": [
+      "eng",
+      "nya"
+    ]
   },
   {
     "iso2": "MY",
@@ -2655,7 +3217,11 @@
       "English",
       "Malay"
     ],
-    "flagSvgUrl": "https://flagcdn.com/my.svg"
+    "flagSvgUrl": "https://flagcdn.com/my.svg",
+    "languageCodes": [
+      "eng",
+      "msa"
+    ]
   },
   {
     "iso2": "YT",
@@ -2671,7 +3237,10 @@
     "languages": [
       "French"
     ],
-    "flagSvgUrl": "https://flagcdn.com/yt.svg"
+    "flagSvgUrl": "https://flagcdn.com/yt.svg",
+    "languageCodes": [
+      "fra"
+    ]
   },
   {
     "iso2": "NA",
@@ -2697,7 +3266,18 @@
       "Ndonga",
       "Tswana"
     ],
-    "flagSvgUrl": "https://flagcdn.com/na.svg"
+    "flagSvgUrl": "https://flagcdn.com/na.svg",
+    "languageCodes": [
+      "afr",
+      "deu",
+      "eng",
+      "her",
+      "hgm",
+      "kwn",
+      "loz",
+      "ndo",
+      "tsn"
+    ]
   },
   {
     "iso2": "NC",
@@ -2713,7 +3293,10 @@
     "languages": [
       "French"
     ],
-    "flagSvgUrl": "https://flagcdn.com/nc.svg"
+    "flagSvgUrl": "https://flagcdn.com/nc.svg",
+    "languageCodes": [
+      "fra"
+    ]
   },
   {
     "iso2": "NE",
@@ -2729,7 +3312,10 @@
     "languages": [
       "French"
     ],
-    "flagSvgUrl": "https://flagcdn.com/ne.svg"
+    "flagSvgUrl": "https://flagcdn.com/ne.svg",
+    "languageCodes": [
+      "fra"
+    ]
   },
   {
     "iso2": "NF",
@@ -2746,7 +3332,11 @@
       "English",
       "Norfuk"
     ],
-    "flagSvgUrl": "https://flagcdn.com/nf.svg"
+    "flagSvgUrl": "https://flagcdn.com/nf.svg",
+    "languageCodes": [
+      "eng",
+      "pih"
+    ]
   },
   {
     "iso2": "NG",
@@ -2762,7 +3352,10 @@
     "languages": [
       "English"
     ],
-    "flagSvgUrl": "https://flagcdn.com/ng.svg"
+    "flagSvgUrl": "https://flagcdn.com/ng.svg",
+    "languageCodes": [
+      "eng"
+    ]
   },
   {
     "iso2": "NI",
@@ -2778,7 +3371,10 @@
     "languages": [
       "Spanish"
     ],
-    "flagSvgUrl": "https://flagcdn.com/ni.svg"
+    "flagSvgUrl": "https://flagcdn.com/ni.svg",
+    "languageCodes": [
+      "spa"
+    ]
   },
   {
     "iso2": "NU",
@@ -2795,7 +3391,11 @@
       "English",
       "Niuean"
     ],
-    "flagSvgUrl": "https://flagcdn.com/nu.svg"
+    "flagSvgUrl": "https://flagcdn.com/nu.svg",
+    "languageCodes": [
+      "eng",
+      "niu"
+    ]
   },
   {
     "iso2": "NL",
@@ -2811,7 +3411,10 @@
     "languages": [
       "Dutch"
     ],
-    "flagSvgUrl": "https://flagcdn.com/nl.svg"
+    "flagSvgUrl": "https://flagcdn.com/nl.svg",
+    "languageCodes": [
+      "nld"
+    ]
   },
   {
     "iso2": "NO",
@@ -2829,7 +3432,12 @@
       "Norwegian Bokmål",
       "Sami"
     ],
-    "flagSvgUrl": "https://flagcdn.com/no.svg"
+    "flagSvgUrl": "https://flagcdn.com/no.svg",
+    "languageCodes": [
+      "nno",
+      "nob",
+      "smi"
+    ]
   },
   {
     "iso2": "NP",
@@ -2845,7 +3453,10 @@
     "languages": [
       "Nepali"
     ],
-    "flagSvgUrl": "https://flagcdn.com/np.svg"
+    "flagSvgUrl": "https://flagcdn.com/np.svg",
+    "languageCodes": [
+      "nep"
+    ]
   },
   {
     "iso2": "NR",
@@ -2862,7 +3473,11 @@
       "English",
       "Nauru"
     ],
-    "flagSvgUrl": "https://flagcdn.com/nr.svg"
+    "flagSvgUrl": "https://flagcdn.com/nr.svg",
+    "languageCodes": [
+      "eng",
+      "nau"
+    ]
   },
   {
     "iso2": "NZ",
@@ -2880,7 +3495,12 @@
       "Māori",
       "New Zealand Sign Language"
     ],
-    "flagSvgUrl": "https://flagcdn.com/nz.svg"
+    "flagSvgUrl": "https://flagcdn.com/nz.svg",
+    "languageCodes": [
+      "eng",
+      "mri",
+      "nzs"
+    ]
   },
   {
     "iso2": "OM",
@@ -2896,7 +3516,10 @@
     "languages": [
       "Arabic"
     ],
-    "flagSvgUrl": "https://flagcdn.com/om.svg"
+    "flagSvgUrl": "https://flagcdn.com/om.svg",
+    "languageCodes": [
+      "ara"
+    ]
   },
   {
     "iso2": "PK",
@@ -2913,7 +3536,11 @@
       "English",
       "Urdu"
     ],
-    "flagSvgUrl": "https://flagcdn.com/pk.svg"
+    "flagSvgUrl": "https://flagcdn.com/pk.svg",
+    "languageCodes": [
+      "eng",
+      "urd"
+    ]
   },
   {
     "iso2": "PA",
@@ -2931,7 +3558,10 @@
     "languages": [
       "Spanish"
     ],
-    "flagSvgUrl": "https://flagcdn.com/pa.svg"
+    "flagSvgUrl": "https://flagcdn.com/pa.svg",
+    "languageCodes": [
+      "spa"
+    ]
   },
   {
     "iso2": "PN",
@@ -2947,7 +3577,10 @@
     "languages": [
       "English"
     ],
-    "flagSvgUrl": "https://flagcdn.com/pn.svg"
+    "flagSvgUrl": "https://flagcdn.com/pn.svg",
+    "languageCodes": [
+      "eng"
+    ]
   },
   {
     "iso2": "PE",
@@ -2965,7 +3598,12 @@
       "Quechua",
       "Spanish"
     ],
-    "flagSvgUrl": "https://flagcdn.com/pe.svg"
+    "flagSvgUrl": "https://flagcdn.com/pe.svg",
+    "languageCodes": [
+      "aym",
+      "que",
+      "spa"
+    ]
   },
   {
     "iso2": "PH",
@@ -2982,7 +3620,11 @@
       "English",
       "Filipino"
     ],
-    "flagSvgUrl": "https://flagcdn.com/ph.svg"
+    "flagSvgUrl": "https://flagcdn.com/ph.svg",
+    "languageCodes": [
+      "eng",
+      "fil"
+    ]
   },
   {
     "iso2": "PW",
@@ -2999,7 +3641,11 @@
       "English",
       "Palauan"
     ],
-    "flagSvgUrl": "https://flagcdn.com/pw.svg"
+    "flagSvgUrl": "https://flagcdn.com/pw.svg",
+    "languageCodes": [
+      "eng",
+      "pau"
+    ]
   },
   {
     "iso2": "PG",
@@ -3017,7 +3663,12 @@
       "Hiri Motu",
       "Tok Pisin"
     ],
-    "flagSvgUrl": "https://flagcdn.com/pg.svg"
+    "flagSvgUrl": "https://flagcdn.com/pg.svg",
+    "languageCodes": [
+      "eng",
+      "hmo",
+      "tpi"
+    ]
   },
   {
     "iso2": "PL",
@@ -3033,7 +3684,10 @@
     "languages": [
       "Polish"
     ],
-    "flagSvgUrl": "https://flagcdn.com/pl.svg"
+    "flagSvgUrl": "https://flagcdn.com/pl.svg",
+    "languageCodes": [
+      "pol"
+    ]
   },
   {
     "iso2": "PR",
@@ -3050,7 +3704,11 @@
       "English",
       "Spanish"
     ],
-    "flagSvgUrl": "https://flagcdn.com/pr.svg"
+    "flagSvgUrl": "https://flagcdn.com/pr.svg",
+    "languageCodes": [
+      "eng",
+      "spa"
+    ]
   },
   {
     "iso2": "KP",
@@ -3066,7 +3724,10 @@
     "languages": [
       "Korean"
     ],
-    "flagSvgUrl": "https://flagcdn.com/kp.svg"
+    "flagSvgUrl": "https://flagcdn.com/kp.svg",
+    "languageCodes": [
+      "kor"
+    ]
   },
   {
     "iso2": "PT",
@@ -3082,7 +3743,10 @@
     "languages": [
       "Portuguese"
     ],
-    "flagSvgUrl": "https://flagcdn.com/pt.svg"
+    "flagSvgUrl": "https://flagcdn.com/pt.svg",
+    "languageCodes": [
+      "por"
+    ]
   },
   {
     "iso2": "PY",
@@ -3099,7 +3763,11 @@
       "Guaraní",
       "Spanish"
     ],
-    "flagSvgUrl": "https://flagcdn.com/py.svg"
+    "flagSvgUrl": "https://flagcdn.com/py.svg",
+    "languageCodes": [
+      "grn",
+      "spa"
+    ]
   },
   {
     "iso2": "PS",
@@ -3119,7 +3787,10 @@
     "languages": [
       "Arabic"
     ],
-    "flagSvgUrl": "https://flagcdn.com/ps.svg"
+    "flagSvgUrl": "https://flagcdn.com/ps.svg",
+    "languageCodes": [
+      "ara"
+    ]
   },
   {
     "iso2": "PF",
@@ -3135,7 +3806,10 @@
     "languages": [
       "French"
     ],
-    "flagSvgUrl": "https://flagcdn.com/pf.svg"
+    "flagSvgUrl": "https://flagcdn.com/pf.svg",
+    "languageCodes": [
+      "fra"
+    ]
   },
   {
     "iso2": "QA",
@@ -3151,7 +3825,10 @@
     "languages": [
       "Arabic"
     ],
-    "flagSvgUrl": "https://flagcdn.com/qa.svg"
+    "flagSvgUrl": "https://flagcdn.com/qa.svg",
+    "languageCodes": [
+      "ara"
+    ]
   },
   {
     "iso2": "RE",
@@ -3167,7 +3844,10 @@
     "languages": [
       "French"
     ],
-    "flagSvgUrl": "https://flagcdn.com/re.svg"
+    "flagSvgUrl": "https://flagcdn.com/re.svg",
+    "languageCodes": [
+      "fra"
+    ]
   },
   {
     "iso2": "RO",
@@ -3183,7 +3863,10 @@
     "languages": [
       "Romanian"
     ],
-    "flagSvgUrl": "https://flagcdn.com/ro.svg"
+    "flagSvgUrl": "https://flagcdn.com/ro.svg",
+    "languageCodes": [
+      "ron"
+    ]
   },
   {
     "iso2": "RU",
@@ -3199,7 +3882,10 @@
     "languages": [
       "Russian"
     ],
-    "flagSvgUrl": "https://flagcdn.com/ru.svg"
+    "flagSvgUrl": "https://flagcdn.com/ru.svg",
+    "languageCodes": [
+      "rus"
+    ]
   },
   {
     "iso2": "RW",
@@ -3217,7 +3903,12 @@
       "French",
       "Kinyarwanda"
     ],
-    "flagSvgUrl": "https://flagcdn.com/rw.svg"
+    "flagSvgUrl": "https://flagcdn.com/rw.svg",
+    "languageCodes": [
+      "eng",
+      "fra",
+      "kin"
+    ]
   },
   {
     "iso2": "SA",
@@ -3233,7 +3924,10 @@
     "languages": [
       "Arabic"
     ],
-    "flagSvgUrl": "https://flagcdn.com/sa.svg"
+    "flagSvgUrl": "https://flagcdn.com/sa.svg",
+    "languageCodes": [
+      "ara"
+    ]
   },
   {
     "iso2": "SD",
@@ -3250,7 +3944,11 @@
       "Arabic",
       "English"
     ],
-    "flagSvgUrl": "https://flagcdn.com/sd.svg"
+    "flagSvgUrl": "https://flagcdn.com/sd.svg",
+    "languageCodes": [
+      "ara",
+      "eng"
+    ]
   },
   {
     "iso2": "SN",
@@ -3266,7 +3964,10 @@
     "languages": [
       "French"
     ],
-    "flagSvgUrl": "https://flagcdn.com/sn.svg"
+    "flagSvgUrl": "https://flagcdn.com/sn.svg",
+    "languageCodes": [
+      "fra"
+    ]
   },
   {
     "iso2": "SG",
@@ -3285,7 +3986,13 @@
       "Tamil",
       "Chinese"
     ],
-    "flagSvgUrl": "https://flagcdn.com/sg.svg"
+    "flagSvgUrl": "https://flagcdn.com/sg.svg",
+    "languageCodes": [
+      "eng",
+      "msa",
+      "tam",
+      "zho"
+    ]
   },
   {
     "iso2": "GS",
@@ -3301,7 +4008,10 @@
     "languages": [
       "English"
     ],
-    "flagSvgUrl": "https://flagcdn.com/gs.svg"
+    "flagSvgUrl": "https://flagcdn.com/gs.svg",
+    "languageCodes": [
+      "eng"
+    ]
   },
   {
     "iso2": "SJ",
@@ -3317,7 +4027,10 @@
     "languages": [
       "Norwegian"
     ],
-    "flagSvgUrl": "https://flagcdn.com/sj.svg"
+    "flagSvgUrl": "https://flagcdn.com/sj.svg",
+    "languageCodes": [
+      "nor"
+    ]
   },
   {
     "iso2": "SB",
@@ -3333,7 +4046,10 @@
     "languages": [
       "English"
     ],
-    "flagSvgUrl": "https://flagcdn.com/sb.svg"
+    "flagSvgUrl": "https://flagcdn.com/sb.svg",
+    "languageCodes": [
+      "eng"
+    ]
   },
   {
     "iso2": "SL",
@@ -3349,7 +4065,10 @@
     "languages": [
       "English"
     ],
-    "flagSvgUrl": "https://flagcdn.com/sl.svg"
+    "flagSvgUrl": "https://flagcdn.com/sl.svg",
+    "languageCodes": [
+      "eng"
+    ]
   },
   {
     "iso2": "SV",
@@ -3365,7 +4084,10 @@
     "languages": [
       "Spanish"
     ],
-    "flagSvgUrl": "https://flagcdn.com/sv.svg"
+    "flagSvgUrl": "https://flagcdn.com/sv.svg",
+    "languageCodes": [
+      "spa"
+    ]
   },
   {
     "iso2": "SM",
@@ -3381,7 +4103,10 @@
     "languages": [
       "Italian"
     ],
-    "flagSvgUrl": "https://flagcdn.com/sm.svg"
+    "flagSvgUrl": "https://flagcdn.com/sm.svg",
+    "languageCodes": [
+      "ita"
+    ]
   },
   {
     "iso2": "SO",
@@ -3398,7 +4123,11 @@
       "Arabic",
       "Somali"
     ],
-    "flagSvgUrl": "https://flagcdn.com/so.svg"
+    "flagSvgUrl": "https://flagcdn.com/so.svg",
+    "languageCodes": [
+      "ara",
+      "som"
+    ]
   },
   {
     "iso2": "PM",
@@ -3414,7 +4143,10 @@
     "languages": [
       "French"
     ],
-    "flagSvgUrl": "https://flagcdn.com/pm.svg"
+    "flagSvgUrl": "https://flagcdn.com/pm.svg",
+    "languageCodes": [
+      "fra"
+    ]
   },
   {
     "iso2": "RS",
@@ -3430,7 +4162,10 @@
     "languages": [
       "Serbian"
     ],
-    "flagSvgUrl": "https://flagcdn.com/rs.svg"
+    "flagSvgUrl": "https://flagcdn.com/rs.svg",
+    "languageCodes": [
+      "srp"
+    ]
   },
   {
     "iso2": "SS",
@@ -3446,7 +4181,10 @@
     "languages": [
       "English"
     ],
-    "flagSvgUrl": "https://flagcdn.com/ss.svg"
+    "flagSvgUrl": "https://flagcdn.com/ss.svg",
+    "languageCodes": [
+      "eng"
+    ]
   },
   {
     "iso2": "ST",
@@ -3462,7 +4200,10 @@
     "languages": [
       "Portuguese"
     ],
-    "flagSvgUrl": "https://flagcdn.com/st.svg"
+    "flagSvgUrl": "https://flagcdn.com/st.svg",
+    "languageCodes": [
+      "por"
+    ]
   },
   {
     "iso2": "SR",
@@ -3478,7 +4219,10 @@
     "languages": [
       "Dutch"
     ],
-    "flagSvgUrl": "https://flagcdn.com/sr.svg"
+    "flagSvgUrl": "https://flagcdn.com/sr.svg",
+    "languageCodes": [
+      "nld"
+    ]
   },
   {
     "iso2": "SK",
@@ -3494,7 +4238,10 @@
     "languages": [
       "Slovak"
     ],
-    "flagSvgUrl": "https://flagcdn.com/sk.svg"
+    "flagSvgUrl": "https://flagcdn.com/sk.svg",
+    "languageCodes": [
+      "slk"
+    ]
   },
   {
     "iso2": "SI",
@@ -3510,7 +4257,10 @@
     "languages": [
       "Slovene"
     ],
-    "flagSvgUrl": "https://flagcdn.com/si.svg"
+    "flagSvgUrl": "https://flagcdn.com/si.svg",
+    "languageCodes": [
+      "slv"
+    ]
   },
   {
     "iso2": "SE",
@@ -3526,7 +4276,10 @@
     "languages": [
       "Swedish"
     ],
-    "flagSvgUrl": "https://flagcdn.com/se.svg"
+    "flagSvgUrl": "https://flagcdn.com/se.svg",
+    "languageCodes": [
+      "swe"
+    ]
   },
   {
     "iso2": "SZ",
@@ -3545,7 +4298,11 @@
       "English",
       "Swazi"
     ],
-    "flagSvgUrl": "https://flagcdn.com/sz.svg"
+    "flagSvgUrl": "https://flagcdn.com/sz.svg",
+    "languageCodes": [
+      "eng",
+      "ssw"
+    ]
   },
   {
     "iso2": "SX",
@@ -3563,7 +4320,12 @@
       "French",
       "Dutch"
     ],
-    "flagSvgUrl": "https://flagcdn.com/sx.svg"
+    "flagSvgUrl": "https://flagcdn.com/sx.svg",
+    "languageCodes": [
+      "eng",
+      "fra",
+      "nld"
+    ]
   },
   {
     "iso2": "SC",
@@ -3581,7 +4343,12 @@
       "English",
       "French"
     ],
-    "flagSvgUrl": "https://flagcdn.com/sc.svg"
+    "flagSvgUrl": "https://flagcdn.com/sc.svg",
+    "languageCodes": [
+      "crs",
+      "eng",
+      "fra"
+    ]
   },
   {
     "iso2": "SY",
@@ -3597,7 +4364,10 @@
     "languages": [
       "Arabic"
     ],
-    "flagSvgUrl": "https://flagcdn.com/sy.svg"
+    "flagSvgUrl": "https://flagcdn.com/sy.svg",
+    "languageCodes": [
+      "ara"
+    ]
   },
   {
     "iso2": "TC",
@@ -3613,7 +4383,10 @@
     "languages": [
       "English"
     ],
-    "flagSvgUrl": "https://flagcdn.com/tc.svg"
+    "flagSvgUrl": "https://flagcdn.com/tc.svg",
+    "languageCodes": [
+      "eng"
+    ]
   },
   {
     "iso2": "TD",
@@ -3630,7 +4403,11 @@
       "Arabic",
       "French"
     ],
-    "flagSvgUrl": "https://flagcdn.com/td.svg"
+    "flagSvgUrl": "https://flagcdn.com/td.svg",
+    "languageCodes": [
+      "ara",
+      "fra"
+    ]
   },
   {
     "iso2": "TG",
@@ -3646,7 +4423,10 @@
     "languages": [
       "French"
     ],
-    "flagSvgUrl": "https://flagcdn.com/tg.svg"
+    "flagSvgUrl": "https://flagcdn.com/tg.svg",
+    "languageCodes": [
+      "fra"
+    ]
   },
   {
     "iso2": "TH",
@@ -3662,7 +4442,10 @@
     "languages": [
       "Thai"
     ],
-    "flagSvgUrl": "https://flagcdn.com/th.svg"
+    "flagSvgUrl": "https://flagcdn.com/th.svg",
+    "languageCodes": [
+      "tha"
+    ]
   },
   {
     "iso2": "TJ",
@@ -3679,7 +4462,11 @@
       "Russian",
       "Tajik"
     ],
-    "flagSvgUrl": "https://flagcdn.com/tj.svg"
+    "flagSvgUrl": "https://flagcdn.com/tj.svg",
+    "languageCodes": [
+      "rus",
+      "tgk"
+    ]
   },
   {
     "iso2": "TK",
@@ -3697,7 +4484,12 @@
       "Samoan",
       "Tokelauan"
     ],
-    "flagSvgUrl": "https://flagcdn.com/tk.svg"
+    "flagSvgUrl": "https://flagcdn.com/tk.svg",
+    "languageCodes": [
+      "eng",
+      "smo",
+      "tkl"
+    ]
   },
   {
     "iso2": "TM",
@@ -3714,7 +4506,11 @@
       "Russian",
       "Turkmen"
     ],
-    "flagSvgUrl": "https://flagcdn.com/tm.svg"
+    "flagSvgUrl": "https://flagcdn.com/tm.svg",
+    "languageCodes": [
+      "rus",
+      "tuk"
+    ]
   },
   {
     "iso2": "TL",
@@ -3731,7 +4527,11 @@
       "Portuguese",
       "Tetum"
     ],
-    "flagSvgUrl": "https://flagcdn.com/tl.svg"
+    "flagSvgUrl": "https://flagcdn.com/tl.svg",
+    "languageCodes": [
+      "por",
+      "tet"
+    ]
   },
   {
     "iso2": "TO",
@@ -3748,7 +4548,11 @@
       "English",
       "Tongan"
     ],
-    "flagSvgUrl": "https://flagcdn.com/to.svg"
+    "flagSvgUrl": "https://flagcdn.com/to.svg",
+    "languageCodes": [
+      "eng",
+      "ton"
+    ]
   },
   {
     "iso2": "TT",
@@ -3764,7 +4568,10 @@
     "languages": [
       "English"
     ],
-    "flagSvgUrl": "https://flagcdn.com/tt.svg"
+    "flagSvgUrl": "https://flagcdn.com/tt.svg",
+    "languageCodes": [
+      "eng"
+    ]
   },
   {
     "iso2": "TN",
@@ -3780,7 +4587,10 @@
     "languages": [
       "Arabic"
     ],
-    "flagSvgUrl": "https://flagcdn.com/tn.svg"
+    "flagSvgUrl": "https://flagcdn.com/tn.svg",
+    "languageCodes": [
+      "ara"
+    ]
   },
   {
     "iso2": "TR",
@@ -3796,7 +4606,10 @@
     "languages": [
       "Turkish"
     ],
-    "flagSvgUrl": "https://flagcdn.com/tr.svg"
+    "flagSvgUrl": "https://flagcdn.com/tr.svg",
+    "languageCodes": [
+      "tur"
+    ]
   },
   {
     "iso2": "TV",
@@ -3815,7 +4628,11 @@
       "English",
       "Tuvaluan"
     ],
-    "flagSvgUrl": "https://flagcdn.com/tv.svg"
+    "flagSvgUrl": "https://flagcdn.com/tv.svg",
+    "languageCodes": [
+      "eng",
+      "tvl"
+    ]
   },
   {
     "iso2": "TW",
@@ -3831,7 +4648,10 @@
     "languages": [
       "Chinese"
     ],
-    "flagSvgUrl": "https://flagcdn.com/tw.svg"
+    "flagSvgUrl": "https://flagcdn.com/tw.svg",
+    "languageCodes": [
+      "zho"
+    ]
   },
   {
     "iso2": "TZ",
@@ -3848,7 +4668,11 @@
       "English",
       "Swahili"
     ],
-    "flagSvgUrl": "https://flagcdn.com/tz.svg"
+    "flagSvgUrl": "https://flagcdn.com/tz.svg",
+    "languageCodes": [
+      "eng",
+      "swa"
+    ]
   },
   {
     "iso2": "UG",
@@ -3865,7 +4689,11 @@
       "English",
       "Swahili"
     ],
-    "flagSvgUrl": "https://flagcdn.com/ug.svg"
+    "flagSvgUrl": "https://flagcdn.com/ug.svg",
+    "languageCodes": [
+      "eng",
+      "swa"
+    ]
   },
   {
     "iso2": "UA",
@@ -3881,7 +4709,10 @@
     "languages": [
       "Ukrainian"
     ],
-    "flagSvgUrl": "https://flagcdn.com/ua.svg"
+    "flagSvgUrl": "https://flagcdn.com/ua.svg",
+    "languageCodes": [
+      "ukr"
+    ]
   },
   {
     "iso2": "UM",
@@ -3897,7 +4728,10 @@
     "languages": [
       "English"
     ],
-    "flagSvgUrl": "https://flagcdn.com/um.svg"
+    "flagSvgUrl": "https://flagcdn.com/um.svg",
+    "languageCodes": [
+      "eng"
+    ]
   },
   {
     "iso2": "UY",
@@ -3913,7 +4747,10 @@
     "languages": [
       "Spanish"
     ],
-    "flagSvgUrl": "https://flagcdn.com/uy.svg"
+    "flagSvgUrl": "https://flagcdn.com/uy.svg",
+    "languageCodes": [
+      "spa"
+    ]
   },
   {
     "iso2": "US",
@@ -3929,7 +4766,10 @@
     "languages": [
       "English"
     ],
-    "flagSvgUrl": "https://flagcdn.com/us.svg"
+    "flagSvgUrl": "https://flagcdn.com/us.svg",
+    "languageCodes": [
+      "eng"
+    ]
   },
   {
     "iso2": "UZ",
@@ -3946,7 +4786,11 @@
       "Russian",
       "Uzbek"
     ],
-    "flagSvgUrl": "https://flagcdn.com/uz.svg"
+    "flagSvgUrl": "https://flagcdn.com/uz.svg",
+    "languageCodes": [
+      "rus",
+      "uzb"
+    ]
   },
   {
     "iso2": "VA",
@@ -3963,7 +4807,11 @@
       "Italian",
       "Latin"
     ],
-    "flagSvgUrl": "https://flagcdn.com/va.svg"
+    "flagSvgUrl": "https://flagcdn.com/va.svg",
+    "languageCodes": [
+      "ita",
+      "lat"
+    ]
   },
   {
     "iso2": "VC",
@@ -3979,7 +4827,10 @@
     "languages": [
       "English"
     ],
-    "flagSvgUrl": "https://flagcdn.com/vc.svg"
+    "flagSvgUrl": "https://flagcdn.com/vc.svg",
+    "languageCodes": [
+      "eng"
+    ]
   },
   {
     "iso2": "VE",
@@ -3995,7 +4846,10 @@
     "languages": [
       "Spanish"
     ],
-    "flagSvgUrl": "https://flagcdn.com/ve.svg"
+    "flagSvgUrl": "https://flagcdn.com/ve.svg",
+    "languageCodes": [
+      "spa"
+    ]
   },
   {
     "iso2": "VG",
@@ -4011,7 +4865,10 @@
     "languages": [
       "English"
     ],
-    "flagSvgUrl": "https://flagcdn.com/vg.svg"
+    "flagSvgUrl": "https://flagcdn.com/vg.svg",
+    "languageCodes": [
+      "eng"
+    ]
   },
   {
     "iso2": "VI",
@@ -4027,7 +4884,10 @@
     "languages": [
       "English"
     ],
-    "flagSvgUrl": "https://flagcdn.com/vi.svg"
+    "flagSvgUrl": "https://flagcdn.com/vi.svg",
+    "languageCodes": [
+      "eng"
+    ]
   },
   {
     "iso2": "VN",
@@ -4043,7 +4903,10 @@
     "languages": [
       "Vietnamese"
     ],
-    "flagSvgUrl": "https://flagcdn.com/vn.svg"
+    "flagSvgUrl": "https://flagcdn.com/vn.svg",
+    "languageCodes": [
+      "vie"
+    ]
   },
   {
     "iso2": "VU",
@@ -4061,7 +4924,12 @@
       "English",
       "French"
     ],
-    "flagSvgUrl": "https://flagcdn.com/vu.svg"
+    "flagSvgUrl": "https://flagcdn.com/vu.svg",
+    "languageCodes": [
+      "bis",
+      "eng",
+      "fra"
+    ]
   },
   {
     "iso2": "WF",
@@ -4077,7 +4945,10 @@
     "languages": [
       "French"
     ],
-    "flagSvgUrl": "https://flagcdn.com/wf.svg"
+    "flagSvgUrl": "https://flagcdn.com/wf.svg",
+    "languageCodes": [
+      "fra"
+    ]
   },
   {
     "iso2": "WS",
@@ -4094,7 +4965,11 @@
       "English",
       "Samoan"
     ],
-    "flagSvgUrl": "https://flagcdn.com/ws.svg"
+    "flagSvgUrl": "https://flagcdn.com/ws.svg",
+    "languageCodes": [
+      "eng",
+      "smo"
+    ]
   },
   {
     "iso2": "YE",
@@ -4110,7 +4985,10 @@
     "languages": [
       "Arabic"
     ],
-    "flagSvgUrl": "https://flagcdn.com/ye.svg"
+    "flagSvgUrl": "https://flagcdn.com/ye.svg",
+    "languageCodes": [
+      "ara"
+    ]
   },
   {
     "iso2": "ZA",
@@ -4136,7 +5014,20 @@
       "Xhosa",
       "Zulu"
     ],
-    "flagSvgUrl": "https://flagcdn.com/za.svg"
+    "flagSvgUrl": "https://flagcdn.com/za.svg",
+    "languageCodes": [
+      "afr",
+      "eng",
+      "nbl",
+      "nso",
+      "sot",
+      "ssw",
+      "tsn",
+      "tso",
+      "ven",
+      "xho",
+      "zul"
+    ]
   },
   {
     "iso2": "ZM",
@@ -4152,7 +5043,10 @@
     "languages": [
       "English"
     ],
-    "flagSvgUrl": "https://flagcdn.com/zm.svg"
+    "flagSvgUrl": "https://flagcdn.com/zm.svg",
+    "languageCodes": [
+      "eng"
+    ]
   },
   {
     "iso2": "ZW",
@@ -4198,6 +5092,23 @@
       "Xhosa",
       "Zimbabwean Sign Language"
     ],
-    "flagSvgUrl": "https://flagcdn.com/zw.svg"
+    "flagSvgUrl": "https://flagcdn.com/zw.svg",
+    "languageCodes": [
+      "bwg",
+      "eng",
+      "kck",
+      "khi",
+      "ndc",
+      "nde",
+      "nya",
+      "sna",
+      "sot",
+      "toi",
+      "tsn",
+      "tso",
+      "ven",
+      "xho",
+      "zib"
+    ]
   }
 ]

@@ -50,13 +50,21 @@ v4Router.get('/baltic/ships', async (_req, res) => {
 });
 v4Router.get('/countries/:iso2/timeline', async (req, res) => {
   const input = z
-    .object({ ...range, limit: z.coerce.number().int().min(1).max(500).default(100) })
+    .object({
+      ...range,
+      limit: z.coerce.number().int().min(1).max(500).default(100),
+      language: z.enum(['et', 'en', 'ru']).optional(),
+    })
     .strict()
     .parse(req.query);
   res.json(await countryTimeline(id(req.params.iso2), input, req.user?.id));
 });
 v4Router.get('/countries/:iso2', async (req, res) => {
-  res.json(await countryPage(id(req.params.iso2), req.user?.id));
+  const { language } = z
+    .object({ language: z.enum(['et', 'en', 'ru']).optional() })
+    .strict()
+    .parse(req.query);
+  res.json(await countryPage(id(req.params.iso2), req.user?.id, language));
 });
 v4Router.get('/signals/central-banks', async (_req, res) => {
   res.json(await centralBanks());

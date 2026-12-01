@@ -59,6 +59,7 @@ const extras = names.map((c) => ({
     Object.entries(c.currencies ?? {}).map(([code, value]) => [code, value.name ?? code]),
   ),
   languages: Object.values(c.languages ?? {}),
+  languageCodes: Object.keys(c.languages ?? {}),
   flagSvgUrl: `https://flagcdn.com/${c.cca2.toLowerCase()}.svg`,
 }));
 if (extras.length < 249 || boundaries.length < 170)

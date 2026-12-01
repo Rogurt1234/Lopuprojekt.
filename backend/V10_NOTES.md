@@ -148,6 +148,14 @@ Agent 7.1.0 coalesces refreshes, rejects overtaken feed responses, preserves usa
 
 Validation: 46 focused SQLite checks passed across the new display, clustering, existing v5–v7 and final-price suites; the new display/clustering suites passed 12 checks on PostgreSQL 17. Agent tests passed 36/36 and device checks covered 55 files with no hardware commands. Type checking, lint and build passed; OpenAPI was regenerated for the same 220 operations. Full Part 2 qualification follows all numbered Part 2 items, as requested.
 
+## Part 2.3 completed
+
+Country profiles, indicators, capital weather, EUR rates, country events/layers, Statistics Estonia and MFA source handling already existed. Responses now select Estonian, English or Russian labels for the country, capital, currencies, languages, indicators and WMO conditions. Explicit query language takes precedence over the account preference and Estonian default. Source text is preserved; embedded event/article locations follow the selected language. Seed reference data retains ISO language codes for reproducible CLDR labels; its source hash and attribution are recorded in `country-locales-v10.json`.
+
+Fixed country selection before global caps: a less prominent country's events could previously disappear behind the world's top 200, and timelines filtered country mentions after an unrelated global article cap. Bound SQLite JSON/PostgreSQL JSONB predicates now filter the country and time before sorting/limiting; secondary mentions qualify. PostgreSQL tests exposed session-timezone shifts when raw timestamp predicates bound Date values. Explicit UTC conversion now gives identical inclusive-start/exclusive-end boundaries on both databases, including the DST fixture.
+
+Validation: 74 SQLite tests and 51 PostgreSQL 17 tests passed, including three language fixtures, preference precedence, no extra upstream calls, a country event behind 201 unrelated events, secondary mentions, SQL-injection strings, timeline truncation and DST boundaries. All 28 known WMO codes have Russian descriptions. Explicit mocks and OpenAPI match the contract; lint/type checking and build passed. Full Part 2 qualification remains pending the remaining numbered items.
+
 ## Part 2.2 completed
 
 The eleven-layer global API, source ingestion/history, zoom aggregation/caps, presets/chokepoints/histogram and Baltic flows/grid/incidents already existed and were checked. Missing credentials/permission had no explanation in layer responses. Layers and embedded country/position collections now return explicit translated unavailability reasons, and layer metadata includes Russian names. An unavailable contributing provider remains visible even when another source supplies a working fallback. Map freshness considers map sources rather than unrelated market/statistics failures.

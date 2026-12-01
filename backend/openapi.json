@@ -27533,7 +27533,13 @@
         "summary": "GET /countries/:iso2",
         "tags": ["countries"],
         "parameters": [
-          { "name": "iso", "in": "path", "required": true, "schema": { "type": "string" } }
+          { "name": "iso", "in": "path", "required": true, "schema": { "type": "string" } },
+          {
+            "name": "language",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string", "enum": ["et", "en", "ru"] }
+          }
         ],
         "responses": {
           "200": {
@@ -27545,8 +27551,11 @@
                   "type": "object",
                   "properties": {
                     "iso2": { "type": "string" },
+                    "name": { "type": "string" },
                     "name_et": { "type": "string" },
                     "name_en": { "type": "string" },
+                    "name_ru": { "type": "string" },
+                    "language": { "type": "string", "enum": ["et", "en", "ru"] },
                     "profile": {
                       "type": "object",
                       "properties": {
@@ -27690,6 +27699,8 @@
                         "code": { "type": ["number", "null"] },
                         "description_et": { "type": ["string", "null"] },
                         "description_en": { "type": ["string", "null"] },
+                        "description_ru": { "type": ["string", "null"] },
+                        "description": { "type": ["string", "null"] },
                         "observedAt": {
                           "anyOf": [
                             {
@@ -27716,6 +27727,8 @@
                         "code",
                         "description_et",
                         "description_en",
+                        "description_ru",
+                        "description",
                         "observedAt",
                         "source",
                         "available",
@@ -28366,8 +28379,11 @@
                   },
                   "required": [
                     "iso2",
+                    "name",
                     "name_et",
                     "name_en",
+                    "name_ru",
+                    "language",
                     "profile",
                     "indicators",
                     "exchangeRate",
@@ -28490,6 +28506,12 @@
             "in": "query",
             "required": false,
             "schema": { "type": "integer", "minimum": 1, "maximum": 500 }
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string", "enum": ["et", "en", "ru"] }
           }
         ],
         "responses": {
@@ -28502,6 +28524,7 @@
                   "type": "object",
                   "properties": {
                     "iso2": { "type": "string" },
+                    "language": { "type": "string", "enum": ["et", "en", "ru"] },
                     "from": {
                       "type": "string",
                       "format": "date-time",
@@ -28812,6 +28835,7 @@
                   },
                   "required": [
                     "iso2",
+                    "language",
                     "from",
                     "to",
                     "events",

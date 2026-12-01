@@ -1,0 +1,10 @@
+{
+  "part": "2.3",
+  "contract": "v10",
+  "sqlite": { "passed": 74, "failed": 0 },
+  "postgresql": { "version": 17, "passed": 51, "failed": 0 },
+  "locales": ["et", "en", "ru"],
+  "countryReferences": 250,
+  "sourceVerification": "country-locales-v10.json",
+  "fullPartTwoQualificationComplete": false
+}

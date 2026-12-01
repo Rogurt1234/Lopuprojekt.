@@ -3,9 +3,8 @@ import { db } from '../../db/client.js';
 import { AppError } from '../../lib/errors.js';
 import { provider, sourceJson, sourceText } from './provider.js';
 import { describeWeather } from '../weather.js';
-import { eventById, getEvents } from '../events.js';
+import { eventById } from '../events.js';
 import { serializeArticle } from '../news.js';
-import { countryTagsSchema } from '../../api/article.js';
 import { storedFeatures } from './store.js';
 import { listLayers } from './layers.js';
 import { timeRange, publicUrl } from './geo.js';
@@ -13,6 +12,12 @@ import { jsonStatRows } from '../signals/json-stat.js';
 import extras from '../../../prisma/data/country-extras.json' with { type: 'json' };
 import { recordSource } from './sources.js';
 import { decodeHTML } from 'entities';
+import { getPreferences } from '../preferences.js';
+import { localizedPlace, type PlaceLanguage } from '../place-names.js';
+import { countryDisplayName, countryIndicatorName } from './country-presentation.js';
+import { countryEventIds, countryArticleIds } from './country-records.js';
+import { feedHealth } from '../feed-health.js';
+import { config } from '../../config.js';
 const wbRow = z.object({
   indicator: z.object({ id: z.string(), value: z.string() }),
   date: z.string(),
@@ -193,18 +198,27 @@ export function countryFx() {
     sourceJson('https://api.frankfurter.dev/v1/latest?base=EUR').then(fxSchema.parse),
   );
 }
-export async function countryPage(iso: string, userId?: string) {
+export async function countryPage(iso: string, userId?: string, requestedLanguage?: PlaceLanguage) {
   const country = await requireCountry(iso),
     extra = extras.find((item) => item.iso2 === country.iso2)!,
-    now = new Date().toISOString();
+    now = new Date().toISOString(),
+    language = requestedLanguage ?? (userId ? (await getPreferences(userId)).language : 'et');
   await recordSource('country-reference', true);
-  const [wb, trade, advisory, weather, fx, events] = await Promise.all([
+  const [wb, trade, advisory, weather, fx, events, capitalCity] = await Promise.all([
     worldBank(country.iso2),
     tradeWithEstonia(country.iso2),
     travelAdvisory(country.iso2, country.nameEt),
     capitalWeather(country.iso2, extra.capital),
     countryFx(),
-    getEvents({ limit: 200 }, userId),
+    countryEventIds(country.iso2, {
+      since: new Date(Date.now() - 86400000),
+      limit: 10,
+      order: 'importance',
+    }),
+    db.gazetteerCity.findFirst({
+      where: { countryIso2: country.iso2, isCapital: true },
+      orderBy: { population: 'desc' },
+    }),
   ]);
   const meta = <T>(result: {
     data: T | null;
@@ -224,6 +238,7 @@ export async function countryPage(iso: string, userId?: string) {
       return {
         id,
         ...info,
+        name: countryIndicatorName(id, language, info.name),
         values: rows
           .filter((row) => !latest || row.date <= latest)
           .slice(0, 5)
@@ -233,7 +248,12 @@ export async function countryPage(iso: string, userId?: string) {
     });
   const currency = extra.currencies[0] ?? null,
     rate = currency === 'EUR' ? 1 : currency ? (fx.data?.rates[currency] ?? null) : null,
-    currencyNames = z.record(z.string(), z.string()).parse(extra.currencyNames);
+    currencyNames = z.record(z.string(), z.string()).parse(extra.currencyNames),
+    capital = extra.capital
+      ? capitalCity
+        ? (await localizedPlace(capitalCity, language)).name
+        : extra.capital
+      : null;
   const layers = await storedFeatures({
     iso2: country.iso2,
     from: new Date(Date.now() - 86400_000),
@@ -241,9 +261,8 @@ export async function countryPage(iso: string, userId?: string) {
     limit: 100,
     current: true,
   });
-  const activeEvents = events.events
-    .filter((event) => event.countries.some((tag) => tag.iso2 === country.iso2))
-    .slice(0, 10);
+  const activeEvents = await Promise.all(events.map((row) => eventById(row.id, userId, language))),
+    newsStale = config.MOCK_MODE ? false : (await feedHealth()).stale;
   const mapStatus = await listLayers(),
     unavailableReasons = [
       ...new Map(
@@ -259,18 +278,34 @@ export async function countryPage(iso: string, userId?: string) {
       advisory.stale ||
       weather.stale ||
       fx.stale ||
-      events.stale ||
+      newsStale ||
       mapStatus.stale;
   return {
     iso2: country.iso2,
+    name:
+      language === 'et'
+        ? country.nameEt
+        : language === 'ru'
+          ? (country.nameRu ?? country.nameEn)
+          : country.nameEn,
     name_et: country.nameEt,
     name_en: country.nameEn,
+    name_ru: country.nameRu ?? country.nameEn,
+    language,
     profile: {
-      capital: extra.capital,
+      capital,
       population: population?.value ?? null,
       populationYear: population ? Number(population.date) : null,
-      currencies: extra.currencies.map((code) => ({ code, name: currencyNames[code] ?? null })),
-      languages: extra.languages,
+      currencies: extra.currencies.map((code) => ({
+        code,
+        name: countryDisplayName('currency', code, language, currencyNames[code] ?? null),
+      })),
+      languages: extra.languageCodes.length
+        ? extra.languageCodes.map(
+            (code, index) =>
+              countryDisplayName('language', code, language, extra.languages[index] ?? code)!,
+          )
+        : extra.languages,
       flagSvgUrl: extra.flagSvgUrl,
       lat: country.lat,
       lon: country.lon,
@@ -297,12 +332,14 @@ export async function countryPage(iso: string, userId?: string) {
       stale: currency === 'EUR' ? false : fx.stale,
     },
     weather: {
-      capital: extra.capital,
+      capital,
       tempC: weather.data?.tempC ?? null,
       windMs: weather.data?.windMs ?? null,
       code: weather.data?.code ?? null,
       description_et: weather.data?.description_et ?? null,
       description_en: weather.data?.description_en ?? null,
+      description_ru: weather.data ? describeWeather(weather.data.code, 'ru') : null,
+      description: weather.data ? describeWeather(weather.data.code, language) : null,
       observedAt: weather.data?.observedAt ?? null,
       source: 'Open-Meteo',
       ...meta(weather),
@@ -343,42 +380,46 @@ export async function countryPage(iso: string, userId?: string) {
 }
 export async function countryTimeline(
   iso: string,
-  input: { from?: string; to?: string; limit?: number },
+  input: { from?: string; to?: string; limit?: number; language?: PlaceLanguage },
   userId?: string,
 ) {
   const country = await requireCountry(iso),
     range = timeRange(input),
-    limit = input.limit ?? 100;
+    limit = input.limit ?? 100,
+    language = input.language ?? (userId ? (await getPreferences(userId)).language : 'et');
+  const [articleIds, eventIds] = await Promise.all([
+    countryArticleIds(country.iso2, range.from, range.to, limit + 1),
+    countryEventIds(country.iso2, {
+      from: range.from,
+      to: range.to,
+      limit: limit + 1,
+      order: 'time',
+    }),
+  ]);
   const rows = await db.article.findMany({
-    where: { publishedAt: { gte: range.from, lt: range.to } },
+    where: { id: { in: articleIds.slice(0, limit).map((row) => row.id) } },
     include: { source: true, saved: { where: { userId: userId ?? '' }, select: { userId: true } } },
     orderBy: [{ publishedAt: 'desc' }, { id: 'desc' }],
-    take: 10000,
   });
-  const news = rows.filter((row) =>
-    countryTagsSchema.parse(row.countries).some((tag) => tag.iso2 === country.iso2),
-  );
-  const raw = await db.worldEvent.findMany({
-      where: { startedAt: { gte: range.from, lt: range.to } },
-      orderBy: [{ startedAt: 'desc' }, { id: 'desc' }],
-      take: 2000,
-    }),
-    eventIds = raw.filter((event) =>
-      countryTagsSchema.parse(event.countries).some((tag) => tag.iso2 === country.iso2),
-    );
   return {
     iso2: country.iso2,
+    language,
     from: range.from.toISOString(),
     to: range.to.toISOString(),
-    events: await Promise.all(eventIds.slice(0, limit).map((row) => eventById(row.id, userId))),
-    news: news.slice(0, limit).map(serializeArticle),
-    truncated:
-      news.length > limit ||
-      eventIds.length > limit ||
-      rows.length === 10000 ||
-      raw.length === 2000,
+    events: await Promise.all(
+      eventIds.slice(0, limit).map((row) => eventById(row.id, userId, language)),
+    ),
+    news: await Promise.all(
+      rows.map(async (row) => {
+        const article = serializeArticle(row);
+        return article.location
+          ? { ...article, location: await localizedPlace(article.location, language) }
+          : article;
+      }),
+    ),
+    truncated: articleIds.length > limit || eventIds.length > limit,
     available: true,
     updatedAt: new Date().toISOString(),
-    stale: false,
+    stale: config.MOCK_MODE ? false : (await feedHealth()).stale,
   };
 }

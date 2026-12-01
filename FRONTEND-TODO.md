@@ -1,5 +1,10 @@
 # Hommik v10 frontend work
 
+## V10 — country pages
+
+- Request `GET /countries/:iso2?language=et|en|ru` and `/countries/:iso2/timeline?from=&to=&limit=&language=` with the active language in query keys. Use the returned `name`, localized capital/currency/language/indicator labels and weather `description`. Source article text remains unchanged; event/article locations are localized. Explicit language overrides the account preference; guests default to Estonian.
+- Display unavailable indicators, exchange rates, weather and trade as unavailable, preserving their source dates and stale flags. A travel-information page existing does not mean an active travel warning. Respect timeline `truncated` and half-open UTC ranges; country selection includes secondary country mentions.
+
 ## V10 — /uudised, /maailm and news settings
 
 - Use all thirteen categories from `GET /news/catalog`; the fallback is `muu`. Existing English IDs remain stable, with the added health/crime/accident/climate/elections/conflict categories. Use the catalog's translated labels rather than deriving them from IDs. `/news?category=` accepts Estonian aliases; `world` is a deprecated alias for `muu`, while `region=world` filters international news. Refresh news/event caches after this upgrade.

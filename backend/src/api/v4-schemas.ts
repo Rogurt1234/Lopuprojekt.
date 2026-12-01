@@ -83,8 +83,11 @@ export const shipsSchema = o({
 });
 export const countryPageSchema = o({
   iso2: s,
+  name: s,
   name_et: s,
   name_en: s,
+  name_ru: s,
+  language: z.enum(['et', 'en', 'ru']),
   profile: o({
     capital: s.nullable(),
     population: nil,
@@ -119,6 +122,8 @@ export const countryPageSchema = o({
     code: nil,
     description_et: s.nullable(),
     description_en: s.nullable(),
+    description_ru: s.nullable(),
+    description: s.nullable(),
     observedAt: t.nullable(),
     source: s,
     ...m,
@@ -261,13 +266,23 @@ export const v4Endpoints: Endpoint[] = [
   { method: 'get', path: '/baltic/grid', response: gridSchema },
   { method: 'get', path: '/baltic/incidents', response: incidentsSchema },
   { method: 'get', path: '/baltic/ships', response: shipsSchema },
-  { method: 'get', path: '/countries/:iso2', response: countryPageSchema },
+  {
+    method: 'get',
+    path: '/countries/:iso2',
+    query: o({ language: z.enum(['et', 'en', 'ru']).optional() }),
+    response: countryPageSchema,
+  },
   {
     method: 'get',
     path: '/countries/:iso2/timeline',
-    query: o({ ...rangeQuery, limit: z.coerce.number().int().min(1).max(500).optional() }),
+    query: o({
+      ...rangeQuery,
+      limit: z.coerce.number().int().min(1).max(500).optional(),
+      language: z.enum(['et', 'en', 'ru']).optional(),
+    }),
     response: o({
       iso2: s,
+      language: z.enum(['et', 'en', 'ru']),
       from: t,
       to: t,
       events: z.array(eventSchema),

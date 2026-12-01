@@ -16732,6 +16732,28 @@
                                             "additionalProperties": false
                                           }
                                         },
+                                        "primaryCountry": {
+                                          "anyOf": [
+                                            { "type": "string", "pattern": "^[A-Z]{2}$" },
+                                            { "type": "null" }
+                                          ]
+                                        },
+                                        "mentionedCountries": {
+                                          "type": "array",
+                                          "items": {
+                                            "type": "object",
+                                            "properties": {
+                                              "iso2": { "type": "string", "pattern": "^[A-Z]{2}$" },
+                                              "confidence": {
+                                                "type": "number",
+                                                "minimum": 0,
+                                                "maximum": 1
+                                              }
+                                            },
+                                            "required": ["iso2", "confidence"],
+                                            "additionalProperties": false
+                                          }
+                                        },
                                         "location": {
                                           "anyOf": [
                                             {
@@ -16771,6 +16793,8 @@
                                         "category",
                                         "storyId",
                                         "countries",
+                                        "primaryCountry",
+                                        "mentionedCountries",
                                         "location"
                                       ],
                                       "additionalProperties": false
@@ -17397,6 +17421,31 @@
                                                     "additionalProperties": false
                                                   }
                                                 },
+                                                "primaryCountry": {
+                                                  "anyOf": [
+                                                    { "type": "string", "pattern": "^[A-Z]{2}$" },
+                                                    { "type": "null" }
+                                                  ]
+                                                },
+                                                "mentionedCountries": {
+                                                  "type": "array",
+                                                  "items": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                      "iso2": {
+                                                        "type": "string",
+                                                        "pattern": "^[A-Z]{2}$"
+                                                      },
+                                                      "confidence": {
+                                                        "type": "number",
+                                                        "minimum": 0,
+                                                        "maximum": 1
+                                                      }
+                                                    },
+                                                    "required": ["iso2", "confidence"],
+                                                    "additionalProperties": false
+                                                  }
+                                                },
                                                 "location": {
                                                   "anyOf": [
                                                     {
@@ -17436,6 +17485,8 @@
                                                 "category",
                                                 "storyId",
                                                 "countries",
+                                                "primaryCountry",
+                                                "mentionedCountries",
                                                 "location"
                                               ],
                                               "additionalProperties": false
@@ -17506,6 +17557,31 @@
                                                       "additionalProperties": false
                                                     }
                                                   },
+                                                  "primaryCountry": {
+                                                    "anyOf": [
+                                                      { "type": "string", "pattern": "^[A-Z]{2}$" },
+                                                      { "type": "null" }
+                                                    ]
+                                                  },
+                                                  "mentionedCountries": {
+                                                    "type": "array",
+                                                    "items": {
+                                                      "type": "object",
+                                                      "properties": {
+                                                        "iso2": {
+                                                          "type": "string",
+                                                          "pattern": "^[A-Z]{2}$"
+                                                        },
+                                                        "confidence": {
+                                                          "type": "number",
+                                                          "minimum": 0,
+                                                          "maximum": 1
+                                                        }
+                                                      },
+                                                      "required": ["iso2", "confidence"],
+                                                      "additionalProperties": false
+                                                    }
+                                                  },
                                                   "location": {
                                                     "anyOf": [
                                                       {
@@ -17545,6 +17621,8 @@
                                                   "category",
                                                   "storyId",
                                                   "countries",
+                                                  "primaryCountry",
+                                                  "mentionedCountries",
                                                   "location"
                                                 ],
                                                 "additionalProperties": false
@@ -22432,6 +22510,24 @@
                                   "additionalProperties": false
                                 }
                               },
+                              "primaryCountry": {
+                                "anyOf": [
+                                  { "type": "string", "pattern": "^[A-Z]{2}$" },
+                                  { "type": "null" }
+                                ]
+                              },
+                              "mentionedCountries": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "iso2": { "type": "string", "pattern": "^[A-Z]{2}$" },
+                                    "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+                                  },
+                                  "required": ["iso2", "confidence"],
+                                  "additionalProperties": false
+                                }
+                              },
                               "location": {
                                 "anyOf": [
                                   {
@@ -22463,6 +22559,8 @@
                               "category",
                               "storyId",
                               "countries",
+                              "primaryCountry",
+                              "mentionedCountries",
                               "location"
                             ],
                             "additionalProperties": false
@@ -24166,6 +24264,24 @@
                               "additionalProperties": false
                             }
                           },
+                          "primaryCountry": {
+                            "anyOf": [
+                              { "type": "string", "pattern": "^[A-Z]{2}$" },
+                              { "type": "null" }
+                            ]
+                          },
+                          "mentionedCountries": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "iso2": { "type": "string", "pattern": "^[A-Z]{2}$" },
+                                "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+                              },
+                              "required": ["iso2", "confidence"],
+                              "additionalProperties": false
+                            }
+                          },
                           "location": {
                             "anyOf": [
                               {
@@ -24197,6 +24313,8 @@
                           "category",
                           "storyId",
                           "countries",
+                          "primaryCountry",
+                          "mentionedCountries",
                           "location"
                         ],
                         "additionalProperties": false
@@ -27572,6 +27690,24 @@
                                     "additionalProperties": false
                                   }
                                 },
+                                "primaryCountry": {
+                                  "anyOf": [
+                                    { "type": "string", "pattern": "^[A-Z]{2}$" },
+                                    { "type": "null" }
+                                  ]
+                                },
+                                "mentionedCountries": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "iso2": { "type": "string", "pattern": "^[A-Z]{2}$" },
+                                      "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+                                    },
+                                    "required": ["iso2", "confidence"],
+                                    "additionalProperties": false
+                                  }
+                                },
                                 "location": {
                                   "anyOf": [
                                     {
@@ -27603,6 +27739,8 @@
                                 "category",
                                 "storyId",
                                 "countries",
+                                "primaryCountry",
+                                "mentionedCountries",
                                 "location"
                               ],
                               "additionalProperties": false
@@ -28307,6 +28445,24 @@
                                     "additionalProperties": false
                                   }
                                 },
+                                "primaryCountry": {
+                                  "anyOf": [
+                                    { "type": "string", "pattern": "^[A-Z]{2}$" },
+                                    { "type": "null" }
+                                  ]
+                                },
+                                "mentionedCountries": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "iso2": { "type": "string", "pattern": "^[A-Z]{2}$" },
+                                      "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+                                    },
+                                    "required": ["iso2", "confidence"],
+                                    "additionalProperties": false
+                                  }
+                                },
                                 "location": {
                                   "anyOf": [
                                     {
@@ -28338,6 +28494,8 @@
                                 "category",
                                 "storyId",
                                 "countries",
+                                "primaryCountry",
+                                "mentionedCountries",
                                 "location"
                               ],
                               "additionalProperties": false
@@ -28413,6 +28571,24 @@
                               "additionalProperties": false
                             }
                           },
+                          "primaryCountry": {
+                            "anyOf": [
+                              { "type": "string", "pattern": "^[A-Z]{2}$" },
+                              { "type": "null" }
+                            ]
+                          },
+                          "mentionedCountries": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "iso2": { "type": "string", "pattern": "^[A-Z]{2}$" },
+                                "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+                              },
+                              "required": ["iso2", "confidence"],
+                              "additionalProperties": false
+                            }
+                          },
                           "location": {
                             "anyOf": [
                               {
@@ -28444,6 +28620,8 @@
                           "category",
                           "storyId",
                           "countries",
+                          "primaryCountry",
+                          "mentionedCountries",
                           "location"
                         ],
                         "additionalProperties": false
@@ -30364,6 +30542,24 @@
                                     "additionalProperties": false
                                   }
                                 },
+                                "primaryCountry": {
+                                  "anyOf": [
+                                    { "type": "string", "pattern": "^[A-Z]{2}$" },
+                                    { "type": "null" }
+                                  ]
+                                },
+                                "mentionedCountries": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "iso2": { "type": "string", "pattern": "^[A-Z]{2}$" },
+                                      "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+                                    },
+                                    "required": ["iso2", "confidence"],
+                                    "additionalProperties": false
+                                  }
+                                },
                                 "location": {
                                   "anyOf": [
                                     {
@@ -30395,6 +30591,8 @@
                                 "category",
                                 "storyId",
                                 "countries",
+                                "primaryCountry",
+                                "mentionedCountries",
                                 "location"
                               ],
                               "additionalProperties": false
@@ -31510,6 +31708,24 @@
                               "additionalProperties": false
                             }
                           },
+                          "primaryCountry": {
+                            "anyOf": [
+                              { "type": "string", "pattern": "^[A-Z]{2}$" },
+                              { "type": "null" }
+                            ]
+                          },
+                          "mentionedCountries": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "iso2": { "type": "string", "pattern": "^[A-Z]{2}$" },
+                                "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+                              },
+                              "required": ["iso2", "confidence"],
+                              "additionalProperties": false
+                            }
+                          },
                           "location": {
                             "anyOf": [
                               {
@@ -31541,6 +31757,8 @@
                           "category",
                           "storyId",
                           "countries",
+                          "primaryCountry",
+                          "mentionedCountries",
                           "location"
                         ],
                         "additionalProperties": false
@@ -32451,6 +32669,24 @@
                               "additionalProperties": false
                             }
                           },
+                          "primaryCountry": {
+                            "anyOf": [
+                              { "type": "string", "pattern": "^[A-Z]{2}$" },
+                              { "type": "null" }
+                            ]
+                          },
+                          "mentionedCountries": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "iso2": { "type": "string", "pattern": "^[A-Z]{2}$" },
+                                "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+                              },
+                              "required": ["iso2", "confidence"],
+                              "additionalProperties": false
+                            }
+                          },
                           "location": {
                             "anyOf": [
                               {
@@ -32482,6 +32718,8 @@
                           "category",
                           "storyId",
                           "countries",
+                          "primaryCountry",
+                          "mentionedCountries",
                           "location"
                         ],
                         "additionalProperties": false
@@ -32765,6 +33003,24 @@
                                   "additionalProperties": false
                                 }
                               },
+                              "primaryCountry": {
+                                "anyOf": [
+                                  { "type": "string", "pattern": "^[A-Z]{2}$" },
+                                  { "type": "null" }
+                                ]
+                              },
+                              "mentionedCountries": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "iso2": { "type": "string", "pattern": "^[A-Z]{2}$" },
+                                    "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+                                  },
+                                  "required": ["iso2", "confidence"],
+                                  "additionalProperties": false
+                                }
+                              },
                               "location": {
                                 "anyOf": [
                                   {
@@ -32796,6 +33052,8 @@
                               "category",
                               "storyId",
                               "countries",
+                              "primaryCountry",
+                              "mentionedCountries",
                               "location"
                             ],
                             "additionalProperties": false
@@ -32856,6 +33114,24 @@
                                     "additionalProperties": false
                                   }
                                 },
+                                "primaryCountry": {
+                                  "anyOf": [
+                                    { "type": "string", "pattern": "^[A-Z]{2}$" },
+                                    { "type": "null" }
+                                  ]
+                                },
+                                "mentionedCountries": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "iso2": { "type": "string", "pattern": "^[A-Z]{2}$" },
+                                      "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+                                    },
+                                    "required": ["iso2", "confidence"],
+                                    "additionalProperties": false
+                                  }
+                                },
                                 "location": {
                                   "anyOf": [
                                     {
@@ -32887,6 +33163,8 @@
                                 "category",
                                 "storyId",
                                 "countries",
+                                "primaryCountry",
+                                "mentionedCountries",
                                 "location"
                               ],
                               "additionalProperties": false
@@ -33172,6 +33450,24 @@
                               "additionalProperties": false
                             }
                           },
+                          "primaryCountry": {
+                            "anyOf": [
+                              { "type": "string", "pattern": "^[A-Z]{2}$" },
+                              { "type": "null" }
+                            ]
+                          },
+                          "mentionedCountries": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "iso2": { "type": "string", "pattern": "^[A-Z]{2}$" },
+                                "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+                              },
+                              "required": ["iso2", "confidence"],
+                              "additionalProperties": false
+                            }
+                          },
                           "location": {
                             "anyOf": [
                               {
@@ -33203,6 +33499,8 @@
                           "category",
                           "storyId",
                           "countries",
+                          "primaryCountry",
+                          "mentionedCountries",
                           "location"
                         ],
                         "additionalProperties": false
@@ -37756,6 +38054,24 @@
                               "additionalProperties": false
                             }
                           },
+                          "primaryCountry": {
+                            "anyOf": [
+                              { "type": "string", "pattern": "^[A-Z]{2}$" },
+                              { "type": "null" }
+                            ]
+                          },
+                          "mentionedCountries": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "iso2": { "type": "string", "pattern": "^[A-Z]{2}$" },
+                                "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+                              },
+                              "required": ["iso2", "confidence"],
+                              "additionalProperties": false
+                            }
+                          },
                           "location": {
                             "anyOf": [
                               {
@@ -37787,6 +38103,8 @@
                           "category",
                           "storyId",
                           "countries",
+                          "primaryCountry",
+                          "mentionedCountries",
                           "location"
                         ],
                         "additionalProperties": false
@@ -39562,6 +39880,28 @@
                                       "additionalProperties": false
                                     }
                                   },
+                                  "primaryCountry": {
+                                    "anyOf": [
+                                      { "type": "string", "pattern": "^[A-Z]{2}$" },
+                                      { "type": "null" }
+                                    ]
+                                  },
+                                  "mentionedCountries": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "iso2": { "type": "string", "pattern": "^[A-Z]{2}$" },
+                                        "confidence": {
+                                          "type": "number",
+                                          "minimum": 0,
+                                          "maximum": 1
+                                        }
+                                      },
+                                      "required": ["iso2", "confidence"],
+                                      "additionalProperties": false
+                                    }
+                                  },
                                   "location": {
                                     "anyOf": [
                                       {
@@ -39601,6 +39941,8 @@
                                   "category",
                                   "storyId",
                                   "countries",
+                                  "primaryCountry",
+                                  "mentionedCountries",
                                   "location"
                                 ],
                                 "additionalProperties": false
@@ -39665,6 +40007,28 @@
                                         "additionalProperties": false
                                       }
                                     },
+                                    "primaryCountry": {
+                                      "anyOf": [
+                                        { "type": "string", "pattern": "^[A-Z]{2}$" },
+                                        { "type": "null" }
+                                      ]
+                                    },
+                                    "mentionedCountries": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "iso2": { "type": "string", "pattern": "^[A-Z]{2}$" },
+                                          "confidence": {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 1
+                                          }
+                                        },
+                                        "required": ["iso2", "confidence"],
+                                        "additionalProperties": false
+                                      }
+                                    },
                                     "location": {
                                       "anyOf": [
                                         {
@@ -39704,6 +40068,8 @@
                                     "category",
                                     "storyId",
                                     "countries",
+                                    "primaryCountry",
+                                    "mentionedCountries",
                                     "location"
                                   ],
                                   "additionalProperties": false
@@ -40243,6 +40609,24 @@
                                   "additionalProperties": false
                                 }
                               },
+                              "primaryCountry": {
+                                "anyOf": [
+                                  { "type": "string", "pattern": "^[A-Z]{2}$" },
+                                  { "type": "null" }
+                                ]
+                              },
+                              "mentionedCountries": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "iso2": { "type": "string", "pattern": "^[A-Z]{2}$" },
+                                    "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+                                  },
+                                  "required": ["iso2", "confidence"],
+                                  "additionalProperties": false
+                                }
+                              },
                               "location": {
                                 "anyOf": [
                                   {
@@ -40274,6 +40658,8 @@
                               "category",
                               "storyId",
                               "countries",
+                              "primaryCountry",
+                              "mentionedCountries",
                               "location"
                             ],
                             "additionalProperties": false
@@ -40484,6 +40870,24 @@
                               "additionalProperties": false
                             }
                           },
+                          "primaryCountry": {
+                            "anyOf": [
+                              { "type": "string", "pattern": "^[A-Z]{2}$" },
+                              { "type": "null" }
+                            ]
+                          },
+                          "mentionedCountries": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "iso2": { "type": "string", "pattern": "^[A-Z]{2}$" },
+                                "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+                              },
+                              "required": ["iso2", "confidence"],
+                              "additionalProperties": false
+                            }
+                          },
                           "location": {
                             "anyOf": [
                               {
@@ -40515,6 +40919,8 @@
                           "category",
                           "storyId",
                           "countries",
+                          "primaryCountry",
+                          "mentionedCountries",
                           "location"
                         ],
                         "additionalProperties": false

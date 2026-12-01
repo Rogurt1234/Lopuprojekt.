@@ -159,8 +159,10 @@ export async function loadV3Fixtures() {
           category: group.category,
           region: 'world',
           countries: geo.countries,
+          primaryCountry: geo.primaryCountry,
+          mentionedCountries: geo.mentionedCountries,
           location: geo.location ?? Prisma.DbNull,
-          geoVersion: 1,
+          geoVersion: 2,
         };
       await db.article.upsert({ where: { id }, create: { id, ...data }, update: data });
     }
@@ -183,8 +185,10 @@ export async function loadV3Fixtures() {
       category: 'economy',
       region: 'world',
       countries: geo.countries,
+      primaryCountry: geo.primaryCountry,
+      mentionedCountries: geo.mentionedCountries,
       location: geo.location ?? Prisma.DbNull,
-      geoVersion: 1,
+      geoVersion: 2,
     },
     update: { publishedAt: now.minus({ minutes: 20 }).toJSDate() },
   });

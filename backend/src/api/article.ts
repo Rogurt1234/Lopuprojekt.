@@ -26,6 +26,11 @@ export const articleSchema = z
     category: z.enum(NEWS_CATEGORIES),
     storyId: z.string().nullable(),
     countries: countryTagsSchema,
+    primaryCountry: z
+      .string()
+      .regex(/^[A-Z]{2}$/)
+      .nullable(),
+    mentionedCountries: countryTagsSchema,
     location: locationSchema.nullable(),
   })
   .strict();

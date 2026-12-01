@@ -114,7 +114,15 @@ export async function synchronizeEvents(options: { emit?: boolean; backfill?: bo
         if (!old || seen < old.firstSeenAt)
           outlets.set(outlet, { firstSeenAt: seen, countryIso2: article.source.countryIso2 });
         for (const tag of countryTagsSchema.parse(article.countries))
-          countryScores.set(tag.iso2, (countryScores.get(tag.iso2) ?? 0) + tag.confidence);
+          countryScores.set(
+            tag.iso2,
+            (countryScores.get(tag.iso2) ?? 0) +
+              tag.confidence *
+                (tag.iso2 ===
+                (article.primaryCountry ?? countryTagsSchema.parse(article.countries)[0]?.iso2)
+                  ? 3
+                  : 1),
+          );
       }
       const primary = [...countryScores].sort(
         (a, b) => b[1] - a[1] || a[0].localeCompare(b[0]),

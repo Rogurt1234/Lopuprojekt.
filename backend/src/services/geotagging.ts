@@ -57,6 +57,7 @@ export function createGeotagger(countries: readonly Country[], cities: readonly 
     'ga',
     'l',
     't',
+    'd',
     'ni',
     'is',
     'ist',
@@ -118,7 +119,9 @@ export function createGeotagger(countries: readonly Country[], cities: readonly 
       if (alias === 'georgia')
         return (
           !stateGeorgia &&
-          /\b(tbilisi|caucasus|georgian|country of georgia|gruusia)\b/.test(context)
+          /\b(tbilisi|caucasus|georgian|country of georgia|gruusia|border with russia|border with armenia)\b/.test(
+            context,
+          )
         );
       if (alias === 'jordan')
         return (
@@ -143,6 +146,13 @@ export function createGeotagger(countries: readonly Country[], cities: readonly 
       if (alias === 'congo') return false;
       if (alias === 'korea') return false;
       if (entry.kind === 'city') {
+        if (
+          alias === 'washington' &&
+          /\b(denzel washington|george washington|kerry washington|booker t washington|washington irving)\b/.test(
+            context,
+          )
+        )
+          return false;
         if (
           alias === 'nice' &&
           !/\b(in nice|at nice|nice france|nice airport|french riviera)\b/.test(context)
@@ -172,13 +182,14 @@ export function createGeotagger(countries: readonly Country[], cities: readonly 
       }
       return true;
     }
-    const scores = new Map<string, { score: number; titleScore: number }>(),
+    const scores = new Map<string, { score: number; titleScore: number; actorScore: number }>(),
       places: { city: City; score: number }[] = [];
-    function hit(iso2: string, score: number, inTitle: boolean) {
-      const old = scores.get(iso2) ?? { score: 0, titleScore: 0 };
+    function hit(iso2: string, score: number, inTitle: boolean, actorScore = 0) {
+      const old = scores.get(iso2) ?? { score: 0, titleScore: 0, actorScore: 0 };
       scores.set(iso2, {
         score: Math.min(12, old.score + score),
         titleScore: old.titleScore + (inTitle ? score : 0),
+        actorScore: Math.max(old.actorScore, actorScore),
       });
     }
     for (const [text, inTitle] of [
@@ -221,8 +232,25 @@ export function createGeotagger(countries: readonly Country[], cities: readonly 
             : match.entry.kind === 'country'
               ? 3
               : 2;
-        hit(match.entry.iso2, score, inTitle);
-        if (match.entry.city) places.push({ city: match.entry.city, score });
+        const next = tokens.slice(match.end, match.end + 5).join(' '),
+          prefix = tokens.slice(0, match.start).join(' ');
+        const active =
+          /^(?:s |government |parliament |president |minister |king |valitsus |parlament |president |kuningas )?(?:closes?|opens?|rejects?|accuses?|attacks?|signs?|sends?|warns?|condemns?|approves?|announces?|says?|said|demands?|raises?|launches?|reports?|meets?|hosts?|sulgeb|avab|süüdistab|teatab|ütleb|kinnitab|kiidab|toetab|nõuab|закрыва|заяв|обвин|открыва)/u.test(
+            next,
+          );
+        const subject =
+          inTitle &&
+          match.start <= 3 &&
+          !/^(?:in|at|near|outside|from|to|of|during)\b/.test(prefix) &&
+          active;
+        const metonym =
+          subject &&
+          match.entry.city?.isCapital &&
+          /^(?:s )?(?:says?|said|warns?|rejects?|accuses?|condemns?|demands?|teatab|ütleb|kinnitab|nõuab|süüdistab|заяв|обвин)/u.test(
+            next,
+          );
+        hit(match.entry.iso2, score, inTitle, subject ? 10 - match.start : 0);
+        if (match.entry.city && !metonym) places.push({ city: match.entry.city, score });
       }
     }
     if (
@@ -235,11 +263,11 @@ export function createGeotagger(countries: readonly Country[], cities: readonly 
         /\b(atlanta|savannah|georgia state|state of georgia|georgia bulldogs|paris texas|california)\b/.test(
           normal(title),
         );
-      hit('US', inTitle ? 7 : 3, inTitle);
+      hit('US', inTitle ? 7 : 3, inTitle, /^(?:US|U\.S\.|USA)\s/.test(title) ? 10 : 0);
     }
     if (/\bUK\b|\bU\.K\./.test(title + ' ' + summary)) {
       const inTitle = /\bUK\b|\bU\.K\./.test(title);
-      hit('GB', inTitle ? 7 : 3, inTitle);
+      hit('GB', inTitle ? 7 : 3, inTitle, /^(?:UK|U\.K\.)\s/.test(title) ? 10 : 0);
     }
     if (/\blondon ontario\b/.test(context)) {
       const inTitle = /\blondon ontario\b/.test(normal(title));
@@ -247,20 +275,26 @@ export function createGeotagger(countries: readonly Country[], cities: readonly 
     }
     const ranked = [...scores].sort(
       (a, b) =>
-        b[1].score - a[1].score || b[1].titleScore - a[1].titleScore || a[0].localeCompare(b[0]),
+        b[1].actorScore - a[1].actorScore ||
+        b[1].titleScore - a[1].titleScore ||
+        b[1].score - a[1].score ||
+        a[0].localeCompare(b[0]),
     );
     const tags = ranked.map(([iso2, { score }]) => ({
       iso2,
       confidence: Math.min(0.99, Math.round((0.4 + score * 0.05) * 100) / 100),
     }));
     const primary = ranked[0];
-    if (!primary) return { countries: tags, location: null };
+    if (!primary)
+      return { countries: tags, primaryCountry: null, mentionedCountries: tags, location: null };
     const city = places
       .filter((place) => place.city.countryIso2 === primary[0])
       .sort((a, b) => b.score - a.score || b.city.population - a.city.population)[0]?.city;
     const country = byCountry.get(primary[0])!;
     return {
       countries: tags,
+      primaryCountry: primary[0],
+      mentionedCountries: tags.slice(1),
       location: city
         ? { name: city.name, lat: city.lat, lon: city.lon }
         : { name: country.nameEn, lat: country.lat, lon: country.lon },
@@ -277,7 +311,7 @@ export async function geotagArticle(title: string, summary: string) {
 }
 export async function backfillGeotags() {
   const rows = await db.article.findMany({
-    where: { geoVersion: 0 },
+    where: { geoVersion: { lt: 2 } },
     select: { id: true, title: true, summary: true },
   });
   for (const row of rows) {
@@ -285,7 +319,7 @@ export async function backfillGeotags() {
     await databaseWrite(() =>
       db.article.update({
         where: { id: row.id },
-        data: { ...geo, location: geo.location ?? Prisma.DbNull, geoVersion: 1 },
+        data: { ...geo, location: geo.location ?? Prisma.DbNull, geoVersion: 2 },
       }),
     );
   }

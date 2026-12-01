@@ -561,6 +561,8 @@ model Article {
   category String @default("world")
   storyId String?
   countries Json @default("[]")
+  primaryCountry String?
+  mentionedCountries Json @default("[]")
   location Json?
   geoVersion Int @default(0)
   source      NewsSource @relation(fields: [sourceId], references: [id])

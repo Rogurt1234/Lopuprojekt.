@@ -24,6 +24,12 @@ Article and event JSON shapes are unchanged by this item. Story identity compare
 
 The article JSON shape otherwise stays unchanged. Classification scores feed-supplied editorial categories and meaningful URL sections above title evidence, then bounded summary evidence, with category-specific negative evidence. Ambiguous or insufficient evidence yields `muu`; a politician's name, a place or a passing word in a summary cannot alone imply an election or armed conflict. Events use the same editorial classifier rather than overriding several concatenated summaries. `/news/catalog` returns all thirteen IDs and translated labels in its existing `{id,name_et,name_en}` objects. Mock news/event/category samples follow these rules; labelled regression fixtures include the three reported mistakes.
 
+### Part 1.4: actor and mentioned countries
+
+Every `Article` adds `primaryCountry:ISO2|null` and `mentionedCountries:{iso2:ISO2,confidence:number}[]`. `countries` remains the full confidence-tag list, ordered primary first; `mentionedCountries` contains its remaining entries, excluding the primary. These fields are persisted and returned wherever articles appear (news, saved/search results, events and device scenes). Existing stored articles are re-tagged with the new matcher version. An unresolvable article returns `primaryCountry:null,countries:[],mentionedCountries:[],location:null`.
+
+A country acting near the start of the headline outranks an object or summary mention. A capital acting as a metonym (for example “Moscow says”) supplies country-level evidence and a country centroid; it does not falsely locate the reported action at a city. Literal place references can still produce city coordinates. Washington as a surname, ambiguous first names, food and bare ambiguous Congo/Korea names do not produce unsupported tags. Event country aggregation gives primary article countries priority over secondary mentions. Explicit mock articles carry the same fields.
+
 Regression fixtures include captured RSS titles for the Fort Hood/Nidal Hasan stay of execution, Duterte ICC trial, and Israel/Lebanon crimes-against-humanity reports, plus bridge, unrelated-event and time-boundary negatives. Fixture headlines are test data and never replace real upstream data.
 
 ## v9: Estonian electricity forecasts

@@ -153,8 +153,10 @@ export async function ingestFeed(source: NewsSource) {
                 item.guid,
                 {
                   countries: geo.countries,
+                  primaryCountry: geo.primaryCountry,
+                  mentionedCountries: geo.mentionedCountries,
                   location: geo.location ?? Prisma.DbNull,
-                  geoVersion: 1,
+                  geoVersion: 2,
                 },
               ] as const;
             }),
@@ -327,6 +329,10 @@ export function serializeArticle(row: ArticleRow) {
     category: canonicalCategory(row.category),
     storyId: row.storyId,
     countries: countryTagsSchema.parse(row.countries),
+    primaryCountry: row.primaryCountry ?? countryTagsSchema.parse(row.countries)[0]?.iso2 ?? null,
+    mentionedCountries: row.primaryCountry
+      ? countryTagsSchema.parse(row.mentionedCountries)
+      : countryTagsSchema.parse(row.countries).slice(1),
     location: row.location === null ? null : locationSchema.parse(row.location),
   };
 }

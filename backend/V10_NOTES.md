@@ -43,3 +43,11 @@ Cause: name/substring rules assigned politics broadly, then events rescanned sev
 Fix: one scored ET/EN/RU classifier gives editorial feed categories and meaningful URL sections highest weight, titles next, bounded summary evidence last, with negatives for non-military “wars”, clinical trials and the reported obituary/technology cases. Low confidence or ties resolve to `muu`. All thirteen categories have catalog labels; legacy English IDs remain stable and Estonian query aliases are accepted. Events retain the lead article's classification. A maintenance script reclassifies stored articles, updates events and invalidates rankings; normal feed parsing retains editorial evidence for new reports.
 
 Validation: 70 labelled headline cases scored 70/70 (100%) on this finite regression set, including ET/EN/RU and all three reported mistakes. This is regression accuracy, not a held-out production estimate. Three additional classifier/feed regressions and fourteen existing news regressions passed (87 tests total); type checking passed.
+
+## Part 1.4 completed
+
+Cause: geotags summed headline and summary mentions, so an object country plus a summary capital could outrank the acting country. Capitals also always won city coordinates, and Washington surnames were not disambiguated.
+
+Fix: explicit headline actor evidence outranks object mentions; title evidence outranks summary repetition. Governmental capital metonyms use country centroids, while literal cities and city-hosted events retain coordinates. Washington surnames, ambiguous names/food and Congo variants have context guards. Articles persist and serialize `primaryCountry` and secondary `mentionedCountries`; event aggregation weights article primaries. Matcher version 2 permits a complete stored-data repair using `scripts/regeotag-news.ts`. Mock data carries the new fields.
+
+Validation: 45 labelled tricky headlines plus actor/summary and capital/literal regressions; the prior gazetteer, event/briefing and cluster suites run alongside them. The regression run also exposed generic development-label words joining unrelated mock events; those words are now excluded from named-entity evidence. Type checking passed.

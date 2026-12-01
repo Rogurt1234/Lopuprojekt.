@@ -1,5 +1,13 @@
 import { NEWS_STOPWORDS, semanticStem, semanticWords, normalizeNewsText } from './news-text.js';
 const generic = new Set([
+  'development',
+  'example',
+  'fictional',
+  'fixture',
+  'official',
+  'officials',
+  'emergency',
+  'teams',
   'war',
   'army',
   'military',

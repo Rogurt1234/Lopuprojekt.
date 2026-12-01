@@ -745,6 +745,7 @@ configureSceneSchemas({
   news: newsSceneDataSchema,
   weather: sceneResponse('/weather'),
   electricity: sceneResponse('/electricity'),
+  'electricity-week': sceneResponse('/electricity/forecast/summary'),
   markets: sceneResponse('/markets'),
   'world-event': eventSchema,
   baltic: object({

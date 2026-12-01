@@ -19,6 +19,7 @@ import { getPreferences } from './preferences.js';
 import { publishStream } from './stream.js';
 import { serializeNotification } from './notifications.js';
 import { deliverNotification } from './delivery.js';
+import { officialExecutionPrice } from './forecast/execution.js';
 
 async function failure(row: AutomationRule, id: string, code: string) {
   const existing = await db.notification.findUnique({ where: { id: 'automation:' + id } });
@@ -59,10 +60,22 @@ export async function planAutomations() {
   for (const row of rows) {
     try {
       const zone = (await getPreferences(row.userId)).location.timezone;
+      const params = automationParamsSchema.parse(row.params);
+      if (params.planning === 'deadline') {
+        await buildAutomationPlan(row);
+        continue;
+      }
       for (const date of [
         DateTime.now().setZone(zone).minus({ days: 1 }).toISODate()!,
         DateTime.now().setZone(zone).toISODate()!,
-        DateTime.now().setZone(zone).plus({ days: 1 }).toISODate()!,
+        ...Array.from(
+          { length: params.allowForecast ? 7 : 1 },
+          (_, offset) =>
+            DateTime.now()
+              .setZone(zone)
+              .plus({ days: offset + 1 })
+              .toISODate()!,
+        ),
       ]) {
         const plan = await buildAutomationPlan(row, date);
         const bounds = automationWindow(automationParamsSchema.parse(row.params), date, zone);
@@ -109,7 +122,9 @@ async function reconcile(row: AutomationRule) {
     await db.automationPlan.findMany({ where: { ruleId: row.id, date: { in: [date, yesterday] } } })
   ).map((p) => storedAutomationPlan.parse(p.payload));
   const interval = plans
-      .flatMap((p) => (p.data.status === 'planned' ? p.data.intervals : []))
+      .flatMap((p) =>
+        p.data.status === 'planned' || p.data.status === 'partial' ? p.data.intervals : [],
+      )
       .find((i) => Date.parse(i.from) <= +now && Date.parse(i.to) > +now),
     price = plans
       .flatMap((p) => p.prices)
@@ -131,6 +146,8 @@ async function reconcile(row: AutomationRule) {
               : null
             : false;
   if (desired === null || entity.data.state === (desired ? 'on' : 'off')) return;
+  if (desired && override !== 'on' && !(await officialExecutionPrice(row.userId, price, now)))
+    return;
   if (desired && (Date.now() - +record.observedAt > 90000 || (!interval && override !== 'on')))
     return;
   const expiry = desired

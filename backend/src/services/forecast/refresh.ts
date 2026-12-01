@@ -11,6 +11,8 @@ import { exportForecastDataset } from './dataset.js';
 import { forecastService, trainingReply } from './service.js';
 import { rawForecastSchema, forecastMetricSchema } from '../../api/forecast-types.js';
 import { publishStream } from '../stream.js';
+import { invalidateElectricityPlans } from '../electricity-plans.js';
+import { collectCurrentForecastInputs } from './current-inputs.js';
 const versionSchema = z.string().regex(/^lgbm-\d{8}T\d{6}Z-[a-f0-9]{10}$/),
   reportSchema = z
     .object({
@@ -54,8 +56,39 @@ export async function registerForecastVersion(version: string, artifactHash?: st
   );
   const result = await forecastService('/accuracy', z.object({ report: reportSchema }).parse),
     report = result.report;
-  if (report.version !== version || active.baselineVersion !== version)
-    throw new Error('Forecast model activation race');
+  if (active.baselineVersion !== version) {
+    const candidate = reportSchema.parse(
+      JSON.parse(
+        await readFile(
+          path.resolve(config.FORECAST_DATA_DIR, 'models', version, 'report.json'),
+          'utf8',
+        ),
+      ),
+    );
+    await databaseWrite(() =>
+      db.forecastModel.upsert({
+        where: { version },
+        create: {
+          version,
+          status: 'rejected',
+          trainedThrough: new Date(candidate.trainedThrough),
+          reason: 'INCUMBENT_RETAINED_BY_VALIDATION',
+          artifactHash: artifactHash!,
+          report: JSON.parse(JSON.stringify(candidate)) as object,
+          horizons: {},
+        },
+        update: { status: 'rejected', reason: 'INCUMBENT_RETAINED_BY_VALIDATION' },
+      }),
+    );
+    return {
+      version,
+      activeVersion: active.baselineVersion,
+      activated: false,
+      horizons: active.horizons,
+      metrics: report.metrics,
+    };
+  }
+  if (report.version !== version) throw new Error('Forecast model activation race');
   const versions = [...new Set([version, ...Object.values(active.horizons)])];
   await databaseWrite(() =>
     db.$transaction(async (tx) => {
@@ -83,10 +116,17 @@ export async function registerForecastVersion(version: string, artifactHash?: st
       });
     }),
   );
-  return { version, horizons: active.horizons, metrics: report.metrics };
+  return {
+    version,
+    activeVersion: version,
+    activated: true,
+    horizons: active.horizons,
+    metrics: report.metrics,
+  };
 }
 export async function refreshForecastSnapshot(datasetId?: string) {
   if (config.MOCK_MODE) return;
+  if (!datasetId) await collectCurrentForecastInputs();
   const dataset = datasetId ?? (await exportForecastDataset()).id,
     raw = await forecastService('/predict', rawForecastSchema.parse, { datasetId: dataset }),
     old = await db.forecastSnapshot.findFirst({
@@ -108,6 +148,7 @@ export async function refreshForecastSnapshot(datasetId?: string) {
       },
     }),
   );
+  if (changed) await invalidateElectricityPlans();
   if (changed)
     await publishStream('electricity.forecast.updated', {
       area: 'ee',
@@ -134,6 +175,7 @@ export async function retrainForecast() {
   if (config.MOCK_MODE) throw new Error('Training requires real mode.');
   const row = await databaseWrite(() => db.forecastRun.create({ data: { kind: 'training' } }));
   try {
+    await collectCurrentForecastInputs();
     const dataset = await exportForecastDataset(),
       reply = await forecastService('/train', trainingReply.parse, { datasetId: dataset.id }),
       deadline = Date.now() + 45 * 60000;
@@ -160,6 +202,8 @@ export async function retrainForecast() {
               finishedAt: new Date(),
               details: {
                 version: result.version,
+                activeVersion: result.activeVersion,
+                activated: result.activated,
                 horizons: result.horizons,
                 datasetId: dataset.id,
               },

@@ -8,6 +8,7 @@ import { hourlyAverages } from './electricity-pricing.js';
 import { publishStream } from './stream.js';
 import { databaseWrite } from '../db/write.js';
 import { energySettings, priceFinal, finalWindow } from './energy.js';
+import { invalidateElectricityPlans } from './electricity-plans.js';
 
 export type PriceSlot = { from: string; to: string; price: number };
 export function cheapestWindow(prices: readonly PriceSlot[], hours: number) {
@@ -104,6 +105,7 @@ export async function getElectricity(day: 'today' | 'tomorrow', userId?: string)
           }),
         ),
       );
+      if (changed && rows.length) await invalidateElectricityPlans();
       if (changed && rows.length)
         await publishStream('electricity.published', {
           area: 'ee',

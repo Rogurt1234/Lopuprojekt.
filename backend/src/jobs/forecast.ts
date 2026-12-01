@@ -5,6 +5,27 @@ import { logger } from '../logger.js';
 import { monitoredJob } from '../services/monitoring.js';
 import { collectForecastData } from '../services/forecast/collection.js';
 import { collectWeatherRun } from '../services/forecast/collectors.js';
+import { refreshForecastSnapshot, retrainForecast } from '../services/forecast/refresh.js';
+import { forecastServiceConfigured } from '../services/forecast/service.js';
+import { evaluateForecastChanges } from '../services/forecast/notifications.js';
+import { db } from '../db/client.js';
+import { databaseWrite } from '../db/write.js';
+export async function forecastRetention() {
+  const now = DateTime.utc();
+  await databaseWrite(() =>
+    db.$transaction([
+      db.forecastSnapshot.deleteMany({
+        where: { generatedAt: { lt: now.minus({ days: 30 }).toJSDate() } },
+      }),
+      db.forecastNoticeState.deleteMany({
+        where: { date: { lt: now.minus({ days: 90 }).toISODate()! } },
+      }),
+      db.forecastRun.deleteMany({
+        where: { finishedAt: { lt: now.minus({ days: 90 }).toJSDate() } },
+      }),
+    ]),
+  );
+}
 export async function dailyForecastCollection() {
   if (config.MOCK_MODE || !config.FORECAST_ENABLED) return;
   const today = DateTime.utc().startOf('day');
@@ -41,7 +62,46 @@ export function startForecastJobs() {
       },
       { timezone: 'UTC', noOverlap: true },
     ),
+    cron.schedule(
+      '*/5 * * * *',
+      () => {
+        void monitoredJob('forecast-changes', evaluateForecastChanges, 'cron').catch((error) =>
+          logger.error({ err: error }, 'Forecast change job failed'),
+        );
+      },
+      { timezone: 'UTC', noOverlap: true },
+    ),
+    cron.schedule(
+      '45 3 * * *',
+      () => {
+        void monitoredJob('forecast-retention', forecastRetention, 'cron').catch((error) =>
+          logger.error({ err: error }, 'Forecast retention failed'),
+        );
+      },
+      { timezone: 'UTC', noOverlap: true },
+    ),
   ];
+  if (forecastServiceConfigured())
+    tasks.push(
+      cron.schedule(
+        '5 * * * *',
+        () => {
+          void monitoredJob('forecast-refresh', () => refreshForecastSnapshot(), 'cron').catch(
+            (error) => logger.error({ err: error }, 'Forecast refresh failed'),
+          );
+        },
+        { timezone: 'UTC', noOverlap: true },
+      ),
+      cron.schedule(
+        '0 3 * * 0',
+        () => {
+          void monitoredJob('forecast-train', retrainForecast, 'cron').catch((error) =>
+            logger.error({ err: error }, 'Forecast retraining failed'),
+          );
+        },
+        { timezone: 'UTC', noOverlap: true },
+      ),
+    );
   return () => {
     for (const task of tasks) void task.stop();
   };

@@ -18,7 +18,7 @@ export async function forecastService<T>(
       'FORECAST_SERVICE_UNAVAILABLE',
       'The forecast service is not configured.',
     );
-  if (!/^\/(?:predict|train|accuracy|models\/activate|training\/[a-f0-9]{32})$/.test(route))
+  if (!/^\/(?:plan|predict|train|accuracy|models\/activate|training\/[a-f0-9]{32})$/.test(route))
     throw new Error('Invalid internal forecast route');
   const url = new URL(route, config.FORECAST_SERVICE_URL);
   for (let attempt = 0; attempt < 2; attempt++)

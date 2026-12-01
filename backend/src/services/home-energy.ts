@@ -11,7 +11,14 @@ import {
 
 export const storedAutomationPlan = z.object({
   data: automationScheduleSchema,
-  prices: z.array(z.object({ from: z.string(), to: z.string(), finalCentsKwh: z.number() })),
+  prices: z.array(
+    z.object({
+      from: z.string(),
+      to: z.string(),
+      finalCentsKwh: z.number(),
+      source: z.enum(['official', 'forecast']).default('official'),
+    }),
+  ),
   baseline: z.number().nullable(),
 });
 
@@ -68,6 +75,19 @@ export async function sampleHomeEnergy(
             create: { ruleId: rule.id, date, minutes },
             update: { minutes: { increment: minutes } },
           });
+        if (minutes && params.planning === 'deadline' && params.deadline) {
+          const taskMinutes =
+            Math.max(
+              0,
+              Math.min(right, +end, Date.parse(params.deadline)) -
+                Math.max(left, +start, +(rule.taskStartedAt ?? rule.createdAt)),
+            ) / 60000;
+          if (taskMinutes)
+            await tx.automationRule.update({
+              where: { id: rule.id },
+              data: { taskCompletedMinutes: { increment: taskMinutes } },
+            });
+        }
         left = right;
       }
     }
@@ -116,6 +136,7 @@ export async function sampleHomeEnergy(
         shifted = 0;
       if (plan.success && elapsed <= 5 / 60)
         for (const slot of plan.data.prices) {
+          if (slot.source === 'forecast') continue;
           const left = Math.max(from, Date.parse(slot.from)),
             right = Math.min(to, Date.parse(slot.to));
           if (right <= left) continue;
@@ -127,13 +148,15 @@ export async function sampleHomeEnergy(
               Math.min(right, Date.parse(interval.to)) - Math.max(left, Date.parse(interval.from)),
             );
         }
-      const priced = covered === to - from && plan.success && plan.data.baseline !== null;
+      const priced = covered === to - from && plan.success,
+        baselined = priced && plan.data.baseline !== null;
       const delta = {
         kwh: amount,
         shiftedKwh: priced ? (amount * shifted) / (to - from) : 0,
         costEur: priced ? (amount * weighted) / (to - from) / 100 : 0,
-        uniformCostEur: priced ? (amount * plan.data.baseline!) / 100 : 0,
+        uniformCostEur: baselined ? (amount * plan.data.baseline!) / 100 : 0,
         unpricedKwh: priced ? 0 : amount,
+        unbaselinedKwh: baselined ? 0 : amount,
         meterReadings: isMeter ? 1 : 0,
         powerReadings: isMeter ? 0 : 1,
         coverageMinutes: (to - from) / 60000,

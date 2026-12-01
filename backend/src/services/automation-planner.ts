@@ -1,8 +1,13 @@
 import { DateTime } from 'luxon';
 import type { AutomationParams, AutomationSchedule } from '../api/home-types.js';
-export type AutomationPrice = { from: string; to: string; finalCentsKwh: number };
+export type AutomationPrice = {
+  from: string;
+  to: string;
+  finalCentsKwh: number;
+  source?: 'official' | 'forecast';
+};
 export function automationSlots(prices: AutomationPrice[], start: number, end: number) {
-  const slots: AutomationPrice[] = [];
+  const slots: (AutomationPrice & { source: 'official' | 'forecast' })[] = [];
   for (const price of prices) {
     const from = Date.parse(price.from),
       to = Date.parse(price.to);
@@ -21,6 +26,7 @@ export function automationSlots(prices: AutomationPrice[], start: number, end: n
           from: new Date(t).toISOString(),
           to: new Date(next).toISOString(),
           finalCentsKwh: price.finalCentsKwh,
+          source: price.source ?? 'official',
         });
     }
   }
@@ -54,6 +60,10 @@ export function planAutomation(
 ): AutomationSchedule {
   const now = new Date().toISOString(),
     base = {
+      basis: 'official' as const,
+      tentative: false,
+      deadline: null,
+      modelVersion: null,
       ruleId: rule.id,
       date,
       timezone,

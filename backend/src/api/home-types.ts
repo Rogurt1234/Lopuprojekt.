@@ -110,6 +110,9 @@ export const shellyInputSchema = o({
 export const automationKind = z.enum(['cheapest_hours', 'charge', 'price_limit']);
 const hhmm = s.regex(/^(?:[01]\d|2[0-3]):[0-5]\d$/);
 export const automationParamsSchema = o({
+  planning: z.enum(['daily', 'deadline']).default('daily'),
+  deadline: t.nullable().default(null),
+  allowForecast: z.boolean().default(false),
   powerEntityId: s.max(150).nullable().default(null),
   energyEntityId: s.max(150).nullable().default(null),
   hours: n
@@ -134,6 +137,18 @@ export const automationInputSchema = o({
   enabled: z.boolean().default(true),
   params: automationParamsSchema,
 }).superRefine((v, c) => {
+  if (v.params.planning === 'deadline' && (v.kind === 'price_limit' || v.params.deadline === null))
+    c.addIssue({
+      code: 'custom',
+      path: ['params', 'deadline'],
+      message: 'A charging or duration task needs a deadline.',
+    });
+  if (v.params.planning === 'daily' && v.params.deadline !== null)
+    c.addIssue({
+      code: 'custom',
+      path: ['params', 'deadline'],
+      message: 'Only deadline tasks accept a deadline.',
+    });
   if (v.kind === 'cheapest_hours' && v.params.hours === null)
     c.addIssue({ code: 'custom', path: ['params', 'hours'], message: 'A duration is required' });
   if (v.kind === 'charge' && (v.params.targetKwh === null || v.params.powerKw === null))
@@ -163,6 +178,9 @@ export const automationPatchSchema = o({
   kind: automationKind.optional(),
   enabled: z.boolean().optional(),
   params: o({
+    planning: p.planning.removeDefault().optional(),
+    deadline: p.deadline.removeDefault().optional(),
+    allowForecast: p.allowForecast.removeDefault().optional(),
     hours: p.hours.removeDefault().optional(),
     targetKwh: p.targetKwh.removeDefault().optional(),
     powerKw: p.powerKw.removeDefault().optional(),
@@ -190,10 +208,14 @@ export const automationRuleSchema = o({
 });
 export type AutomationParams = z.infer<typeof automationParamsSchema>;
 export const automationScheduleSchema = o({
+  basis: z.enum(['official', 'forecast', 'mixed', 'unavailable']).default('official'),
+  tentative: z.boolean().default(false),
+  deadline: t.nullable().default(null),
+  modelVersion: s.nullable().default(null),
   ruleId: s,
   date: z.iso.date(),
   timezone: s,
-  status: z.enum(['planned', 'unavailable']),
+  status: z.enum(['planned', 'partial', 'unavailable']),
   reason: s.nullable(),
   intervals: z.array(
     o({

@@ -14,6 +14,7 @@ import { prefetchMedia } from './device-media.js';
 import { singleFlight } from './cache.js';
 import { getWeather } from './weather.js';
 import { getElectricity } from './electricity.js';
+import { forecastSummary } from './forecast/outlook.js';
 import { marketQuotes } from './market-data.js';
 import { getEvents } from './events.js';
 import { grid, interconnectors, incidents } from './maps/baltic.js';
@@ -172,6 +173,15 @@ export async function deviceFeed(device: Device) {
             if (tomorrow.available) return tomorrow;
           }
           return getElectricity('today', ownerId);
+        },
+      },
+      {
+        type: 'electricity-week',
+        panel: 'electricity',
+        load: async () => {
+          const summary = await forecastSummary(7, ownerId, preferences.language);
+          if (!summary.available) throw new Error('No complete forecast day');
+          return summary;
         },
       },
       {

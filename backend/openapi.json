@@ -4250,6 +4250,23 @@
                           "params": {
                             "type": "object",
                             "properties": {
+                              "planning": {
+                                "default": "daily",
+                                "type": "string",
+                                "enum": ["daily", "deadline"]
+                              },
+                              "deadline": {
+                                "default": null,
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "format": "date-time",
+                                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                  },
+                                  { "type": "null" }
+                                ]
+                              },
+                              "allowForecast": { "default": false, "type": "boolean" },
                               "powerEntityId": {
                                 "default": null,
                                 "anyOf": [
@@ -4316,6 +4333,9 @@
                               }
                             },
                             "required": [
+                              "planning",
+                              "deadline",
+                              "allowForecast",
                               "powerEntityId",
                               "energyEntityId",
                               "hours",
@@ -4463,6 +4483,23 @@
                   "params": {
                     "type": "object",
                     "properties": {
+                      "planning": {
+                        "default": "daily",
+                        "type": "string",
+                        "enum": ["daily", "deadline"]
+                      },
+                      "deadline": {
+                        "default": null,
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "format": "date-time",
+                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                          },
+                          { "type": "null" }
+                        ]
+                      },
+                      "allowForecast": { "default": false, "type": "boolean" },
                       "powerEntityId": {
                         "default": null,
                         "anyOf": [{ "type": "string", "maxLength": 150 }, { "type": "null" }]
@@ -4523,6 +4560,9 @@
                       }
                     },
                     "required": [
+                      "planning",
+                      "deadline",
+                      "allowForecast",
                       "powerEntityId",
                       "energyEntityId",
                       "hours",
@@ -4567,6 +4607,23 @@
                         "params": {
                           "type": "object",
                           "properties": {
+                            "planning": {
+                              "default": "daily",
+                              "type": "string",
+                              "enum": ["daily", "deadline"]
+                            },
+                            "deadline": {
+                              "default": null,
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "format": "date-time",
+                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                },
+                                { "type": "null" }
+                              ]
+                            },
+                            "allowForecast": { "default": false, "type": "boolean" },
                             "powerEntityId": {
                               "default": null,
                               "anyOf": [{ "type": "string", "maxLength": 150 }, { "type": "null" }]
@@ -4627,6 +4684,9 @@
                             }
                           },
                           "required": [
+                            "planning",
+                            "deadline",
+                            "allowForecast",
                             "powerEntityId",
                             "energyEntityId",
                             "hours",
@@ -4912,6 +4972,23 @@
                         "params": {
                           "type": "object",
                           "properties": {
+                            "planning": {
+                              "default": "daily",
+                              "type": "string",
+                              "enum": ["daily", "deadline"]
+                            },
+                            "deadline": {
+                              "default": null,
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "format": "date-time",
+                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                },
+                                { "type": "null" }
+                              ]
+                            },
+                            "allowForecast": { "default": false, "type": "boolean" },
                             "powerEntityId": {
                               "default": null,
                               "anyOf": [{ "type": "string", "maxLength": 150 }, { "type": "null" }]
@@ -4972,6 +5049,9 @@
                             }
                           },
                           "required": [
+                            "planning",
+                            "deadline",
+                            "allowForecast",
                             "powerEntityId",
                             "energyEntityId",
                             "hours",
@@ -5120,6 +5200,18 @@
                   "params": {
                     "type": "object",
                     "properties": {
+                      "planning": { "type": "string", "enum": ["daily", "deadline"] },
+                      "deadline": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "format": "date-time",
+                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                          },
+                          { "type": "null" }
+                        ]
+                      },
+                      "allowForecast": { "type": "boolean" },
                       "hours": {
                         "anyOf": [
                           { "type": "number", "minimum": 0.25, "maximum": 24 },
@@ -5190,6 +5282,23 @@
                         "params": {
                           "type": "object",
                           "properties": {
+                            "planning": {
+                              "default": "daily",
+                              "type": "string",
+                              "enum": ["daily", "deadline"]
+                            },
+                            "deadline": {
+                              "default": null,
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "format": "date-time",
+                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                },
+                                { "type": "null" }
+                              ]
+                            },
+                            "allowForecast": { "default": false, "type": "boolean" },
                             "powerEntityId": {
                               "default": null,
                               "anyOf": [{ "type": "string", "maxLength": 150 }, { "type": "null" }]
@@ -5250,6 +5359,9 @@
                             }
                           },
                           "required": [
+                            "planning",
+                            "deadline",
+                            "allowForecast",
                             "powerEntityId",
                             "energyEntityId",
                             "hours",
@@ -5468,6 +5580,24 @@
                   "$schema": "https://json-schema.org/draft/2020-12/schema",
                   "type": "object",
                   "properties": {
+                    "basis": {
+                      "default": "official",
+                      "type": "string",
+                      "enum": ["official", "forecast", "mixed", "unavailable"]
+                    },
+                    "tentative": { "default": false, "type": "boolean" },
+                    "deadline": {
+                      "default": null,
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                        },
+                        { "type": "null" }
+                      ]
+                    },
+                    "modelVersion": { "default": null, "type": ["string", "null"] },
                     "ruleId": { "type": "string" },
                     "date": {
                       "type": "string",
@@ -5475,7 +5605,7 @@
                       "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
                     },
                     "timezone": { "type": "string" },
-                    "status": { "type": "string", "enum": ["planned", "unavailable"] },
+                    "status": { "type": "string", "enum": ["planned", "partial", "unavailable"] },
                     "reason": { "type": ["string", "null"] },
                     "intervals": {
                       "type": "array",
@@ -5513,6 +5643,10 @@
                     "stale": { "type": "boolean" }
                   },
                   "required": [
+                    "basis",
+                    "tentative",
+                    "deadline",
+                    "modelVersion",
                     "ruleId",
                     "date",
                     "timezone",
@@ -5641,6 +5775,23 @@
                         "params": {
                           "type": "object",
                           "properties": {
+                            "planning": {
+                              "default": "daily",
+                              "type": "string",
+                              "enum": ["daily", "deadline"]
+                            },
+                            "deadline": {
+                              "default": null,
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "format": "date-time",
+                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                },
+                                { "type": "null" }
+                              ]
+                            },
+                            "allowForecast": { "default": false, "type": "boolean" },
                             "powerEntityId": {
                               "default": null,
                               "anyOf": [{ "type": "string", "maxLength": 150 }, { "type": "null" }]
@@ -5701,6 +5852,9 @@
                             }
                           },
                           "required": [
+                            "planning",
+                            "deadline",
+                            "allowForecast",
                             "powerEntityId",
                             "energyEntityId",
                             "hours",
@@ -6133,6 +6287,23 @@
                           "params": {
                             "type": "object",
                             "properties": {
+                              "planning": {
+                                "default": "daily",
+                                "type": "string",
+                                "enum": ["daily", "deadline"]
+                              },
+                              "deadline": {
+                                "default": null,
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "format": "date-time",
+                                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                  },
+                                  { "type": "null" }
+                                ]
+                              },
+                              "allowForecast": { "default": false, "type": "boolean" },
                               "powerEntityId": {
                                 "default": null,
                                 "anyOf": [
@@ -6199,6 +6370,9 @@
                               }
                             },
                             "required": [
+                              "planning",
+                              "deadline",
+                              "allowForecast",
                               "powerEntityId",
                               "energyEntityId",
                               "hours",
@@ -6756,6 +6930,23 @@
                         "params": {
                           "type": "object",
                           "properties": {
+                            "planning": {
+                              "default": "daily",
+                              "type": "string",
+                              "enum": ["daily", "deadline"]
+                            },
+                            "deadline": {
+                              "default": null,
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "format": "date-time",
+                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                },
+                                { "type": "null" }
+                              ]
+                            },
+                            "allowForecast": { "default": false, "type": "boolean" },
                             "powerEntityId": {
                               "default": null,
                               "anyOf": [{ "type": "string", "maxLength": 150 }, { "type": "null" }]
@@ -6816,6 +7007,9 @@
                             }
                           },
                           "required": [
+                            "planning",
+                            "deadline",
+                            "allowForecast",
                             "powerEntityId",
                             "energyEntityId",
                             "hours",
@@ -13891,7 +14085,7 @@
                             },
                             "scenes": {
                               "minItems": 1,
-                              "maxItems": 10,
+                              "maxItems": 11,
                               "type": "array",
                               "items": {
                                 "type": "object",
@@ -13902,6 +14096,7 @@
                                       "news",
                                       "weather",
                                       "electricity",
+                                      "electricity-week",
                                       "markets",
                                       "world-event",
                                       "baltic",
@@ -14192,7 +14387,7 @@
                             },
                             "scenes": {
                               "minItems": 1,
-                              "maxItems": 10,
+                              "maxItems": 11,
                               "type": "array",
                               "items": {
                                 "type": "object",
@@ -14203,6 +14398,7 @@
                                       "news",
                                       "weather",
                                       "electricity",
+                                      "electricity-week",
                                       "markets",
                                       "world-event",
                                       "baltic",
@@ -14520,7 +14716,7 @@
                               },
                               "scenes": {
                                 "minItems": 1,
-                                "maxItems": 10,
+                                "maxItems": 11,
                                 "type": "array",
                                 "items": {
                                   "type": "object",
@@ -14531,6 +14727,7 @@
                                         "news",
                                         "weather",
                                         "electricity",
+                                        "electricity-week",
                                         "markets",
                                         "world-event",
                                         "baltic",
@@ -14853,7 +15050,7 @@
                             },
                             "scenes": {
                               "minItems": 1,
-                              "maxItems": 10,
+                              "maxItems": 11,
                               "type": "array",
                               "items": {
                                 "type": "object",
@@ -14864,6 +15061,7 @@
                                       "news",
                                       "weather",
                                       "electricity",
+                                      "electricity-week",
                                       "markets",
                                       "world-event",
                                       "baltic",
@@ -15130,7 +15328,7 @@
                     },
                     "scenes": {
                       "minItems": 1,
-                      "maxItems": 10,
+                      "maxItems": 11,
                       "type": "array",
                       "items": {
                         "type": "object",
@@ -15141,6 +15339,7 @@
                               "news",
                               "weather",
                               "electricity",
+                              "electricity-week",
                               "markets",
                               "world-event",
                               "baltic",
@@ -15321,7 +15520,7 @@
                     },
                     "scenes": {
                       "minItems": 1,
-                      "maxItems": 10,
+                      "maxItems": 11,
                       "type": "array",
                       "items": {
                         "type": "object",
@@ -15332,6 +15531,7 @@
                               "news",
                               "weather",
                               "electricity",
+                              "electricity-week",
                               "markets",
                               "world-event",
                               "baltic",
@@ -16204,6 +16404,115 @@
                                   "energySettings",
                                   "monthlyFixedCosts",
                                   "available",
+                                  "updatedAt",
+                                  "stale"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "type",
+                              "durationSec",
+                              "createdAt",
+                              "expiresAt",
+                              "majorUpdate",
+                              "articleIds",
+                              "data"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "id": { "type": "string" },
+                              "type": { "type": "string", "const": "electricity-week" },
+                              "durationSec": { "type": "number" },
+                              "createdAt": {
+                                "type": "string",
+                                "format": "date-time",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                              },
+                              "expiresAt": {
+                                "type": "string",
+                                "format": "date-time",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                              },
+                              "majorUpdate": { "type": "boolean" },
+                              "articleIds": { "type": "array", "items": { "type": "string" } },
+                              "data": {
+                                "type": "object",
+                                "properties": {
+                                  "language": { "type": "string", "enum": ["et", "en", "ru"] },
+                                  "days": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "date": {
+                                          "type": "string",
+                                          "format": "date",
+                                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                                        },
+                                        "source": {
+                                          "type": "string",
+                                          "enum": ["official", "forecast", "mixed"]
+                                        },
+                                        "avgSpotEurMwh": { "type": "number" },
+                                        "avgFinalCentsKwh": { "type": "number" },
+                                        "minFinalCentsKwh": { "type": "number" },
+                                        "maxFinalCentsKwh": { "type": "number" },
+                                        "confidence": {
+                                          "type": "string",
+                                          "enum": ["high", "medium", "low"]
+                                        },
+                                        "outlook": {
+                                          "type": "string",
+                                          "enum": ["cheap", "typical", "expensive"]
+                                        },
+                                        "text": { "type": "string" }
+                                      },
+                                      "required": [
+                                        "date",
+                                        "source",
+                                        "avgSpotEurMwh",
+                                        "avgFinalCentsKwh",
+                                        "minFinalCentsKwh",
+                                        "maxFinalCentsKwh",
+                                        "confidence",
+                                        "outlook",
+                                        "text"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  },
+                                  "modelVersion": { "type": ["string", "null"] },
+                                  "generatedAt": {
+                                    "anyOf": [
+                                      {
+                                        "type": "string",
+                                        "format": "date-time",
+                                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                      },
+                                      { "type": "null" }
+                                    ]
+                                  },
+                                  "available": { "type": "boolean" },
+                                  "warnings": { "type": "array", "items": { "type": "string" } },
+                                  "updatedAt": {
+                                    "type": "string",
+                                    "format": "date-time",
+                                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                  },
+                                  "stale": { "type": "boolean" }
+                                },
+                                "required": [
+                                  "language",
+                                  "days",
+                                  "modelVersion",
+                                  "generatedAt",
+                                  "available",
+                                  "warnings",
                                   "updatedAt",
                                   "stale"
                                 ],
@@ -17887,7 +18196,7 @@
                         },
                         "scenes": {
                           "minItems": 1,
-                          "maxItems": 10,
+                          "maxItems": 11,
                           "type": "array",
                           "items": {
                             "type": "object",
@@ -17898,6 +18207,7 @@
                                   "news",
                                   "weather",
                                   "electricity",
+                                  "electricity-week",
                                   "markets",
                                   "world-event",
                                   "baltic",
@@ -18514,7 +18824,7 @@
                               },
                               "scenes": {
                                 "minItems": 1,
-                                "maxItems": 10,
+                                "maxItems": 11,
                                 "type": "array",
                                 "items": {
                                   "type": "object",
@@ -18525,6 +18835,7 @@
                                         "news",
                                         "weather",
                                         "electricity",
+                                        "electricity-week",
                                         "markets",
                                         "world-event",
                                         "baltic",

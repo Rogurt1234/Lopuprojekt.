@@ -48,6 +48,7 @@ beforeAll(async () => {
     .expect(201);
 });
 afterAll(async () => {
+  if (ownerId) await db.forecastSettings.deleteMany({ where: { userId: ownerId } });
   config.MOCK_MODE = previous;
   vi.unstubAllGlobals();
   await db.$disconnect();
@@ -63,6 +64,18 @@ it('provides a strictly valid explicit fixture for every new v9 endpoint', () =>
     expect(endpoint.response!.safeParse(document.responses[key!]).success, endpoint.path).toBe(
       true,
     );
+  }
+});
+it('provides complete v9 fixtures for changed automation and device-feed responses', async () => {
+  const { endpoints } = await import('../src/api/schemas.js'),
+    document = forecastFixtureDocument as unknown as {
+      changedEndpointFixtures: Record<string, string>;
+      responses: Record<string, unknown>;
+    };
+  for (const [operation, key] of Object.entries(document.changedEndpointFixtures)) {
+    const [method, path] = operation.split(' '),
+      endpoint = endpoints.find((row) => row.method === method!.toLowerCase() && row.path === path);
+    expect(endpoint?.response?.safeParse(document.responses[key]).success, operation).toBe(true);
   }
 });
 it('returns a full week with official tomorrow replacing the model and personalized final prices', async () => {

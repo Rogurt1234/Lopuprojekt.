@@ -11,6 +11,7 @@ import {
   type ForecastMetric,
 } from '../../api/forecast-types.js';
 import { completeRange, mergeOfficialPrices } from './merge.js';
+import { officialElectricityPrices } from './official.js';
 const ZONE = 'Europe/Tallinn';
 export function forecastRange(days = 7, now = new Date()) {
   const start = DateTime.fromJSDate(now, { zone: ZONE }).startOf('day').plus({ days: 1 }),
@@ -26,53 +27,16 @@ export async function getElectricityForecast(days = 7, userId?: string, refreshO
     } catch {
       officialStale = true;
     }
-  const [snapshot, market, collected, serviceStatus] = await Promise.all([
+  const [snapshot, observed, serviceStatus, priceStatus] = await Promise.all([
     db.forecastSnapshot.findFirst({
       where: { ...dataOrigin(), generatedAt: { lte: new Date() } },
       orderBy: { generatedAt: 'desc' },
     }),
-    db.electricityPrice.findMany({
-      where: { area: 'ee', from: { gte: start.toJSDate(), lt: end.toJSDate() } },
-      orderBy: { from: 'asc' },
-    }),
-    db.forecastObservation.findMany({
-      where: {
-        ...dataOrigin(),
-        kind: 'price',
-        area: 'EE',
-        provider: 'elering-prices',
-        validAt: { gte: start.toJSDate(), lt: end.toJSDate() },
-        availableAt: { lte: new Date() },
-      },
-      orderBy: { validAt: 'asc' },
-    }),
+    officialElectricityPrices(start.toJSDate(), end.toJSDate()),
     db.upstreamStatus.findUnique({ where: { name: 'forecast.service' } }),
+    db.forecastSource.findUnique({ where: { id: 'elering-prices' } }),
   ]);
-  const raw = snapshot ? rawForecastSchema.parse(snapshot.payload) : null,
-    observed = new Map(
-      collected.flatMap((row) => {
-        const values = row.values;
-        if (
-          !values ||
-          typeof values !== 'object' ||
-          Array.isArray(values) ||
-          typeof values.price !== 'number'
-        )
-          return [];
-        return [
-          [
-            row.validAt.toISOString(),
-            { from: row.validAt.toISOString(), to: row.to.toISOString(), price: values.price },
-          ] as const,
-        ];
-      }),
-    );
-  for (const row of market)
-    observed.set(row.from.toISOString(), {
-      from: row.from.toISOString(),
-      to: row.to.toISOString(),
-      price: row.priceEurMwh,
-    });
+  const raw = snapshot ? rawForecastSchema.parse(snapshot.payload) : null;
   const expired = Boolean(snapshot && +snapshot.expiresAt < Date.now()),
     refreshFailed = Boolean(
       snapshot &&
@@ -82,7 +46,7 @@ export async function getElectricityForecast(days = 7, userId?: string, refreshO
     tooOld = Boolean(snapshot && Date.now() - +snapshot.generatedAt > 24 * 3600000),
     merged = mergeOfficialPrices(
       tooOld ? [] : (raw?.slots ?? []),
-      [...observed.values()],
+      observed,
       start.toJSDate(),
       end.toJSDate(),
     ),
@@ -133,7 +97,7 @@ export async function getElectricityForecast(days = 7, userId?: string, refreshO
     missingDates,
     warnings: [...new Set(warnings)],
     updatedAt: raw?.generatedAt ?? new Date().toISOString(),
-    stale: officialStale || expired || refreshFailed,
+    stale: officialStale || expired || refreshFailed || priceStatus?.available === false,
   });
 }
 export function emptyForecastMetrics(): ForecastMetric[] {

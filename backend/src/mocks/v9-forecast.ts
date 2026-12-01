@@ -2,6 +2,7 @@ import { DateTime } from 'luxon';
 import { db } from '../db/client.js';
 import { config } from '../config.js';
 import { forecastAccuracySchema } from '../api/forecast-types.js';
+import { displaySettingsSchema } from '../api/device-types.js';
 import raw from './data/v9-forecast.json' with { type: 'json' };
 export const forecastFixtureDocument = raw;
 function guard() {
@@ -34,6 +35,15 @@ export async function loadForecastFixtures() {
       modelVersion: raw.responses.forecast.modelVersion!,
       engine: 'lightgbm',
     });
+  }
+  const display = await db.device.findUnique({ where: { id: 'fixture-wall-display' } });
+  if (display) {
+    const settings = displaySettingsSchema.parse(display.settings);
+    if (!settings.scenes.some((scene) => scene.type === 'electricity-week')) {
+      settings.scenes.push({ type: 'electricity-week', enabled: true, durationSec: 20 });
+      settings.revision++;
+      await db.device.update({ where: { id: display.id }, data: { settings } });
+    }
   }
   await db.forecastSnapshot.upsert({
     where: { id: 'fixture-forecast-snapshot' },

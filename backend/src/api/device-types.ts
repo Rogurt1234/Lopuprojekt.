@@ -4,6 +4,7 @@ export const sceneTypes = [
   'news',
   'weather',
   'electricity',
+  'electricity-week',
   'markets',
   'world-event',
   'baltic',
@@ -33,7 +34,7 @@ export const displaySettingsSchema = o({
       }),
     )
     .min(1)
-    .max(10)
+    .max(sceneTypes.length)
     .refine((a) => new Set(a.map((s) => s.type)).size === a.length, 'Duplicate scenes'),
   sceneOrder: z.enum(['smart', 'fixed']),
   fixedZones: o({
@@ -134,6 +135,7 @@ export const sceneSchema = z.discriminatedUnion('type', [
   sceneFor('news'),
   sceneFor('weather'),
   sceneFor('electricity'),
+  sceneFor('electricity-week'),
   sceneFor('markets'),
   sceneFor('world-event'),
   sceneFor('baltic'),

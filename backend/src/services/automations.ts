@@ -28,6 +28,8 @@ import { planAutomation, automationWindow, automationSlots } from './automation-
 import { storedAutomationPlan } from './home-energy.js';
 import { publishStream } from './stream.js';
 import { acquireJobLease, releaseJobLease } from './job-leases.js';
+import { buildDeadlinePlan } from './forecast/deadline-plan.js';
+import { getElectricityForecast } from './forecast/read.js';
 
 export const automationDto = (row: AutomationRule) =>
   automationRuleSchema.parse({
@@ -117,7 +119,34 @@ export async function saveAutomation(
         'AUTOMATION_TARGET_IMMUTABLE',
         'Delete the old rule before choosing another load.',
       );
-    const data = { ...body, params: body.params };
+    const oldParams = old ? automationParamsSchema.parse(old.params) : null,
+      resetTask =
+        !old ||
+        old.kind !== body.kind ||
+        (['planning', 'deadline', 'hours', 'targetKwh', 'powerKw'] as const).some(
+          (key) => oldParams?.[key] !== body.params[key],
+        );
+    if (
+      body.params.planning === 'deadline' &&
+      resetTask &&
+      (Date.parse(body.params.deadline!) <= Date.now() ||
+        Date.parse(body.params.deadline!) > Date.now() + 7 * 86400000)
+    )
+      throw new AppError(
+        400,
+        'AUTOMATION_DEADLINE_RANGE',
+        'Choose a future deadline within seven days.',
+      );
+    const data = {
+      ...body,
+      params: body.params,
+      ...(resetTask
+        ? {
+            taskStartedAt: body.params.planning === 'deadline' ? new Date() : null,
+            taskCompletedMinutes: 0,
+          }
+        : {}),
+    };
     const row = await databaseWrite(() =>
       db.$transaction(async (tx) => {
         const saved = old
@@ -193,6 +222,8 @@ export async function setAutomationOverride(
 }
 
 export async function buildAutomationPlan(row: AutomationRule, date?: string) {
+  if (automationParamsSchema.parse(row.params).planning === 'deadline')
+    return buildDeadlinePlan(row, date);
   const preferences = await getPreferences(row.userId),
     zone = preferences.location.timezone,
     local = DateTime.now().setZone(zone),
@@ -216,7 +247,13 @@ export async function buildAutomationPlan(row: AutomationRule, date?: string) {
     where: { area: 'ee', from: { lt: end.toJSDate() }, to: { gt: start.toJSDate() } },
     orderBy: { from: 'asc' },
   });
-  let prices: { from: string; to: string; finalCentsKwh: number }[] = [];
+  let prices: {
+      from: string;
+      to: string;
+      finalCentsKwh: number;
+      source: 'official' | 'forecast';
+    }[] = [],
+    modelVersion: string | null = null;
   try {
     prices = (
       await priceFinal(
@@ -228,11 +265,40 @@ export async function buildAutomationPlan(row: AutomationRule, date?: string) {
         await energySettings(row.userId),
         start.toJSDate(),
       )
-    ).prices.map((p) => ({ from: p.from, to: p.to, finalCentsKwh: p.finalCentsKwh }));
+    ).prices.map((p) => ({
+      from: p.from,
+      to: p.to,
+      finalCentsKwh: p.finalCentsKwh,
+      source: 'official',
+    }));
   } catch {
     stale = true;
   }
+  if (params.allowForecast) {
+    const extended = await getElectricityForecast(7, row.userId, false),
+      tomorrow = DateTime.now().setZone('Europe/Tallinn').startOf('day').plus({ days: 1 });
+    prices = [
+      ...prices.filter((slot) => Date.parse(slot.from) < +tomorrow),
+      ...extended.slots.map((slot) => ({
+        from: slot.from,
+        to: slot.to,
+        finalCentsKwh: slot.finalCentsKwhP50,
+        source: slot.source,
+      })),
+    ];
+    modelVersion = extended.modelVersion;
+    stale = stale || extended.stale;
+  }
   prices = automationSlots(prices, +start, +end);
+  const old = await db.automationPlan.findUnique({
+      where: { ruleId_date: { ruleId: row.id, date: day } },
+    }),
+    prior = storedAutomationPlan.safeParse(old?.payload),
+    wasPlanned =
+      prior.success &&
+      prior.data.data.intervals.some(
+        (interval) => Date.parse(interval.from) <= +local && Date.parse(interval.to) > +local,
+      );
   const runtime = await db.automationRuntimeDay.findUnique({
       where: { ruleId_date: { ruleId: row.id, date: day } },
     }),
@@ -246,7 +312,8 @@ export async function buildAutomationPlan(row: AutomationRule, date?: string) {
     +start <= +local && +end > +local
       ? {
           notBefore: new Date(
-            (relayOn ? Math.floor(+local / 900000) : Math.ceil(+local / 900000)) * 900000,
+            (relayOn || wasPlanned ? Math.floor(+local / 900000) : Math.ceil(+local / 900000)) *
+              900000,
           ).toISOString(),
           completedMinutes: runtime?.minutes ?? 0,
         }
@@ -254,11 +321,9 @@ export async function buildAutomationPlan(row: AutomationRule, date?: string) {
   const fingerprint = createHash('sha256')
       .update(JSON.stringify({ kind: row.kind, params, prices, stale, progress, version: 2 }))
       .digest('hex'),
-    old = await db.automationPlan.findUnique({
-      where: { ruleId_date: { ruleId: row.id, date: day } },
-    });
+    hasForecast = prices.some((slot) => slot.source === 'forecast');
   if (old?.fingerprint === fingerprint) return storedAutomationPlan.parse(old.payload);
-  const data = planAutomation(
+  const planned = planAutomation(
     { id: row.id, kind: automationRuleSchema.shape.kind.parse(row.kind), params },
     day,
     zone,
@@ -266,12 +331,28 @@ export async function buildAutomationPlan(row: AutomationRule, date?: string) {
     stale,
     progress,
   );
+  const data = {
+    ...planned,
+    basis:
+      planned.status === 'unavailable'
+        ? ('unavailable' as const)
+        : hasForecast
+          ? prices.every((slot) => slot.source === 'forecast')
+            ? ('forecast' as const)
+            : ('mixed' as const)
+          : ('official' as const),
+    tentative: hasForecast && planned.status !== 'unavailable',
+    modelVersion,
+  };
   const duration = prices.reduce((s, p) => s + Date.parse(p.to) - Date.parse(p.from), 0),
-    baseline = duration
-      ? prices.reduce((s, p) => s + p.finalCentsKwh * (Date.parse(p.to) - Date.parse(p.from)), 0) /
-        duration
-      : null;
-  const payload = { data, prices, baseline };
+    baseline =
+      duration && !hasForecast
+        ? prices.reduce(
+            (s, p) => s + p.finalCentsKwh * (Date.parse(p.to) - Date.parse(p.from)),
+            0,
+          ) / duration
+        : null;
+  const payload = storedAutomationPlan.parse({ data, prices, baseline });
   await databaseWrite(() =>
     db.automationPlan.upsert({
       where: { ruleId_date: { ruleId: row.id, date: day } },
@@ -305,12 +386,14 @@ export async function automationSavings(userId: string, month?: string) {
             | 'costEur'
             | 'uniformCostEur'
             | 'unpricedKwh'
+            | 'unbaselinedKwh'
             | 'meterReadings'
             | 'powerReadings'
             | 'coverageMinutes',
         ) => row.energy.reduce((total, d) => total + d[key], 0),
         measured = sum('meterReadings') + sum('powerReadings') > 0,
         priced = measured && sum('unpricedKwh') < 1e-9,
+        baselined = priced && sum('unbaselinedKwh') < 1e-9,
         projections = row.plans
           .map((p) => storedAutomationPlan.parse(p.payload).data.expectedSavingsEur)
           .filter((v): v is number => v !== null);
@@ -320,8 +403,8 @@ export async function automationSavings(userId: string, month?: string) {
         measuredKwh: measured ? sum('kwh') : null,
         shiftedKwh: priced ? sum('shiftedKwh') : null,
         actualCostEur: priced ? sum('costEur') : null,
-        uniformCostEur: priced ? sum('uniformCostEur') : null,
-        savingsEur: priced ? sum('uniformCostEur') - sum('costEur') : null,
+        uniformCostEur: baselined ? sum('uniformCostEur') : null,
+        savingsEur: baselined ? sum('uniformCostEur') - sum('costEur') : null,
         measurement:
           sum('meterReadings') > 0
             ? ('meter' as const)

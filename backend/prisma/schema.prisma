@@ -446,6 +446,8 @@ model AutomationRule {
   params Json
   overrideMode String @default("auto")
   overrideUntil DateTime?
+    taskStartedAt DateTime?
+    taskCompletedMinutes Float @default(0)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   user User @relation(fields:[userId],references:[id],onDelete:Cascade)
@@ -494,6 +496,7 @@ model AutomationEnergyDay {
   costEur Float @default(0)
   uniformCostEur Float @default(0)
   unpricedKwh Float @default(0)
+    unbaselinedKwh Float @default(0)
   meterReadings Int @default(0)
   powerReadings Int @default(0)
   coverageMinutes Float @default(0)

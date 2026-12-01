@@ -6,7 +6,12 @@ import { config } from '../../config.js';
 import { logger } from '../../logger.js';
 import { easterSunday, holidaysForYear } from '../calendar.js';
 import { storeObservations, type ObservationInput } from './observations.js';
-import { initializeForecastSources, forecastSourceConfigured } from './sources.js';
+import {
+  initializeForecastSources,
+  forecastSourceConfigured,
+  recordForecastSource,
+  type ForecastSourceId,
+} from './sources.js';
 import {
   collectPrices,
   collectSystem,
@@ -166,6 +171,17 @@ export async function collectForecastData(
             'Forecast collection checkpoint',
           );
         } catch (error) {
+          const provider: Partial<Record<CollectionKind, ForecastSourceId>> = {
+            prices: 'elering-prices',
+            system: 'elering-system',
+            capacity: 'elering-capacity',
+            weather: 'weather-archive',
+            'weather-runs': 'weather-runs',
+            entsoe: 'entsoe',
+            fingrid: 'fingrid',
+          };
+          if (provider[kind])
+            await recordForecastSource(provider[kind], false, 'COLLECTION_OR_VALIDATION_FAILED');
           failures.push(kind + ':' + range.from.toISOString().slice(0, 10));
           logger.warn(
             { kind, from: range.from.toISOString() },

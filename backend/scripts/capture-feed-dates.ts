@@ -7,15 +7,13 @@ const rows = await Promise.all(
   SOURCES.map(async (source) => {
     try {
       const feed = await parser.parseString(await fetchText(source.feedUrl));
-      const dates = feed.items
-        .slice(0, 3)
-        .map((item) => ({
-          pubDate: item.pubDate,
-          isoDate: item.isoDate,
-          published: Reflect.get(item, 'published') as unknown,
-          updated: Reflect.get(item, 'updated') as unknown,
-          dcDate: Reflect.get(item, 'dc:date') as unknown,
-        }));
+      const dates = feed.items.slice(0, 3).map((item) => ({
+        pubDate: item.pubDate,
+        isoDate: item.isoDate,
+        published: Reflect.get(item, 'published') as unknown,
+        updated: Reflect.get(item, 'updated') as unknown,
+        dcDate: Reflect.get(item, 'dc:date') as unknown,
+      }));
       return { source: source.id, url: source.feedUrl, dates };
     } catch (error) {
       return {

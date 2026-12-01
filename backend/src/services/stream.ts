@@ -14,6 +14,8 @@ import { streamSchemas, tickSchema, type StreamType } from '../api/v3-schemas.js
 import { queryBox } from './maps/geo.js';
 import { trafficRevision } from './maps/traffic.js';
 import { layerCollection } from './maps/layers.js';
+import { permittedPriceTick, marketSafeNotification } from './market-policy.js';
+import { upgradeCachedArticles } from '../lib/cached-articles.js';
 const bus = new EventEmitter();
 bus.setMaxListeners(0);
 let clients = 0;
@@ -139,6 +141,7 @@ export async function publishPriceTick(
   origin: 'real' | 'fixture' = config.MOCK_MODE ? 'fixture' : 'real',
 ) {
   tickSchema.parse(payload);
+  if (!permittedPriceTick(payload)) return null;
   return singleFlight(`stream-tick:${payload.symbol}`, async () => {
     const previous = await db.streamMessage.findFirst({
       where: { type: 'price.tick', symbol: payload.symbol, ...streamOrigin() },
@@ -189,6 +192,7 @@ export async function serveStream(req: Request, res: Response, symbols: string[]
     closed = false;
   let generation = req.device?.generation;
   const allowed = (message: StreamMessage) =>
+    (message.type !== 'price.tick' || permittedPriceTick(message.payload)) &&
     (message.recipientDeviceId === null ||
       (message.recipientDeviceId === req.device?.id &&
         (message.deviceGeneration === generation ||
@@ -206,7 +210,16 @@ export async function serveStream(req: Request, res: Response, symbols: string[]
     const type = z
       .enum(Object.keys(streamSchemas) as [StreamType, ...StreamType[]])
       .parse(message.type);
-    const payload = streamSchemas[type].parse(message.payload);
+    let document = upgradeCachedArticles(message.payload);
+    if (
+      type === 'alert.triggered' &&
+      document &&
+      typeof document === 'object' &&
+      !Array.isArray(document) &&
+      document.notification
+    )
+      document = { ...document, notification: marketSafeNotification(document.notification) };
+    const payload = streamSchemas[type].parse(document);
     res.write(`id: ${message.id}\nevent: ${type}\ndata: ${JSON.stringify(payload)}\n\n`);
     lastSent = message.id;
     if (message.recipientDeviceId && message.deviceGeneration !== null)

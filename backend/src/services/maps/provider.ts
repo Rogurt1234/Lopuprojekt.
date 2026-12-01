@@ -85,7 +85,15 @@ export async function provider<T>(
   load: () => Promise<T>,
 ): Promise<SourceResult<T>> {
   if (!sourceConfigured(id)) {
-    await recordSource(id, false, id === 'opensky' ? 'LICENSE_REQUIRED' : 'KEY_NOT_CONFIGURED');
+    await recordSource(
+      id,
+      false,
+      id === 'commodities' && config.MARKET_DATA_COMMERCIAL
+        ? 'MARKET_DISPLAY_LICENSE_REQUIRED'
+        : id === 'opensky'
+          ? 'LICENSE_REQUIRED'
+          : 'KEY_NOT_CONFIGURED',
+    );
     return { data: null, available: false, updatedAt: new Date().toISOString(), stale: false };
   }
   try {

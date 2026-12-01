@@ -1,4 +1,4 @@
-# Hommik v8/v9 frontend work
+# Hommik v10 frontend work
 
 ## V10 — /uudised, /maailm and news settings
 
@@ -22,6 +22,7 @@
 
 - Request `/markets/heatmap?universe=&language=et|en|ru` and `/markets/:symbol/profile?language=et|en|ru`. Render `sector` or `sectorNames[language]`, and use stable `sectorId` values for grouping/colours/query identity. Unknown sectors have an explicit translated Other label; null remains unavailable.
 - Related news from `/markets/:symbol/news` can correctly be empty. It now requires the issuer/ticker/key person in the headline or lead sentence, so do not substitute a generic economy article when nothing matches.
+- Display source attribution from the selected profile/candle provider. Approved Twelve Data output needs “Data provided by Twelve Data” linked to `https://twelvedata.com/` plus agreement-specific exchange credits. Commercial mode can deliberately return unavailable quotes or an empty market sample for missing permissions, unsupported symbols or rate limits; do not replace them with Yahoo/other browser-side requests. Use `/health` source status for configuration feedback. The app-wide source/licence inventory is `DATA-SOURCES.md`; weather/news/image rights are separate from market-provider approval.
 
 ## Electricity forecast (v9)
 

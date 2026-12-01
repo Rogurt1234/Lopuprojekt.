@@ -6,6 +6,7 @@ import { sampleCache } from './sample-cache.js';
 import { weatherDataSchema } from './weather.js';
 import { currencyDataSchema } from './currency.js';
 import { config } from '../config.js';
+import { licensedMarketMode, approvedMarketSamples, licensedCacheKey } from './market-policy.js';
 export async function onboardingPreview(
   base: Awaited<ReturnType<typeof getPreferences>>,
   patch: Record<string, unknown>,
@@ -26,12 +27,14 @@ export async function onboardingPreview(
           })
         : null,
       enabled.includes('markets')
-        ? db.apiCache.findMany({
-            where: {
-              key: { in: preferences.watchlist.flatMap((s) => [`market:v2:${s}`, `quote:${s}`]) },
-              ...(!config.MOCK_MODE && config.NODE_ENV !== 'test' ? { origin: 'real' } : {}),
-            },
-          })
+        ? licensedMarketMode()
+          ? approvedMarketSamples(preferences.watchlist)
+          : db.apiCache.findMany({
+              where: {
+                key: { in: preferences.watchlist.flatMap((s) => [`market:v2:${s}`, `quote:${s}`]) },
+                ...(!config.MOCK_MODE && config.NODE_ENV !== 'test' ? { origin: 'real' } : {}),
+              },
+            })
         : [],
       enabled.includes('currency') ? sampleCache('currency:EUR', false, currencyDataSchema) : null,
     ]);
@@ -59,6 +62,9 @@ export async function onboardingPreview(
     markets: markets.length
       ? preferences.watchlist.flatMap((symbol) => {
           const quote =
+            markets.find(
+              (row) => licensedMarketMode() && row.key === licensedCacheKey('quote', symbol),
+            ) ??
             markets.find((row) => row.key === `market:v2:${symbol}`) ??
             markets.find((row) => row.key === `quote:${symbol}`);
           return quote ? [quote.payload] : [];

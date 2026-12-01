@@ -6,6 +6,8 @@ import { getMarkets as primaryMarkets, quoteSchema } from './markets.js';
 import { fetchJson } from '../lib/http.js';
 import { AppError } from '../lib/errors.js';
 import { config } from '../config.js';
+import { marketProvider } from './market-provider.js';
+import { licensedMarketMode } from './market-policy.js';
 
 const candleSchema = z.object({
   time: z.string(),
@@ -101,7 +103,9 @@ export async function instrumentSearch(q: string) {
     stale: false,
   };
 }
-async function quoteFor(symbol: string) {
+export async function legacyQuoteFor(symbol: string) {
+  if (licensedMarketMode())
+    throw new AppError(503, 'MARKET_PROVIDER_DISABLED', 'The legacy market adapter is disabled.');
   const result = await cached(`market:v2:${symbol}`, 5 * 60_000, quoteSchema.parse, async () => {
     const instrument = await db.instrument.findUnique({ where: { symbol } });
     if (!instrument || !instrument.active) throw new Error('Instrument unavailable');
@@ -182,6 +186,11 @@ async function quoteFor(symbol: string) {
   }
   return result;
 }
+async function quoteFor(symbol: string) {
+  const instrument = await db.instrument.findFirst({ where: { symbol, active: true } });
+  if (!instrument) throw new AppError(404, 'INSTRUMENT_NOT_FOUND', 'Unknown instrument.');
+  return marketProvider().quote(instrument);
+}
 export async function marketQuotes(symbols: string[]) {
   const results: Awaited<ReturnType<typeof quoteFor>>[] = [];
   let failed = false;
@@ -202,6 +211,22 @@ export async function marketQuotes(symbols: string[]) {
 export async function marketDetail(symbol: string, range: z.infer<typeof rangeSchema>) {
   const instrument = await db.instrument.findUnique({ where: { symbol } });
   if (!instrument) throw new AppError(404, 'INSTRUMENT_NOT_FOUND', 'Unknown instrument.');
+  if (licensedMarketMode()) {
+    const provider = marketProvider(),
+      mappedRange = range === 'intraday' ? '1D' : range;
+    const [quote, chart] = await Promise.all([
+      provider.quote(instrument),
+      provider.chart(instrument, mappedRange, range === 'intraday' ? '5m' : '1d'),
+    ]);
+    return {
+      instrument,
+      quote: quote.data,
+      range,
+      history: chart.data.candles,
+      updatedAt: [quote.updatedAt, chart.updatedAt].sort()[0]!,
+      stale: quote.stale || chart.stale,
+    };
+  }
   let quote: z.infer<typeof quoteSchema> | null = null,
     stale = false;
   try {

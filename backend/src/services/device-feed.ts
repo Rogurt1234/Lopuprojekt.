@@ -24,6 +24,7 @@ import { dailyDigest } from './digest.js';
 import { centralBanks } from './signals/central-banks.js';
 import { commodities } from './signals/commodities.js';
 import { macro } from './signals/macro.js';
+import { marketPolicyId } from './market-policy.js';
 export async function deviceFeed(device: Device) {
   if (!device.ownerId) throw new AppError(403, 'DEVICE_UNPAIRED', 'Pair this display first.');
   return singleFlight('device-feed:' + device.id, async () => {
@@ -34,7 +35,7 @@ export async function deviceFeed(device: Device) {
         where: { userId: ownerId },
         select: { revision: true },
       }),
-      cacheKey = `${device.generation}:${settings.revision}:${revision.revision}`,
+      cacheKey = `${device.generation}:${settings.revision}:${revision.revision}:${marketPolicyId()}`,
       old = await db.devicePlan.findFirst({
         where: {
           deviceId: device.id,

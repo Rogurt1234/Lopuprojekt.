@@ -190,6 +190,12 @@ async function getQuote(symbol: string) {
   });
 }
 export async function getMarkets(symbols: string[]) {
+  if (config.MARKET_DATA_COMMERCIAL && !config.MOCK_MODE)
+    throw new AppError(
+      503,
+      'MARKET_PROVIDER_DISABLED',
+      'Legacy market data is disabled in commercial mode.',
+    );
   if (!symbols.length) return { quotes: [], updatedAt: new Date().toISOString(), stale: false };
   const results = await Promise.allSettled(symbols.map(getQuote));
   const successful = results.flatMap((result) =>

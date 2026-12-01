@@ -37,6 +37,13 @@ const schema = z.object({
   DATABASE_URL: z.string().default('file:./dev.db'),
   SESSION_SECRET: z.string().min(32),
   FINNHUB_KEY: z.string().default(''),
+  MARKET_DATA_PROVIDER: z.enum(['legacy', 'twelvedata']).default('legacy'),
+  MARKET_DATA_COMMERCIAL: boolean.default(false),
+  TWELVE_DATA_KEY: z.string().default(''),
+  TWELVE_DATA_EXTERNAL_DISPLAY_APPROVED: boolean.default(false),
+  TWELVE_DATA_LICENSED_SYMBOLS: z.string().default(''),
+  TWELVE_DATA_RETENTION_DAYS: z.coerce.number().int().min(1).max(3650).default(1),
+  TWELVE_DATA_MIN_INTERVAL_MS: z.coerce.number().int().min(0).max(60000).default(1000),
   ENTSOE_TOKEN: z.string().default(''),
   FINGRID_API_KEY: z.string().default(''),
   FORECAST_SERVICE_URL: z

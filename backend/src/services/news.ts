@@ -111,7 +111,7 @@ const parser = new Parser<Record<string, never>, FeedItem>({
 export async function parseFeed(
   xml: string,
   sourceId: string,
-  options: { timeZone?: string; firstSeenAt?: Date } = {},
+  options: { timeZone?: string; firstSeenAt?: Date; sourceCategory?: string } = {},
 ): Promise<NewsCandidate[]> {
   if (/<!DOCTYPE|<!ENTITY/i.test(xml)) throw new Error('RSS document declarations are not allowed');
   const feed = await parser.parseString(xml);
@@ -155,6 +155,7 @@ export async function parseFeed(
         summary: textOnly(item.content ?? item.summary ?? item.contentSnippet ?? ''),
         url: canonical,
         feedCategories: categories,
+        sourceCategory: options.sourceCategory,
       }).category,
       ...publication,
     });
@@ -176,6 +177,7 @@ export async function ingestFeed(source: NewsSource) {
         const candidates = await parseFeed(await fetchText(source.feedUrl), source.id, {
           timeZone: source.timeZone,
           firstSeenAt: attempt.startedAt,
+          sourceCategory: source.category,
         });
         if (!candidates.length) throw new Error(`Feed ${source.id} has no valid articles`);
         const geotags = new Map(

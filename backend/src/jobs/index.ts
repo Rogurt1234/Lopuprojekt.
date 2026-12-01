@@ -19,6 +19,7 @@ export let startupComplete: Promise<void> = Promise.resolve();
 import { synchronizeEvents } from '../services/events.js';
 import { trimStream } from '../services/stream.js';
 import { databaseWrite } from '../db/write.js';
+import { purgeLicensedMarketData } from '../services/market-policy.js';
 
 async function report(
   name: string,
@@ -89,6 +90,7 @@ export async function runJobs(trigger: 'manual' | 'startup' = 'manual') {
     report('currency', getCurrency, trigger),
     report('markets', refreshWatchlists, trigger),
     report('cleanup', cleanup, trigger),
+    report('market-retention', purgeLicensedMarketData, trigger),
   ]);
 }
 export function startJobs() {
@@ -122,6 +124,7 @@ export function startJobs() {
     ),
     schedule('0 */6 * * *', 'currency', getCurrency),
     schedule('*/5 * * * *', 'markets', refreshWatchlists),
+    schedule('*/5 * * * *', 'market-retention', purgeLicensedMarketData),
     schedule('15 3 * * *', 'cleanup', cleanup),
   ];
   tasks.push(schedule('* * * * *', 'digests', buildDailyDigests));

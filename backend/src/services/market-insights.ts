@@ -11,6 +11,8 @@ import { matchesSuppression } from './news-ranking.js';
 import { AppError } from '../lib/errors.js';
 import { feedHealth } from './feed-health.js';
 import { localizedSector, type SectorLanguage } from '../lib/market-sectors.js';
+import { marketProvider } from './market-provider.js';
+import { licensedMarketMode } from './market-policy.js';
 export type Universe = 'baltic' | 'us' | 'eu';
 const nullable = z.number().nullable();
 const profileData = z.object({
@@ -208,7 +210,9 @@ async function finnhubFacts(symbol: string) {
     },
   );
 }
-export async function marketProfile(symbol: string, language: SectorLanguage = 'en') {
+export async function legacyMarketProfile(symbol: string) {
+  if (licensedMarketMode())
+    throw new AppError(503, 'MARKET_PROVIDER_DISABLED', 'The legacy market adapter is disabled.');
   const instrument = await requireInstrument(symbol);
   const result = await cached(`v3:profile:${symbol}`, 6 * 3600_000, profileData.parse, async () => {
     const us = ['NASDAQ', 'NYSE'].includes(instrument.exchange) && instrument.kind === 'stock',
@@ -291,9 +295,6 @@ export async function marketProfile(symbol: string, language: SectorLanguage = '
   const { sourceStale, sourceUpdatedAt, ...profile } = result.data;
   return {
     ...profile,
-    ...(profile.sector
-      ? localizedSector(profile.sector, language)
-      : { sector: null, sectorId: null, sectorNames: null }),
     updatedAt: sourceUpdatedAt ?? result.updatedAt,
     stale: result.stale || sourceStale,
   };
@@ -315,6 +316,15 @@ export async function universeInstruments(universe: Universe) {
     orderBy: { symbol: 'asc' },
   });
 }
+export async function marketProfile(symbol: string, language: SectorLanguage = 'en') {
+  const profile = await marketProvider().profile(await requireInstrument(symbol));
+  return {
+    ...profile,
+    ...(profile.sector
+      ? localizedSector(profile.sector, language)
+      : { sector: null, sectorId: null, sectorNames: null }),
+  };
+}
 async function universeQuotes(universe: Universe) {
   const instruments = await universeInstruments(universe),
     rows: {
@@ -335,7 +345,7 @@ async function universeQuotes(universe: Universe) {
         const [quote, profile, local] = await Promise.allSettled([
             loadChart(instrument.symbol, '1D'),
             marketProfile(instrument.symbol),
-            universe === 'baltic' ? balticDaily() : Promise.resolve(null),
+            universe === 'baltic' && !licensedMarketMode() ? balticDaily() : Promise.resolve(null),
           ]),
           data = quote.status === 'fulfilled' ? quote.value : null,
           facts = profile.status === 'fulfilled' ? profile.value : null,
@@ -345,7 +355,10 @@ async function universeQuotes(universe: Universe) {
         const localData = local.status === 'fulfilled' ? local.value : null,
           localQuote = localData?.data.find((row) => row.symbol === instrument.symbol);
         const price = meta?.regularMarketPrice ?? last?.close ?? localQuote?.price ?? null,
-          previous = meta?.previousClose ?? meta?.chartPreviousClose ?? first?.open;
+          previous =
+            meta?.previousClose ??
+            meta?.chartPreviousClose ??
+            (licensedMarketMode() ? undefined : first?.open);
         rows.push({
           symbol: instrument.symbol,
           name: instrument.name,

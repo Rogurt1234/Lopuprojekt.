@@ -5,6 +5,8 @@ import { cached } from './cache.js';
 import { fetchJson } from '../lib/http.js';
 import { AppError } from '../lib/errors.js';
 import { config } from '../config.js';
+import { marketProvider } from './market-provider.js';
+import { licensedMarketMode, assertMarketEntitlement, marketPolicyId } from './market-policy.js';
 import { marketCandleSchema, marketRangeSchema, candleIntervalSchema } from '../api/v3-schemas.js';
 export type Candle = z.infer<typeof marketCandleSchema>;
 export type MarketRange = z.infer<typeof marketRangeSchema>;
@@ -140,12 +142,14 @@ export const rangeDays: Record<MarketRange, number> = {
   '1Y': 367,
   '5Y': 1832,
 };
-export async function loadChart(
+export async function legacyLoadChart(
   symbol: string,
   range: MarketRange,
   requested?: CandleInterval,
   period?: { from: string; to: string },
 ) {
+  if (licensedMarketMode())
+    throw new AppError(503, 'MARKET_PROVIDER_DISABLED', 'The legacy market adapter is disabled.');
   const instrument = await requireInstrument(symbol),
     interval = intervalFor(range, requested),
     baseInterval = ['1wk', '1mo'].includes(interval) ? '1d' : interval;
@@ -253,6 +257,15 @@ export async function loadChart(
     };
   });
 }
+export async function loadChart(
+  symbol: string,
+  range: MarketRange,
+  requested?: CandleInterval,
+  period?: { from: string; to: string },
+) {
+  const instrument = await requireInstrument(symbol);
+  return marketProvider().chart(instrument, range, intervalFor(range, requested), period);
+}
 export async function marketCandles(
   symbol: string,
   range: MarketRange,
@@ -273,11 +286,18 @@ export async function marketCandles(
       stale: result.stale,
     };
   } catch {
+    if (licensedMarketMode()) assertMarketEntitlement(symbol);
     const origin = !config.MOCK_MODE && config.NODE_ENV !== 'test' ? { origin: 'real' } : {};
+    const entitlement = licensedMarketMode()
+      ? {
+          provider: 'twelvedata:' + marketPolicyId(),
+          fetchedAt: { gte: new Date(Date.now() - config.TWELVE_DATA_RETENTION_DAYS * 86400000) },
+        }
+      : {};
     const latest =
       range === '1D'
         ? await db.marketCandle.findFirst({
-            where: { symbol, interval, time: { lte: new Date() }, ...origin },
+            where: { symbol, interval, time: { lte: new Date() }, ...origin, ...entitlement },
             orderBy: { time: 'desc' },
           })
         : null;
@@ -290,6 +310,7 @@ export async function marketCandles(
         interval,
         time: { gte: cutoff, lte: new Date() },
         ...origin,
+        ...entitlement,
       },
       orderBy: { time: 'asc' },
     });
@@ -308,7 +329,7 @@ export async function marketCandles(
         close: row.close,
         volume: row.volume,
       })),
-      provider: rows[0]!.provider,
+      provider: rows[0]!.provider.split(':')[0]!,
       updatedAt: new Date(Math.max(...rows.map((row) => row.fetchedAt.getTime()))).toISOString(),
       stale: true,
     };
@@ -333,7 +354,7 @@ export async function marketObservation(symbol: string) {
     };
   } catch (error) {
     const instrument = await requireInstrument(symbol);
-    if (['TLN', 'RIG', 'VLN'].includes(instrument.exchange)) {
+    if (!licensedMarketMode() && ['TLN', 'RIG', 'VLN'].includes(instrument.exchange)) {
       const { balticObservation } = await import('./baltic-data.js');
       return balticObservation(symbol);
     }

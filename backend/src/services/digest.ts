@@ -10,8 +10,10 @@ import { databaseWrite } from '../db/write.js';
 import { singleFlight } from './cache.js';
 import { geotagArticle } from './geotagging.js';
 import { DateTime } from 'luxon';
-export async function upgradeDigestArticles(value: Prisma.JsonValue): Promise<Prisma.JsonValue> {
-  if (Array.isArray(value)) return Promise.all(value.map(upgradeDigestArticles));
+import { marketPolicyId, marketSafeDigest } from './market-policy.js';
+import { upgradeCachedArticles } from '../lib/cached-articles.js';
+async function hydrateDigestLocations(value: Prisma.JsonValue): Promise<Prisma.JsonValue> {
+  if (Array.isArray(value)) return Promise.all(value.map(hydrateDigestLocations));
   if (value && typeof value === 'object') {
     if (
       typeof value.title === 'string' &&
@@ -23,12 +25,15 @@ export async function upgradeDigestArticles(value: Prisma.JsonValue): Promise<Pr
       return { ...value, ...(await geotagArticle(value.title, value.summary)) };
     const entries = await Promise.all(
       Object.entries(value).map(
-        async ([key, item]) => [key, await upgradeDigestArticles(item ?? null)] as const,
+        async ([key, item]) => [key, await hydrateDigestLocations(item ?? null)] as const,
       ),
     );
     return Object.fromEntries(entries);
   }
   return value;
+}
+export async function upgradeDigestArticles(value: Prisma.JsonValue): Promise<Prisma.JsonValue> {
+  return upgradeCachedArticles(await hydrateDigestLocations(value));
 }
 export async function dailyDigest(userId: string) {
   const date = DateTime.now()
@@ -62,12 +67,15 @@ export async function dailyDigest(userId: string) {
         create: {
           userId,
           date,
+          marketPolicy: marketPolicyId(),
           content: JSON.parse(JSON.stringify(content)) as Prisma.InputJsonValue,
         },
         update: {},
       });
     }
-    const content = await upgradeDigestArticles(digest.content);
+    const content = await upgradeDigestArticles(
+      marketSafeDigest(digest.content, digest.marketPolicy),
+    );
     return {
       date,
       content,

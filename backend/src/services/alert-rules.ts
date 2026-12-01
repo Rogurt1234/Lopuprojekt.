@@ -12,6 +12,7 @@ import { geoOrigin } from './maps/store.js';
 import { sourceHealth } from './maps/sources.js';
 import { getElectricity } from './electricity.js';
 import { serializeNotification } from './notifications.js';
+import { marketPolicyId } from './market-policy.js';
 import { publishStream } from './stream.js';
 import { deliverNotification } from './delivery.js';
 import { singleFlight } from './cache.js';
@@ -143,6 +144,8 @@ async function candidates(rule: AlertRule): Promise<RuleCandidate[]> {
             price: quote.price,
             currency: quote.currency,
             observedAt: quote.time,
+            provider: quote.provider,
+            marketDataPolicy: marketPolicyId(),
           },
         },
       ];

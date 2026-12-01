@@ -13,6 +13,7 @@ import { getPreferences } from './preferences.js';
 import { sampleCache } from './sample-cache.js';
 import { weatherDataSchema } from './weather.js';
 import { currencyDataSchema } from './currency.js';
+import { licensedMarketMode, approvedMarketSamples, marketSafeDigest } from './market-policy.js';
 const suggestionEntities = [
   ...gazetteerCountries.flatMap((c) => [c.nameEn, c.nameEt, c.nameRu]),
   ...gazetteerCities.flatMap((c) => [c.name, c.nameEt, c.nameRu]),
@@ -85,7 +86,9 @@ export async function featureCatalog(userId?: string, guest?: EnergySettings) {
       }),
       db.worldEvent.findFirst({ orderBy: { updatedAt: 'desc' } }),
       sampleCache('weather:' + preferences.city.id, false, weatherDataSchema),
-      sampleCache('market:v2:', true),
+      licensedMarketMode()
+        ? approvedMarketSamples(preferences.watchlist).then((rows) => rows[0] ?? null)
+        : sampleCache('market:v2:', true),
       sampleCache('currency:EUR', false, currencyDataSchema),
       sampleCache('v4:baltic:system'),
       sampleCache('v4:central-bank:', true),
@@ -126,7 +129,7 @@ export async function featureCatalog(userId?: string, guest?: EnergySettings) {
     baltic: baltic?.payload ?? null,
     signals: signals?.payload ?? null,
     transport: transport?.payload ?? null,
-    digest: digest?.content ?? null,
+    digest: digest ? marketSafeDigest(digest.content, digest.marketPolicy) : null,
   };
   return {
     features: panelSchema.options.map((id, i) => ({

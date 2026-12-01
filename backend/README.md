@@ -1,4 +1,10 @@
-# Hommik backend v8
+# Hommik backend v10
+
+V10 audit corrections and measured validation are tracked in [V10_NOTES.md](V10_NOTES.md). See the app-wide [data-source licences](../DATA-SOURCES.md) before commercial deployment.
+
+The market adapter interface supports the existing development providers and Twelve Data. Set `MARKET_DATA_PROVIDER=twelvedata` and `TWELVE_DATA_KEY` to select it. `MARKET_DATA_COMMERCIAL=true` forces the approved-provider path, disables legacy provider/cache/WebSocket/commodity fallbacks, and additionally requires `TWELVE_DATA_EXTERNAL_DISPLAY_APPROVED=true` plus an explicit `TWELVE_DATA_LICENSED_SYMBOLS` list. Set that approval only for the operator's written external-display/redistribution and exchange entitlements; a paid personal key alone does not grant them. `TWELVE_DATA_RETENTION_DAYS` defaults to one day and must fit the agreement; `TWELVE_DATA_MIN_INTERVAL_MS` defaults to 1000 ms. Keys use authorization headers, are never returned, and the public `demo` key is rejected in real mode. Missing rights or unsupported symbols return unavailable data rather than another provider. No paid entitlement is installed by this change. Compose reads these settings from `ops/runtime.env`.
+
+Nightly `news-recluster` runs at 02:00 Tallinn. Maintenance commands `node --import tsx scripts/recluster.ts`, `scripts/reclassify-news.ts` and `scripts/regeotag-news.ts` respectively merge story identities, repair categories and backfill the current geotag version. `node scripts/import-place-translations.mjs` deliberately refreshes reviewed CLDR/GeoNames translations; review the data/license diff before seeding. News reads use materialized rankings and never refresh upstream feeds synchronously. Event and market sector APIs accept `language=et|en|ru`.
 
 ## Calendars and household setup
 

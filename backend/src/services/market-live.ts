@@ -6,6 +6,7 @@ import { logger } from '../logger.js';
 import { marketObservation } from './market-candles.js';
 import { publishPriceTick, trimStream } from './stream.js';
 import { withCircuit, circuitStatus } from '../lib/circuit.js';
+import { licensedMarketMode } from './market-policy.js';
 const tradeMessage = z.object({
   type: z.literal('trade'),
   data: z
@@ -62,7 +63,8 @@ export class LiveMarketService {
     }
   }
   private connect() {
-    if (this.stopped || !config.FINNHUB_KEY || !config.FINNHUB_WS_ENABLED) return;
+    if (this.stopped || licensedMarketMode() || !config.FINNHUB_KEY || !config.FINNHUB_WS_ENABLED)
+      return;
     const circuit = circuitStatus().find((s) => s.provider === 'ws.finnhub.io');
     if (circuit?.retryAt && Date.parse(circuit.retryAt) > Date.now()) {
       this.reconnect = setTimeout(

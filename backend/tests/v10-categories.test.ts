@@ -30,6 +30,9 @@ it('gives editorial categories and meaningful URL sections priority over passing
   ).toBe('muu');
   expect(canonicalCategory('õnnetus')).toBe('accident');
   expect(NEWS_CATEGORIES).toHaveLength(13);
+  expect(classifyEditorial({ title: 'What happened today', sourceCategory: 'tech' }).category).toBe(
+    'tech',
+  );
 });
 it('retains the feed category as the strongest editorial signal during parsing', async () => {
   const rows = await parseFeed(

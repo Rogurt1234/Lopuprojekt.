@@ -1,0 +1,68 @@
+{
+  "verifiedAt": "2026-12-01T17:45:13.835Z",
+  "credential": "Official public demo key; no paid account tested",
+  "endpoints": [
+    {
+      "endpoint": "quote",
+      "status": 200,
+      "milliseconds": 326,
+      "keys": [
+        "symbol",
+        "name",
+        "exchange",
+        "mic_code",
+        "currency",
+        "datetime",
+        "timestamp",
+        "last_quote_at",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume",
+        "previous_close",
+        "change",
+        "percent_change",
+        "average_volume",
+        "is_market_open",
+        "fifty_two_week"
+      ],
+      "rows": null
+    },
+    {
+      "endpoint": "time_series",
+      "status": 200,
+      "milliseconds": 122,
+      "keys": [
+        "meta",
+        "values",
+        "status"
+      ],
+      "rows": 5
+    },
+    {
+      "endpoint": "profile",
+      "status": 200,
+      "milliseconds": 233,
+      "keys": [
+        "symbol",
+        "name",
+        "exchange",
+        "sector",
+        "industry"
+      ],
+      "rows": null
+    },
+    {
+      "endpoint": "statistics",
+      "status": 200,
+      "milliseconds": 228,
+      "keys": [
+        "meta",
+        "statistics"
+      ],
+      "rows": null
+    }
+  ],
+  "productionDataStored": false
+}

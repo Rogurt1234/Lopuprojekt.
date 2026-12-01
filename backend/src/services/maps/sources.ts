@@ -1,7 +1,14 @@
 import { db } from '../../db/client.js';
 import { databaseWrite } from '../../db/write.js';
 import { config } from '../../config.js';
+import { marketEntitlementError } from '../market-policy.js';
 export const definitions = [
+  [
+    'market-data',
+    'Market data',
+    'Data provided by Twelve Data (approved external-display agreement); legacy sources for personal development only',
+    'https://twelvedata.com/terms',
+  ],
   [
     'news-events',
     'Hommik news events',
@@ -138,7 +145,7 @@ export const definitions = [
     'eurostat',
     'Eurostat',
     'Source: Eurostat / European Commission — CC BY 4.0; retain dataset and period',
-    'https://ec.europa.eu/eurostat/about-us/policies/copyright',
+    'https://ec.europa.eu/eurostat/help/copyright-notice',
   ],
   [
     'capital-weather',
@@ -157,15 +164,19 @@ export type SourceId = (typeof definitions)[number][0];
 export function sourceConfigured(id: string) {
   return (
     config.MOCK_MODE ||
-    (id === 'polymarket'
-      ? config.PREDICTIONS_PROVIDER === 'polymarket'
-      : id === 'firms'
-        ? Boolean(config.FIRMS_MAP_KEY)
-        : id === 'opensky'
-          ? config.OPENSKY_LICENSED
-          : id === 'aisstream'
-            ? Boolean(config.AISSTREAM_KEY)
-            : true)
+    (id === 'market-data'
+      ? !marketEntitlementError()
+      : id === 'commodities' && config.MARKET_DATA_COMMERCIAL
+        ? false
+        : id === 'polymarket'
+          ? config.PREDICTIONS_PROVIDER === 'polymarket'
+          : id === 'firms'
+            ? Boolean(config.FIRMS_MAP_KEY)
+            : id === 'opensky'
+              ? config.OPENSKY_LICENSED
+              : id === 'aisstream'
+                ? Boolean(config.AISSTREAM_KEY)
+                : true)
   );
 }
 export async function seedSources() {
@@ -191,11 +202,13 @@ export async function seedSources() {
             ? {
                 available: false,
                 lastError:
-                  id === 'opensky'
-                    ? 'LICENSE_REQUIRED'
-                    : id === 'polymarket'
-                      ? 'SOURCE_NOT_SELECTED'
-                      : 'KEY_NOT_CONFIGURED',
+                  id === 'market-data' || id === 'commodities'
+                    ? 'MARKET_DISPLAY_LICENSE_REQUIRED'
+                    : id === 'opensky'
+                      ? 'LICENSE_REQUIRED'
+                      : id === 'polymarket'
+                        ? 'SOURCE_NOT_SELECTED'
+                        : 'KEY_NOT_CONFIGURED',
               }
             : {}),
         },

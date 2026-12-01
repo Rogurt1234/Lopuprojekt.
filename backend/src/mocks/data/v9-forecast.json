@@ -1,0 +1,362 @@
+{
+  "notice": "Fixtures are development examples, never measured forecast accuracy.",
+  "endpointFixtures": {
+    "GET /electricity/forecast": "forecast",
+    "GET /electricity/forecast/accuracy": "accuracy",
+    "GET /electricity/forecast/summary": "summary",
+    "GET /electricity/forecast/best-days": "bestDays",
+    "GET /me/forecast-settings": "settings",
+    "PUT /me/forecast-settings": "settings",
+    "GET /admin/forecast": "admin"
+  },
+  "streamFixtures": {
+    "electricity.forecast.updated": "stream"
+  },
+  "responses": {
+    "forecast": {
+      "area": "ee",
+      "unit": "EUR/MWh",
+      "timezone": "Europe/Tallinn",
+      "resolutionMinutes": null,
+      "modelVersion": "fixture-lightgbm-v9",
+      "engine": "lightgbm",
+      "generatedAt": "2026-12-01T08:00:00.000Z",
+      "available": true,
+      "slots": [
+        {
+          "from": "2026-12-02T00:00:00.000Z",
+          "to": "2026-12-02T01:00:00.000Z",
+          "p10": 20,
+          "p50": 45,
+          "p90": 90,
+          "finalCentsKwhP50": 11.5,
+          "confidence": "medium",
+          "source": "forecast",
+          "modelVersion": "fixture-lightgbm-v9"
+        },
+        {
+          "from": "2026-12-03T00:00:00.000Z",
+          "to": "2026-12-03T00:15:00.000Z",
+          "p10": 50,
+          "p50": 50,
+          "p90": 50,
+          "finalCentsKwhP50": 11.5,
+          "confidence": "high",
+          "source": "official",
+          "modelVersion": null
+        }
+      ],
+      "missingDates": [],
+      "warnings": ["MOCK_FIXTURE_NOT_BACKTEST_EVIDENCE"],
+      "updatedAt": "2026-12-01T08:00:00.000Z",
+      "stale": false
+    },
+    "accuracy": {
+      "area": "ee",
+      "unit": "EUR/MWh",
+      "modelVersion": "fixture-lightgbm-v9",
+      "evaluatedAt": "2026-12-01T08:00:00.000Z",
+      "period": {
+        "from": "2025-12-01",
+        "to": "2026-11-30"
+      },
+      "method": "walk-forward",
+      "originHourUtc": 8,
+      "weatherPolicy": "as-issued-only",
+      "metrics": [
+        {
+          "horizon": 1,
+          "samples": 8760,
+          "days": 365,
+          "mae": 18.2,
+          "rmse": 31.1,
+          "coverageP10P90": 0.81,
+          "cheapest3hHitRate": 0.3,
+          "yesterday": {
+            "mae": 27.8,
+            "rmse": 48.2,
+            "cheapest3hHitRate": 0.18
+          },
+          "lastWeek": {
+            "mae": 30.3,
+            "rmse": 51.4,
+            "cheapest3hHitRate": 0.15
+          },
+          "beatsBothBaselines": true,
+          "deployedEngine": "lightgbm"
+        },
+        {
+          "horizon": 2,
+          "samples": 8760,
+          "days": 365,
+          "mae": 18.2,
+          "rmse": 31.1,
+          "coverageP10P90": 0.81,
+          "cheapest3hHitRate": 0.3,
+          "yesterday": {
+            "mae": 27.8,
+            "rmse": 48.2,
+            "cheapest3hHitRate": 0.18
+          },
+          "lastWeek": {
+            "mae": 30.3,
+            "rmse": 51.4,
+            "cheapest3hHitRate": 0.15
+          },
+          "beatsBothBaselines": true,
+          "deployedEngine": "lightgbm"
+        },
+        {
+          "horizon": 3,
+          "samples": 8760,
+          "days": 365,
+          "mae": 18.2,
+          "rmse": 31.1,
+          "coverageP10P90": 0.81,
+          "cheapest3hHitRate": 0.3,
+          "yesterday": {
+            "mae": 27.8,
+            "rmse": 48.2,
+            "cheapest3hHitRate": 0.18
+          },
+          "lastWeek": {
+            "mae": 30.3,
+            "rmse": 51.4,
+            "cheapest3hHitRate": 0.15
+          },
+          "beatsBothBaselines": true,
+          "deployedEngine": "lightgbm"
+        },
+        {
+          "horizon": 4,
+          "samples": 8760,
+          "days": 365,
+          "mae": 18.2,
+          "rmse": 31.1,
+          "coverageP10P90": 0.81,
+          "cheapest3hHitRate": 0.3,
+          "yesterday": {
+            "mae": 27.8,
+            "rmse": 48.2,
+            "cheapest3hHitRate": 0.18
+          },
+          "lastWeek": {
+            "mae": 30.3,
+            "rmse": 51.4,
+            "cheapest3hHitRate": 0.15
+          },
+          "beatsBothBaselines": true,
+          "deployedEngine": "lightgbm"
+        },
+        {
+          "horizon": 5,
+          "samples": 8760,
+          "days": 365,
+          "mae": 18.2,
+          "rmse": 31.1,
+          "coverageP10P90": 0.81,
+          "cheapest3hHitRate": 0.3,
+          "yesterday": {
+            "mae": 27.8,
+            "rmse": 48.2,
+            "cheapest3hHitRate": 0.18
+          },
+          "lastWeek": {
+            "mae": 30.3,
+            "rmse": 51.4,
+            "cheapest3hHitRate": 0.15
+          },
+          "beatsBothBaselines": true,
+          "deployedEngine": "lightgbm"
+        },
+        {
+          "horizon": 6,
+          "samples": 8760,
+          "days": 365,
+          "mae": 18.2,
+          "rmse": 31.1,
+          "coverageP10P90": 0.81,
+          "cheapest3hHitRate": 0.3,
+          "yesterday": {
+            "mae": 27.8,
+            "rmse": 48.2,
+            "cheapest3hHitRate": 0.18
+          },
+          "lastWeek": {
+            "mae": 30.3,
+            "rmse": 51.4,
+            "cheapest3hHitRate": 0.15
+          },
+          "beatsBothBaselines": true,
+          "deployedEngine": "lightgbm"
+        },
+        {
+          "horizon": 7,
+          "samples": 8760,
+          "days": 365,
+          "mae": 18.2,
+          "rmse": 31.1,
+          "coverageP10P90": 0.81,
+          "cheapest3hHitRate": 0.3,
+          "yesterday": {
+            "mae": 27.8,
+            "rmse": 48.2,
+            "cheapest3hHitRate": 0.18
+          },
+          "lastWeek": {
+            "mae": 30.3,
+            "rmse": 51.4,
+            "cheapest3hHitRate": 0.15
+          },
+          "beatsBothBaselines": true,
+          "deployedEngine": "lightgbm"
+        }
+      ],
+      "available": true,
+      "warnings": ["MOCK_FIXTURE_NOT_BACKTEST_EVIDENCE"],
+      "updatedAt": "2026-12-01T08:00:00.000Z",
+      "stale": false
+    },
+    "summary": {
+      "language": "et",
+      "days": [
+        {
+          "date": "2026-12-02",
+          "source": "forecast",
+          "avgSpotEurMwh": 45,
+          "avgFinalCentsKwh": 11.5,
+          "minFinalCentsKwh": 9,
+          "maxFinalCentsKwh": 18,
+          "confidence": "medium",
+          "outlook": "cheap",
+          "text": "Kolmapäeva prognoos: keskmiselt ligikaudu 11,5 s/kWh; ebakindlus keskmine."
+        }
+      ],
+      "modelVersion": "fixture-lightgbm-v9",
+      "generatedAt": "2026-12-01T08:00:00.000Z",
+      "available": true,
+      "warnings": [],
+      "updatedAt": "2026-12-01T08:00:00.000Z",
+      "stale": false
+    },
+    "bestDays": {
+      "windows": [
+        {
+          "date": "2026-12-02",
+          "from": "2026-12-02T00:00:00.000Z",
+          "to": "2026-12-02T03:00:00.000Z",
+          "hours": 3,
+          "kwh": 6,
+          "avgFinalCentsKwhP50": 11.5,
+          "costEurP50": 0.69,
+          "costEurP10": 0.5,
+          "costEurP90": 1.04,
+          "source": "forecast",
+          "confidence": "medium"
+        }
+      ],
+      "modelVersion": "fixture-lightgbm-v9",
+      "generatedAt": "2026-12-01T08:00:00.000Z",
+      "available": true,
+      "warnings": [],
+      "updatedAt": "2026-12-01T08:00:00.000Z",
+      "stale": false
+    },
+    "settings": {
+      "settings": {
+        "notifyChanges": false,
+        "minChangeCentsKwh": 2,
+        "minChangePercent": 25
+      },
+      "updatedAt": "2026-12-01T08:00:00.000Z",
+      "stale": false
+    },
+    "admin": {
+      "sources": [
+        {
+          "id": "elering-prices",
+          "name": "Elering prices",
+          "configured": true,
+          "available": true,
+          "lastAttemptAt": "2026-12-01T08:00:00.000Z",
+          "lastSuccessAt": "2026-12-01T08:00:00.000Z",
+          "lastError": null,
+          "attribution": "Elering / Nord Pool",
+          "licenseUrl": "https://dashboard.elering.ee/",
+          "gaps": []
+        }
+      ],
+      "datasets": [
+        {
+          "kind": "price",
+          "area": "EE",
+          "rows": 26280,
+          "from": "2023-12-01T00:00:00.000Z",
+          "to": "2026-12-01T00:00:00.000Z"
+        }
+      ],
+      "models": [
+        {
+          "version": "fixture-lightgbm-v9",
+          "status": "active",
+          "createdAt": "2026-12-01T08:00:00.000Z",
+          "trainedThrough": "2026-11-30T00:00:00.000Z",
+          "reason": null
+        }
+      ],
+      "runs": [
+        {
+          "id": "fixture-backfill",
+          "kind": "backfill",
+          "status": "success",
+          "startedAt": "2026-12-01T08:00:00.000Z",
+          "finishedAt": "2026-12-01T08:00:00.000Z",
+          "error": null
+        }
+      ],
+      "updatedAt": "2026-12-01T08:00:00.000Z",
+      "stale": false
+    },
+    "stream": {
+      "area": "ee",
+      "modelVersion": "fixture-lightgbm-v9",
+      "generatedAt": "2026-12-01T08:00:00.000Z",
+      "dates": ["2026-12-02"],
+      "updatedAt": "2026-12-01T08:00:00.000Z",
+      "stale": false
+    },
+    "automationParams": {
+      "planning": "deadline",
+      "deadline": "2026-12-04T20:00:00.000Z",
+      "allowForecast": true
+    },
+    "scheduleAdditions": {
+      "basis": "forecast",
+      "tentative": true,
+      "deadline": "2026-12-04T20:00:00.000Z",
+      "modelVersion": "fixture-lightgbm-v9"
+    },
+    "notification": {
+      "type": "forecast",
+      "data": {
+        "date": "2026-12-02",
+        "previousFinalCentsKwh": 8,
+        "currentFinalCentsKwh": 11.5,
+        "changePercent": 43.75,
+        "suggestedWindow": {
+          "date": "2026-12-02",
+          "from": "2026-12-02T00:00:00.000Z",
+          "to": "2026-12-02T03:00:00.000Z",
+          "hours": 3,
+          "kwh": 6,
+          "avgFinalCentsKwhP50": 11.5,
+          "costEurP50": 0.69,
+          "costEurP10": 0.5,
+          "costEurP90": 1.04,
+          "source": "forecast",
+          "confidence": "medium"
+        }
+      }
+    }
+  }
+}

@@ -1,4 +1,111 @@
-# Hommik API contract v8
+# Hommik API contract v9
+
+## v9: Estonian electricity forecasts
+
+Recorded before v9 fixtures and implementation. Existing v8 paths remain valid. All new public JSON responses include `updatedAt:Timestamp` and `stale:boolean`, and use the existing error envelope/status rules. Forecasts are estimates, never market publications. Prices and uncertainty are spot EUR/MWh excluding VAT unless a field explicitly says final cents/kWh. No forecast fixture or synthetic training observation is served in real mode.
+
+```ts
+type ForecastSlot = {
+  from: Timestamp;
+  to: Timestamp;
+  p10: number;
+  p50: number;
+  p90: number;
+  finalCentsKwhP50: number;
+  confidence: "high" | "medium" | "low";
+  source: "official" | "forecast";
+  modelVersion: string | null;
+};
+type ForecastData = {
+  area: "ee";
+  unit: "EUR/MWh";
+  timezone: "Europe/Tallinn";
+  resolutionMinutes: 15 | 60 | null;
+  modelVersion: string | null;
+  engine: "lightgbm" | "baseline" | "mixed" | "unavailable";
+  generatedAt: Timestamp | null;
+  available: boolean;
+  slots: ForecastSlot[];
+  missingDates: Date[];
+  warnings: string[];
+  updatedAt: Timestamp;
+  stale: boolean;
+};
+type ForecastMetric = {
+  horizon: number; // D+1 .. D+7, 1..7
+  samples: number;
+  days: number;
+  mae: number | null;
+  rmse: number | null;
+  coverageP10P90: number | null; // fraction, not percent
+  cheapest3hHitRate: number | null; // exact start of the spot-price window; ties count
+  yesterday: {
+    mae: number | null;
+    rmse: number | null;
+    cheapest3hHitRate: number | null;
+  };
+  lastWeek: {
+    mae: number | null;
+    rmse: number | null;
+    cheapest3hHitRate: number | null;
+  };
+  beatsBothBaselines: boolean;
+  deployedEngine: "lightgbm" | "baseline" | "unavailable";
+};
+type ForecastDay = {
+  date: Date;
+  source: "official" | "forecast" | "mixed";
+  avgSpotEurMwh: number;
+  avgFinalCentsKwh: number;
+  minFinalCentsKwh: number;
+  maxFinalCentsKwh: number;
+  confidence: "high" | "medium" | "low";
+  outlook: "cheap" | "typical" | "expensive";
+  text: string;
+};
+type ForecastWindow = {
+  date: Date;
+  from: Timestamp;
+  to: Timestamp;
+  hours: number;
+  kwh: number | null;
+  avgFinalCentsKwhP50: number;
+  costEurP50: number | null;
+  costEurP10: number | null;
+  costEurP90: number | null;
+  source: "official" | "forecast" | "mixed";
+  confidence: "high" | "medium" | "low";
+};
+type ForecastSettings = {
+  notifyChanges: boolean;
+  minChangeCentsKwh: number;
+  minChangePercent: number;
+};
+```
+
+- `GET /electricity/forecast?days=7` → `ForecastData`. `days` is 1–7 (default 7), covering the next N complete Tallinn calendar days, D+1 through D+N. Published official prices always replace overlapping forecast intervals, including corrections and 15-minute slots. Official slots have p10=p50=p90, high confidence and null modelVersion. Forecast slots are hourly; `resolutionMinutes:null` means mixed resolution. No interpolation creates extra market observations. Fixed contracts and dated network/fee/VAT rows use the same pricing implementation as `/electricity`. Missing dated tariffs return 503 `TARIFF_UNAVAILABLE` rather than an invented final price.
+- `GET /electricity/forecast/accuracy` → `{area:'ee',unit:'EUR/MWh',modelVersion:string|null,evaluatedAt:Timestamp|null,period:{from:Date,to:Date}|null,method:'walk-forward',originHourUtc:8,weatherPolicy:'as-issued-only',metrics:ForecastMetric[],available:boolean,warnings:string[],updatedAt,stale}`. All seven horizon rows are present; unavailable metrics are null with zero samples. Training ends before each forecast origin; labels are excluded until their publication time. The “yesterday” baseline recursively repeats the latest already-published local-day profile when target-minus-one-day is not yet known. “Last week” uses only already-published prices and a documented local-hour/DST match. These restrictions apply equally to both baselines and the model. Window scores use elapsed three-hour windows inside the target calendar day; 23/25-hour days are retained. The metric compares spot windows to avoid depending on a user's historical tariffs.
+- `GET /electricity/forecast/summary?language=et\|en\|ru&days=7` → `{language:'et'|'en'|'ru',days:ForecastDay[],modelVersion:string|null,generatedAt:Timestamp|null,available:boolean,warnings:string[],updatedAt,stale}`. Language defaults to the account preference, then et. Duration-weighted daily prices use the user's final tariff. Outlook compares complete days against their duration-weighted seven-day median: cheap ≤80%, expensive ≥120%, otherwise typical; when the median is nonpositive use an absolute 2 c/kWh difference instead. Text templates cite date, average, forecast/official status and uncertainty. Partial days are omitted, never presented as daily averages.
+- `GET /electricity/forecast/best-days?hours=3&kwh=` → `{windows:ForecastWindow[],modelVersion:string|null,generatedAt:Timestamp|null,available:boolean,warnings:string[],updatedAt,stale}`. Hours are 0.25–24 in 0.25 increments; kwh, if provided, is >0 and ≤1000. Returns at most one complete consecutive window per day over D+1..D+7, sorted by P50 final cost, then time. Negative prices remain negative. Cost assumes uniformly distributed stated kWh across the selected elapsed duration; interval bounds are scenario sums, not a joint 80% cost guarantee. Missing data breaks a window.
+- `GET /me/forecast-settings` → `{settings:ForecastSettings,updatedAt,stale}`; login required. Defaults: notifications false, minimum absolute change 2 c/kWh, minimum relative change 25%.
+- `PUT /me/forecast-settings` → same response; partial strict settings body, notifyChanges boolean, minChangeCentsKwh 0.1–100, minChangePercent 1–500; login required. Significant changes require both thresholds against the previous stored complete-day forecast. Compare the same future date, final package and model snapshot; publish at most one owner-private notification per date/direction/day, respect push quiet hours, and never notify from stale forecasts. Notification type additionally accepts `forecast`; data is `{date,previousFinalCentsKwh,currentFinalCentsKwh,changePercent,suggestedWindow:ForecastWindow|null}`. No change alert is sent by default.
+- `GET /admin/forecast` → `{sources:{id,name,configured,available,lastAttemptAt:Timestamp|null,lastSuccessAt:Timestamp|null,lastError:string|null,attribution,licenseUrl,gaps:string[]}[],datasets:{kind,area,rows,from:Timestamp|null,to:Timestamp|null}[],models:{version,status:'candidate'|'active'|'rejected'|'retired',createdAt,trainedThrough:Timestamp|null,reason:string|null}[],runs:{id,kind,status,startedAt,finishedAt:Timestamp|null,error:string|null}[],updatedAt,stale}`; verified administrator required. Provider credentials, training rows and artifact paths are never returned.
+
+Existing automation POST/PATCH/GET shapes add these **optional input/defaulted output** params: `planning:'daily'|'deadline'` (default daily), `deadline:Timestamp|null` (default null), and `allowForecast:boolean` (default false). A deadline is required for deadline planning, must be in the next seven days, and is only accepted for `charge`/`cheapest_hours`. Duration/kWh becomes a single remaining task up to the deadline, rather than a repeated daily task; completion counts measured ON minutes since rule creation (or since the most recent deadline/target edit). Existing daily minimum-ON and continuous-runtime safety constraints still apply. Forecasts can reserve a future plan only when allowForecast=true. Execution requires fresh official prices for the current interval; an unpublished/stale interval cannot switch a load ON. Manual OFF and runtime cutoffs remain available independently. When official prices arrive or forecast/model/tariffs change, replace the tentative plan before execution. `/me/automations/:id/schedule?date=` retains its response and additionally returns `basis:'official'|'forecast'|'mixed'|'unavailable'`, `tentative:boolean`, `deadline:Timestamp|null` and `modelVersion:string|null`. The default date for deadline rules is the Tallinn start date of the task window; an explicit date filters the displayed intervals of that one task without duplicating its energy target. Existing action history and measured savings remain actual measurements, never projections.
+
+Device scene type adds `electricity-week`. Its data is exactly the forecast summary response; it uses the electricity feature permission and is skipped when no complete day is available. The scene catalog/default scene list accepts the new type. Existing stored scene settings remain valid; no firmware UI is written by the backend. The existing private `/stream` schema adds `electricity.forecast.updated` with `{area:'ee',modelVersion:string|null,generatedAt:Timestamp,dates:Date[],updatedAt,stale:false}`; it is public market information, contains no user's final tariffs and supports the existing durable reconnect cursor.
+
+The Python service is internal, binds to 127.0.0.1 by default, and uses `FORECAST_SERVICE_TOKEN` for every data/train/predict route. Node calls only configured `FORECAST_SERVICE_URL`; clients cannot override it. `/health` is liveness; `/ready` reports loaded artifact state without data/secrets. The internal API is documented in `/forecast/README.md` and its own FastAPI OpenAPI, not exposed by the public reverse proxy. Inference, jobs and collection have bounded timeouts/retries/circuit state. Candidate artifacts are immutable and versioned. Weekly retraining cannot replace an active horizon unless held-out last-30-day MAE and RMSE do not regress, and the walk-forward candidate beats both baselines for that horizon. Otherwise keep the previous qualifying version or use the validated better baseline, explicitly labeled baseline. Missing evaluation never promotes a model. Quantiles are monotonic, calibrated from strictly prior residuals, and confidence is low for baseline/unsupported or poorly covered horizons; official prices are not uncertain forecasts.
+
+### v9 data provenance and pre-implementation verification
+
+Checked 2026-12-01: Elering `/api/nps/price` returned actual December 2023 EE/FI/LV/LT prices, and `/api/system/with-plan` returned historical Estonian production/consumption/renewable/solar fields. Elering's live OpenAPI at `/v3/api-docs` documents border capacity and physical-flow endpoints. Preserve Elering/Nord Pool attribution and original usage rights; no resale license is claimed. Missing production subtypes stay null: total renewable is not relabeled wind and residual fossil is not relabeled oil shale. Historical actual measurements are stored separately and cannot masquerade as an as-issued forecast.
+
+Energy-Charts SE1/SE3 endpoints returned HTTP 200 **with a response-specific license prohibiting external/commercial use of raw or derived price data**. They are excluded from public forecasts, despite the API's general CC BY notice. Swedish zones use ENTSO-E only when `ENTSOE_TOKEN` is configured; no token is currently available. Fingrid requires a free `FINGRID_API_KEY` header, limited to one request per two seconds / 10,000 per day; no key is currently available. Adapters remain explicitly unverified/unavailable until authenticated reads succeed; they cannot be advertised as complete coverage. ENTSO-E/Fingrid credentials never enter logs, URLs returned to users or client responses. [Fingrid license/credit](https://data.fingrid.fi/en/about): CC BY 4.0, “Source Fingrid / data.fingrid.fi”. [API instructions](https://data.fingrid.fi/en/instructions).
+
+Open-Meteo's historical weather and single-run endpoints returned temperature, wind at 100m, solar radiation and cloud cover. [Single-run documentation](https://open-meteo.com/en/docs/single-runs-api) distinguishes March 2024 ECMWF reconstructed hindcasts from original archives beginning April 2026 for most models. A hindcast is **not** accepted as an original historical forecast in the no-leakage backtest. The twelve-month benchmark can qualify a price/calendar-only model; weather-enhanced candidates require proven run availability and are evaluated only for supported dates. Observed/reanalysis weather is backfilled for research but excluded from future-target feature columns. A dataset row records observed/valid time, run initialization, conservative availableAt and provenance. No zero imputation hides absent sources. Ten fixed points span EE/FI/LV/LT; archive gaps are exposed. [Open-Meteo terms](https://open-meteo.com/en/terms) require attribution/CC BY 4.0 and restrict the hosted free API to noncommercial use; a commercial product needs separately permitted access. Backfill budgets honor weighted API-call limits and resume from committed checkpoints.
+
+Calendar features are deterministic local-time EE/FI holidays/hour/weekday/DST and stored with the collected data. Public capacity snapshots are only available as of retrieval unless an original issue time is verified; current capacity must not be copied backward into a backtest. Unverifiable Estlink maintenance histories and free reusable historical TTF/carbon series are recorded as gaps and excluded rather than invented. Three-year collection is resumable and its actual row/date coverage appears in `/admin/forecast` and `FORECAST.md`; missing providers are never marked backfilled. Forecast outputs and reports name the data interval and model actually evaluated.
 
 ## v8 phase 1: hardening and operations
 

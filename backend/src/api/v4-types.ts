@@ -131,9 +131,23 @@ export const notificationSchema = strict({
   severity: z.number().min(0).max(100).nullable(),
   data: jsonObject.nullable(),
 });
-export const alertTypeSchema = z.enum(['layer', 'country', 'keyword', 'interconnector', 'price']);
+export const alertTypeSchema = z.enum([
+  'layer',
+  'country',
+  'keyword',
+  'interconnector',
+  'electricity',
+  'price',
+]);
 export const connectorIdSchema = z.enum(['estlink-1', 'estlink-2', 'ee-lv']);
 export const ruleInputSchema = z.discriminatedUnion('type', [
+  strict({
+    type: z.literal('electricity'),
+    params: strict({
+      direction: z.enum(['above', 'below']),
+      threshold: z.number().min(-1000).max(1e6),
+    }),
+  }),
   strict({
     type: z.literal('layer'),
     params: strict({ layer: layerIdSchema, bbox: bboxSchema.optional() }),

@@ -60,6 +60,7 @@
       "favouriteStops": []
     },
     "notifications": {
+      "emailEnabled": false,
       "electricityBelowCents": null,
       "electricityAboveCents": null,
       "breakingMinImportance": null,
@@ -260,6 +261,7 @@
         "favouriteStops": []
       },
       "notifications": {
+        "emailEnabled": false,
         "electricityBelowCents": null,
         "electricityAboveCents": null,
         "breakingMinImportance": null,

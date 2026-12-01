@@ -65,6 +65,7 @@ export async function defaultPreferences(): Promise<PreferencesDocument> {
     },
     transport: { favouriteStops: [] },
     notifications: {
+      emailEnabled: false,
       electricityBelowCents: null,
       electricityAboveCents: null,
       breakingMinImportance: null,

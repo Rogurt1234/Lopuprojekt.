@@ -185,7 +185,7 @@ export async function evaluateReminders(now = new Date()) {
           config.MOCK_MODE ? 'fixture' : 'real',
           notification.userId,
         );
-        if (!config.MOCK_MODE) await deliverNotification(notification);
+        await deliverNotification(notification);
       }
     }
   }

@@ -618,7 +618,11 @@ export const endpoints: Endpoint[] = [
     method: 'get',
     path: '/me/notifications',
     auth: true,
-    response: object({ notifications: z.array(notification), ...meta }),
+    response: object({
+      notifications: z.array(notification),
+      unreadCount: number.int().nonnegative(),
+      ...meta,
+    }),
   },
   {
     method: 'patch',

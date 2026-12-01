@@ -846,6 +846,7 @@ model PriceAlert {
 }
 
 model Notification {
+  deliveries NotificationDelivery[]
   id String @id @default(cuid())
   userId String
   alertId String?
@@ -865,6 +866,16 @@ model Notification {
   alert PriceAlert? @relation(fields:[alertId],references:[id],onDelete:SetNull)
   @@unique([alertId,deliveryDate])
   @@index([userId,createdAt])
+}
+
+model NotificationDelivery {
+  notificationId String @id
+  status String @default("queued")
+  attempts Int @default(0)
+  nextAttemptAt DateTime @default(now())
+  completedAt DateTime?
+  notification Notification @relation(fields:[notificationId],references:[id],onDelete:Cascade)
+  @@index([status,nextAttemptAt])
 }
 
 model PushSubscription {

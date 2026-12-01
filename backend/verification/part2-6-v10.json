@@ -1,0 +1,8 @@
+{
+  "part": "2.6",
+  "contract": "v10",
+  "sqlite": { "passed": 61, "skipped": 1, "failed": 0 },
+  "postgresql": { "version": 17, "passed": 9, "failed": 0 },
+  "outboundRealMessagesSent": 0,
+  "fullPartTwoQualificationComplete": false
+}

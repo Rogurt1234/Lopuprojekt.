@@ -13,7 +13,12 @@ import { transportStops } from '../services/transport.js';
 import { normalizeTitle } from '../lib/news-normalization.js';
 import { categorySchema } from '../validation.js';
 import { canonicalCategory } from '../lib/news-categories.js';
-import { serializeNotification } from '../services/notifications.js';
+import {
+  serializeNotification,
+  unreadCount,
+  readNotification,
+  publishUnread,
+} from '../services/notifications.js';
 export const personalRouter = Router();
 personalRouter.use(requireUser);
 const filterShape = (filter: { id: string; kind: string; value: string; createdAt: Date }) => ({
@@ -118,6 +123,7 @@ personalRouter.delete('/alerts/:id', async (req, res) => {
 });
 personalRouter.get('/notifications', async (req, res) => {
   res.json({
+    unreadCount: await unreadCount(req.user!.id),
     updatedAt: new Date().toISOString(),
     stale: false,
     notifications: (
@@ -135,13 +141,17 @@ personalRouter.patch('/notifications/:id', async (req, res) => {
       where: { id: id(req.params.id), userId: req.user!.id },
     });
   if (!notification) throw new AppError(404, 'NOTIFICATION_NOT_FOUND', 'Notification not found.');
+  if (read) {
+    res.json({ notification: await readNotification(req.user!.id, notification.id) });
+    return;
+  }
+  const updated = await db.notification.update({
+    where: { id: notification.id },
+    data: { readAt: null },
+  });
+  await publishUnread(req.user!.id);
   res.json({
-    notification: notificationPublic(
-      await db.notification.update({
-        where: { id: notification.id },
-        data: { readAt: read ? new Date() : null },
-      }),
-    ),
+    notification: notificationPublic(updated),
   });
 });
 personalRouter.post('/push-subscriptions', async (req, res) => {

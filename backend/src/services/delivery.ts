@@ -16,10 +16,17 @@ export const pushEnabled = () =>
       !config.MOCK_MODE,
   );
 export async function deliverNotification(notification: {
+  id?: string;
+  type?: string;
   userId: string;
   title: string;
   body: string;
 }) {
+  if (notification.id) {
+    await (await import('./notifications.js')).publishUnread(notification.userId);
+    if (notification.type !== 'digest')
+      await (await import('./notification-email.js')).queueNotificationEmail(notification.id);
+  }
   if (!pushEnabled()) return;
   const preferences = await (await import('./preferences.js')).getPreferences(notification.userId),
     time = DateTime.now().setZone(preferences.location.timezone).toFormat('HH:mm'),

@@ -1,5 +1,11 @@
 # Hommik v10 frontend work
 
+## V10 — notifications and alert settings
+
+- Offer `electricity` rules with `{direction,threshold}` in final VAT-inclusive c/kWh; the legacy price/electricity form remains valid. Existing layer/country/keyword/interconnector/market-price editors use `/me/alert-rules` and its item paths.
+- Add opt-in `notifications.emailEnabled` to `/me/preferences`. Explain verified-email/SMTP requirements and quiet hours in the user's timezone. In-app messages remain immediate; push is suppressed and queued email waits until quiet hours end. Digest email has its own existing schedule.
+- Read `unreadCount` from `/me/notifications`, independently of its latest-100 array. Apply owner-private `notification.unread` snapshots from `/stream`, including the fresh snapshot after reconnect. Mark messages through `POST /me/notifications/:id/read` or the existing PATCH read/unread path. Never expose the account inbox on a paired screen through a device token.
+
 ## V10 — signals
 
 - Use `/signals/central-banks`, `/signals/commodities`, `/signals/macro?region=ee|eu` and `/signals/predictions`. Show rate ranges and official next-meeting dates; null means unpublished/unavailable. Preserve commodity currency/unit (wheat is US cents/bushel), observation dates and stale flags. Commercial mode can disable these development commodity sources.

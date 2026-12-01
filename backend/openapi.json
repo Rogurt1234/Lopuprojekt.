@@ -20977,6 +20977,7 @@
                         "notifications": {
                           "type": "object",
                           "properties": {
+                            "emailEnabled": { "default": false, "type": "boolean" },
                             "electricityBelowCents": {
                               "anyOf": [
                                 { "type": "number", "minimum": -100, "maximum": 1000 },
@@ -21025,6 +21026,7 @@
                             }
                           },
                           "required": [
+                            "emailEnabled",
                             "electricityBelowCents",
                             "electricityAboveCents",
                             "breakingMinImportance",
@@ -21566,6 +21568,7 @@
                         "notifications": {
                           "type": "object",
                           "properties": {
+                            "emailEnabled": { "default": false, "type": "boolean" },
                             "electricityBelowCents": {
                               "anyOf": [
                                 { "type": "number", "minimum": -100, "maximum": 1000 },
@@ -21614,6 +21617,7 @@
                             }
                           },
                           "required": [
+                            "emailEnabled",
                             "electricityBelowCents",
                             "electricityAboveCents",
                             "breakingMinImportance",
@@ -22137,6 +22141,7 @@
                         "notifications": {
                           "type": "object",
                           "properties": {
+                            "emailEnabled": { "default": false, "type": "boolean" },
                             "electricityBelowCents": {
                               "anyOf": [
                                 { "type": "number", "minimum": -100, "maximum": 1000 },
@@ -22185,6 +22190,7 @@
                             }
                           },
                           "required": [
+                            "emailEnabled",
                             "electricityBelowCents",
                             "electricityAboveCents",
                             "breakingMinImportance",
@@ -24129,6 +24135,7 @@
                         "notifications": {
                           "type": "object",
                           "properties": {
+                            "emailEnabled": { "default": false, "type": "boolean" },
                             "electricityBelowCents": {
                               "anyOf": [
                                 { "type": "number", "minimum": -100, "maximum": 1000 },
@@ -24177,6 +24184,7 @@
                             }
                           },
                           "required": [
+                            "emailEnabled",
                             "electricityBelowCents",
                             "electricityAboveCents",
                             "breakingMinImportance",
@@ -29493,7 +29501,14 @@
                           "id": { "type": "string" },
                           "type": {
                             "type": "string",
-                            "enum": ["layer", "country", "keyword", "interconnector", "price"]
+                            "enum": [
+                              "layer",
+                              "country",
+                              "keyword",
+                              "interconnector",
+                              "electricity",
+                              "price"
+                            ]
                           },
                           "params": {
                             "type": "object",
@@ -29620,7 +29635,14 @@
                 "properties": {
                   "type": {
                     "type": "string",
-                    "enum": ["layer", "country", "keyword", "interconnector", "price"]
+                    "enum": [
+                      "layer",
+                      "country",
+                      "keyword",
+                      "interconnector",
+                      "electricity",
+                      "price"
+                    ]
                   },
                   "params": {
                     "type": "object",
@@ -29651,7 +29673,14 @@
                         "id": { "type": "string" },
                         "type": {
                           "type": "string",
-                          "enum": ["layer", "country", "keyword", "interconnector", "price"]
+                          "enum": [
+                            "layer",
+                            "country",
+                            "keyword",
+                            "interconnector",
+                            "electricity",
+                            "price"
+                          ]
                         },
                         "params": {
                           "type": "object",
@@ -29771,7 +29800,14 @@
                 "properties": {
                   "type": {
                     "type": "string",
-                    "enum": ["layer", "country", "keyword", "interconnector", "price"]
+                    "enum": [
+                      "layer",
+                      "country",
+                      "keyword",
+                      "interconnector",
+                      "electricity",
+                      "price"
+                    ]
                   },
                   "params": {
                     "type": "object",
@@ -29803,7 +29839,14 @@
                         "id": { "type": "string" },
                         "type": {
                           "type": "string",
-                          "enum": ["layer", "country", "keyword", "interconnector", "price"]
+                          "enum": [
+                            "layer",
+                            "country",
+                            "keyword",
+                            "interconnector",
+                            "electricity",
+                            "price"
+                          ]
                         },
                         "params": {
                           "type": "object",
@@ -30004,7 +30047,14 @@
                 "properties": {
                   "type": {
                     "type": "string",
-                    "enum": ["layer", "country", "keyword", "interconnector", "price"]
+                    "enum": [
+                      "layer",
+                      "country",
+                      "keyword",
+                      "interconnector",
+                      "electricity",
+                      "price"
+                    ]
                   },
                   "params": {
                     "type": "object",
@@ -30034,7 +30084,14 @@
                         "id": { "type": "string" },
                         "type": {
                           "type": "string",
-                          "enum": ["layer", "country", "keyword", "interconnector", "price"]
+                          "enum": [
+                            "layer",
+                            "country",
+                            "keyword",
+                            "interconnector",
+                            "electricity",
+                            "price"
+                          ]
                         },
                         "params": {
                           "type": "object",
@@ -37541,6 +37598,7 @@
                     "notifications": {
                       "type": "object",
                       "properties": {
+                        "emailEnabled": { "default": false, "type": "boolean" },
                         "electricityBelowCents": {
                           "anyOf": [
                             { "type": "number", "minimum": -100, "maximum": 1000 },
@@ -37586,6 +37644,7 @@
                         }
                       },
                       "required": [
+                        "emailEnabled",
                         "electricityBelowCents",
                         "electricityAboveCents",
                         "breakingMinImportance",
@@ -38027,6 +38086,7 @@
                     "notifications": {
                       "type": "object",
                       "properties": {
+                        "emailEnabled": { "default": false, "type": "boolean" },
                         "electricityBelowCents": {
                           "anyOf": [
                             { "type": "number", "minimum": -100, "maximum": 1000 },
@@ -38072,6 +38132,7 @@
                         }
                       },
                       "required": [
+                        "emailEnabled",
                         "electricityBelowCents",
                         "electricityAboveCents",
                         "breakingMinImportance",
@@ -38943,6 +39004,7 @@
                         "additionalProperties": false
                       }
                     },
+                    "unreadCount": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
                     "updatedAt": {
                       "type": "string",
                       "format": "date-time",
@@ -38950,7 +39012,7 @@
                     },
                     "stale": { "type": "boolean" }
                   },
-                  "required": ["notifications", "updatedAt", "stale"],
+                  "required": ["notifications", "unreadCount", "updatedAt", "stale"],
                   "additionalProperties": false
                 }
               }

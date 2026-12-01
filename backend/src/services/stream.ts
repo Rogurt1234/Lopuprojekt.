@@ -117,6 +117,7 @@ export async function publishStream(
   if (
     [
       'alert.triggered',
+      'notification.unread',
       'home.updated',
       'automation.updated',
       'household.updated',
@@ -336,6 +337,14 @@ export async function serveStream(req: Request, res: Response, symbols: string[]
     replaying = false;
     for (const row of pending.sort((a, b) => a.id - b.id)) send(row);
     pending.length = 0;
+    if (req.user && !req.device && !closed) {
+      const unreadCount = await db.notification.count({
+        where: { userId: req.user.id, readAt: null },
+      });
+      res.write(
+        `event: notification.unread\ndata: ${JSON.stringify({ unreadCount, updatedAt: new Date().toISOString(), stale: false })}\n\n`,
+      );
+    }
     if (closed || res.writableEnded) return;
     heartbeat = setInterval(() => {
       if (Date.now() >= expires) {

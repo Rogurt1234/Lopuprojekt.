@@ -58,6 +58,7 @@ export const preferencesDocumentSchema = o({
   }),
   transport: o({ favouriteStops: strings }),
   notifications: o({
+    emailEnabled: z.boolean().default(false),
     electricityBelowCents: z.number().min(-100).max(1000).nullable(),
     electricityAboveCents: z.number().min(-100).max(1000).nullable(),
     breakingMinImportance: z.number().min(0).max(100).nullable(),

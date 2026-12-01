@@ -7,7 +7,6 @@ import { monitoredJob } from '../services/monitoring.js';
 import { refreshLayer, listLayers } from '../services/maps/layers.js';
 import { sourceConfigured } from '../services/maps/sources.js';
 import { purgeAis } from '../services/maps/ais.js';
-import { evaluateAlertRules } from '../services/alert-rules.js';
 import { interconnectors, grid } from '../services/maps/baltic.js';
 export async function ingestMapLayers() {
   const layers = [
@@ -79,7 +78,7 @@ export function startMapJobs() {
       () =>
         report('map-alerts', async () => {
           await Promise.all([interconnectors(), grid()]);
-          return evaluateAlertRules();
+          return;
         }),
       { noOverlap: true },
     ),

@@ -127,9 +127,9 @@ const normalized = (text: string) =>
 async function candidates(rule: AlertRule): Promise<RuleCandidate[]> {
   const parsed = await checkedParams(rule.type, rule.params),
     now = new Date();
-  if (parsed.type === 'price') {
+  if (parsed.type === 'price' || parsed.type === 'electricity') {
     const params = parsed.params;
-    if (params.kind === 'market') {
+    if ('kind' in params && params.kind === 'market') {
       const quote = await marketObservation(params.symbol);
       if (quote.stale) return [];
       return [

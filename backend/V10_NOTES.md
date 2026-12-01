@@ -148,6 +148,16 @@ Agent 7.1.0 coalesces refreshes, rejects overtaken feed responses, preserves usa
 
 Validation: 46 focused SQLite checks passed across the new display, clustering, existing v5–v7 and final-price suites; the new display/clustering suites passed 12 checks on PostgreSQL 17. Agent tests passed 36/36 and device checks covered 55 files with no hardware commands. Type checking, lint and build passed; OpenAPI was regenerated for the same 220 operations. Full Part 2 qualification follows all numbered Part 2 items, as requested.
 
+## Part 2.6 completed
+
+Fixed alert scheduling coupled to MAP_JOBS_ENABLED: rule evaluation is now an independent five-minute core job, including electricity/keyword rules when map ingestion is off. Added the explicit `electricity` alias with validated final-price thresholds while preserving legacy price/electricity rules. Both use the shared personalized final-price service and existing idempotent matches.
+
+Added opt-in alert email and a durable, leased notification-delivery table with SQLite/PostgreSQL migrations. Verified email, SMTP, current preference and read state are checked; quiet hours delay email, retries stop after five attempts, and account/notification deletion cascades. Stable Message-ID limits but cannot eliminate SMTP ambiguity. Queued market messages pass the current licensing sanitizer before delivery. Push retains quiet-hour suppression; in-app messages remain immediate. No actual SMTP/Web Push messages were sent during verification.
+
+Inbox responses now count all unread records beyond the 100-message display cap. Creation and both read/unread routes publish private durable unread updates; reconnect ends with a fresh current count. Devices/anonymous streams do not receive account counts. Existing digest/reminder in-app creation now updates counts too. Explicit fixtures and generated OpenAPI match v10.
+
+Validation: SQLite 61 passed/one PostgreSQL-only advisory-lock test skipped across notification, delivery, v4 API and SSE/order suites; PostgreSQL 17 passed all nine notification/order tests, including the advisory lock. Regressions cover explicit rules/idempotence, invalid thresholds, ownership, 105 unread records, read/unread, verified opt-in, quiet boundaries across both Tallinn DST transitions, bounded retries/cancellation/cascade and reconnect snapshots. Lint/type checking/build passed. Full Part 2 qualification follows the remaining items.
+
 ## Part 2.5 completed
 
 The requested seven-day forecast and HA/Shelly automation backend is already implemented in v9/v8. Verified the running real API: health, forecast and accuracy returned HTTP 200; the active version remained `lgbm-20261201T151505Z-4c21589f61`, with 243 future/official slots at capture and no stale flag. Existing explicit fixtures cover the same endpoints. The rejected weather candidate was not promoted, and no training or real relay command was requested for this verification.

@@ -133,7 +133,10 @@ export async function buildDailyDigests() {
           });
         }),
       );
-      if (notification && schedule.channel === 'push') await deliverNotification(notification);
+      if (notification) {
+        if (schedule.channel === 'push') await deliverNotification(notification);
+        else await (await import('./notifications.js')).publishUnread(user.id);
+      }
     }
   }
 }

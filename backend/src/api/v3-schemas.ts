@@ -62,6 +62,11 @@ export const electricityPublishedSchema = object({
   stale: z.literal(false),
 });
 export const streamSchemas = {
+  'notification.unread': object({
+    unreadCount: num.int().nonnegative(),
+    updatedAt: time,
+    stale: z.literal(false),
+  }),
   'electricity.forecast.updated': forecastUpdatedSchema,
   'positions.updated': object({
     layer: z.enum(['ships', 'flights']),

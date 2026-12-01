@@ -63,6 +63,19 @@ export const featureSchema = strict({
   }),
 });
 export type GeoFeature = z.infer<typeof featureSchema>;
+export const layerUnavailableReasonSchema = strict({
+  sourceId: z.string(),
+  code: z.enum([
+    'KEY_NOT_CONFIGURED',
+    'LICENSE_REQUIRED',
+    'NOT_FETCHED',
+    'UPSTREAM_FAILED',
+    'SOURCE_NOT_SELECTED',
+  ]),
+  message_et: z.string(),
+  message_en: z.string(),
+  message_ru: z.string(),
+});
 export const collectionSchema = strict({
   type: z.literal('FeatureCollection'),
   features: z.array(featureSchema),
@@ -75,6 +88,7 @@ export const collectionSchema = strict({
   coverage: strict({ earliest: timestamp.nullable(), latest: timestamp.nullable() }),
   ...sectionMeta,
   attribution: z.string(),
+  unavailableReasons: z.array(layerUnavailableReasonSchema),
   rendering: strict({
     zoom: z.number(),
     mode: z.enum(['grid', 'features']),
@@ -86,11 +100,13 @@ export const layerSchema = strict({
   id: layerIdSchema,
   name_et: z.string(),
   name_en: z.string(),
+  name_ru: z.string(),
   category: z.string(),
   updateInterval: z.number().int().nonnegative(),
   attribution: z.string(),
   available: z.boolean(),
   sourceIds: z.array(z.string()),
+  unavailableReasons: z.array(layerUnavailableReasonSchema),
 });
 export const notificationSchema = strict({
   id: z.string(),

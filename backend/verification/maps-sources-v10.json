@@ -1,0 +1,144 @@
+{
+  "verifiedAt": "2026-12-01T18:46:44.708Z",
+  "results": [
+    {
+      "source": "usgs",
+      "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson",
+      "status": 200,
+      "ok": true,
+      "shape": [
+        "type",
+        "metadata",
+        "features",
+        "bbox"
+      ],
+      "items": 240
+    },
+    {
+      "source": "eonet",
+      "url": "https://eonet.gsfc.nasa.gov/api/v3/events?status=open&limit=5",
+      "status": 200,
+      "ok": true,
+      "shape": [
+        "title",
+        "description",
+        "link",
+        "events"
+      ],
+      "items": 5
+    },
+    {
+      "source": "gdacs",
+      "url": "https://www.gdacs.org/gdacsapi/api/events/geteventlist/MAP?eventtype=EQ",
+      "status": 200,
+      "ok": true,
+      "shape": [
+        "type",
+        "features",
+        "bbox"
+      ],
+      "items": 12
+    },
+    {
+      "source": "firms-documentation",
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/",
+      "status": 200,
+      "ok": true,
+      "shape": "string",
+      "items": null
+    },
+    {
+      "source": "gdelt",
+      "url": "https://data.gdeltproject.org/gdeltv2/lastupdate.txt",
+      "status": 200,
+      "ok": true,
+      "shape": "string",
+      "items": null
+    },
+    {
+      "source": "weather-ee",
+      "url": "https://www.ilmateenistus.ee/ilma_andmed/xml/hoiatus.php",
+      "status": 200,
+      "ok": true,
+      "shape": "string",
+      "items": null
+    },
+    {
+      "source": "meteoalarm",
+      "url": "https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-estonia",
+      "status": 200,
+      "ok": true,
+      "shape": "string",
+      "items": null
+    },
+    {
+      "source": "opensky",
+      "url": "https://opensky-network.org/api/states/all",
+      "status": 200,
+      "ok": true,
+      "shape": [
+        "time",
+        "states"
+      ],
+      "items": 11546
+    },
+    {
+      "source": "ais-documentation",
+      "url": "https://aisstream.io/documentation",
+      "status": 200,
+      "ok": true,
+      "shape": "string",
+      "items": null
+    },
+    {
+      "source": "elering-flows",
+      "url": "https://dashboard.elering.ee/api/transmission/cross-border/latest",
+      "status": 200,
+      "ok": true,
+      "shape": [
+        "success",
+        "data"
+      ],
+      "items": null
+    },
+    {
+      "source": "elering-grid",
+      "url": "https://dashboard.elering.ee/api/system/with-plan?start=2026-12-01T16:46:42.530Z&end=2026-12-01T18:46:42.530Z",
+      "status": 200,
+      "ok": true,
+      "shape": [
+        "success",
+        "data"
+      ],
+      "items": null
+    },
+    {
+      "source": "elering-fi-capacity",
+      "url": "https://dashboard.elering.ee/api/transmission/cross-border-capacity/fi?start=2026-12-01T16:46:42.530Z&end=2026-12-01T18:46:42.530Z",
+      "status": 200,
+      "ok": true,
+      "shape": [
+        "success",
+        "data"
+      ],
+      "items": null
+    },
+    {
+      "source": "elering-lv-capacity",
+      "url": "https://dashboard.elering.ee/api/transmission/cross-border-capacity/lv?start=2026-12-01T16:46:42.530Z&end=2026-12-01T18:46:42.530Z",
+      "status": 200,
+      "ok": true,
+      "shape": [
+        "success",
+        "data"
+      ],
+      "items": null
+    }
+  ],
+  "credentialedGaps": [
+    "FIRMS active detections: MAP_KEY missing",
+    "AIS live positions: key missing",
+    "OpenSky public payload shape is not operational redistribution permission"
+  ],
+  "staticSources": "Cited operator reference facts, OpenStreetMap, Natural Earth and GeoNames; no new geometry source introduced"
+}

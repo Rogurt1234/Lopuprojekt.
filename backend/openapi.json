@@ -23553,6 +23553,7 @@
                           },
                           "name_et": { "type": "string" },
                           "name_en": { "type": "string" },
+                          "name_ru": { "type": "string" },
                           "category": { "type": "string" },
                           "updateInterval": {
                             "type": "integer",
@@ -23561,17 +23562,49 @@
                           },
                           "attribution": { "type": "string" },
                           "available": { "type": "boolean" },
-                          "sourceIds": { "type": "array", "items": { "type": "string" } }
+                          "sourceIds": { "type": "array", "items": { "type": "string" } },
+                          "unavailableReasons": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "sourceId": { "type": "string" },
+                                "code": {
+                                  "type": "string",
+                                  "enum": [
+                                    "KEY_NOT_CONFIGURED",
+                                    "LICENSE_REQUIRED",
+                                    "NOT_FETCHED",
+                                    "UPSTREAM_FAILED",
+                                    "SOURCE_NOT_SELECTED"
+                                  ]
+                                },
+                                "message_et": { "type": "string" },
+                                "message_en": { "type": "string" },
+                                "message_ru": { "type": "string" }
+                              },
+                              "required": [
+                                "sourceId",
+                                "code",
+                                "message_et",
+                                "message_en",
+                                "message_ru"
+                              ],
+                              "additionalProperties": false
+                            }
+                          }
                         },
                         "required": [
                           "id",
                           "name_et",
                           "name_en",
+                          "name_ru",
                           "category",
                           "updateInterval",
                           "attribution",
                           "available",
-                          "sourceIds"
+                          "sourceIds",
+                          "unavailableReasons"
                         ],
                         "additionalProperties": false
                       }
@@ -26305,6 +26338,7 @@
                           },
                           "name_et": { "type": "string" },
                           "name_en": { "type": "string" },
+                          "name_ru": { "type": "string" },
                           "category": { "type": "string" },
                           "updateInterval": {
                             "type": "integer",
@@ -26313,17 +26347,49 @@
                           },
                           "attribution": { "type": "string" },
                           "available": { "type": "boolean" },
-                          "sourceIds": { "type": "array", "items": { "type": "string" } }
+                          "sourceIds": { "type": "array", "items": { "type": "string" } },
+                          "unavailableReasons": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "sourceId": { "type": "string" },
+                                "code": {
+                                  "type": "string",
+                                  "enum": [
+                                    "KEY_NOT_CONFIGURED",
+                                    "LICENSE_REQUIRED",
+                                    "NOT_FETCHED",
+                                    "UPSTREAM_FAILED",
+                                    "SOURCE_NOT_SELECTED"
+                                  ]
+                                },
+                                "message_et": { "type": "string" },
+                                "message_en": { "type": "string" },
+                                "message_ru": { "type": "string" }
+                              },
+                              "required": [
+                                "sourceId",
+                                "code",
+                                "message_et",
+                                "message_en",
+                                "message_ru"
+                              ],
+                              "additionalProperties": false
+                            }
+                          }
                         },
                         "required": [
                           "id",
                           "name_et",
                           "name_en",
+                          "name_ru",
                           "category",
                           "updateInterval",
                           "attribution",
                           "available",
-                          "sourceIds"
+                          "sourceIds",
+                          "unavailableReasons"
                         ],
                         "additionalProperties": false
                       }
@@ -26788,6 +26854,30 @@
                     },
                     "stale": { "type": "boolean" },
                     "attribution": { "type": "string" },
+                    "unavailableReasons": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "sourceId": { "type": "string" },
+                          "code": {
+                            "type": "string",
+                            "enum": [
+                              "KEY_NOT_CONFIGURED",
+                              "LICENSE_REQUIRED",
+                              "NOT_FETCHED",
+                              "UPSTREAM_FAILED",
+                              "SOURCE_NOT_SELECTED"
+                            ]
+                          },
+                          "message_et": { "type": "string" },
+                          "message_en": { "type": "string" },
+                          "message_ru": { "type": "string" }
+                        },
+                        "required": ["sourceId", "code", "message_et", "message_en", "message_ru"],
+                        "additionalProperties": false
+                      }
+                    },
                     "rendering": {
                       "type": "object",
                       "properties": {
@@ -26816,7 +26906,8 @@
                     "available",
                     "updatedAt",
                     "stale",
-                    "attribution"
+                    "attribution",
+                    "unavailableReasons"
                   ],
                   "additionalProperties": false
                 }
@@ -28141,6 +28232,36 @@
                         },
                         "stale": { "type": "boolean" },
                         "attribution": { "type": "string" },
+                        "unavailableReasons": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "sourceId": { "type": "string" },
+                              "code": {
+                                "type": "string",
+                                "enum": [
+                                  "KEY_NOT_CONFIGURED",
+                                  "LICENSE_REQUIRED",
+                                  "NOT_FETCHED",
+                                  "UPSTREAM_FAILED",
+                                  "SOURCE_NOT_SELECTED"
+                                ]
+                              },
+                              "message_et": { "type": "string" },
+                              "message_en": { "type": "string" },
+                              "message_ru": { "type": "string" }
+                            },
+                            "required": [
+                              "sourceId",
+                              "code",
+                              "message_et",
+                              "message_en",
+                              "message_ru"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
                         "rendering": {
                           "type": "object",
                           "properties": {
@@ -28169,7 +28290,8 @@
                         "available",
                         "updatedAt",
                         "stale",
-                        "attribution"
+                        "attribution",
+                        "unavailableReasons"
                       ],
                       "additionalProperties": false
                     },

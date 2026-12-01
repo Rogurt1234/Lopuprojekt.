@@ -12,6 +12,20 @@ import { saveObservations, storedFeatures, type Observation } from './store.js';
 import { synchronizeEvents } from '../events.js';
 import { countryTagsSchema, locationSchema } from '../../api/article.js';
 import { trafficPositions, renderViewport } from './traffic.js';
+import { unavailableLayerReasons } from './availability.js';
+const russianNames: Record<LayerId, string> = {
+  earthquakes: 'Землетрясения',
+  natural: 'Природные события',
+  disasters: 'Предупреждения о бедствиях',
+  wildfires: 'Пожары',
+  'news-events': 'Новостные события',
+  conflict: 'Освещение конфликтов',
+  'weather-alerts': 'Метеопредупреждения',
+  flights: 'Воздушное движение',
+  ships: 'Судоходство',
+  cables: 'Подводные кабели и трубопроводы',
+  energy: 'Энергетическая инфраструктура',
+};
 const names: Record<LayerId, [string, string, string, number, SourceId[]]> = {
   earthquakes: ['Maavärinad', 'Earthquakes', 'hazards', 300, ['usgs']],
   natural: ['Loodussündmused', 'Natural events', 'hazards', 900, ['eonet', 'gdacs']],
@@ -39,12 +53,14 @@ const names: Record<LayerId, [string, string, string, number, SourceId[]]> = {
 };
 export async function listLayers() {
   const health = await sourceHealth(),
-    byId = new Map(health.map((row) => [row.id, row]));
+    byId = new Map(health.map((row) => [row.id, row])),
+    mapSources = new Set(Object.values(names).flatMap((layer) => layer[4]));
   return {
     layers: layerIds.map((id) => ({
       id,
       name_et: names[id][0],
       name_en: names[id][1],
+      name_ru: russianNames[id],
       category: names[id][2],
       updateInterval: names[id][3],
       sourceIds: names[id][4],
@@ -52,10 +68,17 @@ export async function listLayers() {
         .map((source) => definitions.find((d) => d[0] === source)?.[2] ?? source)
         .join('; '),
       available: names[id][4].some((source) => byId.get(source)?.available),
+      unavailableReasons: unavailableLayerReasons(
+        health.filter((source) => names[id][4].includes(source.id)),
+      ),
     })),
     updatedAt: new Date().toISOString(),
     stale: health.some(
-      (row) => row.configured && row.lastError !== null && row.lastError !== 'KEY_NOT_CONFIGURED',
+      (row) =>
+        mapSources.has(row.id) &&
+        row.configured &&
+        row.lastError !== null &&
+        row.lastError !== 'KEY_NOT_CONFIGURED',
     ),
   };
 }
@@ -182,6 +205,8 @@ export async function layerCollection(
     data = {
       ...stored,
       ...rendered,
+      total: Math.max(stored?.total ?? 0, rendered.total),
+      truncated: Boolean(stored?.truncated || rendered.truncated),
       limit: Math.min(input.limit ?? 5000, 5000),
       coverage: stored?.coverage ?? { earliest: null, latest: null },
     };
@@ -194,6 +219,7 @@ export async function layerCollection(
     query: { bbox: input.bbox ?? null, from: range.from.toISOString(), to: range.to.toISOString() },
     available: metadata.available,
     attribution: metadata.attribution,
+    unavailableReasons: metadata.unavailableReasons,
     updatedAt:
       states.map((s) => s.lastSuccessAt ?? s.lastAttemptAt ?? new Date().toISOString()).sort()[0] ??
       new Date().toISOString(),

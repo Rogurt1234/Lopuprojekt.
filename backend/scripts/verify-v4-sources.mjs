@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { unzipSync } from 'fflate';
 const now = new Date(),
@@ -31,8 +32,8 @@ const probes = [
     'xml',
   ],
   ['estonia-warnings', 'https://www.ilmateenistus.ee/ilma_andmed/xml/hoiatus.php', 'xml'],
-  ['adsb-lol', 'https://api.adsb.lol/v2/point/59/25/250', 'aircraft'],
-  ['adsb-license', 'https://www.adsb.lol/docs/open-data/api', 'html'],
+  ['opensky-global', 'https://opensky-network.org/api/states/all?extended=1', 'opensky'],
+  ['opensky-license', 'https://opensky-network.org/about/terms-of-use', 'html'],
   ['ais-documentation', 'https://aisstream.io/documentation', 'html'],
   ['elering-flows', 'https://dashboard.elering.ee/api/transmission/cross-border/latest', 'elering'],
   [
@@ -127,7 +128,7 @@ function valid(body, kind) {
   if (kind === 'geojson') return j.type === 'FeatureCollection' && Array.isArray(j.features);
   if (kind === 'eonet') return Array.isArray(j.events);
   if (kind === 'elering') return j.success === true && j.data !== undefined;
-  if (kind === 'aircraft') return Array.isArray(j.ac);
+  if (kind === 'opensky') return Array.isArray(j.states) && typeof j.time === 'number';
   if (kind === 'countries') return Array.isArray(j) && j.length > 200 && j[0].cca2;
   if (kind === 'worldbank') return Array.isArray(j?.[1]) && j[1].length > 0;
   if (kind === 'pxweb') return Array.isArray(j.variables);
@@ -135,55 +136,58 @@ function valid(body, kind) {
   if (kind === 'chart') return j.chart?.result?.[0]?.meta?.regularMarketPrice > 0;
   return Array.isArray(j);
 }
-await mkdir('.verification-tools/v4-raw', { recursive: true });
+await mkdir('.verification-tools/v10-raw', { recursive: true });
 await mkdir('verification', { recursive: true });
 const results = [];
 let manifest = '';
 for (let i = 0; i < probes.length; i += 5)
   await Promise.all(
-    probes.slice(i, i + 5).map(async ([id, url, kind]) => {
-      const began = Date.now();
-      let row;
-      for (let attempt = 0; attempt < 2; attempt++)
-        try {
-          const r = await fetch(url, {
-              signal: AbortSignal.timeout(8000),
-              headers: { 'User-Agent': 'Hommik/4.0 educational source verification' },
-            }),
-            body = await r.text();
-          await writeFile(
-            `.verification-tools/v4-raw/${id.replace(/[^a-z0-9-]/gi, '-')}.txt`,
-            body,
-          );
-          let shape = false;
+    probes
+      .slice(i, i + 5)
+      .filter(([, , kind]) => kind !== 'chart' || process.env.MARKET_DATA_COMMERCIAL !== 'true')
+      .map(async ([id, url, kind]) => {
+        const began = Date.now();
+        let row;
+        for (let attempt = 0; attempt < 2; attempt++)
           try {
-            shape = Boolean(valid(body, kind));
-          } catch {}
-          row = {
-            id,
-            url,
-            status: r.status,
-            bytes: Buffer.byteLength(body),
-            shape,
-            available: r.ok && shape,
-            milliseconds: Date.now() - began,
-          };
-          if (id === 'gdelt-manifest' && shape) manifest = body;
-          if (r.status < 500) break;
-        } catch (e) {
-          row = {
-            id,
-            url,
-            status: null,
-            shape: false,
-            available: false,
-            error: e.name,
-            milliseconds: Date.now() - began,
-          };
-        }
-      results.push(row);
-      console.log(JSON.stringify(row));
-    }),
+            const r = await fetch(url, {
+                signal: AbortSignal.timeout(8000),
+                headers: { 'User-Agent': 'Hommik/10.0 educational source verification' },
+              }),
+              body = await r.text();
+            await writeFile(
+              `.verification-tools/v10-raw/${id.replace(/[^a-z0-9-]/gi, '-')}.txt`,
+              body,
+            );
+            let shape = false;
+            try {
+              shape = Boolean(valid(body, kind));
+            } catch {}
+            row = {
+              id,
+              url,
+              status: r.status,
+              bytes: Buffer.byteLength(body),
+              shape,
+              available: r.ok && shape,
+              milliseconds: Date.now() - began,
+            };
+            if (id === 'gdelt-manifest' && shape) manifest = body;
+            if (r.status < 500) break;
+          } catch (e) {
+            row = {
+              id,
+              url,
+              status: null,
+              shape: false,
+              available: false,
+              error: e.name,
+              milliseconds: Date.now() - began,
+            };
+          }
+        results.push(row);
+        console.log(JSON.stringify(row));
+      }),
   );
 const listed = manifest
   .split(/\r?\n/)
@@ -238,14 +242,16 @@ results.push(
 );
 const summary = {
   verifiedAt: new Date().toISOString(),
-  licenseRequirements: 'See CONTRACT.md v4 source table and prisma/data/v4-reference-sources.json',
+  licenseRequirements:
+    'See CONTRACT.md v10, DATA-SOURCES.md and prisma/data/v4-reference-sources.json',
   notes: [
-    'NASA HTTP 500: use explicitly credited GDACS natural-event fallback when no real NASA cache exists.',
-    'Polymarket unreachable here: default Manifold public read-only data.',
+    'NASA failures use an explicitly credited GDACS natural-event fallback when no real NASA cache exists.',
+    'Prediction-provider availability is measured per probe; only the configured provider is used by the app.',
     'REST Countries v3 deprecated: mledoze/GeoNames/World Bank reference replacement.',
-    'OpenSky operational license required: adsb.lol ODbL replacement with persisted rate budget.',
+    'Global OpenSky replaces the old regional ADS-B probe. Operational use still requires written permission; this diagnostic does not grant it.',
+    'Commercial mode omits Yahoo commodity probes. FIRMS/AIS authenticated observations remain unverified without keys.',
   ],
   probes: results.sort((a, b) => a.id.localeCompare(b.id)),
 };
-await writeFile('verification/upstreams-v4.json', JSON.stringify(summary, null, 2) + '\n');
+await writeFile('verification/upstreams-v10.json', JSON.stringify(summary, null, 2) + '\n');
 console.log(`Recorded ${results.length} source/content/access checks.`);

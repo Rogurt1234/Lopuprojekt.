@@ -1,0 +1,23 @@
+{
+  "part": "2.2",
+  "contract": "v10",
+  "sqlite": { "passed": 111, "failed": 0 },
+  "postgresql": { "version": 17, "passed": 48, "failed": 0 },
+  "extendedBenchmarkTests": { "passed": 4, "failed": 0 },
+  "loadTest": {
+    "mode": "isolated synthetic fixture HTTP benchmark",
+    "positionsPerLayer": 50000,
+    "targetP95Ms": 300,
+    "shipsP95Ms": { "zoom0": 31, "zoom4": 95.31 },
+    "flightsP95Ms": { "zoom0": 24.89, "zoom4": 77.89 },
+    "artifact": "map-load-v10.json"
+  },
+  "sourceProbes": { "mapBalticHttp200": 13, "broaderChecks": 49 },
+  "sourceGaps": [
+    "FIRMS and AIS authenticated feeds unverified without keys",
+    "OpenSky operational permission remains required",
+    "Automated OpenSky terms-page 403; official browser reference read separately",
+    "Polymarket timeout; configured alternative has separate attribution"
+  ],
+  "fullPartTwoQualificationComplete": false
+}

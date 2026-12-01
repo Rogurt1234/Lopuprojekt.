@@ -24,6 +24,12 @@
 - Related news from `/markets/:symbol/news` can correctly be empty. It now requires the issuer/ticker/key person in the headline or lead sentence, so do not substitute a generic economy article when nothing matches.
 - Display source attribution from the selected profile/candle provider. Approved Twelve Data output needs “Data provided by Twelve Data” linked to `https://twelvedata.com/` plus agreement-specific exchange credits. Commercial mode can deliberately return unavailable quotes or an empty market sample for missing permissions, unsupported symbols or rate limits; do not replace them with Yahoo/other browser-side requests. Use `/health` source status for configuration feedback. The app-wide source/licence inventory is `DATA-SOURCES.md`; weather/news/image rights are separate from market-provider approval.
 
+## V10 — /kaart and Baltic view
+
+- Create the frontend `/kaart` route; the existing backend routes are `/layers`, `/layers/:id?bbox=&zoom=&from=&to=`, `/presets`, `/chokepoints` and `/timeline/summary`. Use server grid cells below zoom 5 and individual capped features above it. Use stable feature IDs and show a partial-data indication when `truncated:true`; storage-truncated totals are lower bounds and grid counts are partial. Split a dateline-crossing viewport into two valid west<east bounding boxes.
+- Display `name_et|name_en|name_ru` and the selected-language messages in `unavailableReasons`. A missing key or operational permission is an unavailable capability; an available fallback can still have an unavailable contributing source. Preserve cached/history features with their timestamps and stale state, and render the returned attribution. Forward the current bbox to `/stream` for position updates; replace state on reset frames.
+- Baltic is a preset, with `/baltic/interconnectors`, `/baltic/grid`, `/baltic/incidents` and `/baltic/ships`. Respect null/unknown capacities and status, derived production fields and explicitly reported incidents; do not infer an outage solely from zero flow. Country-page layer collections expose the same availability reasons.
+
 ## V10 — wall display and /seadmed
 
 - Refresh and replace the playlist on device-scoped `device.feed.updated` from `/stream`; honor its `generation`, and keep the last usable offline feed while a fresh request is pending. The Pi agent coalesces its cache refreshes. Retry local 409 `FEED_CHANGED` without unpairing or erasing the owner lease. Settings/ownership events retain their existing handling.

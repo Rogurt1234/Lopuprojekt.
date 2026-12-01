@@ -7,6 +7,7 @@ import { eventById, getEvents } from '../events.js';
 import { serializeArticle } from '../news.js';
 import { countryTagsSchema } from '../../api/article.js';
 import { storedFeatures } from './store.js';
+import { listLayers } from './layers.js';
 import { timeRange, publicUrl } from './geo.js';
 import { jsonStatRows } from '../signals/json-stat.js';
 import extras from '../../../prisma/data/country-extras.json' with { type: 'json' };
@@ -243,8 +244,23 @@ export async function countryPage(iso: string, userId?: string) {
   const activeEvents = events.events
     .filter((event) => event.countries.some((tag) => tag.iso2 === country.iso2))
     .slice(0, 10);
+  const mapStatus = await listLayers(),
+    unavailableReasons = [
+      ...new Map(
+        mapStatus.layers
+          .flatMap((layer) => layer.unavailableReasons)
+          .map((reason) => [reason.sourceId, reason]),
+      ).values(),
+    ];
   const available = Boolean(extra),
-    stale = wb.stale || trade.stale || advisory.stale || weather.stale || fx.stale || events.stale;
+    stale =
+      wb.stale ||
+      trade.stale ||
+      advisory.stale ||
+      weather.stale ||
+      fx.stale ||
+      events.stale ||
+      mapStatus.stale;
   return {
     iso2: country.iso2,
     name_et: country.nameEt,
@@ -297,10 +313,11 @@ export async function countryPage(iso: string, userId?: string) {
       ...layers,
       layer: null,
       query: { bbox: null, from: new Date(Date.now() - 86400_000).toISOString(), to: now },
-      available: true,
+      available: mapStatus.layers.some((layer) => layer.available),
       attribution: 'Original layer providers; Natural Earth country association',
+      unavailableReasons,
       updatedAt: now,
-      stale: false,
+      stale: mapStatus.stale,
     },
     estonia: {
       trade: {

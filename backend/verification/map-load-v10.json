@@ -1,0 +1,84 @@
+{
+  "recordedAt": "2026-12-01T18:55:24.089Z",
+  "mode": "isolated mock fixture benchmark",
+  "transport": "Express HTTP via Supertest, including response validation",
+  "zooms": [
+    0,
+    4
+  ],
+  "targetP95Ms": 300,
+  "results": [
+    {
+      "layer": "ships",
+      "zoom": 0,
+      "positions": 50000,
+      "samplesMs": [
+        18.89,
+        19.52,
+        19.72,
+        20.06,
+        20.33,
+        20.51,
+        20.52,
+        22.95,
+        25.52,
+        31
+      ],
+      "p95Ms": 31
+    },
+    {
+      "layer": "ships",
+      "zoom": 4,
+      "positions": 50000,
+      "samplesMs": [
+        59.87,
+        63.92,
+        64.06,
+        64.64,
+        64.64,
+        67.03,
+        67.81,
+        70.24,
+        75.94,
+        95.31
+      ],
+      "p95Ms": 95.31
+    },
+    {
+      "layer": "flights",
+      "zoom": 0,
+      "positions": 50000,
+      "samplesMs": [
+        16.74,
+        16.76,
+        17.06,
+        17.08,
+        17.57,
+        17.61,
+        18.03,
+        19.99,
+        20.51,
+        24.89
+      ],
+      "p95Ms": 24.89
+    },
+    {
+      "layer": "flights",
+      "zoom": 4,
+      "positions": 50000,
+      "samplesMs": [
+        61.93,
+        62.41,
+        63.24,
+        63.89,
+        63.97,
+        64.48,
+        65.43,
+        70.48,
+        77.55,
+        77.89
+      ],
+      "p95Ms": 77.89
+    }
+  ]
+}

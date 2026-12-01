@@ -4,6 +4,8 @@ Reviewed 2026-12-01. “Yes” means the cited data licence permits commercial r
 
 `MARKET_DATA_COMMERCIAL=true` enforces the market policy in CONTRACT v10: only an approved Twelve Data key and explicitly licensed symbols can supply prices, charts, profiles or ticks. It also blocks legacy market caches, commodity quotes and incompatible device/digest market samples. The flag does not license unrelated weather, news, imagery or transport sources. This school/development installation is not thereby cleared for commercial distribution as a whole.
 
+Current map/Baltic reachability evidence is in `backend/verification/maps-sources-v10.json` (13 successful API/documentation probes). The broader `upstreams-v10.json` records 49 access/shape checks, including explicit missing-key gaps and a Polymarket timeout. The automated OpenSky terms-page request received 403; its official terms were read separately and still require written operational permission. These checks verify access and formats, not reuse rights. No FIRMS or AIS authenticated data grant is asserted without credentials.
+
 ## Prices, weather and statistics
 
 | Source / data used                                                                                                    | Licence / official reference                                                                                                                                                | Commercial                                     | Attribution to retain                                                                        |

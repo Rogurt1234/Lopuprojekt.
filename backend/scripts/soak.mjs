@@ -22,15 +22,14 @@ for (const port of [apiPort, agentPort, controlPort])
     probe.once('error', () => reject(new Error(`Soak port ${port} is already in use`)));
     probe.listen(port, '127.0.0.1', () => probe.close(resolve));
   });
-import { spawn, spawnSync, execFile } from 'node:child_process';
-import { promisify } from 'node:util';
+import { spawn, spawnSync } from 'node:child_process';
+import { processStats, samplingInterruption, createCpuCounter } from './soak-sampling.mjs';
 import { mkdtemp, readFile, writeFile, readdir, rm, access } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import os from 'node:os';
 import { chromium } from '@playwright/test';
-const exec = promisify(execFile),
-  hours = Number(process.argv.find((a) => a.startsWith('--hours='))?.slice(8) ?? 24),
+const hours = Number(process.argv.find((a) => a.startsWith('--hours='))?.slice(8) ?? 24),
   root = process.cwd();
 if (!Number.isFinite(hours) || hours <= 0 || hours > 72)
   throw new Error('Use --hours=24 (0–72 hours)');
@@ -123,37 +122,8 @@ process.on('SIGTERM', () => {
 });
 const pause = (ms) => new Promise((r) => setTimeout(r, ms));
 const stopFile = process.argv.find((a) => a.startsWith('--stop-file='))?.slice(12);
-async function processStats(ids) {
-  if (process.platform === 'win32') {
-    const text = (
-      await exec(
-        'powershell.exe',
-        [
-          '-NoProfile',
-          '-Command',
-          `Get-Process -Id ${ids.join(',')} -ErrorAction SilentlyContinue | Select-Object Id,WorkingSet64,HandleCount,CPU | ConvertTo-Json -Compress`,
-        ],
-        { windowsHide: true, timeout: 10000 },
-      )
-    ).stdout;
-    return {
-      fileDescriptors: null,
-      windowsHandles: [JSON.parse(text)].flat().reduce((s, p) => s + p.HandleCount, 0),
-      rss: [JSON.parse(text)].flat().reduce((s, p) => s + p.WorkingSet64, 0),
-    };
-  }
-  let fds = 0,
-    rss = 0;
-  for (const id of ids) {
-    try {
-      fds += (await readdir('/proc/' + id + '/fd')).length;
-      rss +=
-        Number(/VmRSS:\s+(\d+)/.exec(await readFile('/proc/' + id + '/status', 'utf8'))?.[1] ?? 0) *
-        1024;
-    } catch {}
-  }
-  return { fileDescriptors: fds, windowsHandles: null, rss };
-}
+const controlFetch = (route, options = {}) =>
+  fetch(controlBase + route, { ...options, signal: AbortSignal.timeout(10000) });
 try {
   for (const args of [
     ['scripts/database.mjs', 'generate'],
@@ -169,7 +139,7 @@ try {
   });
   for (let i = 0; i < 120; i++) {
     try {
-      if ((await fetch(controlBase + '/health')).ok) break;
+      if ((await controlFetch('/health')).ok) break;
     } catch {}
     await pause(500);
     if (i === 119) throw new Error('Soak simulation failed to boot');
@@ -187,8 +157,18 @@ try {
   const cdp = await page.context().newCDPSession(page);
   await cdp.send('Performance.enable');
   report.status = 'running';
+  const browserCpu = createCpuCounter();
   let nextFault = performance.now() + faultSeconds * 1000;
   while (!stopping && performance.now() - start < duration) {
+    const interruption = samplingInterruption(
+      report.samples.length ? Date.parse(report.samples.at(-1).at) : null,
+      Date.now(),
+    );
+    if (interruption) {
+      report.interruption = interruption;
+      stopping = true;
+      break;
+    }
     if (
       stopFile &&
       (await access(stopFile).then(
@@ -199,7 +179,7 @@ try {
       stopping = true;
       break;
     }
-    const health = await fetch(controlBase + '/health').then((r) => r.json()),
+    const health = await controlFetch('/health').then((r) => r.json()),
       display = await page.evaluate(() => window.displayTest),
       performanceMetrics = await cdp.send('Performance.getMetrics'),
       processes = await session.send('SystemInfo.getProcessInfo');
@@ -214,7 +194,7 @@ try {
         server.pid,
         ...processes.processInfo.map((p) => Number(p.id)),
       ]),
-      browserCpuSeconds: processes.processInfo.reduce((s, p) => s + p.cpuTime, 0),
+      browserCpuSeconds: browserCpu(processes.processInfo),
     });
     await save();
     if (performance.now() >= nextFault) {
@@ -227,16 +207,16 @@ try {
         offlineCache: false,
       };
       report.faults.push(fault);
-      await fetch(controlBase + '/offline', { method: 'POST' });
+      await controlFetch('/offline', { method: 'POST' });
       fault.offlineCache = await page.evaluate(async () => {
         const status = await fetch('/local/status').then((r) => r.json()),
           response = await fetch('/api/v1/devices/' + status.deviceId + '/feed');
         return response.ok && response.headers.get('X-Hommik-Offline') === 'true';
       });
       await pause(5000);
-      await fetch(controlBase + '/online', { method: 'POST' });
+      await controlFetch('/online', { method: 'POST' });
       for (let attempt = 0; attempt < 90; attempt++) {
-        const current = await fetch(controlBase + '/health').then((r) => r.json());
+        const current = await controlFetch('/health').then((r) => r.json());
         if (current.upstreamConnections > health.upstreamConnections) {
           fault.recovered = true;
           fault.upstreamConnectionsAfter = current.upstreamConnections;
@@ -252,7 +232,16 @@ try {
     );
   }
   report.elapsedSeconds = (performance.now() - start) / 1000;
-  report.completed24Hours = report.elapsedSeconds >= 86400;
+  const finalGap = samplingInterruption(
+    report.samples.length ? Date.parse(report.samples.at(-1).at) : null,
+    Date.now(),
+  );
+  if (finalGap) {
+    report.interruption ??= finalGap;
+    stopping = true;
+  }
+  report.completed24Hours =
+    report.elapsedSeconds >= 86400 && report.samples.length >= 2 && !report.interruption;
   report.sourcesUnchanged =
     JSON.stringify(report.sourceHashes) === JSON.stringify(await sourceHashes());
   report.status = stopping ? 'interrupted' : report.completed24Hours ? 'complete' : 'short-run';
@@ -277,8 +266,14 @@ try {
   const sampledSeconds = first && last ? (Date.parse(last.at) - Date.parse(first.at)) / 1000 : 0;
   report.resources = {
     samples: report.samples.length,
-    peakNodeRssBytes: Math.max(...report.samples.map((sample) => sample.agent.rss)),
-    peakProcessTreeRssBytes: Math.max(...report.samples.map((sample) => sample.processes.rss)),
+    browserCpuBasis:
+      'Observed per-process CPU increments; exited processes retain their last sampled CPU.',
+    peakNodeRssBytes: report.samples.length
+      ? Math.max(...report.samples.map((sample) => sample.agent.rss))
+      : null,
+    peakProcessTreeRssBytes: report.samples.length
+      ? Math.max(...report.samples.map((sample) => sample.processes.rss))
+      : null,
     nodeCpuPercentOneCore:
       sampledSeconds > 0
         ? ((last.cpu.user + last.cpu.system - first.cpu.user - first.cpu.system) /
@@ -330,6 +325,7 @@ try {
       elapsedSeconds: report.elapsedSeconds,
       completed24Hours: report.completed24Hours,
       passed: report.passed,
+      interruption: report.interruption ?? null,
       output,
     }),
   );

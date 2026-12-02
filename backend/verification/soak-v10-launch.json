@@ -1,0 +1,32 @@
+{
+  "recordedAt": "2026-12-02T06:08:30.498Z",
+  "scope": "Isolated API and hardware-simulated agent in one Node process; actual headless Chromium display; real wall-clock duration.",
+  "status": "running",
+  "runtimeQualifiedCommit": "231f48ab8e3e369adca45a3be4ab5476c0783dde",
+  "frozenCommit": "3c9036cbeaee99afbb79845891d5caa1c8502d6f",
+  "runtimeUnchangedSinceQualification": true,
+  "startedAt": "2026-12-02T06:07:17.501Z",
+  "startedAtTallinn": "2 December 2026 at 08:07",
+  "earliestCompletionAt": "2026-12-03T06:07:17.501Z",
+  "earliestCompletionTallinn": "3 December 2026 at 08:07",
+  "targetHours": 24,
+  "completed24Hours": false,
+  "passed": false,
+  "output": "verification/soak-v10.json",
+  "snapshot": "C:\\Users\\radev\\OneDrive\\vsc projects\\project\\backend\\.verification-tools\\frozen-soak-rV1iyl",
+  "runnerPid": 8836,
+  "idleSleepGuardPid": 11876,
+  "idleSleepGuard": {
+    "maximumSeconds": 87300,
+    "clearedWhenRunnerExits": true,
+    "changesSavedPowerPlan": false,
+    "displayMaySleep": true,
+    "explicitUserSuspendRespected": true
+  },
+  "stopFile": "C:\\Users\\radev\\OneDrive\\vsc projects\\project\\backend/.verification-tools/v10-soak.stop",
+  "ports": {
+    "api": 3129,
+    "agent": 8808,
+    "control": 8809
+  }
+}

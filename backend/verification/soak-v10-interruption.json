@@ -1,0 +1,19 @@
+{
+  "recordedAt": "2026-12-02T06:04:06.001Z",
+  "attempt": "soak-v10-attempt-20261201.json",
+  "status": "failed",
+  "startedAt": "2026-12-01T21:14:56.125Z",
+  "wallElapsedSeconds": 31327.574097800003,
+  "samples": 2,
+  "completed24Hours": false,
+  "passed": false,
+  "faults": 0,
+  "cause": "Long host sampling gap followed by a Windows process-enumeration race; no 24-hour stability conclusion.",
+  "error": "Command failed: powershell.exe -NoProfile -Command Get-Process -Id 58824,57032,36224,56408,11016,36588,44344,16592 -ErrorAction SilentlyContinue | Select-Object Id,WorkingSet64,HandleCount,CPU | ConvertTo-Json -Compress\n",
+  "fixes": [
+    "Record exited processes instead of throwing on partial Windows enumeration",
+    "Accumulate observed CPU across renderer churn",
+    "Invalidate a run on gaps over 180 seconds or clock regression",
+    "Bound local control requests to ten seconds"
+  ]
+}

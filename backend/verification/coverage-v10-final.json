@@ -1,0 +1,34 @@
+{
+  "commit": "231f48ab8e3e369adca45a3be4ab5476c0783dde",
+  "checkedAt": "2026-12-01T21:13:57.802Z",
+  "lines": {
+    "total": 7164,
+    "covered": 6634,
+    "skipped": 0,
+    "pct": 92.6
+  },
+  "statements": {
+    "total": 7992,
+    "covered": 7238,
+    "skipped": 0,
+    "pct": 90.56
+  },
+  "functions": {
+    "total": 1912,
+    "covered": 1769,
+    "skipped": 0,
+    "pct": 92.52
+  },
+  "branches": {
+    "total": 7348,
+    "covered": 5929,
+    "skipped": 0,
+    "pct": 80.68
+  },
+  "branchesTrue": {
+    "total": 0,
+    "covered": 0,
+    "skipped": 0,
+    "pct": 100
+  }
+}

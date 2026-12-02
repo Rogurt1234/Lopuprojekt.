@@ -1,0 +1,173 @@
+{
+  "checkedAt": "2026-12-02T06:08:30.518Z",
+  "status": "code-verified-soak-pending",
+  "runtimeQualifiedCommit": "231f48ab8e3e369adca45a3be4ab5476c0783dde",
+  "tests": {
+    "sqlite": {
+      "passed": 816,
+      "skipped": 2,
+      "total": 818
+    },
+    "postgres": {
+      "passed": 817,
+      "skipped": 1,
+      "total": 818
+    },
+    "soakSampler": {
+      "passed": 5
+    },
+    "liveElectricity": {
+      "passed": 1
+    },
+    "browserE2e": {
+      "passed": 4
+    },
+    "device": {
+      "passed": 37,
+      "filesChecked": 55
+    },
+    "python": {
+      "passed": 19,
+      "ruff": true,
+      "format": true
+    }
+  },
+  "coverage": {
+    "commit": "231f48ab8e3e369adca45a3be4ab5476c0783dde",
+    "checkedAt": "2026-12-01T21:13:57.802Z",
+    "lines": {
+      "total": 7164,
+      "covered": 6634,
+      "skipped": 0,
+      "pct": 92.6
+    },
+    "statements": {
+      "total": 7992,
+      "covered": 7238,
+      "skipped": 0,
+      "pct": 90.56
+    },
+    "functions": {
+      "total": 1912,
+      "covered": 1769,
+      "skipped": 0,
+      "pct": 92.52
+    },
+    "branches": {
+      "total": 7348,
+      "covered": 5929,
+      "skipped": 0,
+      "pct": 80.68
+    },
+    "branchesTrue": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "audit": {
+    "date": "2026-12-02T06:04:47.703Z",
+    "base": "http://127.0.0.1:3002",
+    "complete": true,
+    "passed": 283,
+    "failed": 0,
+    "contractOperations": 230,
+    "table": "audit-v10-final.md"
+  },
+  "newsPerformance": {
+    "measuredAt": "2026-12-01T20:51:04.360Z",
+    "samples": 30,
+    "p50Ms": 8.73,
+    "p95Ms": 13.39,
+    "maxMs": 58.5,
+    "scope": "Warm real HTTP requests; not cold-cache latency"
+  },
+  "checks": {
+    "lint": true,
+    "typecheck": true,
+    "build": true,
+    "openApiReferences": true,
+    "dependencyVulnerabilities": 0,
+    "backupRestoreChecks": 6
+  },
+  "shortSoak": {
+    "scope": "Runner qualification only",
+    "sourceCommit": "3c9036cbeaee99afbb79845891d5caa1c8502d6f",
+    "seconds": 72.00044530000001,
+    "completed24Hours": false,
+    "passed24HourAcceptance": false,
+    "recoveredOutages": 3,
+    "sourcesUnchanged": true,
+    "resources": {
+      "samples": 4,
+      "browserCpuBasis": "Observed per-process CPU increments; exited processes retain their last sampled CPU.",
+      "peakNodeRssBytes": 462909440,
+      "peakProcessTreeRssBytes": 912023552,
+      "nodeCpuPercentOneCore": 1.2891682341606643,
+      "browserCpuPercentOneCore": 1.6431664908014902
+    }
+  },
+  "interruptedAttempt": {
+    "recordedAt": "2026-12-02T06:04:06.001Z",
+    "attempt": "soak-v10-attempt-20261201.json",
+    "status": "failed",
+    "startedAt": "2026-12-01T21:14:56.125Z",
+    "wallElapsedSeconds": 31327.574097800003,
+    "samples": 2,
+    "completed24Hours": false,
+    "passed": false,
+    "faults": 0,
+    "cause": "Long host sampling gap followed by a Windows process-enumeration race; no 24-hour stability conclusion.",
+    "error": "Command failed: powershell.exe -NoProfile -Command Get-Process -Id 58824,57032,36224,56408,11016,36588,44344,16592 -ErrorAction SilentlyContinue | Select-Object Id,WorkingSet64,HandleCount,CPU | ConvertTo-Json -Compress\n",
+    "fixes": [
+      "Record exited processes instead of throwing on partial Windows enumeration",
+      "Accumulate observed CPU across renderer churn",
+      "Invalidate a run on gaps over 180 seconds or clock regression",
+      "Bound local control requests to ten seconds"
+    ]
+  },
+  "soak": {
+    "recordedAt": "2026-12-02T06:08:30.498Z",
+    "scope": "Isolated API and hardware-simulated agent in one Node process; actual headless Chromium display; real wall-clock duration.",
+    "status": "running",
+    "runtimeQualifiedCommit": "231f48ab8e3e369adca45a3be4ab5476c0783dde",
+    "frozenCommit": "3c9036cbeaee99afbb79845891d5caa1c8502d6f",
+    "runtimeUnchangedSinceQualification": true,
+    "startedAt": "2026-12-02T06:07:17.501Z",
+    "startedAtTallinn": "2 December 2026 at 08:07",
+    "earliestCompletionAt": "2026-12-03T06:07:17.501Z",
+    "earliestCompletionTallinn": "3 December 2026 at 08:07",
+    "targetHours": 24,
+    "completed24Hours": false,
+    "passed": false,
+    "output": "verification/soak-v10.json",
+    "snapshot": "C:\\Users\\radev\\OneDrive\\vsc projects\\project\\backend\\.verification-tools\\frozen-soak-rV1iyl",
+    "runnerPid": 8836,
+    "idleSleepGuardPid": 11876,
+    "idleSleepGuard": {
+      "maximumSeconds": 87300,
+      "clearedWhenRunnerExits": true,
+      "changesSavedPowerPlan": false,
+      "displayMaySleep": true,
+      "explicitUserSuspendRespected": true
+    },
+    "stopFile": "C:\\Users\\radev\\OneDrive\\vsc projects\\project\\backend/.verification-tools/v10-soak.stop",
+    "ports": {
+      "api": 3129,
+      "agent": 8808,
+      "control": 8809
+    }
+  },
+  "limitations": {
+    "originalPort3001RequiresManualRestart": true,
+    "automaticRestartReview": "blocked by policy; no more detailed reason supplied",
+    "qualificationPort": 3002,
+    "qualificationJobsEnabled": false,
+    "hostedDeploymentRun": false,
+    "dockerAvailable": false,
+    "physicalPiOrRelayActions": false,
+    "frontendOwnerMustCommitSourceForCI": true,
+    "providerKeysAndCommercialRightsRemainOperatorSupplied": true
+  }
+}

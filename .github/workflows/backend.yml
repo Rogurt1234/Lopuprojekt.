@@ -78,6 +78,7 @@ jobs:
       - run: python -m ruff check src tests
       - run: python -m ruff format --check src tests
       - run: python -m pytest -q
+      - run: node --test ../ops/python-environment.test.mjs
   quality:
     runs-on: ubuntu-latest
     defaults:

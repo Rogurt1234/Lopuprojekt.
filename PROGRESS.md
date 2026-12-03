@@ -12,6 +12,8 @@ The immutable run also exposed Express rejecting the fixed PMTiles file when ins
 
 Dependency verification: backend audit found zero vulnerabilities. The new root launcher had two reported advisories through concurrently 9.2.1 / shell-quote. Updated the exact concurrently pin to 9.2.5; its CLI works and the root audit now reports zero vulnerabilities. The three-service launcher correctly reused the existing API, frontend and forecast processes, and the proxy smoke passed.
 
+Setup verification found that the existing uv-created forecast environment had no pip, so root setup would fail despite a working predictor. Added a bounded, offline ensurepip bootstrap when pip is missing. Exercised it against that actual environment, repeated it successfully, and pip check reports no broken requirements. Two persistent setup tests also pass, including a real temporary pip-less environment; the forecast CI job now runs them. No forecast dependency versions were changed. uv cache pruning removed unused cache entries; no database cleanup was attempted through another mechanism.
+
 ## Decisions and constraints
 
 - No questions: owner is asleep. Preserve existing user data and untracked frontend files.

@@ -5,6 +5,7 @@ import { AppError } from '../lib/errors.js';
 import { logger } from '../logger.js';
 import { config } from '../config.js';
 import { within } from '../lib/deadline.js';
+import { jobContext } from '../lib/job-context.js';
 
 const flights = new Map<string, Promise<unknown>>();
 const retryAfter = new Map<string, number>();
@@ -39,7 +40,8 @@ export async function cached<T>(
   parse: (input: unknown) => T,
   load: () => Promise<T>,
 ): Promise<{ data: T; updatedAt: string; stale: boolean }> {
-  return singleFlight(key, async () => {
+  const background = Boolean(jobContext.getStore());
+  return singleFlight(`${background ? 'cache-job:' : 'cache-read:'}${key}`, async () => {
     const stored = await db.apiCache.findUnique({ where: { key } });
     let entry =
       stored?.origin === 'fixture' && !config.MOCK_MODE && config.NODE_ENV !== 'test'
@@ -71,16 +73,27 @@ export async function cached<T>(
     if ((retryAfter.get(key) ?? 0) > Date.now()) return fallback();
     try {
       const refresh = singleFlight('cache-load:' + key, async () => {
-        const data = parse(await load());
-        const fetchedAt = await writeCache(key, data, ttlMs, config.MOCK_MODE ? 'fixture' : 'real');
-        retryAfter.delete(key);
-        return { data, updatedAt: fetchedAt.toISOString(), stale: false };
+        try {
+          const data = parse(await load());
+          const fetchedAt = await writeCache(
+            key,
+            data,
+            ttlMs,
+            config.MOCK_MODE ? 'fixture' : 'real',
+          );
+          retryAfter.delete(key);
+          return { data, updatedAt: fetchedAt.toISOString(), stale: false };
+        } catch (error) {
+          if (retryAfter.size >= 1000) retryAfter.delete(retryAfter.keys().next().value!);
+          retryAfter.set(key, Date.now() + 30000);
+          logger.warn({ key, err: error }, 'Cache refresh failed');
+          throw error;
+        }
       });
-      return await within(refresh, 2400);
+      return await within(refresh, background ? 60000 : 2400);
     } catch (error) {
-      if (retryAfter.size >= 1000) retryAfter.delete(retryAfter.keys().next().value!);
-      retryAfter.set(key, Date.now() + 30000);
-      logger.warn({ key, err: error }, 'Cache refresh failed');
+      if (error instanceof Error && error.message === 'OPERATION_TIMEOUT')
+        logger.warn({ key, background }, 'Cache refresh exceeded caller wait budget');
       return fallback();
     }
   });

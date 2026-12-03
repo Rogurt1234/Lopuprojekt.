@@ -4,6 +4,7 @@ import { AppError } from '../lib/errors.js';
 
 import { acquireJobLease, renewJobLease, releaseJobLease } from './job-leases.js';
 import { startTimer } from './metrics.js';
+import { runBackgroundJob } from '../lib/job-context.js';
 export const DEFAULT_UPSTREAMS = [
   'calendar.google',
   'calendar.outlook',
@@ -95,7 +96,7 @@ async function runMonitoredJob<T>(
   let row: { id: string } | undefined;
   try {
     row = await databaseWrite(() => db.jobRun.create({ data: { name, trigger } }));
-    const result = await work();
+    const result = await runBackgroundJob(name, work);
     if (!owned) throw new AppError(503, 'JOB_LEASE_LOST', 'The job lease was lost.');
     await databaseWrite(() =>
       db.jobRun.update({

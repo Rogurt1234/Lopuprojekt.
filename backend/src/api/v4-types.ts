@@ -97,6 +97,7 @@ export const collectionSchema = strict({
   }).optional(),
 });
 export const layerSchema = strict({
+  reason: z.string().nullable(),
   id: layerIdSchema,
   name_et: z.string(),
   name_en: z.string(),

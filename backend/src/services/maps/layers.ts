@@ -2,7 +2,13 @@ import { db } from '../../db/client.js';
 import { config } from '../../config.js';
 import { writeCache, singleFlight } from '../cache.js';
 import { layerIds, type LayerId, type BBox } from '../../api/v4-types.js';
-import { sourceHealth, recordSource, definitions, type SourceId } from './sources.js';
+import {
+  sourceHealth,
+  recordSource,
+  definitions,
+  sourceConfigured,
+  type SourceId,
+} from './sources.js';
 import { timeRange, flightBox } from './geo.js';
 import { earthquakes, natural, disasters, wildfires } from './hazards.js';
 import { conflict } from './conflict.js';
@@ -13,6 +19,7 @@ import { synchronizeEvents } from '../events.js';
 import { countryTagsSchema, locationSchema } from '../../api/article.js';
 import { trafficPositions, renderViewport } from './traffic.js';
 import { unavailableLayerReasons } from './availability.js';
+import { within } from '../../lib/deadline.js';
 const russianNames: Record<LayerId, string> = {
   earthquakes: 'Землетрясения',
   natural: 'Природные события',
@@ -52,7 +59,23 @@ const names: Record<LayerId, [string, string, string, number, SourceId[]]> = {
   energy: ['Energiataristu', 'Energy infrastructure', 'infrastructure', 0, ['infrastructure']],
 };
 export async function listLayers() {
-  const health = await sourceHealth(),
+  const health = await within(sourceHealth(), 800).catch(() =>
+      definitions.map(([id, name, attribution, licenseUrl]) => ({
+        id,
+        name,
+        attribution,
+        licenseUrl,
+        configured: sourceConfigured(id),
+        available: false,
+        lastAttemptAt: null,
+        lastSuccessAt: null,
+        lastError: sourceConfigured(id)
+          ? 'DATABASE_UNAVAILABLE'
+          : id === 'opensky'
+            ? 'LICENSE_REQUIRED'
+            : 'KEY_NOT_CONFIGURED',
+      })),
+    ),
     byId = new Map(health.map((row) => [row.id, row])),
     mapSources = new Set(Object.values(names).flatMap((layer) => layer[4]));
   return {
@@ -68,6 +91,12 @@ export async function listLayers() {
         .map((source) => definitions.find((d) => d[0] === source)?.[2] ?? source)
         .join('; '),
       available: names[id][4].some((source) => byId.get(source)?.available),
+      reason: names[id][4].some((source) => byId.get(source)?.available)
+        ? null
+        : names[id][4].some((source) => byId.get(source)?.lastError === 'DATABASE_UNAVAILABLE')
+          ? 'DATABASE_UNAVAILABLE'
+          : (unavailableLayerReasons(health.filter((source) => names[id][4].includes(source.id)))[0]
+              ?.code ?? 'NOT_FETCHED'),
       unavailableReasons: unavailableLayerReasons(
         health.filter((source) => names[id][4].includes(source.id)),
       ),

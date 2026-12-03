@@ -1,5 +1,6 @@
 import { createContractMiddleware } from './contract.js';
 import { sectionSchema } from './availability.js';
+import { basemapEndpoints } from './basemap.js';
 import { createOpenApiDocument } from './openapi.js';
 import { articleSchema } from './article.js';
 import { v3Endpoints, eventSchema } from './v3-schemas.js';
@@ -253,12 +254,13 @@ export type Endpoint = {
   auth?: boolean;
   admin?: boolean;
   stream?: boolean;
-  binary?: 'image/png';
+  binary?: 'image/png' | 'application/vnd.pmtiles' | 'application/vnd.mapbox-vector-tile';
 };
 const empty = object({}),
   limit = z.coerce.number().int().min(1).max(100).optional(),
   day = z.enum(['today', 'tomorrow']).optional();
 export const endpoints: Endpoint[] = [
+  ...basemapEndpoints,
   ...dailyEndpoints,
   ...forecastEndpoints,
   ...homeEndpoints,

@@ -186,7 +186,17 @@ async function call(
         index = first.indexOf('=');
       cookies.set(first.slice(0, index), first.slice(index + 1));
     }
-    if (response.headers.get('content-type')?.includes('image/png')) {
+    if (response.headers.get('content-type')?.includes('application/vnd.pmtiles')) {
+      const bytes = Buffer.from(await response.arrayBuffer());
+      valid = bytes.subarray(0, 7).toString() === 'PMTiles' && bytes[7] === 3;
+      payload = null;
+    } else if (
+      response.headers.get('content-type')?.includes('application/vnd.mapbox-vector-tile')
+    ) {
+      const bytes = Buffer.from(await response.arrayBuffer());
+      valid = bytes.length > 0 && bytes[0] === 26;
+      payload = null;
+    } else if (response.headers.get('content-type')?.includes('image/png')) {
       const bytes = Buffer.from(await response.arrayBuffer());
       valid = bytes.subarray(0, 8).equals(Buffer.from('89504e470d0a1a0a', 'hex'));
       payload = null;
@@ -349,6 +359,10 @@ try {
   const dashboard = record(
     await call('GET', '/api/v1/dashboard', undefined, 200, responseFor('get', '/dashboard')),
   );
+  for (const path of ['/map/basemap', '/map/style.json'])
+    await call('GET', '/api/v1' + path, undefined, 200, responseFor('get', path));
+  await call('GET', '/api/v1/map/world.pmtiles', undefined, 200);
+  await call('GET', '/api/v1/map/tiles/0/0/0.mvt', undefined, 200);
   city = dashboard.city;
   for (const path of [
     '/news/sources',

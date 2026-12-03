@@ -32,6 +32,7 @@ import { requestContext } from './lib/request-context.js';
 import { increment, observe } from './services/metrics.js';
 import { observabilityRouter, adminStatusRouter } from './routes/observability.js';
 import { lifecycle } from './services/readiness.js';
+import { basemapRouter } from './routes/basemap.js';
 
 export function createApp() {
   const apiLimit = config.API_RATE_LIMIT,
@@ -132,7 +133,11 @@ export function createApp() {
     },
     protectOrigin,
     (req, res, next) => {
-      if (!lifecycle.ready && !['/layers', '/health'].includes(req.path)) {
+      if (
+        !lifecycle.ready &&
+        !['/layers', '/health'].includes(req.path) &&
+        !req.path.startsWith('/map/')
+      ) {
         res.status(503).json({
           error: { code: 'SERVICE_STARTING', message: 'Database is not ready; retry shortly.' },
         });
@@ -140,8 +145,14 @@ export function createApp() {
       }
       next();
     },
-    authenticate,
-    authenticateDevice,
+    (req, res, next) =>
+      req.path === '/layers' || req.path.startsWith('/map/')
+        ? next()
+        : authenticate(req, res, next),
+    (req, res, next) =>
+      req.path === '/layers' || req.path.startsWith('/map/')
+        ? next()
+        : authenticateDevice(req, res, next),
   );
   app.use(
     '/api/v1',
@@ -176,6 +187,7 @@ export function createApp() {
   );
   app.use('/api/v1/admin', adminStatusRouter);
   app.use('/api/v1', forecastRouter);
+  app.use('/api/v1', basemapRouter);
   app.use('/api/v1', homeRouter);
   app.use('/api/v1', householdRouter);
   app.use('/api/v1', v7Router);

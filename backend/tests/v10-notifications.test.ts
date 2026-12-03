@@ -28,6 +28,8 @@ let userId = '',
   cookie = '',
   server: Server;
 beforeAll(async () => {
+  vi.useFakeTimers({ toFake: ['Date'] });
+  vi.setSystemTime(new Date('2026-12-02T10:00:00Z'));
   config.MOCK_MODE = true;
   await seed();
   await loadFixtures();
@@ -62,7 +64,9 @@ afterEach(() => {
   config.MOCK_MODE = true;
 });
 afterAll(async () => {
+  vi.useRealTimers();
   closeStreams();
+  server?.closeAllConnections();
   if (server) await new Promise<void>((resolve) => server.close(() => resolve()));
   Object.assign(config, original);
   await db.$disconnect();

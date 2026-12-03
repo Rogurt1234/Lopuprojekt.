@@ -4,7 +4,9 @@ Updated: 3 December 2026, Europe/Tallinn. Branch: `codex/night-run`.
 
 ## In progress
 
-Finish the API availability incident before Phase 1. Code through `743a0bd` is committed. Real audit: 289/289; offline audit: 239/239; news p95: 12.07 ms. TypeScript, formatting and localization passed; device 37 and forecast 19 tests passed. Full database suites and the final chaos/E2E qualification require a rerun after resolving disk pressure.
+Finish the API availability incident before Phase 1. Real audit: 289/289; offline audit: 239/239; news p95: 12.07 ms. Build, TypeScript, formatting and localization pass after storage recovery; device 37 and forecast 19 tests passed previously. Full SQLite coverage is running against an immutable snapshot, with PostgreSQL/E2E next.
+
+Found and fixed a time-dependent test failure: notification scenarios queued using the wall clock but attempted delivery on 2 December 2026. Anchor only their Date clock; do not make production send future-queued mail early. All seven notification tests pass with the correction. The existing frozen full run is still useful for finding other failures and will be rerun with the corrected test.
 
 ## Decisions and constraints
 

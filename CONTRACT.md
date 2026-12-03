@@ -1,4 +1,39 @@
-# Hommik API contract v11
+# Hommik API contract v12
+
+## Phase 1.2: server-side feature evaluation (specified before implementation)
+
+All v11 shapes remain valid. Three new endpoints use the existing `Meta` envelope and this exact decision object:
+
+```ts
+FlagDecision = {
+  key: string;
+  enabled: boolean;
+  available: boolean;
+  reason: null | "FEATURE_DISABLED" | "ROLLOUT_EXCLUDED" |
+    "CONFIGURATION_REQUIRED" | "LICENSE_REQUIRED" | "UNKNOWN_FEATURE" |
+    "FLAGS_UNAVAILABLE" | "ACCOUNT_DISABLED";
+  matchedScope: null | "global" | "org" | "user" | "device";
+  revision: number | null;
+}
+```
+
+`enabled` is the effective stored rule/rollout result. `available` additionally requires the existing configuration, licence and enabled-account checks. A missing rule preserves existing enabled behaviour; an unknown key fails closed. Neither endpoint returns scope identifiers, credentials, membership lists or configuration values.
+
+| Method and path                     | Query/authentication                                           | Exact response                                       |
+| ----------------------------------- | -------------------------------------------------------------- | ---------------------------------------------------- |
+| GET `/me/feature-flags`             | user session; no query                                         | `{flags:FlagDecision[],environment:string,...Meta}`  |
+| GET `/devices/:id/feature-flags`    | that device's bearer; no query                                 | `{flags:FlagDecision[],environment:string,...Meta}`  |
+| GET `/admin/feature-flags/evaluate` | verified admin; `key:string,userId?:Id,deviceId?:Id,orgId?:Id` | `{decision:FlagDecision,environment:string,...Meta}` |
+
+All catalog keys appear once in the user/device lists. Unpaired device discovery uses the anonymous global context, without its former owner's rules. Admin evaluation is audited and accepts the catalog key syntax even when the key is unknown. A nonexistent subject returns404. A device/user mismatch returns400 `FLAG_CONTEXT_MISMATCH`; explicit org context without an active membership and, for a device, its actual organisation assignment returns403 `FLAG_CONTEXT_FORBIDDEN`. A supplied org id never grants membership.
+
+Rules are evaluated for HOMMIK_ENVIRONMENT (or NODE_ENV), matching that environment and `"*"`. Any matching global `enabled:false`, including wildcard, is an unconditional kill switch. Otherwise device > user > verified organisation > global; at each scope the exact environment wins over wildcard. Rollout uses a SHA-256 cohort of environment, key and the authenticated device id, otherwise user id, otherwise verified org id, otherwise the shared anonymous public cohort. It uses no IP, tracking cookie or third-party identifier. A more-specific rule cannot bypass a global kill switch or a missing credential/licence. Organisation storage/membership/assignment is introduced as an internal foundation here; organisation management endpoints remain Phase7.
+
+Rules and verified subject context are cached for at most30seconds. Local CRUD invalidates immediately; other replicas refresh within30seconds. An unavailable database never extends a cached enabled decision beyond that bound. Expired cached disables may continue as `stale:true`; otherwise decisions fail closed with reason `FLAGS_UNAVAILABLE`. The effective-decision endpoints can return that explicit unavailable state; a gated operation returns JSON503 `FEATURE_FLAGS_UNAVAILABLE`. Disabled operations return JSON503 `FEATURE_DISABLED`, with localized et/en/ru messages and no fixture substitution. Configuration/licensing guards and their existing error codes continue to apply independently.
+
+Every optional integration is gated at its service/network boundary, including background jobs and cache reads: forecast; Finnhub, Alpha Vantage and Twelve Data; FIRMS, AIS and OpenSky; ENTSO-E and Fingrid; email and Web Push; smart-home connections; Google/Outlook/ICS calendars. Data/panel and layer keys in the existing catalog additionally gate their own services. Disabling an integration cannot activate an alternative forbidden by the market licence policy. Disabled automatic/manual jobs are recorded as skipped with a code. Open live provider connections recheck global gates within30seconds and close while disabled; re-enablement still requires their original leader/configuration checks. SSE recipient/viewport delivery obeys the current user/device rules, not just the rules when the connection opened. A disabled broadcast/diagnostic feature cannot bypass ownership/consent checks. Account login/logout, erasure/export and feature-flag administration stay accessible independently of optional integrations.
+
+Existing `/layers`, source health and `/admin/data-sources` keep their shapes and report blocked sources as `available:false`, retaining stored observations and real provenance. The source state reason is `FEATURE_DISABLED` when a rule blocks it. No new external provider is introduced by this item. Exact new endpoint mocks precede implementation in `backend/src/mocks/data/v12-flags.json`.
 
 ## Phase 1.1: administrator operations (specified before implementation)
 

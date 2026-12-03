@@ -1,0 +1,63 @@
+{
+  "decision": {
+    "key": "device.broadcasts",
+    "enabled": false,
+    "available": false,
+    "reason": "FEATURE_DISABLED",
+    "matchedScope": "device",
+    "revision": 2
+  },
+  "responses": {
+    "GET /me/feature-flags": {
+      "flags": [
+        {
+          "key": "integration.forecast",
+          "enabled": true,
+          "available": false,
+          "reason": "CONFIGURATION_REQUIRED",
+          "matchedScope": null,
+          "revision": null
+        },
+        {
+          "key": "device.broadcasts",
+          "enabled": true,
+          "available": true,
+          "reason": null,
+          "matchedScope": null,
+          "revision": null
+        }
+      ],
+      "environment": "development",
+      "updatedAt": "2026-12-04T00:00:00Z",
+      "stale": false
+    },
+    "GET /devices/:id/feature-flags": {
+      "flags": [
+        {
+          "key": "device.broadcasts",
+          "enabled": false,
+          "available": false,
+          "reason": "FEATURE_DISABLED",
+          "matchedScope": "device",
+          "revision": 2
+        }
+      ],
+      "environment": "development",
+      "updatedAt": "2026-12-04T00:00:00Z",
+      "stale": false
+    },
+    "GET /admin/feature-flags/evaluate": {
+      "decision": {
+        "key": "device.broadcasts",
+        "enabled": false,
+        "available": false,
+        "reason": "FEATURE_DISABLED",
+        "matchedScope": "device",
+        "revision": 2
+      },
+      "environment": "development",
+      "updatedAt": "2026-12-04T00:00:00Z",
+      "stale": false
+    }
+  }
+}

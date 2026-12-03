@@ -1,4 +1,9 @@
-# Hommik v11 frontend work
+# Hommik v12 frontend work
+
+## Effective feature availability — Phase 1.2, P1
+
+- Account/settings and display bootstrap: load `/me/feature-flags` or the device's `/devices/:id/feature-flags` to discover effective availability. Treat these decisions as hints for navigation; every backend operation still enforces its gate. Show an unavailable state for configuration/licence/rule blocks and preserve unaffected panels. No environment secrets or organisation membership data are returned.
+- Admin flags page: use `/admin/feature-flags/evaluate?key=&userId=&deviceId=&orgId=` to inspect a selected real subject. Show effective enabled/available, reason, matched scope and revision. A global disable wins over scoped enables; rollout is deterministic. Cross-replica updates can take30seconds. Organisation management remains Phase7; never infer authority from a user-entered org id. Handle FEATURE_DISABLED and FEATURE_FLAGS_UNAVAILABLE from gated operations.
 
 ## Admin operations — Phase 1.1
 

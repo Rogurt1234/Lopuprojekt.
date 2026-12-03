@@ -16,14 +16,12 @@ export const readBudget: RequestHandler = (_req, res, next) => {
     () => {
       if (res.headersSent || res.writableEnded) return;
       controller.abort();
-      res
-        .status(503)
-        .json({
-          error: {
-            code: 'UPSTREAM_UNAVAILABLE',
-            message: 'Data exceeded its response deadline; retry shortly.',
-          },
-        });
+      res.status(503).json({
+        error: {
+          code: 'UPSTREAM_UNAVAILABLE',
+          message: 'Data exceeded its response deadline; retry shortly.',
+        },
+      });
     },
     Math.max(1, context.deadlineAt - Date.now()),
   );

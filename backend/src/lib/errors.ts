@@ -114,14 +114,12 @@ export const errorHandler: ErrorRequestHandler = (error: unknown, req, res, _nex
     error instanceof Prisma.PrismaClientKnownRequestError &&
     ['P2025', 'P2003'].includes(error.code)
   ) {
-    res
-      .status(error.code === 'P2025' ? 404 : 409)
-      .json({
-        error: {
-          code: error.code === 'P2025' ? 'NOT_FOUND' : 'CONFLICT',
-          message: 'A referenced record is no longer available.',
-        },
-      });
+    res.status(error.code === 'P2025' ? 404 : 409).json({
+      error: {
+        code: error.code === 'P2025' ? 'NOT_FOUND' : 'CONFLICT',
+        message: 'A referenced record is no longer available.',
+      },
+    });
     return;
   }
   if (error instanceof SyntaxError && 'body' in error) {

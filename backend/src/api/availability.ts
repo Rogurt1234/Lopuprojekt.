@@ -1,6 +1,18 @@
 import { z } from 'zod';
 export const sectionSchema = z.union([
-  z.object({ status: z.enum(['ok', 'stale']), data: z.json() }).strict(),
+  z
+    .object({
+      status: z.enum(['ok', 'stale']),
+      data: z.union([
+        z.null(),
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.array(z.unknown()),
+        z.record(z.string(), z.unknown()),
+      ]),
+    })
+    .strict(),
   z
     .object({
       status: z.literal('error'),

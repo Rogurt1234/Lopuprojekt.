@@ -1,4 +1,5 @@
 import { appendMessage } from './stream-write.js';
+import { setTimeout as delay } from 'node:timers/promises';
 import { databaseWrite } from '../db/write.js';
 import { EventEmitter } from 'node:events';
 import type { Request, Response } from 'express';
@@ -34,7 +35,10 @@ function emitMessage(message: StreamMessage) {
 }
 export async function startStreamBroker() {
   if (brokerTimer) return async () => {};
-  brokerCursor = (await db.streamMessage.aggregate({ _max: { id: true } }))._max.id ?? 0;
+  brokerCursor = await db.streamMessage
+    .aggregate({ _max: { id: true } })
+    .then((row) => row._max.id ?? 0)
+    .catch(() => 0);
   brokerTimer = setInterval(() => {
     if (brokerBusy) return;
     brokerBusy = true;
@@ -220,7 +224,13 @@ export async function serveStream(req: Request, res: Response, symbols: string[]
       document.notification
     )
       document = { ...document, notification: marketSafeNotification(document.notification) };
-    const payload = streamSchemas[type].parse(document);
+    const parsed = streamSchemas[type].safeParse(document);
+    if (!parsed.success) {
+      logger.warn({ id: message.id, type }, 'Invalid stored stream frame skipped');
+      lastSent = message.id;
+      return;
+    }
+    const payload = parsed.data;
     res.write(`id: ${message.id}\nevent: ${type}\ndata: ${JSON.stringify(payload)}\n\n`);
     lastSent = message.id;
     if (message.recipientDeviceId && message.deviceGeneration !== null)
@@ -238,7 +248,7 @@ export async function serveStream(req: Request, res: Response, symbols: string[]
       try {
         send(message);
       } catch {
-        res.end();
+        logger.warn({ type: message.type }, 'Stream sub-feed frame skipped');
       }
     }
   };
@@ -296,39 +306,64 @@ export async function serveStream(req: Request, res: Response, symbols: string[]
     });
     res.flushHeaders();
     res.write(': connected\nretry: 3000\n\n');
+    heartbeat = setInterval(() => {
+      if (Date.now() >= expires) {
+        res.end();
+        return;
+      }
+      if (!res.writableEnded) res.write(': heartbeat\n\n');
+    }, 25000);
+    heartbeat.unref();
+    const resilientRead = async <T>(load: () => Promise<T>): Promise<T> => {
+      let warned = false;
+      for (;;) {
+        if (closed || res.writableEnded || Date.now() >= expires) throw new Error('STREAM_CLOSED');
+        try {
+          return await load();
+        } catch {
+          if (!warned) {
+            res.write(': data temporarily unavailable; replay will retry\n\n');
+            warned = true;
+          }
+          await delay(1000);
+        }
+      }
+    };
     if (cursor !== undefined) {
       let scanned = cursor;
       while (!closed) {
-        const rows = await db.streamMessage.findMany({
-          where: {
-            ...streamOrigin(),
-            id: { gt: scanned, lte: high },
-            AND: [
-              {
-                OR: [
-                  { recipientDeviceId: null },
-                  ...(req.device
-                    ? [
-                        {
-                          recipientDeviceId: req.device.id,
-                          deviceGeneration: req.device.generation,
-                        },
-                      ]
-                    : []),
-                ],
-              },
-              {
-                OR: [
-                  { recipientUserId: null },
-                  ...(req.user ? [{ recipientUserId: req.user.id }] : []),
-                ],
-              },
-              { OR: [{ symbol: null }, { symbol: { in: symbols } }] },
-            ],
-          },
-          orderBy: { id: 'asc' },
-          take: 200,
-        });
+        const rows = await resilientRead(() =>
+          db.streamMessage.findMany({
+            where: {
+              ...streamOrigin(),
+              id: { gt: scanned, lte: high },
+              AND: [
+                {
+                  OR: [
+                    { recipientDeviceId: null },
+                    ...(req.device
+                      ? [
+                          {
+                            recipientDeviceId: req.device.id,
+                            deviceGeneration: req.device.generation,
+                          },
+                        ]
+                      : []),
+                  ],
+                },
+                {
+                  OR: [
+                    { recipientUserId: null },
+                    ...(req.user ? [{ recipientUserId: req.user.id }] : []),
+                  ],
+                },
+                { OR: [{ symbol: null }, { symbol: { in: symbols } }] },
+              ],
+            },
+            orderBy: { id: 'asc' },
+            take: 200,
+          }),
+        );
         if (!rows.length) break;
         for (const row of rows) send(row);
         scanned = rows.at(-1)!.id;
@@ -338,23 +373,18 @@ export async function serveStream(req: Request, res: Response, symbols: string[]
     for (const row of pending.sort((a, b) => a.id - b.id)) send(row);
     pending.length = 0;
     if (req.user && !req.device && !closed) {
-      const unreadCount = await db.notification.count({
-        where: { userId: req.user.id, readAt: null },
-      });
+      const userId = req.user.id;
+      const unreadCount = await resilientRead(() =>
+        db.notification.count({
+          where: { userId, readAt: null },
+        }),
+      );
       if (!closed && !res.writableEnded)
         res.write(
           `event: notification.unread\ndata: ${JSON.stringify({ unreadCount, updatedAt: new Date().toISOString(), stale: false })}\n\n`,
         );
     }
     if (closed || res.writableEnded) return;
-    heartbeat = setInterval(() => {
-      if (Date.now() >= expires) {
-        res.end();
-        return;
-      }
-      if (!res.writableEnded) res.write(': heartbeat\n\n');
-    }, 25000);
-    heartbeat.unref();
     if (viewport) {
       let sending = false,
         revision = -1,
@@ -382,7 +412,8 @@ export async function serveStream(req: Request, res: Response, symbols: string[]
           revision = trafficRevision();
           reset = false;
         } catch {
-          res.end();
+          if (!closed && !res.writableEnded)
+            res.write(': position sub-feed temporarily unavailable\n\n');
         } finally {
           sending = false;
         }
@@ -403,6 +434,7 @@ export async function serveStream(req: Request, res: Response, symbols: string[]
       responses.delete(res);
       recipients.delete(res);
       deviceRecipients.delete(res);
+      sessionRecipients.delete(res);
       clients--;
       throw error;
     }

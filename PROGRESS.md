@@ -29,7 +29,7 @@ Full root causes, the complete 76-row doctor table, 289-row audit table and 22-s
 
 ## In progress
 
-Phase 1, item 1: prepare CONTRACT.md v11 and matching mock fixtures for admin operations before implementation. Existing admin devices/feeds/jobs/status reads and notification delivery will be extended. No new Phase 1 endpoint is active yet. Design preparation is not counted as a shipped feature.
+Phase 1, item 1: CONTRACT.md v11 and matching mock documents now specify 31 new admin/consent endpoints, additive filters on two existing endpoints, the new private broadcast event and scoped privacy export. FRONTEND-TODO.md has page/priority handoffs. This specification and fixture step precedes all implementation. Next: schema/migrations, authorization/audit, services/routes, agent log protocol, tests and audit coverage. No new Phase 1 endpoint is active yet; this item remains in progress.
 
 ## Decisions and constraints
 

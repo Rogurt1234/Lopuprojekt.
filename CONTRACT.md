@@ -1,4 +1,152 @@
-# Hommik API contract v10
+# Hommik API contract v11
+
+## Phase 1.1: administrator operations (specified before implementation)
+
+`GET /me/admin-access` requires a user session and returns exactly `{admin:boolean,updatedAt:ISO8601,stale:false}`. This is capability discovery for navigation; every admin operation independently rechecks authorization. An unverified account returns `admin:false`.
+
+Base URL remains `/api/v1`. All earlier response shapes remain valid. Every `/admin/*` operation requires an enabled, email-verified administrator session. Each authenticated administrator request persists an audit attempt before validation/handling, including reads; its final status is recorded without request bodies, query values, credentials or diagnostic contents. An interrupted attempt can retain a null final status. Admin data is never shared in a public response cache. Local database failures return the standard JSON 503 error, not cached account permissions.
+
+New types below are exact JSON objects; unknown input fields are rejected. `Meta = {updatedAt:ISO8601,stale:boolean}`, `Text3 = {et:string,en:string,ru:string}`, `Id` is 1–100 ASCII letters/digits/underscores/hyphens, and `Page` queries accept `cursor?:string` (max 200) and `limit?:integer` (1–100, default 50). List cursors are opaque and bound to the list's ordering; an invalid/expired cursor returns 400 `INVALID_CURSOR`. `Device` and `JobRun` refer to their existing exact definitions. Online means a heartbeat within ten minutes.
+
+```ts
+AdminUser = {
+  id: string; email: string; displayName: string;
+  role: "user" | "admin"; emailVerified: boolean;
+  disabledAt: ISO8601 | null; createdAt: ISO8601; deviceCount: number;
+}
+AdminAudit = {
+  id: string; actorId: string | null; method: string; action: string;
+  targetType: string | null; targetId: string | null; requestId: string;
+  status: number | null; errorCode: string | null;
+  createdAt: ISO8601; finishedAt: ISO8601 | null;
+}
+AdminSource = {
+  id: string; name: string; kind: "rss" | "map" | "integration";
+  configured: boolean; available: boolean;
+  lastAttemptAt: ISO8601 | null; lastSuccessAt: ISO8601 | null;
+  lastError: string | null; errorRate24h: number | null;
+  errorSamples24h: number; storedItems: number | null;
+  items24h: number | null;
+  itemUnit: "articles" | "features" | "cacheEntries" | null;
+  metricsReason: string | null;
+}
+AdminJobRequest = {
+  id: string; name: string;
+  status: "queued" | "running" | "success" | "failed" | "skipped";
+  jobRunId: string | null; errorCode: string | null;
+  createdAt: ISO8601; startedAt: ISO8601 | null;
+  finishedAt: ISO8601 | null;
+}
+FeatureFlagInput = {
+  key: string; environment: string;
+  scopeType: "global" | "org" | "user" | "device";
+  scopeId: string | null; enabled: boolean; rolloutPercent: number;
+}
+FeatureFlag = FeatureFlagInput & {
+  id: string; revision: number; createdAt: ISO8601; updatedAt: ISO8601;
+}
+Broadcast = {
+  id: string; text: Text3; targetKind: "all" | "selected";
+  recipientCount: number; createdAt: ISO8601; expiresAt: ISO8601;
+  cancelledAt: ISO8601 | null;
+}
+DeviceBroadcast = {id:string,text:Text3,createdAt:ISO8601,expiresAt:ISO8601}
+StoryCuration = {
+  storyId: string; mode: "pin" | "hide"; priority: number;
+  createdAt: ISO8601; updatedAt: ISO8601; expiresAt: ISO8601;
+}
+FeedbackContext = {
+  title: string | null; sourceId: string | null;
+  expectedCategory: NewsCategory | null; expectedCountry: string | null;
+  expectedPriceCentsKwh: number | null;
+}
+Feedback = {
+  id: string; reporterKind: "user" | "device";
+  itemType: "article" | "event" | "electricity" | "source" |
+            "weather" | "market" | "transport" | "other";
+  itemId: string;
+  issue: "category" | "location" | "price" | "source" | "other";
+  comment: string; context: FeedbackContext;
+  status: "open" | "reviewed" | "dismissed";
+  createdAt: ISO8601; updatedAt: ISO8601;
+}
+LogConsent = {
+  id: string; deviceId: string; generation: number;
+  createdAt: ISO8601; expiresAt: ISO8601;
+  usedAt: ISO8601 | null; revokedAt: ISO8601 | null;
+}
+LogRequest = {
+  id: string; deviceId: string; generation: number; consentId: string;
+  status: "pending" | "completed" | "unavailable" | "expired";
+  reason: string | null; createdAt: ISO8601; expiresAt: ISO8601;
+  completedAt: ISO8601 | null;
+}
+LogRecord = {
+  at: ISO8601; level: "info" | "warn" | "error";
+  component: "agent" | "backend" | "network" | "display" | "ota";
+  event: "agent.started" | "backend.online" | "backend.offline" |
+         "display.settings" | "ota.started" | "ota.completed" |
+         "ota.failed" | "device.action.started" |
+         "device.action.completed" | "device.action.failed" |
+         "diagnostics.snapshot";
+  code: string | null;
+}
+```
+
+All counts/generations/revisions are nonnegative integers; HTTP statuses are 100–599. Error rates are observed failures/samples in [0,1], null when no samples exist. Null source metrics mean unobserved, with `metricsReason:"NOT_OBSERVED"`; they are not fabricated zero rates. `expectedCountry` is an uppercase ISO2 code; context title is at most 500 characters, sourceId 100, itemId 200, comment 2000. `LogRecord.code` is a bounded uppercase identifier (`[A-Z0-9_]{1,80}`), never a free-text error, URL, token or calendar title. Logs contain only the agent's bounded operational event ring, not raw journal files or screenshots. Text supplied by users/admins is treated as plain text.
+
+| Method and path                                    | Query/body                                                                                   | Exact success response                                                                                                                                                                           |
+| -------------------------------------------------- | -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| GET `/admin/devices/:id`                           | none                                                                                         | `{device:Device,owner:{id,email,displayName,disabledAt:ISO8601\|null}\|null,generation:number,diagnostics:{available:boolean,reason:string\|null,latestConsentExpiresAt:ISO8601\|null},...Meta}` |
+| GET `/admin/users`                                 | Page + `search?:string` (max 120, normalized email/id search)                                | `{users:AdminUser[],nextCursor:string\|null,...Meta}`                                                                                                                                            |
+| PATCH `/admin/users/:id`                           | `{disabled:boolean,reason:"security"\|"abuse"\|"requested"\|"other"}`                        | `{user:AdminUser,...Meta}`                                                                                                                                                                       |
+| GET `/admin/data-sources`                          | none                                                                                         | `{sources:AdminSource[],...Meta}`                                                                                                                                                                |
+| GET `/admin/job-catalog`                           | none                                                                                         | `{jobs:{name:string,title:Text3,schedule:string\|null,timeZone:string,manualAllowed:boolean,lastRun:JobRun\|null}[],...Meta}`                                                                    |
+| POST `/admin/jobs/:name/runs`                      | `{}`                                                                                         | 202 `{request:AdminJobRequest,...Meta}`                                                                                                                                                          |
+| GET `/admin/job-requests`                          | Page                                                                                         | `{requests:AdminJobRequest[],nextCursor:string\|null,...Meta}`                                                                                                                                   |
+| GET `/admin/audit-log`                             | Page + `actorId?:Id,action?:string` (max 160)                                                | `{items:AdminAudit[],nextCursor:string\|null,...Meta}`                                                                                                                                           |
+| GET `/admin/feature-flags/catalog`                 | none                                                                                         | `{keys:{key:string,name_et:string,name_en:string,name_ru:string,prerequisites:string[]}[],environment:string,...Meta}`                                                                           |
+| GET `/admin/feature-flags`                         | `environment?:string,scopeType?:"global"\|"org"\|"user"\|"device",scopeId?:Id`               | `{flags:FeatureFlag[],...Meta}`                                                                                                                                                                  |
+| POST `/admin/feature-flags`                        | FeatureFlagInput                                                                             | 201 `{flag:FeatureFlag,...Meta}`                                                                                                                                                                 |
+| PUT `/admin/feature-flags/:id`                     | FeatureFlagInput                                                                             | `{flag:FeatureFlag,...Meta}`                                                                                                                                                                     |
+| DELETE `/admin/feature-flags/:id`                  | none                                                                                         | 204                                                                                                                                                                                              |
+| POST `/admin/broadcasts`                           | `{target:{kind:"all"}\|{kind:"selected",deviceIds:Id[]},text:Text3,expiresAt:ISO8601}`       | 201 `{broadcast:Broadcast,...Meta}`                                                                                                                                                              |
+| GET `/admin/broadcasts`                            | Page                                                                                         | `{broadcasts:Broadcast[],nextCursor:string\|null,...Meta}`                                                                                                                                       |
+| DELETE `/admin/broadcasts/:id`                     | none                                                                                         | 204                                                                                                                                                                                              |
+| GET `/devices/:id/broadcasts`                      | device bearer, no query                                                                      | `{broadcasts:DeviceBroadcast[],...Meta}`                                                                                                                                                         |
+| GET `/admin/curated-stories`                       | Page                                                                                         | `{items:StoryCuration[],nextCursor:string\|null,...Meta}`                                                                                                                                        |
+| PUT `/admin/curated-stories/:storyId`              | `{mode:"pin"\|"hide",priority:number,expiresAt:ISO8601}`                                     | `{curation:StoryCuration,...Meta}`                                                                                                                                                               |
+| DELETE `/admin/curated-stories/:storyId`           | none                                                                                         | 204                                                                                                                                                                                              |
+| GET `/admin/feedback`                              | Page + `status?:"open"\|"reviewed"\|"dismissed"`                                             | `{items:Feedback[],nextCursor:string\|null,...Meta}`                                                                                                                                             |
+| PATCH `/admin/feedback/:id`                        | `{status:"open"\|"reviewed"\|"dismissed"}`                                                   | `{feedback:Feedback,...Meta}`                                                                                                                                                                    |
+| GET `/me/devices/:id/log-consents`                 | owner session                                                                                | `{consents:LogConsent[],...Meta}`                                                                                                                                                                |
+| POST `/me/devices/:id/log-consents`                | owner session, `{durationMinutes:integer}` (5–20)                                            | 201 `{consent:LogConsent,...Meta}`                                                                                                                                                               |
+| DELETE `/me/devices/:id/log-consents/:consentId`   | owner session                                                                                | 204                                                                                                                                                                                              |
+| POST `/admin/devices/:id/log-requests`             | `{consentId:Id}`                                                                             | 202 `{request:LogRequest,...Meta}`                                                                                                                                                               |
+| GET `/admin/devices/:id/log-requests`              | none                                                                                         | `{requests:LogRequest[],...Meta}`                                                                                                                                                                |
+| GET `/admin/devices/:id/log-requests/:requestId`   | none                                                                                         | `{request:LogRequest,records:LogRecord[],...Meta}`                                                                                                                                               |
+| GET `/devices/:id/log-requests`                    | device bearer                                                                                | `{requests:LogRequest[],...Meta}`                                                                                                                                                                |
+| POST `/devices/:id/log-requests/:requestId/result` | device bearer, `{status:"completed"\|"unavailable",reason:string\|null,records:LogRecord[]}` | `{accepted:true,...Meta}`                                                                                                                                                                        |
+
+Existing `GET /admin/devices` retains `{devices:Device[],nextCursor:string|null,...Meta}` and gains query filters `ownerId?:Id,paired?:"true"|"false",online?:"true"|"false"`; existing limit/cursor remain. Admin views redact `health.currentScene` and `health.lastError` when the actor is not that device's owner. Existing `GET /admin/jobs` retains `{jobs:JobRun[]}` and gains `name?:string,status?:"running"|"success"|"failed"|"skipped"` alongside its existing limit. No password hashes, session tokens or integration secrets appear in these responses.
+
+Disabling a user atomically revokes sessions. Login cannot bypass disable; existing private streams close and owner-derived device private access is denied. Self-disable returns 409 `SELF_DISABLE_FORBIDDEN`; preserving an enabled verified administrator is enforced under a database lock (`LAST_ADMIN_REQUIRED`). Public data remains guest-readable. All local admin mutations and their successful audit result commit together where applicable; pending attempts survive process interruption.
+
+Manual job requests are durable, resume after restart and use existing leases. The catalog explicitly identifies safe ingestion/maintenance jobs; relay, payment, notification delivery and other unsafe manual jobs return 403 `JOB_MANUAL_FORBIDDEN`. A provider failure remains a failed job with a code. Creating a request does not wait for an upstream or pretend that its work has already succeeded.
+
+Feature keys are discovered from the catalog, limited to 81 lowercase letters/digits/dots/hyphens starting with a letter. Environment is `"*"` or a deployment name (1–32 lowercase letters/digits/hyphens, starting with a letter); `HOMMIK_ENVIRONMENT` defaults to NODE_ENV. Global scope requires `scopeId:null`; other scopes require a real target. The key/environment/scope tuple is unique. Rollout is an integer 0–100. Configuration and license prerequisites cannot be overridden. An explicit global `enabled:false` is a kill switch; otherwise device > user > verified org > global, with exact environment before wildcard at each scope and deterministic rollout. Scope evaluation is specified further in Phase 1.2; organisation context requires verified membership and is unavailable until organisation records exist. Unknown keys fail closed. No client-supplied org identifier grants authority.
+
+Broadcast text has 1–1000 characters per language. Selected targets contain 1–500 distinct existing paired device ids; an empty selection never means all. Expiry is in the future and at most 24 hours away. Recipients are bound to their ownership generation. Cancelled, expired, disabled-owner and previous-generation broadcasts are excluded from retrieval and replay. `device.broadcast` SSE payload is `{deviceId:string,generation:number,broadcast:DeviceBroadcast,updatedAt:ISO8601}`; clients deduplicate by broadcast id and expire locally at expiresAt. Delivery may be retried; polling remains authoritative. Cancellation is reflected by polling within 30 seconds. No real fleet broadcast is performed by tests/audit.
+
+Curation priority is an integer 0–100; expiry is in the future and within 30 days. Pins affect `sort=top` while preserving duplicate/source/topic limits; `sort=latest` remains chronological. Hides apply to news, events, briefings, saved projections, country timelines, news map features, short links and device scenes without deleting original articles. Merged story aliases retain curation. Changing curation invalidates materialized rankings/feed revision. Existing Article JSON is unchanged. The feedback inbox contains genuine reports; production is empty before users submit any, while explicit mock mode seeds examples. Submission/labels are added in Phase 1.4.
+
+Log consent is granted only by the actual current account owner, not another household member or an administrator acting in that role. A consent authorizes one request and is bound to the current ownership generation. One active consent per device is allowed (409 `CONSENT_ALREADY_ACTIVE`); revoke it to create a new session. Requests expire after at most five minutes and never outlive consent. Reading completed logs still requires valid, unrevoked consent. Revocation immediately erases records. Ownership change invalidates every consent/request/upload/read. Agent 7.2.0 introduces this protocol; older agents expose `available:false,reason:"AGENT_UPDATE_REQUIRED"`, offline devices `DEVICE_OFFLINE`. No raw files, screenshots, shell commands or hardware controls are requested. Unpaired device polling returns empty lists. Result uploads contain at most 200 records; completed uploads require `reason:null`, unavailable uploads require a bounded uppercase reason code and no records. Identical retries are accepted, conflicting retries return 409. Operational logs contain no private content or credentials.
+
+Privacy export gains `additionalData.schemaVersion:11` and record kinds `adminActions`, `featureFlags`, `broadcasts`, `storyCurations`, `feedback`, `diagnosticConsents`, `diagnosticRequests`, `adminJobRequests`, each present once including empty arrays. Existing kinds/fields remain. Scope is the actor's own administrative actions/authorship, own user flags/current owned device flags, own feedback and consented diagnostics, and own queued job requests; secrets/log contents are excluded unless still within that owner's current consent. Account erasure removes these owned personal rows, anonymizes retained audit actor/target references and deletes diagnostic contents; no other account's records are erased. Audit retention is 13 calendar months; diagnostic content expires with consent, broadcast history after 30 days. Existing retention policies continue.
+
+Mock documents for every operation are in `backend/src/mocks/data/v11-admin.json`; only the explicit mock/test loader may seed them. Real mode never falls back to these documents. New errors and operational labels are provided in et/en/ru. No external data source or paid service is introduced by this admin API.
+
+Erasure clarification: global operational flags, story curation and job metadata retain their effect with a cleared actor reference; deleting an administrator must not accidentally re-enable a disabled integration or unhide a moderated story. Own broadcasts are cancelled/deleted, own feedback/diagnostics and user-scoped flags are deleted, and retained audit actor/user-target references are anonymized. Self-disable is forbidden; `LAST_ADMIN_REQUIRED` takes precedence when the target is the last enabled verified administrator. This restriction does not prevent the existing account-erasure flow.
 
 ## Availability amendment, 3 December 2026 (specified before implementation)
 

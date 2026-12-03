@@ -1,4 +1,14 @@
-# Hommik v10 frontend work
+# Hommik v11 frontend work
+
+## Admin operations — Phase 1.1
+
+- Admin pages, P1: use `GET /me/admin-access` for navigation and handle 401/403 on every operation. List/search users with `/admin/users`; show disable/enable controls with explicit confirmation of the selected account. The backend preserves an enabled administrator and prevents self-disable. Clear private cached content when account/device access is denied.
+- Admin devices, P1: add owner/paired/online filters to `/admin/devices`, and load `/admin/devices/:id` for details and diagnostic availability. Operational health is separate from consented logs. An older agent reports AGENT_UPDATE_REQUIRED; an offline one reports DEVICE_OFFLINE.
+- Device settings on the owner's phone, P1: grant/revoke a short log session through `/me/devices/:id/log-consents`. Show its expiry and whether it was used. Only the actual owner can consent. Admins request and read bounded operational records through `/admin/devices/:id/log-requests`; never imply this includes screenshots, calendar contents or raw files.
+- Admin sources/jobs/audit, P1: show `/admin/data-sources`, `/admin/job-catalog`, filtered `/admin/jobs`, `/admin/job-requests` and `/admin/audit-log`. Show metric sample counts/units and an unobserved state for null metrics. Manual runs return 202 queued; poll their request rather than claiming completion immediately. Source errors describe availability, not outlet credibility.
+- Admin flags, P1: discover keys from `/admin/feature-flags/catalog`, manage rules via `/admin/feature-flags`, and show environment/scope/rollout explicitly. Configuration and licensing prerequisites still apply. Organisation choices remain unavailable until real organisation membership exists. Server evaluation is completed in Phase 1.2.
+- Admin broadcasts and wall display, P1: create an explicit all-device or nonempty selected-device target, authored et/en/ru text and expiry via `/admin/broadcasts`. Display devices read `/devices/:id/broadcasts` and listen for private `device.broadcast`; deduplicate by id, expire on time and refresh within 30 seconds for cancellation. Pairing-generation changes clear these messages. No broadcast UI is implemented in this backend task.
+- Admin stories/feedback, P1: pin/hide stories with expiry via `/admin/curated-stories`, and review the `/admin/feedback` inbox. Pins affect top ranking and retain diversity limits; latest stays chronological. Do not invent a public pinned badge: Article JSON is unchanged. Feedback submission and labels arrive in Phase 1.4.
 
 ## Availability recovery — all pages
 

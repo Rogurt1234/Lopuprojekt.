@@ -7,6 +7,7 @@
     "node": ">=20.19"
   },
   "scripts": {
+    "predev": "node scripts/database.mjs generate",
     "dev": "tsx watch src/server.ts",
     "dev:mock": "node scripts/mock.mjs",
     "build": "npm run db:generate && tsc -p tsconfig.build.json",

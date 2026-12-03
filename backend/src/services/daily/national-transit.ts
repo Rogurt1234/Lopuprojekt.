@@ -225,6 +225,7 @@ export async function refreshNationalTransit(force = false) {
     )
       return;
     try {
+      await (await import('../../lib/disk.js')).requireImportSpace();
       let bytes: Buffer | undefined;
       for (let attempt = 0; attempt < 2; attempt++) {
         try {

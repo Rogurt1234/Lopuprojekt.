@@ -48,15 +48,21 @@ if (command === 'generate') {
   }
 }
 const args =
-  command === 'generate' ? ['generate'] : command === 'migrate' ? ['migrate', 'deploy'] : null;
-if (!args) throw new Error('Use generate or migrate');
+  command === 'generate'
+    ? ['generate']
+    : command === 'migrate'
+      ? ['migrate', 'deploy']
+      : command === 'status'
+        ? ['migrate', 'status']
+        : null;
+if (!args) throw new Error('Use generate, migrate or status');
 if (command === 'migrate' && provider === 'sqlite') {
   const filename = process.env.DATABASE_URL.slice(5);
   await mkdir(path.dirname(filename), { recursive: true });
   const handle = await open(filename, 'a');
   await handle.close();
 }
-if (command === 'migrate') {
+if (command === 'migrate' || command === 'status') {
   const migrationTarget = path.resolve('prisma/.generated/migrations');
   const generatedRoot = path.resolve('prisma/.generated') + path.sep;
   if (!migrationTarget.startsWith(generatedRoot))

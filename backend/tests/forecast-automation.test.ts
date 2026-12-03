@@ -228,19 +228,23 @@ it('sends one private change notice per date/direction/day and never sends from 
   expect((await evaluateForecastChanges()).notified).toBe(0);
 });
 it('reserves an official daily minimum if the optimizer fails, without claiming the whole task is planned', async () => {
+  const window = DateTime.now().setZone('Europe/Tallinn').toFormat('HH:mm');
   await db.forecastSnapshot.update({
     where: { id: 'fixture-forecast-snapshot' },
     data: { expiresAt: new Date(Date.now() + 3600000) },
   });
   await owner
     .patch('/api/v1/me/automations/' + ruleId)
-    .send({ params: { minOnMinutesPerDay: 15 } })
+    .send({ params: { minOnMinutesPerDay: 15, windowFrom: window, windowTo: window } })
     .expect(200);
   const row = await db.automationRule.findUniqueOrThrow({ where: { id: ruleId } }),
     spy = vi.spyOn(solver, 'optimizeDeadline').mockRejectedValueOnce(new Error('Service down'));
   const plan = await buildAutomationPlan(row);
   expect(plan.data.status).toBe('partial');
   expect(plan.data.reason).toBe('OPTIMIZER_UNAVAILABLE_MINIMUM_ONLY');
+  expect(
+    plan.data.intervals.reduce((sum, slot) => sum + Date.parse(slot.to) - Date.parse(slot.from), 0),
+  ).toBe(15 * 60000);
   expect(plan.prices.every((slot) => slot.source === 'official')).toBe(true);
   spy.mockRestore();
 });

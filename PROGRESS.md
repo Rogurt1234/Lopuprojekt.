@@ -1,10 +1,12 @@
 # Autonomous night run
 
-Updated: 3 December 2026, Europe/Tallinn. Branch: `codex/night-run`.
+Updated: 4 December 2026, Europe/Tallinn. Branch: `codex/night-run`.
 
 ## In progress
 
-Finish the API availability incident before Phase 1. Real audit: 289/289; offline audit: 239/239; news p95: 12.07 ms. Build, TypeScript, formatting and localization pass after storage recovery; device 37 and forecast 19 tests passed previously. The corrected final matrix is now running from immutable commit `4dcdc00`: SQLite coverage → PostgreSQL → browser E2E → device/Python/static/launcher checks → offline/chaos → live electricity/audit/doctor. It stops on the first failure. The owner's current frontend was copied without edits and hashed for local E2E; dependency links use a private Vite cache. The older failed attempt remains preserved.
+Finish the API availability incident before Phase 1. Real audit: 289/289; offline audit: 239/239; news p95: 12.07 ms. The intermediate immutable `4dcdc00` SQLite run passed 866 tests with two expected skips; PostgreSQL passed 866 with one failure and one expected skip. The failure occurred at 23:47 Tallinn: a test assumed today still had a complete future official quarter-hour. Production correctly refused that incomplete window. Changed the test to a rolling 24-hour window and strengthened its assertion to exactly 15 minutes of official prices; all nine forecast-automation tests pass. No production planner behavior changed.
+
+Restart the final matrix from the committed test correction, preserving the superseded run and its source hashes. Sequence: SQLite coverage → PostgreSQL → browser E2E → device/Python/static/launcher → offline/chaos → live electricity/audit/doctor. It stops on the first failure. The owner's frontend is copied without edits and hashed for local E2E, with a private Vite cache. Do not describe a running version as qualified. Build, TypeScript, formatting and localization passed previously; device 37 and forecast 19 tests passed previously. Phase 1 remains pending until this matrix passes.
 
 Found and fixed a time-dependent test failure: notification scenarios queued using the wall clock but attempted delivery on 2 December 2026. Anchor only their Date clock; do not make production send future-queued mail early. All seven notification tests pass with the correction. The existing frozen full run is still useful for finding other failures and will be rerun with the corrected test.
 

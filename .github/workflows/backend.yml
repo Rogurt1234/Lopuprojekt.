@@ -110,7 +110,7 @@ jobs:
       - name: Require the frontend owner's committed source for browser tests
         run: test -f ../frontend/package-lock.json || { echo 'Frontend owner must commit the current frontend and lockfile before CI can run product E2E'; exit 1; }
       - run: npm --prefix ../frontend ci
-      - run: node --test ../ops/proxy-smoke.mjs
+      - run: node --test ../ops/proxy-smoke.mjs ../ops/dev-service.test.mjs
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
       - uses: actions/upload-artifact@v7

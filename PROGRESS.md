@@ -16,6 +16,10 @@ Setup verification found that the existing uv-created forecast environment had n
 
 ## Decisions and constraints
 
+Reproduced another launcher defect: a malformed optional forecast URL exited nonzero and could cause concurrently to stop newly launched API/UI processes. Optional disable/configuration/missing-venv/process failures now exit successfully with a clear reason. Occupied ports are checked for a compatible service rather than accepting any HTTP response. Existing services are reused. The real three-service command also succeeds with a deliberately malformed forecast URL. Backend qualification remains pinned to `3c985ee`; launcher changes are separately exercised by persistent CLI integration tests and CI.
+
+Main-database migration drift check completed with exit 0 and an empty migration using an isolated shadow database; the main database was not changed. Preserved the failed historical 24-hour soak as an explicit ENOSPC outcome with no reconstructed duration or resource metrics, and marked the older v10 report as historical.
+
 - No questions: owner is asleep. Preserve existing user data and untracked frontend files.
 - C: began at zero bytes free. Losslessly archived completed test/startup logs, with SHA-256 round-trip checks. `npm cache verify --logs-max=0` then garbage-collected 843,074,592 bytes (about 804 MB), retaining 2,787 valid cache entries. Run database suites sequentially to stay within the remaining space.
 - Automatic approval review rejected recursive temporary PostgreSQL directory cleanup and removal of a redundant downloaded installer. Those targets remain in place. NTFS compression did not recover space. Package-manager cache maintenance succeeded.

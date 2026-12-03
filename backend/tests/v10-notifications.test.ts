@@ -28,8 +28,6 @@ let userId = '',
   cookie = '',
   server: Server;
 beforeAll(async () => {
-  vi.useFakeTimers({ toFake: ['Date'] });
-  vi.setSystemTime(new Date('2026-12-02T10:00:00Z'));
   config.MOCK_MODE = true;
   await seed();
   await loadFixtures();
@@ -59,6 +57,7 @@ beforeAll(async () => {
     .expect(200);
 });
 afterEach(() => {
+  vi.useRealTimers();
   vi.restoreAllMocks();
   Object.assign(config, original);
   config.MOCK_MODE = true;
@@ -150,6 +149,8 @@ it('calculates quiet boundaries across midnight and Tallinn DST without a fixed 
   expect(quietUntil('Europe/Tallinn', { from: '00:00', to: '00:00' })).toBeNull();
 });
 it('queues verified opt-in mail once and rechecks quiet hours before sending with a stable id', async () => {
+  vi.useFakeTimers({ toFake: ['Date'] });
+  vi.setSystemTime(new Date('2026-12-02T10:00:00Z'));
   const send = vi.spyOn(delivery, 'sendEmail').mockResolvedValue(true);
   const row = await notice('v10-email-success');
   config.MOCK_MODE = false;
@@ -189,6 +190,8 @@ it('queues verified opt-in mail once and rechecks quiet hours before sending wit
     .expect(200);
 });
 it('bounds retries, cancels read or revoked mail and cascades delivery records', async () => {
+  vi.useFakeTimers({ toFake: ['Date'] });
+  vi.setSystemTime(new Date('2026-12-02T10:00:00Z'));
   const send = vi.spyOn(delivery, 'sendEmail').mockResolvedValue(false);
   config.MOCK_MODE = false;
   config.SMTP_HOST = 'smtp.hommik.test';

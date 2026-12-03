@@ -2,7 +2,7 @@
 
 ## Phase 1.2: server-side feature evaluation (specified before implementation)
 
-All v11 shapes remain valid. Three new endpoints use the existing `Meta` envelope and this exact decision object:
+All v11 shapes remain valid except the explicitly versioned export extension below. Three new endpoints use the existing `Meta` envelope and this exact decision object:
 
 ```ts
 FlagDecision = {
@@ -34,6 +34,10 @@ Rules and verified subject context are cached for at most30seconds. Local CRUD i
 Every optional integration is gated at its service/network boundary, including background jobs and cache reads: forecast; Finnhub, Alpha Vantage and Twelve Data; FIRMS, AIS and OpenSky; ENTSO-E and Fingrid; email and Web Push; smart-home connections; Google/Outlook/ICS calendars. Data/panel and layer keys in the existing catalog additionally gate their own services. Disabling an integration cannot activate an alternative forbidden by the market licence policy. Disabled automatic/manual jobs are recorded as skipped with a code. Open live provider connections recheck global gates within30seconds and close while disabled; re-enablement still requires their original leader/configuration checks. SSE recipient/viewport delivery obeys the current user/device rules, not just the rules when the connection opened. A disabled broadcast/diagnostic feature cannot bypass ownership/consent checks. Account login/logout, erasure/export and feature-flag administration stay accessible independently of optional integrations.
 
 Existing `/layers`, source health and `/admin/data-sources` keep their shapes and report blocked sources as `available:false`, retaining stored observations and real provenance. The source state reason is `FEATURE_DISABLED` when a rule blocks it. No new external provider is introduced by this item. Exact new endpoint mocks precede implementation in `backend/src/mocks/data/v12-flags.json`.
+
+The internal organisation foundation stores an active/inactive organisation, memberships with role `owner|admin|editor`, an active flag and verification time, and at most one generation-bound organisation assignment per device. A valid organisation context requires the subject's enabled verified account, an active verified membership, an active organisation and a matching current assignment for a device. Unpairing removes its organisation assignment. These records grant no organisation API access by themselves; Phase7 will add separately authorized management operations.
+
+Privacy export becomes `additionalData.schemaVersion:12` and adds exactly two record kinds to the existing47: `organizationMemberships` and `organizationDevices`. Membership export items are exactly `{organizationId:string,name:string,role:"owner"|"admin"|"editor",active:boolean,verifiedAt:ISO8601|null,createdAt:ISO8601}` for the requester only. Device items are exactly `{deviceId:string,organizationId:string,generation:number,assignedAt:ISO8601}` for currently owned devices with a current-generation assignment. Empty groups still appear once. Account erasure deletes its memberships and unpairs its devices/assignments; other members and the organisation survive. No org-scoped flag changes simply because its author erased an account. Digest content remains version10. The full portable example is updated before implementation in `backend/src/mocks/data/v10-privacy.json`.
 
 ## Phase 1.1: administrator operations (specified before implementation)
 

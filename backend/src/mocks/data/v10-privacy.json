@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 12,
   "records": [
     {
       "kind": "account",
@@ -187,6 +187,14 @@
     },
     {
       "kind": "adminJobRequests",
+      "items": []
+    },
+    {
+      "kind": "organizationMemberships",
+      "items": []
+    },
+    {
+      "kind": "organizationDevices",
       "items": []
     }
   ],

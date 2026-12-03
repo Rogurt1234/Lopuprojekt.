@@ -34,6 +34,7 @@ import { observabilityRouter, adminStatusRouter } from './routes/observability.j
 import { lifecycle } from './services/readiness.js';
 import { basemapRouter } from './routes/basemap.js';
 import { fastData } from './services/fast-data.js';
+import { readBudget } from './middleware/read-budget.js';
 
 function boundedAuthentication(handler: RequestHandler): RequestHandler {
   return (req, res, next) => {
@@ -89,8 +90,8 @@ export function createApp() {
     requestContext.run(
       {
         requestId,
-        ...(req.method === 'GET' && req.path.startsWith('/api/v1/transport/')
-          ? { deadlineAt: Date.now() + 2700 }
+        ...(req.method === 'GET' && req.path.startsWith('/api/v1/') && req.path !== '/api/v1/stream'
+          ? { deadlineAt: Date.now() + (req.path.startsWith('/api/v1/transport/') ? 2700 : 7900) }
           : {}),
       },
       next,
@@ -103,6 +104,7 @@ export function createApp() {
       exposedHeaders: ['X-Request-ID'],
     }),
   );
+  app.use(readBudget);
   app.use((req, res, next) => {
     if (lifecycle.draining && req.path.startsWith('/api/v1')) {
       res

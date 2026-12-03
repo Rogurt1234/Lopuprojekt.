@@ -8,9 +8,9 @@ export function createOpenApiDocument(
 ) {
   const paths: Record<string, Record<string, unknown>> = {};
   for (const endpoint of endpoints) {
-    const path = '/api/v1' + endpoint.path.replace(/:([A-Za-z]+)/g, '{$1}'),
+    const path = '/api/v1' + endpoint.path.replace(/:([A-Za-z][A-Za-z0-9_]*)/g, '{$1}'),
       parameters: Record<string, unknown>[] = [];
-    for (const match of endpoint.path.matchAll(/:([A-Za-z]+)/g))
+    for (const match of endpoint.path.matchAll(/:([A-Za-z][A-Za-z0-9_]*)/g))
       parameters.push({ name: match[1], in: 'path', required: true, schema: { type: 'string' } });
     if (endpoint.query) {
       const schema = jsonSchema(endpoint.query);

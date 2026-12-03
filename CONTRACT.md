@@ -2,6 +2,8 @@
 
 ## Availability amendment, 3 December 2026 (specified before implementation)
 
+Read requests have an overall 7.9-second data budget (transport uses 2.7 seconds). A stalled aggregate returns JSON 503 UPSTREAM_UNAVAILABLE instead of waiting through many sequential provider retries. SSE is excluded so its 25-second heartbeats and durable replay remain live. Timed-out late results cannot write a second response. Mutating requests retain their transactional acknowledgement semantics.
+
 `GET /catalog/features` adds `sections:Record<PanelId,Section>` alongside its existing features/samples. A missing or failed sample is an individual error section, not a failed catalog. Real and mock projections use the same schema; no production fixture fallback exists.
 
 Additional aggregate projections retain all legacy fields and add a `sections` map of the same Section envelopes: `/onboarding/preview` uses news/weather/electricity/markets/currency; `/countries/:iso2` uses profile/indicators/exchangeRate/weather/events/layers/trade/travelAdvisory; `/me/digest/today` uses stories/weather/electricity/portfolio/forecast/agenda. Section data is the corresponding legacy projection (for trade/advisory, under estonia; for digest, under content). Missing data has status=error, while a cached projection has status=stale. These are computed from the current permission-filtered response, not stored private replay bodies. Device playlist cache version changes with the digest response extension.

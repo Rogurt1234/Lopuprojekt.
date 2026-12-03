@@ -30322,12 +30322,12 @@
         }
       }
     },
-    "/api/v1/countries/{iso}2": {
+    "/api/v1/countries/{iso2}": {
       "get": {
         "summary": "GET /countries/:iso2",
         "tags": ["countries"],
         "parameters": [
-          { "name": "iso", "in": "path", "required": true, "schema": { "type": "string" } },
+          { "name": "iso2", "in": "path", "required": true, "schema": { "type": "string" } },
           {
             "name": "language",
             "in": "query",
@@ -31612,12 +31612,12 @@
         }
       }
     },
-    "/api/v1/countries/{iso}2/timeline": {
+    "/api/v1/countries/{iso2}/timeline": {
       "get": {
         "summary": "GET /countries/:iso2/timeline",
         "tags": ["countries"],
         "parameters": [
-          { "name": "iso", "in": "path", "required": true, "schema": { "type": "string" } },
+          { "name": "iso2", "in": "path", "required": true, "schema": { "type": "string" } },
           {
             "name": "from",
             "in": "query",

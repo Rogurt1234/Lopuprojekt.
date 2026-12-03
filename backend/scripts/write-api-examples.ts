@@ -289,7 +289,10 @@ for (const endpoint of endpoints) {
       .replace(/:id(?=\?|$)/, endpoint.path === '/layers/:id' ? 'earthquakes' : 'ID')
       .replace(':id', 'ID')
       .replace(':provider', 'google')
-      .replace(/:([A-Za-z]+)/g, (_match, name: string) =>
+      .replace(':z', '0')
+      .replace(':x', '0')
+      .replace(':y', '0')
+      .replace(/:([A-Za-z][A-Za-z0-9_]*)/g, (_match, name: string) =>
         name.replace(/([a-z])([A-Z])/g, '$1_$2').toUpperCase(),
       ) + (queries[endpoint.path] ?? '');
   const deviceAuth =

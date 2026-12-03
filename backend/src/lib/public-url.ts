@@ -111,6 +111,7 @@ export async function publicFetch(
       ),
     ),
     ...(options.signal ? [options.signal] : []),
+    ...(requestContext.getStore()?.signal ? [requestContext.getStore()!.signal!] : []),
   ]);
   try {
     return await withCircuit(value, async () => {

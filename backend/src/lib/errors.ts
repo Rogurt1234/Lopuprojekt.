@@ -17,6 +17,13 @@ export class AppError extends Error {
   }
 }
 export const errorHandler: ErrorRequestHandler = (error: unknown, req, res, _next) => {
+  if (res.writableEnded) {
+    logger.warn(
+      { err: error, path: req.path, requestId: requestContext.getStore()?.requestId },
+      'Late request failure after a completed response',
+    );
+    return;
+  }
   if (res.headersSent) {
     _next(error);
     return;
@@ -60,7 +67,12 @@ export const errorHandler: ErrorRequestHandler = (error: unknown, req, res, _nex
   const database =
     error instanceof Prisma.PrismaClientInitializationError ||
     /^P10\d\d$/.test(code) ||
-    ['P2021', 'P2022', 'P2024', 'P2034'].includes(code) ||
+    ['P2021', 'P2022', 'P2024', 'P2028', 'P2034', 'P2037'].includes(code) ||
+    (error instanceof Prisma.PrismaClientKnownRequestError &&
+      code === 'P2010' &&
+      /^(08|53|57P0[123]|SQLITE_BUSY|SQLITE_FULL|5$|6$|13$)/.test(
+        String(error.meta?.code ?? ''),
+      )) ||
     (error instanceof Prisma.PrismaClientUnknownRequestError &&
       /database|disk|locked|closed|connection/i.test(error.message));
   if (
@@ -96,6 +108,20 @@ export const errorHandler: ErrorRequestHandler = (error: unknown, req, res, _nex
   }
   if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') {
     res.status(409).json({ error: { code: 'CONFLICT', message: 'This record already exists.' } });
+    return;
+  }
+  if (
+    error instanceof Prisma.PrismaClientKnownRequestError &&
+    ['P2025', 'P2003'].includes(error.code)
+  ) {
+    res
+      .status(error.code === 'P2025' ? 404 : 409)
+      .json({
+        error: {
+          code: error.code === 'P2025' ? 'NOT_FOUND' : 'CONFLICT',
+          message: 'A referenced record is no longer available.',
+        },
+      });
     return;
   }
   if (error instanceof SyntaxError && 'body' in error) {

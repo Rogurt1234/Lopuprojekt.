@@ -9,8 +9,12 @@ import { DEFAULT_UPSTREAMS } from './monitoring.js';
 import { lifecycle } from './readiness.js';
 import { databaseReadiness } from './database-readiness.js';
 import { capabilities } from './capabilities.js';
+import { singleFlight } from './cache.js';
 
 export async function healthStatus() {
+  return singleFlight('health-snapshot', calculateHealth);
+}
+async function calculateHealth() {
   const connected = await within(db.$queryRaw`SELECT 1`, 1200).then(
     () => true,
     () => false,

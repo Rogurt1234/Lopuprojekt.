@@ -1,2 +1,6 @@
 import { AsyncLocalStorage } from 'node:async_hooks';
-export const requestContext = new AsyncLocalStorage<{ requestId: string; deadlineAt?: number }>();
+export const requestContext = new AsyncLocalStorage<{
+  requestId: string;
+  deadlineAt?: number;
+  signal?: AbortSignal;
+}>();

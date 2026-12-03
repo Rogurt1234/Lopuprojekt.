@@ -27,7 +27,7 @@ curl -i -X GET 'http://localhost:3001/api/v1/map/world.pmtiles'
 ## GET /api/v1/map/tiles/:z/:x/:y.mvt
 
 ```sh
-curl -i -X GET 'http://localhost:3001/api/v1/map/tiles/Z/X/Y.mvt'
+curl -i -X GET 'http://localhost:3001/api/v1/map/tiles/0/0/0.mvt'
 ```
 
 ## GET /api/v1/transport/status
@@ -63,7 +63,7 @@ curl -i -X GET 'http://localhost:3001/api/v1/weather/radar'
 ## GET /api/v1/weather/radar/tiles/:time/:z/:x/:y.png
 
 ```sh
-curl -i -X GET 'http://localhost:3001/api/v1/weather/radar/tiles/TIME/Z/X/Y.png'
+curl -i -X GET 'http://localhost:3001/api/v1/weather/radar/tiles/TIME/0/0/0.png'
 ```
 
 ## GET /api/v1/weather/nowcast

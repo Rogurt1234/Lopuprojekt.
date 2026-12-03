@@ -5,7 +5,8 @@ import { logger } from '../logger.js';
 import { AppError } from '../lib/errors.js';
 export function createContractMiddleware(endpoints: Endpoint[]): RequestHandler {
   const empty = z.object({}).strict();
-  const matcher = (path: string) => new RegExp('^' + path.replace(/:[A-Za-z]+/g, '[^/]+') + '/?$');
+  const matcher = (path: string) =>
+    new RegExp('^' + path.replace(/:[A-Za-z][A-Za-z0-9_]*/g, '[^/]+') + '/?$');
   const routes = endpoints.map((endpoint) => ({ ...endpoint, matcher: matcher(endpoint.path) }));
   return (req, res, next) => {
     const endpoint = routes.find(

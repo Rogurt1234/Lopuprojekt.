@@ -4,6 +4,30 @@ import { describe, expect, it } from 'vitest';
 import { errorHandler, AppError } from '../src/lib/errors.js';
 import { UpstreamError } from '../src/lib/http.js';
 import { CircuitOpen } from '../src/lib/circuit.js';
+import { Prisma } from '@prisma/client';
+it.each([
+  ['P2025', '', 404, 'NOT_FOUND'],
+  ['P2003', '', 409, 'CONFLICT'],
+  ['P2028', '', 503, 'DATABASE_UNAVAILABLE'],
+  ['P2010', '08006', 503, 'DATABASE_UNAVAILABLE'],
+  ['P2010', '42601', 500, 'INTERNAL_ERROR'],
+] as const)(
+  'distinguishes Prisma %s/%s from an application bug',
+  async (code, native, status, expectedCode) => {
+    const app = express();
+    app.get('/', () => {
+      throw new Prisma.PrismaClientKnownRequestError('isolated test failure', {
+        code,
+        clientVersion: '6.19.0',
+        meta: { code: native },
+      });
+    });
+    app.use(errorHandler);
+    const response = await request(app).get('/');
+    expect(response.status).toBe(status);
+    expect(response.body.error.code).toBe(expectedCode);
+  },
+);
 describe('dependency errors cannot become empty or unhandled 500 responses', () => {
   const errors = [
     new UpstreamError('provider.example'),

@@ -276,13 +276,35 @@ try {
     };
     if (!recovered) throw new Error('Database chaos acceptance failed');
   } else {
-    for (const endpoint of endpoints) {
+    for (const endpoint of [
+      ...endpoints,
+      ...Array.from(
+        { length: 10 },
+        () => endpoints.find((endpoint) => endpoint.path === '/layers/:id')!,
+      ),
+    ]) {
       let route = endpoint.path.replace(
-        /:([A-Za-z]+)/g,
+        /:([A-Za-z][A-Za-z0-9_]*)/g,
         (_match, name: string) =>
           ({ symbol: 'AAPL', iso2: 'EE', z: '0', x: '0', y: '0', time: '1' })[name] ??
           'unavailable',
       );
+      if (endpoint.path === '/layers/:id')
+        route =
+          '/layers/' +
+          [
+            'earthquakes',
+            'natural',
+            'disasters',
+            'wildfires',
+            'news-events',
+            'conflict',
+            'weather-alerts',
+            'flights',
+            'ships',
+            'cables',
+            'energy',
+          ][rows.filter((row) => row.endpoint.startsWith('GET /api/v1/layers/')).length];
       if (endpoint.query) {
         const query = sample(z.toJSONSchema(endpoint.query) as Record<string, unknown>);
         if (query && typeof query === 'object' && !Array.isArray(query)) {

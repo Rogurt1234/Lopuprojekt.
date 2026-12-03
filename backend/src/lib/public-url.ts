@@ -99,7 +99,7 @@ export async function publicFetch(
 ): Promise<Response> {
   if (config.MOCK_MODE) throw new Error('External requests are disabled in mock mode.');
   const signal = AbortSignal.any([
-    AbortSignal.timeout(options.timeoutMs ?? config.HTTP_TIMEOUT_MS),
+    AbortSignal.timeout(Math.min(8000, options.timeoutMs ?? config.HTTP_TIMEOUT_MS)),
     ...(options.signal ? [options.signal] : []),
   ]);
   try {

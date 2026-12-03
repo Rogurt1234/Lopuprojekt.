@@ -106,7 +106,7 @@ export async function sendEmail(to: string, subject: string, text: string, messa
     auth: config.SMTP_USER ? { user: config.SMTP_USER, pass: config.SMTP_PASS } : undefined,
     connectionTimeout: 5000,
     greetingTimeout: 5000,
-    socketTimeout: 10000,
+    socketTimeout: 8000,
   });
   for (let attempt = 0; attempt < 2; attempt++) {
     try {

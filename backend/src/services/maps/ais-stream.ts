@@ -177,7 +177,7 @@ export class AisService {
   constructor(
     private readonly factory: () => WebSocket = () =>
       new WebSocket('wss://stream.aisstream.io/v0/stream', {
-        handshakeTimeout: 10000,
+        handshakeTimeout: 8000,
         maxPayload: 1000000,
         perMessageDeflate: true,
       }),

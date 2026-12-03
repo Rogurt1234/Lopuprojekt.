@@ -61,13 +61,25 @@ export const environmentSchema = z.object({
   FORECAST_SERVICE_TOKEN: z.string().default(''),
   FORECAST_ENABLED: boolean.default(true),
   FORECAST_BACKFILL_START: z.iso.date().default('2023-12-01'),
-  FORECAST_HTTP_TIMEOUT_MS: z.coerce.number().int().min(1000).max(120000).default(60000),
+  FORECAST_HTTP_TIMEOUT_MS: z.coerce
+    .number()
+    .int()
+    .min(1000)
+    .max(120000)
+    .default(8000)
+    .transform((value) => Math.min(value, 8000)),
   FORECAST_WEATHER_INTERVAL_MS: z.coerce.number().int().min(1500).max(60000).default(2500),
   FIRMS_MAP_KEY: z.string().default(''),
   PREDICTIONS_PROVIDER: z.enum(['manifold', 'polymarket']).default('manifold'),
   AISSTREAM_KEY: z.string().default(''),
   MAP_JOBS_ENABLED: boolean.default(true),
-  MAP_HTTP_TIMEOUT_MS: z.coerce.number().int().min(100).max(30000).default(8000),
+  MAP_HTTP_TIMEOUT_MS: z.coerce
+    .number()
+    .int()
+    .min(100)
+    .max(30000)
+    .default(8000)
+    .transform((value) => Math.min(value, 8000)),
   MAP_HISTORY_DAYS: z.coerce.number().int().min(31).max(3660).default(366),
   FINNHUB_WS_ENABLED: boolean.default(true),
   FINNHUB_WS_MAX_SYMBOLS: z.coerce.number().int().min(1).max(50).default(20),
@@ -90,7 +102,13 @@ export const environmentSchema = z.object({
   MOCK_MODE: boolean.default(false),
   JOBS_ENABLED: boolean.default(true),
   LOG_LEVEL: z.enum(['silent', 'fatal', 'error', 'warn', 'info', 'debug', 'trace']).default('info'),
-  HTTP_TIMEOUT_MS: z.coerce.number().int().min(100).max(60000).default(10000),
+  HTTP_TIMEOUT_MS: z.coerce
+    .number()
+    .int()
+    .min(100)
+    .max(60000)
+    .default(8000)
+    .transform((value) => Math.min(value, 8000)),
   HTTP_RETRIES: z.coerce.number().int().min(0).max(3).default(2),
   MARKET_MIN_INTERVAL_MS: z.coerce.number().int().min(0).default(12000),
   SESSION_DAYS: z.coerce.number().int().min(1).max(90).default(30),

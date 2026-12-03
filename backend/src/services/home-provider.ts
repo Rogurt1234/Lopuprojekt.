@@ -62,7 +62,7 @@ export async function executePublicHome(
   actionId: string,
   expiresAt: Date,
 ) {
-  const signal = AbortSignal.timeout(45000);
+  const signal = AbortSignal.timeout(8000);
   const haJson = (base: string, token: string, path: string, body?: unknown) =>
     fetchHa(base, token, path, body, signal);
   if (request.kind !== 'homeassistant' || !request.url || !request.secret)

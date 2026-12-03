@@ -37,7 +37,7 @@ export class LiveMarketService {
   constructor(
     private readonly factory: () => WebSocket = () =>
       new WebSocket(`wss://ws.finnhub.io?token=${encodeURIComponent(config.FINNHUB_KEY)}`, {
-        handshakeTimeout: 10000,
+        handshakeTimeout: 8000,
         maxPayload: 1000000,
       }),
   ) {}

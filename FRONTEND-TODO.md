@@ -18,6 +18,8 @@
 
 ## Wall display — device-token bootstrap
 
+- News cards and display scenes, P1: use backend-provided `/media/:key.webp` thumbnail URLs. A missing image is JSON 404; temporary file-service failures are JSON 503. Keep the title/text usable and apply fallback per image. Browser range responses are 206/416; error responses must not be cached as images.
+
 - `/devices/register` needs no account login. Store its device token privately, then call `/devices/pairing-code`, `/devices/:id/status` and `/stream` with `Authorization: Bearer <deviceToken>`. An unpaired display shows the short code and QR URL, polls status or waits for private `device.paired`, and never opens the account login page. Only the owner's `/devices/pair` claim requires the owner's session.
 - `npm --prefix backend run device:simulate` prints a browser pairing URL and keeps the private token under ignored backend/var. Do not put that token in a browser URL or public logs. The agent/feed refreshes to the new digest section shape automatically.
 

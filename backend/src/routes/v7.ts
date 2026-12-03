@@ -1,6 +1,8 @@
 import { Router } from 'express';
 import { createHash } from 'node:crypto';
 import { stat } from 'node:fs/promises';
+import path from 'node:path';
+import { z } from 'zod';
 import { valid as validVersion, gt, rcompare } from 'semver';
 import type { DeviceRelease, Prisma } from '@prisma/client';
 import { db } from '../db/client.js';
@@ -314,20 +316,43 @@ v7Router.patch('/admin/device-releases/:id', requireAdmin, async (req, res) => {
     ),
   });
 });
-v7Router.get('/media/:key.webp', async (req, res) => {
-  const key = String(req.params.key);
-  if (
-    !/^[a-f0-9]{64}$/.test(key) ||
-    !(await stat(mediaPath(key)).then(
-      () => true,
-      () => false,
-    ))
-  )
-    throw new AppError(404, 'MEDIA_NOT_FOUND', 'Image not found.');
+v7Router.get('/media/:key.webp', async (req, res, next) => {
+  const parsed = z
+    .string()
+    .regex(/^[a-f0-9]{64}$/)
+    .safeParse(req.params.key);
+  if (!parsed.success) throw new AppError(404, 'MEDIA_NOT_FOUND', 'Image not found.');
+  const file = mediaPath(parsed.data);
+  try {
+    await stat(file);
+  } catch (error) {
+    const missing =
+      error && typeof error === 'object' && 'code' in error && error.code === 'ENOENT';
+    throw new AppError(
+      missing ? 404 : 503,
+      missing ? 'MEDIA_NOT_FOUND' : 'UPSTREAM_UNAVAILABLE',
+      'Article thumbnail is unavailable.',
+    );
+  }
   res
     .set('Cache-Control', 'public, max-age=86400, immutable')
     .type('image/webp')
-    .sendFile(mediaPath(key));
+    .sendFile(path.basename(file), { root: path.dirname(file) }, (error) => {
+      if (!error) return;
+      const status = 'statusCode' in error ? error.statusCode : null;
+      res.removeHeader('Content-Type');
+      next(
+        new AppError(
+          status === 416 ? 416 : status === 404 ? 404 : 503,
+          status === 416
+            ? 'RANGE_NOT_SATISFIABLE'
+            : status === 404
+              ? 'MEDIA_NOT_FOUND'
+              : 'UPSTREAM_UNAVAILABLE',
+          'Article thumbnail is unavailable.',
+        ),
+      );
+    });
 });
 v7Router.get('/s/:code', async (req, res) => {
   const link = await db.shortLink.findUnique({

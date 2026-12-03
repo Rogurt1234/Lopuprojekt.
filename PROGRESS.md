@@ -4,7 +4,7 @@ Updated: 3 December 2026, Europe/Tallinn. Branch: `codex/night-run`.
 
 ## In progress
 
-Finish the API availability incident before Phase 1. Real audit: 289/289; offline audit: 239/239; news p95: 12.07 ms. Build, TypeScript, formatting and localization pass after storage recovery; device 37 and forecast 19 tests passed previously. The full immutable run found shared-fixture clock pollution (856 passed, four cascading event-test failures); the corrected final matrix is being prepared before PostgreSQL/E2E.
+Finish the API availability incident before Phase 1. Real audit: 289/289; offline audit: 239/239; news p95: 12.07 ms. Build, TypeScript, formatting and localization pass after storage recovery; device 37 and forecast 19 tests passed previously. The corrected final matrix is now running from immutable commit `4dcdc00`: SQLite coverage → PostgreSQL → browser E2E → device/Python/static/launcher checks → offline/chaos → live electricity/audit/doctor. It stops on the first failure. The owner's current frontend was copied without edits and hashed for local E2E; dependency links use a private Vite cache. The older failed attempt remains preserved.
 
 Found and fixed a time-dependent test failure: notification scenarios queued using the wall clock but attempted delivery on 2 December 2026. Anchor only their Date clock; do not make production send future-queued mail early. All seven notification tests pass with the correction. The existing frozen full run is still useful for finding other failures and will be rerun with the corrected test.
 
@@ -17,6 +17,10 @@ Dependency verification: backend audit found zero vulnerabilities. The new root 
 Setup verification found that the existing uv-created forecast environment had no pip, so root setup would fail despite a working predictor. Added a bounded, offline ensurepip bootstrap when pip is missing. Exercised it against that actual environment, repeated it successfully, and pip check reports no broken requirements. Two persistent setup tests also pass, including a real temporary pip-less environment; the forecast CI job now runs them. No forecast dependency versions were changed. uv cache pruning removed unused cache entries; no database cleanup was attempted through another mechanism.
 
 ## Decisions and constraints
+
+Cached article thumbnails had the same hidden-directory problem as the basemap. Added root-bound file serving, Zod key validation, JSON 416/404/503 handling, and JSON 400 for malformed URL encoding. Error responses now force no-store so image errors cannot be cached as successful content. Sixteen media/error checks and TypeScript pass. The contract behavior was documented before the change, with a P1 frontend handoff for per-image fallback. This correction will be included in the final repeated matrix.
+
+Storage recovery continued through npm's documented cache-clean operation after verification left less than 400 MB. It reclaimed the recreatable download cache; installed dependencies were verified afterward. About 1.49 GiB was free immediately afterward. Reference: https://docs.npmjs.com/cli/commands/npm-cache/. Existing application databases and the manually blocked cleanup targets remain in place.
 
 Outbound review found that SMTP phase timers and push DNS/send timers did not impose a total eight-second attempt budget. Added an aborting overall deadline covering those phases. Six new focused checks pass: the hard eight-second ceiling, abort races, cleanup, a positive-control SMTP wire exchange followed by deadline aborts, stalled push, and stalled DNS. The private subscription/inbox remains available for retries. TypeScript passes. No real mail or push was sent.
 
@@ -38,4 +42,5 @@ Main-database migration drift check completed with exit 0 and an empty migration
 ## Phase status
 
 - Incident completion: in progress; storage constrained.
-- Phases 1–11 and backlog: pending, in the requested order.
+- Phase 1 foundations: pending until incident qualification passes. Existing basic admin devices/feeds/jobs/status reads and notification delivery will be extended, not duplicated. Order: admin operations and audit trail; scoped flags; data-quality monitoring; feedback; aggregate analytics; templated email; full push preferences; experiments; release notes.
+- Phases 2–11 and backlog: pending, in the requested order. No speculative completion claims or placeholders have been added for them.

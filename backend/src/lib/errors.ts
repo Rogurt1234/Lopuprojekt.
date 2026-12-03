@@ -28,6 +28,7 @@ export const errorHandler: ErrorRequestHandler = (error: unknown, req, res, _nex
     _next(error);
     return;
   }
+  res.set('Cache-Control', 'no-store');
   if (error instanceof ZodError) {
     res.status(400).json({
       error: {
@@ -119,6 +120,12 @@ export const errorHandler: ErrorRequestHandler = (error: unknown, req, res, _nex
         code: error.code === 'P2025' ? 'NOT_FOUND' : 'CONFLICT',
         message: 'A referenced record is no longer available.',
       },
+    });
+    return;
+  }
+  if (error instanceof URIError && 'status' in error && error.status === 400) {
+    res.status(400).json({
+      error: { code: 'VALIDATION_ERROR', message: 'Request URL encoding is invalid.' },
     });
     return;
   }

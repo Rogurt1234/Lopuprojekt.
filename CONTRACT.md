@@ -2,6 +2,8 @@
 
 ## Availability amendment, 3 December 2026 (specified before implementation)
 
+Cached article thumbnails at `GET /media/:key.webp` use a lowercase 64-character SHA-256 key and return `image/webp` with public immutable 24-hour caching. An installation or media directory may be hidden. Byte ranges return 206; unsatisfiable ranges return 416 with the standard JSON error (`RANGE_NOT_SATISFIABLE`). Invalid/missing keys return 404 (`MEDIA_NOT_FOUND`); other file-service failures return 503 (`UPSTREAM_UNAVAILABLE`). This route serves public article thumbnails, not household photos. Mock mode uses the same file-cache behavior and errors.
+
 Read requests have an overall 7.9-second data budget (transport uses 2.7 seconds). A stalled aggregate returns JSON 503 UPSTREAM_UNAVAILABLE instead of waiting through many sequential provider retries. SSE is excluded so its 25-second heartbeats and durable replay remain live. Timed-out late results cannot write a second response. Mutating requests retain their transactional acknowledgement semantics.
 
 `GET /catalog/features` adds `sections:Record<PanelId,Section>` alongside its existing features/samples. A missing or failed sample is an individual error section, not a failed catalog. Real and mock projections use the same schema; no production fixture fallback exists.

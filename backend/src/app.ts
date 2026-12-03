@@ -131,6 +131,17 @@ export function createApp() {
       next();
     },
     protectOrigin,
+    (req, res, next) => {
+      if (!lifecycle.ready && !['/layers', '/health'].includes(req.path)) {
+        res
+          .status(503)
+          .json({
+            error: { code: 'SERVICE_STARTING', message: 'Database is not ready; retry shortly.' },
+          });
+        return;
+      }
+      next();
+    },
     authenticate,
     authenticateDevice,
   );

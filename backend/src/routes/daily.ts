@@ -10,17 +10,18 @@ import { roads } from '../services/daily/roads.js';
 import { radar, radarTile } from '../services/daily/radar.js';
 import { nature, nowcast } from '../services/daily/nature.js';
 import { publicHolidays } from '../services/daily/holidays.js';
+import { fastData } from '../services/fast-data.js';
 export const dailyRouter = Router();
 const today = () => DateTime.now().setZone('Europe/Tallinn').toISODate()!;
 dailyRouter.get('/transport/status', async (_req, res) => {
-  res.json(await transitStatus());
+  res.json(await fastData(transitStatus));
 });
 dailyRouter.get('/transport/ferries', async (req, res) => {
   const query = z
     .object({ date: z.iso.date().default(today), q: z.string().max(100).default('') })
     .strict()
     .parse(req.query);
-  res.json(await ferries(query.date, query.q));
+  res.json(await fastData(() => ferries(query.date, query.q)));
 });
 dailyRouter.get('/transport/airport', async (req, res) => {
   const query = z
@@ -30,10 +31,10 @@ dailyRouter.get('/transport/airport', async (req, res) => {
     })
     .strict()
     .parse(req.query);
-  res.json(await airport(query.direction, query.date));
+  res.json(await fastData(() => airport(query.direction, query.date)));
 });
 dailyRouter.get('/transport/roads', async (_req, res) => {
-  res.json(await roads());
+  res.json(await fastData(roads));
 });
 dailyRouter.get('/weather/radar', async (_req, res) => {
   res.json(await radar());

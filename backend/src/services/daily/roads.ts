@@ -108,6 +108,11 @@ export async function roads() {
   const oldest = results.map((row) => row.updatedAt).sort()[0]!;
   return {
     weather: results.flatMap((row) => row.data?.weather ?? []),
+    iceRoadsReason: failed.includes('iceRoads')
+      ? 'UPSTREAM_UNAVAILABLE'
+      : results.some((row) => row.kind === 'iceRoads' && row.data?.iceRoads.length)
+        ? null
+        : 'NO_ACTIVE_ICE_ROADS',
     warnings: results.flatMap((row) => row.data?.warnings ?? []),
     iceRoads: results.flatMap((row) => row.data?.iceRoads ?? []),
     ...dailyMeta(

@@ -2,6 +2,8 @@
 
 ## Availability amendment, 3 December 2026 (specified before implementation)
 
+Transport availability: GET `/transport/status`, `/transport/stops`, `/transport/departures`, `/transport/ferries`, `/transport/airport`, `/transport/roads` share a 2.7-second request budget (JSON 503 UPSTREAM_UNAVAILABLE on deadline; cached data retains its timestamp/stale flag). Ferries/airport keep existing shapes; successful empty lists use `reason:"NO_DEPARTURES"` / `"NO_FLIGHTS"`. Roads retains its lists and adds `iceRoadsReason:string|null`, set to `"NO_ACTIVE_ICE_ROADS"` when that successful section is empty, or `"UPSTREAM_UNAVAILABLE"` when the ice-road source failed. Seasonally absent data is a normal empty result.
+
 Device bootstrap clarification: `POST /devices/register` is public (no account cookie/login); response remains `{deviceId:string,deviceToken:string}`. `POST /devices/pairing-code` uses only `Authorization: Bearer <deviceToken>`, returning `{code:string,qrUrl:string,expiresAt:ISO8601}`; `GET /devices/:id/status` and `GET /stream` accept that same token while unpaired. The human owner's `POST /devices/pair {code}` still requires the owner's account session, so possession of a displayed code cannot choose an arbitrary owner. An unpaired display must render the code/QR and poll status or listen for its private `device.paired` event; it must not redirect to account login. Existing v7 mock fixtures cover these unchanged shapes.
 
 Offline map endpoints (identical real/mock static reference data, no account/DB/provider required):

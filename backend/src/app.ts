@@ -1,4 +1,4 @@
-import express from 'express';
+import express, { type RequestHandler } from 'express';
 import { localizeErrorBody } from './lib/localization.js';
 import { dailyRouter } from './routes/daily.js';
 import cors from 'cors';
@@ -33,6 +33,23 @@ import { increment, observe } from './services/metrics.js';
 import { observabilityRouter, adminStatusRouter } from './routes/observability.js';
 import { lifecycle } from './services/readiness.js';
 import { basemapRouter } from './routes/basemap.js';
+import { fastData } from './services/fast-data.js';
+
+function boundedAuthentication(handler: RequestHandler): RequestHandler {
+  return (req, res, next) => {
+    if (req.path === '/layers' || req.path.startsWith('/map/')) return next();
+    if (!requestContext.getStore()?.deadlineAt) return handler(req, res, next);
+    return fastData(() =>
+      Promise.resolve(
+        handler(req, res, (error) => {
+          if (!res.headersSent) next(error);
+        }),
+      ),
+    ).catch((error) => {
+      if (!res.headersSent) next(error);
+    });
+  };
+}
 
 export function createApp() {
   const apiLimit = config.API_RATE_LIMIT,
@@ -69,7 +86,15 @@ export function createApp() {
         'HTTP request',
       );
     });
-    requestContext.run({ requestId }, next);
+    requestContext.run(
+      {
+        requestId,
+        ...(req.method === 'GET' && req.path.startsWith('/api/v1/transport/')
+          ? { deadlineAt: Date.now() + 2700 }
+          : {}),
+      },
+      next,
+    );
   });
   app.use(
     cors({
@@ -145,14 +170,8 @@ export function createApp() {
       }
       next();
     },
-    (req, res, next) =>
-      req.path === '/layers' || req.path.startsWith('/map/')
-        ? next()
-        : authenticate(req, res, next),
-    (req, res, next) =>
-      req.path === '/layers' || req.path.startsWith('/map/')
-        ? next()
-        : authenticateDevice(req, res, next),
+    boundedAuthentication(authenticate),
+    boundedAuthentication(authenticateDevice),
   );
   app.use(
     '/api/v1',

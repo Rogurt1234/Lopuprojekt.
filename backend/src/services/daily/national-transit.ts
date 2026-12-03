@@ -353,6 +353,8 @@ export async function ferries(date: string, q = '') {
     available: covered,
     updatedAt: status.updatedAt,
     stale: status.stale,
-    reason: covered ? status.reason : 'OUTSIDE_COVERAGE',
+    reason: covered
+      ? (status.reason ?? (selected.length ? null : 'NO_DEPARTURES'))
+      : 'OUTSIDE_COVERAGE',
   };
 }

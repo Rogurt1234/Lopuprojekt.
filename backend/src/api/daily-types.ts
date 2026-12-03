@@ -78,7 +78,10 @@ export const roadsDataSchema = o({
     }),
   ),
 });
-export const roadsSchema = roadsDataSchema.extend(publicDataMeta);
+export const roadsSchema = roadsDataSchema.extend({
+  ...publicDataMeta,
+  iceRoadsReason: s.nullable(),
+});
 export const radarSchema = o({
   frames: z.array(o({ time: t, kind: z.literal('observed'), tileUrl: s })),
   bounds: z.tuple([z.literal(-180), z.literal(-85), z.literal(180), z.literal(85)]),

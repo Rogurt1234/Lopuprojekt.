@@ -147,11 +147,13 @@ featureRouter.get('/transport/stops', async (req, res) => {
     .object({ q: z.string().max(100).default('') })
     .strict()
     .parse(req.query);
-  res.json(await transportStops(q));
+  res.json(await (await import('../services/fast-data.js')).fastData(() => transportStops(q)));
 });
 featureRouter.get('/transport/departures', async (req, res) => {
   const { stopId } = z.object({ stopId: stopIdSchema }).strict().parse(req.query);
-  res.json(await transportDepartures(stopId));
+  res.json(
+    await (await import('../services/fast-data.js')).fastData(() => transportDepartures(stopId)),
+  );
 });
 featureRouter.get('/calendar/today', async (req, res) => {
   const { date, language } = z

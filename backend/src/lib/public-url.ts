@@ -3,6 +3,7 @@ import { BlockList, isIP } from 'node:net';
 import { Agent, fetch as providerFetch } from 'undici';
 import { config } from '../config.js';
 import { withCircuit, recordFetchFailure } from './circuit.js';
+import { requestContext } from './request-context.js';
 const denied = new BlockList();
 class HttpStatusFailure extends Error {
   constructor(public response: Response) {
@@ -99,7 +100,16 @@ export async function publicFetch(
 ): Promise<Response> {
   if (config.MOCK_MODE) throw new Error('External requests are disabled in mock mode.');
   const signal = AbortSignal.any([
-    AbortSignal.timeout(Math.min(8000, options.timeoutMs ?? config.HTTP_TIMEOUT_MS)),
+    AbortSignal.timeout(
+      Math.max(
+        1,
+        Math.min(
+          8000,
+          options.timeoutMs ?? config.HTTP_TIMEOUT_MS,
+          (requestContext.getStore()?.deadlineAt ?? Infinity) - Date.now(),
+        ),
+      ),
+    ),
     ...(options.signal ? [options.signal] : []),
   ]);
   try {

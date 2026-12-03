@@ -90,7 +90,13 @@ export async function airport(direction: 'departures' | 'arrivals', date: string
       'airport-tll',
       boardUrl,
       result,
-      available ? null : result.data ? 'DATE_NOT_ADVERTISED' : null,
+      available
+        ? result.data?.flights.some((row) => row.date === date && row.direction === direction)
+          ? null
+          : 'NO_FLIGHTS'
+        : result.data
+          ? 'DATE_NOT_ADVERTISED'
+          : null,
     ),
     available: available && Boolean(result.data),
   };

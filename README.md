@@ -1,0 +1,13 @@
+# Hommik
+
+```sh
+# Install Node >=20.19 and Python >=3.12, then open this repository.
+npm run setup
+npm run dev:all
+# Open http://localhost:5173 (API: http://127.0.0.1:3001, forecast: 8010).
+npm --prefix backend run doctor
+```
+
+Setup installs all three Node packages, creates a private backend environment when absent, generates Prisma, migrates/seeds the database, and installs the forecast environment. Existing environment values are preserved. On Windows use `npm.cmd` if PowerShell blocks npm.ps1. Python uses the local forecast virtual environment; the Windows Python Store alias is not used.
+
+`dev:all` labels output by service and reuses an existing responding service without killing it. Stop existing services before setup upgrades dependencies. Optional API keys are not required to serve the dashboard. Bulk national GTFS import pauses below 2 GiB free disk space. Production setup and HTTPS deployment are documented in [ops/README.md](ops/README.md).

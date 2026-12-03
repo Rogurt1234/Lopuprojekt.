@@ -1,0 +1,42 @@
+{
+  "commit": "4dcdc00ba167ec3ce76b2e7dee32e2886ea497b3",
+  "snapshot": "C:\\Users\\radev\\OneDrive\\vsc projects\\project\\backend\\.verification-tools\\frozen-incident-gE2R1z\\backend",
+  "frontend": {
+    "source": "current owner working tree, copied without edits",
+    "committed": false,
+    "files": 162,
+    "sha256": "9b762b5e9a1fc0a1cef92b673d197fbb8f3365f65c28b551d11033a823f00b03"
+  },
+  "startedAt": "2026-12-03T21:32:16.168Z",
+  "status": "failed",
+  "steps": [
+    {
+      "label": "sqlite",
+      "startedAt": "2026-12-03T21:32:16.170Z",
+      "log": ".verification-tools/night-final-sqlite.log",
+      "exitCode": 0,
+      "finishedAt": "2026-12-03T21:44:44.507Z"
+    },
+    {
+      "label": "postgres",
+      "startedAt": "2026-12-03T21:44:44.510Z",
+      "log": ".verification-tools/night-final-postgres.log",
+      "exitCode": 1,
+      "finishedAt": "2026-12-03T21:54:08.318Z"
+    }
+  ],
+  "error": "Qualification failed: postgres",
+  "finishedAt": "2026-12-03T21:54:08.319Z",
+  "archivedLogs": [
+    {
+      "file": "incident-attempt-4dcdc00-sqlite.log.gz",
+      "sha256": "03345d0bdb7e8b8586a8f3d8d43292a9368ed9caef23f954ec1488ca78fcc534",
+      "redactions": 0
+    },
+    {
+      "file": "incident-attempt-4dcdc00-postgres.log.gz",
+      "sha256": "1f0801037428cbe1577656ffd2a350b603c802bdf80c454705d5490a8aee44f0",
+      "redactions": 0
+    }
+  ]
+}

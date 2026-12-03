@@ -1,0 +1,44 @@
+{
+  "checkedAt": "2026-12-03T23:05:58.004Z",
+  "base": "http://localhost:5173",
+  "rows": [
+    {
+      "endpoint": "/api/v1/news?limit=1",
+      "http": 200,
+      "json": true,
+      "errorCode": null,
+      "milliseconds": 64.9,
+      "mode": null
+    },
+    {
+      "endpoint": "/api/v1/dashboard",
+      "http": 200,
+      "json": true,
+      "errorCode": null,
+      "milliseconds": 1697.74,
+      "mode": null
+    },
+    {
+      "endpoint": "/api/v1/nameday",
+      "http": 200,
+      "json": true,
+      "errorCode": null,
+      "milliseconds": 5.85,
+      "mode": null
+    },
+    {
+      "endpoint": "/api/v1/health",
+      "http": 200,
+      "json": true,
+      "errorCode": null,
+      "milliseconds": 32.25,
+      "mode": "real"
+    }
+  ],
+  "font": {
+    "http": 200,
+    "type": "font/woff2",
+    "bytes": 19156
+  },
+  "passed": true
+}

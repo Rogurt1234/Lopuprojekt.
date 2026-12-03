@@ -1,0 +1,134 @@
+{
+  "commit": "b3771c288186d01583bea2284bcc9b2b34137721",
+  "snapshot": "C:\\Users\\radev\\OneDrive\\vsc projects\\project\\backend\\.verification-tools\\frozen-incident-F8FoXF\\backend",
+  "frontend": {
+    "source": "current owner working tree, copied without edits",
+    "committed": false,
+    "files": 162,
+    "sha256": "9b762b5e9a1fc0a1cef92b673d197fbb8f3365f65c28b551d11033a823f00b03"
+  },
+  "startedAt": "2026-12-03T22:36:57.779Z",
+  "status": "passed",
+  "steps": [
+    {
+      "label": "sqlite",
+      "startedAt": "2026-12-03T22:36:57.782Z",
+      "log": ".verification-tools/night-worker-sqlite.log",
+      "exitCode": 0,
+      "finishedAt": "2026-12-03T22:49:42.916Z"
+    },
+    {
+      "label": "postgres",
+      "startedAt": "2026-12-03T22:49:42.919Z",
+      "log": ".verification-tools/night-worker-postgres.log",
+      "exitCode": 0,
+      "finishedAt": "2026-12-03T22:59:19.659Z"
+    },
+    {
+      "label": "e2e",
+      "startedAt": "2026-12-03T22:59:19.661Z",
+      "log": ".verification-tools/night-worker-e2e.log",
+      "exitCode": 0,
+      "finishedAt": "2026-12-03T22:59:59.184Z"
+    },
+    {
+      "label": "device",
+      "startedAt": "2026-12-03T22:59:59.188Z",
+      "log": ".verification-tools/night-worker-device.log",
+      "exitCode": 0,
+      "finishedAt": "2026-12-03T23:00:01.100Z"
+    },
+    {
+      "label": "device-check",
+      "startedAt": "2026-12-03T23:00:01.101Z",
+      "log": ".verification-tools/night-worker-device-check.log",
+      "exitCode": 0,
+      "finishedAt": "2026-12-03T23:00:03.766Z"
+    },
+    {
+      "label": "forecast",
+      "startedAt": "2026-12-03T23:00:03.767Z",
+      "log": ".verification-tools/night-worker-forecast.log",
+      "exitCode": 0,
+      "finishedAt": "2026-12-03T23:00:07.841Z"
+    },
+    {
+      "label": "ruff",
+      "startedAt": "2026-12-03T23:00:07.842Z",
+      "log": ".verification-tools/night-worker-ruff.log",
+      "exitCode": 0,
+      "finishedAt": "2026-12-03T23:00:08.025Z"
+    },
+    {
+      "label": "python-format",
+      "startedAt": "2026-12-03T23:00:08.026Z",
+      "log": ".verification-tools/night-worker-python-format.log",
+      "exitCode": 0,
+      "finishedAt": "2026-12-03T23:00:08.169Z"
+    },
+    {
+      "label": "build",
+      "startedAt": "2026-12-03T23:00:08.170Z",
+      "log": ".verification-tools/night-worker-build.log",
+      "exitCode": 0,
+      "finishedAt": "2026-12-03T23:00:22.500Z"
+    },
+    {
+      "label": "lint",
+      "startedAt": "2026-12-03T23:00:22.501Z",
+      "log": ".verification-tools/night-worker-lint.log",
+      "exitCode": 0,
+      "finishedAt": "2026-12-03T23:00:44.024Z"
+    },
+    {
+      "label": "typecheck",
+      "startedAt": "2026-12-03T23:00:44.025Z",
+      "log": ".verification-tools/night-worker-typecheck.log",
+      "exitCode": 0,
+      "finishedAt": "2026-12-03T23:00:59.308Z"
+    },
+    {
+      "label": "launcher",
+      "startedAt": "2026-12-03T23:00:59.310Z",
+      "log": ".verification-tools/night-worker-launcher.log",
+      "exitCode": 0,
+      "finishedAt": "2026-12-03T23:01:08.334Z"
+    },
+    {
+      "label": "offline",
+      "startedAt": "2026-12-03T23:01:08.335Z",
+      "log": ".verification-tools/night-worker-offline.log",
+      "exitCode": 0,
+      "finishedAt": "2026-12-03T23:01:36.799Z"
+    },
+    {
+      "label": "chaos",
+      "startedAt": "2026-12-03T23:01:36.800Z",
+      "log": ".verification-tools/night-worker-chaos.log",
+      "exitCode": 0,
+      "finishedAt": "2026-12-03T23:02:42.395Z"
+    },
+    {
+      "label": "live-electricity",
+      "startedAt": "2026-12-03T23:02:42.396Z",
+      "log": ".verification-tools/night-worker-live-electricity.log",
+      "exitCode": 0,
+      "finishedAt": "2026-12-03T23:02:43.618Z"
+    },
+    {
+      "label": "audit",
+      "startedAt": "2026-12-03T23:02:43.619Z",
+      "log": ".verification-tools/night-worker-audit.log",
+      "exitCode": 0,
+      "finishedAt": "2026-12-03T23:04:20.284Z"
+    },
+    {
+      "label": "doctor",
+      "startedAt": "2026-12-03T23:04:20.285Z",
+      "log": ".verification-tools/night-worker-doctor.log",
+      "exitCode": 0,
+      "finishedAt": "2026-12-03T23:04:33.625Z"
+    }
+  ],
+  "finishedAt": "2026-12-03T23:04:33.626Z"
+}

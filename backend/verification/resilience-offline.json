@@ -1,0 +1,1733 @@
+{
+  "checkedAt": "2026-12-03T23:01:33.758Z",
+  "passed": true,
+  "startupMs": 4145,
+  "sourceFault": "Every public provider socket fails with ECONNREFUSED in a test-only preload; no real outbound provider connection is permitted.",
+  "blockedProviderHosts": [
+    "air-quality-api.open-meteo.com",
+    "airport.ee",
+    "allafrica.com",
+    "api.coingecko.com",
+    "api.delfi.ee",
+    "api.frankfurter.dev",
+    "api.manifold.markets",
+    "api.nasdaq.com",
+    "api.open-meteo.com",
+    "api.rainviewer.com",
+    "api.worldbank.org",
+    "dashboard.elering.ee",
+    "data-api.ecb.europa.eu",
+    "data.gdeltproject.org",
+    "earthquake.usgs.gov",
+    "ec.europa.eu",
+    "en.mercopress.com",
+    "eonet.gsfc.nasa.gov",
+    "feeds.arstechnica.com",
+    "feeds.bbci.co.uk",
+    "feeds.meteoalarm.org",
+    "feeds.npr.org",
+    "nasdaqbaltic.com",
+    "news.err.ee",
+    "query1.finance.yahoo.com",
+    "reisitargalt.vm.ee",
+    "rss.dw.com",
+    "rus.err.ee",
+    "rus.postimees.ee",
+    "services.swpc.noaa.gov",
+    "tarktee.ee",
+    "transport.tallinn.ee",
+    "www.abc.net.au",
+    "www.aljazeera.com",
+    "www.bankofengland.co.uk",
+    "www.batimes.com.ar",
+    "www.channelnewsasia.com",
+    "www.ecb.europa.eu",
+    "www.err.ee",
+    "www.federalreserve.gov",
+    "www.france24.com",
+    "www.gdacs.org",
+    "www.ilmateenistus.ee",
+    "www.postimees.ee",
+    "www.theguardian.com",
+    "www.thehindu.com",
+    "www.theverge.com"
+  ],
+  "optionalKeys": "all empty; no private .env is loaded",
+  "fixtureData": false,
+  "note": "Public reads exercise missing-source behavior. Private writes are also checked for normalized validation/authentication errors; full authenticated behavior belongs to integration tests.",
+  "rows": [
+    {
+      "endpoint": "GET /api/v1/map/basemap",
+      "status": 200,
+      "milliseconds": 12,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "GET /api/v1/map/style.json",
+      "status": 200,
+      "milliseconds": 10,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "GET /api/v1/map/world.pmtiles",
+      "status": 200,
+      "milliseconds": 13,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "GET /api/v1/map/tiles/0/0/0.mvt",
+      "status": 200,
+      "milliseconds": 20,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "GET /api/v1/transport/status",
+      "status": 200,
+      "milliseconds": 11,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "GET /api/v1/transport/ferries",
+      "status": 200,
+      "milliseconds": 15,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "GET /api/v1/transport/airport",
+      "status": 200,
+      "milliseconds": 398,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "GET /api/v1/transport/roads",
+      "status": 200,
+      "milliseconds": 323,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "GET /api/v1/weather/radar",
+      "status": 200,
+      "milliseconds": 315,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "GET /api/v1/weather/radar/tiles/1/0/0/0.png",
+      "status": 503,
+      "milliseconds": 5,
+      "pass": true,
+      "code": "RADAR_UNAVAILABLE"
+    },
+    {
+      "endpoint": "GET /api/v1/weather/nowcast",
+      "status": 200,
+      "milliseconds": 306,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "GET /api/v1/weather/nature",
+      "status": 200,
+      "milliseconds": 316,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "GET /api/v1/calendar/holidays",
+      "status": 200,
+      "milliseconds": 7,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "GET /api/v1/electricity/forecast",
+      "status": 200,
+      "milliseconds": 287,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "GET /api/v1/electricity/forecast/accuracy",
+      "status": 200,
+      "milliseconds": 7,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "GET /api/v1/electricity/forecast/summary",
+      "status": 200,
+      "milliseconds": 16,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "GET /api/v1/electricity/forecast/best-days",
+      "status": 200,
+      "milliseconds": 8,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "GET /api/v1/me/forecast-settings",
+      "status": 401,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "PUT /api/v1/me/forecast-settings",
+      "status": 401,
+      "milliseconds": 24,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "GET /api/v1/admin/forecast",
+      "status": 401,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "GET /api/v1/me/integrations",
+      "status": 401,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "GET /api/v1/me/integrations/homeassistant",
+      "status": 401,
+      "milliseconds": 1,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "PUT /api/v1/me/integrations/homeassistant",
+      "status": 401,
+      "milliseconds": 3,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "DELETE /api/v1/me/integrations/homeassistant",
+      "status": 401,
+      "milliseconds": 1,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "GET /api/v1/me/integrations/homeassistant/entities",
+      "status": 401,
+      "milliseconds": 1,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "POST /api/v1/me/integrations/homeassistant/services",
+      "status": 400,
+      "milliseconds": 3,
+      "pass": true,
+      "code": "VALIDATION_ERROR"
+    },
+    {
+      "endpoint": "GET /api/v1/me/integrations/indoor",
+      "status": 401,
+      "milliseconds": 1,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "GET /api/v1/me/integrations/shelly",
+      "status": 401,
+      "milliseconds": 1,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "POST /api/v1/me/integrations/shelly",
+      "status": 401,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "POST /api/v1/me/integrations/shelly/discover",
+      "status": 401,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "GET /api/v1/me/integrations/shelly/unavailable",
+      "status": 401,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "DELETE /api/v1/me/integrations/shelly/unavailable",
+      "status": 401,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "POST /api/v1/me/integrations/shelly/unavailable/switch",
+      "status": 400,
+      "milliseconds": 3,
+      "pass": true,
+      "code": "VALIDATION_ERROR"
+    },
+    {
+      "endpoint": "GET /api/v1/me/integrations/actions/unavailable",
+      "status": 401,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "GET /api/v1/me/automations",
+      "status": 401,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "POST /api/v1/me/automations",
+      "status": 400,
+      "milliseconds": 4,
+      "pass": true,
+      "code": "VALIDATION_ERROR"
+    },
+    {
+      "endpoint": "GET /api/v1/me/automations/savings",
+      "status": 401,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "GET /api/v1/me/automations/unavailable",
+      "status": 401,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "PATCH /api/v1/me/automations/unavailable",
+      "status": 401,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "DELETE /api/v1/me/automations/unavailable",
+      "status": 401,
+      "milliseconds": 1,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "GET /api/v1/me/automations/unavailable/schedule",
+      "status": 401,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "POST /api/v1/me/automations/unavailable/override",
+      "status": 401,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "GET /api/v1/me/automations/unavailable/actions?limit=20",
+      "status": 401,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "GET /api/v1/devices/unavailable/home",
+      "status": 401,
+      "milliseconds": 1,
+      "pass": true,
+      "code": "DEVICE_AUTH_REQUIRED"
+    },
+    {
+      "endpoint": "POST /api/v1/devices/unavailable/home/actions",
+      "status": 400,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "VALIDATION_ERROR"
+    },
+    {
+      "endpoint": "POST /api/v1/devices/unavailable/automations/unavailable/override",
+      "status": 401,
+      "milliseconds": 1,
+      "pass": true,
+      "code": "DEVICE_AUTH_REQUIRED"
+    },
+    {
+      "endpoint": "POST /api/v1/devices/unavailable/home-commands/claim",
+      "status": 401,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "DEVICE_AUTH_REQUIRED"
+    },
+    {
+      "endpoint": "POST /api/v1/devices/unavailable/home-commands/unavailable/result",
+      "status": 400,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "VALIDATION_ERROR"
+    },
+    {
+      "endpoint": "GET /api/v1/me/calendars/connections",
+      "status": 401,
+      "milliseconds": 1,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "POST /api/v1/me/calendars/ics",
+      "status": 400,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "VALIDATION_ERROR"
+    },
+    {
+      "endpoint": "POST /api/v1/me/calendars/oauth/unavailable/start",
+      "status": 400,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "VALIDATION_ERROR"
+    },
+    {
+      "endpoint": "POST /api/v1/me/calendars/oauth/unavailable/complete",
+      "status": 400,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "VALIDATION_ERROR"
+    },
+    {
+      "endpoint": "PATCH /api/v1/me/calendars/connections/unavailable",
+      "status": 401,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "DELETE /api/v1/me/calendars/connections/unavailable",
+      "status": 401,
+      "milliseconds": 1,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "GET /api/v1/me/agenda?days=1",
+      "status": 401,
+      "milliseconds": 1,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "POST /api/v1/me/calendars/connections/unavailable/events",
+      "status": 400,
+      "milliseconds": 4,
+      "pass": true,
+      "code": "VALIDATION_ERROR"
+    },
+    {
+      "endpoint": "GET /api/v1/me/households",
+      "status": 401,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "POST /api/v1/me/households",
+      "status": 401,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "GET /api/v1/households/unavailable",
+      "status": 401,
+      "milliseconds": 1,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "PATCH /api/v1/households/unavailable",
+      "status": 401,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "DELETE /api/v1/households/unavailable",
+      "status": 401,
+      "milliseconds": 1,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "POST /api/v1/households/unavailable/transfer",
+      "status": 401,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "GET /api/v1/households/unavailable/invites",
+      "status": 401,
+      "milliseconds": 1,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "POST /api/v1/households/unavailable/invites",
+      "status": 401,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "DELETE /api/v1/households/unavailable/invites/unavailable",
+      "status": 401,
+      "milliseconds": 1,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "POST /api/v1/me/household-invites/accept",
+      "status": 400,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "VALIDATION_ERROR"
+    },
+    {
+      "endpoint": "DELETE /api/v1/households/unavailable/members/unavailable",
+      "status": 401,
+      "milliseconds": 1,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "PUT /api/v1/households/unavailable/devices/unavailable",
+      "status": 401,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "DELETE /api/v1/households/unavailable/devices/unavailable",
+      "status": 401,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "GET /api/v1/households/unavailable/space",
+      "status": 401,
+      "milliseconds": 1,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "POST /api/v1/households/unavailable/lists",
+      "status": 401,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "PATCH /api/v1/households/unavailable/lists/unavailable",
+      "status": 401,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "DELETE /api/v1/households/unavailable/lists/unavailable",
+      "status": 401,
+      "milliseconds": 1,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "POST /api/v1/households/unavailable/lists/unavailable/items",
+      "status": 401,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "PATCH /api/v1/households/unavailable/lists/unavailable/items/unavailable",
+      "status": 401,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "DELETE /api/v1/households/unavailable/lists/unavailable/items/unavailable",
+      "status": 401,
+      "milliseconds": 1,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "POST /api/v1/households/unavailable/notes",
+      "status": 401,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "PATCH /api/v1/households/unavailable/notes/unavailable",
+      "status": 401,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "DELETE /api/v1/households/unavailable/notes/unavailable",
+      "status": 401,
+      "milliseconds": 1,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "POST /api/v1/households/unavailable/reminders",
+      "status": 400,
+      "milliseconds": 3,
+      "pass": true,
+      "code": "VALIDATION_ERROR"
+    },
+    {
+      "endpoint": "PATCH /api/v1/households/unavailable/reminders/unavailable",
+      "status": 401,
+      "milliseconds": 3,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "DELETE /api/v1/households/unavailable/reminders/unavailable",
+      "status": 401,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "POST /api/v1/households/unavailable/notices/unavailable/read",
+      "status": 401,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "GET /api/v1/parcels/carriers",
+      "status": 200,
+      "milliseconds": 3,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "GET /api/v1/me/parcels",
+      "status": 401,
+      "milliseconds": 1,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "POST /api/v1/me/parcels",
+      "status": 401,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "DELETE /api/v1/me/parcels/unavailable",
+      "status": 401,
+      "milliseconds": 1,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "GET /api/v1/devices/unavailable/household",
+      "status": 401,
+      "milliseconds": 1,
+      "pass": true,
+      "code": "DEVICE_AUTH_REQUIRED"
+    },
+    {
+      "endpoint": "GET /api/v1/devices/unavailable/agenda?days=1",
+      "status": 401,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "DEVICE_AUTH_REQUIRED"
+    },
+    {
+      "endpoint": "POST /api/v1/devices/unavailable/household/actions",
+      "status": 400,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "INVALID_JSON"
+    },
+    {
+      "endpoint": "GET /api/v1/admin/status",
+      "status": 401,
+      "milliseconds": 1,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "GET /api/v1/admin/dead-letters?limit=50",
+      "status": 401,
+      "milliseconds": 1,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "POST /api/v1/devices/register",
+      "status": 201,
+      "milliseconds": 10,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "POST /api/v1/devices/pairing-code",
+      "status": 401,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "DEVICE_AUTH_REQUIRED"
+    },
+    {
+      "endpoint": "POST /api/v1/devices/pair",
+      "status": 400,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "VALIDATION_ERROR"
+    },
+    {
+      "endpoint": "GET /api/v1/devices/unavailable/status",
+      "status": 404,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "DEVICE_NOT_FOUND"
+    },
+    {
+      "endpoint": "GET /api/v1/me/devices",
+      "status": 401,
+      "milliseconds": 1,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "PATCH /api/v1/me/devices/unavailable",
+      "status": 401,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "DELETE /api/v1/me/devices/unavailable",
+      "status": 401,
+      "milliseconds": 1,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "GET /api/v1/devices/unavailable/display-settings",
+      "status": 404,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "DEVICE_NOT_FOUND"
+    },
+    {
+      "endpoint": "PUT /api/v1/devices/unavailable/display-settings",
+      "status": 401,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "GET /api/v1/devices/unavailable/feed",
+      "status": 404,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "DEVICE_NOT_FOUND"
+    },
+    {
+      "endpoint": "POST /api/v1/devices/unavailable/events",
+      "status": 400,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "VALIDATION_ERROR"
+    },
+    {
+      "endpoint": "POST /api/v1/devices/unavailable/heartbeat",
+      "status": 400,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "VALIDATION_ERROR"
+    },
+    {
+      "endpoint": "GET /api/v1/admin/devices",
+      "status": 401,
+      "milliseconds": 1,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "POST /api/v1/devices/unavailable/actions",
+      "status": 401,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "GET /api/v1/devices/unavailable/actions",
+      "status": 401,
+      "milliseconds": 1,
+      "pass": true,
+      "code": "DEVICE_AUTH_REQUIRED"
+    },
+    {
+      "endpoint": "POST /api/v1/devices/unavailable/actions/unavailable/ack",
+      "status": 401,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "DEVICE_AUTH_REQUIRED"
+    },
+    {
+      "endpoint": "GET /api/v1/devices/unavailable/update?version=unavailable&channel=stable",
+      "status": 401,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "DEVICE_AUTH_REQUIRED"
+    },
+    {
+      "endpoint": "POST /api/v1/admin/device-releases",
+      "status": 400,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "VALIDATION_ERROR"
+    },
+    {
+      "endpoint": "GET /api/v1/admin/device-releases",
+      "status": 401,
+      "milliseconds": 1,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "PATCH /api/v1/admin/device-releases/unavailable",
+      "status": 401,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "GET /api/v1/media/unavailable.webp",
+      "status": 404,
+      "milliseconds": 1,
+      "pass": true,
+      "code": "MEDIA_NOT_FOUND"
+    },
+    {
+      "endpoint": "GET /api/v1/s/unavailable",
+      "status": 404,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "LINK_NOT_FOUND"
+    },
+    {
+      "endpoint": "GET /api/v1/catalog/i18n",
+      "status": 200,
+      "milliseconds": 4,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "POST /api/v1/auth/verify-email",
+      "status": 400,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "VALIDATION_ERROR"
+    },
+    {
+      "endpoint": "POST /api/v1/auth/resend-verification",
+      "status": 202,
+      "milliseconds": 3,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "POST /api/v1/auth/forgot",
+      "status": 202,
+      "milliseconds": 3,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "POST /api/v1/auth/reset",
+      "status": 400,
+      "milliseconds": 13,
+      "pass": true,
+      "code": "VALIDATION_ERROR"
+    },
+    {
+      "endpoint": "GET /api/v1/onboarding",
+      "status": 200,
+      "milliseconds": 27,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "PUT /api/v1/onboarding/steps/unavailable",
+      "status": 400,
+      "milliseconds": 17,
+      "pass": true,
+      "code": "VALIDATION_ERROR"
+    },
+    {
+      "endpoint": "POST /api/v1/onboarding/complete",
+      "status": 200,
+      "milliseconds": 49,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "POST /api/v1/onboarding/skip",
+      "status": 200,
+      "milliseconds": 38,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "POST /api/v1/onboarding/preview",
+      "status": 200,
+      "milliseconds": 27,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "GET /api/v1/catalog/features",
+      "status": 200,
+      "milliseconds": 12,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "GET /api/v1/catalog/news",
+      "status": 200,
+      "milliseconds": 13,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "GET /api/v1/catalog/markets/presets",
+      "status": 200,
+      "milliseconds": 3,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "GET /api/v1/catalog/energy",
+      "status": 200,
+      "milliseconds": 11,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "GET /api/v1/catalog/map",
+      "status": 200,
+      "milliseconds": 8,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "GET /api/v1/cities/nearest?lat=1&lon=1",
+      "status": 200,
+      "milliseconds": 4,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "GET /api/v1/me/export",
+      "status": 401,
+      "milliseconds": 1,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "DELETE /api/v1/me",
+      "status": 401,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "GET /api/v1/presets",
+      "status": 200,
+      "milliseconds": 2,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "GET /api/v1/chokepoints",
+      "status": 200,
+      "milliseconds": 11,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "GET /api/v1/me/energy-settings",
+      "status": 401,
+      "milliseconds": 1,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "PUT /api/v1/me/energy-settings",
+      "status": 401,
+      "milliseconds": 3,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "GET /api/v1/electricity/tariffs",
+      "status": 200,
+      "milliseconds": 6,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "POST /api/v1/admin/tariffs/components",
+      "status": 401,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "POST /api/v1/admin/tariffs/network",
+      "status": 401,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "GET /api/v1/electricity/monthly-estimate",
+      "status": 400,
+      "milliseconds": 5,
+      "pass": true,
+      "code": "CONSUMPTION_REQUIRED"
+    },
+    {
+      "endpoint": "GET /api/v1/layers",
+      "status": 200,
+      "milliseconds": 3,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "GET /api/v1/layers/earthquakes",
+      "status": 200,
+      "milliseconds": 317,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "GET /api/v1/baltic/interconnectors",
+      "status": 200,
+      "milliseconds": 303,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "GET /api/v1/baltic/grid",
+      "status": 200,
+      "milliseconds": 269,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "GET /api/v1/baltic/incidents",
+      "status": 200,
+      "milliseconds": 7,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "GET /api/v1/baltic/ships",
+      "status": 200,
+      "milliseconds": 5,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "GET /api/v1/countries/EE",
+      "status": 200,
+      "milliseconds": 428,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "GET /api/v1/countries/EE/timeline",
+      "status": 200,
+      "milliseconds": 55,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "GET /api/v1/signals/central-banks",
+      "status": 200,
+      "milliseconds": 561,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "GET /api/v1/signals/commodities",
+      "status": 200,
+      "milliseconds": 309,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "GET /api/v1/signals/predictions",
+      "status": 200,
+      "milliseconds": 509,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "GET /api/v1/signals/macro",
+      "status": 200,
+      "milliseconds": 349,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "GET /api/v1/me/alert-rules",
+      "status": 401,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "POST /api/v1/me/alert-rules",
+      "status": 401,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "PUT /api/v1/me/alert-rules",
+      "status": 401,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "DELETE /api/v1/me/alert-rules",
+      "status": 401,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "PUT /api/v1/me/alert-rules/unavailable",
+      "status": 401,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "DELETE /api/v1/me/alert-rules/unavailable",
+      "status": 401,
+      "milliseconds": 3,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "POST /api/v1/me/notifications/unavailable/read",
+      "status": 401,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "GET /api/v1/timeline/summary",
+      "status": 200,
+      "milliseconds": 8,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "GET /api/v1/events",
+      "status": 200,
+      "milliseconds": 59,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "GET /api/v1/events/unavailable/briefing",
+      "status": 404,
+      "milliseconds": 5,
+      "pass": true,
+      "code": "EVENT_NOT_FOUND"
+    },
+    {
+      "endpoint": "GET /api/v1/stream",
+      "status": 200,
+      "milliseconds": 7,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "GET /api/v1/markets/heatmap",
+      "status": 503,
+      "milliseconds": 1722,
+      "pass": true,
+      "code": "UPSTREAM_UNAVAILABLE"
+    },
+    {
+      "endpoint": "GET /api/v1/markets/movers",
+      "status": 503,
+      "milliseconds": 890,
+      "pass": true,
+      "code": "UPSTREAM_UNAVAILABLE"
+    },
+    {
+      "endpoint": "GET /api/v1/markets/compare?symbols=AAPL",
+      "status": 400,
+      "milliseconds": 3,
+      "pass": true,
+      "code": "VALIDATION_ERROR"
+    },
+    {
+      "endpoint": "GET /api/v1/markets/whatif?symbol=AAPL&amount=100&date=2026-12-03",
+      "status": 503,
+      "milliseconds": 277,
+      "pass": true,
+      "code": "UPSTREAM_UNAVAILABLE"
+    },
+    {
+      "endpoint": "GET /api/v1/markets/AAPL/candles",
+      "status": 503,
+      "milliseconds": 276,
+      "pass": true,
+      "code": "UPSTREAM_UNAVAILABLE"
+    },
+    {
+      "endpoint": "GET /api/v1/markets/AAPL/news",
+      "status": 200,
+      "milliseconds": 48,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "GET /api/v1/markets/AAPL/profile",
+      "status": 503,
+      "milliseconds": 6,
+      "pass": true,
+      "code": "UPSTREAM_UNAVAILABLE"
+    },
+    {
+      "endpoint": "GET /api/v1/admin/feeds",
+      "status": 401,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "GET /api/v1/me/news-filters",
+      "status": 401,
+      "milliseconds": 1,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "POST /api/v1/me/news-filters",
+      "status": 401,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "DELETE /api/v1/me/news-filters/unavailable",
+      "status": 401,
+      "milliseconds": 1,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "GET /api/v1/dashboard",
+      "status": 200,
+      "milliseconds": 284,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "GET /api/v1/health",
+      "status": 200,
+      "milliseconds": 16,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "GET /api/v1/news",
+      "status": 503,
+      "milliseconds": 7,
+      "pass": true,
+      "code": "UPSTREAM_UNAVAILABLE"
+    },
+    {
+      "endpoint": "GET /api/v1/news/sources",
+      "status": 200,
+      "milliseconds": 3,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "GET /api/v1/news/stories",
+      "status": 200,
+      "milliseconds": 17,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "GET /api/v1/news/trending",
+      "status": 200,
+      "milliseconds": 3,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "GET /api/v1/search?q=tallinn",
+      "status": 200,
+      "milliseconds": 37,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "GET /api/v1/weather",
+      "status": 503,
+      "milliseconds": 6,
+      "pass": true,
+      "code": "UPSTREAM_UNAVAILABLE"
+    },
+    {
+      "endpoint": "GET /api/v1/weather/compare?cities=unavailable",
+      "status": 404,
+      "milliseconds": 5,
+      "pass": true,
+      "code": "CITY_NOT_FOUND"
+    },
+    {
+      "endpoint": "GET /api/v1/cities",
+      "status": 200,
+      "milliseconds": 4,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "GET /api/v1/electricity",
+      "status": 503,
+      "milliseconds": 3,
+      "pass": true,
+      "code": "UPSTREAM_UNAVAILABLE"
+    },
+    {
+      "endpoint": "GET /api/v1/electricity/window",
+      "status": 503,
+      "milliseconds": 3,
+      "pass": true,
+      "code": "UPSTREAM_UNAVAILABLE"
+    },
+    {
+      "endpoint": "GET /api/v1/electricity/appliances",
+      "status": 200,
+      "milliseconds": 4,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "GET /api/v1/electricity/cost?kwh=1&durationMinutes=15",
+      "status": 503,
+      "milliseconds": 5,
+      "pass": true,
+      "code": "UPSTREAM_UNAVAILABLE"
+    },
+    {
+      "endpoint": "GET /api/v1/electricity/stats",
+      "status": 200,
+      "milliseconds": 6,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "GET /api/v1/markets",
+      "status": 503,
+      "milliseconds": 32,
+      "pass": true,
+      "code": "UPSTREAM_UNAVAILABLE"
+    },
+    {
+      "endpoint": "GET /api/v1/markets/search",
+      "status": 200,
+      "milliseconds": 5,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "GET /api/v1/markets/AAPL",
+      "status": 200,
+      "milliseconds": 289,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "GET /api/v1/currency",
+      "status": 503,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "UPSTREAM_UNAVAILABLE"
+    },
+    {
+      "endpoint": "GET /api/v1/currency/convert",
+      "status": 503,
+      "milliseconds": 4,
+      "pass": true,
+      "code": "UPSTREAM_UNAVAILABLE"
+    },
+    {
+      "endpoint": "GET /api/v1/currency/history",
+      "status": 200,
+      "milliseconds": 278,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "GET /api/v1/nameday",
+      "status": 200,
+      "milliseconds": 4,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "GET /api/v1/calendar/today",
+      "status": 200,
+      "milliseconds": 105,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "GET /api/v1/transport/stops",
+      "status": 503,
+      "milliseconds": 281,
+      "pass": true,
+      "code": "UPSTREAM_UNAVAILABLE"
+    },
+    {
+      "endpoint": "GET /api/v1/transport/departures?stopId=1",
+      "status": 503,
+      "milliseconds": 4,
+      "pass": true,
+      "code": "UPSTREAM_UNAVAILABLE"
+    },
+    {
+      "endpoint": "GET /api/v1/push/key",
+      "status": 200,
+      "milliseconds": 2,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "POST /api/v1/auth/register",
+      "status": 201,
+      "milliseconds": 317,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "POST /api/v1/auth/login",
+      "status": 401,
+      "milliseconds": 272,
+      "pass": true,
+      "code": "INVALID_CREDENTIALS"
+    },
+    {
+      "endpoint": "POST /api/v1/auth/logout",
+      "status": 204,
+      "milliseconds": 2,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "GET /api/v1/auth/me",
+      "status": 401,
+      "milliseconds": 1,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "GET /api/v1/me/preferences",
+      "status": 401,
+      "milliseconds": 1,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "PUT /api/v1/me/preferences",
+      "status": 401,
+      "milliseconds": 1,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "GET /api/v1/me/saved",
+      "status": 401,
+      "milliseconds": 1,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "POST /api/v1/me/saved",
+      "status": 401,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "DELETE /api/v1/me/saved/unavailable",
+      "status": 401,
+      "milliseconds": 1,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "GET /api/v1/me/alerts",
+      "status": 401,
+      "milliseconds": 1,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "POST /api/v1/me/alerts",
+      "status": 401,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "DELETE /api/v1/me/alerts/unavailable",
+      "status": 401,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "GET /api/v1/me/notifications",
+      "status": 401,
+      "milliseconds": 1,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "PATCH /api/v1/me/notifications/unavailable",
+      "status": 401,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "POST /api/v1/me/push-subscriptions",
+      "status": 401,
+      "milliseconds": 3,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "DELETE /api/v1/me/push-subscriptions/unavailable",
+      "status": 401,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "GET /api/v1/me/portfolio",
+      "status": 401,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "POST /api/v1/me/portfolio",
+      "status": 401,
+      "milliseconds": 3,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "PUT /api/v1/me/portfolio/unavailable",
+      "status": 401,
+      "milliseconds": 7,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "DELETE /api/v1/me/portfolio/unavailable",
+      "status": 401,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "GET /api/v1/me/stops",
+      "status": 401,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "POST /api/v1/me/stops",
+      "status": 401,
+      "milliseconds": 1,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "DELETE /api/v1/me/stops/unavailable",
+      "status": 401,
+      "milliseconds": 1,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "GET /api/v1/me/digest/today",
+      "status": 401,
+      "milliseconds": 1,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "POST /api/v1/me/history",
+      "status": 401,
+      "milliseconds": 1,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "GET /api/v1/me/history",
+      "status": 401,
+      "milliseconds": 1,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "DELETE /api/v1/me/history",
+      "status": 401,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "GET /api/v1/me/recommendations",
+      "status": 401,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "GET /api/v1/admin/jobs",
+      "status": 401,
+      "milliseconds": 2,
+      "pass": true,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "endpoint": "GET /api/v1/layers/natural",
+      "status": 200,
+      "milliseconds": 658,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "GET /api/v1/layers/disasters",
+      "status": 200,
+      "milliseconds": 7,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "GET /api/v1/layers/wildfires",
+      "status": 200,
+      "milliseconds": 12,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "GET /api/v1/layers/news-events",
+      "status": 200,
+      "milliseconds": 23,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "GET /api/v1/layers/conflict",
+      "status": 200,
+      "milliseconds": 296,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "GET /api/v1/layers/weather-alerts",
+      "status": 200,
+      "milliseconds": 325,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "GET /api/v1/layers/flights",
+      "status": 200,
+      "milliseconds": 11,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "GET /api/v1/layers/ships",
+      "status": 200,
+      "milliseconds": 6,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "GET /api/v1/layers/cables",
+      "status": 200,
+      "milliseconds": 8,
+      "pass": true,
+      "code": null
+    },
+    {
+      "endpoint": "GET /api/v1/layers/energy",
+      "status": 200,
+      "milliseconds": 7,
+      "pass": true,
+      "code": null
+    }
+  ]
+}

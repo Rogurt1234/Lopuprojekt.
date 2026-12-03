@@ -1,0 +1,63 @@
+{
+  "checkedAt": "2026-12-03T23:06:01.462Z",
+  "commit": "b3771c288186d01583bea2284bcc9b2b34137721",
+  "runs": [
+    {
+      "id": "cmx85qpo000heiglsvgd961rq",
+      "name": "news",
+      "startedAt": "2026-12-03T23:00:01.009Z",
+      "finishedAt": "2026-12-03T23:00:12.605Z",
+      "status": "success",
+      "error": null,
+      "trigger": "cron"
+    },
+    {
+      "id": "cmx85du120073iglsl7pwogxi",
+      "name": "news",
+      "startedAt": "2026-12-03T22:50:00.134Z",
+      "finishedAt": "2026-12-03T22:50:12.068Z",
+      "status": "success",
+      "error": null,
+      "trigger": "cron"
+    },
+    {
+      "id": "cmx857bz3000higlselw3u0sz",
+      "name": "news",
+      "startedAt": "2026-12-03T22:44:56.800Z",
+      "finishedAt": "2026-12-03T22:45:06.705Z",
+      "status": "failed",
+      "error": "JOB_FAILED",
+      "trigger": "startup"
+    },
+    {
+      "id": "cmx850z1s0074igpcy4zt4xic",
+      "name": "news",
+      "startedAt": "2026-12-03T22:40:00.112Z",
+      "finishedAt": "2026-12-03T22:40:04.092Z",
+      "status": "failed",
+      "error": "FEED_REFRESH_FAILED",
+      "trigger": "cron"
+    },
+    {
+      "id": "cmx84tyxl000higpcbzmbewq2",
+      "name": "news",
+      "startedAt": "2026-12-03T22:34:33.369Z",
+      "finishedAt": "2026-12-03T22:35:01.749Z",
+      "status": "failed",
+      "error": "FEED_REFRESH_FAILED",
+      "trigger": "startup"
+    }
+  ],
+  "lastSuccessfulCron": {
+    "id": "cmx85qpo000heiglsvgd961rq",
+    "name": "news",
+    "startedAt": "2026-12-03T23:00:01.009Z",
+    "finishedAt": "2026-12-03T23:00:12.605Z",
+    "status": "success",
+    "error": null,
+    "trigger": "cron"
+  },
+  "activeFeeds": 22,
+  "currentlyFailedFeeds": [],
+  "notes": "Cron history is read from the real database; genuine provider failures are preserved. No manual result repair."
+}

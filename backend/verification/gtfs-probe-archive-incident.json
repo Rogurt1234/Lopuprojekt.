@@ -1,0 +1,15 @@
+{
+  "createdAt": "2026-12-03T22:49:02.677Z",
+  "source": "backend/.verification-tools/v10-gtfs-real.db",
+  "archive": "backend/.verification-tools/v10-gtfs-real.db.gz",
+  "originalBytes": 581959680,
+  "compressedBytes": 158632384,
+  "sha256": "b2d162a1cdaaa4b34b13d1ab7f5682f1d1bb481c2552287482158484d43460f9",
+  "roundTripVerified": true,
+  "sourceUnchanged": true,
+  "productionReferences": 0,
+  "openHandlesObserved": 0,
+  "originalRemoved": true,
+  "retiredAt": "2026-12-03T22:50:01.514Z",
+  "note": "Generated closed verification database retired only after gzip round-trip SHA-256 verification; every original byte is retained in the archive. Application databases and previously rejected cleanup targets unchanged."
+}

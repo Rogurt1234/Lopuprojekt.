@@ -1,0 +1,15 @@
+{
+  "observedAt": "2026-12-03T21:11:42.997Z",
+  "status": "failed",
+  "passed": false,
+  "completed24Hours": false,
+  "reason": "ENOSPC",
+  "frozenCommit": "3c9036cbeaee99afbb79845891d5caa1c8502d6f",
+  "startedAt": "2026-12-02T06:07:17.501Z",
+  "reportBytes": 0,
+  "reportTruncated": true,
+  "completedDurationHours": null,
+  "resourceMetrics": null,
+  "stderrSha256": "9e9cda672f34ca64b7cdb7518e087d4aa630720b2ea05634b0c827a994d2d3d5",
+  "notes": "The process report is truncated. No 24-hour pass, elapsed duration, leak figures or hardware qualification can be inferred."
+}

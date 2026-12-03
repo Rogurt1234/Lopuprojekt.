@@ -1,0 +1,28 @@
+{
+  "commit": "43cbb39ec9902564d86b497b07f2b5dd1a80c615",
+  "snapshot": "C:\\Users\\radev\\OneDrive\\vsc projects\\project\\backend\\.verification-tools\\frozen-incident-IkRGgV\\backend",
+  "frontend": {
+    "source": "current owner working tree, copied without edits",
+    "committed": false,
+    "files": 162,
+    "sha256": "9b762b5e9a1fc0a1cef92b673d197fbb8f3365f65c28b551d11033a823f00b03"
+  },
+  "startedAt": "2026-12-03T21:46:10.989Z",
+  "status": "superseded",
+  "steps": [
+    {
+      "label": "sqlite",
+      "startedAt": "2026-12-03T21:54:08.563Z",
+      "log": ".verification-tools/night-current-sqlite.log"
+    }
+  ],
+  "finishedAt": "2026-12-03T22:01:19.271Z",
+  "reason": "Stopped the verified owned SQLite test process tree to include the committed near-midnight regression correction; no production service stopped.",
+  "archivedLogs": [
+    {
+      "file": "incident-attempt-43cbb39-superseded-sqlite.log.gz",
+      "sha256": "d5be1dfde6cc757a71ac3f18a556390f41e63750b3030061dfefa5686f1faa4f",
+      "redactions": 0
+    }
+  ]
+}

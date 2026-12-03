@@ -1,0 +1,8 @@
+{
+  "checkedAt": "2026-12-03T21:10:08.472Z",
+  "exitCode": 0,
+  "changesAppliedToMainDatabase": false,
+  "drift": false,
+  "output": "-- This is an empty migration.\n\n",
+  "error": ""
+}

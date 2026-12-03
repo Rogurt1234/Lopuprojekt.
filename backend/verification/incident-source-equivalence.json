@@ -1,0 +1,18 @@
+{
+  "checkedAt": "2026-12-03T23:08:35.514Z",
+  "commit": "b3771c288186d01583bea2284bcc9b2b34137721",
+  "matchedFiles": 748,
+  "changedDocumentation": [
+    "PROGRESS.md",
+    "backend/INCIDENT-2026-12-03.md"
+  ],
+  "runtimeTestsAndConfigurationIdentical": true,
+  "frontend": {
+    "source": "current owner working tree, copied without edits",
+    "committed": false,
+    "files": 162,
+    "sha256": "9b762b5e9a1fc0a1cef92b673d197fbb8f3365f65c28b551d11033a823f00b03",
+    "currentSourceMatchesSnapshot": true,
+    "changedFiles": []
+  }
+}

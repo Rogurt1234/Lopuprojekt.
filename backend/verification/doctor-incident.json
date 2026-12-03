@@ -1,0 +1,461 @@
+{
+  "checkedAt": "2026-12-03T23:04:31.013Z",
+  "rows": [
+    {
+      "check": "Node",
+      "status": "ok",
+      "detail": "v24.21.0",
+      "fix": "Install Node >=20.19"
+    },
+    {
+      "check": "Required environment",
+      "status": "ok",
+      "detail": "DATABASE_URL/default; SESSION_SECRET >=32 characters",
+      "fix": "—"
+    },
+    {
+      "check": "Free disk",
+      "status": "warn",
+      "detail": "1.33 GiB",
+      "fix": "Free 2 GiB before bulk GTFS import; retain the main database"
+    },
+    {
+      "check": "Database + migration checksums",
+      "status": "ok",
+      "detail": "ok",
+      "fix": "npm run db:migrate; check DATABASE_URL and disk space"
+    },
+    {
+      "check": "Schema structure",
+      "status": "ok",
+      "detail": "Every Prisma model/table column is readable",
+      "fix": "—"
+    },
+    {
+      "check": "Migration indexes",
+      "status": "ok",
+      "detail": "117 migration-defined indexes present",
+      "fix": "Inspect schema drift; apply a corrective migration without resetting user data"
+    },
+    {
+      "check": "Forecast Python",
+      "status": "ok",
+      "detail": "Python 3.12.16",
+      "fix": "npm run setup from the repository root"
+    },
+    {
+      "check": "Backend port 3001",
+      "status": "ok",
+      "detail": "Listening",
+      "fix": "Run npm run dev:all from the repository root"
+    },
+    {
+      "check": "Frontend proxy",
+      "status": "ok",
+      "detail": "http://127.0.0.1:3001",
+      "fix": "Set VITE_API_PROXY_TARGET=http://127.0.0.1:3001 and restart Vite"
+    },
+    {
+      "check": "Feature forecast",
+      "status": "ok",
+      "detail": "enabled",
+      "fix": "—"
+    },
+    {
+      "check": "Feature finnhub",
+      "status": "warn",
+      "detail": "disabled",
+      "fix": "Optional: set FINNHUB_KEY"
+    },
+    {
+      "check": "Feature alpha-vantage",
+      "status": "warn",
+      "detail": "disabled",
+      "fix": "Optional: set ALPHAVANTAGE_KEY"
+    },
+    {
+      "check": "Feature twelve-data",
+      "status": "warn",
+      "detail": "disabled",
+      "fix": "Optional: set TWELVE_DATA_KEY, TWELVE_DATA_EXTERNAL_DISPLAY_APPROVED"
+    },
+    {
+      "check": "Feature firms",
+      "status": "warn",
+      "detail": "disabled",
+      "fix": "Optional: set FIRMS_MAP_KEY"
+    },
+    {
+      "check": "Feature ais",
+      "status": "warn",
+      "detail": "disabled",
+      "fix": "Optional: set AISSTREAM_KEY"
+    },
+    {
+      "check": "Feature opensky",
+      "status": "warn",
+      "detail": "disabled",
+      "fix": "Optional: set OPENSKY_LICENSED"
+    },
+    {
+      "check": "Feature entsoe",
+      "status": "warn",
+      "detail": "disabled",
+      "fix": "Optional: set ENTSOE_TOKEN"
+    },
+    {
+      "check": "Feature fingrid",
+      "status": "warn",
+      "detail": "disabled",
+      "fix": "Optional: set FINGRID_API_KEY"
+    },
+    {
+      "check": "Feature email",
+      "status": "warn",
+      "detail": "disabled",
+      "fix": "Optional: set SMTP_HOST, SMTP_FROM"
+    },
+    {
+      "check": "Feature web-push",
+      "status": "warn",
+      "detail": "disabled",
+      "fix": "Optional: set VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, VAPID_SUBJECT"
+    },
+    {
+      "check": "Feature smart-home",
+      "status": "ok",
+      "detail": "enabled",
+      "fix": "—"
+    },
+    {
+      "check": "Feature google-calendar",
+      "status": "warn",
+      "detail": "disabled",
+      "fix": "Optional: set GOOGLE_CALENDAR_CLIENT_ID, GOOGLE_CALENDAR_CLIENT_SECRET"
+    },
+    {
+      "check": "Feature outlook-calendar",
+      "status": "warn",
+      "detail": "disabled",
+      "fix": "Optional: set OUTLOOK_CLIENT_ID, OUTLOOK_CLIENT_SECRET"
+    },
+    {
+      "check": "Source RSS postimees-ru",
+      "status": "ok",
+      "detail": "HTTP 206",
+      "fix": "—"
+    },
+    {
+      "check": "Source RSS err-ru",
+      "status": "ok",
+      "detail": "HTTP 206",
+      "fix": "—"
+    },
+    {
+      "check": "Source RSS the-hindu",
+      "status": "ok",
+      "detail": "HTTP 200",
+      "fix": "—"
+    },
+    {
+      "check": "Source RSS cna",
+      "status": "ok",
+      "detail": "HTTP 200",
+      "fix": "—"
+    },
+    {
+      "check": "Source RSS abc-australia",
+      "status": "ok",
+      "detail": "HTTP 200",
+      "fix": "—"
+    },
+    {
+      "check": "Source RSS err-en",
+      "status": "ok",
+      "detail": "HTTP 206",
+      "fix": "—"
+    },
+    {
+      "check": "Source RSS err-et",
+      "status": "ok",
+      "detail": "HTTP 200",
+      "fix": "—"
+    },
+    {
+      "check": "Source RSS postimees",
+      "status": "ok",
+      "detail": "HTTP 206",
+      "fix": "—"
+    },
+    {
+      "check": "Source RSS bbc",
+      "status": "ok",
+      "detail": "HTTP 200",
+      "fix": "—"
+    },
+    {
+      "check": "Source RSS guardian",
+      "status": "ok",
+      "detail": "HTTP 206",
+      "fix": "—"
+    },
+    {
+      "check": "Source RSS buenosaires",
+      "status": "ok",
+      "detail": "HTTP 206",
+      "fix": "—"
+    },
+    {
+      "check": "Source RSS aljazeera",
+      "status": "ok",
+      "detail": "HTTP 200",
+      "fix": "—"
+    },
+    {
+      "check": "Source RSS dw",
+      "status": "ok",
+      "detail": "HTTP 200",
+      "fix": "—"
+    },
+    {
+      "check": "Source RSS france24",
+      "status": "ok",
+      "detail": "HTTP 200",
+      "fix": "—"
+    },
+    {
+      "check": "Source RSS allafrica",
+      "status": "ok",
+      "detail": "HTTP 206",
+      "fix": "—"
+    },
+    {
+      "check": "Source RSS delfi",
+      "status": "ok",
+      "detail": "HTTP 200",
+      "fix": "—"
+    },
+    {
+      "check": "Source RSS ars",
+      "status": "ok",
+      "detail": "HTTP 200",
+      "fix": "—"
+    },
+    {
+      "check": "Source RSS npr",
+      "status": "ok",
+      "detail": "HTTP 200",
+      "fix": "—"
+    },
+    {
+      "check": "Source RSS mercopress",
+      "status": "ok",
+      "detail": "HTTP 200",
+      "fix": "—"
+    },
+    {
+      "check": "Source RSS verge",
+      "status": "ok",
+      "detail": "HTTP 206",
+      "fix": "—"
+    },
+    {
+      "check": "Source electricity",
+      "status": "ok",
+      "detail": "HTTP 200",
+      "fix": "—"
+    },
+    {
+      "check": "Source RSS bbc-business",
+      "status": "ok",
+      "detail": "HTTP 200",
+      "fix": "—"
+    },
+    {
+      "check": "Source USGS",
+      "status": "ok",
+      "detail": "HTTP 200",
+      "fix": "—"
+    },
+    {
+      "check": "Source currency",
+      "status": "ok",
+      "detail": "HTTP 206",
+      "fix": "—"
+    },
+    {
+      "check": "Source weather",
+      "status": "ok",
+      "detail": "HTTP 200",
+      "fix": "—"
+    },
+    {
+      "check": "Source Meteoalarm",
+      "status": "ok",
+      "detail": "HTTP 200",
+      "fix": "—"
+    },
+    {
+      "check": "Source GDELT",
+      "status": "ok",
+      "detail": "HTTP 206",
+      "fix": "—"
+    },
+    {
+      "check": "Source Estonian warnings",
+      "status": "ok",
+      "detail": "HTTP 200",
+      "fix": "—"
+    },
+    {
+      "check": "Source OpenSky terms",
+      "status": "warn",
+      "detail": "HTTP 403",
+      "fix": "Inspect provider availability/terms; cached real data remains usable"
+    },
+    {
+      "check": "Source RSS delfi-ru",
+      "status": "ok",
+      "detail": "HTTP 200",
+      "fix": "—"
+    },
+    {
+      "check": "Source Baltic grid",
+      "status": "ok",
+      "detail": "HTTP 200",
+      "fix": "—"
+    },
+    {
+      "check": "Source World Bank",
+      "status": "ok",
+      "detail": "HTTP 200",
+      "fix": "—"
+    },
+    {
+      "check": "Source Countries",
+      "status": "ok",
+      "detail": "HTTP 206",
+      "fix": "—"
+    },
+    {
+      "check": "Source EONET",
+      "status": "ok",
+      "detail": "HTTP 200",
+      "fix": "—"
+    },
+    {
+      "check": "Source Travel advisory",
+      "status": "ok",
+      "detail": "HTTP 200",
+      "fix": "—"
+    },
+    {
+      "check": "Source Statistics Estonia",
+      "status": "ok",
+      "detail": "HTTP 200",
+      "fix": "—"
+    },
+    {
+      "check": "Source Fed",
+      "status": "ok",
+      "detail": "HTTP 206",
+      "fix": "—"
+    },
+    {
+      "check": "Source BoE",
+      "status": "ok",
+      "detail": "HTTP 200",
+      "fix": "—"
+    },
+    {
+      "check": "Source FIRMS documentation",
+      "status": "ok",
+      "detail": "HTTP 200",
+      "fix": "—"
+    },
+    {
+      "check": "Source AIS documentation",
+      "status": "ok",
+      "detail": "HTTP 206",
+      "fix": "—"
+    },
+    {
+      "check": "Source Eurostat",
+      "status": "ok",
+      "detail": "HTTP 200",
+      "fix": "—"
+    },
+    {
+      "check": "Source GDACS",
+      "status": "ok",
+      "detail": "HTTP 200",
+      "fix": "—"
+    },
+    {
+      "check": "Source Tallinn transit",
+      "status": "ok",
+      "detail": "HTTP 200",
+      "fix": "—"
+    },
+    {
+      "check": "Source Roads",
+      "status": "ok",
+      "detail": "HTTP 206",
+      "fix": "—"
+    },
+    {
+      "check": "Source National GTFS (range)",
+      "status": "ok",
+      "detail": "HTTP 206",
+      "fix": "—"
+    },
+    {
+      "check": "Source ECB",
+      "status": "ok",
+      "detail": "HTTP 200",
+      "fix": "—"
+    },
+    {
+      "check": "Source Radar",
+      "status": "ok",
+      "detail": "HTTP 200",
+      "fix": "—"
+    },
+    {
+      "check": "Source Forecast service",
+      "status": "ok",
+      "detail": "HTTP 200",
+      "fix": "—"
+    },
+    {
+      "check": "Source Air quality",
+      "status": "ok",
+      "detail": "HTTP 200",
+      "fix": "—"
+    },
+    {
+      "check": "Source Aurora",
+      "status": "ok",
+      "detail": "HTTP 206",
+      "fix": "—"
+    },
+    {
+      "check": "Source Airport",
+      "status": "ok",
+      "detail": "HTTP 200",
+      "fix": "—"
+    },
+    {
+      "check": "Source Manifold",
+      "status": "ok",
+      "detail": "HTTP 206",
+      "fix": "—"
+    },
+    {
+      "check": "Source Polymarket",
+      "status": "warn",
+      "detail": "Unreachable within 8s",
+      "fix": "Check provider/network; API must remain available"
+    }
+  ]
+}

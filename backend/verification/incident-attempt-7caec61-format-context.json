@@ -1,0 +1,86 @@
+{
+  "commit": "7caec6173bee9fe24dc300f3c45414ca639f75f4",
+  "snapshot": "C:\\Users\\radev\\OneDrive\\vsc projects\\project\\backend\\.verification-tools\\frozen-incident-xqVTvr\\backend",
+  "frontend": {
+    "source": "current owner working tree, copied without edits",
+    "committed": false,
+    "files": 162,
+    "sha256": "9b762b5e9a1fc0a1cef92b673d197fbb8f3365f65c28b551d11033a823f00b03"
+  },
+  "startedAt": "2026-12-03T22:01:21.921Z",
+  "status": "failed",
+  "steps": [
+    {
+      "label": "sqlite",
+      "startedAt": "2026-12-03T22:01:21.924Z",
+      "log": ".verification-tools/night-accepted-sqlite.log",
+      "exitCode": 0,
+      "finishedAt": "2026-12-03T22:13:54.804Z"
+    },
+    {
+      "label": "postgres",
+      "startedAt": "2026-12-03T22:13:54.807Z",
+      "log": ".verification-tools/night-accepted-postgres.log",
+      "exitCode": 0,
+      "finishedAt": "2026-12-03T22:23:20.968Z"
+    },
+    {
+      "label": "e2e",
+      "startedAt": "2026-12-03T22:23:20.970Z",
+      "log": ".verification-tools/night-accepted-e2e.log",
+      "exitCode": 0,
+      "finishedAt": "2026-12-03T22:24:07.980Z"
+    },
+    {
+      "label": "device",
+      "startedAt": "2026-12-03T22:24:07.984Z",
+      "log": ".verification-tools/night-accepted-device.log",
+      "exitCode": 0,
+      "finishedAt": "2026-12-03T22:24:10.321Z"
+    },
+    {
+      "label": "device-check",
+      "startedAt": "2026-12-03T22:24:10.323Z",
+      "log": ".verification-tools/night-accepted-device-check.log",
+      "exitCode": 0,
+      "finishedAt": "2026-12-03T22:24:12.985Z"
+    },
+    {
+      "label": "forecast",
+      "startedAt": "2026-12-03T22:24:12.986Z",
+      "log": ".verification-tools/night-accepted-forecast.log",
+      "exitCode": 0,
+      "finishedAt": "2026-12-03T22:24:21.895Z"
+    },
+    {
+      "label": "ruff",
+      "startedAt": "2026-12-03T22:24:21.896Z",
+      "log": ".verification-tools/night-accepted-ruff.log",
+      "exitCode": 0,
+      "finishedAt": "2026-12-03T22:24:22.261Z"
+    },
+    {
+      "label": "python-format",
+      "startedAt": "2026-12-03T22:24:22.262Z",
+      "log": ".verification-tools/night-accepted-python-format.log",
+      "exitCode": 0,
+      "finishedAt": "2026-12-03T22:24:22.409Z"
+    },
+    {
+      "label": "build",
+      "startedAt": "2026-12-03T22:24:22.410Z",
+      "log": ".verification-tools/night-accepted-build.log",
+      "exitCode": 0,
+      "finishedAt": "2026-12-03T22:24:36.865Z"
+    },
+    {
+      "label": "lint",
+      "startedAt": "2026-12-03T22:24:36.867Z",
+      "log": ".verification-tools/night-accepted-lint.log",
+      "exitCode": 1,
+      "finishedAt": "2026-12-03T22:24:44.778Z"
+    }
+  ],
+  "error": "Qualification failed: lint",
+  "finishedAt": "2026-12-03T22:24:44.780Z"
+}

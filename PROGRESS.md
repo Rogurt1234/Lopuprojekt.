@@ -1,69 +1,60 @@
 # Autonomous night run
 
-Updated: 4 December 2026, Europe/Tallinn. Branch: `codex/night-run`.
+Updated: 4 December 2026, Europe/Tallinn. Branch: codex/night-run.
+
+## Done
+
+Completed the API availability incident before starting new features. Runtime and tests at b3771c2 passed the full acceptance matrix:
+
+| Check                                       | Result                                                                           |
+| ------------------------------------------- | -------------------------------------------------------------------------------- |
+| SQLite unit/integration                     | 875 passed, 2 expected skips                                                     |
+| PostgreSQL unit/integration                 | 876 passed, 1 expected skip                                                      |
+| Browser E2E                                 | 4 passed using the current frontend, copied without edits                        |
+| Device                                      | 37 passed; 55 files checked without physical Pi commands                         |
+| Forecast                                    | 19 passed; Ruff lint/format passed                                               |
+| Build, formatting, TypeScript, localization | Passed; 181 localized backend error codes                                        |
+| Launcher/setup/proxy                        | 10 passed                                                                        |
+| Isolated real-mode offline audit            | 239/239 passed with optional keys absent and 39 provider hosts blocked           |
+| Ten-second PostgreSQL outage                | Passed; same API PID, recovery, JSON health/readiness and SSE heartbeat retained |
+| Live Elering comparison                     | 1 passed                                                                         |
+| Real endpoint audit                         | 289/289 passed across all 236 contract operations                                |
+| Doctor                                      | 61 ok, 15 warnings, no failures                                                  |
+
+Service coverage: statements 90.37%, branches 80.38%, functions 92.23%, lines 92.34%. News p95 was 35.26 ms across 30 sequential top-feed reads; the separate cold request was 636.01 ms. This is a microbenchmark, not a concurrent load claim. All four original Vite proxy probes now return JSON 200. Actual news cron runs at 00:50 and 01:00 Tallinn succeeded, with all 22 active feeds subsequently healthy. The current top 20 has no duplicate ids, clusters, headlines or detected paraphrases and passes source/topic limits; 3,800 stored articles have real provenance.
+
+Root cause: Vite had no backend listener and returned an empty 500. The normal old start also delayed listening about 35 seconds behind initialization. The original termination cause remains unproven; ENOSPC invalidated the historical soak. Fixed startup/readiness, real-cache fallback and errors, independent sections, provider deadlines, SSE, static offline map, pairing and transport. Follow-up fixes cover hidden file roots, malformed media URLs, optional launcher failures, pip bootstrap, dependency advisories, midnight test windows, and false failed jobs caused by applying the HTTP cache wait to workers. Real upstream failures remain visible; no fixtures were added to real paths.
+
+Full root causes, the complete 76-row doctor table, 289-row audit table and 22-source feed table: [incident report](backend/INCIDENT-2026-12-03.md). Reproducible curl examples: [API examples](backend/API_EXAMPLES.md). Exact source/log checksums: [qualification](backend/verification/incident-qualification.json), [evidence](backend/verification/incident-final-evidence.json), [source comparison](backend/verification/incident-source-equivalence.json). Earlier failed/superseded attempts remain preserved rather than rewritten.
 
 ## In progress
 
-The final `7caec61` matrix passed, but the additional live provenance review exposed false failed job histories: every active feed had a recent successful fetch and articles were fresh, while monitored jobs received the HTTP cache's 2.4-second stale fallback before ingestion completed. Fix this boundary before closing the incident or starting Phase 1. Monitored jobs now have independent cache wait contexts, share underlying loads with readers, do not inherit client cancellation, and wait up to 60 seconds. Reads retain their short budget; only actual load failure starts cooldown. Contract behavior was documented before this correction. Focused concurrency/context/cache/job tests are running; the changed source is not yet fully qualified.
-
-Finish the API availability incident before Phase 1. Real audit: 289/289; offline audit: 239/239; news p95: 12.07 ms. The intermediate immutable `4dcdc00` SQLite run passed 866 tests with two expected skips; PostgreSQL passed 866 with one failure and one expected skip. The failure occurred at 23:47 Tallinn: a test assumed today still had a complete future official quarter-hour. Production correctly refused that incomplete window. Changed the test to a rolling 24-hour window and strengthened its assertion to exactly 15 minutes of official prices; all nine forecast-automation tests pass. No production planner behavior changed.
-
-Final matrix running from `7caec61`, preserving the superseded run and its source hashes. Only the verified owned test process tree was stopped; the main API, Vite and forecast services continued running. State: `backend/verification/incident-qualification-v3.json`. Sequence: SQLite coverage → PostgreSQL → browser E2E → device/Python/static/launcher → offline/chaos → live electricity/audit/doctor. It stops on the first failure. The owner's frontend is copied without edits and hashed for local E2E, with a private Vite cache. Do not describe a running version as qualified. Build, TypeScript, formatting and localization passed previously; device 37 and forecast 19 tests passed previously. Phase 1 remains pending until this matrix passes.
-
-Final SQLite result at 00:13 Tallinn: **870 passed, 2 expected skips; 82 passed files, 1 skipped file**. Coverage: statements 90.36%, branches 80.38%, functions 92.23%, lines 92.34%. PostgreSQL is now running from the same immutable snapshot. The expected skips are checked separately where applicable; they do not count as passes.
-
-Final PostgreSQL result at 00:23 Tallinn: **871 passed, 1 expected live-source skip; 82 passed files, 1 skipped file**. The previously failing near-midnight fallback passes. The PostgreSQL-only advisory-lock test runs here. Browser E2E is running next against the immutable backend and copied current frontend. Font paths in the copied dependency junctions trigger Vite allow-list warnings; these are recorded separately from functional test results.
-
-At 00:24 Tallinn: **browser E2E 4/4 passed** (registration/onboarding/login, device pairing/feed, final price, display offline cache); **device 37/37 passed**, 55 device files checked without physical Pi commands; **forecast 19/19 passed**, Ruff lint and format passed. The real running frontend serves the font with HTTP 200 (`font/woff2`); its isolated-copy warning did not affect those functional flows. Pytest also records an upstream Starlette/httpx deprecation warning. Neither warning is presented as a failed app feature. Build and static checks are next.
-
-Build passed. Frozen-copy lint then stopped on three root files because the nested test checkout inherited the enclosing backend's formatter configuration; the actual project root normally uses Prettier defaults. Running Prettier in the actual checkout confirmed all three files unchanged. Continue lint and the remaining acceptance checks in the normal checkout after verifying every tracked runtime/test/configuration hash against the tested snapshot. Only PROGRESS.md and this incident report differ. Preserve the failed harness attempt as `verification/incident-attempt-7caec61-format-context.json`; no frozen source was edited and no test failure was hidden.
-
-At 00:27 Tallinn: normal-checkout **lint, TypeScript, localization and all 10 launcher/setup/proxy tests passed**. SHA-256 comparison confirmed all 746 other tracked files match the tested snapshot exactly. The isolated real-mode offline audit is now running, followed by chaos, live Elering comparison, full real-server audit and doctor.
-
-Final offline rerun: **239/239 checks passed**, with all optional keys absent and sockets to 39 provider hosts blocked. The isolated server became reachable in 3.658 seconds. No production fixture fallback was used. Ten-second PostgreSQL outage/SSE recovery is now running.
-
-At 00:28 Tallinn: **chaos passed**, including a real ten-second PostgreSQL stop, unchanged API PID, liveness 200, JSON health/readiness 503 during the outage, automatic recovery and surviving SSE heartbeat. **Live Elering/CSV comparison 1/1 passed**. The final real-server audit is running now.
-
-Found and fixed a time-dependent test failure: notification scenarios queued using the wall clock but attempted delivery on 2 December 2026. Anchor only their Date clock; do not make production send future-queued mail early. All seven notification tests pass with the correction. The existing frozen full run is still useful for finding other failures and will be rerun with the corrected test.
-
-The first clock correction affected shared fixture creation and dated some world events too far in the past. Narrowed the fake clock to only the two email scenarios and reset it after every test. Notification, event and existing delivery tests now pass together (31 tests). Production event timestamps and growth rules remain unchanged.
-
-The immutable run also exposed Express rejecting the fixed PMTiles file when installed beneath a hidden directory. Serve its basename from an explicit asset root, resolve the asset independently of process cwd, and retain range handling. Four map tests now pass, including the hidden-install regression. Updated the older dashboard assertion to the already documented section statuses. The actual ten-second PostgreSQL outage/recovery test passed with the same API PID and retained SSE heartbeats; the final offline rerun passed all 239 checks.
-
-Dependency verification: backend audit found zero vulnerabilities. The new root launcher had two reported advisories through concurrently 9.2.1 / shell-quote. Updated the exact concurrently pin to 9.2.5; its CLI works and the root audit now reports zero vulnerabilities. The three-service launcher correctly reused the existing API, frontend and forecast processes, and the proxy smoke passed.
-
-Setup verification found that the existing uv-created forecast environment had no pip, so root setup would fail despite a working predictor. Added a bounded, offline ensurepip bootstrap when pip is missing. Exercised it against that actual environment, repeated it successfully, and pip check reports no broken requirements. Two persistent setup tests also pass, including a real temporary pip-less environment; the forecast CI job now runs them. No forecast dependency versions were changed. uv cache pruning removed unused cache entries; no database cleanup was attempted through another mechanism.
+Phase 1, item 1: prepare CONTRACT.md v11 and matching mock fixtures for admin operations before implementation. Existing admin devices/feeds/jobs/status reads and notification delivery will be extended. No new Phase 1 endpoint is active yet. Design preparation is not counted as a shipped feature.
 
 ## Decisions and constraints
 
-Cached article thumbnails had the same hidden-directory problem as the basemap. Added root-bound file serving, Zod key validation, JSON 416/404/503 handling, and JSON 400 for malformed URL encoding. Error responses now force no-store so image errors cannot be cached as successful content. Sixteen media/error checks and TypeScript pass. The contract behavior was documented before the change, with a P1 frontend handoff for per-image fallback. This correction will be included in the final repeated matrix.
-
-Storage recovery continued through npm's documented cache-clean operation after verification left less than 400 MB. It reclaimed the recreatable download cache; installed dependencies were verified afterward. About 1.49 GiB was free immediately afterward. Reference: https://docs.npmjs.com/cli/commands/npm-cache/. Existing application databases and the manually blocked cleanup targets remain in place.
-
-Outbound review found that SMTP phase timers and push DNS/send timers did not impose a total eight-second attempt budget. Added an aborting overall deadline covering those phases. Six new focused checks pass: the hard eight-second ceiling, abort races, cleanup, a positive-control SMTP wire exchange followed by deadline aborts, stalled push, and stalled DNS. The private subscription/inbox remains available for retries. TypeScript passes. No real mail or push was sent.
-
-Reproduced another launcher defect: a malformed optional forecast URL exited nonzero and could cause concurrently to stop newly launched API/UI processes. Optional disable/configuration/missing-venv/process failures now exit successfully with a clear reason. Occupied ports are checked for a compatible service rather than accepting any HTTP response. Existing services are reused. The real three-service command also succeeds with a deliberately malformed forecast URL. Backend qualification remains pinned to `3c985ee`; launcher changes are separately exercised by persistent CLI integration tests and CI.
-
-Main-database migration drift check completed with exit 0 and an empty migration using an isolated shadow database; the main database was not changed. Preserved the failed historical 24-hour soak as an explicit ENOSPC outcome with no reconstructed duration or resource metrics, and marked the older v10 report as historical.
-
-- No questions: owner is asleep. Preserve existing user data and untracked frontend files.
-- C: began at zero bytes free. Losslessly archived completed test/startup logs, with SHA-256 round-trip checks. `npm cache verify --logs-max=0` then garbage-collected 843,074,592 bytes (about 804 MB), retaining 2,787 valid cache entries. Run database suites sequentially to stay within the remaining space.
-- Automatic approval review rejected recursive temporary PostgreSQL directory cleanup and removal of a redundant downloaded installer. Those targets remain in place. NTFS compression did not recover space. Package-manager cache maintenance succeeded.
-- Continue in phase order; contract and fixtures precede implementations. Each numbered item gets its own commit. No UI components.
-- No model, source entitlement, hardware test or soak success will be claimed without evidence.
+- Work in phase order. Contract and exact fixtures precede new endpoints; small commits per numbered item. Backend/device/integrations only; UI handoffs go to FRONTEND-TODO.md.
+- No questions while the owner is asleep. Missing keys/accounts/hardware become explicit unavailable states behind flags; no external accounts, payments, real email/push or relay actions were created during acceptance.
+- Keep the owner's untracked frontend intact. E2E copied and hashed its 162 source/config files; the current frontend still matches that copy.
+- Source/runtime/test hashes remained fixed during qualification. Only progress documentation changed. A nested-copy formatter inheritance error was preserved and resolved by checking in the normal project context; no source formatting defect was hidden. The final E2E copy contains its font assets locally.
+- Space began at zero bytes. Lossless log archives and documented npm cache maintenance reclaimed disposable storage. The closed, unreferenced generated GTFS probe DB was archived from 555 MiB to 151.3 MiB, SHA-256 round-trip verified before retiring its duplicate. Every original byte remains in the gzip archive. The main database was not reset; its size stayed 1,190.63 MiB. [Archive record](backend/verification/gtfs-probe-archive-incident.json).
+- Automatic approval review rejected older temporary PostgreSQL directory and redundant installer cleanup. Those exact targets remain intact; no alternate deletion method was used. Current free space recovered to about 1.36 GiB after test cleanup. Bulk GTFS import remains guarded below 2 GiB.
+- No physical hardware, Docker image or soak success is claimed. The previous 24-hour soak failed with ENOSPC; the requested six-hour soak belongs after the new features and final quality pass.
 
 ## Owner needs to do
 
-- Storage remains a constraint until enough disposable build/download cache can be safely reclaimed; otherwise free at least 3 GB outside the project or provide another drive.
-- Frontend owner must commit the current frontend for remote CI; local E2E uses the existing working tree.
-- Optional sources remain disabled until their prerequisites are configured: FINNHUB_KEY / ALPHAVANTAGE_KEY, or TWELVE_DATA_KEY plus the required external-display entitlement and approved symbols; FIRMS_MAP_KEY; AISSTREAM_KEY; permitted OpenSky access; ENTSOE_TOKEN; FINGRID_API_KEY. Keys alone do not grant redistribution rights. Missing sources retain explicit unavailable states.
-- Before a commercial launch, resolve publisher summary/image rights, hosted weather access and every source marked unclear in DATA-SOURCES.md. No paid plan or account was opened. OpenSky terms/access and Polymarket connectivity are currently warnings rather than API failures.
-- To enable delivery, configure SMTP_HOST/SMTP_FROM (plus credentials if needed), VAPID public/private keys and subject, and separate Google/Outlook calendar OAuth credentials/redirects. No real email, push or calendar write was sent during qualification.
-- Raspberry Pi, display/touch, sensors and real Home Assistant/Shelly loads still require physical acceptance. Local simulations and mock relays do not qualify hardware or authorize a real load.
-- The failed historical 24-hour soak remains failed (ENOSPC). The requested new six-hour soak belongs after the new features and final quality pass; it has not run or passed.
+- Free at least 3 GB outside the project or provide another drive for larger imports, builds and the eventual soak. Keep the application database.
+- Have the frontend owner commit the current frontend and lockfile for remote CI. Local E2E uses the existing working tree as requested.
+- Configure optional provider access when wanted: FINNHUB_KEY / ALPHAVANTAGE_KEY, or TWELVE_DATA_KEY with the required external-display entitlement and approved symbols; FIRMS_MAP_KEY; AISSTREAM_KEY; permitted OpenSky access; ENTSOE_TOKEN; FINGRID_API_KEY. Keys alone do not grant redistribution rights.
+- Before commercial launch, resolve publisher summary/image rights, hosted weather access and every source marked unclear in DATA-SOURCES.md. OpenSky terms/access and Polymarket connectivity remain warnings, not API failures. No paid plan/account was opened.
+- To enable delivery, configure SMTP_HOST/SMTP_FROM and any required credentials, VAPID public/private keys and subject, plus separate Google/Outlook calendar OAuth credentials/redirects. No real mail, push or calendar write was sent during qualification.
+- Physical acceptance still needs a Raspberry Pi, display/touch, any optional sensors, and real Home Assistant/Shelly loads. Simulations do not qualify hardware or authorize a real load.
+- Coordinate the frontend P0/P1 changes listed in FRONTEND-TODO.md: independent section states, typed errors/502 recovery, offline basemap, pairing without an account on the display, and image fallback.
 
 ## Phase status
 
-- Incident completion: in progress; storage constrained.
-- Phase 1 foundations: pending until incident qualification passes. Existing basic admin devices/feeds/jobs/status reads and notification delivery will be extended, not duplicated. Order: admin operations and audit trail; scoped flags; data-quality monitoring; feedback; aggregate analytics; templated email; full push preferences; experiments; release notes.
-- Phases 2–11 and backlog: pending, in the requested order. No speculative completion claims or placeholders have been added for them.
+- Incident completion: done, fully qualified at b3771c2; report/evidence commit follows.
+- Phase 1 foundations: item 1 contract/fixture preparation; items 2-9 pending. Order: admin operations/audit; scoped flags; data quality; feedback; aggregate analytics; templated email; full push preferences; experiments; release notes.
+- Phases 2-10: pending in the requested order.
+- Phase 11: pending after features, including the actual six-hour soak, broader performance/security/restore checks and documentation.
+- Backlog: pending after all phases. No speculative completion claims or placeholder implementations.

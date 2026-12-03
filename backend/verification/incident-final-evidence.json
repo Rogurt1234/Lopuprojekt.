@@ -1,0 +1,262 @@
+{
+  "commit": "b3771c288186d01583bea2284bcc9b2b34137721",
+  "capturedAt": "2026-12-03T23:06:00.335Z",
+  "frontend": {
+    "source": "current owner working tree, copied without edits",
+    "committed": false,
+    "files": 162,
+    "sha256": "9b762b5e9a1fc0a1cef92b673d197fbb8f3365f65c28b551d11033a823f00b03"
+  },
+  "coverage": {
+    "lines": {
+      "total": 7332,
+      "covered": 6771,
+      "skipped": 0,
+      "pct": 92.34
+    },
+    "statements": {
+      "total": 8165,
+      "covered": 7379,
+      "skipped": 0,
+      "pct": 90.37
+    },
+    "functions": {
+      "total": 1970,
+      "covered": 1817,
+      "skipped": 0,
+      "pct": 92.23
+    },
+    "branches": {
+      "total": 7577,
+      "covered": 6091,
+      "skipped": 0,
+      "pct": 80.38
+    },
+    "branchesTrue": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "logs": [
+    {
+      "label": "sqlite",
+      "exitCode": 0,
+      "startedAt": "2026-12-03T22:36:57.782Z",
+      "finishedAt": "2026-12-03T22:49:42.916Z",
+      "seconds": 765.134,
+      "file": "incident-final-sqlite.log.gz",
+      "uncompressedBytes": 118989,
+      "compressedBytes": 29446,
+      "sha256": "2b13bd07f526cb9c4ea010ac256e036f88bef47012cfbb3b18a16aabee23f5d6",
+      "redactions": 0
+    },
+    {
+      "label": "postgres",
+      "exitCode": 0,
+      "startedAt": "2026-12-03T22:49:42.919Z",
+      "finishedAt": "2026-12-03T22:59:19.659Z",
+      "seconds": 576.74,
+      "file": "incident-final-postgres.log.gz",
+      "uncompressedBytes": 107407,
+      "compressedBytes": 26464,
+      "sha256": "f10b46292455e5cefad890a7bd8c7dedc7f286cc0ae77a97f5c46f72bf1c6c85",
+      "redactions": 0
+    },
+    {
+      "label": "e2e",
+      "exitCode": 0,
+      "startedAt": "2026-12-03T22:59:19.661Z",
+      "finishedAt": "2026-12-03T22:59:59.184Z",
+      "seconds": 39.523,
+      "file": "incident-final-e2e.log.gz",
+      "uncompressedBytes": 4789,
+      "compressedBytes": 1258,
+      "sha256": "f3cf198ea2780d912e05c1e6f276aadc57921d081d1ad93edf4d8e2b34fce279",
+      "redactions": 0
+    },
+    {
+      "label": "device",
+      "exitCode": 0,
+      "startedAt": "2026-12-03T22:59:59.188Z",
+      "finishedAt": "2026-12-03T23:00:01.100Z",
+      "seconds": 1.912,
+      "file": "incident-final-device.log.gz",
+      "uncompressedBytes": 3683,
+      "compressedBytes": 1736,
+      "sha256": "79ee4717153bac2599e64ea4a619f2c920a27f26df9b5a89c217ef4f465d9f58",
+      "redactions": 0
+    },
+    {
+      "label": "device-check",
+      "exitCode": 0,
+      "startedAt": "2026-12-03T23:00:01.101Z",
+      "finishedAt": "2026-12-03T23:00:03.766Z",
+      "seconds": 2.665,
+      "file": "incident-final-device-check.log.gz",
+      "uncompressedBytes": 114,
+      "compressedBytes": 120,
+      "sha256": "1e9ad1893204bc1cce8292ccaed92b99a8bfcda36c9c8f9ac3e6a4da79a0ba00",
+      "redactions": 0
+    },
+    {
+      "label": "forecast",
+      "exitCode": 0,
+      "startedAt": "2026-12-03T23:00:03.767Z",
+      "finishedAt": "2026-12-03T23:00:07.841Z",
+      "seconds": 4.074,
+      "file": "incident-final-forecast.log.gz",
+      "uncompressedBytes": 627,
+      "compressedBytes": 317,
+      "sha256": "413a0a0985cabf01d3f084b5f9ab991779540916ccfd3066dd25112e5410872e",
+      "redactions": 0
+    },
+    {
+      "label": "ruff",
+      "exitCode": 0,
+      "startedAt": "2026-12-03T23:00:07.842Z",
+      "finishedAt": "2026-12-03T23:00:08.025Z",
+      "seconds": 0.183,
+      "file": "incident-final-ruff.log.gz",
+      "uncompressedBytes": 19,
+      "compressedBytes": 39,
+      "sha256": "84931ab9ec9e1526cb7bec3ccb46f05bfc2bdd164d156ef72c5d02f319baf464",
+      "redactions": 0
+    },
+    {
+      "label": "python-format",
+      "exitCode": 0,
+      "startedAt": "2026-12-03T23:00:08.026Z",
+      "finishedAt": "2026-12-03T23:00:08.169Z",
+      "seconds": 0.143,
+      "file": "incident-final-python-format.log.gz",
+      "uncompressedBytes": 27,
+      "compressedBytes": 47,
+      "sha256": "b0e19f7a7d30c8d54c15ef046f766578f318367e139264a55b7edd6c93103edd",
+      "redactions": 0
+    },
+    {
+      "label": "build",
+      "exitCode": 0,
+      "startedAt": "2026-12-03T23:00:08.170Z",
+      "finishedAt": "2026-12-03T23:00:22.500Z",
+      "seconds": 14.33,
+      "file": "incident-final-build.log.gz",
+      "uncompressedBytes": 159,
+      "compressedBytes": 126,
+      "sha256": "5caff0acfad49fc679b4df35d42451721e22d92b1c88034ac1866e5c43e793f7",
+      "redactions": 0
+    },
+    {
+      "label": "lint",
+      "exitCode": 0,
+      "startedAt": "2026-12-03T23:00:22.501Z",
+      "finishedAt": "2026-12-03T23:00:44.024Z",
+      "seconds": 21.523,
+      "file": "incident-final-lint.log.gz",
+      "uncompressedBytes": 576,
+      "compressedBytes": 365,
+      "sha256": "c1e6123b65c4a8855f5181d89cc92f5d78f785d514249699cc8b986a0b2471a9",
+      "redactions": 0
+    },
+    {
+      "label": "typecheck",
+      "exitCode": 0,
+      "startedAt": "2026-12-03T23:00:44.025Z",
+      "finishedAt": "2026-12-03T23:00:59.308Z",
+      "seconds": 15.283,
+      "file": "incident-final-typecheck.log.gz",
+      "uncompressedBytes": 138,
+      "compressedBytes": 133,
+      "sha256": "87d2ba3361591782916cecdadce5aad0e91c31616849153023e1a10cf216062e",
+      "redactions": 0
+    },
+    {
+      "label": "launcher",
+      "exitCode": 0,
+      "startedAt": "2026-12-03T23:00:59.310Z",
+      "finishedAt": "2026-12-03T23:01:08.334Z",
+      "seconds": 9.024,
+      "file": "incident-final-launcher.log.gz",
+      "uncompressedBytes": 1196,
+      "compressedBytes": 688,
+      "sha256": "fe360667c0ad094bb03ca3eaa5bc8938ea6326ad70a1b015d773ddff34ddb354",
+      "redactions": 0
+    },
+    {
+      "label": "offline",
+      "exitCode": 0,
+      "startedAt": "2026-12-03T23:01:08.335Z",
+      "finishedAt": "2026-12-03T23:01:36.799Z",
+      "seconds": 28.464,
+      "file": "incident-final-offline.log.gz",
+      "uncompressedBytes": 123,
+      "compressedBytes": 129,
+      "sha256": "5106919e01f030853b6e8206f0592b7ba51611b57f993869ca715cef6a711039",
+      "redactions": 0
+    },
+    {
+      "label": "chaos",
+      "exitCode": 0,
+      "startedAt": "2026-12-03T23:01:36.800Z",
+      "finishedAt": "2026-12-03T23:02:42.395Z",
+      "seconds": 65.595,
+      "file": "incident-final-chaos.log.gz",
+      "uncompressedBytes": 190,
+      "compressedBytes": 166,
+      "sha256": "65a972e44d7379521f2968cca3573f516f41028845590bd489ede4660ea65699",
+      "redactions": 0
+    },
+    {
+      "label": "live-electricity",
+      "exitCode": 0,
+      "startedAt": "2026-12-03T23:02:42.396Z",
+      "finishedAt": "2026-12-03T23:02:43.618Z",
+      "seconds": 1.222,
+      "file": "incident-final-live-electricity.log.gz",
+      "uncompressedBytes": 236,
+      "compressedBytes": 189,
+      "sha256": "e2d262a70a782d3b02bab5d413d3546bf3a4ca89a2ca5661cce6628c9f17aeed",
+      "redactions": 0
+    },
+    {
+      "label": "audit",
+      "exitCode": 0,
+      "startedAt": "2026-12-03T23:02:43.619Z",
+      "finishedAt": "2026-12-03T23:04:20.284Z",
+      "seconds": 96.665,
+      "file": "incident-final-audit.log.gz",
+      "uncompressedBytes": 31255,
+      "compressedBytes": 5307,
+      "sha256": "c9ec649fe2821e07fb590d9e15153d42417d37338b5156c646227cae92b221df",
+      "redactions": 0
+    },
+    {
+      "label": "doctor",
+      "exitCode": 0,
+      "startedAt": "2026-12-03T23:04:20.285Z",
+      "finishedAt": "2026-12-03T23:04:33.625Z",
+      "seconds": 13.34,
+      "file": "incident-final-doctor.log.gz",
+      "uncompressedBytes": 4462,
+      "compressedBytes": 1372,
+      "sha256": "c43dddab0468c7b557c769d7892437c9284cfb2a6239a480c961f9ad479422ab",
+      "redactions": 0
+    }
+  ],
+  "additionalLogs": [
+    {
+      "file": "resilience-offline.log.gz",
+      "sha256": "d6c1d20f62fbd5dd553f6a44f1eebe238cf51458ea48a01039b0b3d0c6a2baad",
+      "originalSha256": "bbc997190e219f946f2b73a1c2c40116aef74ff71560d8d1627cf1efb7a446fc",
+      "originalBytes": 330717
+    },
+    {
+      "file": "resilience-chaos.log.gz",
+      "sha256": "a93aaf444f03d0f7e03e18e323c3a2af77d23e254e6ad6dd086a7f26b4e2068e",
+      "originalSha256": "8807ae0a0b03dbe73f31eb5c6694cb9e6c015e2999901f60e102a266c0ae912e",
+      "originalBytes": 74794
+    }
+  ]
+}

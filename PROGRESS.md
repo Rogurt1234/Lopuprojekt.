@@ -18,6 +18,8 @@ Setup verification found that the existing uv-created forecast environment had n
 
 ## Decisions and constraints
 
+Outbound review found that SMTP phase timers and push DNS/send timers did not impose a total eight-second attempt budget. Added an aborting overall deadline covering those phases. Six new focused checks pass: the hard eight-second ceiling, abort races, cleanup, a positive-control SMTP wire exchange followed by deadline aborts, stalled push, and stalled DNS. The private subscription/inbox remains available for retries. TypeScript passes. No real mail or push was sent.
+
 Reproduced another launcher defect: a malformed optional forecast URL exited nonzero and could cause concurrently to stop newly launched API/UI processes. Optional disable/configuration/missing-venv/process failures now exit successfully with a clear reason. Occupied ports are checked for a compatible service rather than accepting any HTTP response. Existing services are reused. The real three-service command also succeeds with a deliberately malformed forecast URL. Backend qualification remains pinned to `3c985ee`; launcher changes are separately exercised by persistent CLI integration tests and CI.
 
 Main-database migration drift check completed with exit 0 and an empty migration using an isolated shadow database; the main database was not changed. Preserved the failed historical 24-hour soak as an explicit ENOSPC outcome with no reconstructed duration or resource metrics, and marked the older v10 report as historical.

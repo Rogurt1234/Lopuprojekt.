@@ -8,6 +8,7 @@ import { DateTime } from 'luxon';
 import { Agent } from 'node:https';
 import { publicDestination } from '../lib/public-url.js';
 import { withCircuit } from '../lib/circuit.js';
+import { withOutboundDeadline } from '../lib/deadline.js';
 export const pushEnabled = () =>
   Boolean(
     config.VAPID_PUBLIC_KEY &&
@@ -44,39 +45,42 @@ export async function deliverNotification(notification: {
   for (const subscription of subscriptions)
     for (let attempt = 0; attempt < 2; attempt++) {
       try {
-        const { address } = await publicDestination(
-          subscription.endpoint,
-          AbortSignal.timeout(5000),
-        );
-        const agent = new Agent({
-          lookup: (_host, options, callback) => {
-            if (options.all) callback(null, [address]);
-            else callback(null, address.address, address.family);
-          },
-        });
-        try {
-          await withCircuit(subscription.endpoint, () =>
-            webPush.sendNotification(
-              {
-                endpoint: subscription.endpoint,
-                keys: { p256dh: subscription.p256dh, auth: subscription.auth },
+        await withCircuit(subscription.endpoint, () =>
+          withOutboundDeadline(async (signal) => {
+            const { address } = await publicDestination(subscription.endpoint, signal);
+            signal.throwIfAborted();
+            const agent = new Agent({
+              lookup: (_host, options, callback) => {
+                if (options.all) callback(null, [address]);
+                else callback(null, address.address, address.family);
               },
-              JSON.stringify({ title: notification.title, body: notification.body }),
-              {
-                timeout: 5000,
-                agent,
-                TTL: 3600,
-                vapidDetails: {
-                  subject: config.VAPID_SUBJECT,
-                  publicKey: config.VAPID_PUBLIC_KEY,
-                  privateKey: config.VAPID_PRIVATE_KEY,
+            });
+            const close = () => agent.destroy();
+            signal.addEventListener('abort', close, { once: true });
+            try {
+              await webPush.sendNotification(
+                {
+                  endpoint: subscription.endpoint,
+                  keys: { p256dh: subscription.p256dh, auth: subscription.auth },
                 },
-              },
-            ),
-          );
-        } finally {
-          agent.destroy();
-        }
+                JSON.stringify({ title: notification.title, body: notification.body }),
+                {
+                  timeout: 8000,
+                  agent,
+                  TTL: 3600,
+                  vapidDetails: {
+                    subject: config.VAPID_SUBJECT,
+                    publicKey: config.VAPID_PUBLIC_KEY,
+                    privateKey: config.VAPID_PRIVATE_KEY,
+                  },
+                },
+              );
+            } finally {
+              signal.removeEventListener('abort', close);
+              agent.destroy();
+            }
+          }),
+        );
         break;
       } catch (error) {
         const expired =
@@ -111,13 +115,16 @@ export async function sendEmail(to: string, subject: string, text: string, messa
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
       await withCircuit('https://' + config.SMTP_HOST, () =>
-        transport.sendMail({
-          from: config.SMTP_FROM,
-          to,
-          subject,
-          text,
-          ...(messageId ? { messageId } : {}),
-        }),
+        withOutboundDeadline((signal) =>
+          transport.sendMail({
+            from: config.SMTP_FROM,
+            to,
+            subject,
+            text,
+            signal,
+            ...(messageId ? { messageId } : {}),
+          }),
+        ),
       );
       transport.close();
       return true;

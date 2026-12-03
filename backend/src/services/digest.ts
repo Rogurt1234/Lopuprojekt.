@@ -19,6 +19,7 @@ import { filterDigestStories, digestText } from './digest-presentation.js';
 import { snapshotSection } from './sections.js';
 import { queueNotificationEmail } from './notification-email.js';
 import type { DigestContent } from '../api/schemas.js';
+import { filterCuratedDigest } from './admin/curation.js';
 async function hydrateDigestLocations(value: Prisma.JsonValue): Promise<Prisma.JsonValue> {
   if (Array.isArray(value)) return Promise.all(value.map(hydrateDigestLocations));
   if (value && typeof value === 'object') {
@@ -115,7 +116,7 @@ export async function dailyDigest(userId: string, device?: Device) {
     content.forecast.language = content.language;
     for (const day of content.forecast.days) day.text = outlookDayText(day, content.language);
   }
-  content.stories = await filterDigestStories(content, userId);
+  content.stories = await filterCuratedDigest(await filterDigestStories(content, userId));
   content.unavailable = content.unavailable.filter((section) => section !== 'agenda');
   try {
     const agenda = await mergedAgenda(userId, { date, days: 1 }, () =>

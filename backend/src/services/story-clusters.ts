@@ -6,6 +6,7 @@ import { outletId } from './news-ranking.js';
 import { storyGroups } from '../lib/story-matching.js';
 import { acquireJobLease, releaseJobLease } from './job-leases.js';
 import { mergeDisplayStoryHistory } from './device-story-history.js';
+import { mergeCurations } from './admin/curation.js';
 export async function clusterStories(options: { now?: Date } = {}) {
   return singleFlight('story-clustering', async () => {
     const lease = await acquireJobLease('story-clustering', 180000);
@@ -23,6 +24,14 @@ export async function clusterStories(options: { now?: Date } = {}) {
       });
       const groups = storyGroups(rows),
         used = new Set<string>();
+      const curated = new Set(
+        (
+          await db.storyCuration.findMany({
+            where: { expiresAt: { gt: now } },
+            select: { storyId: true },
+          })
+        ).map((row) => row.storyId),
+      );
       let changed = false,
         merged = 0;
       await databaseWrite(() =>
@@ -31,9 +40,15 @@ export async function clusterStories(options: { now?: Date } = {}) {
             for (const indices of groups) {
               const articles = indices.map((i) => rows[i]!);
               if (new Set(articles.map((a) => outletId(a.sourceId))).size < 2) {
-                if (articles.some((a) => a.storyId)) {
+                if (articles.some((a) => a.storyId && !curated.has(a.storyId))) {
                   await tx.article.updateMany({
-                    where: { id: { in: articles.map((a) => a.id) } },
+                    where: {
+                      id: {
+                        in: articles
+                          .filter((a) => !a.storyId || !curated.has(a.storyId))
+                          .map((a) => a.id),
+                      },
+                    },
                     data: { storyId: null },
                   });
                   changed = true;
@@ -61,6 +76,7 @@ export async function clusterStories(options: { now?: Date } = {}) {
               }
               const discarded = oldIds.slice(1);
               if (discarded.length) {
+                await mergeCurations(tx, canonical, discarded);
                 const events = await tx.worldEvent.findMany({
                   where: { id: { in: [canonical, ...discarded] } },
                   select: { startedAt: true },

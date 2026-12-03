@@ -1,0 +1,306 @@
+import { randomBytes } from 'node:crypto';
+import { z } from 'zod';
+import { db } from '../src/db/client.js';
+import { errorResponseSchema } from '../src/api/schemas.js';
+import { unpairDevice } from '../src/services/devices.js';
+
+type Call = (
+  method: string,
+  path: string,
+  body?: unknown,
+  expected?: number,
+  schema?: z.ZodType,
+  note?: string,
+  headers?: Record<string, string>,
+) => Promise<unknown>;
+export async function auditAdmin({
+  call,
+  responseFor,
+  userId,
+}: {
+  call: Call;
+  responseFor: (method: string, path: string) => z.ZodType | undefined;
+  userId: string;
+}) {
+  const invoke = (
+    method: string,
+    path: string,
+    contract = path,
+    body?: unknown,
+    status = 200,
+    headers?: Record<string, string>,
+    note = '',
+  ) =>
+    call(
+      method,
+      '/api/v1' + path,
+      body,
+      status,
+      status >= 400 ? errorResponseSchema : responseFor(method.toLowerCase(), contract),
+      note,
+      headers,
+    );
+  const idFrom = (body: unknown, key: string, field = 'id') =>
+    z.object({ [key]: z.object({ [field]: z.string() }) }).parse(body)[key]![field]!;
+  const suffix = randomBytes(10).toString('hex'),
+    expiresAt = new Date(Date.now() + 10 * 60000).toISOString();
+  const target = await db.user.create({
+    data: {
+      email: 'admin-audit-target-' + suffix + '@hommik.invalid',
+      displayName: 'Temporary audit target',
+      passwordHash: 'no-login-audit-account',
+    },
+  });
+  const story = await db.story.create({
+    data: { title: 'Temporary empty audit story; never projected without articles' },
+  });
+  const report = await db.feedbackReport.create({
+    data: {
+      reporterKind: 'user',
+      reporterUserId: userId,
+      itemType: 'other',
+      itemId: 'audit-' + suffix,
+      issue: 'other',
+      comment: 'Temporary API audit report.',
+      context: {
+        title: null,
+        sourceId: null,
+        expectedCategory: null,
+        expectedCountry: null,
+        expectedPriceCentsKwh: null,
+      },
+    },
+  });
+  let deviceId: string | undefined, flagId: string | undefined, broadcastId: string | undefined;
+  try {
+    await invoke('GET', '/me/admin-access');
+    await invoke('GET', '/admin/users?search=admin-audit-target-' + suffix, '/admin/users');
+    for (const disabled of [true, false])
+      await invoke('PATCH', '/admin/users/' + target.id, '/admin/users/:id', {
+        disabled,
+        reason: 'other',
+      });
+    await invoke('GET', '/admin/data-sources');
+    await invoke('GET', '/admin/job-catalog');
+    await invoke(
+      'POST',
+      '/admin/jobs/currency/runs',
+      '/admin/jobs/:name/runs',
+      {},
+      202,
+      undefined,
+      'Durable safe ingestion request; its outcome is recorded asynchronously.',
+    );
+    await invoke('GET', '/admin/job-requests');
+    await invoke('GET', '/admin/audit-log?actorId=' + userId, '/admin/audit-log');
+    await invoke('GET', '/admin/feature-flags/catalog');
+    const registration = z.object({ deviceId: z.string(), deviceToken: z.string() }).parse(
+      await invoke(
+        'POST',
+        '/devices/register',
+        '/devices/register',
+        {
+          hardwareSerial: 'admin-audit-' + suffix,
+          appVersion: '7.2.0',
+          osVersion: 'API audit virtual device',
+        },
+        201,
+      ),
+    );
+    deviceId = registration.deviceId;
+    const headers = { Authorization: 'Bearer ' + registration.deviceToken };
+    const code = z
+      .object({ code: z.string() })
+      .parse(
+        await invoke('POST', '/devices/pairing-code', '/devices/pairing-code', {}, 200, headers),
+      ).code;
+    await invoke('POST', '/devices/pair', '/devices/pair', { code });
+    await invoke(
+      'POST',
+      `/devices/${deviceId}/heartbeat`,
+      '/devices/:id/heartbeat',
+      {
+        appVersion: '7.2.0',
+        agentVersion: '7.2.0',
+        osVersion: 'API audit virtual device',
+        uptimeSec: 1,
+        cpuTempC: null,
+        freeDiskBytes: null,
+        wifiSignalDbm: null,
+        currentScene: null,
+        lastError: null,
+      },
+      200,
+      headers,
+    );
+    await invoke(
+      'GET',
+      '/admin/devices?ownerId=' + userId + '&paired=true&online=true',
+      '/admin/devices',
+    );
+    await invoke('GET', '/admin/devices/' + deviceId, '/admin/devices/:id');
+    const flag = {
+      key: 'device.broadcasts',
+      environment: 'audit-' + suffix.slice(0, 10),
+      scopeType: 'device',
+      scopeId: deviceId,
+      enabled: true,
+      rolloutPercent: 100,
+    };
+    flagId = idFrom(
+      await invoke('POST', '/admin/feature-flags', '/admin/feature-flags', flag, 201),
+      'flag',
+    );
+    await invoke('PUT', '/admin/feature-flags/' + flagId, '/admin/feature-flags/:id', {
+      ...flag,
+      rolloutPercent: 50,
+    });
+    await invoke(
+      'GET',
+      '/admin/feature-flags?scopeType=device&scopeId=' + deviceId,
+      '/admin/feature-flags',
+    );
+    await invoke(
+      'DELETE',
+      '/admin/feature-flags/' + flagId,
+      '/admin/feature-flags/:id',
+      undefined,
+      204,
+    );
+    flagId = undefined;
+    broadcastId = idFrom(
+      await invoke(
+        'POST',
+        '/admin/broadcasts',
+        '/admin/broadcasts',
+        {
+          target: { kind: 'selected', deviceIds: [deviceId] },
+          text: {
+            et: 'Ajutise auditseadme test.',
+            en: 'Temporary audit device test.',
+            ru: 'Проверка временного тестового устройства.',
+          },
+          expiresAt,
+        },
+        201,
+        undefined,
+        'Targets only this disposable virtual device; no fleet message.',
+      ),
+      'broadcast',
+    );
+    await invoke('GET', '/admin/broadcasts');
+    await invoke(
+      'GET',
+      `/devices/${deviceId}/broadcasts`,
+      '/devices/:id/broadcasts',
+      undefined,
+      200,
+      headers,
+    );
+    await invoke(
+      'DELETE',
+      '/admin/broadcasts/' + broadcastId,
+      '/admin/broadcasts/:id',
+      undefined,
+      204,
+    );
+    await invoke('PUT', '/admin/curated-stories/' + story.id, '/admin/curated-stories/:storyId', {
+      mode: 'pin',
+      priority: 1,
+      expiresAt,
+    });
+    await invoke('GET', '/admin/curated-stories');
+    await invoke(
+      'DELETE',
+      '/admin/curated-stories/' + story.id,
+      '/admin/curated-stories/:storyId',
+      undefined,
+      204,
+    );
+    await invoke('GET', '/admin/feedback');
+    await invoke('PATCH', '/admin/feedback/' + report.id, '/admin/feedback/:id', {
+      status: 'reviewed',
+    });
+    await invoke('GET', `/me/devices/${deviceId}/log-consents`, '/me/devices/:id/log-consents');
+    const consentId = idFrom(
+      await invoke(
+        'POST',
+        `/me/devices/${deviceId}/log-consents`,
+        '/me/devices/:id/log-consents',
+        { durationMinutes: 10 },
+        201,
+      ),
+      'consent',
+    );
+    const requestId = idFrom(
+      await invoke(
+        'POST',
+        `/admin/devices/${deviceId}/log-requests`,
+        '/admin/devices/:id/log-requests',
+        { consentId },
+        202,
+      ),
+      'request',
+    );
+    await invoke(
+      'GET',
+      `/admin/devices/${deviceId}/log-requests`,
+      '/admin/devices/:id/log-requests',
+    );
+    await invoke(
+      'GET',
+      `/devices/${deviceId}/log-requests`,
+      '/devices/:id/log-requests',
+      undefined,
+      200,
+      headers,
+    );
+    await invoke(
+      'POST',
+      `/devices/${deviceId}/log-requests/${requestId}/result`,
+      '/devices/:id/log-requests/:requestId/result',
+      {
+        status: 'completed',
+        reason: null,
+        records: [
+          {
+            at: new Date().toISOString(),
+            level: 'info',
+            component: 'agent',
+            event: 'diagnostics.snapshot',
+            code: 'API_AUDIT_VIRTUAL_DEVICE',
+          },
+        ],
+      },
+      200,
+      headers,
+      'Virtual agent protocol probe; no physical hardware or raw logs.',
+    );
+    await invoke(
+      'GET',
+      `/admin/devices/${deviceId}/log-requests/${requestId}`,
+      '/admin/devices/:id/log-requests/:requestId',
+    );
+    await invoke(
+      'DELETE',
+      `/me/devices/${deviceId}/log-consents/${consentId}`,
+      '/me/devices/:id/log-consents/:consentId',
+      undefined,
+      204,
+    );
+  } finally {
+    if (deviceId) {
+      await unpairDevice(deviceId, userId);
+      await db.device.deleteMany({ where: { id: deviceId } });
+    }
+    if (flagId) await db.featureFlag.deleteMany({ where: { id: flagId } });
+    if (broadcastId) await db.adminBroadcast.deleteMany({ where: { id: broadcastId } });
+    await db.story.deleteMany({ where: { id: story.id } });
+    await db.feedbackReport.deleteMany({ where: { id: report.id } });
+    await db.adminAudit.updateMany({
+      where: { targetType: 'users', targetId: target.id },
+      data: { targetId: null },
+    });
+    await db.user.deleteMany({ where: { id: target.id } });
+  }
+}

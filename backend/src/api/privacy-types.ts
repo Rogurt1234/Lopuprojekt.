@@ -39,6 +39,14 @@ export const exportKinds = [
   'forecastSettings',
   'forecastNotices',
   'privateStreamHistory',
+  'adminActions',
+  'featureFlags',
+  'broadcasts',
+  'storyCurations',
+  'feedback',
+  'diagnosticConsents',
+  'diagnosticRequests',
+  'adminJobRequests',
 ] as const;
 export type ExportKind = (typeof exportKinds)[number];
 export const exportExclusions = [
@@ -51,7 +59,7 @@ export const exportExclusions = [
 ] as const;
 export const additionalExportSchema = z
   .object({
-    schemaVersion: z.literal(10),
+    schemaVersion: z.literal(11),
     records: z
       .array(z.object({ kind: z.enum(exportKinds), items: z.array(z.unknown()) }).strict())
       .length(exportKinds.length)

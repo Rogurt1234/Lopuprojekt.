@@ -71,7 +71,7 @@ authRouter.post('/login', async (req, res) => {
       .parse(req.body),
     row = await db.user.findUnique({ where: { email: input.email } }),
     valid = await bcrypt.compare(input.password, row?.passwordHash ?? invalidHash);
-  if (!row || !valid)
+  if (!row || !valid || row.disabledAt)
     throw new AppError(401, 'INVALID_CREDENTIALS', 'Email or password is incorrect.');
   await mergeGuest(row.id, input.guestSessionId, false, res);
   if (req.user) closeUserStreams(req.user.id);

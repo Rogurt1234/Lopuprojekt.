@@ -114,7 +114,10 @@ export async function listLayers() {
 async function newsObservations() {
   await synchronizeEvents();
   const rows = await db.worldEvent.findMany({
-    where: { startedAt: { gte: new Date(Date.now() - 36 * 3600_000) } },
+    where: {
+      ...(await import('../admin/curation.js')).visibleEventWhere(),
+      startedAt: { gte: new Date(Date.now() - 36 * 3600_000) },
+    },
   });
   const articles = await db.article.findMany({
     where: {

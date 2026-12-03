@@ -3,6 +3,7 @@ import { setTimeout as delay } from "node:timers/promises";
 import { OfflineCache } from "./cache.mjs";
 import path from "node:path";
 import { responseJson } from "./http.mjs";
+import { OperationalLog } from "./diagnostics.mjs";
 export class Backend extends EventEmitter {
   constructor(config, state, { fetcher = fetch, clock = Date.now } = {}) {
     super();
@@ -25,6 +26,8 @@ export class Backend extends EventEmitter {
     this.retryAt = 0;
     this.feedEpoch = 0;
     this.feedRefresh = null;
+    this.operations = new OperationalLog(clock);
+    this.operations.record("agent", "agent.started");
   }
   async refreshFeed() {
     if (this.feedRefresh) return this.feedRefresh;
@@ -41,6 +44,10 @@ export class Backend extends EventEmitter {
     return this.feedRefresh;
   }
   async request(route, { method = "GET", body } = {}) {
+    const transient =
+      /\/devices\/[^/]+\/(?:log-requests(?:\/|$)|broadcasts(?:\?|$))/.test(
+        route,
+      );
     const epoch = this.cache.epoch,
       feedEpoch = this.feedEpoch,
       householdEpoch = this.cache.householdEpoch,
@@ -90,6 +97,21 @@ export class Backend extends EventEmitter {
           throw new Error("Invalid backend response");
         }
         if (
+          response.status === 403 &&
+          payload?.error?.code === "ACCOUNT_DISABLED"
+        ) {
+          await this.cache.purge();
+          this.frames = [];
+          this.streamAbort?.abort();
+          this.emit("disabled");
+          return {
+            status: response.status,
+            body: payload,
+            headers: {},
+            offline: false,
+          };
+        }
+        if (
           response.status === 401 ||
           (response.status === 403 &&
             ![
@@ -97,12 +119,15 @@ export class Backend extends EventEmitter {
               "HOUSEHOLD_OWNER_REQUIRED",
               "HOUSEHOLD_NOT_FOUND",
               "DEVICE_SCOPE_FORBIDDEN",
+              "DIAGNOSTIC_CONSENT_REQUIRED",
+              "DIAGNOSTIC_CONSENT_EXPIRED",
             ].includes(payload?.error?.code)) ||
           (response.status === 409 &&
             payload?.error?.code === "OWNERSHIP_CHANGED")
         ) {
           await this.cache.purge();
           this.frames = [];
+          this.operations.clear();
           this.emit("unpaired");
           return {
             status: response.status,
@@ -141,6 +166,7 @@ export class Backend extends EventEmitter {
             headers: {},
             offline: false,
           };
+        if (!this.online) this.operations.record("backend", "backend.online");
         this.online = true;
         this.failures = 0;
         this.retryAt = 0;
@@ -158,7 +184,12 @@ export class Backend extends EventEmitter {
             generation: payload.generation,
           });
         }
-        if (response.ok && method === "GET" && epoch === this.cache.epoch) {
+        if (
+          response.ok &&
+          method === "GET" &&
+          epoch === this.cache.epoch &&
+          !transient
+        ) {
           if (route.endsWith("/feed")) {
             await this.cache.claim(payload);
             for (const scene of payload.scenes ?? []) {
@@ -217,13 +248,20 @@ export class Backend extends EventEmitter {
         };
       } catch (e) {
         failure = e;
+        if (this.online)
+          this.operations.record(
+            "backend",
+            "backend.offline",
+            "REQUEST_FAILED",
+            "warn",
+          );
         this.online = false;
         if (++this.failures >= 5) this.retryAt = this.clock() + 30000;
         if (attempt === 0 && method === "GET") await delay(200);
       }
     }
     if (privateChanged()) return contextChanged();
-    if (method === "GET") {
+    if (method === "GET" && !transient) {
       const entry = await this.cache.get(route);
       if (entry)
         return {
@@ -251,7 +289,7 @@ export class Backend extends EventEmitter {
     if (response.status >= 400)
       throw Object.assign(
         new Error(response.body?.error?.message ?? "Backend request failed"),
-        { status: response.status },
+        { status: response.status, code: response.body?.error?.code },
       );
     return response.body;
   }
@@ -316,8 +354,13 @@ export class Backend extends EventEmitter {
           clearTimeout(handshake);
         }
         if ([401, 403].includes(response.status)) {
+          const error = await responseJson(response).catch(() => null);
           await this.cache.purge();
-          this.emit("unpaired");
+          this.frames = [];
+          this.operations.clear();
+          this.emit(
+            error?.error?.code === "ACCOUNT_DISABLED" ? "disabled" : "unpaired",
+          );
           throw new Error("Device credential rejected");
         }
         if (response.status === 409) {
@@ -359,6 +402,7 @@ export class Backend extends EventEmitter {
               if (event === "device.unpaired") {
                 await this.cache.purge();
                 this.frames = [];
+                this.operations.clear();
                 this.emit("unpaired");
               }
               if (event === "device.paired") {
@@ -418,6 +462,41 @@ export class Backend extends EventEmitter {
   stop() {
     this.running = false;
     this.streamAbort?.abort();
+  }
+  frameVisible(frame) {
+    if (frame.event !== "device.broadcast") return true;
+    return (
+      this.state.value.paired &&
+      frame.data?.deviceId === this.state.value.deviceId &&
+      frame.data?.generation === this.state.value.generation &&
+      Number.isFinite(Date.parse(frame.data?.broadcast?.expiresAt)) &&
+      Date.parse(frame.data.broadcast.expiresAt) > this.clock()
+    );
+  }
+  async replayFrames(cursor) {
+    let active = new Set();
+    if (
+      this.frames.some(
+        (frame) =>
+          frame.event === "device.broadcast" && this.frameVisible(frame),
+      )
+    ) {
+      try {
+        const body = await this.json(
+          `/api/v1/devices/${this.state.value.deviceId}/broadcasts`,
+        );
+        active = new Set((body.broadcasts ?? []).map((row) => row.id));
+      } catch {
+        /* No private broadcast replay without an authoritative online check. */
+      }
+    }
+    this.frames = this.frames.filter(
+      (frame) =>
+        this.frameVisible(frame) &&
+        (frame.event !== "device.broadcast" ||
+          active.has(frame.data.broadcast.id)),
+    );
+    return this.frames.filter((frame) => frame.id && Number(frame.id) > cursor);
   }
   status(update = null) {
     const asOf = this.lastDataAt ?? this.state.value.lastDataAt ?? null,

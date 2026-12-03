@@ -61,8 +61,9 @@ export function monitoredJob<T>(
   name: string,
   work: () => Promise<T>,
   trigger: 'manual' | 'startup' | 'cron' | 'audit' = 'manual',
+  onStart?: (id: string) => Promise<void>,
 ) {
-  const task = runMonitoredJob(name, work, trigger);
+  const task = runMonitoredJob(name, work, trigger, onStart);
   activeJobs.add(task);
   void task.finally(() => activeJobs.delete(task)).catch(() => undefined);
   return task;
@@ -71,14 +72,16 @@ async function runMonitoredJob<T>(
   name: string,
   work: () => Promise<T>,
   trigger: 'manual' | 'startup' | 'cron' | 'audit' = 'manual',
+  onStart?: (id: string) => Promise<void>,
 ): Promise<T | undefined> {
   const lease = await acquireJobLease(name);
   if (!lease) {
-    await databaseWrite(() =>
+    const skipped = await databaseWrite(() =>
       db.jobRun.create({
         data: { name, trigger, status: 'skipped', finishedAt: new Date(), error: 'LEASE_HELD' },
       }),
     );
+    await onStart?.(skipped.id);
     return undefined;
   }
   let owned = true;
@@ -96,6 +99,7 @@ async function runMonitoredJob<T>(
   let row: { id: string } | undefined;
   try {
     row = await databaseWrite(() => db.jobRun.create({ data: { name, trigger } }));
+    await onStart?.(row.id);
     const result = await runBackgroundJob(name, work);
     if (!owned) throw new AppError(503, 'JOB_LEASE_LOST', 'The job lease was lost.');
     await databaseWrite(() =>

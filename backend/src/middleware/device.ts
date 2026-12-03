@@ -16,14 +16,16 @@ export const authenticateDevice: RequestHandler = async (req, res, next) => {
     throw new AppError(401, 'DEVICE_TOKEN_INVALID', 'Invalid device credential.');
   const row = await db.device.findUnique({
     where: { tokenHash: tokenHash(auth.slice(7)) },
-    select: { id: true, generation: true, ownerId: true },
+    select: { id: true, generation: true, ownerId: true, owner: { select: { disabledAt: true } } },
   });
   if (!row) throw new AppError(401, 'DEVICE_TOKEN_INVALID', 'Invalid device credential.');
-  req.device = row;
+  req.device = { id: row.id, generation: row.generation, ownerId: row.ownerId };
   req.user = undefined;
   req.role = undefined;
   req.sessionId = undefined;
   res.locals.language = undefined;
+  if (row.owner?.disabledAt)
+    throw new AppError(403, 'ACCOUNT_DISABLED', 'The display owner account has been disabled.');
   const allowed =
     req.path === '/devices/register' ||
     req.path === '/devices/pairing-code' ||
@@ -42,7 +44,9 @@ export const authenticateDevice: RequestHandler = async (req, res, next) => {
   if (
     !row.ownerId &&
     !['/devices/register', '/devices/pairing-code', '/stream'].includes(req.path) &&
-    !/^\/devices\/[^/]+\/(status|heartbeat|update|actions(?:\/[^/]+\/ack)?)$/.test(req.path)
+    !/^\/devices\/[^/]+\/(status|heartbeat|update|broadcasts|log-requests|actions(?:\/[^/]+\/ack)?)$/.test(
+      req.path,
+    )
   )
     throw new AppError(403, 'DEVICE_UNPAIRED', 'Pair this display first.');
   next();

@@ -1,6 +1,7 @@
 import { createContractMiddleware } from './contract.js';
 import { sectionSchema } from './availability.js';
 import { basemapEndpoints } from './basemap.js';
+import { adminEndpoints } from './v11-admin.js';
 import { createOpenApiDocument } from './openapi.js';
 import { articleSchema } from './article.js';
 import { v3Endpoints, eventSchema } from './v3-schemas.js';
@@ -260,6 +261,7 @@ const empty = object({}),
   limit = z.coerce.number().int().min(1).max(100).optional(),
   day = z.enum(['today', 'tomorrow']).optional();
 export const endpoints: Endpoint[] = [
+  ...adminEndpoints,
   ...basemapEndpoints,
   ...dailyEndpoints,
   ...forecastEndpoints,
@@ -809,7 +811,14 @@ export const endpoints: Endpoint[] = [
     path: '/admin/jobs',
     auth: true,
     admin: true,
-    query: object({ limit: z.coerce.number().int().min(1).max(200).optional() }),
+    query: object({
+      limit: z.coerce.number().int().min(1).max(200).optional(),
+      name: z
+        .string()
+        .regex(/^[a-z][a-z0-9-]{0,80}$/)
+        .optional(),
+      status: z.enum(['running', 'success', 'failed', 'skipped']).optional(),
+    }),
     response: object({
       jobs: z.array(
         object({

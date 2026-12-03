@@ -2,6 +2,7 @@ import type { Request, Response } from 'express';
 import { z } from 'zod';
 import { CATEGORY_LABELS } from './news-categories.js';
 import errorCodes from './error-codes.json' with { type: 'json' };
+import { ADMIN_ERROR_TEXT } from './admin-localization.js';
 export const languageSchema = z.enum(['et', 'en', 'ru']);
 export type Language = z.infer<typeof languageSchema>;
 type Text = readonly [string, string, string];
@@ -101,6 +102,7 @@ const statuses: Record<number, Text> = {
   ],
 };
 const specific: Record<string, Text> = {
+  ...ADMIN_ERROR_TEXT,
   UNAUTHORIZED: statuses[401]!,
   FORBIDDEN: statuses[403]!,
   VALIDATION_ERROR: statuses[400]!,

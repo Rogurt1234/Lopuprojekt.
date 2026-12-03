@@ -34,6 +34,8 @@ import { deviceFeed } from '../services/device-feed.js';
 import { acceptEngagement, applyInterest } from '../services/device-learning.js';
 import { publishDeviceStream } from '../services/stream.js';
 import { mediaPath } from '../services/device-media.js';
+import { listAdminDevices } from '../services/admin/devices.js';
+import { visibleArticleWhere } from '../services/admin/curation.js';
 export const v7Router = Router();
 const meta = () => ({ updatedAt: new Date().toISOString(), stale: false as const });
 const releaseDto = (r: DeviceRelease) =>
@@ -160,18 +162,7 @@ v7Router.post('/devices/:id/heartbeat', requireDevice, async (req, res) => {
   });
 });
 v7Router.get('/admin/devices', requireAdmin, async (req, res) => {
-  const limit = Number(req.query.limit ?? 50),
-    cursor = req.query.cursor ? String(req.query.cursor) : null,
-    rows = await db.device.findMany({
-      where: cursor ? { id: { gt: cursor } } : {},
-      orderBy: { id: 'asc' },
-      take: limit + 1,
-    });
-  res.json({
-    devices: rows.slice(0, limit).map(deviceDto),
-    nextCursor: rows.length > limit ? rows[limit - 1]!.id : null,
-    ...meta(),
-  });
+  res.json(await listAdminDevices(req.user!.id, req.query));
 });
 v7Router.post('/devices/:id/actions', requireUser, async (req, res) => {
   const d = await ownedDevice(req, String(req.params.id), true),
@@ -366,7 +357,9 @@ v7Router.get('/s/:code', async (req, res) => {
     link.device.generation !== link.generation
   )
     throw new AppError(404, 'LINK_NOT_FOUND', 'Article link not found.');
-  const article = await db.article.findUnique({ where: { id: link.articleId } });
+  const article = await db.article.findFirst({
+    where: { id: link.articleId, ...visibleArticleWhere() },
+  });
   if (!article) throw new AppError(404, 'ARTICLE_NOT_FOUND', 'Article not found.');
   if (link.device.ownerId && link.device.generation === link.generation && !link.scannedAt)
     await databaseWrite(() =>

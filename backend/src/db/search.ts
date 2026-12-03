@@ -13,7 +13,7 @@ interface ArticleSearchRepository {
   fuzzy(input: SearchInput): Promise<{ ids: string[]; truncated: boolean }>;
 }
 function filters(input: SearchInput) {
-  return Prisma.sql`AND s."active" = ${true} ${input.source ? Prisma.sql`AND a."sourceId" = ${input.source}` : Prisma.empty} ${input.from ? Prisma.sql`AND a."publishedAt" >= ${databaseTimestamp(DateTime.fromISO(input.from, { zone: ZONE }).startOf('day').toJSDate())}` : Prisma.empty} ${input.to ? Prisma.sql`AND a."publishedAt" < ${databaseTimestamp(DateTime.fromISO(input.to, { zone: ZONE }).plus({ days: 1 }).startOf('day').toJSDate())}` : Prisma.empty}`;
+  return Prisma.sql`AND s."active" = ${true} AND NOT EXISTS (SELECT 1 FROM "StoryCuration" c WHERE c."storyId"=a."storyId" AND c."mode"='hide' AND c."expiresAt">${databaseTimestamp(new Date())}) ${input.source ? Prisma.sql`AND a."sourceId" = ${input.source}` : Prisma.empty} ${input.from ? Prisma.sql`AND a."publishedAt" >= ${databaseTimestamp(DateTime.fromISO(input.from, { zone: ZONE }).startOf('day').toJSDate())}` : Prisma.empty} ${input.to ? Prisma.sql`AND a."publishedAt" < ${databaseTimestamp(DateTime.fromISO(input.to, { zone: ZONE }).plus({ days: 1 }).startOf('day').toJSDate())}` : Prisma.empty}`;
 }
 class SqliteSearch implements ArticleSearchRepository {
   async search(input: SearchInput) {

@@ -9,6 +9,7 @@ import { clearDirectory } from "./storage.mjs";
 import { deviceInfo, heartbeatHealth } from "./hardware.mjs";
 import { run } from "./commands.mjs";
 import { shouldProvision } from "./provisioning.mjs";
+import { Diagnostics } from "./diagnostics.mjs";
 export class Controller {
   constructor(
     config,
@@ -43,10 +44,17 @@ export class Controller {
     this.lastHeartbeat = 0;
     this.busy = false;
     this.lastBrightness = null;
+    this.diagnostics = backend.operations
+      ? new Diagnostics(backend, state, clock)
+      : null;
+    this.lastDiagnostics = 0;
     backend.on("settings", (settings) => {
       void this.applySettings(settings).catch(() => {});
     });
     backend.on("unpaired", () => {
+      void this.state.update({ displaySettings: null, currentScene: null });
+    });
+    backend.on("disabled", () => {
       void this.state.update({ displaySettings: null, currentScene: null });
     });
     backend.on("action", (action) => {
@@ -146,6 +154,7 @@ export class Controller {
   }
   async applySettings(settings) {
     if (!settings) return;
+    this.backend.operations?.record("display", "display.settings");
     await this.state.update({ displaySettings: settings });
     if (this.rotation.rotation !== settings.rotationDegrees)
       await this.rotation.apply(settings.rotationDegrees);
@@ -183,6 +192,7 @@ export class Controller {
     )
       return;
     try {
+      this.backend.operations?.record("agent", "device.action.started");
       if (action.type === "reload")
         await this.run("systemctl", [
           "--user",
@@ -206,7 +216,14 @@ export class Controller {
       );
       if (action.type === "reboot")
         await this.run("sudo", ["-n", "/usr/bin/systemctl", "reboot"]);
+      this.backend.operations?.record("agent", "device.action.completed");
     } catch {
+      this.backend.operations?.record(
+        "agent",
+        "device.action.failed",
+        "ACTION_FAILED",
+        "error",
+      );
       await this.backend
         .json(
           `/api/v1/devices/${this.state.value.deviceId}/actions/${action.id}/ack`,
@@ -335,8 +352,24 @@ export class Controller {
         if (!result.paired) {
           await this.backend.cache.purge();
           this.backend.frames = [];
+        } else if (
+          !this.state.value.paired ||
+          this.state.value.generation !== result.generation
+        ) {
+          await this.backend.cache.purge();
+          this.backend.frames = [];
+          await this.state.update({
+            paired: true,
+            generation: result.generation,
+          });
+          this.diagnostics?.clear();
+          await this.refresh();
         }
         for (const action of result.actions ?? []) await this.action(action);
+      }
+      if (this.diagnostics && this.clock() - this.lastDiagnostics >= 30000) {
+        this.lastDiagnostics = this.clock();
+        await this.diagnostics.poll();
       }
       await this.nightBrightness();
       if (this.state.value.lastError)

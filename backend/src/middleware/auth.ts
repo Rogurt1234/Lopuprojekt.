@@ -3,6 +3,8 @@ import type { RequestHandler, Response } from 'express';
 import { db } from '../db/client.js';
 import { config } from '../config.js';
 import { AppError } from '../lib/errors.js';
+import { databaseWrite } from '../db/write.js';
+import { lockAccountAdministration } from '../db/administration-lock.js';
 
 declare global {
   namespace Express {
@@ -35,12 +37,16 @@ export const authenticate: RequestHandler = async (req, res, next) => {
             displayName: true,
             role: true,
             emailVerified: true,
+            disabledAt: true,
             preferences: { select: { language: true } },
           },
         },
       },
     });
     if (session && session.expiresAt.getTime() > Date.now()) {
+      res.locals.language = session.user.preferences?.language;
+      if (session.user.disabledAt)
+        throw new AppError(403, 'ACCOUNT_DISABLED', 'This account has been disabled.');
       req.user = {
         id: session.user.id,
         email: session.user.email,
@@ -66,17 +72,26 @@ export async function startSession(
 ) {
   const token = randomBytes(32).toString('hex');
   const maxAge = config.SESSION_DAYS * 86400_000;
-  await db.$transaction(async (tx) => {
-    if (previousId) await tx.session.deleteMany({ where: { id: previousId } });
-    await tx.session.create({
-      data: {
-        id: digest(token),
-        userId,
-        expiresAt: new Date(Date.now() + maxAge),
-        onboardingEligible,
-      },
-    });
-  });
+  await databaseWrite(() =>
+    db.$transaction(async (tx) => {
+      await lockAccountAdministration(tx);
+      const owner = await tx.user.findUnique({
+        where: { id: userId },
+        select: { disabledAt: true },
+      });
+      if (!owner || owner.disabledAt)
+        throw new AppError(401, 'INVALID_CREDENTIALS', 'Email or password is incorrect.');
+      if (previousId) await tx.session.deleteMany({ where: { id: previousId } });
+      await tx.session.create({
+        data: {
+          id: digest(token),
+          userId,
+          expiresAt: new Date(Date.now() + maxAge),
+          onboardingEligible,
+        },
+      });
+    }),
+  );
   res.cookie(COOKIE, token, { ...cookieOptions, maxAge });
 }
 export function clearSessionCookie(res: Response) {

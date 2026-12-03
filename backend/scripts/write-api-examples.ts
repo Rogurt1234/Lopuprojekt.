@@ -3,6 +3,9 @@ import { format, resolveConfig } from 'prettier';
 process.env.SESSION_SECRET ??= 'documentation-generator-secret-over-32-characters';
 const { endpoints, openApiDocument } = await import('../src/api/schemas.js');
 const queries: Record<string, string> = {
+  '/admin/users': '?search=USER_EMAIL',
+  '/admin/devices': '?paired=true&online=true',
+  '/admin/jobs': '?name=news&status=failed',
   '/weather/nowcast': '?lat=59.437&lon=24.754',
   '/weather/nature': '?city=tallinn',
   '/calendar/holidays': '?year=2026&language=et',
@@ -40,6 +43,42 @@ const queries: Record<string, string> = {
   '/transport/departures': '?stopId=1627',
 };
 const bodies: Record<string, object> = {
+  'patch /admin/users/:id': { disabled: true, reason: 'security' },
+  'post /admin/jobs/:name/runs': {},
+  'post /admin/feature-flags': {
+    key: 'device.broadcasts',
+    environment: 'development',
+    scopeType: 'device',
+    scopeId: 'DEVICE_ID',
+    enabled: true,
+    rolloutPercent: 100,
+  },
+  'put /admin/feature-flags/:id': {
+    key: 'device.broadcasts',
+    environment: 'development',
+    scopeType: 'device',
+    scopeId: 'DEVICE_ID',
+    enabled: false,
+    rolloutPercent: 100,
+  },
+  'post /admin/broadcasts': {
+    target: { kind: 'selected', deviceIds: ['DEVICE_ID'] },
+    text: { et: 'Teade', en: 'Notice', ru: 'Объявление' },
+    expiresAt: '2026-12-05T00:00:00Z',
+  },
+  'put /admin/curated-stories/:storyId': {
+    mode: 'pin',
+    priority: 50,
+    expiresAt: '2026-12-05T00:00:00Z',
+  },
+  'patch /admin/feedback/:id': { status: 'reviewed' },
+  'post /me/devices/:id/log-consents': { durationMinutes: 10 },
+  'post /admin/devices/:id/log-requests': { consentId: 'OWNER_GRANTED_CONSENT_ID' },
+  'post /devices/:id/log-requests/:requestId/result': {
+    status: 'completed',
+    reason: null,
+    records: [],
+  },
   'put /me/forecast-settings': { notifyChanges: true, minChangeCentsKwh: 2, minChangePercent: 25 },
   'post /me/calendars/ics': {
     name: 'My calendar',

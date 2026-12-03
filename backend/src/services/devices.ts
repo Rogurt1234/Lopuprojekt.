@@ -141,6 +141,13 @@ export async function unpairDevice(id: string, ownerId?: string) {
       await tx.deviceShown.deleteMany({ where: { deviceId: id } });
       await tx.shortLink.deleteMany({ where: { deviceId: id } });
       await tx.streamMessage.deleteMany({ where: { recipientDeviceId: id } });
+      await tx.deviceLogConsent.deleteMany({ where: { deviceId: id } });
+      await tx.adminBroadcastRecipient.deleteMany({ where: { deviceId: id } });
+      await tx.feedbackReport.updateMany({
+        where: { reporterDeviceId: id },
+        data: { reporterDeviceId: null },
+      });
+      await tx.featureFlag.deleteMany({ where: { scopeType: 'device', scopeId: id } });
       return row;
     }),
   );

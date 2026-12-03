@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { db } from '../../db/client.js';
+import { visibleArticleWhere } from '../admin/curation.js';
 import { provider, sourceJson } from './provider.js';
 import { geoOrigin } from './store.js';
 import { locationSchema } from '../../api/article.js';
@@ -269,6 +270,7 @@ export async function incidents() {
   }));
   const rows = await db.article.findMany({
     where: {
+      ...visibleArticleWhere(),
       publishedAt: { gte: new Date(Date.now() - 30 * 86400_000) },
       ...(!geoOrigin().origin ? {} : { origin: 'real' }),
     },

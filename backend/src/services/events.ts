@@ -15,6 +15,7 @@ import { timeRange } from './maps/geo.js';
 import { classifyEditorial, canonicalCategory } from '../lib/news-categories.js';
 import { localizedPlace, type PlaceLanguage } from './place-names.js';
 import { getPreferences } from './preferences.js';
+import { visibleEventWhere } from './admin/curation.js';
 export function eventCategory(text: string, fallback: string) {
   return classifyEditorial({ title: text, sourceCategory: fallback }).category;
 }
@@ -88,7 +89,9 @@ export function breakingWinners(
 }
 export async function eventById(id: string, userId?: string, language: PlaceLanguage = 'en') {
   const alias = await db.storyMerge.findUnique({ where: { id } });
-  const event = await db.worldEvent.findUnique({ where: { id: alias?.canonicalId ?? id } });
+  const event = await db.worldEvent.findFirst({
+    where: { id: alias?.canonicalId ?? id, ...visibleEventWhere() },
+  });
   if (!event) throw new AppError(404, 'EVENT_NOT_FOUND', 'Event not found.');
   const ids = z.array(z.string()).parse(event.articleIds),
     articles = await db.article.findMany({
@@ -294,6 +297,7 @@ export async function getEvents(
   const range = input.from || input.to ? timeRange(input) : null;
   const rows = await db.worldEvent.findMany({
     where: {
+      ...visibleEventWhere(),
       ...(input.since || !range
         ? { updatedAt: { gte: new Date(input.since ?? Date.now() - 86400_000) } }
         : {}),
@@ -393,6 +397,7 @@ export async function eventBriefing(id: string, language: PlaceLanguage, userId?
   const primary = event.countries[0]?.iso2;
   const earlier = await db.worldEvent.findMany({
     where: {
+      ...visibleEventWhere(),
       id: { not: id },
       startedAt: {
         lt: new Date(event.startedAt),

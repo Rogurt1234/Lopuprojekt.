@@ -67,6 +67,7 @@ export function rankArticles<T extends RankArticle>(
     now?: number;
     explicitTopic?: boolean;
     boost?: (article: T) => number;
+    priority?: (article: T) => number;
     regionBalance?: number;
     limit?: number;
   } = {},
@@ -143,6 +144,7 @@ export function rankArticles<T extends RankArticle>(
     .map((article) => ({ article, score: score(article) }))
     .sort(
       (a, b) =>
+        (options.priority?.(b.article) ?? -1) - (options.priority?.(a.article) ?? -1) ||
         b.score - a.score ||
         b.article.publishedAt.getTime() - a.article.publishedAt.getTime() ||
         (a.article.id < b.article.id ? 1 : -1),

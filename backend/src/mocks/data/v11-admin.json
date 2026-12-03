@@ -464,10 +464,7 @@
           "name_et": "Elektrihinna prognoos",
           "name_en": "Electricity forecast",
           "name_ru": "Прогноз цены электроэнергии",
-          "prerequisites": [
-            "FORECAST_ENABLED",
-            "FORECAST_SERVICE_URL"
-          ]
+          "prerequisites": ["FORECAST_ENABLED", "FORECAST_SERVICE_URL"]
         }
       ],
       "environment": "development",

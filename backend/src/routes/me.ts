@@ -6,6 +6,7 @@ import { preferencesPatchSchema } from '../api/preferences-types.js';
 import { getPreferences, updatePreferences } from '../services/preferences.js';
 import { serializeArticle } from '../services/news.js';
 import { AppError } from '../lib/errors.js';
+import { visibleArticleWhere } from '../services/admin/curation.js';
 
 export const meRouter = Router();
 meRouter.use(requireUser);
@@ -20,7 +21,7 @@ meRouter.put('/preferences', async (req, res) => {
 meRouter.get('/saved', async (req, res) => {
   z.object({}).strict().parse(req.query);
   const rows = await db.savedArticle.findMany({
-    where: { userId: req.user!.id },
+    where: { userId: req.user!.id, article: visibleArticleWhere() },
     orderBy: { savedAt: 'desc' },
     include: {
       article: {

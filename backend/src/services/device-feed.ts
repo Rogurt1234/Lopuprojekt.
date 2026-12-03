@@ -27,6 +27,7 @@ import { macro } from './signals/macro.js';
 import { marketPolicyId } from './market-policy.js';
 import { deviceFeedRevision } from './device-feed-updates.js';
 import { displayStoryHistory } from './device-story-history.js';
+import { activeCurations } from './admin/curation.js';
 export async function deviceFeed(device: Device) {
   if (!device.ownerId) throw new AppError(403, 'DEVICE_UNPAIRED', 'Pair this display first.');
   return singleFlight('device-feed:' + device.id, async () => {
@@ -38,7 +39,15 @@ export async function deviceFeed(device: Device) {
         select: { revision: true },
       }),
       feedRevision = await deviceFeedRevision(ownerId),
-      cacheKey = `v10-resilient:${device.generation}:${settings.revision}:${revision.revision}:${marketPolicyId()}:${feedRevision}`,
+      curationRevision = JSON.stringify(
+        (await activeCurations()).map((row) => [
+          row.storyId,
+          row.mode,
+          row.priority,
+          +row.updatedAt,
+        ]),
+      ),
+      cacheKey = `v11-curation:${device.generation}:${settings.revision}:${revision.revision}:${marketPolicyId()}:${feedRevision}:${curationRevision}`,
       old = await db.devicePlan.findFirst({
         where: {
           deviceId: device.id,
@@ -335,6 +344,17 @@ export async function deviceFeed(device: Device) {
     );
     if ((await deviceFeedRevision(ownerId)) !== feedRevision)
       throw new AppError(409, 'FEED_CHANGED', 'Display content changed; reload it.');
+    if (
+      JSON.stringify(
+        (await activeCurations()).map((row) => [
+          row.storyId,
+          row.mode,
+          row.priority,
+          +row.updatedAt,
+        ]),
+      ) !== curationRevision
+    )
+      throw new AppError(409, 'FEED_CHANGED', 'Display curation changed; reload it.');
     return feed;
   });
 }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 10,
+  "schemaVersion": 11,
   "records": [
     {
       "kind": "account",
@@ -155,6 +155,38 @@
     },
     {
       "kind": "privateStreamHistory",
+      "items": []
+    },
+    {
+      "kind": "adminActions",
+      "items": []
+    },
+    {
+      "kind": "featureFlags",
+      "items": []
+    },
+    {
+      "kind": "broadcasts",
+      "items": []
+    },
+    {
+      "kind": "storyCurations",
+      "items": []
+    },
+    {
+      "kind": "feedback",
+      "items": []
+    },
+    {
+      "kind": "diagnosticConsents",
+      "items": []
+    },
+    {
+      "kind": "diagnosticRequests",
+      "items": []
+    },
+    {
+      "kind": "adminJobRequests",
       "items": []
     }
   ],

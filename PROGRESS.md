@@ -29,7 +29,11 @@ Full root causes, the complete 76-row doctor table, 289-row audit table and 22-s
 
 ## In progress
 
-Phase 1, item 1: CONTRACT.md v11 and matching mock documents now specify 31 new admin/consent endpoints, additive filters on two existing endpoints, the new private broadcast event and scoped privacy export. FRONTEND-TODO.md has page/priority handoffs. This specification and fixture step precedes all implementation. Next: schema/migrations, authorization/audit, services/routes, agent log protocol, tests and audit coverage. No new Phase 1 endpoint is active yet; this item remains in progress.
+Phase 1, item 1 is complete. CONTRACT.md v11 and all31 exact mock responses were committed before implementation (3e2a6b7); a follow-up distinguishes agent capability from renderer version (db1b32f). Migration30 works on SQLite and PostgreSQL; the real SQLite database was upgraded without reset. Implemented audited admin reads/mutations, serialized account disable/session revocation, observed source metrics, durable safe-job requests, flag storage, generation-scoped broadcasts, curation, feedback review and owner-consented structured diagnostics. Curation reaches cached feeds/digests, saved news, search, events, country timelines, map features and short links, with merge/expiry checks. Privacy export now contains47 groups; account erasure removes diagnostic and authored broadcast/replay contents while anonymizing retained operational policy.
+
+Item1 verification: SQLite96 passed +1 expected skip across10 files, plus43 passed in two additional ranking/device files; PostgreSQL71 passed across8 files and a final19-test overlapping subset including the added erasure case. Device43 passed and57 files checked without hardware commands. Build/typecheck/format passed and204 backend error codes are localized. The stable real-server audit passed326/326 rows covering all267 contract/operational examples, with no HTTP500 or failed schema. Five intentional503 configuration guards remain clearly labelled; no outbound delivery is claimed. All31 new operations returned validated success. The earlier edit-interrupted audit and first two corrected fixture assumptions are retained as failed/superseded evidence. [Item1 report](backend/V11_ADMIN_NOTES.md), [complete326-row table](backend/verification/audit-phase1-admin-final.md), [JSON](backend/verification/audit-phase1-admin-final.json).
+
+Next: Phase1 item2, server-side scoped feature-flag evaluation across optional integrations. Flag CRUD is complete; evaluation/gates and organisation context are not yet claimed. The required full-suite plus audit gate runs after all nine Phase1 items; later phases and the six-hour soak remain pending.
 
 ## Decisions and constraints
 
@@ -50,11 +54,12 @@ Phase 1, item 1: CONTRACT.md v11 and matching mock documents now specify 31 new 
 - To enable delivery, configure SMTP_HOST/SMTP_FROM and any required credentials, VAPID public/private keys and subject, plus separate Google/Outlook calendar OAuth credentials/redirects. No real mail, push or calendar write was sent during qualification.
 - Physical acceptance still needs a Raspberry Pi, display/touch, any optional sensors, and real Home Assistant/Shelly loads. Simulations do not qualify hardware or authorize a real load.
 - Coordinate the frontend P0/P1 changes listed in FRONTEND-TODO.md: independent section states, typed errors/502 recovery, offline basemap, pairing without an account on the display, and image fallback.
+- Deploy an agent7.2.0 bundle together with the frontend owner's UI work before offering diagnostic sessions on physical displays. The operational protocol is tested without hardware; no remote screenshots or shell access were added. Review the v11 admin, consent, broadcast, feedback and privacy UI handoffs.
 
 ## Phase status
 
 - Incident completion: done, fully qualified at b3771c2; report/evidence commit follows.
-- Phase 1 foundations: item 1 contract/fixture preparation; items 2-9 pending. Order: admin operations/audit; scoped flags; data quality; feedback; aggregate analytics; templated email; full push preferences; experiments; release notes.
+- Phase 1 foundations: item1 done; item2 next; items3–9 pending. Order: scoped flags; data quality; feedback; aggregate analytics; templated email; full push preferences; experiments; release notes.
 - Phases 2-10: pending in the requested order.
 - Phase 11: pending after features, including the actual six-hour soak, broader performance/security/restore checks and documentation.
 - Backlog: pending after all phases. No speculative completion claims or placeholder implementations.

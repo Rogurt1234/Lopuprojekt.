@@ -5,7 +5,7 @@ import { db } from '../src/db/client.js';
 import { seed } from '../src/db/seed.js';
 import { createApp } from '../src/app.js';
 import { config } from '../src/config.js';
-import { additionalExportSchema } from '../src/api/privacy-types.js';
+import { additionalExportSchema, exportKinds } from '../src/api/privacy-types.js';
 import fixture from '../src/mocks/data/v10-privacy.json' with { type: 'json' };
 import { privacyRetention } from '../src/services/privacy-retention.js';
 import { invalidateDeviceFeeds } from '../src/services/device-feed-updates.js';
@@ -281,7 +281,7 @@ afterAll(async () => {
   await db.$disconnect();
 });
 it('keeps the explicit mock document complete and rejects missing or duplicate export groups', () => {
-  expect(additionalExportSchema.parse(fixture).records).toHaveLength(39);
+  expect(additionalExportSchema.parse(fixture).records).toHaveLength(exportKinds.length);
   expect(
     additionalExportSchema.safeParse({ ...fixture, records: fixture.records.slice(1) }).success,
   ).toBe(false);

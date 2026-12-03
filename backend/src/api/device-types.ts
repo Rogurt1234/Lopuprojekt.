@@ -79,6 +79,7 @@ export function defaultDisplaySettings(screen?: z.infer<typeof screenSchema>): D
 }
 export const deviceHealthSchema = o({
   appVersion: z.string().min(1).max(80),
+  agentVersion: z.string().min(1).max(80).optional(),
   osVersion: z.string().min(1).max(120),
   uptimeSec: z.number().nonnegative().max(1e10),
   cpuTempC: z.number().min(-50).max(150).nullable(),

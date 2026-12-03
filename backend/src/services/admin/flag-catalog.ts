@@ -1,0 +1,98 @@
+import { config } from '../../config.js';
+
+const definitions: readonly (readonly [string, string, string, string, readonly string[]])[] = [
+  [
+    'integration.forecast',
+    'Elektrihinna prognoos',
+    'Electricity forecast',
+    'Прогноз цены электроэнергии',
+    ['FORECAST_ENABLED', 'FORECAST_SERVICE_URL', 'FORECAST_SERVICE_TOKEN'],
+  ],
+  ['integration.finnhub', 'Finnhub', 'Finnhub', 'Finnhub', ['FINNHUB_KEY']],
+  [
+    'integration.alpha-vantage',
+    'Alpha Vantage',
+    'Alpha Vantage',
+    'Alpha Vantage',
+    ['ALPHAVANTAGE_KEY'],
+  ],
+  [
+    'integration.twelve-data',
+    'Twelve Data',
+    'Twelve Data',
+    'Twelve Data',
+    ['TWELVE_DATA_KEY', 'TWELVE_DATA_EXTERNAL_DISPLAY_APPROVED'],
+  ],
+  ['integration.firms', 'NASA FIRMS', 'NASA FIRMS', 'NASA FIRMS', ['FIRMS_MAP_KEY']],
+  ['integration.ais', 'Laevaliiklus', 'Ship traffic', 'Движение судов', ['AISSTREAM_KEY']],
+  [
+    'integration.opensky',
+    'Lennuliiklus',
+    'Flight traffic',
+    'Воздушное движение',
+    ['OPENSKY_LICENSED'],
+  ],
+  ['integration.entsoe', 'ENTSO-E', 'ENTSO-E', 'ENTSO-E', ['ENTSOE_TOKEN']],
+  ['integration.fingrid', 'Fingrid', 'Fingrid', 'Fingrid', ['FINGRID_API_KEY']],
+  ['integration.email', 'E-post', 'Email', 'Электронная почта', ['SMTP_HOST', 'SMTP_FROM']],
+  [
+    'integration.web-push',
+    'Tõuketeated',
+    'Web Push',
+    'Push-уведомления',
+    ['VAPID_PUBLIC_KEY', 'VAPID_PRIVATE_KEY', 'VAPID_SUBJECT'],
+  ],
+  ['integration.smart-home', 'Tark kodu', 'Smart home', 'Умный дом', ['INTEGRATIONS_KEY']],
+  [
+    'integration.google-calendar',
+    "Google'i kalender",
+    'Google Calendar',
+    'Google Календарь',
+    ['GOOGLE_CALENDAR_CLIENT_ID', 'GOOGLE_CALENDAR_CLIENT_SECRET'],
+  ],
+  [
+    'integration.outlook-calendar',
+    'Outlooki kalender',
+    'Outlook Calendar',
+    'Календарь Outlook',
+    ['OUTLOOK_CLIENT_ID', 'OUTLOOK_CLIENT_SECRET'],
+  ],
+  ['integration.ics', 'iCali kalender', 'iCal calendar', 'Календарь iCal', []],
+  ['data.news', 'Uudised', 'News', 'Новости', []],
+  ['data.weather', 'Ilm', 'Weather', 'Погода', []],
+  ['data.electricity', 'Elektrihinnad', 'Electricity prices', 'Цены на электроэнергию', []],
+  ['data.currency', 'Valuutakursid', 'Currency rates', 'Курсы валют', []],
+  ['data.markets', 'Turud', 'Markets', 'Рынки', []],
+  ['data.transport', 'Transport', 'Transport', 'Транспорт', []],
+  ['data.countries', 'Riikide andmed', 'Country data', 'Данные стран', []],
+  ['data.signals', 'Signaalid', 'Signals', 'Сигналы', []],
+  ['layer.earthquakes', 'Maavärinad', 'Earthquakes', 'Землетрясения', []],
+  ['layer.natural', 'Loodussündmused', 'Natural events', 'Природные события', []],
+  ['layer.disasters', 'Katastroofid', 'Disasters', 'Катастрофы', []],
+  ['layer.wildfires', 'Metsatulekahjud', 'Wildfires', 'Лесные пожары', ['FIRMS_MAP_KEY']],
+  ['layer.news-events', 'Uudissündmused', 'News events', 'Новостные события', []],
+  ['layer.conflict', 'Konfliktide kajastus', 'Conflict coverage', 'Освещение конфликтов', []],
+  ['layer.weather-alerts', 'Ilmahoiatused', 'Weather warnings', 'Предупреждения о погоде', []],
+  ['layer.flights', 'Lennud', 'Flights', 'Самолеты', ['OPENSKY_LICENSED']],
+  ['layer.ships', 'Laevad', 'Ships', 'Суда', ['AISSTREAM_KEY']],
+  ['layer.cables', 'Kaablid ja torud', 'Cables and pipelines', 'Кабели и трубопроводы', []],
+  ['layer.energy', 'Energiataristu', 'Energy infrastructure', 'Энергетическая инфраструктура', []],
+  ['device.broadcasts', 'Teated ekraanile', 'Display broadcasts', 'Объявления на экране', []],
+  ['device.diagnostics', 'Seadme diagnostika', 'Device diagnostics', 'Диагностика устройства', []],
+];
+export const flagKeys = new Set(definitions.map(([key]) => key));
+export const deploymentEnvironment = () => config.HOMMIK_ENVIRONMENT || config.NODE_ENV;
+export function flagCatalog() {
+  return {
+    keys: definitions.map(([key, name_et, name_en, name_ru, prerequisites]) => ({
+      key,
+      name_et,
+      name_en,
+      name_ru,
+      prerequisites: [...prerequisites],
+    })),
+    environment: deploymentEnvironment(),
+    updatedAt: new Date().toISOString(),
+    stale: false,
+  };
+}

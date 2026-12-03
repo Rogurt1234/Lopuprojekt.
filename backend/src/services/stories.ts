@@ -4,6 +4,7 @@ import { normalizeTitle } from '../lib/news-normalization.js';
 import { outletId } from './news-ranking.js';
 import { audienceAccepts, newsAudience } from './news-audience.js';
 import { articleSchema } from '../api/article.js';
+import { visibleArticleWhere, visibleStoryWhere } from './admin/curation.js';
 export const STOPWORDS = new Set(
   'the and that this with from have has are was were for into over after before will said says their they its our your about news eesti ning kui see on et ka aga või kes mis üks oma üle alla seda selle olnud aasta täna uus uue tõttu eest seda veel kui siis läbi'.split(
     ' ',
@@ -22,6 +23,7 @@ export async function getStories(limit = 20, region?: string, userId?: string) {
   const audience = userId ? await newsAudience(userId) : null;
   const rows = await db.story.findMany({
     where: {
+      ...visibleStoryWhere(),
       articles: {
         some: {
           publishedAt: { gte: new Date(Date.now() - 36 * 3600_000) },
@@ -73,7 +75,11 @@ export async function trendingTopics() {
   const now = Date.now(),
     cutoff = now - 24 * 3600_000;
   const rows = await db.article.findMany({
-    where: { publishedAt: { gte: new Date(cutoff - 7 * 86400_000) }, source: { active: true } },
+    where: {
+      ...visibleArticleWhere(),
+      publishedAt: { gte: new Date(cutoff - 7 * 86400_000) },
+      source: { active: true },
+    },
     select: { title: true, summary: true, publishedAt: true },
   });
   const current = new Map<string, number>(),

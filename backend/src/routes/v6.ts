@@ -160,6 +160,14 @@ v6Router.delete('/me', requireUser, async (req, res) => {
       await assertHouseholdDeletion(userId, tx);
       await tx.newsRanking.deleteMany({ where: { userId } });
       await tx.apiCache.deleteMany({ where: { key: 'device:feed-revision:user:' + userId } });
+      await tx.featureFlag.deleteMany({ where: { scopeType: 'user', scopeId: userId } });
+      const { eraseBroadcastReplay } = await import('../services/admin/erasure.js');
+      await eraseBroadcastReplay(tx, userId);
+      await tx.adminBroadcast.deleteMany({ where: { authorId: userId } });
+      await tx.adminAudit.updateMany({
+        where: { targetType: { in: ['users', 'user'] }, targetId: userId },
+        data: { targetId: null },
+      });
       await tx.user.delete({ where: { id: userId } });
     }),
   );

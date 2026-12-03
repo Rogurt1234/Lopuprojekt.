@@ -114,6 +114,9 @@ export const v7Endpoints: Endpoint[] = [
     query: o({
       cursor: s.max(100).optional(),
       limit: z.coerce.number().int().min(1).max(200).optional(),
+      ownerId: s.regex(/^[A-Za-z0-9_-]{1,100}$/).optional(),
+      paired: z.enum(['true', 'false']).optional(),
+      online: z.enum(['true', 'false']).optional(),
     }),
     response: o({ devices: z.array(deviceSchema), nextCursor: s.nullable(), ...meta }),
   },

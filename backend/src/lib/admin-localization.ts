@@ -1,0 +1,105 @@
+export const ADMIN_ERROR_TEXT: Record<string, readonly [string, string, string]> = {
+  ACCOUNT_DISABLED: [
+    'Konto on peatatud.',
+    'This account is disabled.',
+    'Учетная запись отключена.',
+  ],
+  SELF_DISABLE_FORBIDDEN: [
+    'Enda administraatorikontot ei saa peatada.',
+    'You cannot disable your own administrator account.',
+    'Нельзя отключить собственную учетную запись администратора.',
+  ],
+  LAST_ADMIN_REQUIRED: [
+    'Vähemalt üks kinnitatud administraator peab jääma aktiivseks.',
+    'Keep at least one enabled, verified administrator.',
+    'Должен остаться хотя бы один активный администратор с подтвержденной почтой.',
+  ],
+  EXPIRY_OUT_OF_RANGE: [
+    'Aegumisaeg peab jääma lubatud ajavahemikku.',
+    'Expiry must be within the permitted period.',
+    'Срок действия должен находиться в разрешенном диапазоне.',
+  ],
+  UNKNOWN_FEATURE_FLAG: [
+    'Tundmatu funktsioonilüliti.',
+    'Unknown feature flag.',
+    'Неизвестный переключатель функции.',
+  ],
+  FEATURE_FLAG_NOT_FOUND: [
+    'Funktsioonilülitit ei leitud.',
+    'Feature flag not found.',
+    'Переключатель функции не найден.',
+  ],
+  FEATURE_FLAG_CONFLICT: [
+    'Selle sihtrühma ja keskkonna reegel on juba olemas.',
+    'A rule already exists for this scope and environment.',
+    'Правило для этой области и среды уже существует.',
+  ],
+  FLAG_TARGET_NOT_FOUND: [
+    'Lüliti sihtkontot või seadet ei leitud.',
+    'The flag target account or device was not found.',
+    'Целевая учетная запись или устройство не найдены.',
+  ],
+  ORG_SCOPE_UNAVAILABLE: [
+    'Organisatsiooni kontekst pole veel saadaval.',
+    'Organisation context is not available yet.',
+    'Контекст организации пока недоступен.',
+  ],
+  JOB_MANUAL_FORBIDDEN: [
+    'Seda tööd ei saa käsitsi käivitada.',
+    'This job cannot be run manually.',
+    'Эту задачу нельзя запускать вручную.',
+  ],
+  BROADCAST_NOT_FOUND: ['Teadet ei leitud.', 'Broadcast not found.', 'Объявление не найдено.'],
+  BROADCAST_TARGET_INVALID: [
+    'Vali olemasolevad seotud ekraanid.',
+    'Select existing paired displays.',
+    'Выберите существующие привязанные экраны.',
+  ],
+  STORY_NOT_FOUND: ['Uudislugu ei leitud.', 'Story not found.', 'Новостной сюжет не найден.'],
+  FEEDBACK_NOT_FOUND: ['Tagasisidet ei leitud.', 'Feedback not found.', 'Отзыв не найден.'],
+  DIAGNOSTIC_CONSENT_REQUIRED: [
+    'Logide jagamiseks on vaja seadme omaniku nõusolekut.',
+    'The device owner must consent before sharing logs.',
+    'Для передачи журналов требуется согласие владельца устройства.',
+  ],
+  DIAGNOSTIC_CONSENT_EXPIRED: [
+    'Logide jagamise nõusolek on aegunud või tühistatud.',
+    'Log-sharing consent expired or was revoked.',
+    'Согласие на передачу журналов истекло или отозвано.',
+  ],
+  CONSENT_ALREADY_ACTIVE: [
+    'Selle seadme jaoks on kehtiv nõusolek juba olemas.',
+    'This device already has active consent.',
+    'Для этого устройства уже есть действующее согласие.',
+  ],
+  DIAGNOSTIC_CONSENT_USED: [
+    'Seda nõusolekut on juba kasutatud.',
+    'This consent has already been used.',
+    'Это согласие уже использовано.',
+  ],
+  AGENT_UPDATE_REQUIRED: [
+    'Logide jagamiseks uuenda seadme tarkvara.',
+    'Update the device software to share logs.',
+    'Для передачи журналов обновите программное обеспечение устройства.',
+  ],
+  DEVICE_OFFLINE: [
+    'Seade pole praegu võrgus.',
+    'The device is currently offline.',
+    'Устройство сейчас не в сети.',
+  ],
+  LOG_REQUEST_NOT_FOUND: [
+    'Logipäringut ei leitud.',
+    'Log request not found.',
+    'Запрос журналов не найден.',
+  ],
+  LOG_RESULT_CONFLICT: [
+    'Selle päringu tulemus on juba salvestatud.',
+    'A different result was already stored for this request.',
+    'Для этого запроса уже сохранен другой результат.',
+  ],
+  LOG_REQUEST_EXPIRED: [
+    'Logipäringu tähtaeg on möödunud.',
+    'The log request has expired.',
+    'Срок запроса журналов истёк.',
+  ],
+};

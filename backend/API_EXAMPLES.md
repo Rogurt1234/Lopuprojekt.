@@ -6,6 +6,192 @@ Start the real server with `npm run dev`, register using the example request, th
 
 For a display, save `deviceToken` from registration as `DEVICE_TOKEN` in your shell and replace `ID` in device paths with its `deviceId`. The phone uses account cookies to pair and edit settings. Replace code/token/action/scene IDs and the engagement timestamp with fresh values. Tariff creation examples intentionally overlap seeded current rows and return 409; use newly verified values and validity periods to publish a change. The release example needs a real approved HTTPS host, archive size and checksum before it can be accepted. Media is binary WebP, radar tiles are PNG and short links return a 302 Location. For radar, use an advertised tileUrl from /weather/radar and substitute z/x/y within zoom 0–7.
 
+## GET /api/v1/me/admin-access
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/me/admin-access'
+```
+
+## GET /api/v1/admin/devices/:id
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/admin/devices/ID'
+```
+
+## GET /api/v1/admin/users
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/admin/users?search=USER_EMAIL'
+```
+
+## PATCH /api/v1/admin/users/:id
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X PATCH -H 'Content-Type: application/json' --data '{"disabled":true,"reason":"security"}' 'http://localhost:3001/api/v1/admin/users/ID'
+```
+
+## GET /api/v1/admin/data-sources
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/admin/data-sources'
+```
+
+## GET /api/v1/admin/job-catalog
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/admin/job-catalog'
+```
+
+## POST /api/v1/admin/jobs/:name/runs
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST -H 'Content-Type: application/json' --data '{}' 'http://localhost:3001/api/v1/admin/jobs/NAME/runs'
+```
+
+## GET /api/v1/admin/job-requests
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/admin/job-requests'
+```
+
+## GET /api/v1/admin/audit-log
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/admin/audit-log'
+```
+
+## GET /api/v1/admin/feature-flags/catalog
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/admin/feature-flags/catalog'
+```
+
+## GET /api/v1/admin/feature-flags
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/admin/feature-flags'
+```
+
+## POST /api/v1/admin/feature-flags
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST -H 'Content-Type: application/json' --data '{"key":"device.broadcasts","environment":"development","scopeType":"device","scopeId":"DEVICE_ID","enabled":true,"rolloutPercent":100}' 'http://localhost:3001/api/v1/admin/feature-flags'
+```
+
+## PUT /api/v1/admin/feature-flags/:id
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X PUT -H 'Content-Type: application/json' --data '{"key":"device.broadcasts","environment":"development","scopeType":"device","scopeId":"DEVICE_ID","enabled":false,"rolloutPercent":100}' 'http://localhost:3001/api/v1/admin/feature-flags/ID'
+```
+
+## DELETE /api/v1/admin/feature-flags/:id
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X DELETE 'http://localhost:3001/api/v1/admin/feature-flags/ID'
+```
+
+## POST /api/v1/admin/broadcasts
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST -H 'Content-Type: application/json' --data '{"target":{"kind":"selected","deviceIds":["DEVICE_ID"]},"text":{"et":"Teade","en":"Notice","ru":"Объявление"},"expiresAt":"2026-12-05T00:00:00Z"}' 'http://localhost:3001/api/v1/admin/broadcasts'
+```
+
+## GET /api/v1/admin/broadcasts
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/admin/broadcasts'
+```
+
+## DELETE /api/v1/admin/broadcasts/:id
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X DELETE 'http://localhost:3001/api/v1/admin/broadcasts/ID'
+```
+
+## GET /api/v1/devices/:id/broadcasts
+
+```sh
+curl -i -H "Authorization: Bearer $DEVICE_TOKEN" -X GET 'http://localhost:3001/api/v1/devices/ID/broadcasts'
+```
+
+## GET /api/v1/admin/curated-stories
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/admin/curated-stories'
+```
+
+## PUT /api/v1/admin/curated-stories/:storyId
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X PUT -H 'Content-Type: application/json' --data '{"mode":"pin","priority":50,"expiresAt":"2026-12-05T00:00:00Z"}' 'http://localhost:3001/api/v1/admin/curated-stories/STORY_ID'
+```
+
+## DELETE /api/v1/admin/curated-stories/:storyId
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X DELETE 'http://localhost:3001/api/v1/admin/curated-stories/STORY_ID'
+```
+
+## GET /api/v1/admin/feedback
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/admin/feedback'
+```
+
+## PATCH /api/v1/admin/feedback/:id
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X PATCH -H 'Content-Type: application/json' --data '{"status":"reviewed"}' 'http://localhost:3001/api/v1/admin/feedback/ID'
+```
+
+## GET /api/v1/me/devices/:id/log-consents
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/me/devices/ID/log-consents'
+```
+
+## POST /api/v1/me/devices/:id/log-consents
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST -H 'Content-Type: application/json' --data '{"durationMinutes":10}' 'http://localhost:3001/api/v1/me/devices/ID/log-consents'
+```
+
+## DELETE /api/v1/me/devices/:id/log-consents/:consentId
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X DELETE 'http://localhost:3001/api/v1/me/devices/ID/log-consents/CONSENT_ID'
+```
+
+## POST /api/v1/admin/devices/:id/log-requests
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST -H 'Content-Type: application/json' --data '{"consentId":"OWNER_GRANTED_CONSENT_ID"}' 'http://localhost:3001/api/v1/admin/devices/ID/log-requests'
+```
+
+## GET /api/v1/admin/devices/:id/log-requests
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/admin/devices/ID/log-requests'
+```
+
+## GET /api/v1/admin/devices/:id/log-requests/:requestId
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/admin/devices/ID/log-requests/REQUEST_ID'
+```
+
+## GET /api/v1/devices/:id/log-requests
+
+```sh
+curl -i -H "Authorization: Bearer $DEVICE_TOKEN" -X GET 'http://localhost:3001/api/v1/devices/ID/log-requests'
+```
+
+## POST /api/v1/devices/:id/log-requests/:requestId/result
+
+```sh
+curl -i -H "Authorization: Bearer $DEVICE_TOKEN" -X POST -H 'Content-Type: application/json' --data '{"status":"completed","reason":null,"records":[]}' 'http://localhost:3001/api/v1/devices/ID/log-requests/REQUEST_ID/result'
+```
+
 ## GET /api/v1/map/basemap
 
 ```sh
@@ -633,7 +819,7 @@ curl -i -H "Authorization: Bearer $DEVICE_TOKEN" -X POST -H 'Content-Type: appli
 ## GET /api/v1/admin/devices
 
 ```sh
-curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/admin/devices'
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/admin/devices?paired=true&online=true'
 ```
 
 ## POST /api/v1/devices/:id/actions
@@ -1377,7 +1563,7 @@ curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 
 ## GET /api/v1/admin/jobs
 
 ```sh
-curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/admin/jobs'
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/admin/jobs?name=news&status=failed'
 ```
 
 ## GET /health

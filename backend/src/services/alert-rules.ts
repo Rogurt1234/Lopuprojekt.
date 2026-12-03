@@ -1,5 +1,6 @@
 import { Prisma, type AlertRule } from '@prisma/client';
 import { db } from '../db/client.js';
+import { visibleArticleWhere } from './admin/curation.js';
 import { databaseWrite } from '../db/write.js';
 import { ruleInputSchema, ruleSchema } from '../api/v4-types.js';
 import { config } from '../config.js';
@@ -237,7 +238,7 @@ async function candidates(rule: AlertRule): Promise<RuleCandidate[]> {
     }));
   if (parsed.type === 'keyword') {
     const articles = await db.article.findMany({
-      where: { firstSeenAt: { gte: rule.createdAt } },
+      where: { ...visibleArticleWhere(), firstSeenAt: { gte: rule.createdAt } },
       orderBy: { firstSeenAt: 'desc' },
       take: 2000,
     });

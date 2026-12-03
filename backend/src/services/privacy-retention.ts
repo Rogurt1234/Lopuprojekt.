@@ -1,11 +1,28 @@
 import { Prisma } from '@prisma/client';
 import { db } from '../db/client.js';
 import { databaseWrite } from '../db/write.js';
+import { DateTime } from 'luxon';
 
 export async function privacyRetention(now = new Date()) {
   const ago = (days: number) => new Date(+now - days * 86400000);
   await databaseWrite(() =>
     db.$transaction(async (tx) => {
+      await tx.adminAudit.deleteMany({
+        where: {
+          createdAt: {
+            lt: DateTime.fromJSDate(now, { zone: 'utc' }).minus({ months: 13 }).toJSDate(),
+          },
+        },
+      });
+      await tx.adminBroadcast.deleteMany({ where: { createdAt: { lt: ago(30) } } });
+      await tx.deviceLogRequest.updateMany({
+        where: {
+          OR: [{ consent: { expiresAt: { lte: now } } }, { consent: { revokedAt: { not: null } } }],
+        },
+        data: { records: [], resultHash: null },
+      });
+      await tx.deviceLogConsent.deleteMany({ where: { expiresAt: { lt: ago(30) } } });
+      await tx.adminJobRequest.deleteMany({ where: { finishedAt: { lt: ago(90) } } });
       await tx.deviceEngagement.deleteMany({ where: { occurredAt: { lt: ago(90) } } });
       await tx.deviceAction.deleteMany({ where: { createdAt: { lt: ago(14) } } });
       await tx.device.updateMany({

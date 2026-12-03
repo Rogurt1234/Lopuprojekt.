@@ -8,12 +8,17 @@ function countryClause(table: 'Article' | 'WorldEvent', iso2: string) {
     ? Prisma.sql`EXISTS (SELECT 1 FROM json_each(${column}) tag WHERE json_extract(tag.value,'$.iso2')=${iso2})`
     : Prisma.sql`${column} @> ${JSON.stringify([{ iso2 }])}::jsonb`;
 }
+function visibleClause(table: 'Article' | 'WorldEvent') {
+  const story = Prisma.raw(`"${table}"."storyId"`);
+  return Prisma.sql`NOT EXISTS (SELECT 1 FROM "StoryCuration" c WHERE c."storyId"=${story} AND c."mode"='hide' AND c."expiresAt">${databaseDate(new Date())})`;
+}
 export async function countryEventIds(
   iso2: string,
   input: { from?: Date; to?: Date; since?: Date; limit: number; order: 'importance' | 'time' },
 ) {
   const clauses = [
     countryClause('WorldEvent', iso2),
+    visibleClause('WorldEvent'),
     ...(input.from ? [Prisma.sql`"startedAt">=${databaseDate(input.from)}`] : []),
     ...(input.to ? [Prisma.sql`"startedAt"<${databaseDate(input.to)}`] : []),
     ...(input.since ? [Prisma.sql`"updatedAt">=${databaseDate(input.since)}`] : []),
@@ -28,6 +33,6 @@ export async function countryEventIds(
 }
 export async function countryArticleIds(iso2: string, from: Date, to: Date, limit: number) {
   return db.$queryRaw<{ id: string }[]>(
-    Prisma.sql`SELECT "id" FROM "Article" WHERE ${countryClause('Article', iso2)} AND "publishedAt">=${databaseDate(from)} AND "publishedAt"<${databaseDate(to)} ORDER BY "publishedAt" DESC,"id" DESC LIMIT ${limit}`,
+    Prisma.sql`SELECT "id" FROM "Article" WHERE ${countryClause('Article', iso2)} AND ${visibleClause('Article')} AND "publishedAt">=${databaseDate(from)} AND "publishedAt"<${databaseDate(to)} ORDER BY "publishedAt" DESC,"id" DESC LIMIT ${limit}`,
   );
 }

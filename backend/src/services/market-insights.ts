@@ -513,10 +513,11 @@ export function matchesCompany(title: string, summary: string, symbol: string, n
     );
 }
 export async function marketNews(symbol: string, limit: number, userId?: string) {
+  const { visibleArticleWhere } = await import('./admin/curation.js');
   const instrument = await requireInstrument(symbol),
     filters = userId ? await db.newsFilter.findMany({ where: { userId } }) : [],
     rows = await db.article.findMany({
-      where: { source: { active: true } },
+      where: { ...visibleArticleWhere(), source: { active: true } },
       orderBy: [{ publishedAt: 'desc' }, { id: 'desc' }],
       take: 2000,
       include: {

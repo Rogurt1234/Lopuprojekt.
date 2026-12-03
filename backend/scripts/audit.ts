@@ -13,6 +13,7 @@ import { auditV7 } from './audit-v7.js';
 import { auditHome } from './audit-v8-home.js';
 import { auditHouseholds } from './audit-v8-household.js';
 import { auditForecast } from './audit-v9.js';
+import { auditAdmin } from './audit-admin.js';
 import { setTimeout as delay } from 'node:timers/promises';
 
 type Row = {
@@ -92,6 +93,13 @@ function inspect(body: unknown) {
           'buckets',
           'scenes',
           'devices',
+          'users',
+          'requests',
+          'broadcasts',
+          'flags',
+          'consents',
+          'records',
+          'keys',
           'presets',
           'chokepoints',
           'components',
@@ -722,6 +730,7 @@ try {
   await auditHome({ call, responseFor });
   await auditHouseholds({ call, responseFor, userId: ownedUsers[0]! });
   await auditForecast({ call, responseFor });
+  await auditAdmin({ call, responseFor, userId: ownedUsers[0]! });
   await auditV7({ call, responseFor, userId: ownedUsers[0]!, email });
   await call('POST', '/api/v1/auth/logout', undefined, 204);
   await call(

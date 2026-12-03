@@ -172,7 +172,7 @@ export async function createAgent(
           permitted =
             (pathIn === "/devices/pairing-code" && req.method === "POST") ||
             (pathIn.startsWith("/devices/" + id + "/") &&
-              /\/(?:status|feed|display-settings|heartbeat|events|actions(?:\/[^/]+\/ack)?|update|home|home\/actions|household|household\/actions|agenda|automations\/[^/]+\/override)$/.test(
+              /\/(?:status|feed|display-settings|heartbeat|events|broadcasts|actions(?:\/[^/]+\/ack)?|update|home|home\/actions|household|household\/actions|agenda|automations\/[^/]+\/override)$/.test(
                 pathIn,
               )) ||
             (req.method === "GET" &&
@@ -185,6 +185,12 @@ export async function createAgent(
             { status: 403 },
           );
         if (pathIn === "/stream" && req.method === "GET") {
+          const cursor = Number(
+              req.headers["last-event-id"] ??
+                url.searchParams.get("lastEventId") ??
+                Infinity,
+            ),
+            replay = await backend.replayFrames(cursor);
           res.writeHead(200, {
             "Content-Type": "text/event-stream",
             "Cache-Control": "no-cache",
@@ -192,6 +198,7 @@ export async function createAgent(
           });
           res.write(": local device stream\n\n");
           const send = (frame) => {
+            if (!backend.frameVisible(frame)) return;
             if (res.writableLength > 262144) {
               res.end();
               return;
@@ -200,13 +207,7 @@ export async function createAgent(
               `${frame.id ? "id: " + frame.id + "\n" : ""}event: ${frame.event}\ndata: ${JSON.stringify(frame.data)}\n\n`,
             );
           };
-          const cursor = Number(
-            req.headers["last-event-id"] ??
-              url.searchParams.get("lastEventId") ??
-              Infinity,
-          );
-          for (const frame of backend.frames)
-            if (frame.id && Number(frame.id) > cursor) send(frame);
+          for (const frame of replay) send(frame);
           backend.on("frame", send);
           const pulse = setInterval(() => res.write(": heartbeat\n\n"), 25000);
           res.once("close", () => {

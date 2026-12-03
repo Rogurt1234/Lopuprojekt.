@@ -118,6 +118,7 @@ export async function heartbeatHealth(config, state, runner = run) {
     );
   return {
     appVersion: state.appVersion ?? info.appVersion,
+    agentVersion: config.agentVersion,
     osVersion: info.osVersion,
     uptimeSec: info.uptimeSec,
     cpuTempC: info.cpuTempC,

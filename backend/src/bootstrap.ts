@@ -3,6 +3,7 @@ import { db } from './db/client.js';
 import { config } from './config.js';
 import { logger } from './logger.js';
 import { startJobs } from './jobs/index.js';
+import { startAdminWorkers } from './jobs/admin.js';
 import { startHomeJobs } from './jobs/home.js';
 import { startHouseholdJobs } from './jobs/households.js';
 import { startForecastJobs } from './jobs/forecast.js';
@@ -90,6 +91,7 @@ async function initialize() {
     initialized = true;
     lifecycle.ready = true;
     for (const start of [
+      startAdminWorkers,
       startJobs,
       startHomeJobs,
       startHouseholdJobs,

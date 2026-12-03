@@ -37,7 +37,7 @@ async function report(
     logger.error({ job: name, err: error }, 'Scheduled job failed');
   }
 }
-async function refreshWatchlists() {
+export async function refreshWatchlists() {
   const preferences = await db.preferences.findMany({ select: { watchlist: true } });
   const symbols = [
     ...new Set([
@@ -45,9 +45,9 @@ async function refreshWatchlists() {
       ...preferences.flatMap((row) => z.array(z.string()).parse(row.watchlist)),
     ]),
   ];
-  await marketQuotes(symbols);
+  return marketQuotes(symbols);
 }
-async function cleanup() {
+export async function cleanup() {
   await trimStream();
   const now = new Date(),
     daysAgo = (days: number) => new Date(+now - days * 86400000);
@@ -71,7 +71,7 @@ async function cleanup() {
   );
   await privacyRetention(now);
 }
-async function ingestNewsJob() {
+export async function ingestNewsJob() {
   const results = await refreshNews(undefined, true);
   await clusterStories();
   await synchronizeEvents({ emit: true });

@@ -34,6 +34,15 @@ model User {
   createdAt    DateTime @default(now())
   role String @default("user")
   emailVerified Boolean @default(false)
+  disabledAt DateTime?
+  adminAudits AdminAudit[]
+  authoredFlags FeatureFlag[]
+  broadcasts AdminBroadcast[]
+  storyCurations StoryCuration[]
+  feedbackReports FeedbackReport[]
+  logConsents DeviceLogConsent[]
+  requestedLogs DeviceLogRequest[]
+  adminJobRequests AdminJobRequest[]
   onboardingStatus String @default("pending")
   onboardingCompletedAt DateTime?
   onboardingSkippedAt DateTime?
@@ -586,6 +595,7 @@ model Story {
   event WorldEvent?
   outletObservations EventOutlet[]
   aliases StoryMerge[]
+  curation StoryCuration?
 }
 
 model StoryMerge {
@@ -739,6 +749,10 @@ model Device {
   shown DeviceShown[]
   links ShortLink[]
   householdLink HouseholdDevice?
+  broadcastRecipients AdminBroadcastRecipient[]
+  feedbackReports FeedbackReport[]
+  logConsents DeviceLogConsent[]
+  logRequests DeviceLogRequest[]
   @@index([ownerId])
   @@index([lastSeenAt,id])
 }
@@ -991,8 +1005,166 @@ model JobRun {
   status String @default("running")
   error String?
   trigger String @default("manual")
+  adminRequest AdminJobRequest?
   @@index([startedAt])
   @@index([status,finishedAt])
+  @@index([name,startedAt])
+}
+
+model AdministrationLock {
+  id String @id
+  revision Int @default(0)
+}
+
+model AdminAudit {
+  id String @id @default(cuid())
+  actorId String?
+  actor User? @relation(fields:[actorId],references:[id],onDelete:SetNull)
+  method String
+  action String
+  targetType String?
+  targetId String?
+  requestId String
+  status Int?
+  errorCode String?
+  createdAt DateTime @default(now())
+  finishedAt DateTime?
+  @@index([createdAt,id])
+  @@index([actorId,createdAt])
+  @@index([targetType,targetId])
+}
+
+model FeatureFlag {
+  id String @id @default(cuid())
+  key String
+  environment String
+  scopeType String
+  scopeId String @default("")
+  enabled Boolean
+  rolloutPercent Int @default(100)
+  revision Int @default(1)
+  createdById String?
+  createdBy User? @relation(fields:[createdById],references:[id],onDelete:SetNull)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@unique([key,environment,scopeType,scopeId])
+  @@index([scopeType,scopeId])
+}
+
+model AdminJobRequest {
+  id String @id @default(cuid())
+  name String
+  requestedById String?
+  requestedBy User? @relation(fields:[requestedById],references:[id],onDelete:SetNull)
+  status String @default("queued")
+  jobRunId String? @unique
+  jobRun JobRun? @relation(fields:[jobRunId],references:[id],onDelete:SetNull)
+  errorCode String?
+  attempts Int @default(0)
+  leaseUntil DateTime?
+  createdAt DateTime @default(now())
+  startedAt DateTime?
+  finishedAt DateTime?
+  @@index([status,createdAt])
+  @@index([requestedById,createdAt])
+}
+
+model AdminBroadcast {
+  id String @id @default(cuid())
+  authorId String?
+  author User? @relation(fields:[authorId],references:[id],onDelete:SetNull)
+  text Json
+  targetKind String
+  recipientCount Int
+  createdAt DateTime @default(now())
+  expiresAt DateTime
+  cancelledAt DateTime?
+  recipients AdminBroadcastRecipient[]
+  @@index([createdAt,id])
+  @@index([expiresAt])
+  @@index([authorId])
+}
+
+model AdminBroadcastRecipient {
+  broadcastId String
+  broadcast AdminBroadcast @relation(fields:[broadcastId],references:[id],onDelete:Cascade)
+  deviceId String
+  device Device @relation(fields:[deviceId],references:[id],onDelete:Cascade)
+  generation Int
+  announcedAt DateTime?
+  @@id([broadcastId,deviceId,generation])
+  @@index([deviceId,generation])
+  @@index([announcedAt])
+}
+
+model StoryCuration {
+  storyId String @id
+  story Story @relation(fields:[storyId],references:[id],onDelete:Cascade)
+  actorId String?
+  actor User? @relation(fields:[actorId],references:[id],onDelete:SetNull)
+  mode String
+  priority Int @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  expiresAt DateTime
+  @@index([expiresAt,mode])
+}
+
+model FeedbackReport {
+  id String @id @default(cuid())
+  reporterKind String
+  reporterUserId String?
+  reporterUser User? @relation(fields:[reporterUserId],references:[id],onDelete:Cascade)
+  reporterDeviceId String?
+  reporterDevice Device? @relation(fields:[reporterDeviceId],references:[id],onDelete:SetNull)
+  generation Int?
+  itemType String
+  itemId String
+  issue String
+  comment String
+  context Json
+  status String @default("open")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([status,createdAt,id])
+  @@index([reporterUserId,createdAt])
+  @@index([reporterDeviceId,generation])
+}
+
+model DeviceLogConsent {
+  id String @id @default(cuid())
+  deviceId String
+  device Device @relation(fields:[deviceId],references:[id],onDelete:Cascade)
+  generation Int
+  ownerId String
+  owner User @relation(fields:[ownerId],references:[id],onDelete:Cascade)
+  createdAt DateTime @default(now())
+  expiresAt DateTime
+  usedAt DateTime?
+  revokedAt DateTime?
+  request DeviceLogRequest?
+  @@index([deviceId,generation,expiresAt])
+  @@index([ownerId])
+}
+
+model DeviceLogRequest {
+  id String @id @default(cuid())
+  deviceId String
+  device Device @relation(fields:[deviceId],references:[id],onDelete:Cascade)
+  generation Int
+  consentId String @unique
+  consent DeviceLogConsent @relation(fields:[consentId],references:[id],onDelete:Cascade)
+  requestedById String?
+  requestedBy User? @relation(fields:[requestedById],references:[id],onDelete:SetNull)
+  status String @default("pending")
+  reason String?
+  records Json @default("[]")
+  resultHash String?
+  createdAt DateTime @default(now())
+  expiresAt DateTime
+  completedAt DateTime?
+  @@index([deviceId,generation,status])
+  @@index([expiresAt])
 }
 
 model UpstreamStatus {

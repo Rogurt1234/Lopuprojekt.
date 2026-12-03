@@ -1,6 +1,11 @@
 import { z } from 'zod';
 const boolean = z.enum(['true', 'false']).transform((value) => value === 'true');
 export const environmentSchema = z.object({
+  HOMMIK_ENVIRONMENT: z
+    .string()
+    .trim()
+    .regex(/^(?:|[a-z][a-z0-9-]{0,31})$/)
+    .default(''),
   ADMIN_EMAILS: z
     .string()
     .default('')
@@ -144,7 +149,7 @@ export function readEnvironment(input: NodeJS.ProcessEnv) {
     for (const issue of initial.error.issues) {
       const key = String(issue.path[0] ?? '');
       if (
-        !/^(FORECAST_|FINNHUB_|ALPHAVANTAGE_|TWELVE_DATA_|FIRMS_|AISSTREAM_|OPENSKY_|SMTP_|VAPID_|GOOGLE_CALENDAR_|OUTLOOK_|CALENDAR_WRITES_|MAP_)/.test(
+        !/^(HOMMIK_|FORECAST_|FINNHUB_|ALPHAVANTAGE_|TWELVE_DATA_|FIRMS_|AISSTREAM_|OPENSKY_|SMTP_|VAPID_|GOOGLE_CALENDAR_|OUTLOOK_|CALENDAR_WRITES_|MAP_)/.test(
           key,
         )
       )

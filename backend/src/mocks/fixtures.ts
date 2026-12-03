@@ -13,6 +13,7 @@ import { loadV8Fixtures } from './v8.js';
 import { loadForecastFixtures } from './v9-forecast.js';
 import { precomputeNewsRankings } from '../services/news.js';
 import { loadDailyFixtures } from './v10-daily.js';
+import { loadAdminFixtures } from './v11-admin.js';
 import {
   normalizeArticleUrl,
   normalizeTitle,
@@ -224,5 +225,6 @@ export async function loadFixtures() {
   await loadV8Fixtures();
   if ((await import('../config.js')).config.MOCK_MODE) await loadForecastFixtures();
   if ((await import('../config.js')).config.MOCK_MODE) await loadDailyFixtures();
+  if ((await import('../config.js')).config.MOCK_MODE) await loadAdminFixtures();
   await precomputeNewsRankings();
 }

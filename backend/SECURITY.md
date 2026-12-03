@@ -1,5 +1,13 @@
 # Security review and operations
 
+## V11 administration
+
+All `/admin/*` paths enforce an enabled verified administrator before contract validation and persist a sanitized audit attempt. Successful local mutations record their audit result in the same transaction. Reads are audited too. Finalization records the actual HTTP result; an interrupted request can remain unfinished. Administrative responses have no shared-cache fallback for permissions. Account disable is serialized with session creation and competing disables on SQLite and PostgreSQL; it revokes sessions and closes private streams. Password-based account erasure remains available and does not silently remove other accounts' global configuration.
+
+Device log access requires current-owner consent, one request per consent, an ownership generation, a recent heartbeat and agent 7.2.0 capability independent of the renderer version. The agent's bounded structured ring excludes raw logs, arbitrary error text, calendar contents, tokens, URLs and screenshots. Consent is checked again on result submission and each read; revoked contents erase immediately and expiry is enforced even when the retention worker is stopped. Uploads are schema/size-limited and idempotent by their normalized result hash. Disabling an owner denies private device access while preserving its credential for recovery.
+
+Broadcasts use explicit targets, expiry and device generations, with fresh visibility checks during replay. The real audit targets only its disposable virtual screen. The durable manual-job queue allows ingestion/retention operations and rejects relay, payment and message-delivery jobs. It links genuine job failures, renews leases, fences stale queue attempts and recovers committed terminal outcomes without rerunning them. The scoped feature-flag resolver is the subsequent Phase 1.2 work; configuration/licensing prerequisites remain mandatory.
+
 ## V10 review, 2026-12-01
 
 The review uses the current [OWASP Top 10:2025](https://top10.owasp.org/2025/0x00_2025-Introduction/) categories. The checks are code/integration tests; they are not a penetration-test certification.

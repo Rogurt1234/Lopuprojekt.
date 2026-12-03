@@ -35,6 +35,9 @@ import { lifecycle } from './services/readiness.js';
 import { basemapRouter } from './routes/basemap.js';
 import { fastData } from './services/fast-data.js';
 import { readBudget } from './middleware/read-budget.js';
+import { requireAdmin } from './routes/v5.js';
+import { adminAudit } from './middleware/admin-audit.js';
+import { adminRouter } from './routes/admin.js';
 
 function boundedAuthentication(handler: RequestHandler): RequestHandler {
   return (req, res, next) => {
@@ -175,6 +178,7 @@ export function createApp() {
     boundedAuthentication(authenticate),
     boundedAuthentication(authenticateDevice),
   );
+  app.use('/api/v1/admin', requireAdmin, adminAudit);
   app.use(
     '/api/v1',
     rateLimit({
@@ -206,6 +210,7 @@ export function createApp() {
     }),
     contractMiddleware,
   );
+  app.use('/api/v1', adminRouter);
   app.use('/api/v1/admin', adminStatusRouter);
   app.use('/api/v1', forecastRouter);
   app.use('/api/v1', basemapRouter);

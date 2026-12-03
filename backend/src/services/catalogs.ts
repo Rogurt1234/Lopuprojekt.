@@ -1,5 +1,6 @@
 import { FEATURE_RUSSIAN, MARKET_PRESET_RUSSIAN } from '../lib/localization.js';
 import { db } from '../db/client.js';
+import { visibleArticleWhere, visibleEventWhere } from './admin/curation.js';
 import { panelSchema } from '../validation.js';
 import { tariffCatalog, priceFinal, energySettings } from './energy.js';
 import type { EnergySettings } from '../api/energy-types.js';
@@ -80,14 +81,14 @@ export async function featureCatalog(userId?: string, guest?: EnergySettings) {
   const preferences = await getPreferences(userId);
   const results = await Promise.allSettled([
     db.article.findFirst({
-      where: { source: { active: true } },
+      where: { ...visibleArticleWhere(), source: { active: true } },
       orderBy: { publishedAt: 'desc' },
       include: { source: true },
     }),
     db.electricityPrice.findFirst({
       where: { area: 'ee', from: { lte: new Date() }, to: { gt: new Date() } },
     }),
-    db.worldEvent.findFirst({ orderBy: { updatedAt: 'desc' } }),
+    db.worldEvent.findFirst({ where: visibleEventWhere(), orderBy: { updatedAt: 'desc' } }),
     sampleCache('weather:' + preferences.city.id, false, weatherDataSchema),
     licensedMarketMode()
       ? approvedMarketSamples(preferences.watchlist).then((rows) => rows[0] ?? null)
@@ -193,7 +194,7 @@ export async function newsCatalog() {
       _count: true,
     }),
     headlines = await db.article.findMany({
-      where: { publishedAt: { gte: new Date(Date.now() - 86400000) } },
+      where: { ...visibleArticleWhere(), publishedAt: { gte: new Date(Date.now() - 86400000) } },
       select: { title: true },
       take: 2000,
       orderBy: { publishedAt: 'desc' },

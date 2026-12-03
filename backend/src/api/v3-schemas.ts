@@ -6,6 +6,7 @@ import { deviceStreamSchemas } from './device-types.js';
 import { homeStreamSchemas } from './home-types.js';
 import { householdStreamSchemas } from './household-types.js';
 import { forecastUpdatedSchema } from './forecast-types.js';
+import { deviceBroadcastSchema } from './admin-types.js';
 const object = <T extends z.ZodRawShape>(shape: T) => z.object(shape).strict();
 const time = z.iso.datetime({ offset: true }),
   date = z.iso.date(),
@@ -62,6 +63,12 @@ export const electricityPublishedSchema = object({
   stale: z.literal(false),
 });
 export const streamSchemas = {
+  'device.broadcast': object({
+    deviceId: text,
+    generation: num.int().nonnegative(),
+    broadcast: deviceBroadcastSchema,
+    updatedAt: time,
+  }),
   'notification.unread': object({
     unreadCount: num.int().nonnegative(),
     updatedAt: time,

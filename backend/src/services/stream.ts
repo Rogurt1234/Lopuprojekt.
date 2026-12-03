@@ -68,6 +68,20 @@ export async function startStreamBroker() {
           );
         for (const [response, id] of sessionRecipients) if (!valid.has(id)) response.end();
       }
+      if (brokerCycles % 4 === 0 && deviceRecipients.size) {
+        const disabled = new Set(
+          (
+            await db.device.findMany({
+              where: {
+                id: { in: [...new Set(deviceRecipients.values())] },
+                owner: { disabledAt: { not: null } },
+              },
+              select: { id: true },
+            })
+          ).map((row) => row.id),
+        );
+        for (const [response, id] of deviceRecipients) if (disabled.has(id)) response.end();
+      }
     })()
       .catch((error) => logger.error({ err: error }, 'Stream broker poll failed'))
       .finally(() => {
@@ -206,8 +220,35 @@ export async function serveStream(req: Request, res: Response, symbols: string[]
     (message.recipientUserId === null ||
       (message.recipientUserId === req.user?.id && Date.now() < expires)) &&
     (message.symbol === null || symbols.includes(message.symbol));
-  const send = (message: StreamMessage) => {
+  const send = async (message: StreamMessage) => {
     if (closed || res.writableEnded || message.id <= lastSent || !allowed(message)) return;
+    if (message.type === 'device.broadcast') {
+      const payload = streamSchemas['device.broadcast'].safeParse(message.payload);
+      if (
+        !payload.success ||
+        !req.device ||
+        !(await (
+          await import('./admin/broadcasts.js')
+        ).broadcastStillVisible(payload.data.broadcast.id, req.device.id, generation!))
+      )
+        return;
+      if (closed || res.writableEnded || message.id <= lastSent) return;
+    }
+    if (message.type === 'event.breaking' || message.type === 'event.updated') {
+      const payload = streamSchemas[message.type].safeParse(message.payload);
+      if (
+        !payload.success ||
+        !(await db.worldEvent.findFirst({
+          where: {
+            id: payload.data.event.id,
+            ...(await import('./admin/curation.js')).visibleEventWhere(),
+          },
+          select: { id: true },
+        }))
+      )
+        return;
+      if (closed || res.writableEnded || message.id <= lastSent) return;
+    }
     if (res.writableLength > 256 * 1024) {
       res.end();
       return;
@@ -237,6 +278,8 @@ export async function serveStream(req: Request, res: Response, symbols: string[]
       generation = message.deviceGeneration;
     if (type === 'device.unpaired') res.end();
   };
+  let liveQueue = Promise.resolve(),
+    queuedFrames = 0;
   const listener = (message: StreamMessage) => {
     if (!allowed(message)) return;
     if (replaying) {
@@ -245,11 +288,18 @@ export async function serveStream(req: Request, res: Response, symbols: string[]
         res.end();
       } else pending.push(message);
     } else {
-      try {
-        send(message);
-      } catch {
-        logger.warn({ type: message.type }, 'Stream sub-feed frame skipped');
+      if (++queuedFrames > 1000) {
+        res.end();
+        return;
       }
+      liveQueue = liveQueue
+        .then(() => send(message))
+        .catch(() => {
+          logger.warn({ type: message.type }, 'Stream sub-feed frame skipped');
+        })
+        .finally(() => {
+          queuedFrames--;
+        });
     }
   };
   bus.on('message', listener);
@@ -365,13 +415,15 @@ export async function serveStream(req: Request, res: Response, symbols: string[]
           }),
         );
         if (!rows.length) break;
-        for (const row of rows) send(row);
+        for (const row of rows) await send(row);
         scanned = rows.at(-1)!.id;
       }
     }
+    while (pending.length && !closed) {
+      const batch = pending.splice(0).sort((a, b) => a.id - b.id);
+      for (const row of batch) await send(row);
+    }
     replaying = false;
-    for (const row of pending.sort((a, b) => a.id - b.id)) send(row);
-    pending.length = 0;
     if (req.user && !req.device && !closed) {
       const userId = req.user.id;
       const unreadCount = await resilientRead(() =>

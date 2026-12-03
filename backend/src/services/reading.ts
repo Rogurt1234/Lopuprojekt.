@@ -3,6 +3,7 @@ import { getPreferences } from './preferences.js';
 import { serializeArticle } from './news.js';
 import { AppError } from '../lib/errors.js';
 import { matchesSuppression } from './news-ranking.js';
+import { visibleArticleWhere } from './admin/curation.js';
 export async function recordRead(userId: string, articleId: string) {
   if (!(await getPreferences(userId)).readingHistoryEnabled) return false;
   if (!(await db.article.findUnique({ where: { id: articleId } })))
@@ -18,7 +19,7 @@ export async function readingHistory(userId: string) {
   const preferences = await getPreferences(userId);
   const rows = preferences.readingHistoryEnabled
     ? await db.readingHistory.findMany({
-        where: { userId },
+        where: { userId, article: visibleArticleWhere() },
         orderBy: { openedAt: 'desc' },
         take: 100,
         include: {
@@ -54,7 +55,12 @@ export async function recommendations(userId: string) {
     sources.set(row.article.sourceId, (sources.get(row.article.sourceId) ?? 0) + 1);
   }
   const candidates = await db.article.findMany({
-    where: { source: { active: true }, opened: { none: { userId } }, saved: { none: { userId } } },
+    where: {
+      ...visibleArticleWhere(),
+      source: { active: true },
+      opened: { none: { userId } },
+      saved: { none: { userId } },
+    },
     orderBy: [{ publishedAt: 'desc' }, { id: 'desc' }],
     take: 200,
     include: { source: true, saved: { where: { userId }, select: { userId: true } } },

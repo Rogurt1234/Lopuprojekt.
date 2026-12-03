@@ -23,6 +23,7 @@ import { databaseWrite as persistFeed } from '../db/write.js';
 import { getPreferences } from './preferences.js';
 import type { PreferencesDocument } from '../api/preferences-types.js';
 import { publicationDate, mergePublication, SOURCE_TIMEZONES } from '../lib/publication-date.js';
+import { activeCurations, visibleArticleWhere } from './admin/curation.js';
 
 export const textOnly = (html: string) =>
   decodeHTML(sanitize(decodeHTML(html), { allowedTags: [], allowedAttributes: {} }))
@@ -469,6 +470,7 @@ export async function getNews(
   } = {},
 ) {
   const sort = query.sort ?? 'top';
+  const curations = await activeCurations();
   if (query.category) query = { ...query, category: canonicalCategory(query.category) };
   const cursor = sort === 'latest' && query.cursor ? decodeCursor(query.cursor) : null;
   const preferences = options.preferences ?? (userId ? await getPreferences(userId) : null);
@@ -511,6 +513,7 @@ export async function getNews(
   const where: Prisma.ArticleWhereInput = {
     source: { active: true },
     AND: [
+      visibleArticleWhere(),
       { sourceId: { in: selected.map((s) => s.id) } },
       ...(preferences?.news.categories.length
         ? [
@@ -554,6 +557,7 @@ export async function getNews(
         category: query.category ?? null,
         preferences: preferences?.news ?? null,
         sourceIds: selected.map((source) => source.id).sort(),
+        curations: curations.map((row) => [row.storyId, row.mode, row.priority, +row.updatedAt]),
       },
       userId,
       filters,
@@ -609,6 +613,9 @@ export async function getNews(
         explicitTopic: Boolean(query.category || query.topic),
         regionBalance: preferences?.news.regionBalance,
         boost: options.boost,
+        priority: (article) =>
+          curations.find((row) => row.mode === 'pin' && row.storyId === article.storyId)
+            ?.priority ?? -1,
         ...(options.cacheOnly ? { limit: query.limit } : {}),
       });
       if (options.cacheOnly)
@@ -645,7 +652,7 @@ export async function getNews(
     const ids = storedSchema.parse(snapshot.payload).ids;
     const pageIds = ids.slice(offset, offset + query.limit),
       rows = await db.article.findMany({
-        where: { id: { in: pageIds } },
+        where: { ...where, id: { in: pageIds } },
         include: {
           source: true,
           saved: { where: { userId: userId ?? '' }, select: { userId: true } },

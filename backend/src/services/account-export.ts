@@ -10,6 +10,15 @@ import { integrationDto, homeActionDto } from './home-connections.js';
 import { connectionDto } from './calendars/manage.js';
 import { parcelDto } from './households/parcels.js';
 import { inviteDto } from './households/dto.js';
+import { auditDto } from './admin/audit.js';
+import { flagDto } from './admin/flags-store.js';
+import { broadcastDto } from './admin/broadcasts.js';
+import { curationDto } from './admin/curation.js';
+import { feedbackDto } from './admin/feedback.js';
+import { consentDto, logRequestDto } from './admin/diagnostics.js';
+import { logRecordSchema } from '../api/admin-types.js';
+import { jobRequestDto } from './admin/job-requests.js';
+import { z } from 'zod';
 
 const record = (kind: ExportKind, items: unknown[]) => ({ kind, items });
 async function digestRecord(row: Digest, timezone: string) {
@@ -49,6 +58,7 @@ export async function additionalAccountData(userId: string) {
           createdAt: true,
           role: true,
           emailVerified: true,
+          disabledAt: true,
           onboardingStatus: true,
           onboardingProgress: true,
           onboardingCompletedAt: true,
@@ -181,10 +191,73 @@ export async function additionalAccountData(userId: string) {
     db.streamMessage
       .findMany({ where: { recipientUserId: userId }, select: { type: true, createdAt: true } })
       .then((rows) => record('privateStreamHistory', rows)),
+    db.adminAudit
+      .findMany({ where: { actorId: userId } })
+      .then((rows) => record('adminActions', rows.map(auditDto))),
+    db.featureFlag
+      .findMany({
+        where: {
+          OR: [
+            { createdById: userId },
+            { scopeType: 'user', scopeId: userId },
+            {
+              scopeType: 'device',
+              scopeId: {
+                in: (
+                  await db.device.findMany({ where: { ownerId: userId }, select: { id: true } })
+                ).map((row) => row.id),
+              },
+            },
+          ],
+        },
+      })
+      .then((rows) => record('featureFlags', rows.map(flagDto))),
+    db.adminBroadcast
+      .findMany({ where: { authorId: userId } })
+      .then((rows) => record('broadcasts', rows.map(broadcastDto))),
+    db.storyCuration
+      .findMany({ where: { actorId: userId } })
+      .then((rows) => record('storyCurations', rows.map(curationDto))),
+    db.feedbackReport
+      .findMany({ where: { reporterUserId: userId } })
+      .then((rows) => record('feedback', rows.map(feedbackDto))),
+    db.deviceLogConsent
+      .findMany({
+        where: { ownerId: userId, device: { ownerId: userId } },
+        include: { device: { select: { generation: true } } },
+      })
+      .then((rows) =>
+        record(
+          'diagnosticConsents',
+          rows.filter((row) => row.generation === row.device.generation).map(consentDto),
+        ),
+      ),
+    db.deviceLogRequest
+      .findMany({
+        where: { consent: { ownerId: userId }, device: { ownerId: userId } },
+        include: { consent: true, device: { select: { generation: true } } },
+      })
+      .then((rows) =>
+        record(
+          'diagnosticRequests',
+          rows
+            .filter((row) => row.generation === row.device.generation)
+            .map((row) => ({
+              ...logRequestDto(row, row.consent),
+              records:
+                !row.consent.revokedAt && +row.consent.expiresAt > Date.now()
+                  ? z.array(logRecordSchema).parse(row.records)
+                  : [],
+            })),
+        ),
+      ),
+    db.adminJobRequest
+      .findMany({ where: { requestedById: userId } })
+      .then((rows) => record('adminJobRequests', rows.map(jobRequestDto))),
   ]);
   return additionalExportSchema.parse(
     JSON.parse(
-      JSON.stringify({ schemaVersion: 10, records, excluded: exportExclusions }),
+      JSON.stringify({ schemaVersion: 11, records, excluded: exportExclusions }),
     ) as Prisma.JsonValue,
   );
 }

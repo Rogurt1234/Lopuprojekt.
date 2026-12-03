@@ -11,6 +11,7 @@ import {
   type BBox,
 } from '../../api/v4-types.js';
 import { countriesForGeometry, extent, intersects } from './geo.js';
+import { newsFeatureVisible, visibleNewsFeatureIds } from '../admin/curation.js';
 export type Observation = {
   externalId: string;
   title: string;
@@ -140,8 +141,12 @@ export async function storedFeatures(input: {
     orderBy: [{ severity: 'desc' }, { updatedAt: 'desc' }, { id: 'asc' }],
     take: 25000,
   });
+  const hidden = rows.some((row) => row.layer === 'news-events')
+    ? await visibleNewsFeatureIds()
+    : new Set<string>();
   const filtered = rows.filter(
     (row) =>
+      (row.layer !== 'news-events' || newsFeatureVisible(row.properties, hidden)) &&
       (row.endedAt && +row.endedAt === +row.startedAt
         ? +row.startedAt >= +input.from
         : !row.endedAt || +row.endedAt > +input.from) &&

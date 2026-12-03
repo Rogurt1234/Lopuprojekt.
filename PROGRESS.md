@@ -10,6 +10,8 @@ Found and fixed a time-dependent test failure: notification scenarios queued usi
 
 The immutable run also exposed Express rejecting the fixed PMTiles file when installed beneath a hidden directory. Serve its basename from an explicit asset root, resolve the asset independently of process cwd, and retain range handling. Four map tests now pass, including the hidden-install regression. Updated the older dashboard assertion to the already documented section statuses. The actual ten-second PostgreSQL outage/recovery test passed with the same API PID and retained SSE heartbeats; the final offline rerun passed all 239 checks.
 
+Dependency verification: backend audit found zero vulnerabilities. The new root launcher had two reported advisories through concurrently 9.2.1 / shell-quote. Updated the exact concurrently pin to 9.2.5; its CLI works and the root audit now reports zero vulnerabilities. The three-service launcher correctly reused the existing API, frontend and forecast processes, and the proxy smoke passed.
+
 ## Decisions and constraints
 
 - No questions: owner is asleep. Preserve existing user data and untracked frontend files.

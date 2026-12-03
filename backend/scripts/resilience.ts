@@ -331,7 +331,7 @@ try {
           },
           ...(body === undefined ? {} : { body: JSON.stringify(body) }),
           redirect: 'manual',
-          signal: AbortSignal.any([controller.signal, AbortSignal.timeout(6000)]),
+          signal: AbortSignal.any([controller.signal, AbortSignal.timeout(9000)]),
         });
         status = response.status;
         if (status >= 400) {

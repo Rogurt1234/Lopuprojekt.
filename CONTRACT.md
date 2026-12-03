@@ -2,6 +2,8 @@
 
 ## Availability amendment, 3 December 2026 (specified before implementation)
 
+Device bootstrap clarification: `POST /devices/register` is public (no account cookie/login); response remains `{deviceId:string,deviceToken:string}`. `POST /devices/pairing-code` uses only `Authorization: Bearer <deviceToken>`, returning `{code:string,qrUrl:string,expiresAt:ISO8601}`; `GET /devices/:id/status` and `GET /stream` accept that same token while unpaired. The human owner's `POST /devices/pair {code}` still requires the owner's account session, so possession of a displayed code cannot choose an arbitrary owner. An unpaired display must render the code/QR and poll status or listen for its private `device.paired` event; it must not redirect to account login. Existing v7 mock fixtures cover these unchanged shapes.
+
 Offline map endpoints (identical real/mock static reference data, no account/DB/provider required):
 
 - `GET /map/basemap` → `{id:"natural-earth",format:"pmtiles",url:"/api/v1/map/world.pmtiles",styleUrl:"/api/v1/map/style.json",minZoom:0,maxZoom:5,bounds:[-180,-85,180,85],attribution:"Made with Natural Earth",licenseUrl:"https://www.naturalearthdata.com/about/terms-of-use/",updatedAt:ISO8601,stale:false}`.

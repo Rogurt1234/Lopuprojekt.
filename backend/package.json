@@ -8,6 +8,7 @@
   },
   "scripts": {
     "predev": "node scripts/database.mjs generate",
+    "doctor": "tsx scripts/doctor.ts",
     "dev": "tsx watch src/server.ts",
     "dev:mock": "node scripts/mock.mjs",
     "build": "npm run db:generate && tsc -p tsconfig.build.json",

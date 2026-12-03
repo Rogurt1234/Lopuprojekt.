@@ -4,6 +4,8 @@ import { ZodError } from 'zod';
 import { logger } from '../logger.js';
 import { trackError } from '../services/error-tracking.js';
 import { requestContext } from './request-context.js';
+import { UpstreamError } from './http.js';
+import { CircuitOpen } from './circuit.js';
 
 export class AppError extends Error {
   constructor(
@@ -31,7 +33,67 @@ export const errorHandler: ErrorRequestHandler = (error: unknown, req, res, _nex
     return;
   }
   if (error instanceof AppError) {
+    if (error.status >= 500) {
+      logger.error(
+        {
+          err: error,
+          code: error.code,
+          requestId: requestContext.getStore()?.requestId,
+          path: req.path,
+          method: req.method,
+        },
+        'Request failed',
+      );
+      if (error.status === 500) void trackError(error, requestContext.getStore()?.requestId);
+    }
     res.status(error.status).json({ error: { code: error.code, message: error.message } });
+    return;
+  }
+  const code = error && typeof error === 'object' && 'code' in error ? String(error.code) : '';
+  const causeCode =
+    error instanceof Error &&
+    error.cause &&
+    typeof error.cause === 'object' &&
+    'code' in error.cause
+      ? String(error.cause.code)
+      : '';
+  const database =
+    error instanceof Prisma.PrismaClientInitializationError ||
+    /^P10\d\d$/.test(code) ||
+    ['P2021', 'P2022', 'P2024', 'P2034'].includes(code) ||
+    (error instanceof Prisma.PrismaClientUnknownRequestError &&
+      /database|disk|locked|closed|connection/i.test(error.message));
+  if (
+    database ||
+    error instanceof UpstreamError ||
+    error instanceof CircuitOpen ||
+    (error instanceof Error && ['AbortError', 'TimeoutError'].includes(error.name)) ||
+    [
+      'ECONNREFUSED',
+      'ECONNRESET',
+      'ENOTFOUND',
+      'ETIMEDOUT',
+      'EHOSTUNREACH',
+      'UND_ERR_CONNECT_TIMEOUT',
+      'ENOSPC',
+      'SQLITE_BUSY',
+      'SQLITE_FULL',
+    ].includes(code || causeCode)
+  ) {
+    const operationalCode = database
+      ? 'DATABASE_UNAVAILABLE'
+      : code === 'ENOSPC' || code === 'SQLITE_FULL'
+        ? 'DISK_LOW'
+        : 'UPSTREAM_UNAVAILABLE';
+    logger.warn({ err: error, code: operationalCode, path: req.path }, 'Dependency unavailable');
+    res
+      .status(503)
+      .json({
+        error: {
+          code: operationalCode,
+          message: 'A required data service is temporarily unavailable; retry shortly.',
+        },
+      });
     return;
   }
   if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') {
@@ -50,7 +112,15 @@ export const errorHandler: ErrorRequestHandler = (error: unknown, req, res, _nex
       .json({ error: { code: 'BODY_TOO_LARGE', message: 'Request body is too large.' } });
     return;
   }
-  logger.error({ err: error, path: req.path, method: req.method }, 'Request failed');
+  logger.error(
+    {
+      err: error,
+      requestId: requestContext.getStore()?.requestId,
+      path: req.path,
+      method: req.method,
+    },
+    'Request failed',
+  );
   void trackError(error, requestContext.getStore()?.requestId);
   res
     .status(500)

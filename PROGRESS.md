@@ -8,6 +8,8 @@ Finish the API availability incident before Phase 1. Real audit: 289/289; offlin
 
 Found and fixed a time-dependent test failure: notification scenarios queued using the wall clock but attempted delivery on 2 December 2026. Anchor only their Date clock; do not make production send future-queued mail early. All seven notification tests pass with the correction. The existing frozen full run is still useful for finding other failures and will be rerun with the corrected test.
 
+The immutable run also exposed Express rejecting the fixed PMTiles file when installed beneath a hidden directory. Serve its basename from an explicit asset root, resolve the asset independently of process cwd, and retain range handling. Four map tests now pass, including the hidden-install regression. Updated the older dashboard assertion to the already documented section statuses. The actual ten-second PostgreSQL outage/recovery test passed with the same API PID and retained SSE heartbeats; the final offline rerun passed all 239 checks.
+
 ## Decisions and constraints
 
 - No questions: owner is asleep. Preserve existing user data and untracked frontend files.

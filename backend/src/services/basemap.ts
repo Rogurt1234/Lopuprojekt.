@@ -1,8 +1,12 @@
 import { open } from 'node:fs/promises';
-import path from 'node:path';
+import { existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { PMTiles } from 'pmtiles';
 import metadata from '../../assets/basemap.json' with { type: 'json' };
-export const basemapFile = path.resolve('assets/world.pmtiles');
+const sourceFile = fileURLToPath(new URL('../../assets/world.pmtiles', import.meta.url));
+export const basemapFile = existsSync(sourceFile)
+  ? sourceFile
+  : fileURLToPath(new URL('../../../assets/world.pmtiles', import.meta.url));
 export const basemapInfo = {
   id: 'natural-earth',
   format: 'pmtiles',

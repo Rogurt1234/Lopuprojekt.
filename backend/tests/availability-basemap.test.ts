@@ -1,11 +1,15 @@
 import { afterEach, expect, it, vi } from 'vitest';
 import request from 'supertest';
-import { readFile } from 'node:fs/promises';
+import { readFile, mkdtemp, copyFile, rm } from 'node:fs/promises';
+import path from 'node:path';
+import express from 'express';
 import { createHash } from 'node:crypto';
 import { createApp } from '../src/app.js';
 import { db } from '../src/db/client.js';
 import { lifecycle } from '../src/services/readiness.js';
-import { basemapArchive } from '../src/services/basemap.js';
+import { basemapArchive, basemapFile } from '../src/services/basemap.js';
+import { serveBasemapArchive } from '../src/routes/basemap.js';
+import { errorHandler } from '../src/lib/errors.js';
 import { basemapInfoSchema, basemapStyleSchema } from '../src/api/basemap.js';
 import metadata from '../assets/basemap.json' with { type: 'json' };
 const app = createApp();
@@ -60,4 +64,22 @@ it('serves style, tiles and archive with no DB or external network dependency', 
 it('rejects invalid coordinates and archive ranges as explicit client errors', async () => {
   await request(app).get('/api/v1/map/tiles/0/2/0.mvt').expect(400);
   await request(app).get('/api/v1/map/world.pmtiles').set('Range', 'bytes=999999999-').expect(416);
+});
+it('serves the fixed archive when its installation directory is hidden', async () => {
+  const directory = await mkdtemp(path.resolve('.test-basemap-'));
+  try {
+    const file = path.join(directory, 'world.pmtiles');
+    await copyFile(basemapFile, file);
+    const isolated = express().get('/world.pmtiles', serveBasemapArchive(file));
+    isolated.use(errorHandler);
+    const result = await request(isolated)
+      .get('/world.pmtiles')
+      .set('Range', 'bytes=0-6')
+      .expect(206);
+    expect(result.headers['content-length']).toBe('7');
+    expect(result.headers['content-range']).toMatch(/^bytes 0-6\//);
+    await request(isolated).get('/world.pmtiles').set('Range', 'bytes=999999999-').expect(416);
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
 });

@@ -14,6 +14,7 @@ import { seed, SOURCES } from '../src/db/seed.js';
 import { loadFixtures } from '../src/mocks/fixtures.js';
 import { dayRange } from '../src/lib/time.js';
 import { cached } from '../src/services/cache.js';
+import { sectionSchema } from '../src/api/availability.js';
 
 const app = createApp(),
   agent = request.agent(app).set('Origin', 'http://localhost:5173');
@@ -69,6 +70,17 @@ describe('public API contract', () => {
       city,
       sources: z.array(z.string()),
       watchlist: z.array(z.string()),
+      sections: z
+        .object({
+          news: sectionSchema,
+          weather: sectionSchema,
+          electricity: sectionSchema,
+          markets: sectionSchema,
+          currency: sectionSchema,
+          nameday: sectionSchema,
+        })
+        .strict(),
+      ...metadata,
     })
       .strict()
       .parse(response.body);

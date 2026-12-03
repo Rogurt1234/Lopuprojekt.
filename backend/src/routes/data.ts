@@ -26,13 +26,37 @@ import {
 import { windowUnits } from '../services/electricity-pricing.js';
 import { finalWindow } from '../services/energy.js';
 import { guestEnergy } from '../services/request-energy.js';
+import { settleSections } from '../services/sections.js';
 
 export const dataRouter = Router();
 const noQuery = z.object({}).strict();
 dataRouter.get('/dashboard', async (req, res) => {
   noQuery.parse(req.query);
-  const { layout, city, sources, watchlist } = await getPreferences(req.user?.id);
-  res.json({ layout, city, sources, watchlist });
+  const { layout, city, sources, watchlist, language } = await getPreferences(req.user?.id);
+  const sections = await settleSections({
+    news: () => getNews({ limit: 20, sort: 'top' }, req.user?.id),
+    weather: () => getWeather(city, language),
+    electricity: async () => getElectricity('today', req.user?.id, await guestEnergy(req)),
+    markets: () => marketQuotes(watchlist),
+    currency: () => getCurrency(),
+    nameday: async () => {
+      const date = localDate(),
+        [, month, day] = date.split('-').map(Number);
+      const row = await db.nameDay.findUnique({
+        where: { month_day: { month: month!, day: day! } },
+      });
+      return { date, names: row?.names ?? [] };
+    },
+  });
+  res.json({
+    layout,
+    city,
+    sources,
+    watchlist,
+    sections,
+    updatedAt: new Date().toISOString(),
+    stale: Object.values(sections).some((section) => section.status !== 'ok'),
+  });
 });
 dataRouter.get('/news/sources', async (req, res) => {
   noQuery.parse(req.query);

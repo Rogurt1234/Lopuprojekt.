@@ -1,4 +1,5 @@
 import { createContractMiddleware } from './contract.js';
+import { sectionSchema } from './availability.js';
 import { createOpenApiDocument } from './openapi.js';
 import { articleSchema } from './article.js';
 import { v3Endpoints, eventSchema } from './v3-schemas.js';
@@ -319,7 +320,21 @@ export const endpoints: Endpoint[] = [
   {
     method: 'get',
     path: '/dashboard',
-    response: object({ layout: panels, city, sources: z.array(text), watchlist: z.array(text) }),
+    response: object({
+      layout: panels,
+      city,
+      sources: z.array(text),
+      watchlist: z.array(text),
+      sections: object({
+        news: sectionSchema,
+        weather: sectionSchema,
+        electricity: sectionSchema,
+        markets: sectionSchema,
+        currency: sectionSchema,
+        nameday: sectionSchema,
+      }),
+      ...meta,
+    }),
   },
   {
     method: 'get',

@@ -6,6 +6,8 @@ Expected operational failures use `{error:{code:string,message:string}}`, never 
 
 Health, dashboard sections and offline-map shapes are additive extensions to v10; legacy dashboard preference fields remain. The API listener opens before background work. Requests receive JSON 503 until the database/migrations are ready; static layer metadata and liveness remain readable.
 
+`GET /dashboard` now returns `{layout:PanelId[],city:City,sources:string[],watchlist:string[],sections:{news:Section,weather:Section,electricity:Section,markets:Section,currency:Section,nameday:Section},updatedAt:ISO8601,stale:boolean}`. `Section = {status:"ok"|"stale",data:JSONValue} | {status:"error",error:{code:string,message:string}}`; section data has exactly the corresponding endpoint's response shape. Nameday data is `{date:"YYYY-MM-DD",names:string[]}`. Each section settles independently; the root stale flag is true if any section is not ok. The same section envelope is used by aggregate projections when individual data is missing; existing country/digest per-component availability remains authoritative.
+
 ## Part 3: privacy export and retention (specified before implementation)
 
 `GET /me/export` retains all existing fields and adds `additionalData: {schemaVersion:10, records:{kind:ExportKind,items:JSONValue[]}[], excluded:string[]}`. `JSONValue` is a JSON scalar, array or object; dates inside these portable data records are ISO strings. Each kind appears exactly once, including empty arrays. These records are for downloading personal data, not for rendering application panels. The stable kinds and their scopes are:

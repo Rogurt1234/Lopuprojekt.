@@ -1,5 +1,7 @@
 # Hommik v10 qualification report
 
+Historical qualification of the commit named below. The later availability incident and its current results are recorded in [INCIDENT-2026-12-03.md](INCIDENT-2026-12-03.md). The launched 24-hour soak failed with ENOSPC and a truncated report; see [the recorded outcome](verification/soak-v10-outcome-20261203.json). There is no 24-hour acceptance pass. The main development API has since been restored on port 3001.
+
 Runtime verified from frozen commit `231f48ab8e3e369adca45a3be4ab5476c0783dde`. All thirteen Part 1 fixes and eleven Part 2 items are separately committed, with contract v10 changes before endpoint implementation and synchronized explicit mocks. Part 3 code and checks are complete; **24-hour acceptance is pending**. No frontend source was edited.
 
 | Check                                              | Result                                                               |

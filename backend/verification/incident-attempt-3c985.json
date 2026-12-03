@@ -1,0 +1,17 @@
+{
+  "commit": "3c985eeae6bb241ae7c3eae85d52e880a615b980",
+  "snapshot": "C:\\Users\\radev\\OneDrive\\vsc projects\\project\\backend\\.verification-tools\\frozen-incident-PiqCAL\\backend",
+  "startedAt": "2026-12-03T21:08:12.824Z",
+  "status": "failed",
+  "steps": [
+    {
+      "label": "sqlite",
+      "startedAt": "2026-12-03T21:08:12.825Z",
+      "log": ".verification-tools/night-final-sqlite.log",
+      "exitCode": 1,
+      "finishedAt": "2026-12-03T21:20:31.103Z"
+    }
+  ],
+  "error": "Qualification failed: sqlite",
+  "finishedAt": "2026-12-03T21:20:31.105Z"
+}

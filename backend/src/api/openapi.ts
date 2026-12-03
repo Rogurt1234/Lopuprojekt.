@@ -161,7 +161,7 @@ export function createOpenApiDocument(
                 z
                   .object({
                     status: z.literal('not-ready'),
-                    reason: z.enum(['starting', 'draining', 'database']),
+                    reason: z.enum(['starting', 'draining', 'database', 'migrations']),
                   })
                   .strict(),
               ),
@@ -171,6 +171,7 @@ export function createOpenApiDocument(
       },
     },
   };
+  paths['/health/ready'] = paths['/ready']!;
   paths['/metrics'] = {
     get: {
       summary: 'Private Prometheus metrics',
@@ -186,7 +187,7 @@ export function createOpenApiDocument(
   };
   return {
     openapi: '3.1.0',
-    info: { title: 'Hommik API', version: '9.0.0' },
+    info: { title: 'Hommik API', version: '10.0.0' },
     servers: [{ url: '/' }],
     components: {
       schemas: { Error: jsonSchema(errorResponseSchema) },

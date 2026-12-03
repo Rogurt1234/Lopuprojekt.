@@ -338,6 +338,14 @@ try {
     ),
   );
   if (health.mode !== 'real') throw new Error('Audit refuses a mock server.');
+  await call('GET', '/api/v1/health', undefined, 200, healthSchema);
+  await call(
+    'GET',
+    '/health/ready',
+    undefined,
+    200,
+    z.object({ status: z.literal('ready') }).strict(),
+  );
   const dashboard = record(
     await call('GET', '/api/v1/dashboard', undefined, 200, responseFor('get', '/dashboard')),
   );

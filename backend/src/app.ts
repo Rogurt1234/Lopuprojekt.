@@ -114,7 +114,7 @@ export function createApp() {
   app.use(express.json({ limit: '64kb' }));
   app.use(cookieParser());
   app.use(observabilityRouter);
-  app.get('/health', async (_req, res) => {
+  app.get(['/health', '/api/v1/health'], async (_req, res) => {
     const status = healthSchema.parse(await healthStatus());
     res.status(status.database === 'ok' ? 200 : 503).json(status);
   });
@@ -133,11 +133,9 @@ export function createApp() {
     protectOrigin,
     (req, res, next) => {
       if (!lifecycle.ready && !['/layers', '/health'].includes(req.path)) {
-        res
-          .status(503)
-          .json({
-            error: { code: 'SERVICE_STARTING', message: 'Database is not ready; retry shortly.' },
-          });
+        res.status(503).json({
+          error: { code: 'SERVICE_STARTING', message: 'Database is not ready; retry shortly.' },
+        });
         return;
       }
       next();

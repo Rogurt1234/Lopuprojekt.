@@ -49,7 +49,7 @@ describe('operations, schema documentation and monitoring', () => {
         (sum, value) => sum + Object.keys(value).length,
         0,
       ),
-    ).toBe(endpoints.length + 4);
+    ).toBe(endpoints.length + 5);
     await SwaggerParser.validate(result.body);
     expect(
       result.body.paths['/api/v1/electricity'].get.responses['200'].content['application/json']

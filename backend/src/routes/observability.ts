@@ -8,6 +8,7 @@ import { lifecycle } from '../services/readiness.js';
 import { renderMetrics } from '../services/metrics.js';
 import { streamClientCount } from '../services/stream.js';
 import { circuitStatus } from '../lib/circuit.js';
+import { checkDatabaseReadiness, databaseReadiness } from '../services/database-readiness.js';
 export const observabilityRouter = Router(),
   adminStatusRouter = Router();
 const connectedDevices = () =>
@@ -17,7 +18,7 @@ const connectedDevices = () =>
 observabilityRouter.get('/live', (_req, res) =>
   res.json({ status: 'ok', uptimeSeconds: process.uptime() }),
 );
-observabilityRouter.get('/ready', async (_req, res) => {
+observabilityRouter.get(['/ready', '/health/ready'], async (_req, res) => {
   if (!lifecycle.ready || lifecycle.draining) {
     res
       .status(503)
@@ -25,7 +26,15 @@ observabilityRouter.get('/ready', async (_req, res) => {
     return;
   }
   try {
-    await db.$queryRaw`SELECT 1`;
+    if (!(await checkDatabaseReadiness())) {
+      res
+        .status(503)
+        .json({
+          status: 'not-ready',
+          reason: databaseReadiness.reason === 'MIGRATIONS_PENDING' ? 'migrations' : 'database',
+        });
+      return;
+    }
     res.json({ status: 'ready' });
   } catch {
     res.status(503).json({ status: 'not-ready', reason: 'database' });

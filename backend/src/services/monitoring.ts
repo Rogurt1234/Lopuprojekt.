@@ -1,14 +1,10 @@
 import { databaseWrite } from '../db/write.js';
 import { db } from '../db/client.js';
 import { AppError } from '../lib/errors.js';
-import { config } from '../config.js';
-import { sourceHealth } from './maps/sources.js';
-import { homeHealth } from './home-health.js';
-import { calendarHealth } from './calendars/health.js';
-import { forecastHealth } from './forecast/manage.js';
+
 import { acquireJobLease, renewJobLease, releaseJobLease } from './job-leases.js';
 import { startTimer } from './metrics.js';
-const DEFAULT_UPSTREAMS = [
+export const DEFAULT_UPSTREAMS = [
   'calendar.google',
   'calendar.outlook',
   'calendar.ics',
@@ -127,50 +123,4 @@ async function runMonitoredJob<T>(
     await releaseJobLease(lease).catch(() => undefined);
   }
 }
-export async function healthStatus() {
-  try {
-    await db.$queryRaw`SELECT 1`;
-    const [rows, lastJob] = await Promise.all([
-      db.upstreamStatus.findMany(),
-      db.jobRun.findFirst({ where: { status: 'success' }, orderBy: { finishedAt: 'desc' } }),
-    ]);
-    const names = [...new Set([...DEFAULT_UPSTREAMS, ...rows.map((row) => row.name)])];
-    const upstreams = names.map((name) => {
-      const row = rows.find((item) => item.name === name);
-      const status: 'ok' | 'stale' | 'unknown' = !row
-        ? 'unknown'
-        : row.status !== 'ok' ||
-            !row.lastSuccessAt ||
-            row.lastSuccessAt.getTime() < Date.now() - 24 * 3600_000
-          ? 'stale'
-          : 'ok';
-      return { name, status, lastSuccessAt: row?.lastSuccessAt?.toISOString() ?? null };
-    });
-    return {
-      dataSources: [
-        ...(await sourceHealth()),
-        ...(await homeHealth()),
-        ...(await calendarHealth()),
-        ...(await forecastHealth()),
-      ],
-      mode: config.MOCK_MODE ? ('mock' as const) : ('real' as const),
-      jobsEnabled: config.JOBS_ENABLED && !config.MOCK_MODE,
-      status: upstreams.every((item) => item.status === 'ok')
-        ? ('ok' as const)
-        : ('degraded' as const),
-      database: 'ok' as const,
-      upstreams,
-      lastSuccessfulJobAt: lastJob?.finishedAt?.toISOString() ?? null,
-    };
-  } catch {
-    return {
-      dataSources: [],
-      mode: config.MOCK_MODE ? ('mock' as const) : ('real' as const),
-      jobsEnabled: config.JOBS_ENABLED && !config.MOCK_MODE,
-      status: 'degraded' as const,
-      database: 'error' as const,
-      upstreams: [],
-      lastSuccessfulJobAt: null,
-    };
-  }
-}
+export { healthStatus } from './health.js';

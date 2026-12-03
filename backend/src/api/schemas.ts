@@ -170,6 +170,20 @@ const alert = object({
 });
 const notification = notificationSchema;
 export const healthSchema = object({
+  jobs: z.array(object({ name: text, lastSuccessfulAt: timestamp.nullable() })),
+  forecast: object({
+    configured: z.boolean(),
+    available: z.boolean(),
+    lastError: text.nullable(),
+    checkedAt: timestamp,
+  }),
+  integrations: z.array(object({ id: text, enabled: z.boolean(), missing: z.array(text) })),
+  readiness: object({
+    ready: z.boolean(),
+    draining: z.boolean(),
+    reason: text,
+    checkedAt: timestamp.nullable(),
+  }),
   dataSources: z.array(sourceHealthSchema),
   mode: z.enum(['real', 'mock']),
   jobsEnabled: z.boolean(),
@@ -336,6 +350,7 @@ export const endpoints: Endpoint[] = [
       ...meta,
     }),
   },
+  { method: 'get', path: '/health', response: healthSchema },
   {
     method: 'get',
     path: '/news',

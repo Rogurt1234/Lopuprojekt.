@@ -1,7 +1,15 @@
 import 'dotenv/config';
 import path from 'node:path';
-import { environmentSchema } from './env-schema.js';
-const result = environmentSchema.safeParse(process.env);
+import { readEnvironment } from './env-schema.js';
+const { result, warnings } = readEnvironment(process.env);
+if (warnings.length)
+  console.warn(
+    JSON.stringify({
+      level: 'warn',
+      message: 'Invalid optional configuration disabled; core server can start',
+      variables: [...new Set(warnings.map((warning) => warning.key))],
+    }),
+  );
 if (!result.success)
   throw new Error(
     'Invalid environment:\n' +

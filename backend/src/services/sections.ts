@@ -2,6 +2,27 @@ import { AppError } from '../lib/errors.js';
 import { within } from '../lib/deadline.js';
 import { logger } from '../logger.js';
 import { sectionSchema, type Section } from '../api/availability.js';
+export function snapshotSection(value: unknown, stale = false): Section {
+  if (value === null || value === undefined)
+    return {
+      status: 'error',
+      error: {
+        code: 'UPSTREAM_UNAVAILABLE',
+        message: 'No observation is available for this section.',
+      },
+    };
+  try {
+    return sectionSchema.parse({
+      status: stale ? 'stale' : 'ok',
+      data: JSON.parse(JSON.stringify(value)),
+    });
+  } catch {
+    return {
+      status: 'error',
+      error: { code: 'UPSTREAM_UNAVAILABLE', message: 'Invalid observation for this section.' },
+    };
+  }
+}
 export async function settleSections<K extends string>(
   loaders: Record<K, () => Promise<unknown>>,
   timeoutMs = 2500,

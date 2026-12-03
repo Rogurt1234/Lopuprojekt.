@@ -10,6 +10,8 @@
     "predev": "node scripts/database.mjs generate",
     "doctor": "tsx scripts/doctor.ts",
     "device:simulate": "tsx scripts/device-simulate.ts",
+    "test:offline": "tsx scripts/resilience.ts",
+    "test:chaos": "tsx scripts/resilience.ts --chaos",
     "dev": "tsx watch src/server.ts",
     "dev:mock": "node scripts/mock.mjs",
     "build": "npm run db:generate && tsc -p tsconfig.build.json",

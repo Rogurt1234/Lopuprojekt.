@@ -20,8 +20,18 @@ import { drainJobs } from './services/monitoring.js';
 import { seedMapReference } from './db/v4-seed.js';
 import { startMapJobs } from './jobs/maps.js';
 import { checkDatabaseReadiness, databaseReadiness } from './services/database-readiness.js';
+import { capabilities } from './services/capabilities.js';
 
 assertMockLauncher();
+const disabled = capabilities().filter((feature) => feature.missing.length);
+if (disabled.length)
+  logger.warn(
+    {
+      features: disabled.map((feature) => feature.id),
+      missing: [...new Set(disabled.flatMap((feature) => feature.missing))],
+    },
+    'Optional features disabled; set their credentials to enable them',
+  );
 if (config.MOCK_MODE && !/[\\/](?:mock|demo)\.db$/.test(config.DATABASE_URL))
   throw new Error('Mock server must use its isolated mock.db database.');
 lifecycle.ready = false;
@@ -62,13 +72,18 @@ async function initialize() {
     if (config.MOCK_MODE) {
       const { seedDemo } = await import('./mocks/demo.js');
       await seedDemo();
-      const timer = setInterval(
-        () =>
-          background('mock-refresh', async () =>
-            (await import('./mocks/fixtures.js')).loadFixtures(),
-          ),
-        300000,
-      );
+      let refreshing = false;
+      const timer = setInterval(() => {
+        if (refreshing) return;
+        refreshing = true;
+        background('mock-refresh', async () => {
+          try {
+            await (await import('./mocks/fixtures.js')).loadFixtures();
+          } finally {
+            refreshing = false;
+          }
+        });
+      }, 300000);
       timer.unref();
       stops.push(() => clearInterval(timer));
     }

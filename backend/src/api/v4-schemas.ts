@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { sectionSchema } from './availability.js';
 import type { Endpoint } from './schemas.js';
 import { articleSchema, locationSchema } from './article.js';
 import { eventSchema } from './v3-schemas.js';
@@ -82,6 +83,16 @@ export const shipsSchema = o({
   ...m,
 });
 export const countryPageSchema = o({
+  sections: o({
+    profile: sectionSchema,
+    indicators: sectionSchema,
+    exchangeRate: sectionSchema,
+    weather: sectionSchema,
+    events: sectionSchema,
+    layers: sectionSchema,
+    trade: sectionSchema,
+    travelAdvisory: sectionSchema,
+  }),
   iso2: s,
   name: s,
   name_et: s,

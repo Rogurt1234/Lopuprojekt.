@@ -86,14 +86,12 @@ export const errorHandler: ErrorRequestHandler = (error: unknown, req, res, _nex
         ? 'DISK_LOW'
         : 'UPSTREAM_UNAVAILABLE';
     logger.warn({ err: error, code: operationalCode, path: req.path }, 'Dependency unavailable');
-    res
-      .status(503)
-      .json({
-        error: {
-          code: operationalCode,
-          message: 'A required data service is temporarily unavailable; retry shortly.',
-        },
-      });
+    res.status(503).json({
+      error: {
+        code: operationalCode,
+        message: 'A required data service is temporarily unavailable; retry shortly.',
+      },
+    });
     return;
   }
   if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') {

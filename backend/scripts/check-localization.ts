@@ -19,6 +19,12 @@ const codes: Record<string, number> = {
   RATE_LIMITED: 429,
   INTERNAL_ERROR: 500,
   DRAINING: 503,
+  SERVICE_STARTING: 503,
+  DATABASE_UNAVAILABLE: 503,
+  NOT_CONFIGURED: 503,
+  DISK_LOW: 503,
+  BASEMAP_UNAVAILABLE: 503,
+  RANGE_NOT_SATISFIABLE: 416,
 };
 function literals(node: ts.Node): string[] {
   if (ts.isStringLiteral(node) && /^[A-Z][A-Z_0-9]{2,70}$/.test(node.text)) return [node.text];
@@ -43,7 +49,8 @@ for (const file of await files('src')) {
         node.arguments[0] && ts.isNumericLiteral(node.arguments[0])
           ? Number(node.arguments[0].text)
           : 500;
-      for (const code of literals(node.arguments[1])) codes[code] = status;
+      for (const code of literals(node.arguments[1]))
+        if (status !== 500 || codes[code] === undefined) codes[code] = status;
     }
     if (ts.isPropertyAssignment(node) && node.name.getText(source) === 'code')
       for (const code of literals(node.initializer)) if (!(code in codes)) codes[code] = 500;

@@ -31,7 +31,13 @@ export const environmentSchema = z.object({
     .default('common'),
   CALENDAR_WRITES_ENABLED: boolean.default(false),
   SSE_BROKER_MS: z.coerce.number().int().min(100).max(5000).default(250),
-  DATABASE_URL: z.string().default('file:./dev.db'),
+  DATABASE_URL: z
+    .string()
+    .refine(
+      (value) => /^file:.+/.test(value) || /^postgres(?:ql)?:\/\/[^/]+\/.+/.test(value),
+      'Use file:./dev.db or a PostgreSQL connection URL',
+    )
+    .default('file:./dev.db'),
   SESSION_SECRET: z.string().min(32),
   FINNHUB_KEY: z.string().default(''),
   MARKET_DATA_PROVIDER: z.enum(['legacy', 'twelvedata']).default('legacy'),
@@ -46,7 +52,12 @@ export const environmentSchema = z.object({
   FORECAST_SERVICE_URL: z
     .url()
     .refine((value) => {
-      const url = new URL(value);
+      let url: URL;
+      try {
+        url = new URL(value);
+      } catch {
+        return false;
+      }
       return (
         ['http:', 'https:'].includes(url.protocol) &&
         !url.username &&
@@ -124,3 +135,46 @@ export const environmentSchema = z.object({
   VAPID_PRIVATE_KEY: z.string().default(''),
   VAPID_SUBJECT: z.string().default(''),
 });
+
+export function readEnvironment(input: NodeJS.ProcessEnv) {
+  const values = { ...input };
+  const warnings: { key: string; message: string }[] = [];
+  const initial = environmentSchema.safeParse(values);
+  if (!initial.success)
+    for (const issue of initial.error.issues) {
+      const key = String(issue.path[0] ?? '');
+      if (
+        !/^(FORECAST_|FINNHUB_|ALPHAVANTAGE_|TWELVE_DATA_|FIRMS_|AISSTREAM_|OPENSKY_|SMTP_|VAPID_|GOOGLE_CALENDAR_|OUTLOOK_|CALENDAR_WRITES_|MAP_)/.test(
+          key,
+        )
+      )
+        continue;
+      if (warnings.some((warning) => warning.key === key)) continue;
+      delete values[key];
+      warnings.push({ key, message: issue.message });
+      if (key.startsWith('FORECAST_')) {
+        values.FORECAST_ENABLED = 'false';
+        values.FORECAST_SERVICE_TOKEN = '';
+      }
+      if (key.startsWith('FINNHUB_')) {
+        values.FINNHUB_KEY = '';
+        values.FINNHUB_WS_ENABLED = 'false';
+      }
+      if (key.startsWith('SMTP_')) {
+        values.SMTP_HOST = '';
+        values.SMTP_FROM = '';
+      }
+      if (key.startsWith('VAPID_')) {
+        values.VAPID_PRIVATE_KEY = '';
+        values.VAPID_PUBLIC_KEY = '';
+      }
+      if (key.startsWith('OPENSKY_')) values.OPENSKY_LICENSED = 'false';
+      if (key.startsWith('TWELVE_DATA_')) {
+        values.TWELVE_DATA_KEY = '';
+        values.TWELVE_DATA_EXTERNAL_DISPLAY_APPROVED = 'false';
+      }
+      if (key.startsWith('MAP_')) values.MAP_JOBS_ENABLED = 'false';
+      if (key.startsWith('CALENDAR_')) values.CALENDAR_WRITES_ENABLED = 'false';
+    }
+  return { result: environmentSchema.safeParse(values), warnings };
+}

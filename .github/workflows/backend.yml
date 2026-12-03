@@ -27,6 +27,41 @@ on:
         "frontend/**",
       ]
 jobs:
+  resilience:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: npm ci
+      - run: npm run db:generate
+      - run: npm run test:offline
+      - name: Locate a complete PostgreSQL server installation
+        run: |
+          for version in 18 17 16; do
+            if test -x "/usr/lib/postgresql/$version/bin/initdb"; then
+              echo "CHAOS_PG_BIN=/usr/lib/postgresql/$version/bin" >> "$GITHUB_ENV"
+              exit 0
+            fi
+          done
+          echo "PostgreSQL server binaries are required for the ten-second shutdown test"
+          exit 1
+      - run: npm run test:chaos
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: dependency-outage-evidence
+          path: |
+            backend/verification/resilience-*.json
+            backend/verification/resilience-*.md
+            backend/verification/resilience-*.log
+            backend/.test-resilience-*/process.log
   forecast:
     runs-on: ubuntu-latest
     defaults:
@@ -74,6 +109,7 @@ jobs:
       - name: Require the frontend owner's committed source for browser tests
         run: test -f ../frontend/package-lock.json || { echo 'Frontend owner must commit the current frontend and lockfile before CI can run product E2E'; exit 1; }
       - run: npm --prefix ../frontend ci
+      - run: node --test ../ops/proxy-smoke.mjs
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
       - uses: actions/upload-artifact@v7

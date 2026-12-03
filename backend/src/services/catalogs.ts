@@ -73,29 +73,41 @@ const labels = [
   ['Transport', 'Transport', 'Valitud peatuste väljumised', 'Selected stop departures'],
   ['Hommikukokkuvõte', 'Morning digest', 'Päeva alguse ülevaade', 'A briefing to start your day'],
 ];
+function sampleValue<T>(result: PromiseSettledResult<T>): T | null {
+  return result.status === 'fulfilled' ? result.value : null;
+}
 export async function featureCatalog(userId?: string, guest?: EnergySettings) {
   const preferences = await getPreferences(userId);
-  const [article, prices, event, weather, markets, currency, baltic, signals, transport, digest] =
-    await Promise.all([
-      db.article.findFirst({
-        where: { source: { active: true } },
-        orderBy: { publishedAt: 'desc' },
-        include: { source: true },
-      }),
-      db.electricityPrice.findFirst({
-        where: { area: 'ee', from: { lte: new Date() }, to: { gt: new Date() } },
-      }),
-      db.worldEvent.findFirst({ orderBy: { updatedAt: 'desc' } }),
-      sampleCache('weather:' + preferences.city.id, false, weatherDataSchema),
-      licensedMarketMode()
-        ? approvedMarketSamples(preferences.watchlist).then((rows) => rows[0] ?? null)
-        : sampleCache('market:v2:', true),
-      sampleCache('currency:EUR', false, currencyDataSchema),
-      sampleCache('v4:baltic:system'),
-      sampleCache('v4:central-bank:', true),
-      sampleCache('transport:departures:', true),
-      userId ? db.digest.findFirst({ where: { userId }, orderBy: { date: 'desc' } }) : null,
-    ]);
+  const results = await Promise.allSettled([
+    db.article.findFirst({
+      where: { source: { active: true } },
+      orderBy: { publishedAt: 'desc' },
+      include: { source: true },
+    }),
+    db.electricityPrice.findFirst({
+      where: { area: 'ee', from: { lte: new Date() }, to: { gt: new Date() } },
+    }),
+    db.worldEvent.findFirst({ orderBy: { updatedAt: 'desc' } }),
+    sampleCache('weather:' + preferences.city.id, false, weatherDataSchema),
+    licensedMarketMode()
+      ? approvedMarketSamples(preferences.watchlist).then((rows) => rows[0] ?? null)
+      : sampleCache('market:v2:', true),
+    sampleCache('currency:EUR', false, currencyDataSchema),
+    sampleCache('v4:baltic:system'),
+    sampleCache('v4:central-bank:', true),
+    sampleCache('transport:departures:', true),
+    userId ? db.digest.findFirst({ where: { userId }, orderBy: { date: 'desc' } }) : null,
+  ]);
+  const article = sampleValue(results[0]),
+    prices = sampleValue(results[1]),
+    event = sampleValue(results[2]),
+    weather = sampleValue(results[3]),
+    markets = sampleValue(results[4]),
+    currency = sampleValue(results[5]),
+    baltic = sampleValue(results[6]),
+    signals = sampleValue(results[7]),
+    transport = sampleValue(results[8]),
+    digest = sampleValue(results[9]);
   const samples: Record<string, unknown> = {
     news: article
       ? {
@@ -109,17 +121,21 @@ export async function featureCatalog(userId?: string, guest?: EnergySettings) {
     weather: weather?.payload ?? null,
     electricity: prices
       ? ((
-          await priceFinal(
-            [
-              {
-                from: prices.from.toISOString(),
-                to: prices.to.toISOString(),
-                price: prices.priceEurMwh,
-              },
-            ],
-            await energySettings(userId, guest),
-            prices.from,
-          )
+          await Promise.resolve()
+            .then(async () =>
+              priceFinal(
+                [
+                  {
+                    from: prices.from.toISOString(),
+                    to: prices.to.toISOString(),
+                    price: prices.priceEurMwh,
+                  },
+                ],
+                await energySettings(userId, guest),
+                prices.from,
+              ),
+            )
+            .catch(() => ({ prices: [] }))
         ).prices[0] ?? null)
       : null,
     markets: markets?.payload ?? null,
@@ -132,7 +148,22 @@ export async function featureCatalog(userId?: string, guest?: EnergySettings) {
     transport: transport?.payload ?? null,
     digest: digest ? marketSafeDigest(digest.content, digest.marketPolicy) : null,
   };
+  const { snapshotSection } = await import('./sections.js');
+  const expiries: Record<string, Date | undefined> = {
+    weather: weather?.expiresAt,
+    markets: markets?.expiresAt,
+    currency: currency?.expiresAt,
+    baltic: baltic?.expiresAt,
+    signals: signals?.expiresAt,
+    transport: transport?.expiresAt,
+  };
   return {
+    sections: Object.fromEntries(
+      panelSchema.options.map((id) => [
+        id,
+        snapshotSection(samples[id], Boolean(expiries[id] && +expiries[id]! < Date.now())),
+      ]),
+    ),
     features: panelSchema.options.map((id, i) => ({
       id,
       name_et: labels[i]![0]!,

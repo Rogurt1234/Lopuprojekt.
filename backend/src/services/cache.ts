@@ -41,10 +41,18 @@ export async function cached<T>(
 ): Promise<{ data: T; updatedAt: string; stale: boolean }> {
   return singleFlight(key, async () => {
     const stored = await db.apiCache.findUnique({ where: { key } });
-    const entry =
+    let entry =
       stored?.origin === 'fixture' && !config.MOCK_MODE && config.NODE_ENV !== 'test'
         ? null
         : stored;
+    if (entry) {
+      try {
+        parse(entry.payload);
+      } catch {
+        logger.warn({ key }, 'Invalid cached observation discarded');
+        entry = null;
+      }
+    }
     if (entry && entry.expiresAt.getTime() > Date.now())
       return { data: parse(entry.payload), updatedAt: entry.fetchedAt.toISOString(), stale: false };
     const fallback = () => {
@@ -63,7 +71,7 @@ export async function cached<T>(
     if ((retryAfter.get(key) ?? 0) > Date.now()) return fallback();
     try {
       const refresh = singleFlight('cache-load:' + key, async () => {
-        const data = await load();
+        const data = parse(await load());
         const fetchedAt = await writeCache(key, data, ttlMs, config.MOCK_MODE ? 'fixture' : 'real');
         retryAfter.delete(key);
         return { data, updatedAt: fetchedAt.toISOString(), stale: false };

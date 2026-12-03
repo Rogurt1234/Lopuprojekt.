@@ -824,7 +824,7 @@ try {
     base,
     mode: 'real',
     complete: auditComplete,
-    contractOperations: endpoints.length + 6,
+    contractOperations: endpoints.length + 7,
     rows,
     passed: rows.filter((row) => row.pass).length,
     failed: rows.filter((row) => !row.pass).length,

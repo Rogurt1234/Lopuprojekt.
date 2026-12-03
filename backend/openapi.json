@@ -1,6 +1,6 @@
 {
   "openapi": "3.1.0",
-  "info": { "title": "Hommik API", "version": "9.0.0" },
+  "info": { "title": "Hommik API", "version": "10.0.0" },
   "servers": [{ "url": "/" }],
   "components": {
     "schemas": {
@@ -26,6 +26,440 @@
     }
   },
   "paths": {
+    "/api/v1/map/basemap": {
+      "get": {
+        "summary": "GET /map/basemap",
+        "tags": ["map"],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "id": { "type": "string", "const": "natural-earth" },
+                    "format": { "type": "string", "const": "pmtiles" },
+                    "url": { "type": "string", "const": "/api/v1/map/world.pmtiles" },
+                    "styleUrl": { "type": "string", "const": "/api/v1/map/style.json" },
+                    "minZoom": { "type": "number", "const": 0 },
+                    "maxZoom": { "type": "number", "const": 5 },
+                    "bounds": {
+                      "type": "array",
+                      "prefixItems": [
+                        { "type": "number", "const": -180 },
+                        { "type": "number", "const": -85 },
+                        { "type": "number", "const": 180 },
+                        { "type": "number", "const": 85 }
+                      ],
+                      "items": false,
+                      "minItems": 4,
+                      "maxItems": 4
+                    },
+                    "attribution": { "type": "string", "const": "Made with Natural Earth" },
+                    "licenseUrl": {
+                      "type": "string",
+                      "const": "https://www.naturalearthdata.com/about/terms-of-use/"
+                    },
+                    "updatedAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                    },
+                    "stale": { "type": "boolean", "const": false }
+                  },
+                  "required": [
+                    "id",
+                    "format",
+                    "url",
+                    "styleUrl",
+                    "minZoom",
+                    "maxZoom",
+                    "bounds",
+                    "attribution",
+                    "licenseUrl",
+                    "updatedAt",
+                    "stale"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation error",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "413": {
+            "description": "Request body too large",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "500": {
+            "description": "Internal error",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "503": {
+            "description": "Upstream unavailable",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/map/style.json": {
+      "get": {
+        "summary": "GET /map/style.json",
+        "tags": ["map"],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "version": { "type": "number", "const": 8 },
+                    "name": { "type": "string", "const": "Hommik offline world" },
+                    "sources": {
+                      "type": "object",
+                      "properties": {
+                        "countries": {
+                          "type": "object",
+                          "properties": {
+                            "type": { "type": "string", "const": "vector" },
+                            "tiles": {
+                              "type": "array",
+                              "prefixItems": [
+                                { "type": "string", "const": "/api/v1/map/tiles/{z}/{x}/{y}.mvt" }
+                              ],
+                              "items": false,
+                              "minItems": 1,
+                              "maxItems": 1
+                            },
+                            "minzoom": { "type": "number", "const": 0 },
+                            "maxzoom": { "type": "number", "const": 5 },
+                            "attribution": { "type": "string", "const": "Made with Natural Earth" }
+                          },
+                          "required": ["type", "tiles", "minzoom", "maxzoom", "attribution"],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": ["countries"],
+                      "additionalProperties": false
+                    },
+                    "layers": {
+                      "type": "array",
+                      "prefixItems": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "id": { "type": "string", "const": "ocean" },
+                            "type": { "type": "string", "const": "background" },
+                            "paint": {
+                              "type": "object",
+                              "properties": {
+                                "background-color": { "type": "string", "const": "#dce8ee" }
+                              },
+                              "required": ["background-color"],
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": ["id", "type", "paint"],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "id": { "type": "string", "const": "land" },
+                            "type": { "type": "string", "const": "fill" },
+                            "source": { "type": "string", "const": "countries" },
+                            "source-layer": { "type": "string", "const": "countries" },
+                            "paint": {
+                              "type": "object",
+                              "properties": {
+                                "fill-color": { "type": "string", "const": "#edf0e7" }
+                              },
+                              "required": ["fill-color"],
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": ["id", "type", "source", "source-layer", "paint"],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "id": { "type": "string", "const": "borders" },
+                            "type": { "type": "string", "const": "line" },
+                            "source": { "type": "string", "const": "countries" },
+                            "source-layer": { "type": "string", "const": "countries" },
+                            "paint": {
+                              "type": "object",
+                              "properties": {
+                                "line-color": { "type": "string", "const": "#9aa99e" },
+                                "line-width": { "type": "number", "const": 0.6 }
+                              },
+                              "required": ["line-color", "line-width"],
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": ["id", "type", "source", "source-layer", "paint"],
+                          "additionalProperties": false
+                        }
+                      ],
+                      "items": false,
+                      "minItems": 3,
+                      "maxItems": 3
+                    }
+                  },
+                  "required": ["version", "name", "sources", "layers"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation error",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "413": {
+            "description": "Request body too large",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "500": {
+            "description": "Internal error",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "503": {
+            "description": "Upstream unavailable",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/map/world.pmtiles": {
+      "get": {
+        "summary": "GET /map/world.pmtiles",
+        "tags": ["map"],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Binary map/image data",
+            "content": {
+              "application/vnd.pmtiles": { "schema": { "type": "string", "format": "binary" } }
+            }
+          },
+          "400": {
+            "description": "Validation error",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "413": {
+            "description": "Request body too large",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "500": {
+            "description": "Internal error",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "503": {
+            "description": "Upstream unavailable",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/map/tiles/{z}/{x}/{y}.mvt": {
+      "get": {
+        "summary": "GET /map/tiles/:z/:x/:y.mvt",
+        "tags": ["map"],
+        "parameters": [
+          { "name": "z", "in": "path", "required": true, "schema": { "type": "string" } },
+          { "name": "x", "in": "path", "required": true, "schema": { "type": "string" } },
+          { "name": "y", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Binary map/image data",
+            "content": {
+              "application/vnd.mapbox-vector-tile": {
+                "schema": { "type": "string", "format": "binary" }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation error",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "413": {
+            "description": "Request body too large",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "500": {
+            "description": "Internal error",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "503": {
+            "description": "Upstream unavailable",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/transport/status": {
       "get": {
         "summary": "GET /transport/status",
@@ -615,7 +1049,8 @@
                     "source": { "type": "string" },
                     "sourceUrl": { "type": "string" },
                     "attribution": { "type": "string" },
-                    "reason": { "type": ["string", "null"] }
+                    "reason": { "type": ["string", "null"] },
+                    "iceRoadsReason": { "type": ["string", "null"] }
                   },
                   "required": [
                     "weather",
@@ -627,7 +1062,8 @@
                     "source",
                     "sourceUrl",
                     "attribution",
-                    "reason"
+                    "reason",
+                    "iceRoadsReason"
                   ],
                   "additionalProperties": false
                 }
@@ -835,7 +1271,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Radar PNG tile",
+            "description": "Binary map/image data",
             "content": { "image/png": { "schema": { "type": "string", "format": "binary" } } }
           },
           "400": {
@@ -18687,6 +19123,296 @@
                               "data": {
                                 "type": "object",
                                 "properties": {
+                                  "sections": {
+                                    "type": "object",
+                                    "properties": {
+                                      "stories": {
+                                        "anyOf": [
+                                          {
+                                            "type": "object",
+                                            "properties": {
+                                              "status": {
+                                                "type": "string",
+                                                "enum": ["ok", "stale"]
+                                              },
+                                              "data": {
+                                                "anyOf": [
+                                                  { "type": "null" },
+                                                  { "type": "string" },
+                                                  { "type": "number" },
+                                                  { "type": "boolean" },
+                                                  { "type": "array", "items": {} },
+                                                  {
+                                                    "type": "object",
+                                                    "propertyNames": { "type": "string" },
+                                                    "additionalProperties": {}
+                                                  }
+                                                ]
+                                              }
+                                            },
+                                            "required": ["status", "data"],
+                                            "additionalProperties": false
+                                          },
+                                          {
+                                            "type": "object",
+                                            "properties": {
+                                              "status": { "type": "string", "const": "error" },
+                                              "error": {
+                                                "type": "object",
+                                                "properties": {
+                                                  "code": { "type": "string" },
+                                                  "message": { "type": "string" }
+                                                },
+                                                "required": ["code", "message"],
+                                                "additionalProperties": false
+                                              }
+                                            },
+                                            "required": ["status", "error"],
+                                            "additionalProperties": false
+                                          }
+                                        ]
+                                      },
+                                      "weather": {
+                                        "anyOf": [
+                                          {
+                                            "type": "object",
+                                            "properties": {
+                                              "status": {
+                                                "type": "string",
+                                                "enum": ["ok", "stale"]
+                                              },
+                                              "data": {
+                                                "anyOf": [
+                                                  { "type": "null" },
+                                                  { "type": "string" },
+                                                  { "type": "number" },
+                                                  { "type": "boolean" },
+                                                  { "type": "array", "items": {} },
+                                                  {
+                                                    "type": "object",
+                                                    "propertyNames": { "type": "string" },
+                                                    "additionalProperties": {}
+                                                  }
+                                                ]
+                                              }
+                                            },
+                                            "required": ["status", "data"],
+                                            "additionalProperties": false
+                                          },
+                                          {
+                                            "type": "object",
+                                            "properties": {
+                                              "status": { "type": "string", "const": "error" },
+                                              "error": {
+                                                "type": "object",
+                                                "properties": {
+                                                  "code": { "type": "string" },
+                                                  "message": { "type": "string" }
+                                                },
+                                                "required": ["code", "message"],
+                                                "additionalProperties": false
+                                              }
+                                            },
+                                            "required": ["status", "error"],
+                                            "additionalProperties": false
+                                          }
+                                        ]
+                                      },
+                                      "electricity": {
+                                        "anyOf": [
+                                          {
+                                            "type": "object",
+                                            "properties": {
+                                              "status": {
+                                                "type": "string",
+                                                "enum": ["ok", "stale"]
+                                              },
+                                              "data": {
+                                                "anyOf": [
+                                                  { "type": "null" },
+                                                  { "type": "string" },
+                                                  { "type": "number" },
+                                                  { "type": "boolean" },
+                                                  { "type": "array", "items": {} },
+                                                  {
+                                                    "type": "object",
+                                                    "propertyNames": { "type": "string" },
+                                                    "additionalProperties": {}
+                                                  }
+                                                ]
+                                              }
+                                            },
+                                            "required": ["status", "data"],
+                                            "additionalProperties": false
+                                          },
+                                          {
+                                            "type": "object",
+                                            "properties": {
+                                              "status": { "type": "string", "const": "error" },
+                                              "error": {
+                                                "type": "object",
+                                                "properties": {
+                                                  "code": { "type": "string" },
+                                                  "message": { "type": "string" }
+                                                },
+                                                "required": ["code", "message"],
+                                                "additionalProperties": false
+                                              }
+                                            },
+                                            "required": ["status", "error"],
+                                            "additionalProperties": false
+                                          }
+                                        ]
+                                      },
+                                      "portfolio": {
+                                        "anyOf": [
+                                          {
+                                            "type": "object",
+                                            "properties": {
+                                              "status": {
+                                                "type": "string",
+                                                "enum": ["ok", "stale"]
+                                              },
+                                              "data": {
+                                                "anyOf": [
+                                                  { "type": "null" },
+                                                  { "type": "string" },
+                                                  { "type": "number" },
+                                                  { "type": "boolean" },
+                                                  { "type": "array", "items": {} },
+                                                  {
+                                                    "type": "object",
+                                                    "propertyNames": { "type": "string" },
+                                                    "additionalProperties": {}
+                                                  }
+                                                ]
+                                              }
+                                            },
+                                            "required": ["status", "data"],
+                                            "additionalProperties": false
+                                          },
+                                          {
+                                            "type": "object",
+                                            "properties": {
+                                              "status": { "type": "string", "const": "error" },
+                                              "error": {
+                                                "type": "object",
+                                                "properties": {
+                                                  "code": { "type": "string" },
+                                                  "message": { "type": "string" }
+                                                },
+                                                "required": ["code", "message"],
+                                                "additionalProperties": false
+                                              }
+                                            },
+                                            "required": ["status", "error"],
+                                            "additionalProperties": false
+                                          }
+                                        ]
+                                      },
+                                      "forecast": {
+                                        "anyOf": [
+                                          {
+                                            "type": "object",
+                                            "properties": {
+                                              "status": {
+                                                "type": "string",
+                                                "enum": ["ok", "stale"]
+                                              },
+                                              "data": {
+                                                "anyOf": [
+                                                  { "type": "null" },
+                                                  { "type": "string" },
+                                                  { "type": "number" },
+                                                  { "type": "boolean" },
+                                                  { "type": "array", "items": {} },
+                                                  {
+                                                    "type": "object",
+                                                    "propertyNames": { "type": "string" },
+                                                    "additionalProperties": {}
+                                                  }
+                                                ]
+                                              }
+                                            },
+                                            "required": ["status", "data"],
+                                            "additionalProperties": false
+                                          },
+                                          {
+                                            "type": "object",
+                                            "properties": {
+                                              "status": { "type": "string", "const": "error" },
+                                              "error": {
+                                                "type": "object",
+                                                "properties": {
+                                                  "code": { "type": "string" },
+                                                  "message": { "type": "string" }
+                                                },
+                                                "required": ["code", "message"],
+                                                "additionalProperties": false
+                                              }
+                                            },
+                                            "required": ["status", "error"],
+                                            "additionalProperties": false
+                                          }
+                                        ]
+                                      },
+                                      "agenda": {
+                                        "anyOf": [
+                                          {
+                                            "type": "object",
+                                            "properties": {
+                                              "status": {
+                                                "type": "string",
+                                                "enum": ["ok", "stale"]
+                                              },
+                                              "data": {
+                                                "anyOf": [
+                                                  { "type": "null" },
+                                                  { "type": "string" },
+                                                  { "type": "number" },
+                                                  { "type": "boolean" },
+                                                  { "type": "array", "items": {} },
+                                                  {
+                                                    "type": "object",
+                                                    "propertyNames": { "type": "string" },
+                                                    "additionalProperties": {}
+                                                  }
+                                                ]
+                                              }
+                                            },
+                                            "required": ["status", "data"],
+                                            "additionalProperties": false
+                                          },
+                                          {
+                                            "type": "object",
+                                            "properties": {
+                                              "status": { "type": "string", "const": "error" },
+                                              "error": {
+                                                "type": "object",
+                                                "properties": {
+                                                  "code": { "type": "string" },
+                                                  "message": { "type": "string" }
+                                                },
+                                                "required": ["code", "message"],
+                                                "additionalProperties": false
+                                              }
+                                            },
+                                            "required": ["status", "error"],
+                                            "additionalProperties": false
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    "required": [
+                                      "stories",
+                                      "weather",
+                                      "electricity",
+                                      "portfolio",
+                                      "forecast",
+                                      "agenda"
+                                    ],
+                                    "additionalProperties": false
+                                  },
                                   "date": {
                                     "type": "string",
                                     "format": "date",
@@ -19512,7 +20238,14 @@
                                   },
                                   "stale": { "type": "boolean" }
                                 },
-                                "required": ["date", "content", "createdAt", "updatedAt", "stale"],
+                                "required": [
+                                  "sections",
+                                  "date",
+                                  "content",
+                                  "createdAt",
+                                  "updatedAt",
+                                  "stale"
+                                ],
                                 "additionalProperties": false
                               }
                             },
@@ -24125,6 +24858,228 @@
                   "$schema": "https://json-schema.org/draft/2020-12/schema",
                   "type": "object",
                   "properties": {
+                    "sections": {
+                      "type": "object",
+                      "properties": {
+                        "news": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "status": { "type": "string", "enum": ["ok", "stale"] },
+                                "data": {
+                                  "anyOf": [
+                                    { "type": "null" },
+                                    { "type": "string" },
+                                    { "type": "number" },
+                                    { "type": "boolean" },
+                                    { "type": "array", "items": {} },
+                                    {
+                                      "type": "object",
+                                      "propertyNames": { "type": "string" },
+                                      "additionalProperties": {}
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": ["status", "data"],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "status": { "type": "string", "const": "error" },
+                                "error": {
+                                  "type": "object",
+                                  "properties": {
+                                    "code": { "type": "string" },
+                                    "message": { "type": "string" }
+                                  },
+                                  "required": ["code", "message"],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "required": ["status", "error"],
+                              "additionalProperties": false
+                            }
+                          ]
+                        },
+                        "weather": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "status": { "type": "string", "enum": ["ok", "stale"] },
+                                "data": {
+                                  "anyOf": [
+                                    { "type": "null" },
+                                    { "type": "string" },
+                                    { "type": "number" },
+                                    { "type": "boolean" },
+                                    { "type": "array", "items": {} },
+                                    {
+                                      "type": "object",
+                                      "propertyNames": { "type": "string" },
+                                      "additionalProperties": {}
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": ["status", "data"],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "status": { "type": "string", "const": "error" },
+                                "error": {
+                                  "type": "object",
+                                  "properties": {
+                                    "code": { "type": "string" },
+                                    "message": { "type": "string" }
+                                  },
+                                  "required": ["code", "message"],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "required": ["status", "error"],
+                              "additionalProperties": false
+                            }
+                          ]
+                        },
+                        "electricity": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "status": { "type": "string", "enum": ["ok", "stale"] },
+                                "data": {
+                                  "anyOf": [
+                                    { "type": "null" },
+                                    { "type": "string" },
+                                    { "type": "number" },
+                                    { "type": "boolean" },
+                                    { "type": "array", "items": {} },
+                                    {
+                                      "type": "object",
+                                      "propertyNames": { "type": "string" },
+                                      "additionalProperties": {}
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": ["status", "data"],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "status": { "type": "string", "const": "error" },
+                                "error": {
+                                  "type": "object",
+                                  "properties": {
+                                    "code": { "type": "string" },
+                                    "message": { "type": "string" }
+                                  },
+                                  "required": ["code", "message"],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "required": ["status", "error"],
+                              "additionalProperties": false
+                            }
+                          ]
+                        },
+                        "markets": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "status": { "type": "string", "enum": ["ok", "stale"] },
+                                "data": {
+                                  "anyOf": [
+                                    { "type": "null" },
+                                    { "type": "string" },
+                                    { "type": "number" },
+                                    { "type": "boolean" },
+                                    { "type": "array", "items": {} },
+                                    {
+                                      "type": "object",
+                                      "propertyNames": { "type": "string" },
+                                      "additionalProperties": {}
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": ["status", "data"],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "status": { "type": "string", "const": "error" },
+                                "error": {
+                                  "type": "object",
+                                  "properties": {
+                                    "code": { "type": "string" },
+                                    "message": { "type": "string" }
+                                  },
+                                  "required": ["code", "message"],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "required": ["status", "error"],
+                              "additionalProperties": false
+                            }
+                          ]
+                        },
+                        "currency": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "status": { "type": "string", "enum": ["ok", "stale"] },
+                                "data": {
+                                  "anyOf": [
+                                    { "type": "null" },
+                                    { "type": "string" },
+                                    { "type": "number" },
+                                    { "type": "boolean" },
+                                    { "type": "array", "items": {} },
+                                    {
+                                      "type": "object",
+                                      "propertyNames": { "type": "string" },
+                                      "additionalProperties": {}
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": ["status", "data"],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "status": { "type": "string", "const": "error" },
+                                "error": {
+                                  "type": "object",
+                                  "properties": {
+                                    "code": { "type": "string" },
+                                    "message": { "type": "string" }
+                                  },
+                                  "required": ["code", "message"],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "required": ["status", "error"],
+                              "additionalProperties": false
+                            }
+                          ]
+                        }
+                      },
+                      "required": ["news", "weather", "electricity", "markets", "currency"],
+                      "additionalProperties": false
+                    },
                     "news": {
                       "type": "object",
                       "properties": {
@@ -24369,6 +25324,7 @@
                     "cacheOnly": { "type": "boolean", "const": true }
                   },
                   "required": [
+                    "sections",
                     "news",
                     "weather",
                     "currency",
@@ -24455,6 +25411,79 @@
                   "$schema": "https://json-schema.org/draft/2020-12/schema",
                   "type": "object",
                   "properties": {
+                    "sections": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string",
+                        "enum": [
+                          "news",
+                          "weather",
+                          "electricity",
+                          "markets",
+                          "currency",
+                          "map",
+                          "baltic",
+                          "signals",
+                          "transport",
+                          "digest"
+                        ]
+                      },
+                      "additionalProperties": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "status": { "type": "string", "enum": ["ok", "stale"] },
+                              "data": {
+                                "anyOf": [
+                                  { "type": "null" },
+                                  { "type": "string" },
+                                  { "type": "number" },
+                                  { "type": "boolean" },
+                                  { "type": "array", "items": {} },
+                                  {
+                                    "type": "object",
+                                    "propertyNames": { "type": "string" },
+                                    "additionalProperties": {}
+                                  }
+                                ]
+                              }
+                            },
+                            "required": ["status", "data"],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "status": { "type": "string", "const": "error" },
+                              "error": {
+                                "type": "object",
+                                "properties": {
+                                  "code": { "type": "string" },
+                                  "message": { "type": "string" }
+                                },
+                                "required": ["code", "message"],
+                                "additionalProperties": false
+                              }
+                            },
+                            "required": ["status", "error"],
+                            "additionalProperties": false
+                          }
+                        ]
+                      },
+                      "required": [
+                        "news",
+                        "weather",
+                        "electricity",
+                        "markets",
+                        "currency",
+                        "map",
+                        "baltic",
+                        "signals",
+                        "transport",
+                        "digest"
+                      ]
+                    },
                     "features": {
                       "type": "array",
                       "items": {
@@ -24505,7 +25534,7 @@
                     },
                     "stale": { "type": "boolean" }
                   },
-                  "required": ["features", "updatedAt", "stale"],
+                  "required": ["sections", "features", "updatedAt", "stale"],
                   "additionalProperties": false
                 }
               }
@@ -25206,6 +26235,7 @@
                       "items": {
                         "type": "object",
                         "properties": {
+                          "reason": { "type": ["string", "null"] },
                           "id": {
                             "type": "string",
                             "enum": [
@@ -25266,6 +26296,7 @@
                           }
                         },
                         "required": [
+                          "reason",
                           "id",
                           "name_et",
                           "name_en",
@@ -28081,6 +29112,7 @@
                       "items": {
                         "type": "object",
                         "properties": {
+                          "reason": { "type": ["string", "null"] },
                           "id": {
                             "type": "string",
                             "enum": [
@@ -28141,6 +29173,7 @@
                           }
                         },
                         "required": [
+                          "reason",
                           "id",
                           "name_et",
                           "name_en",
@@ -29311,6 +30344,366 @@
                   "$schema": "https://json-schema.org/draft/2020-12/schema",
                   "type": "object",
                   "properties": {
+                    "sections": {
+                      "type": "object",
+                      "properties": {
+                        "profile": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "status": { "type": "string", "enum": ["ok", "stale"] },
+                                "data": {
+                                  "anyOf": [
+                                    { "type": "null" },
+                                    { "type": "string" },
+                                    { "type": "number" },
+                                    { "type": "boolean" },
+                                    { "type": "array", "items": {} },
+                                    {
+                                      "type": "object",
+                                      "propertyNames": { "type": "string" },
+                                      "additionalProperties": {}
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": ["status", "data"],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "status": { "type": "string", "const": "error" },
+                                "error": {
+                                  "type": "object",
+                                  "properties": {
+                                    "code": { "type": "string" },
+                                    "message": { "type": "string" }
+                                  },
+                                  "required": ["code", "message"],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "required": ["status", "error"],
+                              "additionalProperties": false
+                            }
+                          ]
+                        },
+                        "indicators": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "status": { "type": "string", "enum": ["ok", "stale"] },
+                                "data": {
+                                  "anyOf": [
+                                    { "type": "null" },
+                                    { "type": "string" },
+                                    { "type": "number" },
+                                    { "type": "boolean" },
+                                    { "type": "array", "items": {} },
+                                    {
+                                      "type": "object",
+                                      "propertyNames": { "type": "string" },
+                                      "additionalProperties": {}
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": ["status", "data"],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "status": { "type": "string", "const": "error" },
+                                "error": {
+                                  "type": "object",
+                                  "properties": {
+                                    "code": { "type": "string" },
+                                    "message": { "type": "string" }
+                                  },
+                                  "required": ["code", "message"],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "required": ["status", "error"],
+                              "additionalProperties": false
+                            }
+                          ]
+                        },
+                        "exchangeRate": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "status": { "type": "string", "enum": ["ok", "stale"] },
+                                "data": {
+                                  "anyOf": [
+                                    { "type": "null" },
+                                    { "type": "string" },
+                                    { "type": "number" },
+                                    { "type": "boolean" },
+                                    { "type": "array", "items": {} },
+                                    {
+                                      "type": "object",
+                                      "propertyNames": { "type": "string" },
+                                      "additionalProperties": {}
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": ["status", "data"],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "status": { "type": "string", "const": "error" },
+                                "error": {
+                                  "type": "object",
+                                  "properties": {
+                                    "code": { "type": "string" },
+                                    "message": { "type": "string" }
+                                  },
+                                  "required": ["code", "message"],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "required": ["status", "error"],
+                              "additionalProperties": false
+                            }
+                          ]
+                        },
+                        "weather": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "status": { "type": "string", "enum": ["ok", "stale"] },
+                                "data": {
+                                  "anyOf": [
+                                    { "type": "null" },
+                                    { "type": "string" },
+                                    { "type": "number" },
+                                    { "type": "boolean" },
+                                    { "type": "array", "items": {} },
+                                    {
+                                      "type": "object",
+                                      "propertyNames": { "type": "string" },
+                                      "additionalProperties": {}
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": ["status", "data"],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "status": { "type": "string", "const": "error" },
+                                "error": {
+                                  "type": "object",
+                                  "properties": {
+                                    "code": { "type": "string" },
+                                    "message": { "type": "string" }
+                                  },
+                                  "required": ["code", "message"],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "required": ["status", "error"],
+                              "additionalProperties": false
+                            }
+                          ]
+                        },
+                        "events": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "status": { "type": "string", "enum": ["ok", "stale"] },
+                                "data": {
+                                  "anyOf": [
+                                    { "type": "null" },
+                                    { "type": "string" },
+                                    { "type": "number" },
+                                    { "type": "boolean" },
+                                    { "type": "array", "items": {} },
+                                    {
+                                      "type": "object",
+                                      "propertyNames": { "type": "string" },
+                                      "additionalProperties": {}
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": ["status", "data"],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "status": { "type": "string", "const": "error" },
+                                "error": {
+                                  "type": "object",
+                                  "properties": {
+                                    "code": { "type": "string" },
+                                    "message": { "type": "string" }
+                                  },
+                                  "required": ["code", "message"],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "required": ["status", "error"],
+                              "additionalProperties": false
+                            }
+                          ]
+                        },
+                        "layers": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "status": { "type": "string", "enum": ["ok", "stale"] },
+                                "data": {
+                                  "anyOf": [
+                                    { "type": "null" },
+                                    { "type": "string" },
+                                    { "type": "number" },
+                                    { "type": "boolean" },
+                                    { "type": "array", "items": {} },
+                                    {
+                                      "type": "object",
+                                      "propertyNames": { "type": "string" },
+                                      "additionalProperties": {}
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": ["status", "data"],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "status": { "type": "string", "const": "error" },
+                                "error": {
+                                  "type": "object",
+                                  "properties": {
+                                    "code": { "type": "string" },
+                                    "message": { "type": "string" }
+                                  },
+                                  "required": ["code", "message"],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "required": ["status", "error"],
+                              "additionalProperties": false
+                            }
+                          ]
+                        },
+                        "trade": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "status": { "type": "string", "enum": ["ok", "stale"] },
+                                "data": {
+                                  "anyOf": [
+                                    { "type": "null" },
+                                    { "type": "string" },
+                                    { "type": "number" },
+                                    { "type": "boolean" },
+                                    { "type": "array", "items": {} },
+                                    {
+                                      "type": "object",
+                                      "propertyNames": { "type": "string" },
+                                      "additionalProperties": {}
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": ["status", "data"],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "status": { "type": "string", "const": "error" },
+                                "error": {
+                                  "type": "object",
+                                  "properties": {
+                                    "code": { "type": "string" },
+                                    "message": { "type": "string" }
+                                  },
+                                  "required": ["code", "message"],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "required": ["status", "error"],
+                              "additionalProperties": false
+                            }
+                          ]
+                        },
+                        "travelAdvisory": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "status": { "type": "string", "enum": ["ok", "stale"] },
+                                "data": {
+                                  "anyOf": [
+                                    { "type": "null" },
+                                    { "type": "string" },
+                                    { "type": "number" },
+                                    { "type": "boolean" },
+                                    { "type": "array", "items": {} },
+                                    {
+                                      "type": "object",
+                                      "propertyNames": { "type": "string" },
+                                      "additionalProperties": {}
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": ["status", "data"],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "status": { "type": "string", "const": "error" },
+                                "error": {
+                                  "type": "object",
+                                  "properties": {
+                                    "code": { "type": "string" },
+                                    "message": { "type": "string" }
+                                  },
+                                  "required": ["code", "message"],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "required": ["status", "error"],
+                              "additionalProperties": false
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "profile",
+                        "indicators",
+                        "exchangeRate",
+                        "weather",
+                        "events",
+                        "layers",
+                        "trade",
+                        "travelAdvisory"
+                      ],
+                      "additionalProperties": false
+                    },
                     "iso2": { "type": "string" },
                     "name": { "type": "string" },
                     "name_et": { "type": "string" },
@@ -30139,6 +31532,7 @@
                     "stale": { "type": "boolean" }
                   },
                   "required": [
+                    "sections",
                     "iso2",
                     "name",
                     "name_et",
@@ -34541,9 +35935,537 @@
                       "additionalProperties": false
                     },
                     "sources": { "type": "array", "items": { "type": "string" } },
-                    "watchlist": { "type": "array", "items": { "type": "string" } }
+                    "watchlist": { "type": "array", "items": { "type": "string" } },
+                    "sections": {
+                      "type": "object",
+                      "properties": {
+                        "news": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "status": { "type": "string", "enum": ["ok", "stale"] },
+                                "data": {
+                                  "anyOf": [
+                                    { "type": "null" },
+                                    { "type": "string" },
+                                    { "type": "number" },
+                                    { "type": "boolean" },
+                                    { "type": "array", "items": {} },
+                                    {
+                                      "type": "object",
+                                      "propertyNames": { "type": "string" },
+                                      "additionalProperties": {}
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": ["status", "data"],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "status": { "type": "string", "const": "error" },
+                                "error": {
+                                  "type": "object",
+                                  "properties": {
+                                    "code": { "type": "string" },
+                                    "message": { "type": "string" }
+                                  },
+                                  "required": ["code", "message"],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "required": ["status", "error"],
+                              "additionalProperties": false
+                            }
+                          ]
+                        },
+                        "weather": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "status": { "type": "string", "enum": ["ok", "stale"] },
+                                "data": {
+                                  "anyOf": [
+                                    { "type": "null" },
+                                    { "type": "string" },
+                                    { "type": "number" },
+                                    { "type": "boolean" },
+                                    { "type": "array", "items": {} },
+                                    {
+                                      "type": "object",
+                                      "propertyNames": { "type": "string" },
+                                      "additionalProperties": {}
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": ["status", "data"],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "status": { "type": "string", "const": "error" },
+                                "error": {
+                                  "type": "object",
+                                  "properties": {
+                                    "code": { "type": "string" },
+                                    "message": { "type": "string" }
+                                  },
+                                  "required": ["code", "message"],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "required": ["status", "error"],
+                              "additionalProperties": false
+                            }
+                          ]
+                        },
+                        "electricity": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "status": { "type": "string", "enum": ["ok", "stale"] },
+                                "data": {
+                                  "anyOf": [
+                                    { "type": "null" },
+                                    { "type": "string" },
+                                    { "type": "number" },
+                                    { "type": "boolean" },
+                                    { "type": "array", "items": {} },
+                                    {
+                                      "type": "object",
+                                      "propertyNames": { "type": "string" },
+                                      "additionalProperties": {}
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": ["status", "data"],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "status": { "type": "string", "const": "error" },
+                                "error": {
+                                  "type": "object",
+                                  "properties": {
+                                    "code": { "type": "string" },
+                                    "message": { "type": "string" }
+                                  },
+                                  "required": ["code", "message"],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "required": ["status", "error"],
+                              "additionalProperties": false
+                            }
+                          ]
+                        },
+                        "markets": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "status": { "type": "string", "enum": ["ok", "stale"] },
+                                "data": {
+                                  "anyOf": [
+                                    { "type": "null" },
+                                    { "type": "string" },
+                                    { "type": "number" },
+                                    { "type": "boolean" },
+                                    { "type": "array", "items": {} },
+                                    {
+                                      "type": "object",
+                                      "propertyNames": { "type": "string" },
+                                      "additionalProperties": {}
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": ["status", "data"],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "status": { "type": "string", "const": "error" },
+                                "error": {
+                                  "type": "object",
+                                  "properties": {
+                                    "code": { "type": "string" },
+                                    "message": { "type": "string" }
+                                  },
+                                  "required": ["code", "message"],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "required": ["status", "error"],
+                              "additionalProperties": false
+                            }
+                          ]
+                        },
+                        "currency": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "status": { "type": "string", "enum": ["ok", "stale"] },
+                                "data": {
+                                  "anyOf": [
+                                    { "type": "null" },
+                                    { "type": "string" },
+                                    { "type": "number" },
+                                    { "type": "boolean" },
+                                    { "type": "array", "items": {} },
+                                    {
+                                      "type": "object",
+                                      "propertyNames": { "type": "string" },
+                                      "additionalProperties": {}
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": ["status", "data"],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "status": { "type": "string", "const": "error" },
+                                "error": {
+                                  "type": "object",
+                                  "properties": {
+                                    "code": { "type": "string" },
+                                    "message": { "type": "string" }
+                                  },
+                                  "required": ["code", "message"],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "required": ["status", "error"],
+                              "additionalProperties": false
+                            }
+                          ]
+                        },
+                        "nameday": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "status": { "type": "string", "enum": ["ok", "stale"] },
+                                "data": {
+                                  "anyOf": [
+                                    { "type": "null" },
+                                    { "type": "string" },
+                                    { "type": "number" },
+                                    { "type": "boolean" },
+                                    { "type": "array", "items": {} },
+                                    {
+                                      "type": "object",
+                                      "propertyNames": { "type": "string" },
+                                      "additionalProperties": {}
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": ["status", "data"],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "status": { "type": "string", "const": "error" },
+                                "error": {
+                                  "type": "object",
+                                  "properties": {
+                                    "code": { "type": "string" },
+                                    "message": { "type": "string" }
+                                  },
+                                  "required": ["code", "message"],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "required": ["status", "error"],
+                              "additionalProperties": false
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "news",
+                        "weather",
+                        "electricity",
+                        "markets",
+                        "currency",
+                        "nameday"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "updatedAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                    },
+                    "stale": { "type": "boolean" }
                   },
-                  "required": ["layout", "city", "sources", "watchlist"],
+                  "required": [
+                    "layout",
+                    "city",
+                    "sources",
+                    "watchlist",
+                    "sections",
+                    "updatedAt",
+                    "stale"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation error",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "413": {
+            "description": "Request body too large",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "500": {
+            "description": "Internal error",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "503": {
+            "description": "Upstream unavailable",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/health": {
+      "get": {
+        "summary": "GET /health",
+        "tags": ["health"],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "jobs": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": { "type": "string" },
+                          "lastSuccessfulAt": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "format": "date-time",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                              },
+                              { "type": "null" }
+                            ]
+                          }
+                        },
+                        "required": ["name", "lastSuccessfulAt"],
+                        "additionalProperties": false
+                      }
+                    },
+                    "forecast": {
+                      "type": "object",
+                      "properties": {
+                        "configured": { "type": "boolean" },
+                        "available": { "type": "boolean" },
+                        "lastError": { "type": ["string", "null"] },
+                        "checkedAt": {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                        }
+                      },
+                      "required": ["configured", "available", "lastError", "checkedAt"],
+                      "additionalProperties": false
+                    },
+                    "integrations": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": { "type": "string" },
+                          "enabled": { "type": "boolean" },
+                          "missing": { "type": "array", "items": { "type": "string" } }
+                        },
+                        "required": ["id", "enabled", "missing"],
+                        "additionalProperties": false
+                      }
+                    },
+                    "readiness": {
+                      "type": "object",
+                      "properties": {
+                        "ready": { "type": "boolean" },
+                        "draining": { "type": "boolean" },
+                        "reason": { "type": "string" },
+                        "checkedAt": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "format": "date-time",
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            },
+                            { "type": "null" }
+                          ]
+                        }
+                      },
+                      "required": ["ready", "draining", "reason", "checkedAt"],
+                      "additionalProperties": false
+                    },
+                    "dataSources": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": { "type": "string" },
+                          "name": { "type": "string" },
+                          "available": { "type": "boolean" },
+                          "configured": { "type": "boolean" },
+                          "lastAttemptAt": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "format": "date-time",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                              },
+                              { "type": "null" }
+                            ]
+                          },
+                          "lastSuccessAt": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "format": "date-time",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                              },
+                              { "type": "null" }
+                            ]
+                          },
+                          "lastError": { "type": ["string", "null"] },
+                          "attribution": { "type": "string" },
+                          "licenseUrl": { "type": "string" }
+                        },
+                        "required": [
+                          "id",
+                          "name",
+                          "available",
+                          "configured",
+                          "lastAttemptAt",
+                          "lastSuccessAt",
+                          "lastError",
+                          "attribution",
+                          "licenseUrl"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "mode": { "type": "string", "enum": ["real", "mock"] },
+                    "jobsEnabled": { "type": "boolean" },
+                    "status": { "type": "string", "enum": ["ok", "degraded"] },
+                    "database": { "type": "string", "enum": ["ok", "error"] },
+                    "upstreams": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": { "type": "string" },
+                          "status": { "type": "string", "enum": ["ok", "stale", "unknown"] },
+                          "lastSuccessAt": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "format": "date-time",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                              },
+                              { "type": "null" }
+                            ]
+                          }
+                        },
+                        "required": ["name", "status", "lastSuccessAt"],
+                        "additionalProperties": false
+                      }
+                    },
+                    "lastSuccessfulJobAt": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                        },
+                        { "type": "null" }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "jobs",
+                    "forecast",
+                    "integrations",
+                    "readiness",
+                    "dataSources",
+                    "mode",
+                    "jobsEnabled",
+                    "status",
+                    "database",
+                    "upstreams",
+                    "lastSuccessfulJobAt"
+                  ],
                   "additionalProperties": false
                 }
               }
@@ -42198,6 +44120,278 @@
                   "$schema": "https://json-schema.org/draft/2020-12/schema",
                   "type": "object",
                   "properties": {
+                    "sections": {
+                      "type": "object",
+                      "properties": {
+                        "stories": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "status": { "type": "string", "enum": ["ok", "stale"] },
+                                "data": {
+                                  "anyOf": [
+                                    { "type": "null" },
+                                    { "type": "string" },
+                                    { "type": "number" },
+                                    { "type": "boolean" },
+                                    { "type": "array", "items": {} },
+                                    {
+                                      "type": "object",
+                                      "propertyNames": { "type": "string" },
+                                      "additionalProperties": {}
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": ["status", "data"],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "status": { "type": "string", "const": "error" },
+                                "error": {
+                                  "type": "object",
+                                  "properties": {
+                                    "code": { "type": "string" },
+                                    "message": { "type": "string" }
+                                  },
+                                  "required": ["code", "message"],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "required": ["status", "error"],
+                              "additionalProperties": false
+                            }
+                          ]
+                        },
+                        "weather": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "status": { "type": "string", "enum": ["ok", "stale"] },
+                                "data": {
+                                  "anyOf": [
+                                    { "type": "null" },
+                                    { "type": "string" },
+                                    { "type": "number" },
+                                    { "type": "boolean" },
+                                    { "type": "array", "items": {} },
+                                    {
+                                      "type": "object",
+                                      "propertyNames": { "type": "string" },
+                                      "additionalProperties": {}
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": ["status", "data"],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "status": { "type": "string", "const": "error" },
+                                "error": {
+                                  "type": "object",
+                                  "properties": {
+                                    "code": { "type": "string" },
+                                    "message": { "type": "string" }
+                                  },
+                                  "required": ["code", "message"],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "required": ["status", "error"],
+                              "additionalProperties": false
+                            }
+                          ]
+                        },
+                        "electricity": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "status": { "type": "string", "enum": ["ok", "stale"] },
+                                "data": {
+                                  "anyOf": [
+                                    { "type": "null" },
+                                    { "type": "string" },
+                                    { "type": "number" },
+                                    { "type": "boolean" },
+                                    { "type": "array", "items": {} },
+                                    {
+                                      "type": "object",
+                                      "propertyNames": { "type": "string" },
+                                      "additionalProperties": {}
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": ["status", "data"],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "status": { "type": "string", "const": "error" },
+                                "error": {
+                                  "type": "object",
+                                  "properties": {
+                                    "code": { "type": "string" },
+                                    "message": { "type": "string" }
+                                  },
+                                  "required": ["code", "message"],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "required": ["status", "error"],
+                              "additionalProperties": false
+                            }
+                          ]
+                        },
+                        "portfolio": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "status": { "type": "string", "enum": ["ok", "stale"] },
+                                "data": {
+                                  "anyOf": [
+                                    { "type": "null" },
+                                    { "type": "string" },
+                                    { "type": "number" },
+                                    { "type": "boolean" },
+                                    { "type": "array", "items": {} },
+                                    {
+                                      "type": "object",
+                                      "propertyNames": { "type": "string" },
+                                      "additionalProperties": {}
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": ["status", "data"],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "status": { "type": "string", "const": "error" },
+                                "error": {
+                                  "type": "object",
+                                  "properties": {
+                                    "code": { "type": "string" },
+                                    "message": { "type": "string" }
+                                  },
+                                  "required": ["code", "message"],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "required": ["status", "error"],
+                              "additionalProperties": false
+                            }
+                          ]
+                        },
+                        "forecast": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "status": { "type": "string", "enum": ["ok", "stale"] },
+                                "data": {
+                                  "anyOf": [
+                                    { "type": "null" },
+                                    { "type": "string" },
+                                    { "type": "number" },
+                                    { "type": "boolean" },
+                                    { "type": "array", "items": {} },
+                                    {
+                                      "type": "object",
+                                      "propertyNames": { "type": "string" },
+                                      "additionalProperties": {}
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": ["status", "data"],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "status": { "type": "string", "const": "error" },
+                                "error": {
+                                  "type": "object",
+                                  "properties": {
+                                    "code": { "type": "string" },
+                                    "message": { "type": "string" }
+                                  },
+                                  "required": ["code", "message"],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "required": ["status", "error"],
+                              "additionalProperties": false
+                            }
+                          ]
+                        },
+                        "agenda": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "status": { "type": "string", "enum": ["ok", "stale"] },
+                                "data": {
+                                  "anyOf": [
+                                    { "type": "null" },
+                                    { "type": "string" },
+                                    { "type": "number" },
+                                    { "type": "boolean" },
+                                    { "type": "array", "items": {} },
+                                    {
+                                      "type": "object",
+                                      "propertyNames": { "type": "string" },
+                                      "additionalProperties": {}
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": ["status", "data"],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "status": { "type": "string", "const": "error" },
+                                "error": {
+                                  "type": "object",
+                                  "properties": {
+                                    "code": { "type": "string" },
+                                    "message": { "type": "string" }
+                                  },
+                                  "required": ["code", "message"],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "required": ["status", "error"],
+                              "additionalProperties": false
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "stories",
+                        "weather",
+                        "electricity",
+                        "portfolio",
+                        "forecast",
+                        "agenda"
+                      ],
+                      "additionalProperties": false
+                    },
                     "date": {
                       "type": "string",
                       "format": "date",
@@ -42982,7 +45176,7 @@
                     },
                     "stale": { "type": "boolean" }
                   },
-                  "required": ["date", "content", "createdAt", "updatedAt", "stale"],
+                  "required": ["sections", "date", "content", "createdAt", "updatedAt", "stale"],
                   "additionalProperties": false
                 }
               }
@@ -43730,6 +45924,75 @@
                   "$schema": "https://json-schema.org/draft/2020-12/schema",
                   "type": "object",
                   "properties": {
+                    "jobs": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": { "type": "string" },
+                          "lastSuccessfulAt": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "format": "date-time",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                              },
+                              { "type": "null" }
+                            ]
+                          }
+                        },
+                        "required": ["name", "lastSuccessfulAt"],
+                        "additionalProperties": false
+                      }
+                    },
+                    "forecast": {
+                      "type": "object",
+                      "properties": {
+                        "configured": { "type": "boolean" },
+                        "available": { "type": "boolean" },
+                        "lastError": { "type": ["string", "null"] },
+                        "checkedAt": {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                        }
+                      },
+                      "required": ["configured", "available", "lastError", "checkedAt"],
+                      "additionalProperties": false
+                    },
+                    "integrations": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": { "type": "string" },
+                          "enabled": { "type": "boolean" },
+                          "missing": { "type": "array", "items": { "type": "string" } }
+                        },
+                        "required": ["id", "enabled", "missing"],
+                        "additionalProperties": false
+                      }
+                    },
+                    "readiness": {
+                      "type": "object",
+                      "properties": {
+                        "ready": { "type": "boolean" },
+                        "draining": { "type": "boolean" },
+                        "reason": { "type": "string" },
+                        "checkedAt": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "format": "date-time",
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            },
+                            { "type": "null" }
+                          ]
+                        }
+                      },
+                      "required": ["ready", "draining", "reason", "checkedAt"],
+                      "additionalProperties": false
+                    },
                     "dataSources": {
                       "type": "array",
                       "items": {
@@ -43815,6 +46078,10 @@
                     }
                   },
                   "required": [
+                    "jobs",
+                    "forecast",
+                    "integrations",
+                    "readiness",
                     "dataSources",
                     "mode",
                     "jobsEnabled",
@@ -43836,6 +46103,75 @@
                   "$schema": "https://json-schema.org/draft/2020-12/schema",
                   "type": "object",
                   "properties": {
+                    "jobs": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": { "type": "string" },
+                          "lastSuccessfulAt": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "format": "date-time",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                              },
+                              { "type": "null" }
+                            ]
+                          }
+                        },
+                        "required": ["name", "lastSuccessfulAt"],
+                        "additionalProperties": false
+                      }
+                    },
+                    "forecast": {
+                      "type": "object",
+                      "properties": {
+                        "configured": { "type": "boolean" },
+                        "available": { "type": "boolean" },
+                        "lastError": { "type": ["string", "null"] },
+                        "checkedAt": {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                        }
+                      },
+                      "required": ["configured", "available", "lastError", "checkedAt"],
+                      "additionalProperties": false
+                    },
+                    "integrations": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": { "type": "string" },
+                          "enabled": { "type": "boolean" },
+                          "missing": { "type": "array", "items": { "type": "string" } }
+                        },
+                        "required": ["id", "enabled", "missing"],
+                        "additionalProperties": false
+                      }
+                    },
+                    "readiness": {
+                      "type": "object",
+                      "properties": {
+                        "ready": { "type": "boolean" },
+                        "draining": { "type": "boolean" },
+                        "reason": { "type": "string" },
+                        "checkedAt": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "format": "date-time",
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            },
+                            { "type": "null" }
+                          ]
+                        }
+                      },
+                      "required": ["ready", "draining", "reason", "checkedAt"],
+                      "additionalProperties": false
+                    },
                     "dataSources": {
                       "type": "array",
                       "items": {
@@ -43921,6 +46257,10 @@
                     }
                   },
                   "required": [
+                    "jobs",
+                    "forecast",
+                    "integrations",
+                    "readiness",
                     "dataSources",
                     "mode",
                     "jobsEnabled",
@@ -43988,7 +46328,51 @@
                   "type": "object",
                   "properties": {
                     "status": { "type": "string", "const": "not-ready" },
-                    "reason": { "type": "string", "enum": ["starting", "draining", "database"] }
+                    "reason": {
+                      "type": "string",
+                      "enum": ["starting", "draining", "database", "migrations"]
+                    }
+                  },
+                  "required": ["status", "reason"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health/ready": {
+      "get": {
+        "summary": "Database readiness and drain state",
+        "responses": {
+          "200": {
+            "description": "Ready",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": { "status": { "type": "string", "const": "ready" } },
+                  "required": ["status"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Starting, draining or database unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "status": { "type": "string", "const": "not-ready" },
+                    "reason": {
+                      "type": "string",
+                      "enum": ["starting", "draining", "database", "migrations"]
+                    }
                   },
                   "required": ["status", "reason"],
                   "additionalProperties": false

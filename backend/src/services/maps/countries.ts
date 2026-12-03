@@ -203,8 +203,8 @@ export async function countryPage(iso: string, userId?: string, requestedLanguag
     extra = extras.find((item) => item.iso2 === country.iso2)!,
     now = new Date().toISOString(),
     language = requestedLanguage ?? (userId ? (await getPreferences(userId)).language : 'et');
-  await recordSource('country-reference', true);
-  const [wb, trade, advisory, weather, fx, events, capitalCity] = await Promise.all([
+  await recordSource('country-reference', true).catch(() => undefined);
+  const results = await Promise.allSettled([
     worldBank(country.iso2),
     tradeWithEstonia(country.iso2),
     travelAdvisory(country.iso2, country.nameEt),
@@ -220,6 +220,14 @@ export async function countryPage(iso: string, userId?: string, requestedLanguag
       orderBy: { population: 'desc' },
     }),
   ]);
+  const unavailable = { data: null, available: false, updatedAt: now, stale: true };
+  const wb = results[0].status === 'fulfilled' ? results[0].value : unavailable;
+  const trade = results[1].status === 'fulfilled' ? results[1].value : unavailable;
+  const advisory = results[2].status === 'fulfilled' ? results[2].value : unavailable;
+  const weather = results[3].status === 'fulfilled' ? results[3].value : unavailable;
+  const fx = results[4].status === 'fulfilled' ? results[4].value : unavailable;
+  const events = results[5].status === 'fulfilled' ? results[5].value : [];
+  const capitalCity = results[6].status === 'fulfilled' ? results[6].value : null;
   const meta = <T>(result: {
     data: T | null;
     available: boolean;
@@ -261,8 +269,18 @@ export async function countryPage(iso: string, userId?: string, requestedLanguag
     limit: 100,
     current: true,
   });
-  const activeEvents = await Promise.all(events.map((row) => eventById(row.id, userId, language))),
-    newsStale = config.MOCK_MODE ? false : (await feedHealth()).stale;
+  const eventResults = await Promise.allSettled(
+    events.map((row) => eventById(row.id, userId, language)),
+  );
+  const activeEvents = eventResults.flatMap((result) =>
+      result.status === 'fulfilled' ? [result.value] : [],
+    ),
+    newsStale = config.MOCK_MODE
+      ? false
+      : await feedHealth().then(
+          (health) => health.stale,
+          () => true,
+        );
   const mapStatus = await listLayers(),
     unavailableReasons = [
       ...new Map(
@@ -280,7 +298,7 @@ export async function countryPage(iso: string, userId?: string, requestedLanguag
       fx.stale ||
       newsStale ||
       mapStatus.stale;
-  return {
+  const response = {
     iso2: country.iso2,
     name:
       language === 'et'
@@ -376,6 +394,29 @@ export async function countryPage(iso: string, userId?: string, requestedLanguag
     available,
     updatedAt: now,
     stale,
+  };
+  const { snapshotSection } = await import('../sections.js');
+  return {
+    ...response,
+    sections: {
+      profile: snapshotSection(response.profile, response.profile.stale),
+      indicators: snapshotSection(wb.data ? response.indicators : null, wb.stale),
+      exchangeRate: snapshotSection(
+        rate !== null ? response.exchangeRate : null,
+        response.exchangeRate.stale,
+      ),
+      weather: snapshotSection(weather.data ? response.weather : null, weather.stale),
+      events: snapshotSection(
+        response.events,
+        newsStale || eventResults.some((result) => result.status === 'rejected'),
+      ),
+      layers: snapshotSection(response.layers, response.layers.stale),
+      trade: snapshotSection(trade.data ? response.estonia.trade : null, trade.stale),
+      travelAdvisory: snapshotSection(
+        advisory.data ? response.estonia.travelAdvisory : null,
+        advisory.stale,
+      ),
+    },
   };
 }
 export async function countryTimeline(

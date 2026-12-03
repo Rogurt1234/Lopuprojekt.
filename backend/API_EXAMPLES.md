@@ -6,6 +6,30 @@ Start the real server with `npm run dev`, register using the example request, th
 
 For a display, save `deviceToken` from registration as `DEVICE_TOKEN` in your shell and replace `ID` in device paths with its `deviceId`. The phone uses account cookies to pair and edit settings. Replace code/token/action/scene IDs and the engagement timestamp with fresh values. Tariff creation examples intentionally overlap seeded current rows and return 409; use newly verified values and validity periods to publish a change. The release example needs a real approved HTTPS host, archive size and checksum before it can be accepted. Media is binary WebP, radar tiles are PNG and short links return a 302 Location. For radar, use an advertised tileUrl from /weather/radar and substitute z/x/y within zoom 0–7.
 
+## GET /api/v1/map/basemap
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/map/basemap'
+```
+
+## GET /api/v1/map/style.json
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/map/style.json'
+```
+
+## GET /api/v1/map/world.pmtiles
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/map/world.pmtiles'
+```
+
+## GET /api/v1/map/tiles/:z/:x/:y.mvt
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/map/tiles/Z/X/Y.mvt'
+```
+
 ## GET /api/v1/transport/status
 
 ```sh
@@ -1032,6 +1056,12 @@ curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X DELE
 curl -i -X GET 'http://localhost:3001/api/v1/dashboard'
 ```
 
+## GET /api/v1/health
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/health'
+```
+
 ## GET /api/v1/news
 
 ```sh
@@ -1366,6 +1396,12 @@ curl -i 'http://localhost:3001/live'
 
 ```sh
 curl -i 'http://localhost:3001/ready'
+```
+
+## GET /health/ready
+
+```sh
+curl -i 'http://localhost:3001/health/ready'
 ```
 
 ## GET /api/openapi.json

@@ -304,7 +304,14 @@ for (const endpoint of endpoints) {
   const body = bodies[`${endpoint.method} ${endpoint.path}`];
   markdown += `## ${endpoint.method.toUpperCase()} /api/v1${endpoint.path}\n\n\`\`\`sh\ncurl -i${endpoint.stream ? ' -N' : ''}${auth} -X ${endpoint.method.toUpperCase()}${body ? ` -H 'Content-Type: application/json' --data '${JSON.stringify(body)}'` : ''} 'http://localhost:3001/api/v1${path}'\n\`\`\`\n\n`;
 }
-for (const path of ['/health', '/live', '/ready', '/api/openapi.json', '/api/docs/'])
+for (const path of [
+  '/health',
+  '/live',
+  '/ready',
+  '/health/ready',
+  '/api/openapi.json',
+  '/api/docs/',
+])
   markdown += `## GET ${path}\n\n\`\`\`sh\ncurl -i 'http://localhost:3001${path}'\n\`\`\`\n\n`;
 markdown += `## GET /metrics\n\n\`\`\`sh\ncurl -i -H "Authorization: Bearer $METRICS_TOKEN" 'http://localhost:3001/metrics'\n\`\`\`\n\n`;
 const options = (await resolveConfig('API_EXAMPLES.md')) ?? {};
@@ -313,4 +320,4 @@ await writeFile(
   'openapi.json',
   await format(JSON.stringify(openApiDocument()), { ...options, parser: 'json' }),
 );
-console.log(`Generated ${endpoints.length + 6} endpoint examples and OpenAPI 3.1.`);
+console.log(`Generated ${endpoints.length + 7} endpoint examples and OpenAPI 3.1.`);

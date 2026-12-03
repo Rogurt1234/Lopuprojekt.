@@ -767,6 +767,14 @@ export const endpoints: Endpoint[] = [
     path: '/me/digest/today',
     auth: true,
     response: object({
+      sections: object({
+        stories: sectionSchema,
+        weather: sectionSchema,
+        electricity: sectionSchema,
+        portfolio: sectionSchema,
+        forecast: sectionSchema,
+        agenda: sectionSchema,
+      }),
       date,
       content: digestContentSchema,
       createdAt: timestamp,

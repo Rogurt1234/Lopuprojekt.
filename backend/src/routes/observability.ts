@@ -27,12 +27,10 @@ observabilityRouter.get(['/ready', '/health/ready'], async (_req, res) => {
   }
   try {
     if (!(await checkDatabaseReadiness())) {
-      res
-        .status(503)
-        .json({
-          status: 'not-ready',
-          reason: databaseReadiness.reason === 'MIGRATIONS_PENDING' ? 'migrations' : 'database',
-        });
+      res.status(503).json({
+        status: 'not-ready',
+        reason: databaseReadiness.reason === 'MIGRATIONS_PENDING' ? 'migrations' : 'database',
+      });
       return;
     }
     res.json({ status: 'ready' });

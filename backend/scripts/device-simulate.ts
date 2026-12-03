@@ -31,14 +31,12 @@ let state = await readFile(filename, 'utf8')
   .then((text) => stateSchema.safeParse(JSON.parse(text)))
   .catch(() => null);
 if (!state?.success || state.data.base !== base) {
-  const registered = stateSchema
-    .omit({ base: true })
-    .parse(
-      await call('/devices/register', 'POST', {
-        hardwareSerial: 'dev-simulator-' + randomUUID(),
-        appVersion: '7.1.1',
-      }),
-    );
+  const registered = stateSchema.omit({ base: true }).parse(
+    await call('/devices/register', 'POST', {
+      hardwareSerial: 'dev-simulator-' + randomUUID(),
+      appVersion: '7.1.1',
+    }),
+  );
   const saved = { base, ...registered };
   await mkdir('var', { recursive: true });
   await writeFile(filename, JSON.stringify(saved, null, 2) + '\n', { mode: 0o600 });

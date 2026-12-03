@@ -1,5 +1,30 @@
 # Hommik v10 frontend work
 
+## Availability recovery — all pages
+
+- Start locally with root `npm run setup` once, then `npm run dev:all`. Vite now emits JSON **502 BACKEND_UNREACHABLE** with the Estonian recovery message when the API is offline. Show a connection/retry state and retain the last successful panel; do not redirect this error to login. Optional 503 NOT_CONFIGURED / UPSTREAM_UNAVAILABLE / SERVICE_STARTING / DATABASE_UNAVAILABLE errors affect the relevant data only. Keep the error code and X-Request-ID in diagnostic details.
+- `/health` (also `/api/v1/health`) exposes DB, independent sources/jobs, forecast and missing optional variables; `/health/ready` returns 503 during initialization, migration or database problems. Health failures must not unmount the application. This information belongs in diagnostics/settings, not normal display scenes.
+
+## Dashboard and onboarding — partial sections
+
+- `GET /dashboard` retains layout/city/sources/watchlist and adds `sections` for news, weather, electricity, markets, currency and nameday. Render each `{status:"ok"|"stale",data}` or `{status:"error",error:{code,message}}` independently. Show timestamps on stale observations, with a retry control on errors. Avoid a single full-page loading/error boundary for all sections.
+- `POST /onboarding/preview` adds the same per-section envelope alongside its legacy fields. Country profiles (`GET /countries/:iso2`) and the morning digest (`GET /me/digest/today`) also add section maps while retaining existing projections. Null samples/disabled features must not blank neighbouring panels. Digest portfolio section corresponds to `content.portfolioChangeEur`.
+- `GET /catalog/features` also returns a sections map by panel id. Keep the catalog usable when one sample is missing or unavailable.
+
+## Map — local basemap and unavailable layers
+
+- Load `/api/v1/map/style.json` directly into MapLibre. Its vector tiles are same-origin `/api/v1/map/tiles/{z}/{x}/{y}.mvt`; no external tile server, font or sprite is required. `/map/basemap` supplies attribution, archive/style URLs and zoom bounds; `/map/world.pmtiles` supports ranges for a PMTiles client if desired. Keep **Made with Natural Earth** attribution visible.
+- This bundled map is a coarse world/country-outline map at z0–5, overzoomed for closer views, with no street-level claim. `GET /layers` always returns eleven definitions; render `available:false`, `reason`, and translated `unavailableReasons` without hiding the underlying map. Do not fetch a disabled layer repeatedly.
+
+## Wall display — device-token bootstrap
+
+- `/devices/register` needs no account login. Store its device token privately, then call `/devices/pairing-code`, `/devices/:id/status` and `/stream` with `Authorization: Bearer <deviceToken>`. An unpaired display shows the short code and QR URL, polls status or waits for private `device.paired`, and never opens the account login page. Only the owner's `/devices/pair` claim requires the owner's session.
+- `npm --prefix backend run device:simulate` prints a browser pairing URL and keeps the private token under ignored backend/var. Do not put that token in a browser URL or public logs. The agent/feed refreshes to the new digest section shape automatically.
+
+## Transport — bounded failures and normal empty states
+
+- Stops/departures, national status, ferries, airport and roads answer within a 2.7-second request budget. Retain stale observations with their timestamps; show a section error for a JSON 503. Successful empty ferry/flight lists carry NO_DEPARTURES / NO_FLIGHTS. `roads.iceRoadsReason` distinguishes NO_ACTIVE_ICE_ROADS from UPSTREAM_UNAVAILABLE; seasonal absence is a normal empty state.
+
 ## V10 — account privacy and data controls
 
 - Account settings: download the complete JSON from `GET /me/export`, including its v10 `additionalData` groups; there is no need to render internal record fields. Link the operator's published privacy notice, using PRIVACY.md as the technical inventory.

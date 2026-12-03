@@ -16,6 +16,7 @@ import { forecastSummary, outlookDayText } from './forecast/outlook.js';
 import { describeWeather } from './weather.js';
 import { accountCalendars, displayCalendars, mergedAgenda } from './calendars/agenda.js';
 import { filterDigestStories, digestText } from './digest-presentation.js';
+import { snapshotSection } from './sections.js';
 import { queueNotificationEmail } from './notification-email.js';
 import type { DigestContent } from '../api/schemas.js';
 async function hydrateDigestLocations(value: Prisma.JsonValue): Promise<Prisma.JsonValue> {
@@ -128,6 +129,20 @@ export async function dailyDigest(userId: string, device?: Device) {
   }
   content.text = digestText(content, date, preferences.location.timezone);
   return {
+    sections: {
+      stories: snapshotSection(content.stories, content.unavailable.includes('stories')),
+      weather: snapshotSection(content.weather, content.unavailable.includes('weather')),
+      electricity: snapshotSection(
+        content.electricity,
+        content.unavailable.includes('electricity'),
+      ),
+      portfolio: snapshotSection(
+        content.portfolioChangeEur,
+        content.unavailable.includes('portfolio'),
+      ),
+      forecast: snapshotSection(content.forecast, content.unavailable.includes('forecast')),
+      agenda: snapshotSection(content.agenda, content.unavailable.includes('agenda')),
+    },
     date,
     content,
     createdAt: digest.createdAt.toISOString(),

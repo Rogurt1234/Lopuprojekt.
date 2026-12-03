@@ -38,7 +38,7 @@ export async function deviceFeed(device: Device) {
         select: { revision: true },
       }),
       feedRevision = await deviceFeedRevision(ownerId),
-      cacheKey = `v10-russian:${device.generation}:${settings.revision}:${revision.revision}:${marketPolicyId()}:${feedRevision}`,
+      cacheKey = `v10-resilient:${device.generation}:${settings.revision}:${revision.revision}:${marketPolicyId()}:${feedRevision}`,
       old = await db.devicePlan.findFirst({
         where: {
           deviceId: device.id,

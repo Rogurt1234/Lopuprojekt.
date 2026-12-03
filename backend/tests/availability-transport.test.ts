@@ -9,7 +9,7 @@ const app = createApp();
 afterEach(() => vi.restoreAllMocks());
 it('includes a hanging cookie lookup in the same transport request budget', async () => {
   vi.spyOn(db.session, 'findUnique').mockImplementation(
-    () => new Promise<never>(() => {}) as ReturnType<typeof db.session.findUnique>,
+    () => new Promise<never>(() => {}) as unknown as ReturnType<typeof db.session.findUnique>,
   );
   const started = performance.now();
   await request(app)

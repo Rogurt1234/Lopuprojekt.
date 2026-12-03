@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { sectionSchema } from './availability.js';
 import { additionalExportSchema } from './privacy-types.js';
 import type { Endpoint } from './schemas.js';
 import { strict as o, timestamp as t, layerSchema, bboxSchema } from './v4-types.js';
@@ -73,6 +74,13 @@ export const v6Endpoints: Endpoint[] = [
     path: '/onboarding/preview',
     body: o({ preferences: preferencesPatchSchema }),
     response: o({
+      sections: o({
+        news: sectionSchema,
+        weather: sectionSchema,
+        electricity: sectionSchema,
+        markets: sectionSchema,
+        currency: sectionSchema,
+      }),
       news: o({ items: z.array(articleSchema), available: z.boolean() }),
       weather: json.nullable(),
       currency: o({
@@ -91,6 +99,7 @@ export const v6Endpoints: Endpoint[] = [
     method: 'get',
     path: '/catalog/features',
     response: o({
+      sections: z.record(panelSchema, sectionSchema),
       features: z.array(
         o({
           id: panelSchema,

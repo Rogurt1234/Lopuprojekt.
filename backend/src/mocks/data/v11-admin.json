@@ -26,7 +26,8 @@
       "freeDiskBytes": 8000000000,
       "wifiSignalDbm": -52,
       "currentScene": null,
-      "lastError": null
+      "lastError": null,
+      "agentVersion": "7.2.0"
     },
     "displaySettings": {
       "orientation": "portrait",
@@ -228,7 +229,8 @@
           "freeDiskBytes": 8000000000,
           "wifiSignalDbm": -52,
           "currentScene": null,
-          "lastError": null
+          "lastError": null,
+          "agentVersion": "7.2.0"
         },
         "displaySettings": {
           "orientation": "portrait",
@@ -462,7 +464,10 @@
           "name_et": "Elektrihinna prognoos",
           "name_en": "Electricity forecast",
           "name_ru": "Прогноз цены электроэнергии",
-          "prerequisites": ["FORECAST_ENABLED", "FORECAST_SERVICE_URL"]
+          "prerequisites": [
+            "FORECAST_ENABLED",
+            "FORECAST_SERVICE_URL"
+          ]
         }
       ],
       "environment": "development",

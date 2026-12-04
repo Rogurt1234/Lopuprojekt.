@@ -1,4 +1,41 @@
-# Hommik API contract v25
+# Hommik API contract v26
+
+## Frontend readiness: generated OpenAPI and examples (specified first)
+
+OpenAPI3.1 at GET /api/openapi.json is the machine-readable contract. Its schemas are generated from the same Zod registry that validates requests and successful JSON responses. CONTRACT.md records version decisions and behavior; backend/openapi.json is the checked-in generated artifact. Existing /api/v1 business response shapes and authentication behavior stay at their documented versions. This revision adds documentation metadata and coverage checks, not a second implementation of business DTOs.
+
+GET /api/openapi.json has no query or authentication. It returns200 application/json with a valid OpenAPI3.1 document: {openapi:"3.1.0",info:{title:"Hommik API",version:"26.0.0"},servers:[{url:"/"}],components:{schemas:Record<string,JSONSchema2020_12>,securitySchemes:Record<string,SecurityScheme>},paths:Record<absolutePath,PathItem>,"x-hommik-sse":StreamCatalog}. PathItem, Operation, Response and SecurityScheme use their OpenAPI3.1 definitions. Every owned HTTP route, including this document, operational health/metrics and all admin/device/integration routes, is included. Swagger UI and its third-party static assets remain the presentation of this document at /api/docs/.
+
+Every operation has a unique stable operationId, request/parameter examples where applicable, a success response example or an explicit binary/redirect/empty-response example, and standard JSON error schemas/examples. Examples are illustrative development values, never provider observations, credentials or a real-server data fallback. Dated examples are fixed for reproducible generation; replace event timestamps and real identifiers when exercising freshness-sensitive writes. An example signature illustrates its shape and cannot authorize a webhook. Cross-field Zod refinements remain enforced by the server and example tests even when JSON Schema cannot express them.
+
+```ts
+StreamCatalog = {
+  path: "/api/v1/stream",
+  heartbeatSeconds: 25,
+  cursor: {
+    header: "Last-Event-ID",
+    query: "lastEventId",
+    pattern: "^\\d{1,10}$",
+    expiredStatus: 409,
+    expiredCode: "STREAM_CURSOR_EXPIRED",
+  },
+  events: Record<
+    StreamEventName,
+    {
+      payload: { $ref: string };
+      example: unknown;
+      delivery: "durable" | "volatile";
+      audience: "public" | "user" | "device";
+    }
+  >,
+};
+```
+
+The21 event names are device.broadcast, notification.unread, electricity.forecast.updated, positions.updated, device.feed.updated, device.paired, device.unpaired, device.settings, device.action, device.home.updated, home.updated, automation.updated, household.updated, device.household.updated, calendar.updated, device.agenda.updated, alert.triggered, event.breaking, event.updated, price.tick and electricity.published. Each payload has a named component schema generated from streamSchemas; exact examples are in backend/src/api/examples.json. positions.updated is volatile and may have no durable id. Heartbeats are SSE comments. Durable ids resume strictly after the acknowledged id; expired/unknown history returns409 STREAM_CURSOR_EXPIRED. After refreshing snapshots, reconnect without the expired cursor. Keep cursors scoped to authentication and subscription filters; close streams on logout, ownership changes or device unpairing. Existing symbols/bbox/zoom filtering and private recipient/generation checks remain authoritative.
+
+CI compares the mounted Express routes with the generated document, rejects unknown mounts, missing operations and duplicate operationIds, validates every published example against its runtime Zod schema, resolves OpenAPI references, checks response enforcement and fails on generated artifact drift. Empty/redirect/binary responses are explicitly classified rather than represented as JSON. The shared generated client will consume this artifact; it must not maintain handwritten response interfaces.
+
+Exact documentation/mock examples are committed in backend/src/api/examples.json before this revision's generator implementation. Production data handlers never import this file. The OpenAPI document may publish examples as documentation; only explicit non-production mock/scenario tooling may use them as endpoint responses.
 
 Operational correction: ranked-news invalidation uses a transactionally updated, matching-origin shared revision token instead of updating every stored ranking row. Feed ingestion, clustering and curation advance it inside their existing transactions; ranked fingerprints/cursors include the token. This removes PostgreSQL bulk-update lock cycles while preserving immediate CURSOR_EXPIRED behavior after a committed news change. Rolled-back changes do not advance the revision. Existing JSON shapes, source/topic filters, ranking weights, chronological cursors and endpoint set are unchanged; old ranked cursors refresh through the existing400 flow. The control cache contains no user ids or article text and is never read across real/mock origins.
 

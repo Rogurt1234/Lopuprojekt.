@@ -1,0 +1,6270 @@
+{
+  "version": 26,
+  "notice": "Illustrative documentation and explicit development fixtures, not upstream observations. Never a real-data fallback.",
+  "responses": {
+    "GET /me/feature-flags": {
+      "flags": [],
+      "environment": "example",
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /devices/:id/feature-flags": {
+      "flags": [],
+      "environment": "example",
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /admin/feature-flags/evaluate": {
+      "decision": {
+        "key": "example",
+        "enabled": false,
+        "available": false,
+        "reason": null,
+        "matchedScope": null,
+        "revision": null
+      },
+      "environment": "example",
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /admin/data-quality": {
+      "sources": [],
+      "windowHours": 0,
+      "policy": {
+        "baselineDays": 7,
+        "minimumBaselineHours": 24,
+        "minimumBaselineSamples": 12,
+        "silentHours": 3,
+        "floodMultiplier": 5,
+        "floodMinimumItems": 20,
+        "parseErrorThreshold": 0.2,
+        "duplicateThreshold": 0.8,
+        "sampleRetentionDays": 14,
+        "alertRetentionDays": 90,
+        "spotEurMwh": {
+          "min": -1000,
+          "max": 10000
+        },
+        "temperatureC": {
+          "min": -100,
+          "max": 65
+        },
+        "windMs": {
+          "min": 0,
+          "max": 150
+        }
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /admin/data-quality/alerts": {
+      "alerts": [],
+      "nextCursor": null,
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "POST /admin/data-quality/alerts/:id/ack": {
+      "alert": {
+        "id": "example",
+        "sourceId": "example",
+        "code": "silent",
+        "severity": "warning",
+        "text": {
+          "et": "example",
+          "en": "example",
+          "ru": "example"
+        },
+        "openedAt": "2026-12-04T05:30:00.000Z",
+        "lastSeenAt": "2026-12-04T05:30:00.000Z",
+        "acknowledgedAt": null,
+        "resolvedAt": null
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "POST /me/feedback": {
+      "feedback": {
+        "id": "example",
+        "reporterKind": "user",
+        "itemType": "article",
+        "itemId": "example",
+        "issue": "category",
+        "comment": "example",
+        "context": {
+          "title": null,
+          "sourceId": null,
+          "expectedCategory": null,
+          "expectedCountry": null,
+          "expectedPriceCentsKwh": null
+        },
+        "status": "open",
+        "createdAt": "2026-12-04T05:30:00.000Z",
+        "updatedAt": "2026-12-04T05:30:00.000Z"
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /me/feedback": {
+      "items": [],
+      "nextCursor": null,
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "POST /devices/:id/feedback": {
+      "feedback": {
+        "id": "example",
+        "reporterKind": "user",
+        "itemType": "article",
+        "itemId": "example",
+        "issue": "category",
+        "comment": "example",
+        "context": {
+          "title": null,
+          "sourceId": null,
+          "expectedCategory": null,
+          "expectedCountry": null,
+          "expectedPriceCentsKwh": null
+        },
+        "status": "open",
+        "createdAt": "2026-12-04T05:30:00.000Z",
+        "updatedAt": "2026-12-04T05:30:00.000Z"
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "PUT /admin/feedback/:id/label": {
+      "example": null,
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /admin/classifier-examples": {
+      "examples": [],
+      "nextCursor": null,
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /me/analytics-settings": {
+      "enabled": false,
+      "available": false,
+      "reason": null,
+      "notice": {
+        "et": "example",
+        "en": "example",
+        "ru": "example"
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "PUT /me/analytics-settings": {
+      "enabled": false,
+      "available": false,
+      "reason": null,
+      "notice": {
+        "et": "example",
+        "en": "example",
+        "ru": "example"
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /devices/:id/analytics-settings": {
+      "enabled": false,
+      "available": false,
+      "reason": null,
+      "notice": {
+        "et": "example",
+        "en": "example",
+        "ru": "example"
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false,
+      "generation": 0
+    },
+    "POST /analytics/events": {
+      "accepted": 0,
+      "ignored": 0,
+      "duplicate": false,
+      "available": false,
+      "reason": null,
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "POST /devices/:id/analytics/events": {
+      "accepted": 0,
+      "ignored": 0,
+      "duplicate": false,
+      "available": false,
+      "reason": null,
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /admin/analytics": {
+      "from": "2026-12-04",
+      "to": "2026-12-04",
+      "timezone": "Europe/Tallinn",
+      "days": [],
+      "features": [],
+      "scenes": [],
+      "totals": {
+        "sceneViews": 0,
+        "taps": 0,
+        "skips": 0,
+        "qrScans": 0,
+        "featureUses": 0
+      },
+      "storage": "daily_aggregates",
+      "retentionMonths": 13,
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /me/email-settings": {
+      "categories": {
+        "digest": false,
+        "alerts": false,
+        "invites": false,
+        "weeklyRecap": false
+      },
+      "suppressed": false,
+      "available": false,
+      "reason": null,
+      "notice": {
+        "et": "example",
+        "en": "example",
+        "ru": "example"
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "PUT /me/email-settings": {
+      "categories": {
+        "digest": false,
+        "alerts": false,
+        "invites": false,
+        "weeklyRecap": false
+      },
+      "suppressed": false,
+      "available": false,
+      "reason": null,
+      "notice": {
+        "et": "example",
+        "en": "example",
+        "ru": "example"
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /email/unsubscribe": {
+      "category": "digest",
+      "canUnsubscribe": true,
+      "notice": {
+        "et": "example",
+        "en": "example",
+        "ru": "example"
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "POST /email/unsubscribe": {
+      "category": "digest",
+      "unsubscribed": true,
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "POST /email/bounces": {
+      "accepted": false,
+      "duplicate": false,
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /admin/email/deliveries": {
+      "items": [],
+      "nextCursor": null,
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /admin/email/suppressions": {
+      "items": [],
+      "nextCursor": null,
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /me/push-settings": {
+      "categories": {
+        "electricity": false,
+        "world": false,
+        "transport": false,
+        "calendar": false,
+        "household": false,
+        "automation": false,
+        "forecast": false,
+        "digest": false,
+        "system": false
+      },
+      "quietHours": {
+        "from": "07:30",
+        "to": "07:30"
+      },
+      "timezone": "Europe/Tallinn",
+      "vapidPublicKey": null,
+      "available": false,
+      "reason": null,
+      "notice": {
+        "et": "example",
+        "en": "example",
+        "ru": "example"
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "PUT /me/push-settings": {
+      "categories": {
+        "electricity": false,
+        "world": false,
+        "transport": false,
+        "calendar": false,
+        "household": false,
+        "automation": false,
+        "forecast": false,
+        "digest": false,
+        "system": false
+      },
+      "quietHours": {
+        "from": "07:30",
+        "to": "07:30"
+      },
+      "timezone": "Europe/Tallinn",
+      "vapidPublicKey": null,
+      "available": false,
+      "reason": null,
+      "notice": {
+        "et": "example",
+        "en": "example",
+        "ru": "example"
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /me/push-subscriptions": {
+      "subscriptions": [],
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /admin/experiments": {
+      "experiments": [],
+      "nextCursor": null,
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "POST /admin/experiments": {
+      "experiment": {
+        "key": "news-weather-order",
+        "title": {
+          "et": "Uudiste ja ilma järjekord",
+          "en": "News and weather order",
+          "ru": "Порядок новостей и погоды"
+        },
+        "unit": "device",
+        "kind": "scene_order",
+        "conversion": "tap",
+        "startsAt": "2026-12-01T00:00:00.000Z",
+        "endsAt": "2026-12-20T00:00:00.000Z",
+        "variants": [
+          {
+            "id": "a",
+            "weightBps": 5000,
+            "sceneOrder": ["news", "weather", "electricity"],
+            "durationSec": null
+          },
+          {
+            "id": "b",
+            "weightBps": 5000,
+            "sceneOrder": ["weather", "news", "electricity"],
+            "durationSec": null
+          }
+        ],
+        "id": "fixture-experiment-order",
+        "status": "draft",
+        "active": false,
+        "revision": 1,
+        "createdAt": "2026-12-01T00:00:00.000Z",
+        "updatedAt": "2026-12-04T00:00:00.000Z"
+      },
+      "updatedAt": "2026-12-04T00:00:00.000Z",
+      "stale": false
+    },
+    "PATCH /admin/experiments/:id": {
+      "experiment": {
+        "key": "news-weather-order",
+        "title": {
+          "et": "Uudiste ja ilma järjekord",
+          "en": "News and weather order",
+          "ru": "Порядок новостей и погоды"
+        },
+        "unit": "device",
+        "kind": "scene_order",
+        "conversion": "tap",
+        "startsAt": "2026-12-01T00:00:00.000Z",
+        "endsAt": "2026-12-20T00:00:00.000Z",
+        "variants": [
+          {
+            "id": "a",
+            "weightBps": 5000,
+            "sceneOrder": ["news", "weather", "electricity"],
+            "durationSec": null
+          },
+          {
+            "id": "b",
+            "weightBps": 5000,
+            "sceneOrder": ["weather", "news", "electricity"],
+            "durationSec": null
+          }
+        ],
+        "id": "fixture-experiment-order",
+        "status": "draft",
+        "active": false,
+        "revision": 1,
+        "createdAt": "2026-12-01T00:00:00.000Z",
+        "updatedAt": "2026-12-04T00:00:00.000Z"
+      },
+      "updatedAt": "2026-12-04T00:00:00.000Z",
+      "stale": false
+    },
+    "GET /admin/experiments/:id/results": {
+      "experiment": {
+        "key": "news-weather-order",
+        "title": {
+          "et": "Uudiste ja ilma järjekord",
+          "en": "News and weather order",
+          "ru": "Порядок новостей и погоды"
+        },
+        "unit": "device",
+        "kind": "scene_order",
+        "conversion": "tap",
+        "startsAt": "2026-12-01T00:00:00.000Z",
+        "endsAt": "2026-12-20T00:00:00.000Z",
+        "variants": [
+          {
+            "id": "a",
+            "weightBps": 5000,
+            "sceneOrder": ["news", "weather", "electricity"],
+            "durationSec": null
+          },
+          {
+            "id": "b",
+            "weightBps": 5000,
+            "sceneOrder": ["weather", "news", "electricity"],
+            "durationSec": null
+          }
+        ],
+        "id": "fixture-experiment-order",
+        "status": "running",
+        "active": true,
+        "revision": 2,
+        "createdAt": "2026-12-01T00:00:00.000Z",
+        "updatedAt": "2026-12-04T00:00:00.000Z"
+      },
+      "from": "2026-12-01",
+      "to": "2026-12-04",
+      "timezone": "UTC",
+      "unit": "subject_day",
+      "variants": [
+        {
+          "variantId": "a",
+          "exposures": 0,
+          "conversions": 0,
+          "conversionRate": null,
+          "confidence95": null,
+          "sufficientSample": false
+        },
+        {
+          "variantId": "b",
+          "exposures": 0,
+          "conversions": 0,
+          "conversionRate": null,
+          "confidence95": null,
+          "sufficientSample": false
+        }
+      ],
+      "days": [],
+      "confidenceMethod": "wilson_95_descriptive",
+      "notice": {
+        "et": "Katsetes loendatakse nõusolekul koondatud kasutuspäevi. Usaldusvahemikud on kirjeldavad ega tõesta põhjuslikku mõju.",
+        "en": "Consented experiments count aggregate subject-days. Confidence intervals are descriptive and do not establish causal effects.",
+        "ru": "С согласия учитываются сводные дни участия. Доверительные интервалы описательные и не доказывают причинный эффект."
+      },
+      "updatedAt": "2026-12-04T00:00:00.000Z",
+      "stale": false
+    },
+    "GET /me/experiments": {
+      "assignments": [],
+      "available": false,
+      "reason": null,
+      "notice": {
+        "et": "example",
+        "en": "example",
+        "ru": "example"
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "POST /me/experiments/:id/events": {
+      "counted": false,
+      "duplicate": false,
+      "available": false,
+      "reason": null,
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /devices/:id/experiments": {
+      "assignments": [],
+      "available": false,
+      "reason": null,
+      "notice": {
+        "et": "example",
+        "en": "example",
+        "ru": "example"
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false,
+      "generation": 0
+    },
+    "POST /devices/:id/experiments/:experimentId/events": {
+      "counted": false,
+      "duplicate": false,
+      "available": false,
+      "reason": null,
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /releases": {
+      "releases": [],
+      "nextCursor": null,
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "POST /admin/releases": {
+      "release": {
+        "version": "1.0.0",
+        "channel": "stable",
+        "title": {
+          "et": "example",
+          "en": "example",
+          "ru": "example"
+        },
+        "notes": {
+          "et": ["example"],
+          "en": ["example"],
+          "ru": ["example"]
+        },
+        "publishedAt": "2026-12-04T05:30:00.000Z",
+        "id": "example"
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /devices/:id/releases": {
+      "releases": [],
+      "version": "1.0.0",
+      "channel": "stable",
+      "generation": 0,
+      "available": false,
+      "reason": null,
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /news/:id/translation": {
+      "articleId": "example",
+      "original": {
+        "title": "example",
+        "summary": "example",
+        "language": null
+      },
+      "targetLanguage": "et",
+      "translation": null,
+      "available": false,
+      "reason": null,
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false,
+      "notice": {
+        "et": "example",
+        "en": "example",
+        "ru": "example"
+      }
+    },
+    "POST /news/translations": {
+      "items": [],
+      "notFound": [],
+      "notice": {
+        "et": "example",
+        "en": "example",
+        "ru": "example"
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "POST /devices/:id/translations": {
+      "items": [],
+      "notFound": [],
+      "notice": {
+        "et": "example",
+        "en": "example",
+        "ru": "example"
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false,
+      "generation": 0
+    },
+    "GET /events/:id/briefing/audio": {
+      "kind": "event",
+      "contextId": "example",
+      "language": "et",
+      "text": "example",
+      "segments": [],
+      "audio": null,
+      "available": false,
+      "reason": null,
+      "fallback": {
+        "available": false,
+        "language": "et-EE"
+      },
+      "notice": {
+        "et": "example",
+        "en": "example",
+        "ru": "example"
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /me/digest/today/audio": {
+      "kind": "event",
+      "contextId": "example",
+      "language": "et",
+      "text": "example",
+      "segments": [],
+      "audio": null,
+      "available": false,
+      "reason": null,
+      "fallback": {
+        "available": false,
+        "language": "et-EE"
+      },
+      "notice": {
+        "et": "example",
+        "en": "example",
+        "ru": "example"
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "POST /devices/:id/narration": {
+      "kind": "event",
+      "contextId": "example",
+      "language": "et",
+      "text": "example",
+      "segments": [],
+      "audio": null,
+      "available": false,
+      "reason": null,
+      "fallback": {
+        "available": false,
+        "language": "et-EE"
+      },
+      "notice": {
+        "et": "example",
+        "en": "example",
+        "ru": "example"
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false,
+      "generation": 0
+    },
+    "GET /news/stories/:id/coverage": {
+      "storyId": "example",
+      "title": "example",
+      "outletCount": 1,
+      "articleCount": 1,
+      "firstReportedAt": "2026-12-04T05:30:00.000Z",
+      "latestReportedAt": "2026-12-04T05:30:00.000Z",
+      "outlets": [
+        {
+          "id": "example",
+          "name": "example",
+          "sourceIds": [],
+          "sourceNames": [],
+          "countryIso2": null,
+          "region": "estonia",
+          "firstReportedAt": "2026-12-04T05:30:00.000Z",
+          "firstReportedEstimated": false,
+          "firstObservedAt": "2026-12-04T05:30:00.000Z",
+          "articleCount": 1,
+          "headlines": [
+            {
+              "articleId": "example",
+              "title": "example",
+              "url": "https://example.com/hommik",
+              "sourceId": "example",
+              "sourceName": "example",
+              "language": null,
+              "publishedAt": "2026-12-04T05:30:00.000Z",
+              "publishedAtEstimated": false,
+              "firstSeenAt": "2026-12-04T05:30:00.000Z"
+            }
+          ],
+          "headlinesTruncated": false
+        }
+      ],
+      "regions": [
+        {
+          "id": "estonia",
+          "name": {
+            "et": "example",
+            "en": "example",
+            "ru": "example"
+          },
+          "outletCount": 1,
+          "outletIds": ["example"]
+        }
+      ],
+      "notice": {
+        "et": "example",
+        "en": "example",
+        "ru": "example"
+      },
+      "attribution": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries",
+        "license": "ODbL-1.0",
+        "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+        "dataUrl": "/api/v1/reference/coverage-regions"
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "POST /devices/:id/coverage": {
+      "storyId": "example",
+      "title": "example",
+      "outletCount": 1,
+      "articleCount": 1,
+      "firstReportedAt": "2026-12-04T05:30:00.000Z",
+      "latestReportedAt": "2026-12-04T05:30:00.000Z",
+      "outlets": [
+        {
+          "id": "example",
+          "name": "example",
+          "sourceIds": [],
+          "sourceNames": [],
+          "countryIso2": null,
+          "region": "estonia",
+          "firstReportedAt": "2026-12-04T05:30:00.000Z",
+          "firstReportedEstimated": false,
+          "firstObservedAt": "2026-12-04T05:30:00.000Z",
+          "articleCount": 1,
+          "headlines": [
+            {
+              "articleId": "example",
+              "title": "example",
+              "url": "https://example.com/hommik",
+              "sourceId": "example",
+              "sourceName": "example",
+              "language": null,
+              "publishedAt": "2026-12-04T05:30:00.000Z",
+              "publishedAtEstimated": false,
+              "firstSeenAt": "2026-12-04T05:30:00.000Z"
+            }
+          ],
+          "headlinesTruncated": false
+        }
+      ],
+      "regions": [
+        {
+          "id": "estonia",
+          "name": {
+            "et": "example",
+            "en": "example",
+            "ru": "example"
+          },
+          "outletCount": 1,
+          "outletIds": ["example"]
+        }
+      ],
+      "notice": {
+        "et": "example",
+        "en": "example",
+        "ru": "example"
+      },
+      "attribution": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries",
+        "license": "ODbL-1.0",
+        "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+        "dataUrl": "/api/v1/reference/coverage-regions"
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false,
+      "generation": 0
+    },
+    "GET /reference/coverage-regions": {
+      "version": 1,
+      "mappings": [],
+      "attribution": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries",
+        "license": "ODbL-1.0",
+        "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+        "dataUrl": "/api/v1/reference/coverage-regions"
+      },
+      "sourceSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /news/stories/:id/summary": {
+      "storyId": "fixture-summary-story",
+      "title": "Tallinn harbour terminal reopens after Friday safety inspection",
+      "mode": "extractive",
+      "algorithm": "rss-mmr-2",
+      "outletCount": 3,
+      "candidateOutlets": 3,
+      "selectedOutlets": 3,
+      "sentences": [
+        {
+          "articleId": "fixture-summary-a",
+          "outletId": "fixture-summary-a",
+          "sourceId": "fixture-summary-a",
+          "sourceName": "Näidisväljaanne A",
+          "url": "https://example.invalid/summary-0",
+          "language": "en",
+          "publishedAt": "2026-12-04T08:00:00.000Z",
+          "text": "The harbour opened three sheltered waiting rooms after the safety inspection.",
+          "start": 0,
+          "end": 77
+        },
+        {
+          "articleId": "fixture-summary-b",
+          "outletId": "fixture-summary-b",
+          "sourceId": "fixture-summary-b",
+          "sourceName": "Example outlet B",
+          "url": "https://example.invalid/summary-1",
+          "language": "en",
+          "publishedAt": "2026-12-04T08:01:00.000Z",
+          "text": "Ferry passengers were asked to check revised departure times before travelling.",
+          "start": 0,
+          "end": 79
+        },
+        {
+          "articleId": "fixture-summary-c",
+          "outletId": "fixture-summary-c",
+          "sourceId": "fixture-summary-c",
+          "sourceName": "Пример издания В",
+          "url": "https://example.invalid/summary-2",
+          "language": "en",
+          "publishedAt": "2026-12-04T08:02:00.000Z",
+          "text": "Inspectors checked the northern pier and found no damage to its concrete supports.",
+          "start": 0,
+          "end": 82
+        }
+      ],
+      "text": "The harbour opened three sheltered waiting rooms after the safety inspection. Ferry passengers were asked to check revised departure times before travelling. Inspectors checked the northern pier and found no damage to its concrete supports.",
+      "available": true,
+      "reason": null,
+      "selectionTruncated": false,
+      "notice": {
+        "et": "Valik koosneb muutmata RSS-lausetest. Allikad võivad eksida; eri keelte kordusi ei pruugi leksikaalne meetod tuvastada. Loe seotud originaale.",
+        "en": "This selection contains unchanged RSS sentences. Sources can be mistaken; lexical selection may miss repetition across languages. Read the linked originals.",
+        "ru": "Подборка состоит из неизменённых предложений RSS. Источники могут ошибаться; лексический метод может не выявить повторы на разных языках. Читайте оригиналы по ссылкам."
+      },
+      "updatedAt": "2026-12-04T08:10:00.000Z",
+      "stale": false
+    },
+    "POST /devices/:id/story-summary": {
+      "storyId": "fixture-summary-story",
+      "title": "Tallinn harbour terminal reopens after Friday safety inspection",
+      "mode": "extractive",
+      "algorithm": "rss-mmr-2",
+      "outletCount": 3,
+      "candidateOutlets": 3,
+      "selectedOutlets": 3,
+      "sentences": [
+        {
+          "articleId": "fixture-summary-a",
+          "outletId": "fixture-summary-a",
+          "sourceId": "fixture-summary-a",
+          "sourceName": "Näidisväljaanne A",
+          "url": "https://example.invalid/summary-0",
+          "language": "en",
+          "publishedAt": "2026-12-04T08:00:00.000Z",
+          "text": "The harbour opened three sheltered waiting rooms after the safety inspection.",
+          "start": 0,
+          "end": 77
+        },
+        {
+          "articleId": "fixture-summary-b",
+          "outletId": "fixture-summary-b",
+          "sourceId": "fixture-summary-b",
+          "sourceName": "Example outlet B",
+          "url": "https://example.invalid/summary-1",
+          "language": "en",
+          "publishedAt": "2026-12-04T08:01:00.000Z",
+          "text": "Ferry passengers were asked to check revised departure times before travelling.",
+          "start": 0,
+          "end": 79
+        },
+        {
+          "articleId": "fixture-summary-c",
+          "outletId": "fixture-summary-c",
+          "sourceId": "fixture-summary-c",
+          "sourceName": "Пример издания В",
+          "url": "https://example.invalid/summary-2",
+          "language": "en",
+          "publishedAt": "2026-12-04T08:02:00.000Z",
+          "text": "Inspectors checked the northern pier and found no damage to its concrete supports.",
+          "start": 0,
+          "end": 82
+        }
+      ],
+      "text": "The harbour opened three sheltered waiting rooms after the safety inspection. Ferry passengers were asked to check revised departure times before travelling. Inspectors checked the northern pier and found no damage to its concrete supports.",
+      "available": true,
+      "reason": null,
+      "selectionTruncated": false,
+      "notice": {
+        "et": "Valik koosneb muutmata RSS-lausetest. Allikad võivad eksida; eri keelte kordusi ei pruugi leksikaalne meetod tuvastada. Loe seotud originaale.",
+        "en": "This selection contains unchanged RSS sentences. Sources can be mistaken; lexical selection may miss repetition across languages. Read the linked originals.",
+        "ru": "Подборка состоит из неизменённых предложений RSS. Источники могут ошибаться; лексический метод может не выявить повторы на разных языках. Читайте оригиналы по ссылкам."
+      },
+      "updatedAt": "2026-12-04T08:10:00.000Z",
+      "stale": false,
+      "generation": 1
+    },
+    "GET /reference/official-sources": {
+      "label": {
+        "et": "example",
+        "en": "example",
+        "ru": "example"
+      },
+      "notice": {
+        "et": "example",
+        "en": "example",
+        "ru": "example"
+      },
+      "sources": [],
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /admin/classifiers/status": {
+      "enabled": false,
+      "available": false,
+      "reason": null,
+      "reasonText": null,
+      "models": [
+        {
+          "kind": "category",
+          "available": false,
+          "reason": null,
+          "reasonText": null,
+          "version": null,
+          "ruleCount": 0,
+          "trainedAt": null,
+          "accuracy": null
+        },
+        {
+          "kind": "location",
+          "available": false,
+          "reason": null,
+          "reasonText": null,
+          "version": null,
+          "ruleCount": 0,
+          "trainedAt": null,
+          "accuracy": null
+        }
+      ],
+      "data": {
+        "reviewed": 0,
+        "scanned": 0,
+        "current": 0,
+        "truncated": false
+      },
+      "schedule": {
+        "cron": "0 4 * * 1",
+        "timezone": "Europe/Tallinn",
+        "lastRun": null
+      },
+      "notice": {
+        "et": "example",
+        "en": "example",
+        "ru": "example"
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /admin/classifiers/accuracy": {
+      "evaluations": [],
+      "nextCursor": null,
+      "notice": {
+        "et": "example",
+        "en": "example",
+        "ru": "example"
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "POST /admin/classifiers/retrain": {
+      "request": {
+        "id": "example",
+        "name": "example",
+        "status": "queued",
+        "jobRunId": null,
+        "errorCode": null,
+        "createdAt": "2026-12-04T05:30:00.000Z",
+        "startedAt": null,
+        "finishedAt": null
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /me/admin-access": {
+      "admin": false,
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /admin/devices/:id": {
+      "device": {
+        "id": "example",
+        "name": "example",
+        "room": null,
+        "serialSuffix": "example",
+        "paired": false,
+        "createdAt": "2026-12-04T05:30:00.000Z",
+        "lastSeenAt": null,
+        "offline": false,
+        "health": null,
+        "displaySettings": {
+          "orientation": "portrait",
+          "rotationDegrees": 0,
+          "screenSize": {
+            "widthPx": 240,
+            "heightPx": 240,
+            "diagonalInch": null
+          },
+          "scenes": [
+            {
+              "type": "news",
+              "enabled": false,
+              "durationSec": 5
+            }
+          ],
+          "sceneOrder": "smart",
+          "fixedZones": {
+            "top": "clock-weather-electricity",
+            "bottom": "ticker"
+          },
+          "idleReturnSec": 5,
+          "nightMode": {
+            "enabled": false,
+            "from": "07:30",
+            "to": "07:30",
+            "behaviour": "dim",
+            "brightness": 0
+          },
+          "dayBrightness": 0,
+          "performance": "auto",
+          "burnInProtection": false,
+          "revision": 0,
+          "updatedAt": "2026-12-04T05:30:00.000Z"
+        }
+      },
+      "owner": null,
+      "generation": 0,
+      "diagnostics": {
+        "available": false,
+        "reason": null,
+        "latestConsentExpiresAt": null
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /admin/users": {
+      "users": [],
+      "nextCursor": null,
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "PATCH /admin/users/:id": {
+      "user": {
+        "id": "example",
+        "email": "demo@hommik.example",
+        "displayName": "example",
+        "role": "user",
+        "emailVerified": false,
+        "disabledAt": null,
+        "createdAt": "2026-12-04T05:30:00.000Z",
+        "deviceCount": 0
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /admin/data-sources": {
+      "sources": [],
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /admin/job-catalog": {
+      "jobs": [],
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "POST /admin/jobs/:name/runs": {
+      "request": {
+        "id": "example",
+        "name": "example",
+        "status": "queued",
+        "jobRunId": null,
+        "errorCode": null,
+        "createdAt": "2026-12-04T05:30:00.000Z",
+        "startedAt": null,
+        "finishedAt": null
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /admin/job-requests": {
+      "requests": [],
+      "nextCursor": null,
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /admin/audit-log": {
+      "items": [],
+      "nextCursor": null,
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /admin/feature-flags/catalog": {
+      "keys": [],
+      "environment": "example",
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /admin/feature-flags": {
+      "flags": [],
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "POST /admin/feature-flags": {
+      "flag": {
+        "id": "example",
+        "key": "example",
+        "environment": "example",
+        "scopeType": "global",
+        "scopeId": null,
+        "enabled": false,
+        "rolloutPercent": 0,
+        "revision": 0,
+        "createdAt": "2026-12-04T05:30:00.000Z",
+        "updatedAt": "2026-12-04T05:30:00.000Z"
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "PUT /admin/feature-flags/:id": {
+      "flag": {
+        "id": "example",
+        "key": "example",
+        "environment": "example",
+        "scopeType": "global",
+        "scopeId": null,
+        "enabled": false,
+        "rolloutPercent": 0,
+        "revision": 0,
+        "createdAt": "2026-12-04T05:30:00.000Z",
+        "updatedAt": "2026-12-04T05:30:00.000Z"
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "POST /admin/broadcasts": {
+      "broadcast": {
+        "id": "example",
+        "text": {
+          "et": "example",
+          "en": "example",
+          "ru": "example"
+        },
+        "createdAt": "2026-12-04T05:30:00.000Z",
+        "expiresAt": "2026-12-04T05:30:00.000Z",
+        "targetKind": "all",
+        "recipientCount": 0,
+        "cancelledAt": null
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /admin/broadcasts": {
+      "broadcasts": [],
+      "nextCursor": null,
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /devices/:id/broadcasts": {
+      "broadcasts": [],
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /admin/curated-stories": {
+      "items": [],
+      "nextCursor": null,
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "PUT /admin/curated-stories/:storyId": {
+      "curation": {
+        "mode": "pin",
+        "priority": 0,
+        "expiresAt": "2026-12-04T05:30:00.000Z",
+        "storyId": "example",
+        "createdAt": "2026-12-04T05:30:00.000Z",
+        "updatedAt": "2026-12-04T05:30:00.000Z"
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /admin/feedback": {
+      "items": [],
+      "nextCursor": null,
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "PATCH /admin/feedback/:id": {
+      "feedback": {
+        "id": "example",
+        "reporterKind": "user",
+        "itemType": "article",
+        "itemId": "example",
+        "issue": "category",
+        "comment": "example",
+        "context": {
+          "title": null,
+          "sourceId": null,
+          "expectedCategory": null,
+          "expectedCountry": null,
+          "expectedPriceCentsKwh": null
+        },
+        "status": "open",
+        "createdAt": "2026-12-04T05:30:00.000Z",
+        "updatedAt": "2026-12-04T05:30:00.000Z"
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /me/devices/:id/log-consents": {
+      "consents": [],
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "POST /me/devices/:id/log-consents": {
+      "consent": {
+        "id": "example",
+        "deviceId": "example",
+        "generation": 0,
+        "createdAt": "2026-12-04T05:30:00.000Z",
+        "expiresAt": "2026-12-04T05:30:00.000Z",
+        "usedAt": null,
+        "revokedAt": null
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "POST /admin/devices/:id/log-requests": {
+      "request": {
+        "id": "example",
+        "deviceId": "example",
+        "generation": 0,
+        "consentId": "example",
+        "status": "pending",
+        "reason": null,
+        "createdAt": "2026-12-04T05:30:00.000Z",
+        "expiresAt": "2026-12-04T05:30:00.000Z",
+        "completedAt": null
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /admin/devices/:id/log-requests": {
+      "requests": [],
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /admin/devices/:id/log-requests/:requestId": {
+      "request": {
+        "id": "example",
+        "deviceId": "example",
+        "generation": 0,
+        "consentId": "example",
+        "status": "pending",
+        "reason": null,
+        "createdAt": "2026-12-04T05:30:00.000Z",
+        "expiresAt": "2026-12-04T05:30:00.000Z",
+        "completedAt": null
+      },
+      "records": [],
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /devices/:id/log-requests": {
+      "requests": [],
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "POST /devices/:id/log-requests/:requestId/result": {
+      "accepted": true,
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /map/basemap": {
+      "id": "natural-earth",
+      "format": "pmtiles",
+      "url": "/api/v1/map/world.pmtiles",
+      "styleUrl": "/api/v1/map/style.json",
+      "minZoom": 0,
+      "maxZoom": 5,
+      "bounds": [-180, -85, 180, 85],
+      "attribution": "Made with Natural Earth",
+      "licenseUrl": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /map/style.json": {
+      "version": 8,
+      "name": "Hommik offline world",
+      "sources": {
+        "countries": {
+          "type": "vector",
+          "tiles": ["/api/v1/map/tiles/{z}/{x}/{y}.mvt"],
+          "minzoom": 0,
+          "maxzoom": 5,
+          "attribution": "Made with Natural Earth"
+        }
+      },
+      "layers": [
+        {
+          "id": "ocean",
+          "type": "background",
+          "paint": {
+            "background-color": "#dce8ee"
+          }
+        },
+        {
+          "id": "land",
+          "type": "fill",
+          "source": "countries",
+          "source-layer": "countries",
+          "paint": {
+            "fill-color": "#edf0e7"
+          }
+        },
+        {
+          "id": "borders",
+          "type": "line",
+          "source": "countries",
+          "source-layer": "countries",
+          "paint": {
+            "line-color": "#9aa99e",
+            "line-width": 0.6
+          }
+        }
+      ]
+    },
+    "GET /transport/status": {
+      "feed": {
+        "id": "national-gtfs",
+        "importedAt": null,
+        "coverageFrom": null,
+        "coverageTo": null,
+        "stopCount": 0,
+        "departureCount": 0
+      },
+      "available": false,
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false,
+      "source": "example",
+      "sourceUrl": "example",
+      "attribution": "example",
+      "reason": null
+    },
+    "GET /transport/ferries": {
+      "date": "2026-12-04",
+      "timezone": "Europe/Tallinn",
+      "routes": [],
+      "departures": [],
+      "capacityAvailable": false,
+      "available": false,
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false,
+      "source": "example",
+      "sourceUrl": "example",
+      "attribution": "example",
+      "reason": null
+    },
+    "GET /transport/airport": {
+      "airport": "TLL",
+      "direction": "departures",
+      "date": "2026-12-04",
+      "flights": [],
+      "available": false,
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false,
+      "source": "example",
+      "sourceUrl": "example",
+      "attribution": "example",
+      "reason": null
+    },
+    "GET /transport/roads": {
+      "weather": [],
+      "warnings": [],
+      "iceRoads": [],
+      "available": false,
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false,
+      "source": "example",
+      "sourceUrl": "example",
+      "attribution": "example",
+      "reason": null,
+      "iceRoadsReason": null
+    },
+    "GET /weather/radar": {
+      "frames": [],
+      "bounds": [-180, -85, 180, 85],
+      "maxZoom": 7,
+      "forecastAvailable": false,
+      "available": false,
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false,
+      "source": "example",
+      "sourceUrl": "example",
+      "attribution": "example",
+      "reason": null
+    },
+    "GET /weather/nowcast": {
+      "location": {
+        "lat": 0,
+        "lon": 0
+      },
+      "method": "model",
+      "resolutionMinutes": 15,
+      "slots": [],
+      "rainStartsAt": null,
+      "rainStartsInMinutes": null,
+      "available": false,
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false,
+      "source": "example",
+      "sourceUrl": "example",
+      "attribution": "example",
+      "reason": null
+    },
+    "GET /weather/nature": {
+      "city": {
+        "id": "example",
+        "name": "example",
+        "lat": 0,
+        "lon": 0
+      },
+      "air": {
+        "pm25": null,
+        "pm10": null,
+        "europeanAqi": null,
+        "alderPollen": null,
+        "birchPollen": null,
+        "grassPollen": null,
+        "available": false,
+        "updatedAt": "2026-12-04T05:30:00.000Z",
+        "stale": false,
+        "source": "example",
+        "sourceUrl": "example",
+        "attribution": "example",
+        "reason": null
+      },
+      "aurora": {
+        "current": null,
+        "forecast": [],
+        "available": false,
+        "updatedAt": "2026-12-04T05:30:00.000Z",
+        "stale": false,
+        "source": "example",
+        "sourceUrl": "example",
+        "attribution": "example",
+        "reason": null
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /calendar/holidays": {
+      "year": 0,
+      "holidays": [],
+      "sourceUrl": "example",
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /electricity/forecast": {
+      "area": "ee",
+      "unit": "EUR/MWh",
+      "timezone": "Europe/Tallinn",
+      "resolutionMinutes": null,
+      "modelVersion": null,
+      "engine": "lightgbm",
+      "generatedAt": null,
+      "available": false,
+      "slots": [],
+      "missingDates": [],
+      "warnings": [],
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /electricity/forecast/accuracy": {
+      "area": "ee",
+      "unit": "EUR/MWh",
+      "modelVersion": null,
+      "evaluatedAt": null,
+      "period": null,
+      "method": "walk-forward",
+      "originHourUtc": 8,
+      "weatherPolicy": "as-issued-only",
+      "metrics": [
+        {
+          "horizon": 1,
+          "samples": 0,
+          "days": 0,
+          "mae": null,
+          "rmse": null,
+          "coverageP10P90": null,
+          "cheapest3hHitRate": null,
+          "yesterday": {
+            "mae": null,
+            "rmse": null,
+            "cheapest3hHitRate": null
+          },
+          "lastWeek": {
+            "mae": null,
+            "rmse": null,
+            "cheapest3hHitRate": null
+          },
+          "beatsBothBaselines": false,
+          "deployedEngine": "lightgbm"
+        },
+        {
+          "horizon": 1,
+          "samples": 0,
+          "days": 0,
+          "mae": null,
+          "rmse": null,
+          "coverageP10P90": null,
+          "cheapest3hHitRate": null,
+          "yesterday": {
+            "mae": null,
+            "rmse": null,
+            "cheapest3hHitRate": null
+          },
+          "lastWeek": {
+            "mae": null,
+            "rmse": null,
+            "cheapest3hHitRate": null
+          },
+          "beatsBothBaselines": false,
+          "deployedEngine": "lightgbm"
+        },
+        {
+          "horizon": 1,
+          "samples": 0,
+          "days": 0,
+          "mae": null,
+          "rmse": null,
+          "coverageP10P90": null,
+          "cheapest3hHitRate": null,
+          "yesterday": {
+            "mae": null,
+            "rmse": null,
+            "cheapest3hHitRate": null
+          },
+          "lastWeek": {
+            "mae": null,
+            "rmse": null,
+            "cheapest3hHitRate": null
+          },
+          "beatsBothBaselines": false,
+          "deployedEngine": "lightgbm"
+        },
+        {
+          "horizon": 1,
+          "samples": 0,
+          "days": 0,
+          "mae": null,
+          "rmse": null,
+          "coverageP10P90": null,
+          "cheapest3hHitRate": null,
+          "yesterday": {
+            "mae": null,
+            "rmse": null,
+            "cheapest3hHitRate": null
+          },
+          "lastWeek": {
+            "mae": null,
+            "rmse": null,
+            "cheapest3hHitRate": null
+          },
+          "beatsBothBaselines": false,
+          "deployedEngine": "lightgbm"
+        },
+        {
+          "horizon": 1,
+          "samples": 0,
+          "days": 0,
+          "mae": null,
+          "rmse": null,
+          "coverageP10P90": null,
+          "cheapest3hHitRate": null,
+          "yesterday": {
+            "mae": null,
+            "rmse": null,
+            "cheapest3hHitRate": null
+          },
+          "lastWeek": {
+            "mae": null,
+            "rmse": null,
+            "cheapest3hHitRate": null
+          },
+          "beatsBothBaselines": false,
+          "deployedEngine": "lightgbm"
+        },
+        {
+          "horizon": 1,
+          "samples": 0,
+          "days": 0,
+          "mae": null,
+          "rmse": null,
+          "coverageP10P90": null,
+          "cheapest3hHitRate": null,
+          "yesterday": {
+            "mae": null,
+            "rmse": null,
+            "cheapest3hHitRate": null
+          },
+          "lastWeek": {
+            "mae": null,
+            "rmse": null,
+            "cheapest3hHitRate": null
+          },
+          "beatsBothBaselines": false,
+          "deployedEngine": "lightgbm"
+        },
+        {
+          "horizon": 1,
+          "samples": 0,
+          "days": 0,
+          "mae": null,
+          "rmse": null,
+          "coverageP10P90": null,
+          "cheapest3hHitRate": null,
+          "yesterday": {
+            "mae": null,
+            "rmse": null,
+            "cheapest3hHitRate": null
+          },
+          "lastWeek": {
+            "mae": null,
+            "rmse": null,
+            "cheapest3hHitRate": null
+          },
+          "beatsBothBaselines": false,
+          "deployedEngine": "lightgbm"
+        }
+      ],
+      "available": false,
+      "warnings": [],
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /electricity/forecast/summary": {
+      "language": "et",
+      "days": [],
+      "modelVersion": null,
+      "generatedAt": null,
+      "available": false,
+      "warnings": [],
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /electricity/forecast/best-days": {
+      "windows": [],
+      "modelVersion": null,
+      "generatedAt": null,
+      "available": false,
+      "warnings": [],
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /me/forecast-settings": {
+      "settings": {
+        "notifyChanges": false,
+        "minChangeCentsKwh": 0.1,
+        "minChangePercent": 1
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "PUT /me/forecast-settings": {
+      "settings": {
+        "notifyChanges": false,
+        "minChangeCentsKwh": 0.1,
+        "minChangePercent": 1
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /admin/forecast": {
+      "sources": [],
+      "datasets": [],
+      "models": [],
+      "runs": [],
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /me/integrations": {
+      "integrations": [],
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /me/integrations/homeassistant": {
+      "integration": null,
+      "available": false,
+      "reason": null,
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "PUT /me/integrations/homeassistant": {
+      "integration": {
+        "id": "example",
+        "kind": "homeassistant",
+        "name": "example",
+        "transport": "public",
+        "url": "example",
+        "deviceId": null,
+        "connected": false,
+        "automationReady": false,
+        "indoorTemperatureEntityId": null,
+        "indoorHumidityEntityId": null,
+        "lastSuccessAt": null,
+        "lastError": null,
+        "createdAt": "2026-12-04T05:30:00.000Z",
+        "updatedAt": "2026-12-04T05:30:00.000Z"
+      },
+      "action": {
+        "id": "example",
+        "integrationId": null,
+        "entityId": null,
+        "kind": "refresh",
+        "status": "queued",
+        "createdAt": "2026-12-04T05:30:00.000Z",
+        "finishedAt": null,
+        "error": null,
+        "result": null
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /me/integrations/homeassistant/entities": {
+      "items": [],
+      "truncated": false,
+      "available": false,
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "POST /me/integrations/homeassistant/services": {
+      "action": {
+        "id": "example",
+        "integrationId": null,
+        "entityId": null,
+        "kind": "refresh",
+        "status": "queued",
+        "createdAt": "2026-12-04T05:30:00.000Z",
+        "finishedAt": null,
+        "error": null,
+        "result": null
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /me/integrations/indoor": {
+      "temperatureC": null,
+      "humidityPct": null,
+      "available": false,
+      "sensors": [],
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /me/integrations/shelly": {
+      "integrations": [],
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "POST /me/integrations/shelly": {
+      "integration": {
+        "id": "example",
+        "kind": "homeassistant",
+        "name": "example",
+        "transport": "public",
+        "url": "example",
+        "deviceId": null,
+        "connected": false,
+        "automationReady": false,
+        "indoorTemperatureEntityId": null,
+        "indoorHumidityEntityId": null,
+        "lastSuccessAt": null,
+        "lastError": null,
+        "createdAt": "2026-12-04T05:30:00.000Z",
+        "updatedAt": "2026-12-04T05:30:00.000Z"
+      },
+      "action": {
+        "id": "example",
+        "integrationId": null,
+        "entityId": null,
+        "kind": "refresh",
+        "status": "queued",
+        "createdAt": "2026-12-04T05:30:00.000Z",
+        "finishedAt": null,
+        "error": null,
+        "result": null
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "POST /me/integrations/shelly/discover": {
+      "action": {
+        "id": "example",
+        "integrationId": null,
+        "entityId": null,
+        "kind": "refresh",
+        "status": "queued",
+        "createdAt": "2026-12-04T05:30:00.000Z",
+        "finishedAt": null,
+        "error": null,
+        "result": null
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /me/integrations/shelly/:id": {
+      "integration": {
+        "id": "example",
+        "kind": "homeassistant",
+        "name": "example",
+        "transport": "public",
+        "url": "example",
+        "deviceId": null,
+        "connected": false,
+        "automationReady": false,
+        "indoorTemperatureEntityId": null,
+        "indoorHumidityEntityId": null,
+        "lastSuccessAt": null,
+        "lastError": null,
+        "createdAt": "2026-12-04T05:30:00.000Z",
+        "updatedAt": "2026-12-04T05:30:00.000Z"
+      },
+      "items": [],
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "POST /me/integrations/shelly/:id/switch": {
+      "action": {
+        "id": "example",
+        "integrationId": null,
+        "entityId": null,
+        "kind": "refresh",
+        "status": "queued",
+        "createdAt": "2026-12-04T05:30:00.000Z",
+        "finishedAt": null,
+        "error": null,
+        "result": null
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /me/integrations/actions/:id": {
+      "action": {
+        "id": "example",
+        "integrationId": null,
+        "entityId": null,
+        "kind": "refresh",
+        "status": "queued",
+        "createdAt": "2026-12-04T05:30:00.000Z",
+        "finishedAt": null,
+        "error": null,
+        "result": null
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /me/automations": {
+      "rules": [],
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "POST /me/automations": {
+      "rule": {
+        "id": "example",
+        "integrationId": "example",
+        "entityId": "example",
+        "name": "example",
+        "kind": "cheapest_hours",
+        "enabled": false,
+        "params": {
+          "planning": "daily",
+          "deadline": null,
+          "allowForecast": false,
+          "powerEntityId": null,
+          "energyEntityId": null,
+          "hours": null,
+          "targetKwh": null,
+          "powerKw": null,
+          "windowFrom": "00:00",
+          "windowTo": "00:00",
+          "priceLimitCentsKwh": null,
+          "minOnMinutesPerDay": 0,
+          "maxRuntimeMinutes": 120
+        },
+        "override": {
+          "mode": "auto",
+          "until": null
+        },
+        "createdAt": "2026-12-04T05:30:00.000Z",
+        "updatedAt": "2026-12-04T05:30:00.000Z"
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /me/automations/savings": {
+      "month": "2026-12",
+      "rules": [
+        {
+          "ruleId": "fixture-boiler-rule",
+          "name": "Boiler neljal odaval tunnil",
+          "measuredKwh": 38,
+          "shiftedKwh": 24,
+          "actualCostEur": 4.78,
+          "uniformCostEur": 6.92,
+          "savingsEur": 2.14,
+          "measurement": "meter",
+          "coverageMinutes": 960,
+          "projectedSavingsEur": 4.2
+        }
+      ],
+      "updatedAt": "2026-12-01T08:00:00Z",
+      "stale": false
+    },
+    "GET /me/automations/:id": {
+      "rule": {
+        "id": "example",
+        "integrationId": "example",
+        "entityId": "example",
+        "name": "example",
+        "kind": "cheapest_hours",
+        "enabled": false,
+        "params": {
+          "planning": "daily",
+          "deadline": null,
+          "allowForecast": false,
+          "powerEntityId": null,
+          "energyEntityId": null,
+          "hours": null,
+          "targetKwh": null,
+          "powerKw": null,
+          "windowFrom": "00:00",
+          "windowTo": "00:00",
+          "priceLimitCentsKwh": null,
+          "minOnMinutesPerDay": 0,
+          "maxRuntimeMinutes": 120
+        },
+        "override": {
+          "mode": "auto",
+          "until": null
+        },
+        "createdAt": "2026-12-04T05:30:00.000Z",
+        "updatedAt": "2026-12-04T05:30:00.000Z"
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "PATCH /me/automations/:id": {
+      "rule": {
+        "id": "example",
+        "integrationId": "example",
+        "entityId": "example",
+        "name": "example",
+        "kind": "cheapest_hours",
+        "enabled": false,
+        "params": {
+          "planning": "daily",
+          "deadline": null,
+          "allowForecast": false,
+          "powerEntityId": null,
+          "energyEntityId": null,
+          "hours": null,
+          "targetKwh": null,
+          "powerKw": null,
+          "windowFrom": "00:00",
+          "windowTo": "00:00",
+          "priceLimitCentsKwh": null,
+          "minOnMinutesPerDay": 0,
+          "maxRuntimeMinutes": 120
+        },
+        "override": {
+          "mode": "auto",
+          "until": null
+        },
+        "createdAt": "2026-12-04T05:30:00.000Z",
+        "updatedAt": "2026-12-04T05:30:00.000Z"
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /me/automations/:id/schedule": {
+      "basis": "official",
+      "tentative": false,
+      "deadline": null,
+      "modelVersion": null,
+      "ruleId": "example",
+      "date": "2026-12-04",
+      "timezone": "Europe/Tallinn",
+      "status": "planned",
+      "reason": null,
+      "intervals": [],
+      "expectedKwh": null,
+      "totalCostEur": null,
+      "uniformCostEur": null,
+      "expectedSavingsEur": null,
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "POST /me/automations/:id/override": {
+      "rule": {
+        "id": "example",
+        "integrationId": "example",
+        "entityId": "example",
+        "name": "example",
+        "kind": "cheapest_hours",
+        "enabled": false,
+        "params": {
+          "planning": "daily",
+          "deadline": null,
+          "allowForecast": false,
+          "powerEntityId": null,
+          "energyEntityId": null,
+          "hours": null,
+          "targetKwh": null,
+          "powerKw": null,
+          "windowFrom": "00:00",
+          "windowTo": "00:00",
+          "priceLimitCentsKwh": null,
+          "minOnMinutesPerDay": 0,
+          "maxRuntimeMinutes": 120
+        },
+        "override": {
+          "mode": "auto",
+          "until": null
+        },
+        "createdAt": "2026-12-04T05:30:00.000Z",
+        "updatedAt": "2026-12-04T05:30:00.000Z"
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /me/automations/:id/actions": {
+      "items": [],
+      "nextCursor": null,
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /devices/:id/home": {
+      "integrations": [],
+      "entities": [],
+      "automations": [],
+      "indoor": {
+        "temperatureC": null,
+        "humidityPct": null,
+        "available": false,
+        "sensors": [],
+        "updatedAt": "2026-12-04T05:30:00.000Z",
+        "stale": false
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "POST /devices/:id/home/actions": {
+      "action": {
+        "id": "example",
+        "integrationId": null,
+        "entityId": null,
+        "kind": "refresh",
+        "status": "queued",
+        "createdAt": "2026-12-04T05:30:00.000Z",
+        "finishedAt": null,
+        "error": null,
+        "result": null
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "POST /devices/:id/automations/:ruleId/override": {
+      "rule": {
+        "id": "example",
+        "integrationId": "example",
+        "entityId": "example",
+        "name": "example",
+        "kind": "cheapest_hours",
+        "enabled": false,
+        "params": {
+          "planning": "daily",
+          "deadline": null,
+          "allowForecast": false,
+          "powerEntityId": null,
+          "energyEntityId": null,
+          "hours": null,
+          "targetKwh": null,
+          "powerKw": null,
+          "windowFrom": "00:00",
+          "windowTo": "00:00",
+          "priceLimitCentsKwh": null,
+          "minOnMinutesPerDay": 0,
+          "maxRuntimeMinutes": 120
+        },
+        "override": {
+          "mode": "auto",
+          "until": null
+        },
+        "createdAt": "2026-12-04T05:30:00.000Z",
+        "updatedAt": "2026-12-04T05:30:00.000Z"
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "POST /devices/:id/home-commands/claim": {
+      "commands": [],
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /me/calendars/connections": {
+      "connections": [],
+      "providers": [],
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "POST /me/calendars/ics": {
+      "connection": {
+        "id": "example",
+        "kind": "google",
+        "name": "example",
+        "color": "#445566",
+        "ownerId": "example",
+        "ownerName": "example",
+        "householdId": null,
+        "displayOnDevices": false,
+        "sourceHost": "example",
+        "connected": false,
+        "canCreate": false,
+        "lastSuccessAt": null,
+        "lastError": null,
+        "createdAt": "2026-12-04T05:30:00.000Z",
+        "updatedAt": "2026-12-04T05:30:00.000Z"
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "POST /me/calendars/oauth/:provider/start": {
+      "authorizationUrl": "https://example.com/hommik",
+      "stateExpiresAt": "2026-12-04T05:30:00.000Z",
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "POST /me/calendars/oauth/:provider/complete": {
+      "connection": {
+        "id": "example",
+        "kind": "google",
+        "name": "example",
+        "color": "#445566",
+        "ownerId": "example",
+        "ownerName": "example",
+        "householdId": null,
+        "displayOnDevices": false,
+        "sourceHost": "example",
+        "connected": false,
+        "canCreate": false,
+        "lastSuccessAt": null,
+        "lastError": null,
+        "createdAt": "2026-12-04T05:30:00.000Z",
+        "updatedAt": "2026-12-04T05:30:00.000Z"
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "PATCH /me/calendars/connections/:id": {
+      "connection": {
+        "id": "example",
+        "kind": "google",
+        "name": "example",
+        "color": "#445566",
+        "ownerId": "example",
+        "ownerName": "example",
+        "householdId": null,
+        "displayOnDevices": false,
+        "sourceHost": "example",
+        "connected": false,
+        "canCreate": false,
+        "lastSuccessAt": null,
+        "lastError": null,
+        "createdAt": "2026-12-04T05:30:00.000Z",
+        "updatedAt": "2026-12-04T05:30:00.000Z"
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /me/agenda": {
+      "from": "2026-12-04T05:30:00.000Z",
+      "to": "2026-12-04T06:30:00.000Z",
+      "timezone": "Europe/Tallinn",
+      "calendars": [],
+      "items": [],
+      "available": false,
+      "truncated": false,
+      "unavailableConnectionIds": [],
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "POST /me/calendars/connections/:id/events": {
+      "event": {
+        "id": "example",
+        "calendarIds": [],
+        "title": "example",
+        "description": null,
+        "from": "2026-12-04T05:30:00.000Z",
+        "to": "2026-12-04T06:30:00.000Z",
+        "allDay": false,
+        "location": null,
+        "url": null
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /me/households": {
+      "households": [],
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "POST /me/households": {
+      "household": {
+        "id": "example",
+        "name": "example",
+        "ownerId": "example",
+        "role": "owner",
+        "createdAt": "2026-12-04T05:30:00.000Z",
+        "updatedAt": "2026-12-04T05:30:00.000Z"
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /households/:id": {
+      "household": {
+        "id": "example",
+        "name": "example",
+        "ownerId": "example",
+        "role": "owner",
+        "createdAt": "2026-12-04T05:30:00.000Z",
+        "updatedAt": "2026-12-04T05:30:00.000Z"
+      },
+      "members": [],
+      "devices": [],
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "PATCH /households/:id": {
+      "household": {
+        "id": "example",
+        "name": "example",
+        "ownerId": "example",
+        "role": "owner",
+        "createdAt": "2026-12-04T05:30:00.000Z",
+        "updatedAt": "2026-12-04T05:30:00.000Z"
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "POST /households/:id/transfer": {
+      "household": {
+        "id": "example",
+        "name": "example",
+        "ownerId": "example",
+        "role": "owner",
+        "createdAt": "2026-12-04T05:30:00.000Z",
+        "updatedAt": "2026-12-04T05:30:00.000Z"
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /households/:id/invites": {
+      "invites": [],
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "POST /households/:id/invites": {
+      "invite": {
+        "id": "example",
+        "email": "demo@hommik.example",
+        "status": "pending",
+        "delivery": "queued",
+        "lastError": null,
+        "expiresAt": "2026-12-04T05:30:00.000Z",
+        "createdAt": "2026-12-04T05:30:00.000Z"
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "POST /me/household-invites/accept": {
+      "household": {
+        "id": "example",
+        "name": "example",
+        "ownerId": "example",
+        "role": "owner",
+        "createdAt": "2026-12-04T05:30:00.000Z",
+        "updatedAt": "2026-12-04T05:30:00.000Z"
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "PUT /households/:id/devices/:deviceId": {
+      "household": {
+        "id": "example",
+        "name": "example",
+        "ownerId": "example",
+        "role": "owner",
+        "createdAt": "2026-12-04T05:30:00.000Z",
+        "updatedAt": "2026-12-04T05:30:00.000Z"
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /households/:id/space": {
+      "household": null,
+      "lists": [],
+      "notes": [],
+      "reminders": [],
+      "notices": [],
+      "parcels": [],
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "POST /households/:id/lists": {
+      "list": {
+        "id": "example",
+        "householdId": "example",
+        "name": "example",
+        "kind": "todo",
+        "version": 1,
+        "createdAt": "2026-12-04T05:30:00.000Z",
+        "updatedAt": "2026-12-04T05:30:00.000Z",
+        "items": []
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "PATCH /households/:id/lists/:listId": {
+      "list": {
+        "id": "example",
+        "householdId": "example",
+        "name": "example",
+        "kind": "todo",
+        "version": 1,
+        "createdAt": "2026-12-04T05:30:00.000Z",
+        "updatedAt": "2026-12-04T05:30:00.000Z",
+        "items": []
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "POST /households/:id/lists/:listId/items": {
+      "item": {
+        "id": "example",
+        "listId": "example",
+        "text": "example",
+        "quantity": null,
+        "done": false,
+        "version": 1,
+        "createdAt": "2026-12-04T05:30:00.000Z",
+        "updatedAt": "2026-12-04T05:30:00.000Z"
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "PATCH /households/:id/lists/:listId/items/:itemId": {
+      "item": {
+        "id": "example",
+        "listId": "example",
+        "text": "example",
+        "quantity": null,
+        "done": false,
+        "version": 1,
+        "createdAt": "2026-12-04T05:30:00.000Z",
+        "updatedAt": "2026-12-04T05:30:00.000Z"
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "POST /households/:id/notes": {
+      "note": {
+        "id": "example",
+        "householdId": "example",
+        "text": "example",
+        "pinned": false,
+        "version": 1,
+        "createdAt": "2026-12-04T05:30:00.000Z",
+        "updatedAt": "2026-12-04T05:30:00.000Z"
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "PATCH /households/:id/notes/:noteId": {
+      "note": {
+        "id": "example",
+        "householdId": "example",
+        "text": "example",
+        "pinned": false,
+        "version": 1,
+        "createdAt": "2026-12-04T05:30:00.000Z",
+        "updatedAt": "2026-12-04T05:30:00.000Z"
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "POST /households/:id/reminders": {
+      "reminder": {
+        "id": "example",
+        "householdId": "example",
+        "title": "example",
+        "enabled": false,
+        "schedule": {
+          "startDate": "2026-12-04",
+          "time": "07:30",
+          "timezone": "Europe/Tallinn",
+          "repeat": "once",
+          "weekdays": [],
+          "monthDay": null
+        },
+        "nextAt": null,
+        "lastTriggeredAt": null,
+        "lastError": null,
+        "version": 1,
+        "createdAt": "2026-12-04T05:30:00.000Z",
+        "updatedAt": "2026-12-04T05:30:00.000Z"
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "PATCH /households/:id/reminders/:reminderId": {
+      "reminder": {
+        "id": "example",
+        "householdId": "example",
+        "title": "example",
+        "enabled": false,
+        "schedule": {
+          "startDate": "2026-12-04",
+          "time": "07:30",
+          "timezone": "Europe/Tallinn",
+          "repeat": "once",
+          "weekdays": [],
+          "monthDay": null
+        },
+        "nextAt": null,
+        "lastTriggeredAt": null,
+        "lastError": null,
+        "version": 1,
+        "createdAt": "2026-12-04T05:30:00.000Z",
+        "updatedAt": "2026-12-04T05:30:00.000Z"
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /parcels/carriers": {
+      "carriers": [],
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /me/parcels": {
+      "items": [],
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "POST /me/parcels": {
+      "parcel": {
+        "id": "example",
+        "ownerId": "example",
+        "householdId": null,
+        "carrier": "omniva",
+        "label": "example",
+        "trackingCode": "example",
+        "trackingUrl": "https://example.com/hommik",
+        "mode": "manual",
+        "createdAt": "2026-12-04T05:30:00.000Z"
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /devices/:id/household": {
+      "household": null,
+      "lists": [],
+      "notes": [],
+      "reminders": [],
+      "notices": [],
+      "parcels": [],
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /devices/:id/agenda": {
+      "from": "2026-12-04T05:30:00.000Z",
+      "to": "2026-12-04T06:30:00.000Z",
+      "timezone": "Europe/Tallinn",
+      "calendars": [],
+      "items": [],
+      "available": false,
+      "truncated": false,
+      "unavailableConnectionIds": [],
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "POST /devices/:id/household/actions": {
+      "resource": "item",
+      "id": "example",
+      "version": null,
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /admin/status": {
+      "version": "8.0.0",
+      "node": "example",
+      "uptimeSeconds": 0,
+      "ready": false,
+      "draining": false,
+      "sseClients": 0,
+      "connectedDevices": 0,
+      "deadLetterCount": 0,
+      "locks": [],
+      "circuits": [],
+      "jobs": [],
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /admin/dead-letters": {
+      "items": [],
+      "nextCursor": null,
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "POST /devices/register": {
+      "deviceId": "example",
+      "deviceToken": "example"
+    },
+    "POST /devices/pairing-code": {
+      "code": "ABC-234",
+      "qrUrl": "https://example.com/hommik",
+      "expiresAt": "2026-12-04T05:30:00.000Z"
+    },
+    "POST /devices/pair": {
+      "device": {
+        "id": "example",
+        "name": "example",
+        "room": null,
+        "serialSuffix": "example",
+        "paired": false,
+        "createdAt": "2026-12-04T05:30:00.000Z",
+        "lastSeenAt": null,
+        "offline": false,
+        "health": null,
+        "displaySettings": {
+          "orientation": "portrait",
+          "rotationDegrees": 0,
+          "screenSize": {
+            "widthPx": 240,
+            "heightPx": 240,
+            "diagonalInch": null
+          },
+          "scenes": [
+            {
+              "type": "news",
+              "enabled": false,
+              "durationSec": 5
+            }
+          ],
+          "sceneOrder": "smart",
+          "fixedZones": {
+            "top": "clock-weather-electricity",
+            "bottom": "ticker"
+          },
+          "idleReturnSec": 5,
+          "nightMode": {
+            "enabled": false,
+            "from": "07:30",
+            "to": "07:30",
+            "behaviour": "dim",
+            "brightness": 0
+          },
+          "dayBrightness": 0,
+          "performance": "auto",
+          "burnInProtection": false,
+          "revision": 0,
+          "updatedAt": "2026-12-04T05:30:00.000Z"
+        }
+      }
+    },
+    "GET /devices/:id/status": {
+      "device": {
+        "id": "example",
+        "name": "example",
+        "room": null,
+        "serialSuffix": "example",
+        "paired": false,
+        "createdAt": "2026-12-04T05:30:00.000Z",
+        "lastSeenAt": null,
+        "offline": false,
+        "health": null,
+        "displaySettings": {
+          "orientation": "portrait",
+          "rotationDegrees": 0,
+          "screenSize": {
+            "widthPx": 240,
+            "heightPx": 240,
+            "diagonalInch": null
+          },
+          "scenes": [
+            {
+              "type": "news",
+              "enabled": false,
+              "durationSec": 5
+            }
+          ],
+          "sceneOrder": "smart",
+          "fixedZones": {
+            "top": "clock-weather-electricity",
+            "bottom": "ticker"
+          },
+          "idleReturnSec": 5,
+          "nightMode": {
+            "enabled": false,
+            "from": "07:30",
+            "to": "07:30",
+            "behaviour": "dim",
+            "brightness": 0
+          },
+          "dayBrightness": 0,
+          "performance": "auto",
+          "burnInProtection": false,
+          "revision": 0,
+          "updatedAt": "2026-12-04T05:30:00.000Z"
+        }
+      },
+      "owner": null,
+      "generation": 0
+    },
+    "GET /me/devices": {
+      "devices": [],
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "PATCH /me/devices/:id": {
+      "device": {
+        "id": "example",
+        "name": "example",
+        "room": null,
+        "serialSuffix": "example",
+        "paired": false,
+        "createdAt": "2026-12-04T05:30:00.000Z",
+        "lastSeenAt": null,
+        "offline": false,
+        "health": null,
+        "displaySettings": {
+          "orientation": "portrait",
+          "rotationDegrees": 0,
+          "screenSize": {
+            "widthPx": 240,
+            "heightPx": 240,
+            "diagonalInch": null
+          },
+          "scenes": [
+            {
+              "type": "news",
+              "enabled": false,
+              "durationSec": 5
+            }
+          ],
+          "sceneOrder": "smart",
+          "fixedZones": {
+            "top": "clock-weather-electricity",
+            "bottom": "ticker"
+          },
+          "idleReturnSec": 5,
+          "nightMode": {
+            "enabled": false,
+            "from": "07:30",
+            "to": "07:30",
+            "behaviour": "dim",
+            "brightness": 0
+          },
+          "dayBrightness": 0,
+          "performance": "auto",
+          "burnInProtection": false,
+          "revision": 0,
+          "updatedAt": "2026-12-04T05:30:00.000Z"
+        }
+      }
+    },
+    "GET /devices/:id/display-settings": {
+      "orientation": "portrait",
+      "rotationDegrees": 0,
+      "screenSize": {
+        "widthPx": 240,
+        "heightPx": 240,
+        "diagonalInch": null
+      },
+      "scenes": [
+        {
+          "type": "news",
+          "enabled": false,
+          "durationSec": 5
+        }
+      ],
+      "sceneOrder": "smart",
+      "fixedZones": {
+        "top": "clock-weather-electricity",
+        "bottom": "ticker"
+      },
+      "idleReturnSec": 5,
+      "nightMode": {
+        "enabled": false,
+        "from": "07:30",
+        "to": "07:30",
+        "behaviour": "dim",
+        "brightness": 0
+      },
+      "dayBrightness": 0,
+      "performance": "auto",
+      "burnInProtection": false,
+      "revision": 0,
+      "updatedAt": "2026-12-04T05:30:00.000Z"
+    },
+    "PUT /devices/:id/display-settings": {
+      "orientation": "portrait",
+      "rotationDegrees": 0,
+      "screenSize": {
+        "widthPx": 240,
+        "heightPx": 240,
+        "diagonalInch": null
+      },
+      "scenes": [
+        {
+          "type": "news",
+          "enabled": false,
+          "durationSec": 5
+        }
+      ],
+      "sceneOrder": "smart",
+      "fixedZones": {
+        "top": "clock-weather-electricity",
+        "bottom": "ticker"
+      },
+      "idleReturnSec": 5,
+      "nightMode": {
+        "enabled": false,
+        "from": "07:30",
+        "to": "07:30",
+        "behaviour": "dim",
+        "brightness": 0
+      },
+      "dayBrightness": 0,
+      "performance": "auto",
+      "burnInProtection": false,
+      "revision": 0,
+      "updatedAt": "2026-12-04T05:30:00.000Z"
+    },
+    "GET /devices/:id/feed": {
+      "deviceId": "example",
+      "generation": 0,
+      "planId": "example",
+      "scenes": [],
+      "displaySettings": {
+        "orientation": "portrait",
+        "rotationDegrees": 0,
+        "screenSize": {
+          "widthPx": 240,
+          "heightPx": 240,
+          "diagonalInch": null
+        },
+        "scenes": [
+          {
+            "type": "news",
+            "enabled": false,
+            "durationSec": 5
+          }
+        ],
+        "sceneOrder": "smart",
+        "fixedZones": {
+          "top": "clock-weather-electricity",
+          "bottom": "ticker"
+        },
+        "idleReturnSec": 5,
+        "nightMode": {
+          "enabled": false,
+          "from": "07:30",
+          "to": "07:30",
+          "behaviour": "dim",
+          "brightness": 0
+        },
+        "dayBrightness": 0,
+        "performance": "auto",
+        "burnInProtection": false,
+        "revision": 0,
+        "updatedAt": "2026-12-04T05:30:00.000Z"
+      },
+      "generatedAt": "2026-12-04T05:30:00.000Z",
+      "validUntil": "2026-12-04T05:30:00.000Z",
+      "ownerLeaseExpiresAt": "2026-12-04T05:30:00.000Z",
+      "available": false,
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "POST /devices/:id/events": {
+      "accepted": 0,
+      "duplicates": 0
+    },
+    "POST /devices/:id/heartbeat": {
+      "serverTime": "2026-12-04T05:30:00.000Z",
+      "paired": false,
+      "generation": 0,
+      "displayRevision": 0,
+      "actions": []
+    },
+    "GET /admin/devices": {
+      "devices": [],
+      "nextCursor": null,
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "POST /devices/:id/actions": {
+      "action": {
+        "id": "example",
+        "type": "reload",
+        "createdAt": "2026-12-04T05:30:00.000Z",
+        "expiresAt": "2026-12-04T05:30:00.000Z"
+      }
+    },
+    "GET /devices/:id/actions": {
+      "actions": [],
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "POST /devices/:id/actions/:actionId/ack": {
+      "acknowledged": true
+    },
+    "GET /devices/:id/update": {
+      "available": false,
+      "release": null,
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "POST /admin/device-releases": {
+      "release": {
+        "id": "example",
+        "version": "1.0.0",
+        "channel": "stable",
+        "downloadUrl": "https://example.com/hommik",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "sizeBytes": 1,
+        "rolloutPercent": 0,
+        "rollback": false,
+        "active": false,
+        "createdAt": "2026-12-04T05:30:00.000Z"
+      }
+    },
+    "GET /admin/device-releases": {
+      "releases": [],
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "PATCH /admin/device-releases/:id": {
+      "release": {
+        "id": "example",
+        "version": "1.0.0",
+        "channel": "stable",
+        "downloadUrl": "https://example.com/hommik",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "sizeBytes": 1,
+        "rolloutPercent": 0,
+        "rollback": false,
+        "active": false,
+        "createdAt": "2026-12-04T05:30:00.000Z"
+      }
+    },
+    "GET /catalog/i18n": {
+      "language": "et",
+      "messages": {},
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "POST /auth/verify-email": {
+      "user": {
+        "id": "example",
+        "email": "demo@hommik.example",
+        "displayName": "example",
+        "emailVerified": false,
+        "onboardingStatus": "pending",
+        "onboardingCompletedAt": null,
+        "onboardingSkippedAt": null
+      },
+      "verified": true
+    },
+    "POST /auth/resend-verification": {
+      "accepted": true
+    },
+    "POST /auth/forgot": {
+      "accepted": true
+    },
+    "POST /auth/reset": {
+      "reset": true
+    },
+    "GET /onboarding": {
+      "status": "pending",
+      "currentStep": null,
+      "completedSteps": [],
+      "skippedSteps": [],
+      "shouldPrompt": false,
+      "guestSessionId": null
+    },
+    "PUT /onboarding/steps/:stepId": {
+      "preferences": {
+        "version": 6,
+        "location": {
+          "cityId": "example",
+          "lat": 0,
+          "lon": 0,
+          "timezone": "Europe/Tallinn",
+          "useGeolocation": false
+        },
+        "features": {
+          "enabled": [],
+          "hidden": []
+        },
+        "news": {
+          "regionBalance": 0,
+          "categories": [],
+          "sources": [],
+          "languages": [],
+          "mutedKeywords": [],
+          "mutedSources": [],
+          "mutedCategories": []
+        },
+        "energy": {
+          "operator": "example",
+          "package": "example",
+          "fuseAmps": 0,
+          "phaseCount": 1,
+          "contract": "spot",
+          "sellerMarginCentsKwh": 0,
+          "fixedPriceCentsKwh": null,
+          "monthlyConsumptionKwh": null,
+          "showVat": true,
+          "paysForElectricity": false
+        },
+        "markets": {
+          "watchlist": [],
+          "presets": [],
+          "showCrypto": false,
+          "showCommodities": false,
+          "baseCurrency": "EUR"
+        },
+        "map": {
+          "layers": [],
+          "regionsOfInterest": [],
+          "defaultView": {
+            "bbox": [-180, -85, 180, 85],
+            "zoom": 0
+          }
+        },
+        "transport": {
+          "favouriteStops": []
+        },
+        "notifications": {
+          "emailEnabled": false,
+          "electricityBelowCents": null,
+          "electricityAboveCents": null,
+          "breakingMinImportance": null,
+          "quietHours": {
+            "from": "07:30",
+            "to": "07:30"
+          },
+          "digest": {
+            "enabled": false,
+            "time": "07:30",
+            "channel": "email"
+          }
+        },
+        "display": {
+          "language": "et",
+          "theme": "light",
+          "density": "compact",
+          "reducedMotion": "system",
+          "narrationVoice": null
+        },
+        "city": {
+          "id": "example",
+          "name": "example",
+          "lat": 0,
+          "lon": 0
+        },
+        "sources": [],
+        "topics": [],
+        "watchlist": [],
+        "layout": [],
+        "language": "et",
+        "readingHistoryEnabled": true,
+        "digestEmailEnabled": false
+      },
+      "onboarding": {
+        "status": "pending",
+        "currentStep": null,
+        "completedSteps": [],
+        "skippedSteps": [],
+        "shouldPrompt": false,
+        "guestSessionId": null
+      },
+      "nextStep": null
+    },
+    "POST /onboarding/complete": {
+      "preferences": {
+        "version": 6,
+        "location": {
+          "cityId": "example",
+          "lat": 0,
+          "lon": 0,
+          "timezone": "Europe/Tallinn",
+          "useGeolocation": false
+        },
+        "features": {
+          "enabled": [],
+          "hidden": []
+        },
+        "news": {
+          "regionBalance": 0,
+          "categories": [],
+          "sources": [],
+          "languages": [],
+          "mutedKeywords": [],
+          "mutedSources": [],
+          "mutedCategories": []
+        },
+        "energy": {
+          "operator": "example",
+          "package": "example",
+          "fuseAmps": 0,
+          "phaseCount": 1,
+          "contract": "spot",
+          "sellerMarginCentsKwh": 0,
+          "fixedPriceCentsKwh": null,
+          "monthlyConsumptionKwh": null,
+          "showVat": true,
+          "paysForElectricity": false
+        },
+        "markets": {
+          "watchlist": [],
+          "presets": [],
+          "showCrypto": false,
+          "showCommodities": false,
+          "baseCurrency": "EUR"
+        },
+        "map": {
+          "layers": [],
+          "regionsOfInterest": [],
+          "defaultView": {
+            "bbox": [-180, -85, 180, 85],
+            "zoom": 0
+          }
+        },
+        "transport": {
+          "favouriteStops": []
+        },
+        "notifications": {
+          "emailEnabled": false,
+          "electricityBelowCents": null,
+          "electricityAboveCents": null,
+          "breakingMinImportance": null,
+          "quietHours": {
+            "from": "07:30",
+            "to": "07:30"
+          },
+          "digest": {
+            "enabled": false,
+            "time": "07:30",
+            "channel": "email"
+          }
+        },
+        "display": {
+          "language": "et",
+          "theme": "light",
+          "density": "compact",
+          "reducedMotion": "system",
+          "narrationVoice": null
+        },
+        "city": {
+          "id": "example",
+          "name": "example",
+          "lat": 0,
+          "lon": 0
+        },
+        "sources": [],
+        "topics": [],
+        "watchlist": [],
+        "layout": [],
+        "language": "et",
+        "readingHistoryEnabled": true,
+        "digestEmailEnabled": false
+      },
+      "onboarding": {
+        "status": "pending",
+        "currentStep": null,
+        "completedSteps": [],
+        "skippedSteps": [],
+        "shouldPrompt": false,
+        "guestSessionId": null
+      },
+      "redirectTo": "/"
+    },
+    "POST /onboarding/skip": {
+      "preferences": {
+        "version": 6,
+        "location": {
+          "cityId": "example",
+          "lat": 0,
+          "lon": 0,
+          "timezone": "Europe/Tallinn",
+          "useGeolocation": false
+        },
+        "features": {
+          "enabled": [],
+          "hidden": []
+        },
+        "news": {
+          "regionBalance": 0,
+          "categories": [],
+          "sources": [],
+          "languages": [],
+          "mutedKeywords": [],
+          "mutedSources": [],
+          "mutedCategories": []
+        },
+        "energy": {
+          "operator": "example",
+          "package": "example",
+          "fuseAmps": 0,
+          "phaseCount": 1,
+          "contract": "spot",
+          "sellerMarginCentsKwh": 0,
+          "fixedPriceCentsKwh": null,
+          "monthlyConsumptionKwh": null,
+          "showVat": true,
+          "paysForElectricity": false
+        },
+        "markets": {
+          "watchlist": [],
+          "presets": [],
+          "showCrypto": false,
+          "showCommodities": false,
+          "baseCurrency": "EUR"
+        },
+        "map": {
+          "layers": [],
+          "regionsOfInterest": [],
+          "defaultView": {
+            "bbox": [-180, -85, 180, 85],
+            "zoom": 0
+          }
+        },
+        "transport": {
+          "favouriteStops": []
+        },
+        "notifications": {
+          "emailEnabled": false,
+          "electricityBelowCents": null,
+          "electricityAboveCents": null,
+          "breakingMinImportance": null,
+          "quietHours": {
+            "from": "07:30",
+            "to": "07:30"
+          },
+          "digest": {
+            "enabled": false,
+            "time": "07:30",
+            "channel": "email"
+          }
+        },
+        "display": {
+          "language": "et",
+          "theme": "light",
+          "density": "compact",
+          "reducedMotion": "system",
+          "narrationVoice": null
+        },
+        "city": {
+          "id": "example",
+          "name": "example",
+          "lat": 0,
+          "lon": 0
+        },
+        "sources": [],
+        "topics": [],
+        "watchlist": [],
+        "layout": [],
+        "language": "et",
+        "readingHistoryEnabled": true,
+        "digestEmailEnabled": false
+      },
+      "onboarding": {
+        "status": "pending",
+        "currentStep": null,
+        "completedSteps": [],
+        "skippedSteps": [],
+        "shouldPrompt": false,
+        "guestSessionId": null
+      },
+      "redirectTo": "/"
+    },
+    "POST /onboarding/preview": {
+      "sections": {
+        "news": {
+          "status": "ok",
+          "data": null
+        },
+        "weather": {
+          "status": "ok",
+          "data": null
+        },
+        "electricity": {
+          "status": "ok",
+          "data": null
+        },
+        "markets": {
+          "status": "ok",
+          "data": null
+        },
+        "currency": {
+          "status": "ok",
+          "data": null
+        }
+      },
+      "news": {
+        "items": [],
+        "available": false
+      },
+      "weather": null,
+      "currency": null,
+      "electricity": null,
+      "markets": null,
+      "enabled": [],
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false,
+      "cacheOnly": true
+    },
+    "GET /catalog/features": {
+      "sections": {
+        "news": {
+          "status": "ok",
+          "data": null
+        },
+        "weather": {
+          "status": "ok",
+          "data": null
+        },
+        "electricity": {
+          "status": "ok",
+          "data": null
+        },
+        "markets": {
+          "status": "ok",
+          "data": null
+        },
+        "currency": {
+          "status": "ok",
+          "data": null
+        },
+        "map": {
+          "status": "ok",
+          "data": null
+        },
+        "baltic": {
+          "status": "ok",
+          "data": null
+        },
+        "signals": {
+          "status": "ok",
+          "data": null
+        },
+        "transport": {
+          "status": "ok",
+          "data": null
+        },
+        "digest": {
+          "status": "ok",
+          "data": null
+        }
+      },
+      "features": [],
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /catalog/news": {
+      "categories": [],
+      "sources": [],
+      "suggestedMutedTopics": [],
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /catalog/markets/presets": {
+      "presets": [],
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /catalog/energy": {
+      "operators": [],
+      "components": [],
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /catalog/map": {
+      "layers": [],
+      "presets": [],
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /cities/nearest": {
+      "city": {
+        "id": "example",
+        "name": "example",
+        "lat": 0,
+        "lon": 0
+      },
+      "timezone": "Europe/Tallinn",
+      "distanceKm": 0,
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /me/export": {
+      "exportedAt": "2026-12-04T05:30:00.000Z",
+      "additionalData": {
+        "schemaVersion": 19,
+        "records": [
+          {
+            "kind": "account",
+            "items": []
+          },
+          {
+            "kind": "sessions",
+            "items": []
+          },
+          {
+            "kind": "securityTokens",
+            "items": []
+          },
+          {
+            "kind": "newsFilters",
+            "items": []
+          },
+          {
+            "kind": "newsRankings",
+            "items": []
+          },
+          {
+            "kind": "interests",
+            "items": []
+          },
+          {
+            "kind": "favoriteStops",
+            "items": []
+          },
+          {
+            "kind": "priceAlerts",
+            "items": []
+          },
+          {
+            "kind": "articleSaves",
+            "items": []
+          },
+          {
+            "kind": "alertRules",
+            "items": []
+          },
+          {
+            "kind": "alertMatches",
+            "items": []
+          },
+          {
+            "kind": "notificationDeliveries",
+            "items": []
+          },
+          {
+            "kind": "pushSubscriptions",
+            "items": []
+          },
+          {
+            "kind": "digests",
+            "items": []
+          },
+          {
+            "kind": "deviceActivity",
+            "items": []
+          },
+          {
+            "kind": "integrations",
+            "items": []
+          },
+          {
+            "kind": "homeActions",
+            "items": []
+          },
+          {
+            "kind": "automationRules",
+            "items": []
+          },
+          {
+            "kind": "automationPlans",
+            "items": []
+          },
+          {
+            "kind": "automationActions",
+            "items": []
+          },
+          {
+            "kind": "automationEnergy",
+            "items": []
+          },
+          {
+            "kind": "automationRuntime",
+            "items": []
+          },
+          {
+            "kind": "calendarConnections",
+            "items": []
+          },
+          {
+            "kind": "calendarSnapshots",
+            "items": []
+          },
+          {
+            "kind": "calendarMutations",
+            "items": []
+          },
+          {
+            "kind": "calendarAuthorizations",
+            "items": []
+          },
+          {
+            "kind": "parcelBookmarks",
+            "items": []
+          },
+          {
+            "kind": "householdMemberships",
+            "items": []
+          },
+          {
+            "kind": "households",
+            "items": []
+          },
+          {
+            "kind": "householdInvitations",
+            "items": []
+          },
+          {
+            "kind": "householdDevices",
+            "items": []
+          },
+          {
+            "kind": "sharedLists",
+            "items": []
+          },
+          {
+            "kind": "sharedItems",
+            "items": []
+          },
+          {
+            "kind": "householdNotes",
+            "items": []
+          },
+          {
+            "kind": "householdReminders",
+            "items": []
+          },
+          {
+            "kind": "householdNotices",
+            "items": []
+          },
+          {
+            "kind": "forecastSettings",
+            "items": []
+          },
+          {
+            "kind": "forecastNotices",
+            "items": []
+          },
+          {
+            "kind": "privateStreamHistory",
+            "items": []
+          },
+          {
+            "kind": "adminActions",
+            "items": []
+          },
+          {
+            "kind": "featureFlags",
+            "items": []
+          },
+          {
+            "kind": "broadcasts",
+            "items": []
+          },
+          {
+            "kind": "storyCurations",
+            "items": []
+          },
+          {
+            "kind": "feedback",
+            "items": []
+          },
+          {
+            "kind": "diagnosticConsents",
+            "items": []
+          },
+          {
+            "kind": "diagnosticRequests",
+            "items": []
+          },
+          {
+            "kind": "adminJobRequests",
+            "items": []
+          },
+          {
+            "kind": "organizationMemberships",
+            "items": []
+          },
+          {
+            "kind": "organizationDevices",
+            "items": []
+          },
+          {
+            "kind": "classifierExamples",
+            "items": []
+          },
+          {
+            "kind": "analyticsConsent",
+            "items": []
+          },
+          {
+            "kind": "emailPreferences",
+            "items": []
+          },
+          {
+            "kind": "emailDeliveries",
+            "items": []
+          },
+          {
+            "kind": "emailSuppressions",
+            "items": []
+          },
+          {
+            "kind": "pushPreferences",
+            "items": []
+          },
+          {
+            "kind": "pushDeliveries",
+            "items": []
+          },
+          {
+            "kind": "releaseAcknowledgements",
+            "items": []
+          }
+        ],
+        "excluded": [
+          "passwordHashes",
+          "authenticationSecrets",
+          "otherUsersPrivateCalendars",
+          "historicalSharedAgenda",
+          "cachedPlaylistPayloads",
+          "privateReplayPayloads"
+        ]
+      },
+      "user": {
+        "id": "example",
+        "email": "demo@hommik.example",
+        "displayName": "example",
+        "emailVerified": false,
+        "onboardingStatus": "pending",
+        "onboardingCompletedAt": null,
+        "onboardingSkippedAt": null
+      },
+      "preferences": {
+        "version": 6,
+        "location": {
+          "cityId": "example",
+          "lat": 0,
+          "lon": 0,
+          "timezone": "Europe/Tallinn",
+          "useGeolocation": false
+        },
+        "features": {
+          "enabled": [],
+          "hidden": []
+        },
+        "news": {
+          "regionBalance": 0,
+          "categories": [],
+          "sources": [],
+          "languages": [],
+          "mutedKeywords": [],
+          "mutedSources": [],
+          "mutedCategories": []
+        },
+        "energy": {
+          "operator": "example",
+          "package": "example",
+          "fuseAmps": 0,
+          "phaseCount": 1,
+          "contract": "spot",
+          "sellerMarginCentsKwh": 0,
+          "fixedPriceCentsKwh": null,
+          "monthlyConsumptionKwh": null,
+          "showVat": true,
+          "paysForElectricity": false
+        },
+        "markets": {
+          "watchlist": [],
+          "presets": [],
+          "showCrypto": false,
+          "showCommodities": false,
+          "baseCurrency": "EUR"
+        },
+        "map": {
+          "layers": [],
+          "regionsOfInterest": [],
+          "defaultView": {
+            "bbox": [-180, -85, 180, 85],
+            "zoom": 0
+          }
+        },
+        "transport": {
+          "favouriteStops": []
+        },
+        "notifications": {
+          "emailEnabled": false,
+          "electricityBelowCents": null,
+          "electricityAboveCents": null,
+          "breakingMinImportance": null,
+          "quietHours": {
+            "from": "07:30",
+            "to": "07:30"
+          },
+          "digest": {
+            "enabled": false,
+            "time": "07:30",
+            "channel": "email"
+          }
+        },
+        "display": {
+          "language": "et",
+          "theme": "light",
+          "density": "compact",
+          "reducedMotion": "system",
+          "narrationVoice": null
+        },
+        "city": {
+          "id": "example",
+          "name": "example",
+          "lat": 0,
+          "lon": 0
+        },
+        "sources": [],
+        "topics": [],
+        "watchlist": [],
+        "layout": [],
+        "language": "et",
+        "readingHistoryEnabled": true,
+        "digestEmailEnabled": false
+      },
+      "savedArticles": [],
+      "history": [],
+      "holdings": [],
+      "alerts": [],
+      "notifications": [],
+      "engagement": [],
+      "devices": []
+    },
+    "GET /presets": {
+      "presets": [],
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /chokepoints": {
+      "chokepoints": [],
+      "available": false,
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /me/energy-settings": {
+      "operator": "example",
+      "package": "example",
+      "fuseAmps": 0,
+      "phaseCount": 1,
+      "contract": "spot",
+      "sellerMarginCentsKwh": 0,
+      "fixedPriceCentsKwh": null,
+      "monthlyConsumptionKwh": null,
+      "showVat": true
+    },
+    "PUT /me/energy-settings": {
+      "operator": "example",
+      "package": "example",
+      "fuseAmps": 0,
+      "phaseCount": 1,
+      "contract": "spot",
+      "sellerMarginCentsKwh": 0,
+      "fixedPriceCentsKwh": null,
+      "monthlyConsumptionKwh": null,
+      "showVat": true
+    },
+    "GET /electricity/tariffs": {
+      "components": [],
+      "networks": [],
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "POST /admin/tariffs/components": {
+      "component": {
+        "id": "example",
+        "code": "renewable",
+        "name_et": "example",
+        "name_en": "example",
+        "unit": "c/kWh",
+        "valueExVat": 0,
+        "validFrom": "2026-12-04T05:30:00.000Z",
+        "validTo": null,
+        "sourceUrl": "https://example.com/hommik"
+      }
+    },
+    "POST /admin/tariffs/network": {
+      "tariff": {
+        "id": "example",
+        "operator": "example",
+        "operatorName": "example",
+        "package": "example",
+        "packageName": "example",
+        "dayRate": 0,
+        "nightRate": 0,
+        "peakRate": null,
+        "weekendPeakRate": null,
+        "monthlyFee": [],
+        "rules": {
+          "timezone": "Europe/Tallinn",
+          "day": [],
+          "peak": [],
+          "weekendPeak": []
+        },
+        "validFrom": "2026-12-04T05:30:00.000Z",
+        "validTo": null,
+        "sourceUrl": "https://example.com/hommik",
+        "approvedSourceUrl": "https://example.com/hommik"
+      }
+    },
+    "GET /electricity/monthly-estimate": {
+      "month": "example",
+      "consumptionKwh": 0,
+      "estimated": true,
+      "assumptions": [],
+      "spotReference": {
+        "from": "2026-12-04T05:30:00.000Z",
+        "to": "2026-12-04T06:30:00.000Z",
+        "avgSpotCentsKwh": 0,
+        "observedSlots": 0
+      },
+      "breakdownEur": {
+        "energy": 0,
+        "sellerMargin": 0,
+        "network": 0,
+        "renewable": 0,
+        "supplySecurity": 0,
+        "balancing": 0,
+        "excise": 0,
+        "vat": 0
+      },
+      "networkFixedExVatEur": 0,
+      "networkFixedVatEur": 0,
+      "totalEur": 0,
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /layers": {
+      "layers": [],
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /layers/:id": {
+      "type": "FeatureCollection",
+      "features": [],
+      "layer": null,
+      "query": {
+        "bbox": null,
+        "from": "2026-12-04T05:30:00.000Z",
+        "to": "2026-12-04T06:30:00.000Z"
+      },
+      "total": 0,
+      "limit": 1,
+      "truncated": false,
+      "coverage": {
+        "earliest": null,
+        "latest": null
+      },
+      "available": false,
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false,
+      "attribution": "example",
+      "unavailableReasons": []
+    },
+    "GET /baltic/interconnectors": {
+      "interconnectors": [],
+      "source": "example",
+      "sourceUrl": "example",
+      "available": false,
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /baltic/grid": {
+      "country": "EE",
+      "observedAt": null,
+      "productionMw": null,
+      "consumptionMw": null,
+      "importMw": null,
+      "exportMw": null,
+      "systemBalanceMw": null,
+      "mix": [],
+      "source": "example",
+      "sourceUrl": "example",
+      "available": false,
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /baltic/incidents": {
+      "incidents": [],
+      "available": false,
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /baltic/ships": {
+      "area": "gulf-of-finland",
+      "from": "2026-12-04T05:30:00.000Z",
+      "to": "2026-12-04T06:30:00.000Z",
+      "totalVessels": 0,
+      "byType": [],
+      "coverageStartedAt": null,
+      "complete24h": false,
+      "available": false,
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /countries/:iso2": {
+      "sections": {
+        "profile": {
+          "status": "ok",
+          "data": null
+        },
+        "indicators": {
+          "status": "ok",
+          "data": null
+        },
+        "exchangeRate": {
+          "status": "ok",
+          "data": null
+        },
+        "weather": {
+          "status": "ok",
+          "data": null
+        },
+        "events": {
+          "status": "ok",
+          "data": null
+        },
+        "layers": {
+          "status": "ok",
+          "data": null
+        },
+        "trade": {
+          "status": "ok",
+          "data": null
+        },
+        "travelAdvisory": {
+          "status": "ok",
+          "data": null
+        }
+      },
+      "iso2": "EE",
+      "name": "example",
+      "name_et": "example",
+      "name_en": "example",
+      "name_ru": "example",
+      "language": "et",
+      "profile": {
+        "capital": null,
+        "population": null,
+        "populationYear": null,
+        "currencies": [],
+        "languages": [],
+        "flagSvgUrl": null,
+        "lat": 0,
+        "lon": 0,
+        "source": "example",
+        "sourceUrl": "example",
+        "available": false,
+        "updatedAt": "2026-12-04T05:30:00.000Z",
+        "stale": false
+      },
+      "indicators": {
+        "items": [],
+        "source": "example",
+        "sourceUrl": "example",
+        "available": false,
+        "updatedAt": "2026-12-04T05:30:00.000Z",
+        "stale": false
+      },
+      "exchangeRate": {
+        "base": "EUR",
+        "code": null,
+        "rate": null,
+        "date": null,
+        "source": "example",
+        "available": false,
+        "updatedAt": "2026-12-04T05:30:00.000Z",
+        "stale": false
+      },
+      "weather": {
+        "capital": null,
+        "tempC": null,
+        "windMs": null,
+        "code": null,
+        "description_et": null,
+        "description_en": null,
+        "description_ru": null,
+        "description": null,
+        "observedAt": null,
+        "source": "example",
+        "available": false,
+        "updatedAt": "2026-12-04T05:30:00.000Z",
+        "stale": false
+      },
+      "events": [],
+      "layers": {
+        "type": "FeatureCollection",
+        "features": [],
+        "layer": null,
+        "query": {
+          "bbox": null,
+          "from": "2026-12-04T05:30:00.000Z",
+          "to": "2026-12-04T06:30:00.000Z"
+        },
+        "total": 0,
+        "limit": 1,
+        "truncated": false,
+        "coverage": {
+          "earliest": null,
+          "latest": null
+        },
+        "available": false,
+        "updatedAt": "2026-12-04T05:30:00.000Z",
+        "stale": false,
+        "attribution": "example",
+        "unavailableReasons": []
+      },
+      "estonia": {
+        "trade": {
+          "year": null,
+          "exportsEur": null,
+          "importsEur": null,
+          "source": "example",
+          "sourceUrl": "example",
+          "available": false,
+          "updatedAt": "2026-12-04T05:30:00.000Z",
+          "stale": false
+        },
+        "travelAdvisory": {
+          "exists": null,
+          "title": null,
+          "url": null,
+          "source": "example",
+          "available": false,
+          "updatedAt": "2026-12-04T05:30:00.000Z",
+          "stale": false
+        }
+      },
+      "available": false,
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /countries/:iso2/timeline": {
+      "iso2": "EE",
+      "language": "et",
+      "from": "2026-12-04T05:30:00.000Z",
+      "to": "2026-12-04T06:30:00.000Z",
+      "events": [],
+      "news": [],
+      "truncated": false,
+      "available": false,
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /signals/central-banks": {
+      "banks": [],
+      "available": false,
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /signals/commodities": {
+      "items": [],
+      "available": false,
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /signals/predictions": {
+      "markets": [],
+      "informationalOnly": true,
+      "attribution": "example",
+      "available": false,
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /signals/macro": {
+      "region": "ee",
+      "geo": "EE",
+      "indicators": [],
+      "source": "Eurostat",
+      "sourceUrl": "example",
+      "available": false,
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /me/alert-rules": {
+      "rules": [],
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "POST /me/alert-rules": {
+      "rule": {
+        "id": "example",
+        "type": "aurora",
+        "params": {},
+        "minSeverity": 0,
+        "enabled": false,
+        "createdAt": "2026-12-04T05:30:00.000Z",
+        "updatedAt": "2026-12-04T05:30:00.000Z",
+        "lastEvaluatedAt": null
+      }
+    },
+    "PUT /me/alert-rules": {
+      "rule": {
+        "id": "example",
+        "type": "aurora",
+        "params": {},
+        "minSeverity": 0,
+        "enabled": false,
+        "createdAt": "2026-12-04T05:30:00.000Z",
+        "updatedAt": "2026-12-04T05:30:00.000Z",
+        "lastEvaluatedAt": null
+      }
+    },
+    "PUT /me/alert-rules/:id": {
+      "rule": {
+        "id": "example",
+        "type": "aurora",
+        "params": {},
+        "minSeverity": 0,
+        "enabled": false,
+        "createdAt": "2026-12-04T05:30:00.000Z",
+        "updatedAt": "2026-12-04T05:30:00.000Z",
+        "lastEvaluatedAt": null
+      }
+    },
+    "POST /me/notifications/:id/read": {
+      "notification": {
+        "id": "example",
+        "type": "aurora",
+        "title": "example",
+        "body": "example",
+        "createdAt": "2026-12-04T05:30:00.000Z",
+        "readAt": null,
+        "alertId": null,
+        "ruleId": null,
+        "severity": null,
+        "data": null
+      }
+    },
+    "GET /timeline/summary": {
+      "from": "2026-12-04T05:30:00.000Z",
+      "to": "2026-12-04T06:30:00.000Z",
+      "bucket": "hour",
+      "buckets": [],
+      "available": false,
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /events": {
+      "events": [],
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /events/:id/briefing": {
+      "eventId": "example",
+      "language": "et",
+      "mode": "extractive",
+      "steps": [],
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /markets/heatmap": {
+      "universe": "baltic",
+      "sectors": [],
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /markets/movers": {
+      "universe": "baltic",
+      "gainers": [],
+      "losers": [],
+      "mostActive": [],
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /markets/compare": {
+      "range": "1D",
+      "series": [],
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /markets/whatif": {
+      "symbol": "example",
+      "amountEur": 0,
+      "requestedDate": "2026-12-04",
+      "purchaseDate": "2026-12-04",
+      "valuationDate": "2026-12-04",
+      "currency": "EUR",
+      "shares": 0,
+      "purchasePrice": 0,
+      "currentPrice": 0,
+      "initialFxRate": 0,
+      "currentFxRate": 0,
+      "priceValueEur": 0,
+      "dividendsEur": null,
+      "dividendsIncluded": false,
+      "finalValueEur": 0,
+      "gainEur": 0,
+      "returnPct": 0,
+      "dividendMethod": "cash-no-reinvestment",
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /markets/:symbol/candles": {
+      "symbol": "example",
+      "currency": "EUR",
+      "range": "1D",
+      "interval": "1m",
+      "candles": [],
+      "provider": "example",
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /markets/:symbol/news": {
+      "symbol": "example",
+      "items": [],
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /markets/:symbol/profile": {
+      "symbol": "example",
+      "name": "example",
+      "exchange": "example",
+      "currency": "EUR",
+      "sector": null,
+      "sectorId": null,
+      "sectorNames": null,
+      "marketCap": null,
+      "fiftyTwoWeekLow": null,
+      "fiftyTwoWeekHigh": null,
+      "peRatio": null,
+      "dividendYield": null,
+      "provider": "example",
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /admin/feeds": {
+      "feeds": [],
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /me/news-filters": {
+      "filters": []
+    },
+    "POST /me/news-filters": {
+      "filter": {
+        "id": "example",
+        "kind": "source",
+        "value": "example",
+        "createdAt": "2026-12-04T05:30:00.000Z"
+      }
+    },
+    "GET /dashboard": {
+      "layout": [],
+      "city": {
+        "id": "example",
+        "name": "example",
+        "lat": 0,
+        "lon": 0
+      },
+      "sources": [],
+      "watchlist": [],
+      "sections": {
+        "news": {
+          "status": "ok",
+          "data": null
+        },
+        "weather": {
+          "status": "ok",
+          "data": null
+        },
+        "electricity": {
+          "status": "ok",
+          "data": null
+        },
+        "markets": {
+          "status": "ok",
+          "data": null
+        },
+        "currency": {
+          "status": "ok",
+          "data": null
+        },
+        "nameday": {
+          "status": "ok",
+          "data": null
+        }
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /health": {
+      "jobs": [],
+      "forecast": {
+        "configured": false,
+        "available": false,
+        "lastError": null,
+        "checkedAt": "2026-12-04T05:30:00.000Z"
+      },
+      "integrations": [],
+      "readiness": {
+        "ready": false,
+        "draining": false,
+        "reason": "example",
+        "checkedAt": null
+      },
+      "dataSources": [],
+      "mode": "real",
+      "jobsEnabled": false,
+      "status": "ok",
+      "database": "ok",
+      "upstreams": [],
+      "lastSuccessfulJobAt": null
+    },
+    "GET /news": {
+      "items": [],
+      "nextCursor": null,
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /news/sources": {
+      "sources": []
+    },
+    "GET /news/stories": {
+      "stories": [],
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /news/trending": {
+      "topics": [],
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /search": {
+      "items": [],
+      "total": 0,
+      "query": "example",
+      "language": "et",
+      "groups": {
+        "articles": {
+          "items": [],
+          "total": 0,
+          "totalExact": false,
+          "match": "exact"
+        },
+        "stocks": {
+          "items": [],
+          "total": 0,
+          "totalExact": false,
+          "match": "exact"
+        },
+        "countries": {
+          "items": [],
+          "total": 0,
+          "totalExact": false,
+          "match": "exact"
+        },
+        "stops": {
+          "items": [],
+          "total": 0,
+          "totalExact": false,
+          "match": "exact"
+        }
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /weather": {
+      "city": {
+        "id": "example",
+        "name": "example",
+        "lat": 0,
+        "lon": 0
+      },
+      "current": {
+        "tempC": 0,
+        "feelsLikeC": 0,
+        "windMs": 0,
+        "windDir": 0,
+        "precipMm": 0,
+        "code": 0,
+        "description": "example"
+      },
+      "hourly": [],
+      "daily": [],
+      "extras": {
+        "airQuality": {
+          "pm25": null,
+          "pm10": null,
+          "europeanAqi": null,
+          "alderPollen": null,
+          "birchPollen": null,
+          "grassPollen": null,
+          "available": false,
+          "stale": false
+        },
+        "sun": {
+          "sunrise": "2026-12-04T05:30:00.000Z",
+          "sunset": "2026-12-04T05:30:00.000Z",
+          "dayLengthMinutes": 0,
+          "uvIndexMax": null
+        },
+        "warnings": [],
+        "warningsAvailable": false,
+        "stale": false
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /weather/compare": {
+      "cities": [],
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /cities": {
+      "cities": []
+    },
+    "GET /electricity": {
+      "area": "ee",
+      "unit": "EUR/MWh",
+      "resolutionMinutes": 15,
+      "vatRate": 0,
+      "current": null,
+      "prices": [],
+      "hourlyAverage": [],
+      "cheapestWindow": null,
+      "energySettings": {
+        "operator": "example",
+        "package": "example",
+        "fuseAmps": 0,
+        "phaseCount": 1,
+        "contract": "spot",
+        "sellerMarginCentsKwh": 0,
+        "fixedPriceCentsKwh": null,
+        "monthlyConsumptionKwh": null,
+        "showVat": true
+      },
+      "monthlyFixedCosts": {
+        "networkExVatEur": 0,
+        "vatEur": 0,
+        "totalEur": 0
+      },
+      "available": false,
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /electricity/window": {
+      "from": "2026-12-04T05:30:00.000Z",
+      "to": "2026-12-04T06:30:00.000Z",
+      "avgPrice": 0,
+      "avgPriceEurMwh": 0,
+      "avgPriceCentsKwh": 0,
+      "avgPriceCentsKwhWithVat": 0,
+      "avgFinalCentsKwh": 0,
+      "avgBreakdown": {
+        "energy": 0,
+        "sellerMargin": 0,
+        "network": 0,
+        "renewable": 0,
+        "supplySecurity": 0,
+        "balancing": 0,
+        "excise": 0,
+        "vat": 0
+      }
+    },
+    "GET /electricity/appliances": {
+      "appliances": [],
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /electricity/cost": {
+      "kwh": 0,
+      "durationMinutes": 0,
+      "vatRate": 0,
+      "now": null,
+      "cheapest": null,
+      "mostExpensive": null,
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /electricity/stats": {
+      "period": "example",
+      "from": "2026-12-04T05:30:00.000Z",
+      "to": "2026-12-04T06:30:00.000Z",
+      "current": null,
+      "previousYear": null,
+      "changePct": null,
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /markets": {
+      "quotes": [],
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /markets/search": {
+      "instruments": [],
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /markets/:symbol": {
+      "instrument": {
+        "symbol": "example",
+        "name": "example",
+        "exchange": "example",
+        "currency": "EUR",
+        "kind": "stock",
+        "providerSymbol": "example",
+        "active": false
+      },
+      "quote": null,
+      "range": "example",
+      "history": [],
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /currency": {
+      "base": "EUR",
+      "rates": [],
+      "date": "2026-12-04",
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /currency/convert": {
+      "from": "07:30",
+      "to": "07:30",
+      "amount": 0,
+      "rate": 0,
+      "convertedAmount": 0,
+      "date": "2026-12-04",
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /currency/history": {
+      "base": "EUR",
+      "code": "example",
+      "history": [],
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /nameday": {
+      "date": "2026-12-04",
+      "names": []
+    },
+    "GET /calendar/today": {
+      "date": "2026-12-04",
+      "names": [],
+      "holidays": [],
+      "nextHoliday": {
+        "date": "2026-12-04",
+        "name": "example",
+        "nameEn": "example"
+      },
+      "daysUntilNextHoliday": 0,
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /transport/stops": {
+      "stops": [],
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /transport/departures": {
+      "stop": {
+        "id": "example",
+        "name": "example",
+        "lat": 0,
+        "lon": 0,
+        "code": null
+      },
+      "departures": [],
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /push/key": {
+      "enabled": false,
+      "publicKey": null
+    },
+    "POST /auth/register": {
+      "user": {
+        "id": "example",
+        "email": "demo@hommik.example",
+        "displayName": "example",
+        "emailVerified": false,
+        "onboardingStatus": "pending",
+        "onboardingCompletedAt": null,
+        "onboardingSkippedAt": null
+      },
+      "redirectTo": "/"
+    },
+    "POST /auth/login": {
+      "user": {
+        "id": "example",
+        "email": "demo@hommik.example",
+        "displayName": "example",
+        "emailVerified": false,
+        "onboardingStatus": "pending",
+        "onboardingCompletedAt": null,
+        "onboardingSkippedAt": null
+      },
+      "redirectTo": "/"
+    },
+    "GET /auth/me": {
+      "user": {
+        "id": "example",
+        "email": "demo@hommik.example",
+        "displayName": "example",
+        "emailVerified": false,
+        "onboardingStatus": "pending",
+        "onboardingCompletedAt": null,
+        "onboardingSkippedAt": null
+      },
+      "redirectTo": "/"
+    },
+    "GET /me/preferences": {
+      "version": 6,
+      "location": {
+        "cityId": "example",
+        "lat": 0,
+        "lon": 0,
+        "timezone": "Europe/Tallinn",
+        "useGeolocation": false
+      },
+      "features": {
+        "enabled": [],
+        "hidden": []
+      },
+      "news": {
+        "regionBalance": 0,
+        "categories": [],
+        "sources": [],
+        "languages": [],
+        "mutedKeywords": [],
+        "mutedSources": [],
+        "mutedCategories": []
+      },
+      "energy": {
+        "operator": "example",
+        "package": "example",
+        "fuseAmps": 0,
+        "phaseCount": 1,
+        "contract": "spot",
+        "sellerMarginCentsKwh": 0,
+        "fixedPriceCentsKwh": null,
+        "monthlyConsumptionKwh": null,
+        "showVat": true,
+        "paysForElectricity": false
+      },
+      "markets": {
+        "watchlist": [],
+        "presets": [],
+        "showCrypto": false,
+        "showCommodities": false,
+        "baseCurrency": "EUR"
+      },
+      "map": {
+        "layers": [],
+        "regionsOfInterest": [],
+        "defaultView": {
+          "bbox": [-180, -85, 180, 85],
+          "zoom": 0
+        }
+      },
+      "transport": {
+        "favouriteStops": []
+      },
+      "notifications": {
+        "emailEnabled": false,
+        "electricityBelowCents": null,
+        "electricityAboveCents": null,
+        "breakingMinImportance": null,
+        "quietHours": {
+          "from": "07:30",
+          "to": "07:30"
+        },
+        "digest": {
+          "enabled": false,
+          "time": "07:30",
+          "channel": "email"
+        }
+      },
+      "display": {
+        "language": "et",
+        "theme": "light",
+        "density": "compact",
+        "reducedMotion": "system",
+        "narrationVoice": null
+      },
+      "city": {
+        "id": "example",
+        "name": "example",
+        "lat": 0,
+        "lon": 0
+      },
+      "sources": [],
+      "topics": [],
+      "watchlist": [],
+      "layout": [],
+      "language": "et",
+      "readingHistoryEnabled": true,
+      "digestEmailEnabled": false
+    },
+    "PUT /me/preferences": {
+      "version": 6,
+      "location": {
+        "cityId": "example",
+        "lat": 0,
+        "lon": 0,
+        "timezone": "Europe/Tallinn",
+        "useGeolocation": false
+      },
+      "features": {
+        "enabled": [],
+        "hidden": []
+      },
+      "news": {
+        "regionBalance": 0,
+        "categories": [],
+        "sources": [],
+        "languages": [],
+        "mutedKeywords": [],
+        "mutedSources": [],
+        "mutedCategories": []
+      },
+      "energy": {
+        "operator": "example",
+        "package": "example",
+        "fuseAmps": 0,
+        "phaseCount": 1,
+        "contract": "spot",
+        "sellerMarginCentsKwh": 0,
+        "fixedPriceCentsKwh": null,
+        "monthlyConsumptionKwh": null,
+        "showVat": true,
+        "paysForElectricity": false
+      },
+      "markets": {
+        "watchlist": [],
+        "presets": [],
+        "showCrypto": false,
+        "showCommodities": false,
+        "baseCurrency": "EUR"
+      },
+      "map": {
+        "layers": [],
+        "regionsOfInterest": [],
+        "defaultView": {
+          "bbox": [-180, -85, 180, 85],
+          "zoom": 0
+        }
+      },
+      "transport": {
+        "favouriteStops": []
+      },
+      "notifications": {
+        "emailEnabled": false,
+        "electricityBelowCents": null,
+        "electricityAboveCents": null,
+        "breakingMinImportance": null,
+        "quietHours": {
+          "from": "07:30",
+          "to": "07:30"
+        },
+        "digest": {
+          "enabled": false,
+          "time": "07:30",
+          "channel": "email"
+        }
+      },
+      "display": {
+        "language": "et",
+        "theme": "light",
+        "density": "compact",
+        "reducedMotion": "system",
+        "narrationVoice": null
+      },
+      "city": {
+        "id": "example",
+        "name": "example",
+        "lat": 0,
+        "lon": 0
+      },
+      "sources": [],
+      "topics": [],
+      "watchlist": [],
+      "layout": [],
+      "language": "et",
+      "readingHistoryEnabled": true,
+      "digestEmailEnabled": false
+    },
+    "GET /me/saved": {
+      "items": []
+    },
+    "GET /me/alerts": {
+      "alerts": []
+    },
+    "POST /me/alerts": {
+      "alert": {
+        "id": "example",
+        "thresholdCentsKwhWithVat": 0,
+        "enabled": false,
+        "createdAt": "2026-12-04T05:30:00.000Z"
+      }
+    },
+    "GET /me/notifications": {
+      "notifications": [],
+      "unreadCount": 0,
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "PATCH /me/notifications/:id": {
+      "notification": {
+        "id": "example",
+        "type": "aurora",
+        "title": "example",
+        "body": "example",
+        "createdAt": "2026-12-04T05:30:00.000Z",
+        "readAt": null,
+        "alertId": null,
+        "ruleId": null,
+        "severity": null,
+        "data": null
+      }
+    },
+    "POST /me/push-subscriptions": {
+      "id": "example"
+    },
+    "GET /me/portfolio": {
+      "holdings": [],
+      "totalCostEur": 0,
+      "totalValueEur": 0,
+      "profitLossEur": 0,
+      "profitLossPct": null,
+      "partial": false,
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "POST /me/portfolio": {
+      "holding": {
+        "symbol": "example",
+        "quantity": 1,
+        "buyPrice": 0,
+        "currency": "EUR",
+        "boughtAt": "2026-12-04",
+        "id": "example"
+      }
+    },
+    "PUT /me/portfolio/:id": {
+      "holding": {
+        "symbol": "example",
+        "quantity": 1,
+        "buyPrice": 0,
+        "currency": "EUR",
+        "boughtAt": "2026-12-04",
+        "id": "example"
+      }
+    },
+    "GET /me/stops": {
+      "stops": []
+    },
+    "GET /me/digest/today": {
+      "sections": {
+        "stories": {
+          "status": "ok",
+          "data": null
+        },
+        "weather": {
+          "status": "ok",
+          "data": null
+        },
+        "electricity": {
+          "status": "ok",
+          "data": null
+        },
+        "portfolio": {
+          "status": "ok",
+          "data": null
+        },
+        "forecast": {
+          "status": "ok",
+          "data": null
+        },
+        "agenda": {
+          "status": "ok",
+          "data": null
+        }
+      },
+      "date": "2026-12-04",
+      "content": {
+        "schemaVersion": 10,
+        "language": "et",
+        "text": "example",
+        "stories": [],
+        "weather": null,
+        "electricity": null,
+        "forecast": null,
+        "agenda": null,
+        "portfolioChangeEur": null,
+        "unavailable": []
+      },
+      "createdAt": "2026-12-04T05:30:00.000Z",
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /me/history": {
+      "items": [],
+      "trackingEnabled": false
+    },
+    "GET /me/recommendations": {
+      "items": [],
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "GET /admin/jobs": {
+      "jobs": []
+    },
+    "GET /live": {
+      "status": "ok",
+      "uptimeSeconds": 3600
+    },
+    "GET /ready": {
+      "status": "ready"
+    },
+    "GET /health/ready": {
+      "status": "ready"
+    },
+    "GET /api/openapi.json": {
+      "openapi": "3.1.0",
+      "info": {
+        "title": "Hommik API",
+        "version": "26.0.0"
+      },
+      "servers": [
+        {
+          "url": "/"
+        }
+      ],
+      "components": {
+        "schemas": {},
+        "securitySchemes": {}
+      },
+      "paths": {},
+      "x-hommik-sse": {
+        "path": "/api/v1/stream",
+        "heartbeatSeconds": 25,
+        "cursor": {
+          "header": "Last-Event-ID",
+          "query": "lastEventId",
+          "pattern": "^\\d{1,10}$",
+          "expiredStatus": 409,
+          "expiredCode": "STREAM_CURSOR_EXPIRED"
+        },
+        "events": {}
+      }
+    }
+  },
+  "requests": {
+    "GET /admin/feature-flags/evaluate": {
+      "query": {
+        "key": "example"
+      }
+    },
+    "GET /admin/data-quality": {
+      "query": {
+        "hours": 24
+      }
+    },
+    "GET /admin/data-quality/alerts": {
+      "query": {
+        "limit": 50,
+        "status": "open"
+      }
+    },
+    "POST /admin/data-quality/alerts/:id/ack": {
+      "body": {}
+    },
+    "POST /me/feedback": {
+      "body": {
+        "itemType": "article",
+        "itemId": "example",
+        "issue": "category",
+        "comment": "example",
+        "context": {
+          "title": null,
+          "sourceId": null,
+          "expectedCategory": null,
+          "expectedCountry": null,
+          "expectedPriceCentsKwh": null
+        },
+        "requestId": "11111111-2222-4333-8444-555555555555"
+      }
+    },
+    "GET /me/feedback": {
+      "query": {
+        "limit": 50
+      }
+    },
+    "POST /devices/:id/feedback": {
+      "body": {
+        "itemType": "article",
+        "itemId": "example",
+        "issue": "category",
+        "comment": "example",
+        "context": {
+          "title": null,
+          "sourceId": null,
+          "expectedCategory": null,
+          "expectedCountry": null,
+          "expectedPriceCentsKwh": null
+        },
+        "requestId": "11111111-2222-4333-8444-555555555555"
+      },
+      "headers": {
+        "x-hommik-generation": 1
+      }
+    },
+    "PUT /admin/feedback/:id/label": {
+      "body": {
+        "articleId": "example",
+        "correction": {
+          "kind": "category",
+          "category": "economy"
+        }
+      }
+    },
+    "GET /admin/classifier-examples": {
+      "query": {
+        "limit": 50
+      }
+    },
+    "PUT /me/analytics-settings": {
+      "body": {
+        "enabled": false
+      }
+    },
+    "POST /analytics/events": {
+      "body": {
+        "batchId": "11111111-2222-4333-8444-555555555555",
+        "consented": true,
+        "events": [
+          {
+            "kind": "scene.view",
+            "feature": "news",
+            "scene": null,
+            "occurredAt": "2026-12-04T05:30:00.000Z",
+            "count": 1
+          }
+        ]
+      }
+    },
+    "POST /devices/:id/analytics/events": {
+      "body": {
+        "batchId": "11111111-2222-4333-8444-555555555555",
+        "consented": true,
+        "events": [
+          {
+            "kind": "scene.view",
+            "feature": "news",
+            "scene": null,
+            "occurredAt": "2026-12-04T05:30:00.000Z",
+            "count": 1
+          }
+        ]
+      },
+      "headers": {
+        "x-hommik-generation": 1
+      }
+    },
+    "GET /admin/analytics": {
+      "query": {}
+    },
+    "PUT /me/email-settings": {
+      "body": {
+        "categories": {
+          "alerts": false
+        }
+      }
+    },
+    "GET /email/unsubscribe": {
+      "query": {
+        "token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    "POST /email/unsubscribe": {
+      "body": {
+        "confirm": true
+      },
+      "query": {
+        "token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    "POST /email/bounces": {
+      "body": {
+        "eventId": "11111111-2222-4333-8444-555555555555",
+        "deliveryId": "11111111-2222-4333-8444-555555555555",
+        "type": "hard",
+        "occurredAt": "2026-12-04T05:30:00.000Z"
+      },
+      "headers": {
+        "x-hommik-timestamp": "1796362200",
+        "x-hommik-signature": "v1=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    "GET /admin/email/deliveries": {
+      "query": {
+        "limit": 20
+      }
+    },
+    "GET /admin/email/suppressions": {
+      "query": {
+        "limit": 20
+      }
+    },
+    "PUT /me/push-settings": {
+      "body": {
+        "categories": {
+          "electricity": true
+        }
+      }
+    },
+    "GET /admin/experiments": {
+      "query": {
+        "limit": 20
+      }
+    },
+    "POST /admin/experiments": {
+      "body": {
+        "key": "news-weather-order",
+        "title": {
+          "et": "Uudiste ja ilma järjekord",
+          "en": "News and weather order",
+          "ru": "Порядок новостей и погоды"
+        },
+        "unit": "device",
+        "kind": "scene_order",
+        "conversion": "tap",
+        "startsAt": "2026-12-01T00:00:00.000Z",
+        "endsAt": "2026-12-20T00:00:00.000Z",
+        "variants": [
+          {
+            "id": "a",
+            "weightBps": 5000,
+            "sceneOrder": ["news", "weather", "electricity"],
+            "durationSec": null
+          },
+          {
+            "id": "b",
+            "weightBps": 5000,
+            "sceneOrder": ["weather", "news", "electricity"],
+            "durationSec": null
+          }
+        ]
+      }
+    },
+    "PATCH /admin/experiments/:id": {
+      "body": {
+        "status": "running",
+        "expectedRevision": 1
+      }
+    },
+    "GET /admin/experiments/:id/results": {
+      "query": {}
+    },
+    "POST /me/experiments/:id/events": {
+      "body": {
+        "day": "2026-12-04",
+        "kind": "exposure"
+      }
+    },
+    "POST /devices/:id/experiments/:experimentId/events": {
+      "body": {
+        "day": "2026-12-04",
+        "kind": "exposure"
+      },
+      "headers": {
+        "x-hommik-generation": 1
+      }
+    },
+    "GET /releases": {
+      "query": {
+        "channel": "stable",
+        "limit": 20
+      }
+    },
+    "POST /admin/releases": {
+      "body": {
+        "version": "1.0.0",
+        "channel": "stable",
+        "title": {
+          "et": "example",
+          "en": "example",
+          "ru": "example"
+        },
+        "notes": {
+          "et": ["example"],
+          "en": ["example"],
+          "ru": ["example"]
+        },
+        "publishedAt": "2026-12-04T05:30:00.000Z"
+      }
+    },
+    "GET /devices/:id/releases": {
+      "query": {
+        "version": "1.0.0",
+        "channel": "stable"
+      }
+    },
+    "POST /devices/:id/releases/:releaseId/seen": {
+      "body": {
+        "version": "1.0.0",
+        "channel": "stable"
+      },
+      "headers": {
+        "x-hommik-generation": 1
+      }
+    },
+    "GET /news/:id/translation": {
+      "query": {
+        "language": "et"
+      }
+    },
+    "POST /news/translations": {
+      "body": {
+        "articleIds": ["example"],
+        "language": "et"
+      }
+    },
+    "POST /devices/:id/translations": {
+      "body": {
+        "articleIds": ["example"],
+        "language": "et"
+      },
+      "headers": {
+        "x-hommik-generation": 1
+      }
+    },
+    "GET /events/:id/briefing/audio": {
+      "query": {
+        "lang": "et"
+      }
+    },
+    "GET /me/digest/today/audio": {
+      "query": {
+        "lang": "et"
+      }
+    },
+    "POST /devices/:id/narration": {
+      "body": {
+        "kind": "event",
+        "eventId": "example"
+      },
+      "headers": {
+        "x-hommik-generation": 1
+      }
+    },
+    "POST /devices/:id/coverage": {
+      "body": {
+        "storyId": "example"
+      },
+      "headers": {
+        "x-hommik-generation": 1
+      }
+    },
+    "POST /devices/:id/story-summary": {
+      "body": {
+        "storyId": "example"
+      },
+      "headers": {
+        "x-hommik-generation": 1
+      }
+    },
+    "GET /admin/classifiers/accuracy": {
+      "query": {
+        "limit": 20
+      }
+    },
+    "POST /admin/classifiers/retrain": {
+      "body": {
+        "mode": "evaluate"
+      }
+    },
+    "GET /admin/users": {
+      "query": {
+        "limit": 50
+      }
+    },
+    "PATCH /admin/users/:id": {
+      "body": {
+        "disabled": false,
+        "reason": "security"
+      }
+    },
+    "POST /admin/jobs/:name/runs": {
+      "body": {}
+    },
+    "GET /admin/job-requests": {
+      "query": {
+        "limit": 50
+      }
+    },
+    "GET /admin/audit-log": {
+      "query": {
+        "limit": 50
+      }
+    },
+    "GET /admin/feature-flags": {
+      "query": {}
+    },
+    "POST /admin/feature-flags": {
+      "body": {
+        "key": "example",
+        "environment": "example",
+        "scopeType": "global",
+        "scopeId": null,
+        "enabled": false,
+        "rolloutPercent": 0
+      }
+    },
+    "PUT /admin/feature-flags/:id": {
+      "body": {
+        "key": "example",
+        "environment": "example",
+        "scopeType": "global",
+        "scopeId": null,
+        "enabled": false,
+        "rolloutPercent": 0
+      }
+    },
+    "POST /admin/broadcasts": {
+      "body": {
+        "target": {
+          "kind": "all"
+        },
+        "text": {
+          "et": "example",
+          "en": "example",
+          "ru": "example"
+        },
+        "expiresAt": "2026-12-04T05:30:00.000Z"
+      }
+    },
+    "GET /admin/broadcasts": {
+      "query": {
+        "limit": 50
+      }
+    },
+    "GET /admin/curated-stories": {
+      "query": {
+        "limit": 50
+      }
+    },
+    "PUT /admin/curated-stories/:storyId": {
+      "body": {
+        "mode": "pin",
+        "priority": 0,
+        "expiresAt": "2026-12-04T05:30:00.000Z"
+      }
+    },
+    "GET /admin/feedback": {
+      "query": {
+        "limit": 50
+      }
+    },
+    "PATCH /admin/feedback/:id": {
+      "body": {
+        "status": "open"
+      }
+    },
+    "POST /me/devices/:id/log-consents": {
+      "body": {
+        "durationMinutes": 5
+      }
+    },
+    "POST /admin/devices/:id/log-requests": {
+      "body": {
+        "consentId": "example"
+      }
+    },
+    "POST /devices/:id/log-requests/:requestId/result": {
+      "body": {
+        "status": "completed",
+        "reason": null,
+        "records": []
+      }
+    },
+    "GET /transport/ferries": {
+      "query": {}
+    },
+    "GET /transport/airport": {
+      "query": {}
+    },
+    "GET /weather/nowcast": {
+      "query": {}
+    },
+    "GET /weather/nature": {
+      "query": {}
+    },
+    "GET /calendar/holidays": {
+      "query": {}
+    },
+    "GET /electricity/forecast": {
+      "query": {
+        "days": 7
+      }
+    },
+    "GET /electricity/forecast/summary": {
+      "query": {
+        "days": 7
+      }
+    },
+    "GET /electricity/forecast/best-days": {
+      "query": {
+        "hours": 3
+      }
+    },
+    "PUT /me/forecast-settings": {
+      "body": {}
+    },
+    "PUT /me/integrations/homeassistant": {
+      "body": {
+        "url": "https://example.com/hommik",
+        "transport": "public"
+      }
+    },
+    "POST /me/integrations/homeassistant/services": {
+      "body": {
+        "requestId": "11111111-2222-4333-8444-555555555555",
+        "entityId": "example",
+        "action": "on"
+      }
+    },
+    "POST /me/integrations/shelly": {
+      "body": {
+        "deviceId": "example",
+        "url": "https://example.com/hommik",
+        "name": "example"
+      }
+    },
+    "POST /me/integrations/shelly/discover": {
+      "body": {
+        "deviceId": "example"
+      }
+    },
+    "POST /me/integrations/shelly/:id/switch": {
+      "body": {
+        "requestId": "11111111-2222-4333-8444-555555555555",
+        "entityId": "example",
+        "action": "on"
+      }
+    },
+    "POST /me/automations": {
+      "body": {
+        "integrationId": "DEMO_INTEGRATION",
+        "entityId": "switch.demo_laundry",
+        "name": "Demo laundry",
+        "kind": "cheapest_hours",
+        "enabled": false,
+        "params": {
+          "planning": "daily",
+          "deadline": null,
+          "allowForecast": false,
+          "powerEntityId": null,
+          "energyEntityId": null,
+          "hours": 3,
+          "targetKwh": null,
+          "powerKw": null,
+          "windowFrom": "00:00",
+          "windowTo": "00:00",
+          "priceLimitCentsKwh": null,
+          "minOnMinutesPerDay": 0,
+          "maxRuntimeMinutes": 180
+        }
+      }
+    },
+    "GET /me/automations/savings": {
+      "query": {}
+    },
+    "PATCH /me/automations/:id": {
+      "body": {}
+    },
+    "GET /me/automations/:id/schedule": {
+      "query": {}
+    },
+    "POST /me/automations/:id/override": {
+      "body": {
+        "mode": "auto"
+      }
+    },
+    "GET /me/automations/:id/actions": {
+      "query": {
+        "limit": 20
+      }
+    },
+    "POST /devices/:id/home/actions": {
+      "body": {
+        "requestId": "11111111-2222-4333-8444-555555555555",
+        "entityId": "example",
+        "action": "on",
+        "integrationId": "example"
+      }
+    },
+    "POST /devices/:id/automations/:ruleId/override": {
+      "body": {
+        "mode": "auto"
+      }
+    },
+    "POST /devices/:id/home-commands/claim": {
+      "body": {}
+    },
+    "POST /devices/:id/home-commands/:commandId/result": {
+      "body": {
+        "claimToken": "11111111-2222-4333-8444-555555555555",
+        "success": false
+      }
+    },
+    "POST /me/calendars/ics": {
+      "body": {
+        "name": "example",
+        "color": "#445566",
+        "householdId": null,
+        "displayOnDevices": false,
+        "url": "https://example.com/hommik"
+      }
+    },
+    "POST /me/calendars/oauth/:provider/start": {
+      "body": {
+        "name": "example",
+        "color": "#445566",
+        "householdId": null,
+        "displayOnDevices": false
+      }
+    },
+    "POST /me/calendars/oauth/:provider/complete": {
+      "body": {
+        "code": "example",
+        "state": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    "PATCH /me/calendars/connections/:id": {
+      "body": {}
+    },
+    "GET /me/agenda": {
+      "query": {
+        "days": 1
+      }
+    },
+    "POST /me/calendars/connections/:id/events": {
+      "body": {
+        "requestId": "11111111-2222-4333-8444-555555555555",
+        "title": "example",
+        "from": "2026-12-04T05:30:00.000Z",
+        "to": "2026-12-04T06:30:00.000Z",
+        "allDay": false
+      }
+    },
+    "POST /me/households": {
+      "body": {
+        "name": "example"
+      }
+    },
+    "PATCH /households/:id": {
+      "body": {
+        "name": "example"
+      }
+    },
+    "POST /households/:id/transfer": {
+      "body": {
+        "userId": "example"
+      }
+    },
+    "POST /households/:id/invites": {
+      "body": {
+        "email": "demo@hommik.example"
+      }
+    },
+    "POST /me/household-invites/accept": {
+      "body": {
+        "token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    "PUT /households/:id/devices/:deviceId": {
+      "body": {}
+    },
+    "POST /households/:id/lists": {
+      "body": {
+        "name": "example",
+        "kind": "todo"
+      }
+    },
+    "PATCH /households/:id/lists/:listId": {
+      "body": {
+        "name": "example",
+        "version": 1
+      }
+    },
+    "POST /households/:id/lists/:listId/items": {
+      "body": {
+        "text": "example"
+      }
+    },
+    "PATCH /households/:id/lists/:listId/items/:itemId": {
+      "body": {
+        "version": 1
+      }
+    },
+    "POST /households/:id/notes": {
+      "body": {
+        "text": "example",
+        "pinned": false
+      }
+    },
+    "PATCH /households/:id/notes/:noteId": {
+      "body": {
+        "version": 1
+      }
+    },
+    "POST /households/:id/reminders": {
+      "body": {
+        "title": "example",
+        "schedule": {
+          "startDate": "2026-12-04",
+          "time": "07:30",
+          "timezone": "Europe/Tallinn",
+          "repeat": "once",
+          "weekdays": [],
+          "monthDay": null
+        },
+        "enabled": true
+      }
+    },
+    "PATCH /households/:id/reminders/:reminderId": {
+      "body": {
+        "version": 1
+      }
+    },
+    "POST /households/:id/notices/:noticeId/read": {
+      "body": {}
+    },
+    "POST /me/parcels": {
+      "body": {
+        "carrier": "omniva",
+        "label": "example",
+        "trackingCode": "example"
+      }
+    },
+    "GET /devices/:id/agenda": {
+      "query": {
+        "days": 1
+      }
+    },
+    "POST /devices/:id/household/actions": {
+      "body": {
+        "kind": "item.create",
+        "listId": "example",
+        "text": "example"
+      }
+    },
+    "GET /admin/dead-letters": {
+      "query": {
+        "limit": 50
+      }
+    },
+    "POST /devices/register": {
+      "body": {
+        "hardwareSerial": "example"
+      }
+    },
+    "POST /devices/pairing-code": {
+      "body": {}
+    },
+    "POST /devices/pair": {
+      "body": {
+        "code": "ABC-234"
+      }
+    },
+    "PATCH /me/devices/:id": {
+      "body": {}
+    },
+    "PUT /devices/:id/display-settings": {
+      "body": {}
+    },
+    "POST /devices/:id/events": {
+      "body": {
+        "events": [
+          {
+            "id": "2026-12-04",
+            "type": "scene.shown",
+            "sceneId": "example",
+            "occurredAt": "2026-12-04T05:30:00.000Z"
+          }
+        ]
+      }
+    },
+    "POST /devices/:id/heartbeat": {
+      "body": {
+        "appVersion": "1.0.0",
+        "osVersion": "1.0.0",
+        "uptimeSec": 0,
+        "cpuTempC": null,
+        "freeDiskBytes": null,
+        "wifiSignalDbm": null,
+        "currentScene": null,
+        "lastError": null
+      }
+    },
+    "GET /admin/devices": {
+      "query": {}
+    },
+    "POST /devices/:id/actions": {
+      "body": {
+        "type": "reload"
+      }
+    },
+    "POST /devices/:id/actions/:actionId/ack": {
+      "body": {
+        "status": "completed"
+      }
+    },
+    "GET /devices/:id/update": {
+      "query": {
+        "version": "1.0.0",
+        "channel": "stable"
+      }
+    },
+    "POST /admin/device-releases": {
+      "body": {
+        "version": "1.0.0",
+        "channel": "stable",
+        "downloadUrl": "https://example.com/hommik",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "sizeBytes": 1,
+        "rolloutPercent": 0,
+        "rollback": false
+      }
+    },
+    "PATCH /admin/device-releases/:id": {
+      "body": {}
+    },
+    "GET /catalog/i18n": {
+      "query": {}
+    },
+    "POST /auth/verify-email": {
+      "body": {
+        "token": "example"
+      }
+    },
+    "POST /auth/resend-verification": {
+      "body": {
+        "email": "demo@hommik.example"
+      }
+    },
+    "POST /auth/forgot": {
+      "body": {
+        "email": "demo@hommik.example"
+      }
+    },
+    "POST /auth/reset": {
+      "body": {
+        "token": "example",
+        "password": "Fjord!72?Paper-Cobalt#930"
+      }
+    },
+    "PUT /onboarding/steps/:stepId": {
+      "body": {
+        "data": {}
+      }
+    },
+    "POST /onboarding/complete": {
+      "body": {}
+    },
+    "POST /onboarding/skip": {
+      "body": {}
+    },
+    "POST /onboarding/preview": {
+      "body": {
+        "preferences": {}
+      }
+    },
+    "GET /cities/nearest": {
+      "query": {
+        "lat": 0,
+        "lon": 0
+      }
+    },
+    "DELETE /me": {
+      "body": {
+        "password": "Fjord!72?Paper-Cobalt#930"
+      }
+    },
+    "PUT /me/energy-settings": {
+      "body": {}
+    },
+    "GET /electricity/tariffs": {
+      "query": {}
+    },
+    "POST /admin/tariffs/components": {
+      "body": {
+        "code": "renewable",
+        "name_et": "example",
+        "name_en": "example",
+        "unit": "c/kWh",
+        "valueExVat": 0,
+        "validFrom": "2026-12-04T05:30:00.000Z",
+        "validTo": null,
+        "sourceUrl": "https://example.com/hommik",
+        "supersedePrevious": false
+      }
+    },
+    "POST /admin/tariffs/network": {
+      "body": {
+        "operator": "example",
+        "operatorName": "example",
+        "package": "example",
+        "packageName": "example",
+        "dayRate": 0,
+        "nightRate": 0,
+        "peakRate": null,
+        "weekendPeakRate": null,
+        "monthlyFee": [],
+        "rules": {
+          "timezone": "Europe/Tallinn",
+          "day": [],
+          "peak": [],
+          "weekendPeak": []
+        },
+        "validFrom": "2026-12-04T05:30:00.000Z",
+        "validTo": null,
+        "sourceUrl": "https://example.com/hommik",
+        "approvedSourceUrl": "https://example.com/hommik",
+        "supersedePrevious": false
+      }
+    },
+    "GET /electricity/monthly-estimate": {
+      "query": {}
+    },
+    "GET /layers/:id": {
+      "query": {}
+    },
+    "GET /countries/:iso2": {
+      "query": {}
+    },
+    "GET /countries/:iso2/timeline": {
+      "query": {}
+    },
+    "GET /signals/central-banks": {
+      "query": {}
+    },
+    "GET /signals/macro": {
+      "query": {}
+    },
+    "POST /me/alert-rules": {
+      "body": {
+        "type": "aurora",
+        "params": {}
+      }
+    },
+    "PUT /me/alert-rules": {
+      "body": {
+        "id": "example"
+      }
+    },
+    "DELETE /me/alert-rules": {
+      "body": {
+        "id": "example"
+      }
+    },
+    "PUT /me/alert-rules/:id": {
+      "body": {}
+    },
+    "GET /timeline/summary": {
+      "query": {}
+    },
+    "GET /events": {
+      "query": {}
+    },
+    "GET /events/:id/briefing": {
+      "query": {}
+    },
+    "GET /stream": {
+      "query": {}
+    },
+    "GET /markets/heatmap": {
+      "query": {}
+    },
+    "GET /markets/movers": {
+      "query": {}
+    },
+    "GET /markets/compare": {
+      "query": {
+        "symbols": "example"
+      }
+    },
+    "GET /markets/whatif": {
+      "query": {
+        "symbol": "example",
+        "amount": 1,
+        "date": "2026-12-04"
+      }
+    },
+    "GET /markets/:symbol/candles": {
+      "query": {}
+    },
+    "GET /markets/:symbol/news": {
+      "query": {}
+    },
+    "GET /markets/:symbol/profile": {
+      "query": {}
+    },
+    "POST /me/news-filters": {
+      "body": {
+        "kind": "source",
+        "value": "example"
+      }
+    },
+    "GET /news": {
+      "query": {}
+    },
+    "GET /news/stories": {
+      "query": {}
+    },
+    "GET /search": {
+      "query": {
+        "q": "example"
+      }
+    },
+    "GET /weather": {
+      "query": {}
+    },
+    "GET /weather/compare": {
+      "query": {
+        "cities": "example"
+      }
+    },
+    "GET /cities": {
+      "query": {}
+    },
+    "GET /electricity": {
+      "query": {}
+    },
+    "GET /electricity/window": {
+      "query": {}
+    },
+    "GET /electricity/cost": {
+      "query": {
+        "kwh": 1,
+        "durationMinutes": 15
+      }
+    },
+    "GET /electricity/stats": {
+      "query": {}
+    },
+    "GET /markets": {
+      "query": {}
+    },
+    "GET /markets/search": {
+      "query": {}
+    },
+    "GET /markets/:symbol": {
+      "query": {}
+    },
+    "GET /currency/convert": {
+      "query": {}
+    },
+    "GET /currency/history": {
+      "query": {}
+    },
+    "GET /nameday": {
+      "query": {}
+    },
+    "GET /calendar/today": {
+      "query": {}
+    },
+    "GET /transport/stops": {
+      "query": {}
+    },
+    "GET /transport/departures": {
+      "query": {
+        "stopId": "0"
+      }
+    },
+    "POST /auth/register": {
+      "body": {
+        "email": "demo@hommik.example",
+        "password": "Fjord!72?Paper-Cobalt#930",
+        "displayName": "example"
+      }
+    },
+    "POST /auth/login": {
+      "body": {
+        "email": "demo@hommik.example",
+        "password": "Fjord!72?Paper-Cobalt#930"
+      }
+    },
+    "POST /auth/logout": {
+      "body": {}
+    },
+    "PUT /me/preferences": {
+      "body": {}
+    },
+    "POST /me/saved": {
+      "body": {
+        "articleId": "example"
+      }
+    },
+    "POST /me/alerts": {
+      "body": {
+        "thresholdCentsKwhWithVat": 0
+      }
+    },
+    "PATCH /me/notifications/:id": {
+      "body": {
+        "read": false
+      }
+    },
+    "POST /me/push-subscriptions": {
+      "body": {
+        "endpoint": "https://fcm.googleapis.com/fcm/send/mock-subscription-only",
+        "keys": {
+          "p256dh": "BGPzUdZb888uL1pVvkKdHSIZRYzukPUdBDl8p9XxDUi0LrVoyPliwcYYmGdAo9c3FjF2S9Oed68e1-IBQ8DuyUY",
+          "auth": "D6AvYb3N8VdlU1asigw00Q"
+        },
+        "expirationTime": null
+      }
+    },
+    "POST /me/portfolio": {
+      "body": {
+        "symbol": "example",
+        "quantity": 1,
+        "buyPrice": 0,
+        "currency": "EUR",
+        "boughtAt": "2026-12-04"
+      }
+    },
+    "PUT /me/portfolio/:id": {
+      "body": {}
+    },
+    "POST /me/stops": {
+      "body": {
+        "stopId": "0"
+      }
+    },
+    "POST /me/history": {
+      "body": {
+        "articleId": "example"
+      }
+    },
+    "GET /admin/jobs": {
+      "query": {}
+    }
+  },
+  "events": {
+    "device.broadcast": {
+      "deviceId": "example",
+      "generation": 0,
+      "broadcast": {
+        "id": "example",
+        "text": {
+          "et": "example",
+          "en": "example",
+          "ru": "example"
+        },
+        "createdAt": "2026-12-04T05:30:00.000Z",
+        "expiresAt": "2026-12-04T05:30:00.000Z"
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z"
+    },
+    "notification.unread": {
+      "unreadCount": 0,
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "electricity.forecast.updated": {
+      "area": "ee",
+      "modelVersion": null,
+      "generatedAt": "2026-12-04T05:30:00.000Z",
+      "dates": [],
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "positions.updated": {
+      "layer": "ships",
+      "collection": {
+        "type": "FeatureCollection",
+        "features": [],
+        "layer": null,
+        "query": {
+          "bbox": null,
+          "from": "2026-12-04T05:30:00.000Z",
+          "to": "2026-12-04T06:30:00.000Z"
+        },
+        "total": 0,
+        "limit": 1,
+        "truncated": false,
+        "coverage": {
+          "earliest": null,
+          "latest": null
+        },
+        "available": false,
+        "updatedAt": "2026-12-04T05:30:00.000Z",
+        "stale": false,
+        "attribution": "example",
+        "unavailableReasons": []
+      },
+      "reset": false,
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "device.feed.updated": {
+      "deviceId": "example",
+      "generation": 0,
+      "reason": "news",
+      "updatedAt": "2026-12-04T05:30:00.000Z"
+    },
+    "device.paired": {
+      "deviceId": "example",
+      "generation": 0,
+      "paired": true,
+      "updatedAt": "2026-12-04T05:30:00.000Z"
+    },
+    "device.unpaired": {
+      "deviceId": "example",
+      "generation": 0,
+      "paired": false,
+      "updatedAt": "2026-12-04T05:30:00.000Z"
+    },
+    "device.settings": {
+      "deviceId": "example",
+      "generation": 0,
+      "settings": {
+        "orientation": "portrait",
+        "rotationDegrees": 0,
+        "screenSize": {
+          "widthPx": 240,
+          "heightPx": 240,
+          "diagonalInch": null
+        },
+        "scenes": [
+          {
+            "type": "news",
+            "enabled": false,
+            "durationSec": 5
+          }
+        ],
+        "sceneOrder": "smart",
+        "fixedZones": {
+          "top": "clock-weather-electricity",
+          "bottom": "ticker"
+        },
+        "idleReturnSec": 5,
+        "nightMode": {
+          "enabled": false,
+          "from": "07:30",
+          "to": "07:30",
+          "behaviour": "dim",
+          "brightness": 0
+        },
+        "dayBrightness": 0,
+        "performance": "auto",
+        "burnInProtection": false,
+        "revision": 0,
+        "updatedAt": "2026-12-04T05:30:00.000Z"
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z"
+    },
+    "device.action": {
+      "deviceId": "example",
+      "generation": 0,
+      "action": {
+        "id": "example",
+        "type": "reload",
+        "createdAt": "2026-12-04T05:30:00.000Z",
+        "expiresAt": "2026-12-04T05:30:00.000Z"
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z"
+    },
+    "device.home.updated": {
+      "integrationId": "example",
+      "entities": [],
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "home.updated": {
+      "integrationId": "example",
+      "entities": [],
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "automation.updated": {
+      "ruleId": "example",
+      "reason": "example",
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "household.updated": {
+      "householdId": "example",
+      "resource": "list",
+      "id": "example",
+      "reset": false,
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "device.household.updated": {
+      "householdId": "example",
+      "resource": "list",
+      "id": "example",
+      "reset": false,
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "calendar.updated": {
+      "connectionId": "example",
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "device.agenda.updated": {
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "alert.triggered": {
+      "ruleId": "example",
+      "notification": {
+        "id": "example",
+        "type": "aurora",
+        "title": "example",
+        "body": "example",
+        "createdAt": "2026-12-04T05:30:00.000Z",
+        "readAt": null,
+        "alertId": null,
+        "ruleId": null,
+        "severity": null,
+        "data": null
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "event.breaking": {
+      "event": {
+        "id": "example",
+        "title": "example",
+        "category": "example",
+        "importance": 0,
+        "isBreaking": false,
+        "location": {
+          "name": "example",
+          "lat": 0,
+          "lon": 0
+        },
+        "countries": [],
+        "startedAt": "2026-12-04T05:30:00.000Z",
+        "updatedAt": "2026-12-04T05:30:00.000Z",
+        "outletCount": 2,
+        "articles": []
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "event.updated": {
+      "event": {
+        "id": "example",
+        "title": "example",
+        "category": "example",
+        "importance": 0,
+        "isBreaking": false,
+        "location": {
+          "name": "example",
+          "lat": 0,
+          "lon": 0
+        },
+        "countries": [],
+        "startedAt": "2026-12-04T05:30:00.000Z",
+        "updatedAt": "2026-12-04T05:30:00.000Z",
+        "outletCount": 2,
+        "articles": []
+      },
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "price.tick": {
+      "symbol": "example",
+      "price": 1,
+      "currency": "EUR",
+      "time": "2026-12-04T05:30:00.000Z",
+      "live": false,
+      "provider": "example",
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    },
+    "electricity.published": {
+      "area": "ee",
+      "date": "2026-12-04",
+      "resolutionMinutes": 15,
+      "slotCount": 1,
+      "updatedAt": "2026-12-04T05:30:00.000Z",
+      "stale": false
+    }
+  }
+}

@@ -26,6 +26,7 @@ import { publicationDate, mergePublication, SOURCE_TIMEZONES } from '../lib/publ
 import { activeCurations, visibleArticleWhere } from './admin/curation.js';
 import { assertFeatureRule, assertUserFeature } from './flags/index.js';
 import { recordQuality } from './quality/observe.js';
+import { featureEnabled, assertFeature } from './flags/index.js';
 
 export const textOnly = (html: string) =>
   decodeHTML(sanitize(decodeHTML(html), { allowedTags: [], allowedAttributes: {} }))
@@ -179,6 +180,7 @@ export async function parseFeed(
   return (await parseFeedObserved(xml, sourceId, options)).items;
 }
 export async function ingestFeed(source: NewsSource) {
+  if (source.official) await assertFeature('integration.official-feeds', {});
   return cached(
     `rss:${source.id}`,
     10 * 60_000,
@@ -367,13 +369,19 @@ export async function ingestFeed(source: NewsSource) {
         throw error;
       }
     },
+    { strictOrigin: source.official },
   );
 }
 export async function refreshNews(sourceIds?: string[], force = false) {
   await assertFeatureRule('data.news', {});
-  const sources = await db.newsSource.findMany({
+  let sources = await db.newsSource.findMany({
     where: { active: true, ...(sourceIds ? { id: { in: sourceIds } } : {}) },
   });
+  if (
+    sources.some((source) => source.official) &&
+    !(await featureEnabled('integration.official-feeds', {}))
+  )
+    sources = sources.filter((source) => !source.official);
   if (force)
     await persistFeed(() =>
       db.apiCache.updateMany({
@@ -417,6 +425,7 @@ export function serializeArticle(row: ArticleRow) {
     url: row.url,
     source: row.sourceId,
     sourceName: row.source.name,
+    ...(row.source.official ? { official: true as const } : {}),
     topic: row.topic,
     publishedAt: row.publishedAt.toISOString(),
     publishedAtEstimated: row.publishedAtEstimated,

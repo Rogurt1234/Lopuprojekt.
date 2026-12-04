@@ -1421,6 +1421,7 @@ model NewsSource {
   feedUrl     String
   language    String
   active      Boolean @default(true)
+  official    Boolean @default(false)
   region      String @default("ee")
   category    String @default("world")
   countryIso2 String?
@@ -1465,6 +1466,7 @@ model FeedFetch {
   error String?
   source NewsSource @relation(fields:[sourceId],references:[id],onDelete:Cascade)
   @@index([sourceId,startedAt])
+  @@index([sourceId,status,finishedAt])
 }
 
 model NewsFilter {

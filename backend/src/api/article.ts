@@ -18,6 +18,7 @@ export const articleSchema = z
     url: z.url(),
     source: z.string(),
     sourceName: z.string(),
+    official: z.literal(true).optional(),
     topic: z.string().nullable(),
     publishedAt: z.iso.datetime({ offset: true }),
     publishedAtEstimated: z.boolean(),

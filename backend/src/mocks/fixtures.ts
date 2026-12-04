@@ -25,6 +25,7 @@ import { loadTranslationFixtures } from './v20-translations.js';
 import { loadNarrationFixtures } from './v21-narration.js';
 import { loadCoverageFixtures } from './v22-coverage.js';
 import { loadStorySummaryFixtures } from './v23-summary.js';
+import { loadOfficialSourceFixtures } from './v24-official.js';
 import {
   normalizeArticleUrl,
   normalizeTitle,
@@ -249,4 +250,5 @@ export async function loadFixtures() {
   await precomputeNewsRankings();
   if ((await import('../config.js')).config.MOCK_MODE) await loadCoverageFixtures();
   if ((await import('../config.js')).config.MOCK_MODE) await loadStorySummaryFixtures();
+  if ((await import('../config.js')).config.MOCK_MODE) await loadOfficialSourceFixtures();
 }

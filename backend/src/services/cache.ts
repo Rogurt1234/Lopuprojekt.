@@ -40,12 +40,17 @@ export async function cached<T>(
   ttlMs: number,
   parse: (input: unknown) => T,
   load: () => Promise<T>,
+  options: { strictOrigin?: boolean } = {},
 ): Promise<{ data: T; updatedAt: string; stale: boolean }> {
   const background = Boolean(jobContext.getStore());
-  return singleFlight(`${background ? 'cache-job:' : 'cache-read:'}${key}`, async () => {
+  const policy = options.strictOrigin ? 'strict:' : '';
+  return singleFlight(`${background ? 'cache-job:' : 'cache-read:'}${policy}${key}`, async () => {
     const stored = await db.apiCache.findUnique({ where: { key } });
-    let entry =
-      stored?.origin === 'fixture' && !config.MOCK_MODE && config.NODE_ENV !== 'test'
+    let entry = options.strictOrigin
+      ? stored?.origin === (config.MOCK_MODE ? 'fixture' : 'real')
+        ? stored
+        : null
+      : stored?.origin === 'fixture' && !config.MOCK_MODE && config.NODE_ENV !== 'test'
         ? null
         : stored;
     if (entry) {
@@ -73,7 +78,7 @@ export async function cached<T>(
     };
     if ((retryAfter.get(key) ?? 0) > Date.now()) return fallback();
     try {
-      const refresh = singleFlight('cache-load:' + key, async () => {
+      const refresh = singleFlight('cache-load:' + policy + key, async () => {
         try {
           const sourceId = qualitySourceForCache(key);
           const work = async () => parse(await load());

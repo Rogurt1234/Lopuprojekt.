@@ -1,0 +1,69 @@
+{
+  "capturedAt": "2026-12-04T09:10:14.163Z",
+  "mode": "real",
+  "result": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "data": {
+          "count": 100
+        },
+        "updatedAt": "2026-12-04T09:10:14.133Z",
+        "stale": false
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "data": {
+          "count": 99
+        },
+        "updatedAt": "2026-12-04T09:10:14.138Z",
+        "stale": false
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "official-government",
+      "official": true,
+      "realArticles": 100,
+      "fixtureArticles": 0,
+      "newestArticle": {
+        "id": "cmx8rjg2a0006ig0w8313uu9w",
+        "title": "Valitsuse ja majanduskasvu nõukoja ühine pressikonverents, 3. detsember 2026",
+        "publishedAt": "2026-12-03T09:03:36.000Z",
+        "firstSeenAt": "2026-12-04T09:10:13.522Z",
+        "url": "https://valitsus.ee/uudised/valitsuse-ja-majanduskasvu-noukoja-uhine-pressikonverents-3-detsember-2026"
+      },
+      "fetch": {
+        "status": "success",
+        "startedAt": "2026-12-04T09:10:11.927Z",
+        "finishedAt": "2026-12-04T09:10:14.116Z",
+        "createdCount": 100,
+        "upstreamNewestAt": "2026-12-03T09:03:36.000Z"
+      }
+    },
+    {
+      "id": "official-health",
+      "official": true,
+      "realArticles": 99,
+      "fixtureArticles": 0,
+      "newestArticle": {
+        "id": "cmx8rjga8005qig0wbhofzkdp",
+        "title": "Üle poole Eesti elanikest teab oma õigusest nõuda ravikahju eest hüvitist",
+        "publishedAt": "2026-12-04T08:42:08.000Z",
+        "firstSeenAt": "2026-12-04T09:10:13.808Z",
+        "url": "https://terviseamet.ee/uudised/ule-poole-eesti-elanikest-teab-oma-oigusest-nouda-ravikahju-eest-huvitist"
+      },
+      "fetch": {
+        "status": "success",
+        "startedAt": "2026-12-04T09:10:11.935Z",
+        "finishedAt": "2026-12-04T09:10:14.122Z",
+        "createdCount": 99,
+        "upstreamNewestAt": "2026-12-04T08:42:08.000Z"
+      }
+    }
+  ],
+  "note": "Read-only public RSS fetches and local storage. No HTML/body scrape, account, playback or delivery."
+}

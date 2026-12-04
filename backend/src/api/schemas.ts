@@ -14,6 +14,7 @@ import { translationEndpoints } from './v20-translations.js';
 import { narrationEndpoints } from './v21-narration.js';
 import { coverageEndpoints } from './v22-coverage.js';
 import { storySummaryEndpoints } from './v23-summary.js';
+import { officialSourceEndpoints } from './v24-official.js';
 import { pushSubscriptionInputSchema } from './push-types.js';
 import { createOpenApiDocument } from './openapi.js';
 import { articleSchema } from './article.js';
@@ -291,6 +292,7 @@ export const endpoints: Endpoint[] = [
   ...narrationEndpoints,
   ...coverageEndpoints,
   ...storySummaryEndpoints,
+  ...officialSourceEndpoints,
   ...adminEndpoints,
   ...basemapEndpoints,
   ...dailyEndpoints,
@@ -404,7 +406,14 @@ export const endpoints: Endpoint[] = [
     path: '/news/sources',
     response: object({
       sources: z.array(
-        object({ id: text, name: text, language: z.enum(['et', 'en', 'ru']), region, category }),
+        object({
+          id: text,
+          name: text,
+          language: z.enum(['et', 'en', 'ru']),
+          region,
+          category,
+          official: z.literal(true).optional(),
+        }),
       ),
     }),
   },

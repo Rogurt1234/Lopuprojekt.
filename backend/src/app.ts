@@ -48,6 +48,7 @@ import { translationsRouter } from './routes/translations.js';
 import { narrationRouter } from './routes/narration.js';
 import { coverageRouter } from './routes/coverage.js';
 import { storySummaryRouter } from './routes/story-summary.js';
+import { officialSourcesRouter } from './routes/official-sources.js';
 import { featureGates } from './middleware/features.js';
 
 function boundedAuthentication(handler: RequestHandler): RequestHandler {
@@ -248,6 +249,7 @@ export function createApp() {
   app.use('/api/v1', narrationRouter);
   app.use('/api/v1', coverageRouter);
   app.use('/api/v1', storySummaryRouter);
+  app.use('/api/v1', officialSourcesRouter);
   app.use('/api/v1/admin', adminStatusRouter);
   app.use('/api/v1', forecastRouter);
   app.use('/api/v1', basemapRouter);

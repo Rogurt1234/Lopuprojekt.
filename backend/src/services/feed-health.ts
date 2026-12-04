@@ -1,11 +1,14 @@
 import { db } from '../db/client.js';
 import { logger } from '../logger.js';
+import { officialFeedDecision } from './official-sources/policy.js';
 export async function feedHealth() {
+  const official = await officialFeedDecision();
   const sources = await db.newsSource.findMany({ orderBy: { id: 'asc' } }),
     now = Date.now(),
     failed = new Set<string>();
   const feeds = await Promise.all(
     sources.map(async (source) => {
+      const paused = source.official && !official.available;
       const [latest, success, failure, newArticles24h, newest] = await Promise.all([
         db.feedFetch.findFirst({ where: { sourceId: source.id }, orderBy: { startedAt: 'desc' } }),
         db.feedFetch.findFirst({
@@ -25,7 +28,8 @@ export async function feedHealth() {
           select: { publishedAt: true },
         }),
       ]);
-      if (source.active && (!success || latest?.status === 'failed')) failed.add(source.id);
+      if (source.active && !paused && (!success || latest?.status === 'failed'))
+        failed.add(source.id);
       const upstreamNewestAt = latest?.upstreamNewestAt ?? success?.upstreamNewestAt ?? null;
       return {
         id: source.id,
@@ -37,13 +41,18 @@ export async function feedHealth() {
         category: source.category,
         lastAttemptAt: latest?.startedAt.toISOString() ?? null,
         lastSuccessAt: success?.finishedAt?.toISOString() ?? null,
-        lastError: failure?.error ?? null,
-        lastErrorAt: failure?.finishedAt?.toISOString() ?? null,
+        lastError: paused
+          ? official.reason === 'FLAGS_UNAVAILABLE'
+            ? 'FEATURE_FLAGS_UNAVAILABLE'
+            : 'FEATURE_DISABLED'
+          : (failure?.error ?? null),
+        lastErrorAt: paused ? null : (failure?.finishedAt?.toISOString() ?? null),
         newArticles24h,
         newestArticleAt: newest?.publishedAt.toISOString() ?? null,
         upstreamNewestAt: upstreamNewestAt?.toISOString() ?? null,
         lagging: Boolean(
-          latest?.status === 'failed' &&
+          !paused &&
+            latest?.status === 'failed' &&
             latest.upstreamNewestAt &&
             (!newest ||
               (newest.publishedAt.getTime() < now - 3600_000 &&

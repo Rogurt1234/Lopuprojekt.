@@ -2,6 +2,13 @@ import { config } from '../../config.js';
 
 const definitions: readonly (readonly [string, string, string, string, readonly string[]])[] = [
   [
+    'integration.official-feeds',
+    'Ametiasutuste uudistevood',
+    'Official publisher feeds',
+    'Новостные ленты госучреждений',
+    [],
+  ],
+  [
     'data.summaries',
     'Mitme allika lausevalik',
     'Multi-source sentence selection',

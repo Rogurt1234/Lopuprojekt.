@@ -1,0 +1,23 @@
+tests/v24-cache-origin.test.ts(19,5): error TS2322: Type '{ key: string; payload: { count: number; }; origin: string; expiresAt: Date; }' is not assignable to type '(Without<ApiCacheCreateInput, ApiCacheUncheckedCreateInput> & ApiCacheUncheckedCreateInput) | (Without<...> & ApiCacheCreateInput)'.
+  Type '{ key: string; payload: { count: number; }; origin: string; expiresAt: Date; }' is not assignable to type 'Without<ApiCacheUncheckedCreateInput, ApiCacheCreateInput> & ApiCacheCreateInput'.
+    Property 'fetchedAt' is missing in type '{ key: string; payload: { count: number; }; origin: string; expiresAt: Date; }' but required in type 'ApiCacheCreateInput'.
+tests/v24-cache-origin.test.ts(39,5): error TS2322: Type '{ key: string; payload: { count: number; }; origin: string; expiresAt: Date; }' is not assignable to type '(Without<ApiCacheCreateInput, ApiCacheUncheckedCreateInput> & ApiCacheUncheckedCreateInput) | (Without<...> & ApiCacheCreateInput)'.
+  Type '{ key: string; payload: { count: number; }; origin: string; expiresAt: Date; }' is not assignable to type 'Without<ApiCacheUncheckedCreateInput, ApiCacheCreateInput> & ApiCacheCreateInput'.
+    Property 'fetchedAt' is missing in type '{ key: string; payload: { count: number; }; origin: string; expiresAt: Date; }' but required in type 'ApiCacheCreateInput'.
+tests/v24-official.test.ts(167,5): error TS2322: Type '{ key: string; payload: { count: number; }; origin: string; expiresAt: Date; }' is not assignable to type '(Without<ApiCacheCreateInput, ApiCacheUncheckedCreateInput> & ApiCacheUncheckedCreateInput) | (Without<...> & ApiCacheCreateInput)'.
+  Type '{ key: string; payload: { count: number; }; origin: string; expiresAt: Date; }' is not assignable to type 'Without<ApiCacheUncheckedCreateInput, ApiCacheCreateInput> & ApiCacheCreateInput'.
+    Property 'fetchedAt' is missing in type '{ key: string; payload: { count: number; }; origin: string; expiresAt: Date; }' but required in type 'ApiCacheCreateInput'.
+tests/v24-official.test.ts(192,5): error TS2322: Type '{ key: string; payload: { count: number; }; origin: string; expiresAt: Date; }' is not assignable to type '(Without<ApiCacheCreateInput, ApiCacheUncheckedCreateInput> & ApiCacheUncheckedCreateInput) | (Without<...> & ApiCacheCreateInput)'.
+  Type '{ key: string; payload: { count: number; }; origin: string; expiresAt: Date; }' is not assignable to type 'Without<ApiCacheUncheckedCreateInput, ApiCacheCreateInput> & ApiCacheCreateInput'.
+    Property 'fetchedAt' is missing in type '{ key: string; payload: { count: number; }; origin: string; expiresAt: Date; }' but required in type 'ApiCacheCreateInput'.
+tests/v24-official.test.ts(212,5): error TS2322: Type '{ key: string; payload: { count: number; }; origin: string; expiresAt: Date; }' is not assignable to type '(Without<ApiCacheCreateInput, ApiCacheUncheckedCreateInput> & ApiCacheUncheckedCreateInput) | (Without<...> & ApiCacheCreateInput)'.
+  Type '{ key: string; payload: { count: number; }; origin: string; expiresAt: Date; }' is not assignable to type 'Without<ApiCacheUncheckedCreateInput, ApiCacheCreateInput> & ApiCacheCreateInput'.
+    Property 'fetchedAt' is missing in type '{ key: string; payload: { count: number; }; origin: string; expiresAt: Date; }' but required in type 'ApiCacheCreateInput'.
+tests/v24-official.test.ts(277,10): error TS2532: Object is possibly 'undefined'.
+tests/v24-official.test.ts(281,5): error TS2322: Type '{ sourceId: string | undefined; status: string; error: string; finishedAt: Date; }' is not assignable to type '(Without<FeedFetchCreateInput, FeedFetchUncheckedCreateInput> & FeedFetchUncheckedCreateInput) | (Without<...> & FeedFetchCreateInput)'.
+  Type '{ sourceId: string | undefined; status: string; error: string; finishedAt: Date; }' is not assignable to type 'Without<FeedFetchUncheckedCreateInput, FeedFetchCreateInput> & FeedFetchCreateInput'.
+    Type '{ sourceId: string | undefined; status: string; error: string; finishedAt: Date; }' is not assignable to type 'Without<FeedFetchUncheckedCreateInput, FeedFetchCreateInput>'.
+      Types of property 'sourceId' are incompatible.
+        Type 'string | undefined' is not assignable to type 'undefined'.
+          Type 'string' is not assignable to type 'undefined'.
+tests/v24-official.test.ts(289,10): error TS2532: Object is possibly 'undefined'.

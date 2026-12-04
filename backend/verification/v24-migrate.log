@@ -1,0 +1,15 @@
+Environment variables loaded from .env
+Prisma schema loaded from prisma\.generated\schema.prisma
+Datasource "db": SQLite database "dev.db" at "file:C:/Users/radev/OneDrive/vsc projects/project/backend/dev.db"
+
+40 migrations found in prisma/migrations
+
+Applying migration `20261204110000_official_sources`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261204110000_official_sources/
+    └─ migration.sql
+      
+All migrations have been successfully applied.

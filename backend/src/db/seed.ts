@@ -6,12 +6,14 @@ import { seedHolidays } from '../services/calendar.js';
 import { seedGazetteer } from './gazetteer.js';
 import { seedMapReference } from './v4-seed.js';
 import { SOURCE_TIMEZONES } from '../lib/publication-date.js';
+import { VERIFIED_OFFICIAL_FEEDS } from '../services/official-sources/definitions.js';
 
 export const DEFAULT_LAYOUT = ['news', 'weather', 'electricity', 'markets', 'currency'];
 export const DEFAULT_WATCHLIST = INSTRUMENTS.filter((item) => item.active).map(
   (item) => item.symbol,
 );
 export const SOURCES = [
+  ...VERIFIED_OFFICIAL_FEEDS,
   {
     id: 'err-ru',
     name: 'ERR на русском',
@@ -201,6 +203,8 @@ export async function seed() {
     await db.city.upsert({ where: { id: city.id }, create: city, update: city });
   for (const source of SOURCES) {
     const homeCountries: Record<string, string> = {
+      'official-government': 'EE',
+      'official-health': 'EE',
       'err-en': 'EE',
       'err-et': 'EE',
       'err-ru': 'EE',
@@ -224,6 +228,7 @@ export async function seed() {
       mercopress: 'UY',
     };
     const data = {
+      official: false,
       region: 'ee',
       category: 'world',
       ...source,

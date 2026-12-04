@@ -5,6 +5,7 @@ import { geoOrigin } from '../maps/store.js';
 import { sourceHealth } from '../maps/sources.js';
 import { metadata } from './common.js';
 import { evaluateFeature } from '../flags/index.js';
+import { officialFeedDecision } from '../official-sources/policy.js';
 
 export async function adminSources() {
   const since = new Date(Date.now() - 86400000);
@@ -49,7 +50,17 @@ export async function adminSources() {
     : [];
   const news = (await evaluateFeature('data.news', {})).decision;
   const newsBlocked = !news.enabled || news.reason === 'ACCOUNT_DISABLED';
+  const official = await officialFeedDecision();
   const rss = feeds.map((feed) => {
+    const block = newsBlocked
+      ? news.reason === 'FLAGS_UNAVAILABLE'
+        ? 'FEATURE_FLAGS_UNAVAILABLE'
+        : 'FEATURE_DISABLED'
+      : feed.official && !official.available
+        ? official.reason === 'FLAGS_UNAVAILABLE'
+          ? 'FEATURE_FLAGS_UNAVAILABLE'
+          : 'FEATURE_DISABLED'
+        : null;
     const observed = samples.filter((row) => row.sourceId === feed.id);
     const count = observed.reduce((sum, row) => sum + row._count, 0);
     const failed = observed.find((row) => row.status === 'failed')?._count ?? 0;
@@ -67,17 +78,13 @@ export async function adminSources() {
       kind: 'rss',
       configured: feed.active,
       available:
-        !newsBlocked &&
+        !block &&
         feed.active &&
         Boolean(success) &&
         (!latestFailure || +success! >= +latestFailure),
       lastAttemptAt: lastAttempt?.toISOString() ?? null,
       lastSuccessAt: success?.toISOString() ?? null,
-      lastError: newsBlocked
-        ? news.reason === 'FLAGS_UNAVAILABLE'
-          ? 'FEATURE_FLAGS_UNAVAILABLE'
-          : 'FEATURE_DISABLED'
-        : (errors.find((row) => row.sourceId === feed.id)?.error ?? null),
+      lastError: block ?? errors.find((row) => row.sourceId === feed.id)?.error ?? null,
       errorRate24h: count ? failed / count : null,
       errorSamples24h: count,
       storedItems: totals.find((row) => row.sourceId === feed.id)?._count ?? 0,

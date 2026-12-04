@@ -1,5 +1,7 @@
 import { DateTime } from 'luxon';
 export const SOURCE_TIMEZONES: Record<string, string> = {
+  'official-government': 'Europe/Tallinn',
+  'official-health': 'Europe/Tallinn',
   'err-ru': 'Europe/Tallinn',
   'postimees-ru': 'Europe/Tallinn',
   'delfi-ru': 'Europe/Tallinn',

@@ -4,9 +4,11 @@ The10:40 Europe/Tallinn (08:40UTC) news job subsequently succeeded: the earlier 
 
 Updated: 4 December 2026, Europe/Tallinn. Branch: codex/night-run.
 
-## Current work — Phase2.5 official-source contract
+## Current checkpoint — Phase2.5 backend complete
 
-Summary implementation committed ascfb699e. Contract24/exact fixtures are written before implementation: optional official:true Article/source markers, a public source-status catalogue, verified government/Health RSS, and unavailable PPA/Rescue entries until a real feed is verified. Decision: preserve old DTO/scene bytes instead of adding default false fields; provider flag pauses ingestion while ordinary data.news/curation still govern stored public history. Both verified feeds returned200/100 items; Health's latest item is19November and is not presented as new. Public sites/terms did not establish blanket commercial redistribution rights (unclear); retain attribution and record owner review. Plan migration40 on both providers, guarded real ingestion, mocks/tests/audit. No UI, account/payment, delivery or hardware action.
+Contract24/exact fixtures first b04226e; migration40 validated on SQLite/PostgreSQL and applied to real SQLite without reset. Verified Government/Health feeds stored199 real articles with zero fixture-origin rows. PPA/Rescue working RSS remains unverified, explicitly unavailable; no scraper or invented feed. Optional true-only official markers preserve legacy DTO bytes, agent7.2.9, digest10 and export19/57. The global official-ingestion flag, strict origin/in-flight guards,60s/24h operational-status cache and intentional-pause health handling are implemented. Commercial publisher-content reuse remains unclear; retain attribution and complete owner review.
+
+SQLite167/13 files and PostgreSQL167/13 overlapping files passed; type/build/format,241 localized errors,48 flags and320 syntax/argv curl checks passed. Compiled real audit379/379 across320 operations passed with0 HTTP500/schema failures. Main real API ready/jobs enabled, new/manual and normal news cron successful, all162 frontend files unchanged. [Item report](backend/V24_OFFICIAL_NOTES.md), [complete audit](backend/verification/audit-phase2-official.md), [checks](backend/verification/v24-checks.json). No real recipient, playback, OTA or hardware action. Next Phase2.6: ranking evaluation with honest engagement-data limits, followed by item7 and the full Phase2 gate.
 
 ## Current checkpoint — Phase2.4 backend complete
 
@@ -134,7 +136,7 @@ Phase1 item2 is committed as f7f25d4. In item3, ordinary RSS repeats between fet
 
 - Incident completion: done, fully qualified at b3771c2; report/evidence committed as559bbc2.
 - Phase1 foundations: all nine items done; interrupted-job follow-up complete; full SQLite/PostgreSQL/E2E/real-audit phase gate passed.
-- Phase2: items1-4 backend complete (Argos native acceptance pending after storage recovery; hosted narration permission absent). Items5-7 and the full phase gate follow.
+- Phase2: items1-5 backend complete (Argos native acceptance pending after storage recovery; hosted narration permission absent). Items6-7 and the full phase gate follow.
 - Phases3-10: pending in the requested order.
 - Phase 11: pending after features, including the actual six-hour soak, broader performance/security/restore checks and documentation.
 - Backlog: pending after all phases. No speculative completion claims or placeholder implementations.

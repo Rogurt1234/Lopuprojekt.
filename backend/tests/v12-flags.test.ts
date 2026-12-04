@@ -118,7 +118,7 @@ async function put(scopeType: string, scopeId: string, enabled: boolean) {
 it('exposes all catalog decisions to the correct user/device and audits admin evaluation', async () => {
   const mine = await admin.get('/api/v1/me/feature-flags').expect(200);
   effectiveFlagEndpoints[0]!.response!.parse(mine.body);
-  expect(mine.body.flags).toHaveLength(47);
+  expect(mine.body.flags).toHaveLength(48);
   const device = await request(app)
     .get(`/api/v1/devices/${deviceId}/feature-flags`)
     .set('Authorization', 'Bearer ' + token)

@@ -12,6 +12,7 @@ import { auditTranslations } from './audit-translations.js';
 import { auditNarration } from './audit-narration.js';
 import { auditCoverage } from './audit-coverage.js';
 import { auditStorySummary } from './audit-summary.js';
+import { auditOfficialSources } from './audit-official.js';
 
 type Call = (
   method: string,
@@ -243,6 +244,7 @@ export async function auditAdmin({
     await auditNarration(invoke, deviceId, headers);
     await auditCoverage(invoke, deviceId, headers);
     await auditStorySummary(invoke, deviceId, headers);
+    await auditOfficialSources(invoke);
     await invoke(
       'GET',
       `/devices/${deviceId}/analytics-settings`,

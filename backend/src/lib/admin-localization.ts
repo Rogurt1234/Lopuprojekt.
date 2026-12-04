@@ -1,4 +1,9 @@
 export const ADMIN_ERROR_TEXT: Record<string, readonly [string, string, string]> = {
+  OFFICIAL_SOURCES_UNAVAILABLE: [
+    'Ametlike väljaandjate olek pole ajutiselt saadaval.',
+    'Official publisher status is temporarily unavailable.',
+    'Статус официальных источников временно недоступен.',
+  ],
   SUMMARY_NOT_FOUND: [
     'Uudise lausevalikut ei leitud.',
     'Story sentence selection not found.',

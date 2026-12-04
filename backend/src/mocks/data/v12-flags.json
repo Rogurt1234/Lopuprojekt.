@@ -385,6 +385,14 @@
           "reason": null,
           "matchedScope": null,
           "revision": null
+        },
+        {
+          "key": "integration.official-feeds",
+          "enabled": true,
+          "available": true,
+          "reason": null,
+          "matchedScope": null,
+          "revision": null
         }
       ],
       "environment": "development",
@@ -763,6 +771,14 @@
         },
         {
           "key": "data.summaries",
+          "enabled": true,
+          "available": true,
+          "reason": null,
+          "matchedScope": null,
+          "revision": null
+        },
+        {
+          "key": "integration.official-feeds",
           "enabled": true,
           "available": true,
           "reason": null,

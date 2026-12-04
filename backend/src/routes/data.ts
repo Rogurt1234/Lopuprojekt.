@@ -61,11 +61,20 @@ dataRouter.get('/dashboard', async (req, res) => {
 dataRouter.get('/news/sources', async (req, res) => {
   noQuery.parse(req.query);
   res.json({
-    sources: await db.newsSource.findMany({
-      where: { active: true },
-      select: { id: true, name: true, language: true, region: true, category: true },
-      orderBy: { id: 'asc' },
-    }),
+    sources: (
+      await db.newsSource.findMany({
+        where: { active: true },
+        select: {
+          id: true,
+          name: true,
+          language: true,
+          region: true,
+          category: true,
+          official: true,
+        },
+        orderBy: { id: 'asc' },
+      })
+    ).map(({ official, ...source }) => ({ ...source, ...(official ? { official: true } : {}) })),
   });
 });
 dataRouter.get('/news', async (req, res) => {

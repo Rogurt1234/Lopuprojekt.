@@ -1,0 +1,200 @@
+{
+  "capturedAt": "2026-12-04T09:12:12.145Z",
+  "health": [
+    {
+      "port": 3001,
+      "status": 200,
+      "mode": "real",
+      "database": "ok",
+      "ready": true,
+      "jobsEnabled": true
+    },
+    {
+      "port": 3002,
+      "status": 200,
+      "mode": "real",
+      "database": "ok",
+      "ready": true,
+      "jobsEnabled": false
+    }
+  ],
+  "flags": 48,
+  "frontend": {
+    "files": 162,
+    "acceptedSha256": "9b762b5e9a1fc0a1cef92b673d197fbb8f3365f65c28b551d11033a823f00b03",
+    "matchesAcceptedSnapshot": true,
+    "changed": []
+  },
+  "catalogue": {
+    "label": {
+      "et": "Ametlik allikas",
+      "en": "Official source",
+      "ru": "Официальный источник"
+    },
+    "notice": {
+      "et": "Märgis tähistab teabe avaldanud ametiasutust. See ei ole tõe-, usaldus- ega ohuhinnang; uudistevoog ei ole hädaolukorra teavitusteenus.",
+      "en": "The label identifies the publishing public authority. It is not a truth, trust or severity rating; a news feed is not an emergency alert service.",
+      "ru": "Метка указывает на государственное учреждение, опубликовавшее материал. Это не оценка достоверности, доверия или опасности; новостная лента не является службой экстренных оповещений."
+    },
+    "sources": [
+      {
+        "id": "ppa",
+        "name": {
+          "et": "Politsei- ja Piirivalveamet",
+          "en": "Police and Border Guard",
+          "ru": "Департамент полиции и погранохраны"
+        },
+        "official": true,
+        "sourceId": null,
+        "websiteUrl": "https://www.politsei.ee/et/uudised",
+        "feedUrl": null,
+        "attribution": "Politsei- ja Piirivalveamet — https://www.politsei.ee/et/uudised",
+        "license": {
+          "name": null,
+          "url": null,
+          "commercialUse": "unclear"
+        },
+        "verification": {
+          "checkedAt": "2026-12-04T08:41:30.779Z",
+          "items": null,
+          "newestItemAt": null,
+          "rssSha256": null
+        },
+        "available": false,
+        "reason": "RSS_NOT_VERIFIED",
+        "reasonText": {
+          "et": "Selle asutuse toimivat RSS-voogu ei ole kinnitatud.",
+          "en": "A working RSS feed for this authority has not been verified.",
+          "ru": "Рабочая RSS-лента этого учреждения не подтверждена."
+        },
+        "lastSuccessfulFetch": null,
+        "lastFetch": null
+      },
+      {
+        "id": "rescue",
+        "name": {
+          "et": "Päästeamet",
+          "en": "Rescue Board",
+          "ru": "Спасательный департамент"
+        },
+        "official": true,
+        "sourceId": null,
+        "websiteUrl": "https://www.rescue.ee/et/uudised",
+        "feedUrl": null,
+        "attribution": "Päästeamet — https://www.rescue.ee/et/uudised",
+        "license": {
+          "name": null,
+          "url": null,
+          "commercialUse": "unclear"
+        },
+        "verification": {
+          "checkedAt": "2026-12-04T08:41:30.779Z",
+          "items": null,
+          "newestItemAt": null,
+          "rssSha256": null
+        },
+        "available": false,
+        "reason": "RSS_NOT_VERIFIED",
+        "reasonText": {
+          "et": "Selle asutuse toimivat RSS-voogu ei ole kinnitatud.",
+          "en": "A working RSS feed for this authority has not been verified.",
+          "ru": "Рабочая RSS-лента этого учреждения не подтверждена."
+        },
+        "lastSuccessfulFetch": null,
+        "lastFetch": null
+      },
+      {
+        "id": "government",
+        "name": {
+          "et": "Eesti Vabariigi Valitsus",
+          "en": "Government of Estonia",
+          "ru": "Правительство Эстонии"
+        },
+        "official": true,
+        "sourceId": "official-government",
+        "websiteUrl": "https://www.valitsus.ee/",
+        "feedUrl": "https://www.valitsus.ee/rss-feeds/rss.xml",
+        "attribution": "Eesti Vabariigi Valitsus — https://www.valitsus.ee/",
+        "license": {
+          "name": null,
+          "url": null,
+          "commercialUse": "unclear"
+        },
+        "verification": {
+          "checkedAt": "2026-12-04T08:41:30.779Z",
+          "items": 100,
+          "newestItemAt": "2026-12-03T09:03:36.000Z",
+          "rssSha256": "b12019dad984589e39f6e1212b68c80f1c04b7fcd2669cd972cd3b2e1706f39a"
+        },
+        "available": true,
+        "reason": null,
+        "reasonText": null,
+        "lastSuccessfulFetch": "2026-12-04T09:10:14.116Z",
+        "lastFetch": {
+          "status": "success",
+          "startedAt": "2026-12-04T09:10:11.927Z",
+          "finishedAt": "2026-12-04T09:10:14.116Z"
+        }
+      },
+      {
+        "id": "health",
+        "name": {
+          "et": "Terviseamet",
+          "en": "Health Board",
+          "ru": "Департамент здоровья"
+        },
+        "official": true,
+        "sourceId": "official-health",
+        "websiteUrl": "https://www.terviseamet.ee/",
+        "feedUrl": "https://www.terviseamet.ee/rss-feeds/rss.xml",
+        "attribution": "Terviseamet — https://www.terviseamet.ee/",
+        "license": {
+          "name": null,
+          "url": null,
+          "commercialUse": "unclear"
+        },
+        "verification": {
+          "checkedAt": "2026-12-04T08:41:30.779Z",
+          "items": 100,
+          "newestItemAt": "2026-11-19T09:45:57.000Z",
+          "rssSha256": "5ce097f2c366a3153fe718e380d256ba62fa877be1fc0f53f94b3f34aa42701b"
+        },
+        "available": true,
+        "reason": null,
+        "reasonText": null,
+        "lastSuccessfulFetch": "2026-12-04T09:10:14.122Z",
+        "lastFetch": {
+          "status": "success",
+          "startedAt": "2026-12-04T09:10:11.935Z",
+          "finishedAt": "2026-12-04T09:10:14.122Z"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-04T09:12:12.135Z",
+    "stale": false
+  },
+  "jobs": [
+    {
+      "name": "news",
+      "status": "success",
+      "startedAt": "2026-12-04T09:10:00.211Z",
+      "finishedAt": "2026-12-04T09:10:15.355Z",
+      "error": null
+    },
+    {
+      "name": "official-feed-verification",
+      "status": "success",
+      "startedAt": "2026-12-04T09:10:11.914Z",
+      "finishedAt": "2026-12-04T09:10:14.148Z",
+      "error": null
+    }
+  ],
+  "counts": {
+    "realOfficialArticles": 199,
+    "fixtureOfficialArticles": 0,
+    "realExperiments": 0,
+    "realReleases": 0,
+    "realPushSubscriptions": 0
+  },
+  "note": "Verified public RSS ingestion and local storage only. No UI/agent change, message, playback, OTA or hardware action. Audit temporary account data is cleaned up by its own helper."
+}

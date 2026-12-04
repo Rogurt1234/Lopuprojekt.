@@ -1,0 +1,67 @@
+{
+  "capturedAt": "2026-12-04T09:13:46.922Z",
+  "contract": 24,
+  "export": {
+    "version": 19,
+    "groups": 57
+  },
+  "digest": 10,
+  "agent": "7.2.9",
+  "migrations": 40,
+  "tests": {
+    "sqlite": {
+      "passed": 167,
+      "files": 13
+    },
+    "postgresql": {
+      "passed": 167,
+      "files": 13,
+      "overlap": true
+    }
+  },
+  "typecheck": true,
+  "build": true,
+  "format": true,
+  "localizedErrors": 241,
+  "flags": 48,
+  "curl": {
+    "operations": 320,
+    "syntax": true,
+    "argv": true,
+    "networkRequests": 0
+  },
+  "audit": {
+    "passed": 379,
+    "rows": 379,
+    "failed": 0,
+    "operations": 320,
+    "http500": 0
+  },
+  "frontend": {
+    "files": 162,
+    "acceptedSha256": "9b762b5e9a1fc0a1cef92b673d197fbb8f3365f65c28b551d11033a823f00b03",
+    "matchesAcceptedSnapshot": true,
+    "changed": []
+  },
+  "ingestion": [
+    {
+      "id": "official-government",
+      "articles": 100,
+      "fixtureArticles": 0,
+      "newestPublishedAt": "2026-12-03T09:03:36.000Z",
+      "status": "success"
+    },
+    {
+      "id": "official-health",
+      "articles": 99,
+      "fixtureArticles": 0,
+      "newestPublishedAt": "2026-12-04T08:42:08.000Z",
+      "status": "success"
+    }
+  ],
+  "gaps": [
+    "PPA and Rescue working RSS not verified; no scraper or invented feed",
+    "Commercial RSS content reuse permission remains unclear",
+    "Full Phase2 gate follows items6–7; native Argos and physical/container acceptance remain unperformed"
+  ]
+}

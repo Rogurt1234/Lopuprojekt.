@@ -6,6 +6,8 @@ import { acquireJobLease, renewJobLease, releaseJobLease } from './job-leases.js
 import { startTimer } from './metrics.js';
 import { runBackgroundJob } from '../lib/job-context.js';
 export const DEFAULT_UPSTREAMS = [
+  'www.valitsus.ee',
+  'www.terviseamet.ee',
   'tartunlp-tts',
   'api.tartunlp.ai',
   'translation.local',

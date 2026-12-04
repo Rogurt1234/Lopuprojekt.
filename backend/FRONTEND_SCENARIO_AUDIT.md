@@ -49,3 +49,10 @@ disabled and JSON shapes are unchanged.
 The complete eleven-state native/canonical HTTP matrix has restarted. It is not
 yet qualified. Phase3 UI-support APIs and the final clean dev:mock/browser
 rehearsal remain pending. See [README.md](README.md) for commands.
+
+Current matrix on9ed7e7b: empty808/808 and stale808/808 pass, each with324 actual
+selected-state operations and both representations. Their full tables are
+[empty](verification/audit-mock-scenarios-1796425907630-empty.md) and
+[stale](verification/audit-mock-scenarios-1796425907630-stale.md). The remaining
+nine states and complete SQLite/PostgreSQL suites are running. No full-matrix or
+full-suite success is claimed at this checkpoint.

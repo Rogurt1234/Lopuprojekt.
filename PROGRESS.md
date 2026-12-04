@@ -2,6 +2,8 @@
 
 ## Active task — frontend readiness
 
+On9ed7e7b the restarted actual HTTP matrix passes empty808/808 and stale808/808, each covering all324 operations with real selected headers/query and native/canonical checks. Remaining nine states are running; complete Phase2 SQLite/PostgreSQL suites have also started on the same runtime. Tables and scopes are recorded in backend/FRONTEND_SCENARIO_AUDIT.md. Do not mark the matrix/Phase2 complete yet. The main API remains real/degraded only for documented optional providers; the persistent demo remains on3102. Phase3/4 are still pending.
+
 Literal-policy routing follow-up passes6,905 checks/four files on SQLite and6,905/four on PostgreSQL, including all324 concrete policy paths and populated static market HTTP/canonical regressions. Typecheck passes. Canonical error details are now checked by the correct audit schema. The all-eleven-state matrix has restarted with actual-header coverage enforcement; no full-matrix pass is claimed. Save this tooling/fix component, then resolve any remaining actual HTTP failures before Phase3/4. The ordinary mock387/387 and earlier real389/389 are retained with their scopes.
 
 First empty HTTP matrix stopped unqualified at790/814, covering318/324 passing selected-state operations. It exposed alphabetic policy lookup selecting dynamic paths before static market/savings routes, plus audit rejection of valid canonical validation details. Contract/route fixtures77bf4cb specify literal precedence first. Fix the policy matcher and audit validation; add all324 policy-resolution and populated HTTP regressions, then restart the full eleven-state matrix. Ordinary mock baseline remains387/387; no full-matrix pass is claimed. Phase3/4 remain pending.

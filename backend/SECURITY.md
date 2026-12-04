@@ -1,5 +1,9 @@
 # Security review and operations
 
+## V13 source quality
+
+The quality summary, incident list and acknowledgement require verified enabled administration and are audit-logged. Telemetry contains source identifiers, counts, outcome codes and timestamps; it stores no response payload, provider key, private cache key or subject identity. Samples separate real and fixture provenance, and only explicit mock loading seeds fictional incidents. Quality writes have a bounded best-effort deadline and cannot replace a successful data response with a monitoring failure. Weather/price plausibility checks occur before durable writes. Acknowledgement neither suppresses enforcement nor resolves the underlying condition; the audit probes a missing incident rather than acknowledging the operator's real alerts. Cursor origin is checked and every mutation repeats the administrator check inside its transaction.
+
 ## V12 feature decisions
 
 Feature rules use only authenticated user/device identities and verified active organisation membership with a current-generation assignment. Caller-supplied org/device IDs grant no access. Global OFF overrides narrower ON rules; flag reads never disclose credentials. The20s decision cache has a bounded database refresh and fails closed after expiry. Direct provider, job and cached service paths check rules before returning data. SSE filters each viewer independently of the publisher's asynchronous context. Existing authentication, entitlement and commercial-display licensing checks remain required. Bounded safety OFF and command acknowledgements remain possible when the smart-home flag is disabled.

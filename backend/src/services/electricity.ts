@@ -10,6 +10,8 @@ import { databaseWrite } from '../db/write.js';
 import { energySettings, priceFinal, finalWindow } from './energy.js';
 import { invalidateElectricityPlans } from './electricity-plans.js';
 import type { EnergySettings } from '../api/energy-types.js';
+import { assertPlausiblePrices } from './quality/policy.js';
+import { observeSource } from './quality/observe.js';
 
 export type PriceSlot = { from: string; to: string; price: number };
 export function cheapestWindow(prices: readonly PriceSlot[], hours: number) {
@@ -65,8 +67,16 @@ export async function getElectricity(
     stamp.parse,
     async () => {
       const params = new URLSearchParams({ start: start.toISOString(), end: end.toISOString() });
-      const response = upstream.parse(
-        await fetchJson(`https://dashboard.elering.ee/api/nps/price?${params}`),
+      const response = await observeSource(
+        'electricity',
+        async () => {
+          const parsed = upstream.parse(
+            await fetchJson(`https://dashboard.elering.ee/api/nps/price?${params}`),
+          );
+          assertPlausiblePrices(parsed.data.ee.map((slot) => slot.price));
+          return parsed;
+        },
+        (value) => ({ itemCount: value.data.ee.length }),
       );
       const slots = [
         ...new Map(response.data.ee.map((slot) => [slot.timestamp, slot])).values(),

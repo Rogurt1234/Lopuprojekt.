@@ -25,6 +25,7 @@ import type { PreferencesDocument } from '../api/preferences-types.js';
 import { publicationDate, mergePublication, SOURCE_TIMEZONES } from '../lib/publication-date.js';
 import { activeCurations, visibleArticleWhere } from './admin/curation.js';
 import { assertFeatureRule, assertUserFeature } from './flags/index.js';
+import { recordQuality } from './quality/observe.js';
 
 export const textOnly = (html: string) =>
   decodeHTML(sanitize(decodeHTML(html), { allowedTags: [], allowedAttributes: {} }))
@@ -110,11 +111,11 @@ const parser = new Parser<Record<string, never>, FeedItem>({
     ],
   },
 });
-export async function parseFeed(
+export async function parseFeedObserved(
   xml: string,
   sourceId: string,
   options: { timeZone?: string; firstSeenAt?: Date; sourceCategory?: string } = {},
-): Promise<NewsCandidate[]> {
+) {
   if (/<!DOCTYPE|<!ENTITY/i.test(xml)) throw new Error('RSS document declarations are not allowed');
   const feed = await parser.parseString(xml);
   const candidates: NewsCandidate[] = [];
@@ -162,7 +163,20 @@ export async function parseFeed(
       ...publication,
     });
   }
-  return deduplicateArticles(candidates);
+  const items = deduplicateArticles(candidates);
+  return {
+    items,
+    inputCount: Math.min(200, feed.items.length),
+    invalidCount: Math.min(200, feed.items.length) - candidates.length,
+    duplicateCount: candidates.length - items.length,
+  };
+}
+export async function parseFeed(
+  xml: string,
+  sourceId: string,
+  options: Parameters<typeof parseFeedObserved>[2] = {},
+): Promise<NewsCandidate[]> {
+  return (await parseFeedObserved(xml, sourceId, options)).items;
 }
 export async function ingestFeed(source: NewsSource) {
   return cached(
@@ -175,13 +189,19 @@ export async function ingestFeed(source: NewsSource) {
       );
       let upstreamNewestAt: Date | null = null,
         createdCount = 0;
+      let phase: 'fetch' | 'parse' | 'ingest' = 'fetch';
+      let observed: Awaited<ReturnType<typeof parseFeedObserved>> | undefined;
       try {
-        const candidates = await parseFeed(await fetchText(source.feedUrl), source.id, {
+        const xml = await fetchText(source.feedUrl);
+        phase = 'parse';
+        observed = await parseFeedObserved(xml, source.id, {
           timeZone: source.timeZone,
           firstSeenAt: attempt.startedAt,
           sourceCategory: source.category,
         });
+        const candidates = observed.items;
         if (!candidates.length) throw new Error(`Feed ${source.id} has no valid articles`);
+        phase = 'ingest';
         const geotags = new Map(
           await Promise.all(
             candidates.map(async (item) => {
@@ -294,8 +314,40 @@ export async function ingestFeed(source: NewsSource) {
             data: { status: 'success', finishedAt: new Date(), upstreamNewestAt, createdCount },
           }),
         );
+        await recordQuality({
+          id: 'feed:' + attempt.id,
+          sourceId: source.id,
+          itemCount: createdCount,
+          success: true,
+          newestItemAt: upstreamNewestAt,
+          inputCount: observed.inputCount,
+          invalidCount: observed.invalidCount,
+          duplicateCount: observed.duplicateCount,
+          parseError: observed.invalidCount > 0,
+        });
         return { count: candidates.length };
       } catch (error) {
+        await recordQuality({
+          id: 'feed:' + attempt.id,
+          sourceId: source.id,
+          itemCount: 0,
+          success: false,
+          newestItemAt: upstreamNewestAt,
+          ...(observed
+            ? {
+                inputCount: observed.inputCount,
+                invalidCount: observed.invalidCount,
+                duplicateCount: observed.duplicateCount,
+              }
+            : {}),
+          parseError: phase === 'parse' ? true : null,
+          errorCode:
+            phase === 'parse'
+              ? 'INVALID_RESPONSE'
+              : phase === 'fetch'
+                ? 'UPSTREAM_UNAVAILABLE'
+                : 'INGESTION_FAILED',
+        });
         await persistFeed(() =>
           db.feedFetch.update({
             where: { id: attempt.id },

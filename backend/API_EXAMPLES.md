@@ -24,6 +24,24 @@ curl -i -H "Authorization: Bearer $DEVICE_TOKEN" -X GET 'http://localhost:3001/a
 curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/admin/feature-flags/evaluate?key=device.broadcasts&deviceId=DEVICE_ID'
 ```
 
+## GET /api/v1/admin/data-quality
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/admin/data-quality?hours=24&sourceId=err-et'
+```
+
+## GET /api/v1/admin/data-quality/alerts
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/admin/data-quality/alerts?status=open&limit=50'
+```
+
+## POST /api/v1/admin/data-quality/alerts/:id/ack
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST -H 'Content-Type: application/json' --data '{}' 'http://localhost:3001/api/v1/admin/data-quality/alerts/ID/ack'
+```
+
 ## GET /api/v1/me/admin-access
 
 ```sh

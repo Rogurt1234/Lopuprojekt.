@@ -6,6 +6,7 @@ import { fetchJson } from '../lib/http.js';
 import { cached } from './cache.js';
 import { ZONE } from '../lib/time.js';
 import { weatherExtras } from './weather-extras.js';
+import { assertPlausibleWeather } from './quality/policy.js';
 
 const currentSchema = z.object({
   tempC: z.number(),
@@ -146,6 +147,7 @@ export async function getWeather(city: City, language: 'et' | 'en' | 'ru') {
       const data = upstream.parse(
         await fetchJson(`https://api.open-meteo.com/v1/forecast?${params}`),
       );
+      assertPlausibleWeather(data);
       const c = data.current,
         h = data.hourly,
         d = data.daily;

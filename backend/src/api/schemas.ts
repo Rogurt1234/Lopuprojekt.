@@ -3,6 +3,7 @@ import { sectionSchema } from './availability.js';
 import { basemapEndpoints } from './basemap.js';
 import { adminEndpoints } from './v11-admin.js';
 import { effectiveFlagEndpoints } from './v12-flags.js';
+import { qualityEndpoints } from './v13-quality.js';
 import { createOpenApiDocument } from './openapi.js';
 import { articleSchema } from './article.js';
 import { v3Endpoints, eventSchema } from './v3-schemas.js';
@@ -263,6 +264,7 @@ const empty = object({}),
   day = z.enum(['today', 'tomorrow']).optional();
 export const endpoints: Endpoint[] = [
   ...effectiveFlagEndpoints,
+  ...qualityEndpoints,
   ...adminEndpoints,
   ...basemapEndpoints,
   ...dailyEndpoints,

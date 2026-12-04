@@ -3,6 +3,8 @@ import { format, resolveConfig } from 'prettier';
 process.env.SESSION_SECRET ??= 'documentation-generator-secret-over-32-characters';
 const { endpoints, openApiDocument } = await import('../src/api/schemas.js');
 const queries: Record<string, string> = {
+  '/admin/data-quality': '?hours=24&sourceId=err-et',
+  '/admin/data-quality/alerts': '?status=open&limit=50',
   '/admin/feature-flags/evaluate': '?key=device.broadcasts&deviceId=DEVICE_ID',
   '/admin/users': '?search=USER_EMAIL',
   '/admin/devices': '?paired=true&online=true',
@@ -44,6 +46,7 @@ const queries: Record<string, string> = {
   '/transport/departures': '?stopId=1627',
 };
 const bodies: Record<string, object> = {
+  'post /admin/data-quality/alerts/:id/ack': {},
   'patch /admin/users/:id': { disabled: true, reason: 'security' },
   'post /admin/jobs/:name/runs': {},
   'post /admin/feature-flags': {

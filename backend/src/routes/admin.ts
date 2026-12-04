@@ -35,8 +35,22 @@ import {
 import { metadata } from '../services/admin/common.js';
 import { evaluateFeature, effectiveFeatures } from '../services/flags/index.js';
 import { featureKeySchema } from '../api/feature-types.js';
+import {
+  qualitySummary,
+  qualityAlerts,
+  acknowledgeQualityAlert,
+} from '../services/quality/report.js';
 
 export const adminRouter = Router();
+adminRouter.get('/admin/data-quality', async (req, res) => {
+  res.json(await qualitySummary(req.query));
+});
+adminRouter.get('/admin/data-quality/alerts', async (req, res) => {
+  res.json(await qualityAlerts(req.query));
+});
+adminRouter.post('/admin/data-quality/alerts/:id/ack', async (req, res) => {
+  res.json(await acknowledgeQualityAlert(req.user!.id, String(req.params.id), req.adminAuditId));
+});
 adminRouter.get('/me/feature-flags', requireUser, async (req, res) => {
   res.json(await effectiveFeatures({ userId: req.user!.id }));
 });

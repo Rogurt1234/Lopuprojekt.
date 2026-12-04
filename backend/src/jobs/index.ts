@@ -25,6 +25,7 @@ import { evaluateAlertRules } from '../services/alert-rules.js';
 import { deliverQueuedNotifications } from '../services/notification-email.js';
 import { refreshNationalTransit } from '../services/daily/national-transit.js';
 import { privacyRetention } from '../services/privacy-retention.js';
+import { checkDataQuality } from '../services/quality/report.js';
 
 async function report(
   name: string,
@@ -99,6 +100,7 @@ export async function runJobs(trigger: 'manual' | 'startup' = 'manual') {
     report('market-retention', purgeLicensedMarketData, trigger),
     report('alert-rules', evaluateAlertRules, trigger),
     report('notification-email', deliverQueuedNotifications, trigger),
+    report('data-quality', checkDataQuality, trigger),
     ...(trigger === 'manual' ? [report('national-transit', refreshNationalTransit, trigger)] : []),
   ]);
 }
@@ -112,6 +114,7 @@ export function startJobs() {
   ) => cron.schedule(expression, () => report(name, work, 'cron'), { timezone, noOverlap: true });
   const tasks = [
     schedule('*/10 * * * *', 'news', ingestNewsJob),
+    schedule('*/15 * * * *', 'data-quality', checkDataQuality),
     schedule('0 2 * * *', 'news-recluster', async () => {
       await clusterStories();
       await synchronizeEvents({ backfill: true, emit: true });

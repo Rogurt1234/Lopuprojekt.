@@ -1517,3 +1517,35 @@ model AlertRuleMatch {
   rule AlertRule @relation(fields:[ruleId],references:[id],onDelete:Cascade)
   @@id([ruleId,key])
 }
+
+model SourceQualitySample {
+  id String @id @default(cuid())
+  sourceId String
+  origin String @default("real")
+  observedAt DateTime @default(now())
+  itemCount Int
+  inputCount Int?
+  invalidCount Int?
+  duplicateCount Int?
+  parseError Boolean?
+  success Boolean
+  newestItemAt DateTime?
+  implausible Boolean @default(false)
+  errorCode String?
+  @@index([origin,sourceId,observedAt])
+  @@index([observedAt])
+}
+
+model SourceQualityAlert {
+  id String @id @default(cuid())
+  sourceId String
+  origin String @default("real")
+  code String
+  severity String
+  openedAt DateTime @default(now())
+  lastSeenAt DateTime @default(now())
+  acknowledgedAt DateTime?
+  resolvedAt DateTime?
+  @@unique([origin,sourceId,code])
+  @@index([origin,resolvedAt,openedAt,id])
+}

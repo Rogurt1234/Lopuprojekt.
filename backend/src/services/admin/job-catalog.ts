@@ -5,6 +5,14 @@ import { AppError } from '../../lib/errors.js';
 import { config } from '../../config.js';
 
 const definitions = [
+  [
+    'data-quality',
+    'Andmekvaliteedi kontroll',
+    'Source quality check',
+    'Проверка качества данных',
+    '*/15 * * * *',
+    true,
+  ],
   ['news', 'Uudiste kogumine', 'News ingestion', 'Сбор новостей', '*/10 * * * *', true],
   [
     'news-recluster',
@@ -266,6 +274,8 @@ export async function executeManualJob(name: string) {
   if (!manualJobAllowed(name))
     throw new AppError(403, 'JOB_MANUAL_FORBIDDEN', 'This job cannot be run manually.');
   switch (name) {
+    case 'data-quality':
+      return (await import('../quality/report.js')).checkDataQuality();
     case 'news':
       return (await import('../../jobs/index.js')).ingestNewsJob();
     case 'news-recluster': {

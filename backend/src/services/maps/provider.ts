@@ -6,6 +6,7 @@ import { recordSource, sourceConfigured, type SourceId } from './sources.js';
 import { db } from '../../db/client.js';
 import { databaseWrite } from '../../db/write.js';
 import { publicFetch } from '../../lib/public-url.js';
+import { observeSource } from '../quality/observe.js';
 class RateLimit extends Error {
   constructor(public until: Date) {
     super('HTTP_429');
@@ -104,7 +105,7 @@ export async function provider<T>(
         const state = await db.dataSourceState.findUnique({ where: { id } });
         if (state?.nextRequestAt && +state.nextRequestAt > Date.now())
           throw new Error('SOURCE_COOLDOWN');
-        const value = parse(await load());
+        const value = await observeSource(id, async () => parse(await load()));
         await recordSource(id, true);
         return value;
       } catch (error) {

@@ -87,6 +87,17 @@ export async function auditAdmin({
         reason: 'other',
       });
     await invoke('GET', '/admin/data-sources');
+    await invoke('GET', '/admin/data-quality');
+    await invoke('GET', '/admin/data-quality/alerts');
+    await invoke(
+      'POST',
+      '/admin/data-quality/alerts/audit-missing-quality/ack',
+      '/admin/data-quality/alerts/:id/ack',
+      {},
+      404,
+      undefined,
+      'Missing incident guard; the audit does not acknowledge a real operational alert. Success/idempotence are exercised in isolated integration tests.',
+    );
     await invoke('GET', '/admin/job-catalog');
     await invoke(
       'POST',

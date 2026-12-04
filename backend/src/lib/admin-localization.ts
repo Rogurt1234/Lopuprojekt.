@@ -1,4 +1,19 @@
 export const ADMIN_ERROR_TEXT: Record<string, readonly [string, string, string]> = {
+  DATA_QUALITY_REJECTED: [
+    'Allikas tagastas ebausutavad andmed.',
+    'The provider returned implausible data.',
+    'Источник вернул неправдоподобные данные.',
+  ],
+  QUALITY_CAPACITY_BOUND: [
+    'Andmekvaliteedi päring ületas mahu piiri.',
+    'The quality query exceeded its capacity bound.',
+    'Запрос качества данных превысил допустимый объём.',
+  ],
+  QUALITY_ALERT_NOT_FOUND: [
+    'Andmekvaliteedi hoiatust ei leitud.',
+    'Quality alert not found.',
+    'Оповещение о качестве данных не найдено.',
+  ],
   HOME_FEATURE_DISABLED: [
     'Targa kodu käsk peatati funktsiooni seade tõttu.',
     'The smart-home command was blocked by a feature setting.',

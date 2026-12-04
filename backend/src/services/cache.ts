@@ -6,6 +6,7 @@ import { logger } from '../logger.js';
 import { config } from '../config.js';
 import { within } from '../lib/deadline.js';
 import { jobContext } from '../lib/job-context.js';
+import { observeSource, qualitySourceForCache } from './quality/observe.js';
 
 const flights = new Map<string, Promise<unknown>>();
 const retryAfter = new Map<string, number>();
@@ -74,7 +75,9 @@ export async function cached<T>(
     try {
       const refresh = singleFlight('cache-load:' + key, async () => {
         try {
-          const data = parse(await load());
+          const sourceId = qualitySourceForCache(key);
+          const work = async () => parse(await load());
+          const data = sourceId ? await observeSource(sourceId, work) : await work();
           const fetchedAt = await writeCache(
             key,
             data,

@@ -129,6 +129,7 @@ function inspect(body: unknown) {
             'openedAt',
             'startedAt',
             'newestArticleAt',
+            'latestItemAt',
             'observedAt',
             'lastSeenAt',
           ].includes(name) &&

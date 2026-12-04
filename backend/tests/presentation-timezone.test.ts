@@ -1,4 +1,5 @@
 import express from 'express';
+import type { RequestHandler } from 'express';
 import cookieParser from 'cookie-parser';
 import request from 'supertest';
 import { DateTime } from 'luxon';
@@ -11,6 +12,14 @@ vi.mock('../src/db/client.js', () => ({
     device: { findUnique: mocks.device },
     guestSession: { findUnique: mocks.guest },
   },
+}));
+vi.mock('../src/middleware/features.js', () => {
+  const featureGates: RequestHandler = (_req, _res, next) => next();
+  return { featureGates };
+});
+vi.mock('../src/services/maps/layers.js', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../src/services/maps/layers.js')>()),
+  listLayers: async () => ({ layers: [], updatedAt: new Date().toISOString(), stale: false }),
 }));
 import fixtures from '../src/mocks/data/v27-timezones.json' with { type: 'json' };
 import energy from '../src/mocks/data/v5.json' with { type: 'json' };
@@ -32,6 +41,7 @@ import { networkBand } from '../src/services/energy.js';
 import { networkSchema } from '../src/api/energy-types.js';
 import { CANONICAL_JSON, canonicalModel } from '../src/api/conventions/representation.js';
 import { endpoints } from '../src/api/schemas.js';
+import { createApp } from '../src/app.js';
 
 const preferences = (timezone: string) => ({ location: { timezone } });
 const session = () => ({
@@ -48,6 +58,7 @@ const session = () => ({
   },
 });
 beforeEach(() => {
+  vi.clearAllMocks();
   mocks.session.mockResolvedValue(null);
   mocks.device.mockResolvedValue(null);
   mocks.guest.mockResolvedValue(null);
@@ -108,6 +119,21 @@ it('uses saved account format only on canonical requests; tz overrides without w
   expect(legacy.body.zone).toBe(ZONE);
   expect(saved.body.zone).toBe('Asia/Tokyo');
   expect(override.body.zone).toBe('America/New_York');
+});
+it('resolves canonical catalogue ownership instead of inheriting the legacy public fast path', async () => {
+  mocks.session.mockResolvedValue(session());
+  const server = createApp(),
+    cookie = 'hommik_session=' + 'a'.repeat(64);
+  const legacy = await request(server).get('/api/v1/layers').set('Cookie', cookie);
+  expect(legacy.status).toBe(200);
+  expect(mocks.session).not.toHaveBeenCalled();
+  const canonical = await request(server)
+    .get('/api/v1/layers')
+    .set('Cookie', cookie)
+    .set('Accept', CANONICAL_JSON);
+  expect(canonical.status).toBe(200);
+  expect(canonical.body.timezone).toBe('Asia/Tokyo');
+  expect(mocks.session).toHaveBeenCalledTimes(1);
 });
 it('inherits the device owner timezone and clears a conflicting browser owner', async () => {
   mocks.session.mockResolvedValue(session());

@@ -62,7 +62,8 @@ import {
 function boundedAuthentication(handler: RequestHandler): RequestHandler {
   return (req, res, next) => {
     if (req.path === '/email/unsubscribe' || req.path === '/email/bounces') return next();
-    if (req.path === '/layers' || req.path.startsWith('/map/')) return next();
+    if ((req.path === '/layers' || req.path.startsWith('/map/')) && !wantsCanonical(req))
+      return next();
     if (!requestContext.getStore()?.deadlineAt) return handler(req, res, next);
     return fastData(() =>
       Promise.resolve(

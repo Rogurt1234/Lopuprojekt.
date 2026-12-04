@@ -1,4 +1,83 @@
-# Hommik API contract v17
+# Hommik API contract v18
+
+## Phase1.8: consented device/user experiments (specified first)
+
+All paths below are under `/api/v1`. Existing endpoint shapes, including privacy export17/56 groups and digest10, stay as documented. Every object is strict; unknown fields fail400. New exact fixtures: `backend/src/mocks/data/v18-experiments.json`; production paths never load them. Real/fixture experiments, counters, ledgers and cached results are separated. No real experiment is seeded or automatically launched.
+
+```ts
+ExperimentVariant = {
+  id: "a" | "b",
+  weightBps: integer, //1..9999; the two weights sum10000
+  sceneOrder: SceneType[] | null,
+  durationSec: integer | null
+};
+ExperimentInput = {
+  key: string, //^[a-z][a-z0-9-]{2,63}$; unique per real/mock origin
+  title: {et:string,en:string,ru:string}, //1..160 characters each
+  unit: "user" | "device",
+  kind: "scene_order" | "scene_duration",
+  conversion: "tap" | "qr.scan" | "feature.use",
+  startsAt: ISO8601,
+  endsAt: ISO8601, //after start; duration <=28days
+  variants: [ExperimentVariant,ExperimentVariant]
+};
+Experiment = ExperimentInput & {
+  id:string,status:"draft"|"running"|"paused"|"completed",
+  active:boolean,revision:integer,createdAt:ISO8601,updatedAt:ISO8601
+};
+ExperimentAssignment = {
+  experimentId:string,key:string,title:Text3,unit:"user"|"device",
+  kind:"scene_order"|"scene_duration",variant:ExperimentVariant,
+  conversion:"tap"|"qr.scan"|"feature.use",endsAt:ISO8601,revision:integer
+};
+ExperimentReason = null | "CONSENT_REQUIRED" | "FEATURE_DISABLED" |
+  "FLAGS_UNAVAILABLE" | "EXPERIMENT_INACTIVE";
+ExperimentAssignments = {
+  assignments:ExperimentAssignment[],available:boolean,reason:ExperimentReason,
+  notice:Text3,updatedAt:ISO8601,stale:boolean
+};
+ExperimentEvent = {day:"YYYY-MM-DD",kind:"exposure"|"conversion"};
+ExperimentReceipt = {
+  counted:boolean,duplicate:boolean,available:boolean,reason:ExperimentReason,
+  updatedAt:ISO8601,stale:boolean
+};
+ExperimentMetric = {
+  variantId:"a"|"b",exposures:integer,conversions:integer,
+  conversionRate:number|null, //0..1, null without exposures
+  confidence95:{low:number,high:number}|null, //Wilson score,0..1
+  sufficientSample:boolean //exposures>=30; descriptive threshold only
+};
+ExperimentResults = {
+  experiment:Experiment,from:"YYYY-MM-DD",to:"YYYY-MM-DD",timezone:"UTC",
+  unit:"subject_day",variants:ExperimentMetric[],
+  days:{day:"YYYY-MM-DD",variants:ExperimentMetric[]}[],
+  confidenceMethod:"wilson_95_descriptive",notice:Text3,
+  updatedAt:ISO8601,stale:boolean
+};
+```
+
+| Method/path                                          | Input/auth                                                                                                  | Exact response                                                  |
+| ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- | ----------------------------------------- | ----------------------------------------- |
+| GET `/admin/experiments`                             | verified enabled admin; optional `status`, `cursor` id and `limit`1..100(default20), descending creation/id | `{experiments:Experiment[],nextCursor:string                    | null,updatedAt,stale}`                    |
+| POST `/admin/experiments`                            | admin; ExperimentInput; endsAt must be future and startsAt no more than30days ahead                         | 201 `{experiment:Experiment,updatedAt,stale}` (draft,revision1) |
+| PATCH `/admin/experiments/:id`                       | admin; `{status:"running"                                                                                   | "paused"                                                        | "completed",expectedRevision:integer>=1}` | `{experiment:Experiment,updatedAt,stale}` |
+| GET `/admin/experiments/:id/results`                 | admin; optional inclusive UTC `from`/`to`, default last28days, max31days, within retained13calendar months  | ExperimentResults                                               |
+| GET `/me/experiments`                                | enabled cookie user                                                                                         | ExperimentAssignments                                           |
+| POST `/me/experiments/:id/events`                    | cookie user; ExperimentEvent                                                                                | 202 ExperimentReceipt                                           |
+| GET `/devices/:id/experiments`                       | current paired device bearer                                                                                | ExperimentAssignments plus `generation:integer>=0`              |
+| POST `/devices/:id/experiments/:experimentId/events` | current paired device bearer, captured `X-Hommik-Generation`; ExperimentEvent                               | 202 ExperimentReceipt                                           |
+
+Definition and assignment salt are immutable after creation. State changes use optimistic revision fencing; completed is terminal. A running interval cannot overlap another running experiment of the same kind/unit; pausing releases that slot. Running can be scheduled for a future start; `active` additionally requires startsAt<=now<endsAt. Expired experiments cannot be resumed. At most one order and one duration experiment can affect a given subject. No variants are applied automatically by the backend or agent; the frontend applies assignments only to enabled optional scenes, preserves omitted scenes and all fixed zones/critical alerts, and records an exposure only after actual display. Conversion means the declared interaction occurred after exposure; it does not mean an order, purchase or revenue. The frontend must never invent exposure/conversion events on fetch.
+
+Assignment uses a purpose-separated HMAC of the immutable random experiment salt and authenticated user id or device id+ownership generation, then weighted basis-point buckets. It is stable across replicas/restarts with the same SESSION_SECRET. Clients cannot choose their variant, subject, weight or account. A transfer changes the device subject. A new experiment is required to change variants or weights; secret rotation also changes assignment and must end/restart affected experiments.
+
+Both `data.experiments` (new38th catalog key) and `data.analytics` must permit the subject. Fresh account analytics consent is required and defaults off. GET performs no exposure logging. Missing consent/policy returns empty assignments or an ignored202 receipt with available:false and a reason; no counting writes. Device writes fence ownership generation inside the transaction. Private assignments use no-store and never stale-fallback to an old owner's/policy's assignment. Database failures use the existing typed503; aggregate results cache30s with stale real fallback.
+
+To preserve aggregate-only analytics, the measurement unit is **subject-day**, not a unique lifetime person: one exposed and at most one converted subject per experiment/variant/UTC day. The submitted day must equal today's UTC day; conversion requires an earlier accepted exposure that day (409 EXPOSURE_REQUIRED otherwise). Repeated exposure/conversion is idempotent and duplicate:true; retries crossing UTC midnight must retain the old day and are rejected rather than recounting. An inactive experiment returns ignored202. The client cannot send content, arbitrary metrics or custom dimensions. Events are limited120/minute per authenticated subject. Separate user/device experiments cannot combine their denominators.
+
+Only daily experiment/variant totals remain for13calendar months. A per-experiment/day purpose-separated HMAC dedupe ledger holds a variant and converted bit until that UTC day's start+48h; no raw user/device ids, event text, IP addresses, cross-experiment identifier or event-time history is stored. The existing analytics-retention job purges both. Opt-out immediately prevents new assignments/counts; unlinkable aggregates and short-lived retry ledgers follow their retention, as for v15. No personal export group is added. Wilson95% intervals are **descriptive**: repeated subject-days, self-selection, client reporting and simultaneous experiments violate simple independent-trial assumptions. Results do not declare a winner, statistical significance or causality; the notice explains this in et/en/ru.
+
+All admin reads/mutations are audited. Unknown id404 EXPERIMENT_NOT_FOUND; stale revision/state/overlap409 EXPERIMENT_CONFLICT; bad date/variant/range400 VALIDATION_ERROR. GET results and assignments expose no salt or HMAC. Mock seed launches only a fixture-origin device example; no real user, display, telemetry or external provider is contacted.
 
 ## Phase1.7: category opt-in and durable Web Push (specified first)
 

@@ -1,4 +1,11 @@
-# Hommik v17 frontend work
+# Hommik v18 frontend work
+
+## Experiments — Phase1.8, P1
+
+- Admin experiments page: audited list/create/status/results endpoints under `/admin/experiments`. Definitions are immutable; create a new experiment to change variants. Use expectedRevision on PATCH and handle409 without silently retrying an operator's change. Explain UTC dates, paused/expired intervals and the one-overlapping-kind/unit rule. Labels must be authored in et/en/ru.
+- Display/web scene player: after analytics consent, GET `/me/experiments` or the agent-proxied `/devices/:id/experiments`. Apply only available unexpired assignments to enabled optional scenes; preserve omitted scenes, fixed zones and critical alerts. Fetching is not exposure. POST one daily exposure only after rendering and conversion only on the experiment's declared real interaction; use the original UTC day. Handle duplicate receipts, ignored202s and EXPOSURE_REQUIRED. Never invent transactions/revenue or force hidden scenes on.
+- Device submissions require the captured composed-view X-Hommik-Generation. Clear variants on owner/consent/policy changes and while offline; keep the owner's ordinary scene settings. Do not retain events for upload on a later day. No variant is applied by the backend agent itself.
+- Results page: exposures/conversions are subject-days, not distinct people. Render null rates/intervals without a denominator; show both Wilson95% bounds, the descriptive notice and insufficient samples. Never label a winner or statistical significance from these intervals. No personal experiment history/export group exists; counters retain13months and HMAC dedupe metadata at most48h.
 
 ## Web Push — Phase1.7, P1
 

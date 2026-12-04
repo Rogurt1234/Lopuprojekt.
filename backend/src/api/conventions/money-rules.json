@@ -1736,7 +1736,7 @@
       "pointer": "/properties/operators/items/properties/packages/items/properties/monthlyFee/items/properties/perAmpEur",
       "field": "perAmpEur",
       "name": "perAmp",
-      "unit": "AÂ·month",
+      "unit": "A·month",
       "factor": 1,
       "currency": "EUR",
       "incVat": false
@@ -1936,7 +1936,7 @@
       "pointer": "/properties/networks/items/properties/monthlyFee/items/properties/perAmpEur",
       "field": "perAmpEur",
       "name": "perAmp",
-      "unit": "AÂ·month",
+      "unit": "A·month",
       "factor": 1,
       "currency": "EUR",
       "incVat": false
@@ -2026,7 +2026,7 @@
       "pointer": "/properties/tariff/properties/monthlyFee/items/properties/perAmpEur",
       "field": "perAmpEur",
       "name": "perAmp",
-      "unit": "AÂ·month",
+      "unit": "A·month",
       "factor": 1,
       "currency": "EUR",
       "incVat": null
@@ -2092,7 +2092,7 @@
       "pointer": "/properties/monthlyFee/items/properties/perAmpEur",
       "field": "perAmpEur",
       "name": "perAmp",
-      "unit": "AÂ·month",
+      "unit": "A·month",
       "factor": 1,
       "currency": "EUR",
       "incVat": null

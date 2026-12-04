@@ -1,27 +1,6 @@
 {
-  "mediaType": "application/vnd.hommik.v2+json",
   "version": 27,
-  "errors": {
-    "validation": {
-      "error": {
-        "message": "Invalid input.",
-        "code": "VALIDATION_ERROR",
-        "details": [
-          {
-            "code": "out_of_range",
-            "path": "days"
-          }
-        ]
-      }
-    },
-    "rateLimited": {
-      "error": {
-        "message": "Too many requests. Please retry later.",
-        "code": "RATE_LIMITED",
-        "retryAfter": 60
-      }
-    }
-  },
+  "mediaType": "application/vnd.hommik.v2+json",
   "responses": {
     "GET /me/feature-flags": {
       "updatedAt": "2026-12-04T05:30:00.000Z",
@@ -698,9 +677,9 @@
         "experiment": {
           "key": "news-weather-order",
           "title": {
-            "et": "Uudiste ja ilma jÃ¤rjekord",
+            "et": "Uudiste ja ilma järjekord",
             "en": "News and weather order",
-            "ru": "ÐŸÐ¾Ñ€ÑÐ´Ð¾Ðº Ð½Ð¾Ð²Ð¾ÑÑ‚ÐµÐ¹ Ð¸ Ð¿Ð¾Ð³Ð¾Ð´Ñ‹"
+            "ru": "Порядок новостей и погоды"
           },
           "unit": "device",
           "kind": "scene_order",
@@ -746,9 +725,9 @@
         "experiment": {
           "key": "news-weather-order",
           "title": {
-            "et": "Uudiste ja ilma jÃ¤rjekord",
+            "et": "Uudiste ja ilma järjekord",
             "en": "News and weather order",
-            "ru": "ÐŸÐ¾Ñ€ÑÐ´Ð¾Ðº Ð½Ð¾Ð²Ð¾ÑÑ‚ÐµÐ¹ Ð¸ Ð¿Ð¾Ð³Ð¾Ð´Ñ‹"
+            "ru": "Порядок новостей и погоды"
           },
           "unit": "device",
           "kind": "scene_order",
@@ -794,9 +773,9 @@
         "experiment": {
           "key": "news-weather-order",
           "title": {
-            "et": "Uudiste ja ilma jÃ¤rjekord",
+            "et": "Uudiste ja ilma järjekord",
             "en": "News and weather order",
-            "ru": "ÐŸÐ¾Ñ€ÑÐ´Ð¾Ðº Ð½Ð¾Ð²Ð¾ÑÑ‚ÐµÐ¹ Ð¸ Ð¿Ð¾Ð³Ð¾Ð´Ñ‹"
+            "ru": "Порядок новостей и погоды"
           },
           "unit": "device",
           "kind": "scene_order",
@@ -849,9 +828,9 @@
         "days": [],
         "confidenceMethod": "wilson_95_descriptive",
         "notice": {
-          "et": "Katsetes loendatakse nÃµusolekul koondatud kasutuspÃ¤evi. Usaldusvahemikud on kirjeldavad ega tÃµesta pÃµhjuslikku mÃµju.",
+          "et": "Katsetes loendatakse nõusolekul koondatud kasutuspäevi. Usaldusvahemikud on kirjeldavad ega tõesta põhjuslikku mõju.",
           "en": "Consented experiments count aggregate subject-days. Confidence intervals are descriptive and do not establish causal effects.",
-          "ru": "Ð¡ ÑÐ¾Ð³Ð»Ð°ÑÐ¸Ñ ÑƒÑ‡Ð¸Ñ‚Ñ‹Ð²Ð°ÑŽÑ‚ÑÑ ÑÐ²Ð¾Ð´Ð½Ñ‹Ðµ Ð´Ð½Ð¸ ÑƒÑ‡Ð°ÑÑ‚Ð¸Ñ. Ð”Ð¾Ð²ÐµÑ€Ð¸Ñ‚ÐµÐ»ÑŒÐ½Ñ‹Ðµ Ð¸Ð½Ñ‚ÐµÑ€Ð²Ð°Ð»Ñ‹ Ð¾Ð¿Ð¸ÑÐ°Ñ‚ÐµÐ»ÑŒÐ½Ñ‹Ðµ Ð¸ Ð½Ðµ Ð´Ð¾ÐºÐ°Ð·Ñ‹Ð²Ð°ÑŽÑ‚ Ð¿Ñ€Ð¸Ñ‡Ð¸Ð½Ð½Ñ‹Ð¹ ÑÑ„Ñ„ÐµÐºÑ‚."
+          "ru": "С согласия учитываются сводные дни участия. Доверительные интервалы описательные и не доказывают причинный эффект."
         },
         "updatedAt": "2026-12-04T00:00:00.000Z",
         "stale": false
@@ -1378,7 +1357,7 @@
             "articleId": "fixture-summary-a",
             "outletId": "fixture-summary-a",
             "sourceId": "fixture-summary-a",
-            "sourceName": "NÃ¤idisvÃ¤ljaanne A",
+            "sourceName": "Näidisväljaanne A",
             "url": "https://example.invalid/summary-0",
             "language": "en",
             "publishedAt": "2026-12-04T08:00:00.000Z",
@@ -1402,7 +1381,7 @@
             "articleId": "fixture-summary-c",
             "outletId": "fixture-summary-c",
             "sourceId": "fixture-summary-c",
-            "sourceName": "ÐŸÑ€Ð¸Ð¼ÐµÑ€ Ð¸Ð·Ð´Ð°Ð½Ð¸Ñ Ð’",
+            "sourceName": "Пример издания В",
             "url": "https://example.invalid/summary-2",
             "language": "en",
             "publishedAt": "2026-12-04T08:02:00.000Z",
@@ -1416,9 +1395,9 @@
         "reason": null,
         "selectionTruncated": false,
         "notice": {
-          "et": "Valik koosneb muutmata RSS-lausetest. Allikad vÃµivad eksida; eri keelte kordusi ei pruugi leksikaalne meetod tuvastada. Loe seotud originaale.",
+          "et": "Valik koosneb muutmata RSS-lausetest. Allikad võivad eksida; eri keelte kordusi ei pruugi leksikaalne meetod tuvastada. Loe seotud originaale.",
           "en": "This selection contains unchanged RSS sentences. Sources can be mistaken; lexical selection may miss repetition across languages. Read the linked originals.",
-          "ru": "ÐŸÐ¾Ð´Ð±Ð¾Ñ€ÐºÐ° ÑÐ¾ÑÑ‚Ð¾Ð¸Ñ‚ Ð¸Ð· Ð½ÐµÐ¸Ð·Ð¼ÐµÐ½Ñ‘Ð½Ð½Ñ‹Ñ… Ð¿Ñ€ÐµÐ´Ð»Ð¾Ð¶ÐµÐ½Ð¸Ð¹ RSS. Ð˜ÑÑ‚Ð¾Ñ‡Ð½Ð¸ÐºÐ¸ Ð¼Ð¾Ð³ÑƒÑ‚ Ð¾ÑˆÐ¸Ð±Ð°Ñ‚ÑŒÑÑ; Ð»ÐµÐºÑÐ¸Ñ‡ÐµÑÐºÐ¸Ð¹ Ð¼ÐµÑ‚Ð¾Ð´ Ð¼Ð¾Ð¶ÐµÑ‚ Ð½Ðµ Ð²Ñ‹ÑÐ²Ð¸Ñ‚ÑŒ Ð¿Ð¾Ð²Ñ‚Ð¾Ñ€Ñ‹ Ð½Ð° Ñ€Ð°Ð·Ð½Ñ‹Ñ… ÑÐ·Ñ‹ÐºÐ°Ñ…. Ð§Ð¸Ñ‚Ð°Ð¹Ñ‚Ðµ Ð¾Ñ€Ð¸Ð³Ð¸Ð½Ð°Ð»Ñ‹ Ð¿Ð¾ ÑÑÑ‹Ð»ÐºÐ°Ð¼."
+          "ru": "Подборка состоит из неизменённых предложений RSS. Источники могут ошибаться; лексический метод может не выявить повторы на разных языках. Читайте оригиналы по ссылкам."
         },
         "updatedAt": "2026-12-04T08:10:00.000Z",
         "stale": false
@@ -1447,7 +1426,7 @@
             "articleId": "fixture-summary-a",
             "outletId": "fixture-summary-a",
             "sourceId": "fixture-summary-a",
-            "sourceName": "NÃ¤idisvÃ¤ljaanne A",
+            "sourceName": "Näidisväljaanne A",
             "url": "https://example.invalid/summary-0",
             "language": "en",
             "publishedAt": "2026-12-04T08:00:00.000Z",
@@ -1471,7 +1450,7 @@
             "articleId": "fixture-summary-c",
             "outletId": "fixture-summary-c",
             "sourceId": "fixture-summary-c",
-            "sourceName": "ÐŸÑ€Ð¸Ð¼ÐµÑ€ Ð¸Ð·Ð´Ð°Ð½Ð¸Ñ Ð’",
+            "sourceName": "Пример издания В",
             "url": "https://example.invalid/summary-2",
             "language": "en",
             "publishedAt": "2026-12-04T08:02:00.000Z",
@@ -1485,9 +1464,9 @@
         "reason": null,
         "selectionTruncated": false,
         "notice": {
-          "et": "Valik koosneb muutmata RSS-lausetest. Allikad vÃµivad eksida; eri keelte kordusi ei pruugi leksikaalne meetod tuvastada. Loe seotud originaale.",
+          "et": "Valik koosneb muutmata RSS-lausetest. Allikad võivad eksida; eri keelte kordusi ei pruugi leksikaalne meetod tuvastada. Loe seotud originaale.",
           "en": "This selection contains unchanged RSS sentences. Sources can be mistaken; lexical selection may miss repetition across languages. Read the linked originals.",
-          "ru": "ÐŸÐ¾Ð´Ð±Ð¾Ñ€ÐºÐ° ÑÐ¾ÑÑ‚Ð¾Ð¸Ñ‚ Ð¸Ð· Ð½ÐµÐ¸Ð·Ð¼ÐµÐ½Ñ‘Ð½Ð½Ñ‹Ñ… Ð¿Ñ€ÐµÐ´Ð»Ð¾Ð¶ÐµÐ½Ð¸Ð¹ RSS. Ð˜ÑÑ‚Ð¾Ñ‡Ð½Ð¸ÐºÐ¸ Ð¼Ð¾Ð³ÑƒÑ‚ Ð¾ÑˆÐ¸Ð±Ð°Ñ‚ÑŒÑÑ; Ð»ÐµÐºÑÐ¸Ñ‡ÐµÑÐºÐ¸Ð¹ Ð¼ÐµÑ‚Ð¾Ð´ Ð¼Ð¾Ð¶ÐµÑ‚ Ð½Ðµ Ð²Ñ‹ÑÐ²Ð¸Ñ‚ÑŒ Ð¿Ð¾Ð²Ñ‚Ð¾Ñ€Ñ‹ Ð½Ð° Ñ€Ð°Ð·Ð½Ñ‹Ñ… ÑÐ·Ñ‹ÐºÐ°Ñ…. Ð§Ð¸Ñ‚Ð°Ð¹Ñ‚Ðµ Ð¾Ñ€Ð¸Ð³Ð¸Ð½Ð°Ð»Ñ‹ Ð¿Ð¾ ÑÑÑ‹Ð»ÐºÐ°Ð¼."
+          "ru": "Подборка состоит из неизменённых предложений RSS. Источники могут ошибаться; лексический метод может не выявить повторы на разных языках. Читайте оригиналы по ссылкам."
         },
         "updatedAt": "2026-12-04T08:10:00.000Z",
         "stale": false,
@@ -7799,6 +7778,27 @@
       },
       "data": {
         "jobs": []
+      }
+    }
+  },
+  "errors": {
+    "validation": {
+      "error": {
+        "message": "Invalid input.",
+        "code": "VALIDATION_ERROR",
+        "details": [
+          {
+            "code": "out_of_range",
+            "path": "days"
+          }
+        ]
+      }
+    },
+    "rateLimited": {
+      "error": {
+        "message": "Too many requests. Please retry later.",
+        "code": "RATE_LIMITED",
+        "retryAfter": 60
       }
     }
   }

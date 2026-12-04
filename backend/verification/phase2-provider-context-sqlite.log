@@ -1,0 +1,169 @@
+Environment variables loaded from .env
+Prisma schema loaded from prisma\.generated\schema.prisma
+Datasource "db": SQLite database "test.db" at "file:C:/Users/radev/OneDrive/vsc projects/project/backend/.test-DkzzeA/test.db"
+
+41 migrations found in prisma/migrations
+
+Applying migration `20261129000000_init`
+Applying migration `20261129010000_phase0`
+Applying migration `20261129020000_phase1`
+Applying migration `20261129020001_search`
+Applying migration `20261129030000_operations`
+Applying migration `20261129030001_unicode_search`
+Applying migration `20261129040000_backend_audit`
+Applying migration `20261129040001_search_and_provenance`
+Applying migration `20261129050000_globe_and_markets`
+Applying migration `20261129050001_article_json_default`
+Applying migration `20261130000000_layers_countries_signals`
+Applying migration `20261130010000_baltic_incident_history`
+Applying migration `20261130100000_final_tariffs_global_traffic`
+Applying migration `20261130110000_onboarding_devices`
+Applying migration `20261201000000_hardening`
+Applying migration `20261201001000_verified_admins`
+Applying migration `20261201010000_smart_home`
+Applying migration `20261201020000_households_calendars`
+Applying migration `20261201151000_forecast_data`
+Applying migration `20261201154500_forecast_automations`
+Applying migration `20261201170500_story_merges`
+Applying migration `20261201173000_primary_countries`
+Applying migration `20261201174000_localized_gazetteer`
+Applying migration `20261201175000_publication_dates`
+Applying migration `20261201181000_news_rankings`
+Applying migration `20261201190000_market_policy`
+Applying migration `20261201193000_notification_delivery`
+Applying migration `20261201194000_national_transit`
+Applying migration `20261201200000_grouped_search`
+Applying migration `20261204010000_admin_operations`
+Applying migration `20261204020000_feature_context`
+Applying migration `20261204030000_source_quality`
+Applying migration `20261204040000_feedback_examples`
+Applying migration `20261204050000_aggregate_analytics`
+Applying migration `20261204060000_email_system`
+Applying migration `20261204070000_queued_push`
+Applying migration `20261204070500_push_quiet_deferral`
+Applying migration `20261204080000_experiments`
+Applying migration `20261204090000_release_notes`
+Applying migration `20261204110000_official_sources`
+Applying migration `20261204120000_classifier_loop`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261129000000_init/
+    └─ migration.sql
+  └─ 20261129010000_phase0/
+    └─ migration.sql
+  └─ 20261129020000_phase1/
+    └─ migration.sql
+  └─ 20261129020001_search/
+    └─ migration.sql
+  └─ 20261129030000_operations/
+    └─ migration.sql
+  └─ 20261129030001_unicode_search/
+    └─ migration.sql
+  └─ 20261129040000_backend_audit/
+    └─ migration.sql
+  └─ 20261129040001_search_and_provenance/
+    └─ migration.sql
+  └─ 20261129050000_globe_and_markets/
+    └─ migration.sql
+  └─ 20261129050001_article_json_default/
+    └─ migration.sql
+  └─ 20261130000000_layers_countries_signals/
+    └─ migration.sql
+  └─ 20261130010000_baltic_incident_history/
+    └─ migration.sql
+  └─ 20261130100000_final_tariffs_global_traffic/
+    └─ migration.sql
+  └─ 20261130110000_onboarding_devices/
+    └─ migration.sql
+  └─ 20261201000000_hardening/
+    └─ migration.sql
+  └─ 20261201001000_verified_admins/
+    └─ migration.sql
+  └─ 20261201010000_smart_home/
+    └─ migration.sql
+  └─ 20261201020000_households_calendars/
+    └─ migration.sql
+  └─ 20261201151000_forecast_data/
+    └─ migration.sql
+  └─ 20261201154500_forecast_automations/
+    └─ migration.sql
+  └─ 20261201170500_story_merges/
+    └─ migration.sql
+  └─ 20261201173000_primary_countries/
+    └─ migration.sql
+  └─ 20261201174000_localized_gazetteer/
+    └─ migration.sql
+  └─ 20261201175000_publication_dates/
+    └─ migration.sql
+  └─ 20261201181000_news_rankings/
+    └─ migration.sql
+  └─ 20261201190000_market_policy/
+    └─ migration.sql
+  └─ 20261201193000_notification_delivery/
+    └─ migration.sql
+  └─ 20261201194000_national_transit/
+    └─ migration.sql
+  └─ 20261201200000_grouped_search/
+    └─ migration.sql
+  └─ 20261204010000_admin_operations/
+    └─ migration.sql
+  └─ 20261204020000_feature_context/
+    └─ migration.sql
+  └─ 20261204030000_source_quality/
+    └─ migration.sql
+  └─ 20261204040000_feedback_examples/
+    └─ migration.sql
+  └─ 20261204050000_aggregate_analytics/
+    └─ migration.sql
+  └─ 20261204060000_email_system/
+    └─ migration.sql
+  └─ 20261204070000_queued_push/
+    └─ migration.sql
+  └─ 20261204070500_push_quiet_deferral/
+    └─ migration.sql
+  └─ 20261204080000_experiments/
+    └─ migration.sql
+  └─ 20261204090000_release_notes/
+    └─ migration.sql
+  └─ 20261204110000_official_sources/
+    └─ migration.sql
+  └─ 20261204120000_classifier_loop/
+    └─ migration.sql
+      
+All migrations have been successfully applied.
+
+ RUN  v4.1.12 C:/Users/radev/OneDrive/vsc projects/project/backend
+
+ ✓ tests/v3-providers.test.ts > verified real-provider adapters with deterministic wire responses > stores valid empty country JSON when SQL inserts rely on the database default 18ms
+ ✓ tests/v3-providers.test.ts > verified real-provider adapters with deterministic wire responses > persists concurrent feed articles, status, caches and candles without competing SQLite writers 2418ms
+ ✓ tests/v3-providers.test.ts > verified real-provider adapters with deterministic wire responses > parses real Baltic table layouts, supplies EUR caps and a dated poll fallback 74ms
+ ✓ tests/v3-providers.test.ts > verified real-provider adapters with deterministic wire responses > maps and persists actual OHLC rather than backend quote buckets and reuses cache 35ms
+ ✓ tests/v3-providers.test.ts > verified real-provider adapters with deterministic wire responses > aggregates weekly bars from daily provider candles and preserves corporate actions 37ms
+ ✓ tests/v3-providers.test.ts > verified real-provider adapters with deterministic wire responses > uses stored real candles when a raw cache entry was evicted, and rejects fixture storage in real mode 66ms
+ ✓ tests/v3-providers.test.ts > verified real-provider adapters with deterministic wire responses > keeps the last stored session available after market-closed days and API-cache eviction 47ms
+ ✓ tests/v3-providers.test.ts > verified real-provider adapters with deterministic wire responses > returns explicit unavailable/unknown errors rather than fabricating history 20ms
+ ✓ tests/v3-providers.test.ts > verified real-provider adapters with deterministic wire responses > combines free screener/summary fundamentals with chart metadata and correct yield units 58ms
+ ✓ tests/v3-providers.test.ts > verified real-provider adapters with deterministic wire responses > keeps nested provider fallback stale across profile cache hits without resetting its timestamp 68ms
+ ✓ tests/v3-providers.test.ts > verified real-provider adapters with deterministic wire responses > retains real profile fallback and represents unavailable optional metrics as null 54ms
+ ✓ tests/v3-providers.test.ts > verified real-provider adapters with deterministic wire responses > converts keyed Finnhub market capitalization in millions and supports missing financial metrics 61ms
+ ✓ tests/v3-providers.test.ts > verified real-provider adapters with deterministic wire responses > handles universe snapshots, sector groups, loser/gainer ordering and most-active volume 69ms
+ ✓ tests/v3-providers.test.ts > verified real-provider adapters with deterministic wire responses > returns partial normalized comparisons and a 503 when every symbol is unavailable 56ms
+ ✓ tests/v3-providers.test.ts > verified real-provider adapters with deterministic wire responses > uses date-specific historical FX, rejects nonexistent historic data, and caches reference dates 29ms
+ ✓ tests/v3-providers.test.ts > verified real-provider adapters with deterministic wire responses > calculates what-if from observed split-adjusted prices and individual cash-dividend FX rates 57ms
+ ✓ tests/v3-providers.test.ts > verified real-provider adapters with deterministic wire responses > bootstraps old coverage without claiming a fresh breaking arrival 187ms
+ ✓ tests/availability-job-cache.test.ts > keeps a monitored refresh running after a reader returns its persisted stale observation 2458ms
+ ✓ tests/availability-job-cache.test.ts > keeps the short HTTP wait when a worker started the shared refresh first 2457ms
+ ✓ tests/availability-job-cache.test.ts > lets a later worker join a slow refresh without a false failure cooldown 2425ms
+ ✓ tests/availability-job-cache.test.ts > retains the cooldown and old timestamp when the underlying load actually fails 10ms
+ ✓ tests/availability-job-cache.test.ts > does not inherit a requesting client deadline or cancellation into monitored work 24ms
+ ✓ tests/availability-cache.test.ts > preserves the persisted real observation when a real upstream is killed mid-request 589ms
+ ✓ tests/availability-cache.test.ts > refreshes corrupt persisted payloads instead of returning validation errors to the client 19ms
+ ✓ tests/availability-cache.test.ts > returns persisted stale data within three seconds even if refresh never completes 2418ms
+
+ Test Files  3 passed (3)
+      Tests  25 passed (25)
+   Start at  13:40:52
+   Duration  20.98s (transform 1.37s, setup 853ms, import 2.71s, tests 16.64s, environment 0ms)
+

@@ -12,6 +12,7 @@ import { clusterStories } from '../src/services/stories.js';
 import { synchronizeEvents, getEvents } from '../src/services/events.js';
 import { ingestFeed } from '../src/services/news.js';
 import { recordUpstream } from '../src/services/monitoring.js';
+import { runBackgroundJob } from '../src/lib/job-context.js';
 import {
   parseCapitalization,
   parseBalticDaily,
@@ -86,7 +87,7 @@ describe('verified real-provider adapters with deterministic wire responses', ()
       await db.article.delete({ where: { id } });
     }
   });
-  it('persists concurrent feed articles, status, caches and candles without competing SQLite writers', async () => {
+  it('persists concurrent background feed and candle refreshes without competing SQLite writers', async () => {
     const sources = await db.newsSource.findMany({ where: { id: { in: ['err-en', 'bbc'] } } });
     await db.apiCache.deleteMany({
       where: { key: { in: sources.map((source) => `rss:${source.id}`) } },
@@ -115,11 +116,13 @@ describe('verified real-provider adapters with deterministic wire responses', ()
       );
     });
     try {
-      const [feeds, candles] = await Promise.all([
-        Promise.all(sources.map(ingestFeed)),
-        marketCandles('IBM', '1D'),
-        recordUpstream('concurrent.test', true),
-      ]);
+      const [feeds, candles] = await runBackgroundJob('provider-persistence-test', () =>
+        Promise.all([
+          Promise.all(sources.map(ingestFeed)),
+          marketCandles('IBM', '1D'),
+          recordUpstream('concurrent.test', true),
+        ]),
+      );
       expect(feeds.every((feed) => !feed.stale)).toBe(true);
       expect(candles.stale).toBe(false);
       expect(candles.candles).toHaveLength(120);

@@ -1,0 +1,31 @@
+{
+  "capturedAt": "2026-12-04T11:38:25.567Z",
+  "scope": "Own freshly migrated SQLite database; real external exclusive lock with concurrent SELECTs. No production source/database modifications.",
+  "rows": [
+    {
+      "kind": "locked",
+      "ready": false,
+      "ms": 2502,
+      "reason": "DATABASE_UNAVAILABLE"
+    },
+    {
+      "kind": "locked",
+      "ready": false,
+      "ms": 2510,
+      "reason": "DATABASE_UNAVAILABLE"
+    },
+    {
+      "kind": "locked",
+      "ready": false,
+      "ms": 2337,
+      "reason": "DATABASE_UNAVAILABLE"
+    },
+    {
+      "kind": "unlocked",
+      "ready": true,
+      "ms": 299,
+      "reason": "ok",
+      "pendingReaders": 0
+    }
+  ]
+}

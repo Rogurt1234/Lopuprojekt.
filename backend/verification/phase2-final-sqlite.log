@@ -1,0 +1,1592 @@
+Environment variables loaded from .env
+Prisma schema loaded from prisma\.generated\schema.prisma
+Datasource "db": SQLite database "test.db" at "file:C:/Users/radev/OneDrive/vsc projects/project/backend/.test-v8i8AK/test.db"
+
+41 migrations found in prisma/migrations
+
+Applying migration `20261129000000_init`
+Applying migration `20261129010000_phase0`
+Applying migration `20261129020000_phase1`
+Applying migration `20261129020001_search`
+Applying migration `20261129030000_operations`
+Applying migration `20261129030001_unicode_search`
+Applying migration `20261129040000_backend_audit`
+Applying migration `20261129040001_search_and_provenance`
+Applying migration `20261129050000_globe_and_markets`
+Applying migration `20261129050001_article_json_default`
+Applying migration `20261130000000_layers_countries_signals`
+Applying migration `20261130010000_baltic_incident_history`
+Applying migration `20261130100000_final_tariffs_global_traffic`
+Applying migration `20261130110000_onboarding_devices`
+Applying migration `20261201000000_hardening`
+Applying migration `20261201001000_verified_admins`
+Applying migration `20261201010000_smart_home`
+Applying migration `20261201020000_households_calendars`
+Applying migration `20261201151000_forecast_data`
+Applying migration `20261201154500_forecast_automations`
+Applying migration `20261201170500_story_merges`
+Applying migration `20261201173000_primary_countries`
+Applying migration `20261201174000_localized_gazetteer`
+Applying migration `20261201175000_publication_dates`
+Applying migration `20261201181000_news_rankings`
+Applying migration `20261201190000_market_policy`
+Applying migration `20261201193000_notification_delivery`
+Applying migration `20261201194000_national_transit`
+Applying migration `20261201200000_grouped_search`
+Applying migration `20261204010000_admin_operations`
+Applying migration `20261204020000_feature_context`
+Applying migration `20261204030000_source_quality`
+Applying migration `20261204040000_feedback_examples`
+Applying migration `20261204050000_aggregate_analytics`
+Applying migration `20261204060000_email_system`
+Applying migration `20261204070000_queued_push`
+Applying migration `20261204070500_push_quiet_deferral`
+Applying migration `20261204080000_experiments`
+Applying migration `20261204090000_release_notes`
+Applying migration `20261204110000_official_sources`
+Applying migration `20261204120000_classifier_loop`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261129000000_init/
+    └─ migration.sql
+  └─ 20261129010000_phase0/
+    └─ migration.sql
+  └─ 20261129020000_phase1/
+    └─ migration.sql
+  └─ 20261129020001_search/
+    └─ migration.sql
+  └─ 20261129030000_operations/
+    └─ migration.sql
+  └─ 20261129030001_unicode_search/
+    └─ migration.sql
+  └─ 20261129040000_backend_audit/
+    └─ migration.sql
+  └─ 20261129040001_search_and_provenance/
+    └─ migration.sql
+  └─ 20261129050000_globe_and_markets/
+    └─ migration.sql
+  └─ 20261129050001_article_json_default/
+    └─ migration.sql
+  └─ 20261130000000_layers_countries_signals/
+    └─ migration.sql
+  └─ 20261130010000_baltic_incident_history/
+    └─ migration.sql
+  └─ 20261130100000_final_tariffs_global_traffic/
+    └─ migration.sql
+  └─ 20261130110000_onboarding_devices/
+    └─ migration.sql
+  └─ 20261201000000_hardening/
+    └─ migration.sql
+  └─ 20261201001000_verified_admins/
+    └─ migration.sql
+  └─ 20261201010000_smart_home/
+    └─ migration.sql
+  └─ 20261201020000_households_calendars/
+    └─ migration.sql
+  └─ 20261201151000_forecast_data/
+    └─ migration.sql
+  └─ 20261201154500_forecast_automations/
+    └─ migration.sql
+  └─ 20261201170500_story_merges/
+    └─ migration.sql
+  └─ 20261201173000_primary_countries/
+    └─ migration.sql
+  └─ 20261201174000_localized_gazetteer/
+    └─ migration.sql
+  └─ 20261201175000_publication_dates/
+    └─ migration.sql
+  └─ 20261201181000_news_rankings/
+    └─ migration.sql
+  └─ 20261201190000_market_policy/
+    └─ migration.sql
+  └─ 20261201193000_notification_delivery/
+    └─ migration.sql
+  └─ 20261201194000_national_transit/
+    └─ migration.sql
+  └─ 20261201200000_grouped_search/
+    └─ migration.sql
+  └─ 20261204010000_admin_operations/
+    └─ migration.sql
+  └─ 20261204020000_feature_context/
+    └─ migration.sql
+  └─ 20261204030000_source_quality/
+    └─ migration.sql
+  └─ 20261204040000_feedback_examples/
+    └─ migration.sql
+  └─ 20261204050000_aggregate_analytics/
+    └─ migration.sql
+  └─ 20261204060000_email_system/
+    └─ migration.sql
+  └─ 20261204070000_queued_push/
+    └─ migration.sql
+  └─ 20261204070500_push_quiet_deferral/
+    └─ migration.sql
+  └─ 20261204080000_experiments/
+    └─ migration.sql
+  └─ 20261204090000_release_notes/
+    └─ migration.sql
+  └─ 20261204110000_official_sources/
+    └─ migration.sql
+  └─ 20261204120000_classifier_loop/
+    └─ migration.sql
+      
+All migrations have been successfully applied.
+
+ RUN  v4.1.12 C:/Users/radev/OneDrive/vsc projects/project/backend
+
+ ✓ tests/v5-v7.test.ts > keeps the Estonia/world balance direction and both exclusive endpoints correct 5ms
+ ✓ tests/v5-v7.test.ts > validates the documented display fixtures using the runtime response schemas 8ms
+ ✓ tests/v5-v7.test.ts > calculates the official final price at 2026-11-30T08:00:00Z with spot 50 8ms
+ ✓ tests/v5-v7.test.ts > calculates the official final price at 2026-11-30T21:00:00Z with spot 50 4ms
+ ✓ tests/v5-v7.test.ts > calculates the official final price at 2026-11-28T10:00:00Z with spot 50 3ms
+ ✓ tests/v5-v7.test.ts > calculates the official final price at 2026-11-30T08:00:00Z with spot -50 3ms
+ ✓ tests/v5-v7.test.ts > calculates the official final price at 2026-10-25T00:00:00Z with spot 50 3ms
+ ✓ tests/v5-v7.test.ts > calculates the official final price at 2026-10-25T01:00:00Z with spot 50 4ms
+ ✓ tests/v5-v7.test.ts > chooses a higher spot price when the night network rate makes its final price cheaper 4ms
+ ✓ tests/v5-v7.test.ts > uses operator clock/holiday rules and winter peak bands 5ms
+ ✓ tests/v5-v7.test.ts > persists energy choices, prices a fixed contract and returns a rounded monthly split 505ms
+ ✓ tests/v5-v7.test.ts > exposes dated tariffs and protects additions/overlap checks 54ms
+ ✓ tests/v5-v7.test.ts > offers a one-use invitation on registration and never redirects an abandoned login to onboarding 388ms
+ ✓ tests/v5-v7.test.ts > skips conditional steps, validates sections in isolation and keeps final states terminal 219ms
+ ✓ tests/v5-v7.test.ts > merges a skipped guest once and inherits its completed choice without another forced flow 679ms
+ ✓ tests/v5-v7.test.ts > merges a guest into an existing account without losing saved sections or reversing account scalars 396ms
+ ✓ tests/v5-v7.test.ts > keeps independent concurrent autosaves and validates Estonia-only/latest and world-only/top feeds 184ms
+ ✓ tests/v5-v7.test.ts > rejects weak/oversized passwords, consumes verification/reset tokens and revokes sessions 894ms
+ ✓ tests/v5-v7.test.ts > provides canonical catalog data and a filtered cache-only preview in under 300 ms 139ms
+ ✓ tests/v5-v7.test.ts > registers a serial once, expires pairing codes and claims each code only once 86ms
+ ✓ tests/v5-v7.test.ts > separates device scope from account/admin capabilities even with a valid account cookie 44ms
+ ✓ tests/v5-v7.test.ts > updates per-device settings/revisions, records health and handles idempotent remote actions 118ms
+ ✓ tests/v5-v7.test.ts > builds a stable ready-to-render feed, learns idempotently and suppresses shown clusters for six hours 1775ms
+ ✓ tests/v5-v7.test.ts > applies strong QR interest once, show-less and quick-swipe negatives while rejecting stale feedback 302ms
+ ✓ tests/v5-v7.test.ts > resets volatile positions for the reconnecting viewport while retaining durable replay privacy 67ms
+ ✓ tests/v5-v7.test.ts > publishes ownership-scoped settings within two seconds and cannot replay a previous owner after unpair 78ms
+ ✓ tests/v5-v7.test.ts > validates release manifests and honors staged rollout without fake updates 91ms
+ ✓ tests/v5-v7.test.ts > aggregates 50,000 worldwide points, respects viewports and caps detailed results 215ms
+ ✓ tests/v5-v7.test.ts > rejects private image destinations and never leaks secret account fields in exports 655ms
+ ✓ tests/v10-search.test.ts > keeps article aliases and returns all four strictly validated groups without network calls 55ms
+ ✓ tests/v10-search.test.ts > finds an article typo through its database trigram index 24ms
+ ✓ tests/v10-search.test.ts > finds company, country and national-stop spelling mistakes without exposing prices or provider symbols 58ms
+ ✓ tests/v10-search.test.ts > preserves Estonian characters, supports Russian letters and selects translated country labels 127ms
+ ✓ tests/v10-search.test.ts > uses inclusive Tallinn dates across the 25-hour DST day and applies source before exact/fuzzy matching 86ms
+ ✓ tests/v10-search.test.ts > keeps indexes consistent on edit/delete and treats punctuation/injection as input text 107ms
+ ✓ tests/v10-search.test.ts > folds accents for metadata matching while retaining meaningful typo thresholds 0ms
+ ✓ tests/v10-digest.test.ts > stores one complete personalized digest and uses the same final cheapest window 314ms
+ ✓ tests/v10-digest.test.ts > reapplies source and keyword restrictions to stored story leads and narration 155ms
+ ✓ tests/v10-digest.test.ts > projects only permitted display calendars and regenerates text after sharing is revoked 275ms
+ ✓ tests/v10-digest.test.ts > uses et/en/ru template labels while keeping quoted article and calendar titles intact 77ms
+ ✓ tests/v10-digest.test.ts > queues digest email independently of alert email, once per date, and sends readable current-permission text 328ms
+ ✓ tests/forecast-api.test.ts > provides a strictly valid explicit fixture for every new v9 endpoint 11ms
+ ✓ tests/forecast-api.test.ts > provides complete v9 fixtures for changed automation and device-feed responses 6ms
+ ✓ tests/forecast-api.test.ts > returns a full week with official tomorrow replacing the model and personalized final prices 210ms
+ ✓ tests/forecast-api.test.ts > publishes accuracy only in explicit mock mode and identifies the fixture 6ms
+ ✓ tests/forecast-api.test.ts > uses a received official interval even before the conservative historical publication cutoff 55ms
+ ✓ tests/forecast-api.test.ts > builds a complete numeric template summary in et 86ms
+ ✓ tests/forecast-api.test.ts > builds a complete numeric template summary in en 78ms
+ ✓ tests/forecast-api.test.ts > builds a complete numeric template summary in ru 83ms
+ ✓ tests/forecast-api.test.ts > selects quarter-hour task durations and preserves scenario cost ordering 139ms
+ ✓ tests/forecast-api.test.ts > keeps notification settings private, off by default, partial and strictly validated 41ms
+ ✓ tests/forecast-api.test.ts > requires a verified administrator and exposes no secret configuration 39ms
+ ✓ tests/forecast-api.test.ts > rejects invalid horizons, duration increments, languages and unknown query keys 19ms
+ ✓ tests/forecast-api.test.ts > does not fall back to forecast fixtures in real mode and refuses a fixture database 74ms
+ ✓ tests/v10-market-policy.test.ts > blocks restricted providers, legacy caches and commodity caches when permission is missing 109ms
+ ✓ tests/v10-market-policy.test.ts > requires written display approval and a symbol allowlist; a demo key never qualifies 4ms
+ ✓ tests/v10-market-policy.test.ts > normalizes the verified provider formats, stores candles with entitlement provenance and never uses Yahoo 149ms
+ ✓ tests/v10-market-policy.test.ts > guards direct legacy entry points and disables the free trade websocket 3ms
+ ✓ tests/v10-market-policy.test.ts > filters old price stream records and hides portfolio values from an incompatible digest policy 2ms
+ ✓ tests/v10-market-policy.test.ts > uses only bounded approved stale data and isolates changed credentials/entitlements 65ms
+ ✓ tests/v10-market-policy.test.ts > purges expired licensed caches without deleting unrelated development caches 28ms
+ ✓ tests/v10-market-policy.test.ts > honours HTTP rate-limit cooldowns without retrying or contacting a fallback provider 44ms
+ ✓ tests/forecast-automation.test.ts > plans one remaining task across multiple forecast days and returns a date slice without duplicating its target 442ms
+ ✓ tests/forecast-automation.test.ts > keeps task progress on a name edit and resets it only for a new target/deadline 244ms
+ ✓ tests/forecast-automation.test.ts > checks every solver constraint again and rejects a spoofed or duplicate selection 1ms
+ ✓ tests/forecast-automation.test.ts > adds a valid weekly-electricity scene to the paired mock display 1181ms
+ ✓ tests/forecast-automation.test.ts > never authorizes forecast or stale/corrected prices to start a load 38ms
+ ✓ tests/forecast-automation.test.ts > does not present a forecast counterfactual as measured savings 11ms
+ ✓ tests/forecast-automation.test.ts > applies both opt-in thresholds, including negative and near-zero prices 1ms
+ ✓ tests/forecast-automation.test.ts > sends one private change notice per date/direction/day and never sends from stale data 538ms
+ ✓ tests/forecast-automation.test.ts > reserves an official daily minimum if the optimizer fails, without claiming the whole task is planned 200ms
+ ✓ tests/v10-device.test.ts > validates explicit mock requests and the new typed stream frame 3ms
+ ✓ tests/v10-device.test.ts > keeps the calendar scene available with the news feature disabled 192ms
+ ✓ tests/v10-device.test.ts > learns explicit show-more once, records QR display without claiming a scan, and refreshes the plan 472ms
+ ✓ tests/v10-device.test.ts > isolates personal revisions and refuses an in-flight plan saved under an old global revision 241ms
+ ✓ tests/v10-device.test.ts > notifies every page of an active fleet while excluding silent displays 975ms
+ ✓ tests/v10-device.test.ts > replays a feed update only to the same display and ownership generation 58ms
+ ✓ tests/v10-device.test.ts > preserves physical screen dimensions across pairing while resetting owner settings 233ms
+ ✓ tests/v4-alerts.test.ts > evaluates layer conditions and persists deduplication across runs 331ms
+ ✓ tests/v4-alerts.test.ts > evaluates country conditions and persists deduplication across runs 180ms
+ ✓ tests/v4-alerts.test.ts > evaluates keyword conditions and persists deduplication across runs 194ms
+ ✓ tests/v4-alerts.test.ts > does not alert for an out-of-bounds feature or a source marked unavailable 59ms
+ ✓ tests/v4-alerts.test.ts > triggers an identified interconnector capacity outage, rearms on normal and notifies on recurrence 104ms
+ ✓ tests/v4-alerts.test.ts > evaluates negative-capable electricity thresholds in VAT-inclusive cents per kWh 96ms
+ ✓ tests/v10-layers.test.ts > explains unavailable sources in three languages without leaking provider errors 3ms
+ ✓ tests/v10-layers.test.ts > returns missing-key and permission reasons directly in the public layer catalog 38ms
+ ✓ tests/v10-layers.test.ts > keeps storage truncation visible after a large stored query becomes one grid cell 377ms
+ ✓ tests/v10-layers.test.ts > serves complete global ship and flight grids over HTTP for fifty thousand fixture positions 298ms
+ ✓ tests/v14-feedback.test.ts > validates every exact fixture and its source-text hash 70ms
+ ✓ tests/v14-feedback.test.ts > requires authentication and records a bounded user report without internal request hashes 25ms
+ ✓ tests/v14-feedback.test.ts > replays identical and concurrent submissions while rejecting request-id reuse for another body 37ms
+ ✓ tests/v14-feedback.test.ts > validates all known item kinds and never fetches a reported URL 68ms
+ ✓ tests/v14-feedback.test.ts > rejects unknown items, context countries/sources and invalid or injected fields 48ms
+ ✓ tests/v14-feedback.test.ts > accepts paired device reports and keeps owner history and cursors private 41ms
+ ✓ tests/v14-feedback.test.ts > requires verified administration before labels and refuses unrelated article corrections 41ms
+ ✓ tests/v14-feedback.test.ts > accepts only actual article text into reviewed examples, without adopting comments as facts 51ms
+ ✓ tests/v14-feedback.test.ts > supports verified event-article relationships and location corrections 63ms
+ ✓ tests/v14-feedback.test.ts > marks changed or globally hidden article snapshots unusable and allows an idempotent clear 126ms
+ ✓ tests/v14-feedback.test.ts > paginates examples without repeating rows and scopes filters/cursors 54ms
+ ✓ tests/v14-feedback.test.ts > enforces data.news on example reads/writes while allowing a report without revealing source text 46ms
+ ✓ tests/v14-feedback.test.ts > keeps fixture examples and fixture article snapshots out of real production dataset reads 53ms
+ ✓ tests/v14-feedback.test.ts > checks enabled account state again inside report creation 13ms
+ ✓ tests/v14-feedback.test.ts > exports57 requester-only groups without RSS snapshots or request keys 59ms
+ ✓ tests/v14-feedback.test.ts > rejects stale generations and preserves reports for the former owner after unpair 96ms
+ ✓ tests/v14-feedback.test.ts > limits each authenticated subject to20 reports/hour 648ms
+ ✓ tests/v14-feedback.test.ts > erases examples with expired feedback and with account deletion 734ms
+ ✓ tests/v14-feedback.test.ts > serves complete feedback examples only when explicit mock loading is enabled 19ms
+ ✓ tests/news-audit.test.ts > returns the same leading stories when ranking is bounded for a small preview 7ms
+ ✓ tests/news-audit.test.ts > ranked news fixture regressions > collapses paraphrased event headlines across fragmented clusters without hiding other events 2ms
+ ✓ tests/news-audit.test.ts > ranked news fixture regressions > prioritizes independent outlet coverage, collapses duplicates and stops a topic flood 3ms
+ ✓ tests/news-audit.test.ts > ranked news fixture regressions > uses six-hour decay and does not count multiple feeds of one outlet twice 1ms
+ ✓ tests/news-audit.test.ts > ranked news fixture regressions > collapses normalized titles, near copies and canonical URLs even without clusters 1ms
+ ✓ tests/news-audit.test.ts > ranked news fixture regressions > applies case-insensitive keyword, source and category hides and stable fingerprints 1ms
+ ✓ tests/news-audit.test.ts > real mode provenance and feed evidence > flags newly fetched articles that could not be stored 412ms
+ ✓ tests/news-audit.test.ts > real mode provenance and feed evidence > stores concurrent feed batches without losing rows to SQLite writer contention 881ms
+ ✓ tests/news-audit.test.ts > real mode provenance and feed evidence > allows mock serving only through the explicit launcher and rejects fixture databases 9ms
+ ✓ tests/news-audit.test.ts > real mode provenance and feed evidence > never returns fixture cache data in real mode, but retains real stale data on upstream failure 22ms
+ ✓ tests/news-audit.test.ts > real mode provenance and feed evidence > records successful and failed fetches, real insert counts and immutable publication dates 350ms
+ ✓ tests/news-audit.test.ts > ranking pagination and per-user show less API > continues latest pagination when a whole scan batch is hidden by a keyword 389ms
+ ✓ tests/news-audit.test.ts > ranking pagination and per-user show less API > keeps ranked pages stable, disjoint, filter-bound and user-bound 84ms
+ ✓ tests/news-audit.test.ts > ranking pagination and per-user show less API > persists and isolates source, category and keyword hides in both sorts 364ms
+ ✓ tests/v10-sectors.test.ts > provides all sector translations, stable IDs, aliases and an explicit other label 4ms
+ ✓ tests/v10-sectors.test.ts > localizes profile and heatmap labels without changing grouping identity or fetching again 171ms
+ ✓ tests/v10-pricing.test.ts > keeps the explicit v10 fixture consistent with the shared verified tariff calculation 7ms
+ ✓ tests/v10-pricing.test.ts > uses saved guest energy settings consistently in public slots, windows, preview and catalog samples 554ms
+ ✓ tests/v10-pricing.test.ts > applies guest settings to forecasts and both cost scenarios for a fixed contract 247ms
+ ✓ tests/v10-pricing.test.ts > prioritizes account settings and uses the same slot values in owner device scenes and alerts 2112ms
+ ✓ tests/v10-pricing.test.ts > ignores forged, expired and consumed guest sessions without creating a replacement 109ms
+ ✓ tests/smart-home-api.test.ts > provides a strictly valid fixture for every new endpoint 18ms
+ ✓ tests/smart-home-api.test.ts > requires account identity and returns honest unconfigured snapshots 37ms
+ ✓ tests/smart-home-api.test.ts > validates public/LAN destinations, ownership, encryption configuration and first token 84ms
+ ✓ tests/smart-home-api.test.ts > connects HA using encrypted credentials, refreshes real-mode states and selected indoor sensors 126ms
+ ✓ tests/smart-home-api.test.ts > confirms controls from observations, resolves toggle once, and rejects reused IDs with different input 230ms
+ ✓ tests/smart-home-api.test.ts > connects Shelly only through its owner bridge, claims commands once and validates observations 290ms
+ ✓ tests/smart-home-api.test.ts > discovers bounded LAN devices and supports absolute Shelly switch operations 162ms
+ ✓ tests/smart-home-api.test.ts > creates and patches rules without resetting defaults; plans only dated final prices 269ms
+ ✓ tests/smart-home-api.test.ts > enforces explicit bounded overrides, executes OFF, and logs confirmed actions 1092ms
+ ✓ tests/smart-home-api.test.ts > keeps state streams private and scopes device endpoints to the authenticated display 18ms
+ ✓ tests/smart-home-api.test.ts > rejects late execution attempts, exposes failures, and refreshes stale connections 76ms
+ ✓ tests/smart-home-api.test.ts > prioritizes OFF over refresh and records LAN failures without private addresses 39ms
+ ✓ tests/smart-home-api.test.ts > deletes rules and connections, preserving a queued safety OFF and purging old results 75ms
+ ✓ tests/v25-classifiers.test.ts > validates all exact mock fixtures and rejects unauthorized and ordinary users 55ms
+ ✓ tests/v25-classifiers.test.ts > reports missing real data honestly and validates strict input 135ms
+ ✓ tests/v25-classifiers.test.ts > uses the audited queue for evaluation without ever activating 117ms
+ ✓ tests/v25-classifiers.test.ts > measures a candidate first, then activates only a proven improvement and retains its version 1319ms
+ ✓ tests/v25-classifiers.test.ts > deduplicates repeated approved reports instead of inflating evidence 655ms
+ ✓ tests/v25-classifiers.test.ts > invalidates live use after approval changes or erasure, despite a fresh status cache 703ms
+ ✓ tests/v25-classifiers.test.ts > keeps historical metrics after a source text update but rejects it for new training 638ms
+ ✓ tests/v25-classifiers.test.ts > rejects inactive and hidden source articles for training and active model use 664ms
+ ✓ tests/v25-classifiers.test.ts > rejects changed label approvals, baseline versions and corrupted metrics 750ms
+ ✓ tests/v25-classifiers.test.ts > never promotes a late candidate after its reviewed lineage changes 598ms
+ ✓ tests/v25-classifiers.test.ts > respects disabled ingestion/training flags outside shared caches 697ms
+ ✓ tests/v25-classifiers.test.ts > paginates descending dated history and rejects a cursor reused with different filters 150ms
+ ✓ tests/v25-classifiers.test.ts > prunes old inactive models independently of the learning flag while keeping historical version attribution 854ms
+ ✓ tests/v25-classifiers.test.ts > never accepts fixture cache rows or fixture models in real mode, even in tests 77ms
+ ✓ tests/v25-classifiers.test.ts > uses matching real stale metadata only within the 24-hour bound 50ms
+ ✓ tests/v25-classifiers.test.ts > applies eligible learned rules to real ingestion and stores provenance in the same transaction 985ms
+ ✓ tests/v10-daily.test.ts > serves every new JSON endpoint from explicit mock observations and validates its exact response 142ms
+ ✓ tests/v10-daily.test.ts > supports national stop search, static departures and account-owned favourite stops 66ms
+ ✓ tests/v10-daily.test.ts > rejects invalid coordinates, stop IDs, dates and nonadvertised radar frames 54ms
+ ✓ tests/v10-daily.test.ts > uses GTFS noon-minus-twelve service time across DST and supports >24:00 4ms
+ ✓ tests/v10-daily.test.ts > imports actual service dates and preserves the published generation after an invalid archive 322ms
+ ✓ tests/v10-daily.test.ts > rejects fixture feed metadata in real mode and refuses mock loader outside mock mode 2ms
+ ✓ tests/v10-daily.test.ts > parses airport source dates and scheduled versus estimated time without using fetch time 17ms
+ ✓ tests/v10-daily.test.ts > converts Estonian road coordinates and keeps closed ice roads and missing values truthful 5ms
+ ✓ tests/v10-daily.test.ts > bounds radar hosts, paths and shared request budgets 20ms
+ ✓ tests/v10-daily.test.ts > parses Kp as UTC, ignores invalid/stale observations and creates one matching aurora notice 165ms
+ ✓ tests/v10-daily.test.ts > does not replace missing precipitation with zero and returns twelve lawful Estonian holidays 3ms
+ ✓ tests/v4-api.test.ts > validates GET /layers against the contract 12ms
+ ✓ tests/v4-api.test.ts > validates GET /baltic/interconnectors against the contract 10ms
+ ✓ tests/v4-api.test.ts > validates GET /baltic/grid against the contract 8ms
+ ✓ tests/v4-api.test.ts > validates GET /baltic/incidents against the contract 19ms
+ ✓ tests/v4-api.test.ts > validates GET /baltic/ships against the contract 8ms
+ ✓ tests/v4-api.test.ts > validates GET /countries/:iso2 against the contract 39ms
+ ✓ tests/v4-api.test.ts > validates GET /countries/:iso2/timeline against the contract 10ms
+ ✓ tests/v4-api.test.ts > validates GET /signals/central-banks against the contract 9ms
+ ✓ tests/v4-api.test.ts > validates GET /signals/commodities against the contract 7ms
+ ✓ tests/v4-api.test.ts > validates GET /signals/predictions against the contract 7ms
+ ✓ tests/v4-api.test.ts > validates GET /signals/macro against the contract 9ms
+ ✓ tests/v4-api.test.ts > validates GET /timeline/summary against the contract 8ms
+ ✓ tests/v4-api.test.ts > returns valid GeoJSON for earthquakes 12ms
+ ✓ tests/v4-api.test.ts > returns valid GeoJSON for natural 10ms
+ ✓ tests/v4-api.test.ts > returns valid GeoJSON for disasters 9ms
+ ✓ tests/v4-api.test.ts > returns valid GeoJSON for wildfires 9ms
+ ✓ tests/v4-api.test.ts > returns valid GeoJSON for news-events 10ms
+ ✓ tests/v4-api.test.ts > returns valid GeoJSON for conflict 9ms
+ ✓ tests/v4-api.test.ts > returns valid GeoJSON for weather-alerts 9ms
+ ✓ tests/v4-api.test.ts > returns valid GeoJSON for flights 8ms
+ ✓ tests/v4-api.test.ts > returns valid GeoJSON for ships 8ms
+ ✓ tests/v4-api.test.ts > returns valid GeoJSON for cables 10ms
+ ✓ tests/v4-api.test.ts > returns valid GeoJSON for energy 10ms
+ ✓ tests/v4-api.test.ts > filters points by bbox and half-open historical time ranges 42ms
+ ✓ tests/v4-api.test.ts > returns country timeline news belonging only to that country and supports event time travel 127ms
+ ✓ tests/v4-api.test.ts > rejects /layers/unknown with 404 4ms
+ ✓ tests/v4-api.test.ts > rejects /layers/flights?zoom=23 with 400 4ms
+ ✓ tests/v4-api.test.ts > rejects /layers/flights?bbox=181,-90,182,90 with 400 4ms
+ ✓ tests/v4-api.test.ts > rejects /layers/ships?bbox=1,2,1,3 with 400 4ms
+ ✓ tests/v4-api.test.ts > rejects /layers/natural?bbox=bad with 400 4ms
+ ✓ tests/v4-api.test.ts > rejects /layers/natural?from=2026-02-30 with 400 3ms
+ ✓ tests/v4-api.test.ts > rejects /layers/natural?from=2026-01-02&to=2026-01-01 with 400 4ms
+ ✓ tests/v4-api.test.ts > rejects /layers/natural?limit=5001 with 400 3ms
+ ✓ tests/v4-api.test.ts > rejects /timeline/summary?from=2020-01-01&to=2026-01-01 with 400 4ms
+ ✓ tests/v4-api.test.ts > rejects /timeline/summary?from=2026-01-01&to=2026-04-01&bucket=hour with 400 6ms
+ ✓ tests/v4-api.test.ts > rejects /signals/macro?region=bad with 400 5ms
+ ✓ tests/v4-api.test.ts > rejects /countries/ZZ with 404 5ms
+ ✓ tests/v4-api.test.ts > rejects /countries/bad with 400 4ms
+ ✓ tests/v4-api.test.ts > rejects /countries/FI/timeline?limit=0 with 400 3ms
+ ✓ tests/v4-api.test.ts > requires authentication for every alert-rule mutation 15ms
+ ✓ tests/v4-api.test.ts > creates all five alert types, checks params and owns CRUD aliases 169ms
+ ✓ tests/v4-api.test.ts > evaluates fresh prices, deduplicates, rearms and keeps notifications private 204ms
+ ✓ tests/v4-api.test.ts > preserves explicit unavailable states without ever making network calls in mock mode 39ms
+ ✓ tests/v4-api.test.ts > supplies non-EUR ECB rates and explicitly empty sections for unsupported country data 73ms
+ ✓ tests/v13-quality-api.test.ts > enforces enabled verified administration and validates every new endpoint 86ms
+ ✓ tests/v13-quality-api.test.ts > opens one incident, acknowledges idempotently, resolves and reopens without sending messages 152ms
+ ✓ tests/v13-quality-api.test.ts > backfills historical counts once without inventing unknown parse/duplicate outcomes 29ms
+ ✓ tests/v13-quality-api.test.ts > records only refreshes and preserves a real cached value after rejecting bad input 37ms
+ ✓ tests/v13-quality-api.test.ts > quarantines impossible real weather before replacing cache and returns stale existing data 55ms
+ ✓ tests/v13-quality-api.test.ts > quarantines impossible spot prices before updating history 69ms
+ ✓ tests/v13-quality-api.test.ts > keeps fixture samples and incidents out of real reports and acknowledgement 73ms
+ ✓ tests/v13-quality-api.test.ts > retains open incidents while pruning expired samples and long-resolved incidents 63ms
+ ✓ tests/v13-quality-api.test.ts > does not count policy rejection as an upstream failure 14ms
+ ✓ tests/v13-quality-api.test.ts > keeps normal data delivery working if quality recording itself is unavailable 5ms
+ ✓ tests/v13-quality-api.test.ts > serves the last real quality report stale during a query failure 60ms
+ ✓ tests/api.test.ts > public API contract > GET /dashboard returns guest defaults 1093ms
+ ✓ tests/api.test.ts > public API contract > GET /news/sources returns the configured sources with literal authority markers 13ms
+ ✓ tests/api.test.ts > public API contract > GET /news paginates without repeats and filters 54ms
+ ✓ tests/api.test.ts > public API contract > GET /cities returns fifteen canonical cities 7ms
+ ✓ tests/api.test.ts > public API contract > GET /weather returns conditions, 24 hours and seven days 16ms
+ ✓ tests/api.test.ts > public API contract > GET /electricity supports today and tomorrow and window 94ms
+ ✓ tests/api.test.ts > public API contract > GET /markets returns real-shaped quote and sparkline arrays 13ms
+ ✓ tests/api.test.ts > public API contract > GET /currency returns the five ECB currencies 7ms
+ ✓ tests/api.test.ts > public API contract > GET /nameday supports the default date and leap day 19ms
+ ✓ tests/api.test.ts > public API contract > validates /news?limit=0 5ms
+ ✓ tests/api.test.ts > public API contract > validates /news?source=invalid 6ms
+ ✓ tests/api.test.ts > public API contract > validates /news?topic=unknown 3ms
+ ✓ tests/api.test.ts > public API contract > validates /news?cursor=bad! 8ms
+ ✓ tests/api.test.ts > public API contract > validates /weather?city=unknown 7ms
+ ✓ tests/api.test.ts > public API contract > validates /electricity?day=yesterday 4ms
+ ✓ tests/api.test.ts > public API contract > validates /electricity/window?hours=0 3ms
+ ✓ tests/api.test.ts > public API contract > validates /markets?symbols=aapl 3ms
+ ✓ tests/api.test.ts > public API contract > validates /markets?symbols=AAPL&symbols=MSFT 3ms
+ ✓ tests/api.test.ts > public API contract > validates /nameday?date=2026-02-29 3ms
+ ✓ tests/api.test.ts > public API contract > validates /currency?extra=1 3ms
+ ✓ tests/api.test.ts > public API contract > returns a JSON 404 and handles malformed JSON 23ms
+ ✓ tests/api.test.ts > public API contract > allows credentialed Vite CORS and rejects foreign mutation origins 8ms
+ ✓ tests/api.test.ts > public API contract > serves all fixture endpoints without external calls 0ms
+ ✓ tests/api.test.ts > authentication and per-user data > requires authentication for /auth/me 4ms
+ ✓ tests/api.test.ts > authentication and per-user data > requires authentication for /me/preferences 3ms
+ ✓ tests/api.test.ts > authentication and per-user data > requires authentication for /me/saved 3ms
+ ✓ tests/api.test.ts > authentication and per-user data > validates registration and signs in with a private cookie 382ms
+ ✓ tests/api.test.ts > authentication and per-user data > GET and PUT /me/preferences persist partial updates and reject invalid choices 142ms
+ ✓ tests/api.test.ts > authentication and per-user data > POST, GET and DELETE /me/saved preserve per-user flags 136ms
+ ✓ tests/api.test.ts > authentication and per-user data > logout invalidates sessions and login rotates them 617ms
+ ✓ tests/api.test.ts > authentication and per-user data > rate limits failed login attempts with the contract error shape 46ms
+ ✓ tests/api.test.ts > failure and cache behavior > returns stale cached weather when refresh fails 59ms
+ ✓ tests/api.test.ts > failure and cache behavior > returns 503 without a cache and never invents quotes 16ms
+ ✓ tests/api.test.ts > failure and cache behavior > coalesces concurrent refreshes and preserves source timestamp on fallback 22ms
+ ✓ tests/api.test.ts > failure and cache behavior > represents unpublished tomorrow without a fabricated window 25ms
+ ✓ tests/api.test.ts > failure and cache behavior > isolates a failed feed and serves stored articles as stale 20ms
+ ✓ tests/v10-notifications.test.ts > evaluates explicit electricity rules on final prices idempotently and validates bounds 215ms
+ ✓ tests/v10-notifications.test.ts > counts all unread messages beyond the list cap and scopes both read paths 164ms
+ ✓ tests/v10-notifications.test.ts > calculates quiet boundaries across midnight and Tallinn DST without a fixed 24-hour day 3ms
+ ✓ tests/v10-notifications.test.ts > queues verified opt-in mail once and rechecks quiet hours before sending with a stable id 238ms
+ ✓ tests/v10-notifications.test.ts > bounds retries, cancels read or revoked mail and cascades delivery records 313ms
+ ✓ tests/v10-notifications.test.ts > sends a current private unread snapshot after reconnect and rejects public count publication 50ms
+ ✓ tests/v10-notifications.test.ts > does not write a delayed unread snapshot after the private stream has closed 20ms
+ ✓ tests/v3-api.test.ts > globe event and extractive briefing contract > serves the dedicated coverage and summary examples after complete mock initialization 91ms
+ ✓ tests/v3-api.test.ts > globe event and extractive briefing contract > upgrades archived v2 digest articles without losing their original text 4ms
+ ✓ tests/v3-api.test.ts > globe event and extractive briefing contract > returns located events, real outlet counts, growth and filters 399ms
+ ✓ tests/v3-api.test.ts > globe event and extractive briefing contract > does not manufacture new outlet growth or repeated updates on refresh 111ms
+ ✓ tests/v3-api.test.ts > globe event and extractive briefing contract > traces every sentence and step, including earlier context, in et 22ms
+ ✓ tests/v3-api.test.ts > globe event and extractive briefing contract > traces every sentence and step, including earlier context, in en 18ms
+ ✓ tests/v3-api.test.ts > globe event and extractive briefing contract > rejects unknown briefings and bad languages 12ms
+ ✓ tests/v3-api.test.ts > all rich market routes in mock mode > serves provider-shaped stored/cache fixtures for range 1D 17ms
+ ✓ tests/v3-api.test.ts > all rich market routes in mock mode > serves provider-shaped stored/cache fixtures for range 5D 15ms
+ ✓ tests/v3-api.test.ts > all rich market routes in mock mode > serves provider-shaped stored/cache fixtures for range 1M 8ms
+ ✓ tests/v3-api.test.ts > all rich market routes in mock mode > serves provider-shaped stored/cache fixtures for range 6M 9ms
+ ✓ tests/v3-api.test.ts > all rich market routes in mock mode > serves provider-shaped stored/cache fixtures for range 1Y 17ms
+ ✓ tests/v3-api.test.ts > all rich market routes in mock mode > serves provider-shaped stored/cache fixtures for range 5Y 43ms
+ ✓ tests/v3-api.test.ts > all rich market routes in mock mode > supports finer intervals and rejects invalid range/interval/symbol inputs 63ms
+ ✓ tests/v3-api.test.ts > all rich market routes in mock mode > groups baltic stocks and supplies movers without invented missing volume 123ms
+ ✓ tests/v3-api.test.ts > all rich market routes in mock mode > groups us stocks and supplies movers without invented missing volume 53ms
+ ✓ tests/v3-api.test.ts > all rich market routes in mock mode > groups eu stocks and supplies movers without invented missing volume 28ms
+ ✓ tests/v3-api.test.ts > all rich market routes in mock mode > returns profiles and company-matched news with saved flags and exclusions 129ms
+ ✓ tests/v3-api.test.ts > all rich market routes in mock mode > normalizes comparison series and computes a cash-dividend/FX-aware euro what-if 88ms
+ ✓ tests/v10-russian.test.ts > Russian primary geography: Эстония закрыла границу с Россией 2ms
+ ✓ tests/v10-russian.test.ts > Russian primary geography: Россия заявила о санкциях против Эстонии 0ms
+ ✓ tests/v10-russian.test.ts > Russian primary geography: Украина подписала соглашение с Финляндией 0ms
+ ✓ tests/v10-russian.test.ts > Russian primary geography: Москва заявила о переговорах с Эстонией 1ms
+ ✓ tests/v10-russian.test.ts > Russian primary geography: Таллин объявил об открытии границы с Россией 0ms
+ ✓ tests/v10-russian.test.ts > Russian primary geography: Грузия подписала соглашение с Турцией 0ms
+ ✓ tests/v10-russian.test.ts > Russian primary geography: В Иордании прошли выборы 0ms
+ ✓ tests/v10-russian.test.ts > Russian primary geography: Майкл Джордан представил кроссовки 0ms
+ ✓ tests/v10-russian.test.ts > Russian primary geography: Джордж Вашингтон: новая биография 0ms
+ ✓ tests/v10-russian.test.ts > Russian primary geography: Дензел Вашингтон получил награду 0ms
+ ✓ tests/v10-russian.test.ts > Russian primary geography: В Киеве открылся новый музей 0ms
+ ✓ tests/v10-russian.test.ts > Russian primary geography: В Таллине открылся новый музей 0ms
+ ✓ tests/v10-russian.test.ts > Russian primary geography: В Таллинне открылся новый музей 0ms
+ ✓ tests/v10-russian.test.ts > Russian primary geography: В Хельсинки прошёл саммит 0ms
+ ✓ tests/v10-russian.test.ts > Russian primary geography: В Финляндии прошли выборы 0ms
+ ✓ tests/v10-russian.test.ts > Russian primary geography: В Латвии прошли выборы 0ms
+ ✓ tests/v10-russian.test.ts > Russian primary geography: В Литве прошли выборы 0ms
+ ✓ tests/v10-russian.test.ts > Russian primary geography: В Германии прошли выборы 0ms
+ ✓ tests/v10-russian.test.ts > Russian primary geography: Во Франции прошли выборы 0ms
+ ✓ tests/v10-russian.test.ts > Russian primary geography: В Японии начались учения 0ms
+ ✓ tests/v10-russian.test.ts > Russian primary geography: В Китае начались учения 0ms
+ ✓ tests/v10-russian.test.ts > Russian primary geography: На Филиппинах начался тайфун 0ms
+ ✓ tests/v10-russian.test.ts > Russian primary geography: В Нидерландах прошли выборы 0ms
+ ✓ tests/v10-russian.test.ts > Russian primary geography: США объявили новые санкции 0ms
+ ✓ tests/v10-russian.test.ts > Russian primary geography: В ОАЭ начались переговоры 0ms
+ ✓ tests/v10-russian.test.ts > Russian primary geography: В Турции произошло землетрясение 0ms
+ ✓ tests/v10-russian.test.ts > Russian primary geography: В Чаде прошли выборы 0ms
+ ✓ tests/v10-russian.test.ts > Russian primary geography: Чад Мюррей получил роль 0ms
+ ✓ tests/v10-russian.test.ts > Russian primary geography: В Израиле прошли выборы 0ms
+ ✓ tests/v10-russian.test.ts > Russian primary geography: В Палестине открыли больницу 0ms
+ ✓ tests/v10-russian.test.ts > Russian primary geography: Великобритания отвергла предложение России 0ms
+ ✓ tests/v10-russian.test.ts > Russian primary geography: Украинские учёные представили исследование 0ms
+ ✓ tests/v10-russian.test.ts > Russian primary geography: Эстонские учёные представили исследование 0ms
+ ✓ tests/v10-russian.test.ts > Russian primary geography: Российская делегация прибыла на переговоры 0ms
+ ✓ tests/v10-russian.test.ts > Russian primary geography: В Канаде прошли выборы 0ms
+ ✓ tests/v10-russian.test.ts > Russian primary geography: В Бразилии прошли выборы 0ms
+ ✓ tests/v10-russian.test.ts > retains the actor and secondary country and capital metonyms 2ms
+ ✓ tests/v10-russian.test.ts > accepts Russian UI and display preferences independently of editorial languages 107ms
+ ✓ tests/v10-russian.test.ts > keeps anonymous defaults et/en while allowing an explicit Russian outlet choice 47ms
+ ✓ tests/v10-russian.test.ts > invalidates a cached public ranking when an outlet becomes unavailable 73ms
+ ✓ tests/v10-russian.test.ts > serves complete translated catalogs and stable error codes with language precedence 94ms
+ ✓ tests/v10-russian.test.ts > localizes city/weather names and all 28 WMO codes without changing upstream quotations 52ms
+ ✓ tests/features.test.ts > new public endpoints > clusters stories and extracts trending topics 218ms
+ ✓ tests/features.test.ts > new public endpoints > searches real full-text indexes with Estonian letters and date/source filters 93ms
+ ✓ tests/features.test.ts > new public endpoints > supplies appliances, cost windows and period statistics 179ms
+ ✓ tests/features.test.ts > new public endpoints > converts cross currencies and returns stored reference history 23ms
+ ✓ tests/features.test.ts > new public endpoints > compares weather extras and returns verified transport identifiers 291ms
+ ✓ tests/features.test.ts > new personal endpoints and isolation > creates scoped alerts and deduplicates day-ahead notifications 311ms
+ ✓ tests/features.test.ts > new personal endpoints and isolation > creates, values, updates and deletes holdings with ECB FX conversion 92ms
+ ✓ tests/features.test.ts > new personal endpoints and isolation > saves and removes favourite stops 48ms
+ ✓ tests/features.test.ts > new personal endpoints and isolation > stores a daily digest once and exposes reading history, recommendations and opt-out 487ms
+ ✓ tests/features.test.ts > new personal endpoints and isolation > rejects disabled push delivery, invalid bodies and unauthenticated access 67ms
+ ✓ tests/features.test.ts > feature algorithms > uses TF-IDF/cosine without promoting stopwords 0ms
+ ✓ tests/features.test.ts > feature algorithms > calculates constant-load cost without filling gaps 0ms
+ ✓ tests/features.test.ts > feature algorithms > values mixed-currency holdings and leaves missing FX unvalued 1ms
+ ✓ tests/features.test.ts > feature algorithms > computes movable Estonian holidays and leap-safe dates 1ms
+ ✓ tests/features.test.ts > feature algorithms > parses warning XML and rejects entities 7ms
+ ✓ tests/features.test.ts > feature algorithms > maps GTFS thoreb identifiers and live departures across midnight 10ms
+ ✓ tests/v10-news-performance.test.ts > precomputes and reuses a snapshot without fetching RSS or clustering on reads 801ms
+ ✓ tests/v10-news-performance.test.ts > serves stored data as stale when feed metadata expires 17ms
+ ✓ tests/v10-news-performance.test.ts > invalidates old cursors as soon as ingestion stores a new article 434ms
+ ✓ tests/edge-cases.test.ts > edge conditions with financial and time consequences > rejects missing or zero exchange rates instead of producing invalid money 7ms
+ ✓ tests/edge-cases.test.ts > edge conditions with financial and time consequences > refuses incomplete, overlapping or zero-length price coverage 3ms
+ ✓ tests/edge-cases.test.ts > edge conditions with financial and time consequences > handles explicit post-midnight hours exactly once and drops malformed/past departures 12ms
+ ✓ tests/edge-cases.test.ts > edge conditions with financial and time consequences > keeps delisted/unquoted portfolio positions explicit and daily movement partial 49ms
+ ✓ tests/edge-cases.test.ts > edge conditions with financial and time consequences > handles empty warnings and preserves typed job error codes without leaking text 74ms
+ ✓ tests/edge-cases.test.ts > edge conditions with financial and time consequences > does not notify above-threshold prices and deduplicates concurrent alert runs 350ms
+ ✓ tests/edge-cases.test.ts > edge conditions with financial and time consequences > keeps the last reference if an upstream repeats the same business day 72ms
+ ✓ tests/v10-countries.test.ts > returns localized country presentation in et 65ms
+ ✓ tests/v10-countries.test.ts > returns localized country presentation in en 36ms
+ ✓ tests/v10-countries.test.ts > returns localized country presentation in ru 29ms
+ ✓ tests/v10-countries.test.ts > uses account language unless explicitly overridden and shares upstream cache entries 103ms
+ ✓ tests/v10-countries.test.ts > filters country before an event ranking cap, retaining secondary-country matches 82ms
+ ✓ tests/v10-countries.test.ts > queries half-open UTC ranges correctly through a DST day and localizes timeline article locations 31ms
+ ✓ tests/v10-countries.test.ts > provides Russian text for every supported WMO code and an honest unknown-code label 1ms
+ ✓ tests/operations.test.ts > operations, schema documentation and monitoring > generates OpenAPI 3.1 for every API route from runtime Zod definitions 425ms
+ ✓ tests/operations.test.ts > operations, schema documentation and monitoring > keeps Docker Compose and CI configurations parseable 25ms
+ ✓ tests/operations.test.ts > operations, schema documentation and monitoring > records job completion and sanitized failure and limits admin access 157ms
+ ✓ tests/operations.test.ts > operations, schema documentation and monitoring > tracks every upstream by host and preserves its last successful timestamp 40ms
+ ✓ tests/operations.test.ts > operations, schema documentation and monitoring > limits IP and user requests before expensive processing and limits body size 226ms
+ ✓ tests/extended-providers.test.ts > cold and failed upstream behavior > stores daily ECB series and falls back to persisted rows 84ms
+ ✓ tests/extended-providers.test.ts > cold and failed upstream behavior > maps air quality, UV and official XML warnings, retaining null pollen 86ms
+ ✓ tests/extended-providers.test.ts > cold and failed upstream behavior > imports GTFS stops and parses the live SIRI feed with a cached fallback 141ms
+ ✓ tests/extended-providers.test.ts > cold and failed upstream behavior > batches CoinGecko crypto quotes and persists independent chart history 253ms
+ ✓ tests/extended-providers.test.ts > cold and failed upstream behavior > values daily portfolio movement and builds materialized digests without SMTP 635ms
+ ✓ tests/v10-places.test.ts > localizes country names from the gazetteer without moving coordinates 4ms
+ ✓ tests/v10-places.test.ts > returns explicit and default event languages with localized nested locations 456ms
+ ✓ tests/v10-samples.test.ts > finds every available public feature sample despite more than 100 newer unrelated caches 49ms
+ ✓ tests/v10-samples.test.ts > returns weather and currency in an enabled onboarding preview and respects disabled features 122ms
+ ✓ tests/v10-samples.test.ts > bounds preview news reads without saving a ranking or ignoring draft suppressions 45ms
+ ✓ tests/v10-samples.test.ts > uses only the requesting account’s own stored digest as a sample 54ms
+ ✓ tests/phase0.test.ts > phase 0 regressions > normalizes tracking, mobile, AMP, protocol, Unicode titles and semantic queries 2ms
+ ✓ tests/phase0.test.ts > phase 0 regressions > preserves negative prices and derives VAT only from the configured argument 1ms
+ ✓ tests/phase0.test.ts > phase 0 regressions > matches manually checked dashboard export values and hourly average 8ms
+ ✓ tests/phase0.test.ts > phase 0 regressions > keeps complete local hours over DST 2026-03-29 9ms
+ ✓ tests/phase0.test.ts > phase 0 regressions > keeps complete local hours over DST 2026-10-25 9ms
+ ✓ tests/phase0.test.ts > phase 0 regressions > pages through 200 timestamp-tied articles with zero duplicate ids 186ms
+ ✓ tests/phase0.test.ts > phase 0 regressions > serves explicit world news and a broad searchable market catalog 741ms
+ ✓ tests/phase0.test.ts > phase 0 regressions > uses an independent chart provider after a primary failure 138ms
+ ✓ tests/availability-aggregates.test.ts > keeps currency usable after the onboarding weather cache read fails 14ms
+ ✓ tests/availability-aggregates.test.ts > keeps the catalog and its other samples after an individual sample read fails 22ms
+ ✓ tests/availability-transport.test.ts > includes a hanging cookie lookup in the same transport request budget 2738ms
+ ✓ tests/availability-transport.test.ts > bounds a hung airport dependency below three seconds 2713ms
+ ✓ tests/availability-transport.test.ts > bounds a hung roads dependency below three seconds 2709ms
+ ✓ tests/availability-transport.test.ts > bounds a hung status dependency below three seconds 2709ms
+ ✓ tests/v12-live.test.ts > keeps global providers disconnected while disabled, reconnects when enabled and closes them after a kill switch 10058ms
+ ✓ tests/availability-sqlite-lock.test.ts > recovers the same Prisma client after an actual external SQLite lock without losing committed data 7667ms
+ ✓ tests/availability-job-cache.test.ts > keeps a monitored refresh running after a reader returns its persisted stale observation 2496ms
+ ✓ tests/availability-job-cache.test.ts > keeps the short HTTP wait when a worker started the shared refresh first 2503ms
+ ✓ tests/availability-job-cache.test.ts > lets a later worker join a slow refresh without a false failure cooldown 2443ms
+ ✓ tests/availability-job-cache.test.ts > retains the cooldown and old timestamp when the underlying load actually fails 25ms
+ ✓ tests/availability-job-cache.test.ts > does not inherit a requesting client deadline or cancellation into monitored work 54ms
+ ✓ tests/v21-narration.test.ts > validates every JSON/binary fixture, including genuine audio bytes 21ms
+ ✓ tests/v21-narration.test.ts > defaults to license-required plus usable browser fallback with no hosted call 149ms
+ ✓ tests/v21-narration.test.ts > validates queries/body, protects digest/device routes and rejects missing events 31ms
+ ✓ tests/v21-narration.test.ts > durably queues, records a successful job, caches and serves a validated WAV 324ms
+ ✓ tests/v21-narration.test.ts > digest narration excludes private context and does not synthesize without approval 96ms
+ ✓ tests/v21-narration.test.ts > uses stored digest article ids while discarding its private text and obsolete headline copies 156ms
+ ✓ tests/v21-narration.test.ts > does not resurrect cached audio after data.narration is disabled 416ms
+ ✓ tests/v21-narration.test.ts > does not resurrect cached audio after integration.tartunlp-tts is disabled 409ms
+ ✓ tests/v21-narration.test.ts > browser fallback can be disabled independently 115ms
+ ✓ tests/v21-narration.test.ts > blocks news text and all assets under the news kill switch 31ms
+ ✓ tests/v21-narration.test.ts > retains real stale audio after an upstream failure and reports stale on binary reads 607ms
+ ✓ tests/v21-narration.test.ts > reports a storage-full failure with browser fallback and bounded retry 274ms
+ ✓ tests/v21-narration.test.ts > invalidates changed/hidden source content before metadata or binary playback 355ms
+ ✓ tests/v21-narration.test.ts > regenerates a missing file instead of offering a dead fresh-cache URL 550ms
+ ✓ tests/v21-narration.test.ts > drops output if curation changes during synthesis 190ms
+ ✓ tests/v21-narration.test.ts > applies device generation fences to metadata 149ms
+ ✓ tests/v21-narration.test.ts > rejects a transfer during script building before returning either success or an old error 261ms
+ ✓ tests/v21-narration.test.ts > keeps fixture audio isolated from real mode and never synthesizes mock requests 834ms
+ ✓ tests/v21-narration.test.ts > omits earlier fixture-only context from a real narration script 147ms
+ ✓ tests/v21-narration.test.ts > provider posts only bounded speech text to its verified endpoint 98ms
+ ✓ tests/v21-narration.test.ts > respects Retry-After without another request 88ms
+ ✓ tests/v21-narration.test.ts > cleans only expired owned cache files and preserves unrelated files 11ms
+ ✓ tests/household-api.test.ts > creates a shared space and isolates it from unrelated users and device credentials 189ms
+ ✓ tests/household-api.test.ts > delivers encrypted single-use, email-bound invites and keeps member privileges separate 312ms
+ ✓ tests/household-api.test.ts > edits shared lists, items and notes with version conflicts and constrained display actions 1033ms
+ ✓ tests/household-api.test.ts > evaluates repeated reminders once, catches up late occurrences, and separates notice/inbox reads 567ms
+ ✓ tests/household-api.test.ts > keeps ICS subscriptions private, protects URLs, and only shares calendars by opt-in 368ms
+ ✓ tests/household-api.test.ts > uses session-bound PKCE, rejects OAuth replay, merges sources, and gates event creation 673ms
+ ✓ tests/household-api.test.ts > does not silently upgrade an OAuth consent if the write flag changes during authorization 134ms
+ ✓ tests/household-api.test.ts > skips expired one-time reminders and catches up recurring reminders only within the last day 345ms
+ ✓ tests/household-api.test.ts > returns stale real agenda data on failure with explicit connection health 377ms
+ ✓ tests/household-api.test.ts > stores encrypted manual parcel bookmarks, scopes deletion, and revokes shared device access 526ms
+ ✓ tests/household-api.test.ts > transfers ownership, removes membership and content, then cascades deletion 291ms
+ ✓ tests/v3-stream.test.ts > durable SSE framing, reconnection and resource limits > replays only messages after Last-Event-ID and filters symbols across fresh app connections 81ms
+ ✓ tests/v3-stream.test.ts > durable SSE framing, reconnection and resource limits > returns explicit errors for invalid, future and expired cursors 60ms
+ ✓ tests/v3-stream.test.ts > durable SSE framing, reconnection and resource limits > emits the 25-second heartbeat and bounds simultaneous clients 11ms
+ ✓ tests/v3-stream.test.ts > durable SSE framing, reconnection and resource limits > throttles and deduplicates persisted price ticks per symbol 15ms
+ ✓ tests/v3-stream.test.ts > provider WebSocket integration with a real local test server > subscribes, ingests real protocol frames and falls back without exposing credentials 37ms
+ ✓ tests/v23-summary.test.ts > returns exact multi-source quotations, alias resolution and a fresh cache without actor state 188ms
+ ✓ tests/v23-summary.test.ts > collapses concurrent dataset reloads without sharing private state 109ms
+ ✓ tests/v23-summary.test.ts > serves matching real stale text only after a reload fails and current hashes still match 131ms
+ ✓ tests/v23-summary.test.ts > returns a graceful cold/expired failure instead of fixture or invented prose 95ms
+ ✓ tests/v23-summary.test.ts > will not retain stale text beyond seven days 131ms
+ ✓ tests/v23-summary.test.ts > invalidates a fresh quote when its stored source summary changes 160ms
+ ✓ tests/v23-summary.test.ts > invalidates a changed latest-headline anchor even when its own snippet was not selected 142ms
+ ✓ tests/v23-summary.test.ts > never falls back to changed quote text after a failed reload 132ms
+ ✓ tests/v23-summary.test.ts > rechecks source labels and links, not just the selected text 144ms
+ ✓ tests/v23-summary.test.ts > rejects forged cached prose even when stored source hashes remain correct 128ms
+ ✓ tests/v23-summary.test.ts > rechecks all contributing observations, including articles not selected for display 144ms
+ ✓ tests/v23-summary.test.ts > fences quote changes that race with cache publication 115ms
+ ✓ tests/v23-summary.test.ts > rechecks global hiding before a cached response (expired=false) 122ms
+ ✓ tests/v23-summary.test.ts > rechecks global hiding before a cached response (expired=true) 128ms
+ ✓ tests/v23-summary.test.ts > fails closed when the database cannot verify current source visibility 124ms
+ ✓ tests/v23-summary.test.ts > honours the data.news kill switch for cached responses 127ms
+ ✓ tests/v23-summary.test.ts > honours the data.summaries kill switch for cached responses 131ms
+ ✓ tests/v23-summary.test.ts > uses its own feature flag without requiring the separate coverage feature 124ms
+ ✓ tests/v23-summary.test.ts > applies per-owner/device rules without personalising public cache content 188ms
+ ✓ tests/v23-summary.test.ts > does not count fixture-origin outlets in a real story 112ms
+ ✓ tests/v23-summary.test.ts > returns an explicit insufficient-source-text state without a synthetic fallback 114ms
+ ✓ tests/v23-summary.test.ts > rejects a wrong-origin row cache entry, even under NODE_ENV=test 122ms
+ ✓ tests/v23-summary.test.ts > rejects a wrong-origin payload cache entry, even under NODE_ENV=test 121ms
+ ✓ tests/v23-summary.test.ts > returns an explicit capacity error without a truncated dataset 92ms
+ ✓ tests/v23-summary.test.ts > validates public inputs, paired authority, strict bodies and captured generation 159ms
+ ✓ tests/v23-summary.test.ts > fences a transfer during successful or failed work (failure=false) 177ms
+ ✓ tests/v23-summary.test.ts > fences a transfer during successful or failed work (failure=true) 164ms
+ ✓ tests/v23-summary.test.ts > serves the documented fixture only in explicit mock mode with no outbound fetch 171ms
+ ✓ tests/v23-summary.test.ts > localises new safe errors in Estonian, English and Russian 98ms
+ ✓ tests/v11-admin.test.ts > requires a verified enabled administrator and exposes capability without private account data 38ms
+ ✓ tests/v11-admin.test.ts > filters devices and redacts non-owner scene/error content while allowing current-owner details 39ms
+ ✓ tests/v11-admin.test.ts > audits reads, validation failures and mutations without persisting input bodies or search terms 52ms
+ ✓ tests/v11-admin.test.ts > revokes disabled users’ sessions and denies their device access; re-enabling retains physical credentials 647ms
+ ✓ tests/v11-admin.test.ts > exposes genuine source observations and job runs, and records manual runs with durable linkage 141ms
+ ✓ tests/v11-admin.test.ts > validates feature keys, scopes, tuple uniqueness and revisions through all CRUD routes 116ms
+ ✓ tests/v11-admin.test.ts > targets broadcasts to current device generations and excludes cancelled/expired/unpaired messages 105ms
+ ✓ tests/v11-admin.test.ts > provides a feedback inbox with review status and no reporter identifiers 31ms
+ ✓ tests/v11-admin.test.ts > requires owner consent, current generation and capable agent, then accepts only an idempotent structured result 180ms
+ ✓ tests/v11-admin.test.ts > pins without bypassing diversity, keeps latest chronological, and hides historical projections and merged aliases 223ms
+ ✓ tests/v11-admin.test.ts > exports new private record families once, expires consent contents, and clears diagnostic authority on unpair 101ms
+ ✓ tests/v11-admin.test.ts > exercises every new v11 operation with a successful schema-validated response 0ms
+ ✓ tests/v11-admin.test.ts > serializes competing administrator disables and protects the final enabled verified administrator 35ms
+ ✓ tests/v11-admin.test.ts > erases an account’s broadcasts and diagnostic contents while retaining anonymized global policy 663ms
+ ✓ tests/v16-email-api.test.ts > requires account/admin authorization and gives truthful SMTP availability 119ms
+ ✓ tests/v16-email-api.test.ts > synchronizes digest/alert consent in both directions without changing other preferences 175ms
+ ✓ tests/v16-email-api.test.ts > validates patches, cursor inputs, statuses and extra query/body keys 103ms
+ ✓ tests/v16-email-api.test.ts > keeps GET unsubscribe read-only and accepts token-only JSON/form POSTs with unrelated cookies 207ms
+ ✓ tests/v16-email-api.test.ts > renders all producers in the recipient language without persisting message text or tokens 287ms
+ ✓ tests/v16-email-api.test.ts > authenticates, deduplicates and bounds bounce events without downgrading a hard bounce 151ms
+ ✓ tests/v16-email-api.test.ts > suppresses bounced/complaining recipients including transactional mail until audited release 206ms
+ ✓ tests/v16-email-api.test.ts > fences concurrent producer retries, retries transient SMTP failures and records permanent failure 738ms
+ ✓ tests/v16-email-api.test.ts > does not send after opt-out, account disable, a kill switch, mock mode or missing configuration 101ms
+ ✓ tests/v16-email-api.test.ts > paginates safe admin metadata and serves stale real cache after a query fails 143ms
+ ✓ tests/v16-email-api.test.ts > excludes fixture rows from real mode and loads mock rows only when explicitly selected 83ms
+ ✓ tests/v16-email-api.test.ts > expires delivery/suppression/receipt metadata and cascades requester records on erasure 126ms
+ ✓ tests/v3-providers.test.ts > verified real-provider adapters with deterministic wire responses > stores valid empty country JSON when SQL inserts rely on the database default 54ms
+ × tests/v3-providers.test.ts > verified real-provider adapters with deterministic wire responses > persists concurrent feed articles, status, caches and candles without competing SQLite writers 2481ms
+   → The data provider is unavailable. Please try again later.
+ ✓ tests/v3-providers.test.ts > verified real-provider adapters with deterministic wire responses > parses real Baltic table layouts, supplies EUR caps and a dated poll fallback 84ms
+ ✓ tests/v3-providers.test.ts > verified real-provider adapters with deterministic wire responses > maps and persists actual OHLC rather than backend quote buckets and reuses cache 28ms
+ ✓ tests/v3-providers.test.ts > verified real-provider adapters with deterministic wire responses > aggregates weekly bars from daily provider candles and preserves corporate actions 24ms
+ ✓ tests/v3-providers.test.ts > verified real-provider adapters with deterministic wire responses > uses stored real candles when a raw cache entry was evicted, and rejects fixture storage in real mode 47ms
+ ✓ tests/v3-providers.test.ts > verified real-provider adapters with deterministic wire responses > keeps the last stored session available after market-closed days and API-cache eviction 39ms
+ ✓ tests/v3-providers.test.ts > verified real-provider adapters with deterministic wire responses > returns explicit unavailable/unknown errors rather than fabricating history 17ms
+ ✓ tests/v3-providers.test.ts > verified real-provider adapters with deterministic wire responses > combines free screener/summary fundamentals with chart metadata and correct yield units 55ms
+ ✓ tests/v3-providers.test.ts > verified real-provider adapters with deterministic wire responses > keeps nested provider fallback stale across profile cache hits without resetting its timestamp 64ms
+ ✓ tests/v3-providers.test.ts > verified real-provider adapters with deterministic wire responses > retains real profile fallback and represents unavailable optional metrics as null 51ms
+ ✓ tests/v3-providers.test.ts > verified real-provider adapters with deterministic wire responses > converts keyed Finnhub market capitalization in millions and supports missing financial metrics 51ms
+ ✓ tests/v3-providers.test.ts > verified real-provider adapters with deterministic wire responses > handles universe snapshots, sector groups, loser/gainer ordering and most-active volume 60ms
+ ✓ tests/v3-providers.test.ts > verified real-provider adapters with deterministic wire responses > returns partial normalized comparisons and a 503 when every symbol is unavailable 52ms
+ ✓ tests/v3-providers.test.ts > verified real-provider adapters with deterministic wire responses > uses date-specific historical FX, rejects nonexistent historic data, and caches reference dates 24ms
+ ✓ tests/v3-providers.test.ts > verified real-provider adapters with deterministic wire responses > calculates what-if from observed split-adjusted prices and individual cash-dividend FX rates 52ms
+ ✓ tests/v3-providers.test.ts > verified real-provider adapters with deterministic wire responses > bootstraps old coverage without claiming a fresh breaking arrival 281ms
+ ✓ tests/v4-providers.test.ts > retries transient failures with backoff and then caches real provider data 328ms
+ ✓ tests/v4-providers.test.ts > falls back only to real cached values and reports stale after upstream failure 299ms
+ ✓ tests/v4-providers.test.ts > honours rate-limit cooldown, timeout signals, missing keys and explicit mock network isolation 44ms
+ ✓ tests/v4-providers.test.ts > rejects non-JSON HTTP 200 and oversized responses without producing invented rows 297ms
+ ✓ tests/v4-providers.test.ts > ingests and persists source-specific observations and preserves cached layers 63ms
+ ✓ tests/v4-providers.test.ts > loads EONET and GDACS with verified schemas and a credited fallback 75ms
+ ✓ tests/v4-providers.test.ts > uses GDACS natural alerts when EONET has no usable data 332ms
+ ✓ tests/v4-providers.test.ts > retrieves FIRMS only when a key is configured and clusters its CSV 31ms
+ ✓ tests/v4-providers.test.ts > downloads GDELT exports, skips not-yet-published files and aggregates by country/day 49ms
+ ✓ tests/v4-providers.test.ts > retrieves licensed global OpenSky flights once and reuses the 60-second cache 27ms
+ ✓ tests/v4-providers.test.ts > loads national and European warnings while retaining original source metadata 58ms
+ ✓ tests/v4-providers.test.ts > reads real border capacity and exposes unknown cable status instead of inferring outage from zero flow 77ms
+ ✓ tests/v4-providers.test.ts > fetches World Bank, Statistics Estonia, capital weather and MFA country-presence metadata 98ms
+ ✓ tests/v4-providers.test.ts > keeps absent trade/capital data unavailable and does not turn a missing MFA page into a warning 45ms
+ ✓ tests/v4-providers.test.ts > reads official bank rates and their published meeting dates 85ms
+ ✓ tests/v4-providers.test.ts > returns futures with truthful units and selected read-only prediction histories 120ms
+ ✓ tests/v4-providers.test.ts > supports the optional public Polymarket source without trading endpoints 25ms
+ ✓ tests/v4-providers.test.ts > requests one Eurostat series with current classification codes and retains null observations 293ms
+ ✓ tests/v4-providers.test.ts > records source failures and sanitises details in source health 13ms
+ ✓ tests/v4-providers.test.ts > refreshes all map adapters without changing the uniform stored shape 353ms
+ ✓ tests/v4-providers.test.ts > treats zero-dimension or multi-series Eurostat data as unavailable rather than a server error 302ms
+ ✓ tests/v15-analytics-api.test.ts > defaults accounts off, scopes consent and requires authentication/administration 55ms
+ ✓ tests/v15-analytics-api.test.ts > drops nonconsenting authenticated batches without retaining a ledger or counters 23ms
+ ✓ tests/v15-analytics-api.test.ts > counts explicit anonymous opt-in without storing identities or raw event history 16ms
+ ✓ tests/v15-analytics-api.test.ts > deduplicates concurrent retries and rejects conflicting normalized counts 43ms
+ ✓ tests/v15-analytics-api.test.ts > revocation stops subsequent writes and settings/report reads never count as interactions 95ms
+ ✓ tests/v15-analytics-api.test.ts > validates private dimensions, consent assertions and source clocks before counting 33ms
+ ✓ tests/v15-analytics-api.test.ts > inherits device owner consent and fences screen generations 40ms
+ ✓ tests/v15-analytics-api.test.ts > honours effective scoped flags while keeping consent metadata editable 51ms
+ ✓ tests/v15-analytics-api.test.ts > fails closed without recording data when flag resolution is unavailable 11ms
+ ✓ tests/v15-analytics-api.test.ts > returns grouped daily/feature/scene totals and validated empty results 70ms
+ ✓ tests/v15-analytics-api.test.ts > retains only13 calendar months and expires retry hashes without a personal history 32ms
+ ✓ tests/v15-analytics-api.test.ts > excludes fixture aggregates in real mode and serves explicit mock totals only when requested 49ms
+ ✓ tests/v15-analytics-api.test.ts > exports only requester consent and erases that preference without linking accepted aggregate totals 707ms
+ ✓ tests/v15-analytics-api.test.ts > preserves the last real admin aggregate response during a query failure 60ms
+ ✓ tests/v15-analytics-api.test.ts > never attributes an old screen batch to the new owner after unpair 59ms
+ ✓ tests/v17-push-api.test.ts > requires an account and defaults every category off independently of browser permission 91ms
+ ✓ tests/v17-push-api.test.ts > keeps preferences editable when unavailable and synchronizes canonical quiet hours 131ms
+ ✓ tests/v17-push-api.test.ts > validates categories, times, points, secrets, browser expiry and destination URLs 92ms
+ ✓ tests/v17-push-api.test.ts > scopes safe subscription metadata and prevents another account taking an endpoint 87ms
+ ✓ tests/v17-push-api.test.ts > bounds subscriptions and treats a same-owner refresh as a new credential revision 221ms
+ ✓ tests/v17-push-api.test.ts > only queues persisted matching-owner opted-in notices and deduplicates before provider acceptance 166ms
+ ✓ tests/v17-push-api.test.ts > fences concurrent workers and late acceptance after a credential refresh 173ms
+ ✓ tests/v17-push-api.test.ts > cancels read notices, opted-out categories, disabled accounts and feature kills without sending 264ms
+ ✓ tests/v17-push-api.test.ts > defers through Tallinn DST quiet hours and wakes after a preference change without resetting Retry-After 213ms
+ ✓ tests/v17-push-api.test.ts > bounds transient retries while preserving the original inbox and deletes expired provider subscriptions 224ms
+ ✓ tests/v17-push-api.test.ts > cleans browser expiry, expired queued notices and terminal metadata after30days 127ms
+ ✓ tests/v17-push-api.test.ts > does not consume the network-attempt budget while a shared provider cooldown defers delivery 132ms
+ ✓ tests/v17-push-api.test.ts > exports only requester-owned safe metadata and cascades it on account erasure 184ms
+ ✓ tests/v17-push-api.test.ts > loads fixtures only in explicit mock mode and never sends their subscriptions 52ms
+ ✓ tests/v18-experiments-api.test.ts > requires user/device/admin authority and creates no measurement from assignment reads 178ms
+ ✓ tests/v18-experiments-api.test.ts > validates and audits creation/list/status/results, immutable definitions and revision conflicts 192ms
+ ✓ tests/v18-experiments-api.test.ts > allows exactly one exposure and conversion per subject/UTC day under concurrent retries 181ms
+ ✓ tests/v18-experiments-api.test.ts > separates subjects, blocks stale days/extra dimensions and immediately respects opt-out 125ms
+ ✓ tests/v18-experiments-api.test.ts > scopes device assignment, requires captured generation and cannot accept a former owner view 119ms
+ ✓ tests/v18-experiments-api.test.ts > fences account disable before counting 67ms
+ ✓ tests/v18-experiments-api.test.ts > fails closed under the data.experiments kill switch 68ms
+ ✓ tests/v18-experiments-api.test.ts > fails closed under the data.analytics kill switch 79ms
+ ✓ tests/v18-experiments-api.test.ts > fails closed when the feature store has no safe cache 52ms
+ ✓ tests/v18-experiments-api.test.ts > prevents overlapping activation, supports pause/resume and makes completed terminal 79ms
+ ✓ tests/v18-experiments-api.test.ts > ignores inactive/expired/mismatched units and never returns fixture experiments in real mode 72ms
+ ✓ tests/v18-experiments-api.test.ts > retains aggregate totals13months and dedupe metadata48h with cascading cleanup 72ms
+ ✓ tests/v18-experiments-api.test.ts > keeps fixture loading guarded and works explicitly in mock mode 21ms
+ ✓ tests/v18-experiments-api.test.ts > rejects a real ownership transfer and assigns the new generation under the new owner consent 142ms
+ ✓ tests/v18-experiments-api.test.ts > serves cached aggregate results stale when the counter read fails 69ms
+ ✓ tests/v4-stream-ais.test.ts > keeps alert SSE private during replay and live fanout, across reconnects 84ms
+ ✓ tests/v4-stream-ais.test.ts > ends a private stream when its user logs out 20ms
+ ✓ tests/v4-stream-ais.test.ts > persists only the latest global vessel position and purges after 60 minutes without losing 24h counts 67ms
+ ✓ tests/v4-stream-ais.test.ts > persists the anonymous flight request budget and minimum interval across callers 26ms
+ ✓ tests/v4-stream-ais.test.ts > allows one atomic flight reservation across concurrent viewport requests 18ms
+ ✓ tests/v4-stream-ais.test.ts > authenticates a global AIS subscription, flushes frames, reconnects and shuts down cleanly 1264ms
+ ✓ tests/v4-stream-ais.test.ts > does not open AIS connections without a key or in mock mode 8ms
+ ✓ tests/calendar-ics.test.ts > parses timed UTC data, strips HTML, and never exposes executable URLs 87ms
+ ✓ tests/calendar-ics.test.ts > retains all-day dates in the viewing timezone, including implicit DTEND 62ms
+ ✓ tests/calendar-ics.test.ts > expands local recurring times across DST without shifting the wall clock 68ms
+ ✓ tests/calendar-ics.test.ts > applies EXDATE and cancellations without mixing exceptions from another UID 65ms
+ ✓ tests/calendar-ics.test.ts > keeps later occurrences when an early exception moves beyond the requested week 61ms
+ ✓ tests/calendar-ics.test.ts > finds an exception moved back into the requested week from a later recurrence 60ms
+ ✓ tests/calendar-ics.test.ts > retains standalone expanded exceptions when a publisher omits their parent series 56ms
+ ✓ tests/calendar-ics.test.ts > handles folding, escaped values and a UTF-8 BOM 69ms
+ ✓ tests/calendar-ics.test.ts > isolates custom timezone definitions and rejects undeclared unknown timezones 125ms
+ ✓ tests/calendar-ics.test.ts > rejects invalid input and oversized feeds without unbounded parsing 116ms
+ ✓ tests/calendar-ics.test.ts > bounds recurrence work and keeps the parser available after a rejected feed 1904ms
+ ✓ tests/calendar-ics.test.ts > caps concurrent parser work and its waiting queue 289ms
+ ✓ tests/availability-cache.test.ts > preserves the persisted real observation when a real upstream is killed mid-request 576ms
+ ✓ tests/availability-cache.test.ts > refreshes corrupt persisted payloads instead of returning validation errors to the client 14ms
+ ✓ tests/availability-cache.test.ts > returns persisted stale data within three seconds even if refresh never completes 2427ms
+ ✓ tests/v20-translations.test.ts > validates every exact mock shape and rejects arbitrary text, bodies, URLs and duplicate ids 14ms
+ ✓ tests/v20-translations.test.ts > translates only stored RSS snippets, retains originals and serves a fresh database cache 61ms
+ ✓ tests/v20-translations.test.ts > batches by source language, preserving requested order and missing ids 44ms
+ ✓ tests/v20-translations.test.ts > separates language and content revisions in cache keys 42ms
+ ✓ tests/v20-translations.test.ts > falls back to matching stale real translations and never fixtures on a cold failure 26ms
+ ✓ tests/v20-translations.test.ts > never resurrects a cached translation after data.translations is disabled 26ms
+ ✓ tests/v20-translations.test.ts > never resurrects a cached translation after integration.tartunlp-translation is disabled 29ms
+ ✓ tests/v20-translations.test.ts > blocks original content as well when news is disabled 16ms
+ ✓ tests/v20-translations.test.ts > distinguishes unchanged language, unsupported language and absent provider without calls 12ms
+ ✓ tests/v20-translations.test.ts > uses local models when the hosted service fails and marks missing installed models honestly 18ms
+ ✓ tests/v20-translations.test.ts > rechecks curation before serving a cached original or an in-flight translation 47ms
+ ✓ tests/v20-translations.test.ts > rejects unknown ids, invalid targets, unexpected input and missing device authority 26ms
+ ✓ tests/v20-translations.test.ts > fences paired translation responses with the captured generation 50ms
+ ✓ tests/v20-translations.test.ts > rejects a transfer that happens during inference even if the old flag context also fails 88ms
+ ✓ tests/v20-translations.test.ts > separates fixture origins and never contacts a provider in mock mode 40ms
+ ✓ tests/v20-translations.test.ts > validates cached shape, origin and attribution before serving any translation 24ms
+ ✓ tests/v20-translations.test.ts > posts bounded arrays to the verified hosted endpoint and observes actual calls only 41ms
+ ✓ tests/v20-translations.test.ts > respects provider Retry-After across subsequent requests without fake error observations 40ms
+ ✓ tests/v20-translations.test.ts > serializes replica budgets and never shortens a cooldown 1025ms
+ ✓ tests/v20-translations.test.ts > rejects hosted redirects even within the same origin before sending text again 30ms
+ ✓ tests/v20-translations.test.ts > uses the private worker token without exposing it in output and recognizes model absence 27ms
+ ✓ tests/v20-translations.test.ts > disables invalid optional configuration without failing core startup 3ms
+ ✓ tests/narration-cleanup-race.test.ts > tolerates an atomic writer renaming a listed temporary file before inspection 847ms
+ ✓ tests/narration-cleanup-race.test.ts > tolerates another cleaner deleting an expired file after inspection 6ms
+ ✓ tests/narration-cleanup-race.test.ts > preserves real inspection failures instead of treating them as vanished files 840ms
+ ✓ tests/narration-cleanup-race.test.ts > preserves deletion permission failures and the original expired file 786ms
+ ✓ tests/hardening.test.ts > removes multiline SQL/error messages and invalid error codes from safe logs 2ms
+ ✓ tests/hardening.test.ts > recovers an expired real cache after the cooldown despite frequent readers 25ms
+ ✓ tests/hardening.test.ts > assigns a fresh request id and enforces cookie-write origins and metrics permissions 91ms
+ ✓ tests/hardening.test.ts > rejects private or credentialed URL http://127.0.0.1 2ms
+ ✓ tests/hardening.test.ts > rejects private or credentialed URL http://169.254.169.254/latest 0ms
+ ✓ tests/hardening.test.ts > rejects private or credentialed URL http://[::1] 0ms
+ ✓ tests/hardening.test.ts > rejects private or credentialed URL https://localhost 0ms
+ ✓ tests/hardening.test.ts > rejects private or credentialed URL https://metadata.internal 0ms
+ ✓ tests/hardening.test.ts > rejects private or credentialed URL https://user:pass@example.com 0ms
+ ✓ tests/hardening.test.ts > rejects private or credentialed URL http://example.com:8080 0ms
+ ✓ tests/hardening.test.ts > rejects mixed DNS answers and private redirects, and never forwards credentials across origins 21ms
+ ✓ tests/hardening.test.ts > caps chunked responses while streaming rather than after buffering 3ms
+ ✓ tests/hardening.test.ts > records permanent HTTP failures without treating them as retryable outages 37ms
+ ✓ tests/hardening.test.ts > opens a failed-provider circuit and records only hashed paths without credentials 27ms
+ ✓ tests/hardening.test.ts > atomically excludes competing runners, allows expired takeover and rejects old-owner renewal 37ms
+ ✓ tests/hardening.test.ts > records a skipped duplicate job without executing its effects 19ms
+ ✓ tests/hardening.test.ts > allows one recovery probe and closes the circuit after provider recovery 26ms
+ ✓ tests/hardening.test.ts > sends a minimized Sentry envelope without the DSN credential in the URL or exception text 1ms
+ ✓ tests/hardening.test.ts > fans out rows written by another replica and closes a remotely revoked cookie stream 1045ms
+ ✓ tests/v19-releases.test.ts > validates every response/input fixture and portable version19/57 groups 11ms
+ ✓ tests/v19-releases.test.ts > rejects invalid publication {"version":"v7.2.5"} 2ms
+ ✓ tests/v19-releases.test.ts > rejects invalid publication {"version":"07.2.5"} 2ms
+ ✓ tests/v19-releases.test.ts > rejects invalid publication {"version":"../../path"} 2ms
+ ✓ tests/v19-releases.test.ts > rejects invalid publication {"notes":{"et":["a"],"en":[],"ru":["a"]}} 3ms
+ ✓ tests/v19-releases.test.ts > rejects invalid publication {"notes":{"et":["a"],"en":["a","b"],"ru":["a"]}} 3ms
+ ✓ tests/v19-releases.test.ts > rejects invalid publication {"title":{"et":"","en":"hello","ru":"hello"}} 3ms
+ ✓ tests/v19-releases.test.ts > rejects invalid publication {"channel":"nightly"} 3ms
+ ✓ tests/v19-releases.test.ts > rejects invalid publication {"downloadUrl":"https://example.com/artifact"} 2ms
+ ✓ tests/v19-releases.test.ts > requires admin publication, audits invalid/success attempts and rejects duplicate versions 82ms
+ ✓ tests/v19-releases.test.ts > filters public notes by exclusive publication time/channel/version with stable cursor pagination 135ms
+ ✓ tests/v19-releases.test.ts > offers only the exact unseen runtime release and acknowledgement is generation-fenced/idempotent 181ms
+ ✓ tests/v19-releases.test.ts > keeps acknowledgement available after the release-notes kill switch disables offers 40ms
+ ✓ tests/v19-releases.test.ts > blocks future/foreign-origin notes and never loads fixtures in real mode 58ms
+ ✓ tests/v19-releases.test.ts > removes old acknowledgements on transfer and rejects a former generation 114ms
+ ✓ tests/v19-releases.test.ts > serves real stale public notes on a failed reload without turning a cursor error into503 34ms
+ ✓ tests/v19-releases.test.ts > expires acknowledgement metadata after13calendar months and cascades release deletion 52ms
+ ✓ tests/v19-releases.test.ts > keeps the explicit mock origin separate 18ms
+ ✓ tests/v19-releases.test.ts > rejects publication outside the five-calendar-year and30day bounds 2ms
+ ✓ tests/smart-home-provider.test.ts > retries a transient read and returns actual HA states 249ms
+ ✓ tests/smart-home-provider.test.ts > never retries rejected credentials or substitutes fixture states 9ms
+ ✓ tests/smart-home-provider.test.ts > rejects invalid transports, entity paths and unavailable state before control 4ms
+ ✓ tests/smart-home-provider.test.ts > requires local helpers for automatic ON and never sends an expired ON 5ms
+ ✓ tests/smart-home-provider.test.ts > confirms bounded ON, helper OFF, ordinary OFF and Fahrenheit targets from follow-up observations 12ms
+ ✓ tests/smart-home-provider.test.ts > rejects unsupported temperature domains, unknown units and native temperature limits 5ms
+ ✓ tests/smart-home-provider.test.ts > does not claim a successful service when HA only acknowledges it 2115ms
+ ✓ tests/delivery.test.ts > optional outbound delivery > keeps delivery off unless all configuration is supplied and blocks mock delivery 30ms
+ ✓ tests/delivery.test.ts > optional outbound delivery > accepts trusted opt-in subscriptions, retries delivery and removes expired subscriptions 180ms
+ ✓ tests/delivery.test.ts > optional outbound delivery > retains inbox content when all push delivery attempts fail 92ms
+ ✓ tests/delivery.test.ts > optional outbound delivery > retries SMTP transient failures and reports permanent delivery failure without losing a digest 686ms
+ ✓ tests/v24-official.test.ts > validates every exact mock shape and leaves legacy Article bytes unchanged 26ms
+ ✓ tests/v24-official.test.ts > seeds only verified authority feeds with correct publisher country/timezone 8ms
+ ✓ tests/v24-official.test.ts > returns public verified metadata and explicit unsupported sources without contacting a provider 51ms
+ ✓ tests/v24-official.test.ts > adds only true markers to source entries and ordinary Article serialization 541ms
+ ✓ tests/v24-official.test.ts > fetches real-mode RSS after rejecting a fixture cache entry even in the test environment 62ms
+ ✓ tests/v24-official.test.ts > does not use a fixture as stale fallback when a real RSS upstream fails 40ms
+ ✓ tests/v24-official.test.ts > uses a matching real stale RSS cache after an upstream failure 37ms
+ ✓ tests/v24-official.test.ts > keeps reference metadata accessible while data.news is off 28ms
+ ✓ tests/v24-official.test.ts > keeps reference metadata accessible while integration.official-feeds is off 27ms
+ ✓ tests/v24-official.test.ts > pauses direct fetches and skips official refreshes without manufactured failures 88ms
+ ✓ tests/v24-official.test.ts > reports inactive, misclassified and failed source states without public raw errors 57ms
+ ✓ tests/v24-official.test.ts > caches status60seconds and returns real stale status after reload failure 28ms
+ ✓ tests/v24-official.test.ts > does not serve status older than24hours after reload failure 27ms
+ ✓ tests/v24-official.test.ts > rejects a wrong-origin row status cache 30ms
+ ✓ tests/v24-official.test.ts > rejects a wrong-origin payload status cache 28ms
+ ✓ tests/v24-official.test.ts > evaluates pause policy outside the shared status cache 35ms
+ ✓ tests/v24-official.test.ts > validates the empty query and protects the explicit mock loader 57ms
+ ✓ tests/v10-privacy.test.ts > keeps the explicit mock document complete and rejects missing or duplicate export groups 4ms
+ ✓ tests/v10-privacy.test.ts > exports every owned data family and excludes credentials and another member’s private data without network calls 54ms
+ ✓ tests/v10-privacy.test.ts > requires account identity and keeps device bearer credentials scoped to their display 91ms
+ ✓ tests/v10-privacy.test.ts > contains an early rejected export query while other groups are still loading 39ms
+ ✓ tests/v10-privacy.test.ts > enforces exact 90/14-day boundaries, delivery cascades, ephemeral cache expiry and active-transit preservation 73ms
+ ✓ tests/v10-privacy.test.ts > deletes owned records and revision markers even when feed invalidation races deletion, preserving another account’s content 354ms
+ ✓ tests/v22-coverage.test.ts > returns all factual counts, aliases and disjoint regional totals with a bounded fresh cache 83ms
+ ✓ tests/v22-coverage.test.ts > serves real stale data only after a failed reload while visibility can still be checked 43ms
+ ✓ tests/v22-coverage.test.ts > returns a graceful cold/expired failure instead of fixtures 42ms
+ ✓ tests/v22-coverage.test.ts > checks invisible contributions beyond the first ten headlines even on a fresh cached read 65ms
+ ✓ tests/v22-coverage.test.ts > checks every contributing id again after cache publication 37ms
+ ✓ tests/v22-coverage.test.ts > never serves a hidden story from a cached reply (expired=false) 38ms
+ ✓ tests/v22-coverage.test.ts > never serves a hidden story from a cached reply (expired=true) 44ms
+ ✓ tests/v22-coverage.test.ts > honours the data.news kill switch before fresh and stale reads 42ms
+ ✓ tests/v22-coverage.test.ts > honours the data.coverage kill switch before fresh and stale reads 39ms
+ ✓ tests/v22-coverage.test.ts > applies per-user/device flags without changing public counts or keeping personal state in the cache 84ms
+ ✓ tests/v22-coverage.test.ts > validates unknown ids, strict inputs, missing credentials and captured generation 77ms
+ ✓ tests/v22-coverage.test.ts > fences transfers during either a success or failure (failure=false) 84ms
+ ✓ tests/v22-coverage.test.ts > fences transfers during either a success or failure (failure=true) 80ms
+ ✓ tests/v22-coverage.test.ts > never imports or serves fixtures in real mode, including incorrectly labelled cached payloads 141ms
+ ✓ tests/availability-delivery-deadline.test.ts > aborts progressing SMTP attempts at the overall deadline and closes their sockets 901ms
+ ✓ tests/availability-delivery-deadline.test.ts > bounds a stalled push provider and retains its subscription for later delivery 564ms
+ ✓ tests/availability-delivery-deadline.test.ts > includes an unresponsive DNS resolver in the push attempt deadline 307ms
+ ✓ tests/v12-flags.test.ts > exposes all catalog decisions to the correct user/device and audits admin evaluation 44ms
+ ✓ tests/v12-flags.test.ts > verifies org membership and actual device assignment instead of trusting an org id 14ms
+ ✓ tests/v12-flags.test.ts > ignores inactive/unverified memberships and stale device generations 32ms
+ ✓ tests/v12-flags.test.ts > caches one batched rules snapshot and invalidates local admin changes immediately 64ms
+ ✓ tests/v12-flags.test.ts > fails enabled decisions closed after the maximum cache age when the database fails 2ms
+ ✓ tests/v12-flags.test.ts > keeps an expired cached disable safe during an outage without extending a cached enable 6ms
+ ✓ tests/v12-flags.test.ts > validates stored rules and treats corruption as unavailable rather than an implicit enable 9ms
+ ✓ tests/v12-flags.test.ts > cannot enable a missing credential and preserves the original provider configuration guard 5ms
+ ✓ tests/v12-flags.test.ts > does not inherit a requesting user’s rollout or disable into a background job 8ms
+ ✓ tests/v12-flags.test.ts > retains a device-specific news gate when an owner id is passed to the service 22ms
+ ✓ tests/v12-flags.test.ts > blocks scoped HTTP reads and records intentionally disabled jobs as skipped 48ms
+ ✓ tests/v12-flags.test.ts > does not reuse a cache of unknown provider provenance after disabling Finnhub 75ms
+ ✓ tests/v12-flags.test.ts > blocks configured SMTP without opening a transport for a disabled recipient 16ms
+ ✓ tests/v12-flags.test.ts > denies new smart-home actions while keeping bounded OFF requests available 13ms
+ ✓ tests/v12-flags.test.ts > exports only the requester’s org records and clears assignments/authority on unpair 59ms
+ ✓ tests/providers.test.ts > upstream adapters > maps Open-Meteo SI units and Unix timestamps into the contract 54ms
+ ✓ tests/providers.test.ts > upstream adapters > computes currency changes against the preceding available business date 38ms
+ ✓ tests/providers.test.ts > upstream adapters > persists 15-minute electricity slots, deduplicates timestamps and preserves gaps 70ms
+ ✓ tests/providers.test.ts > upstream adapters > persists 60-minute electricity slots, deduplicates timestamps and preserves gaps 55ms
+ ✓ tests/providers.test.ts > upstream adapters > persists RSS items once across changed guids and tracking URLs 521ms
+ ✓ tests/providers.test.ts > upstream adapters > extracts Nasdaq Baltic prices without inventing observations 3ms
+ ✓ tests/providers.test.ts > upstream adapters > sets a timeout and hides upstream error bodies 12ms
+ ✓ tests/calendar-providers.test.ts > preserves Google all-day dates in different viewer timezones and strips markup 9ms
+ ✓ tests/calendar-providers.test.ts > recovers Outlook all-day dates from its original Windows timezone 2ms
+ ✓ tests/calendar-providers.test.ts > rejects unknown provider timezones and backwards/invalid dates and drops cancelled events 2ms
+ ✓ tests/calendar-providers.test.ts > follows bounded Google pagination with bearer credentials only at the fixed provider path 34ms
+ ✓ tests/calendar-providers.test.ts > rejects a Microsoft nextLink that tries to send credentials to another host or endpoint 9ms
+ ✓ tests/calendar-providers.test.ts > caps large calendars and reports truncation 83ms
+ ✓ tests/calendar-providers.test.ts > refreshes OAuth access, preserves an omitted refresh token, and encrypts the rotated credentials 15ms
+ ✓ tests/calendar-providers.test.ts > requires reconnecting when an expired connection has no refresh token 5ms
+ ✓ tests/calendar-providers.test.ts > does not retry authorization failures and retries temporary failures once with a safe error 225ms
+ ✓ tests/calendar-providers.test.ts > returns unavailable without fixtures when a replica owns the calendar refresh lease 24ms
+ ✓ tests/calendar-providers.test.ts > uses deterministic Google event IDs and reads back a retry conflict 11ms
+ ✓ tests/calendar-providers.test.ts > creates Outlook events with an explicit idempotency transaction and no attendees 6ms
+ ✓ tests/calendar-providers.test.ts > reports optional providers as disabled when their credentials or encryption key are absent 0ms
+ ✓ tests/calendar-providers.test.ts > treats malformed calendar/token JSON as a provider error instead of invalid client input 15ms
+ ✓ tests/calendar-providers.test.ts > rechecks the session after OAuth token exchange so logout cannot create a new connection 30ms
+ ✓ tests/calendar-providers.test.ts > keeps floating ICS times in the owner timezone when a family member views another timezone 139ms
+ ✓ tests/calendar-providers.test.ts > retains a zero-duration calendar event at the beginning of a requested day 28ms
+ ✓ tests/stream-order.test.ts > delivers an earlier remote row before a newer local publish without losing either cursor 267ms
+ ✓ tests/stream-order.test.ts > does not make the first viewer drain an idle historical backlog before receiving live updates 1017ms
+ ↓ tests/stream-order.test.ts > serializes PostgreSQL appends until the previous publisher commits
+ ✓ tests/v11-stream.test.ts > replays active broadcasts only to their device, preserving cancellation, expiry and ownership boundaries 222ms
+ ✓ tests/device-media.test.ts > pins resolved public addresses, stores a resized WebP and reuses it without another upstream request 31ms
+ ✓ tests/device-media.test.ts > caps concurrent image downloads at four and single-flights duplicate requests 44ms
+ ✓ tests/device-media.test.ts > rejects SVG bodies even when a publisher labels them as a permitted raster MIME type 254ms
+ ✓ tests/device-media.test.ts > rejects unsafe image URL file:///secret 25ms
+ ✓ tests/device-media.test.ts > rejects unsafe image URL https://user:password@publisher.example/image 11ms
+ ✓ tests/device-media.test.ts > rejects unsafe image URL https://publisher.example:8080/a 9ms
+ ✓ tests/device-media.test.ts > rejects mixed public/private DNS answers, empty DNS results and reserved IPv6 addresses 18ms
+ ✓ tests/device-media.test.ts > follows checked redirects and rejects loops, missing locations and redirects to private destinations 147ms
+ ✓ tests/device-media.test.ts > rejects an invalid image response {"status":500} 16ms
+ ✓ tests/device-media.test.ts > rejects an invalid image response {"headers":{"content-type":"image/svg+xml"}} 30ms
+ ✓ tests/device-media.test.ts > rejects an invalid image response {"headers":{"content-type":"image/png","content-length":"9000000"}} 29ms
+ ✓ tests/device-media.test.ts > enforces the actual byte limit even when Content-Length is absent 16ms
+ ✓ tests/device-media.test.ts > retries an upstream failure and leaves no partial file after invalid image bytes 491ms
+ ✓ tests/device-media.test.ts > terminates an unresponsive image server at its absolute deadline 13ms
+ ✓ tests/device-media.test.ts > terminates an unresponsive DNS resolver before attempting HTTP 9ms
+ ✓ tests/soak-runner.test.ts > samples live resources while a previously enumerated browser process has exited 511ms
+ ✓ tests/soak-runner.test.ts > returns an explicitly empty resource sample when all enumerated children have exited 425ms
+ ✓ tests/soak-runner.test.ts > rejects invalid process IDs before constructing an OS command 2ms
+ ✓ tests/soak-runner.test.ts > accepts regular samples and rejects a suspended-host gap even when a day of wall time passed 2ms
+ ✓ tests/soak-runner.test.ts > retains observed CPU after a renderer exits or its PID is reused 1ms
+ ✓ tests/smart-home-energy.test.ts > uses actual meter deltas and final prices for measured savings; duplicate observations add nothing 45ms
+ ✓ tests/smart-home-energy.test.ts > ignores reset meters and integrates real power when no meter is provided 33ms
+ ✓ tests/smart-home-energy.test.ts > retains a real meter total across a gap without inventing hourly allocation or savings 20ms
+ ✓ tests/smart-home-energy.test.ts > assigns overnight runtime to the window start date across the spring DST jump 18ms
+ ✓ tests/v18-experiments-unit.test.ts > validates exact fixtures for all eight endpoints and strict request examples 11ms
+ ✓ tests/v18-experiments-unit.test.ts > rejects invalid experiment definition {"variants":[{"id":"a","weightBps":5000,"sceneOrder":["news","weather","electricity"],"durationSec":null},{"id":"a","weightBps":5000,"sceneOrder":["news","weather","electricity"],"durationSec":null}]} 1ms
+ ✓ tests/v18-experiments-unit.test.ts > rejects invalid experiment definition {"variants":[{"id":"a","weightBps":4000,"sceneOrder":["news","weather","electricity"],"durationSec":null},{"id":"b","weightBps":4000,"sceneOrder":["weather","news","electricity"],"durationSec":null}]} 0ms
+ ✓ tests/v18-experiments-unit.test.ts > rejects invalid experiment definition {"variants":[{"id":"a","weightBps":5000,"sceneOrder":["news","news"],"durationSec":null},{"id":"b","weightBps":5000,"sceneOrder":["news","news"],"durationSec":null}]} 0ms
+ ✓ tests/v18-experiments-unit.test.ts > rejects invalid experiment definition {"variants":[{"id":"a","weightBps":5000,"sceneOrder":["news","weather","electricity"],"durationSec":20},{"id":"b","weightBps":5000,"sceneOrder":["weather","news","electricity"],"durationSec":20}]} 0ms
+ ✓ tests/v18-experiments-unit.test.ts > rejects invalid experiment definition {"kind":"scene_duration"} 0ms
+ ✓ tests/v18-experiments-unit.test.ts > rejects invalid experiment definition {"endsAt":"2026-12-01T00:00:00.000Z"} 0ms
+ ✓ tests/v18-experiments-unit.test.ts > rejects invalid experiment definition {"endsAt":"2027-01-30T00:00:00Z"} 0ms
+ ✓ tests/v18-experiments-unit.test.ts > rejects invalid experiment definition {"key":"unsafe/key"} 0ms
+ ✓ tests/v18-experiments-unit.test.ts > rejects invalid experiment definition {"title":{"et":"hello","en":"hello"}} 0ms
+ ✓ tests/v18-experiments-unit.test.ts > rejects invalid experiment definition {"subject":"some-user"} 0ms
+ ✓ tests/v18-experiments-unit.test.ts > accepts bounded duration variants and rejects arbitrary event dimensions 0ms
+ ✓ tests/v18-experiments-unit.test.ts > assigns reproducibly and approximately weights a large deterministic population 887ms
+ ✓ tests/v18-experiments-unit.test.ts > isolates HMAC ledgers across days, experiments, origin, users and ownership generations 1ms
+ ✓ tests/v18-experiments-unit.test.ts > matches hand-calculated Wilson95% bounds and handles zero/full successes 1ms
+ ✓ tests/v18-experiments-unit.test.ts > rejects impossible sample counts -1/0 1ms
+ ✓ tests/v18-experiments-unit.test.ts > rejects impossible sample counts 1/2 0ms
+ ✓ tests/v18-experiments-unit.test.ts > rejects impossible sample counts 1/-1 0ms
+ ✓ tests/v18-experiments-unit.test.ts > rejects impossible sample counts 0.5/0 0ms
+ ✓ tests/v18-experiments-unit.test.ts > rejects impossible sample counts 9007199254740992/0 0ms
+ ✓ tests/v18-experiments-unit.test.ts > uses UTC days across both DST transitions without inventing hourly denominators 12ms
+ ✓ tests/v18-experiments-unit.test.ts > rejects invalid/expired result ranges {"from":"2020-01-01"} 1ms
+ ✓ tests/v18-experiments-unit.test.ts > rejects invalid/expired result ranges {"from":"2026-12-05","to":"2026-12-04"} 0ms
+ ✓ tests/v18-experiments-unit.test.ts > rejects invalid/expired result ranges {"from":"2026-10-01","to":"2026-12-04"} 0ms
+ ✓ tests/v18-experiments-unit.test.ts > rejects invalid/expired result ranges {"to":"2027-01-01"} 0ms
+ ✓ tests/v18-experiments-unit.test.ts > rejects invalid/expired result ranges {"from":"2026-02-30"} 1ms
+ ✓ tests/news-ranking-revision.test.ts > publishes the revision only when its associated database work commits 21ms
+ ✓ tests/news-ranking-revision.test.ts > commits concurrent invalidations and all associated rows without bulk ranking updates 73ms
+ ✓ tests/news-ranking-revision.test.ts > keeps real and fixture revision state separate and validates both cache origins 29ms
+ ✓ tests/forecast-ingestion.test.ts > collects actual source units and original run provenance, resumes checkpoints, and keeps token datasets distinct 598ms
+ ✓ tests/forecast-ingestion.test.ts > retries transient failures, retains the last real rows, and stops denied backfill storms 103ms
+ ✓ tests/forecast-ingestion.test.ts > rejects invalid archives, malformed weather, XML intervals and mock ingestion without making requests 45ms
+ ✓ tests/forecast-ingestion.test.ts > upserts corrected observations and stores leap-year calendar facts without synthetic weather 19ms
+ ✓ tests/forecast-ingestion.test.ts > authenticates private RPC, retries temporary failures, bounds responses and hides upstream errors 48ms
+ ✓ tests/v10-breaking.test.ts > requires all thresholds and excludes old/future first publications 2ms
+ ✓ tests/v10-breaking.test.ts > caps the entire candidate set at two with stable tie breaking 1ms
+ ✓ tests/v10-breaking.test.ts > persists at most two globally and never resets an old cluster start 516ms
+ ✓ tests/v10-categories.test.ts > classifies: Suri ajakirjanik Peeter Kaldre 269ms
+ ✓ tests/v10-categories.test.ts > classifies: Nvidia's Jensen Huang to appear on Capitol Hill 10ms
+ ✓ tests/v10-categories.test.ts > classifies: Video shows ICE officers arresting a student 1ms
+ ✓ tests/v10-categories.test.ts > classifies: Eesti majandus kasvas kolmandas kvartalis 1ms
+ ✓ tests/v10-categories.test.ts > classifies: Pank tõstis hoiuste intressimäärasid 1ms
+ ✓ tests/v10-categories.test.ts > classifies: Inflation rises as food prices increase 1ms
+ ✓ tests/v10-categories.test.ts > classifies: Stock market falls after company earnings 1ms
+ ✓ tests/v10-categories.test.ts > classifies: Инфляция замедлилась, экономика растёт 125ms
+ ✓ tests/v10-categories.test.ts > classifies: Уровень безработицы снизился 1ms
+ ✓ tests/v10-categories.test.ts > classifies: Apple unveils new iPhone software 1ms
+ ✓ tests/v10-categories.test.ts > classifies: Küberrünnak katkestas tarkvarateenuse 1ms
+ ✓ tests/v10-categories.test.ts > classifies: Tehisintellekti kiibid jõuavad arvutitesse 1ms
+ ✓ tests/v10-categories.test.ts > classifies: Microsoft updates Windows security 1ms
+ ✓ tests/v10-categories.test.ts > classifies: Новая технология искусственного интеллекта 1ms
+ ✓ tests/v10-categories.test.ts > classifies: Хакеры атаковали компьютерную сеть 1ms
+ ✓ tests/v10-categories.test.ts > classifies: Teadlased avastasid uue planeedi 1ms
+ ✓ tests/v10-categories.test.ts > classifies: Kosmosesond saadeti Marsile 1ms
+ ✓ tests/v10-categories.test.ts > classifies: Scientists discover a new species 1ms
+ ✓ tests/v10-categories.test.ts > classifies: NASA launches telescope to study galaxies 2ms
+ ✓ tests/v10-categories.test.ts > classifies: Учёные открыли новую планету 1ms
+ ✓ tests/v10-categories.test.ts > classifies: Eestis algab gripi vastu vaktsineerimine 1ms
+ ✓ tests/v10-categories.test.ts > classifies: Haigla avas uue raviosakonna 1ms
+ ✓ tests/v10-categories.test.ts > classifies: New cancer treatment improves patient survival 1ms
+ ✓ tests/v10-categories.test.ts > classifies: Doctors warn of measles outbreak 1ms
+ ✓ tests/v10-categories.test.ts > classifies: Врачи рекомендуют вакцинацию от гриппа 1ms
+ ✓ tests/v10-categories.test.ts > classifies: Politsei vahistas röövis kahtlustatava 1ms
+ ✓ tests/v10-categories.test.ts > classifies: Kohus mõistis mõrvas süüdistatava süüdi 1ms
+ ✓ tests/v10-categories.test.ts > classifies: Police arrest suspect after bank robbery 1ms
+ ✓ tests/v10-categories.test.ts > classifies: Fraud investigation leads to criminal charges 1ms
+ ✓ tests/v10-categories.test.ts > classifies: Полиция задержала подозреваемого в убийстве 1ms
+ ✓ tests/v10-categories.test.ts > classifies: Liiklusõnnetuses sai vigastada kolm inimest 1ms
+ ✓ tests/v10-categories.test.ts > classifies: Elumaja tulekahjus hukkus kaks inimest 1ms
+ ✓ tests/v10-categories.test.ts > classifies: Earthquake destroys buildings in Japan 1ms
+ ✓ tests/v10-categories.test.ts > classifies: Train crash leaves passengers injured 1ms
+ ✓ tests/v10-categories.test.ts > classifies: Землетрясение разрушило дома 1ms
+ ✓ tests/v10-categories.test.ts > classifies: Kliimamuutus kiirendab liustike sulamist 1ms
+ ✓ tests/v10-categories.test.ts > classifies: Süsinikuheide kasvas möödunud aastal 1ms
+ ✓ tests/v10-categories.test.ts > classifies: Global warming pushes temperatures to record 1ms
+ ✓ tests/v10-categories.test.ts > classifies: Drought threatens water supplies 1ms
+ ✓ tests/v10-categories.test.ts > classifies: Изменение климата угрожает лесам 1ms
+ ✓ tests/v10-categories.test.ts > classifies: Teater avas uue lavastusega hooaja 1ms
+ ✓ tests/v10-categories.test.ts > classifies: Laulja annab Tallinnas kontserdi 1ms
+ ✓ tests/v10-categories.test.ts > classifies: Film festival honours award winning director 1ms
+ ✓ tests/v10-categories.test.ts > classifies: Museum opens exhibition of paintings 1ms
+ ✓ tests/v10-categories.test.ts > classifies: В театре состоялась премьера спектакля 1ms
+ ✓ tests/v10-categories.test.ts > classifies: Eesti jalgpallikoondis võitis mängu 1ms
+ ✓ tests/v10-categories.test.ts > classifies: Korvpallimeeskond pääses finaali 1ms
+ ✓ tests/v10-categories.test.ts > classifies: Football club wins Champions League final 1ms
+ ✓ tests/v10-categories.test.ts > classifies: Tennis champion claims Olympic gold medal 1ms
+ ✓ tests/v10-categories.test.ts > classifies: Футбольная команда выиграла матч 1ms
+ ✓ tests/v10-categories.test.ts > classifies: Riigikogu arutas valitsuse eelnõu 1ms
+ ✓ tests/v10-categories.test.ts > classifies: Minister esitas parlamendile seaduse 1ms
+ ✓ tests/v10-categories.test.ts > classifies: Parliament approves government budget 1ms
+ ✓ tests/v10-categories.test.ts > classifies: President meets prime minister for talks 1ms
+ ✓ tests/v10-categories.test.ts > classifies: Парламент одобрил закон правительства 1ms
+ ✓ tests/v10-categories.test.ts > classifies: Valimiste esialgsed tulemused on selgunud 1ms
+ ✓ tests/v10-categories.test.ts > classifies: Kohalike valimiste kandidaadid alustasid kampaaniat 3ms
+ ✓ tests/v10-categories.test.ts > classifies: Election results give opposition a majority 1ms
+ ✓ tests/v10-categories.test.ts > classifies: Voters head to polls in presidential runoff 1ms
+ ✓ tests/v10-categories.test.ts > classifies: На выборах президента началось голосование 1ms
+ ✓ tests/v10-categories.test.ts > classifies: Vene raketirünnak tabas Ukraina linna 1ms
+ ✓ tests/v10-categories.test.ts > classifies: Sõjavägi alustas piiril pealetungi 1ms
+ ✓ tests/v10-categories.test.ts > classifies: Airstrike hits military base amid war 1ms
+ ✓ tests/v10-categories.test.ts > classifies: Ceasefire talks follow missile strikes 1ms
+ ✓ tests/v10-categories.test.ts > classifies: Ракетный удар по городу во время войны 1ms
+ ✓ tests/v10-categories.test.ts > classifies: Homme algab detsember 1ms
+ ✓ tests/v10-categories.test.ts > classifies: A closer look at an unusual day 1ms
+ ✓ tests/v10-categories.test.ts > classifies: Сегодня необычный день 1ms
+ ✓ tests/v10-categories.test.ts > classifies: Donald Trump enjoys dinner with family 1ms
+ ✓ tests/v10-categories.test.ts > classifies: Washington family shares holiday photographs 1ms
+ ✓ tests/v10-categories.test.ts > gives editorial categories and meaningful URL sections priority over passing keywords 5ms
+ ✓ tests/v10-categories.test.ts > retains the feed category as the strongest editorial signal during parsing 17ms
+ ✓ tests/v10-categories.test.ts > does not reintroduce the three reported errors through event classification 3ms
+ ✓ tests/story-projection-race.test.ts > does not delete a story while a materializer holds its earlier story snapshot 369ms
+ ✓ tests/story-projection-race.test.ts > releases the projection lease after a failed snapshot and permits the next synchronization 35ms
+ ✓ tests/openapi.test.ts > resolves every generated OpenAPI reference, including portable privacy records 436ms
+ ✓ tests/v10-clustering.test.ts > collapses captured fort-hood reports across category and region differences 6ms
+ ✓ tests/v10-clustering.test.ts > collapses captured duterte reports across category and region differences 2ms
+ ✓ tests/v10-clustering.test.ts > collapses captured lebanon reports across category and region differences 1ms
+ ✓ tests/v10-clustering.test.ts > stems EN/ET case endings and keeps unrelated people, actions and countries separate 1ms
+ ✓ tests/v10-clustering.test.ts > merges existing clusters through a new bridge, keeps alias links and is idempotent 381ms
+ ✓ tests/v12-stream.test.ts > evaluates live delivery for each viewer rather than the publisher’s async context 69ms
+ ✓ tests/v10-dates.test.ts > parses captured date formats from the-hindu 28ms
+ ✓ tests/v10-dates.test.ts > parses captured date formats from cna 1ms
+ ✓ tests/v10-dates.test.ts > parses captured date formats from allafrica 1ms
+ ✓ tests/v10-dates.test.ts > parses captured date formats from buenosaires 1ms
+ ✓ tests/v10-dates.test.ts > parses captured date formats from abc-australia 1ms
+ ✓ tests/v10-dates.test.ts > parses captured date formats from mercopress 1ms
+ ✓ tests/v10-dates.test.ts > parses captured date formats from err-en 1ms
+ ✓ tests/v10-dates.test.ts > parses captured date formats from err-et 0ms
+ ✓ tests/v10-dates.test.ts > parses captured date formats from postimees 0ms
+ ✓ tests/v10-dates.test.ts > parses captured date formats from delfi 0ms
+ ✓ tests/v10-dates.test.ts > parses captured date formats from bbc 1ms
+ ✓ tests/v10-dates.test.ts > parses captured date formats from guardian 0ms
+ ✓ tests/v10-dates.test.ts > parses captured date formats from aljazeera 1ms
+ ✓ tests/v10-dates.test.ts > parses captured date formats from dw 1ms
+ ✓ tests/v10-dates.test.ts > parses captured date formats from france24 1ms
+ ✓ tests/v10-dates.test.ts > parses captured date formats from npr 1ms
+ ✓ tests/v10-dates.test.ts > parses captured date formats from ars 0ms
+ ✓ tests/v10-dates.test.ts > parses captured date formats from verge 0ms
+ ✓ tests/v10-dates.test.ts > parses captured date formats from bbc-business 1ms
+ ✓ tests/v10-dates.test.ts > uses source-local time for RFC and ISO dates without a zone, including DST 4ms
+ ✓ tests/v10-dates.test.ts > uses first seen only as an explicit estimate and never replaces an old publication with fetch time 1ms
+ ✓ tests/v10-dates.test.ts > parses Dublin Core and Atom publication before updates, and keeps missing-date articles 292ms
+ ✓ tests/rss.test.ts > RSS normalization and deduplication > returns plain Unicode text rather than HTML entity sequences 4ms
+ ✓ tests/rss.test.ts > RSS normalization and deduplication > deduplicates by guid or canonical URL 2ms
+ ✓ tests/rss.test.ts > RSS normalization and deduplication > preserves meaningful query parameters 0ms
+ ✓ tests/rss.test.ts > RSS normalization and deduplication > strips markup and scripts and ignores invalid links or dates 289ms
+ ✓ tests/rss.test.ts > RSS normalization and deduplication > rejects entity declarations 2ms
+ ✓ tests/rss.test.ts > RSS normalization and deduplication > accepts categories with XML attributes used by Postimees 13ms
+ ✓ tests/v13-quality-unit.test.ts > validates every exact response fixture 7ms
+ ✓ tests/v13-quality-unit.test.ts > requires history rather than inventing a baseline or parse denominator 3ms
+ ✓ tests/v13-quality-unit.test.ts > compares a new-item flood with the seven-day mean including zero hours 1ms
+ ✓ tests/v13-quality-unit.test.ts > ignores future samples and does not include them in a backtest baseline 0ms
+ ✓ tests/v13-quality-unit.test.ts > warns about a three-hour silence only after observing the source long enough 0ms
+ ✓ tests/v13-quality-unit.test.ts > does not turn a deliberate pause or an on-demand/static source into a silence incident 1ms
+ ✓ tests/v13-quality-unit.test.ts > uses response and entry denominators separately and flags actual within-response duplicates 0ms
+ ✓ tests/v13-quality-unit.test.ts > keeps an implausible-value incident open through network failure and resolves it after valid data 0ms
+ ✓ tests/v13-quality-unit.test.ts > preserves negative prices and spikes within the documented guard: -1000 1ms
+ ✓ tests/v13-quality-unit.test.ts > preserves negative prices and spikes within the documented guard: -600 0ms
+ ✓ tests/v13-quality-unit.test.ts > preserves negative prices and spikes within the documented guard: -1 0ms
+ ✓ tests/v13-quality-unit.test.ts > preserves negative prices and spikes within the documented guard: 0 0ms
+ ✓ tests/v13-quality-unit.test.ts > preserves negative prices and spikes within the documented guard: 5000 0ms
+ ✓ tests/v13-quality-unit.test.ts > preserves negative prices and spikes within the documented guard: 10000 0ms
+ ✓ tests/v13-quality-unit.test.ts > rejects an impossible price without clamping it: -1001 0ms
+ ✓ tests/v13-quality-unit.test.ts > rejects an impossible price without clamping it: 10001 0ms
+ ✓ tests/v13-quality-unit.test.ts > rejects an impossible price without clamping it: Infinity 0ms
+ ✓ tests/v13-quality-unit.test.ts > rejects an impossible price without clamping it: NaN 0ms
+ ✓ tests/v13-quality-unit.test.ts > accepts a realistic winter response 0ms
+ ✓ tests/v13-quality-unit.test.ts > rejects implausible weather: temperature 0ms
+ ✓ tests/v13-quality-unit.test.ts > rejects implausible weather: wind 0ms
+ ✓ tests/v13-quality-unit.test.ts > rejects implausible weather: direction 0ms
+ ✓ tests/v13-quality-unit.test.ts > rejects implausible weather: rain 0ms
+ ✓ tests/v13-quality-unit.test.ts > rejects implausible weather: probability 0ms
+ ✓ tests/v13-quality-unit.test.ts > rejects implausible weather: inverted-range 0ms
+ ✓ tests/v13-quality-unit.test.ts > rejects implausible weather: unequal-arrays 0ms
+ ✓ tests/v13-quality-unit.test.ts > measures invalid entries and same-response repeats before deduplication 326ms
+ ✓ tests/household-stream.test.ts > keeps household and calendar replay private to their explicit recipients 121ms
+ ✓ tests/household-stream.test.ts > refuses publishing private family messages without recipients or device scope 2ms
+ ✓ tests/classifier-rules.test.ts > holds out the newest quarter of whole story groups 4ms
+ ✓ tests/classifier-rules.test.ts > passes activation checks only on a measured held-out improvement with controls 7ms
+ ✓ tests/classifier-rules.test.ts > never trains from held-out labels or outcome fields 3ms
+ ✓ tests/classifier-rules.test.ts > rejects insufficient data and absent baseline controls 2ms
+ ✓ tests/classifier-rules.test.ts > rejects regression even when aggregate accuracy improves 2ms
+ ✓ tests/classifier-rules.test.ts > requires distinct supporting groups instead of repeated reports 1ms
+ ✓ tests/classifier-rules.test.ts > does not make a rule for a single ambiguous word 1ms
+ ✓ tests/classifier-rules.test.ts > requires corroborating phrases and preserves confident static predictions 1ms
+ ✓ tests/classifier-rules.test.ts > keeps normalized language rules separate and rejects poisoned labels 3ms
+ ✓ tests/classifier-rules.test.ts > preserves actual feed annotations at ingestion and only reorders detected countries 280ms
+ ✓ tests/availability-read-budget.test.ts > answers a stalled read once and discards a late successful result 169ms
+ ✓ tests/availability-read-budget.test.ts > does not impose a deadline on an SSE connection 58ms
+ ✓ tests/job-recovery.test.ts > keeps the existing DTO and reconciles only orphaned same-name running records on a new lease 49ms
+ ✓ tests/job-recovery.test.ts > leaves a valid lease/run alone, recovers expiry atomically and excludes a second contender 47ms
+ ✓ tests/job-recovery.test.ts > cannot report late success after takeover or release its successor lease before a heartbeat tick 64ms
+ ✓ tests/job-recovery.test.ts > requires a still-owned lease at completion even if it disappears before the renewal interval 29ms
+ ✓ tests/job-recovery.test.ts > keeps skipped start/finish times equal without executing work 22ms
+ ✓ tests/job-recovery.test.ts > uses fresh transactional ownership after a transient heartbeat error 52ms
+ ✓ tests/forecast-refresh.test.ts > registers complete text artifacts, publishes refreshes and retains the incumbent on regression 91ms
+ ✓ tests/forecast-refresh.test.ts > marks a newly generated snapshot stale when it used retained input data 79ms
+ ✓ tests/forecast-refresh.test.ts > runs the training/activation pipeline and records failures without replacing the active model 42ms
+ ✓ tests/forecast-refresh.test.ts > rejects invalid hashes, activation races and missing artifacts, and does no training in mock mode 3ms
+ ✓ tests/leader.test.ts > elects one live-connection leader and hands over after its owner stops 77ms
+ ✓ tests/leader.test.ts > stops work when lease renewal fails and releases a failed startup 45ms
+ ✓ tests/leader.test.ts > waits for an in-flight startup and active jobs during graceful shutdown 77ms
+ ✓ tests/v11-jobs.test.ts > persists actual provider failure against both the request and its linked job run 52ms
+ ✓ tests/v11-jobs.test.ts > recovers a queued request and an expired worker lease, while coalescing local drains 46ms
+ ✓ tests/v11-jobs.test.ts > recovers a committed terminal job result without executing ingestion again 22ms
+ ✓ tests/v11-jobs.test.ts > refuses queued work after the requesting account is disabled 26ms
+ ✓ tests/ranking-evaluation.test.ts > validates exact fixtures and deterministic reports without mutating input 74ms
+ ✓ tests/ranking-evaluation.test.ts > uses canonical publishers to stop edition floods while preserving eligible alternatives 7ms
+ ✓ tests/ranking-evaluation.test.ts > measures the diversity gain and exposes the fewer-results/freshness tradeoff 17ms
+ ✓ tests/ranking-evaluation.test.ts > cannot use future observations, future publish times, outcomes or relevance labels as features 30ms
+ ✓ tests/ranking-evaluation.test.ts > deduplicates click retries and uses only exact ordered observed slates for rates 8ms
+ ✓ tests/ranking-evaluation.test.ts > does not count a reordered slate or a subset as an exposure match 12ms
+ ✓ tests/ranking-evaluation.test.ts > keeps empty samples and absent historical logs unavailable instead of inventing zero CTR 1ms
+ ✓ tests/ranking-evaluation.test.ts > rejects actor identifiers, unknown outcomes, duplicate candidates and incomplete observation windows 18ms
+ ✓ tests/ranking-evaluation.test.ts > rejects time-reversed outcomes and observations outside the24hour window 5ms
+ ✓ tests/ranking-evaluation.test.ts > versions fingerprints so old source-cap snapshots cannot mix policies 1ms
+ ✓ tests/ranking-evaluation.test.ts > computes held-out NDCG and safely treats prototype-shaped candidate ids as unlabelled 3ms
+ ✓ tests/smart-home-unit.test.ts > encrypts credentials with fresh nonces, account binding and key rotation 5ms
+ ✓ tests/smart-home-unit.test.ts > refuses real credential storage without an encryption key 0ms
+ ✓ tests/smart-home-unit.test.ts > maps HA units and preserves unknown measurements as null 6ms
+ ✓ tests/smart-home-unit.test.ts > keeps preferred sensors when a large HA instance exceeds the observation cap 3ms
+ ✓ tests/smart-home-unit.test.ts > reads Shelly meter Wh and real relay state without inventing missing power 2ms
+ ✓ tests/smart-home-unit.test.ts > chooses FINAL prices rather than a lower day-time spot price and calculates the uniform baseline 44ms
+ ✓ tests/smart-home-unit.test.ts > never runs longer than the configured continuous maximum 12ms
+ ✓ tests/smart-home-unit.test.ts > plans four real hours across DST on 2027-03-28 17ms
+ ✓ tests/smart-home-unit.test.ts > plans four real hours across DST on 2027-10-31 12ms
+ ✓ tests/smart-home-unit.test.ts > handles negative final prices, absent power and incomplete price days honestly 39ms
+ ✓ tests/smart-home-unit.test.ts > plans a safety minimum even when every final price exceeds the limit 10ms
+ ✓ tests/smart-home-unit.test.ts > rejects infeasible daily runtime and invalid kind-specific parameters 8ms
+ ✓ tests/smart-home-unit.test.ts > makes up missed cheap hours and subtracts only observed runtime 15ms
+ ✓ tests/smart-home-unit.test.ts > does not interpret unknown temperature, power or energy units as valid readings 1ms
+ ✓ tests/availability-pairing.test.ts > bootstraps an unpaired device without a user session and retains owner-claim security 135ms
+ ✓ tests/markets.test.ts > authenticated global market providers > maps Alpha Vantage string fields and persists actual observations 73ms
+ ✓ tests/markets.test.ts > authenticated global market providers > maps Finnhub profile and quote responses and retains stale quotes on 429 72ms
+ ✓ tests/availability-basemap.test.ts > serves all eleven static layer definitions with a dead DB and stale account cookie 57ms
+ ✓ tests/availability-basemap.test.ts > serves style, tiles and archive with no DB or external network dependency 44ms
+ ✓ tests/availability-basemap.test.ts > rejects invalid coordinates and archive ranges as explicit client errors 10ms
+ ✓ tests/availability-basemap.test.ts > serves the fixed archive when its installation directory is hidden 16ms
+ ✓ tests/availability-sqlite-recovery.test.ts > joins the actual pending probe across caller timeouts and reopens only a repeatedly stalled SQLite connection 64ms
+ ✓ tests/availability-sqlite-recovery.test.ts > never attempts SQLite pool recovery for PostgreSQL or a pending migration 2ms
+ ✓ tests/availability-sqlite-recovery.test.ts > does not enqueue another health SELECT after a caller timeout while the earlier query is pending 31ms
+ ✓ tests/forecast-dataset.test.ts > exports real price/original-forecast rows while excluding observations, calendars and fixtures 22ms
+ ✓ tests/forecast-dataset.test.ts > rejects fixture-mode export before writing a production dataset 2ms
+ ✓ tests/forecast-dataset.test.ts > continues past a wholly excluded page and refuses an empty real dataset 6ms
+ ✓ tests/availability-media.test.ts > serves a real cached thumbnail from a hidden media directory 38ms
+ ✓ tests/availability-media.test.ts > supports byte ranges and returns an explicit unsatisfiable-range error 15ms
+ ✓ tests/availability-media.test.ts > keeps invalid and missing thumbnail keys as JSON 404 responses 10ms
+ ✓ tests/availability-media.test.ts > keeps malformed URL encoding as a JSON 400 rather than an internal error 4ms
+ ✓ tests/v17-push-provider.test.ts > encrypts using per-request VAPID and a pinned agent with bounded TTL 16ms
+ ✓ tests/v17-push-provider.test.ts > treats provider 404 as an expired subscription 2ms
+ ✓ tests/v17-push-provider.test.ts > treats provider 410 as an expired subscription 2ms
+ ✓ tests/v17-push-provider.test.ts > keeps rate limits distinct and bounds their retry timing 15ms
+ ✓ tests/v17-push-provider.test.ts > does not expose raw provider errors and never sends after destination validation fails 13ms
+ ✓ tests/v17-push-provider.test.ts > shares a hostname cooldown across subscriptions without another network attempt 13ms
+ ✓ tests/v17-push-provider.test.ts > does not open a provider outage for ordinary expired recipients or send in mock mode 6ms
+ ✓ tests/availability-readiness.test.ts > rejects missing migrations instead of treating SELECT 1 as readiness 5ms
+ ✓ tests/availability-readiness.test.ts > recognizes database loss and recovers after the dependency returns 37ms
+ ✓ tests/availability-readiness.test.ts > a failed source-health read does not misreport a healthy database 29ms
+ ✓ tests/forecast-merge.test.ts > converts negative forecast spot EUR/MWh into the same dated final tariff and VAT as official prices 32ms
+ ✓ tests/forecast-merge.test.ts > always overlays official corrections and preserves negative forecast quantiles in the uncovered quarters 2ms
+ ✓ tests/forecast-merge.test.ts > omits invalid model intervals and rejects overlapping market publications 1ms
+ ✓ tests/forecast-merge.test.ts > uses Tallinn calendar days rather than assuming a 24-hour forecast day 1ms
+ ✓ tests/availability-errors.test.ts > distinguishes Prisma P2025/ from an application bug 25ms
+ ✓ tests/availability-errors.test.ts > distinguishes Prisma P2003/ from an application bug 5ms
+ ✓ tests/availability-errors.test.ts > distinguishes Prisma P2028/ from an application bug 3ms
+ ✓ tests/availability-errors.test.ts > distinguishes Prisma P2010/08006 from an application bug 3ms
+ ✓ tests/availability-errors.test.ts > distinguishes Prisma P2010/42601 from an application bug 4ms
+ ✓ tests/availability-errors.test.ts > dependency errors cannot become empty or unhandled 500 responses > returns a specific JSON 503 for dependency failure 0 3ms
+ ✓ tests/availability-errors.test.ts > dependency errors cannot become empty or unhandled 500 responses > returns a specific JSON 503 for dependency failure 1 3ms
+ ✓ tests/availability-errors.test.ts > dependency errors cannot become empty or unhandled 500 responses > returns a specific JSON 503 for dependency failure 2 3ms
+ ✓ tests/availability-errors.test.ts > dependency errors cannot become empty or unhandled 500 responses > returns a specific JSON 503 for dependency failure 3 4ms
+ ✓ tests/availability-errors.test.ts > dependency errors cannot become empty or unhandled 500 responses > returns a specific JSON 503 for dependency failure 4 3ms
+ ✓ tests/availability-errors.test.ts > dependency errors cannot become empty or unhandled 500 responses > reserves JSON 500 for an actual bug and keeps serving subsequent requests 6ms
+ ✓ tests/availability-errors.test.ts > dependency errors cannot become empty or unhandled 500 responses > preserves explicit configuration and ownership errors 4ms
+ ✓ tests/household-unit.test.ts > provides a strictly valid fixture for all 42 household and calendar endpoints and four streams 48ms
+ ✓ tests/household-unit.test.ts > moves spring gaps forward and uses the first autumn occurrence once 5ms
+ ✓ tests/household-unit.test.ts > skips months without monthDay and respects ISO weekdays and start dates 5ms
+ ✓ tests/household-unit.test.ts > expires one-time reminders and rejects incompatible schedule fields 1ms
+ ✓ tests/electricity.test.ts > cheapest consecutive elapsed-hour window > selects the cheapest three hours and keeps negative prices 4ms
+ ✓ tests/electricity.test.ts > cheapest consecutive elapsed-hour window > supports quarter hours and resolves ties to the earliest window 1ms
+ ✓ tests/electricity.test.ts > cheapest consecutive elapsed-hour window > does not bridge missing or overlapping slots 0ms
+ ✓ tests/electricity.test.ts > cheapest consecutive elapsed-hour window > rejects invalid durations and insufficient data 1ms
+ ✓ tests/electricity.test.ts > cheapest consecutive elapsed-hour window > weights mixed slot durations by time 0ms
+ ✓ tests/electricity.test.ts > cheapest consecutive elapsed-hour window > uses Tallinn boundaries over spring and autumn DST changes 24ms
+ ✓ tests/electricity.test.ts > cheapest consecutive elapsed-hour window > matches exhaustive search across deterministic price series 24ms
+ ✓ tests/v4-units.test.ts > maps magnitude 0 to severity 0 2ms
+ ✓ tests/v4-units.test.ts > maps magnitude 4 to severity 50 0ms
+ ✓ tests/v4-units.test.ts > maps magnitude 8 to severity 100 0ms
+ ✓ tests/v4-units.test.ts > maps magnitude 20 to severity 100 0ms
+ ✓ tests/v4-units.test.ts > maps magnitude -2 to severity 0 0ms
+ ✓ tests/v4-units.test.ts > maps GDACS green 0ms
+ ✓ tests/v4-units.test.ts > maps GDACS orange 0ms
+ ✓ tests/v4-units.test.ts > maps GDACS red 0ms
+ ✓ tests/v4-units.test.ts > maps CAP Minor 0ms
+ ✓ tests/v4-units.test.ts > maps CAP Moderate 0ms
+ ✓ tests/v4-units.test.ts > maps CAP Severe 0ms
+ ✓ tests/v4-units.test.ts > maps CAP Extreme 0ms
+ ✓ tests/v4-units.test.ts > rejects invalid GeoJSON and viewport bounds 5ms
+ ✓ tests/v4-units.test.ts > normalises USGS depth without making GeoJSON positions three dimensional 2ms
+ ✓ tests/v4-units.test.ts > uses the latest EONET location while retaining event start and original source 2ms
+ ✓ tests/v4-units.test.ts > parses GDACS tiers and ignores rows without identifiers 2ms
+ ✓ tests/v4-units.test.ts > clusters FIRMS detections by day and quarter-degree cell 4ms
+ ✓ tests/v4-units.test.ts > parses CAP coordinates and retains future onset separately from issue time 5ms
+ ✓ tests/v4-units.test.ts > does not expose out-of-box or old aircraft positions 1ms
+ ✓ tests/v4-units.test.ts > validates AIS MMSI, positions, metadata and UTC timestamps 3ms
+ ✓ tests/v4-units.test.ts > maps GDELT FIPS to countries and accepts only conflict root codes 0ms
+ ✓ tests/v4-units.test.ts > notifies once per active condition and again only after rearm or severity-band increase 0ms
+ ✓ tests/v4-units.test.ts > flattens sparse multidimensional JSON-stat values in dimension order 2ms
+ ✓ tests/v4-units.test.ts > parses official bank levels and announcement dates 12ms
+ ✓ tests/v4-units.test.ts > computes futures change with explicit quoted currency 2ms
+ ✓ tests/v4-units.test.ts > keeps prediction probabilities as fractions and never emits betting URLs 4ms
+ ✓ tests/v4-units.test.ts > requires incident vocabulary as well as an asset name 1ms
+ ✓ tests/forecast-collection.test.ts > forecast collection provenance and time boundaries > derives changing market resolution and observed sampling intervals from timestamps 29ms
+ ✓ tests/forecast-collection.test.ts > forecast collection provenance and time boundaries > uses the preceding Tallinn calendar day at a conservative 14 UTC publication cutoff 1ms
+ ✓ tests/forecast-collection.test.ts > forecast collection provenance and time boundaries > keeps publication metadata stable for received future prices, avoiding hourly duplicate datasets 2ms
+ ✓ tests/forecast-collection.test.ts > forecast collection provenance and time boundaries > deduplicates boundary-inclusive provider prices, keeps negatives and all real areas 3ms
+ ✓ tests/forecast-collection.test.ts > forecast collection provenance and time boundaries > does not relabel renewable output as wind or residual production as oil shale 2ms
+ ✓ tests/forecast-collection.test.ts > forecast collection provenance and time boundaries > parses ENTSO-E quarter-hours and rejects XML entities and invalid positions 8ms
+ ✓ tests/forecast-collection.test.ts > forecast collection provenance and time boundaries > covers leap/DST days with contiguous resumable UTC chunks 2ms
+ ✓ tests/v15-analytics-unit.test.ts > validates every exact endpoint mock 8ms
+ ✓ tests/v15-analytics-unit.test.ts > reduces exact event times to local dates and merges category-identical observations 23ms
+ ✓ tests/v15-analytics-unit.test.ts > keeps the short/long DST dates as one local bucket: 2026-03-29T00:30:00Z 2ms
+ ✓ tests/v15-analytics-unit.test.ts > keeps the short/long DST dates as one local bucket: 2026-10-25T00:30:00Z 1ms
+ ✓ tests/v15-analytics-unit.test.ts > rejects old or future event clocks rather than changing the day 1ms
+ ✓ tests/v15-analytics-unit.test.ts > rejects arbitrary identifying properties and non-enumerated dimensions 1ms
+ ✓ tests/v15-analytics-unit.test.ts > bounds batch size, units and requires an explicit consent assertion 1ms
+ ✓ tests/v15-analytics-unit.test.ts > checks scene/feature relationships and retains non-scene fixed interactions 1ms
+ ✓ tests/v15-analytics-unit.test.ts > validates inclusive calendar ranges across DST and rejects unbounded/future windows 5ms
+ ✓ tests/v15-analytics-unit.test.ts > does not silently round a huge or negative database aggregate 1ms
+ ✓ tests/job-failure-code.test.ts > retains a verified engine code while omitting its private SQL/message/meta 47ms
+ ✓ tests/job-failure-code.test.ts > preserves application errors and rejects arbitrary object codes or malformed engine codes 2ms
+ ✓ tests/v23-extraction.test.ts > validates every contract-first mock and reproduces its exact source-linked available selection 17ms
+ ✓ tests/v23-extraction.test.ts > preserves exact 'et' quotations without translating them 1ms
+ ✓ tests/v23-extraction.test.ts > preserves exact 'ru' quotations without translating them 2ms
+ ✓ tests/v23-extraction.test.ts > rejects a broad-topic cluster when the latest headline describes a different development 2ms
+ ✓ tests/v23-extraction.test.ts > cannot create headline cohesion from background words in an unrelated summary 1ms
+ ✓ tests/v23-extraction.test.ts > retains directly matching headline variants instead of requiring exact wording 1ms
+ ✓ tests/v23-extraction.test.ts > quotes 'en' unchanged with exact source id, original language and UTF-16 offsets 0ms
+ ✓ tests/v23-extraction.test.ts > quotes 'en' unchanged with exact source id, original language and UTF-16 offsets 0ms
+ ✓ tests/v23-extraction.test.ts > quotes 'en' unchanged with exact source id, original language and UTF-16 offsets 0ms
+ ✓ tests/v23-extraction.test.ts > preserves Unicode, whitespace offsets, decimals and source punctuation exactly 1ms
+ ✓ tests/v23-extraction.test.ts > does not turn incomplete/unsafe/boilerplate snippets into a sentence: Too short. 0ms
+ ✓ tests/v23-extraction.test.ts > does not turn incomplete/unsafe/boilerplate snippets into a sentence: The entire harbour inspection remains unfinished without any sentence terminator 0ms
+ ✓ tests/v23-extraction.test.ts > does not turn incomplete/unsafe/boilerplate snippets into a sentence: The harbour inspection delayed ferry departures through the entire morning... 0ms
+ ✓ tests/v23-extraction.test.ts > does not turn incomplete/unsafe/boilerplate snippets into a sentence: The harbour inspection delayed ferry departures through the entire morning… 0ms
+ ✓ tests/v23-extraction.test.ts > does not turn incomplete/unsafe/boilerplate snippets into a sentence: The <b>harbour</b> inspection delayed ferry departures through the entire morning. 0ms
+ ✓ tests/v23-extraction.test.ts > does not turn incomplete/unsafe/boilerplate snippets into a sentence: Read more about the harbour inspection in the full article on our website. 0ms
+ ✓ tests/v23-extraction.test.ts > does not turn incomplete/unsafe/boilerplate snippets into a sentence: Подписывайтесь на нашу рассылку для получения последних новостей этого региона. 0ms
+ ✓ tests/v23-extraction.test.ts > does not turn incomplete/unsafe/boilerplate snippets into a sentence: Loe edasi sadama ülevaatuse kohta meie veebilehel avaldatud pikemast artiklist. 0ms
+ ✓ tests/v23-extraction.test.ts > omits oversized source snippets instead of cutting or rewriting them 0ms
+ ✓ tests/v23-extraction.test.ts > treats malformed language metadata safely: constructor 0ms
+ ✓ tests/v23-extraction.test.ts > treats malformed language metadata safely: __proto__ 0ms
+ ✓ tests/v23-extraction.test.ts > treats malformed language metadata safely: et_invalid 0ms
+ ✓ tests/v23-extraction.test.ts > requires three canonical outlets rather than three language editions 1ms
+ ✓ tests/v23-extraction.test.ts > uses two distinct source sentences when the third outlet has no usable summary 1ms
+ ✓ tests/v23-extraction.test.ts > never invents multi-source text from one usable outlet or repeated syndication 1ms
+ ✓ tests/v23-extraction.test.ts > selects a repeated English report once while retaining a distinct report from another outlet 1ms
+ ✓ tests/v23-extraction.test.ts > gives each canonical outlet at most one quote even during a publisher flood 3ms
+ ✓ tests/v23-extraction.test.ts > bounds candidate sampling fairly while preserving every outlet and explicit truncation 9ms
+ ✓ tests/v23-extraction.test.ts > does not count normalized duplicate links twice and preserves every observation id for safety guards 1ms
+ ✓ tests/v23-extraction.test.ts > is deterministic under input permutation and returns the selection in source chronology 4ms
+ ✓ tests/v23-extraction.test.ts > ignores unsafe links without fetching them: javascript:alert(1) 0ms
+ ✓ tests/v23-extraction.test.ts > ignores unsafe links without fetching them: file:///secret 0ms
+ ✓ tests/v23-extraction.test.ts > ignores unsafe links without fetching them: https://user:pass@example.com/ 0ms
+ ✓ tests/v23-extraction.test.ts > rejects empty or oversized datasets rather than fabricating a full-cluster summary 6ms
+ ✓ tests/v23-extraction.test.ts > rejects invented text, incorrect source offsets, repeated outlets and missing content snapshots 3ms
+ ✓ tests/v24-cache-origin.test.ts > separates strict and legacy in-flight reads of the same key 30ms
+ ✓ tests/v24-cache-origin.test.ts > never accepts a fixture stale fallback under the strict policy 11ms
+ ✓ tests/v16-email-unit.test.ts > validates every exact email fixture and the version16 portable fixture 9ms
+ ✓ tests/v16-email-unit.test.ts > renders escaped et verification with no tracking assets 2ms
+ ✓ tests/v16-email-unit.test.ts > renders escaped et reset with no tracking assets 1ms
+ ✓ tests/v16-email-unit.test.ts > renders escaped et invite with no tracking assets 1ms
+ ✓ tests/v16-email-unit.test.ts > renders escaped et digest with no tracking assets 1ms
+ ✓ tests/v16-email-unit.test.ts > renders escaped et alert with no tracking assets 1ms
+ ✓ tests/v16-email-unit.test.ts > renders escaped et weekly-recap with no tracking assets 1ms
+ ✓ tests/v16-email-unit.test.ts > renders escaped en verification with no tracking assets 0ms
+ ✓ tests/v16-email-unit.test.ts > renders escaped en reset with no tracking assets 0ms
+ ✓ tests/v16-email-unit.test.ts > renders escaped en invite with no tracking assets 0ms
+ ✓ tests/v16-email-unit.test.ts > renders escaped en digest with no tracking assets 0ms
+ ✓ tests/v16-email-unit.test.ts > renders escaped en alert with no tracking assets 0ms
+ ✓ tests/v16-email-unit.test.ts > renders escaped en weekly-recap with no tracking assets 0ms
+ ✓ tests/v16-email-unit.test.ts > renders escaped ru verification with no tracking assets 0ms
+ ✓ tests/v16-email-unit.test.ts > renders escaped ru reset with no tracking assets 0ms
+ ✓ tests/v16-email-unit.test.ts > renders escaped ru invite with no tracking assets 0ms
+ ✓ tests/v16-email-unit.test.ts > renders escaped ru digest with no tracking assets 0ms
+ ✓ tests/v16-email-unit.test.ts > renders escaped ru alert with no tracking assets 0ms
+ ✓ tests/v16-email-unit.test.ts > renders escaped ru weekly-recap with no tracking assets 0ms
+ ✓ tests/v16-email-unit.test.ts > rejects external action origins, wrong paths, unexpected data and empty settings patches 1ms
+ ✓ tests/v16-email-unit.test.ts > encrypts randomized recipient/category tokens and rejects tampering, expiry and fixture crossover 5ms
+ ✓ tests/v16-email-unit.test.ts > normalizes recipient hashes without retaining addresses and uses calendar-month expiry 23ms
+ ✓ tests/v10-company-news.test.ts > requires issuer evidence: Eesti majandus kasvas 7ms
+ ✓ tests/v10-company-news.test.ts > requires issuer evidence: Eesti majandus kasvas 2ms
+ ✓ tests/v10-company-news.test.ts > requires issuer evidence: LHV teenis rekordilise kasumi 0ms
+ ✓ tests/v10-company-news.test.ts > requires issuer evidence: LHV1T aktsia tõusis börsil 0ms
+ ✓ tests/v10-company-news.test.ts > requires issuer evidence: Rain Lõhmus tutvustas investeerimisplaani 0ms
+ ✓ tests/v10-company-news.test.ts > requires issuer evidence: Andres Viisemann kommenteeris pensionifonde 0ms
+ ✓ tests/v10-company-news.test.ts > requires issuer evidence: Coop Pank suurendas laenuportfelli 2ms
+ ✓ tests/v10-company-news.test.ts > requires issuer evidence: Jensen Huang speaks at Capitol Hill 4ms
+ ✓ tests/v10-company-news.test.ts > requires issuer evidence: Local school opens today 4ms
+ ✓ tests/v10-company-news.test.ts > requires issuer evidence: Microsoft announces Windows update 2ms
+ ✓ tests/v10-company-news.test.ts > requires issuer evidence: Apple harvest is excellent 5ms
+ ✓ tests/v10-company-news.test.ts > requires issuer evidence: Apple reports higher iPhone revenue 1ms
+ ✓ tests/v10-company-news.test.ts > requires issuer evidence: Apple Inc. opens an office 0ms
+ ✓ tests/v10-company-news.test.ts > requires issuer evidence: Visa requirements change for visitors 3ms
+ ✓ tests/v10-company-news.test.ts > requires issuer evidence: Visa payment revenue grows 1ms
+ ✓ tests/v10-company-news.test.ts > requires issuer evidence: Group V shares rise 0ms
+ ✓ tests/v10-company-news.test.ts > requires issuer evidence: Amazon forest restoration attracts investment 4ms
+ ✓ tests/v10-company-news.test.ts > requires issuer evidence: Amazon shares rise after earnings 2ms
+ ✓ tests/v10-company-news.test.ts > requires issuer evidence: Analysts upgrade $AAPLB 0ms
+ ✓ tests/v10-company-news.test.ts > requires issuer evidence: Analysts upgrade $AAPL 0ms
+ ✓ tests/v3-units.test.ts > gazetteer disambiguation and bilingual matches > 'Kyiv emergency teams respond after an…' 4ms
+ ✓ tests/v3-units.test.ts > gazetteer disambiguation and bilingual matches > 'Kiievis avati uus haigla' 1ms
+ ✓ tests/v3-units.test.ts > gazetteer disambiguation and bilingual matches > 'Ukrainlaste abistamiseks koguti annet…' 0ms
+ ✓ tests/v3-units.test.ts > gazetteer disambiguation and bilingual matches > 'Ukrainian ministers discuss reconstru…' 0ms
+ ✓ tests/v3-units.test.ts > gazetteer disambiguation and bilingual matches > 'Ukrainians return home' 0ms
+ ✓ tests/v3-units.test.ts > gazetteer disambiguation and bilingual matches > 'Georgia governor speaks in Atlanta' 0ms
+ ✓ tests/v3-units.test.ts > gazetteer disambiguation and bilingual matches > 'Georgia\'s parliament meets in Tbilisi' 0ms
+ ✓ tests/v3-units.test.ts > gazetteer disambiguation and bilingual matches > 'Gruusia valitsus tutvustas reformi' 0ms
+ ✓ tests/v3-units.test.ts > gazetteer disambiguation and bilingual matches > 'Georgia Bulldogs win another football…' 0ms
+ ✓ tests/v3-units.test.ts > gazetteer disambiguation and bilingual matches > 'Georgia hotel receives an award' 0ms
+ ✓ tests/v3-units.test.ts > gazetteer disambiguation and bilingual matches > 'Michael Jordan announces a new invest…' 0ms
+ ✓ tests/v3-units.test.ts > gazetteer disambiguation and bilingual matches > 'Jordan Peterson releases a book' 0ms
+ ✓ tests/v3-units.test.ts > gazetteer disambiguation and bilingual matches > 'Jordan\'s king hosts talks in Amman' 0ms
+ ✓ tests/v3-units.test.ts > gazetteer disambiguation and bilingual matches > 'Jordaania avab uue piiripunkti' 0ms
+ ✓ tests/v3-units.test.ts > gazetteer disambiguation and bilingual matches > 'Jordan Henderson scores twice' 0ms
+ ✓ tests/v3-units.test.ts > gazetteer disambiguation and bilingual matches > 'Chad Smith announces a concert' 0ms
+ ✓ tests/v3-units.test.ts > gazetteer disambiguation and bilingual matches > 'Chad\'s president speaks in N\'Djamena' 0ms
+ ✓ tests/v3-units.test.ts > gazetteer disambiguation and bilingual matches > 'Tšaadis kuulutati välja valimised' 0ms
+ ✓ tests/v3-units.test.ts > gazetteer disambiguation and bilingual matches > 'Turkey raises interest rates in Ankara' 0ms
+ ✓ tests/v3-units.test.ts > gazetteer disambiguation and bilingual matches > 'Roast turkey recipe for Thanksgiving …' 0ms
+ ✓ tests/v3-units.test.ts > gazetteer disambiguation and bilingual matches > 'Turkey sandwich sales increase' 0ms
+ ✓ tests/v3-units.test.ts > gazetteer disambiguation and bilingual matches > 'Türgis toimus maavärin' 0ms
+ ✓ tests/v3-units.test.ts > gazetteer disambiguation and bilingual matches > 'Türkiye opens a new railway' 0ms
+ ✓ tests/v3-units.test.ts > gazetteer disambiguation and bilingual matches > 'Democratic Republic of the Congo repo…' 0ms
+ ✓ tests/v3-units.test.ts > gazetteer disambiguation and bilingual matches > 'Republic of the Congo reports electio…' 0ms
+ ✓ tests/v3-units.test.ts > gazetteer disambiguation and bilingual matches > 'Congo receives international attention' 0ms
+ ✓ tests/v3-units.test.ts > gazetteer disambiguation and bilingual matches > 'North Korea launches a satellite' 0ms
+ ✓ tests/v3-units.test.ts > gazetteer disambiguation and bilingual matches > 'South Korea discusses new legislation' 0ms
+ ✓ tests/v3-units.test.ts > gazetteer disambiguation and bilingual matches > 'Korea discusses new legislation' 0ms
+ ✓ tests/v3-units.test.ts > gazetteer disambiguation and bilingual matches > 'Nigeria releases its budget' 0ms
+ ✓ tests/v3-units.test.ts > gazetteer disambiguation and bilingual matches > 'Niger holds cabinet meeting' 0ms
+ ✓ tests/v3-units.test.ts > gazetteer disambiguation and bilingual matches > 'Equatorial Guinea signs a treaty' 0ms
+ ✓ tests/v3-units.test.ts > gazetteer disambiguation and bilingual matches > 'Papua New Guinea reports an earthquake' 0ms
+ ✓ tests/v3-units.test.ts > gazetteer disambiguation and bilingual matches > 'Paris, Texas opens a library' 0ms
+ ✓ tests/v3-units.test.ts > gazetteer disambiguation and bilingual matches > 'Paris hosts a transport summit' 0ms
+ ✓ tests/v3-units.test.ts > gazetteer disambiguation and bilingual matches > 'London, Ontario reviews its transport…' 0ms
+ ✓ tests/v3-units.test.ts > gazetteer disambiguation and bilingual matches > 'London hosts a transport summit' 0ms
+ ✓ tests/v3-units.test.ts > gazetteer disambiguation and bilingual matches > 'San Jose, California opens a new park' 0ms
+ ✓ tests/v3-units.test.ts > gazetteer disambiguation and bilingual matches > 'San Jose in Costa Rica hosts a summit' 0ms
+ ✓ tests/v3-units.test.ts > gazetteer disambiguation and bilingual matches > 'A nice day for reading on a mobile ph…' 0ms
+ ✓ tests/v3-units.test.ts > gazetteer disambiguation and bilingual matches > 'French fries recipe becomes popular' 0ms
+ ✓ tests/v3-units.test.ts > gazetteer disambiguation and bilingual matches > 'German shepherd wins a dog show' 0ms
+ ✓ tests/v3-units.test.ts > gazetteer disambiguation and bilingual matches > 'Research ship crosses the Indian Ocean' 0ms
+ ✓ tests/v3-units.test.ts > gazetteer disambiguation and bilingual matches > 'South American football fans celebrate' 0ms
+ ✓ tests/v3-units.test.ts > gazetteer disambiguation and bilingual matches > 'Madagascar animated movie returns to …' 0ms
+ ✓ tests/v3-units.test.ts > gazetteer disambiguation and bilingual matches > 'Please help us understand the new rul…' 0ms
+ ✓ tests/v3-units.test.ts > gazetteer disambiguation and bilingual matches > 'US lawmakers approve a bill' 0ms
+ ✓ tests/v3-units.test.ts > gazetteer disambiguation and bilingual matches > 'UK lawmakers approve a bill' 0ms
+ ✓ tests/v3-units.test.ts > gazetteer disambiguation and bilingual matches > 'Tallinnas avati uus trammiliin' 0ms
+ ✓ tests/v3-units.test.ts > gazetteer disambiguation and bilingual matches > 'Prantsusmaal algab uus festival' 0ms
+ ✓ tests/v3-units.test.ts > gazetteer disambiguation and bilingual matches > 'Ukraine announces reconstruction fund…' 0ms
+ ✓ tests/v3-units.test.ts > gazetteer disambiguation and bilingual matches > 'Ukraine announces reconstruction fund…' 0ms
+ ✓ tests/v3-units.test.ts > gazetteer disambiguation and bilingual matches > 'Ukraina valitsus arutab eelarvet' 0ms
+ ✓ tests/v3-units.test.ts > gazetteer disambiguation and bilingual matches > contains all countries and at least 500 globally populated cities 0ms
+ ✓ tests/v3-units.test.ts > event importance and breaking criteria > rewards distinct coverage, growth, outlet-country diversity and serious categories 0ms
+ ✓ tests/v3-units.test.ts > candle aggregation and investment arithmetic > sorts, deduplicates, aggregates OHLC/volume and does not fabricate empty bars 3ms
+ ✓ tests/v3-units.test.ts > candle aggregation and investment arithmetic > uses real calendar weeks/months and preserves unknown aggregate volume 2ms
+ ✓ tests/v3-units.test.ts > candle aggregation and investment arithmetic > combines historical FX, split-adjusted share units and cash dividends once 1ms
+ ✓ tests/v3-units.test.ts > company matching and provider numeric values > distinguishes companies/tickers from words, travel requirements and fruit 15ms
+ ✓ tests/ranking-evaluation-real.test.ts > refuses real evaluation in mock mode before DB access 4ms
+ ✓ tests/ranking-evaluation-real.test.ts > reports missing real aggregate history honestly and makes only bounded public/aggregate reads 34ms
+ ✓ tests/ranking-evaluation-real.test.ts > never promotes aggregate taps into article click-through or historical replay 3ms
+ ✓ tests/ranking-evaluation-real.test.ts > rejects unsafe integer aggregation rather than silently rounding counters 1ms
+ ✓ tests/v11-contract.test.ts > validates the documented v11 mock: GET /me/admin-access 3ms
+ ✓ tests/v11-contract.test.ts > validates the documented v11 mock: GET /admin/devices/:id 6ms
+ ✓ tests/v11-contract.test.ts > validates the documented v11 mock: GET /admin/users 1ms
+ ✓ tests/v11-contract.test.ts > validates the documented v11 mock: PATCH /admin/users/:id 1ms
+ ✓ tests/v11-contract.test.ts > validates the documented v11 mock: GET /admin/data-sources 1ms
+ ✓ tests/v11-contract.test.ts > validates the documented v11 mock: GET /admin/job-catalog 2ms
+ ✓ tests/v11-contract.test.ts > validates the documented v11 mock: POST /admin/jobs/:name/runs 1ms
+ ✓ tests/v11-contract.test.ts > validates the documented v11 mock: GET /admin/job-requests 1ms
+ ✓ tests/v11-contract.test.ts > validates the documented v11 mock: GET /admin/audit-log 1ms
+ ✓ tests/v11-contract.test.ts > validates the documented v11 mock: GET /admin/feature-flags/catalog 2ms
+ ✓ tests/v11-contract.test.ts > validates the documented v11 mock: GET /admin/feature-flags 1ms
+ ✓ tests/v11-contract.test.ts > validates the documented v11 mock: POST /admin/feature-flags 1ms
+ ✓ tests/v11-contract.test.ts > validates the documented v11 mock: PUT /admin/feature-flags/:id 0ms
+ ✓ tests/v11-contract.test.ts > validates the documented v11 mock: DELETE /admin/feature-flags/:id 0ms
+ ✓ tests/v11-contract.test.ts > validates the documented v11 mock: POST /admin/broadcasts 1ms
+ ✓ tests/v11-contract.test.ts > validates the documented v11 mock: GET /admin/broadcasts 1ms
+ ✓ tests/v11-contract.test.ts > validates the documented v11 mock: DELETE /admin/broadcasts/:id 0ms
+ ✓ tests/v11-contract.test.ts > validates the documented v11 mock: GET /devices/:id/broadcasts 1ms
+ ✓ tests/v11-contract.test.ts > validates the documented v11 mock: GET /admin/curated-stories 1ms
+ ✓ tests/v11-contract.test.ts > validates the documented v11 mock: PUT /admin/curated-stories/:storyId 0ms
+ ✓ tests/v11-contract.test.ts > validates the documented v11 mock: DELETE /admin/curated-stories/:storyId 0ms
+ ✓ tests/v11-contract.test.ts > validates the documented v11 mock: GET /admin/feedback 1ms
+ ✓ tests/v11-contract.test.ts > validates the documented v11 mock: PATCH /admin/feedback/:id 0ms
+ ✓ tests/v11-contract.test.ts > validates the documented v11 mock: GET /me/devices/:id/log-consents 1ms
+ ✓ tests/v11-contract.test.ts > validates the documented v11 mock: POST /me/devices/:id/log-consents 0ms
+ ✓ tests/v11-contract.test.ts > validates the documented v11 mock: DELETE /me/devices/:id/log-consents/:consentId 0ms
+ ✓ tests/v11-contract.test.ts > validates the documented v11 mock: POST /admin/devices/:id/log-requests 1ms
+ ✓ tests/v11-contract.test.ts > validates the documented v11 mock: GET /admin/devices/:id/log-requests 0ms
+ ✓ tests/v11-contract.test.ts > validates the documented v11 mock: GET /admin/devices/:id/log-requests/:requestId 1ms
+ ✓ tests/v11-contract.test.ts > validates the documented v11 mock: GET /devices/:id/log-requests 0ms
+ ✓ tests/v11-contract.test.ts > validates the documented v11 mock: POST /devices/:id/log-requests/:requestId/result 0ms
+ ✓ tests/v11-contract.test.ts > rejects empty or repeated broadcast targets and mismatched flag scopes 2ms
+ ✓ tests/v11-contract.test.ts > accepts only bounded operational log records with a consistent result status 2ms
+ ✓ tests/availability-contract.test.ts > validates paths with digits in parameter names and their response bodies 36ms
+ ✓ tests/availability-contract.test.ts > publishes the correct iso2 path/parameter in OpenAPI 5ms
+ ✓ tests/availability-sections.test.ts > isolates malformed non-JSON data from the other sections 4ms
+ ✓ tests/availability-sections.test.ts > retains independent fresh and stale panels after a neighbour fails 1ms
+ ✓ tests/availability-sections.test.ts > bounds a hanging section without delaying a successful neighbour indefinitely 21ms
+ ✓ tests/v22-grouping.test.ts > validates every contract-first fixture, including the complete derived reference 30ms
+ ✓ tests/v22-grouping.test.ts > counts canonical outlets once across language editions and BBC sections 2ms
+ ✓ tests/v22-grouping.test.ts > deduplicates normalized URLs but retains every edition observation and country conflict 2ms
+ ✓ tests/v22-grouping.test.ts > retains identical links at genuinely different outlets 1ms
+ ✓ tests/v22-grouping.test.ts > uses only recorded, consistent geography: ["EE"] 0ms
+ ✓ tests/v22-grouping.test.ts > uses only recorded, consistent geography: ["FI"] 0ms
+ ✓ tests/v22-grouping.test.ts > uses only recorded, consistent geography: ["US"] 0ms
+ ✓ tests/v22-grouping.test.ts > uses only recorded, consistent geography: ["AR"] 0ms
+ ✓ tests/v22-grouping.test.ts > uses only recorded, consistent geography: ["JP"] 0ms
+ ✓ tests/v22-grouping.test.ts > uses only recorded, consistent geography: ["ZA"] 0ms
+ ✓ tests/v22-grouping.test.ts > uses only recorded, consistent geography: ["AU"] 0ms
+ ✓ tests/v22-grouping.test.ts > uses only recorded, consistent geography: ["AQ"] 0ms
+ ✓ tests/v22-grouping.test.ts > uses only recorded, consistent geography: [null] 0ms
+ ✓ tests/v22-grouping.test.ts > uses only recorded, consistent geography: ["ZZ"] 0ms
+ ✓ tests/v22-grouping.test.ts > uses only recorded, consistent geography: ["EE",null] 0ms
+ ✓ tests/v22-grouping.test.ts > uses only recorded, consistent geography: ["EE","FI"] 0ms
+ ✓ tests/v22-grouping.test.ts > maps all 250 countries once without inferring geography from language or story text 1ms
+ ✓ tests/v22-grouping.test.ts > orders ties deterministically, preserves estimated dates and bounds displayed headlines only 1ms
+ ✓ tests/v22-grouping.test.ts > omits unsafe links: javascript:alert(1) 0ms
+ ✓ tests/v22-grouping.test.ts > omits unsafe links: file:///secret 0ms
+ ✓ tests/v22-grouping.test.ts > omits unsafe links: https://user:pass@example.com 0ms
+ ✓ tests/v22-grouping.test.ts > omits unsafe links: invalid 0ms
+ ✓ tests/v22-grouping.test.ts > never returns invented empty coverage or truncated full-dataset counts 3ms
+ ✓ tests/v21-storage.test.ts > removes partial temporary bytes when a write runs out of disk space 12ms
+ ✓ tests/v21-storage.test.ts > purges old generated crash leftovers while preserving active temporary files 6ms
+ ✓ tests/v21-storage.test.ts > disables invalid optional narration paths without breaking core startup 3ms
+ ✓ tests/v10-geotags.test.ts > resolves actor and ambiguity: Estonia closes its border with Russia 9ms
+ ✓ tests/v10-geotags.test.ts > resolves actor and ambiguity: Russia closes its border with Estonia 1ms
+ ✓ tests/v10-geotags.test.ts > resolves actor and ambiguity: Eesti sulgeb piiri Venemaaga 1ms
+ ✓ tests/v10-geotags.test.ts > resolves actor and ambiguity: Venemaa süüdistab Eestit piiririkkumises 1ms
+ ✓ tests/v10-geotags.test.ts > resolves actor and ambiguity: Finland rejects Russia's border demands 1ms
+ ✓ tests/v10-geotags.test.ts > resolves actor and ambiguity: Ukraine accuses Russia of a missile attack 1ms
+ ✓ tests/v10-geotags.test.ts > resolves actor and ambiguity: Russia attacks Ukraine overnight 1ms
+ ✓ tests/v10-geotags.test.ts > resolves actor and ambiguity: Lithuania signs security agreement with Poland 0ms
+ ✓ tests/v10-geotags.test.ts > resolves actor and ambiguity: Latvia sends aid to Ukraine 0ms
+ ✓ tests/v10-geotags.test.ts > resolves actor and ambiguity: France warns Russia against escalation 1ms
+ ✓ tests/v10-geotags.test.ts > resolves actor and ambiguity: Germany condemns Russia's actions 0ms
+ ✓ tests/v10-geotags.test.ts > resolves actor and ambiguity: Sweden approves aid for Ukraine 0ms
+ ✓ tests/v10-geotags.test.ts > resolves actor and ambiguity: Norway announces new support for Finland 0ms
+ ✓ tests/v10-geotags.test.ts > resolves actor and ambiguity: Poland opens border crossing with Lithuania 0ms
+ ✓ tests/v10-geotags.test.ts > resolves actor and ambiguity: Moscow says Estonia must reopen its border 0ms
+ ✓ tests/v10-geotags.test.ts > resolves actor and ambiguity: Estonia rejects Moscow's demand to reopen border 0ms
+ ✓ tests/v10-geotags.test.ts > resolves actor and ambiguity: Tallinn says Moscow must explain the incident 1ms
+ ✓ tests/v10-geotags.test.ts > resolves actor and ambiguity: Washington says Moscow must respect Ukraine 1ms
+ ✓ tests/v10-geotags.test.ts > resolves actor and ambiguity: Denzel Washington wins a film award 1ms
+ ✓ tests/v10-geotags.test.ts > resolves actor and ambiguity: George Washington biography wins an award 1ms
+ ✓ tests/v10-geotags.test.ts > resolves actor and ambiguity: Kerry Washington stars in a new drama 1ms
+ ✓ tests/v10-geotags.test.ts > resolves actor and ambiguity: Booker T Washington museum opens 0ms
+ ✓ tests/v10-geotags.test.ts > resolves actor and ambiguity: Georgia's parliament meets in Tbilisi 1ms
+ ✓ tests/v10-geotags.test.ts > resolves actor and ambiguity: Georgia governor speaks in Atlanta 1ms
+ ✓ tests/v10-geotags.test.ts > resolves actor and ambiguity: Georgia Bulldogs win the football final 1ms
+ ✓ tests/v10-geotags.test.ts > resolves actor and ambiguity: Georgia closes border with Russia 1ms
+ ✓ tests/v10-geotags.test.ts > resolves actor and ambiguity: Michael Jordan opens a sports academy 1ms
+ ✓ tests/v10-geotags.test.ts > resolves actor and ambiguity: Jordan Peterson publishes a new book 0ms
+ ✓ tests/v10-geotags.test.ts > resolves actor and ambiguity: Jordan's king hosts a meeting in Amman 1ms
+ ✓ tests/v10-geotags.test.ts > resolves actor and ambiguity: Chad Smith announces a concert 1ms
+ ✓ tests/v10-geotags.test.ts > resolves actor and ambiguity: Chad's president speaks in N'Djamena 0ms
+ ✓ tests/v10-geotags.test.ts > resolves actor and ambiguity: Turkey raises rates in Ankara 1ms
+ ✓ tests/v10-geotags.test.ts > resolves actor and ambiguity: Roast turkey recipe for Thanksgiving 1ms
+ ✓ tests/v10-geotags.test.ts > resolves actor and ambiguity: Türkiye signs trade agreement with Estonia 0ms
+ ✓ tests/v10-geotags.test.ts > resolves actor and ambiguity: Congo receives international attention 1ms
+ ✓ tests/v10-geotags.test.ts > resolves actor and ambiguity: Democratic Republic of the Congo reports election results 0ms
+ ✓ tests/v10-geotags.test.ts > resolves actor and ambiguity: Republic of the Congo signs an agreement 0ms
+ ✓ tests/v10-geotags.test.ts > resolves actor and ambiguity: North Korea launches missile towards Japan 0ms
+ ✓ tests/v10-geotags.test.ts > resolves actor and ambiguity: South Korea approves aid for Ukraine 0ms
+ ✓ tests/v10-geotags.test.ts > resolves actor and ambiguity: Paris Texas opens a library 0ms
+ ✓ tests/v10-geotags.test.ts > resolves actor and ambiguity: London Ontario opens a railway station 0ms
+ ✓ tests/v10-geotags.test.ts > resolves actor and ambiguity: French fries recipe becomes popular 1ms
+ ✓ tests/v10-geotags.test.ts > resolves actor and ambiguity: German shepherd wins a dog show 0ms
+ ✓ tests/v10-geotags.test.ts > resolves actor and ambiguity: Research ship crosses the Indian Ocean 1ms
+ ✓ tests/v10-geotags.test.ts > resolves actor and ambiguity: Nigeria condemns attack in Niger 0ms
+ ✓ tests/v10-geotags.test.ts > does not let a summary capital override the headline actor 0ms
+ ✓ tests/v10-geotags.test.ts > uses a country centroid for capital metonyms and coordinates for literal places 0ms
+ ✓ tests/v10-signals.test.ts > keeps valid informational markets when adjacent rows contain malformed JSON or fields 13ms
+ ✓ tests/v10-signals.test.ts > rejects malformed, resolved and non-binary alternative markets independently 4ms
+ ✓ tests/v10-signals.test.ts > does not invent a future meeting from obsolete calendars or a non-policy meeting 6ms
+ ✓ tests/v10-mute-suggestions.test.ts > excludes recurring ET/EN/RU stopwords while retaining recurrent named entities 17ms
+ ✓ tests/v10-mute-suggestions.test.ts > requires three supporting articles, counts repeated mentions once and rejects ordinary initial capitals 1ms
+ ✓ tests/v10-mute-suggestions.test.ts > accepts known lower-case places and topics with Unicode word boundaries 0ms
+ ✓ tests/v12-rules.test.ts > validates the v12 fixture for 'get' '/me/feature-flags' 5ms
+ ✓ tests/v12-rules.test.ts > validates the v12 fixture for 'get' '/devices/:id/feature-flags' 1ms
+ ✓ tests/v12-rules.test.ts > validates the v12 fixture for 'get' '/admin/feature-flags/evaluate' 1ms
+ ✓ tests/v12-rules.test.ts > preserves defaults, fails unknown keys closed and respects disabled accounts 1ms
+ ✓ tests/v12-rules.test.ts > uses the most specific verified scope 0 1ms
+ ✓ tests/v12-rules.test.ts > uses the most specific verified scope 1 0ms
+ ✓ tests/v12-rules.test.ts > uses the most specific verified scope 2 0ms
+ ✓ tests/v12-rules.test.ts > uses the most specific verified scope 3 0ms
+ ✓ tests/v12-rules.test.ts > uses exact environment before wildcard at a scope without mixing other deployments 0ms
+ ✓ tests/v12-rules.test.ts > a global * kill switch overrides exact scoped enables and rollout 0ms
+ ✓ tests/v12-rules.test.ts > a global staging kill switch overrides exact scoped enables and rollout 0ms
+ ✓ tests/v12-rules.test.ts > implements the 0 percent rollout boundary 0ms
+ ✓ tests/v12-rules.test.ts > implements the 100 percent rollout boundary 0ms
+ ✓ tests/v12-rules.test.ts > assigns stable independent cohorts from subject ids without tracking identifiers 8ms
+ ✓ tests/v12-rules.test.ts > does not use rules for unrelated subjects 0ms
+ ✓ tests/v17-push-unit.test.ts > validates all new/changed fixture shapes and the current portable export 9ms
+ ✓ tests/v17-push-unit.test.ts > checks matching VAPID keys/contact and never enables mock sends 2ms
+ ✓ tests/v17-push-unit.test.ts > maps electricity to its documented opt-in 0ms
+ ✓ tests/v17-push-unit.test.ts > maps price to its documented opt-in 0ms
+ ✓ tests/v17-push-unit.test.ts > maps interconnector to its documented opt-in 0ms
+ ✓ tests/v17-push-unit.test.ts > maps forecast-price to its documented opt-in 0ms
+ ✓ tests/v17-push-unit.test.ts > maps automation to its documented opt-in 0ms
+ ✓ tests/v17-push-unit.test.ts > maps home-action to its documented opt-in 0ms
+ ✓ tests/v17-push-unit.test.ts > maps digest to its documented opt-in 0ms
+ ✓ tests/v17-push-unit.test.ts > maps household to its documented opt-in 0ms
+ ✓ tests/v17-push-unit.test.ts > maps reminder to its documented opt-in 0ms
+ ✓ tests/v17-push-unit.test.ts > maps parcel to its documented opt-in 0ms
+ ✓ tests/v17-push-unit.test.ts > maps calendar to its documented opt-in 0ms
+ ✓ tests/v17-push-unit.test.ts > maps transport to its documented opt-in 0ms
+ ✓ tests/v17-push-unit.test.ts > maps flight to its documented opt-in 0ms
+ ✓ tests/v17-push-unit.test.ts > maps train to its documented opt-in 0ms
+ ✓ tests/v17-push-unit.test.ts > maps breaking to its documented opt-in 0ms
+ ✓ tests/v17-push-unit.test.ts > maps layer to its documented opt-in 0ms
+ ✓ tests/v17-push-unit.test.ts > maps country to its documented opt-in 0ms
+ ✓ tests/v17-push-unit.test.ts > maps keyword to its documented opt-in 0ms
+ ✓ tests/v17-push-unit.test.ts > maps unknown to its documented opt-in 0ms
+ ✓ tests/v17-push-unit.test.ts > allows only documented HTTPS push hosts without credentials, fragments or custom ports 1ms
+ ✓ tests/v17-push-unit.test.ts > bounds Retry-After seconds/dates and handles invalid provider values 0ms
+ ✓ tests/v17-push-unit.test.ts > keeps bounded encrypted payload fields as original text with a controlled relative target 3ms
+ ✓ tests/outbound-deadline.test.ts > caps an attempted longer outbound timeout at eight seconds 6ms
+ ✓ tests/outbound-deadline.test.ts > keeps the timeout result when a provider resolves in its abort handler 1ms
+ ✓ tests/outbound-deadline.test.ts > clears the deadline after success and preserves immediate provider failures 2ms
+ ✓ tests/v21-wav.test.ts > parses the genuine float WAV and joins compatible data without arbitrary metadata 4ms
+ ✓ tests/v21-wav.test.ts > rejects a truncated WAV at 0 bytes 1ms
+ ✓ tests/v21-wav.test.ts > rejects a truncated WAV at 5 bytes 0ms
+ ✓ tests/v21-wav.test.ts > rejects a truncated WAV at 12 bytes 0ms
+ ✓ tests/v21-wav.test.ts > rejects a truncated WAV at 43 bytes 0ms
+ ✓ tests/v21-wav.test.ts > rejects corrupt WAV header field at 4 0ms
+ ✓ tests/v21-wav.test.ts > rejects corrupt WAV header field at 20 0ms
+ ✓ tests/v21-wav.test.ts > rejects corrupt WAV header field at 22 0ms
+ ✓ tests/v21-wav.test.ts > rejects corrupt WAV header field at 24 0ms
+ ✓ tests/v21-wav.test.ts > rejects corrupt WAV header field at 28 0ms
+ ✓ tests/v21-wav.test.ts > rejects corrupt WAV header field at 32 0ms
+ ✓ tests/v21-wav.test.ts > rejects corrupt WAV header field at 34 0ms
+ ✓ tests/v21-wav.test.ts > rejects incompatible format joining and empty audio 1ms
+ ✓ tests/v21-wav.test.ts > preserves complete sentences and never silently truncates a long script 1ms
+ ✓ tests/v10-cached-articles.test.ts > upgrades archived article shapes for reconnect and digest reads without inventing publication certainty 6ms
+ ✓ tests/v10-cached-articles.test.ts > walks nested cached envelopes while leaving unrelated data and current certainty intact 1ms
+ ✓ tests/availability-environment.test.ts > lists required invalid settings without exposing their values 4ms
+ ✓ tests/availability-environment.test.ts > disables optional forecast and SMTP settings instead of blocking startup 1ms
+ ✓ tests/availability-environment.test.ts > caps all configured HTTP deadlines at eight seconds 1ms
+ ✓ tests/admin-worker-overlap.test.ts > holds one admin tick during a stalled dependency and stops without queuing replacement work 5ms
+ ↓ tests/live-electricity.test.ts > fetches the historic Elering day and matches the dashboard CSV comparison
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/v3-providers.test.ts > verified real-provider adapters with deterministic wire responses > persists concurrent feed articles, status, caches and candles without competing SQLite writers
+Error: The data provider is unavailable. Please try again later.
+ ❯ fallback src/services/cache.ts:73:13
+     71|           stale: true,
+     72|         };
+     73|       throw new AppError(
+       |             ^
+     74|         503,
+     75|         'UPSTREAM_UNAVAILABLE',
+ ❯ src/services/cache.ts:105:14
+ ❯ tests/v3-providers.test.ts:118:32
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { status: 503, code: 'UPSTREAM_UNAVAILABLE' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 125 passed | 1 skipped (127)
+      Tests  1 failed | 1425 passed | 2 skipped (1428)
+   Start at  13:23:11
+   Duration  1030.71s (transform 7.26s, setup 32.51s, import 177.68s, tests 788.86s, environment 16ms)
+

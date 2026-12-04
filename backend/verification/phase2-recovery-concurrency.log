@@ -1,0 +1,8 @@
+C:\Users\radev\OneDrive\vsc projects\project\backend\.verification-tools\probe-sqlite-recovery-concurrency.mjs:12
+if(migrated.status!==0)throw new Error('Isolated migration failed');
+                             ^
+
+Error: Isolated migration failed
+    at <anonymous> (C:\Users\radev\OneDrive\vsc projects\project\backend\.verification-tools\probe-sqlite-recovery-concurrency.mjs:12:30)
+
+Node.js v24.21.0

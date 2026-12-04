@@ -1,4 +1,9 @@
 export const ADMIN_ERROR_TEXT: Record<string, readonly [string, string, string]> = {
+  STORY_PROJECTION_BUSY: [
+    'Uudiste uuendamine on hõivatud. Proovi peagi uuesti.',
+    'Story updates are busy. Retry shortly.',
+    'Обновление событий занято. Повторите попытку чуть позже.',
+  ],
   OFFICIAL_SOURCES_UNAVAILABLE: [
     'Ametlike väljaandjate olek pole ajutiselt saadaval.',
     'Official publisher status is temporarily unavailable.',

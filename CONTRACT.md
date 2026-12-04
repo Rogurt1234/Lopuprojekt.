@@ -1,5 +1,9 @@
 # Hommik API contract v24
 
+Operational clarification: existing JobRun.error remains string|null. It preserves AppError codes and now records verified Prisma engine codes as PRISMA_Pnnnn; unknown failures remain JOB_FAILED. Raw database messages, SQL, metadata and user values are never stored in that field. This adds no endpoint or response field.
+
+Story cluster merges and event synchronization share the existing cross-process story-clustering lease (180s). Contenders wait with backoff for at most30s; exhausted event/news updates fail503 STORY_PROJECTION_BUSY instead of reporting an incomplete refresh as successful. The public JSON shapes and route set are unchanged.
+
 ## Phase2.6: offline ranking evaluation (no new HTTP endpoint)
 
 The HTTP contract stays v24. The offline CLI accepts a strict version1 JSON manifest: {version:1,origin:"fixture"|"real",cases:[{id:string,asOf:ISO8601,candidates:[{id,sourceId,title,summary,publishedAt:ISO8601,firstSeenAt:ISO8601,category,topic:string|null,storyId:string|null,region?:"ee"|"world",normalizedUrl?:string|null,reEmittedAt?:ISO8601|null}],filters?:[{kind:"source"|"category"|"keyword",value:string}],labels?:Record<articleId,0|1|2|3>,loggedSlate?:string[],outcomes?:[{articleId,kind:"click"|"qr"|"skip",at:ISO8601}],observationComplete?:true}]}. No user/device/session ids or arbitrary extra properties are accepted. Candidate ids are unique per case; public candidates not available at asOf are excluded. Outcome/label fields are held out of ranking. Logged outcomes require a unique known slate and completed observation window, are limited to that slate and at most24hours after asOf, and deduplicate article+kind. Limits:16MiB input,100 cases,5000 candidates/case and100000 total candidates.

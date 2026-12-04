@@ -1,0 +1,105 @@
+{
+  "capturedAt": "2026-12-04T09:50:15.603Z",
+  "health": [
+    {
+      "port": 3001,
+      "status": 200,
+      "mode": "real",
+      "database": "ok",
+      "ready": true,
+      "jobsEnabled": true
+    },
+    {
+      "port": 3002,
+      "status": 200,
+      "mode": "real",
+      "database": "ok",
+      "ready": true,
+      "jobsEnabled": false
+    }
+  ],
+  "frontend": {
+    "files": 162,
+    "acceptedSha256": "9b762b5e9a1fc0a1cef92b673d197fbb8f3365f65c28b551d11033a823f00b03",
+    "matchesAcceptedSnapshot": true,
+    "changed": []
+  },
+  "runs": [
+    {
+      "name": "news",
+      "trigger": "cron",
+      "status": "success",
+      "startedAt": "2026-12-04T09:50:00.217Z",
+      "finishedAt": "2026-12-04T09:50:13.958Z",
+      "error": null
+    },
+    {
+      "name": "news",
+      "trigger": "startup",
+      "status": "failed",
+      "startedAt": "2026-12-04T09:46:37.444Z",
+      "finishedAt": "2026-12-04T09:46:50.822Z",
+      "error": "PRISMA_P2003"
+    },
+    {
+      "name": "news",
+      "trigger": "manual",
+      "status": "success",
+      "startedAt": "2026-12-04T09:44:36.696Z",
+      "finishedAt": "2026-12-04T09:44:48.488Z",
+      "error": null
+    },
+    {
+      "name": "news",
+      "trigger": "cron",
+      "status": "failed",
+      "startedAt": "2026-12-04T09:40:00.308Z",
+      "finishedAt": "2026-12-04T09:40:10.944Z",
+      "error": "JOB_FAILED"
+    },
+    {
+      "name": "news",
+      "trigger": "cron",
+      "status": "skipped",
+      "startedAt": "2026-12-04T09:30:00.211Z",
+      "finishedAt": "2026-12-04T09:30:00.211Z",
+      "error": "LEASE_HELD"
+    },
+    {
+      "name": "news",
+      "trigger": "startup",
+      "status": "skipped",
+      "startedAt": "2026-12-04T09:27:41.936Z",
+      "finishedAt": "2026-12-04T09:27:41.936Z",
+      "error": "LEASE_HELD"
+    },
+    {
+      "name": "news",
+      "trigger": "startup",
+      "status": "skipped",
+      "startedAt": "2026-12-04T09:25:05.671Z",
+      "finishedAt": "2026-12-04T09:25:05.671Z",
+      "error": "LEASE_HELD"
+    },
+    {
+      "name": "news",
+      "trigger": "cron",
+      "status": "skipped",
+      "startedAt": "2026-12-04T09:21:34.269Z",
+      "finishedAt": "2026-12-04T09:21:34.269Z",
+      "error": "LEASE_HELD"
+    }
+  ],
+  "fetches": [
+    {
+      "_count": 96,
+      "status": "success"
+    }
+  ],
+  "activeSources": 24,
+  "recentRealArticles": 265,
+  "latestRealArticle": {
+    "publishedAt": "2026-12-04T09:47:00.000Z",
+    "sourceId": "err-ru"
+  }
+}

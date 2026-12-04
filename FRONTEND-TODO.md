@@ -1,5 +1,7 @@
 # Hommik v24 frontend work
 
+Admin/jobs, P1: existing JobRun.error may contain PRISMA_Pnnnn for a verified database-engine failure, alongside existing application codes/JOB_FAILED. Render it as escaped diagnostic text; retain a localized generic failure explanation and retry status. No SQL, raw database message or user value is returned. Endpoints and response fields are unchanged.
+
 ## Ranking evaluation — Phase2.6, P1
 
 - News/display source preferences: canonical language editions share the publisher diversity cap; filtered views may have fewer items when no eligible alternative exists. Existing GET /news and show-less routes keep their shapes. Do not promise measured engagement improvement: the offline report separates fixture quality, observed aggregate counts and unavailable historical-slate replay. Expired policy cursors should restart pagination through the existing cursor-error flow. No evaluation upload or tracking UI is added.

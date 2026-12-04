@@ -1,0 +1,127 @@
+{
+  "capturedAt": "2026-12-04T10:02:50.762Z",
+  "contract": 24,
+  "newEndpoints": 0,
+  "newMigrations": 0,
+  "tests": {
+    "sqlite": {
+      "uniquePassed": 67,
+      "files": 10,
+      "broad": 66,
+      "focused": 2,
+      "overlap": 1
+    },
+    "postgresql": {
+      "uniquePassed": 67,
+      "files": 10,
+      "broad": 66,
+      "focused": 2,
+      "overlap": 1
+    }
+  },
+  "before": {
+    "reproducedForeignKeyFailure": true,
+    "log": "story-projection-before.log"
+  },
+  "typecheck": true,
+  "build": true,
+  "format": true,
+  "localizedErrors": 242,
+  "flags": 48,
+  "audit": {
+    "passed": 379,
+    "rows": 379,
+    "operations": 320,
+    "http500": 0
+  },
+  "frontend": {
+    "files": 162,
+    "acceptedSha256": "9b762b5e9a1fc0a1cef92b673d197fbb8f3365f65c28b551d11033a823f00b03",
+    "matchesAcceptedSnapshot": true,
+    "changed": []
+  },
+  "real": {
+    "activeSources": 24,
+    "fetches": [
+      {
+        "_count": 144,
+        "status": "success"
+      }
+    ],
+    "latestArticle": {
+      "publishedAt": "2026-12-04T09:57:00.000Z",
+      "sourceId": "dw"
+    },
+    "runs": [
+      {
+        "name": "news",
+        "trigger": "startup",
+        "status": "success",
+        "startedAt": "2026-12-04T10:00:16.937Z",
+        "finishedAt": "2026-12-04T10:00:33.525Z",
+        "error": null
+      },
+      {
+        "name": "news",
+        "trigger": "manual",
+        "status": "success",
+        "startedAt": "2026-12-04T09:58:22.220Z",
+        "finishedAt": "2026-12-04T09:58:34.574Z",
+        "error": null
+      },
+      {
+        "name": "news",
+        "trigger": "startup",
+        "status": "success",
+        "startedAt": "2026-12-04T09:53:09.454Z",
+        "finishedAt": "2026-12-04T09:53:26.493Z",
+        "error": null
+      },
+      {
+        "name": "news",
+        "trigger": "cron",
+        "status": "success",
+        "startedAt": "2026-12-04T09:50:00.217Z",
+        "finishedAt": "2026-12-04T09:50:13.958Z",
+        "error": null
+      },
+      {
+        "name": "news",
+        "trigger": "startup",
+        "status": "failed",
+        "startedAt": "2026-12-04T09:46:37.444Z",
+        "finishedAt": "2026-12-04T09:46:50.822Z",
+        "error": "PRISMA_P2003"
+      },
+      {
+        "name": "news",
+        "trigger": "manual",
+        "status": "success",
+        "startedAt": "2026-12-04T09:44:36.696Z",
+        "finishedAt": "2026-12-04T09:44:48.488Z",
+        "error": null
+      },
+      {
+        "name": "news",
+        "trigger": "cron",
+        "status": "failed",
+        "startedAt": "2026-12-04T09:40:00.308Z",
+        "finishedAt": "2026-12-04T09:40:10.944Z",
+        "error": "JOB_FAILED"
+      },
+      {
+        "name": "news",
+        "trigger": "cron",
+        "status": "skipped",
+        "startedAt": "2026-12-04T09:30:00.211Z",
+        "finishedAt": "2026-12-04T09:30:00.211Z",
+        "error": "LEASE_HELD"
+      }
+    ]
+  },
+  "limits": {
+    "leaseSeconds": 180,
+    "maxWaitSeconds": 30
+  },
+  "note": "No raw SQL/error text in the durable job code. Initial historical JOB_FAILED cause cannot be reconstructed; the later captured PRISMA_P2003 matches the reproduced projection/merge race."
+}

@@ -1,5 +1,6 @@
 import { databaseWrite } from '../db/write.js';
 import { db } from '../db/client.js';
+import { Prisma } from '@prisma/client';
 import { AppError } from '../lib/errors.js';
 
 import { acquireJobLease, renewJobLease, releaseJobLease } from './job-leases.js';
@@ -59,6 +60,12 @@ export async function recordUpstream(name: string, success: boolean) {
   }
 }
 const activeJobs = new Set<Promise<unknown>>();
+export function jobFailureCode(error: unknown) {
+  if (error instanceof AppError) return error.code;
+  return error instanceof Prisma.PrismaClientKnownRequestError && /^P\d{4}$/.test(error.code)
+    ? 'PRISMA_' + error.code
+    : 'JOB_FAILED';
+}
 export async function drainJobs() {
   await Promise.allSettled([...activeJobs]);
 }
@@ -132,7 +139,7 @@ async function runMonitoredJob<T>(
             status:
               error instanceof AppError && error.code === 'FEATURE_DISABLED' ? 'skipped' : 'failed',
             finishedAt: new Date(),
-            error: error instanceof AppError ? error.code : 'JOB_FAILED',
+            error: jobFailureCode(error),
           },
         }),
       );

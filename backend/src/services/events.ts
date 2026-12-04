@@ -16,6 +16,8 @@ import { classifyEditorial, canonicalCategory } from '../lib/news-categories.js'
 import { localizedPlace, type PlaceLanguage } from './place-names.js';
 import { getPreferences } from './preferences.js';
 import { visibleEventWhere } from './admin/curation.js';
+import { acquireStoryProjectionLease } from './story-projection-lease.js';
+import { releaseJobLease } from './job-leases.js';
 export function eventCategory(text: string, fallback: string) {
   return classifyEditorial({ title: text, sourceCategory: fallback }).category;
 }
@@ -131,158 +133,165 @@ export async function eventById(id: string, userId?: string, language: PlaceLang
 export async function synchronizeEvents(options: { emit?: boolean; backfill?: boolean } = {}) {
   await (await import('./flags/index.js')).assertFeatureRule('data.news', {});
   return singleFlight('events:synchronize', async () => {
-    const now = Date.now(),
-      cutoff = new Date(now - 48 * 3600_000);
-    const stories = await db.story.findMany({
-      where: { articles: { some: { publishedAt: { gte: cutoff }, source: { active: true } } } },
-      include: {
-        articles: {
-          where: { source: { active: true }, publishedAt: { gte: cutoff } },
-          include: { source: true },
-          orderBy: [{ publishedAt: 'desc' }, { id: 'desc' }],
+    const lease = await acquireStoryProjectionLease();
+    if (!lease)
+      throw new AppError(503, 'STORY_PROJECTION_BUSY', 'Story updates are busy; retry shortly.');
+    try {
+      const now = Date.now(),
+        cutoff = new Date(now - 48 * 3600_000);
+      const stories = await db.story.findMany({
+        where: { articles: { some: { publishedAt: { gte: cutoff }, source: { active: true } } } },
+        include: {
+          articles: {
+            where: { source: { active: true }, publishedAt: { gte: cutoff } },
+            include: { source: true },
+            orderBy: [{ publishedAt: 'desc' }, { id: 'desc' }],
+          },
         },
-      },
-    });
-    const valid: string[] = [];
-    const pending: {
-      values: Parameters<typeof db.worldEvent.upsert>[0]['create'];
-      previous: Awaited<ReturnType<typeof db.worldEvent.findUnique>>;
-      growth: number;
-    }[] = [];
-    for (const story of stories) {
-      const outlets = new Map<string, { firstSeenAt: Date; countryIso2: string | null }>();
-      const countryScores = new Map<string, number>();
-      for (const article of story.articles) {
-        const outlet = outletId(article.sourceId),
-          seen = options.backfill
-            ? new Date(Math.min(article.firstSeenAt.getTime(), article.publishedAt.getTime()))
-            : article.firstSeenAt,
-          old = outlets.get(outlet);
-        if (!old || seen < old.firstSeenAt)
-          outlets.set(outlet, { firstSeenAt: seen, countryIso2: article.source.countryIso2 });
-        for (const tag of countryTagsSchema.parse(article.countries))
-          countryScores.set(
-            tag.iso2,
-            (countryScores.get(tag.iso2) ?? 0) +
-              tag.confidence *
-                (tag.iso2 ===
-                (article.primaryCountry ?? countryTagsSchema.parse(article.countries)[0]?.iso2)
-                  ? 3
-                  : 1),
+      });
+      const valid: string[] = [];
+      const pending: {
+        values: Parameters<typeof db.worldEvent.upsert>[0]['create'];
+        previous: Awaited<ReturnType<typeof db.worldEvent.findUnique>>;
+        growth: number;
+      }[] = [];
+      for (const story of stories) {
+        const outlets = new Map<string, { firstSeenAt: Date; countryIso2: string | null }>();
+        const countryScores = new Map<string, number>();
+        for (const article of story.articles) {
+          const outlet = outletId(article.sourceId),
+            seen = options.backfill
+              ? new Date(Math.min(article.firstSeenAt.getTime(), article.publishedAt.getTime()))
+              : article.firstSeenAt,
+            old = outlets.get(outlet);
+          if (!old || seen < old.firstSeenAt)
+            outlets.set(outlet, { firstSeenAt: seen, countryIso2: article.source.countryIso2 });
+          for (const tag of countryTagsSchema.parse(article.countries))
+            countryScores.set(
+              tag.iso2,
+              (countryScores.get(tag.iso2) ?? 0) +
+                tag.confidence *
+                  (tag.iso2 ===
+                  (article.primaryCountry ?? countryTagsSchema.parse(article.countries)[0]?.iso2)
+                    ? 3
+                    : 1),
+            );
+        }
+        const primary = [...countryScores].sort(
+          (a, b) => b[1] - a[1] || a[0].localeCompare(b[0]),
+        )[0]?.[0];
+        const lead =
+          story.articles.find(
+            (article) =>
+              article.location !== null &&
+              countryTagsSchema.parse(article.countries)[0]?.iso2 === primary,
+          ) ?? story.articles.find((article) => article.location !== null);
+        if (outlets.size < 2 || !lead) continue;
+        valid.push(story.id);
+        for (const [outlet, observation] of outlets) {
+          await databaseWrite(() =>
+            db.eventOutlet.upsert({
+              where: { storyId_outletId: { storyId: story.id, outletId: outlet } },
+              create: { storyId: story.id, outletId: outlet, ...observation },
+              update: {},
+            }),
           );
-      }
-      const primary = [...countryScores].sort(
-        (a, b) => b[1] - a[1] || a[0].localeCompare(b[0]),
-      )[0]?.[0];
-      const lead =
-        story.articles.find(
-          (article) =>
-            article.location !== null &&
-            countryTagsSchema.parse(article.countries)[0]?.iso2 === primary,
-        ) ?? story.articles.find((article) => article.location !== null);
-      if (outlets.size < 2 || !lead) continue;
-      valid.push(story.id);
-      for (const [outlet, observation] of outlets) {
-        await databaseWrite(() =>
-          db.eventOutlet.upsert({
-            where: { storyId_outletId: { storyId: story.id, outletId: outlet } },
-            create: { storyId: story.id, outletId: outlet, ...observation },
-            update: {},
-          }),
-        );
-      }
-      const observations = (await db.eventOutlet.findMany({ where: { storyId: story.id } })).filter(
-        (row) => outlets.has(row.outletId),
-      );
-      const category = canonicalCategory(lead.category),
-        importance = importanceScore({
-          outlets: outlets.size,
-          newOutlets2h: observations.filter(
-            (row) => row.firstSeenAt.getTime() >= now - 2 * 3600_000,
-          ).length,
-          outletCountries: new Set(
-            observations.flatMap((row) => (row.countryIso2 ? [row.countryIso2] : [])),
-          ).size,
+        }
+        const observations = (
+          await db.eventOutlet.findMany({ where: { storyId: story.id } })
+        ).filter((row) => outlets.has(row.outletId));
+        const category = canonicalCategory(lead.category),
+          importance = importanceScore({
+            outlets: outlets.size,
+            newOutlets2h: observations.filter(
+              (row) => row.firstSeenAt.getTime() >= now - 2 * 3600_000,
+            ).length,
+            outletCountries: new Set(
+              observations.flatMap((row) => (row.countryIso2 ? [row.countryIso2] : [])),
+            ).size,
+            category,
+          });
+        const previous = await db.worldEvent.findUnique({ where: { id: story.id } }),
+          growth = observations.filter(
+            (row) => +row.firstSeenAt >= now - 3600000 && +row.firstSeenAt <= now,
+          ).length;
+        const largest = Math.max(...countryScores.values());
+        const countries = [...countryScores]
+          .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+          .map(([iso2, total]) => ({
+            iso2,
+            confidence: Math.min(0.99, Math.round((0.5 + (0.49 * total) / largest) * 100) / 100),
+          }));
+        const values = {
+          id: story.id,
+          storyId: story.id,
+          title: lead.title,
           category,
-        });
-      const previous = await db.worldEvent.findUnique({ where: { id: story.id } }),
-        growth = observations.filter(
-          (row) => +row.firstSeenAt >= now - 3600000 && +row.firstSeenAt <= now,
-        ).length;
-      const largest = Math.max(...countryScores.values());
-      const countries = [...countryScores]
-        .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-        .map(([iso2, total]) => ({
-          iso2,
-          confidence: Math.min(0.99, Math.round((0.5 + (0.49 * total) / largest) * 100) / 100),
-        }));
-      const values = {
-        id: story.id,
-        storyId: story.id,
-        title: lead.title,
-        category,
-        importance,
-        isBreaking: false,
-        location: locationSchema.parse(lead.location),
-        countries,
-        articleIds: story.articles.map((row) => row.id),
-        outletCount: outlets.size,
-        startedAt: new Date(
-          Math.min(
-            previous ? +previous.startedAt : Infinity,
-            ...story.articles.map((row) => row.publishedAt.getTime()),
+          importance,
+          isBreaking: false,
+          location: locationSchema.parse(lead.location),
+          countries,
+          articleIds: story.articles.map((row) => row.id),
+          outletCount: outlets.size,
+          startedAt: new Date(
+            Math.min(
+              previous ? +previous.startedAt : Infinity,
+              ...story.articles.map((row) => row.publishedAt.getTime()),
+            ),
           ),
-        ),
-        signature: '',
-      };
-      pending.push({ values, previous, growth });
-    }
-    const winners = breakingWinners(
-        pending.map((r) => ({
-          id: r.values.id,
-          importance: r.values.importance,
-          growth: r.growth,
-          startedAt: new Date(r.values.startedAt),
-        })),
-        now,
-      ),
-      changed: typeof pending = [];
-    await databaseWrite(() =>
-      db.$transaction(
-        async (tx) => {
-          for (const row of pending) {
-            const values = { ...row.values, isBreaking: winners.has(row.values.id) };
-            values.signature = createHash('sha256')
-              .update(JSON.stringify({ ...values, signature: undefined }))
-              .digest('hex');
-            if (row.previous?.signature === values.signature) continue;
-            await tx.worldEvent.upsert({
-              where: { id: values.id },
-              create: values,
-              update: { ...values, updatedAt: new Date() },
-            });
-            changed.push({ ...row, values });
-          }
-          await tx.worldEvent.updateMany({
-            where: { isBreaking: true, id: { notIn: [...winners] } },
-            data: { isBreaking: false },
-          });
-          await tx.worldEvent.deleteMany({
-            where: { startedAt: { gte: cutoff }, storyId: { notIn: valid } },
-          });
-        },
-        { timeout: 60000, maxWait: 30000 },
-      ),
-    );
-    if (options.emit)
-      for (const row of changed) {
-        const dto = await eventById(row.values.id);
-        await publishStream(
-          dto.isBreaking && !row.previous?.isBreaking ? 'event.breaking' : 'event.updated',
-          { event: dto, updatedAt: dto.updatedAt, stale: false },
-        );
+          signature: '',
+        };
+        pending.push({ values, previous, growth });
       }
-    return valid.length;
+      const winners = breakingWinners(
+          pending.map((r) => ({
+            id: r.values.id,
+            importance: r.values.importance,
+            growth: r.growth,
+            startedAt: new Date(r.values.startedAt),
+          })),
+          now,
+        ),
+        changed: typeof pending = [];
+      await databaseWrite(() =>
+        db.$transaction(
+          async (tx) => {
+            for (const row of pending) {
+              const values = { ...row.values, isBreaking: winners.has(row.values.id) };
+              values.signature = createHash('sha256')
+                .update(JSON.stringify({ ...values, signature: undefined }))
+                .digest('hex');
+              if (row.previous?.signature === values.signature) continue;
+              await tx.worldEvent.upsert({
+                where: { id: values.id },
+                create: values,
+                update: { ...values, updatedAt: new Date() },
+              });
+              changed.push({ ...row, values });
+            }
+            await tx.worldEvent.updateMany({
+              where: { isBreaking: true, id: { notIn: [...winners] } },
+              data: { isBreaking: false },
+            });
+            await tx.worldEvent.deleteMany({
+              where: { startedAt: { gte: cutoff }, storyId: { notIn: valid } },
+            });
+          },
+          { timeout: 60000, maxWait: 30000 },
+        ),
+      );
+      if (options.emit)
+        for (const row of changed) {
+          const dto = await eventById(row.values.id);
+          await publishStream(
+            dto.isBreaking && !row.previous?.isBreaking ? 'event.breaking' : 'event.updated',
+            { event: dto, updatedAt: dto.updatedAt, stale: false },
+          );
+        }
+      return valid.length;
+    } finally {
+      await releaseJobLease(lease);
+    }
   });
 }
 export async function getEvents(

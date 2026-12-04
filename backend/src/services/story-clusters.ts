@@ -4,12 +4,13 @@ import { databaseWrite } from '../db/write.js';
 import { singleFlight } from './cache.js';
 import { outletId } from './news-ranking.js';
 import { storyGroups } from '../lib/story-matching.js';
-import { acquireJobLease, releaseJobLease } from './job-leases.js';
+import { releaseJobLease } from './job-leases.js';
+import { acquireStoryProjectionLease } from './story-projection-lease.js';
 import { mergeDisplayStoryHistory } from './device-story-history.js';
 import { mergeCurations } from './admin/curation.js';
 export async function clusterStories(options: { now?: Date } = {}) {
   return singleFlight('story-clustering', async () => {
-    const lease = await acquireJobLease('story-clustering', 180000);
+    const lease = await acquireStoryProjectionLease();
     if (!lease) return { articles: 0, groups: 0, merged: 0, changed: false, skipped: true };
     try {
       const now = options.now ?? new Date(),

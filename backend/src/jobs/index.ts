@@ -79,7 +79,9 @@ export async function cleanup() {
 }
 export async function ingestNewsJob() {
   const results = await refreshNews(undefined, true);
-  await clusterStories();
+  const clustering = await clusterStories();
+  if (clustering.skipped)
+    throw new AppError(503, 'STORY_PROJECTION_BUSY', 'Story updates are busy; retry shortly.');
   await synchronizeEvents({ emit: true });
   await precomputeNewsRankings();
   await invalidateDeviceFeeds('news');

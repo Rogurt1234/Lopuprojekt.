@@ -2,9 +2,11 @@
 
 Updated: 4 December 2026, Europe/Tallinn. Branch: codex/night-run.
 
-## Current work — Phase2.4 extractive summaries
+## Current work — Phase2.4 headline-cohesion follow-up
 
-Coverage implementation/report committed as5ff4f51 after storage recovery; fresh SQLite74/4 and rebuild passed. Contract23 and exact fixtures are specified before implementation. Decision: deterministic TF-IDF/MMR over unchanged complete RSS sentences,2–3 distinct canonical outlets, explicit insufficient-text states, source offsets/links, bounded fair candidate sampling, strict current-content/origin/curation cache guards and generation-fenced agent7.2.9 transport. No model or new source is required. Native Argos acceptance can now be revisited with available storage; hosted narration still requires operator permission. No UI or outbound delivery is authorized.
+Initial SQLite129/6, PostgreSQL129/6, device68/65 files, type/build/format and real audit378/378 passed. A live-data spot-check nevertheless exposed a quality gap: one upstream story cluster had11 outlets but mixed different developments through background context. Preserve the initial audit/checks as \*-initial evidence. Contract/fixtures now specify rss-mmr-2 before code: only the latest article and direct headline matches can contribute quotations; otherwise explicitly report insufficient source text. Cache algorithm version changes prevent replay of the older selection. English fixture headlines share a clear event; ET/RU exact quotation tests remain separate. This does not claim semantic understanding or source verification. Requalify tests/audit before the item commit.
+
+The08:30 news job recorded partial upstream failures:15 feeds succeeded and7 failed; new ERR/Postimees/Delfi/DW articles were ingested. Source details and the live cluster check are in backend/verification/v23-feed-inspection.json. Investigate/reverify these alongside the next official-source step; cached real data remains available. No complete Phase2 gate or universal feed-health success is claimed.
 
 ## Current checkpoint — Phase2.3 backend complete
 
@@ -126,7 +128,7 @@ Phase1 item2 is committed as f7f25d4. In item3, ordinary RSS repeats between fet
 
 - Incident completion: done, fully qualified at b3771c2; report/evidence committed as559bbc2.
 - Phase1 foundations: all nine items done; interrupted-job follow-up complete; full SQLite/PostgreSQL/E2E/real-audit phase gate passed.
-- Phase2: items1-3 backend complete (Argos native acceptance pending after storage recovery; hosted narration permission absent). Items4-7 and the full phase gate follow.
+- Phase2: items1-3 complete; item4 headline-cohesion follow-up under qualification. Items5-7/full phase gate follow; native Argos acceptance and hosted speech permission remain pending.
 - Phases3-10: pending in the requested order.
 - Phase 11: pending after features, including the actual six-hour soak, broader performance/security/restore checks and documentation.
 - Backlog: pending after all phases. No speculative completion claims or placeholder implementations.

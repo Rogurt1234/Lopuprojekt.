@@ -4,7 +4,7 @@
 
 - Story detail, globe drawer and digest cards: GET /news/stories/:id/summary. Render2–3 exact source sentences with each original outlet name, source language, URL and article id. Keep the localized extraction/cross-language-limit notice; never label this verified truth, generated prose or a source reliability judgement. Source quotations can retain et/en/ru or another original language.
 - Display detail: agent7.2.9 own-device POST /devices/:id/story-summary with captured generation and {storyId}. Drop late ownership responses; no offline success/replay is promised. No UI code is supplied by the backend.
-- Handle insufficient-outlet/text states without inventing a summary; show the original coverage/headline links. Render stale/as-of and selectionTruncated transparently, plus feature503, missing/hidden404 and capacity503 states. These metadata states must not block other dashboard panels. Do not silently translate a quotation or change its attribution/UTF-16 source offsets.
+- Handle insufficient-outlet/text states without inventing a summary. Conservative headline matching can deliberately return insufficient text for broad topic clusters or headlines in different languages; show the original coverage/headline links. Render stale/as-of and selectionTruncated transparently, plus feature503, missing/hidden404 and capacity503 states. These metadata states must not block other dashboard panels. Do not silently translate a quotation or change its attribution/UTF-16 source offsets.
 
 ## Story/event coverage comparison — Phase2.3, P1
 

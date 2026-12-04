@@ -1,9 +1,9 @@
 {
   "summary": {
     "storyId": "fixture-summary-story",
-    "title": "Терминал открыт после проверки",
+    "title": "Tallinn harbour terminal reopens after Friday safety inspection",
     "mode": "extractive",
-    "algorithm": "rss-mmr-1",
+    "algorithm": "rss-mmr-2",
     "outletCount": 3,
     "candidateOutlets": 3,
     "selectedOutlets": 3,
@@ -14,11 +14,11 @@
         "sourceId": "fixture-summary-a",
         "sourceName": "Näidisväljaanne A",
         "url": "https://example.invalid/summary-0",
-        "language": "et",
+        "language": "en",
         "publishedAt": "2026-12-04T08:00:00.000Z",
-        "text": "Sadama reisiterminal avati reedel pärast hommikust ohutuskontrolli.",
+        "text": "The harbour opened three sheltered waiting rooms after the safety inspection.",
         "start": 0,
-        "end": 67
+        "end": 77
       },
       {
         "articleId": "fixture-summary-b",
@@ -28,9 +28,9 @@
         "url": "https://example.invalid/summary-1",
         "language": "en",
         "publishedAt": "2026-12-04T08:01:00.000Z",
-        "text": "Ferry services resumed on Friday after the harbour safety inspection.",
+        "text": "Ferry passengers were asked to check revised departure times before travelling.",
         "start": 0,
-        "end": 69
+        "end": 79
       },
       {
         "articleId": "fixture-summary-c",
@@ -38,14 +38,14 @@
         "sourceId": "fixture-summary-c",
         "sourceName": "Пример издания В",
         "url": "https://example.invalid/summary-2",
-        "language": "ru",
+        "language": "en",
         "publishedAt": "2026-12-04T08:02:00.000Z",
-        "text": "Порт открыл пассажирский терминал в пятницу после проверки безопасности.",
+        "text": "Inspectors checked the northern pier and found no damage to its concrete supports.",
         "start": 0,
-        "end": 72
+        "end": 82
       }
     ],
-    "text": "Sadama reisiterminal avati reedel pärast hommikust ohutuskontrolli. Ferry services resumed on Friday after the harbour safety inspection. Порт открыл пассажирский терминал в пятницу после проверки безопасности.",
+    "text": "The harbour opened three sheltered waiting rooms after the safety inspection. Ferry passengers were asked to check revised departure times before travelling. Inspectors checked the northern pier and found no damage to its concrete supports.",
     "available": true,
     "reason": null,
     "selectionTruncated": false,
@@ -59,9 +59,9 @@
   },
   "device": {
     "storyId": "fixture-summary-story",
-    "title": "Терминал открыт после проверки",
+    "title": "Tallinn harbour terminal reopens after Friday safety inspection",
     "mode": "extractive",
-    "algorithm": "rss-mmr-1",
+    "algorithm": "rss-mmr-2",
     "outletCount": 3,
     "candidateOutlets": 3,
     "selectedOutlets": 3,
@@ -72,11 +72,11 @@
         "sourceId": "fixture-summary-a",
         "sourceName": "Näidisväljaanne A",
         "url": "https://example.invalid/summary-0",
-        "language": "et",
+        "language": "en",
         "publishedAt": "2026-12-04T08:00:00.000Z",
-        "text": "Sadama reisiterminal avati reedel pärast hommikust ohutuskontrolli.",
+        "text": "The harbour opened three sheltered waiting rooms after the safety inspection.",
         "start": 0,
-        "end": 67
+        "end": 77
       },
       {
         "articleId": "fixture-summary-b",
@@ -86,9 +86,9 @@
         "url": "https://example.invalid/summary-1",
         "language": "en",
         "publishedAt": "2026-12-04T08:01:00.000Z",
-        "text": "Ferry services resumed on Friday after the harbour safety inspection.",
+        "text": "Ferry passengers were asked to check revised departure times before travelling.",
         "start": 0,
-        "end": 69
+        "end": 79
       },
       {
         "articleId": "fixture-summary-c",
@@ -96,14 +96,14 @@
         "sourceId": "fixture-summary-c",
         "sourceName": "Пример издания В",
         "url": "https://example.invalid/summary-2",
-        "language": "ru",
+        "language": "en",
         "publishedAt": "2026-12-04T08:02:00.000Z",
-        "text": "Порт открыл пассажирский терминал в пятницу после проверки безопасности.",
+        "text": "Inspectors checked the northern pier and found no damage to its concrete supports.",
         "start": 0,
-        "end": 72
+        "end": 82
       }
     ],
-    "text": "Sadama reisiterminal avati reedel pärast hommikust ohutuskontrolli. Ferry services resumed on Friday after the harbour safety inspection. Порт открыл пассажирский терминал в пятницу после проверки безопасности.",
+    "text": "The harbour opened three sheltered waiting rooms after the safety inspection. Ferry passengers were asked to check revised departure times before travelling. Inspectors checked the northern pier and found no damage to its concrete supports.",
     "available": true,
     "reason": null,
     "selectionTruncated": false,
@@ -121,9 +121,9 @@
   },
   "insufficientOutlets": {
     "storyId": "fixture-summary-story",
-    "title": "Терминал открыт после проверки",
+    "title": "Tallinn harbour terminal reopens after Friday safety inspection",
     "mode": "extractive",
-    "algorithm": "rss-mmr-1",
+    "algorithm": "rss-mmr-2",
     "outletCount": 2,
     "candidateOutlets": 2,
     "selectedOutlets": 0,
@@ -142,9 +142,9 @@
   },
   "insufficientText": {
     "storyId": "fixture-summary-story",
-    "title": "Терминал открыт после проверки",
+    "title": "Tallinn harbour terminal reopens after Friday safety inspection",
     "mode": "extractive",
-    "algorithm": "rss-mmr-1",
+    "algorithm": "rss-mmr-2",
     "outletCount": 3,
     "candidateOutlets": 1,
     "selectedOutlets": 0,
@@ -163,9 +163,9 @@
   },
   "stale": {
     "storyId": "fixture-summary-story",
-    "title": "Терминал открыт после проверки",
+    "title": "Tallinn harbour terminal reopens after Friday safety inspection",
     "mode": "extractive",
-    "algorithm": "rss-mmr-1",
+    "algorithm": "rss-mmr-2",
     "outletCount": 3,
     "candidateOutlets": 3,
     "selectedOutlets": 3,
@@ -176,11 +176,11 @@
         "sourceId": "fixture-summary-a",
         "sourceName": "Näidisväljaanne A",
         "url": "https://example.invalid/summary-0",
-        "language": "et",
+        "language": "en",
         "publishedAt": "2026-12-04T08:00:00.000Z",
-        "text": "Sadama reisiterminal avati reedel pärast hommikust ohutuskontrolli.",
+        "text": "The harbour opened three sheltered waiting rooms after the safety inspection.",
         "start": 0,
-        "end": 67
+        "end": 77
       },
       {
         "articleId": "fixture-summary-b",
@@ -190,9 +190,9 @@
         "url": "https://example.invalid/summary-1",
         "language": "en",
         "publishedAt": "2026-12-04T08:01:00.000Z",
-        "text": "Ferry services resumed on Friday after the harbour safety inspection.",
+        "text": "Ferry passengers were asked to check revised departure times before travelling.",
         "start": 0,
-        "end": 69
+        "end": 79
       },
       {
         "articleId": "fixture-summary-c",
@@ -200,14 +200,14 @@
         "sourceId": "fixture-summary-c",
         "sourceName": "Пример издания В",
         "url": "https://example.invalid/summary-2",
-        "language": "ru",
+        "language": "en",
         "publishedAt": "2026-12-04T08:02:00.000Z",
-        "text": "Порт открыл пассажирский терминал в пятницу после проверки безопасности.",
+        "text": "Inspectors checked the northern pier and found no damage to its concrete supports.",
         "start": 0,
-        "end": 72
+        "end": 82
       }
     ],
-    "text": "Sadama reisiterminal avati reedel pärast hommikust ohutuskontrolli. Ferry services resumed on Friday after the harbour safety inspection. Порт открыл пассажирский терминал в пятницу после проверки безопасности.",
+    "text": "The harbour opened three sheltered waiting rooms after the safety inspection. Ferry passengers were asked to check revised departure times before travelling. Inspectors checked the northern pier and found no damage to its concrete supports.",
     "available": true,
     "reason": null,
     "selectionTruncated": false,
@@ -224,31 +224,31 @@
       "id": "fixture-summary-a",
       "sourceId": "fixture-summary-a",
       "sourceName": "Näidisväljaanne A",
-      "language": "et",
-      "title": "Reisiterminal avati pärast kontrolli",
+      "language": "en",
+      "title": "Tallinn harbour terminal reopens after Friday safety inspection",
       "url": "https://example.invalid/summary-0",
       "publishedAt": "2026-12-04T08:00:00.000Z",
-      "summary": "Sadama reisiterminal avati reedel pärast hommikust ohutuskontrolli."
+      "summary": "The harbour opened three sheltered waiting rooms after the safety inspection."
     },
     {
       "id": "fixture-summary-b",
       "sourceId": "fixture-summary-b",
       "sourceName": "Example outlet B",
       "language": "en",
-      "title": "Ferries resume after inspection",
+      "title": "Tallinn harbour terminal reopens after Friday safety inspection",
       "url": "https://example.invalid/summary-1",
       "publishedAt": "2026-12-04T08:01:00.000Z",
-      "summary": "Ferry services resumed on Friday after the harbour safety inspection."
+      "summary": "Ferry passengers were asked to check revised departure times before travelling."
     },
     {
       "id": "fixture-summary-c",
       "sourceId": "fixture-summary-c",
       "sourceName": "Пример издания В",
-      "language": "ru",
-      "title": "Терминал открыт после проверки",
+      "language": "en",
+      "title": "Tallinn harbour terminal reopens after Friday safety inspection",
       "url": "https://example.invalid/summary-2",
       "publishedAt": "2026-12-04T08:02:00.000Z",
-      "summary": "Порт открыл пассажирский терминал в пятницу после проверки безопасности."
+      "summary": "Inspectors checked the northern pier and found no damage to its concrete supports."
     }
   ]
 }

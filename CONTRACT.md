@@ -15,7 +15,7 @@ SummarySentence = {
  language:string|null,publishedAt:ISO8601,text:string,start:integer>=0,end:integer>0
 };
 StorySummaryResponse = {
- storyId:string,title:string,mode:"extractive",algorithm:"rss-mmr-1",
+ storyId:string,title:string,mode:"extractive",algorithm:"rss-mmr-2",
  outletCount:integer,candidateOutlets:integer,selectedOutlets:integer,
  sentences:SummarySentence[],text:string,available:boolean,
  reason:null|"INSUFFICIENT_OUTLETS"|"INSUFFICIENT_SOURCE_TEXT",
@@ -26,6 +26,8 @@ StorySummaryResponse = {
 Each text is an exact substring of its current stored Article.summary: start/end are JavaScript UTF-16 offsets, end exclusive. No punctuation, prefix, ellipsis, translation or inferred fact is added. Sentences retain their source language; Text3 localizes the explanation/notice only. Root text is exactly sentences.map(text).join(" "), in publication/article-id/offset order. URLs are original validated HTTP(S) links. Root title is the latest eligible article title, as in coverage. No source/party reliability, independence or political score is exposed.
 
 outletCount counts eligible distinct canonical outlets, even if some have no usable summary. candidateOutlets counts outlets with at least one usable complete RSS sentence. available:true requires at least3 cluster outlets and2–3 selected sentences from distinct outlets; selectedOutlets equals the sentence count. With fewer3 cluster outlets, return200/available:false/INSUFFICIENT_OUTLETS. With insufficient usable/non-redundant text from at least2 outlets, return200/available:false/INSUFFICIENT_SOURCE_TEXT. Both unavailable states have selectedOutlets:0, sentences:[], text:"". The API never invents a fallback multi-source summary.
+
+A live-data check found an upstream cluster joining different developments through shared background context. Algorithm rss-mmr-2 therefore admits sentence candidates only from the latest eligible article and articles whose headlines directly match that latest headline under the existing conservative event-signature matcher; summary/background text cannot create this link. This prevents a transitive topic cluster from producing a misleading multi-source narrative. Original outletCount still describes the full stored cluster; candidateOutlets describes this narrower usable cohort. If fewer2 qualifying outlets have usable text, return INSUFFICIENT_SOURCE_TEXT. Cross-language headlines with no lexical event match may deliberately be unavailable; no translation/model is used to infer agreement. This is a conservative filter, not factual verification. Its algorithm/cache key changed so earlier unqualified cached selections cannot be served.
 
 Selection uses deterministic language-aware sentence boundaries, et/en/ru stopword removal, TF-IDF vectors and maximal marginal relevance (lambda0.7). The relevance centroid gives equal weight to outlets; one canonical outlet contributes at most one selected sentence. Near-duplicate sentences are excluded. This is lexical redundancy reduction, not multilingual semantic understanding or factual verification; cross-language paraphrases can repeat facts. Text is quoted from RSS, whose claims can be wrong or incomplete. Complete sentences are40–500characters with at least6 word/number tokens; obvious read-more/subscription boilerplate, markup and ellipsis-truncated endings are omitted. No body text is retrieved.
 

@@ -1,4 +1,11 @@
-# Hommik v24 frontend work
+# Hommik v25 frontend work
+
+## Classifier review and accuracy — Phase2.7, P1
+
+- Admin/feedback: keep using the existing report-label endpoint with the stored article id. Review both mistaken reports and reports where the existing category/country was correct; the latter supply held-out controls. Private comments are not training text. No raw-data/model upload form is provided.
+- Admin/classifiers: GET /admin/classifiers/status shows separate category/location availability, current version, sample counts, notices and weekly schedule. Insufficient data/controls means static rules continue. Respect stale snapshots and independent flag states; missing metrics stay unavailable.
+- Accuracy history: GET /admin/classifiers/accuracy with kind/date/cursor filters shows denominators, baseline/candidate accuracy, changed/corrected/regressed counts and deployment decision. Label these as reviewed-feedback metrics, never general-news accuracy or outlet/party ratings. Location measures primary-country correctness, not a city/geolocation accuracy claim.
+- Evaluate/train controls: POST /admin/classifiers/retrain defaults to {mode:"evaluate"}; poll existing admin job-request/history routes. Evaluate does not activate. Explicit train can activate only after the backend gates pass. Render localized reasonText/decisionText and keep optional failures separate from working news. No device UI/agent change is needed.
 
 Admin/jobs, P1: existing JobRun.error may contain PRISMA_Pnnnn for a verified database-engine failure, alongside existing application codes/JOB_FAILED. Render it as escaped diagnostic text; retain a localized generic failure explanation and retry status. No SQL, raw database message or user value is returned. Endpoints and response fields are unchanged.
 

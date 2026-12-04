@@ -4,6 +4,10 @@ Latest accepted backend audit:379/379 across320 operations. Phase2 items1–6 ba
 
 Updated: 4 December 2026, Europe/Tallinn. Branch: codex/night-run.
 
+## Current work — Phase2.7 classifier loop specification
+
+News projection fix committed as8e12209. Contract25 and exact mock fixtures are being specified before implementation: admin status/history plus audited evaluate/train queue; weekly conservative context-rule learning from reviewed public snapshots only, group-held-out metrics and strict activation gates. Private comments/actors/engagement are excluded. Missing labels/controls stays explicitly unavailable with static classifiers retained; no population-accuracy claim. Relational lineage, matching origins, visibility and baseline-version fences protect active use. No new upstream, key, paid service, UI/agent code or recipient action. After this final content item, run the full Phase2 SQL/PG/E2E/device/Python/audit gate.
+
 ## Current checkpoint — news projection race fixed
 
 The11:40 cron's generic JOB_FAILED was not reproducible on a monitored rerun. Safe durable Prisma codes then exposed PRISMA_P2003 at startup. A deterministic real-DB regression reproduced an eventOutlet foreign-key failure when clustering deleted a story during event synchronization's earlier snapshot. Both now share the existing cross-process projection lease with30s bounded waiting/180s validity and finally release; incomplete busy refreshes are explicit. Unknown errors remain JOB_FAILED and no SQL/user text enters the job code. [Report](backend/STORY_PROJECTION_NOTES.md).

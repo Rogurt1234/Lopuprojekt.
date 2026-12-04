@@ -1,4 +1,49 @@
-# Hommik API contract v24
+# Hommik API contract v25
+
+## Phase2.7: reviewed-feedback classifier loop (specified first)
+
+Three new admin-only endpoints use the existing verified-admin authentication, audited write queue, JSON error envelope and updatedAt/stale metadata. No Article, device, digest, saved-news or privacy-export response shape changes. No frontend or agent code is added.
+
+```ts
+ClassifierKind = "category"|"location";
+ClassifierReason = "INSUFFICIENT_LABELS"|"INSUFFICIENT_CONTROLS"|"NO_VALID_MODEL"|"NOT_TRAINED"|
+ "LABELS_CHANGED"|"BASELINE_CHANGED"|"FEATURE_DISABLED"|"FLAGS_UNAVAILABLE"|"DATA_UNAVAILABLE";
+ClassifierModelStatus = {kind:ClassifierKind,available:boolean,reason:ClassifierReason|null,reasonText:Text3|null,
+ version:string|null,ruleCount:integer,trainedAt:ISO8601|null,
+ accuracy:{baseline:number,candidate:number,samples:integer}|null};
+ClassifierStatus = {enabled:boolean,available:boolean,reason:ClassifierReason|null,reasonText:Text3|null,
+ models:ClassifierModelStatus[],data:{reviewed:integer,scanned:integer,current:integer,truncated:boolean},
+ schedule:{cron:"0 4 * * 1",timezone:"Europe/Tallinn",
+ lastRun:{status:string,startedAt:ISO8601,finishedAt:ISO8601|null,error:string|null}|null},
+ notice:Text3,updatedAt:ISO8601,stale:boolean};
+ClassifierDecision = "INSUFFICIENT_LABELS"|"INSUFFICIENT_CONTROLS"|"NO_RULES"|"NO_IMPROVEMENT"|
+ "REGRESSION"|"WOULD_ACTIVATE"|"ACTIVATED"|"UNCHANGED"|"LABELS_CHANGED";
+ClassifierEvaluation = {id:string,kind:ClassifierKind,mode:"evaluate"|"train",
+ status:"evaluated"|"activated"|"retained"|"rejected"|"insufficient_data",
+ decision:ClassifierDecision,decisionText:Text3,modelVersion:string|null,createdAt:ISO8601,
+ trainingSamples:integer,evaluationSamples:integer,trainingGroups:integer,evaluationGroups:integer,
+ controlSamples:integer,baselineAccuracy:number|null,candidateAccuracy:number|null,coverage:number|null,
+ changedPredictions:integer,improvedPredictions:integer,regressedPredictions:integer,ruleCount:integer,corpusHash:string};
+GET /admin/classifiers/status  // no query → ClassifierStatus, models always category then location
+GET /admin/classifiers/accuracy?kind=category|location&from=YYYY-MM-DD&to=YYYY-MM-DD&cursor=&limit=20
+ → {evaluations:ClassifierEvaluation[],nextCursor:string|null,notice:Text3,updatedAt:ISO8601,stale:boolean}
+POST /admin/classifiers/retrain {mode?:"evaluate"|"train"} // default evaluate; empty object allowed
+ → 202 {request:AdminJobRequest,updatedAt:ISO8601,stale:boolean}
+```
+
+Fractions are finite0..1, counts nonnegative integers and corpusHash is64 lowercase hexadecimal characters. Accuracy pagination is descending createdAt/id with an opaque cursor, limit1..50 (default20), optional inclusive date range up to366days and strict unknown-query rejection. Status/history remain readable when ingestion/training flags are off. Their metadata caches are60seconds fresh with matching-real stale fallback at most24hours after reload failure; pause decisions remain outside shared caches. These operational snapshots never authorize model use during an unavailable lineage check. A full database outage still returns the standard503. CLASSIFIER_STATUS_UNAVAILABLE is the safe cold-status error; no SQL/private feedback text is exposed.
+
+POST evaluate queues classifier-evaluation; train queues classifier-training. Both use the existing audited AdminJobRequest shape/queue and job history. Evaluation stores actual candidate metrics but never activates a model; this is also the positive audit path. Training may activate only after all quality gates pass. Disabled news or the new global ingestion/training switch data.classifier-learning returns the existing503 FEATURE_DISABLED/FLAGS_UNAVAILABLE behavior; a later pause is checked again by the worker. The weekly0 4 \* \* 1 Europe/Tallinn job runs training. No email, push, physical command or external model/provider is involved.
+
+Training uses only admin-approved ClassifierExample snapshots tied to visible matching-origin stored public RSS articles. Report comments, user/device ids, private context and raw engagement are excluded. At most the latest2000 reviewed examples are scanned, with scanned/current/reviewed counts and truncation explicit. New training rejects changed source snapshots, cleared/replaced labels, inactive/hidden/deleted sources/articles and mismatched origins. Stored story id (otherwise content hash) groups keep repeated reports together; chronological group splitting holds out the newest quarter. This cannot identify every unclustered paraphrase, which remains a limitation. Labels/outcomes from held-out groups never enter rule generation.
+
+The feedback-rules-1 learner proposes bounded normalized two/three-word context rules in et/en/ru. A rule needs support from at least3 distinct training groups and purity≥0.9. Classification requires corroborating rules for one label and preserves confident static predictions. Location rules can only reorder countries already detected by the gazetteer; any changed primary location uses that country's stored reference centroid, never an invented coordinate. It does not learn arbitrary locations from report text or claim city-level improvement. Baseline static category/geotag functions remain independently usable.
+
+Per kind, activation requires≥24 training examples,≥8 held-out examples,≥2 already-correct baseline controls,≥3 improved held-out predictions, at least5 percentage points better accuracy and zero regressions on held-out examples that the baseline got right. Insufficient/non-improving candidates remain explicitly inactive; a valid prior model can be retained. These are measurements on reviewed feedback, whose selection bias prevents a population-accuracy claim. Original RSS feed-category annotations are not stored; available source section/URL and the frozen text define the documented baseline input. Training/version metrics are retained52weeks.
+
+Models, evaluation history, relational example lineage and optional article-classification provenance are durable DB data. Active use rechecks the approved label snapshot identities/hashes, article visibility/origin and baseline policy version; deleted/replaced labels or deleted/hidden articles make the model unavailable and ingestion falls back to the existing static rules. Historical public text corrections do not rewrite old evaluation metrics. No reporter/comment is embedded in model payloads. Erasure cascades remove example lineage; stale operational status is never a substitute for live model eligibility. Real mode never reads fixture model/history rows, including under tests. Mock loaders require explicit non-production mock mode. No new personal export group or public model-weight endpoint is introduced.
+
+Exact initial/empty-data mock fixtures: backend/src/mocks/data/v25-classifiers.json. No production accuracy or training examples are fabricated. Frontend handoffs are in FRONTEND-TODO.md.
 
 Operational clarification: existing JobRun.error remains string|null. It preserves AppError codes and now records verified Prisma engine codes as PRISMA_Pnnnn; unknown failures remain JOB_FAILED. Raw database messages, SQL, metadata and user values are never stored in that field. This adds no endpoint or response field.
 

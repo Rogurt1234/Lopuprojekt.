@@ -1,0 +1,22 @@
+✔ malformed optional forecast configuration does not fail the launcher (19.3764ms)
+✔ disabled forecast ignores its otherwise invalid URL (2.2874ms)
+✔ unknown services fail before probing another service (1.3265ms)
+✔ only reuses a compatible backend (151.9292ms)
+✔ reuses a backend while its bounded dependency checks are slow (1727.1028ms)
+✔ an occupied optional forecast port does not fail other services (31.8281ms)
+C:\Users\radev\OneDrive\vsc projects\project\backend\.test-launcher-q7XDcY\forecast\.venv\Scripts\python.exe: No module named uvicorn
+✔ missing forecast environment and a crashing predictor stay optional (512.8802ms)
+Looking in links: c:\Users\radev\AppData\Local\Temp\tmp1l1la5_a
+Processing C:\Users\radev\AppData\Local\Temp\tmp1l1la5_a\pip-26.3-py3-none-any.whl
+Installing collected packages: pip
+Successfully installed pip-26.3
+✔ bootstraps an actual pip-less virtual environment without a network (13330.2217ms)
+✔ reports a missing Python executable (2.1258ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13505.7442

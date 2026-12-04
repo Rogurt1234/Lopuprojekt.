@@ -1,0 +1,239 @@
+{
+  "capturedAt": "2026-12-04T12:03:04.374Z",
+  "phase": 2,
+  "contract": 25,
+  "commits": {
+    "classifier": "399ff47",
+    "apiAssertions": "7d2be8c",
+    "rankingProtocol": "aa33caa",
+    "raceFixes": "9f53505",
+    "backgroundTest": "4cdb998"
+  },
+  "migrations": 41,
+  "flags": 49,
+  "agent": "7.2.9",
+  "export": {
+    "version": 19,
+    "groups": 57
+  },
+  "digest": 10,
+  "tests": {
+    "sqlite": {
+      "passed": 1426,
+      "skipped": 2,
+      "passedFiles": 126,
+      "skippedFiles": 1,
+      "totalFiles": 127,
+      "seconds": 1039.13
+    },
+    "postgresql": {
+      "passed": 1426,
+      "skipped": 2,
+      "passedFiles": 125,
+      "skippedFiles": 2,
+      "totalFiles": 127,
+      "seconds": 827.95
+    },
+    "browser": {
+      "passed": 4,
+      "flaky": 0
+    },
+    "device": {
+      "passed": 68,
+      "checkedFiles": 65
+    },
+    "forecast": {
+      "passed": 19,
+      "warnings": 1
+    },
+    "nativeTranslation": {
+      "passed": 21,
+      "warnings": 1
+    },
+    "launcher": {
+      "passed": 9
+    }
+  },
+  "audit": {
+    "rows": 382,
+    "passed": 382,
+    "failed": 0,
+    "operations": 323,
+    "http500": 0
+  },
+  "typecheck": true,
+  "build": true,
+  "format": true,
+  "localizedErrors": 244,
+  "curl": {
+    "operations": 323,
+    "syntax": true,
+    "argv": true,
+    "networkRequests": 0,
+    "qualification": "Existing v25-checks.json; route/example source unchanged by serving/test corrections"
+  },
+  "frontend": {
+    "source": "current owner working tree, copied without edits",
+    "files": 162,
+    "sha256": "9b762b5e9a1fc0a1cef92b673d197fbb8f3365f65c28b551d11033a823f00b03",
+    "currentSourceMatches": true
+  },
+  "real": {
+    "ready": true,
+    "jobsEnabled": true,
+    "reviewedLabels": 0,
+    "activeModels": 0,
+    "accuracy": [
+      {
+        "kind": "category",
+        "accuracy": null,
+        "reason": "INSUFFICIENT_LABELS"
+      },
+      {
+        "kind": "location",
+        "accuracy": null,
+        "reason": "INSUFFICIENT_LABELS"
+      }
+    ]
+  },
+  "readinessObservation": {
+    "samples": 40,
+    "failed": 0,
+    "startedAt": "2026-12-04T11:45:30.351Z",
+    "finishedAt": "2026-12-04T11:55:30.362Z",
+    "isPhase11Soak": false
+  },
+  "limitations": [
+    "The old live SQLite child stalled; its initiating query and watcher restart cause remain unproven. Current recovery/cron/observation do not establish that root cause.",
+    "Hosted narration permission, commercial model/content rights, Docker and physical/browser delivery acceptance remain owner needs.",
+    "Real reviewed classifier labels and historical ranking engagement are absent; no invented accuracy or engagement lift.",
+    "Six-hour soak/load/security/restore work remains Phase11 after the remaining features."
+  ],
+  "artifacts": [
+    {
+      "file": "phase2-qualified-sqlite.log",
+      "bytes": 170166,
+      "sha256": "16b1dc8b85cdd42aba3e05e71e173ec5828e03496272e95fe05c042bd1351180"
+    },
+    {
+      "file": "phase2-qualified-postgresql.log",
+      "bytes": 170418,
+      "sha256": "a3f81743c57287ff5864252444a6861d667ef963ea393aef92d82f378a31c62d"
+    },
+    {
+      "file": "phase2-device-tests.log",
+      "bytes": 6687,
+      "sha256": "8c93c16cf6dd8664a7dcef30edfa344702ce260af3ab623a1f5f21fb33813c2d"
+    },
+    {
+      "file": "phase2-forecast-tests.log",
+      "bytes": 606,
+      "sha256": "735ba7361a9ff47e32293e13fd0c565c60742b974be0b8e38d059093aafdf9ab"
+    },
+    {
+      "file": "phase2-translation-native.log",
+      "bytes": 609,
+      "sha256": "255d67739a83201af081e1eda1ba93580177c326bb4a88f049d452e32975faac"
+    },
+    {
+      "file": "phase2-ops-tests.log",
+      "bytes": 1120,
+      "sha256": "bc3bcb10f0055c2a32e385b003493bb831f0ca7b2992f34fb1e44bd030c2e64a"
+    },
+    {
+      "file": "audit-phase2-smarter-content-final.json",
+      "bytes": 104322,
+      "sha256": "e3748c6bc46d31c324ab2cdf1f1c8aaffe8d2056bda1840304f5a044788cd8d9"
+    },
+    {
+      "file": "audit-phase2-smarter-content-final.md",
+      "bytes": 45332,
+      "sha256": "5a1c2f6248efe89d8b99c1d29fd6f75966988b000df31c1bd0b884ee8d12cfa6"
+    },
+    {
+      "file": "e2e-phase2-qualified.json",
+      "bytes": 7807,
+      "sha256": "a9a9b2b39a6eea31e59547a13262755d6b7935f3c6d0825228befcd96411bd74"
+    },
+    {
+      "file": "phase2-qualified-e2e.log",
+      "bytes": 6206,
+      "sha256": "4604985fb08bd20fa598c5cb5432de88e885df7daea8c18433301dcfaac5d5e4"
+    },
+    {
+      "file": "phase2-qualified-runtime-manifest.json",
+      "bytes": 1135,
+      "sha256": "819f2708b0ee518037aa8ad54317c04108fe0b44ba3bbf12c03ae1586d732e96"
+    },
+    {
+      "file": "phase2-final-real-state.json",
+      "bytes": 3905,
+      "sha256": "1dd452cd7b02a1985057b34eeebccc8813a0d01e8a917418479a4a0c9055e37d"
+    },
+    {
+      "file": "phase2-final-real-health.json",
+      "bytes": 1378,
+      "sha256": "2143664590c3220045c4d2ebc4ec2f79d9f27d6614a022418d18375f16d50b2d"
+    },
+    {
+      "file": "phase2-readiness-observation-series.json",
+      "bytes": 6848,
+      "sha256": "c81d316cf82e48fe2aa54f218f4a175f5dcf68977cb4213ff5d2c9db152f06a8"
+    },
+    {
+      "file": "phase2-inspector-cleanup.json",
+      "bytes": 466,
+      "sha256": "feea36bba71d46ea989ea0408f36d3b7a23e438af641eb5ebe61b83d796b0084"
+    },
+    {
+      "file": "phase2-main-final-health.json",
+      "bytes": 219,
+      "sha256": "8b026cecaadc58e2078165e43f0018b9e007694692e839c0e45f615440947bd2"
+    },
+    {
+      "file": "phase2-provider-context-types.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "phase2-race-build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "phase2-final-format.log",
+      "bytes": 66,
+      "sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+    },
+    {
+      "file": "phase2-final-localization.log",
+      "bytes": 50,
+      "sha256": "c940b819f40a2cff830a959e25e5623d24311cea468fa2817fb873db119c0050"
+    },
+    {
+      "file": "phase2-device-check.log",
+      "bytes": 59,
+      "sha256": "f4bee5bc0e5182a72709ebb139e9fc2c3b71a242e609fb4cc6d023e234bb116a"
+    },
+    {
+      "file": "phase2-forecast-ruff.log",
+      "bytes": 19,
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    {
+      "file": "phase2-forecast-format.log",
+      "bytes": 27,
+      "sha256": "ff581aaa8f1b2a77e28a682a7cae7b738f926730737e49664d06c810bcd5aa03"
+    },
+    {
+      "file": "phase2-translation-ruff.log",
+      "bytes": 19,
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    {
+      "file": "phase2-translation-format.log",
+      "bytes": 26,
+      "sha256": "ef7d13d02214e98ca902b05257cdbe6a8e84f3b4714508efdc19766460b54209"
+    }
+  ]
+}

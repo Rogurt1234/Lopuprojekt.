@@ -1,0 +1,12 @@
+{
+  "capturedAt": "2026-12-04T11:56:48.478Z",
+  "traceRemoved": true,
+  "inspectorClosed": true,
+  "main": {
+    "status": 200,
+    "ready": true,
+    "mode": "real",
+    "jobsEnabled": true
+  },
+  "note": "The first close attempt waited for the attached CLI debugger and timed out its health check. Detaching only that owned debugger restored the same main process; no API restart/database change. The earlier unproven SQLite stall predates debugger attachment."
+}

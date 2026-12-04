@@ -1,0 +1,12 @@
+{
+  "capturedAt": "2026-12-04T12:02:21.472Z",
+  "main": {
+    "port": 3001,
+    "status": 200,
+    "mode": "real",
+    "jobsEnabled": true,
+    "ready": true,
+    "database": "ok"
+  },
+  "temporaryAuditStopped": true
+}

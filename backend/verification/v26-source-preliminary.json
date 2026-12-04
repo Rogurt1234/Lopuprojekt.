@@ -1,0 +1,95 @@
+{
+  "checkedAt": "2026-12-04T10:43:08.447Z",
+  "purpose": "Read-only source/license verification while Phase2 suites run; no Phase3 endpoint or ingestion implemented.",
+  "rows": [
+    {
+      "id": "bof-daily-xml",
+      "url": "https://reports.suomenpankki.fi/WebForms/ReportViewerPage.aspx?output=xml&report=%2Ftilastot%2Fmarkkina-_ja_hallinnolliset_korot%2Feuribor_korot_today_xml_en",
+      "finalUrl": "https://reports.suomenpankki.fi/WebForms/ReportViewerPage.aspx?output=xml&report=%2Ftilastot%2Fmarkkina-_ja_hallinnolliset_korot%2Feuribor_korot_today_xml_en",
+      "status": 200,
+      "contentType": "text/xml",
+      "bytes": 1439,
+      "sha256": "9624818f40928cb78f064d319e2ee0e75b479b494bc243db7c10d5a7cf272660",
+      "elapsedMs": 360,
+      "format": {
+        "xml": true,
+        "root": "Report"
+      }
+    },
+    {
+      "id": "bof-history-xml",
+      "url": "https://reports.suomenpankki.fi/WebForms/ReportViewerPage.aspx?output=xml&report=%2Ftilastot%2Fmarkkina-_ja_hallinnolliset_korot%2Feuribor_korot_xml_short_en",
+      "finalUrl": "https://reports.suomenpankki.fi/WebForms/ReportViewerPage.aspx?output=xml&report=%2Ftilastot%2Fmarkkina-_ja_hallinnolliset_korot%2Feuribor_korot_xml_short_en",
+      "status": 200,
+      "contentType": "text/xml",
+      "bytes": 685845,
+      "sha256": "a7401ef22159e778cc08cdc6544597ff6efc638d10cce5155c1861133cfcbbd2",
+      "elapsedMs": 1895,
+      "format": {
+        "xml": true,
+        "root": "Report"
+      }
+    },
+    {
+      "id": "bof-rate-terms",
+      "url": "https://www.suomenpankki.fi/en/statistics/interest-rates-and-exchange-rates/euribor-rates/",
+      "finalUrl": "https://www.suomenpankki.fi/en/statistics/interest-rates-and-exchange-rates/euribor-rates/",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 150409,
+      "sha256": "35934720a4330e7b8263c98b44eb51bbb21dbc9f0548d2049742911fc002c7ff",
+      "elapsedMs": 150,
+      "format": null
+    },
+    {
+      "id": "bof-disclaimer",
+      "url": "https://www.suomenpankki.fi/en/disclaimer/",
+      "finalUrl": "https://www.suomenpankki.fi/en/disclaimer/",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 116848,
+      "sha256": "641665ca66923a50824215642e0b396fce8c52a607eb65580ae2ee1b4f0a30be",
+      "elapsedMs": 18,
+      "format": null
+    },
+    {
+      "id": "emmi-faq",
+      "url": "https://www.emmi-benchmarks.eu/faq/euribor/",
+      "finalUrl": "https://www.emmi-benchmarks.eu/faq/euribor/",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 59742,
+      "sha256": "a4d38c6311b0f01a792d09239bb31f8a3dce5f53e5b10935f9db1f15783daaac",
+      "elapsedMs": 152,
+      "format": null
+    },
+    {
+      "id": "ecb-statistics-policy",
+      "url": "https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html",
+      "finalUrl": "https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html",
+      "status": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "bytes": 102141,
+      "sha256": "db189988e7cb84e5fed510a17037b46de48b4e5507987ca8a1d3298526f71551",
+      "elapsedMs": 562,
+      "format": null
+    },
+    {
+      "id": "ecb-euribor-3m",
+      "url": "https://data-api.ecb.europa.eu/service/data/FM/B.U2.EUR.RT.MM.EURIBOR3MD_.HSTA?lastNObservations=5&format=csvdata",
+      "finalUrl": "https://data-api.ecb.europa.eu/service/data/FM/B.U2.EUR.RT.MM.EURIBOR3MD_.HSTA?lastNObservations=5&format=csvdata",
+      "status": 404,
+      "contentType": "application/problem+json",
+      "bytes": 472,
+      "sha256": "cfbae0385a7089f1d1afcc1895bb787d7e1c5778b29eff3de1becb23148b5afc",
+      "elapsedMs": 7676,
+      "format": null
+    }
+  ],
+  "rights": {
+    "euribor": "EMMI proprietary third-party benchmark. BoF rate page explicitly requires an EMMI licence for commercial redistribution. Do not treat central-bank hosting as a reuse grant.",
+    "commercialUse": "no_without_permission",
+    "decision": "No account/payment/contact. Any future automatic provider must remain disabled pending rights approval. Loan math can use explicitly user-entered contract values."
+  },
+  "note": "Response hashes/HTTP/format metadata only; no proprietary rate series or full source page is persisted."
+}

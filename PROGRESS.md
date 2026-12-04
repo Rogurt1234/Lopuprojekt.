@@ -2,6 +2,8 @@
 
 ## Active task — frontend readiness
 
+Phase1.4 catalogue pagination implemented after63337a5: eleven complete catalogues use signed, scope/view-bound10-minute cursors and canonical data.items/nextCursor; default JSON remains unpaged. Malformed tokens return400 INVALID_CURSOR; expired/scope/order/member changes return400 CURSOR_EXPIRED. Original auth/feature/schema checks still run. All620 backend tests/8files and45 SDK tests/7files, both typechecks, backend build and322-route/example coverage passed. Live real API traversed all15 cities in two pages; malformed cursor400 and case aliases404. SDK build/drift also passed. Remaining history/selection pagination, aggregate statuses, six-language presentation, canonical inputs and capabilities precede the full Phase1 gate.
+
 Route consistency fix qualified: all owned routers and the app use case-sensitive static matching; route coverage now rejects insensitive routers. Ten focused route/case tests passed through the isolated database harness, including both representations, root aliases, trailing slashes and uppercase parameter values. Catalogue wiring follows; full conventions/phase gate remains pending.
 
 Confirmed a case-alias routing mismatch: Express accepted `/api/v1/CITIES` while the case-sensitive contract matcher skipped response validation/representation selection. Contract/404 fixtures committed first in ba99c29. App/router consistency and runtime/CI regressions are under qualification before completing catalogue cursors. The demonstrated issue is skipped contract processing; no privilege escalation is claimed.

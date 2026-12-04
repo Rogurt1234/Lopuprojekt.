@@ -53,6 +53,8 @@ import { classifiersRouter } from './routes/classifiers.js';
 import { featureGates } from './middleware/features.js';
 import { openApiResponseSchema } from './api/documentation-types.js';
 import { presentationContext } from './middleware/presentation.js';
+import { endpoints } from './api/schemas.js';
+import { createCatalogueQueries } from './api/conventions/catalogues.js';
 import {
   canonicalError,
   CANONICAL_JSON,
@@ -261,6 +263,7 @@ export function createApp() {
       legacyHeaders: false,
       message: { error: { code: 'RATE_LIMITED', message: 'Too many write requests.' } },
     }),
+    createCatalogueQueries(endpoints),
     contractMiddleware,
     featureGates,
   );

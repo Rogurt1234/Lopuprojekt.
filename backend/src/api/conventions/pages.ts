@@ -2,7 +2,7 @@ import { z } from 'zod';
 import type { Endpoint } from '../schemas.js';
 import specification from './pages.json' with { type: 'json' };
 const native = z.record(z.string(), z.string()).parse(specification.native);
-type Model = { schema: z.ZodType; convert: (validated: unknown) => unknown };
+export type Model = { schema: z.ZodType; convert: (validated: unknown) => unknown };
 const object = (value: unknown): value is Record<string, unknown> =>
   value !== null && typeof value === 'object' && !Array.isArray(value);
 export function nativePageModel(operation: string, base: Model): Model {

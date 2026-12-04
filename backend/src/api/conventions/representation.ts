@@ -3,12 +3,13 @@ import { z } from 'zod';
 import type { Endpoint } from '../schemas.js';
 import { monetaryModel } from './money.js';
 import { nativePageModel } from './pages.js';
+import { cataloguePageModel } from './catalogues.js';
+export { CANONICAL_JSON, wantsCanonical } from './negotiation.js';
 import { serverErrorCodeSchema, apiErrorCatalog } from './error-catalog.js';
 import { requestLanguage } from '../../lib/localization.js';
 import { config } from '../../config.js';
 import { calendarZone, timezoneSchema } from '../../lib/time.js';
 
-export const CANONICAL_JSON = 'application/vnd.hommik.v2+json';
 export const canonicalErrorSchema = z
   .object({
     error: z
@@ -31,29 +32,6 @@ const metadata = {
     .object({ id: z.string(), type: z.enum(['derived', 'mock']), observedAt: instant.nullable() })
     .strict(),
 };
-export function wantsCanonical(req: { get(name: 'accept'): string | undefined }) {
-  const accepts = (req.get('accept') ?? '')
-    .toLowerCase()
-    .split(',')
-    .map((part) => {
-      const [type, ...parameters] = part.trim().split(';');
-      const raw = parameters.find((parameter) => parameter.trim().startsWith('q='));
-      const quality = raw ? Number(raw.trim().slice(2)) : 1;
-      return {
-        type,
-        quality: Number.isFinite(quality) && quality >= 0 && quality <= 1 ? quality : 0,
-      };
-    });
-  const canonical = Math.max(
-    0,
-    ...accepts.filter((entry) => entry.type === CANONICAL_JSON).map((entry) => entry.quality),
-  );
-  const legacy = Math.max(
-    0,
-    ...accepts.filter((entry) => entry.type === 'application/json').map((entry) => entry.quality),
-  );
-  return canonical > 0 && canonical >= legacy;
-}
 export function supportsCanonical(endpoint: Endpoint) {
   return Boolean(
     endpoint.response &&
@@ -70,7 +48,8 @@ function createModel(endpoint: Endpoint) {
     endpoint.method.toUpperCase() + ' ' + endpoint.path,
     endpoint.response,
   );
-  const page = nativePageModel(endpoint.method.toUpperCase() + ' ' + endpoint.path, monetary);
+  const operation = endpoint.method.toUpperCase() + ' ' + endpoint.path;
+  const page = cataloguePageModel(operation, nativePageModel(operation, monetary));
   return { schema: z.object({ data: page.schema, ...metadata }).strict(), convert: page.convert };
 }
 export function canonicalModel(endpoint: Endpoint) {

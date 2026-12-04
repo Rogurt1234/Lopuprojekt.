@@ -3,6 +3,7 @@ import { createHommikClient } from '../src/client.js';
 import {
   getApiV1Electricity,
   getApiV1ElectricityV2,
+  getApiV1CitiesV2,
   getApiV1AuthMeV2,
   postApiV1AuthLoginV2,
 } from '../src/operations.generated.js';
@@ -10,6 +11,18 @@ import fixtures from '../../../backend/src/mocks/data/v27.json' with { type: 'js
 const media = 'application/vnd.hommik.v2+json';
 const json = (body: unknown) =>
   new Response(JSON.stringify(body), { headers: { 'Content-Type': media } });
+it('sends canonical catalogue pagination and exposes a uniform page', async () => {
+  const fetcher = vi.fn(async (_request: Request) => json(fixtures.responses['GET /cities']));
+  const client = createHommikClient({ baseUrl: 'https://hommik.example', fetch: fetcher });
+  const result = await getApiV1CitiesV2(client, {
+    params: { query: { pageSize: 2, cursor: 'opaque' } },
+  });
+  const url = new URL(fetcher.mock.calls[0]![0].url);
+  expect(url.searchParams.get('pageSize')).toBe('2');
+  expect(url.searchParams.get('cursor')).toBe('opaque');
+  expect(result.data).toHaveProperty('items');
+  expect(result.data.nextCursor).toBeNull();
+});
 it('pins the selected representation and keeps canonical query cache identity separate', async () => {
   const fetcher = vi.fn(async (_request: Request) => json(fixtures.responses['GET /electricity']));
   const client = createHommikClient({

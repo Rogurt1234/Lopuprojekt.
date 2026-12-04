@@ -32,7 +32,7 @@ it('keeps canonical checks on exact static paths and permits trailing slashes', 
     const response = await request(app).get(path).set('Accept', CANONICAL_JSON);
     expect(response.status).toBe(200);
     expect(response.headers['content-type']).toContain(CANONICAL_JSON);
-    expect(response.body.data).toHaveProperty('cities');
+    expect(response.body.data).toHaveProperty('items');
   }
 });
 it('does not uppercase or lowercase parameter values while matching static segments', async () => {

@@ -1,0 +1,202 @@
+{
+  "checkedAt": "2026-12-04T15:14:55.531Z",
+  "first": {
+    "status": 200,
+    "count": 2,
+    "hasMore": true,
+    "type": "application/vnd.hommik.v2+json; charset=utf-8"
+  },
+  "second": {
+    "status": 200,
+    "count": 13,
+    "nextCursor": null
+  },
+  "unique": 15,
+  "invalid": {
+    "status": 400,
+    "code": "INVALID_CURSOR"
+  },
+  "aliases": [
+    {
+      "path": "/api/v1/CITIES",
+      "status": 404,
+      "code": "NOT_FOUND"
+    },
+    {
+      "path": "/API/V1/cities",
+      "status": 404,
+      "code": "NOT_FOUND"
+    }
+  ],
+  "realHealth": {
+    "status": 200,
+    "mode": "real",
+    "database": "ok",
+    "jobs": [
+      {
+        "name": "alert-rules",
+        "lastSuccessfulAt": "2026-12-04T15:11:45.190Z"
+      },
+      {
+        "name": "analytics-retention",
+        "lastSuccessfulAt": "2026-12-04T15:10:36.667Z"
+      },
+      {
+        "name": "automation-plans",
+        "lastSuccessfulAt": "2026-12-04T15:14:00.276Z"
+      },
+      {
+        "name": "calendars",
+        "lastSuccessfulAt": "2026-12-04T15:10:00.656Z"
+      },
+      {
+        "name": "chokepoints",
+        "lastSuccessfulAt": "2026-12-04T15:00:02.311Z"
+      },
+      {
+        "name": "classifier-evaluation",
+        "lastSuccessfulAt": "2026-12-04T11:53:07.531Z"
+      },
+      {
+        "name": "cleanup",
+        "lastSuccessfulAt": "2026-12-04T15:10:43.752Z"
+      },
+      {
+        "name": "currency",
+        "lastSuccessfulAt": "2026-12-04T15:11:45.166Z"
+      },
+      {
+        "name": "data-quality",
+        "lastSuccessfulAt": "2026-12-04T15:10:36.708Z"
+      },
+      {
+        "name": "digests",
+        "lastSuccessfulAt": "2026-12-04T15:14:00.267Z"
+      },
+      {
+        "name": "electricity",
+        "lastSuccessfulAt": "2026-12-04T15:11:45.211Z"
+      },
+      {
+        "name": "email-retention",
+        "lastSuccessfulAt": "2026-12-04T15:10:36.674Z"
+      },
+      {
+        "name": "forecast-changes",
+        "lastSuccessfulAt": "2026-12-04T15:10:00.672Z"
+      },
+      {
+        "name": "forecast-collection",
+        "lastSuccessfulAt": "2026-12-04T09:00:18.286Z"
+      },
+      {
+        "name": "forecast-refresh",
+        "lastSuccessfulAt": "2026-12-04T15:06:05.837Z"
+      },
+      {
+        "name": "forecast-register",
+        "lastSuccessfulAt": "2026-12-01T15:33:32.765Z"
+      },
+      {
+        "name": "forecast-retention",
+        "lastSuccessfulAt": "2026-12-04T03:45:01.377Z"
+      },
+      {
+        "name": "forecast-train",
+        "lastSuccessfulAt": "2026-12-01T16:42:04.323Z"
+      },
+      {
+        "name": "global-flights",
+        "lastSuccessfulAt": "2026-12-04T15:14:00.390Z"
+      },
+      {
+        "name": "home-actions",
+        "lastSuccessfulAt": "2026-12-04T15:14:55.088Z"
+      },
+      {
+        "name": "home-automations",
+        "lastSuccessfulAt": null
+      },
+      {
+        "name": "home-refresh",
+        "lastSuccessfulAt": "2026-12-04T15:14:30.383Z"
+      },
+      {
+        "name": "home-retention",
+        "lastSuccessfulAt": "2026-12-04T01:25:00.982Z"
+      },
+      {
+        "name": "household-invites",
+        "lastSuccessfulAt": "2026-12-04T15:14:00.283Z"
+      },
+      {
+        "name": "household-reminders",
+        "lastSuccessfulAt": "2026-12-04T15:14:00.290Z"
+      },
+      {
+        "name": "household-retention",
+        "lastSuccessfulAt": "2026-12-04T01:35:00.337Z"
+      },
+      {
+        "name": "map-alerts",
+        "lastSuccessfulAt": "2026-12-04T15:10:00.662Z"
+      },
+      {
+        "name": "map-layers",
+        "lastSuccessfulAt": "2026-12-02T13:05:04.033Z"
+      },
+      {
+        "name": "map-retention",
+        "lastSuccessfulAt": "2026-12-04T15:14:00.405Z"
+      },
+      {
+        "name": "market-retention",
+        "lastSuccessfulAt": "2026-12-04T15:10:36.641Z"
+      },
+      {
+        "name": "markets",
+        "lastSuccessfulAt": "2026-12-04T15:10:47.773Z"
+      },
+      {
+        "name": "narration",
+        "lastSuccessfulAt": "2026-12-04T15:11:45.228Z"
+      },
+      {
+        "name": "narration-cleanup",
+        "lastSuccessfulAt": "2026-12-04T15:11:45.233Z"
+      },
+      {
+        "name": "national-transit",
+        "lastSuccessfulAt": "2026-12-01T20:31:21.063Z"
+      },
+      {
+        "name": "news",
+        "lastSuccessfulAt": "2026-12-04T15:10:57.464Z"
+      },
+      {
+        "name": "news-recluster",
+        "lastSuccessfulAt": "2026-12-04T00:00:06.620Z"
+      },
+      {
+        "name": "notification-email",
+        "lastSuccessfulAt": "2026-12-04T15:11:45.183Z"
+      },
+      {
+        "name": "official-feed-verification",
+        "lastSuccessfulAt": "2026-12-04T09:10:14.148Z"
+      },
+      {
+        "name": "push-cleanup",
+        "lastSuccessfulAt": "2026-12-04T15:10:36.691Z"
+      },
+      {
+        "name": "push-delivery",
+        "lastSuccessfulAt": "2026-12-04T15:11:45.205Z"
+      },
+      {
+        "name": "tomorrow",
+        "lastSuccessfulAt": "2026-12-04T15:10:00.693Z"
+      }
+    ]
+  }
+}

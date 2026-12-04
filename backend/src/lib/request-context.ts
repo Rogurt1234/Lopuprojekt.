@@ -5,4 +5,11 @@ export const requestContext = new AsyncLocalStorage<{
   signal?: AbortSignal;
   featureSubject?: { userId?: string; deviceId?: string; orgId?: string };
   calendar?: { timezone: string; now?: number };
+  catalogue?: {
+    operation: string;
+    field: string;
+    cursor?: string;
+    pageSize: number;
+    scope: string;
+  };
 }>();

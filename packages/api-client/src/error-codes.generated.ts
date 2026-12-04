@@ -234,8 +234,9 @@ export const httpErrors = {
   },
   CURSOR_EXPIRED: {
     httpStatuses: [400],
-    meaning: 'News cursor expired or its filters changed; refresh the first page.',
-    recovery: 'correct',
+    meaning:
+      'The pagination view expired or its ordering, membership, filters or preferences changed; refresh the first page.',
+    recovery: 'refresh',
   },
   DATA_QUALITY_REJECTED: {
     httpStatuses: [503],
@@ -670,7 +671,12 @@ export const httpErrors = {
     meaning: 'Email or password is incorrect.',
     recovery: 'authenticate',
   },
-  INVALID_CURSOR: { httpStatuses: [400], meaning: 'Unknown action cursor.', recovery: 'correct' },
+  INVALID_CURSOR: {
+    httpStatuses: [400],
+    meaning:
+      'The pagination cursor is malformed, cannot be verified or belongs to another request scope.',
+    recovery: 'refresh',
+  },
   INVALID_DATE: {
     httpStatuses: [400],
     meaning: 'Investment date must be from 1970 through today.',

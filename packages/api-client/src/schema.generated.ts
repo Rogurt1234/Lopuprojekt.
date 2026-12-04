@@ -6171,8 +6171,8 @@ export interface operations {
            *           "httpStatuses": [
            *             400
            *           ],
-           *           "meaning": "News cursor expired or its filters changed; refresh the first page.",
-           *           "recovery": "correct"
+           *           "meaning": "The pagination view expired or its ordering, membership, filters or preferences changed; refresh the first page.",
+           *           "recovery": "refresh"
            *         },
            *         "DATA_QUALITY_REJECTED": {
            *           "httpStatuses": [
@@ -6831,8 +6831,8 @@ export interface operations {
            *           "httpStatuses": [
            *             400
            *           ],
-           *           "meaning": "Unknown action cursor.",
-           *           "recovery": "correct"
+           *           "meaning": "The pagination cursor is malformed, cannot be verified or belongs to another request scope.",
+           *           "recovery": "refresh"
            *         },
            *         "INVALID_DATE": {
            *           "httpStatuses": [
@@ -23667,6 +23667,10 @@ export interface operations {
   getApiV1AdminFeatureFlagsCatalog: {
     parameters: {
       query?: {
+        /** @description Live catalogue pagination. Canonical JSON representation only. */
+        cursor?: string;
+        /** @description Live catalogue pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -23720,23 +23724,25 @@ export interface operations {
            *         "observedAt": null
            *       },
            *       "data": {
-           *         "keys": [],
            *         "environment": "example",
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
-           *         "stale": false
+           *         "stale": false,
+           *         "items": [],
+           *         "nextCursor": null
            *       }
            *     }
            */
           'application/vnd.hommik.v2+json': {
             data: {
               environment: string;
-              keys: {
+              items: {
                 key: string;
                 name_en: string;
                 name_et: string;
                 name_ru: string;
                 prerequisites: string[];
               }[];
+              nextCursor: string | null;
               stale: boolean;
               updatedAt: string & (unknown & unknown);
             };
@@ -26863,6 +26869,10 @@ export interface operations {
   getApiV1AdminJobCatalog: {
     parameters: {
       query?: {
+        /** @description Live catalogue pagination. Canonical JSON representation only. */
+        cursor?: string;
+        /** @description Live catalogue pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -26929,15 +26939,16 @@ export interface operations {
            *         "observedAt": null
            *       },
            *       "data": {
-           *         "jobs": [],
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
-           *         "stale": false
+           *         "stale": false,
+           *         "items": [],
+           *         "nextCursor": null
            *       }
            *     }
            */
           'application/vnd.hommik.v2+json': {
             data: {
-              jobs: {
+              items: {
                 lastRun: {
                   error: string | null;
                   finishedAt: (string & (unknown & unknown)) | null;
@@ -26958,6 +26969,7 @@ export interface operations {
                   ru: string;
                 };
               }[];
+              nextCursor: string | null;
               stale: boolean;
               updatedAt: string & (unknown & unknown);
             };
@@ -39198,6 +39210,10 @@ export interface operations {
   getApiV1CatalogMarketsPresets: {
     parameters: {
       query?: {
+        /** @description Live catalogue pagination. Canonical JSON representation only. */
+        cursor?: string;
+        /** @description Live catalogue pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -39249,21 +39265,23 @@ export interface operations {
            *         "observedAt": null
            *       },
            *       "data": {
-           *         "presets": [],
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
-           *         "stale": false
+           *         "stale": false,
+           *         "items": [],
+           *         "nextCursor": null
            *       }
            *     }
            */
           'application/vnd.hommik.v2+json': {
             data: {
-              presets: {
+              items: {
                 id: string;
                 name_en: string;
                 name_et: string;
                 name_ru: string;
                 symbols: string[];
               }[];
+              nextCursor: string | null;
               stale: boolean;
               updatedAt: string & (unknown & unknown);
             };
@@ -40428,7 +40446,11 @@ export interface operations {
   getApiV1Cities: {
     parameters: {
       query?: {
+        /** @description Live catalogue pagination. Canonical JSON representation only. */
+        cursor?: string;
         language?: 'et' | 'en' | 'ru';
+        /** @description Live catalogue pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -40474,18 +40496,20 @@ export interface operations {
            *         "observedAt": null
            *       },
            *       "data": {
-           *         "cities": []
+           *         "items": [],
+           *         "nextCursor": null
            *       }
            *     }
            */
           'application/vnd.hommik.v2+json': {
             data: {
-              cities: {
+              items: {
                 id: string;
                 lat: number;
                 lon: number;
                 name: string;
               }[];
+              nextCursor: string | null;
             };
             /** @enum {string} */
             locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
@@ -65710,6 +65734,10 @@ export interface operations {
   getApiV1ElectricityAppliances: {
     parameters: {
       query?: {
+        /** @description Live catalogue pagination. Canonical JSON representation only. */
+        cursor?: string;
+        /** @description Live catalogue pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -65761,21 +65789,23 @@ export interface operations {
            *         "observedAt": null
            *       },
            *       "data": {
-           *         "appliances": [],
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
-           *         "stale": false
+           *         "stale": false,
+           *         "items": [],
+           *         "nextCursor": null
            *       }
            *     }
            */
           'application/vnd.hommik.v2+json': {
             data: {
-              appliances: {
+              items: {
                 durationMinutes: number;
                 id: string;
                 kwh: number;
                 name: string;
                 nameEn: string;
               }[];
+              nextCursor: string | null;
               stale: boolean;
               updatedAt: string & (unknown & unknown);
             };
@@ -83259,6 +83289,10 @@ export interface operations {
   getApiV1Layers: {
     parameters: {
       query?: {
+        /** @description Live catalogue pagination. Canonical JSON representation only. */
+        cursor?: string;
+        /** @description Live catalogue pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -83342,15 +83376,16 @@ export interface operations {
            *         "observedAt": null
            *       },
            *       "data": {
-           *         "layers": [],
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
-           *         "stale": false
+           *         "stale": false,
+           *         "items": [],
+           *         "nextCursor": null
            *       }
            *     }
            */
           'application/vnd.hommik.v2+json': {
             data: {
-              layers: {
+              items: {
                 attribution: string;
                 available: boolean;
                 category: string;
@@ -83389,6 +83424,7 @@ export interface operations {
                 }[];
                 updateInterval: number;
               }[];
+              nextCursor: string | null;
               stale: boolean;
               updatedAt: string & (unknown & unknown);
             };
@@ -135213,6 +135249,10 @@ export interface operations {
   getApiV1NewsSources: {
     parameters: {
       query?: {
+        /** @description Live catalogue pagination. Canonical JSON representation only. */
+        cursor?: string;
+        /** @description Live catalogue pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -135289,13 +135329,14 @@ export interface operations {
            *         "observedAt": null
            *       },
            *       "data": {
-           *         "sources": []
+           *         "items": [],
+           *         "nextCursor": null
            *       }
            *     }
            */
           'application/vnd.hommik.v2+json': {
             data: {
-              sources: {
+              items: {
                 /** @enum {string} */
                 category:
                   | 'economy'
@@ -135332,6 +135373,7 @@ export interface operations {
                 /** @enum {string} */
                 region: 'ee' | 'world';
               }[];
+              nextCursor: string | null;
             };
             /** @enum {string} */
             locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
@@ -142626,6 +142668,10 @@ export interface operations {
   getApiV1ParcelsCarriers: {
     parameters: {
       query?: {
+        /** @description Live catalogue pagination. Canonical JSON representation only. */
+        cursor?: string;
+        /** @description Live catalogue pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -142681,15 +142727,16 @@ export interface operations {
            *         "observedAt": null
            *       },
            *       "data": {
-           *         "carriers": [],
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
-           *         "stale": false
+           *         "stale": false,
+           *         "items": [],
+           *         "nextCursor": null
            *       }
            *     }
            */
           'application/vnd.hommik.v2+json': {
             data: {
-              carriers: {
+              items: {
                 /** @constant */
                 automaticTracking: false;
                 /** @enum {string} */
@@ -142700,6 +142747,7 @@ export interface operations {
                 /** Format: uri */
                 trackingUrl: string;
               }[];
+              nextCursor: string | null;
               stale: boolean;
               updatedAt: string & (unknown & unknown);
             };
@@ -143009,6 +143057,10 @@ export interface operations {
   getApiV1Presets: {
     parameters: {
       query?: {
+        /** @description Live catalogue pagination. Canonical JSON representation only. */
+        cursor?: string;
+        /** @description Live catalogue pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -143061,15 +143113,16 @@ export interface operations {
            *         "observedAt": null
            *       },
            *       "data": {
-           *         "presets": [],
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
-           *         "stale": false
+           *         "stale": false,
+           *         "items": [],
+           *         "nextCursor": null
            *       }
            *     }
            */
           'application/vnd.hommik.v2+json': {
             data: {
-              presets: {
+              items: {
                 bbox: [number, number, number, number];
                 id: string;
                 name_en: string;
@@ -143077,6 +143130,7 @@ export interface operations {
                 name_ru: string;
                 zoom: number;
               }[];
+              nextCursor: string | null;
               stale: boolean;
               updatedAt: string & (unknown & unknown);
             };
@@ -143744,6 +143798,10 @@ export interface operations {
   getApiV1ReferenceCoverageRegions: {
     parameters: {
       query?: {
+        /** @description Live catalogue pagination. Canonical JSON representation only. */
+        cursor?: string;
+        /** @description Live catalogue pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -143819,7 +143877,6 @@ export interface operations {
            *       },
            *       "data": {
            *         "version": 1,
-           *         "mappings": [],
            *         "attribution": {
            *           "name": "mledoze/countries",
            *           "url": "https://github.com/mledoze/countries",
@@ -143829,7 +143886,9 @@ export interface operations {
            *         },
            *         "sourceSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
-           *         "stale": false
+           *         "stale": false,
+           *         "items": [],
+           *         "nextCursor": null
            *       }
            *     }
            */
@@ -143847,11 +143906,12 @@ export interface operations {
                 /** @constant */
                 url: 'https://github.com/mledoze/countries';
               };
-              mappings: {
+              items: {
                 iso2: string;
                 /** @enum {string} */
                 region: 'Europe' | 'Americas' | 'Asia' | 'Africa' | 'Oceania' | 'Antarctic';
               }[];
+              nextCursor: string | null;
               sourceSha256: string;
               /** @constant */
               stale: false;
@@ -144165,6 +144225,10 @@ export interface operations {
   getApiV1ReferenceOfficialSources: {
     parameters: {
       query?: {
+        /** @description Live catalogue pagination. Canonical JSON representation only. */
+        cursor?: string;
+        /** @description Live catalogue pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -144292,25 +144356,16 @@ export interface operations {
            *           "en": "example",
            *           "ru": "example"
            *         },
-           *         "sources": [],
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
-           *         "stale": false
+           *         "stale": false,
+           *         "items": [],
+           *         "nextCursor": null
            *       }
            *     }
            */
           'application/vnd.hommik.v2+json': {
             data: {
-              label: {
-                en: string;
-                et: string;
-                ru: string;
-              };
-              notice: {
-                en: string;
-                et: string;
-                ru: string;
-              };
-              sources: {
+              items: {
                 attribution: string;
                 available: boolean;
                 feedUrl: string | null;
@@ -144361,6 +144416,17 @@ export interface operations {
                 /** Format: uri */
                 websiteUrl: string;
               }[];
+              label: {
+                en: string;
+                et: string;
+                ru: string;
+              };
+              nextCursor: string | null;
+              notice: {
+                en: string;
+                et: string;
+                ru: string;
+              };
               stale: boolean;
               updatedAt: string & (unknown & unknown);
             };

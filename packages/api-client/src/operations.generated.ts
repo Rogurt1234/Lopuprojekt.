@@ -1782,7 +1782,7 @@ export type GetApiV1AdminFeatureFlagsV2Response = Awaited<
 
 export type GetApiV1AdminFeatureFlagsCatalogRequest = LegacyRequest<
   Omit<FetchOptions<operations['getApiV1AdminFeatureFlagsCatalog']>, 'parseAs'>,
-  'tz'
+  'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1AdminFeatureFlagsCatalog(
   client: HommikClient,
@@ -2022,7 +2022,7 @@ export type GetApiV1AdminForecastV2Response = Awaited<ReturnType<typeof getApiV1
 
 export type GetApiV1AdminJobCatalogRequest = LegacyRequest<
   Omit<FetchOptions<operations['getApiV1AdminJobCatalog']>, 'parseAs'>,
-  'tz'
+  'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1AdminJobCatalog(
   client: HommikClient,
@@ -2724,7 +2724,7 @@ export type GetApiV1CatalogMapV2Response = Awaited<ReturnType<typeof getApiV1Cat
 
 export type GetApiV1CatalogMarketsPresetsRequest = LegacyRequest<
   Omit<FetchOptions<operations['getApiV1CatalogMarketsPresets']>, 'parseAs'>,
-  'tz'
+  'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1CatalogMarketsPresets(
   client: HommikClient,
@@ -2859,7 +2859,7 @@ export type GetApiV1ChokepointsV2Response = Awaited<ReturnType<typeof getApiV1Ch
 
 export type GetApiV1CitiesRequest = LegacyRequest<
   Omit<FetchOptions<operations['getApiV1Cities']>, 'parseAs'>,
-  'tz'
+  'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1Cities(client: HommikClient, options: GetApiV1CitiesRequest = {}) {
   return client.execute(
@@ -3985,7 +3985,7 @@ export type GetApiV1ElectricityV2Response = Awaited<ReturnType<typeof getApiV1El
 
 export type GetApiV1ElectricityAppliancesRequest = LegacyRequest<
   Omit<FetchOptions<operations['getApiV1ElectricityAppliances']>, 'parseAs'>,
-  'tz'
+  'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1ElectricityAppliances(
   client: HommikClient,
@@ -4862,7 +4862,7 @@ export type GetApiV1HouseholdsByIdSpaceV2Response = Awaited<
 
 export type GetApiV1LayersRequest = LegacyRequest<
   Omit<FetchOptions<operations['getApiV1Layers']>, 'parseAs'>,
-  'tz'
+  'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1Layers(client: HommikClient, options: GetApiV1LayersRequest = {}) {
   return client.execute(
@@ -7610,7 +7610,7 @@ export type GetApiV1NewsByIdTranslationV2Response = Awaited<
 
 export type GetApiV1NewsSourcesRequest = LegacyRequest<
   Omit<FetchOptions<operations['getApiV1NewsSources']>, 'parseAs'>,
-  'tz'
+  'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1NewsSources(
   client: HommikClient,
@@ -7885,7 +7885,7 @@ export type GetApiV1OnboardingV2Response = Awaited<ReturnType<typeof getApiV1Onb
 
 export type GetApiV1ParcelsCarriersRequest = LegacyRequest<
   Omit<FetchOptions<operations['getApiV1ParcelsCarriers']>, 'parseAs'>,
-  'tz'
+  'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1ParcelsCarriers(
   client: HommikClient,
@@ -7934,7 +7934,7 @@ export type GetApiV1ParcelsCarriersV2Response = Awaited<
 
 export type GetApiV1PresetsRequest = LegacyRequest<
   Omit<FetchOptions<operations['getApiV1Presets']>, 'parseAs'>,
-  'tz'
+  'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1Presets(client: HommikClient, options: GetApiV1PresetsRequest = {}) {
   return client.execute(
@@ -8000,7 +8000,7 @@ export type GetApiV1PushKeyV2Response = Awaited<ReturnType<typeof getApiV1PushKe
 
 export type GetApiV1ReferenceCoverageRegionsRequest = LegacyRequest<
   Omit<FetchOptions<operations['getApiV1ReferenceCoverageRegions']>, 'parseAs'>,
-  'tz'
+  'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1ReferenceCoverageRegions(
   client: HommikClient,
@@ -8055,7 +8055,7 @@ export type GetApiV1ReferenceCoverageRegionsV2Response = Awaited<
 
 export type GetApiV1ReferenceOfficialSourcesRequest = LegacyRequest<
   Omit<FetchOptions<operations['getApiV1ReferenceOfficialSources']>, 'parseAs'>,
-  'tz'
+  'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1ReferenceOfficialSources(
   client: HommikClient,

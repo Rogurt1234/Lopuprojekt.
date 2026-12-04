@@ -49,6 +49,8 @@ Canonical V2 request query types include tz, an optional named IANA timezone. It
 
 All18 existing cursor routes use data.items and data.nextCursor in their V2 responses; for example, useGetApiV1AdminUsersV2 returns data.items, while the default useGetApiV1AdminUsers retains users. Pass the cursor unchanged to the same endpoint with the same filters and authentication scope. Other legacy lists are still being migrated; this naming increment does not change their pagination behavior.
 
+Eleven complete catalogues additionally support canonical-only pageSize (1..200, default50) and cursor: `getApiV1CitiesV2(api, {params:{query:{pageSize:2}}})`. Read `data.items` and pass `data.nextCursor` unchanged until null. Keep the same filters, locale, timezone and caller scope. Tokens expire after ten real-clock minutes or catalogue membership/order changes. INVALID_CURSOR/CURSOR_EXPIRED both require discarding continuation state and refreshing the first page. Nonidentity values can refresh between pages. Legacy catalogue helpers retain their original unpaged JSON.
+
 ## Server-sent events
 
 ```ts

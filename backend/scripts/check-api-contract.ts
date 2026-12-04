@@ -12,10 +12,12 @@ const { canonicalModel, supportsCanonical } = await import(
 const { assertMonetaryRules } = await import('../src/api/conventions/money.js');
 const { canonicalExamples } = await import('../src/api/conventions/openapi.js');
 const { assertNativePageCoverage } = await import('../src/api/conventions/pages.js');
+const { assertCataloguePolicies } = await import('../src/api/conventions/catalogues.js');
 try {
   const document = openApiDocument();
   assertApiExamples(endpoints, streamSchemas);
   assertNativePageCoverage(endpoints);
+  assertCataloguePolicies(endpoints);
   for (const endpoint of endpoints.filter(supportsCanonical)) {
     const key = endpoint.method.toUpperCase() + ' ' + endpoint.path;
     canonicalModel(endpoint).schema.parse(canonicalExamples[key]);

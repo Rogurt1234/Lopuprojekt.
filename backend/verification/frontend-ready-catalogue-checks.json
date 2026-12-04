@@ -1,0 +1,29 @@
+{
+  "checkedAt": "2026-12-04T15:16:17.640Z",
+  "contract": 27,
+  "catalogueOperations": 11,
+  "routeCoverage": 322,
+  "backend": {
+    "passed": 620,
+    "files": 8,
+    "typecheck": "passed",
+    "build": "passed"
+  },
+  "sdk": {
+    "passed": 45,
+    "files": 7,
+    "typecheck": "passed",
+    "build": "passed",
+    "drift": "passed"
+  },
+  "liveEvidence": "frontend-ready-catalogue-live.json",
+  "isolation": "scripts/test.mjs temporary database; no real fixture writes",
+  "pending": [
+    "remaining history/selection pagination",
+    "typed aggregate sections",
+    "six-language presentation",
+    "canonical monetary inputs",
+    "capabilities",
+    "full Phase1 gate and later phases"
+  ]
+}

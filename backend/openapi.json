@@ -28406,6 +28406,33 @@
             "example": "Europe/Tallinn",
             "description": "IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.",
             "x-hommik-representation": "canonical"
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "description": "Live catalogue pagination. Canonical JSON representation only.",
+            "x-hommik-representation": "canonical"
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "default": 50,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200
+            },
+            "description": "Live catalogue pagination. Canonical JSON representation only.",
+            "x-hommik-representation": "canonical"
           }
         ],
         "responses": {
@@ -28497,29 +28524,6 @@
                       "type": "object",
                       "properties": {
                         "version": { "type": "number", "const": 1 },
-                        "mappings": {
-                          "maxItems": 300,
-                          "type": "array",
-                          "items": {
-                            "type": "object",
-                            "properties": {
-                              "iso2": { "type": "string", "pattern": "^[A-Z]{2}$" },
-                              "region": {
-                                "type": "string",
-                                "enum": [
-                                  "Europe",
-                                  "Americas",
-                                  "Asia",
-                                  "Africa",
-                                  "Oceania",
-                                  "Antarctic"
-                                ]
-                              }
-                            },
-                            "required": ["iso2", "region"],
-                            "additionalProperties": false
-                          }
-                        },
                         "attribution": {
                           "type": "object",
                           "properties": {
@@ -28553,15 +28557,45 @@
                             }
                           ]
                         },
-                        "stale": { "type": "boolean", "const": false }
+                        "stale": { "type": "boolean", "const": false },
+                        "items": {
+                          "maxItems": 300,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "iso2": { "type": "string", "pattern": "^[A-Z]{2}$" },
+                              "region": {
+                                "type": "string",
+                                "enum": [
+                                  "Europe",
+                                  "Americas",
+                                  "Asia",
+                                  "Africa",
+                                  "Oceania",
+                                  "Antarctic"
+                                ]
+                              }
+                            },
+                            "required": ["iso2", "region"],
+                            "additionalProperties": false
+                          }
+                        },
+                        "nextCursor": {
+                          "anyOf": [
+                            { "type": "string", "minLength": 1, "maxLength": 512 },
+                            { "type": "null" }
+                          ]
+                        }
                       },
                       "required": [
                         "version",
-                        "mappings",
                         "attribution",
                         "sourceSha256",
                         "updatedAt",
-                        "stale"
+                        "stale",
+                        "items",
+                        "nextCursor"
                       ],
                       "additionalProperties": false
                     },
@@ -28609,7 +28643,6 @@
                   "source": { "id": "hommik:reference", "type": "mock", "observedAt": null },
                   "data": {
                     "version": 1,
-                    "mappings": [],
                     "attribution": {
                       "name": "mledoze/countries",
                       "url": "https://github.com/mledoze/countries",
@@ -28619,7 +28652,9 @@
                     },
                     "sourceSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
                     "updatedAt": "2026-12-04T05:30:00.000Z",
-                    "stale": false
+                    "stale": false,
+                    "items": [],
+                    "nextCursor": null
                   }
                 }
               }
@@ -30055,6 +30090,33 @@
             "example": "Europe/Tallinn",
             "description": "IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.",
             "x-hommik-representation": "canonical"
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "description": "Live catalogue pagination. Canonical JSON representation only.",
+            "x-hommik-representation": "canonical"
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "default": 50,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200
+            },
+            "description": "Live catalogue pagination. Canonical JSON representation only.",
+            "x-hommik-representation": "canonical"
           }
         ],
         "responses": {
@@ -30306,7 +30368,19 @@
                           "required": ["et", "en", "ru"],
                           "additionalProperties": false
                         },
-                        "sources": {
+                        "updatedAt": {
+                          "type": "string",
+                          "allOf": [
+                            {
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            },
+                            {
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            }
+                          ]
+                        },
+                        "stale": { "type": "boolean" },
+                        "items": {
                           "maxItems": 50,
                           "type": "array",
                           "items": {
@@ -30529,20 +30603,14 @@
                             "additionalProperties": false
                           }
                         },
-                        "updatedAt": {
-                          "type": "string",
-                          "allOf": [
-                            {
-                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
-                            },
-                            {
-                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
-                            }
+                        "nextCursor": {
+                          "anyOf": [
+                            { "type": "string", "minLength": 1, "maxLength": 512 },
+                            { "type": "null" }
                           ]
-                        },
-                        "stale": { "type": "boolean" }
+                        }
                       },
-                      "required": ["label", "notice", "sources", "updatedAt", "stale"],
+                      "required": ["label", "notice", "updatedAt", "stale", "items", "nextCursor"],
                       "additionalProperties": false
                     },
                     "updatedAt": {
@@ -30590,9 +30658,10 @@
                   "data": {
                     "label": { "et": "example", "en": "example", "ru": "example" },
                     "notice": { "et": "example", "en": "example", "ru": "example" },
-                    "sources": [],
                     "updatedAt": "2026-12-04T05:30:00.000Z",
-                    "stale": false
+                    "stale": false,
+                    "items": [],
+                    "nextCursor": null
                   }
                 }
               }
@@ -35433,6 +35502,33 @@
             "example": "Europe/Tallinn",
             "description": "IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.",
             "x-hommik-representation": "canonical"
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "description": "Live catalogue pagination. Canonical JSON representation only.",
+            "x-hommik-representation": "canonical"
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "default": 50,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200
+            },
+            "description": "Live catalogue pagination. Canonical JSON representation only.",
+            "x-hommik-representation": "canonical"
           }
         ],
         "security": [{ "cookieSession": [] }],
@@ -35539,7 +35635,19 @@
                     "data": {
                       "type": "object",
                       "properties": {
-                        "jobs": {
+                        "updatedAt": {
+                          "type": "string",
+                          "allOf": [
+                            {
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            },
+                            {
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            }
+                          ]
+                        },
+                        "stale": { "type": "boolean" },
+                        "items": {
                           "type": "array",
                           "items": {
                             "type": "object",
@@ -35625,20 +35733,14 @@
                             "additionalProperties": false
                           }
                         },
-                        "updatedAt": {
-                          "type": "string",
-                          "allOf": [
-                            {
-                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
-                            },
-                            {
-                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
-                            }
+                        "nextCursor": {
+                          "anyOf": [
+                            { "type": "string", "minLength": 1, "maxLength": 512 },
+                            { "type": "null" }
                           ]
-                        },
-                        "stale": { "type": "boolean" }
+                        }
                       },
-                      "required": ["jobs", "updatedAt", "stale"],
+                      "required": ["updatedAt", "stale", "items", "nextCursor"],
                       "additionalProperties": false
                     },
                     "updatedAt": {
@@ -35683,7 +35785,12 @@
                   "locale": "et",
                   "timezone": "Europe/Tallinn",
                   "source": { "id": "hommik:admin", "type": "mock", "observedAt": null },
-                  "data": { "jobs": [], "updatedAt": "2026-12-04T05:30:00.000Z", "stale": false }
+                  "data": {
+                    "updatedAt": "2026-12-04T05:30:00.000Z",
+                    "stale": false,
+                    "items": [],
+                    "nextCursor": null
+                  }
                 }
               }
             },
@@ -37256,6 +37363,33 @@
             "example": "Europe/Tallinn",
             "description": "IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.",
             "x-hommik-representation": "canonical"
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "description": "Live catalogue pagination. Canonical JSON representation only.",
+            "x-hommik-representation": "canonical"
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "default": 50,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200
+            },
+            "description": "Live catalogue pagination. Canonical JSON representation only.",
+            "x-hommik-representation": "canonical"
           }
         ],
         "security": [{ "cookieSession": [] }],
@@ -37309,7 +37443,20 @@
                     "data": {
                       "type": "object",
                       "properties": {
-                        "keys": {
+                        "environment": { "type": "string" },
+                        "updatedAt": {
+                          "type": "string",
+                          "allOf": [
+                            {
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            },
+                            {
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            }
+                          ]
+                        },
+                        "stale": { "type": "boolean" },
+                        "items": {
                           "type": "array",
                           "items": {
                             "type": "object",
@@ -37324,21 +37471,14 @@
                             "additionalProperties": false
                           }
                         },
-                        "environment": { "type": "string" },
-                        "updatedAt": {
-                          "type": "string",
-                          "allOf": [
-                            {
-                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
-                            },
-                            {
-                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
-                            }
+                        "nextCursor": {
+                          "anyOf": [
+                            { "type": "string", "minLength": 1, "maxLength": 512 },
+                            { "type": "null" }
                           ]
-                        },
-                        "stale": { "type": "boolean" }
+                        }
                       },
-                      "required": ["keys", "environment", "updatedAt", "stale"],
+                      "required": ["environment", "updatedAt", "stale", "items", "nextCursor"],
                       "additionalProperties": false
                     },
                     "updatedAt": {
@@ -37384,10 +37524,11 @@
                   "timezone": "Europe/Tallinn",
                   "source": { "id": "hommik:admin", "type": "mock", "observedAt": null },
                   "data": {
-                    "keys": [],
                     "environment": "example",
                     "updatedAt": "2026-12-04T05:30:00.000Z",
-                    "stale": false
+                    "stale": false,
+                    "items": [],
+                    "nextCursor": null
                   }
                 }
               }
@@ -86425,6 +86566,33 @@
             "example": "Europe/Tallinn",
             "description": "IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.",
             "x-hommik-representation": "canonical"
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "description": "Live catalogue pagination. Canonical JSON representation only.",
+            "x-hommik-representation": "canonical"
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "default": 50,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200
+            },
+            "description": "Live catalogue pagination. Canonical JSON representation only.",
+            "x-hommik-representation": "canonical"
           }
         ],
         "responses": {
@@ -86475,7 +86643,19 @@
                     "data": {
                       "type": "object",
                       "properties": {
-                        "carriers": {
+                        "updatedAt": {
+                          "type": "string",
+                          "allOf": [
+                            {
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            },
+                            {
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            }
+                          ]
+                        },
+                        "stale": { "type": "boolean" },
+                        "items": {
                           "type": "array",
                           "items": {
                             "type": "object",
@@ -86496,20 +86676,14 @@
                             "additionalProperties": false
                           }
                         },
-                        "updatedAt": {
-                          "type": "string",
-                          "allOf": [
-                            {
-                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
-                            },
-                            {
-                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
-                            }
+                        "nextCursor": {
+                          "anyOf": [
+                            { "type": "string", "minLength": 1, "maxLength": 512 },
+                            { "type": "null" }
                           ]
-                        },
-                        "stale": { "type": "boolean" }
+                        }
                       },
-                      "required": ["carriers", "updatedAt", "stale"],
+                      "required": ["updatedAt", "stale", "items", "nextCursor"],
                       "additionalProperties": false
                     },
                     "updatedAt": {
@@ -86555,9 +86729,10 @@
                   "timezone": "Europe/Tallinn",
                   "source": { "id": "hommik:parcels", "type": "mock", "observedAt": null },
                   "data": {
-                    "carriers": [],
                     "updatedAt": "2026-12-04T05:30:00.000Z",
-                    "stale": false
+                    "stale": false,
+                    "items": [],
+                    "nextCursor": null
                   }
                 }
               }
@@ -118566,6 +118741,33 @@
             "example": "Europe/Tallinn",
             "description": "IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.",
             "x-hommik-representation": "canonical"
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "description": "Live catalogue pagination. Canonical JSON representation only.",
+            "x-hommik-representation": "canonical"
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "default": 50,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200
+            },
+            "description": "Live catalogue pagination. Canonical JSON representation only.",
+            "x-hommik-representation": "canonical"
           }
         ],
         "responses": {
@@ -118616,7 +118818,19 @@
                     "data": {
                       "type": "object",
                       "properties": {
-                        "presets": {
+                        "updatedAt": {
+                          "type": "string",
+                          "allOf": [
+                            {
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            },
+                            {
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            }
+                          ]
+                        },
+                        "stale": { "type": "boolean" },
+                        "items": {
                           "type": "array",
                           "items": {
                             "type": "object",
@@ -118631,20 +118845,14 @@
                             "additionalProperties": false
                           }
                         },
-                        "updatedAt": {
-                          "type": "string",
-                          "allOf": [
-                            {
-                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
-                            },
-                            {
-                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
-                            }
+                        "nextCursor": {
+                          "anyOf": [
+                            { "type": "string", "minLength": 1, "maxLength": 512 },
+                            { "type": "null" }
                           ]
-                        },
-                        "stale": { "type": "boolean" }
+                        }
                       },
-                      "required": ["presets", "updatedAt", "stale"],
+                      "required": ["updatedAt", "stale", "items", "nextCursor"],
                       "additionalProperties": false
                     },
                     "updatedAt": {
@@ -118689,7 +118897,12 @@
                   "locale": "et",
                   "timezone": "Europe/Tallinn",
                   "source": { "id": "hommik:catalog", "type": "mock", "observedAt": null },
-                  "data": { "presets": [], "updatedAt": "2026-12-04T05:30:00.000Z", "stale": false }
+                  "data": {
+                    "updatedAt": "2026-12-04T05:30:00.000Z",
+                    "stale": false,
+                    "items": [],
+                    "nextCursor": null
+                  }
                 }
               }
             },
@@ -122137,6 +122350,33 @@
             "example": "Europe/Tallinn",
             "description": "IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.",
             "x-hommik-representation": "canonical"
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "description": "Live catalogue pagination. Canonical JSON representation only.",
+            "x-hommik-representation": "canonical"
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "default": 50,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200
+            },
+            "description": "Live catalogue pagination. Canonical JSON representation only.",
+            "x-hommik-representation": "canonical"
           }
         ],
         "responses": {
@@ -122199,7 +122439,19 @@
                     "data": {
                       "type": "object",
                       "properties": {
-                        "presets": {
+                        "updatedAt": {
+                          "type": "string",
+                          "allOf": [
+                            {
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            },
+                            {
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            }
+                          ]
+                        },
+                        "stale": { "type": "boolean" },
+                        "items": {
                           "type": "array",
                           "items": {
                             "type": "object",
@@ -122226,20 +122478,14 @@
                             "additionalProperties": false
                           }
                         },
-                        "updatedAt": {
-                          "type": "string",
-                          "allOf": [
-                            {
-                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
-                            },
-                            {
-                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
-                            }
+                        "nextCursor": {
+                          "anyOf": [
+                            { "type": "string", "minLength": 1, "maxLength": 512 },
+                            { "type": "null" }
                           ]
-                        },
-                        "stale": { "type": "boolean" }
+                        }
                       },
-                      "required": ["presets", "updatedAt", "stale"],
+                      "required": ["updatedAt", "stale", "items", "nextCursor"],
                       "additionalProperties": false
                     },
                     "updatedAt": {
@@ -122284,7 +122530,12 @@
                   "locale": "et",
                   "timezone": "Europe/Tallinn",
                   "source": { "id": "hommik:presets", "type": "mock", "observedAt": null },
-                  "data": { "presets": [], "updatedAt": "2026-12-04T05:30:00.000Z", "stale": false }
+                  "data": {
+                    "updatedAt": "2026-12-04T05:30:00.000Z",
+                    "stale": false,
+                    "items": [],
+                    "nextCursor": null
+                  }
                 }
               }
             },
@@ -127258,6 +127509,33 @@
             "example": "Europe/Tallinn",
             "description": "IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.",
             "x-hommik-representation": "canonical"
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "description": "Live catalogue pagination. Canonical JSON representation only.",
+            "x-hommik-representation": "canonical"
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "default": 50,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200
+            },
+            "description": "Live catalogue pagination. Canonical JSON representation only.",
+            "x-hommik-representation": "canonical"
           }
         ],
         "responses": {
@@ -127372,7 +127650,19 @@
                     "data": {
                       "type": "object",
                       "properties": {
-                        "layers": {
+                        "updatedAt": {
+                          "type": "string",
+                          "allOf": [
+                            {
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            },
+                            {
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            }
+                          ]
+                        },
+                        "stale": { "type": "boolean" },
+                        "items": {
                           "type": "array",
                           "items": {
                             "type": "object",
@@ -127455,20 +127745,14 @@
                             "additionalProperties": false
                           }
                         },
-                        "updatedAt": {
-                          "type": "string",
-                          "allOf": [
-                            {
-                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
-                            },
-                            {
-                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
-                            }
+                        "nextCursor": {
+                          "anyOf": [
+                            { "type": "string", "minLength": 1, "maxLength": 512 },
+                            { "type": "null" }
                           ]
-                        },
-                        "stale": { "type": "boolean" }
+                        }
                       },
-                      "required": ["layers", "updatedAt", "stale"],
+                      "required": ["updatedAt", "stale", "items", "nextCursor"],
                       "additionalProperties": false
                     },
                     "updatedAt": {
@@ -127513,7 +127797,12 @@
                   "locale": "et",
                   "timezone": "Europe/Tallinn",
                   "source": { "id": "hommik:layers", "type": "mock", "observedAt": null },
-                  "data": { "layers": [], "updatedAt": "2026-12-04T05:30:00.000Z", "stale": false }
+                  "data": {
+                    "updatedAt": "2026-12-04T05:30:00.000Z",
+                    "stale": false,
+                    "items": [],
+                    "nextCursor": null
+                  }
                 }
               }
             },
@@ -148047,6 +148336,33 @@
             "example": "Europe/Tallinn",
             "description": "IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.",
             "x-hommik-representation": "canonical"
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "description": "Live catalogue pagination. Canonical JSON representation only.",
+            "x-hommik-representation": "canonical"
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "default": 50,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200
+            },
+            "description": "Live catalogue pagination. Canonical JSON representation only.",
+            "x-hommik-representation": "canonical"
           }
         ],
         "responses": {
@@ -148117,7 +148433,7 @@
                     "data": {
                       "type": "object",
                       "properties": {
-                        "sources": {
+                        "items": {
                           "type": "array",
                           "items": {
                             "type": "object",
@@ -148161,9 +148477,15 @@
                             "required": ["id", "name", "language", "region", "category"],
                             "additionalProperties": false
                           }
+                        },
+                        "nextCursor": {
+                          "anyOf": [
+                            { "type": "string", "minLength": 1, "maxLength": 512 },
+                            { "type": "null" }
+                          ]
                         }
                       },
-                      "required": ["sources"],
+                      "required": ["items", "nextCursor"],
                       "additionalProperties": false
                     },
                     "updatedAt": {
@@ -148208,7 +148530,7 @@
                   "locale": "et",
                   "timezone": "Europe/Tallinn",
                   "source": { "id": "hommik:news", "type": "mock", "observedAt": null },
-                  "data": { "sources": [] }
+                  "data": { "items": [], "nextCursor": null }
                 }
               }
             },
@@ -152152,6 +152474,33 @@
             "example": "Europe/Tallinn",
             "description": "IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.",
             "x-hommik-representation": "canonical"
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "description": "Live catalogue pagination. Canonical JSON representation only.",
+            "x-hommik-representation": "canonical"
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "default": 50,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200
+            },
+            "description": "Live catalogue pagination. Canonical JSON representation only.",
+            "x-hommik-representation": "canonical"
           }
         ],
         "responses": {
@@ -152191,7 +152540,7 @@
                     "data": {
                       "type": "object",
                       "properties": {
-                        "cities": {
+                        "items": {
                           "type": "array",
                           "items": {
                             "type": "object",
@@ -152204,9 +152553,15 @@
                             "required": ["id", "name", "lat", "lon"],
                             "additionalProperties": false
                           }
+                        },
+                        "nextCursor": {
+                          "anyOf": [
+                            { "type": "string", "minLength": 1, "maxLength": 512 },
+                            { "type": "null" }
+                          ]
                         }
                       },
-                      "required": ["cities"],
+                      "required": ["items", "nextCursor"],
                       "additionalProperties": false
                     },
                     "updatedAt": {
@@ -152251,7 +152606,7 @@
                   "locale": "et",
                   "timezone": "Europe/Tallinn",
                   "source": { "id": "hommik:cities", "type": "mock", "observedAt": null },
-                  "data": { "cities": [] }
+                  "data": { "items": [], "nextCursor": null }
                 }
               }
             },
@@ -154600,6 +154955,33 @@
             "example": "Europe/Tallinn",
             "description": "IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.",
             "x-hommik-representation": "canonical"
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "description": "Live catalogue pagination. Canonical JSON representation only.",
+            "x-hommik-representation": "canonical"
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "default": 50,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200
+            },
+            "description": "Live catalogue pagination. Canonical JSON representation only.",
+            "x-hommik-representation": "canonical"
           }
         ],
         "responses": {
@@ -154650,7 +155032,19 @@
                     "data": {
                       "type": "object",
                       "properties": {
-                        "appliances": {
+                        "updatedAt": {
+                          "type": "string",
+                          "allOf": [
+                            {
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            },
+                            {
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            }
+                          ]
+                        },
+                        "stale": { "type": "boolean" },
+                        "items": {
                           "type": "array",
                           "items": {
                             "type": "object",
@@ -154665,20 +155059,14 @@
                             "additionalProperties": false
                           }
                         },
-                        "updatedAt": {
-                          "type": "string",
-                          "allOf": [
-                            {
-                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
-                            },
-                            {
-                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
-                            }
+                        "nextCursor": {
+                          "anyOf": [
+                            { "type": "string", "minLength": 1, "maxLength": 512 },
+                            { "type": "null" }
                           ]
-                        },
-                        "stale": { "type": "boolean" }
+                        }
                       },
-                      "required": ["appliances", "updatedAt", "stale"],
+                      "required": ["updatedAt", "stale", "items", "nextCursor"],
                       "additionalProperties": false
                     },
                     "updatedAt": {
@@ -154724,9 +155112,10 @@
                   "timezone": "Europe/Tallinn",
                   "source": { "id": "hommik:electricity", "type": "mock", "observedAt": null },
                   "data": {
-                    "appliances": [],
                     "updatedAt": "2026-12-04T05:30:00.000Z",
-                    "stale": false
+                    "stale": false,
+                    "items": [],
+                    "nextCursor": null
                   }
                 }
               }
@@ -174904,8 +175293,8 @@
                     },
                     "CURSOR_EXPIRED": {
                       "httpStatuses": [400],
-                      "meaning": "News cursor expired or its filters changed; refresh the first page.",
-                      "recovery": "correct"
+                      "meaning": "The pagination view expired or its ordering, membership, filters or preferences changed; refresh the first page.",
+                      "recovery": "refresh"
                     },
                     "DATA_QUALITY_REJECTED": {
                       "httpStatuses": [503],
@@ -175374,8 +175763,8 @@
                     },
                     "INVALID_CURSOR": {
                       "httpStatuses": [400],
-                      "meaning": "Unknown action cursor.",
-                      "recovery": "correct"
+                      "meaning": "The pagination cursor is malformed, cannot be verified or belongs to another request scope.",
+                      "recovery": "refresh"
                     },
                     "INVALID_DATE": {
                       "httpStatuses": [400],
@@ -176443,8 +176832,8 @@
     },
     "CURSOR_EXPIRED": {
       "httpStatuses": [400],
-      "meaning": "News cursor expired or its filters changed; refresh the first page.",
-      "recovery": "correct"
+      "meaning": "The pagination view expired or its ordering, membership, filters or preferences changed; refresh the first page.",
+      "recovery": "refresh"
     },
     "DATA_QUALITY_REJECTED": {
       "httpStatuses": [503],
@@ -176913,8 +177302,8 @@
     },
     "INVALID_CURSOR": {
       "httpStatuses": [400],
-      "meaning": "Unknown action cursor.",
-      "recovery": "correct"
+      "meaning": "The pagination cursor is malformed, cannot be verified or belongs to another request scope.",
+      "recovery": "refresh"
     },
     "INVALID_DATE": {
       "httpStatuses": [400],

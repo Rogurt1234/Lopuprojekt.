@@ -3,6 +3,9 @@ import {
   getApiV1News,
   getApiV1Weather,
   getApiV1WeatherV2,
+  getApiV1Cities,
+  getApiV1CitiesV2,
+  type GetApiV1CitiesV2Response,
   getApiV1AuthMe,
   getApiV1CountriesByIso2,
   postApiV1AuthLogin,
@@ -17,6 +20,13 @@ import {
 import type { HommikClient } from '../src/client.js';
 import type { HommikStream, StreamEvents } from '../src/stream.js';
 declare const client: HommikClient;
+expectTypeOf<GetApiV1CitiesV2Response['data']['items'][number]['id']>().toEqualTypeOf<string>();
+expectTypeOf<GetApiV1CitiesV2Response['data']['nextCursor']>().toEqualTypeOf<string | null>();
+getApiV1CitiesV2(client, { params: { query: { pageSize: 2, cursor: 'opaque', tz: 'UTC' } } });
+// @ts-expect-error Catalogue cursors are canonical-only query parameters.
+getApiV1Cities(client, { params: { query: { pageSize: 2 } } });
+// @ts-expect-error Catalogue canonical collections have no legacy alias.
+declare const oldCities: GetApiV1CitiesV2Response['data']['cities'];
 expectTypeOf<GetApiV1NewsResponse['items'][number]['title']>().toEqualTypeOf<string>();
 expectTypeOf<
   GetApiV1ElectricityResponse['prices'][number]['finalCentsKwh']

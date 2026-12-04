@@ -3,6 +3,7 @@ import { z } from 'zod';
 import type { Endpoint } from './schemas.js';
 import { logger } from '../logger.js';
 import { errorResponseSchema } from './error-types.js';
+import { CursorInputError } from '../lib/cursor-error.js';
 import {
   canonicalErrorSchema,
   canonicalResponse,
@@ -58,6 +59,10 @@ export function createContractMiddleware(endpoints: Endpoint[]): RequestHandler 
             res.type(CANONICAL_JSON);
             return json(converted);
           } catch (error) {
+            if (error instanceof CursorInputError) {
+              res.status(error.status).type(CANONICAL_JSON);
+              return json({ error: { code: error.code, message: error.message } });
+            }
             logger.error({ path: req.path, err: error }, 'Canonical response contract violation');
             res.status(500);
             return json({

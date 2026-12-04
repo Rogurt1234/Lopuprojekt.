@@ -10,7 +10,7 @@ export const mapPresets: {
   {
     id: 'baltic',
     name_ru: 'Балтийское море',
-    name_et: 'LÃ¤Ã¤nemeri',
+    name_et: 'Läänemeri',
     name_en: 'Baltic Sea',
     bbox: [9, 53, 32, 66],
     zoom: 4,
@@ -26,7 +26,7 @@ export const mapPresets: {
   {
     id: 'middle-east',
     name_ru: 'Ближний Восток',
-    name_et: 'LÃ¤his-Ida',
+    name_et: 'Lähis-Ida',
     name_en: 'Middle East',
     bbox: [25, 12, 65, 43],
     zoom: 4,

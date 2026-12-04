@@ -40,7 +40,7 @@ function app() {
   return instance;
 }
 it('has an identical complete catalogue in all six languages', () => {
-  expect(assertUiCatalogues()).toEqual({ locales: 6, keys: 302 });
+  expect(assertUiCatalogues()).toEqual({ locales: 6, keys: 487 });
   for (const fixture of fixtures.catalogues) {
     const lang = z.enum(UI_LOCALES).parse(fixture.lang);
     expect(uiCatalogueMessages(lang)).toEqual(fixture.response.data.messages);

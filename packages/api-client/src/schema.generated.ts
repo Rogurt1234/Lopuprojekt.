@@ -23908,6 +23908,9 @@ export interface operations {
               environment: string;
               items: {
                 key: string;
+                localized: {
+                  name: string | null;
+                };
                 name_en: string;
                 name_et: string;
                 name_ru: string;
@@ -23915,7 +23918,7 @@ export interface operations {
               }[];
               nextCursor: string | null;
               stale: boolean;
-              updatedAt: string & (unknown & unknown);
+              updatedAt: string;
             };
             /** @enum {string} */
             locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
@@ -29778,7 +29781,10 @@ export interface operations {
            *           },
            *           "validFrom": "2026-12-04T05:30:00.000Z",
            *           "validTo": null,
-           *           "sourceUrl": "https://example.com/hommik"
+           *           "sourceUrl": "https://example.com/hommik",
+           *           "localized": {
+           *             "name": "example"
+           *           }
            *         }
            *       }
            *     }
@@ -29790,14 +29796,17 @@ export interface operations {
                     /** @enum {string} */
                     code: 'renewable' | 'supplySecurity' | 'balancing' | 'excise' | 'vat';
                     id: string;
+                    localized: {
+                      name: string | null;
+                    };
                     name_en: string;
                     name_et: string;
                     /** Format: uri */
                     sourceUrl: string;
                     /** @constant */
                     unit: 'c/kWh';
-                    validFrom: string & (unknown & unknown);
-                    validTo: (string & (unknown & unknown)) | null;
+                    validFrom: string;
+                    validTo: string | null;
                     value: {
                       amount: number;
                       /** @constant */
@@ -29812,14 +29821,17 @@ export interface operations {
                     /** @enum {string} */
                     code: 'renewable' | 'supplySecurity' | 'balancing' | 'excise' | 'vat';
                     id: string;
+                    localized: {
+                      name: string | null;
+                    };
                     name_en: string;
                     name_et: string;
                     /** Format: uri */
                     sourceUrl: string;
                     /** @constant */
                     unit: '€/month';
-                    validFrom: string & (unknown & unknown);
-                    validTo: (string & (unknown & unknown)) | null;
+                    validFrom: string;
+                    validTo: string | null;
                     value: {
                       amount: number;
                       /** @constant */
@@ -29834,14 +29846,17 @@ export interface operations {
                     /** @enum {string} */
                     code: 'renewable' | 'supplySecurity' | 'balancing' | 'excise' | 'vat';
                     id: string;
+                    localized: {
+                      name: string | null;
+                    };
                     name_en: string;
                     name_et: string;
                     /** Format: uri */
                     sourceUrl: string;
                     /** @constant */
                     unit: '%';
-                    validFrom: string & (unknown & unknown);
-                    validTo: (string & (unknown & unknown)) | null;
+                    validFrom: string;
+                    validTo: string | null;
                     value: number;
                   };
             };
@@ -35213,17 +35228,20 @@ export interface operations {
               mix: {
                 derived: boolean;
                 id: string;
+                localized: {
+                  name: string | null;
+                };
                 mw: number;
                 name_en: string;
                 name_et: string;
               }[];
-              observedAt: (string & (unknown & unknown)) | null;
+              observedAt: string | null;
               productionMw: number | null;
               source: string;
               sourceUrl: string;
               stale: boolean;
               systemBalanceMw: number | null;
-              updatedAt: string & (unknown & unknown);
+              updatedAt: string;
             };
             /** @enum {string} */
             locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
@@ -36464,16 +36482,19 @@ export interface operations {
               byType: {
                 code: number | null;
                 count: number;
+                localized: {
+                  name: string | null;
+                };
                 name_en: string;
                 name_et: string;
               }[];
               complete24h: boolean;
-              coverageStartedAt: (string & (unknown & unknown)) | null;
-              from: string & (unknown & unknown);
+              coverageStartedAt: string | null;
+              from: string;
               stale: boolean;
-              to: string & (unknown & unknown);
+              to: string;
               totalVessels: number;
-              updatedAt: string & (unknown & unknown);
+              updatedAt: string;
             };
             /** @enum {string} */
             locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
@@ -36862,7 +36883,10 @@ export interface operations {
           'application/vnd.hommik.v2+json': {
             data: {
               items: {
-                date: string & (unknown & unknown);
+                date: string;
+                localized: {
+                  name: string | null;
+                };
                 name: string;
                 name_en: string;
                 name_et: string;
@@ -36877,7 +36901,7 @@ export interface operations {
               sourceUrl: string;
               /** @constant */
               stale: false;
-              updatedAt: string & (unknown & unknown);
+              updatedAt: string;
               year: number;
             };
             /** @enum {string} */
@@ -37770,14 +37794,17 @@ export interface operations {
                       /** @enum {string} */
                       code: 'renewable' | 'supplySecurity' | 'balancing' | 'excise' | 'vat';
                       id: string;
+                      localized: {
+                        name: string | null;
+                      };
                       name_en: string;
                       name_et: string;
                       /** Format: uri */
                       sourceUrl: string;
                       /** @constant */
                       unit: 'c/kWh';
-                      validFrom: string & (unknown & unknown);
-                      validTo: (string & (unknown & unknown)) | null;
+                      validFrom: string;
+                      validTo: string | null;
                       value: {
                         amount: number;
                         /** @constant */
@@ -37792,14 +37819,17 @@ export interface operations {
                       /** @enum {string} */
                       code: 'renewable' | 'supplySecurity' | 'balancing' | 'excise' | 'vat';
                       id: string;
+                      localized: {
+                        name: string | null;
+                      };
                       name_en: string;
                       name_et: string;
                       /** Format: uri */
                       sourceUrl: string;
                       /** @constant */
                       unit: '€/month';
-                      validFrom: string & (unknown & unknown);
-                      validTo: (string & (unknown & unknown)) | null;
+                      validFrom: string;
+                      validTo: string | null;
                       value: {
                         amount: number;
                         /** @constant */
@@ -37814,14 +37844,17 @@ export interface operations {
                       /** @enum {string} */
                       code: 'renewable' | 'supplySecurity' | 'balancing' | 'excise' | 'vat';
                       id: string;
+                      localized: {
+                        name: string | null;
+                      };
                       name_en: string;
                       name_et: string;
                       /** Format: uri */
                       sourceUrl: string;
                       /** @constant */
                       unit: '%';
-                      validFrom: string & (unknown & unknown);
-                      validTo: (string & (unknown & unknown)) | null;
+                      validFrom: string;
+                      validTo: string | null;
                       value: number;
                     }
                 )[];
@@ -37838,6 +37871,9 @@ export interface operations {
                   billHint_et: string;
                   billHint_ru: string;
                   id: string;
+                  localized: {
+                    billHint: string | null;
+                  };
                   name: string;
                   packages: {
                     /** Format: uri */
@@ -37929,8 +37965,8 @@ export interface operations {
                     };
                     /** Format: uri */
                     sourceUrl: string;
-                    validFrom: string & (unknown & unknown);
-                    validTo: (string & (unknown & unknown)) | null;
+                    validFrom: string;
+                    validTo: string | null;
                     weekendPeakRate: {
                       amount: number;
                       /** @constant */
@@ -37950,7 +37986,7 @@ export interface operations {
                 };
               };
               stale: boolean;
-              updatedAt: string & (unknown & unknown);
+              updatedAt: string;
             };
             /** @enum {string} */
             locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
@@ -38488,12 +38524,16 @@ export interface operations {
                     description_ru: string;
                     /** @constant */
                     id: 'news';
+                    localized: {
+                      description: string | null;
+                      name: string | null;
+                    };
                     name_en: string;
                     name_et: string;
                     name_ru: string;
                     requirements: string[];
                     sample: {
-                      publishedAt: string & (unknown & unknown);
+                      publishedAt: string;
                       sourceName: string;
                       summary: string;
                       title: string;
@@ -38507,6 +38547,10 @@ export interface operations {
                     description_ru: string;
                     /** @constant */
                     id: 'weather';
+                    localized: {
+                      description: string | null;
+                      name: string | null;
+                    };
                     name_en: string;
                     name_et: string;
                     name_ru: string;
@@ -38515,6 +38559,9 @@ export interface operations {
                       current: {
                         code: number;
                         feelsLikeC: number;
+                        localized: {
+                          description: string | null;
+                        };
                         precipMm: number;
                         tempC: number;
                         windDir: number;
@@ -38522,22 +38569,24 @@ export interface operations {
                       };
                       daily: {
                         code: number;
-                        /** Format: date */
-                        date: string;
+                        date: string & (unknown & unknown);
+                        localized: {
+                          description: string | null;
+                        };
                         maxC: number;
                         minC: number;
                         precipMm: number;
-                        /** Format: date-time */
-                        sunrise: string;
-                        /** Format: date-time */
-                        sunset: string;
+                        sunrise: string & (unknown & unknown);
+                        sunset: string & (unknown & unknown);
                       }[];
                       hourly: {
                         code: number;
+                        localized: {
+                          description: string | null;
+                        };
                         precipProb: number;
                         tempC: number;
-                        /** Format: date-time */
-                        time: string;
+                        time: string & (unknown & unknown);
                       }[];
                     } | null;
                   }
@@ -38547,6 +38596,10 @@ export interface operations {
                     description_ru: string;
                     /** @constant */
                     id: 'electricity';
+                    localized: {
+                      description: string | null;
+                      name: string | null;
+                    };
                     name_en: string;
                     name_et: string;
                     name_ru: string;
@@ -38635,7 +38688,7 @@ export interface operations {
                         /** @constant */
                         unit: 'c/kWh';
                       };
-                      from: string & (unknown & unknown);
+                      from: string;
                       /** @enum {string} */
                       networkBand: 'day' | 'night' | 'peak' | 'weekend-peak';
                       /** @enum {string} */
@@ -38658,7 +38711,7 @@ export interface operations {
                         /** @constant */
                         unit: 'c/kWh';
                       };
-                      to: string & (unknown & unknown);
+                      to: string;
                     } | null;
                   }
                 | {
@@ -38667,6 +38720,10 @@ export interface operations {
                     description_ru: string;
                     /** @constant */
                     id: 'markets';
+                    localized: {
+                      description: string | null;
+                      name: string | null;
+                    };
                     name_en: string;
                     name_et: string;
                     name_ru: string;
@@ -38709,6 +38766,10 @@ export interface operations {
                     description_ru: string;
                     /** @constant */
                     id: 'currency';
+                    localized: {
+                      description: string | null;
+                      name: string | null;
+                    };
                     name_en: string;
                     name_et: string;
                     name_ru: string;
@@ -38716,7 +38777,7 @@ export interface operations {
                     sample: {
                       /** @constant */
                       base: 'EUR';
-                      date: string & (unknown & unknown);
+                      date: string;
                       rates: {
                         changePct: number;
                         code: string;
@@ -38730,6 +38791,10 @@ export interface operations {
                     description_ru: string;
                     /** @constant */
                     id: 'map';
+                    localized: {
+                      description: string | null;
+                      name: string | null;
+                    };
                     name_en: string;
                     name_et: string;
                     name_ru: string;
@@ -38750,14 +38815,17 @@ export interface operations {
                     description_ru: string;
                     /** @constant */
                     id: 'baltic';
+                    localized: {
+                      description: string | null;
+                      name: string | null;
+                    };
                     name_en: string;
                     name_et: string;
                     name_ru: string;
                     requirements: string[];
                     sample: {
                       consumptionMw: number | null;
-                      /** Format: date-time */
-                      observedAt: string;
+                      observedAt: string & (unknown & unknown);
                       productionMw: number | null;
                       renewableMw: number | null;
                       solarMw: number | null;
@@ -38770,14 +38838,18 @@ export interface operations {
                     description_ru: string;
                     /** @constant */
                     id: 'signals';
+                    localized: {
+                      description: string | null;
+                      name: string | null;
+                    };
                     name_en: string;
                     name_et: string;
                     name_ru: string;
                     requirements: string[];
                     sample: {
-                      nextMeeting: (string & (unknown & unknown)) | null;
+                      nextMeeting: string | null;
                       rates: {
-                        from: (string & (unknown & unknown)) | null;
+                        from: string | null;
                         id: string;
                         name: string;
                         ratePct: number;
@@ -38790,6 +38862,10 @@ export interface operations {
                     description_ru: string;
                     /** @constant */
                     id: 'transport';
+                    localized: {
+                      description: string | null;
+                      name: string | null;
+                    };
                     name_en: string;
                     name_et: string;
                     name_ru: string;
@@ -38798,11 +38874,11 @@ export interface operations {
                       | {
                           delaySeconds: number;
                           destination: string;
-                          expectedAt: string & (unknown & unknown);
+                          expectedAt: string;
                           mode: string;
                           realtime: boolean;
                           route: string;
-                          scheduledAt: string & (unknown & unknown);
+                          scheduledAt: string;
                         }[]
                       | null;
                   }
@@ -38812,6 +38888,10 @@ export interface operations {
                     description_ru: string;
                     /** @constant */
                     id: 'digest';
+                    localized: {
+                      description: string | null;
+                      name: string | null;
+                    };
                     name_en: string;
                     name_et: string;
                     name_ru: string;
@@ -38826,24 +38906,24 @@ export interface operations {
                           ownerId: string;
                           ownerName: string;
                         }[];
-                        from: string & (unknown & unknown);
+                        from: string;
                         items: {
                           allDay: boolean;
                           calendarIds: string[];
                           description: string | null;
-                          from: string & (unknown & unknown);
+                          from: string;
                           id: string;
                           location: string | null;
                           title: string;
-                          to: string & (unknown & unknown);
+                          to: string;
                           url: string | null;
                         }[];
                         stale: boolean;
                         timezone: string;
-                        to: string & (unknown & unknown);
+                        to: string;
                         truncated: boolean;
                         unavailableConnectionIds: string[];
-                        updatedAt: string & (unknown & unknown);
+                        updatedAt: string;
                       } | null;
                       electricity: {
                         averageFinal?: {
@@ -38947,9 +39027,9 @@ export interface operations {
                             unit: 'c/kWh';
                           };
                         };
-                        from: string & (unknown & unknown);
+                        from: string;
                         hours: number;
-                        to: string & (unknown & unknown);
+                        to: string;
                       } | null;
                       forecast: {
                         available: boolean;
@@ -38974,7 +39054,10 @@ export interface operations {
                           };
                           /** @enum {string} */
                           confidence: 'high' | 'medium' | 'low';
-                          date: string & (unknown & unknown);
+                          date: string;
+                          localized: {
+                            text: string | null;
+                          };
                           maximumFinal: {
                             amount: number;
                             /** @constant */
@@ -38999,12 +39082,12 @@ export interface operations {
                           source: 'official' | 'forecast' | 'mixed';
                           text: string;
                         }[];
-                        generatedAt: (string & (unknown & unknown)) | null;
+                        generatedAt: string | null;
                         /** @enum {string} */
                         language: 'et' | 'en' | 'ru';
                         modelVersion: string | null;
                         stale: boolean;
-                        updatedAt: string & (unknown & unknown);
+                        updatedAt: string;
                         warnings: string[];
                       } | null;
                       /** @enum {string} */
@@ -39055,7 +39138,7 @@ export interface operations {
                           /** @constant */
                           official?: true;
                           primaryCountry: string | null;
-                          publishedAt: string & (unknown & unknown);
+                          publishedAt: string;
                           publishedAtEstimated: boolean;
                           /** @enum {string} */
                           region: 'ee' | 'world';
@@ -39104,7 +39187,7 @@ export interface operations {
                           /** @constant */
                           official?: true;
                           primaryCountry: string | null;
-                          publishedAt: string & (unknown & unknown);
+                          publishedAt: string;
                           publishedAtEstimated: boolean;
                           /** @enum {string} */
                           region: 'ee' | 'world';
@@ -39120,7 +39203,7 @@ export interface operations {
                         };
                         outletCount: number;
                         title: string;
-                        updatedAt: string & (unknown & unknown);
+                        updatedAt: string;
                       }[];
                       text: string;
                       unavailable: string[];
@@ -39135,6 +39218,9 @@ export interface operations {
                           code: number;
                           description: string;
                           feelsLikeC: number;
+                          localized: {
+                            description: string | null;
+                          };
                           precipMm: number;
                           tempC: number;
                           windDir: number;
@@ -39142,12 +39228,15 @@ export interface operations {
                         };
                         daily: {
                           code: number;
-                          date: string & (unknown & unknown);
+                          date: string;
+                          localized: {
+                            description: string | null;
+                          };
                           maxC: number;
                           minC: number;
                           precipMm: number;
-                          sunrise: string & (unknown & unknown);
-                          sunset: string & (unknown & unknown);
+                          sunrise: string;
+                          sunset: string;
                         }[];
                         extras: {
                           airQuality: {
@@ -39163,28 +39252,31 @@ export interface operations {
                           stale: boolean;
                           sun: {
                             dayLengthMinutes: number;
-                            sunrise: string & (unknown & unknown);
-                            sunset: string & (unknown & unknown);
+                            sunrise: string;
+                            sunset: string;
                             uvIndexMax: number | null;
                           };
                           warnings: {
                             description: string;
-                            from: (string & (unknown & unknown)) | null;
+                            from: string | null;
                             id: string;
                             severity: string;
                             title: string;
-                            to: (string & (unknown & unknown)) | null;
+                            to: string | null;
                           }[];
                           warningsAvailable: boolean;
                         };
                         hourly: {
                           code: number;
+                          localized: {
+                            description: string | null;
+                          };
                           precipProb: number;
                           tempC: number;
-                          time: string & (unknown & unknown);
+                          time: string;
                         }[];
                         stale: boolean;
-                        updatedAt: string & (unknown & unknown);
+                        updatedAt: string;
                       } | null;
                     } | null;
                   }
@@ -39195,8 +39287,7 @@ export interface operations {
                   | {
                       data: {
                         consumptionMw: number | null;
-                        /** Format: date-time */
-                        observedAt: string;
+                        observedAt: string & (unknown & unknown);
                         productionMw: number | null;
                         renewableMw: number | null;
                         solarMw: number | null;
@@ -39208,8 +39299,7 @@ export interface operations {
                   | {
                       data: {
                         consumptionMw: number | null;
-                        /** Format: date-time */
-                        observedAt: string;
+                        observedAt: string & (unknown & unknown);
                         productionMw: number | null;
                         renewableMw: number | null;
                         solarMw: number | null;
@@ -39239,7 +39329,7 @@ export interface operations {
                       data: {
                         /** @constant */
                         base: 'EUR';
-                        date: string & (unknown & unknown);
+                        date: string;
                         rates: {
                           changePct: number;
                           code: string;
@@ -39253,7 +39343,7 @@ export interface operations {
                       data: {
                         /** @constant */
                         base: 'EUR';
-                        date: string & (unknown & unknown);
+                        date: string;
                         rates: {
                           changePct: number;
                           code: string;
@@ -39291,24 +39381,24 @@ export interface operations {
                             ownerId: string;
                             ownerName: string;
                           }[];
-                          from: string & (unknown & unknown);
+                          from: string;
                           items: {
                             allDay: boolean;
                             calendarIds: string[];
                             description: string | null;
-                            from: string & (unknown & unknown);
+                            from: string;
                             id: string;
                             location: string | null;
                             title: string;
-                            to: string & (unknown & unknown);
+                            to: string;
                             url: string | null;
                           }[];
                           stale: boolean;
                           timezone: string;
-                          to: string & (unknown & unknown);
+                          to: string;
                           truncated: boolean;
                           unavailableConnectionIds: string[];
-                          updatedAt: string & (unknown & unknown);
+                          updatedAt: string;
                         } | null;
                         electricity: {
                           averageFinal?: {
@@ -39412,9 +39502,9 @@ export interface operations {
                               unit: 'c/kWh';
                             };
                           };
-                          from: string & (unknown & unknown);
+                          from: string;
                           hours: number;
-                          to: string & (unknown & unknown);
+                          to: string;
                         } | null;
                         forecast: {
                           available: boolean;
@@ -39439,7 +39529,10 @@ export interface operations {
                             };
                             /** @enum {string} */
                             confidence: 'high' | 'medium' | 'low';
-                            date: string & (unknown & unknown);
+                            date: string;
+                            localized: {
+                              text: string | null;
+                            };
                             maximumFinal: {
                               amount: number;
                               /** @constant */
@@ -39464,12 +39557,12 @@ export interface operations {
                             source: 'official' | 'forecast' | 'mixed';
                             text: string;
                           }[];
-                          generatedAt: (string & (unknown & unknown)) | null;
+                          generatedAt: string | null;
                           /** @enum {string} */
                           language: 'et' | 'en' | 'ru';
                           modelVersion: string | null;
                           stale: boolean;
-                          updatedAt: string & (unknown & unknown);
+                          updatedAt: string;
                           warnings: string[];
                         } | null;
                         /** @enum {string} */
@@ -39520,7 +39613,7 @@ export interface operations {
                             /** @constant */
                             official?: true;
                             primaryCountry: string | null;
-                            publishedAt: string & (unknown & unknown);
+                            publishedAt: string;
                             publishedAtEstimated: boolean;
                             /** @enum {string} */
                             region: 'ee' | 'world';
@@ -39569,7 +39662,7 @@ export interface operations {
                             /** @constant */
                             official?: true;
                             primaryCountry: string | null;
-                            publishedAt: string & (unknown & unknown);
+                            publishedAt: string;
                             publishedAtEstimated: boolean;
                             /** @enum {string} */
                             region: 'ee' | 'world';
@@ -39585,7 +39678,7 @@ export interface operations {
                           };
                           outletCount: number;
                           title: string;
-                          updatedAt: string & (unknown & unknown);
+                          updatedAt: string;
                         }[];
                         text: string;
                         unavailable: string[];
@@ -39600,6 +39693,9 @@ export interface operations {
                             code: number;
                             description: string;
                             feelsLikeC: number;
+                            localized: {
+                              description: string | null;
+                            };
                             precipMm: number;
                             tempC: number;
                             windDir: number;
@@ -39607,12 +39703,15 @@ export interface operations {
                           };
                           daily: {
                             code: number;
-                            date: string & (unknown & unknown);
+                            date: string;
+                            localized: {
+                              description: string | null;
+                            };
                             maxC: number;
                             minC: number;
                             precipMm: number;
-                            sunrise: string & (unknown & unknown);
-                            sunset: string & (unknown & unknown);
+                            sunrise: string;
+                            sunset: string;
                           }[];
                           extras: {
                             airQuality: {
@@ -39628,28 +39727,31 @@ export interface operations {
                             stale: boolean;
                             sun: {
                               dayLengthMinutes: number;
-                              sunrise: string & (unknown & unknown);
-                              sunset: string & (unknown & unknown);
+                              sunrise: string;
+                              sunset: string;
                               uvIndexMax: number | null;
                             };
                             warnings: {
                               description: string;
-                              from: (string & (unknown & unknown)) | null;
+                              from: string | null;
                               id: string;
                               severity: string;
                               title: string;
-                              to: (string & (unknown & unknown)) | null;
+                              to: string | null;
                             }[];
                             warningsAvailable: boolean;
                           };
                           hourly: {
                             code: number;
+                            localized: {
+                              description: string | null;
+                            };
                             precipProb: number;
                             tempC: number;
-                            time: string & (unknown & unknown);
+                            time: string;
                           }[];
                           stale: boolean;
-                          updatedAt: string & (unknown & unknown);
+                          updatedAt: string;
                         } | null;
                       };
                       /** @constant */
@@ -39666,24 +39768,24 @@ export interface operations {
                             ownerId: string;
                             ownerName: string;
                           }[];
-                          from: string & (unknown & unknown);
+                          from: string;
                           items: {
                             allDay: boolean;
                             calendarIds: string[];
                             description: string | null;
-                            from: string & (unknown & unknown);
+                            from: string;
                             id: string;
                             location: string | null;
                             title: string;
-                            to: string & (unknown & unknown);
+                            to: string;
                             url: string | null;
                           }[];
                           stale: boolean;
                           timezone: string;
-                          to: string & (unknown & unknown);
+                          to: string;
                           truncated: boolean;
                           unavailableConnectionIds: string[];
-                          updatedAt: string & (unknown & unknown);
+                          updatedAt: string;
                         } | null;
                         electricity: {
                           averageFinal?: {
@@ -39787,9 +39889,9 @@ export interface operations {
                               unit: 'c/kWh';
                             };
                           };
-                          from: string & (unknown & unknown);
+                          from: string;
                           hours: number;
-                          to: string & (unknown & unknown);
+                          to: string;
                         } | null;
                         forecast: {
                           available: boolean;
@@ -39814,7 +39916,10 @@ export interface operations {
                             };
                             /** @enum {string} */
                             confidence: 'high' | 'medium' | 'low';
-                            date: string & (unknown & unknown);
+                            date: string;
+                            localized: {
+                              text: string | null;
+                            };
                             maximumFinal: {
                               amount: number;
                               /** @constant */
@@ -39839,12 +39944,12 @@ export interface operations {
                             source: 'official' | 'forecast' | 'mixed';
                             text: string;
                           }[];
-                          generatedAt: (string & (unknown & unknown)) | null;
+                          generatedAt: string | null;
                           /** @enum {string} */
                           language: 'et' | 'en' | 'ru';
                           modelVersion: string | null;
                           stale: boolean;
-                          updatedAt: string & (unknown & unknown);
+                          updatedAt: string;
                           warnings: string[];
                         } | null;
                         /** @enum {string} */
@@ -39895,7 +40000,7 @@ export interface operations {
                             /** @constant */
                             official?: true;
                             primaryCountry: string | null;
-                            publishedAt: string & (unknown & unknown);
+                            publishedAt: string;
                             publishedAtEstimated: boolean;
                             /** @enum {string} */
                             region: 'ee' | 'world';
@@ -39944,7 +40049,7 @@ export interface operations {
                             /** @constant */
                             official?: true;
                             primaryCountry: string | null;
-                            publishedAt: string & (unknown & unknown);
+                            publishedAt: string;
                             publishedAtEstimated: boolean;
                             /** @enum {string} */
                             region: 'ee' | 'world';
@@ -39960,7 +40065,7 @@ export interface operations {
                           };
                           outletCount: number;
                           title: string;
-                          updatedAt: string & (unknown & unknown);
+                          updatedAt: string;
                         }[];
                         text: string;
                         unavailable: string[];
@@ -39975,6 +40080,9 @@ export interface operations {
                             code: number;
                             description: string;
                             feelsLikeC: number;
+                            localized: {
+                              description: string | null;
+                            };
                             precipMm: number;
                             tempC: number;
                             windDir: number;
@@ -39982,12 +40090,15 @@ export interface operations {
                           };
                           daily: {
                             code: number;
-                            date: string & (unknown & unknown);
+                            date: string;
+                            localized: {
+                              description: string | null;
+                            };
                             maxC: number;
                             minC: number;
                             precipMm: number;
-                            sunrise: string & (unknown & unknown);
-                            sunset: string & (unknown & unknown);
+                            sunrise: string;
+                            sunset: string;
                           }[];
                           extras: {
                             airQuality: {
@@ -40003,28 +40114,31 @@ export interface operations {
                             stale: boolean;
                             sun: {
                               dayLengthMinutes: number;
-                              sunrise: string & (unknown & unknown);
-                              sunset: string & (unknown & unknown);
+                              sunrise: string;
+                              sunset: string;
                               uvIndexMax: number | null;
                             };
                             warnings: {
                               description: string;
-                              from: (string & (unknown & unknown)) | null;
+                              from: string | null;
                               id: string;
                               severity: string;
                               title: string;
-                              to: (string & (unknown & unknown)) | null;
+                              to: string | null;
                             }[];
                             warningsAvailable: boolean;
                           };
                           hourly: {
                             code: number;
+                            localized: {
+                              description: string | null;
+                            };
                             precipProb: number;
                             tempC: number;
-                            time: string & (unknown & unknown);
+                            time: string;
                           }[];
                           stale: boolean;
-                          updatedAt: string & (unknown & unknown);
+                          updatedAt: string;
                         } | null;
                       };
                       /** @constant */
@@ -40132,7 +40246,7 @@ export interface operations {
                           /** @constant */
                           unit: 'c/kWh';
                         };
-                        from: string & (unknown & unknown);
+                        from: string;
                         /** @enum {string} */
                         networkBand: 'day' | 'night' | 'peak' | 'weekend-peak';
                         /** @enum {string} */
@@ -40155,7 +40269,7 @@ export interface operations {
                           /** @constant */
                           unit: 'c/kWh';
                         };
-                        to: string & (unknown & unknown);
+                        to: string;
                       };
                       /** @constant */
                       status: 'ok';
@@ -40245,7 +40359,7 @@ export interface operations {
                           /** @constant */
                           unit: 'c/kWh';
                         };
-                        from: string & (unknown & unknown);
+                        from: string;
                         /** @enum {string} */
                         networkBand: 'day' | 'night' | 'peak' | 'weekend-peak';
                         /** @enum {string} */
@@ -40268,7 +40382,7 @@ export interface operations {
                           /** @constant */
                           unit: 'c/kWh';
                         };
-                        to: string & (unknown & unknown);
+                        to: string;
                       };
                       /** @constant */
                       status: 'stale';
@@ -40422,7 +40536,7 @@ export interface operations {
                 news:
                   | {
                       data: {
-                        publishedAt: string & (unknown & unknown);
+                        publishedAt: string;
                         sourceName: string;
                         summary: string;
                         title: string;
@@ -40434,7 +40548,7 @@ export interface operations {
                     }
                   | {
                       data: {
-                        publishedAt: string & (unknown & unknown);
+                        publishedAt: string;
                         sourceName: string;
                         summary: string;
                         title: string;
@@ -40463,9 +40577,9 @@ export interface operations {
                 signals:
                   | {
                       data: {
-                        nextMeeting: (string & (unknown & unknown)) | null;
+                        nextMeeting: string | null;
                         rates: {
-                          from: (string & (unknown & unknown)) | null;
+                          from: string | null;
                           id: string;
                           name: string;
                           ratePct: number;
@@ -40476,9 +40590,9 @@ export interface operations {
                     }
                   | {
                       data: {
-                        nextMeeting: (string & (unknown & unknown)) | null;
+                        nextMeeting: string | null;
                         rates: {
-                          from: (string & (unknown & unknown)) | null;
+                          from: string | null;
                           id: string;
                           name: string;
                           ratePct: number;
@@ -40508,11 +40622,11 @@ export interface operations {
                       data: {
                         delaySeconds: number;
                         destination: string;
-                        expectedAt: string & (unknown & unknown);
+                        expectedAt: string;
                         mode: string;
                         realtime: boolean;
                         route: string;
-                        scheduledAt: string & (unknown & unknown);
+                        scheduledAt: string;
                       }[];
                       /** @constant */
                       status: 'ok';
@@ -40521,11 +40635,11 @@ export interface operations {
                       data: {
                         delaySeconds: number;
                         destination: string;
-                        expectedAt: string & (unknown & unknown);
+                        expectedAt: string;
                         mode: string;
                         realtime: boolean;
                         route: string;
-                        scheduledAt: string & (unknown & unknown);
+                        scheduledAt: string;
                       }[];
                       /** @constant */
                       status: 'stale';
@@ -40552,6 +40666,9 @@ export interface operations {
                         current: {
                           code: number;
                           feelsLikeC: number;
+                          localized: {
+                            description: string | null;
+                          };
                           precipMm: number;
                           tempC: number;
                           windDir: number;
@@ -40559,22 +40676,24 @@ export interface operations {
                         };
                         daily: {
                           code: number;
-                          /** Format: date */
-                          date: string;
+                          date: string & (unknown & unknown);
+                          localized: {
+                            description: string | null;
+                          };
                           maxC: number;
                           minC: number;
                           precipMm: number;
-                          /** Format: date-time */
-                          sunrise: string;
-                          /** Format: date-time */
-                          sunset: string;
+                          sunrise: string & (unknown & unknown);
+                          sunset: string & (unknown & unknown);
                         }[];
                         hourly: {
                           code: number;
+                          localized: {
+                            description: string | null;
+                          };
                           precipProb: number;
                           tempC: number;
-                          /** Format: date-time */
-                          time: string;
+                          time: string & (unknown & unknown);
                         }[];
                       };
                       /** @constant */
@@ -40585,6 +40704,9 @@ export interface operations {
                         current: {
                           code: number;
                           feelsLikeC: number;
+                          localized: {
+                            description: string | null;
+                          };
                           precipMm: number;
                           tempC: number;
                           windDir: number;
@@ -40592,22 +40714,24 @@ export interface operations {
                         };
                         daily: {
                           code: number;
-                          /** Format: date */
-                          date: string;
+                          date: string & (unknown & unknown);
+                          localized: {
+                            description: string | null;
+                          };
                           maxC: number;
                           minC: number;
                           precipMm: number;
-                          /** Format: date-time */
-                          sunrise: string;
-                          /** Format: date-time */
-                          sunset: string;
+                          sunrise: string & (unknown & unknown);
+                          sunset: string & (unknown & unknown);
                         }[];
                         hourly: {
                           code: number;
+                          localized: {
+                            description: string | null;
+                          };
                           precipProb: number;
                           tempC: number;
-                          /** Format: date-time */
-                          time: string;
+                          time: string & (unknown & unknown);
                         }[];
                       };
                       /** @constant */
@@ -40636,7 +40760,7 @@ export interface operations {
                 size: number;
               };
               stale: boolean;
-              updatedAt: string & (unknown & unknown);
+              updatedAt: string;
             };
             /** @enum {string} */
             locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
@@ -41300,7 +41424,192 @@ export interface operations {
            *           "section.signInDigest": "Hommikukokkuvõtte nägemiseks logi sisse.",
            *           "section.noObservation": "Selle jaotise kohta pole andmeid.",
            *           "section.schemaError": "Serveri vastus oli ootamatu.",
-           *           "section.disabled": "See funktsioon on välja lülitatud."
+           *           "section.disabled": "See funktsioon on välja lülitatud.",
+           *           "dataLabel.a-briefing-to-start-your-day": "Päeva alguse ülevaade",
+           *           "dataLabel.accidents": "Õnnetus",
+           *           "dataLabel.active-fires": "Tulekahjud",
+           *           "dataLabel.aggregate-usage-counters": "Koondkasutuse loendus",
+           *           "dataLabel.alpha-vantage": "Alpha Vantage",
+           *           "dataLabel.americas": "Ameerika",
+           *           "dataLabel.an-api-key-has-not-been-configured-for-this-source": "Selle andmeallika API võti on seadistamata.",
+           *           "dataLabel.bab-el-mandeb": "Bab el Mandeb",
+           *           "dataLabel.balancing-capacity-fee": "Tasakaalustamisvõimsuse tasu",
+           *           "dataLabel.baltic-exchanges": "Baltikumi börsid",
+           *           "dataLabel.baltic-sea": "Läänemeri",
+           *           "dataLabel.bosporus": "Bosporus",
+           *           "dataLabel.boxing-day": "Teine jõulupüha",
+           *           "dataLabel.brent-crude-futures": "Brenti toornafta futuur",
+           *           "dataLabel.browser-speech-fallback": "Brauseri kõnesüntees",
+           *           "dataLabel.cables-and-pipelines": "Kaablid ja torud",
+           *           "dataLabel.christmas-day": "Esimene jõulupüha",
+           *           "dataLabel.christmas-eve": "Jõululaupäev",
+           *           "dataLabel.climate": "Kliima",
+           *           "dataLabel.commodities": "Toorained",
+           *           "dataLabel.conflict": "Konflikt",
+           *           "dataLabel.conflict-coverage": "Konfliktide kajastus",
+           *           "dataLabel.consented-experiments": "Nõusolekuga katsed",
+           *           "dataLabel.country-data": "Riikide andmed",
+           *           "dataLabel.cpi-inflation": "Tarbijahindade inflatsioon",
+           *           "dataLabel.crime": "Krimi",
+           *           "dataLabel.crypto": "Krüptovara",
+           *           "dataLabel.culture": "Kultuur",
+           *           "dataLabel.currency": "Valuutad",
+           *           "dataLabel.currency-rates": "Valuutakursid",
+           *           "dataLabel.danish-straits": "Taani väinad",
+           *           "dataLabel.day-of-restoration-of-independence": "Taasiseseisvumispäev",
+           *           "dataLabel.device-diagnostics": "Seadme diagnostika",
+           *           "dataLabel.device-release-notes": "Muudatusteated seadmes",
+           *           "dataLabel.disaster-alerts": "Katastroofihoiatused",
+           *           "dataLabel.disasters": "Katastroofid",
+           *           "dataLabel.display-broadcasts": "Teated ekraanile",
+           *           "dataLabel.dutch-ttf-natural-gas-futures": "TTF maagaasi futuur",
+           *           "dataLabel.earthquakes": "Maavärinad",
+           *           "dataLabel.east-asia": "Ida-Aasia",
+           *           "dataLabel.easter-sunday": "Ülestõusmispühade 1. püha",
+           *           "dataLabel.economic-indicators": "Majandusnäitajad",
+           *           "dataLabel.economy": "Majandus",
+           *           "dataLabel.elections": "Valimised",
+           *           "dataLabel.electricity": "Elekter",
+           *           "dataLabel.electricity-excise": "Elektriaktsiis",
+           *           "dataLabel.electricity-forecast": "Elektrihinna prognoos",
+           *           "dataLabel.electricity-prices": "Elektrihinnad",
+           *           "dataLabel.email": "E-post",
+           *           "dataLabel.energy-and-connections": "Energia ja ühendused",
+           *           "dataLabel.energy-infrastructure": "Energiataristu",
+           *           "dataLabel.entso-e": "ENTSO-E",
+           *           "dataLabel.euro-reference-rates": "Euro võrdluskursid",
+           *           "dataLabel.europe": "Euroopa",
+           *           "dataLabel.european-large-caps": "Euroopa suurettevõtted",
+           *           "dataLabel.feature-settings-are-temporarily-unavailable": "Funktsioonide seaded pole ajutiselt saadaval.",
+           *           "dataLabel.final-prices-and-cheapest-windows": "Elektrihind ja soodsaim aeg",
+           *           "dataLabel.find-the-operator-and-package-on-your-network-invoice": "Leia võrguettevõtja ja pakett oma võrguarvelt.",
+           *           "dataLabel.fingrid": "Fingrid",
+           *           "dataLabel.finnhub": "Finnhub",
+           *           "dataLabel.flight-traffic": "Lennuliiklus",
+           *           "dataLabel.flights": "Lennud",
+           *           "dataLabel.fresh-source-data-is-unavailable-previously-collected-real-data-may-still-be-shown": "Värskeid andmeid ei saadud; võimalusel kuvatakse varasemad pärisandmed.",
+           *           "dataLabel.gdp": "SKP",
+           *           "dataLabel.gdp-growth": "SKP kasv",
+           *           "dataLabel.gold-futures": "Kulla futuur",
+           *           "dataLabel.good-friday": "Suur reede",
+           *           "dataLabel.google-calendar": "Google'i kalender",
+           *           "dataLabel.gulf-of-finland": "Soome laht",
+           *           "dataLabel.headlines-from-selected-sources": "Valitud allikate pealkirjad",
+           *           "dataLabel.health": "Tervis",
+           *           "dataLabel.ical-calendar": "iCali kalender",
+           *           "dataLabel.imatra-elekter-on-your-network-invoice-a-minimum-invoice-may-apply-at-low-consumption": "Arve päises: Imatra Elekter. Väikese tarbimise korral võib kehtida miinimumarve.",
+           *           "dataLabel.important-stories-from-your-selected-outlets": "Olulised lood sinu valitud allikatest",
+           *           "dataLabel.independence-day": "Iseseisvuspäev",
+           *           "dataLabel.indices": "Indeksid",
+           *           "dataLabel.inflation": "Inflatsioon",
+           *           "dataLabel.local-argos-translation": "Kohalik Argose tõlge",
+           *           "dataLabel.local-conditions-and-forecast": "Kohalik ilm ja prognoos",
+           *           "dataLabel.mapped-events": "Sündmused kaardil",
+           *           "dataLabel.markets": "Turud",
+           *           "dataLabel.middle-east": "Lähis-Ida",
+           *           "dataLabel.midsummer-day": "Jaanipäev",
+           *           "dataLabel.morning-digest": "Hommikukokkuvõte",
+           *           "dataLabel.multi-source-sentence-selection": "Mitme allika lausevalik",
+           *           "dataLabel.nasa-firms": "NASA FIRMS",
+           *           "dataLabel.natural-events": "Loodussündmused",
+           *           "dataLabel.new-year-s-day": "Uusaasta",
+           *           "dataLabel.news": "Uudised",
+           *           "dataLabel.news-classifier-learning": "Uudiste liigitusreeglite õppimine",
+           *           "dataLabel.news-events": "Uudissündmused",
+           *           "dataLabel.news-machine-translation": "Uudiste masintõlge",
+           *           "dataLabel.news-narration": "Uudiste ettelugemine",
+           *           "dataLabel.non-renewable-and-other-generation": "Mittetaastuv ja muu tootmine",
+           *           "dataLabel.official-publisher-feeds": "Ametiasutuste uudistevood",
+           *           "dataLabel.operational-use-permission-has-not-been-confirmed": "Andmeallika kasutamiseks vajalik luba on kinnitamata.",
+           *           "dataLabel.other": "Muu",
+           *           "dataLabel.other-renewables": "Muu taastuvenergia",
+           *           "dataLabel.outlook-calendar": "Outlooki kalender",
+           *           "dataLabel.panama-canal": "Panama kanal",
+           *           "dataLabel.pentecost": "Nelipühade 1. püha",
+           *           "dataLabel.politics": "Poliitika",
+           *           "dataLabel.real-gdp-growth": "SKP reaalkasv",
+           *           "dataLabel.renewable-energy-fee": "Taastuvenergia tasu",
+           *           "dataLabel.science": "Teadus",
+           *           "dataLabel.security-of-supply-fee": "Varustuskindluse tasu",
+           *           "dataLabel.selected-stop-departures": "Valitud peatuste väljumised",
+           *           "dataLabel.ship-traffic": "Laevaliiklus",
+           *           "dataLabel.ships": "Laevad",
+           *           "dataLabel.signals": "Signaalid",
+           *           "dataLabel.smart-home": "Tark kodu",
+           *           "dataLabel.solar": "Päike",
+           *           "dataLabel.sport": "Sport",
+           *           "dataLabel.spring-day": "Kevadpüha",
+           *           "dataLabel.stop-departures": "Peatuste väljumised",
+           *           "dataLabel.story-coverage": "Uudise kajastus",
+           *           "dataLabel.strait-of-hormuz": "Hormuzi väin",
+           *           "dataLabel.strait-of-malacca": "Malaka väin",
+           *           "dataLabel.subsea-cables-and-pipelines": "Merekaablid ja torud",
+           *           "dataLabel.suez-canal": "Suessi kanal",
+           *           "dataLabel.tallinn-exchange": "Tallinna börs",
+           *           "dataLabel.tartunlp-synthetic-speech": "TartuNLP sünteeskõne",
+           *           "dataLabel.tartunlp-translation": "TartuNLP tõlge",
+           *           "dataLabel.technology": "Tehnoloogia",
+           *           "dataLabel.this-feature-is-disabled": "See funktsioon on välja lülitatud.",
+           *           "dataLabel.this-source-has-not-been-fetched-yet": "Selle allika andmeid pole veel laaditud.",
+           *           "dataLabel.this-source-is-not-selected": "See andmeallikas pole valitud.",
+           *           "dataLabel.transport": "Transport",
+           *           "dataLabel.twelve-data": "Twelve Data",
+           *           "dataLabel.unemployment": "Töötus",
+           *           "dataLabel.us-technology": "USA tehnoloogia",
+           *           "dataLabel.vat": "Käibemaks",
+           *           "dataLabel.victory-day": "Võidupüha",
+           *           "dataLabel.watched-instruments": "Jälgitavad väärtpaberid",
+           *           "dataLabel.weather": "Ilm",
+           *           "dataLabel.weather-warnings": "Ilmahoiatused",
+           *           "dataLabel.web-push": "Tõuketeated",
+           *           "dataLabel.wheat-futures": "Nisu futuur",
+           *           "dataLabel.wildfires": "Metsatulekahjud",
+           *           "dataLabel.world": "Maailm",
+           *           "dataLabel.world-map": "Maailmakaart",
+           *           "dataLabel.your-watched-instruments": "Sinu jälgitavad väärtpaberid",
+           *           "weather.wmo.0": "Selge",
+           *           "weather.wmo.1": "Peamiselt selge",
+           *           "weather.wmo.2": "Osaliselt pilves",
+           *           "weather.wmo.3": "Pilves",
+           *           "weather.wmo.45": "Udu",
+           *           "weather.wmo.48": "Härmatisega udu",
+           *           "weather.wmo.51": "Nõrk uduvihm",
+           *           "weather.wmo.53": "Uduvihm",
+           *           "weather.wmo.55": "Tugev uduvihm",
+           *           "weather.wmo.56": "Nõrk jäätuv uduvihm",
+           *           "weather.wmo.57": "Tugev jäätuv uduvihm",
+           *           "weather.wmo.61": "Nõrk vihm",
+           *           "weather.wmo.63": "Vihm",
+           *           "weather.wmo.65": "Tugev vihm",
+           *           "weather.wmo.66": "Nõrk jäätuv vihm",
+           *           "weather.wmo.67": "Tugev jäätuv vihm",
+           *           "weather.wmo.71": "Nõrk lumesadu",
+           *           "weather.wmo.73": "Lumesadu",
+           *           "weather.wmo.75": "Tugev lumesadu",
+           *           "weather.wmo.77": "Lumeterad",
+           *           "weather.wmo.80": "Nõrgad vihmahood",
+           *           "weather.wmo.81": "Vihmahood",
+           *           "weather.wmo.82": "Tugevad vihmahood",
+           *           "weather.wmo.85": "Nõrgad lumehood",
+           *           "weather.wmo.86": "Tugevad lumehood",
+           *           "weather.wmo.95": "Äike",
+           *           "weather.wmo.96": "Äike nõrga rahega",
+           *           "weather.wmo.99": "Äike tugeva rahega",
+           *           "outlook.published": "avaldatud hind",
+           *           "outlook.forecast": "prognoos",
+           *           "outlook.mixed": "osaliselt prognoos",
+           *           "outlook.cheap": "soodne",
+           *           "outlook.typical": "tavapärane",
+           *           "outlook.expensive": "kallis",
+           *           "outlook.uncertain": "Prognoos on ebakindel; tegelik hind võib erineda.",
+           *           "outlook.template": "{date}: {basis}; keskmiselt {price} s/kWh ({outlook}). {uncertain}",
+           *           "dataLabel.cargo": "Kaubalaev",
+           *           "dataLabel.fishing": "Kalalaev",
+           *           "dataLabel.passenger": "Reisilaev",
+           *           "dataLabel.sailing-pleasure": "Väikelaev",
+           *           "dataLabel.tanker": "Tanker",
+           *           "dataLabel.tug": "Puksiir",
+           *           "dataLabel.unknown": "Teadmata"
            *         },
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
            *         "stale": false
@@ -41764,6 +42073,9 @@ export interface operations {
                     | 'ships'
                     | 'cables'
                     | 'energy';
+                  localized: {
+                    name: string | null;
+                  };
                   name_en: string;
                   name_et: string;
                   name_ru: string;
@@ -41779,6 +42091,9 @@ export interface operations {
                       | 'SOURCE_NOT_SELECTED'
                       | 'FEATURE_DISABLED'
                       | 'FEATURE_FLAGS_UNAVAILABLE';
+                    localized: {
+                      message: string | null;
+                    };
                     message_en: string;
                     message_et: string;
                     message_ru: string;
@@ -41797,6 +42112,9 @@ export interface operations {
                 items: {
                   bbox: [number, number, number, number];
                   id: string;
+                  localized: {
+                    name: string | null;
+                  };
                   name_en: string;
                   name_et: string;
                   name_ru: string;
@@ -41810,7 +42128,7 @@ export interface operations {
                 };
               };
               stale: boolean;
-              updatedAt: string & (unknown & unknown);
+              updatedAt: string;
             };
             /** @enum {string} */
             locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
@@ -42186,6 +42504,9 @@ export interface operations {
             data: {
               items: {
                 id: string;
+                localized: {
+                  name: string | null;
+                };
                 name_en: string;
                 name_et: string;
                 name_ru: string;
@@ -42193,7 +42514,7 @@ export interface operations {
               }[];
               nextCursor: string | null;
               stale: boolean;
-              updatedAt: string & (unknown & unknown);
+              updatedAt: string;
             };
             /** @enum {string} */
             locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
@@ -42610,6 +42931,9 @@ export interface operations {
               categories: {
                 items: {
                   id: string;
+                  localized: {
+                    name: string | null;
+                  };
                   name_en: string;
                   name_et: string;
                   name_ru: string;
@@ -42653,7 +42977,7 @@ export interface operations {
                   size: number;
                 };
               };
-              updatedAt: string & (unknown & unknown);
+              updatedAt: string;
             };
             /** @enum {string} */
             locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
@@ -43106,10 +43430,13 @@ export interface operations {
                       type: 'MultiPolygon';
                     };
                 id: string;
+                localized: {
+                  name: string | null;
+                };
                 name_en: string;
                 name_et: string;
                 observedHours: number;
-                updatedAt: string & (unknown & unknown);
+                updatedAt: string;
               }[];
               nextCursor: string | null;
               selection: {
@@ -43118,7 +43445,7 @@ export interface operations {
                 size: number;
               };
               stale: boolean;
-              updatedAt: string & (unknown & unknown);
+              updatedAt: string;
             };
             /** @enum {string} */
             locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
@@ -44928,7 +45255,11 @@ export interface operations {
            *           "sourceUrl": "example",
            *           "available": false,
            *           "updatedAt": "2026-12-04T05:30:00.000Z",
-           *           "stale": false
+           *           "stale": false,
+           *           "localized": {
+           *             "currencies": [],
+           *             "languages": []
+           *           }
            *         },
            *         "indicators": {
            *           "items": [],
@@ -44961,7 +45292,10 @@ export interface operations {
            *           "source": "example",
            *           "available": false,
            *           "updatedAt": "2026-12-04T05:30:00.000Z",
-           *           "stale": false
+           *           "stale": false,
+           *           "localized": {
+           *             "description": null
+           *           }
            *         },
            *         "layers": {
            *           "type": "FeatureCollection",
@@ -45014,6 +45348,9 @@ export interface operations {
            *         "selection": {
            *           "kind": "current-view",
            *           "size": 0
+           *         },
+           *         "localized": {
+           *           "name": "Eesti"
            *         }
            *       }
            *     }
@@ -45045,7 +45382,7 @@ export interface operations {
                   source: string;
                   sourceUrl: string;
                   stale: boolean;
-                  updatedAt: string & (unknown & unknown);
+                  updatedAt: string;
                   year: number | null;
                 };
                 travelAdvisory: {
@@ -45054,7 +45391,7 @@ export interface operations {
                   source: string;
                   stale: boolean;
                   title: string | null;
-                  updatedAt: string & (unknown & unknown);
+                  updatedAt: string;
                   url: string | null;
                 };
               };
@@ -45063,16 +45400,19 @@ export interface operations {
                 /** @constant */
                 base: 'EUR';
                 code: string | null;
-                date: (string & (unknown & unknown)) | null;
+                date: string | null;
                 rate: number | null;
                 source: string;
                 stale: boolean;
-                updatedAt: string & (unknown & unknown);
+                updatedAt: string;
               };
               indicators: {
                 available: boolean;
                 items: {
                   id: string;
+                  localized: {
+                    name: string | null;
+                  };
                   name: string;
                   unit: string;
                   values: {
@@ -45092,7 +45432,7 @@ export interface operations {
                 source: string;
                 sourceUrl: string;
                 stale: boolean;
-                updatedAt: string & (unknown & unknown);
+                updatedAt: string;
               };
               iso2: string;
               items: {
@@ -45130,7 +45470,7 @@ export interface operations {
                   /** @constant */
                   official?: true;
                   primaryCountry: string | null;
-                  publishedAt: string & (unknown & unknown);
+                  publishedAt: string;
                   publishedAtEstimated: boolean;
                   /** @enum {string} */
                   region: 'ee' | 'world';
@@ -45158,9 +45498,9 @@ export interface operations {
                   name: string;
                 };
                 outletCount: number;
-                startedAt: string & (unknown & unknown);
+                startedAt: string;
                 title: string;
-                updatedAt: string & (unknown & unknown);
+                updatedAt: string;
               }[];
               /** @enum {string} */
               language: 'et' | 'en' | 'ru';
@@ -45169,8 +45509,8 @@ export interface operations {
                 available: boolean;
                 bbox?: [number, number, number, number];
                 coverage: {
-                  earliest: (string & (unknown & unknown)) | null;
-                  latest: (string & (unknown & unknown)) | null;
+                  earliest: string | null;
+                  latest: string | null;
                 };
                 features: {
                   geometry:
@@ -45227,9 +45567,9 @@ export interface operations {
                     source: string;
                     /** Format: uri */
                     sourceUrl: string;
-                    startedAt: string & (unknown & unknown);
+                    startedAt: string;
                     title: string;
-                    updatedAt: string & (unknown & unknown);
+                    updatedAt: string;
                   };
                   /** @constant */
                   type: 'Feature';
@@ -45252,8 +45592,8 @@ export interface operations {
                 limit: number;
                 query: {
                   bbox: [number, number, number, number] | null;
-                  from: string & (unknown & unknown);
-                  to: string & (unknown & unknown);
+                  from: string;
+                  to: string;
                 };
                 rendering?: {
                   cellSizeDegrees: number | null;
@@ -45277,12 +45617,18 @@ export interface operations {
                     | 'SOURCE_NOT_SELECTED'
                     | 'FEATURE_DISABLED'
                     | 'FEATURE_FLAGS_UNAVAILABLE';
+                  localized: {
+                    message: string | null;
+                  };
                   message_en: string;
                   message_et: string;
                   message_ru: string;
                   sourceId: string;
                 }[];
-                updatedAt: string & (unknown & unknown);
+                updatedAt: string;
+              };
+              localized: {
+                name: string | null;
               };
               name: string;
               name_en: string;
@@ -45299,13 +45645,23 @@ export interface operations {
                 flagSvgUrl: string | null;
                 languages: string[];
                 lat: number;
+                localized: {
+                  currencies: {
+                    code: string;
+                    name: string | null;
+                  }[];
+                  languages: {
+                    code: string;
+                    name: string | null;
+                  }[];
+                };
                 lon: number;
                 population: number | null;
                 populationYear: number | null;
                 source: string;
                 sourceUrl: string;
                 stale: boolean;
-                updatedAt: string & (unknown & unknown);
+                updatedAt: string;
               };
               sections: {
                 events:
@@ -45346,7 +45702,7 @@ export interface operations {
                             /** @constant */
                             official?: true;
                             primaryCountry: string | null;
-                            publishedAt: string & (unknown & unknown);
+                            publishedAt: string;
                             publishedAtEstimated: boolean;
                             /** @enum {string} */
                             region: 'ee' | 'world';
@@ -45374,9 +45730,9 @@ export interface operations {
                             name: string;
                           };
                           outletCount: number;
-                          startedAt: string & (unknown & unknown);
+                          startedAt: string;
                           title: string;
-                          updatedAt: string & (unknown & unknown);
+                          updatedAt: string;
                         }[];
                         nextCursor: string | null;
                         selection: {
@@ -45425,7 +45781,7 @@ export interface operations {
                             /** @constant */
                             official?: true;
                             primaryCountry: string | null;
-                            publishedAt: string & (unknown & unknown);
+                            publishedAt: string;
                             publishedAtEstimated: boolean;
                             /** @enum {string} */
                             region: 'ee' | 'world';
@@ -45453,9 +45809,9 @@ export interface operations {
                             name: string;
                           };
                           outletCount: number;
-                          startedAt: string & (unknown & unknown);
+                          startedAt: string;
                           title: string;
-                          updatedAt: string & (unknown & unknown);
+                          updatedAt: string;
                         }[];
                         nextCursor: string | null;
                         selection: {
@@ -45490,11 +45846,11 @@ export interface operations {
                         /** @constant */
                         base: 'EUR';
                         code: string | null;
-                        date: (string & (unknown & unknown)) | null;
+                        date: string | null;
                         rate: number | null;
                         source: string;
                         stale: boolean;
-                        updatedAt: string & (unknown & unknown);
+                        updatedAt: string;
                       };
                       /** @constant */
                       status: 'ok';
@@ -45505,11 +45861,11 @@ export interface operations {
                         /** @constant */
                         base: 'EUR';
                         code: string | null;
-                        date: (string & (unknown & unknown)) | null;
+                        date: string | null;
                         rate: number | null;
                         source: string;
                         stale: boolean;
-                        updatedAt: string & (unknown & unknown);
+                        updatedAt: string;
                       };
                       /** @constant */
                       status: 'stale';
@@ -45536,6 +45892,9 @@ export interface operations {
                         available: boolean;
                         items: {
                           id: string;
+                          localized: {
+                            name: string | null;
+                          };
                           name: string;
                           unit: string;
                           values: {
@@ -45555,7 +45914,7 @@ export interface operations {
                         source: string;
                         sourceUrl: string;
                         stale: boolean;
-                        updatedAt: string & (unknown & unknown);
+                        updatedAt: string;
                       };
                       /** @constant */
                       status: 'ok';
@@ -45565,6 +45924,9 @@ export interface operations {
                         available: boolean;
                         items: {
                           id: string;
+                          localized: {
+                            name: string | null;
+                          };
                           name: string;
                           unit: string;
                           values: {
@@ -45584,7 +45946,7 @@ export interface operations {
                         source: string;
                         sourceUrl: string;
                         stale: boolean;
-                        updatedAt: string & (unknown & unknown);
+                        updatedAt: string;
                       };
                       /** @constant */
                       status: 'stale';
@@ -45612,8 +45974,8 @@ export interface operations {
                         available: boolean;
                         bbox?: [number, number, number, number];
                         coverage: {
-                          earliest: (string & (unknown & unknown)) | null;
-                          latest: (string & (unknown & unknown)) | null;
+                          earliest: string | null;
+                          latest: string | null;
                         };
                         features: {
                           geometry:
@@ -45670,9 +46032,9 @@ export interface operations {
                             source: string;
                             /** Format: uri */
                             sourceUrl: string;
-                            startedAt: string & (unknown & unknown);
+                            startedAt: string;
                             title: string;
-                            updatedAt: string & (unknown & unknown);
+                            updatedAt: string;
                           };
                           /** @constant */
                           type: 'Feature';
@@ -45695,8 +46057,8 @@ export interface operations {
                         limit: number;
                         query: {
                           bbox: [number, number, number, number] | null;
-                          from: string & (unknown & unknown);
-                          to: string & (unknown & unknown);
+                          from: string;
+                          to: string;
                         };
                         rendering?: {
                           cellSizeDegrees: number | null;
@@ -45720,12 +46082,15 @@ export interface operations {
                             | 'SOURCE_NOT_SELECTED'
                             | 'FEATURE_DISABLED'
                             | 'FEATURE_FLAGS_UNAVAILABLE';
+                          localized: {
+                            message: string | null;
+                          };
                           message_en: string;
                           message_et: string;
                           message_ru: string;
                           sourceId: string;
                         }[];
-                        updatedAt: string & (unknown & unknown);
+                        updatedAt: string;
                       };
                       /** @constant */
                       status: 'ok';
@@ -45736,8 +46101,8 @@ export interface operations {
                         available: boolean;
                         bbox?: [number, number, number, number];
                         coverage: {
-                          earliest: (string & (unknown & unknown)) | null;
-                          latest: (string & (unknown & unknown)) | null;
+                          earliest: string | null;
+                          latest: string | null;
                         };
                         features: {
                           geometry:
@@ -45794,9 +46159,9 @@ export interface operations {
                             source: string;
                             /** Format: uri */
                             sourceUrl: string;
-                            startedAt: string & (unknown & unknown);
+                            startedAt: string;
                             title: string;
-                            updatedAt: string & (unknown & unknown);
+                            updatedAt: string;
                           };
                           /** @constant */
                           type: 'Feature';
@@ -45819,8 +46184,8 @@ export interface operations {
                         limit: number;
                         query: {
                           bbox: [number, number, number, number] | null;
-                          from: string & (unknown & unknown);
-                          to: string & (unknown & unknown);
+                          from: string;
+                          to: string;
                         };
                         rendering?: {
                           cellSizeDegrees: number | null;
@@ -45844,12 +46209,15 @@ export interface operations {
                             | 'SOURCE_NOT_SELECTED'
                             | 'FEATURE_DISABLED'
                             | 'FEATURE_FLAGS_UNAVAILABLE';
+                          localized: {
+                            message: string | null;
+                          };
                           message_en: string;
                           message_et: string;
                           message_ru: string;
                           sourceId: string;
                         }[];
-                        updatedAt: string & (unknown & unknown);
+                        updatedAt: string;
                       };
                       /** @constant */
                       status: 'stale';
@@ -45882,13 +46250,23 @@ export interface operations {
                         flagSvgUrl: string | null;
                         languages: string[];
                         lat: number;
+                        localized: {
+                          currencies: {
+                            code: string;
+                            name: string | null;
+                          }[];
+                          languages: {
+                            code: string;
+                            name: string | null;
+                          }[];
+                        };
                         lon: number;
                         population: number | null;
                         populationYear: number | null;
                         source: string;
                         sourceUrl: string;
                         stale: boolean;
-                        updatedAt: string & (unknown & unknown);
+                        updatedAt: string;
                       };
                       /** @constant */
                       status: 'ok';
@@ -45904,13 +46282,23 @@ export interface operations {
                         flagSvgUrl: string | null;
                         languages: string[];
                         lat: number;
+                        localized: {
+                          currencies: {
+                            code: string;
+                            name: string | null;
+                          }[];
+                          languages: {
+                            code: string;
+                            name: string | null;
+                          }[];
+                        };
                         lon: number;
                         population: number | null;
                         populationYear: number | null;
                         source: string;
                         sourceUrl: string;
                         stale: boolean;
-                        updatedAt: string & (unknown & unknown);
+                        updatedAt: string;
                       };
                       /** @constant */
                       status: 'stale';
@@ -45956,7 +46344,7 @@ export interface operations {
                         source: string;
                         sourceUrl: string;
                         stale: boolean;
-                        updatedAt: string & (unknown & unknown);
+                        updatedAt: string;
                         year: number | null;
                       };
                       /** @constant */
@@ -45986,7 +46374,7 @@ export interface operations {
                         source: string;
                         sourceUrl: string;
                         stale: boolean;
-                        updatedAt: string & (unknown & unknown);
+                        updatedAt: string;
                         year: number | null;
                       };
                       /** @constant */
@@ -46016,7 +46404,7 @@ export interface operations {
                         source: string;
                         stale: boolean;
                         title: string | null;
-                        updatedAt: string & (unknown & unknown);
+                        updatedAt: string;
                         url: string | null;
                       };
                       /** @constant */
@@ -46029,7 +46417,7 @@ export interface operations {
                         source: string;
                         stale: boolean;
                         title: string | null;
-                        updatedAt: string & (unknown & unknown);
+                        updatedAt: string;
                         url: string | null;
                       };
                       /** @constant */
@@ -46061,11 +46449,14 @@ export interface operations {
                         description_en: string | null;
                         description_et: string | null;
                         description_ru: string | null;
-                        observedAt: (string & (unknown & unknown)) | null;
+                        localized: {
+                          description: string | null;
+                        };
+                        observedAt: string | null;
                         source: string;
                         stale: boolean;
                         tempC: number | null;
-                        updatedAt: string & (unknown & unknown);
+                        updatedAt: string;
                         windMs: number | null;
                       };
                       /** @constant */
@@ -46080,11 +46471,14 @@ export interface operations {
                         description_en: string | null;
                         description_et: string | null;
                         description_ru: string | null;
-                        observedAt: (string & (unknown & unknown)) | null;
+                        localized: {
+                          description: string | null;
+                        };
+                        observedAt: string | null;
                         source: string;
                         stale: boolean;
                         tempC: number | null;
-                        updatedAt: string & (unknown & unknown);
+                        updatedAt: string;
                         windMs: number | null;
                       };
                       /** @constant */
@@ -46113,7 +46507,7 @@ export interface operations {
                 size: number;
               };
               stale: boolean;
-              updatedAt: string & (unknown & unknown);
+              updatedAt: string;
               weather: {
                 available: boolean;
                 capital: string | null;
@@ -46122,11 +46516,14 @@ export interface operations {
                 description_en: string | null;
                 description_et: string | null;
                 description_ru: string | null;
-                observedAt: (string & (unknown & unknown)) | null;
+                localized: {
+                  description: string | null;
+                };
+                observedAt: string | null;
                 source: string;
                 stale: boolean;
                 tempC: number | null;
-                updatedAt: string & (unknown & unknown);
+                updatedAt: string;
                 windMs: number | null;
               };
             };
@@ -48620,7 +49017,7 @@ export interface operations {
                       data: {
                         /** @constant */
                         base: 'EUR';
-                        date: string & (unknown & unknown);
+                        date: string;
                         items: {
                           changePct: number;
                           code: string;
@@ -48633,7 +49030,7 @@ export interface operations {
                           size: number;
                         };
                         stale: boolean;
-                        updatedAt: string & (unknown & unknown);
+                        updatedAt: string;
                       };
                       /** @constant */
                       status: 'ok';
@@ -48642,7 +49039,7 @@ export interface operations {
                       data: {
                         /** @constant */
                         base: 'EUR';
-                        date: string & (unknown & unknown);
+                        date: string;
                         items: {
                           changePct: number;
                           code: string;
@@ -48655,7 +49052,7 @@ export interface operations {
                           size: number;
                         };
                         stale: boolean;
-                        updatedAt: string & (unknown & unknown);
+                        updatedAt: string;
                       };
                       /** @constant */
                       status: 'stale';
@@ -48784,9 +49181,9 @@ export interface operations {
                               unit: 'c/kWh';
                             };
                           };
-                          from: string & (unknown & unknown);
+                          from: string;
                           hours: number;
-                          to: string & (unknown & unknown);
+                          to: string;
                         } | null;
                         current: {
                           breakdown: {
@@ -48872,7 +49269,7 @@ export interface operations {
                             /** @constant */
                             unit: 'c/kWh';
                           };
-                          from: string & (unknown & unknown);
+                          from: string;
                           /** @enum {string} */
                           networkBand: 'day' | 'night' | 'peak' | 'weekend-peak';
                           /** @enum {string} */
@@ -48895,7 +49292,7 @@ export interface operations {
                             /** @constant */
                             unit: 'c/kWh';
                           };
-                          to: string & (unknown & unknown);
+                          to: string;
                         } | null;
                         energySettings: {
                           /** @enum {string} */
@@ -49010,7 +49407,7 @@ export interface operations {
                             /** @constant */
                             unit: 'c/kWh';
                           };
-                          from: string & (unknown & unknown);
+                          from: string;
                           /** @enum {string} */
                           networkBand: 'day' | 'night' | 'peak' | 'weekend-peak';
                           /** @enum {string} */
@@ -49033,7 +49430,7 @@ export interface operations {
                             /** @constant */
                             unit: 'c/kWh';
                           };
-                          to: string & (unknown & unknown);
+                          to: string;
                         }[];
                         monthlyFixedCosts: {
                           networkExVat: {
@@ -49148,7 +49545,7 @@ export interface operations {
                             /** @constant */
                             unit: 'c/kWh';
                           };
-                          from: string & (unknown & unknown);
+                          from: string;
                           /** @enum {string} */
                           networkBand: 'day' | 'night' | 'peak' | 'weekend-peak';
                           /** @enum {string} */
@@ -49171,13 +49568,13 @@ export interface operations {
                             /** @constant */
                             unit: 'c/kWh';
                           };
-                          to: string & (unknown & unknown);
+                          to: string;
                         }[];
                         resolutionMinutes: 15 | 60;
                         /** @constant */
                         sourceUnit: 'EUR/MWh';
                         stale: boolean;
-                        updatedAt: string & (unknown & unknown);
+                        updatedAt: string;
                         vatRate: number;
                       };
                       /** @constant */
@@ -49290,9 +49687,9 @@ export interface operations {
                               unit: 'c/kWh';
                             };
                           };
-                          from: string & (unknown & unknown);
+                          from: string;
                           hours: number;
-                          to: string & (unknown & unknown);
+                          to: string;
                         } | null;
                         current: {
                           breakdown: {
@@ -49378,7 +49775,7 @@ export interface operations {
                             /** @constant */
                             unit: 'c/kWh';
                           };
-                          from: string & (unknown & unknown);
+                          from: string;
                           /** @enum {string} */
                           networkBand: 'day' | 'night' | 'peak' | 'weekend-peak';
                           /** @enum {string} */
@@ -49401,7 +49798,7 @@ export interface operations {
                             /** @constant */
                             unit: 'c/kWh';
                           };
-                          to: string & (unknown & unknown);
+                          to: string;
                         } | null;
                         energySettings: {
                           /** @enum {string} */
@@ -49516,7 +49913,7 @@ export interface operations {
                             /** @constant */
                             unit: 'c/kWh';
                           };
-                          from: string & (unknown & unknown);
+                          from: string;
                           /** @enum {string} */
                           networkBand: 'day' | 'night' | 'peak' | 'weekend-peak';
                           /** @enum {string} */
@@ -49539,7 +49936,7 @@ export interface operations {
                             /** @constant */
                             unit: 'c/kWh';
                           };
-                          to: string & (unknown & unknown);
+                          to: string;
                         }[];
                         monthlyFixedCosts: {
                           networkExVat: {
@@ -49654,7 +50051,7 @@ export interface operations {
                             /** @constant */
                             unit: 'c/kWh';
                           };
-                          from: string & (unknown & unknown);
+                          from: string;
                           /** @enum {string} */
                           networkBand: 'day' | 'night' | 'peak' | 'weekend-peak';
                           /** @enum {string} */
@@ -49677,13 +50074,13 @@ export interface operations {
                             /** @constant */
                             unit: 'c/kWh';
                           };
-                          to: string & (unknown & unknown);
+                          to: string;
                         }[];
                         resolutionMinutes: 15 | 60;
                         /** @constant */
                         sourceUnit: 'EUR/MWh';
                         stale: boolean;
-                        updatedAt: string & (unknown & unknown);
+                        updatedAt: string;
                         vatRate: number;
                       };
                       /** @constant */
@@ -49746,7 +50143,7 @@ export interface operations {
                           size: number;
                         };
                         stale: boolean;
-                        updatedAt: string & (unknown & unknown);
+                        updatedAt: string;
                       };
                       /** @constant */
                       status: 'ok';
@@ -49791,7 +50188,7 @@ export interface operations {
                           size: number;
                         };
                         stale: boolean;
-                        updatedAt: string & (unknown & unknown);
+                        updatedAt: string;
                       };
                       /** @constant */
                       status: 'stale';
@@ -49815,7 +50212,7 @@ export interface operations {
                 nameday:
                   | {
                       data: {
-                        date: string & (unknown & unknown);
+                        date: string;
                         names: string[];
                       };
                       /** @constant */
@@ -49823,7 +50220,7 @@ export interface operations {
                     }
                   | {
                       data: {
-                        date: string & (unknown & unknown);
+                        date: string;
                         names: string[];
                       };
                       /** @constant */
@@ -49882,7 +50279,7 @@ export interface operations {
                           /** @constant */
                           official?: true;
                           primaryCountry: string | null;
-                          publishedAt: string & (unknown & unknown);
+                          publishedAt: string;
                           publishedAtEstimated: boolean;
                           /** @enum {string} */
                           region: 'ee' | 'world';
@@ -49898,7 +50295,7 @@ export interface operations {
                         }[];
                         nextCursor: string | null;
                         stale: boolean;
-                        updatedAt: string & (unknown & unknown);
+                        updatedAt: string;
                       };
                       /** @constant */
                       status: 'ok';
@@ -49939,7 +50336,7 @@ export interface operations {
                           /** @constant */
                           official?: true;
                           primaryCountry: string | null;
-                          publishedAt: string & (unknown & unknown);
+                          publishedAt: string;
                           publishedAtEstimated: boolean;
                           /** @enum {string} */
                           region: 'ee' | 'world';
@@ -49955,7 +50352,7 @@ export interface operations {
                         }[];
                         nextCursor: string | null;
                         stale: boolean;
-                        updatedAt: string & (unknown & unknown);
+                        updatedAt: string;
                       };
                       /** @constant */
                       status: 'stale';
@@ -49989,6 +50386,9 @@ export interface operations {
                           code: number;
                           description: string;
                           feelsLikeC: number;
+                          localized: {
+                            description: string | null;
+                          };
                           precipMm: number;
                           tempC: number;
                           windDir: number;
@@ -49996,12 +50396,15 @@ export interface operations {
                         };
                         daily: {
                           code: number;
-                          date: string & (unknown & unknown);
+                          date: string;
+                          localized: {
+                            description: string | null;
+                          };
                           maxC: number;
                           minC: number;
                           precipMm: number;
-                          sunrise: string & (unknown & unknown);
-                          sunset: string & (unknown & unknown);
+                          sunrise: string;
+                          sunset: string;
                         }[];
                         extras: {
                           airQuality: {
@@ -50017,28 +50420,31 @@ export interface operations {
                           stale: boolean;
                           sun: {
                             dayLengthMinutes: number;
-                            sunrise: string & (unknown & unknown);
-                            sunset: string & (unknown & unknown);
+                            sunrise: string;
+                            sunset: string;
                             uvIndexMax: number | null;
                           };
                           warnings: {
                             description: string;
-                            from: (string & (unknown & unknown)) | null;
+                            from: string | null;
                             id: string;
                             severity: string;
                             title: string;
-                            to: (string & (unknown & unknown)) | null;
+                            to: string | null;
                           }[];
                           warningsAvailable: boolean;
                         };
                         hourly: {
                           code: number;
+                          localized: {
+                            description: string | null;
+                          };
                           precipProb: number;
                           tempC: number;
-                          time: string & (unknown & unknown);
+                          time: string;
                         }[];
                         stale: boolean;
-                        updatedAt: string & (unknown & unknown);
+                        updatedAt: string;
                       };
                       /** @constant */
                       status: 'ok';
@@ -50055,6 +50461,9 @@ export interface operations {
                           code: number;
                           description: string;
                           feelsLikeC: number;
+                          localized: {
+                            description: string | null;
+                          };
                           precipMm: number;
                           tempC: number;
                           windDir: number;
@@ -50062,12 +50471,15 @@ export interface operations {
                         };
                         daily: {
                           code: number;
-                          date: string & (unknown & unknown);
+                          date: string;
+                          localized: {
+                            description: string | null;
+                          };
                           maxC: number;
                           minC: number;
                           precipMm: number;
-                          sunrise: string & (unknown & unknown);
-                          sunset: string & (unknown & unknown);
+                          sunrise: string;
+                          sunset: string;
                         }[];
                         extras: {
                           airQuality: {
@@ -50083,28 +50495,31 @@ export interface operations {
                           stale: boolean;
                           sun: {
                             dayLengthMinutes: number;
-                            sunrise: string & (unknown & unknown);
-                            sunset: string & (unknown & unknown);
+                            sunrise: string;
+                            sunset: string;
                             uvIndexMax: number | null;
                           };
                           warnings: {
                             description: string;
-                            from: (string & (unknown & unknown)) | null;
+                            from: string | null;
                             id: string;
                             severity: string;
                             title: string;
-                            to: (string & (unknown & unknown)) | null;
+                            to: string | null;
                           }[];
                           warningsAvailable: boolean;
                         };
                         hourly: {
                           code: number;
+                          localized: {
+                            description: string | null;
+                          };
                           precipProb: number;
                           tempC: number;
-                          time: string & (unknown & unknown);
+                          time: string;
                         }[];
                         stale: boolean;
-                        updatedAt: string & (unknown & unknown);
+                        updatedAt: string;
                       };
                       /** @constant */
                       status: 'stale';
@@ -50128,7 +50543,7 @@ export interface operations {
               };
               sources: string[];
               stale: boolean;
-              updatedAt: string & (unknown & unknown);
+              updatedAt: string;
               watchlist: string[];
             };
             /** @enum {string} */
@@ -58639,16 +59054,16 @@ export interface operations {
                   heightPx: number;
                   widthPx: number;
                 };
-                updatedAt: string & (unknown & unknown);
+                updatedAt: string;
               };
-              generatedAt: string & (unknown & unknown);
+              generatedAt: string;
               generation: number;
-              ownerLeaseExpiresAt: string & (unknown & unknown);
+              ownerLeaseExpiresAt: string;
               planId: string;
               scenes: (
                 | {
                     articleIds: string[];
-                    createdAt: string & (unknown & unknown);
+                    createdAt: string;
                     data: {
                       articleId: string;
                       headline: string;
@@ -58664,10 +59079,10 @@ export interface operations {
                         articleId: string;
                         text: string;
                       }[];
-                      time: string & (unknown & unknown);
+                      time: string;
                     };
                     durationSec: number;
-                    expiresAt: string & (unknown & unknown);
+                    expiresAt: string;
                     id: string;
                     majorUpdate: boolean;
                     /** @constant */
@@ -58675,7 +59090,7 @@ export interface operations {
                   }
                 | {
                     articleIds: string[];
-                    createdAt: string & (unknown & unknown);
+                    createdAt: string;
                     data: {
                       city: {
                         id: string;
@@ -58687,6 +59102,9 @@ export interface operations {
                         code: number;
                         description: string;
                         feelsLikeC: number;
+                        localized: {
+                          description: string | null;
+                        };
                         precipMm: number;
                         tempC: number;
                         windDir: number;
@@ -58694,12 +59112,15 @@ export interface operations {
                       };
                       daily: {
                         code: number;
-                        date: string & (unknown & unknown);
+                        date: string;
+                        localized: {
+                          description: string | null;
+                        };
                         maxC: number;
                         minC: number;
                         precipMm: number;
-                        sunrise: string & (unknown & unknown);
-                        sunset: string & (unknown & unknown);
+                        sunrise: string;
+                        sunset: string;
                       }[];
                       extras: {
                         airQuality: {
@@ -58715,31 +59136,34 @@ export interface operations {
                         stale: boolean;
                         sun: {
                           dayLengthMinutes: number;
-                          sunrise: string & (unknown & unknown);
-                          sunset: string & (unknown & unknown);
+                          sunrise: string;
+                          sunset: string;
                           uvIndexMax: number | null;
                         };
                         warnings: {
                           description: string;
-                          from: (string & (unknown & unknown)) | null;
+                          from: string | null;
                           id: string;
                           severity: string;
                           title: string;
-                          to: (string & (unknown & unknown)) | null;
+                          to: string | null;
                         }[];
                         warningsAvailable: boolean;
                       };
                       hourly: {
                         code: number;
+                        localized: {
+                          description: string | null;
+                        };
                         precipProb: number;
                         tempC: number;
-                        time: string & (unknown & unknown);
+                        time: string;
                       }[];
                       stale: boolean;
-                      updatedAt: string & (unknown & unknown);
+                      updatedAt: string;
                     };
                     durationSec: number;
-                    expiresAt: string & (unknown & unknown);
+                    expiresAt: string;
                     id: string;
                     majorUpdate: boolean;
                     /** @constant */
@@ -58747,7 +59171,7 @@ export interface operations {
                   }
                 | {
                     articleIds: string[];
-                    createdAt: string & (unknown & unknown);
+                    createdAt: string;
                     data: {
                       /** @constant */
                       area: 'ee';
@@ -58854,9 +59278,9 @@ export interface operations {
                             unit: 'c/kWh';
                           };
                         };
-                        from: string & (unknown & unknown);
+                        from: string;
                         hours: number;
-                        to: string & (unknown & unknown);
+                        to: string;
                       } | null;
                       current: {
                         breakdown: {
@@ -58942,7 +59366,7 @@ export interface operations {
                           /** @constant */
                           unit: 'c/kWh';
                         };
-                        from: string & (unknown & unknown);
+                        from: string;
                         /** @enum {string} */
                         networkBand: 'day' | 'night' | 'peak' | 'weekend-peak';
                         /** @enum {string} */
@@ -58965,7 +59389,7 @@ export interface operations {
                           /** @constant */
                           unit: 'c/kWh';
                         };
-                        to: string & (unknown & unknown);
+                        to: string;
                       } | null;
                       energySettings: {
                         /** @enum {string} */
@@ -59080,7 +59504,7 @@ export interface operations {
                           /** @constant */
                           unit: 'c/kWh';
                         };
-                        from: string & (unknown & unknown);
+                        from: string;
                         /** @enum {string} */
                         networkBand: 'day' | 'night' | 'peak' | 'weekend-peak';
                         /** @enum {string} */
@@ -59103,7 +59527,7 @@ export interface operations {
                           /** @constant */
                           unit: 'c/kWh';
                         };
-                        to: string & (unknown & unknown);
+                        to: string;
                       }[];
                       monthlyFixedCosts: {
                         networkExVat: {
@@ -59218,7 +59642,7 @@ export interface operations {
                           /** @constant */
                           unit: 'c/kWh';
                         };
-                        from: string & (unknown & unknown);
+                        from: string;
                         /** @enum {string} */
                         networkBand: 'day' | 'night' | 'peak' | 'weekend-peak';
                         /** @enum {string} */
@@ -59241,17 +59665,17 @@ export interface operations {
                           /** @constant */
                           unit: 'c/kWh';
                         };
-                        to: string & (unknown & unknown);
+                        to: string;
                       }[];
                       resolutionMinutes: 15 | 60;
                       /** @constant */
                       sourceUnit: 'EUR/MWh';
                       stale: boolean;
-                      updatedAt: string & (unknown & unknown);
+                      updatedAt: string;
                       vatRate: number;
                     };
                     durationSec: number;
-                    expiresAt: string & (unknown & unknown);
+                    expiresAt: string;
                     id: string;
                     majorUpdate: boolean;
                     /** @constant */
@@ -59259,7 +59683,7 @@ export interface operations {
                   }
                 | {
                     articleIds: string[];
-                    createdAt: string & (unknown & unknown);
+                    createdAt: string;
                     data: {
                       available: boolean;
                       days: {
@@ -59283,7 +59707,10 @@ export interface operations {
                         };
                         /** @enum {string} */
                         confidence: 'high' | 'medium' | 'low';
-                        date: string & (unknown & unknown);
+                        date: string;
+                        localized: {
+                          text: string | null;
+                        };
                         maximumFinal: {
                           amount: number;
                           /** @constant */
@@ -59308,16 +59735,16 @@ export interface operations {
                         source: 'official' | 'forecast' | 'mixed';
                         text: string;
                       }[];
-                      generatedAt: (string & (unknown & unknown)) | null;
+                      generatedAt: string | null;
                       /** @enum {string} */
                       language: 'et' | 'en' | 'ru';
                       modelVersion: string | null;
                       stale: boolean;
-                      updatedAt: string & (unknown & unknown);
+                      updatedAt: string;
                       warnings: string[];
                     };
                     durationSec: number;
-                    expiresAt: string & (unknown & unknown);
+                    expiresAt: string;
                     id: string;
                     majorUpdate: boolean;
                     /** @constant */
@@ -59325,7 +59752,7 @@ export interface operations {
                   }
                 | {
                     articleIds: string[];
-                    createdAt: string & (unknown & unknown);
+                    createdAt: string;
                     data: {
                       quotes: {
                         change: {
@@ -59359,10 +59786,10 @@ export interface operations {
                         symbol: string;
                       }[];
                       stale: boolean;
-                      updatedAt: string & (unknown & unknown);
+                      updatedAt: string;
                     };
                     durationSec: number;
-                    expiresAt: string & (unknown & unknown);
+                    expiresAt: string;
                     id: string;
                     majorUpdate: boolean;
                     /** @constant */
@@ -59370,7 +59797,7 @@ export interface operations {
                   }
                 | {
                     articleIds: string[];
-                    createdAt: string & (unknown & unknown);
+                    createdAt: string;
                     data: {
                       articles: {
                         /** @enum {string} */
@@ -59406,7 +59833,7 @@ export interface operations {
                         /** @constant */
                         official?: true;
                         primaryCountry: string | null;
-                        publishedAt: string & (unknown & unknown);
+                        publishedAt: string;
                         publishedAtEstimated: boolean;
                         /** @enum {string} */
                         region: 'ee' | 'world';
@@ -59434,12 +59861,12 @@ export interface operations {
                         name: string;
                       };
                       outletCount: number;
-                      startedAt: string & (unknown & unknown);
+                      startedAt: string;
                       title: string;
-                      updatedAt: string & (unknown & unknown);
+                      updatedAt: string;
                     };
                     durationSec: number;
-                    expiresAt: string & (unknown & unknown);
+                    expiresAt: string;
                     id: string;
                     majorUpdate: boolean;
                     /** @constant */
@@ -59447,7 +59874,7 @@ export interface operations {
                   }
                 | {
                     articleIds: string[];
-                    createdAt: string & (unknown & unknown);
+                    createdAt: string;
                     data: {
                       grid: {
                         available: boolean;
@@ -59459,24 +59886,27 @@ export interface operations {
                         mix: {
                           derived: boolean;
                           id: string;
+                          localized: {
+                            name: string | null;
+                          };
                           mw: number;
                           name_en: string;
                           name_et: string;
                         }[];
-                        observedAt: (string & (unknown & unknown)) | null;
+                        observedAt: string | null;
                         productionMw: number | null;
                         source: string;
                         sourceUrl: string;
                         stale: boolean;
                         systemBalanceMw: number | null;
-                        updatedAt: string & (unknown & unknown);
+                        updatedAt: string;
                       } | null;
                       incidents: {
                         available: boolean;
                         incidents: {
                           articleIds: string[];
                           assetIds: string[];
-                          endedAt: (string & (unknown & unknown)) | null;
+                          endedAt: string | null;
                           id: string;
                           location: {
                             lat: number;
@@ -59486,13 +59916,13 @@ export interface operations {
                           severity: number;
                           source: string;
                           sourceUrl: string;
-                          startedAt: string & (unknown & unknown);
+                          startedAt: string;
                           /** @enum {string} */
                           status: 'historical' | 'reported';
                           title: string;
                         }[];
                         stale: boolean;
-                        updatedAt: string & (unknown & unknown);
+                        updatedAt: string;
                       } | null;
                       interconnectors: {
                         available: boolean;
@@ -59507,7 +59937,7 @@ export interface operations {
                           id: 'estlink-1' | 'estlink-2' | 'ee-lv';
                           name: string;
                           nominalCapacityMw: number | null;
-                          observedAt: (string & (unknown & unknown)) | null;
+                          observedAt: string | null;
                           status: ('normal' | 'reduced' | 'outage') | null;
                           statusBasis: string;
                           /** @enum {string} */
@@ -59516,11 +59946,11 @@ export interface operations {
                         source: string;
                         sourceUrl: string;
                         stale: boolean;
-                        updatedAt: string & (unknown & unknown);
+                        updatedAt: string;
                       } | null;
                     };
                     durationSec: number;
-                    expiresAt: string & (unknown & unknown);
+                    expiresAt: string;
                     id: string;
                     majorUpdate: boolean;
                     /** @constant */
@@ -59528,18 +59958,18 @@ export interface operations {
                   }
                 | {
                     articleIds: string[];
-                    createdAt: string & (unknown & unknown);
+                    createdAt: string;
                     data: {
                       stops: {
                         departures: {
                           departures: {
                             delaySeconds: number;
                             destination: string;
-                            expectedAt: string & (unknown & unknown);
+                            expectedAt: string;
                             mode: string;
                             realtime: boolean;
                             route: string;
-                            scheduledAt: string & (unknown & unknown);
+                            scheduledAt: string;
                           }[];
                           stale: boolean;
                           stop: {
@@ -59549,14 +59979,14 @@ export interface operations {
                             lon: number;
                             name: string;
                           };
-                          updatedAt: string & (unknown & unknown);
+                          updatedAt: string;
                         };
                         id: string;
                         name: string;
                       }[];
                     };
                     durationSec: number;
-                    expiresAt: string & (unknown & unknown);
+                    expiresAt: string;
                     id: string;
                     majorUpdate: boolean;
                     /** @constant */
@@ -59564,26 +59994,26 @@ export interface operations {
                   }
                 | {
                     articleIds: string[];
-                    createdAt: string & (unknown & unknown);
+                    createdAt: string;
                     data: {
-                      date: string & (unknown & unknown);
+                      date: string;
                       daysUntilNextHoliday: number;
                       holidays: {
-                        date: string & (unknown & unknown);
+                        date: string;
                         name: string;
                         nameEn: string;
                       }[];
                       names: string[];
                       nextHoliday: {
-                        date: string & (unknown & unknown);
+                        date: string;
                         name: string;
                         nameEn: string;
                       };
                       stale: boolean;
-                      updatedAt: string & (unknown & unknown);
+                      updatedAt: string;
                     };
                     durationSec: number;
-                    expiresAt: string & (unknown & unknown);
+                    expiresAt: string;
                     id: string;
                     majorUpdate: boolean;
                     /** @constant */
@@ -59591,7 +60021,7 @@ export interface operations {
                   }
                 | {
                     articleIds: string[];
-                    createdAt: string & (unknown & unknown);
+                    createdAt: string;
                     data: {
                       content: {
                         agenda: {
@@ -59603,24 +60033,24 @@ export interface operations {
                             ownerId: string;
                             ownerName: string;
                           }[];
-                          from: string & (unknown & unknown);
+                          from: string;
                           items: {
                             allDay: boolean;
                             calendarIds: string[];
                             description: string | null;
-                            from: string & (unknown & unknown);
+                            from: string;
                             id: string;
                             location: string | null;
                             title: string;
-                            to: string & (unknown & unknown);
+                            to: string;
                             url: string | null;
                           }[];
                           stale: boolean;
                           timezone: string;
-                          to: string & (unknown & unknown);
+                          to: string;
                           truncated: boolean;
                           unavailableConnectionIds: string[];
-                          updatedAt: string & (unknown & unknown);
+                          updatedAt: string;
                         } | null;
                         electricity: {
                           averageFinal?: {
@@ -59724,9 +60154,9 @@ export interface operations {
                               unit: 'c/kWh';
                             };
                           };
-                          from: string & (unknown & unknown);
+                          from: string;
                           hours: number;
-                          to: string & (unknown & unknown);
+                          to: string;
                         } | null;
                         forecast: {
                           available: boolean;
@@ -59751,7 +60181,10 @@ export interface operations {
                             };
                             /** @enum {string} */
                             confidence: 'high' | 'medium' | 'low';
-                            date: string & (unknown & unknown);
+                            date: string;
+                            localized: {
+                              text: string | null;
+                            };
                             maximumFinal: {
                               amount: number;
                               /** @constant */
@@ -59776,12 +60209,12 @@ export interface operations {
                             source: 'official' | 'forecast' | 'mixed';
                             text: string;
                           }[];
-                          generatedAt: (string & (unknown & unknown)) | null;
+                          generatedAt: string | null;
                           /** @enum {string} */
                           language: 'et' | 'en' | 'ru';
                           modelVersion: string | null;
                           stale: boolean;
-                          updatedAt: string & (unknown & unknown);
+                          updatedAt: string;
                           warnings: string[];
                         } | null;
                         /** @enum {string} */
@@ -59832,7 +60265,7 @@ export interface operations {
                             /** @constant */
                             official?: true;
                             primaryCountry: string | null;
-                            publishedAt: string & (unknown & unknown);
+                            publishedAt: string;
                             publishedAtEstimated: boolean;
                             /** @enum {string} */
                             region: 'ee' | 'world';
@@ -59881,7 +60314,7 @@ export interface operations {
                             /** @constant */
                             official?: true;
                             primaryCountry: string | null;
-                            publishedAt: string & (unknown & unknown);
+                            publishedAt: string;
                             publishedAtEstimated: boolean;
                             /** @enum {string} */
                             region: 'ee' | 'world';
@@ -59897,7 +60330,7 @@ export interface operations {
                           };
                           outletCount: number;
                           title: string;
-                          updatedAt: string & (unknown & unknown);
+                          updatedAt: string;
                         }[];
                         text: string;
                         unavailable: string[];
@@ -59912,6 +60345,9 @@ export interface operations {
                             code: number;
                             description: string;
                             feelsLikeC: number;
+                            localized: {
+                              description: string | null;
+                            };
                             precipMm: number;
                             tempC: number;
                             windDir: number;
@@ -59919,12 +60355,15 @@ export interface operations {
                           };
                           daily: {
                             code: number;
-                            date: string & (unknown & unknown);
+                            date: string;
+                            localized: {
+                              description: string | null;
+                            };
                             maxC: number;
                             minC: number;
                             precipMm: number;
-                            sunrise: string & (unknown & unknown);
-                            sunset: string & (unknown & unknown);
+                            sunrise: string;
+                            sunset: string;
                           }[];
                           extras: {
                             airQuality: {
@@ -59940,32 +60379,35 @@ export interface operations {
                             stale: boolean;
                             sun: {
                               dayLengthMinutes: number;
-                              sunrise: string & (unknown & unknown);
-                              sunset: string & (unknown & unknown);
+                              sunrise: string;
+                              sunset: string;
                               uvIndexMax: number | null;
                             };
                             warnings: {
                               description: string;
-                              from: (string & (unknown & unknown)) | null;
+                              from: string | null;
                               id: string;
                               severity: string;
                               title: string;
-                              to: (string & (unknown & unknown)) | null;
+                              to: string | null;
                             }[];
                             warningsAvailable: boolean;
                           };
                           hourly: {
                             code: number;
+                            localized: {
+                              description: string | null;
+                            };
                             precipProb: number;
                             tempC: number;
-                            time: string & (unknown & unknown);
+                            time: string;
                           }[];
                           stale: boolean;
-                          updatedAt: string & (unknown & unknown);
+                          updatedAt: string;
                         } | null;
                       };
-                      createdAt: string & (unknown & unknown);
-                      date: string & (unknown & unknown);
+                      createdAt: string;
+                      date: string;
                       sections: {
                         agenda:
                           | {
@@ -60311,6 +60753,9 @@ export interface operations {
                                   /** @enum {string} */
                                   confidence: 'high' | 'medium' | 'low';
                                   date: string & unknown & unknown;
+                                  localized: {
+                                    text: string | null;
+                                  };
                                   maximumFinal: {
                                     amount: number;
                                     /** @constant */
@@ -60371,6 +60816,9 @@ export interface operations {
                                   /** @enum {string} */
                                   confidence: 'high' | 'medium' | 'low';
                                   date: string & unknown & unknown;
+                                  localized: {
+                                    text: string | null;
+                                  };
                                   maximumFinal: {
                                     amount: number;
                                     /** @constant */
@@ -60502,7 +60950,7 @@ export interface operations {
                                   /** @constant */
                                   official?: true;
                                   primaryCountry: string | null;
-                                  publishedAt: string & (unknown & unknown);
+                                  publishedAt: string;
                                   publishedAtEstimated: boolean;
                                   /** @enum {string} */
                                   region: 'ee' | 'world';
@@ -60551,7 +60999,7 @@ export interface operations {
                                   /** @constant */
                                   official?: true;
                                   primaryCountry: string | null;
-                                  publishedAt: string & (unknown & unknown);
+                                  publishedAt: string;
                                   publishedAtEstimated: boolean;
                                   /** @enum {string} */
                                   region: 'ee' | 'world';
@@ -60567,7 +61015,7 @@ export interface operations {
                                 };
                                 outletCount: number;
                                 title: string;
-                                updatedAt: string & (unknown & unknown);
+                                updatedAt: string;
                               }[];
                               /** @constant */
                               status: 'ok';
@@ -60608,7 +61056,7 @@ export interface operations {
                                   /** @constant */
                                   official?: true;
                                   primaryCountry: string | null;
-                                  publishedAt: string & (unknown & unknown);
+                                  publishedAt: string;
                                   publishedAtEstimated: boolean;
                                   /** @enum {string} */
                                   region: 'ee' | 'world';
@@ -60657,7 +61105,7 @@ export interface operations {
                                   /** @constant */
                                   official?: true;
                                   primaryCountry: string | null;
-                                  publishedAt: string & (unknown & unknown);
+                                  publishedAt: string;
                                   publishedAtEstimated: boolean;
                                   /** @enum {string} */
                                   region: 'ee' | 'world';
@@ -60673,7 +61121,7 @@ export interface operations {
                                 };
                                 outletCount: number;
                                 title: string;
-                                updatedAt: string & (unknown & unknown);
+                                updatedAt: string;
                               }[];
                               /** @constant */
                               status: 'stale';
@@ -60707,6 +61155,9 @@ export interface operations {
                                   code: number;
                                   description: string;
                                   feelsLikeC: number;
+                                  localized: {
+                                    description: string | null;
+                                  };
                                   precipMm: number;
                                   tempC: number;
                                   windDir: number;
@@ -60715,6 +61166,9 @@ export interface operations {
                                 daily: {
                                   code: number;
                                   date: string & unknown & unknown;
+                                  localized: {
+                                    description: string | null;
+                                  };
                                   maxC: number;
                                   minC: number;
                                   precipMm: number;
@@ -60751,6 +61205,9 @@ export interface operations {
                                 };
                                 hourly: {
                                   code: number;
+                                  localized: {
+                                    description: string | null;
+                                  };
                                   precipProb: number;
                                   tempC: number;
                                   time: string & unknown & unknown;
@@ -60773,6 +61230,9 @@ export interface operations {
                                   code: number;
                                   description: string;
                                   feelsLikeC: number;
+                                  localized: {
+                                    description: string | null;
+                                  };
                                   precipMm: number;
                                   tempC: number;
                                   windDir: number;
@@ -60781,6 +61241,9 @@ export interface operations {
                                 daily: {
                                   code: number;
                                   date: string & unknown & unknown;
+                                  localized: {
+                                    description: string | null;
+                                  };
                                   maxC: number;
                                   minC: number;
                                   precipMm: number;
@@ -60817,6 +61280,9 @@ export interface operations {
                                 };
                                 hourly: {
                                   code: number;
+                                  localized: {
+                                    description: string | null;
+                                  };
                                   precipProb: number;
                                   tempC: number;
                                   time: string & unknown & unknown;
@@ -60845,10 +61311,10 @@ export interface operations {
                             };
                       };
                       stale: boolean;
-                      updatedAt: string & (unknown & unknown);
+                      updatedAt: string;
                     };
                     durationSec: number;
-                    expiresAt: string & (unknown & unknown);
+                    expiresAt: string;
                     id: string;
                     majorUpdate: boolean;
                     /** @constant */
@@ -60856,7 +61322,7 @@ export interface operations {
                   }
                 | {
                     articleIds: string[];
-                    createdAt: string & (unknown & unknown);
+                    createdAt: string;
                     data: {
                       centralBanks: {
                         available: boolean;
@@ -60866,9 +61332,9 @@ export interface operations {
                           id: 'ecb' | 'fed' | 'boe';
                           meetingSourceUrl: string;
                           name: string;
-                          nextMeeting: (string & (unknown & unknown)) | null;
+                          nextMeeting: string | null;
                           rates: {
-                            from: (string & (unknown & unknown)) | null;
+                            from: string | null;
                             id: string;
                             name: string;
                             ratePct: number;
@@ -60876,10 +61342,10 @@ export interface operations {
                           source: string;
                           sourceUrl: string;
                           stale: boolean;
-                          updatedAt: string & (unknown & unknown);
+                          updatedAt: string;
                         }[];
                         stale: boolean;
-                        updatedAt: string & (unknown & unknown);
+                        updatedAt: string;
                       } | null;
                       commodities: {
                         available: boolean;
@@ -60890,10 +61356,13 @@ export interface operations {
                           currency: string;
                           /** @enum {string} */
                           id: 'brent' | 'ttf' | 'gold' | 'wheat';
+                          localized: {
+                            name: string | null;
+                          };
                           name_en: string;
                           name_et: string;
                           name_ru: string;
-                          observedAt: (string & (unknown & unknown)) | null;
+                          observedAt: string | null;
                           price: {
                             amount: number;
                             currency: string | null;
@@ -60907,10 +61376,10 @@ export interface operations {
                           stale: boolean;
                           symbol: string;
                           unit: string;
-                          updatedAt: string & (unknown & unknown);
+                          updatedAt: string;
                         }[];
                         stale: boolean;
-                        updatedAt: string & (unknown & unknown);
+                        updatedAt: string;
                       } | null;
                       macro: {
                         available: boolean;
@@ -60922,12 +61391,15 @@ export interface operations {
                           frequency: 'month' | 'quarter';
                           /** @enum {string} */
                           id: 'inflation' | 'unemployment' | 'gdp-growth';
+                          localized: {
+                            name: string | null;
+                          };
                           name_en: string;
                           name_et: string;
                           name_ru: string;
                           stale: boolean;
                           unit: string;
-                          updatedAt: string & (unknown & unknown);
+                          updatedAt: string;
                           values: {
                             period: string;
                             value:
@@ -60948,11 +61420,11 @@ export interface operations {
                         source: 'Eurostat';
                         sourceUrl: string;
                         stale: boolean;
-                        updatedAt: string & (unknown & unknown);
+                        updatedAt: string;
                       } | null;
                     };
                     durationSec: number;
-                    expiresAt: string & (unknown & unknown);
+                    expiresAt: string;
                     id: string;
                     majorUpdate: boolean;
                     /** @constant */
@@ -60960,8 +61432,8 @@ export interface operations {
                   }
               )[];
               stale: boolean;
-              updatedAt: string & (unknown & unknown);
-              validUntil: string & (unknown & unknown);
+              updatedAt: string;
+              validUntil: string;
             };
             /** @enum {string} */
             locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
@@ -74642,7 +75114,10 @@ export interface operations {
                 };
                 /** @enum {string} */
                 confidence: 'high' | 'medium' | 'low';
-                date: string & (unknown & unknown);
+                date: string;
+                localized: {
+                  text: string | null;
+                };
                 maximumFinal: {
                   amount: number;
                   /** @constant */
@@ -74667,12 +75142,12 @@ export interface operations {
                 source: 'official' | 'forecast' | 'mixed';
                 text: string;
               }[];
-              generatedAt: (string & (unknown & unknown)) | null;
+              generatedAt: string | null;
               /** @enum {string} */
               language: 'et' | 'en' | 'ru';
               modelVersion: string | null;
               stale: boolean;
-              updatedAt: string & (unknown & unknown);
+              updatedAt: string;
               warnings: string[];
             };
             /** @enum {string} */
@@ -76229,14 +76704,17 @@ export interface operations {
                       /** @enum {string} */
                       code: 'renewable' | 'supplySecurity' | 'balancing' | 'excise' | 'vat';
                       id: string;
+                      localized: {
+                        name: string | null;
+                      };
                       name_en: string;
                       name_et: string;
                       /** Format: uri */
                       sourceUrl: string;
                       /** @constant */
                       unit: 'c/kWh';
-                      validFrom: string & (unknown & unknown);
-                      validTo: (string & (unknown & unknown)) | null;
+                      validFrom: string;
+                      validTo: string | null;
                       value: {
                         amount: number;
                         /** @constant */
@@ -76251,14 +76729,17 @@ export interface operations {
                       /** @enum {string} */
                       code: 'renewable' | 'supplySecurity' | 'balancing' | 'excise' | 'vat';
                       id: string;
+                      localized: {
+                        name: string | null;
+                      };
                       name_en: string;
                       name_et: string;
                       /** Format: uri */
                       sourceUrl: string;
                       /** @constant */
                       unit: '€/month';
-                      validFrom: string & (unknown & unknown);
-                      validTo: (string & (unknown & unknown)) | null;
+                      validFrom: string;
+                      validTo: string | null;
                       value: {
                         amount: number;
                         /** @constant */
@@ -76273,14 +76754,17 @@ export interface operations {
                       /** @enum {string} */
                       code: 'renewable' | 'supplySecurity' | 'balancing' | 'excise' | 'vat';
                       id: string;
+                      localized: {
+                        name: string | null;
+                      };
                       name_en: string;
                       name_et: string;
                       /** Format: uri */
                       sourceUrl: string;
                       /** @constant */
                       unit: '%';
-                      validFrom: string & (unknown & unknown);
-                      validTo: (string & (unknown & unknown)) | null;
+                      validFrom: string;
+                      validTo: string | null;
                       value: number;
                     }
                 )[];
@@ -76382,8 +76866,8 @@ export interface operations {
                   };
                   /** Format: uri */
                   sourceUrl: string;
-                  validFrom: string & (unknown & unknown);
-                  validTo: (string & (unknown & unknown)) | null;
+                  validFrom: string;
+                  validTo: string | null;
                   weekendPeakRate: {
                     amount: number;
                     /** @constant */
@@ -76403,7 +76887,7 @@ export interface operations {
               };
               /** @constant */
               stale: false;
-              updatedAt: string & (unknown & unknown);
+              updatedAt: string;
             };
             /** @enum {string} */
             locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
@@ -89828,6 +90312,9 @@ export interface operations {
                   | 'ships'
                   | 'cables'
                   | 'energy';
+                localized: {
+                  name: string | null;
+                };
                 name_en: string;
                 name_et: string;
                 name_ru: string;
@@ -89843,6 +90330,9 @@ export interface operations {
                     | 'SOURCE_NOT_SELECTED'
                     | 'FEATURE_DISABLED'
                     | 'FEATURE_FLAGS_UNAVAILABLE';
+                  localized: {
+                    message: string | null;
+                  };
                   message_en: string;
                   message_et: string;
                   message_ru: string;
@@ -89852,7 +90342,7 @@ export interface operations {
               }[];
               nextCursor: string | null;
               stale: boolean;
-              updatedAt: string & (unknown & unknown);
+              updatedAt: string;
             };
             /** @enum {string} */
             locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
@@ -90380,8 +90870,8 @@ export interface operations {
               available: boolean;
               bbox?: [number, number, number, number];
               coverage: {
-                earliest: (string & (unknown & unknown)) | null;
-                latest: (string & (unknown & unknown)) | null;
+                earliest: string | null;
+                latest: string | null;
               };
               features: {
                 geometry:
@@ -90438,9 +90928,9 @@ export interface operations {
                   source: string;
                   /** Format: uri */
                   sourceUrl: string;
-                  startedAt: string & (unknown & unknown);
+                  startedAt: string;
                   title: string;
-                  updatedAt: string & (unknown & unknown);
+                  updatedAt: string;
                 };
                 /** @constant */
                 type: 'Feature';
@@ -90463,8 +90953,8 @@ export interface operations {
               limit: number;
               query: {
                 bbox: [number, number, number, number] | null;
-                from: string & (unknown & unknown);
-                to: string & (unknown & unknown);
+                from: string;
+                to: string;
               };
               rendering?: {
                 cellSizeDegrees: number | null;
@@ -90488,12 +90978,15 @@ export interface operations {
                   | 'SOURCE_NOT_SELECTED'
                   | 'FEATURE_DISABLED'
                   | 'FEATURE_FLAGS_UNAVAILABLE';
+                localized: {
+                  message: string | null;
+                };
                 message_en: string;
                 message_et: string;
                 message_ru: string;
                 sourceId: string;
               }[];
-              updatedAt: string & (unknown & unknown);
+              updatedAt: string;
             };
             /** @enum {string} */
             locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
@@ -112747,24 +113240,24 @@ export interface operations {
                     ownerId: string;
                     ownerName: string;
                   }[];
-                  from: string & (unknown & unknown);
+                  from: string;
                   items: {
                     allDay: boolean;
                     calendarIds: string[];
                     description: string | null;
-                    from: string & (unknown & unknown);
+                    from: string;
                     id: string;
                     location: string | null;
                     title: string;
-                    to: string & (unknown & unknown);
+                    to: string;
                     url: string | null;
                   }[];
                   stale: boolean;
                   timezone: string;
-                  to: string & (unknown & unknown);
+                  to: string;
                   truncated: boolean;
                   unavailableConnectionIds: string[];
-                  updatedAt: string & (unknown & unknown);
+                  updatedAt: string;
                 } | null;
                 electricity: {
                   averageFinal?: {
@@ -112868,9 +113361,9 @@ export interface operations {
                       unit: 'c/kWh';
                     };
                   };
-                  from: string & (unknown & unknown);
+                  from: string;
                   hours: number;
-                  to: string & (unknown & unknown);
+                  to: string;
                 } | null;
                 forecast: {
                   available: boolean;
@@ -112895,7 +113388,10 @@ export interface operations {
                     };
                     /** @enum {string} */
                     confidence: 'high' | 'medium' | 'low';
-                    date: string & (unknown & unknown);
+                    date: string;
+                    localized: {
+                      text: string | null;
+                    };
                     maximumFinal: {
                       amount: number;
                       /** @constant */
@@ -112920,12 +113416,12 @@ export interface operations {
                     source: 'official' | 'forecast' | 'mixed';
                     text: string;
                   }[];
-                  generatedAt: (string & (unknown & unknown)) | null;
+                  generatedAt: string | null;
                   /** @enum {string} */
                   language: 'et' | 'en' | 'ru';
                   modelVersion: string | null;
                   stale: boolean;
-                  updatedAt: string & (unknown & unknown);
+                  updatedAt: string;
                   warnings: string[];
                 } | null;
                 /** @enum {string} */
@@ -112976,7 +113472,7 @@ export interface operations {
                     /** @constant */
                     official?: true;
                     primaryCountry: string | null;
-                    publishedAt: string & (unknown & unknown);
+                    publishedAt: string;
                     publishedAtEstimated: boolean;
                     /** @enum {string} */
                     region: 'ee' | 'world';
@@ -113025,7 +113521,7 @@ export interface operations {
                     /** @constant */
                     official?: true;
                     primaryCountry: string | null;
-                    publishedAt: string & (unknown & unknown);
+                    publishedAt: string;
                     publishedAtEstimated: boolean;
                     /** @enum {string} */
                     region: 'ee' | 'world';
@@ -113041,7 +113537,7 @@ export interface operations {
                   };
                   outletCount: number;
                   title: string;
-                  updatedAt: string & (unknown & unknown);
+                  updatedAt: string;
                 }[];
                 text: string;
                 unavailable: string[];
@@ -113056,6 +113552,9 @@ export interface operations {
                     code: number;
                     description: string;
                     feelsLikeC: number;
+                    localized: {
+                      description: string | null;
+                    };
                     precipMm: number;
                     tempC: number;
                     windDir: number;
@@ -113063,12 +113562,15 @@ export interface operations {
                   };
                   daily: {
                     code: number;
-                    date: string & (unknown & unknown);
+                    date: string;
+                    localized: {
+                      description: string | null;
+                    };
                     maxC: number;
                     minC: number;
                     precipMm: number;
-                    sunrise: string & (unknown & unknown);
-                    sunset: string & (unknown & unknown);
+                    sunrise: string;
+                    sunset: string;
                   }[];
                   extras: {
                     airQuality: {
@@ -113084,32 +113586,35 @@ export interface operations {
                     stale: boolean;
                     sun: {
                       dayLengthMinutes: number;
-                      sunrise: string & (unknown & unknown);
-                      sunset: string & (unknown & unknown);
+                      sunrise: string;
+                      sunset: string;
                       uvIndexMax: number | null;
                     };
                     warnings: {
                       description: string;
-                      from: (string & (unknown & unknown)) | null;
+                      from: string | null;
                       id: string;
                       severity: string;
                       title: string;
-                      to: (string & (unknown & unknown)) | null;
+                      to: string | null;
                     }[];
                     warningsAvailable: boolean;
                   };
                   hourly: {
                     code: number;
+                    localized: {
+                      description: string | null;
+                    };
                     precipProb: number;
                     tempC: number;
-                    time: string & (unknown & unknown);
+                    time: string;
                   }[];
                   stale: boolean;
-                  updatedAt: string & (unknown & unknown);
+                  updatedAt: string;
                 } | null;
               };
-              createdAt: string & (unknown & unknown);
-              date: string & (unknown & unknown);
+              createdAt: string;
+              date: string;
               sections: {
                 agenda:
                   | {
@@ -113455,6 +113960,9 @@ export interface operations {
                           /** @enum {string} */
                           confidence: 'high' | 'medium' | 'low';
                           date: string & unknown & unknown;
+                          localized: {
+                            text: string | null;
+                          };
                           maximumFinal: {
                             amount: number;
                             /** @constant */
@@ -113515,6 +114023,9 @@ export interface operations {
                           /** @enum {string} */
                           confidence: 'high' | 'medium' | 'low';
                           date: string & unknown & unknown;
+                          localized: {
+                            text: string | null;
+                          };
                           maximumFinal: {
                             amount: number;
                             /** @constant */
@@ -113646,7 +114157,7 @@ export interface operations {
                           /** @constant */
                           official?: true;
                           primaryCountry: string | null;
-                          publishedAt: string & (unknown & unknown);
+                          publishedAt: string;
                           publishedAtEstimated: boolean;
                           /** @enum {string} */
                           region: 'ee' | 'world';
@@ -113695,7 +114206,7 @@ export interface operations {
                           /** @constant */
                           official?: true;
                           primaryCountry: string | null;
-                          publishedAt: string & (unknown & unknown);
+                          publishedAt: string;
                           publishedAtEstimated: boolean;
                           /** @enum {string} */
                           region: 'ee' | 'world';
@@ -113711,7 +114222,7 @@ export interface operations {
                         };
                         outletCount: number;
                         title: string;
-                        updatedAt: string & (unknown & unknown);
+                        updatedAt: string;
                       }[];
                       /** @constant */
                       status: 'ok';
@@ -113752,7 +114263,7 @@ export interface operations {
                           /** @constant */
                           official?: true;
                           primaryCountry: string | null;
-                          publishedAt: string & (unknown & unknown);
+                          publishedAt: string;
                           publishedAtEstimated: boolean;
                           /** @enum {string} */
                           region: 'ee' | 'world';
@@ -113801,7 +114312,7 @@ export interface operations {
                           /** @constant */
                           official?: true;
                           primaryCountry: string | null;
-                          publishedAt: string & (unknown & unknown);
+                          publishedAt: string;
                           publishedAtEstimated: boolean;
                           /** @enum {string} */
                           region: 'ee' | 'world';
@@ -113817,7 +114328,7 @@ export interface operations {
                         };
                         outletCount: number;
                         title: string;
-                        updatedAt: string & (unknown & unknown);
+                        updatedAt: string;
                       }[];
                       /** @constant */
                       status: 'stale';
@@ -113851,6 +114362,9 @@ export interface operations {
                           code: number;
                           description: string;
                           feelsLikeC: number;
+                          localized: {
+                            description: string | null;
+                          };
                           precipMm: number;
                           tempC: number;
                           windDir: number;
@@ -113859,6 +114373,9 @@ export interface operations {
                         daily: {
                           code: number;
                           date: string & unknown & unknown;
+                          localized: {
+                            description: string | null;
+                          };
                           maxC: number;
                           minC: number;
                           precipMm: number;
@@ -113895,6 +114412,9 @@ export interface operations {
                         };
                         hourly: {
                           code: number;
+                          localized: {
+                            description: string | null;
+                          };
                           precipProb: number;
                           tempC: number;
                           time: string & unknown & unknown;
@@ -113917,6 +114437,9 @@ export interface operations {
                           code: number;
                           description: string;
                           feelsLikeC: number;
+                          localized: {
+                            description: string | null;
+                          };
                           precipMm: number;
                           tempC: number;
                           windDir: number;
@@ -113925,6 +114448,9 @@ export interface operations {
                         daily: {
                           code: number;
                           date: string & unknown & unknown;
+                          localized: {
+                            description: string | null;
+                          };
                           maxC: number;
                           minC: number;
                           precipMm: number;
@@ -113961,6 +114487,9 @@ export interface operations {
                         };
                         hourly: {
                           code: number;
+                          localized: {
+                            description: string | null;
+                          };
                           precipProb: number;
                           tempC: number;
                           time: string & unknown & unknown;
@@ -113989,7 +114518,7 @@ export interface operations {
                     };
               };
               stale: boolean;
-              updatedAt: string & (unknown & unknown);
+              updatedAt: string;
             };
             /** @enum {string} */
             locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
@@ -148104,7 +148633,7 @@ export interface operations {
                   /** @constant */
                   unit: 'c/kWh';
                 };
-                from: string & (unknown & unknown);
+                from: string;
                 /** @enum {string} */
                 networkBand: 'day' | 'night' | 'peak' | 'weekend-peak';
                 /** @enum {string} */
@@ -148127,7 +148656,7 @@ export interface operations {
                   /** @constant */
                   unit: 'c/kWh';
                 };
-                to: string & (unknown & unknown);
+                to: string;
               } | null;
               enabled: (
                 | 'news'
@@ -148210,7 +148739,7 @@ export interface operations {
                   /** @constant */
                   official?: true;
                   primaryCountry: string | null;
-                  publishedAt: string & (unknown & unknown);
+                  publishedAt: string;
                   publishedAtEstimated: boolean;
                   /** @enum {string} */
                   region: 'ee' | 'world';
@@ -148639,7 +149168,7 @@ export interface operations {
                           /** @constant */
                           official?: true;
                           primaryCountry: string | null;
-                          publishedAt: string & (unknown & unknown);
+                          publishedAt: string;
                           publishedAtEstimated: boolean;
                           /** @enum {string} */
                           region: 'ee' | 'world';
@@ -148694,7 +149223,7 @@ export interface operations {
                           /** @constant */
                           official?: true;
                           primaryCountry: string | null;
-                          publishedAt: string & (unknown & unknown);
+                          publishedAt: string;
                           publishedAtEstimated: boolean;
                           /** @enum {string} */
                           region: 'ee' | 'world';
@@ -148734,6 +149263,9 @@ export interface operations {
                         current: {
                           code: number;
                           feelsLikeC: number;
+                          localized: {
+                            description: string | null;
+                          };
                           precipMm: number;
                           tempC: number;
                           windDir: number;
@@ -148741,18 +149273,24 @@ export interface operations {
                         };
                         daily: {
                           code: number;
-                          date: string & (unknown & unknown);
+                          date: string;
+                          localized: {
+                            description: string | null;
+                          };
                           maxC: number;
                           minC: number;
                           precipMm: number;
-                          sunrise: string & (unknown & unknown);
-                          sunset: string & (unknown & unknown);
+                          sunrise: string;
+                          sunset: string;
                         }[];
                         hourly: {
                           code: number;
+                          localized: {
+                            description: string | null;
+                          };
                           precipProb: number;
                           tempC: number;
-                          time: string & (unknown & unknown);
+                          time: string;
                         }[];
                       };
                       /** @constant */
@@ -148763,6 +149301,9 @@ export interface operations {
                         current: {
                           code: number;
                           feelsLikeC: number;
+                          localized: {
+                            description: string | null;
+                          };
                           precipMm: number;
                           tempC: number;
                           windDir: number;
@@ -148770,18 +149311,24 @@ export interface operations {
                         };
                         daily: {
                           code: number;
-                          date: string & (unknown & unknown);
+                          date: string;
+                          localized: {
+                            description: string | null;
+                          };
                           maxC: number;
                           minC: number;
                           precipMm: number;
-                          sunrise: string & (unknown & unknown);
-                          sunset: string & (unknown & unknown);
+                          sunrise: string;
+                          sunset: string;
                         }[];
                         hourly: {
                           code: number;
+                          localized: {
+                            description: string | null;
+                          };
                           precipProb: number;
                           tempC: number;
-                          time: string & (unknown & unknown);
+                          time: string;
                         }[];
                       };
                       /** @constant */
@@ -148805,11 +149352,14 @@ export interface operations {
                     };
               };
               stale: boolean;
-              updatedAt: string & (unknown & unknown);
+              updatedAt: string;
               weather: {
                 current: {
                   code: number;
                   feelsLikeC: number;
+                  localized: {
+                    description: string | null;
+                  };
                   precipMm: number;
                   tempC: number;
                   windDir: number;
@@ -148817,22 +149367,24 @@ export interface operations {
                 };
                 daily: {
                   code: number;
-                  /** Format: date */
-                  date: string;
+                  date: string & (unknown & unknown);
+                  localized: {
+                    description: string | null;
+                  };
                   maxC: number;
                   minC: number;
                   precipMm: number;
-                  /** Format: date-time */
-                  sunrise: string;
-                  /** Format: date-time */
-                  sunset: string;
+                  sunrise: string & (unknown & unknown);
+                  sunset: string & (unknown & unknown);
                 }[];
                 hourly: {
                   code: number;
+                  localized: {
+                    description: string | null;
+                  };
                   precipProb: number;
                   tempC: number;
-                  /** Format: date-time */
-                  time: string;
+                  time: string & (unknown & unknown);
                 }[];
               } | null;
             };
@@ -151620,6 +152172,9 @@ export interface operations {
               items: {
                 bbox: [number, number, number, number];
                 id: string;
+                localized: {
+                  name: string | null;
+                };
                 name_en: string;
                 name_et: string;
                 name_ru: string;
@@ -151627,7 +152182,7 @@ export interface operations {
               }[];
               nextCursor: string | null;
               stale: boolean;
-              updatedAt: string & (unknown & unknown);
+              updatedAt: string;
             };
             /** @enum {string} */
             locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
@@ -154274,7 +154829,7 @@ export interface operations {
                     /** @constant */
                     official?: true;
                     primaryCountry: string | null;
-                    publishedAt: string & (unknown & unknown);
+                    publishedAt: string;
                     publishedAtEstimated: boolean;
                     /** @enum {string} */
                     region: 'ee' | 'world';
@@ -154298,6 +154853,9 @@ export interface operations {
                     capital: string | null;
                     iso2: string;
                     lat: number;
+                    localized: {
+                      name: string | null;
+                    };
                     lon: number;
                     name: string;
                     name_en: string;
@@ -154370,7 +154928,7 @@ export interface operations {
                 /** @constant */
                 official?: true;
                 primaryCountry: string | null;
-                publishedAt: string & (unknown & unknown);
+                publishedAt: string;
                 publishedAtEstimated: boolean;
                 /** @enum {string} */
                 region: 'ee' | 'world';
@@ -154395,7 +154953,7 @@ export interface operations {
               };
               stale: boolean;
               total: number;
-              updatedAt: string & (unknown & unknown);
+              updatedAt: string;
             };
             /** @enum {string} */
             locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
@@ -155217,10 +155775,13 @@ export interface operations {
                 currency: string;
                 /** @enum {string} */
                 id: 'brent' | 'ttf' | 'gold' | 'wheat';
+                localized: {
+                  name: string | null;
+                };
                 name_en: string;
                 name_et: string;
                 name_ru: string;
-                observedAt: (string & (unknown & unknown)) | null;
+                observedAt: string | null;
                 price: {
                   amount: number;
                   currency: string | null;
@@ -155234,7 +155795,7 @@ export interface operations {
                 stale: boolean;
                 symbol: string;
                 unit: string;
-                updatedAt: string & (unknown & unknown);
+                updatedAt: string;
               }[];
               nextCursor: string | null;
               selection: {
@@ -155243,7 +155804,7 @@ export interface operations {
                 size: number;
               };
               stale: boolean;
-              updatedAt: string & (unknown & unknown);
+              updatedAt: string;
             };
             /** @enum {string} */
             locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
@@ -155651,12 +156212,15 @@ export interface operations {
                 frequency: 'month' | 'quarter';
                 /** @enum {string} */
                 id: 'inflation' | 'unemployment' | 'gdp-growth';
+                localized: {
+                  name: string | null;
+                };
                 name_en: string;
                 name_et: string;
                 name_ru: string;
                 stale: boolean;
                 unit: string;
-                updatedAt: string & (unknown & unknown);
+                updatedAt: string;
                 values: {
                   period: string;
                   value:
@@ -155677,7 +156241,7 @@ export interface operations {
               source: 'Eurostat';
               sourceUrl: string;
               stale: boolean;
-              updatedAt: string & (unknown & unknown);
+              updatedAt: string;
             };
             /** @enum {string} */
             locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
@@ -159934,7 +160498,10 @@ export interface operations {
            *           "windDir": 0,
            *           "precipMm": 0,
            *           "code": 0,
-           *           "description": "example"
+           *           "description": "example",
+           *           "localized": {
+           *             "description": "Selge"
+           *           }
            *         },
            *         "hourly": [],
            *         "daily": [],
@@ -159976,6 +160543,9 @@ export interface operations {
                 code: number;
                 description: string;
                 feelsLikeC: number;
+                localized: {
+                  description: string | null;
+                };
                 precipMm: number;
                 tempC: number;
                 windDir: number;
@@ -159983,12 +160553,15 @@ export interface operations {
               };
               daily: {
                 code: number;
-                date: string & (unknown & unknown);
+                date: string;
+                localized: {
+                  description: string | null;
+                };
                 maxC: number;
                 minC: number;
                 precipMm: number;
-                sunrise: string & (unknown & unknown);
-                sunset: string & (unknown & unknown);
+                sunrise: string;
+                sunset: string;
               }[];
               extras: {
                 airQuality: {
@@ -160004,28 +160577,31 @@ export interface operations {
                 stale: boolean;
                 sun: {
                   dayLengthMinutes: number;
-                  sunrise: string & (unknown & unknown);
-                  sunset: string & (unknown & unknown);
+                  sunrise: string;
+                  sunset: string;
                   uvIndexMax: number | null;
                 };
                 warnings: {
                   description: string;
-                  from: (string & (unknown & unknown)) | null;
+                  from: string | null;
                   id: string;
                   severity: string;
                   title: string;
-                  to: (string & (unknown & unknown)) | null;
+                  to: string | null;
                 }[];
                 warningsAvailable: boolean;
               };
               hourly: {
                 code: number;
+                localized: {
+                  description: string | null;
+                };
                 precipProb: number;
                 tempC: number;
-                time: string & (unknown & unknown);
+                time: string;
               }[];
               stale: boolean;
-              updatedAt: string & (unknown & unknown);
+              updatedAt: string;
             };
             /** @enum {string} */
             locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
@@ -160449,6 +161025,9 @@ export interface operations {
                   code: number;
                   description: string;
                   feelsLikeC: number;
+                  localized: {
+                    description: string | null;
+                  };
                   precipMm: number;
                   tempC: number;
                   windDir: number;
@@ -160469,23 +161048,23 @@ export interface operations {
                   stale: boolean;
                   sun: {
                     dayLengthMinutes: number;
-                    sunrise: string & (unknown & unknown);
-                    sunset: string & (unknown & unknown);
+                    sunrise: string;
+                    sunset: string;
                     uvIndexMax: number | null;
                   };
                   warnings: {
                     description: string;
-                    from: (string & (unknown & unknown)) | null;
+                    from: string | null;
                     id: string;
                     severity: string;
                     title: string;
-                    to: (string & (unknown & unknown)) | null;
+                    to: string | null;
                   }[];
                   warningsAvailable: boolean;
                 } | null;
               }[];
               stale: boolean;
-              updatedAt: string & (unknown & unknown);
+              updatedAt: string;
             };
             /** @enum {string} */
             locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';

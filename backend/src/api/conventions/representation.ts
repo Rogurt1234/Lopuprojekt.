@@ -15,6 +15,7 @@ import { serverErrorCodeSchema, apiErrorCatalog } from './error-catalog.js';
 import { requestUiLocale, uiLocaleSchema } from '../../lib/ui-locale.js';
 import { requestContext } from '../../lib/request-context.js';
 import { localeModel } from './locale.js';
+import { dataLabelModel } from './data-labels.js';
 import { config } from '../../config.js';
 import { calendarZone, timezoneSchema } from '../../lib/time.js';
 
@@ -74,9 +75,12 @@ function createModel(endpoint: Endpoint) {
     const model = canonicalModel(child);
     return { schema: model.schema.shape.data, convert: model.convert };
   };
-  const aggregate = localeModel(
+  const aggregate = dataLabelModel(
     operation,
-    embeddedSceneModel(operation, typedSectionModel(operation, page, resolve), resolve),
+    localeModel(
+      operation,
+      embeddedSceneModel(operation, typedSectionModel(operation, page, resolve), resolve),
+    ),
   );
   return {
     schema: z.object({ data: aggregate.schema, ...metadata }).strict(),

@@ -5,6 +5,16 @@ import { requestContext } from './request-context.js';
 export const UI_LOCALES = ['et', 'en', 'ru', 'lv', 'lt', 'fi'] as const;
 export const uiLocaleSchema = z.enum(UI_LOCALES);
 export type UiLocale = z.infer<typeof uiLocaleSchema>;
+export const uiTextSchema = z
+  .object({
+    et: z.string().min(1),
+    en: z.string().min(1),
+    ru: z.string().min(1),
+    lv: z.string().min(1),
+    lt: z.string().min(1),
+    fi: z.string().min(1),
+  })
+  .strict();
 
 function headerLocale(header: string | undefined) {
   return header

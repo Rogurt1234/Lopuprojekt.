@@ -127,6 +127,14 @@
     "lt": "Kabeliai ir vamzdynai",
     "fi": "Kaapelit ja putkilinjat"
   },
+  "Cargo": {
+    "et": "Kaubalaev",
+    "en": "Cargo",
+    "ru": "Грузовое судно",
+    "lv": "Kravas kuģis",
+    "lt": "Krovininis laivas",
+    "fi": "Rahtialus"
+  },
   "Christmas Day": {
     "et": "Esimene jõulupüha",
     "en": "Christmas Day",
@@ -479,6 +487,14 @@
     "lt": "Finnhub",
     "fi": "Finnhub"
   },
+  "Fishing": {
+    "et": "Kalalaev",
+    "en": "Fishing",
+    "ru": "Рыболовное судно",
+    "lv": "Zvejas kuģis",
+    "lt": "Žvejybos laivas",
+    "fi": "Kalastusalus"
+  },
   "Flight traffic": {
     "et": "Lennuliiklus",
     "en": "Flight traffic",
@@ -799,6 +815,14 @@
     "lt": "Panamos kanalas",
     "fi": "Panaman kanava"
   },
+  "Passenger": {
+    "et": "Reisilaev",
+    "en": "Passenger",
+    "ru": "Пассажирское судно",
+    "lv": "Pasažieru kuģis",
+    "lt": "Keleivinis laivas",
+    "fi": "Matkustaja-alus"
+  },
   "Pentecost": {
     "et": "Nelipühade 1. püha",
     "en": "Pentecost",
@@ -830,6 +854,14 @@
     "lv": "Atjaunīgās enerģijas maksa",
     "lt": "Atsinaujinančios energijos mokestis",
     "fi": "Uusiutuvan energian maksu"
+  },
+  "Sailing/pleasure": {
+    "et": "Väikelaev",
+    "en": "Sailing/pleasure",
+    "ru": "Парусное или прогулочное судно",
+    "lv": "Buru vai atpūtas kuģis",
+    "lt": "Burinis ar pramoginis laivas",
+    "fi": "Purje- tai huvialus"
   },
   "Science": {
     "et": "Teadus",
@@ -967,6 +999,14 @@
     "lt": "Talino birža",
     "fi": "Tallinnan pörssi"
   },
+  "Tanker": {
+    "et": "Tanker",
+    "en": "Tanker",
+    "ru": "Танкер",
+    "lv": "Tankkuģis",
+    "lt": "Tanklaivis",
+    "fi": "Säiliöalus"
+  },
   "TartuNLP synthetic speech": {
     "et": "TartuNLP sünteeskõne",
     "en": "TartuNLP synthetic speech",
@@ -1023,6 +1063,14 @@
     "lt": "Transportas",
     "fi": "Liikenne"
   },
+  "Tug": {
+    "et": "Puksiir",
+    "en": "Tug",
+    "ru": "Буксир",
+    "lv": "Velkonis",
+    "lt": "Vilkikas",
+    "fi": "Hinaaja"
+  },
   "Twelve Data": {
     "et": "Twelve Data",
     "en": "Twelve Data",
@@ -1038,6 +1086,14 @@
     "lv": "Bezdarbs",
     "lt": "Nedarbas",
     "fi": "Työttömyys"
+  },
+  "Unknown": {
+    "et": "Teadmata",
+    "en": "Unknown",
+    "ru": "Неизвестно",
+    "lv": "Nav zināms",
+    "lt": "Nežinoma",
+    "fi": "Ei tiedossa"
   },
   "US technology": {
     "et": "USA tehnoloogia",

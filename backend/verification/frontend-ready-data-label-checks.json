@@ -1,0 +1,33 @@
+{
+  "capturedAt": "2026-12-04T17:13:32.396Z",
+  "contract": 27,
+  "step": "selected data labels and outlook text",
+  "bindings": 84,
+  "operations": 26,
+  "labels": 149,
+  "weatherCodes": 28,
+  "outlookStrings": 8,
+  "locales": 6,
+  "catalogueKeys": 487,
+  "backend": {
+    "passed": 782,
+    "files": 18,
+    "fullSuite": false
+  },
+  "sdk": {
+    "passed": 45,
+    "files": 7
+  },
+  "types": true,
+  "builds": true,
+  "routeExamples": 322,
+  "sseEvents": 21,
+  "generatedDrift": true,
+  "live": "frontend-ready-data-label-live.json",
+  "remaining": [
+    "canonical monetary inputs",
+    "capabilities",
+    "full Phase1 qualification",
+    "remaining active task phases"
+  ]
+}

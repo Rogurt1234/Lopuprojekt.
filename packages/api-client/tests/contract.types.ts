@@ -6,6 +6,8 @@ import {
   getApiV1EventsByIdBriefingAudio,
   getApiV1EventsByIdBriefingAudioV2,
   type GetApiV1CatalogI18nV2Response,
+  type GetApiV1WeatherV2Response,
+  type GetApiV1ElectricityForecastSummaryV2Response,
   getApiV1Cities,
   getApiV1CitiesV2,
   type GetApiV1CitiesV2Response,
@@ -34,6 +36,18 @@ import {
 import type { HommikClient } from '../src/client.js';
 import type { HommikStream, StreamEvents } from '../src/stream.js';
 declare const client: HommikClient;
+expectTypeOf<
+  GetApiV1WeatherV2Response['data']['current']['localized']['description']
+>().toEqualTypeOf<string | null>();
+expectTypeOf<
+  GetApiV1CatalogFeaturesV2Response['data']['items'][number]['localized']['name']
+>().toEqualTypeOf<string | null>();
+expectTypeOf<
+  GetApiV1CountriesByIso2V2Response['data']['profile']['localized']['languages'][number]['code']
+>().toEqualTypeOf<string>();
+expectTypeOf<
+  GetApiV1ElectricityForecastSummaryV2Response['data']['days'][number]['localized']['text']
+>().toEqualTypeOf<string | null>();
 expectTypeOf<GetApiV1CatalogI18nV2Response['data']['language']>().toEqualTypeOf<
   'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi'
 >();
@@ -62,6 +76,8 @@ if (scene.type === 'digest' && scene.data.sections.portfolio.status === 'ok') {
   expectTypeOf(scene.data.sections.portfolio.data.currency).toEqualTypeOf<'EUR'>();
   expectTypeOf(scene.data.sections.portfolio.data.incVat).toEqualTypeOf<null>();
 }
+if (scene.type === 'weather')
+  expectTypeOf(scene.data.current.localized.description).toEqualTypeOf<string | null>();
 declare const feature: GetApiV1CatalogFeaturesV2Response['data']['items'][number];
 if (feature.id === 'baltic' && feature.sample) {
   expectTypeOf(feature.sample.productionMw).toEqualTypeOf<number | null>();

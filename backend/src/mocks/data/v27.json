@@ -5710,7 +5710,14 @@
           "outlook.typical": "tavapärane",
           "outlook.expensive": "kallis",
           "outlook.uncertain": "Prognoos on ebakindel; tegelik hind võib erineda.",
-          "outlook.template": "{date}: {basis}; keskmiselt {price} s/kWh ({outlook}). {uncertain}"
+          "outlook.template": "{date}: {basis}; keskmiselt {price} s/kWh ({outlook}). {uncertain}",
+          "dataLabel.cargo": "Kaubalaev",
+          "dataLabel.fishing": "Kalalaev",
+          "dataLabel.passenger": "Reisilaev",
+          "dataLabel.sailing-pleasure": "Väikelaev",
+          "dataLabel.tanker": "Tanker",
+          "dataLabel.tug": "Puksiir",
+          "dataLabel.unknown": "Teadmata"
         },
         "updatedAt": "2026-12-04T05:30:00.000Z",
         "stale": false

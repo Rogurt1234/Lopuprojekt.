@@ -1,0 +1,93 @@
+{
+  "capturedAt": "2026-12-04T17:02:02.570Z",
+  "results": [
+    {
+      "path": "/weather?city=tallinn&lang=fi",
+      "http": 200,
+      "ms": 507,
+      "locale": "fi",
+      "description": {
+        "description": "Pilvistä"
+      },
+      "original": "Pilves"
+    },
+    {
+      "path": "/countries/EE?lang=fi",
+      "http": 200,
+      "ms": 533,
+      "locale": "fi",
+      "name": {
+        "name": "Viro"
+      },
+      "profile": {
+        "currencies": [
+          {
+            "code": "EUR",
+            "name": "euro"
+          }
+        ],
+        "languages": [
+          {
+            "code": "est",
+            "name": "viro"
+          }
+        ]
+      },
+      "weather": {
+        "description": "Pilvistä"
+      }
+    },
+    {
+      "path": "/layers?lang=fi",
+      "http": 200,
+      "ms": 15,
+      "locale": "fi",
+      "first": {
+        "name": "Maanjäristykset"
+      }
+    },
+    {
+      "path": "/electricity/forecast/summary?lang=fi",
+      "http": 200,
+      "ms": 172,
+      "locale": "fi",
+      "days": [
+        {
+          "source": "official",
+          "text": "lauantai, 05.12: julkaistu hinta; keskimäärin 30,2 snt/kWh (kallis)."
+        },
+        {
+          "source": "mixed",
+          "text": "sunnuntai, 06.12: osittain ennuste; keskimäärin 15,1 snt/kWh (edullinen). Ennuste on epävarma; toteutuva hinta voi poiketa."
+        },
+        {
+          "source": "forecast",
+          "text": "maanantai, 07.12: ennuste; keskimäärin 23,7 snt/kWh (tavanomainen). Ennuste on epävarma; toteutuva hinta voi poiketa."
+        },
+        {
+          "source": "forecast",
+          "text": "tiistai, 08.12: ennuste; keskimäärin 22,9 snt/kWh (tavanomainen). Ennuste on epävarma; toteutuva hinta voi poiketa."
+        },
+        {
+          "source": "forecast",
+          "text": "keskiviikko, 09.12: ennuste; keskimäärin 21,7 snt/kWh (tavanomainen). Ennuste on epävarma; toteutuva hinta voi poiketa."
+        },
+        {
+          "source": "forecast",
+          "text": "torstai, 10.12: ennuste; keskimäärin 23,8 snt/kWh (tavanomainen). Ennuste on epävarma; toteutuva hinta voi poiketa."
+        },
+        {
+          "source": "forecast",
+          "text": "perjantai, 11.12: ennuste; keskimäärin 33,6 snt/kWh (kallis). Ennuste on epävarma; toteutuva hinta voi poiketa."
+        }
+      ]
+    },
+    {
+      "path": "/health",
+      "http": 200,
+      "ms": 160,
+      "mode": "real",
+      "database": "ok"
+    }
+  ]
+}

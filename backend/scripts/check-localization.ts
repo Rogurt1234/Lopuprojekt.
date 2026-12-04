@@ -9,6 +9,8 @@ import {
 } from './api-error-inventory.js';
 import { apiErrorCatalog } from '../src/api/conventions/error-catalog.js';
 import { assertUiCatalogues } from '../src/lib/localization.js';
+import { assertDataLabels } from '../src/lib/ui-data.js';
+import { collectFixedUiLabels } from './ui-label-inventory.js';
 async function files(dir: string): Promise<string[]> {
   const result: string[] = [];
   for (const entry of await readdir(dir, { withFileTypes: true })) {
@@ -24,8 +26,12 @@ const inventory = new Map<string, ErrorEntry>(
     { statuses: new Set([status]), messages: new Set<string>() },
   ]),
 );
-for (const file of await files('src'))
-  collectApiErrors(await readFile(file, 'utf8'), file, inventory);
+const fixedLabels = new Set<string>();
+for (const file of await files('src')) {
+  const code = await readFile(file, 'utf8');
+  collectApiErrors(code, file, inventory);
+  collectFixedUiLabels(code, file, fixedLabels);
+}
 for (const [code, statuses] of Object.entries(documentedErrorStatuses)) {
   const entry = inventory.get(code);
   if (!entry) throw new Error('Documented status references an absent HTTP code: ' + code);
@@ -94,3 +100,4 @@ if (process.argv.includes('--write')) {
   );
 }
 console.log('Interface catalogues: ' + JSON.stringify(assertUiCatalogues()));
+console.log('Fixed data labels: ' + JSON.stringify(assertDataLabels(fixedLabels)));

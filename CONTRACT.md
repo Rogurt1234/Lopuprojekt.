@@ -2,6 +2,18 @@
 
 ## Explicit v2 JSON representation: freshness and money (specified first)
 
+### Request-local calendar increment (specified before implementation)
+
+Canonical requests additionally accept `?tz=<IANA timezone>` on every registered operation. It is optional, case-sensitive, max100 characters, and validated using the installed IANA/Intl timezone database (UTC is allowed; raw offsets and unknown identifiers are rejected with400 VALIDATION_ERROR). It applies only with the explicit canonical Accept header. Default application/json query schemas stay unchanged.
+
+Timezone precedence: explicit tz; authenticated user's preferences.location.timezone; paired device owner's preferences.location.timezone (the device's inherited timezone); valid unconsumed guest preferences; Europe/Tallinn. An unpaired device uses Europe/Tallinn unless tz is explicit. No setting, cookie or device assignment is mutated by this override. The canonical envelope's timezone reports the resolved timezone.
+
+User-calendar "today"/"tomorrow" electricity selection and date defaults for name days, calendar, transport date requests, currency history, investment-date validation and electricity statistics use a request-local calendar context. A local day is [local midnight,next local midnight), preserving23/25-hour DST days. ISO timestamps remain absolute instants with offsets, commonly Z. Explicit dates remain explicit. Operator network bands, Estonian public-holiday definitions, transport agency timetables, weather provider day boundaries, market/model delivery calendars and background-job schedules keep their own documented domain timezone. Existing personalized agenda/digest/automation calendars already use the saved preference timezone; the tz override is for the listed shared read calendars and does not rewrite persistent plans. No Date.now/global clock, session/token expiry, cache TTL, provider observation timestamp or cron clock is changed. Jobs exit the HTTP calendar context.
+
+Electricity cache identity includes the complete requested interval when using a nondefault calendar, preventing equal UTC starts with different DST ends from sharing a snapshot. All upstream prices remain real observations; a missing interval is unavailable rather than replaced by fixtures.
+
+Exact clock/boundary fixtures and a canonical name-day response are in [v27-timezones.json](backend/src/mocks/data/v27-timezones.json). These are deterministic examples, not virtual production time. The later development time-travel facility will use the same request-local calendar boundary without changing security clocks.
+
 Request `Accept: application/vnd.hommik.v2+json` on an existing `/api/v1` operation to opt into the canonical representation. The URL, cookie path, authorization, side effects, request JSON and HTTP status remain those of that operation. Missing Accept, `*/*` and `application/json` select the existing representation. The server sends `Vary: Accept` and the selected Content-Type. There is no implicit upgrade. Existing frontend and Pi callers can continue using their current contract.
 
 This is the first conventions increment. Cursor normalization, aggregate statuses, six-language presentation and request-local timezone handling follow in separately specified increments; this increment does not claim those migrations are complete.

@@ -15,6 +15,7 @@ import { auditHouseholds } from './audit-v8-household.js';
 import { auditForecast } from './audit-v9.js';
 import { auditAdmin } from './audit-admin.js';
 import { setTimeout as delay } from 'node:timers/promises';
+import { auditJsonShape } from './lib/audit-response.js';
 
 type Row = {
   endpoint: string;
@@ -243,16 +244,12 @@ async function call(
               response.headers.get('location') &&
                 /^https?:/.test(response.headers.get('location')!),
             )
-          : status === 204 || (status === 201 && payload === null)
-            ? !schema
-            : schema
-              ? schema.safeParse(payload).success
-              : status >= 400
-                ? errorResponseSchema.safeParse(payload).success
-                : typeof payload === 'string' &&
-                  (path === '/metrics'
-                    ? payload.includes('# TYPE hommik_sse_clients gauge')
-                    : payload.includes('swagger'));
+          : status >= 400 || schema || status === 204 || (status === 201 && payload === null)
+            ? auditJsonShape(status, payload, schema)
+            : typeof payload === 'string' &&
+              (path === '/metrics'
+                ? payload.includes('# TYPE hommik_sse_clients gauge')
+                : payload.includes('swagger'));
     }
   } catch (caught) {
     error = caught instanceof Error ? caught.message : 'Request failed';

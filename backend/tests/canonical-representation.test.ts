@@ -14,11 +14,12 @@ import {
 } from '../src/api/conventions/representation.js';
 import { assertMonetaryRules } from '../src/api/conventions/money.js';
 import fixtures from '../src/mocks/data/v27.json' with { type: 'json' };
+import { canonicalExamples } from '../src/api/conventions/openapi.js';
 import energy from '../src/mocks/data/v5.json' with { type: 'json' };
 import { errorHandler } from '../src/lib/errors.js';
 import { createApp } from '../src/app.js';
 import { lifecycle } from '../src/services/readiness.js';
-const examples: Record<string, unknown> = fixtures.responses;
+const examples: Record<string, unknown> = canonicalExamples;
 const endpoint = (path: string) =>
   endpoints.find((item) => item.method === 'get' && item.path === path)!;
 const data = (path: string, value: unknown) =>

@@ -4258,6 +4258,63 @@ export function useGetApiV1DashboardV2<Selected = api.GetApiV1DashboardV2Respons
   });
 }
 
+export function useGetApiV1DemoCatalog<Selected = api.GetApiV1DemoCatalogResponse>(
+  request: api.GetApiV1DemoCatalogRequest | typeof skipToken = {},
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1DemoCatalogResponse, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/demo/catalog'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey('getApiV1DemoCatalog', request === skipToken ? 'disabled' : request),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1DemoCatalog(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: { hommik: true, path: '/api/v1/demo/catalog', operationId: 'getApiV1DemoCatalog' },
+  });
+}
+
+export function useGetApiV1DemoCatalogV2<Selected = api.GetApiV1DemoCatalogV2Response>(
+  request: api.GetApiV1DemoCatalogV2Request | typeof skipToken = {},
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1DemoCatalogV2Response, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/demo/catalog'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey(
+      'getApiV1DemoCatalogV2',
+      request === skipToken ? 'disabled' : request,
+    ),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1DemoCatalogV2(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: { hommik: true, path: '/api/v1/demo/catalog', operationId: 'getApiV1DemoCatalogV2' },
+  });
+}
+
 export function useGetApiV1DevicesByIdActions<Selected = api.GetApiV1DevicesByIdActionsResponse>(
   request: api.GetApiV1DevicesByIdActionsRequest | typeof skipToken,
   options?: Omit<

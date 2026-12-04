@@ -398,6 +398,14 @@ try {
   await call('GET', '/api/v1/map/world.pmtiles', undefined, 200);
   await call('GET', '/api/v1/map/tiles/0/0/0.mvt', undefined, 200);
   city = dashboard.city;
+  await call(
+    'GET',
+    '/api/v1/demo/catalog',
+    undefined,
+    404,
+    undefined,
+    'Demo previews require their explicit isolated runtime; real and ordinary mock servers do not expose them.',
+  );
   for (const path of [
     '/capabilities?pageSize=200',
     '/news/sources',

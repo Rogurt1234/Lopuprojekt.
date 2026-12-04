@@ -240,7 +240,7 @@ Use `npm run dev:mock` explicitly when fixtures are wanted. It migrates isolated
 - [Generated OpenAPI 3.1 snapshot](openapi.json); live JSON `/api/openapi.json`, Swagger UI `/api/docs/`
 - [Fixes, historical electricity verification and phase notes](PR_NOTES.md)
 
-`npm run db:seed:demo` creates an offline `demo.db` for database inspection and refuses production and other filenames. Serving fixtures over HTTP is available only through `dev:mock`.
+`npm run seed:demo` (also `db:seed:demo`) creates persistent isolated `var/demo/demo.db`; the older `demo.db` is preserved. Serve it with `npm run dev:mock -- --demo`, normally on port3102. Production is refused before database/client commands. The launcher owns `DEMO_MODE`, pins mock mode, preserves local session secrets, disables jobs/outbound delivery and keeps edits across restarts. Five personas, household/screens,30-day histories and private read-only previews are documented in [DEMO.md](../DEMO.md). Run `npm run verify:demo` for the seed/login/ownership/restart checks. Fixture HTTP serving remains restricted to `dev:mock`; missing product APIs remain explicitly unavailable.
 
 ## Audit and news health
 

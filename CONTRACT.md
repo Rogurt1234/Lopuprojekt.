@@ -3,8 +3,8 @@
 ## Frontend demo runtime (specified before implementation)
 
 This increment specifies the isolated demo seed and its read-only preview API.
-Implementation and generated OpenAPI/client version 28 follow this contract-first
-commit. Scenario/time controls remain preparation drafts and are not enabled.
+The seed and preview runtime implement this contract-first specification.
+Scenario/time controls remain preparation drafts and are not enabled.
 
 ## Demo launcher and persistence
 
@@ -61,20 +61,20 @@ offset; all monetary amounts finite):
 ```ts
 type DemoMoney = {
   amount: number;
-  currency: 'EUR';
-  unit: 'EUR';
+  currency: "EUR";
+  unit: "EUR";
   incVat: boolean | null;
 };
 type DemoPreview<Id, Data> = {
   id: Id;
   preview: true;
   actionable: false;
-  unavailableReason: 'NOT_IMPLEMENTED';
+  unavailableReason: "NOT_IMPLEMENTED";
   data: Data;
 };
 type DemoModule =
   | DemoPreview<
-      'solar.setup',
+      "solar.setup",
       {
         setup: {
           capacityKwp: number;
@@ -87,12 +87,12 @@ type DemoModule =
           from: string;
           to: string;
           productionKwh: number;
-          suggestion: 'use' | 'store' | 'sell';
+          suggestion: "use" | "store" | "sell";
         }[];
       }
     >
   | DemoPreview<
-      'loan',
+      "loan",
       {
         loan: {
           balance: DemoMoney;
@@ -106,30 +106,30 @@ type DemoModule =
       }
     >
   | DemoPreview<
-      'photos',
+      "photos",
       {
         items: {
           id: string;
           title: string;
           width: number;
           height: number;
-          mimeType: 'image/webp';
+          mimeType: "image/webp";
           dataUrl: string;
         }[];
       }
     >
   | DemoPreview<
-      'support.tickets',
+      "support.tickets",
       {
         items: {
           id: string;
           subject: string;
-          status: 'open' | 'waiting_customer' | 'resolved';
+          status: "open" | "waiting_customer" | "resolved";
           createdAt: string;
           updatedAt: string;
           messages: {
             id: string;
-            author: 'customer' | 'support';
+            author: "customer" | "support";
             text: string;
             createdAt: string;
           }[];
@@ -137,20 +137,25 @@ type DemoModule =
       }
     >
   | DemoPreview<
-      'support.rma',
+      "support.rma",
       {
         items: {
           id: string;
           deviceId: string | null;
           serialSuffix: string;
-          status: 'requested' | 'approved' | 'received' | 'replacement_sent' | 'closed';
+          status:
+            | "requested"
+            | "approved"
+            | "received"
+            | "replacement_sent"
+            | "closed";
           createdAt: string;
           updatedAt: string;
         }[];
       }
     >
   | DemoPreview<
-      'referrals',
+      "referrals",
       {
         code: string | null;
         joinedCount: number;
@@ -158,32 +163,32 @@ type DemoModule =
       }
     >
   | DemoPreview<
-      'billing.subscription',
+      "billing.subscription",
       {
-        status: 'active' | 'lapsed' | 'not_configured';
-        plan: 'demo' | null;
+        status: "active" | "lapsed" | "not_configured";
+        plan: "demo" | null;
         nextBillingAt: string | null;
       }
     >
   | DemoPreview<
-      'organization.management',
+      "organization.management",
       {
         organization: {
           id: string;
           name: string;
-          role: 'owner' | 'admin' | 'editor';
+          role: "owner" | "admin" | "editor";
           screenIds: string[];
         } | null;
       }
     >;
 type DemoCatalogue = {
   demo: true;
-  profile: { userId: string; kind: 'family' | 'single' | 'organization-admin' };
+  profile: { userId: string; kind: "family" | "single" | "organization-admin" };
   items: DemoModule[];
   nextCursor: null;
   updatedAt: string;
   stale: false;
-  source: { id: 'hommik:demo-catalog'; type: 'mock'; observedAt: string };
+  source: { id: "hommik:demo-catalog"; type: "mock"; observedAt: string };
 };
 ```
 
@@ -202,18 +207,28 @@ a manual tracking-code bookmark, with `automaticTracking:false` and
 parcel. Add this branch to `DemoModule`:
 
 ```ts
-type DemoParcelPreview = DemoPreview<'parcels.tracking', {
-  automaticTracking: false;
-  reason: 'NO_VERIFIED_FREE_API';
-  items: {
-    id: string;
-    label: string;
-    carrier: 'omniva' | 'dpd' | 'smartposti';
-    status: 'created' | 'in_transit' | 'out_for_delivery' | 'ready_for_pickup' |
-      'delivered' | 'returned' | 'exception' | 'unknown';
-    updatedAt: string;
-  }[];
-}>;
+type DemoParcelPreview = DemoPreview<
+  "parcels.tracking",
+  {
+    automaticTracking: false;
+    reason: "NO_VERIFIED_FREE_API";
+    items: {
+      id: string;
+      label: string;
+      carrier: "omniva" | "dpd" | "smartposti";
+      status:
+        | "created"
+        | "in_transit"
+        | "out_for_delivery"
+        | "ready_for_pickup"
+        | "delivered"
+        | "returned"
+        | "exception"
+        | "unknown";
+      updatedAt: string;
+    }[];
+  }
+>;
 ```
 
 Exact module fixture: [v28-demo-parcels.json](backend/src/mocks/data/v28-demo-parcels.json).

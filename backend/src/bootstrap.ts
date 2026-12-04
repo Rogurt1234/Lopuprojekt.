@@ -73,20 +73,22 @@ async function initialize() {
     if (config.MOCK_MODE) {
       const { seedDemo } = await import('./mocks/demo.js');
       await seedDemo();
-      let refreshing = false;
-      const timer = setInterval(() => {
-        if (refreshing) return;
-        refreshing = true;
-        background('mock-refresh', async () => {
-          try {
-            await (await import('./mocks/fixtures.js')).loadFixtures();
-          } finally {
-            refreshing = false;
-          }
-        });
-      }, 300000);
-      timer.unref();
-      stops.push(() => clearInterval(timer));
+      if (!config.DEMO_MODE) {
+        let refreshing = false;
+        const timer = setInterval(() => {
+          if (refreshing) return;
+          refreshing = true;
+          background('mock-refresh', async () => {
+            try {
+              await (await import('./mocks/fixtures.js')).loadFixtures();
+            } finally {
+              refreshing = false;
+            }
+          });
+        }, 300000);
+        timer.unref();
+        stops.push(() => clearInterval(timer));
+      }
     }
     initialized = true;
     lifecycle.ready = true;

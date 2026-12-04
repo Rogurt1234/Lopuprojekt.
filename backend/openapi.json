@@ -1,6 +1,6 @@
 {
   "openapi": "3.1.0",
-  "info": { "title": "Hommik API", "version": "27.0.0" },
+  "info": { "title": "Hommik API", "version": "28.0.0" },
   "servers": [{ "url": "/" }],
   "components": {
     "schemas": {
@@ -667,7 +667,7 @@
             "type": "object",
             "properties": {
               "title": { "type": "string", "const": "Hommik API" },
-              "version": { "type": "string", "const": "27.0.0" }
+              "version": { "type": "string", "const": "28.0.0" }
             },
             "required": ["title", "version"],
             "additionalProperties": false
@@ -2731,6 +2731,2238 @@
     }
   },
   "paths": {
+    "/api/v1/demo/catalog": {
+      "get": {
+        "summary": "GET /demo/catalog",
+        "tags": ["demo"],
+        "parameters": [
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "string",
+              "enum": ["et", "en", "ru", "lv", "lt", "fi"]
+            },
+            "description": "Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language.",
+            "x-hommik-representation": "canonical"
+          },
+          {
+            "name": "tz",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "pattern": "^[A-Za-z][A-Za-z0-9_+./-]*$"
+            },
+            "example": "Europe/Tallinn",
+            "description": "IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.",
+            "x-hommik-representation": "canonical"
+          }
+        ],
+        "security": [{ "cookieSession": [] }],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "demo": { "type": "boolean", "const": true },
+                    "profile": {
+                      "type": "object",
+                      "properties": {
+                        "userId": { "type": "string", "minLength": 1, "maxLength": 1000 },
+                        "kind": {
+                          "type": "string",
+                          "enum": ["family", "single", "organization-admin"]
+                        }
+                      },
+                      "required": ["userId", "kind"],
+                      "additionalProperties": false
+                    },
+                    "items": {
+                      "maxItems": 9,
+                      "type": "array",
+                      "items": {
+                        "oneOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "id": { "type": "string", "const": "solar.setup" },
+                              "preview": { "type": "boolean", "const": true },
+                              "actionable": { "type": "boolean", "const": false },
+                              "unavailableReason": { "type": "string", "const": "NOT_IMPLEMENTED" },
+                              "data": {
+                                "type": "object",
+                                "properties": {
+                                  "setup": {
+                                    "anyOf": [
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "capacityKwp": {
+                                            "type": "number",
+                                            "exclusiveMinimum": 0
+                                          },
+                                          "tiltDegrees": {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 90
+                                          },
+                                          "azimuthDegrees": {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 360
+                                          },
+                                          "lat": {
+                                            "type": "number",
+                                            "minimum": -90,
+                                            "maximum": 90
+                                          },
+                                          "lon": {
+                                            "type": "number",
+                                            "minimum": -180,
+                                            "maximum": 180
+                                          }
+                                        },
+                                        "required": [
+                                          "capacityKwp",
+                                          "tiltDegrees",
+                                          "azimuthDegrees",
+                                          "lat",
+                                          "lon"
+                                        ],
+                                        "additionalProperties": false
+                                      },
+                                      { "type": "null" }
+                                    ]
+                                  },
+                                  "hourly": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "from": {
+                                          "type": "string",
+                                          "format": "date-time",
+                                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                        },
+                                        "to": {
+                                          "type": "string",
+                                          "format": "date-time",
+                                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                        },
+                                        "productionKwh": { "type": "number", "minimum": 0 },
+                                        "suggestion": {
+                                          "type": "string",
+                                          "enum": ["use", "store", "sell"]
+                                        }
+                                      },
+                                      "required": ["from", "to", "productionKwh", "suggestion"],
+                                      "additionalProperties": false
+                                    }
+                                  }
+                                },
+                                "required": ["setup", "hourly"],
+                                "additionalProperties": false
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "preview",
+                              "actionable",
+                              "unavailableReason",
+                              "data"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "id": { "type": "string", "const": "loan" },
+                              "preview": { "type": "boolean", "const": true },
+                              "actionable": { "type": "boolean", "const": false },
+                              "unavailableReason": { "type": "string", "const": "NOT_IMPLEMENTED" },
+                              "data": {
+                                "type": "object",
+                                "properties": {
+                                  "loan": {
+                                    "anyOf": [
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "balance": {
+                                            "type": "object",
+                                            "properties": {
+                                              "amount": { "type": "number" },
+                                              "currency": { "type": "string", "const": "EUR" },
+                                              "unit": { "type": "string", "const": "EUR" },
+                                              "incVat": { "type": ["boolean", "null"] }
+                                            },
+                                            "required": ["amount", "currency", "unit", "incVat"],
+                                            "additionalProperties": false
+                                          },
+                                          "marginPercent": { "type": "number" },
+                                          "referenceEuriborPercent": { "type": "number" },
+                                          "euriborTenorMonths": {
+                                            "anyOf": [
+                                              { "type": "number", "const": 3 },
+                                              { "type": "number", "const": 6 },
+                                              { "type": "number", "const": 12 }
+                                            ]
+                                          },
+                                          "remainingMonths": {
+                                            "type": "integer",
+                                            "exclusiveMinimum": 0,
+                                            "maximum": 9007199254740991
+                                          },
+                                          "resetDate": {
+                                            "type": "string",
+                                            "format": "date",
+                                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                                          }
+                                        },
+                                        "required": [
+                                          "balance",
+                                          "marginPercent",
+                                          "referenceEuriborPercent",
+                                          "euriborTenorMonths",
+                                          "remainingMonths",
+                                          "resetDate"
+                                        ],
+                                        "additionalProperties": false
+                                      },
+                                      { "type": "null" }
+                                    ]
+                                  },
+                                  "monthlyPayment": {
+                                    "anyOf": [
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "amount": { "type": "number" },
+                                          "currency": { "type": "string", "const": "EUR" },
+                                          "unit": { "type": "string", "const": "EUR" },
+                                          "incVat": { "type": ["boolean", "null"] }
+                                        },
+                                        "required": ["amount", "currency", "unit", "incVat"],
+                                        "additionalProperties": false
+                                      },
+                                      { "type": "null" }
+                                    ]
+                                  }
+                                },
+                                "required": ["loan", "monthlyPayment"],
+                                "additionalProperties": false
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "preview",
+                              "actionable",
+                              "unavailableReason",
+                              "data"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "id": { "type": "string", "const": "photos" },
+                              "preview": { "type": "boolean", "const": true },
+                              "actionable": { "type": "boolean", "const": false },
+                              "unavailableReason": { "type": "string", "const": "NOT_IMPLEMENTED" },
+                              "data": {
+                                "type": "object",
+                                "properties": {
+                                  "items": {
+                                    "maxItems": 10,
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "id": {
+                                          "type": "string",
+                                          "minLength": 1,
+                                          "maxLength": 1000
+                                        },
+                                        "title": {
+                                          "type": "string",
+                                          "minLength": 1,
+                                          "maxLength": 1000
+                                        },
+                                        "width": {
+                                          "type": "integer",
+                                          "exclusiveMinimum": 0,
+                                          "maximum": 9007199254740991
+                                        },
+                                        "height": {
+                                          "type": "integer",
+                                          "exclusiveMinimum": 0,
+                                          "maximum": 9007199254740991
+                                        },
+                                        "mimeType": { "type": "string", "const": "image/webp" },
+                                        "dataUrl": {
+                                          "type": "string",
+                                          "maxLength": 50000,
+                                          "pattern": "^data:image\\/webp;base64,[A-Za-z0-9+/]+=*$"
+                                        }
+                                      },
+                                      "required": [
+                                        "id",
+                                        "title",
+                                        "width",
+                                        "height",
+                                        "mimeType",
+                                        "dataUrl"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  }
+                                },
+                                "required": ["items"],
+                                "additionalProperties": false
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "preview",
+                              "actionable",
+                              "unavailableReason",
+                              "data"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "id": { "type": "string", "const": "support.tickets" },
+                              "preview": { "type": "boolean", "const": true },
+                              "actionable": { "type": "boolean", "const": false },
+                              "unavailableReason": { "type": "string", "const": "NOT_IMPLEMENTED" },
+                              "data": {
+                                "type": "object",
+                                "properties": {
+                                  "items": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "id": {
+                                          "type": "string",
+                                          "minLength": 1,
+                                          "maxLength": 1000
+                                        },
+                                        "subject": {
+                                          "type": "string",
+                                          "minLength": 1,
+                                          "maxLength": 1000
+                                        },
+                                        "status": {
+                                          "type": "string",
+                                          "enum": ["open", "waiting_customer", "resolved"]
+                                        },
+                                        "createdAt": {
+                                          "type": "string",
+                                          "format": "date-time",
+                                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                        },
+                                        "updatedAt": {
+                                          "type": "string",
+                                          "format": "date-time",
+                                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                        },
+                                        "messages": {
+                                          "type": "array",
+                                          "items": {
+                                            "type": "object",
+                                            "properties": {
+                                              "id": {
+                                                "type": "string",
+                                                "minLength": 1,
+                                                "maxLength": 1000
+                                              },
+                                              "author": {
+                                                "type": "string",
+                                                "enum": ["customer", "support"]
+                                              },
+                                              "text": {
+                                                "type": "string",
+                                                "minLength": 1,
+                                                "maxLength": 1000
+                                              },
+                                              "createdAt": {
+                                                "type": "string",
+                                                "format": "date-time",
+                                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                              }
+                                            },
+                                            "required": ["id", "author", "text", "createdAt"],
+                                            "additionalProperties": false
+                                          }
+                                        }
+                                      },
+                                      "required": [
+                                        "id",
+                                        "subject",
+                                        "status",
+                                        "createdAt",
+                                        "updatedAt",
+                                        "messages"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  }
+                                },
+                                "required": ["items"],
+                                "additionalProperties": false
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "preview",
+                              "actionable",
+                              "unavailableReason",
+                              "data"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "id": { "type": "string", "const": "support.rma" },
+                              "preview": { "type": "boolean", "const": true },
+                              "actionable": { "type": "boolean", "const": false },
+                              "unavailableReason": { "type": "string", "const": "NOT_IMPLEMENTED" },
+                              "data": {
+                                "type": "object",
+                                "properties": {
+                                  "items": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "id": {
+                                          "type": "string",
+                                          "minLength": 1,
+                                          "maxLength": 1000
+                                        },
+                                        "deviceId": {
+                                          "anyOf": [
+                                            { "type": "string", "minLength": 1, "maxLength": 1000 },
+                                            { "type": "null" }
+                                          ]
+                                        },
+                                        "serialSuffix": {
+                                          "type": "string",
+                                          "minLength": 1,
+                                          "maxLength": 1000
+                                        },
+                                        "status": {
+                                          "type": "string",
+                                          "enum": [
+                                            "requested",
+                                            "approved",
+                                            "received",
+                                            "replacement_sent",
+                                            "closed"
+                                          ]
+                                        },
+                                        "createdAt": {
+                                          "type": "string",
+                                          "format": "date-time",
+                                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                        },
+                                        "updatedAt": {
+                                          "type": "string",
+                                          "format": "date-time",
+                                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                        }
+                                      },
+                                      "required": [
+                                        "id",
+                                        "deviceId",
+                                        "serialSuffix",
+                                        "status",
+                                        "createdAt",
+                                        "updatedAt"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  }
+                                },
+                                "required": ["items"],
+                                "additionalProperties": false
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "preview",
+                              "actionable",
+                              "unavailableReason",
+                              "data"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "id": { "type": "string", "const": "referrals" },
+                              "preview": { "type": "boolean", "const": true },
+                              "actionable": { "type": "boolean", "const": false },
+                              "unavailableReason": { "type": "string", "const": "NOT_IMPLEMENTED" },
+                              "data": {
+                                "type": "object",
+                                "properties": {
+                                  "code": {
+                                    "anyOf": [
+                                      { "type": "string", "minLength": 1, "maxLength": 1000 },
+                                      { "type": "null" }
+                                    ]
+                                  },
+                                  "joinedCount": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 9007199254740991
+                                  },
+                                  "rewardMonths": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 9007199254740991
+                                  }
+                                },
+                                "required": ["code", "joinedCount", "rewardMonths"],
+                                "additionalProperties": false
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "preview",
+                              "actionable",
+                              "unavailableReason",
+                              "data"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "id": { "type": "string", "const": "billing.subscription" },
+                              "preview": { "type": "boolean", "const": true },
+                              "actionable": { "type": "boolean", "const": false },
+                              "unavailableReason": { "type": "string", "const": "NOT_IMPLEMENTED" },
+                              "data": {
+                                "type": "object",
+                                "properties": {
+                                  "status": {
+                                    "type": "string",
+                                    "enum": ["active", "lapsed", "not_configured"]
+                                  },
+                                  "plan": {
+                                    "anyOf": [
+                                      { "type": "string", "const": "demo" },
+                                      { "type": "null" }
+                                    ]
+                                  },
+                                  "nextBillingAt": {
+                                    "anyOf": [
+                                      {
+                                        "type": "string",
+                                        "format": "date-time",
+                                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                      },
+                                      { "type": "null" }
+                                    ]
+                                  }
+                                },
+                                "required": ["status", "plan", "nextBillingAt"],
+                                "additionalProperties": false
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "preview",
+                              "actionable",
+                              "unavailableReason",
+                              "data"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "id": { "type": "string", "const": "organization.management" },
+                              "preview": { "type": "boolean", "const": true },
+                              "actionable": { "type": "boolean", "const": false },
+                              "unavailableReason": { "type": "string", "const": "NOT_IMPLEMENTED" },
+                              "data": {
+                                "type": "object",
+                                "properties": {
+                                  "organization": {
+                                    "anyOf": [
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "id": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "maxLength": 1000
+                                          },
+                                          "name": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "maxLength": 1000
+                                          },
+                                          "role": {
+                                            "type": "string",
+                                            "enum": ["owner", "admin", "editor"]
+                                          },
+                                          "screenIds": {
+                                            "type": "array",
+                                            "items": {
+                                              "type": "string",
+                                              "minLength": 1,
+                                              "maxLength": 1000
+                                            }
+                                          }
+                                        },
+                                        "required": ["id", "name", "role", "screenIds"],
+                                        "additionalProperties": false
+                                      },
+                                      { "type": "null" }
+                                    ]
+                                  }
+                                },
+                                "required": ["organization"],
+                                "additionalProperties": false
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "preview",
+                              "actionable",
+                              "unavailableReason",
+                              "data"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "id": { "type": "string", "const": "parcels.tracking" },
+                              "preview": { "type": "boolean", "const": true },
+                              "actionable": { "type": "boolean", "const": false },
+                              "unavailableReason": { "type": "string", "const": "NOT_IMPLEMENTED" },
+                              "data": {
+                                "type": "object",
+                                "properties": {
+                                  "automaticTracking": { "type": "boolean", "const": false },
+                                  "reason": { "type": "string", "const": "NO_VERIFIED_FREE_API" },
+                                  "items": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "id": {
+                                          "type": "string",
+                                          "minLength": 1,
+                                          "maxLength": 1000
+                                        },
+                                        "label": {
+                                          "type": "string",
+                                          "minLength": 1,
+                                          "maxLength": 1000
+                                        },
+                                        "carrier": {
+                                          "type": "string",
+                                          "enum": ["omniva", "dpd", "smartposti"]
+                                        },
+                                        "status": {
+                                          "type": "string",
+                                          "enum": [
+                                            "created",
+                                            "in_transit",
+                                            "out_for_delivery",
+                                            "ready_for_pickup",
+                                            "delivered",
+                                            "returned",
+                                            "exception",
+                                            "unknown"
+                                          ]
+                                        },
+                                        "updatedAt": {
+                                          "type": "string",
+                                          "format": "date-time",
+                                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                        }
+                                      },
+                                      "required": ["id", "label", "carrier", "status", "updatedAt"],
+                                      "additionalProperties": false
+                                    }
+                                  }
+                                },
+                                "required": ["automaticTracking", "reason", "items"],
+                                "additionalProperties": false
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "preview",
+                              "actionable",
+                              "unavailableReason",
+                              "data"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      }
+                    },
+                    "nextCursor": { "type": "null" },
+                    "updatedAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                    },
+                    "stale": { "type": "boolean", "const": false },
+                    "source": {
+                      "type": "object",
+                      "properties": {
+                        "id": { "type": "string", "const": "hommik:demo-catalog" },
+                        "type": { "type": "string", "const": "mock" },
+                        "observedAt": {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                        }
+                      },
+                      "required": ["id", "type", "observedAt"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "demo",
+                    "profile",
+                    "items",
+                    "nextCursor",
+                    "updatedAt",
+                    "stale",
+                    "source"
+                  ],
+                  "additionalProperties": false
+                },
+                "example": {
+                  "demo": true,
+                  "profile": { "userId": "demo-mari", "kind": "family" },
+                  "items": [
+                    {
+                      "id": "solar.setup",
+                      "preview": true,
+                      "actionable": false,
+                      "unavailableReason": "NOT_IMPLEMENTED",
+                      "data": {
+                        "setup": {
+                          "capacityKwp": 6.4,
+                          "tiltDegrees": 35,
+                          "azimuthDegrees": 180,
+                          "lat": 59.437,
+                          "lon": 24.7536
+                        },
+                        "hourly": [
+                          {
+                            "from": "2026-12-04T10:00:00+02:00",
+                            "to": "2026-12-04T11:00:00+02:00",
+                            "productionKwh": 0.42,
+                            "suggestion": "use"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "id": "loan",
+                      "preview": true,
+                      "actionable": false,
+                      "unavailableReason": "NOT_IMPLEMENTED",
+                      "data": {
+                        "loan": {
+                          "balance": {
+                            "amount": 134000,
+                            "currency": "EUR",
+                            "unit": "EUR",
+                            "incVat": null
+                          },
+                          "marginPercent": 1.65,
+                          "referenceEuriborPercent": 3.25,
+                          "euriborTenorMonths": 6,
+                          "remainingMonths": 288,
+                          "resetDate": "2027-01-15"
+                        },
+                        "monthlyPayment": {
+                          "amount": 792.13,
+                          "currency": "EUR",
+                          "unit": "EUR",
+                          "incVat": null
+                        }
+                      }
+                    },
+                    {
+                      "id": "photos",
+                      "preview": true,
+                      "actionable": false,
+                      "unavailableReason": "NOT_IMPLEMENTED",
+                      "data": {
+                        "items": [
+                          {
+                            "id": "demo-photo-landscape",
+                            "title": "Joonistatud maastik",
+                            "width": 640,
+                            "height": 360,
+                            "mimeType": "image/webp",
+                            "dataUrl": "data:image/webp;base64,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"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "id": "support.tickets",
+                      "preview": true,
+                      "actionable": false,
+                      "unavailableReason": "NOT_IMPLEMENTED",
+                      "data": {
+                        "items": [
+                          {
+                            "id": "demo-ticket-mari",
+                            "subject": "Ekraani heleduse seadistamine",
+                            "status": "waiting_customer",
+                            "createdAt": "2026-12-02T09:00:00.000Z",
+                            "updatedAt": "2026-12-03T11:00:00.000Z",
+                            "messages": [
+                              {
+                                "id": "demo-message-question",
+                                "author": "customer",
+                                "text": "Kuidas muuta köögiekraani õhtust heledust?",
+                                "createdAt": "2026-12-02T09:00:00.000Z"
+                              },
+                              {
+                                "id": "demo-message-answer",
+                                "author": "support",
+                                "text": "See on näidispilet. Päris tugisõnumit ei saadeta.",
+                                "createdAt": "2026-12-03T11:00:00.000Z"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "id": "support.rma",
+                      "preview": true,
+                      "actionable": false,
+                      "unavailableReason": "NOT_IMPLEMENTED",
+                      "data": {
+                        "items": [
+                          {
+                            "id": "demo-rma-mari",
+                            "deviceId": "fixture-wall-display",
+                            "serialSuffix": "DEMO",
+                            "status": "approved",
+                            "createdAt": "2026-12-01T10:00:00.000Z",
+                            "updatedAt": "2026-12-03T08:00:00.000Z"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "id": "referrals",
+                      "preview": true,
+                      "actionable": false,
+                      "unavailableReason": "NOT_IMPLEMENTED",
+                      "data": { "code": "DEMO-MARI", "joinedCount": 2, "rewardMonths": 2 }
+                    },
+                    {
+                      "id": "billing.subscription",
+                      "preview": true,
+                      "actionable": false,
+                      "unavailableReason": "NOT_IMPLEMENTED",
+                      "data": {
+                        "status": "active",
+                        "plan": "demo",
+                        "nextBillingAt": "2027-01-04T06:00:00.000Z"
+                      }
+                    },
+                    {
+                      "id": "organization.management",
+                      "preview": true,
+                      "actionable": false,
+                      "unavailableReason": "NOT_IMPLEMENTED",
+                      "data": { "organization": null }
+                    },
+                    {
+                      "id": "parcels.tracking",
+                      "preview": true,
+                      "actionable": false,
+                      "unavailableReason": "NOT_IMPLEMENTED",
+                      "data": {
+                        "automaticTracking": false,
+                        "reason": "NO_VERIFIED_FREE_API",
+                        "items": [
+                          {
+                            "id": "demo-parcel-created",
+                            "label": "Raamatud",
+                            "carrier": "omniva",
+                            "status": "created",
+                            "updatedAt": "2026-12-04T06:00:00Z"
+                          },
+                          {
+                            "id": "demo-parcel-transit",
+                            "label": "Talvekindad",
+                            "carrier": "dpd",
+                            "status": "in_transit",
+                            "updatedAt": "2026-12-04T06:00:00Z"
+                          },
+                          {
+                            "id": "demo-parcel-delivery",
+                            "label": "Kontoritarbed",
+                            "carrier": "smartposti",
+                            "status": "out_for_delivery",
+                            "updatedAt": "2026-12-04T06:00:00Z"
+                          },
+                          {
+                            "id": "demo-parcel-pickup",
+                            "label": "Köögikaal",
+                            "carrier": "omniva",
+                            "status": "ready_for_pickup",
+                            "updatedAt": "2026-12-04T06:00:00Z"
+                          },
+                          {
+                            "id": "demo-parcel-delivered",
+                            "label": "Kohv",
+                            "carrier": "dpd",
+                            "status": "delivered",
+                            "updatedAt": "2026-12-04T06:00:00Z"
+                          },
+                          {
+                            "id": "demo-parcel-returned",
+                            "label": "Tagastatud jakk",
+                            "carrier": "smartposti",
+                            "status": "returned",
+                            "updatedAt": "2026-12-04T06:00:00Z"
+                          },
+                          {
+                            "id": "demo-parcel-exception",
+                            "label": "Habras saadetis",
+                            "carrier": "omniva",
+                            "status": "exception",
+                            "updatedAt": "2026-12-04T06:00:00Z"
+                          },
+                          {
+                            "id": "demo-parcel-unknown",
+                            "label": "Värske jälgimiskood",
+                            "carrier": "dpd",
+                            "status": "unknown",
+                            "updatedAt": "2026-12-04T06:00:00Z"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "nextCursor": null,
+                  "updatedAt": "2026-12-04T06:00:00.000Z",
+                  "stale": false,
+                  "source": {
+                    "id": "hommik:demo-catalog",
+                    "type": "mock",
+                    "observedAt": "2026-12-04T06:00:00.000Z"
+                  }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "demo": { "type": "boolean", "const": true },
+                        "profile": {
+                          "type": "object",
+                          "properties": {
+                            "userId": { "type": "string", "minLength": 1, "maxLength": 1000 },
+                            "kind": {
+                              "type": "string",
+                              "enum": ["family", "single", "organization-admin"]
+                            }
+                          },
+                          "required": ["userId", "kind"],
+                          "additionalProperties": false
+                        },
+                        "items": {
+                          "maxItems": 9,
+                          "type": "array",
+                          "items": {
+                            "oneOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "id": { "type": "string", "const": "solar.setup" },
+                                  "preview": { "type": "boolean", "const": true },
+                                  "actionable": { "type": "boolean", "const": false },
+                                  "unavailableReason": {
+                                    "type": "string",
+                                    "const": "NOT_IMPLEMENTED"
+                                  },
+                                  "data": {
+                                    "type": "object",
+                                    "properties": {
+                                      "setup": {
+                                        "anyOf": [
+                                          {
+                                            "type": "object",
+                                            "properties": {
+                                              "capacityKwp": {
+                                                "type": "number",
+                                                "exclusiveMinimum": 0
+                                              },
+                                              "tiltDegrees": {
+                                                "type": "number",
+                                                "minimum": 0,
+                                                "maximum": 90
+                                              },
+                                              "azimuthDegrees": {
+                                                "type": "number",
+                                                "minimum": 0,
+                                                "maximum": 360
+                                              },
+                                              "lat": {
+                                                "type": "number",
+                                                "minimum": -90,
+                                                "maximum": 90
+                                              },
+                                              "lon": {
+                                                "type": "number",
+                                                "minimum": -180,
+                                                "maximum": 180
+                                              }
+                                            },
+                                            "required": [
+                                              "capacityKwp",
+                                              "tiltDegrees",
+                                              "azimuthDegrees",
+                                              "lat",
+                                              "lon"
+                                            ],
+                                            "additionalProperties": false
+                                          },
+                                          { "type": "null" }
+                                        ]
+                                      },
+                                      "hourly": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "object",
+                                          "properties": {
+                                            "from": {
+                                              "type": "string",
+                                              "allOf": [
+                                                {
+                                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                                },
+                                                {
+                                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                                }
+                                              ]
+                                            },
+                                            "to": {
+                                              "type": "string",
+                                              "allOf": [
+                                                {
+                                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                                },
+                                                {
+                                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                                }
+                                              ]
+                                            },
+                                            "productionKwh": { "type": "number", "minimum": 0 },
+                                            "suggestion": {
+                                              "type": "string",
+                                              "enum": ["use", "store", "sell"]
+                                            }
+                                          },
+                                          "required": ["from", "to", "productionKwh", "suggestion"],
+                                          "additionalProperties": false
+                                        }
+                                      }
+                                    },
+                                    "required": ["setup", "hourly"],
+                                    "additionalProperties": false
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "preview",
+                                  "actionable",
+                                  "unavailableReason",
+                                  "data"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "id": { "type": "string", "const": "loan" },
+                                  "preview": { "type": "boolean", "const": true },
+                                  "actionable": { "type": "boolean", "const": false },
+                                  "unavailableReason": {
+                                    "type": "string",
+                                    "const": "NOT_IMPLEMENTED"
+                                  },
+                                  "data": {
+                                    "type": "object",
+                                    "properties": {
+                                      "loan": {
+                                        "anyOf": [
+                                          {
+                                            "type": "object",
+                                            "properties": {
+                                              "balance": {
+                                                "type": "object",
+                                                "properties": {
+                                                  "amount": { "type": "number" },
+                                                  "currency": { "type": "string", "const": "EUR" },
+                                                  "unit": { "type": "string", "const": "EUR" },
+                                                  "incVat": { "type": ["boolean", "null"] }
+                                                },
+                                                "required": [
+                                                  "amount",
+                                                  "currency",
+                                                  "unit",
+                                                  "incVat"
+                                                ],
+                                                "additionalProperties": false
+                                              },
+                                              "marginPercent": { "type": "number" },
+                                              "referenceEuriborPercent": { "type": "number" },
+                                              "euriborTenorMonths": {
+                                                "anyOf": [
+                                                  { "type": "number", "const": 3 },
+                                                  { "type": "number", "const": 6 },
+                                                  { "type": "number", "const": 12 }
+                                                ]
+                                              },
+                                              "remainingMonths": {
+                                                "type": "integer",
+                                                "exclusiveMinimum": 0,
+                                                "maximum": 9007199254740991
+                                              },
+                                              "resetDate": {
+                                                "type": "string",
+                                                "allOf": [
+                                                  {
+                                                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                                                  },
+                                                  {
+                                                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                                                  }
+                                                ]
+                                              }
+                                            },
+                                            "required": [
+                                              "balance",
+                                              "marginPercent",
+                                              "referenceEuriborPercent",
+                                              "euriborTenorMonths",
+                                              "remainingMonths",
+                                              "resetDate"
+                                            ],
+                                            "additionalProperties": false
+                                          },
+                                          { "type": "null" }
+                                        ]
+                                      },
+                                      "monthlyPayment": {
+                                        "anyOf": [
+                                          {
+                                            "type": "object",
+                                            "properties": {
+                                              "amount": { "type": "number" },
+                                              "currency": { "type": "string", "const": "EUR" },
+                                              "unit": { "type": "string", "const": "EUR" },
+                                              "incVat": { "type": ["boolean", "null"] }
+                                            },
+                                            "required": ["amount", "currency", "unit", "incVat"],
+                                            "additionalProperties": false
+                                          },
+                                          { "type": "null" }
+                                        ]
+                                      }
+                                    },
+                                    "required": ["loan", "monthlyPayment"],
+                                    "additionalProperties": false
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "preview",
+                                  "actionable",
+                                  "unavailableReason",
+                                  "data"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "id": { "type": "string", "const": "photos" },
+                                  "preview": { "type": "boolean", "const": true },
+                                  "actionable": { "type": "boolean", "const": false },
+                                  "unavailableReason": {
+                                    "type": "string",
+                                    "const": "NOT_IMPLEMENTED"
+                                  },
+                                  "data": {
+                                    "type": "object",
+                                    "properties": {
+                                      "items": {
+                                        "maxItems": 10,
+                                        "type": "array",
+                                        "items": {
+                                          "type": "object",
+                                          "properties": {
+                                            "id": {
+                                              "type": "string",
+                                              "minLength": 1,
+                                              "maxLength": 1000
+                                            },
+                                            "title": {
+                                              "type": "string",
+                                              "minLength": 1,
+                                              "maxLength": 1000
+                                            },
+                                            "width": {
+                                              "type": "integer",
+                                              "exclusiveMinimum": 0,
+                                              "maximum": 9007199254740991
+                                            },
+                                            "height": {
+                                              "type": "integer",
+                                              "exclusiveMinimum": 0,
+                                              "maximum": 9007199254740991
+                                            },
+                                            "mimeType": { "type": "string", "const": "image/webp" },
+                                            "dataUrl": {
+                                              "type": "string",
+                                              "maxLength": 50000,
+                                              "pattern": "^data:image\\/webp;base64,[A-Za-z0-9+/]+=*$"
+                                            }
+                                          },
+                                          "required": [
+                                            "id",
+                                            "title",
+                                            "width",
+                                            "height",
+                                            "mimeType",
+                                            "dataUrl"
+                                          ],
+                                          "additionalProperties": false
+                                        }
+                                      }
+                                    },
+                                    "required": ["items"],
+                                    "additionalProperties": false
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "preview",
+                                  "actionable",
+                                  "unavailableReason",
+                                  "data"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "id": { "type": "string", "const": "support.tickets" },
+                                  "preview": { "type": "boolean", "const": true },
+                                  "actionable": { "type": "boolean", "const": false },
+                                  "unavailableReason": {
+                                    "type": "string",
+                                    "const": "NOT_IMPLEMENTED"
+                                  },
+                                  "data": {
+                                    "type": "object",
+                                    "properties": {
+                                      "items": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "object",
+                                          "properties": {
+                                            "id": {
+                                              "type": "string",
+                                              "minLength": 1,
+                                              "maxLength": 1000
+                                            },
+                                            "subject": {
+                                              "type": "string",
+                                              "minLength": 1,
+                                              "maxLength": 1000
+                                            },
+                                            "status": {
+                                              "type": "string",
+                                              "enum": ["open", "waiting_customer", "resolved"]
+                                            },
+                                            "createdAt": {
+                                              "type": "string",
+                                              "allOf": [
+                                                {
+                                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                                },
+                                                {
+                                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                                }
+                                              ]
+                                            },
+                                            "updatedAt": {
+                                              "type": "string",
+                                              "allOf": [
+                                                {
+                                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                                },
+                                                {
+                                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                                }
+                                              ]
+                                            },
+                                            "messages": {
+                                              "type": "array",
+                                              "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                  "id": {
+                                                    "type": "string",
+                                                    "minLength": 1,
+                                                    "maxLength": 1000
+                                                  },
+                                                  "author": {
+                                                    "type": "string",
+                                                    "enum": ["customer", "support"]
+                                                  },
+                                                  "text": {
+                                                    "type": "string",
+                                                    "minLength": 1,
+                                                    "maxLength": 1000
+                                                  },
+                                                  "createdAt": {
+                                                    "type": "string",
+                                                    "allOf": [
+                                                      {
+                                                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                                      },
+                                                      {
+                                                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                                      }
+                                                    ]
+                                                  }
+                                                },
+                                                "required": ["id", "author", "text", "createdAt"],
+                                                "additionalProperties": false
+                                              }
+                                            }
+                                          },
+                                          "required": [
+                                            "id",
+                                            "subject",
+                                            "status",
+                                            "createdAt",
+                                            "updatedAt",
+                                            "messages"
+                                          ],
+                                          "additionalProperties": false
+                                        }
+                                      }
+                                    },
+                                    "required": ["items"],
+                                    "additionalProperties": false
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "preview",
+                                  "actionable",
+                                  "unavailableReason",
+                                  "data"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "id": { "type": "string", "const": "support.rma" },
+                                  "preview": { "type": "boolean", "const": true },
+                                  "actionable": { "type": "boolean", "const": false },
+                                  "unavailableReason": {
+                                    "type": "string",
+                                    "const": "NOT_IMPLEMENTED"
+                                  },
+                                  "data": {
+                                    "type": "object",
+                                    "properties": {
+                                      "items": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "object",
+                                          "properties": {
+                                            "id": {
+                                              "type": "string",
+                                              "minLength": 1,
+                                              "maxLength": 1000
+                                            },
+                                            "deviceId": {
+                                              "anyOf": [
+                                                {
+                                                  "type": "string",
+                                                  "minLength": 1,
+                                                  "maxLength": 1000
+                                                },
+                                                { "type": "null" }
+                                              ]
+                                            },
+                                            "serialSuffix": {
+                                              "type": "string",
+                                              "minLength": 1,
+                                              "maxLength": 1000
+                                            },
+                                            "status": {
+                                              "type": "string",
+                                              "enum": [
+                                                "requested",
+                                                "approved",
+                                                "received",
+                                                "replacement_sent",
+                                                "closed"
+                                              ]
+                                            },
+                                            "createdAt": {
+                                              "type": "string",
+                                              "allOf": [
+                                                {
+                                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                                },
+                                                {
+                                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                                }
+                                              ]
+                                            },
+                                            "updatedAt": {
+                                              "type": "string",
+                                              "allOf": [
+                                                {
+                                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                                },
+                                                {
+                                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                                }
+                                              ]
+                                            }
+                                          },
+                                          "required": [
+                                            "id",
+                                            "deviceId",
+                                            "serialSuffix",
+                                            "status",
+                                            "createdAt",
+                                            "updatedAt"
+                                          ],
+                                          "additionalProperties": false
+                                        }
+                                      }
+                                    },
+                                    "required": ["items"],
+                                    "additionalProperties": false
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "preview",
+                                  "actionable",
+                                  "unavailableReason",
+                                  "data"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "id": { "type": "string", "const": "referrals" },
+                                  "preview": { "type": "boolean", "const": true },
+                                  "actionable": { "type": "boolean", "const": false },
+                                  "unavailableReason": {
+                                    "type": "string",
+                                    "const": "NOT_IMPLEMENTED"
+                                  },
+                                  "data": {
+                                    "type": "object",
+                                    "properties": {
+                                      "code": {
+                                        "anyOf": [
+                                          { "type": "string", "minLength": 1, "maxLength": 1000 },
+                                          { "type": "null" }
+                                        ]
+                                      },
+                                      "joinedCount": {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 9007199254740991
+                                      },
+                                      "rewardMonths": {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 9007199254740991
+                                      }
+                                    },
+                                    "required": ["code", "joinedCount", "rewardMonths"],
+                                    "additionalProperties": false
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "preview",
+                                  "actionable",
+                                  "unavailableReason",
+                                  "data"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "id": { "type": "string", "const": "billing.subscription" },
+                                  "preview": { "type": "boolean", "const": true },
+                                  "actionable": { "type": "boolean", "const": false },
+                                  "unavailableReason": {
+                                    "type": "string",
+                                    "const": "NOT_IMPLEMENTED"
+                                  },
+                                  "data": {
+                                    "type": "object",
+                                    "properties": {
+                                      "status": {
+                                        "type": "string",
+                                        "enum": ["active", "lapsed", "not_configured"]
+                                      },
+                                      "plan": {
+                                        "anyOf": [
+                                          { "type": "string", "const": "demo" },
+                                          { "type": "null" }
+                                        ]
+                                      },
+                                      "nextBillingAt": {
+                                        "anyOf": [
+                                          {
+                                            "type": "string",
+                                            "allOf": [
+                                              {
+                                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                              },
+                                              {
+                                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                              }
+                                            ]
+                                          },
+                                          { "type": "null" }
+                                        ]
+                                      }
+                                    },
+                                    "required": ["status", "plan", "nextBillingAt"],
+                                    "additionalProperties": false
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "preview",
+                                  "actionable",
+                                  "unavailableReason",
+                                  "data"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "id": { "type": "string", "const": "organization.management" },
+                                  "preview": { "type": "boolean", "const": true },
+                                  "actionable": { "type": "boolean", "const": false },
+                                  "unavailableReason": {
+                                    "type": "string",
+                                    "const": "NOT_IMPLEMENTED"
+                                  },
+                                  "data": {
+                                    "type": "object",
+                                    "properties": {
+                                      "organization": {
+                                        "anyOf": [
+                                          {
+                                            "type": "object",
+                                            "properties": {
+                                              "id": {
+                                                "type": "string",
+                                                "minLength": 1,
+                                                "maxLength": 1000
+                                              },
+                                              "name": {
+                                                "type": "string",
+                                                "minLength": 1,
+                                                "maxLength": 1000
+                                              },
+                                              "role": {
+                                                "type": "string",
+                                                "enum": ["owner", "admin", "editor"]
+                                              },
+                                              "screenIds": {
+                                                "type": "array",
+                                                "items": {
+                                                  "type": "string",
+                                                  "minLength": 1,
+                                                  "maxLength": 1000
+                                                }
+                                              }
+                                            },
+                                            "required": ["id", "name", "role", "screenIds"],
+                                            "additionalProperties": false
+                                          },
+                                          { "type": "null" }
+                                        ]
+                                      }
+                                    },
+                                    "required": ["organization"],
+                                    "additionalProperties": false
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "preview",
+                                  "actionable",
+                                  "unavailableReason",
+                                  "data"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "id": { "type": "string", "const": "parcels.tracking" },
+                                  "preview": { "type": "boolean", "const": true },
+                                  "actionable": { "type": "boolean", "const": false },
+                                  "unavailableReason": {
+                                    "type": "string",
+                                    "const": "NOT_IMPLEMENTED"
+                                  },
+                                  "data": {
+                                    "type": "object",
+                                    "properties": {
+                                      "automaticTracking": { "type": "boolean", "const": false },
+                                      "reason": {
+                                        "type": "string",
+                                        "const": "NO_VERIFIED_FREE_API"
+                                      },
+                                      "items": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "object",
+                                          "properties": {
+                                            "id": {
+                                              "type": "string",
+                                              "minLength": 1,
+                                              "maxLength": 1000
+                                            },
+                                            "label": {
+                                              "type": "string",
+                                              "minLength": 1,
+                                              "maxLength": 1000
+                                            },
+                                            "carrier": {
+                                              "type": "string",
+                                              "enum": ["omniva", "dpd", "smartposti"]
+                                            },
+                                            "status": {
+                                              "type": "string",
+                                              "enum": [
+                                                "created",
+                                                "in_transit",
+                                                "out_for_delivery",
+                                                "ready_for_pickup",
+                                                "delivered",
+                                                "returned",
+                                                "exception",
+                                                "unknown"
+                                              ]
+                                            },
+                                            "updatedAt": {
+                                              "type": "string",
+                                              "allOf": [
+                                                {
+                                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                                },
+                                                {
+                                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                                }
+                                              ]
+                                            }
+                                          },
+                                          "required": [
+                                            "id",
+                                            "label",
+                                            "carrier",
+                                            "status",
+                                            "updatedAt"
+                                          ],
+                                          "additionalProperties": false
+                                        }
+                                      }
+                                    },
+                                    "required": ["automaticTracking", "reason", "items"],
+                                    "additionalProperties": false
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "preview",
+                                  "actionable",
+                                  "unavailableReason",
+                                  "data"
+                                ],
+                                "additionalProperties": false
+                              }
+                            ]
+                          }
+                        },
+                        "nextCursor": { "type": "null" },
+                        "updatedAt": {
+                          "type": "string",
+                          "allOf": [
+                            {
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            },
+                            {
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            }
+                          ]
+                        },
+                        "stale": { "type": "boolean", "const": false },
+                        "source": {
+                          "type": "object",
+                          "properties": {
+                            "id": { "type": "string", "const": "hommik:demo-catalog" },
+                            "type": { "type": "string", "const": "mock" },
+                            "observedAt": {
+                              "type": "string",
+                              "allOf": [
+                                {
+                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                },
+                                {
+                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                }
+                              ]
+                            }
+                          },
+                          "required": ["id", "type", "observedAt"],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "demo",
+                        "profile",
+                        "items",
+                        "nextCursor",
+                        "updatedAt",
+                        "stale",
+                        "source"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "updatedAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                    },
+                    "stale": { "type": "boolean" },
+                    "locale": { "type": "string", "enum": ["et", "en", "ru", "lv", "lt", "fi"] },
+                    "timezone": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 100,
+                      "pattern": "^[A-Za-z][A-Za-z0-9_+./-]*$"
+                    },
+                    "source": {
+                      "type": "object",
+                      "properties": {
+                        "id": { "type": "string" },
+                        "type": { "type": "string", "enum": ["derived", "mock"] },
+                        "observedAt": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "format": "date-time",
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            },
+                            { "type": "null" }
+                          ]
+                        }
+                      },
+                      "required": ["id", "type", "observedAt"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["data", "updatedAt", "stale", "locale", "timezone", "source"],
+                  "additionalProperties": false
+                },
+                "example": {
+                  "data": {
+                    "demo": true,
+                    "profile": { "userId": "demo-mari", "kind": "family" },
+                    "items": [
+                      {
+                        "id": "solar.setup",
+                        "preview": true,
+                        "actionable": false,
+                        "unavailableReason": "NOT_IMPLEMENTED",
+                        "data": {
+                          "setup": {
+                            "capacityKwp": 6.4,
+                            "tiltDegrees": 35,
+                            "azimuthDegrees": 180,
+                            "lat": 59.437,
+                            "lon": 24.7536
+                          },
+                          "hourly": [
+                            {
+                              "from": "2026-12-04T10:00:00+02:00",
+                              "to": "2026-12-04T11:00:00+02:00",
+                              "productionKwh": 0.42,
+                              "suggestion": "use"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "id": "loan",
+                        "preview": true,
+                        "actionable": false,
+                        "unavailableReason": "NOT_IMPLEMENTED",
+                        "data": {
+                          "loan": {
+                            "balance": {
+                              "amount": 134000,
+                              "currency": "EUR",
+                              "unit": "EUR",
+                              "incVat": null
+                            },
+                            "marginPercent": 1.65,
+                            "referenceEuriborPercent": 3.25,
+                            "euriborTenorMonths": 6,
+                            "remainingMonths": 288,
+                            "resetDate": "2027-01-15"
+                          },
+                          "monthlyPayment": {
+                            "amount": 792.13,
+                            "currency": "EUR",
+                            "unit": "EUR",
+                            "incVat": null
+                          }
+                        }
+                      },
+                      {
+                        "id": "photos",
+                        "preview": true,
+                        "actionable": false,
+                        "unavailableReason": "NOT_IMPLEMENTED",
+                        "data": {
+                          "items": [
+                            {
+                              "id": "demo-photo-landscape",
+                              "title": "Joonistatud maastik",
+                              "width": 640,
+                              "height": 360,
+                              "mimeType": "image/webp",
+                              "dataUrl": "data:image/webp;base64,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"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "id": "support.tickets",
+                        "preview": true,
+                        "actionable": false,
+                        "unavailableReason": "NOT_IMPLEMENTED",
+                        "data": {
+                          "items": [
+                            {
+                              "id": "demo-ticket-mari",
+                              "subject": "Ekraani heleduse seadistamine",
+                              "status": "waiting_customer",
+                              "createdAt": "2026-12-02T09:00:00.000Z",
+                              "updatedAt": "2026-12-03T11:00:00.000Z",
+                              "messages": [
+                                {
+                                  "id": "demo-message-question",
+                                  "author": "customer",
+                                  "text": "Kuidas muuta köögiekraani õhtust heledust?",
+                                  "createdAt": "2026-12-02T09:00:00.000Z"
+                                },
+                                {
+                                  "id": "demo-message-answer",
+                                  "author": "support",
+                                  "text": "See on näidispilet. Päris tugisõnumit ei saadeta.",
+                                  "createdAt": "2026-12-03T11:00:00.000Z"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "id": "support.rma",
+                        "preview": true,
+                        "actionable": false,
+                        "unavailableReason": "NOT_IMPLEMENTED",
+                        "data": {
+                          "items": [
+                            {
+                              "id": "demo-rma-mari",
+                              "deviceId": "fixture-wall-display",
+                              "serialSuffix": "DEMO",
+                              "status": "approved",
+                              "createdAt": "2026-12-01T10:00:00.000Z",
+                              "updatedAt": "2026-12-03T08:00:00.000Z"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "id": "referrals",
+                        "preview": true,
+                        "actionable": false,
+                        "unavailableReason": "NOT_IMPLEMENTED",
+                        "data": { "code": "DEMO-MARI", "joinedCount": 2, "rewardMonths": 2 }
+                      },
+                      {
+                        "id": "billing.subscription",
+                        "preview": true,
+                        "actionable": false,
+                        "unavailableReason": "NOT_IMPLEMENTED",
+                        "data": {
+                          "status": "active",
+                          "plan": "demo",
+                          "nextBillingAt": "2027-01-04T06:00:00.000Z"
+                        }
+                      },
+                      {
+                        "id": "organization.management",
+                        "preview": true,
+                        "actionable": false,
+                        "unavailableReason": "NOT_IMPLEMENTED",
+                        "data": { "organization": null }
+                      },
+                      {
+                        "id": "parcels.tracking",
+                        "preview": true,
+                        "actionable": false,
+                        "unavailableReason": "NOT_IMPLEMENTED",
+                        "data": {
+                          "automaticTracking": false,
+                          "reason": "NO_VERIFIED_FREE_API",
+                          "items": [
+                            {
+                              "id": "demo-parcel-created",
+                              "label": "Raamatud",
+                              "carrier": "omniva",
+                              "status": "created",
+                              "updatedAt": "2026-12-04T06:00:00Z"
+                            },
+                            {
+                              "id": "demo-parcel-transit",
+                              "label": "Talvekindad",
+                              "carrier": "dpd",
+                              "status": "in_transit",
+                              "updatedAt": "2026-12-04T06:00:00Z"
+                            },
+                            {
+                              "id": "demo-parcel-delivery",
+                              "label": "Kontoritarbed",
+                              "carrier": "smartposti",
+                              "status": "out_for_delivery",
+                              "updatedAt": "2026-12-04T06:00:00Z"
+                            },
+                            {
+                              "id": "demo-parcel-pickup",
+                              "label": "Köögikaal",
+                              "carrier": "omniva",
+                              "status": "ready_for_pickup",
+                              "updatedAt": "2026-12-04T06:00:00Z"
+                            },
+                            {
+                              "id": "demo-parcel-delivered",
+                              "label": "Kohv",
+                              "carrier": "dpd",
+                              "status": "delivered",
+                              "updatedAt": "2026-12-04T06:00:00Z"
+                            },
+                            {
+                              "id": "demo-parcel-returned",
+                              "label": "Tagastatud jakk",
+                              "carrier": "smartposti",
+                              "status": "returned",
+                              "updatedAt": "2026-12-04T06:00:00Z"
+                            },
+                            {
+                              "id": "demo-parcel-exception",
+                              "label": "Habras saadetis",
+                              "carrier": "omniva",
+                              "status": "exception",
+                              "updatedAt": "2026-12-04T06:00:00Z"
+                            },
+                            {
+                              "id": "demo-parcel-unknown",
+                              "label": "Värske jälgimiskood",
+                              "carrier": "dpd",
+                              "status": "unknown",
+                              "updatedAt": "2026-12-04T06:00:00Z"
+                            }
+                          ]
+                        }
+                      }
+                    ],
+                    "nextCursor": null,
+                    "updatedAt": "2026-12-04T06:00:00.000Z",
+                    "stale": false,
+                    "source": {
+                      "id": "hommik:demo-catalog",
+                      "type": "mock",
+                      "observedAt": "2026-12-04T06:00:00.000Z"
+                    }
+                  },
+                  "updatedAt": "2026-12-04T06:00:00.000Z",
+                  "stale": false,
+                  "locale": "et",
+                  "timezone": "Europe/Tallinn",
+                  "source": { "id": "hommik:demo", "type": "mock", "observedAt": null }
+                }
+              }
+            },
+            "headers": {
+              "Vary": { "schema": { "type": "string" }, "example": "Accept, Accept-Language" }
+            }
+          },
+          "400": {
+            "description": "Validation error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": { "code": "VALIDATION_ERROR", "message": "Validation error" }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": { "code": "VALIDATION_ERROR", "message": "Validation error" }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": { "code": "UNAUTHORIZED", "message": "Authentication required" }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": { "code": "UNAUTHORIZED", "message": "Authentication required" }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": { "error": { "code": "FORBIDDEN", "message": "Forbidden" } }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": { "error": { "code": "FORBIDDEN", "message": "Forbidden" } }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": { "error": { "code": "NOT_FOUND", "message": "Not found" } }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": { "error": { "code": "NOT_FOUND", "message": "Not found" } }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": { "error": { "code": "CONFLICT", "message": "Conflict" } }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": { "error": { "code": "CONFLICT", "message": "Conflict" } }
+              }
+            }
+          },
+          "413": {
+            "description": "Request body too large",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": { "code": "BODY_TOO_LARGE", "message": "Request body too large" }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": { "code": "BODY_TOO_LARGE", "message": "Request body too large" }
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Request body media type is not supported",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": {
+                    "code": "UNSUPPORTED_MEDIA_TYPE",
+                    "message": "Request body media type is not supported"
+                  }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": {
+                    "code": "UNSUPPORTED_MEDIA_TYPE",
+                    "message": "Request body media type is not supported"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": { "error": { "code": "RATE_LIMITED", "message": "Rate limited" } }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": { "error": { "code": "RATE_LIMITED", "message": "Rate limited" } }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": { "error": { "code": "INTERNAL_ERROR", "message": "Internal error" } }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": { "error": { "code": "INTERNAL_ERROR", "message": "Internal error" } }
+              }
+            }
+          },
+          "502": {
+            "description": "Upstream request failed",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": { "code": "UPSTREAM_UNAVAILABLE", "message": "Upstream request failed" }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": { "code": "UPSTREAM_UNAVAILABLE", "message": "Upstream request failed" }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Upstream unavailable",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": { "code": "UPSTREAM_UNAVAILABLE", "message": "Upstream unavailable" }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": { "code": "UPSTREAM_UNAVAILABLE", "message": "Upstream unavailable" }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error; inspect the documented error code before retrying",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": {
+                    "code": "INTERNAL_ERROR",
+                    "message": "Error; inspect the documented error code before retrying"
+                  }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": {
+                    "code": "INTERNAL_ERROR",
+                    "message": "Error; inspect the documented error code before retrying"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "operationId": "getApiV1DemoCatalog"
+      }
+    },
     "/api/v1/capabilities": {
       "get": {
         "summary": "GET /capabilities",

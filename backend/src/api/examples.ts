@@ -1,5 +1,6 @@
 import type { z } from 'zod';
 import fixture from './examples.json' with { type: 'json' };
+import demoFixture from '../mocks/data/v28-demo-catalog.json' with { type: 'json' };
 import type { Endpoint } from './schemas.js';
 
 type RequestExample = { body?: unknown; query?: unknown; headers?: unknown };
@@ -7,7 +8,7 @@ export const apiExamples: {
   responses: Record<string, unknown>;
   requests: Record<string, RequestExample>;
   events: Record<string, unknown>;
-} = fixture;
+} = { ...fixture, responses: { ...fixture.responses, 'GET /demo/catalog': demoFixture.response } };
 
 export const exampleKey = (endpoint: Pick<Endpoint, 'method' | 'path'>) =>
   endpoint.method.toUpperCase() + ' ' + endpoint.path;

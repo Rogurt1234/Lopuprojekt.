@@ -1,0 +1,8 @@
+{
+  "command": "npm.cmd run build",
+  "cwd": "backend",
+  "exitCode": 0,
+  "output": "",
+  "sourceBase": "a2381cf",
+  "note": "Demo implementation in working tree; Phase 2.1 qualification, not the complete Phase 2 gate."
+}

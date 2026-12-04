@@ -6,11 +6,36 @@ import { seed } from '../db/seed.js';
 import { loadFixtures } from './fixtures.js';
 import { defaultPreferences, persistPreferences } from '../services/preferences.js';
 import { ZONE } from '../lib/time.js';
-export async function seedDemo() {
-  if (config.NODE_ENV === 'production' || !/[\\/](?:demo|mock)\.db$/.test(config.DATABASE_URL))
+import { assertFixtureDatabase } from '../../scripts/test-environment.mjs';
+import { assertFrontendDemo } from './demo-guard.js';
+export async function seedDemo(options: { refresh?: boolean } = {}) {
+  if (!config.MOCK_MODE || config.NODE_ENV === 'production')
     throw new Error(
       'Demo seeding requires the isolated demo.db or mock.db database and refuses production.',
     );
+  assertFixtureDatabase({
+    ...process.env,
+    MOCK_MODE: String(config.MOCK_MODE),
+    NODE_ENV: config.NODE_ENV,
+    DATABASE_URL: config.DATABASE_URL,
+  });
+  if (config.DEMO_MODE) assertFrontendDemo();
+  if (config.DEMO_MODE && !options.refresh) {
+    const marker = await db.apiCache.findUnique({ where: { key: 'system:demo:v28:ready' } });
+    if (marker) {
+      if (
+        marker.origin !== 'fixture' ||
+        !marker.payload ||
+        typeof marker.payload !== 'object' ||
+        Array.isArray(marker.payload) ||
+        marker.payload.version !== 28
+      )
+        throw new Error(
+          'Invalid demo completion marker; data preserved. Run seed:demo explicitly to repair.',
+        );
+      return;
+    }
+  }
   await seed();
   await loadFixtures();
   const defaults = await defaultPreferences(),
@@ -82,4 +107,5 @@ export async function seedDemo() {
       ),
     );
   }
+  if (config.DEMO_MODE) await (await import('./demo-world.js')).seedFrontendDemo();
 }

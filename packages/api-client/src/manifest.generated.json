@@ -1,6 +1,6 @@
 {
-  "version": "27.0.0",
-  "schemaSha256": "9d31b39714b60632a48a324aca5f099274d153bd8b29c7edc92de58b94f6723d",
+  "version": "28.0.0",
+  "schemaSha256": "a774ecec80a69f438b3f079f2e928b54e498a589d4ae78e442729ff87ca1c467",
   "operations": [
     {
       "id": "deleteApiV1AdminBroadcastsById",
@@ -727,6 +727,15 @@
       "representation": "application/json",
       "hook": "useGetApiV1Dashboard",
       "canonicalHook": "useGetApiV1DashboardV2"
+    },
+    {
+      "id": "getApiV1DemoCatalog",
+      "method": "get",
+      "path": "/api/v1/demo/catalog",
+      "required": false,
+      "representation": "application/json",
+      "hook": "useGetApiV1DemoCatalog",
+      "canonicalHook": "useGetApiV1DemoCatalogV2"
     },
     {
       "id": "getApiV1DevicesByIdActions",

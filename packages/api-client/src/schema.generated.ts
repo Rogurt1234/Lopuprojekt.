@@ -1492,6 +1492,23 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/v1/demo/catalog': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** GET /demo/catalog */
+    get: operations['getApiV1DemoCatalog'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/v1/devices/{id}/actions': {
     parameters: {
       query?: never;
@@ -5290,7 +5307,7 @@ export interface components {
         /** @constant */
         title: 'Hommik API';
         /** @constant */
-        version: '27.0.0';
+        version: '28.0.0';
       };
       /** @constant */
       openapi: '3.1.0';
@@ -31478,6 +31495,655 @@ export interface operations {
               stale: boolean;
               updatedAt: string;
               watchlist: string[];
+            };
+            /** @enum {string} */
+            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            source: {
+              id: string;
+              observedAt: string | null;
+              /** @enum {string} */
+              type: 'derived' | 'mock';
+            };
+            stale: boolean;
+            timezone: string;
+            /** Format: date-time */
+            updatedAt: string;
+          };
+        };
+      };
+      /** @description Validation error */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Authentication required */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Forbidden */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Not found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Conflict */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body too large */
+      413: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Rate limited */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Internal error */
+      500: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Upstream request failed */
+      502: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Upstream unavailable */
+      503: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Error; inspect the documented error code before retrying */
+      default: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+    };
+  };
+  getApiV1DemoCatalog: {
+    parameters: {
+      query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Success */
+      200: {
+        headers: {
+          /** @example Accept, Accept-Language */
+          Vary?: string;
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            /** @constant */
+            demo: true;
+            items: (
+              | {
+                  /** @constant */
+                  actionable: false;
+                  data: {
+                    hourly: {
+                      /** Format: date-time */
+                      from: string;
+                      productionKwh: number;
+                      /** @enum {string} */
+                      suggestion: 'use' | 'store' | 'sell';
+                      /** Format: date-time */
+                      to: string;
+                    }[];
+                    setup: {
+                      azimuthDegrees: number;
+                      capacityKwp: number;
+                      lat: number;
+                      lon: number;
+                      tiltDegrees: number;
+                    } | null;
+                  };
+                  /** @constant */
+                  id: 'solar.setup';
+                  /** @constant */
+                  preview: true;
+                  /** @constant */
+                  unavailableReason: 'NOT_IMPLEMENTED';
+                }
+              | {
+                  /** @constant */
+                  actionable: false;
+                  data: {
+                    loan: {
+                      balance: {
+                        amount: number;
+                        /** @constant */
+                        currency: 'EUR';
+                        incVat: boolean | null;
+                        /** @constant */
+                        unit: 'EUR';
+                      };
+                      euriborTenorMonths: 3 | 6 | 12;
+                      marginPercent: number;
+                      referenceEuriborPercent: number;
+                      remainingMonths: number;
+                      /** Format: date */
+                      resetDate: string;
+                    } | null;
+                    monthlyPayment: {
+                      amount: number;
+                      /** @constant */
+                      currency: 'EUR';
+                      incVat: boolean | null;
+                      /** @constant */
+                      unit: 'EUR';
+                    } | null;
+                  };
+                  /** @constant */
+                  id: 'loan';
+                  /** @constant */
+                  preview: true;
+                  /** @constant */
+                  unavailableReason: 'NOT_IMPLEMENTED';
+                }
+              | {
+                  /** @constant */
+                  actionable: false;
+                  data: {
+                    items: {
+                      dataUrl: string;
+                      height: number;
+                      id: string;
+                      /** @constant */
+                      mimeType: 'image/webp';
+                      title: string;
+                      width: number;
+                    }[];
+                  };
+                  /** @constant */
+                  id: 'photos';
+                  /** @constant */
+                  preview: true;
+                  /** @constant */
+                  unavailableReason: 'NOT_IMPLEMENTED';
+                }
+              | {
+                  /** @constant */
+                  actionable: false;
+                  data: {
+                    items: {
+                      /** Format: date-time */
+                      createdAt: string;
+                      id: string;
+                      messages: {
+                        /** @enum {string} */
+                        author: 'customer' | 'support';
+                        /** Format: date-time */
+                        createdAt: string;
+                        id: string;
+                        text: string;
+                      }[];
+                      /** @enum {string} */
+                      status: 'open' | 'waiting_customer' | 'resolved';
+                      subject: string;
+                      /** Format: date-time */
+                      updatedAt: string;
+                    }[];
+                  };
+                  /** @constant */
+                  id: 'support.tickets';
+                  /** @constant */
+                  preview: true;
+                  /** @constant */
+                  unavailableReason: 'NOT_IMPLEMENTED';
+                }
+              | {
+                  /** @constant */
+                  actionable: false;
+                  data: {
+                    items: {
+                      /** Format: date-time */
+                      createdAt: string;
+                      deviceId: string | null;
+                      id: string;
+                      serialSuffix: string;
+                      /** @enum {string} */
+                      status: 'requested' | 'approved' | 'received' | 'replacement_sent' | 'closed';
+                      /** Format: date-time */
+                      updatedAt: string;
+                    }[];
+                  };
+                  /** @constant */
+                  id: 'support.rma';
+                  /** @constant */
+                  preview: true;
+                  /** @constant */
+                  unavailableReason: 'NOT_IMPLEMENTED';
+                }
+              | {
+                  /** @constant */
+                  actionable: false;
+                  data: {
+                    code: string | null;
+                    joinedCount: number;
+                    rewardMonths: number;
+                  };
+                  /** @constant */
+                  id: 'referrals';
+                  /** @constant */
+                  preview: true;
+                  /** @constant */
+                  unavailableReason: 'NOT_IMPLEMENTED';
+                }
+              | {
+                  /** @constant */
+                  actionable: false;
+                  data: {
+                    nextBillingAt: string | null;
+                    plan: 'demo' | null;
+                    /** @enum {string} */
+                    status: 'active' | 'lapsed' | 'not_configured';
+                  };
+                  /** @constant */
+                  id: 'billing.subscription';
+                  /** @constant */
+                  preview: true;
+                  /** @constant */
+                  unavailableReason: 'NOT_IMPLEMENTED';
+                }
+              | {
+                  /** @constant */
+                  actionable: false;
+                  data: {
+                    organization: {
+                      id: string;
+                      name: string;
+                      /** @enum {string} */
+                      role: 'owner' | 'admin' | 'editor';
+                      screenIds: string[];
+                    } | null;
+                  };
+                  /** @constant */
+                  id: 'organization.management';
+                  /** @constant */
+                  preview: true;
+                  /** @constant */
+                  unavailableReason: 'NOT_IMPLEMENTED';
+                }
+              | {
+                  /** @constant */
+                  actionable: false;
+                  data: {
+                    /** @constant */
+                    automaticTracking: false;
+                    items: {
+                      /** @enum {string} */
+                      carrier: 'omniva' | 'dpd' | 'smartposti';
+                      id: string;
+                      label: string;
+                      /** @enum {string} */
+                      status:
+                        | 'created'
+                        | 'in_transit'
+                        | 'out_for_delivery'
+                        | 'ready_for_pickup'
+                        | 'delivered'
+                        | 'returned'
+                        | 'exception'
+                        | 'unknown';
+                      /** Format: date-time */
+                      updatedAt: string;
+                    }[];
+                    /** @constant */
+                    reason: 'NO_VERIFIED_FREE_API';
+                  };
+                  /** @constant */
+                  id: 'parcels.tracking';
+                  /** @constant */
+                  preview: true;
+                  /** @constant */
+                  unavailableReason: 'NOT_IMPLEMENTED';
+                }
+            )[];
+            nextCursor: null;
+            profile: {
+              /** @enum {string} */
+              kind: 'family' | 'single' | 'organization-admin';
+              userId: string;
+            };
+            source: {
+              /** @constant */
+              id: 'hommik:demo-catalog';
+              /** Format: date-time */
+              observedAt: string;
+              /** @constant */
+              type: 'mock';
+            };
+            /** @constant */
+            stale: false;
+            /** Format: date-time */
+            updatedAt: string;
+          };
+          'application/vnd.hommik.v2+json': {
+            data: {
+              /** @constant */
+              demo: true;
+              items: (
+                | {
+                    /** @constant */
+                    actionable: false;
+                    data: {
+                      hourly: {
+                        from: string & (unknown & unknown);
+                        productionKwh: number;
+                        /** @enum {string} */
+                        suggestion: 'use' | 'store' | 'sell';
+                        to: string & (unknown & unknown);
+                      }[];
+                      setup: {
+                        azimuthDegrees: number;
+                        capacityKwp: number;
+                        lat: number;
+                        lon: number;
+                        tiltDegrees: number;
+                      } | null;
+                    };
+                    /** @constant */
+                    id: 'solar.setup';
+                    /** @constant */
+                    preview: true;
+                    /** @constant */
+                    unavailableReason: 'NOT_IMPLEMENTED';
+                  }
+                | {
+                    /** @constant */
+                    actionable: false;
+                    data: {
+                      loan: {
+                        balance: {
+                          amount: number;
+                          /** @constant */
+                          currency: 'EUR';
+                          incVat: boolean | null;
+                          /** @constant */
+                          unit: 'EUR';
+                        };
+                        euriborTenorMonths: 3 | 6 | 12;
+                        marginPercent: number;
+                        referenceEuriborPercent: number;
+                        remainingMonths: number;
+                        resetDate: string & (unknown & unknown);
+                      } | null;
+                      monthlyPayment: {
+                        amount: number;
+                        /** @constant */
+                        currency: 'EUR';
+                        incVat: boolean | null;
+                        /** @constant */
+                        unit: 'EUR';
+                      } | null;
+                    };
+                    /** @constant */
+                    id: 'loan';
+                    /** @constant */
+                    preview: true;
+                    /** @constant */
+                    unavailableReason: 'NOT_IMPLEMENTED';
+                  }
+                | {
+                    /** @constant */
+                    actionable: false;
+                    data: {
+                      items: {
+                        dataUrl: string;
+                        height: number;
+                        id: string;
+                        /** @constant */
+                        mimeType: 'image/webp';
+                        title: string;
+                        width: number;
+                      }[];
+                    };
+                    /** @constant */
+                    id: 'photos';
+                    /** @constant */
+                    preview: true;
+                    /** @constant */
+                    unavailableReason: 'NOT_IMPLEMENTED';
+                  }
+                | {
+                    /** @constant */
+                    actionable: false;
+                    data: {
+                      items: {
+                        createdAt: string & (unknown & unknown);
+                        id: string;
+                        messages: {
+                          /** @enum {string} */
+                          author: 'customer' | 'support';
+                          createdAt: string & (unknown & unknown);
+                          id: string;
+                          text: string;
+                        }[];
+                        /** @enum {string} */
+                        status: 'open' | 'waiting_customer' | 'resolved';
+                        subject: string;
+                        updatedAt: string & (unknown & unknown);
+                      }[];
+                    };
+                    /** @constant */
+                    id: 'support.tickets';
+                    /** @constant */
+                    preview: true;
+                    /** @constant */
+                    unavailableReason: 'NOT_IMPLEMENTED';
+                  }
+                | {
+                    /** @constant */
+                    actionable: false;
+                    data: {
+                      items: {
+                        createdAt: string & (unknown & unknown);
+                        deviceId: string | null;
+                        id: string;
+                        serialSuffix: string;
+                        /** @enum {string} */
+                        status:
+                          | 'requested'
+                          | 'approved'
+                          | 'received'
+                          | 'replacement_sent'
+                          | 'closed';
+                        updatedAt: string & (unknown & unknown);
+                      }[];
+                    };
+                    /** @constant */
+                    id: 'support.rma';
+                    /** @constant */
+                    preview: true;
+                    /** @constant */
+                    unavailableReason: 'NOT_IMPLEMENTED';
+                  }
+                | {
+                    /** @constant */
+                    actionable: false;
+                    data: {
+                      code: string | null;
+                      joinedCount: number;
+                      rewardMonths: number;
+                    };
+                    /** @constant */
+                    id: 'referrals';
+                    /** @constant */
+                    preview: true;
+                    /** @constant */
+                    unavailableReason: 'NOT_IMPLEMENTED';
+                  }
+                | {
+                    /** @constant */
+                    actionable: false;
+                    data: {
+                      nextBillingAt: (string & (unknown & unknown)) | null;
+                      plan: 'demo' | null;
+                      /** @enum {string} */
+                      status: 'active' | 'lapsed' | 'not_configured';
+                    };
+                    /** @constant */
+                    id: 'billing.subscription';
+                    /** @constant */
+                    preview: true;
+                    /** @constant */
+                    unavailableReason: 'NOT_IMPLEMENTED';
+                  }
+                | {
+                    /** @constant */
+                    actionable: false;
+                    data: {
+                      organization: {
+                        id: string;
+                        name: string;
+                        /** @enum {string} */
+                        role: 'owner' | 'admin' | 'editor';
+                        screenIds: string[];
+                      } | null;
+                    };
+                    /** @constant */
+                    id: 'organization.management';
+                    /** @constant */
+                    preview: true;
+                    /** @constant */
+                    unavailableReason: 'NOT_IMPLEMENTED';
+                  }
+                | {
+                    /** @constant */
+                    actionable: false;
+                    data: {
+                      /** @constant */
+                      automaticTracking: false;
+                      items: {
+                        /** @enum {string} */
+                        carrier: 'omniva' | 'dpd' | 'smartposti';
+                        id: string;
+                        label: string;
+                        /** @enum {string} */
+                        status:
+                          | 'created'
+                          | 'in_transit'
+                          | 'out_for_delivery'
+                          | 'ready_for_pickup'
+                          | 'delivered'
+                          | 'returned'
+                          | 'exception'
+                          | 'unknown';
+                        updatedAt: string & (unknown & unknown);
+                      }[];
+                      /** @constant */
+                      reason: 'NO_VERIFIED_FREE_API';
+                    };
+                    /** @constant */
+                    id: 'parcels.tracking';
+                    /** @constant */
+                    preview: true;
+                    /** @constant */
+                    unavailableReason: 'NOT_IMPLEMENTED';
+                  }
+              )[];
+              nextCursor: null;
+              profile: {
+                /** @enum {string} */
+                kind: 'family' | 'single' | 'organization-admin';
+                userId: string;
+              };
+              source: {
+                /** @constant */
+                id: 'hommik:demo-catalog';
+                observedAt: string & (unknown & unknown);
+                /** @constant */
+                type: 'mock';
+              };
+              /** @constant */
+              stale: false;
+              updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
             locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';

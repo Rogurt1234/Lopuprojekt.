@@ -162,6 +162,7 @@ export const environmentSchema = z.object({
   OPENSKY_CLIENT_SECRET: z.string().default(''),
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   MOCK_MODE: boolean.default(false),
+  DEMO_MODE: boolean.default(false),
   JOBS_ENABLED: boolean.default(true),
   LOG_LEVEL: z.enum(['silent', 'fatal', 'error', 'warn', 'info', 'debug', 'trace']).default('info'),
   HTTP_TIMEOUT_MS: z.coerce

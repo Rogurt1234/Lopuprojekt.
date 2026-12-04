@@ -2,6 +2,7 @@ import { z } from 'zod';
 import type { Endpoint } from '../schemas.js';
 import { CANONICAL_JSON, canonicalModel, supportsCanonical } from './representation.js';
 import fixture from '../../mocks/data/v27.json' with { type: 'json' };
+import demoFixture from '../../mocks/data/v28-demo-catalog.json' with { type: 'json' };
 import { timezoneSchema } from '../../lib/time.js';
 import { cataloguePolicy, cataloguePageQuery } from './catalogues.js';
 import { historyPolicy } from './histories.js';
@@ -12,7 +13,10 @@ type Operation = {
   parameters?: Record<string, unknown>[];
   responses: Record<string, { content?: Record<string, Media>; headers?: Record<string, unknown> }>;
 };
-export const canonicalExamples: Record<string, unknown> = fixture.responses;
+export const canonicalExamples: Record<string, unknown> = {
+  ...fixture.responses,
+  'GET /demo/catalog': demoFixture.canonicalResponse,
+};
 export function annotateCanonicalOpenApi(
   paths: Record<string, Record<string, unknown>>,
   endpoints: Endpoint[],

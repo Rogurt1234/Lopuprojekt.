@@ -275,7 +275,7 @@ export function createOpenApiDocument(
   const inputComponents = annotateCanonicalInputs(paths, endpoints);
   return {
     openapi: '3.1.0',
-    info: { title: 'Hommik API', version: '27.0.0' },
+    info: { title: 'Hommik API', version: '28.0.0' },
     servers: [{ url: '/' }],
     components: {
       schemas: {

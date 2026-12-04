@@ -5,7 +5,8 @@
     "src/**/*.mjs",
     "prisma/**/*.ts",
     "scripts/grant-admin.ts",
-    "scripts/test-environment.mjs"
+    "scripts/test-environment.mjs",
+    "scripts/demo-environment.mjs"
   ],
   "exclude": ["tests", "dist", "node_modules"]
 }

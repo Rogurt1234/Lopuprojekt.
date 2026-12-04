@@ -1,6 +1,6 @@
 {
   "name": "hommik-backend",
-  "version": "27.0.0",
+  "version": "28.0.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -23,6 +23,8 @@
     "db:maps:import": "node scripts/import-v4-reference.mjs",
     "verify:maps": "node scripts/verify-v4-sources.mjs",
     "db:seed:demo": "node scripts/demo.mjs",
+    "seed:demo": "node scripts/demo.mjs",
+    "verify:demo": "node scripts/verify-demo.mjs",
     "docs:generate": "tsx scripts/write-api-examples.ts",
     "jobs": "tsx src/jobs/run.ts",
     "audit:api": "tsx scripts/audit.ts",

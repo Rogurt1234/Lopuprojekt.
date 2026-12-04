@@ -12,6 +12,7 @@ import { authRouter } from './routes/auth.js';
 import { meRouter } from './routes/me.js';
 import { featureRouter } from './routes/features.js';
 import { capabilityRouter } from './routes/capabilities.js';
+import { demoRouter } from './routes/demo.js';
 import { personalRouter } from './routes/personal.js';
 import rateLimit, { ipKeyGenerator } from 'express-rate-limit';
 import { authenticateDevice } from './middleware/device.js';
@@ -302,6 +303,7 @@ export function createApp() {
   app.use('/api/v1', v3Router);
   app.use('/api/v1', featureRouter);
   app.use('/api/v1', capabilityRouter);
+  app.use('/api/v1', demoRouter);
   app.use('/api/v1', dailyRouter);
   app.use('/api/v1', dataRouter);
   app.use((_req, res) => {

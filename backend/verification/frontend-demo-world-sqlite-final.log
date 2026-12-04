@@ -1,0 +1,26 @@
+Environment variables loaded from .env
+Prisma schema loaded from prisma\.generated\schema.prisma
+Datasource "db": SQLite database "demo.db" at "file:C:/Users/radev/OneDrive/vsc projects/project/backend/var/demo/demo.db"
+
+42 migrations found in prisma/migrations
+
+
+┌─────────────────────────────────────────────────────────┐
+│  Update available 6.19.0 -> 8.0.0-rc.40                 │
+│                                                         │
+│  This is a major update - please follow the guide at    │
+│  https://pris.ly/d/major-version-upgrade                │
+│                                                         │
+│  Run the following to update                            │
+│    npm i --save-dev prisma@latest                       │
+│    npm i @prisma/client@latest                          │
+└─────────────────────────────────────────────────────────┘
+No pending migrations to apply.
+Demo users: mari@hommik.example, juri@hommik.example, liis@hommik.example, kati@hommik.example, admin@hommik.example (site admin + org owner); password: Hommik-demo-2026!
+{"check":"five working persona logins, completed onboarding and private preview schemas","passed":true}
+{"check":"three family members, eight devices, five generation-bound organisation screens","passed":true}
+{"check":"integration, calendar and parcel secrets remain valid after ownership reassignment","passed":true}
+{"check":"thirty local days of prices, forecasts, engagement and priced savings","passed":true}
+{"check":"ordinary restarts preserve user edits and ownership generation","passed":true}
+{"check":"explicit repeat seed preserves unrelated records, ids, device generations and encrypted scopes","passed":true}
+{"passed":6,"total":6,"report":"verification/frontend-demo-world-1796417180442.json"}

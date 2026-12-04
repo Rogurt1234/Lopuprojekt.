@@ -139,6 +139,7 @@ jobs:
       - run: npm --prefix ../device run check
       - run: find ../device -type f -name '*.sh' -print0 | xargs -0 -n1 bash -n
       - run: npm run test:coverage
+      - run: npm run verify:demo
       - run: npm run build
       - name: Require the frontend owner's committed source for browser tests
         run: test -f ../frontend/package-lock.json || { echo 'Frontend owner must commit the current frontend and lockfile before CI can run product E2E'; exit 1; }

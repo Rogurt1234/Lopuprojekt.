@@ -11,6 +11,8 @@
   "scripts": {
     "setup": "node ops/setup.mjs",
     "doctor": "npm --prefix backend run doctor --",
+    "seed:demo": "npm --prefix backend run seed:demo --",
+    "dev:mock": "npm --prefix backend run dev:mock --",
     "test": "npm --prefix backend test --",
     "test:ops": "node --test ops/*.test.mjs",
     "audit": "npm --prefix backend run audit:api --",

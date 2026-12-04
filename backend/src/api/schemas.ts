@@ -11,6 +11,7 @@ import { basemapEndpoints } from './basemap.js';
 import { adminEndpoints } from './v11-admin.js';
 import { effectiveFlagEndpoints } from './v12-flags.js';
 import { capabilityEndpoints } from './capability-endpoints.js';
+import { demoCatalogueSchema } from './demo-types.js';
 import { qualityEndpoints } from './v13-quality.js';
 import { feedbackEndpoints } from './v14-feedback.js';
 import { analyticsEndpoints } from './v15-analytics.js';
@@ -289,6 +290,7 @@ const empty = object({}),
   limit = z.coerce.number().int().min(1).max(100).optional(),
   day = z.enum(['today', 'tomorrow']).optional();
 export const endpoints: Endpoint[] = [
+  { method: 'get', path: '/demo/catalog', auth: true, response: demoCatalogueSchema },
   ...capabilityEndpoints,
   ...effectiveFlagEndpoints,
   ...qualityEndpoints,

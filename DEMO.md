@@ -1,0 +1,106 @@
+# Frontend demo environment
+
+This isolated development dataset contains synthetic observations. Production
+commands refuse to seed or serve it. Do not enter real private information into
+demo accounts. Real upstream failures never fall back to these fixtures.
+
+## Run
+
+After `npm run setup`, from the repository root:
+
+```powershell
+npm.cmd run seed:demo
+$env:PORT = '3102'
+npm.cmd run dev:mock -- --demo
+```
+
+The explicit port avoids inheriting the real server's `PORT` from `.env`. Without
+a configured port the demo defaults to 3102. The API is
+`http://127.0.0.1:3102/api/v1`; `/health` reports mock mode and disabled jobs.
+Point the frontend's existing `VITE_API_PROXY_TARGET` at that origin and restart
+Vite. Use separate browser profiles for parallel real/demo logins: cookies are
+shared between ports on the same host. No frontend source change is required.
+
+The owned database is `backend/var/demo/demo.db`. Stable random secrets live in
+ignored `backend/var/demo/local-secrets.json`. The launcher pins mock mode,
+disables jobs/outbound delivery, and never accepts the real `DATABASE_URL`.
+It preserves `.env`, the real database and the older `backend/demo.db`.
+Keep the secret file with its demo database across restarts.
+
+Ordinary restarts preserve preferences, notes and device ownership. Explicit
+seeding refreshes named seed records while preserving unrelated records. A bad
+completion marker or secret file causes a refusal rather than an implicit reset.
+`npm --prefix backend run db:seed:demo` remains a compatibility alias.
+
+Plain `npm --prefix backend run dev:mock` retains its ordinary fixture dataset
+and existing Mari/Jüri/maps logins. Its restart behavior differs from persistent
+`--demo`. All fixture HTTP serving still requires `dev:mock`.
+
+## Logins
+
+Every account uses **`Hommik-demo-2026!`** and has completed onboarding.
+
+| Email                | Persona             | Access                                                 |
+| -------------------- | ------------------- | ------------------------------------------------------ |
+| mari@hommik.example  | Mari, family owner  | Shared kitchen, household and home automations         |
+| juri@hommik.example  | Jüri, family member | Shared household                                       |
+| liis@hommik.example  | Liis, family member | Shared household                                       |
+| kati@hommik.example  | Kati, single person | Own landscape office display                           |
+| admin@hommik.example | Organisation owner  | Five organisation screens and explicit site-admin role |
+
+Five logins cover the three-person family, single person and organisation
+administrator. Organisation membership alone grants no site-admin permission.
+Technical `maps@hommik.example` is disabled in this persistent demo runtime.
+
+Devices: `fixture-wall-display` (portrait kitchen), `demo-office-display`
+(landscape office), `demo-unpaired-display` (no owner), and
+`demo-org-screen-1` through `demo-org-screen-5`. Exactly two personal displays
+are paired. Device credentials are not published in the catalogue or this file.
+
+## Data and previews
+
+The seed includes lists, notes, reminders, calendar connections, manual parcel
+bookmarks, Home Assistant/Shelly fixtures, an automation schedule and savings,
+read/unread notifications, and 30 local days of prices, forecasts and engagement.
+Synthetic savings use the dated final tariff/network/VAT calculator. Synthetic
+forecast history is not production backtest evidence.
+
+`GET /demo/catalog` requires a signed-in seed account and returns only its private
+preview snapshot with `Cache-Control: private, no-store`. Generated operations
+are `getApiV1DemoCatalog` / `useGetApiV1DemoCatalog` after client regeneration.
+Nine modules cover solar, loan, generated abstract WebP photos, support, RMA,
+referrals, subscription, organisation management and all eight parcel statuses.
+
+Every preview has `preview:true`, `actionable:false` and
+`unavailableReason:"NOT_IMPLEMENTED"`. These are layout fixtures, not production
+CRUD, photo uploads, payments, support delivery or automatic tracking. Existing
+capabilities stay unavailable for the missing product APIs; show their localized
+reasons in production. Real parcels remain manual bookmarks because no verified
+free automatic tracking source is configured. The loan fixture declares its
+synthetic reference interest rate.
+
+Outside explicit `--demo`, the endpoint returns 404, including ordinary mock mode.
+Inside demo it returns 401 without a session and 404 for an account without a seed
+snapshot. Contract 28 and `backend/src/mocks/data/` contain exact examples.
+
+```powershell
+$base = 'http://127.0.0.1:3102/api/v1'
+$login = @{ email = 'mari@hommik.example'; password = 'Hommik-demo-2026!' } | ConvertTo-Json
+Invoke-RestMethod "$base/auth/login" -Method Post -ContentType 'application/json' -Body $login -SessionVariable demoSession
+Invoke-RestMethod "$base/demo/catalog" -WebSession $demoSession
+```
+
+## Verify
+
+```powershell
+npm.cmd --prefix backend run verify:demo
+```
+
+This explicitly refreshes the isolated seed, exercises all five logins,
+native/canonical previews, unavailable capabilities, site-admin separation,
+household/screens/generations, encrypted scopes, 30-day history, restart
+preservation and repeat seeding. It removes its verification-owned note and
+writes a timestamped report in `backend/verification/`.
+
+Scenario headers, request-local time overrides and the multi-device simulator
+upgrade are subsequent Phase 2 increments and are not enabled by this seed.

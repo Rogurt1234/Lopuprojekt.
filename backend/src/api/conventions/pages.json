@@ -1,6 +1,7 @@
 {
   "version": 27,
   "native": {
+    "GET /demo/catalog": "items",
     "GET /capabilities": "items",
     "GET /admin/data-quality/alerts": "alerts",
     "GET /me/feedback": "items",

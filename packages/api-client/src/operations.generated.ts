@@ -3293,6 +3293,48 @@ export function getApiV1DashboardV2(
 }
 export type GetApiV1DashboardV2Response = Awaited<ReturnType<typeof getApiV1DashboardV2>>;
 
+export type GetApiV1DemoCatalogRequest = LegacyRequest<
+  Omit<FetchOptions<WireOperation<operations['getApiV1DemoCatalog']>>, 'parseAs'>,
+  'lang' | 'tz'
+>;
+export function getApiV1DemoCatalog(
+  client: HommikClient,
+  options: GetApiV1DemoCatalogRequest = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.raw.GET('/api/v1/demo/catalog', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1DemoCatalog', method: 'get', path: '/api/v1/demo/catalog' },
+    options.signal,
+  );
+}
+export type GetApiV1DemoCatalogResponse = Awaited<ReturnType<typeof getApiV1DemoCatalog>>;
+
+export type GetApiV1DemoCatalogV2Request = Omit<
+  FetchOptions<WireOperation<operations['getApiV1DemoCatalog']>>,
+  'parseAs'
+>;
+export function getApiV1DemoCatalogV2(
+  client: HommikClient,
+  options: GetApiV1DemoCatalogV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/demo/catalog', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1DemoCatalogV2', method: 'get', path: '/api/v1/demo/catalog', canonical: true },
+    options.signal,
+  );
+}
+export type GetApiV1DemoCatalogV2Response = Awaited<ReturnType<typeof getApiV1DemoCatalogV2>>;
+
 export type GetApiV1DevicesByIdActionsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1DevicesByIdActions']>>, 'parseAs'>,
   'lang' | 'tz' | 'cursor' | 'pageSize'

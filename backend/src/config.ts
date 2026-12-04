@@ -1,6 +1,7 @@
 import 'dotenv/config';
 import path from 'node:path';
 import { readEnvironment } from './env-schema.js';
+import { assertDemoDatabase } from '../scripts/demo-environment.mjs';
 const { result, warnings } = readEnvironment(process.env);
 if (warnings.length)
   console.warn(
@@ -32,3 +33,10 @@ if (config.NODE_ENV === 'production' && /(?:^|[\\/])(?:demo|mock)\.db$/.test(con
 if (config.DATABASE_URL.startsWith('file:')) {
   config.DATABASE_URL = `file:${path.resolve(config.DATABASE_URL.slice(5)).replaceAll('\\', '/')}`;
 }
+assertDemoDatabase({
+  ...process.env,
+  DATABASE_URL: config.DATABASE_URL,
+  NODE_ENV: config.NODE_ENV,
+  MOCK_MODE: String(config.MOCK_MODE),
+  DEMO_MODE: String(config.DEMO_MODE),
+});

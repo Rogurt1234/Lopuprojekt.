@@ -1,0 +1,34 @@
+{
+  "startedAt": "2026-12-04T20:43:21.967Z",
+  "finishedAt": "2026-12-04T20:43:40.942Z",
+  "mode": "explicit isolated demo",
+  "databaseProvider": "postgresql",
+  "checks": [
+    {
+      "name": "five working persona logins, completed onboarding and private preview schemas",
+      "passed": true
+    },
+    {
+      "name": "three family members, eight devices, five generation-bound organisation screens",
+      "passed": true
+    },
+    {
+      "name": "integration, calendar and parcel secrets remain valid after ownership reassignment",
+      "passed": true
+    },
+    {
+      "name": "thirty local days of prices, forecasts, engagement and priced savings",
+      "passed": true
+    },
+    {
+      "name": "ordinary restarts preserve user edits and ownership generation",
+      "passed": true
+    },
+    {
+      "name": "explicit repeat seed preserves unrelated records, ids, device generations and encrypted scopes",
+      "passed": true
+    }
+  ],
+  "synthetic": true,
+  "noProductionDomainAvailabilityClaim": true
+}

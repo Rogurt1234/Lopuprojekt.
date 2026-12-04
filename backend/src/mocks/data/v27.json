@@ -6458,8 +6458,8 @@
           "trade": {
             "status": "unavailable",
             "error": {
-              "code": "UPSTREAM_UNAVAILABLE",
-              "message": "No observation is available for this section."
+              "code": "NOT_FOUND",
+              "message": "Trade with Estonia is not applicable to Estonia."
             }
           },
           "travelAdvisory": {

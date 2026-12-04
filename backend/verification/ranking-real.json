@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-04T09:20:03.168Z",
+  "origin": "real",
+  "policies": [
+    {
+      "id": "newest-first",
+      "cases": 1,
+      "metrics": {
+        "selected": 20,
+        "distinctOutlets": 6,
+        "distinctCategories": 4,
+        "outletDiversity": 0.6,
+        "meanAgeHours": 0.1910188888888889,
+        "freshWithin6hShare": 1,
+        "maxOutletTop20": 7,
+        "maxConsecutiveOutlet": 3,
+        "maxTopicTop10": 6,
+        "duplicateStories": 2,
+        "suppressedShown": 0,
+        "ndcg10": null
+      },
+      "replay": {
+        "availability": "no_logged_slates",
+        "matchedCases": 0,
+        "unmatchedCases": 0,
+        "impressions": 0,
+        "clicks": 0,
+        "qrScans": 0,
+        "skips": 0,
+        "clickThroughRate": null,
+        "qrScanRate": null,
+        "skipRate": null
+      }
+    },
+    {
+      "id": "source-cap-1",
+      "cases": 1,
+      "metrics": {
+        "selected": 20,
+        "distinctOutlets": 6,
+        "distinctCategories": 7,
+        "outletDiversity": 0.6,
+        "meanAgeHours": 1.8113800000000002,
+        "freshWithin6hShare": 0.9,
+        "maxOutletTop20": 5,
+        "maxConsecutiveOutlet": 2,
+        "maxTopicTop10": 2,
+        "duplicateStories": 0,
+        "suppressedShown": 0,
+        "ndcg10": null
+      },
+      "replay": {
+        "availability": "no_logged_slates",
+        "matchedCases": 0,
+        "unmatchedCases": 0,
+        "impressions": 0,
+        "clicks": 0,
+        "qrScans": 0,
+        "skips": 0,
+        "clickThroughRate": null,
+        "qrScanRate": null,
+        "skipRate": null
+      }
+    },
+    {
+      "id": "outlet-cap-2",
+      "cases": 1,
+      "metrics": {
+        "selected": 20,
+        "distinctOutlets": 6,
+        "distinctCategories": 7,
+        "outletDiversity": 0.6,
+        "meanAgeHours": 1.8113800000000002,
+        "freshWithin6hShare": 0.9,
+        "maxOutletTop20": 3,
+        "maxConsecutiveOutlet": 2,
+        "maxTopicTop10": 2,
+        "duplicateStories": 0,
+        "suppressedShown": 0,
+        "ndcg10": null
+      },
+      "replay": {
+        "availability": "no_logged_slates",
+        "matchedCases": 0,
+        "unmatchedCases": 0,
+        "impressions": 0,
+        "clicks": 0,
+        "qrScans": 0,
+        "skips": 0,
+        "clickThroughRate": null,
+        "qrScanRate": null,
+        "skipRate": null
+      }
+    }
+  ],
+  "excluded": {
+    "notYetAvailable": 0
+  },
+  "engagement": {
+    "available": false,
+    "reason": "NO_CONSENTED_AGGREGATES",
+    "from": "2026-11-27",
+    "to": "2026-12-03",
+    "counts": null
+  },
+  "limitations": {
+    "et": "Näidisandmete kvaliteedimõõdikud ei tõenda kasutajate paremat kaasatust. Kordustest vajab täpselt sama järjestusega salvestatud loendit. Koondloenduritest ei saa taastada artiklite klikke ega varasemaid valikuid.",
+    "en": "Fixture quality metrics do not establish engagement gains. Replay requires the exact ordered logged slate. Aggregate counters cannot reconstruct article clicks or historical candidate choices. Matched-slate rates are observational, not causal.",
+    "ru": "Показатели качества тестовых данных не доказывают роста вовлечённости. Для повтора нужен сохранённый список в точно таком же порядке. Из сводных счётчиков нельзя восстановить клики по статьям и прошлые варианты выбора."
+  }
+}

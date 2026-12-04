@@ -15,7 +15,10 @@ export async function healthStatus() {
   return singleFlight('health-snapshot', calculateHealth);
 }
 async function calculateHealth() {
-  const connected = await within(db.$queryRaw`SELECT 1`, 1200).then(
+  const connected = await within(
+    singleFlight('health-database-probe', () => db.$queryRaw`SELECT 1`),
+    1200,
+  ).then(
     () => true,
     () => false,
   );

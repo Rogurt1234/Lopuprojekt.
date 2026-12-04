@@ -1,0 +1,2 @@
+{"mode":[{"journal_mode":"delete"}],"locks":[{"locking_mode":"normal"}],"timeout":[{"timeout":5000}]}
+{"capturedAt":"2026-12-04T09:24:08.429Z","mode":[{"journal_mode":"delete"}],"locks":[{"locking_mode":"normal"}],"timeout":[{"timeout":5000}],"write":false,"code":"P1008","elapsedMs":5512}

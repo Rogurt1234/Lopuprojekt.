@@ -4,13 +4,19 @@ import { db } from '../db/client.js';
 import { config } from '../config.js';
 import { within } from '../lib/deadline.js';
 import { singleFlight } from './cache.js';
+import { logger } from '../logger.js';
 
 export const databaseReadiness = { reason: 'starting', checkedAt: null as string | null };
+let failures = 0,
+  generation = 0,
+  lastRecovery = -Infinity;
+let recovery: Promise<void> | undefined;
 export async function checkDatabaseReadiness() {
   return singleFlight('database-readiness', async () => {
     try {
+      if (recovery) return false;
       await within(
-        (async () => {
+        singleFlight('database-readiness-work:' + generation, async () => {
           await db.$queryRaw`SELECT 1`;
           const provider = config.DATABASE_URL.startsWith('file:') ? 'sqlite' : 'postgresql';
           const folder = new URL(`../../prisma/migrations/${provider}/`, import.meta.url);
@@ -44,9 +50,10 @@ export async function checkDatabaseReadiness() {
           }
           if (rows.some((row) => row.finished_at === null && row.rolled_back_at === null))
             throw new Error('MIGRATIONS_PENDING');
-        })(),
+        }),
         2500,
       );
+      failures = 0;
       databaseReadiness.reason = 'ok';
       return true;
     } catch (error) {
@@ -54,6 +61,28 @@ export async function checkDatabaseReadiness() {
         error instanceof Error && error.message === 'MIGRATIONS_PENDING'
           ? error.message
           : 'DATABASE_UNAVAILABLE';
+      if (databaseReadiness.reason === 'MIGRATIONS_PENDING') failures = 0;
+      else if (
+        ++failures >= 3 &&
+        config.DATABASE_URL.startsWith('file:') &&
+        Date.now() - lastRecovery >= 30000
+      ) {
+        lastRecovery = Date.now();
+        failures = 0;
+        logger.warn('Reopening stalled SQLite connection after repeated failed readiness probes');
+        recovery = Promise.resolve()
+          .then(() => db.$disconnect())
+          .then(() => {
+            generation++;
+            // Prisma reconnects lazily; readiness must validate the schema again.
+          })
+          .catch((error: unknown) =>
+            logger.error({ err: error }, 'SQLite connection recovery failed'),
+          )
+          .finally(() => {
+            recovery = undefined;
+          });
+      }
       return false;
     } finally {
       databaseReadiness.checkedAt = new Date().toISOString();

@@ -1,0 +1,8 @@
+┌─────────┬────────────────┬─────────────────┬────────────────┬──────────────┬───────────────┬──────┐
+│ (index) │ policy         │ outletDiversity │ maxOutletTop20 │ meanAgeHours │ matchedSlates │ CTR  │
+├─────────┼────────────────┼─────────────────┼────────────────┼──────────────┼───────────────┼──────┤
+│ 0       │ 'newest-first' │ '0.600'         │ '7.00'         │ '0.19'       │ 0             │ null │
+│ 1       │ 'source-cap-1' │ '0.600'         │ '5.00'         │ '1.81'       │ 0             │ null │
+│ 2       │ 'outlet-cap-2' │ '0.600'         │ '3.00'         │ '1.81'       │ 0             │ null │
+└─────────┴────────────────┴─────────────────┴────────────────┴──────────────┴───────────────┴──────┘
+{"report":"verification/ranking-real.json","origin":"real","excluded":{"notYetAvailable":0},"engagement":{"available":false,"reason":"NO_CONSENTED_AGGREGATES","from":"2026-11-27","to":"2026-12-03","counts":null},"limitations":{"et":"Näidisandmete kvaliteedimõõdikud ei tõenda kasutajate paremat kaasatust. Kordustest vajab täpselt sama järjestusega salvestatud loendit. Koondloenduritest ei saa taastada artiklite klikke ega varasemaid valikuid.","en":"Fixture quality metrics do not establish engagement gains. Replay requires the exact ordered logged slate. Aggregate counters cannot reconstruct article clicks or historical candidate choices. Matched-slate rates are observational, not causal.","ru":"Показатели качества тестовых данных не доказывают роста вовлечённости. Для повтора нужен сохранённый список в точно таком же порядке. Из сводных счётчиков нельзя восстановить клики по статьям и прошлые варианты выбора."}}

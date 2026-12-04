@@ -1,0 +1,54 @@
+{
+  "capturedAt": "2026-12-04T09:25:39.675Z",
+  "version": [
+    {
+      "version": "3.46.0"
+    }
+  ],
+  "running": [
+    {
+      "name": "map-retention",
+      "status": "running",
+      "startedAt": "2026-12-04T09:24:33.066Z"
+    },
+    {
+      "name": "global-flights",
+      "status": "running",
+      "startedAt": "2026-12-04T09:23:34.504Z"
+    },
+    {
+      "name": "home-actions",
+      "status": "running",
+      "startedAt": "2026-12-04T09:22:35.788Z"
+    },
+    {
+      "name": "map-layers",
+      "status": "running",
+      "startedAt": "2026-12-04T09:16:52.885Z"
+    },
+    {
+      "name": "national-transit",
+      "status": "running",
+      "startedAt": "2026-12-04T09:16:52.879Z"
+    },
+    {
+      "name": "markets",
+      "status": "running",
+      "startedAt": "2026-12-04T09:16:52.356Z"
+    },
+    {
+      "name": "news",
+      "status": "running",
+      "startedAt": "2026-12-04T09:16:52.328Z"
+    }
+  ],
+  "health": [
+    {
+      "port": 3001,
+      "status": 200,
+      "database": "ok",
+      "ready": true,
+      "jobsEnabled": true
+    }
+  ]
+}

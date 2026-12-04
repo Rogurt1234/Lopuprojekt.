@@ -21,6 +21,8 @@ export type RankArticle = {
   firstSeenAt?: Date;
 };
 export type Suppression = { kind: string; value: string };
+export const RANKING_POLICY = 'outlet-cap-2' as const;
+export type RankingPolicy = 'source-cap-1' | typeof RANKING_POLICY;
 export function matchesSuppression(article: RankArticle, filters: readonly Suppression[]) {
   const text = normalizeTitle(`${article.title} ${article.summary}`);
   return filters.some((filter) =>
@@ -70,6 +72,7 @@ export function rankArticles<T extends RankArticle>(
     priority?: (article: T) => number;
     regionBalance?: number;
     limit?: number;
+    policy?: RankingPolicy;
   } = {},
 ) {
   const available = articles.filter(
@@ -156,6 +159,8 @@ export function rankArticles<T extends RankArticle>(
     seenClusters = new Set<string>(),
     seenUrls = new Set<string>(),
     duplicateIds = new Set<string>();
+  const diversityKey = (article: T) =>
+    options.policy === 'source-cap-1' ? article.sourceId : outletId(article.sourceId);
   while (candidates.length && selected.length < (options.limit ?? 5000)) {
     const eligible = ({ article }: (typeof candidates)[number]) => {
       if (
@@ -164,11 +169,11 @@ export function rankArticles<T extends RankArticle>(
       )
         return false;
       if (duplicateIds.has(article.id)) return false;
-      if (selected.length < 20 && (sourceCounts.get(article.sourceId) ?? 0) >= 3) return false;
+      if (selected.length < 20 && (sourceCounts.get(diversityKey(article)) ?? 0) >= 3) return false;
       if (
         selected.length >= 2 &&
-        selected.at(-1)!.sourceId === article.sourceId &&
-        selected.at(-2)!.sourceId === article.sourceId
+        diversityKey(selected.at(-1)!) === diversityKey(article) &&
+        diversityKey(selected.at(-2)!) === diversityKey(article)
       )
         return false;
       return (
@@ -209,7 +214,7 @@ export function rankArticles<T extends RankArticle>(
         nearDuplicate(article, candidate.article)
       )
         duplicateIds.add(candidate.article.id);
-    sourceCounts.set(article.sourceId, (sourceCounts.get(article.sourceId) ?? 0) + 1);
+    sourceCounts.set(diversityKey(article), (sourceCounts.get(diversityKey(article)) ?? 0) + 1);
     categoryCounts.set(article.category, (categoryCounts.get(article.category) ?? 0) + 1);
     topicCounts.set(
       article.topic ?? article.category,
@@ -228,6 +233,7 @@ export function rankingFingerprint(
   return createHash('sha256')
     .update(
       JSON.stringify({
+        policy: RANKING_POLICY,
         query,
         userId: userId ?? null,
         filters: [...filters].sort((a, b) => (a.kind + a.value).localeCompare(b.kind + b.value)),

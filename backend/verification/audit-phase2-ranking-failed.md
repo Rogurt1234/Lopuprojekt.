@@ -1,0 +1,117 @@
+# Real backend endpoint audit (phase2-ranking)
+
+| Endpoint | HTTP | Items | Newest item timestamp | Stale | ms | Zod | Result |
+|---|---:|---:|---|---|---:|---|---|
+| GET /health | 503 | 12 | — | — | 1245 | pass | FAIL · Real server; provenance checked in local database |
+| GET /api/v1/health | 503 | 12 | — | — | 1212 | pass | FAIL |
+| GET /health/ready | 503 | — | — | — | 751 | FAIL | FAIL |
+| GET /api/v1/dashboard | 503 | — | — | — | 4 | FAIL | FAIL |
+| GET /api/v1/map/basemap | 200 | — | — | false | 11 | pass | pass |
+| GET /api/v1/map/style.json | 200 | 3 | — | — | 9 | pass | pass |
+| GET /api/v1/map/world.pmtiles | 200 | — | — | — | 8 | pass | pass |
+| GET /api/v1/map/tiles/0/0/0.mvt | 200 | — | — | — | 13 | pass | pass |
+| GET /api/v1/news/sources | 503 | — | — | — | 3 | FAIL | FAIL |
+| GET /api/v1/cities | 503 | — | — | — | 2 | FAIL | FAIL |
+| GET /api/v1/catalog/i18n?language=ru | 503 | — | — | — | 2 | FAIL | FAIL |
+| GET /api/v1/news?limit=20 | 503 | — | — | — | 2 | FAIL | FAIL |
+| GET /api/v1/news?sort=latest&limit=20 | 503 | — | — | — | 1 | FAIL | FAIL |
+| GET /api/v1/weather?city=tallinn | 503 | — | — | — | 2 | FAIL | FAIL |
+| GET /api/v1/electricity?day=today | 503 | — | — | — | 4 | FAIL | FAIL |
+| GET /api/v1/electricity?day=tomorrow | 503 | — | — | — | 1 | FAIL | FAIL |
+| GET /api/v1/electricity/window?hours=3 | 503 | — | — | — | 1 | FAIL | FAIL |
+| GET /api/v1/markets?symbols=TAL1T,AAPL | 503 | — | — | — | 1 | FAIL | FAIL |
+| GET /api/v1/markets/search?q=apple | 503 | — | — | — | 1 | FAIL | FAIL |
+| GET /api/v1/markets/AAPL?range=1M | 503 | — | — | — | 2 | FAIL | FAIL |
+| GET /api/v1/currency | 503 | — | — | — | 2 | FAIL | FAIL |
+| GET /api/v1/nameday | 503 | — | — | — | 1 | FAIL | FAIL |
+| GET /api/v1/news/stories | 503 | — | — | — | 1 | FAIL | FAIL |
+| GET /api/v1/news/trending | 503 | — | — | — | 2 | FAIL | FAIL |
+| GET /api/v1/search?q=Eesti | 503 | — | — | — | 2 | FAIL | FAIL |
+| GET /api/v1/electricity/appliances | 503 | — | — | — | 1 | FAIL | FAIL |
+| GET /api/v1/electricity/cost?kwh=2&durationMinutes=90 | 503 | — | — | — | 2 | FAIL | FAIL |
+| GET /api/v1/electricity/stats?period=week | 503 | — | — | — | 2 | FAIL | FAIL |
+| GET /api/v1/currency/convert?from=EUR&to=USD&amount=100 | 503 | — | — | — | 1 | FAIL | FAIL |
+| GET /api/v1/currency/history?code=[redacted]&days=30 | 503 | — | — | — | 1 | FAIL | FAIL |
+| GET /api/v1/weather/compare?cities=tallinn,tartu | 503 | — | — | — | 1 | FAIL | FAIL |
+| GET /api/v1/transport/stops?q=Estonia | 503 | — | — | — | 1 | FAIL | FAIL |
+| GET /api/v1/transport/departures?stopId=1627 | 503 | — | — | — | 1 | FAIL | FAIL |
+| GET /api/v1/calendar/today | 503 | — | — | — | 1 | FAIL | FAIL |
+| GET /api/v1/push/key | 503 | — | — | — | 1 | FAIL | FAIL |
+| POST /api/v1/auth/register | 503 | — | — | — | 18 | FAIL | FAIL |
+| POST /api/v1/auth/login | 503 | — | — | — | 2 | FAIL | FAIL |
+| GET /api/v1/auth/me | 503 | — | — | — | 1 | FAIL | FAIL |
+| GET /api/v1/me/preferences | 503 | — | — | — | 2 | FAIL | FAIL |
+| PUT /api/v1/me/preferences | 503 | — | — | — | 2 | FAIL | FAIL |
+| POST /api/v1/me/saved | 503 | — | — | — | 2 | pass | FAIL |
+| GET /api/v1/me/saved | 503 | — | — | — | 1 | FAIL | FAIL |
+| DELETE /api/v1/me/saved/missing | 503 | — | — | — | 2 | pass | FAIL |
+| POST /api/v1/me/alerts | 503 | — | — | — | 3 | FAIL | FAIL |
+| GET /api/v1/me/alerts | 503 | — | — | — | 3 | FAIL | FAIL |
+| GET /api/v1/me/notifications | 503 | — | — | — | 6 | FAIL | FAIL |
+| PATCH /api/v1/me/notifications/missing | 503 | — | — | — | 2 | pass | FAIL · Expected 404: no matching day-ahead notification available |
+| DELETE /api/v1/me/alerts/missing | 503 | — | — | — | 2 | pass | FAIL |
+| POST /api/v1/me/push-subscriptions | 503 | — | — | — | 3 | pass | pass · Expected PUSH_DISABLED: outbound push is intentionally unconfigured |
+| DELETE /api/v1/me/push-subscriptions/audit-none | 503 | — | — | — | 6 | pass | FAIL |
+| POST /api/v1/me/portfolio | 503 | — | — | — | 2 | FAIL | FAIL |
+| GET /api/v1/me/portfolio | 503 | — | — | — | 2 | FAIL | FAIL |
+| PUT /api/v1/me/portfolio/missing | 503 | — | — | — | 2 | FAIL | FAIL |
+| DELETE /api/v1/me/portfolio/missing | 503 | — | — | — | 2 | pass | FAIL |
+| POST /api/v1/me/stops | 503 | — | — | — | 2 | pass | FAIL |
+| GET /api/v1/me/stops | 503 | — | — | — | 1 | FAIL | FAIL |
+| DELETE /api/v1/me/stops/1627 | 503 | — | — | — | 1 | pass | FAIL |
+| GET /api/v1/me/digest/today | 503 | — | — | — | 2 | FAIL | FAIL |
+| POST /api/v1/me/history | 503 | — | — | — | 2 | pass | FAIL |
+| GET /api/v1/me/history | 503 | — | — | — | 1 | FAIL | FAIL |
+| GET /api/v1/me/recommendations | 503 | — | — | — | 1 | FAIL | FAIL |
+| DELETE /api/v1/me/history | 503 | — | — | — | 1 | pass | FAIL |
+| POST /api/v1/me/news-filters | 503 | — | — | — | 2 | FAIL | FAIL |
+| GET /api/v1/me/news-filters | 503 | — | — | — | 1 | FAIL | FAIL |
+| DELETE /api/v1/me/news-filters/missing | 503 | — | — | — | 1 | pass | FAIL |
+| GET /api/v1/admin/jobs | 503 | — | — | — | 1 | FAIL | FAIL |
+| GET /api/v1/admin/status | 503 | — | — | — | 2 | FAIL | FAIL |
+| GET /api/v1/admin/dead-letters | 503 | — | — | — | 2 | FAIL | FAIL |
+| GET /live | 200 | — | — | — | 2 | pass | pass |
+| GET /ready | 503 | — | — | — | 1 | FAIL | FAIL |
+| GET /metrics | 403 | — | — | — | 1 | pass | FAIL |
+| GET /api/v1/admin/feeds | 503 | — | — | — | 1 | FAIL | FAIL |
+| GET /api/v1/layers | 200 | 11 | — | true | 2335 | pass | pass |
+| GET /api/v1/layers/earthquakes | 503 | — | — | — | 2 | FAIL | FAIL |
+| GET /api/v1/layers/natural | 503 | — | — | — | 1 | FAIL | FAIL |
+| GET /api/v1/layers/disasters | 503 | — | — | — | 1 | FAIL | FAIL |
+| GET /api/v1/layers/wildfires | 503 | — | — | — | 1 | FAIL | FAIL |
+| GET /api/v1/layers/news-events | 503 | — | — | — | 1 | FAIL | FAIL |
+| GET /api/v1/layers/conflict | 503 | — | — | — | 1 | FAIL | FAIL |
+| GET /api/v1/layers/weather-alerts | 503 | — | — | — | 1 | FAIL | FAIL |
+| GET /api/v1/layers/ships | 503 | — | — | — | 1 | FAIL | FAIL |
+| GET /api/v1/layers/cables | 503 | — | — | — | 1 | FAIL | FAIL |
+| GET /api/v1/layers/energy | 503 | — | — | — | 1 | FAIL | FAIL |
+| GET /api/v1/layers/flights?bbox=24,59,26,61 | 503 | — | — | — | 1 | FAIL | FAIL |
+| GET /api/v1/layers/earthquakes?bbox=20,50,32,66&from=2026-11-29&to=2026-12-01 | 503 | — | — | — | 1 | FAIL | FAIL |
+| GET /api/v1/baltic/interconnectors | 503 | — | — | — | 1 | FAIL | FAIL |
+| GET /api/v1/baltic/grid | 503 | — | — | — | 2 | FAIL | FAIL |
+| GET /api/v1/baltic/incidents | 503 | — | — | — | 2 | FAIL | FAIL |
+| GET /api/v1/baltic/ships | 503 | — | — | — | 1 | FAIL | FAIL |
+| GET /api/v1/countries/FI | 503 | — | — | — | 2 | FAIL | FAIL |
+| GET /api/v1/countries/EE | 503 | — | — | — | 1 | FAIL | FAIL |
+| GET /api/v1/countries/UA/timeline | 503 | — | — | — | 1 | FAIL | FAIL |
+| GET /api/v1/signals/central-banks | 503 | — | — | — | 1 | FAIL | FAIL |
+| GET /api/v1/transport/status | 503 | — | — | — | 2 | FAIL | FAIL |
+| GET /api/v1/transport/ferries | 503 | — | — | — | 1 | FAIL | FAIL |
+| GET /api/v1/transport/airport?direction=departures | 503 | — | — | — | 2 | FAIL | FAIL |
+| GET /api/v1/transport/airport?direction=arrivals | 503 | — | — | — | 1 | FAIL | FAIL |
+| GET /api/v1/transport/roads | 503 | — | — | — | 2 | FAIL | FAIL |
+| GET /api/v1/weather/radar | 503 | — | — | — | 2 | FAIL | FAIL |
+| GET /api/v1/weather/nowcast | 503 | — | — | — | 2 | FAIL | FAIL |
+| GET /api/v1/weather/nature | 503 | — | — | — | 1 | FAIL | FAIL |
+| GET /api/v1/calendar/holidays?language=ru | 503 | — | — | — | 1 | FAIL | FAIL |
+| GET /api/v1/signals/commodities | 503 | — | — | — | 1 | FAIL | FAIL |
+| GET /api/v1/signals/predictions | 503 | — | — | — | 2 | FAIL | FAIL |
+| GET /api/v1/signals/macro?region=ee | 503 | — | — | — | 1 | FAIL | FAIL |
+| GET /api/v1/signals/macro?region=eu | 503 | — | — | — | 1 | FAIL | FAIL |
+| GET /api/v1/timeline/summary?bucket=hour | 503 | — | — | — | 1 | FAIL | FAIL |
+| GET /api/v1/timeline/summary?bucket=day | 503 | — | — | — | 1 | FAIL | FAIL |
+| GET /api/v1/events?from=2026-11-29&to=2026-12-01 | 503 | — | — | — | 1 | FAIL | FAIL |
+| GET /api/v1/weather/radar | 503 | — | — | — | 1 | FAIL | FAIL |
+| AUDIT completion | 0 | — | — | — | 0 | FAIL | FAIL · Audit stopped before every contract operation was exercised. |
+
+Passed 7/111. Disabled outbound push and absent notification checks are explicitly labeled expected errors.

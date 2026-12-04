@@ -1,5 +1,7 @@
 # Hommik data and privacy operations
 
+Phase2.6 ranking diagnostics query current public news and last week’s pre-existing daily news aggregates only. No user/device/session dimension or private recommendation log is read or repurposed. Existing consent stays off unless explicitly enabled by its normal owner flow. Local evaluation manifests reject actor fields and reports contain aggregate metrics only. Missing historical candidate/exposure logs cannot produce article CTR; rates remain unavailable. This feature creates no new tracking table, raw history or personal export group.
+
 V24 adds a public official-publisher catalogue and optional true-only Article/source marker. Its60second cache contains only public authority definitions and operational source/fetch metadata, with no user, feedback, device, engagement or raw upstream error. A matching real status cache may survive reload failure for at most24hours; fixture row/payload origins are rejected in real mode, including tests. Global ingestion policy is checked outside the shared cache. No new personal export group or device action is introduced. Existing saved-news/account erasure behavior is unchanged.
 
 Extractive-cache snapshots also include the latest headline anchor, whether or not its own snippet is selected. Algorithm rss-mmr-2 uses direct headline cohesion instead of presenting unrelated developments from a broad cluster as one account; it returns insufficient text when evidence is inadequate. No generated linking claim, private data or external model is used.

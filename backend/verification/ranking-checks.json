@@ -1,0 +1,50 @@
+{
+  "capturedAt": "2026-12-04T09:33:14.243Z",
+  "contract": 24,
+  "newHttpOperations": 0,
+  "policy": "outlet-cap-2",
+  "tests": {
+    "sqlite": {
+      "passed": 103,
+      "files": 12
+    },
+    "postgresql": {
+      "passed": 102,
+      "skipped": 1,
+      "files": 12,
+      "overlap": true
+    }
+  },
+  "actualSQLiteLockRecovery": {
+    "samePrismaClient": true,
+    "committedDataPreserved": true
+  },
+  "typecheck": true,
+  "build": true,
+  "format": true,
+  "audit": {
+    "passed": 379,
+    "rows": 379,
+    "operations": 320,
+    "http500": 0
+  },
+  "frontend": {
+    "files": 162,
+    "acceptedSha256": "9b762b5e9a1fc0a1cef92b673d197fbb8f3365f65c28b551d11033a823f00b03",
+    "matchesAcceptedSnapshot": true,
+    "changed": []
+  },
+  "engagement": {
+    "available": false,
+    "reason": "NO_CONSENTED_AGGREGATES",
+    "from": "2026-11-27",
+    "to": "2026-12-03",
+    "counts": null
+  },
+  "limitations": [
+    "No real historical slate replay or measured engagement gain",
+    "Sparse source/topic pools can yield fewer and older items",
+    "Semantic story clustering remains an upstream limitation; extractive summaries fail closed on direct-headline mismatch",
+    "Initial live SQLite timeout audit remains preserved as failed; six-hour soak is still Phase11"
+  ]
+}

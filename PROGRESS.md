@@ -4,9 +4,13 @@ The10:40 Europe/Tallinn (08:40UTC) news job subsequently succeeded: the earlier 
 
 Updated: 4 December 2026, Europe/Tallinn. Branch: codex/night-run.
 
-## Current work — Phase2.6 ranking evaluation
+## Current checkpoint — Phase2.6 backend complete
 
-Phase2.5 committed asdedb480. Contract24 now records the offline manifest/report protocol and exact self-authored fixtures before implementation; no new HTTP endpoint/version is needed. Decision: compare newest-first and legacy/default caps using held-out quality fixtures, exclude unavailable future articles, and calculate engagement only for exact logged-slate matches. Existing opt-in aggregate taps cannot reconstruct historical candidate/slate exposure or article CTR; missing replay remains unavailable. Preserve the6h score formula; evaluate canonical-outlet caps instead of asserting click-through gains. No telemetry opt-in, raw actor log, account, frontend or delivery is created.
+Offline protocol/exact fixtures first adafd1d; strict bounded evaluation CLI compares newest-first, old per-feed caps and canonical-outlet caps. Default caps now combine language editions, correcting the observed4→3/top20 publisher loophole while preserving6h score weights. Policy fingerprints prevent mixed old cursors. [RANKING.md](RANKING.md) records fixture/real tables, fewer-item/older-item tradeoffs and semantic-clustering limits. Last week's real opt-in news aggregates and historical candidate/slate logs are absent: no CTR, QR/skip replay or engagement gain is invented, and no private recommendation log is repurposed. No new HTTP endpoint, provider, flag, agent/UI code or telemetry collection.
+
+A live audit exposed a stalled SQLite connection: failed7/111 is preserved. Separate-client write probes/Windows file-user inspection isolated the held file to the main Node process; a source-byte-preserving watcher reload restored writes. The initiating transaction remains unproven. Actual pending health/readiness work is now shared across deadlines, admin ticks cannot overlap, and SQLite reopens after repeated readiness failure with30s cooldown. A real external-lock test proves same-client recovery and committed-data preservation; no journal/file deletion, automatic WAL change or forced lease unlock. [Runtime report](backend/SQLITE_RECOVERY_NOTES.md).
+
+Accepted combined SQLite103/12 files, PostgreSQL102 passed/1 SQLite-only skip/12 files, type/build/format and final real audit379/379 across320 operations passed with0 HTTP500/schema failures. Both APIs real/ready, main jobs enabled and all162 frontend files unchanged. [Checks](backend/verification/ranking-checks.json), [complete audit](backend/verification/audit-phase2-ranking.md). No recipient delivery, playback, OTA or hardware action. Next: finish previously storage-blocked native Argos acceptance, then Phase2.7 classifier loop and the full Phase2 gate.
 
 ## Current checkpoint — Phase2.5 backend complete
 
@@ -140,7 +144,7 @@ Phase1 item2 is committed as f7f25d4. In item3, ordinary RSS repeats between fet
 
 - Incident completion: done, fully qualified at b3771c2; report/evidence committed as559bbc2.
 - Phase1 foundations: all nine items done; interrupted-job follow-up complete; full SQLite/PostgreSQL/E2E/real-audit phase gate passed.
-- Phase2: items1-5 backend complete (Argos native acceptance pending after storage recovery; hosted narration permission absent). Items6-7 and the full phase gate follow.
+- Phase2: items1-6 backend complete (Argos native acceptance pending after storage recovery; hosted narration permission absent). Item7 and the full phase gate follow.
 - Phases3-10: pending in the requested order.
 - Phase 11: pending after features, including the actual six-hour soak, broader performance/security/restore checks and documentation.
 - Backlog: pending after all phases. No speculative completion claims or placeholder implementations.

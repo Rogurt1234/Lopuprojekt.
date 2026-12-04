@@ -6112,7 +6112,7 @@
           "recovery": "correct"
         },
         "UPSTREAM_UNAVAILABLE": {
-          "httpStatuses": [503],
+          "httpStatuses": [502, 503],
           "meaning": "Data exceeded its response deadline; retry shortly.",
           "recovery": "wait"
         },

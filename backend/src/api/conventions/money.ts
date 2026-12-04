@@ -232,9 +232,24 @@ function convert(
   }
   return out;
 }
-export function monetaryModel(operation: string, original: z.ZodType) {
-  const schema = z.toJSONSchema(original, { target: 'draft-2020-12' }) as Schema,
-    entries = rules.filter((rule) => rule.operation === operation && rule.direction === 'response'),
+export function monetaryModel(operation: string, original: z.ZodType, containerPointer = '') {
+  let node: unknown = z.toJSONSchema(original, { target: 'draft-2020-12' });
+  for (const token of containerPointer.split('/').slice(1))
+    node =
+      object(node) || Array.isArray(node)
+        ? Reflect.get(node, token.replaceAll('~1', '/').replaceAll('~0', '~'))
+        : undefined;
+  if (!object(node) || (containerPointer && node.type !== 'object' && node.type !== 'array'))
+    throw new Error('Invalid monetary container: ' + operation + containerPointer);
+  const schema = node,
+    entries = rules
+      .filter(
+        (rule) =>
+          rule.operation === operation &&
+          rule.direction === 'response' &&
+          rule.pointer.startsWith(containerPointer + '/'),
+      )
+      .map((rule) => ({ ...rule, pointer: rule.pointer.slice(containerPointer.length) })),
     map = new Map(entries.map((rule) => [rule.pointer, rule])),
     jsonSchema = convertSchema(schema, map);
   return {

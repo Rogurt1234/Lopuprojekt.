@@ -1,5 +1,6 @@
 import createFetchClient, { type Client } from 'openapi-fetch';
 import type { paths, components } from './schema.generated.js';
+import type { WirePaths } from './transport-types.js';
 import { httpErrors, isServerErrorCode, type ServerErrorInfo } from './error-codes.generated.js';
 
 export class HommikApiError extends Error {
@@ -98,8 +99,8 @@ export class HommikClient {
   private readonly references = new WeakMap<object, string>();
   private rejected = false;
   private principal: string | null | undefined;
-  private transport: Client<paths, 'application/json'>;
-  private canonicalTransport: Client<paths, 'application/vnd.hommik.v2+json'>;
+  private transport: Client<WirePaths<paths>, 'application/json'>;
+  private canonicalTransport: Client<WirePaths<paths>, 'application/vnd.hommik.v2+json'>;
   constructor(private readonly options: ClientOptions = {}) {
     this.baseUrl = (options.baseUrl ?? '').replace(/\/$/, '');
     this.transport = this.makeTransport('application/json', options.headers);
@@ -109,7 +110,7 @@ export class HommikClient {
     media: Media,
     headers?: HeadersInit,
   ) {
-    const transport = createFetchClient<paths, Media>({
+    const transport = createFetchClient<WirePaths<paths>, Media>({
       baseUrl: this.baseUrl,
       credentials: 'include',
       headers: new Headers(headers),

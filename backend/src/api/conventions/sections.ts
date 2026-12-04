@@ -2,17 +2,24 @@ import { z } from 'zod';
 import type { Endpoint } from '../schemas.js';
 import type { Model } from './pages.js';
 import specification from './sections.json' with { type: 'json' };
+import preview from './preview-sections.json' with { type: 'json' };
 import { serverErrorCodeSchema } from './error-catalog.js';
 import { logger } from '../../logger.js';
 
 const binding = z.union([
   z.object({ operation: z.string() }).strict(),
-  z.object({ path: z.string().startsWith('/') }).strict(),
+  z
+    .object({
+      path: z.string().startsWith('/'),
+      enabledFeature: z.string().optional(),
+      availablePath: z.string().startsWith('/').optional(),
+    })
+    .strict(),
   z.object({ rootPage: z.literal(true) }).strict(),
 ]);
 const policies = z
   .record(z.string(), z.record(z.string(), binding))
-  .parse(specification.operations);
+  .parse({ ...specification.operations, [preview.operation]: preview.sections });
 const unavailable = new Set(z.array(serverErrorCodeSchema).parse(specification.unavailableCodes));
 const errorSchema = z.object({ code: z.string().min(1).max(100), message: z.string() }).strict();
 const nativeError = z.object({ code: serverErrorCodeSchema, message: z.string() }).strict();
@@ -145,20 +152,43 @@ export function typedSectionModel(
         Object.entries(models).map(([field, model]) => {
           const source = sourceSections[field];
           if (!object(source)) return [field, invalid()];
+          const rule = policy[field]!;
+          if (
+            'path' in rule &&
+            rule.enabledFeature &&
+            Array.isArray(converted.enabled) &&
+            !converted.enabled.includes(rule.enabledFeature)
+          )
+            return [
+              field,
+              {
+                status: 'unavailable',
+                error: { code: 'FEATURE_DISABLED', message: 'This feature is disabled.' },
+              },
+            ];
+          const missingPreview =
+            'path' in rule &&
+            rule.enabledFeature &&
+            (valueAt(converted, rule.path) == null ||
+              (rule.availablePath && valueAt(converted, rule.availablePath) === false));
           if (source.status === 'error') {
             const error = nativeError.safeParse(source.error);
             return [
               field,
               error.success
                 ? {
-                    status: unavailable.has(error.data.code) ? 'unavailable' : 'error',
+                    status:
+                      unavailable.has(error.data.code) ||
+                      (missingPreview && error.data.code === 'UPSTREAM_UNAVAILABLE')
+                        ? 'unavailable'
+                        : 'error',
                     error: error.data,
                   }
                 : invalid(),
             ];
           }
           if (source.status !== 'ok' && source.status !== 'stale') return [field, invalid()];
-          if (source.data === null)
+          if (source.data === null || missingPreview)
             return [
               field,
               {

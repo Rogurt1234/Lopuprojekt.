@@ -14,6 +14,7 @@ import {
   getApiV1TransportFerriesV2,
   type GetApiV1DashboardV2Response,
   type GetApiV1CountriesByIso2V2Response,
+  type PostApiV1OnboardingPreviewV2Response,
   getApiV1AuthMe,
   getApiV1CountriesByIso2,
   postApiV1AuthLogin,
@@ -28,6 +29,11 @@ import {
 import type { HommikClient } from '../src/client.js';
 import type { HommikStream, StreamEvents } from '../src/stream.js';
 declare const client: HommikClient;
+type PreviewWeather = NonNullable<PostApiV1OnboardingPreviewV2Response['data']['weather']>;
+type PreviewQuotes = NonNullable<PostApiV1OnboardingPreviewV2Response['data']['markets']>;
+expectTypeOf<PreviewWeather['current']['tempC']>().toEqualTypeOf<number>();
+expectTypeOf<PreviewQuotes[number]['price']['amount']>().toEqualTypeOf<number>();
+expectTypeOf<PreviewQuotes[number]['price']['incVat']>().toEqualTypeOf<null>();
 declare const dashboard: GetApiV1DashboardV2Response;
 const electricitySection = dashboard.data.sections.electricity;
 if (electricitySection.status === 'ok' || electricitySection.status === 'stale') {

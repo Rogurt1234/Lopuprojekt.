@@ -5677,24 +5677,39 @@
       "data": {
         "sections": {
           "news": {
-            "status": "ok",
-            "data": null
+            "status": "unavailable",
+            "error": {
+              "code": "FEATURE_DISABLED",
+              "message": "This feature is disabled."
+            }
           },
           "weather": {
-            "status": "ok",
-            "data": null
+            "status": "unavailable",
+            "error": {
+              "code": "FEATURE_DISABLED",
+              "message": "This feature is disabled."
+            }
           },
           "electricity": {
-            "status": "ok",
-            "data": null
+            "status": "unavailable",
+            "error": {
+              "code": "FEATURE_DISABLED",
+              "message": "This feature is disabled."
+            }
           },
           "markets": {
-            "status": "ok",
-            "data": null
+            "status": "unavailable",
+            "error": {
+              "code": "FEATURE_DISABLED",
+              "message": "This feature is disabled."
+            }
           },
           "currency": {
-            "status": "ok",
-            "data": null
+            "status": "unavailable",
+            "error": {
+              "code": "FEATURE_DISABLED",
+              "message": "This feature is disabled."
+            }
           }
         },
         "news": {

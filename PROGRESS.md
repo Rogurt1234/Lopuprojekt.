@@ -2,6 +2,10 @@
 
 Updated: 4 December 2026, Europe/Tallinn. Branch: codex/night-run.
 
+## Current work — Phase2.4 extractive summaries
+
+Coverage implementation/report committed as5ff4f51 after storage recovery; fresh SQLite74/4 and rebuild passed. Contract23 and exact fixtures are specified before implementation. Decision: deterministic TF-IDF/MMR over unchanged complete RSS sentences,2–3 distinct canonical outlets, explicit insufficient-text states, source offsets/links, bounded fair candidate sampling, strict current-content/origin/curation cache guards and generation-fenced agent7.2.9 transport. No model or new source is required. Native Argos acceptance can now be revisited with available storage; hosted narration still requires operator permission. No UI or outbound delivery is authorized.
+
 ## Current checkpoint — Phase2.3 backend complete
 
 Storage blocker resolved on4December: the owner freed space; about17.3GB is available. The previously blocked coverage report/checks were recovered, and the unchanged implementation passed a fresh74-test SQLite run and production rebuild. Earlier PostgreSQL/device/type/format/audit results below remain valid; no endpoint code changed during recovery. Native Argos installation/acceptance can now be revisited after the coverage commit. Rejected cleanup targets remain intact.

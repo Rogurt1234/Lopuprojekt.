@@ -1,4 +1,41 @@
-# Hommik API contract v22
+# Hommik API contract v23
+
+## Phase2.4: source-linked multi-outlet extractive summaries (specified first)
+
+Existing Article/event/coverage/digest/export shapes are unchanged. This API selects2–3 unchanged sentences from already-stored RSS summaries for story clusters covered by at least3 canonical outlets. It never writes generated prose, translates sentences, fetches publisher bodies or calls a model/provider. Original language and article links remain visible. Canonical outlet/URL eligibility matches v22 coverage, including merge aliases, matching real/fixture origins and global curation.
+
+| Method/path                     | Strict input/auth                                              | Exact response                                                                                |
+| ------------------------------- | -------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| GET /news/stories/:id/summary   | public; no query                                               | StorySummaryResponse; missing/hidden/wrong-origin404 SUMMARY_NOT_FOUND                        |
+| POST /devices/:id/story-summary | paired bearer + captured X-Hommik-Generation; {storyId:string} | StorySummaryResponse plus {generation:integer>=0}; before/after transactional ownership fence |
+
+```ts
+SummarySentence = {
+ articleId:string,outletId:string,sourceId:string,sourceName:string,url:string,
+ language:string|null,publishedAt:ISO8601,text:string,start:integer>=0,end:integer>0
+};
+StorySummaryResponse = {
+ storyId:string,title:string,mode:"extractive",algorithm:"rss-mmr-1",
+ outletCount:integer,candidateOutlets:integer,selectedOutlets:integer,
+ sentences:SummarySentence[],text:string,available:boolean,
+ reason:null|"INSUFFICIENT_OUTLETS"|"INSUFFICIENT_SOURCE_TEXT",
+ selectionTruncated:boolean,notice:Text3,updatedAt:ISO8601,stale:boolean
+};
+```
+
+Each text is an exact substring of its current stored Article.summary: start/end are JavaScript UTF-16 offsets, end exclusive. No punctuation, prefix, ellipsis, translation or inferred fact is added. Sentences retain their source language; Text3 localizes the explanation/notice only. Root text is exactly sentences.map(text).join(" "), in publication/article-id/offset order. URLs are original validated HTTP(S) links. Root title is the latest eligible article title, as in coverage. No source/party reliability, independence or political score is exposed.
+
+outletCount counts eligible distinct canonical outlets, even if some have no usable summary. candidateOutlets counts outlets with at least one usable complete RSS sentence. available:true requires at least3 cluster outlets and2–3 selected sentences from distinct outlets; selectedOutlets equals the sentence count. With fewer3 cluster outlets, return200/available:false/INSUFFICIENT_OUTLETS. With insufficient usable/non-redundant text from at least2 outlets, return200/available:false/INSUFFICIENT_SOURCE_TEXT. Both unavailable states have selectedOutlets:0, sentences:[], text:"". The API never invents a fallback multi-source summary.
+
+Selection uses deterministic language-aware sentence boundaries, et/en/ru stopword removal, TF-IDF vectors and maximal marginal relevance (lambda0.7). The relevance centroid gives equal weight to outlets; one canonical outlet contributes at most one selected sentence. Near-duplicate sentences are excluded. This is lexical redundancy reduction, not multilingual semantic understanding or factual verification; cross-language paraphrases can repeat facts. Text is quoted from RSS, whose claims can be wrong or incomplete. Complete sentences are40–500characters with at least6 word/number tokens; obvious read-more/subscription boilerplate, markup and ellipsis-truncated endings are omitted. No body text is retrieved.
+
+At most5000 eligible stored candidate articles/100 outlets are processed; excess returns503 SUMMARY_CAPACITY_BOUND, never misleading totals. Sentence selection retains at most20 usable sentences per outlet (newest article first, then original sentence order), then a round-robin pool of at most400 across outlets. selectionTruncated:true states when either candidate bound dropped usable text; it never changes outletCount. Deterministic MMR ties use publication time/article id/offset. All final quotes remain2–3 original sentences from distinct canonical outlets.
+
+New data.summaries flag (47 keys total) and data.news gate fresh/stale reads and paired calls. Cache freshness60seconds, failed-reload real fallback at most7days. Cache keys include origin and algorithm version; payload snapshots hash selected article text/metadata. Current origin, story/curation, every contributing eligible article id and all selected summary hashes are rechecked before either fresh/stale reply. Changed/hidden/moved source text invalidates the cached selection; an unsafe fallback is503 SUMMARY_SOURCES_CHANGED or SUMMARY_UNAVAILABLE. A database outage is503. No fixtures enter real mode, even in a shared test database. Personal feed suppressions do not rewrite these public source facts, and no actor/saved/engagement fields enter the content cache.
+
+The paired route and agent7.2.9 own-device POST proxy are online-only. The caller supplies the generation captured when the view was composed; checks run before and after work, including failed work. An old response cannot expose or purge a later pairing. No broader account/news scope, UI code, external key, runtime provider, migration or personal export group is added.
+
+Exact pre-implementation examples: backend/src/mocks/data/v23-summary.json (available/device/insufficient-outlets/insufficient-text/stale plus the self-authored source summaries and request). The explicit mock loader seeds fixture-summary-story; real mode rejects the loader. No new external data source or licence is introduced: existing publisher/RSS content rights still apply, and extraction does not grant redistribution rights. Source labels and original URLs must be retained. FRONTEND-TODO.md describes the story/device presentation.
 
 ## Phase2.3: factual story coverage comparison (specified first)
 

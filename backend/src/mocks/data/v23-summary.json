@@ -1,0 +1,254 @@
+{
+  "summary": {
+    "storyId": "fixture-summary-story",
+    "title": "Терминал открыт после проверки",
+    "mode": "extractive",
+    "algorithm": "rss-mmr-1",
+    "outletCount": 3,
+    "candidateOutlets": 3,
+    "selectedOutlets": 3,
+    "sentences": [
+      {
+        "articleId": "fixture-summary-a",
+        "outletId": "fixture-summary-a",
+        "sourceId": "fixture-summary-a",
+        "sourceName": "Näidisväljaanne A",
+        "url": "https://example.invalid/summary-0",
+        "language": "et",
+        "publishedAt": "2026-12-04T08:00:00.000Z",
+        "text": "Sadama reisiterminal avati reedel pärast hommikust ohutuskontrolli.",
+        "start": 0,
+        "end": 67
+      },
+      {
+        "articleId": "fixture-summary-b",
+        "outletId": "fixture-summary-b",
+        "sourceId": "fixture-summary-b",
+        "sourceName": "Example outlet B",
+        "url": "https://example.invalid/summary-1",
+        "language": "en",
+        "publishedAt": "2026-12-04T08:01:00.000Z",
+        "text": "Ferry services resumed on Friday after the harbour safety inspection.",
+        "start": 0,
+        "end": 69
+      },
+      {
+        "articleId": "fixture-summary-c",
+        "outletId": "fixture-summary-c",
+        "sourceId": "fixture-summary-c",
+        "sourceName": "Пример издания В",
+        "url": "https://example.invalid/summary-2",
+        "language": "ru",
+        "publishedAt": "2026-12-04T08:02:00.000Z",
+        "text": "Порт открыл пассажирский терминал в пятницу после проверки безопасности.",
+        "start": 0,
+        "end": 72
+      }
+    ],
+    "text": "Sadama reisiterminal avati reedel pärast hommikust ohutuskontrolli. Ferry services resumed on Friday after the harbour safety inspection. Порт открыл пассажирский терминал в пятницу после проверки безопасности.",
+    "available": true,
+    "reason": null,
+    "selectionTruncated": false,
+    "notice": {
+      "et": "Valik koosneb muutmata RSS-lausetest. Allikad võivad eksida; eri keelte kordusi ei pruugi leksikaalne meetod tuvastada. Loe seotud originaale.",
+      "en": "This selection contains unchanged RSS sentences. Sources can be mistaken; lexical selection may miss repetition across languages. Read the linked originals.",
+      "ru": "Подборка состоит из неизменённых предложений RSS. Источники могут ошибаться; лексический метод может не выявить повторы на разных языках. Читайте оригиналы по ссылкам."
+    },
+    "updatedAt": "2026-12-04T08:10:00.000Z",
+    "stale": false
+  },
+  "device": {
+    "storyId": "fixture-summary-story",
+    "title": "Терминал открыт после проверки",
+    "mode": "extractive",
+    "algorithm": "rss-mmr-1",
+    "outletCount": 3,
+    "candidateOutlets": 3,
+    "selectedOutlets": 3,
+    "sentences": [
+      {
+        "articleId": "fixture-summary-a",
+        "outletId": "fixture-summary-a",
+        "sourceId": "fixture-summary-a",
+        "sourceName": "Näidisväljaanne A",
+        "url": "https://example.invalid/summary-0",
+        "language": "et",
+        "publishedAt": "2026-12-04T08:00:00.000Z",
+        "text": "Sadama reisiterminal avati reedel pärast hommikust ohutuskontrolli.",
+        "start": 0,
+        "end": 67
+      },
+      {
+        "articleId": "fixture-summary-b",
+        "outletId": "fixture-summary-b",
+        "sourceId": "fixture-summary-b",
+        "sourceName": "Example outlet B",
+        "url": "https://example.invalid/summary-1",
+        "language": "en",
+        "publishedAt": "2026-12-04T08:01:00.000Z",
+        "text": "Ferry services resumed on Friday after the harbour safety inspection.",
+        "start": 0,
+        "end": 69
+      },
+      {
+        "articleId": "fixture-summary-c",
+        "outletId": "fixture-summary-c",
+        "sourceId": "fixture-summary-c",
+        "sourceName": "Пример издания В",
+        "url": "https://example.invalid/summary-2",
+        "language": "ru",
+        "publishedAt": "2026-12-04T08:02:00.000Z",
+        "text": "Порт открыл пассажирский терминал в пятницу после проверки безопасности.",
+        "start": 0,
+        "end": 72
+      }
+    ],
+    "text": "Sadama reisiterminal avati reedel pärast hommikust ohutuskontrolli. Ferry services resumed on Friday after the harbour safety inspection. Порт открыл пассажирский терминал в пятницу после проверки безопасности.",
+    "available": true,
+    "reason": null,
+    "selectionTruncated": false,
+    "notice": {
+      "et": "Valik koosneb muutmata RSS-lausetest. Allikad võivad eksida; eri keelte kordusi ei pruugi leksikaalne meetod tuvastada. Loe seotud originaale.",
+      "en": "This selection contains unchanged RSS sentences. Sources can be mistaken; lexical selection may miss repetition across languages. Read the linked originals.",
+      "ru": "Подборка состоит из неизменённых предложений RSS. Источники могут ошибаться; лексический метод может не выявить повторы на разных языках. Читайте оригиналы по ссылкам."
+    },
+    "updatedAt": "2026-12-04T08:10:00.000Z",
+    "stale": false,
+    "generation": 1
+  },
+  "input": {
+    "storyId": "fixture-summary-story"
+  },
+  "insufficientOutlets": {
+    "storyId": "fixture-summary-story",
+    "title": "Терминал открыт после проверки",
+    "mode": "extractive",
+    "algorithm": "rss-mmr-1",
+    "outletCount": 2,
+    "candidateOutlets": 2,
+    "selectedOutlets": 0,
+    "sentences": [],
+    "text": "",
+    "available": false,
+    "reason": "INSUFFICIENT_OUTLETS",
+    "selectionTruncated": false,
+    "notice": {
+      "et": "Valik koosneb muutmata RSS-lausetest. Allikad võivad eksida; eri keelte kordusi ei pruugi leksikaalne meetod tuvastada. Loe seotud originaale.",
+      "en": "This selection contains unchanged RSS sentences. Sources can be mistaken; lexical selection may miss repetition across languages. Read the linked originals.",
+      "ru": "Подборка состоит из неизменённых предложений RSS. Источники могут ошибаться; лексический метод может не выявить повторы на разных языках. Читайте оригиналы по ссылкам."
+    },
+    "updatedAt": "2026-12-04T08:10:00.000Z",
+    "stale": false
+  },
+  "insufficientText": {
+    "storyId": "fixture-summary-story",
+    "title": "Терминал открыт после проверки",
+    "mode": "extractive",
+    "algorithm": "rss-mmr-1",
+    "outletCount": 3,
+    "candidateOutlets": 1,
+    "selectedOutlets": 0,
+    "sentences": [],
+    "text": "",
+    "available": false,
+    "reason": "INSUFFICIENT_SOURCE_TEXT",
+    "selectionTruncated": false,
+    "notice": {
+      "et": "Valik koosneb muutmata RSS-lausetest. Allikad võivad eksida; eri keelte kordusi ei pruugi leksikaalne meetod tuvastada. Loe seotud originaale.",
+      "en": "This selection contains unchanged RSS sentences. Sources can be mistaken; lexical selection may miss repetition across languages. Read the linked originals.",
+      "ru": "Подборка состоит из неизменённых предложений RSS. Источники могут ошибаться; лексический метод может не выявить повторы на разных языках. Читайте оригиналы по ссылкам."
+    },
+    "updatedAt": "2026-12-04T08:10:00.000Z",
+    "stale": false
+  },
+  "stale": {
+    "storyId": "fixture-summary-story",
+    "title": "Терминал открыт после проверки",
+    "mode": "extractive",
+    "algorithm": "rss-mmr-1",
+    "outletCount": 3,
+    "candidateOutlets": 3,
+    "selectedOutlets": 3,
+    "sentences": [
+      {
+        "articleId": "fixture-summary-a",
+        "outletId": "fixture-summary-a",
+        "sourceId": "fixture-summary-a",
+        "sourceName": "Näidisväljaanne A",
+        "url": "https://example.invalid/summary-0",
+        "language": "et",
+        "publishedAt": "2026-12-04T08:00:00.000Z",
+        "text": "Sadama reisiterminal avati reedel pärast hommikust ohutuskontrolli.",
+        "start": 0,
+        "end": 67
+      },
+      {
+        "articleId": "fixture-summary-b",
+        "outletId": "fixture-summary-b",
+        "sourceId": "fixture-summary-b",
+        "sourceName": "Example outlet B",
+        "url": "https://example.invalid/summary-1",
+        "language": "en",
+        "publishedAt": "2026-12-04T08:01:00.000Z",
+        "text": "Ferry services resumed on Friday after the harbour safety inspection.",
+        "start": 0,
+        "end": 69
+      },
+      {
+        "articleId": "fixture-summary-c",
+        "outletId": "fixture-summary-c",
+        "sourceId": "fixture-summary-c",
+        "sourceName": "Пример издания В",
+        "url": "https://example.invalid/summary-2",
+        "language": "ru",
+        "publishedAt": "2026-12-04T08:02:00.000Z",
+        "text": "Порт открыл пассажирский терминал в пятницу после проверки безопасности.",
+        "start": 0,
+        "end": 72
+      }
+    ],
+    "text": "Sadama reisiterminal avati reedel pärast hommikust ohutuskontrolli. Ferry services resumed on Friday after the harbour safety inspection. Порт открыл пассажирский терминал в пятницу после проверки безопасности.",
+    "available": true,
+    "reason": null,
+    "selectionTruncated": false,
+    "notice": {
+      "et": "Valik koosneb muutmata RSS-lausetest. Allikad võivad eksida; eri keelte kordusi ei pruugi leksikaalne meetod tuvastada. Loe seotud originaale.",
+      "en": "This selection contains unchanged RSS sentences. Sources can be mistaken; lexical selection may miss repetition across languages. Read the linked originals.",
+      "ru": "Подборка состоит из неизменённых предложений RSS. Источники могут ошибаться; лексический метод может не выявить повторы на разных языках. Читайте оригиналы по ссылкам."
+    },
+    "updatedAt": "2026-12-04T08:10:00.000Z",
+    "stale": true
+  },
+  "articles": [
+    {
+      "id": "fixture-summary-a",
+      "sourceId": "fixture-summary-a",
+      "sourceName": "Näidisväljaanne A",
+      "language": "et",
+      "title": "Reisiterminal avati pärast kontrolli",
+      "url": "https://example.invalid/summary-0",
+      "publishedAt": "2026-12-04T08:00:00.000Z",
+      "summary": "Sadama reisiterminal avati reedel pärast hommikust ohutuskontrolli."
+    },
+    {
+      "id": "fixture-summary-b",
+      "sourceId": "fixture-summary-b",
+      "sourceName": "Example outlet B",
+      "language": "en",
+      "title": "Ferries resume after inspection",
+      "url": "https://example.invalid/summary-1",
+      "publishedAt": "2026-12-04T08:01:00.000Z",
+      "summary": "Ferry services resumed on Friday after the harbour safety inspection."
+    },
+    {
+      "id": "fixture-summary-c",
+      "sourceId": "fixture-summary-c",
+      "sourceName": "Пример издания В",
+      "language": "ru",
+      "title": "Терминал открыт после проверки",
+      "url": "https://example.invalid/summary-2",
+      "publishedAt": "2026-12-04T08:02:00.000Z",
+      "summary": "Порт открыл пассажирский терминал в пятницу после проверки безопасности."
+    }
+  ]
+}

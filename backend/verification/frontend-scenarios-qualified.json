@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-04T22:44:39.884Z",
+  "implementation": "c7ab5bd",
+  "contractVersion": 30,
+  "sqlite": {
+    "passed": 6981,
+    "skipped": 1,
+    "files": 17
+  },
+  "postgresql": {
+    "passed": 6982,
+    "skipped": 0,
+    "files": 17
+  },
+  "sdk": {
+    "passed": 54,
+    "files": 10
+  },
+  "realAudit": {
+    "passed": 389,
+    "failed": 0,
+    "operations": 324
+  },
+  "fullHttpScenarioMatrix": "pending Phase2.6",
+  "artifacts": {
+    "frontend-scenario-sqlite-gate.log": {
+      "bytes": 6063,
+      "sha256": "1af85845a0f0dff550b8cb1fff9fa8f556c6368075d07a366c0af2af03256e1e"
+    },
+    "frontend-scenario-postgres-gate.log": {
+      "bytes": 5584,
+      "sha256": "8e666fe8d71e858860ad807bcdb483d2038053e6bbdc95f54c963c61e6812f97"
+    },
+    "frontend-scenario-sdk-tests.log": {
+      "bytes": 359,
+      "sha256": "a8282a5a75f72d5fc0b9878b39ebe981fbbdbfc3fedc42ee445af862bb290814"
+    },
+    "frontend-scenario-qualified-typecheck.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "frontend-scenario-compiled-build.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "frontend-scenario-sdk-build.log": {
+      "bytes": 129,
+      "sha256": "aeab866232e47879f8ae30db1090793df05a1c4ef855f9a6aac8d1f4e601e0de"
+    },
+    "frontend-scenario-sdk-drift.log": {
+      "bytes": 399,
+      "sha256": "df3dcba29918a524061c38131a2b05992d8efc84141518bbea8cfb6c286f671b"
+    },
+    "frontend-scenario-route-coverage.log": {
+      "bytes": 85,
+      "sha256": "62c936f24bd32b36bd79c03af405f294a361021cdd9a2346f8b038d3a08c15c8"
+    },
+    "frontend-scenario-format.log": {
+      "bytes": 520,
+      "sha256": "7a9f1211e98e73d62bf1e973b6b506ce1a96b72f70852e4d7e862feae7e33554"
+    },
+    "frontend-scenario-localization.log": {
+      "bytes": 187,
+      "sha256": "896ea34f55b6845cc88e26039228e16c04abf92d06e891fde00f5c32787470f4"
+    },
+    "audit-frontend-scenarios-real.json": {
+      "bytes": 106410,
+      "sha256": "29f36935945479dd1a732c6d3d7f79dab1135168feed69ac2ee052bacd4a0ca2"
+    },
+    "audit-frontend-scenarios-real.md": {
+      "bytes": 46355,
+      "sha256": "bae2614a1f93714ea3c14cefe6c28eb4ada6347a848b439f79bcc5246b1055a0"
+    }
+  }
+}

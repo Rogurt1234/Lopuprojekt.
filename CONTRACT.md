@@ -1,5 +1,7 @@
 # Hommik API contract v25
 
+Operational correction: ranked-news invalidation uses a transactionally updated, matching-origin shared revision token instead of updating every stored ranking row. Feed ingestion, clustering and curation advance it inside their existing transactions; ranked fingerprints/cursors include the token. This removes PostgreSQL bulk-update lock cycles while preserving immediate CURSOR_EXPIRED behavior after a committed news change. Rolled-back changes do not advance the revision. Existing JSON shapes, source/topic filters, ranking weights, chronological cursors and endpoint set are unchanged; old ranked cursors refresh through the existing400 flow. The control cache contains no user ids or article text and is never read across real/mock origins.
+
 ## Phase2.7: reviewed-feedback classifier loop (specified first)
 
 Three new admin-only endpoints use the existing verified-admin authentication, audited write queue, JSON error envelope and updatedAt/stale metadata. No Article, device, digest, saved-news or privacy-export response shape changes. No frontend or agent code is added.

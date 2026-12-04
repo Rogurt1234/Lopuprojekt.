@@ -1,5 +1,30 @@
 # Hommik API contract v30
 
+## Mock contract audit (specified before implementation)
+
+The ordinary `scripts/audit.ts` remains a real-mode audit by default and refuses
+fixture databases. Its additive `--mode=mock` is accepted only with
+`NODE_ENV=test`, `MOCK_MODE=true` and a matching hash-bound
+`TEST_DATABASE_ISOLATED`; server health must independently report mock mode.
+It is not a switch for auditing an arbitrary live/demo database. Optional
+`--scenario=<DevelopmentScenario>` exercises one state through the existing
+authorized workflows. Mutations receive that header without bypassing their
+ordinary validation or repeating writes. Read setup uses the ordinary snapshot
+to obtain real ids/cursors, then checks the selected state in native/canonical
+companion requests. Genuine errors and declared unsupported combinations remain
+authoritative; simulated upstream errors apply only after a successful read.
+SSE checks typed frames or the explicitly empty comment-only connection state.
+
+`npm run audit:scenarios` owns a fresh isolated database and loopback HTTP app,
+seeds the actual demo/fixture producers and runs these workflows for all eleven
+states. Each state gets a new HTTP app/rate-limit context, with the same API and
+service modules used by `dev:mock`. The test harness does not enable physical
+devices, outbound mail/push, provider writes or live ingestion. Reports retain
+the endpoint/status/count/newest/stale/latency/schema table, mode, scenario and
+representation. Failed and partial runs remain failures. This verifies HTTP
+contract parity; the separate clean-checkout `dev:mock`/browser rehearsal remains
+the Phase 4 acceptance gate. No endpoint or response shape changes.
+
 ## Development fleet simulator (specified before implementation)
 
 This local CLI uses the existing device API; no endpoint/DTO changes. From

@@ -212,7 +212,7 @@ export function createOpenApiDocument(
   };
   return {
     openapi: '3.1.0',
-    info: { title: 'Hommik API', version: '21.0.0' },
+    info: { title: 'Hommik API', version: '22.0.0' },
     servers: [{ url: '/' }],
     components: {
       schemas: { Error: jsonSchema(errorResponseSchema) },

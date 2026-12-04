@@ -1,0 +1,56 @@
+{
+  "capturedAt": "2026-12-04T05:06:03.602Z",
+  "health": [
+    {
+      "port": 3001,
+      "status": 200,
+      "mode": "real",
+      "database": "ok",
+      "ready": true,
+      "jobsEnabled": true
+    },
+    {
+      "port": 3002,
+      "status": 200,
+      "mode": "real",
+      "database": "ok",
+      "ready": true,
+      "jobsEnabled": false
+    }
+  ],
+  "flags": 46,
+  "frontend": {
+    "files": 162,
+    "matchesAcceptedSnapshot": true
+  },
+  "jobs": [
+    {
+      "name": "news",
+      "status": "success",
+      "startedAt": "2026-12-04T05:00:00.257Z",
+      "finishedAt": "2026-12-04T05:00:08.986Z",
+      "error": null
+    },
+    {
+      "name": "narration",
+      "status": "success",
+      "startedAt": "2026-12-04T05:06:00.165Z",
+      "finishedAt": "2026-12-04T05:06:00.905Z",
+      "error": null
+    },
+    {
+      "name": "narration-cleanup",
+      "status": "success",
+      "startedAt": "2026-12-04T05:00:00.267Z",
+      "finishedAt": "2026-12-04T05:00:01.438Z",
+      "error": null
+    }
+  ],
+  "counts": {
+    "realCoverageCache": 1,
+    "realExperiments": 0,
+    "realReleases": 0,
+    "realPushSubscriptions": 0
+  },
+  "note": "Real stored coverage only. No UI, migration, account creation at providers, delivery, playback, OTA or hardware action. Audit temporary account/device data is cleaned up by its own helper."
+}

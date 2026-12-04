@@ -1,6 +1,6 @@
 {
   "openapi": "3.1.0",
-  "info": { "title": "Hommik API", "version": "21.0.0" },
+  "info": { "title": "Hommik API", "version": "22.0.0" },
   "servers": [{ "url": "/" }],
   "components": {
     "schemas": {
@@ -9000,6 +9000,771 @@
           "200": {
             "description": "Binary data",
             "content": { "audio/wav": { "schema": { "type": "string", "format": "binary" } } }
+          },
+          "400": {
+            "description": "Validation error",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "413": {
+            "description": "Request body too large",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "500": {
+            "description": "Internal error",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "503": {
+            "description": "Upstream unavailable",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/news/stories/{id}/coverage": {
+      "get": {
+        "summary": "GET /news/stories/:id/coverage",
+        "tags": ["news"],
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "storyId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,100}$" },
+                    "title": { "type": "string", "minLength": 1, "maxLength": 500 },
+                    "outletCount": { "type": "integer", "minimum": 1, "maximum": 100 },
+                    "articleCount": { "type": "integer", "minimum": 1, "maximum": 5000 },
+                    "firstReportedAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                    },
+                    "latestReportedAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                    },
+                    "outlets": {
+                      "minItems": 1,
+                      "maxItems": 100,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": { "type": "string", "minLength": 1, "maxLength": 100 },
+                          "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+                          "sourceIds": { "type": "array", "items": { "type": "string" } },
+                          "sourceNames": { "type": "array", "items": { "type": "string" } },
+                          "countryIso2": {
+                            "anyOf": [
+                              { "type": "string", "pattern": "^[A-Z]{2}$" },
+                              { "type": "null" }
+                            ]
+                          },
+                          "region": {
+                            "type": "string",
+                            "enum": [
+                              "estonia",
+                              "europe",
+                              "americas",
+                              "asia",
+                              "africa",
+                              "oceania",
+                              "antarctica",
+                              "unknown"
+                            ]
+                          },
+                          "firstReportedAt": {
+                            "type": "string",
+                            "format": "date-time",
+                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                          },
+                          "firstReportedEstimated": { "type": "boolean" },
+                          "firstObservedAt": {
+                            "type": "string",
+                            "format": "date-time",
+                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                          },
+                          "articleCount": {
+                            "type": "integer",
+                            "exclusiveMinimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "headlines": {
+                            "minItems": 1,
+                            "maxItems": 10,
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "articleId": {
+                                  "type": "string",
+                                  "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                                },
+                                "title": { "type": "string", "minLength": 1, "maxLength": 500 },
+                                "url": { "type": "string", "maxLength": 4096, "format": "uri" },
+                                "sourceId": { "type": "string", "minLength": 1, "maxLength": 100 },
+                                "sourceName": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 200
+                                },
+                                "language": {
+                                  "anyOf": [
+                                    { "type": "string", "maxLength": 20 },
+                                    { "type": "null" }
+                                  ]
+                                },
+                                "publishedAt": {
+                                  "type": "string",
+                                  "format": "date-time",
+                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                },
+                                "publishedAtEstimated": { "type": "boolean" },
+                                "firstSeenAt": {
+                                  "type": "string",
+                                  "format": "date-time",
+                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                }
+                              },
+                              "required": [
+                                "articleId",
+                                "title",
+                                "url",
+                                "sourceId",
+                                "sourceName",
+                                "language",
+                                "publishedAt",
+                                "publishedAtEstimated",
+                                "firstSeenAt"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "headlinesTruncated": { "type": "boolean" }
+                        },
+                        "required": [
+                          "id",
+                          "name",
+                          "sourceIds",
+                          "sourceNames",
+                          "countryIso2",
+                          "region",
+                          "firstReportedAt",
+                          "firstReportedEstimated",
+                          "firstObservedAt",
+                          "articleCount",
+                          "headlines",
+                          "headlinesTruncated"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "regions": {
+                      "minItems": 1,
+                      "maxItems": 8,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "enum": [
+                              "estonia",
+                              "europe",
+                              "americas",
+                              "asia",
+                              "africa",
+                              "oceania",
+                              "antarctica",
+                              "unknown"
+                            ]
+                          },
+                          "name": {
+                            "type": "object",
+                            "properties": {
+                              "et": { "type": "string", "minLength": 1, "maxLength": 1000 },
+                              "en": { "type": "string", "minLength": 1, "maxLength": 1000 },
+                              "ru": { "type": "string", "minLength": 1, "maxLength": 1000 }
+                            },
+                            "required": ["et", "en", "ru"],
+                            "additionalProperties": false
+                          },
+                          "outletCount": {
+                            "type": "integer",
+                            "exclusiveMinimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "outletIds": {
+                            "minItems": 1,
+                            "type": "array",
+                            "items": { "type": "string" }
+                          }
+                        },
+                        "required": ["id", "name", "outletCount", "outletIds"],
+                        "additionalProperties": false
+                      }
+                    },
+                    "notice": {
+                      "type": "object",
+                      "properties": {
+                        "et": { "type": "string", "minLength": 1, "maxLength": 1000 },
+                        "en": { "type": "string", "minLength": 1, "maxLength": 1000 },
+                        "ru": { "type": "string", "minLength": 1, "maxLength": 1000 }
+                      },
+                      "required": ["et", "en", "ru"],
+                      "additionalProperties": false
+                    },
+                    "attribution": {
+                      "type": "object",
+                      "properties": {
+                        "name": { "type": "string", "const": "mledoze/countries" },
+                        "url": {
+                          "type": "string",
+                          "const": "https://github.com/mledoze/countries"
+                        },
+                        "license": { "type": "string", "const": "ODbL-1.0" },
+                        "licenseUrl": {
+                          "type": "string",
+                          "const": "https://opendatacommons.org/licenses/odbl/1-0/"
+                        },
+                        "dataUrl": {
+                          "type": "string",
+                          "const": "/api/v1/reference/coverage-regions"
+                        }
+                      },
+                      "required": ["name", "url", "license", "licenseUrl", "dataUrl"],
+                      "additionalProperties": false
+                    },
+                    "updatedAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                    },
+                    "stale": { "type": "boolean" }
+                  },
+                  "required": [
+                    "storyId",
+                    "title",
+                    "outletCount",
+                    "articleCount",
+                    "firstReportedAt",
+                    "latestReportedAt",
+                    "outlets",
+                    "regions",
+                    "notice",
+                    "attribution",
+                    "updatedAt",
+                    "stale"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation error",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "413": {
+            "description": "Request body too large",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "500": {
+            "description": "Internal error",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "503": {
+            "description": "Upstream unavailable",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/devices/{id}/coverage": {
+      "post": {
+        "summary": "POST /devices/:id/coverage",
+        "tags": ["devices"],
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } },
+          {
+            "name": "x-hommik-generation",
+            "in": "header",
+            "required": true,
+            "schema": { "type": "integer", "exclusiveMinimum": 0, "maximum": 9007199254740991 }
+          }
+        ],
+        "security": [{ "deviceToken": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                  "storyId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,100}$" }
+                },
+                "required": ["storyId"],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "storyId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,100}$" },
+                    "title": { "type": "string", "minLength": 1, "maxLength": 500 },
+                    "outletCount": { "type": "integer", "minimum": 1, "maximum": 100 },
+                    "articleCount": { "type": "integer", "minimum": 1, "maximum": 5000 },
+                    "firstReportedAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                    },
+                    "latestReportedAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                    },
+                    "outlets": {
+                      "minItems": 1,
+                      "maxItems": 100,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": { "type": "string", "minLength": 1, "maxLength": 100 },
+                          "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+                          "sourceIds": { "type": "array", "items": { "type": "string" } },
+                          "sourceNames": { "type": "array", "items": { "type": "string" } },
+                          "countryIso2": {
+                            "anyOf": [
+                              { "type": "string", "pattern": "^[A-Z]{2}$" },
+                              { "type": "null" }
+                            ]
+                          },
+                          "region": {
+                            "type": "string",
+                            "enum": [
+                              "estonia",
+                              "europe",
+                              "americas",
+                              "asia",
+                              "africa",
+                              "oceania",
+                              "antarctica",
+                              "unknown"
+                            ]
+                          },
+                          "firstReportedAt": {
+                            "type": "string",
+                            "format": "date-time",
+                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                          },
+                          "firstReportedEstimated": { "type": "boolean" },
+                          "firstObservedAt": {
+                            "type": "string",
+                            "format": "date-time",
+                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                          },
+                          "articleCount": {
+                            "type": "integer",
+                            "exclusiveMinimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "headlines": {
+                            "minItems": 1,
+                            "maxItems": 10,
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "articleId": {
+                                  "type": "string",
+                                  "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                                },
+                                "title": { "type": "string", "minLength": 1, "maxLength": 500 },
+                                "url": { "type": "string", "maxLength": 4096, "format": "uri" },
+                                "sourceId": { "type": "string", "minLength": 1, "maxLength": 100 },
+                                "sourceName": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 200
+                                },
+                                "language": {
+                                  "anyOf": [
+                                    { "type": "string", "maxLength": 20 },
+                                    { "type": "null" }
+                                  ]
+                                },
+                                "publishedAt": {
+                                  "type": "string",
+                                  "format": "date-time",
+                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                },
+                                "publishedAtEstimated": { "type": "boolean" },
+                                "firstSeenAt": {
+                                  "type": "string",
+                                  "format": "date-time",
+                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                }
+                              },
+                              "required": [
+                                "articleId",
+                                "title",
+                                "url",
+                                "sourceId",
+                                "sourceName",
+                                "language",
+                                "publishedAt",
+                                "publishedAtEstimated",
+                                "firstSeenAt"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "headlinesTruncated": { "type": "boolean" }
+                        },
+                        "required": [
+                          "id",
+                          "name",
+                          "sourceIds",
+                          "sourceNames",
+                          "countryIso2",
+                          "region",
+                          "firstReportedAt",
+                          "firstReportedEstimated",
+                          "firstObservedAt",
+                          "articleCount",
+                          "headlines",
+                          "headlinesTruncated"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "regions": {
+                      "minItems": 1,
+                      "maxItems": 8,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "enum": [
+                              "estonia",
+                              "europe",
+                              "americas",
+                              "asia",
+                              "africa",
+                              "oceania",
+                              "antarctica",
+                              "unknown"
+                            ]
+                          },
+                          "name": {
+                            "type": "object",
+                            "properties": {
+                              "et": { "type": "string", "minLength": 1, "maxLength": 1000 },
+                              "en": { "type": "string", "minLength": 1, "maxLength": 1000 },
+                              "ru": { "type": "string", "minLength": 1, "maxLength": 1000 }
+                            },
+                            "required": ["et", "en", "ru"],
+                            "additionalProperties": false
+                          },
+                          "outletCount": {
+                            "type": "integer",
+                            "exclusiveMinimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "outletIds": {
+                            "minItems": 1,
+                            "type": "array",
+                            "items": { "type": "string" }
+                          }
+                        },
+                        "required": ["id", "name", "outletCount", "outletIds"],
+                        "additionalProperties": false
+                      }
+                    },
+                    "notice": {
+                      "type": "object",
+                      "properties": {
+                        "et": { "type": "string", "minLength": 1, "maxLength": 1000 },
+                        "en": { "type": "string", "minLength": 1, "maxLength": 1000 },
+                        "ru": { "type": "string", "minLength": 1, "maxLength": 1000 }
+                      },
+                      "required": ["et", "en", "ru"],
+                      "additionalProperties": false
+                    },
+                    "attribution": {
+                      "type": "object",
+                      "properties": {
+                        "name": { "type": "string", "const": "mledoze/countries" },
+                        "url": {
+                          "type": "string",
+                          "const": "https://github.com/mledoze/countries"
+                        },
+                        "license": { "type": "string", "const": "ODbL-1.0" },
+                        "licenseUrl": {
+                          "type": "string",
+                          "const": "https://opendatacommons.org/licenses/odbl/1-0/"
+                        },
+                        "dataUrl": {
+                          "type": "string",
+                          "const": "/api/v1/reference/coverage-regions"
+                        }
+                      },
+                      "required": ["name", "url", "license", "licenseUrl", "dataUrl"],
+                      "additionalProperties": false
+                    },
+                    "updatedAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                    },
+                    "stale": { "type": "boolean" },
+                    "generation": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 }
+                  },
+                  "required": [
+                    "storyId",
+                    "title",
+                    "outletCount",
+                    "articleCount",
+                    "firstReportedAt",
+                    "latestReportedAt",
+                    "outlets",
+                    "regions",
+                    "notice",
+                    "attribution",
+                    "updatedAt",
+                    "stale",
+                    "generation"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation error",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "413": {
+            "description": "Request body too large",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "500": {
+            "description": "Internal error",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "503": {
+            "description": "Upstream unavailable",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/reference/coverage-regions": {
+      "get": {
+        "summary": "GET /reference/coverage-regions",
+        "tags": ["reference"],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "version": { "type": "number", "const": 1 },
+                    "mappings": {
+                      "maxItems": 300,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "iso2": { "type": "string", "pattern": "^[A-Z]{2}$" },
+                          "region": {
+                            "type": "string",
+                            "enum": ["Europe", "Americas", "Asia", "Africa", "Oceania", "Antarctic"]
+                          }
+                        },
+                        "required": ["iso2", "region"],
+                        "additionalProperties": false
+                      }
+                    },
+                    "attribution": {
+                      "type": "object",
+                      "properties": {
+                        "name": { "type": "string", "const": "mledoze/countries" },
+                        "url": {
+                          "type": "string",
+                          "const": "https://github.com/mledoze/countries"
+                        },
+                        "license": { "type": "string", "const": "ODbL-1.0" },
+                        "licenseUrl": {
+                          "type": "string",
+                          "const": "https://opendatacommons.org/licenses/odbl/1-0/"
+                        },
+                        "dataUrl": {
+                          "type": "string",
+                          "const": "/api/v1/reference/coverage-regions"
+                        }
+                      },
+                      "required": ["name", "url", "license", "licenseUrl", "dataUrl"],
+                      "additionalProperties": false
+                    },
+                    "sourceSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+                    "updatedAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                    },
+                    "stale": { "type": "boolean", "const": false }
+                  },
+                  "required": [
+                    "version",
+                    "mappings",
+                    "attribution",
+                    "sourceSha256",
+                    "updatedAt",
+                    "stale"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
           },
           "400": {
             "description": "Validation error",

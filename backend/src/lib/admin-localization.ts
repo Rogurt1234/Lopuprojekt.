@@ -1,4 +1,24 @@
 export const ADMIN_ERROR_TEXT: Record<string, readonly [string, string, string]> = {
+  COVERAGE_NOT_FOUND: [
+    'Uudise kajastust ei leitud.',
+    'Story coverage not found.',
+    'Освещение события не найдено.',
+  ],
+  COVERAGE_UNAVAILABLE: [
+    'Uudise kajastus pole ajutiselt saadaval.',
+    'Story coverage is temporarily unavailable.',
+    'Освещение события временно недоступно.',
+  ],
+  COVERAGE_CAPACITY_BOUND: [
+    'Uudise kajastus ületab päringu mahu.',
+    'The story exceeds the coverage capacity bound.',
+    'Объём освещения превышает предел запроса.',
+  ],
+  COVERAGE_SOURCES_CHANGED: [
+    'Uudise allikad muutusid. Proovi uuesti.',
+    'Story sources changed; retry.',
+    'Источники события изменились. Повторите запрос.',
+  ],
   NARRATION_NOT_FOUND: [
     'Kõnefaili või selle allikaid ei leitud.',
     'Narration or its sources were not found.',

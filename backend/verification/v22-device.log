@@ -1,0 +1,15 @@
+✔ coverage is scoped to own POST, requires captured generation and cannot replay offline (90.4143ms)
+✔ late coverage 200 cannot expose or purge a new pairing (13.4831ms)
+✔ late coverage 409 cannot expose or purge a new pairing (12.8193ms)
+✔ narration metadata and binary proxy remain scoped, generation-fenced and online only (90.2874ms)
+✔ a late binary response cannot expose audio from a previous pairing (13.1693ms)
+✔ translation proxy is own-device POST only, generation-fenced and never reports offline success (91.6694ms)
+✔ a late translation response cannot expose or purge an earlier device generation (11.9645ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 297.7195

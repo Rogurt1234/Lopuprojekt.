@@ -1,6 +1,7 @@
 import { config } from '../../config.js';
 
 const definitions: readonly (readonly [string, string, string, string, readonly string[]])[] = [
+  ['data.coverage', 'Uudise kajastus', 'Story coverage', 'Освещение события', []],
   ['data.narration', 'Uudiste ettelugemine', 'News narration', 'Озвучивание новостей', []],
   [
     'integration.tartunlp-tts',

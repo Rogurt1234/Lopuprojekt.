@@ -1,0 +1,73 @@
+{
+  "capturedAt": "2026-12-04T08:10:06.241Z",
+  "contract": 22,
+  "export": {
+    "version": 19,
+    "groups": 57
+  },
+  "digest": 10,
+  "agent": "7.2.8",
+  "focused": {
+    "sqlite": {
+      "passed": 74,
+      "files": 4,
+      "log": "v22-sqlite-final.log"
+    },
+    "postgresql": {
+      "passed": 74,
+      "files": 4,
+      "log": "v22-postgres-final.log"
+    }
+  },
+  "device": {
+    "passed": 65,
+    "checkedFiles": 65,
+    "hardwareCommands": false
+  },
+  "typecheck": true,
+  "build": true,
+  "format": true,
+  "localizedErrors": 236,
+  "flags": 46,
+  "curl": {
+    "operations": 317,
+    "syntax": true,
+    "argv": true,
+    "networkRequests": 0
+  },
+  "audit": {
+    "passed": 376,
+    "failed": 0,
+    "operations": 317,
+    "http500": 0
+  },
+  "frontend": {
+    "files": 162,
+    "matchesAcceptedSnapshot": true
+  },
+  "source": {
+    "countryCodes": 250,
+    "license": "ODbL-1.0",
+    "runtimeUpstream": false
+  },
+  "limitations": [
+    "Coverage counts are observations of eligible stored RSS data, not proof of first-ever reporting or outlet independence",
+    "Publisher location is unknown when metadata is missing, unrecognized or conflicting; no inference from language or story location",
+    "Headlines are bounded10 per outlet; full counts stop with an explicit503 above5000 candidates/100 outlets",
+    "Full Phase2 suite/E2E gate remains pending until items4-7 are complete"
+  ],
+  "resumed": {
+    "capturedAt": "2026-12-04T08:11:27.104Z",
+    "storageAvailableBytes": 17324105728,
+    "sqlite": {
+      "passed": 74,
+      "files": 4,
+      "log": "v22-resumed-sqlite.log"
+    },
+    "build": {
+      "passed": true,
+      "log": "v22-resumed-build.log"
+    },
+    "runtimeCodeChanged": false
+  }
+}

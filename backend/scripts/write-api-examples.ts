@@ -60,6 +60,7 @@ import experimentFixture from '../src/mocks/data/v18-experiments.json' with { ty
 import releaseFixture from '../src/mocks/data/v19-releases.json' with { type: 'json' };
 import translationFixture from '../src/mocks/data/v20-translations.json' with { type: 'json' };
 const bodies: Record<string, object> = {
+  'post /devices/:id/coverage': { storyId: 'STORY_ID' },
   'post /devices/:id/narration': { kind: 'digest' },
   'post /news/translations': translationFixture.input,
   'post /devices/:id/translations': translationFixture.input,

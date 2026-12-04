@@ -95,13 +95,13 @@ curl -i -H "Authorization: Bearer $DEVICE_TOKEN" -X GET 'http://localhost:3001/a
 ## POST /api/v1/analytics/events
 
 ```sh
-curl -i -X POST -H 'Content-Type: application/json' --data '{"batchId":"ed928ab5-0439-41b8-8ee8-e4ee9a763b60","consented":true,"events":[{"kind":"feature.use","feature":"weather","scene":null,"occurredAt":"2026-12-04T04:27:58.740Z","count":1}]}' 'http://localhost:3001/api/v1/analytics/events'
+curl -i -X POST -H 'Content-Type: application/json' --data '{"batchId":"ed928ab5-0439-41b8-8ee8-e4ee9a763b60","consented":true,"events":[{"kind":"feature.use","feature":"weather","scene":null,"occurredAt":"2026-12-04T05:01:33.102Z","count":1}]}' 'http://localhost:3001/api/v1/analytics/events'
 ```
 
 ## POST /api/v1/devices/:id/analytics/events
 
 ```sh
-curl -i -H "Authorization: Bearer $DEVICE_TOKEN" -H "X-Hommik-Generation: $DEVICE_GENERATION" -X POST -H 'Content-Type: application/json' --data '{"batchId":"fb63df14-a839-4a2d-b547-86a3f245be5d","consented":true,"events":[{"kind":"scene.view","feature":"weather","scene":"weather","occurredAt":"2026-12-04T04:27:58.740Z","count":1}]}' 'http://localhost:3001/api/v1/devices/ID/analytics/events'
+curl -i -H "Authorization: Bearer $DEVICE_TOKEN" -H "X-Hommik-Generation: $DEVICE_GENERATION" -X POST -H 'Content-Type: application/json' --data '{"batchId":"fb63df14-a839-4a2d-b547-86a3f245be5d","consented":true,"events":[{"kind":"scene.view","feature":"weather","scene":"weather","occurredAt":"2026-12-04T05:01:33.102Z","count":1}]}' 'http://localhost:3001/api/v1/devices/ID/analytics/events'
 ```
 
 ## GET /api/v1/admin/analytics
@@ -288,6 +288,24 @@ curl -i -H "Authorization: Bearer $DEVICE_TOKEN" -H "X-Hommik-Generation: $DEVIC
 
 ```sh
 curl -i -X GET 'http://localhost:3001/api/v1/narration/audio/ID'
+```
+
+## GET /api/v1/news/stories/:id/coverage
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/news/stories/ID/coverage'
+```
+
+## POST /api/v1/devices/:id/coverage
+
+```sh
+curl -i -H "Authorization: Bearer $DEVICE_TOKEN" -H "X-Hommik-Generation: $DEVICE_GENERATION" -X POST -H 'Content-Type: application/json' --data '{"storyId":"STORY_ID"}' 'http://localhost:3001/api/v1/devices/ID/coverage'
+```
+
+## GET /api/v1/reference/coverage-regions
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/reference/coverage-regions'
 ```
 
 ## GET /api/v1/me/admin-access

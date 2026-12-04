@@ -46,6 +46,7 @@ import { experimentsRouter } from './routes/experiments.js';
 import { releasesRouter } from './routes/releases.js';
 import { translationsRouter } from './routes/translations.js';
 import { narrationRouter } from './routes/narration.js';
+import { coverageRouter } from './routes/coverage.js';
 import { featureGates } from './middleware/features.js';
 
 function boundedAuthentication(handler: RequestHandler): RequestHandler {
@@ -244,6 +245,7 @@ export function createApp() {
   app.use('/api/v1', releasesRouter);
   app.use('/api/v1', translationsRouter);
   app.use('/api/v1', narrationRouter);
+  app.use('/api/v1', coverageRouter);
   app.use('/api/v1/admin', adminStatusRouter);
   app.use('/api/v1', forecastRouter);
   app.use('/api/v1', basemapRouter);

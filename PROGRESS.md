@@ -2,6 +2,14 @@
 
 Updated: 4 December 2026, Europe/Tallinn. Branch: codex/night-run.
 
+## Current checkpoint — Phase2.3 backend complete
+
+Storage blocker resolved on4December: the owner freed space; about17.3GB is available. The previously blocked coverage report/checks were recovered, and the unchanged implementation passed a fresh74-test SQLite run and production rebuild. Earlier PostgreSQL/device/type/format/audit results below remain valid; no endpoint code changed during recovery. Native Argos installation/acceptance can now be revisited after the coverage commit. Rejected cleanup targets remain intact.
+
+Contract22/exact fixtures first (1e97997), then three factual coverage/reference endpoints, canonical outlet/URL grouping, explicit publication vs first-observation timestamps, disjoint recorded publisher geography and generation-fenced agent7.2.8 transport. Final SQLite74/4 files and PostgreSQL74/4 passed; complete device65/65 checked files passed. Typecheck/build/format passed;236 localized errors,46 flags and317 syntax/argv-qualified curl examples. Compiled real audit376/376 across317 operations passed with0 HTTP500/schema failures. Frontend remains the accepted162-file source. [Item report](backend/V22_COVERAGE_NOTES.md), [complete audit table](backend/verification/audit-phase2-coverage.md), [checks](backend/verification/v22-checks.json).
+
+Coverage contains public stored facts, with no bias/reliability/independence claim. Duplicate-URL observations retain first-seen/source metadata; every contributing article is rechecked even beyond displayed headlines. The verified250-country ODbL derivative is publicly available with attribution and share-alike terms. No migration/new key/runtime provider, UI, delivery or hardware action. Main real jobs stayed enabled; the temporary audit server disabled jobs/outbound delivery. Next is Phase2.4 multi-source extractive summaries, contract/fixtures before implementation. Full Phase2 gate and the six-hour Phase11 soak remain pending in order.
+
 ## Current checkpoint — Phase2.2 backend complete
 
 Contract21/exact JSON + genuine WAV fixtures first (dea5be1), then four narration endpoints, durable monitored public-content synthesis, source/event/curation/origin checks, cache expiry/capacity/crash cleanup, browser fallback and the generation-fenced agent7.2.7 proxy. Broad SQLite119/10 files and PostgreSQL119/10 passed; final changed-path follow-ups42/4 on each provider passed and overlap that set. Device62/64 checked files, build/typecheck/format passed;232 localized error codes,45 flags and314 syntax/argv-qualified curl examples. Final compiled real audit373/373 across314 operations passed with0 HTTP500/schema failures. Frontend source matches the accepted162-file snapshot. [Item report](backend/V21_NARRATION_NOTES.md), [complete audit table](backend/verification/audit-phase2-narration-final.md), [checks](backend/verification/v21-checks.json).
@@ -97,7 +105,7 @@ Phase1 item2 is committed as f7f25d4. In item3, ordinary RSS repeats between fet
 
 ## Owner needs to do
 
-- Free at least3GB outside the project or provide another drive for imports, builds and the eventual soak. Keep the application database. Argos fallback needs about634MiB compressed weights plus dependencies/unpacking; install only reviewed packages in the private worker, then run real native-model and container acceptance. Until then its missing-model state is intentional.
+- Storage was restored by the owner (about17.3GB free on4December); keep at least3GB available for imports/builds/soak. Argos fallback still needs reviewed native-model installation/acceptance (about634MiB compressed weights plus dependencies/unpacking) and container acceptance. Its missing-model state remains intentional until installation is verified.
 - Have the frontend owner commit the current frontend and lockfile for remote CI. Local E2E uses the existing working tree as requested.
 - Configure optional provider access when wanted: FINNHUB_KEY / ALPHAVANTAGE_KEY, or TWELVE_DATA_KEY with the required external-display entitlement and approved symbols; FIRMS_MAP_KEY; AISSTREAM_KEY; permitted OpenSky access; ENTSOE_TOKEN; FINGRID_API_KEY. Keys alone do not grant redistribution rights.
 - Narration requires operator permission for the intended editorial use before TARTU_TTS_USE_APPROVED can be set: hosted commercial use needs written consent; political/military use is prohibited by current terms. Browser fallback stays usable without that provider, subject to a suitable voice and playback consent.
@@ -114,7 +122,7 @@ Phase1 item2 is committed as f7f25d4. In item3, ordinary RSS repeats between fet
 
 - Incident completion: done, fully qualified at b3771c2; report/evidence committed as559bbc2.
 - Phase1 foundations: all nine items done; interrupted-job follow-up complete; full SQLite/PostgreSQL/E2E/real-audit phase gate passed.
-- Phase2: items1-2 backend complete (Argos native models storage-blocked; hosted narration permission absent). Items3-7 and the full phase gate follow.
+- Phase2: items1-3 backend complete (Argos native acceptance pending after storage recovery; hosted narration permission absent). Items4-7 and the full phase gate follow.
 - Phases3-10: pending in the requested order.
 - Phase 11: pending after features, including the actual six-hour soak, broader performance/security/restore checks and documentation.
 - Backlog: pending after all phases. No speculative completion claims or placeholder implementations.

@@ -1,0 +1,23 @@
+# Phase2.3: factual coverage comparison
+
+Storage recovery on4December restored about17.3GB free. The earlier ENOSPC interruption had prevented this report/checks and the implementation commit, without changing the passing code/audit evidence. A fresh SQLite74/4 run and production rebuild passed after recovery. See verification/v22-resumed-sqlite.log and verification/v22-resumed-build.log. No previously rejected cleanup target was changed.
+
+Contract22 and exact normal/device/stale/reference fixtures were committed before implementation as1e97997. Three endpoints compare currently stored story coverage, including clusters without a globe location, and offer the licensed250-country geographic lookup. Existing Article/event/digest10/export19/57-group shapes remain unchanged. No migration, new environment setting, runtime upstream or UI change was needed.
+
+Language editions share one canonical outlet; normalized duplicate links count once. All underlying edition observations still contribute source metadata and the earliest firstSeenAt. RSS publication times retain the existing estimated marker, separately from dataset observation times. First observations/publication claims do not prove which publisher was first globally. Regions use recorded publisher country only, with missing/unrecognized/conflicting metadata labelled unknown. Each outlet shows up to10 original linked headlines, explicit truncation and full eligible counts. Counts never imply political positions, bias, trust or independence.
+
+The news/coverage flags gate both public and device reads. Cache freshness is60seconds, stale real fallback at most7days after a failed reload. Origin and current story/article visibility are checked before either fresh or stale replies, including duplicate observations and undisplayed headlines. Capacity above5000 candidates/100 outlets returns503 rather than silently truncating totals. Device requests have before/after transactional ownership fences, including failed work. The own-device agent7.2.8 proxy is online-only and rejects stale generations before and after transport.
+
+The mledoze/countries JSON/README/ODbL licence returned200; the source hash matches the verified existing gazetteer provenance. The shipped derivative and responses preserve attribution/licence/data links, and GET /reference/coverage-regions remains available independently of coverage/news flags. Commercial database use is permitted under the ODbL conditions; publisher RSS rights are separate. See [source evidence](verification/coverage-region-source.json), [licence notice](licenses/COVERAGE-REGIONS.md), DATA-SOURCES.md and FRONTEND-TODO.md.
+
+Final focused SQLite74/4 files and PostgreSQL74/4 passed; complete device suite65/65 checked files passed. Typecheck/build/format passed;236 localized error codes,46 flags,317 shell-syntax/actual-argv qualified curl examples (zero network calls). Compiled real-server audit376/376 across317 operations passed,0 HTTP500/schema failures. The main real watcher kept jobs enabled; the temporary compiled audit server disabled jobs/outbound mail/push. Frontend source matches the accepted162-file snapshot. These are item checks; the complete Phase2 gate follows all seven content items.
+
+All three new audit rows:
+
+| Endpoint                                                    | HTTP | Items | Newest                   | Stale |  ms | Zod  |
+| ----------------------------------------------------------- | ---: | ----: | ------------------------ | ----- | --: | ---- |
+| GET /api/v1/news/stories/cmx8i8xz600ghig5sw7xfznm5/coverage |  200 |     2 | 2026-12-04T04:44:52.000Z | false |  51 | pass |
+| POST /api/v1/devices/cmx8irmz1003ziga00akwbsou/coverage     |  200 |     2 | 2026-12-04T04:44:52.000Z | false |  42 | pass |
+| GET /api/v1/reference/coverage-regions                      |  200 |   250 | —                        | false |   5 | pass |
+
+Complete [376-row table](verification/audit-phase2-coverage.md), [JSON](verification/audit-phase2-coverage.json), [checks](verification/v22-checks.json) and [runtime/job state](verification/v22-real-state.json). Earlier failed attempts are preserved: a fixture setup index exceeded the source array; a Prisma fault-injection mock initially lacked its typed PrismaPromise signature; the first audit launcher incorrectly expected the audit script in the production build. These harness/setup issues were fixed, then the final checks passed. A duplicate-URL/earliest-observation defect and an undisplayed-article cache guard gap were caught during implementation review and are regression-tested. No physical device action or real outbound delivery occurred.

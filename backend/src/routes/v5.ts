@@ -9,7 +9,7 @@ import { energySettingsSchema } from '../api/energy-types.js';
 import { tariffCatalog, energySettings, updateEnergy } from '../services/energy.js';
 import { monthlyEstimate } from '../services/monthly-estimate.js';
 import { guestEnergy } from '../services/request-energy.js';
-export const v5Router = Router();
+export const v5Router = Router({ caseSensitive: true });
 v5Router.get('/chokepoints', async (_req, res) => {
   res.json(await (await import('../services/maps/chokepoints.js')).chokepoints());
 });

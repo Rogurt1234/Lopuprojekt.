@@ -63,7 +63,7 @@ import { accountCalendars, displayCalendars, mergedAgenda } from '../services/ca
 const identifier = z.string().min(1).max(150),
   param = (req: Request, key = 'id') => identifier.parse(req.params[key]),
   provider = (req: Request) => z.enum(['google', 'outlook']).parse(req.params.provider);
-export const householdRouter = Router();
+export const householdRouter = Router({ caseSensitive: true });
 for (const path of [
   '/me/calendars',
   '/me/agenda',

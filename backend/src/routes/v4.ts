@@ -18,7 +18,7 @@ import { listRules, createRule, updateRule, deleteRule } from '../services/alert
 import { readNotification } from '../services/notifications.js';
 const id = (value: unknown) => z.string().min(1).max(200).parse(value),
   range = { from: timeInput.optional(), to: timeInput.optional() };
-export const v4Router = Router();
+export const v4Router = Router({ caseSensitive: true });
 v4Router.get('/layers', async (_req, res) => {
   res.json(await listLayers());
 });

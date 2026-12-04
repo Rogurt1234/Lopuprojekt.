@@ -18,7 +18,7 @@ import { pushAvailability } from '../services/push/settings.js';
 import { config } from '../config.js';
 import { dateSchema, dayQuery, regionSchema } from '../validation.js';
 import { AppError } from '../lib/errors.js';
-export const featureRouter = Router();
+export const featureRouter = Router({ caseSensitive: true });
 const empty = z.object({}).strict();
 featureRouter.get('/news/stories', async (req, res) => {
   const input = z

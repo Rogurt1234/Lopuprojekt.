@@ -20,7 +20,7 @@ const invalidHash = bcrypt.hashSync('hommik-dummy-password-compare', 12),
     .string()
     .regex(/^[a-f0-9]{64}$/)
     .optional();
-export const authRouter = Router();
+export const authRouter = Router({ caseSensitive: true });
 authRouter.post('/register', async (req, res) => {
   const input = z
     .object({

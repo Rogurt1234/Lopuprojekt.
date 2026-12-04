@@ -3,7 +3,7 @@ import path from 'node:path';
 import { z } from 'zod';
 import { AppError } from '../lib/errors.js';
 import { basemapInfo, basemapStyle, basemapFile, basemapArchive } from '../services/basemap.js';
-export const basemapRouter = Router();
+export const basemapRouter = Router({ caseSensitive: true });
 basemapRouter.get('/map/basemap', (_req, res) => res.json(basemapInfo));
 basemapRouter.get('/map/style.json', (_req, res) => res.json(basemapStyle));
 export function serveBasemapArchive(file: string): RequestHandler {

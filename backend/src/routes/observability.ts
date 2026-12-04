@@ -9,8 +9,8 @@ import { renderMetrics } from '../services/metrics.js';
 import { streamClientCount } from '../services/stream.js';
 import { circuitStatus } from '../lib/circuit.js';
 import { checkDatabaseReadiness, databaseReadiness } from '../services/database-readiness.js';
-export const observabilityRouter = Router(),
-  adminStatusRouter = Router();
+export const observabilityRouter = Router({ caseSensitive: true }),
+  adminStatusRouter = Router({ caseSensitive: true });
 const connectedDevices = () =>
   db.device.count({
     where: { ownerId: { not: null }, lastSeenAt: { gte: new Date(Date.now() - 600000) } },

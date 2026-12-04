@@ -2,6 +2,10 @@
 
 ## Active task — frontend readiness
 
+Route consistency fix qualified: all owned routers and the app use case-sensitive static matching; route coverage now rejects insensitive routers. Ten focused route/case tests passed through the isolated database harness, including both representations, root aliases, trailing slashes and uppercase parameter values. Catalogue wiring follows; full conventions/phase gate remains pending.
+
+Confirmed a case-alias routing mismatch: Express accepted `/api/v1/CITIES` while the case-sensitive contract matcher skipped response validation/representation selection. Contract/404 fixtures committed first in ba99c29. App/router consistency and runtime/CI regressions are under qualification before completing catalogue cursors. The demonstrated issue is skipped contract processing; no privilege escalation is claimed.
+
 Phase1.4 catalogue cursors specified first for11 complete catalogue endpoints: explicit stable identity paths, pageSize/cursor inputs, normalized items/nextCursor fixtures, real-clock expiry and actor/query/calendar/order binding. Cursor recovery hints now require refreshing cached first pages. Next implement/test signing, query isolation and middleware/typed client schemas; other lists and aggregate collections remain pending. No new endpoint is introduced.
 
 Canonical map/catalogue context follow-up: the legacy public fast path skipped authentication for /layers and /map/\*, so canonical metadata could not inherit a signed-in caller's timezone. It now applies only to default JSON; explicit canonical requests resolve their caller normally. Regression verifies the legacy shortcut and canonical Tokyo inheritance.298 focused tests/2files and TypeScript passed; no new API shape/provider/schema. A concurrent frontend/vite.config.ts edit is outside this backend work and is preserved. Next is cursor support for currently unpaged catalogues, contract/fixtures first.

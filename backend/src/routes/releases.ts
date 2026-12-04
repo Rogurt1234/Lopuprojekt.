@@ -9,7 +9,7 @@ import {
   deviceNotes,
   acknowledgeRelease,
 } from '../services/releases.js';
-export const releasesRouter = Router();
+export const releasesRouter = Router({ caseSensitive: true });
 async function actor(req: Request, write = false) {
   const device = await ownedDevice(req, resourceId.parse(req.params.id));
   if (!device.ownerId) throw new AppError(403, 'DEVICE_UNPAIRED', 'Pair this display first.');

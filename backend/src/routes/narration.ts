@@ -10,7 +10,7 @@ import { db } from '../db/client.js';
 import { lockAccountActor } from '../db/actor.js';
 import { databaseWrite } from '../db/write.js';
 import { getNarration, readNarrationAudio } from '../services/narration/service.js';
-export const narrationRouter = Router();
+export const narrationRouter = Router({ caseSensitive: true });
 const limit = rateLimit({
   windowMs: 60000,
   limit: 30,

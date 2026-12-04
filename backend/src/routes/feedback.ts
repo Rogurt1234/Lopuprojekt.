@@ -8,7 +8,7 @@ import { resourceId } from '../api/admin-types.js';
 import { AppError } from '../lib/errors.js';
 import { deviceGenerationHeaderSchema } from '../api/device-generation.js';
 
-export const feedbackRouter = Router();
+export const feedbackRouter = Router({ caseSensitive: true });
 const limit = rateLimit({
   windowMs: 3600000,
   limit: 20,

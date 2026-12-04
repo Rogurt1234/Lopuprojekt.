@@ -8,7 +8,7 @@ import { storySummaryInput } from '../api/summary-types.js';
 import { deviceGenerationHeaderSchema } from '../api/device-generation.js';
 import { AppError } from '../lib/errors.js';
 import { storySummary } from '../services/story-summary/service.js';
-export const storySummaryRouter = Router();
+export const storySummaryRouter = Router({ caseSensitive: true });
 storySummaryRouter.get('/news/stories/:id/summary', async (req, res) =>
   res.json(
     await storySummary(

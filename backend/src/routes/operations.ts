@@ -4,7 +4,7 @@ import { db } from '../db/client.js';
 import { requireUser } from '../middleware/auth.js';
 import { AppError } from '../lib/errors.js';
 import { feedHealth } from '../services/feed-health.js';
-export const operationsRouter = Router();
+export const operationsRouter = Router({ caseSensitive: true });
 operationsRouter.get('/feeds', requireUser, async (req, res) => {
   if (req.role !== 'admin') throw new AppError(403, 'FORBIDDEN', 'Administrator role required.');
   z.object({}).strict().parse(req.query);

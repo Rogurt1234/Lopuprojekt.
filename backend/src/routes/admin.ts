@@ -41,7 +41,7 @@ import {
   acknowledgeQualityAlert,
 } from '../services/quality/report.js';
 
-export const adminRouter = Router();
+export const adminRouter = Router({ caseSensitive: true });
 adminRouter.get('/admin/data-quality', async (req, res) => {
   res.json(await qualitySummary(req.query));
 });

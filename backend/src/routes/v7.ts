@@ -36,7 +36,7 @@ import { publishDeviceStream } from '../services/stream.js';
 import { mediaPath } from '../services/device-media.js';
 import { listAdminDevices } from '../services/admin/devices.js';
 import { visibleArticleWhere } from '../services/admin/curation.js';
-export const v7Router = Router();
+export const v7Router = Router({ caseSensitive: true });
 const meta = () => ({ updatedAt: new Date().toISOString(), stale: false as const });
 const releaseDto = (r: DeviceRelease) =>
   releaseSchema.parse({ ...r, createdAt: r.createdAt.toISOString() });

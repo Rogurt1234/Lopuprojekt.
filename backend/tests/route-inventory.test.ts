@@ -6,7 +6,8 @@ const document = { paths: { '/api/v1/owned/{iso2}': { get: {} } } };
 const handler = (_req: express.Request, res: express.Response) => res.json({});
 function owned() {
   const app = express();
-  app.use('/api/v1', Router().get('/owned/:iso2', handler));
+  app.set('case sensitive routing', true);
+  app.use('/api/v1', Router({ caseSensitive: true }).get('/owned/:iso2', handler));
   return app;
 }
 it('matches nested mounted paths and parameter names exactly', () => {
@@ -15,6 +16,14 @@ it('matches nested mounted paths and parameter names exactly', () => {
   ]);
   expect(operationId('get', '/api/v1/owned/{iso2}')).toBe('getApiV1OwnedByIso2');
   expect(operationId('get', '/health')).not.toBe(operationId('get', '/api/v1/health'));
+});
+it('rejects case-insensitive app or nested router matching', () => {
+  const app = express();
+  app.use('/api/v1', Router({ caseSensitive: true }).get('/owned/:iso2', handler));
+  expect(() => assertRouteCoverage(app.router, document)).toThrow('router must be case-sensitive');
+  expect(() =>
+    assertRouteCoverage(owned().use('/api/v1', Router().get('/alias', handler)).router, document),
+  ).toThrow('router must be case-sensitive');
 });
 it('fails for an undocumented route and an unknown router mount', () => {
   const direct = owned().get('/forgotten', handler);

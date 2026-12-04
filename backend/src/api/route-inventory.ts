@@ -27,6 +27,8 @@ export function mountedRoutes(router: unknown, document: Document) {
       unresolved.push(prefix || '/');
       return;
     }
+    if (!('caseSensitive' in value) || value.caseSensitive !== true)
+      unresolved.push((prefix || '/') + ': router must be case-sensitive');
     for (const layer of value.stack as Layer[]) {
       if (layer.route) {
         for (const path of Array.isArray(layer.route.path)

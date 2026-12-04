@@ -32,7 +32,7 @@ export async function parseSymbols(value: string, min = 1, max = 20) {
   await Promise.all(symbols.map(requireInstrument));
   return symbols;
 }
-export const v3Router = Router();
+export const v3Router = Router({ caseSensitive: true });
 v3Router.get('/events', async (req, res) => {
   const input = z
     .object({

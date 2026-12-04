@@ -9,7 +9,7 @@ import { analyticsTrends } from '../services/analytics/report.js';
 import { collectAnalytics } from '../services/analytics/collect.js';
 import { deviceGenerationHeaderSchema } from '../api/device-generation.js';
 
-export const analyticsRouter = Router();
+export const analyticsRouter = Router({ caseSensitive: true });
 const collectionLimit = rateLimit({
   windowMs: 60000,
   limit: 120,

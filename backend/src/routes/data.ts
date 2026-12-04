@@ -28,7 +28,7 @@ import { finalWindow } from '../services/energy.js';
 import { guestEnergy } from '../services/request-energy.js';
 import { settleSections } from '../services/sections.js';
 
-export const dataRouter = Router();
+export const dataRouter = Router({ caseSensitive: true });
 const noQuery = z.object({}).strict();
 dataRouter.get('/dashboard', async (req, res) => {
   noQuery.parse(req.query);

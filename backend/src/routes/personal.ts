@@ -22,7 +22,7 @@ import {
   readNotification,
   publishUnread,
 } from '../services/notifications.js';
-export const personalRouter = Router();
+export const personalRouter = Router({ caseSensitive: true });
 personalRouter.use(requireUser);
 const filterShape = (filter: { id: string; kind: string; value: string; createdAt: Date }) => ({
   id: filter.id,

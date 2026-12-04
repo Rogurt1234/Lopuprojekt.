@@ -29,7 +29,7 @@ import { mapPresets } from '../services/maps/presets.js';
 import { assertHouseholdDeletion } from '../services/households/account.js';
 import { guestEnergy } from '../services/request-energy.js';
 import { additionalAccountData } from '../services/account-export.js';
-export const v6Router = Router();
+export const v6Router = Router({ caseSensitive: true });
 v6Router.get('/onboarding', async (req, res) => {
   res.json(await onboardingState(await onboardingSubject(req, res), req, true));
 });

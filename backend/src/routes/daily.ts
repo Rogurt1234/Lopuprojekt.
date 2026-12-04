@@ -11,7 +11,7 @@ import { radar, radarTile } from '../services/daily/radar.js';
 import { nature, nowcast } from '../services/daily/nature.js';
 import { publicHolidays } from '../services/daily/holidays.js';
 import { fastData } from '../services/fast-data.js';
-export const dailyRouter = Router();
+export const dailyRouter = Router({ caseSensitive: true });
 const today = () => localDate();
 dailyRouter.get('/transport/status', async (_req, res) => {
   res.json(await fastData(transitStatus));

@@ -9,7 +9,7 @@ import { deviceGenerationHeaderSchema } from '../api/device-generation.js';
 import { AppError } from '../lib/errors.js';
 import { storyCoverage } from '../services/story-coverage/service.js';
 import { coverageRegionReference } from '../services/story-coverage/regions.js';
-export const coverageRouter = Router();
+export const coverageRouter = Router({ caseSensitive: true });
 coverageRouter.get('/news/stories/:id/coverage', async (req, res) =>
   res.json(
     await storyCoverage(

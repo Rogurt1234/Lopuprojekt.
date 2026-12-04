@@ -10,7 +10,7 @@ import {
   releaseEmailSuppression,
 } from '../services/email/report.js';
 import { emailUnsubscribeQuerySchema } from '../api/email-types.js';
-export const emailRouter = Router();
+export const emailRouter = Router({ caseSensitive: true });
 const tokenLimit = rateLimit({
   windowMs: 60000,
   limit: 60,

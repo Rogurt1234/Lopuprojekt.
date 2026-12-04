@@ -12,7 +12,7 @@ import { forecastDays, forecastHours } from '../api/v9-schemas.js';
 import { requireUser } from '../middleware/auth.js';
 import { AppError } from '../lib/errors.js';
 import { guestEnergy } from '../services/request-energy.js';
-export const forecastRouter = Router();
+export const forecastRouter = Router({ caseSensitive: true });
 forecastRouter.get('/electricity/forecast', async (req, res) =>
   res.json(
     await getElectricityForecast(

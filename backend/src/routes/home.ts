@@ -34,7 +34,7 @@ import {
   automationSavings,
 } from '../services/automations.js';
 import { automationActionSchema } from '../api/home-types.js';
-export const homeRouter = Router();
+export const homeRouter = Router({ caseSensitive: true });
 homeRouter.use('/me/integrations', requireUser);
 homeRouter.use('/me/automations', requireUser);
 const ha = async (userId: string) => {

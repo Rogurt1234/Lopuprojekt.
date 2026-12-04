@@ -9,7 +9,7 @@ import { lockAccountActor } from '../db/actor.js';
 import { db } from '../db/client.js';
 import { databaseWrite } from '../db/write.js';
 import { translateArticle, translateArticles } from '../services/translations/service.js';
-export const translationsRouter = Router();
+export const translationsRouter = Router({ caseSensitive: true });
 const limit = rateLimit({
   windowMs: 60000,
   limit: 60,

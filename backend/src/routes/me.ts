@@ -8,7 +8,7 @@ import { serializeArticle } from '../services/news.js';
 import { AppError } from '../lib/errors.js';
 import { visibleArticleWhere } from '../services/admin/curation.js';
 
-export const meRouter = Router();
+export const meRouter = Router({ caseSensitive: true });
 meRouter.use(requireUser);
 meRouter.get('/preferences', async (req, res) => {
   z.object({}).strict().parse(req.query);

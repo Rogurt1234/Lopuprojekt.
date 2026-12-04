@@ -15,7 +15,7 @@ import {
   recordExperimentEvent,
 } from '../services/experiments/measure.js';
 import { getExperimentResults } from '../services/experiments/results.js';
-export const experimentsRouter = Router();
+export const experimentsRouter = Router({ caseSensitive: true });
 const limit = rateLimit({
   windowMs: 60000,
   limit: 120,

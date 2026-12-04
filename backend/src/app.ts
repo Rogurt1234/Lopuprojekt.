@@ -81,6 +81,7 @@ export function createApp() {
   const apiLimit = config.API_RATE_LIMIT,
     userLimit = config.USER_RATE_LIMIT;
   const app = express();
+  app.set('case sensitive routing', true);
   app.disable('x-powered-by');
   app.set('trust proxy', config.TRUST_PROXY_HOPS);
   app.use(helmet());

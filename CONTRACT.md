@@ -1,4 +1,90 @@
-# Hommik API contract v15
+# Hommik API contract v16
+
+## Phase1.6: localized email, unsubscribe and bounce suppression (specified first)
+
+Existing auth, invitation, notification and preferences endpoint shapes stay unchanged. All outgoing mail uses an SMTP provider interface with bounded attempts, localized text/HTML templates, metadata-only delivery records and the existing scoped `integration.email` flag. SMTP acceptance means accepted by the relay, not delivery to an inbox. No real email is sent in acceptance runs. Missing SMTP yields available:false; mock fixtures are explicit mock mode only. No additional feature key is introduced.
+
+```ts
+EmailCategory = "digest" | "alerts" | "invites" | "weeklyRecap";
+EmailCategories = {
+  digest: boolean,
+  alerts: boolean,
+  invites: boolean,
+  weeklyRecap: boolean,
+};
+EmailTemplate =
+  "verification" | "reset" | "digest" | "alert" | "invite" | "weekly-recap";
+EmailStatus = "sending" | "accepted" | "failed" | "suppressed" | "bounced";
+EmailReason =
+  null |
+  "NOT_CONFIGURED" |
+  "FEATURE_DISABLED" |
+  "FLAGS_UNAVAILABLE" |
+  "HARD_BOUNCE" |
+  "COMPLAINT";
+EmailSettings = {
+  categories: EmailCategories,
+  suppressed: boolean,
+  available: boolean,
+  reason: EmailReason,
+  notice: Text3,
+  updatedAt: ISO8601,
+  stale: boolean,
+};
+EmailDelivery = {
+  id: string,
+  template: EmailTemplate,
+  language: "et" | "en" | "ru",
+  status: EmailStatus,
+  attempts: number,
+  createdAt: ISO8601,
+  updatedAt: ISO8601,
+  acceptedAt: ISO8601 | null,
+  lastError:
+    null |
+    "SMTP_FAILED" |
+    "SUPPRESSED" |
+    "HARD_BOUNCE" |
+    "SOFT_BOUNCE" |
+    "COMPLAINT",
+};
+EmailSuppression = {
+  id: string,
+  category: EmailCategory | "all",
+  reason: "unsubscribe" | "hard_bounce" | "complaint",
+  createdAt: ISO8601,
+  expiresAt: ISO8601,
+};
+EmailBounce = {
+  eventId: UUID,
+  deliveryId: UUID,
+  type: "hard" | "soft" | "complaint",
+  occurredAt: ISO8601,
+};
+```
+
+| Endpoint                               | Authentication/input                                                                          | Exact success response                                                              |
+| -------------------------------------- | --------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- | -------------------------------------------- | -------------------------------------------- | -------------- |
+| GET `/me/email-settings`               | user                                                                                          | `EmailSettings`                                                                     |
+| PUT `/me/email-settings`               | user; `{categories:Partial<EmailCategories>}` with at least one key                           | `EmailSettings`                                                                     |
+| GET `/email/unsubscribe?token=`        | opaque bearer token, no session required                                                      | `{category:EmailCategory,canUnsubscribe:true,notice:Text3,...Meta}`; read-only      |
+| POST `/email/unsubscribe?token=`       | same token; `{confirm:true}` JSON or URL-encoded `List-Unsubscribe=One-Click`                 | `{category:EmailCategory,unsubscribed:true,...Meta}`                                |
+| POST `/email/bounces`                  | authenticated relay adapter; EmailBounce body and signature headers below                     | 202 `{accepted:boolean,duplicate:boolean,...Meta}`; unknown delivery accepted:false |
+| GET `/admin/email/deliveries`          | verified admin; `status?:EmailStatus,template?:EmailTemplate,cursor?:string,limit?:1..100=20` | `{items:EmailDelivery[],nextCursor:string                                           | null,...Meta}`                               |
+| GET `/admin/email/suppressions`        | verified admin; `reason?:"unsubscribe"                                                        | "hard_bounce"                                                                       | "complaint",cursor?:string,limit?:1..100=20` | `{items:EmailSuppression[],nextCursor:string | null,...Meta}` |
+| DELETE `/admin/email/suppressions/:id` | verified admin; suppression id                                                                | 204; idempotent and audit-logged; does not send mail or opt in a category           |
+
+Digest/alert consent stays synchronized with the existing preferences' digest email channel and emailEnabled; neither endpoint may resurrect an opt-out. Before a new email settings row exists, these two fields inherit those preferences; invites defaults true for explicitly requested household invitations and weeklyRecap defaults false. The new settings govern actual delivery. Disabling a category remains possible without SMTP. Enabling one's category clears only that category's unsubscribe suppression for that account's address; hard-bounce/complaint suppression requires audited administrator release. Verification/reset are transactional and cannot be list-unsubscribed; global hard-bounce/complaint suppression still blocks them. Recipient language comes from the recipient account, falling back to the sender's language for a pending household invite and et otherwise. Weekly-recap templates accept only validated real recap text; the weekly recap producer remains Phase4.7.
+
+Every nontransactional message has a localized unsubscribe footer and List-Unsubscribe HTTPS URI. Tokens are authenticated AES-GCM opaque payloads containing the address/category/expiry, valid365days; no email address, user id or plaintext token is stored in delivery metadata or server paths. GET never unsubscribes (mail scanner safe). POST changes only the token's category, idempotently; email providers can POST without cookies/Origin. This token-only path ignores session cookies for authority and is exempt from cookie-origin checks; other mutation protections remain. The one-click header is emitted only in production HTTPS deployments with `SMTP_DKIM_SIGNED=true`, an operator assertion that the relay signs both list headers as RFC8058 requires. Otherwise the ordinary List-Unsubscribe link remains and the frontend confirmation flow handles manual clicks. Invalid/expired tokens return400 `EMAIL_LINK_INVALID`.
+
+The provider's bounce adapter normalizes its verified events to EmailBounce. It sends `X-Hommik-Timestamp` (Unix seconds, ±300s) and `X-Hommik-Signature: v1=HEX_HMAC_SHA256(SMTP_BOUNCE_SECRET, timestamp + "." + JSON.stringify({eventId,deliveryId,type,occurredAt}))`, with keys exactly in that order and the validated strings unchanged. The secret must have at least32 characters. Bad signatures return401 `EMAIL_BOUNCE_UNAUTHORIZED`; missing secret returns503 `EMAIL_BOUNCES_NOT_CONFIGURED`. Event occurrence is within7days and at most5min future. Duplicate UUID/body receipts are idempotent; reusing one with other content returns409 `EMAIL_BOUNCE_CONFLICT`. Soft bounces mark a failed delivery; hard bounces/complaints suppress the recipient globally. This is a private adapter protocol, not an unauthenticated vendor webhook or inbound DSN parser.
+
+Metadata stores recipient HMAC, optional owning user relation, delivery state/attempts and timestamps only; no message body/subject/action URL/raw SMTP error. It uses stable HMAC idempotency keys and fenced60s leases across workers. Metadata/receipts expire after90/7days, suppression after13calendar months; retention runs every15min. Existing notification/invite retry jobs remain the durable producers and recheck consent, flags and suppression on delivery. SMTP has two bounded attempts with backoff; failed mail is never replaced with fake acceptance. The interface does not send arbitrary user-controlled mail or expose an admin send endpoint. Sensitive reads use no-store; administration is audited; unsubscribe/bounce routes are rate-limited.
+
+Export is explicitly bumped to `additionalData.schemaVersion:16`,54 groups: add `emailPreferences`, `emailDeliveries`, `emailSuppressions` to the prior51. New groups contain only requester-linked categories/timestamps and the EmailDelivery/EmailSuppression DTOs above; no recipient hash, idempotency key, lease, receipt, token or another recipient is exported. Account erasure cascades linked email records. Unlinked prospective-recipient suppressions retain only an HMAC until expiry. Full portable and all eight endpoint fixtures are committed before implementation in `backend/src/mocks/data/v10-privacy.json` and `backend/src/mocks/data/v16-email.json`.
+
+Development uses the optional local-only Mailpit Compose file (SMTP1025, UI8025, no relay configured). Verified sources: [Mailpit SMTP](https://mailpit.axllent.org/docs/usage/sending-messages/), [Docker configuration](https://mailpit.axllent.org/docs/install/docker/), [Mailpit MIT licence](https://github.com/axllent/mailpit/blob/develop/LICENSE), [Nodemailer SMTP](https://nodemailer.com/smtp), [Nodemailer MIT-0 licence](https://github.com/nodemailer/nodemailer/blob/master/LICENSE), [RFC8058](https://www.rfc-editor.org/rfc/rfc8058.html). Both software licences allow commercial use with their respective notice requirements; no new content data is collected. Actual relay credentials/domain reputation/DKIM remain owner setup; no account or paid service is provisioned.
 
 ## Phase1.5: aggregate-only analytics (specified before implementation)
 

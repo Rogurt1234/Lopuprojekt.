@@ -1,4 +1,11 @@
-# Hommik v15 frontend work
+# Hommik v16 frontend work
+
+## Email delivery — Phase1.6, P1
+
+- Account notification settings: use `GET/PUT /me/email-settings` for digest, alerts, invitations and weekly recap categories, localized notice and configured/suppressed reasons. An SMTP relay accepting a message is not proof of inbox delivery. Weekly recap production remains Phase4.7.
+- Public `/email/unsubscribe?token=` page: read the token-only API preview, render its localized notice and require confirmation before POST `{confirm:true}`. GET has no side effects; never put the token into analytics, logs or third-party requests. Mail clients may POST one-click form bodies directly to the API.
+- Admin email page: paginate `/admin/email/deliveries` and `/admin/email/suppressions`, filter failures/bounces and explain that no recipient address/body is exposed. Audited DELETE releases a suppression without sending mail or opting in a category. Do not invent a delivery/resend button.
+- Export reader: version16 has54 groups, adding requester-only emailPreferences/emailDeliveries/emailSuppressions. Agent remains7.2.3; no device email endpoint was added.
 
 ## Opt-in aggregate analytics — Phase1.5, P1
 

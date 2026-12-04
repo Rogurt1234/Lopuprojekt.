@@ -1,4 +1,11 @@
-# Hommik v16 frontend work
+# Hommik v17 frontend work
+
+## Web Push — Phase1.7, P1
+
+- Account notifications: use `GET/PUT /me/push-settings` for nine explicit category opt-ins, canonical quiet hours/timezone, VAPID configuration/flag reasons and localized lock-screen notice. Every category defaults off, including old subscriptions pending explicit opt-in. Browser permission alone does not enable categories. Settings remain editable while unavailable.
+- PWA service worker: ask browser permission only after a deliberate user action, use the public VAPID key, and submit PushSubscription.toJSON() to the existing POST `/me/push-subscriptions` including optional expirationTime. Render the documented encrypted PushPayload safely; open only its same-origin relative notification-centre URL and use the persisted id for deduplication. No arbitrary link/HTML execution. Provider acceptance does not prove display.
+- Account devices/browser subscriptions: GET `/me/push-subscriptions` lists safe provider/expiry/status metadata; existing DELETE revokes by id. Do not expect raw endpoints or key material in the list/export. Expired endpoints are cleaned automatically. Quiet-hour delivery is deferred and can be cancelled by read/opt-out; there is no backend test-send button.
+- Export reader: version17 has56 groups, adding pushPreferences/pushDeliveries and redacting pushSubscriptions to its safe DTO. Browser/service-worker and physical notification display acceptance remain frontend work.
 
 ## Email delivery — Phase1.6, P1
 

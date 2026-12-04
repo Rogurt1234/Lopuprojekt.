@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 16,
+  "schemaVersion": 17,
   "records": [
     {
       "kind": "account",
@@ -215,6 +215,14 @@
     },
     {
       "kind": "emailSuppressions",
+      "items": []
+    },
+    {
+      "kind": "pushPreferences",
+      "items": []
+    },
+    {
+      "kind": "pushDeliveries",
       "items": []
     }
   ],

@@ -1,0 +1,238 @@
+﻿{
+  "capturedAt": "2026-12-04T02:04:59.8439663Z",
+  "operation": "Reversible NTFS compression only; every file remains in place and was SHA-256 checked before/after",
+  "boundary": "C:\\Users\\radev\\OneDrive\\vsc projects\\project\\backend\\node_modules\\.prisma",
+  "excluded": "All clients generated on/after3 December; active module paths; rejected deletion targets; application databases; all PostgreSQL tools/archives",
+  "freeBefore": 261779456,
+  "freeAfter": 731860992,
+  "directories": [
+    {
+      "name": "hommik-postgresql-19c279eccf6e5c09",
+      "files": 27,
+      "logicalBytes": 28873983,
+      "allSha256Unchanged": true
+    },
+    {
+      "name": "hommik-postgresql-4b3a7401a7c6abfc",
+      "files": 27,
+      "logicalBytes": 31600194,
+      "allSha256Unchanged": true
+    },
+    {
+      "name": "hommik-postgresql-58648b72f7fc9eac",
+      "files": 27,
+      "logicalBytes": 31587706,
+      "allSha256Unchanged": true
+    },
+    {
+      "name": "hommik-postgresql-5b3edf935101d300",
+      "files": 27,
+      "logicalBytes": 27698623,
+      "allSha256Unchanged": true
+    },
+    {
+      "name": "hommik-postgresql-657edd71dce0ea85",
+      "files": 27,
+      "logicalBytes": 26644476,
+      "allSha256Unchanged": true
+    },
+    {
+      "name": "hommik-postgresql-7d137cd9c3cb27be",
+      "files": 27,
+      "logicalBytes": 28774809,
+      "allSha256Unchanged": true
+    },
+    {
+      "name": "hommik-postgresql-8b21aac63f997318",
+      "files": 27,
+      "logicalBytes": 29608675,
+      "allSha256Unchanged": true
+    },
+    {
+      "name": "hommik-postgresql-9acfa474a29b0a12",
+      "files": 27,
+      "logicalBytes": 31760719,
+      "allSha256Unchanged": true
+    },
+    {
+      "name": "hommik-postgresql-9cd18b0e7c59aac4",
+      "files": 27,
+      "logicalBytes": 26440241,
+      "allSha256Unchanged": true
+    },
+    {
+      "name": "hommik-postgresql-d6d0f48d50765780",
+      "files": 27,
+      "logicalBytes": 31682494,
+      "allSha256Unchanged": true
+    },
+    {
+      "name": "hommik-postgresql-f11bad9df5ae5c73",
+      "files": 27,
+      "logicalBytes": 27054314,
+      "allSha256Unchanged": true
+    },
+    {
+      "name": "hommik-postgresql-f2cb2893342f728e",
+      "files": 27,
+      "logicalBytes": 31065369,
+      "allSha256Unchanged": true
+    },
+    {
+      "name": "hommik-sqlite-0b7f4cb543047422",
+      "files": 27,
+      "logicalBytes": 28637994,
+      "allSha256Unchanged": true
+    },
+    {
+      "name": "hommik-sqlite-169b6e796c9f8413",
+      "files": 27,
+      "logicalBytes": 26207638,
+      "allSha256Unchanged": true
+    },
+    {
+      "name": "hommik-sqlite-2daa71c2fb7bb7a6",
+      "files": 27,
+      "logicalBytes": 31538137,
+      "allSha256Unchanged": true
+    },
+    {
+      "name": "hommik-sqlite-38fa6cdeb2bbad8d",
+      "files": 27,
+      "logicalBytes": 26919577,
+      "allSha256Unchanged": true
+    },
+    {
+      "name": "hommik-sqlite-3eaca57249a76cc3",
+      "files": 27,
+      "logicalBytes": 31620675,
+      "allSha256Unchanged": true
+    },
+    {
+      "name": "hommik-sqlite-4cd0207b411a93d1",
+      "files": 27,
+      "logicalBytes": 30926118,
+      "allSha256Unchanged": true
+    },
+    {
+      "name": "hommik-sqlite-578ff31fc80def73",
+      "files": 27,
+      "logicalBytes": 31521180,
+      "allSha256Unchanged": true
+    },
+    {
+      "name": "hommik-sqlite-619f09f391019161",
+      "files": 27,
+      "logicalBytes": 31753942,
+      "allSha256Unchanged": true
+    },
+    {
+      "name": "hommik-sqlite-6600e1269fb60dfd",
+      "files": 27,
+      "logicalBytes": 26307081,
+      "allSha256Unchanged": true
+    },
+    {
+      "name": "hommik-sqlite-6bb2570eef09c1e5",
+      "files": 27,
+      "logicalBytes": 31460450,
+      "allSha256Unchanged": true
+    },
+    {
+      "name": "hommik-sqlite-7429e73898e32a8b",
+      "files": 27,
+      "logicalBytes": 29392176,
+      "allSha256Unchanged": true
+    },
+    {
+      "name": "hommik-sqlite-75fc0c4a9873a3a9",
+      "files": 27,
+      "logicalBytes": 29397287,
+      "allSha256Unchanged": true
+    },
+    {
+      "name": "hommik-sqlite-835435fc0577fcdd",
+      "files": 27,
+      "logicalBytes": 29468391,
+      "allSha256Unchanged": true
+    },
+    {
+      "name": "hommik-sqlite-8e55b78911abf14d",
+      "files": 27,
+      "logicalBytes": 27825150,
+      "allSha256Unchanged": true
+    },
+    {
+      "name": "hommik-sqlite-a4a6ea1b197f2336",
+      "files": 27,
+      "logicalBytes": 25425236,
+      "allSha256Unchanged": true
+    },
+    {
+      "name": "hommik-sqlite-ab910b5f50c29d06",
+      "files": 27,
+      "logicalBytes": 31542570,
+      "allSha256Unchanged": true
+    },
+    {
+      "name": "hommik-sqlite-bbde928205a7eb45",
+      "files": 27,
+      "logicalBytes": 31532278,
+      "allSha256Unchanged": true
+    },
+    {
+      "name": "hommik-sqlite-be76ffabd986121c",
+      "files": 27,
+      "logicalBytes": 29470990,
+      "allSha256Unchanged": true
+    },
+    {
+      "name": "hommik-sqlite-c917c1bb00edf213",
+      "files": 27,
+      "logicalBytes": 26511084,
+      "allSha256Unchanged": true
+    },
+    {
+      "name": "hommik-sqlite-d75a57c198505e10",
+      "files": 27,
+      "logicalBytes": 27505374,
+      "allSha256Unchanged": true
+    },
+    {
+      "name": "hommik-sqlite-e3f3c02a5aa1a57c",
+      "files": 27,
+      "logicalBytes": 27562968,
+      "allSha256Unchanged": true
+    },
+    {
+      "name": "hommik-sqlite-ee85191ef819fdbb",
+      "files": 27,
+      "logicalBytes": 31447962,
+      "allSha256Unchanged": true
+    },
+    {
+      "name": "hommik-sqlite-f2eafdc3936462bb",
+      "files": 27,
+      "logicalBytes": 31540187,
+      "allSha256Unchanged": true
+    },
+    {
+      "name": "hommik-sqlite-f3caf8914858c4ca",
+      "files": 27,
+      "logicalBytes": 28737052,
+      "allSha256Unchanged": true
+    },
+    {
+      "name": "hommik-sqlite-fa581fe9e9182082",
+      "files": 27,
+      "logicalBytes": 31756477,
+      "allSha256Unchanged": true
+    },
+    {
+      "name": "hommik-sqlite-fd36bf9f77822ab3",
+      "files": 27,
+      "logicalBytes": 31528187,
+      "allSha256Unchanged": true
+    }
+  ]
+}

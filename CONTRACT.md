@@ -1,4 +1,79 @@
-# Hommik API contract v16
+# Hommik API contract v17
+
+## Phase1.7: category opt-in and durable Web Push (specified first)
+
+The existing `integration.web-push` flag remains; there are still37 catalogued keys. Valid VAPID public/private keys and a contact subject are required, read only from env. No push request is made in mock mode or acceptance against real services. The public/private VAPID pair is checked for P-256 consistency; an invalid/missing configuration is unavailable, rather than a provider500. `npm run push:keys` generates keys locally only when invoked by the operator. Subscription endpoints and authentication keys remain private.
+
+```ts
+PushCategory =
+  "electricity" |
+  "world" |
+  "transport" |
+  "calendar" |
+  "household" |
+  "automation" |
+  "forecast" |
+  "digest" |
+  "system";
+PushCategories = {
+  electricity: boolean,
+  world: boolean,
+  transport: boolean,
+  calendar: boolean,
+  household: boolean,
+  automation: boolean,
+  forecast: boolean,
+  digest: boolean,
+  system: boolean,
+};
+PushReason = null | "NOT_CONFIGURED" | "FEATURE_DISABLED" | "FLAGS_UNAVAILABLE";
+PushSettings = {
+  categories: PushCategories,
+  quietHours: { from: "HH:mm", to: "HH:mm" },
+  timezone: IanaTimezone,
+  vapidPublicKey: string | null,
+  available: boolean,
+  reason: PushReason,
+  notice: Text3,
+  updatedAt: ISO8601,
+  stale: boolean,
+};
+PushSubscription = {
+  id: string,
+  service: "google" | "mozilla" | "apple" | "windows",
+  createdAt: ISO8601,
+  expiresAt: ISO8601 | null,
+  lastSuccessAt: ISO8601 | null,
+  lastErrorCode: null | "FAILED" | "RATE_LIMITED",
+  active: boolean,
+};
+PushPayload = {
+  id: string,
+  category: PushCategory,
+  title: string,
+  body: string,
+  url: string,
+  createdAt: ISO8601,
+}; // same-origin relative notification-centre URL only
+```
+
+| Endpoint                     | Authentication/input                                                                                             | Exact success response                       |
+| ---------------------------- | ---------------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
+| GET `/me/push-settings`      | user                                                                                                             | `PushSettings`                               |
+| PUT `/me/push-settings`      | user; `{categories?:Partial<PushCategories>,quietHours?:{from:"HH:mm",to:"HH:mm"}}`, at least one nonempty field | `PushSettings`                               |
+| GET `/me/push-subscriptions` | user                                                                                                             | `{subscriptions:PushSubscription[],...Meta}` |
+
+Versioned existing operations: `POST /me/push-subscriptions` still returns201 `{id:string}`, now accepts exactly `{endpoint:HTTPS,keys:{p256dh:base64url,auth:base64url},expirationTime?:number|null}`. expirationTime is the browser's Unix-millisecond expiry, if supplied; expired/invalid values return400. Keys must decode to an actual uncompressed P-256 public point and a16-byte authentication secret. At most10 subscriptions per account; overflow returns409 `PUSH_SUBSCRIPTION_LIMIT`. Provider hosts remain the existing Google/Mozilla/Apple/Windows allowlist, with no URL credentials/fragments/nonstandard ports; destinations are DNS-resolved, public-only and pinned on delivery. Registration enforces configuration/scoped flags and rechecks enabled owner under the account-access lock; another account's endpoint returns409 SUBSCRIPTION_IN_USE. Same-owner refresh replaces keys/expiry, increments revision and cancels deliveries captured for an older revision. DELETE `/me/push-subscriptions/:id` keeps its204 idempotent requester-only behavior. GET `/push/key` keeps `{enabled:boolean,publicKey:string|null}`, now truthfully applies validated configuration and the caller's effective flag without changing its shape.
+
+All categories default false, including existing subscribers until explicit category opt-in. Browser permission and server category consent are separate. A verified account can disable categories/adjust quiet hours without VAPID configuration. Settings reuse the canonical preferences timezone and quietHours; changes through either preferences or this endpoint stay consistent. Equal from/to disables quiet hours. Messages due during quiet hours wait until the next local quiet-hour end, respecting DST. No payload includes a calendar body/source URL, third-party asset or arbitrary target URL beyond the existing notification title/body the user opted into. The localized notice explains lock-screen visibility.
+
+Category mapping is deterministic: notification types containing forecast → forecast; automation/home-action → automation; digest → digest; household/reminder/parcel → household; calendar → calendar; transport/flight/train → transport; price/electricity/interconnector → electricity; breaking/layer/country/keyword → world; other types → system. Existing producers enqueue only persisted requester-owned notifications. Reading a notice, disabling the account/category/flag, deleting/refreshing the subscription, or expiry cancels pending delivery before the next provider attempt. No test-send endpoint or arbitrary admin-send endpoint is added.
+
+PushDelivery stores only notification/subscription references, captured subscription revision, status (`queued|sending|sent|failed|cancelled`), attempts, nextAttemptAt, expiresAt, completedAt and private lease fields. A per-minute monitored `push-delivery` job claims bounded batches with fenced leases and rechecks consent/ownership. Each bounded HTTPS attempt has DNS/connection/overall deadlines and a pinned agent; transient failures use backoff,429 honors a bounded Retry-After, and404/410 delete expired subscriptions and their queued deliveries. The inbox survives all failures. Five delivery attempts maximum; notices expire after24h, terminal records after30days; an hourly `push-cleanup` job also removes explicit browser-expired subscriptions. Payload text is UTF-8 bounded, content-checked and encrypted by the Web Push library. A service201 means provider acceptance, not proof the browser displayed it. Stable per-notification/subscription dedupe prevents repeated enqueues; ambiguous disconnects do not permit an exactly-once display claim.
+
+Export is explicitly bumped to `additionalData.schemaVersion:17` with56 groups: add `pushPreferences` and `pushDeliveries` to the prior54. pushPreferences items are exactly `{categories:PushCategories,updatedAt:ISO8601}` or empty before storage. pushDeliveries items are exactly `{notificationId:string,subscriptionId:string,status:"queued"|"sending"|"sent"|"failed"|"cancelled",attempts:number,nextAttemptAt:ISO8601,expiresAt:ISO8601,completedAt:ISO8601|null,createdAt:ISO8601}` for the requester only, with no lease or payload. The existing pushSubscriptions group now explicitly uses the safe PushSubscription DTO above, omitting endpoint/auth/public encryption keys. Erasure cascades these linked records. Private credentials are never added to public/admin responses, exports, audit logs or errors. Exact new/changed endpoint and portable fixtures are committed first in `backend/src/mocks/data/v17-push.json` and `backend/src/mocks/data/v10-privacy.json`.
+
+Verified primary references: [web-push library](https://github.com/web-push-libs/web-push), [MPL2.0 licence](https://github.com/web-push-libs/web-push/blob/master/LICENSE), [HTTP Push RFC8030](https://www.rfc-editor.org/rfc/rfc8030.html), [VAPID RFC8292](https://www.rfc-editor.org/rfc/rfc8292.html). The software permits commercial use subject to MPL notice/source obligations for covered files; vendor service terms/quotas remain separate. No vendor account is created, and no real subscription is contacted in verification. The browser permission/service-worker/display flow remains a frontend handoff.
 
 ## Phase1.6: localized email, unsubscribe and bounce suppression (specified first)
 

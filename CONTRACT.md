@@ -1,5 +1,9 @@
 # Hommik API contract v27
 
+## Route matching clarification (specified before implementation)
+
+Static path segments are case-sensitive, including `/api/v1`. Use the exact paths published in OpenAPI. Undocumented case aliases such as `/api/v1/CITIES` and `/API/V1/cities` return404 NOT_FOUND rather than reaching a handler without its contract/feature checks. Parameter values retain their documented normalization: for example country code `EE` is valid. Trailing-slash handling is unchanged. Exact request/error examples are in [v27-routing.json](backend/src/mocks/data/v27-routing.json). This closes a mismatch between Express's former default and the case-sensitive contract/feature matchers; it does not add a route.
+
 ## Explicit v2 JSON representation: freshness and money (specified first)
 
 ### Catalogue cursors (specified before implementation)

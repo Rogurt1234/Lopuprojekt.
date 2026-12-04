@@ -1,5 +1,42 @@
 # Hommik API contract v30
 
+## Development fleet simulator (specified before implementation)
+
+This local CLI uses the existing device API; no endpoint/DTO changes. From
+`backend`, run `npm run device:simulate -- --base=http://127.0.0.1:3102
+--count=3 --pair=mari@hommik.example --once`. Exact CLI cases are in
+[v30-device-simulator.json](backend/src/mocks/data/v30-device-simulator.json).
+
+Options: `--base` is an HTTP(S) origin (no credentials/path/query/fragment),
+defaulting to the configured local API port; `--count` is 1–100, default 1;
+`--interval` is 5–3600 seconds, default 30; `--once` runs one complete cycle;
+`--pair` is one of the five public demo persona emails. Unknown/duplicate
+arguments are errors before any request. Production execution is refused.
+
+Auto-pair is restricted to a loopback mock server whose authenticated
+`GET /demo/catalog` confirms the selected demo profile. Real-server refusal
+precedes registration; non-demo mock refusal precedes registration after an
+owned demo login is logged out. No ordinary user's password or device is used.
+Without auto-pair the CLI prints the existing expiring pairing code/link and
+waits for pairing while sending heartbeats. Server rate limits and capabilities
+remain authoritative; 429 honors Retry-After rather than bypassing limits.
+
+Each cycle sends a heartbeat, reads the actual authorized feed and records
+`scene.shown` for at most one returned scene, with no claimed viewing duration.
+Unknown hardware measurements are null. No relay, diagnostic, update, billing
+or hardware command is executed or acknowledged. Empty/error feeds do not
+produce invented engagement. Current ownership generation is checked across
+heartbeat/status/feed snapshots; a mismatch skips engagement and refreshes on
+the next cycle. Fleet work is bounded to four concurrent devices.
+
+Credentials persist in private atomic files under ignored
+`backend/var/device-simulators/`, namespaced by server and chosen persona.
+Restarting reuses existing devices; a smaller count does not delete extra
+devices. The old `var/device-simulator.json` is preserved and may be adopted for
+a single manually paired simulator. Tokens/cookies/passwords never enter logs.
+SIGINT/SIGTERM aborts requests/waits and logs out only the CLI-owned session;
+simulator registrations remain available for the next run and fleet UI.
+
 ## Explicit development scenarios (specified before implementation)
 
 `X-Hommik-Scenario` selects one of the following read fixtures in explicit

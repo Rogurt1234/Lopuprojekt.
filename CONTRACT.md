@@ -1,4 +1,42 @@
-# Hommik API contract v20
+# Hommik API contract v21
+
+## Phase2.2: bounded Estonian narration with browser fallback (specified first)
+
+All existing Article, briefing, digest10 and export19/57-group shapes remain unchanged. Agent7.2.7 adds scoped narration metadata and online-only audio transport. No automatic playback, speaker action, email or fleet message is performed by these endpoints.
+
+`GET /events/:id/briefing/audio?lang=et` (public) returns NarrationResponse for the existing extractive briefing. `GET /me/digest/today/audio?lang=et` requires a session and returns NarrationResponse for the public news-headline portion of that morning digest. It does not send calendar/household/portfolio, selected-city weather or personal energy settings to a speech provider. Original RSS quotations can retain their source language; language et identifies the narrator/template locale. No silent generated translation or invented sentence is added.
+
+`POST /devices/:id/narration` requires a paired device bearer and the captured X-Hommik-Generation. Strict body is `{kind:"event",eventId:string}` or `{kind:"digest"}`. It returns NarrationResponse plus `{generation:integer>=0}`; transactional account/ownership fences run before work and before returning either success or an error. The authenticated local proxy allows only the current screen; no general account/news bypass or offline replay is added.
+
+`GET /narration/audio/:id` returns binary audio/wav; id is64 lowercase hexadecimal characters. It is an opaque content-cache identifier, not authentication. Assets contain public RSS/extractive material only, no account/device identity or private digest content. Before every read, recheck matching real/fixture origin, news/narration/provider flags, current article content hashes and global curation; missing, removed, changed or hidden source text returns404 NARRATION_NOT_FOUND. Expired/missing files return404; disabled provider/configuration returns503. Cache-Control:no-store; Content-Length is exact; X-Hommik-Stale:true indicates retained real audio after a failed regeneration/expired freshness. No HTTP Range support is promised. Device credentials may fetch this public-content asset through the own authenticated local agent, with an in-flight generation check and no offline binary cache.
+
+`NarrationResponse` is exactly:
+
+```ts
+{
+  kind:"event"|"digest", contextId:string, language:"et",
+  text:string, //unchanged concatenation of segments, bounded24000characters
+  segments:{text:string,articleIds:string[]}[], //every nonempty segment has source article ids
+  audio:{id:string,url:string,contentType:"audio/wav",bytes:integer,
+    sha256:string,durationSeconds:number,expiresAt:ISO8601}|null,
+  available:boolean, //true iff ready usable audio is present
+  reason:null|"FEATURE_DISABLED"|"FLAGS_UNAVAILABLE"|"NOT_CONFIGURED"|
+    "LICENSE_REQUIRED"|"AUDIO_PENDING"|"UPSTREAM_UNAVAILABLE"|
+    "TEXT_TOO_LONG"|"DISK_LOW"|"CAPACITY_EXCEEDED",
+  fallback:{available:boolean,language:"et-EE"},
+  notice:Text3,updatedAt:ISO8601,stale:boolean
+}
+```
+
+No ready audio returns200 with available:false, the original traceable script and an explicit reason; browser speech fallback is independently flagged. Missing events return404 EVENT_NOT_FOUND; no synthetic event is projected in real mode. Digest selection uses existing stored/current public news, subject to current preferences/curation. Audio is public content-addressed data, not a personal listening history or an analytics event. GET metadata may enqueue synthesis; it returns promptly instead of waiting for a long model call. No client arbitrary text, URL, voice or private script is accepted. Scripts longer than8000characters use TEXT_TOO_LONG + browser fallback instead of silent truncation; source text remains intact.
+
+Cache state lives in ApiCache; real WAV files live only under configured NARRATION_DIR. Keys include origin, speaker, full script and article content hashes. Freshness7days; hard expiry14days, with real-only stale fallback while sources/policy still match. Durable pending work is processed by the monitored narration job, one global lease, on demand and once/minute, at most4 scripts/50seconds per run. It is public-data cache work governed by global provider flags; per-user/device flags prevent enqueuing/consuming at request time. No actor identifier is retained in the public cache. Provider calls are fixed-URL POSTs with8second timeouts, bounded retries/backoff and shared Retry-After/rate budgets. Input text is not logged. Max WAV16MiB/600seconds, known PCM/float formats only; format-compatible chunks are joined safely. Audio cleanup every15minutes removes expired files and bounds this dedicated cache to64MiB. Files are written atomically; disk below100MiB returns DISK_LOW. A missing file never turns into fixture audio in real mode.
+
+New flags (45 total): data.narration, integration.tartunlp-tts, narration.browser-fallback. TARTU_TTS_ENABLED defaults true but **TARTU_TTS_USE_APPROVED defaults false**, so hosted synthesis is unavailable/LICENSE_REQUIRED until the operator has verified/recorded permission for the intended deployment. TARTU_TTS_API_KEY is optional; NARRATION_DIR defaults ./var/narration. Invalid optional TTS config disables its provider with a warning and leaves core startup usable. These configuration flags do not themselves grant a licence. The browser fallback does not call this hosted API; its actual engine/network behavior depends on the selected browser voice and must be explained by the frontend.
+
+Verified source: https://api.tartunlp.ai/text-to-speech/openapi.json (API3.0.2), GET /text-to-speech/v2 speaker list and POST /text-to-speech/v2 with speaker mari/speed1 returned200 audio/wav for self-authored harmless text. API code is MIT. Its hosted terms explicitly prohibit commercial use without prior written consent and prohibit political/military purposes; proposed editorial use requires operator rights review. The FastPitch model card is CC-BY-NC-SA4.0, so no commercial model grant is inferred. Attribution: TartuNLP, University of Tartu, https://tartunlp.ai/. Inputs are retained for service improvement. Only already-public source snippets are eligible; no private morning data is sent. No model weights are downloaded or hosted here. Free browser speech is the default usable fallback while permission is absent. Evidence and full licence/attribution gaps are in DATA-SOURCES.md.
+
+Exact fixtures: backend/src/mocks/data/v21-narration.json and its genuine self-authored test-synthesis WAV under data/audio/v21-example.wav. The binary is noncommercial test material and is never imported/served by real mode. Static ready/pending/unavailable/stale examples support frontend development; the explicit mock loader supplies the example asset and known fixture event. Mock synthesis never calls a provider.
 
 ## Phase2.1: cached headline/RSS-summary translation (specified first)
 

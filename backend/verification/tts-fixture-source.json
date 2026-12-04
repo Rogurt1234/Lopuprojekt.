@@ -1,0 +1,17 @@
+{
+  "capturedAt": "2026-12-04T04:15:04.721Z",
+  "url": "https://api.tartunlp.ai/text-to-speech/v2",
+  "status": 200,
+  "text": "Tere hommikust. Meri on rahulik.",
+  "bytes": 350266,
+  "sha256": "4f3c18e645dab19fe0c2bceb3858f6d68fefba68ff29ea57367032663e60dcb3",
+  "format": {
+    "format": 3,
+    "channels": 1,
+    "sampleRate": 22050,
+    "byteRate": 88200,
+    "bits": 32
+  },
+  "played": false,
+  "publishedToFleet": false
+}

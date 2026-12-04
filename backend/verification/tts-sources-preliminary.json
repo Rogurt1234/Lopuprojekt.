@@ -1,0 +1,306 @@
+{
+  "capturedAt": "2026-12-04T04:08:49.820Z",
+  "purpose": "Read-only source planning; self-authored text only, audio not played or published; no integration implemented",
+  "results": [
+    {
+      "url": "https://api.tartunlp.ai/text-to-speech/openapi.json",
+      "method": "GET",
+      "status": 200,
+      "milliseconds": 172,
+      "contentType": "application/json",
+      "bytes": 5912,
+      "sha256": "7281e904fdd3ae09cdcb0aa0da2c88c0a8b66c490c00397c75a5a4cbf423c31e",
+      "info": {
+        "title": "Text-to-Speech API",
+        "description": "An API that provides text-to-speech using neural models. Developed by TartuNLP - the NLP research group of the University of Tartu.\n\n**Terms of use:**\n\nUse of this API is prohibited for the following purposes:\n- commercial purposes, including but not limited to the following activities when carried out for commercial gain: advertising, voicing audiobooks and e-books; films, videos and multimedia; creating and producing audio content, including marketing and training materials; podcasts. Commercial use is permitted only with prior written consent.\n- immoral or unethical purposes;\n- political purposes, including military use.\n\nData collection:\n\n- The API will store user input to improve our services. This data may be used for research and development purposes, however, it will not be published or shared with third parties.",
+        "contact": {
+          "name": "TartuNLP",
+          "url": "https://tartunlp.ai/",
+          "email": "ping@tartunlp.ai"
+        },
+        "license": {
+          "name": "MIT license",
+          "url": "https://github.com/TartuNLP/text-to-speech-api/blob/main/LICENSE"
+        },
+        "version": "3.0.2"
+      },
+      "paths": {
+        "/v2": {
+          "get": {
+            "tags": [
+              "v2"
+            ],
+            "summary": "Get Config",
+            "description": "Get the configuration of available models and speakers.",
+            "operationId": "get_config_v2_get",
+            "responses": {
+              "200": {
+                "description": "Successful Response",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/Config"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "post": {
+            "tags": [
+              "v2"
+            ],
+            "summary": "Synthesis",
+            "description": "Submit a text-to-speech request.",
+            "operationId": "synthesis_v2_post",
+            "requestBody": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Request"
+                  }
+                }
+              },
+              "required": true
+            },
+            "responses": {
+              "200": {
+                "description": "Returns the synthesized audio.",
+                "content": {
+                  "audio/wav": {}
+                }
+              },
+              "408": {
+                "description": "Request Timeout",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/ErrorMessage"
+                    }
+                  }
+                }
+              },
+              "422": {
+                "description": "Unprocessable Content",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/ErrorMessage"
+                    }
+                  }
+                }
+              },
+              "500": {
+                "description": "Internal Server Error",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/ErrorMessage"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "/v2/verbose": {
+          "post": {
+            "tags": [
+              "v2"
+            ],
+            "summary": "Synthesis Info",
+            "description": "Submit a text-to-speech request and return only some information about the output.",
+            "operationId": "synthesis_info_v2_verbose_post",
+            "requestBody": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Request"
+                  }
+                }
+              },
+              "required": true
+            },
+            "responses": {
+              "200": {
+                "description": "Returns the synthesized audio.",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/ResponseContent"
+                    }
+                  },
+                  "audio/wav": {}
+                }
+              },
+              "408": {
+                "description": "Request Timeout",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/ErrorMessage"
+                    }
+                  }
+                }
+              },
+              "422": {
+                "description": "Unprocessable Content",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/ErrorMessage"
+                    }
+                  }
+                }
+              },
+              "500": {
+                "description": "Internal Server Error",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/ErrorMessage"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "speakers": null,
+      "license": null
+    },
+    {
+      "url": "https://api.tartunlp.ai/text-to-speech/v2",
+      "method": "GET",
+      "status": 200,
+      "milliseconds": 46,
+      "contentType": "application/json",
+      "bytes": 537,
+      "sha256": "fc26e008d780216dbcac89e5777365e7e7b2a7ca8de2ec60eea2522cc4145189",
+      "info": null,
+      "paths": null,
+      "speakers": [
+        {
+          "name": "albert",
+          "languages": [
+            "est"
+          ]
+        },
+        {
+          "name": "indrek",
+          "languages": [
+            "est"
+          ]
+        },
+        {
+          "name": "kalev",
+          "languages": [
+            "est"
+          ]
+        },
+        {
+          "name": "kylli",
+          "languages": [
+            "est"
+          ]
+        },
+        {
+          "name": "lee",
+          "languages": [
+            "est"
+          ]
+        },
+        {
+          "name": "liivika",
+          "languages": [
+            "est"
+          ]
+        },
+        {
+          "name": "luukas",
+          "languages": [
+            "est"
+          ]
+        },
+        {
+          "name": "mari",
+          "languages": [
+            "est"
+          ]
+        },
+        {
+          "name": "meelis",
+          "languages": [
+            "est"
+          ]
+        },
+        {
+          "name": "peeter",
+          "languages": [
+            "est"
+          ]
+        },
+        {
+          "name": "tambet",
+          "languages": [
+            "est"
+          ]
+        },
+        {
+          "name": "sulev",
+          "languages": [
+            "vro"
+          ]
+        },
+        {
+          "name": "hella",
+          "languages": [
+            "vro"
+          ]
+        },
+        {
+          "name": "vesta",
+          "languages": [
+            "est"
+          ]
+        }
+      ],
+      "license": null
+    },
+    {
+      "url": "https://raw.githubusercontent.com/TartuNLP/text-to-speech-api/main/LICENSE",
+      "method": "GET",
+      "status": 200,
+      "milliseconds": 302,
+      "contentType": "text/plain; charset=utf-8",
+      "bytes": 1076,
+      "sha256": "0d90ba38e235672df2a8f1cf21c0e23145cf709fa9b68700b8daf9e317d75b98"
+    },
+    {
+      "url": "https://huggingface.co/api/models/tartuNLP/fastpitch-est",
+      "method": "GET",
+      "status": 200,
+      "milliseconds": 172,
+      "contentType": "application/json; charset=utf-8",
+      "bytes": 2036,
+      "sha256": "29796c8b18dc1e3c5468bad44eee1796869df0483a0cae1b09eba1c752e5d64a",
+      "info": null,
+      "paths": null,
+      "speakers": null,
+      "license": "cc-by-nc-sa-4.0"
+    },
+    {
+      "url": "https://api.tartunlp.ai/text-to-speech/v2",
+      "method": "POST",
+      "status": 200,
+      "milliseconds": 564,
+      "contentType": "audio/wav",
+      "bytes": 350266,
+      "sha256": "4f3c18e645dab19fe0c2bceb3858f6d68fefba68ff29ea57367032663e60dcb3",
+      "riff": "RIFF",
+      "wave": "WAVE",
+      "sampleRate": 22050
+    }
+  ]
+}

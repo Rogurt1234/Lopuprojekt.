@@ -1,4 +1,10 @@
-# Hommik v20 frontend work
+# Hommik v21 frontend work
+
+## Estonian narration — Phase2.2, P1
+
+- Event briefing and morning digest: GET /events/:id/briefing/audio?lang=et or authenticated GET /me/digest/today/audio?lang=et. Poll while AUDIO_PENDING; play only after an explicit user gesture. Never block rendering on audio. Ready audio is a first-party WAV URL; show source text/references, synthetic-speech notice and stale timestamp. Digest hosted audio includes public headlines only; private calendar/household/portfolio/weather/energy content stays out of that request. Quotes can retain their original language.
+- Display player uses agent7.2.7 POST /devices/:id/narration with captured generation and the same-origin protected asset proxy. Clear old responses on transfer; no offline audio success is fabricated. This backend does not play a speaker or alter quiet hours.
+- Honor the separate browser fallback flag and feature/provider states. LICENSE_REQUIRED is a deployment state; do not expose approval secrets or imply that a key grants rights. Browser speech requires a suitable et-EE voice and user/device sound consent; disclose whether the chosen engine is local/networked. Render a text-only state when no voice exists. Do not silently narrate personal data or autoplay alerts. Show genuine fixture examples only in dev:mock.
 
 ## Machine-translated headlines and RSS summaries — Phase2.1, P1
 

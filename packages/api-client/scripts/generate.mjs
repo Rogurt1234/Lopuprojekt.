@@ -151,6 +151,11 @@ const files = {
   'operations.generated.ts': functions,
   'hooks.generated.ts': hooks,
   'events.generated.ts': events,
+  'error-codes.generated.ts':
+    banner +
+    "import type { components } from './schema.generated.js';\nexport type ServerErrorCode = components['schemas']['CanonicalError']['error']['code'];\ntype Info = components['schemas']['OpenApiDocument']['x-hommik-errors'][ServerErrorCode];\nexport type ServerErrorInfo = { readonly [Key in keyof Info]: Info[Key] extends (infer Item)[] ? readonly Item[] : Info[Key] };\nexport const httpErrors = " +
+    JSON.stringify(document['x-hommik-errors']) +
+    ' as const satisfies Record<ServerErrorCode, ServerErrorInfo>;\nexport function isServerErrorCode(code: string): code is ServerErrorCode { return Object.hasOwn(httpErrors, code); }\n',
   'manifest.generated.json': JSON.stringify(manifest),
 };
 for (const [name, text] of Object.entries(files)) {

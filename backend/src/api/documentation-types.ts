@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { apiErrorCatalogSchema } from './conventions/error-catalog.js';
 const object = <T extends z.ZodRawShape>(shape: T) => z.object(shape).strict();
 const text = z.string();
 export const streamCatalogSchema = object({
@@ -31,6 +32,7 @@ export const openApiResponseSchema = object({
   }),
   paths: z.record(text, z.record(text, z.unknown())),
   'x-hommik-sse': streamCatalogSchema,
+  'x-hommik-errors': apiErrorCatalogSchema,
 });
 
 export function operationId(method: string, path: string) {

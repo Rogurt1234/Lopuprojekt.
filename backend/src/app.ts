@@ -86,7 +86,6 @@ export function createApp() {
   app.use((req, res, next) => {
     const json = res.json.bind(res);
     res.json = (body: unknown) => {
-      const localized = localizeErrorBody(body, req, res);
       const path = req.originalUrl.split('?')[0]!;
       if (
         res.statusCode >= 400 &&
@@ -96,9 +95,9 @@ export function createApp() {
       ) {
         res.vary('Accept');
         res.type(CANONICAL_JSON);
-        return json(canonicalError(localized, res));
+        return json(localizeErrorBody(canonicalError(body, res), req, res));
       }
-      return json(localized);
+      return json(localizeErrorBody(body, req, res));
     };
     next();
   });

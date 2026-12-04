@@ -1,5 +1,6 @@
 import createFetchClient, { type Client } from 'openapi-fetch';
 import type { paths, components } from './schema.generated.js';
+import { httpErrors, isServerErrorCode, type ServerErrorInfo } from './error-codes.generated.js';
 
 export class HommikApiError extends Error {
   constructor(
@@ -12,6 +13,9 @@ export class HommikApiError extends Error {
   ) {
     super(message);
     this.name = 'HommikApiError';
+  }
+  get info(): ServerErrorInfo | undefined {
+    return isServerErrorCode(this.code) ? httpErrors[this.code] : undefined;
   }
 }
 type Result = { response: Response; data?: unknown; error?: unknown };

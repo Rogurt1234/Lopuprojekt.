@@ -65,7 +65,7 @@ export function annotateOpenApiExamples(
               '403': path === '/metrics' ? 'METRICS_FORBIDDEN' : 'FORBIDDEN',
               '404': 'NOT_FOUND',
               '409': 'CONFLICT',
-              '413': 'PAYLOAD_TOO_LARGE',
+              '413': 'BODY_TOO_LARGE',
               '429': 'RATE_LIMITED',
               '500': 'INTERNAL_ERROR',
               '502': 'UPSTREAM_UNAVAILABLE',

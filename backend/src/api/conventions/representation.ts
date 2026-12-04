@@ -3,6 +3,7 @@ import { z } from 'zod';
 import type { Endpoint } from '../schemas.js';
 import { monetaryModel } from './money.js';
 import { nativePageModel } from './pages.js';
+import { serverErrorCodeSchema, apiErrorCatalog } from './error-catalog.js';
 import { requestLanguage } from '../../lib/localization.js';
 import { config } from '../../config.js';
 import { calendarZone, timezoneSchema } from '../../lib/time.js';
@@ -12,7 +13,7 @@ export const canonicalErrorSchema = z
   .object({
     error: z
       .object({
-        code: z.string(),
+        code: serverErrorCodeSchema,
         message: z.string(),
         details: z.array(z.object({ path: z.string(), code: z.string() }).strict()).optional(),
         retryAfter: z.number().nonnegative().optional(),
@@ -107,7 +108,10 @@ export function canonicalResponse(
 }
 export function canonicalError(body: unknown, res: Response): unknown {
   const parsed = canonicalErrorSchema.safeParse(body);
-  if (!parsed.success) {
+  if (
+    !parsed.success ||
+    !apiErrorCatalog[parsed.data.error.code].httpStatuses.includes(res.statusCode)
+  ) {
     res.status(500);
     return {
       error: { code: 'RESPONSE_SCHEMA_ERROR', message: 'Unexpected response from the server.' },

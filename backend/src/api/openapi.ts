@@ -4,6 +4,7 @@ import { openApiResponseSchema, streamComponentName } from './documentation-type
 import { annotateOpenApiExamples, openApiStreamCatalog } from './openapi-examples.js';
 import { annotateCanonicalOpenApi } from './conventions/openapi.js';
 import { canonicalErrorSchema } from './conventions/representation.js';
+import { apiErrorCatalog } from './conventions/error-catalog.js';
 const jsonSchema = (schema: z.ZodType) => z.toJSONSchema(schema, { target: 'draft-2020-12' });
 export function createOpenApiDocument(
   endpoints: Endpoint[],
@@ -283,5 +284,6 @@ export function createOpenApiDocument(
     },
     paths,
     'x-hommik-sse': openApiStreamCatalog(streamSchemas),
+    'x-hommik-errors': apiErrorCatalog,
   };
 }

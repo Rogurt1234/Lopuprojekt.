@@ -1,0 +1,32 @@
+{
+  "contract": 27,
+  "contractFirst": ["847654c", "ab7a43e"],
+  "httpErrorCodes": 241,
+  "backendTests": {
+    "passed": 577,
+    "files": 6,
+    "log": "frontend-ready-error-catalog-final-accepted.log"
+  },
+  "sdkTests": {
+    "passed": 44,
+    "files": 7,
+    "log": "frontend-ready-error-catalog-sdk-tests.log"
+  },
+  "backendTypecheck": "passed",
+  "backendBuild": "passed",
+  "sdkTypecheck": "passed",
+  "sdkBuild": "passed",
+  "format": "passed",
+  "drift": "passed",
+  "routeCoverage": 322,
+  "sourceSchemaSha256": "444205d7af6d6c9ad14d1423935ce0c725b20aa4677f67f14c2c3457277937d0",
+  "live": "frontend-ready-error-catalog-live.json",
+  "remaining": [
+    "lists without cursors",
+    "typed aggregate sections and their monetary fields",
+    "six-language presentation",
+    "canonical monetary inputs",
+    "capabilities",
+    "full Phase1 suite/audit gate"
+  ]
+}

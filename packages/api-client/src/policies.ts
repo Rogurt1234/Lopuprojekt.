@@ -17,6 +17,7 @@ export function queryPolicy(path: string) {
 export function queryRetry(attempt: number, error: HommikApiError) {
   return (
     attempt < 2 &&
+    (!error.info || error.info.recovery === 'wait') &&
     ![
       'CONTEXT_CHANGED',
       'REQUEST_ABORTED',

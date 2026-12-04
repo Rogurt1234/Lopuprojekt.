@@ -4,6 +4,10 @@ The10:40 Europe/Tallinn (08:40UTC) news job subsequently succeeded: the earlier 
 
 Updated: 4 December 2026, Europe/Tallinn. Branch: codex/night-run.
 
+## Current work — Phase2.6 ranking evaluation
+
+Phase2.5 committed asdedb480. Contract24 now records the offline manifest/report protocol and exact self-authored fixtures before implementation; no new HTTP endpoint/version is needed. Decision: compare newest-first and legacy/default caps using held-out quality fixtures, exclude unavailable future articles, and calculate engagement only for exact logged-slate matches. Existing opt-in aggregate taps cannot reconstruct historical candidate/slate exposure or article CTR; missing replay remains unavailable. Preserve the6h score formula; evaluate canonical-outlet caps instead of asserting click-through gains. No telemetry opt-in, raw actor log, account, frontend or delivery is created.
+
 ## Current checkpoint — Phase2.5 backend complete
 
 Contract24/exact fixtures first b04226e; migration40 validated on SQLite/PostgreSQL and applied to real SQLite without reset. Verified Government/Health feeds stored199 real articles with zero fixture-origin rows. PPA/Rescue working RSS remains unverified, explicitly unavailable; no scraper or invented feed. Optional true-only official markers preserve legacy DTO bytes, agent7.2.9, digest10 and export19/57. The global official-ingestion flag, strict origin/in-flight guards,60s/24h operational-status cache and intentional-pause health handling are implemented. Commercial publisher-content reuse remains unclear; retain attribution and complete owner review.

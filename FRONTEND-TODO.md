@@ -1,5 +1,9 @@
 # Hommik v24 frontend work
 
+## Ranking evaluation — Phase2.6, P1
+
+- News/display source preferences: canonical language editions share the publisher diversity cap; filtered views may have fewer items when no eligible alternative exists. Existing GET /news and show-less routes keep their shapes. Do not promise measured engagement improvement: the offline report separates fixture quality, observed aggregate counts and unavailable historical-slate replay. Expired policy cursors should restart pagination through the existing cursor-error flow. No evaluation upload or tracking UI is added.
+
 ## Official publishers — Phase2.5, P1
 
 - News/source picker, article cards, read-later and display scenes: render the optional official:true marker as “Ametlik allikas” / “Official source” / “Официальный источник”. Missing stays unmarked; preserve prior Article/scene handling and hashes. The marker identifies the public authority publishing the item and is not a trust score or emergency alarm.

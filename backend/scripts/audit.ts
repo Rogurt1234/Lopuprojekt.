@@ -210,6 +210,12 @@ async function call(
   controlled: 'native' | 'canonical' | null = null,
 ) {
   const policy = developmentPolicyForPath(method, path.split('?')[0]!);
+  const endpoint = endpoints.find(
+    (row) => developmentPolicy(row.method, row.path)?.operation === policy?.operation,
+  );
+  const scenarioCompanions = Boolean(
+    method === 'GET' && endpoint?.response && !endpoint.binary && !endpoint.stream,
+  );
   if (!['GET', 'HEAD', 'OPTIONS'].includes(method)) {
     await delay(Math.max(0, 600 - (Date.now() - lastWriteAt)));
     lastWriteAt = Date.now();
@@ -230,9 +236,7 @@ async function call(
         ...(cookies.size
           ? { Cookie: [...cookies].map(([key, value]) => `${key}=${value}`).join('; ') }
           : {}),
-        ...(scenario && (method !== 'GET' || !policy?.scenarios.includes(scenario))
-          ? { 'X-Hommik-Scenario': scenario }
-          : {}),
+        ...(scenario && !scenarioCompanions ? { 'X-Hommik-Scenario': scenario } : {}),
         ...extraHeaders,
       },
       ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
@@ -314,7 +318,7 @@ async function call(
     slowPreview =
       !controlled && path.split('?')[0] === '/api/v1/onboarding/preview' && milliseconds >= 300;
   const slowStateFailed =
-    controlled &&
+    (controlled || !scenarioCompanions) &&
     scenario === 'slow' &&
     policy?.scenarios.includes(scenario) &&
     milliseconds < 2950;
@@ -332,9 +336,7 @@ async function call(
       ? {
           scenario,
           representation: controlled ?? ('native' as const),
-          controlled: Boolean(
-            controlled || method !== 'GET' || !policy?.scenarios.includes(scenario),
-          ),
+          controlled: Boolean(controlled || !scenarioCompanions),
         }
       : {}),
     note: [
@@ -351,10 +353,7 @@ async function call(
       JSON.stringify({ completed: rows.length, endpoint: rows.at(-1)!.endpoint, status }),
     );
   if (scenario && !controlled && method === 'GET') {
-    const endpoint = endpoints.find(
-      (row) => developmentPolicy(row.method, row.path)?.operation === policy?.operation,
-    );
-    if (endpoint?.response && !endpoint.binary && !endpoint.stream) {
+    if (endpoint && scenarioCompanions) {
       const expectedState =
         status === expected ? auditScenarioExpectation(endpoint, scenario, expected) : expected;
       for (const representation of [

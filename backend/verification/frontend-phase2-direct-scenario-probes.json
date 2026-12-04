@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-04T23:50:46.182Z",
+  "mode": "mock",
+  "purpose": "Direct binary/redirect slow-header and delay regression; missing resources retain genuine statuses",
+  "rows": [
+    {
+      "path": "/narration/audio/missing",
+      "status": 400,
+      "milliseconds": 3038,
+      "scenario": "slow",
+      "pass": true
+    },
+    {
+      "path": "/map/world.pmtiles",
+      "status": 200,
+      "milliseconds": 3012,
+      "scenario": "slow",
+      "pass": true
+    },
+    {
+      "path": "/map/tiles/0/0/0.mvt",
+      "status": 200,
+      "milliseconds": 3025,
+      "scenario": "slow",
+      "pass": true
+    },
+    {
+      "path": "/weather/radar/tiles/2026-12-04T23%3A00%3A00Z/0/0/0.png",
+      "status": 400,
+      "milliseconds": 3017,
+      "scenario": "slow",
+      "pass": true
+    },
+    {
+      "path": "/media/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.webp",
+      "status": 404,
+      "milliseconds": 3014,
+      "scenario": "slow",
+      "pass": true
+    },
+    {
+      "path": "/s/missing",
+      "status": 404,
+      "milliseconds": 3016,
+      "scenario": "slow",
+      "pass": true
+    }
+  ],
+  "passed": 6,
+  "failed": 0
+}

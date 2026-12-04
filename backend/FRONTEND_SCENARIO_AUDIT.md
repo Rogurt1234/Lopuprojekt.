@@ -87,3 +87,17 @@ historical reports cannot masquerade as that run. Four local checks validate
 YAML/matrix coverage, selection of fresh failure evidence, wrong-scenario rejection
 and ambiguity rejection. Hosted CI has not run. The job needs no frontend files;
 the separate frontend checkout requirement remains with its owner.
+
+The second matrix stopped unqualified at808/814 in slow. Six binary/redirect
+operations support slow, but the audit omitted the header because those routes
+have no JSON companion request. Their ordinary responses passed; the selected
+operation inventory correctly rejected the omissions. The corrected audit sends
+the selector directly on these routes and checks the delay. Typecheck and six
+actual demo HTTP probes pass, measuring3.01–3.04s with the echoed selector.
+Missing/invalid resources retain their genuine400/404; these focused probes
+qualify header/delay behavior, not positive binary payloads. The complete retry
+uses prefix mock-scenarios-1796428156637. Serving/test modules are unchanged;
+neither this focused check nor the prior four passing states completes Phase2.
+The [failed full table](verification/audit-mock-scenarios-1796425907630-slow.md),
+[unqualified manifest](verification/mock-scenarios-1796425907630.json) and
+[direct probes](verification/frontend-phase2-direct-scenario-probes.json) are retained.

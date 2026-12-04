@@ -5078,6 +5078,7 @@ export interface components {
           | 'UNAUTHORIZED'
           | 'UNKNOWN_FEATURE_FLAG'
           | 'UNSUPPORTED_CURRENCY'
+          | 'UNSUPPORTED_MEDIA_TYPE'
           | 'UPSTREAM_UNAVAILABLE'
           | 'VALIDATION_ERROR'
           | 'VERSION_CONFLICT'
@@ -5088,6 +5089,169 @@ export interface components {
         }[];
         message: string;
         retryAfter?: number;
+      };
+    };
+    CanonicalOnboardingDisplayInput: {
+      data: {
+        /** @enum {string} */
+        density?: 'compact' | 'comfortable';
+        /** @enum {string} */
+        language?: 'et' | 'en' | 'ru';
+        narrationVoice?: string | null;
+        /** @enum {string} */
+        reducedMotion?: 'system' | 'on' | 'off';
+        /** @enum {string} */
+        theme?: 'light' | 'dark' | 'system';
+      };
+    };
+    CanonicalOnboardingEnergyInput: {
+      data: {
+        /** @enum {string} */
+        contract?: 'spot' | 'fixed';
+        fixedPrice?: {
+          amount: number;
+          /** @constant */
+          currency: 'EUR';
+          /** @constant */
+          incVat: false;
+          /** @constant */
+          unit: 'c/kWh';
+        } | null;
+        fuseAmps?: number;
+        monthlyConsumptionKwh?: number | null;
+        operator?: string;
+        package?: string;
+        paysForElectricity?: boolean;
+        phaseCount?: 1 | 3;
+        sellerMargin?: {
+          amount: number;
+          /** @constant */
+          currency: 'EUR';
+          /** @constant */
+          incVat: false;
+          /** @constant */
+          unit: 'c/kWh';
+        };
+        /** @constant */
+        showVat?: true;
+      };
+    };
+    CanonicalOnboardingFeaturesInput: {
+      data: {
+        enabled?: (
+          | 'news'
+          | 'weather'
+          | 'electricity'
+          | 'markets'
+          | 'currency'
+          | 'map'
+          | 'baltic'
+          | 'signals'
+          | 'transport'
+          | 'digest'
+        )[];
+        hidden?: (
+          | 'news'
+          | 'weather'
+          | 'electricity'
+          | 'markets'
+          | 'currency'
+          | 'map'
+          | 'baltic'
+          | 'signals'
+          | 'transport'
+          | 'digest'
+        )[];
+      };
+    };
+    CanonicalOnboardingLocationInput: {
+      data: {
+        cityId?: string;
+        lat?: number;
+        lon?: number;
+        timezone?: string;
+        useGeolocation?: boolean;
+      };
+    };
+    CanonicalOnboardingMapInput: {
+      data: {
+        defaultView?: {
+          bbox?: [number, number, number, number];
+          zoom?: number;
+        };
+        layers?: (
+          | 'earthquakes'
+          | 'natural'
+          | 'disasters'
+          | 'wildfires'
+          | 'news-events'
+          | 'conflict'
+          | 'weather-alerts'
+          | 'flights'
+          | 'ships'
+          | 'cables'
+          | 'energy'
+        )[];
+        regionsOfInterest?: string[];
+      };
+    };
+    CanonicalOnboardingMarketsInput: {
+      data: {
+        baseCurrency?: string;
+        presets?: string[];
+        showCommodities?: boolean;
+        showCrypto?: boolean;
+        watchlist?: string[];
+      };
+    };
+    CanonicalOnboardingNewsInput: {
+      data: {
+        categories?: string[];
+        languages?: ('et' | 'en' | 'ru')[];
+        mutedCategories?: string[];
+        mutedKeywords?: string[];
+        mutedSources?: string[];
+        regionBalance?: number;
+        sources?: string[];
+      };
+    };
+    CanonicalOnboardingNotificationsInput: {
+      data: {
+        breakingMinImportance?: number | null;
+        digest?: {
+          /** @enum {string} */
+          channel?: 'email' | 'push' | 'in-app';
+          enabled?: boolean;
+          time?: string;
+        };
+        electricityAbove?: {
+          amount: number;
+          /** @constant */
+          currency: 'EUR';
+          /** @constant */
+          incVat: true;
+          /** @constant */
+          unit: 'c/kWh';
+        } | null;
+        electricityBelow?: {
+          amount: number;
+          /** @constant */
+          currency: 'EUR';
+          /** @constant */
+          incVat: true;
+          /** @constant */
+          unit: 'c/kWh';
+        } | null;
+        emailEnabled?: boolean;
+        quietHours?: {
+          from?: string;
+          to?: string;
+        };
+      };
+    };
+    CanonicalOnboardingTransportInput: {
+      data: {
+        favouriteStops?: string[];
       };
     };
     Error: {
@@ -7937,6 +8101,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -8330,6 +8520,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -8730,6 +8946,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -9188,6 +9430,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -9489,6 +9757,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -9937,6 +10231,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -10417,6 +10737,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -10830,6 +11176,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -11445,6 +11817,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -11830,6 +12228,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -12254,6 +12678,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -12555,6 +13005,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -13126,6 +13602,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -13528,6 +14030,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -13969,6 +14497,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -14381,6 +14935,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -14767,6 +15347,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -15176,6 +15782,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -15613,6 +16245,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -16024,6 +16682,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -16542,6 +17226,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -17185,6 +17895,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -17586,6 +18322,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -18009,6 +18771,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -18489,6 +19277,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -18896,6 +19710,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -19288,6 +20128,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -19589,6 +20455,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -20098,6 +20990,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -20787,6 +21705,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -21379,6 +22323,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -22112,6 +23082,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -22515,6 +23511,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -22950,6 +23972,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -23394,6 +24442,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -23695,6 +24769,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -24085,6 +25185,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -24513,6 +25639,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -24802,7 +25954,15 @@ export interface operations {
                       )
                     | null;
                   expectedCountry: string | null;
-                  expectedPriceCentsKwh: number | null;
+                  expectedPrice: {
+                    amount: number;
+                    /** @constant */
+                    currency: 'EUR';
+                    /** @constant */
+                    incVat: null;
+                    /** @constant */
+                    unit: 'c/kWh';
+                  } | null;
                   sourceId: string | null;
                   title: string | null;
                 };
@@ -24996,6 +26156,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -25287,7 +26473,7 @@ export interface operations {
            *             "sourceId": null,
            *             "expectedCategory": null,
            *             "expectedCountry": null,
-           *             "expectedPriceCentsKwh": null
+           *             "expectedPrice": null
            *           },
            *           "status": "open",
            *           "createdAt": "2026-12-04T05:30:00.000Z",
@@ -25333,7 +26519,15 @@ export interface operations {
                       )
                     | null;
                   expectedCountry: string | null;
-                  expectedPriceCentsKwh: number | null;
+                  expectedPrice: {
+                    amount: number;
+                    /** @constant */
+                    currency: 'EUR';
+                    /** @constant */
+                    incVat: null;
+                    /** @constant */
+                    unit: 'c/kWh';
+                  } | null;
                   sourceId: string | null;
                   title: string | null;
                 };
@@ -25526,6 +26720,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -26024,6 +27244,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -26486,6 +27732,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -27001,6 +28273,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -27413,6 +28711,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -27806,6 +29130,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -28186,6 +29536,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -28598,6 +29974,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -29087,6 +30489,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -29534,6 +30962,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -29712,6 +31166,86 @@ export interface operations {
           validTo: string | null;
           valueExVat: number;
         };
+        /**
+         * @example {
+         *       "code": "renewable",
+         *       "name_et": "Taastuvenergia tasu",
+         *       "name_en": "Renewable energy fee",
+         *       "unit": "c/kWh",
+         *       "validFrom": "2026-12-04T05:30:00.000Z",
+         *       "validTo": null,
+         *       "sourceUrl": "https://example.com/hommik",
+         *       "supersedePrevious": false,
+         *       "value": {
+         *         "amount": 0.84,
+         *         "currency": "EUR",
+         *         "unit": "c/kWh",
+         *         "incVat": false
+         *       }
+         *     }
+         */
+        'application/vnd.hommik.v2+json':
+          | {
+              /** @enum {string} */
+              code: 'renewable' | 'supplySecurity' | 'balancing' | 'excise' | 'vat';
+              name_en: string;
+              name_et: string;
+              /** Format: uri */
+              sourceUrl: string;
+              /** @default false */
+              supersedePrevious?: boolean;
+              /** @constant */
+              unit: 'c/kWh';
+              validFrom: string & (unknown & unknown);
+              validTo: (string & (unknown & unknown)) | null;
+              value: {
+                amount: number;
+                /** @constant */
+                currency: 'EUR';
+                /** @constant */
+                incVat: false;
+                /** @constant */
+                unit: 'c/kWh';
+              };
+            }
+          | {
+              /** @enum {string} */
+              code: 'renewable' | 'supplySecurity' | 'balancing' | 'excise' | 'vat';
+              name_en: string;
+              name_et: string;
+              /** Format: uri */
+              sourceUrl: string;
+              /** @default false */
+              supersedePrevious?: boolean;
+              /** @constant */
+              unit: '€/month';
+              validFrom: string & (unknown & unknown);
+              validTo: (string & (unknown & unknown)) | null;
+              value: {
+                amount: number;
+                /** @constant */
+                currency: 'EUR';
+                /** @constant */
+                incVat: false;
+                /** @constant */
+                unit: 'month';
+              };
+            }
+          | {
+              /** @enum {string} */
+              code: 'renewable' | 'supplySecurity' | 'balancing' | 'excise' | 'vat';
+              name_en: string;
+              name_et: string;
+              /** Format: uri */
+              sourceUrl: string;
+              /** @default false */
+              supersedePrevious?: boolean;
+              /** @constant */
+              unit: '%';
+              validFrom: string & (unknown & unknown);
+              validTo: (string & (unknown & unknown)) | null;
+              value: number;
+            };
       };
     };
     responses: {
@@ -30031,6 +31565,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -30260,6 +31820,161 @@ export interface operations {
           validTo: string | null;
           weekendPeakRate: number | null;
         };
+        /**
+         * @example {
+         *       "operator": "example",
+         *       "operatorName": "example",
+         *       "package": "example",
+         *       "packageName": "example",
+         *       "dayRate": {
+         *         "amount": 5,
+         *         "currency": "EUR",
+         *         "unit": "c/kWh",
+         *         "incVat": false
+         *       },
+         *       "nightRate": {
+         *         "amount": 3,
+         *         "currency": "EUR",
+         *         "unit": "c/kWh",
+         *         "incVat": false
+         *       },
+         *       "peakRate": null,
+         *       "weekendPeakRate": null,
+         *       "monthlyFee": [
+         *         {
+         *           "phaseCount": 3,
+         *           "fromAmps": 16,
+         *           "toAmps": 63,
+         *           "fixed": {
+         *             "amount": 5,
+         *             "currency": "EUR",
+         *             "unit": "month",
+         *             "incVat": false
+         *           },
+         *           "perAmp": {
+         *             "amount": 0.03,
+         *             "currency": "EUR",
+         *             "unit": "A·month",
+         *             "incVat": false
+         *           }
+         *         }
+         *       ],
+         *       "rules": {
+         *         "timezone": "Europe/Tallinn",
+         *         "day": [],
+         *         "peak": [],
+         *         "weekendPeak": []
+         *       },
+         *       "validFrom": "2026-12-04T05:30:00.000Z",
+         *       "validTo": null,
+         *       "sourceUrl": "https://example.com/hommik",
+         *       "approvedSourceUrl": "https://example.com/hommik",
+         *       "supersedePrevious": false
+         *     }
+         */
+        'application/vnd.hommik.v2+json': {
+          /** Format: uri */
+          approvedSourceUrl: string;
+          dayRate: {
+            amount: number;
+            /** @constant */
+            currency: 'EUR';
+            /** @constant */
+            incVat: false;
+            /** @constant */
+            unit: 'c/kWh';
+          };
+          monthlyFee: {
+            fixed: {
+              amount: number;
+              /** @constant */
+              currency: 'EUR';
+              /** @constant */
+              incVat: false;
+              /** @constant */
+              unit: 'month';
+            };
+            fromAmps: number;
+            perAmp: {
+              amount: number;
+              /** @constant */
+              currency: 'EUR';
+              /** @constant */
+              incVat: false;
+              /** @constant */
+              unit: 'A·month';
+            };
+            phaseCount: 1 | 3;
+            toAmps: number;
+          }[];
+          nightRate: {
+            amount: number;
+            /** @constant */
+            currency: 'EUR';
+            /** @constant */
+            incVat: false;
+            /** @constant */
+            unit: 'c/kWh';
+          };
+          operator: string;
+          operatorName: string;
+          package: string;
+          packageName: string;
+          peakRate: {
+            amount: number;
+            /** @constant */
+            currency: 'EUR';
+            /** @constant */
+            incVat: false;
+            /** @constant */
+            unit: 'c/kWh';
+          } | null;
+          rules: {
+            day: {
+              /** @enum {string} */
+              clock: 'local' | 'standard';
+              from: string;
+              holidays: boolean;
+              months: number[];
+              to: string;
+              weekdays: number[];
+            }[];
+            peak: {
+              /** @enum {string} */
+              clock: 'local' | 'standard';
+              from: string;
+              holidays: boolean;
+              months: number[];
+              to: string;
+              weekdays: number[];
+            }[];
+            timezone: string;
+            weekendPeak: {
+              /** @enum {string} */
+              clock: 'local' | 'standard';
+              from: string;
+              holidays: boolean;
+              months: number[];
+              to: string;
+              weekdays: number[];
+            }[];
+          };
+          /** Format: uri */
+          sourceUrl: string;
+          /** @default false */
+          supersedePrevious?: boolean;
+          validFrom: string & (unknown & unknown);
+          validTo: (string & (unknown & unknown)) | null;
+          weekendPeakRate: {
+            amount: number;
+            /** @constant */
+            currency: 'EUR';
+            /** @constant */
+            incVat: false;
+            /** @constant */
+            unit: 'c/kWh';
+          } | null;
+        };
       };
     };
     responses: {
@@ -30422,7 +32137,7 @@ export interface operations {
                     /** @constant */
                     currency: 'EUR';
                     /** @constant */
-                    incVat: null;
+                    incVat: false;
                     /** @constant */
                     unit: 'month';
                   };
@@ -30432,7 +32147,7 @@ export interface operations {
                     /** @constant */
                     currency: 'EUR';
                     /** @constant */
-                    incVat: null;
+                    incVat: false;
                     /** @constant */
                     unit: 'A·month';
                   };
@@ -30671,6 +32386,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -31066,6 +32807,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -31488,6 +33255,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -31941,6 +33734,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -32305,6 +34124,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -32723,6 +34568,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -33026,6 +34897,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -33423,6 +35320,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -33843,6 +35766,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -34207,6 +36156,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -34578,6 +36553,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -34986,6 +36987,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -35414,6 +37441,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -35827,6 +37880,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -36257,6 +38336,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -36667,6 +38772,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -37069,6 +39200,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -37494,6 +39651,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -38153,6 +40336,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -40933,6 +43142,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -41609,7 +43844,8 @@ export interface operations {
            *           "dataLabel.sailing-pleasure": "Väikelaev",
            *           "dataLabel.tanker": "Tanker",
            *           "dataLabel.tug": "Puksiir",
-           *           "dataLabel.unknown": "Teadmata"
+           *           "dataLabel.unknown": "Teadmata",
+           *           "error.UNSUPPORTED_MEDIA_TYPE": "Selle päringu sisutüüp pole toetatud."
            *         },
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
            *         "stale": false
@@ -41791,6 +44027,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -42301,6 +44563,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -42681,6 +44969,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -43144,6 +45458,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -43618,6 +45958,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -43985,6 +46351,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -44383,6 +46775,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -46698,6 +49116,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -47368,6 +49812,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -47761,6 +50231,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -48180,6 +50676,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -48558,6 +51080,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -50717,6 +53265,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -51110,6 +53684,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -51511,6 +54111,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -51881,6 +54507,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -52358,6 +55010,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -52752,6 +55430,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -53211,6 +55915,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -53561,7 +56291,6 @@ export interface operations {
                   /** @default null */
                   powerKw: number | null;
                   priceLimit: {
-                    /** @default null */
                     amount: number;
                     /** @constant */
                     currency: 'EUR';
@@ -53747,6 +56476,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -54150,6 +56905,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -54816,6 +57597,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -55326,6 +58133,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -55855,6 +58688,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -56246,6 +59105,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -56756,6 +59641,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -57164,6 +60075,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -57585,6 +60522,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -61606,6 +64569,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -61830,6 +64819,87 @@ export interface operations {
           /** Format: uuid */
           requestId: string;
         };
+        /**
+         * @example {
+         *       "itemType": "electricity",
+         *       "itemId": "2026-12-04T05:30:00Z",
+         *       "issue": "price",
+         *       "comment": "example",
+         *       "context": {
+         *         "title": null,
+         *         "sourceId": null,
+         *         "expectedCategory": null,
+         *         "expectedCountry": null,
+         *         "expectedPrice": {
+         *           "amount": 9.1,
+         *           "currency": "EUR",
+         *           "unit": "c/kWh",
+         *           "incVat": null
+         *         }
+         *       },
+         *       "requestId": "11111111-2222-4333-8444-555555555555"
+         *     }
+         */
+        'application/vnd.hommik.v2+json': {
+          comment: string;
+          context: {
+            expectedCategory:
+              | (
+                  | 'economy'
+                  | 'tech'
+                  | 'science'
+                  | 'health'
+                  | 'crime'
+                  | 'accident'
+                  | 'climate'
+                  | 'culture'
+                  | 'sport'
+                  | 'politics'
+                  | 'elections'
+                  | 'conflict'
+                  | 'muu'
+                  | 'world'
+                  | 'majandus'
+                  | 'tehnoloogia'
+                  | 'teadus'
+                  | 'tervis'
+                  | 'krimi'
+                  | 'õnnetus'
+                  | 'kliima'
+                  | 'kultuur'
+                  | 'poliitika'
+                  | 'valimised'
+                  | 'konflikt'
+                )
+              | null;
+            expectedCountry: string | null;
+            expectedPrice: {
+              amount: number;
+              /** @constant */
+              currency: 'EUR';
+              /** @constant */
+              incVat: null;
+              /** @constant */
+              unit: 'c/kWh';
+            } | null;
+            sourceId: string | null;
+            title: string | null;
+          };
+          /** @enum {string} */
+          issue: 'category' | 'location' | 'price' | 'source' | 'other';
+          itemId: string;
+          /** @enum {string} */
+          itemType:
+            | 'article'
+            | 'event'
+            | 'electricity'
+            | 'source'
+            | 'weather'
+            | 'market'
+            | 'transport'
+            | 'other';
+          requestId: string & (unknown & unknown);
+        };
       };
     };
     responses: {
@@ -61954,7 +65024,7 @@ export interface operations {
            *             "sourceId": null,
            *             "expectedCategory": null,
            *             "expectedCountry": null,
-           *             "expectedPriceCentsKwh": null
+           *             "expectedPrice": null
            *           },
            *           "status": "open",
            *           "createdAt": "2026-12-04T05:30:00.000Z",
@@ -62000,7 +65070,15 @@ export interface operations {
                       )
                     | null;
                   expectedCountry: string | null;
-                  expectedPriceCentsKwh: number | null;
+                  expectedPrice: {
+                    amount: number;
+                    /** @constant */
+                    currency: 'EUR';
+                    /** @constant */
+                    incVat: null;
+                    /** @constant */
+                    unit: 'c/kWh';
+                  } | null;
                   sourceId: string | null;
                   title: string | null;
                 };
@@ -62193,6 +65271,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -62615,6 +65719,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -62997,7 +66127,6 @@ export interface operations {
                     /** @default null */
                     powerKw: number | null;
                     priceLimit: {
-                      /** @default null */
                       amount: number;
                       /** @constant */
                       currency: 'EUR';
@@ -63258,6 +66387,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -63616,6 +66771,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -64028,6 +67209,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -64593,6 +67800,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -65240,6 +68473,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -65677,6 +68936,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -66078,6 +69363,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -66515,6 +69826,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -67034,6 +70371,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -67476,6 +70839,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -67796,6 +71185,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -68403,6 +71818,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -68956,6 +72397,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -69446,6 +72913,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -69838,6 +73331,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -70441,6 +73960,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -70807,6 +74352,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -71186,6 +74757,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -72247,6 +75844,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -72624,6 +76247,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -73140,6 +76789,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -73607,6 +77282,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -74422,6 +78123,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -74863,6 +78590,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -75315,6 +79068,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -75935,6 +79714,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -76409,6 +80214,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -77060,6 +80891,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -77623,6 +81480,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -78012,6 +81895,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -78413,6 +82322,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -78808,6 +82743,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -79335,6 +83296,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -79742,6 +83729,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -80240,6 +84253,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -80559,6 +84598,23 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -81052,6 +85108,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -81353,6 +85435,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -81770,6 +85878,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -82177,6 +86311,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -82480,6 +86640,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -82886,6 +87072,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -83311,6 +87523,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -83614,6 +87852,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -84062,6 +88326,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -84365,6 +88655,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -84814,6 +89130,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -85234,6 +89576,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -85539,6 +89907,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -85969,6 +90363,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -86272,6 +90692,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -86694,6 +91140,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -86997,6 +91469,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -87420,6 +91918,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -87728,6 +92252,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -88221,6 +92771,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -88524,6 +93100,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -89004,6 +93606,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -89651,6 +94279,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -90056,6 +94710,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -90509,6 +95189,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -91159,6 +95865,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -91578,6 +96310,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -92136,6 +96894,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -92449,6 +97233,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -92749,6 +97559,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -93169,6 +98005,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -93672,6 +98534,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -94103,6 +98991,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -94592,6 +99506,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -95038,6 +99978,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -95425,6 +100391,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -95844,6 +100836,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -96345,6 +101363,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -96738,6 +101782,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -97272,6 +102342,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -97581,6 +102677,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -97946,6 +103068,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -98420,6 +103568,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -98836,6 +104010,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -99281,6 +104481,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -99720,6 +104946,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -100029,6 +105281,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -100472,6 +105750,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -100773,6 +106077,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -101169,6 +106499,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -101326,6 +106682,28 @@ export interface operations {
         'application/json': {
           enabled?: boolean;
           thresholdCentsKwhWithVat: number;
+        };
+        /**
+         * @example {
+         *       "threshold": {
+         *         "amount": 0,
+         *         "currency": "EUR",
+         *         "unit": "c/kWh",
+         *         "incVat": true
+         *       }
+         *     }
+         */
+        'application/vnd.hommik.v2+json': {
+          enabled?: boolean;
+          threshold: {
+            amount: number;
+            /** @constant */
+            currency: 'EUR';
+            /** @constant */
+            incVat: true;
+            /** @constant */
+            unit: 'c/kWh';
+          };
         };
       };
     };
@@ -101565,6 +106943,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -101872,6 +107276,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -102265,6 +107695,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -102675,6 +108131,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -102959,7 +108441,6 @@ export interface operations {
                   /** @default null */
                   powerKw: number | null;
                   priceLimit: {
-                    /** @default null */
                     amount: number;
                     /** @constant */
                     currency: 'EUR';
@@ -103151,6 +108632,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -103370,6 +108877,82 @@ export interface operations {
             windowTo: string;
           };
         };
+        /**
+         * @example {
+         *       "integrationId": "DEMO_INTEGRATION",
+         *       "entityId": "switch.demo_laundry",
+         *       "name": "Demo laundry",
+         *       "kind": "price_limit",
+         *       "enabled": false,
+         *       "params": {
+         *         "planning": "daily",
+         *         "deadline": null,
+         *         "allowForecast": false,
+         *         "powerEntityId": null,
+         *         "energyEntityId": null,
+         *         "hours": null,
+         *         "targetKwh": null,
+         *         "powerKw": null,
+         *         "windowFrom": "00:00",
+         *         "windowTo": "00:00",
+         *         "minOnMinutesPerDay": 0,
+         *         "maxRuntimeMinutes": 180,
+         *         "priceLimit": {
+         *           "amount": 10,
+         *           "currency": "EUR",
+         *           "unit": "c/kWh",
+         *           "incVat": true
+         *         }
+         *       }
+         *     }
+         */
+        'application/vnd.hommik.v2+json': {
+          /** @default true */
+          enabled?: boolean;
+          entityId: string;
+          integrationId: string;
+          /** @enum {string} */
+          kind: 'cheapest_hours' | 'charge' | 'price_limit';
+          name: string;
+          params: {
+            /** @default false */
+            allowForecast?: boolean;
+            /** @default null */
+            deadline?: (string & (unknown & unknown)) | null;
+            /** @default null */
+            energyEntityId?: string | null;
+            /** @default null */
+            hours?: number | null;
+            /** @default 120 */
+            maxRuntimeMinutes?: number;
+            /** @default 0 */
+            minOnMinutesPerDay?: number;
+            /**
+             * @default daily
+             * @enum {string}
+             */
+            planning?: 'daily' | 'deadline';
+            /** @default null */
+            powerEntityId?: string | null;
+            /** @default null */
+            powerKw?: number | null;
+            priceLimit?: {
+              amount: number;
+              /** @constant */
+              currency: 'EUR';
+              /** @constant */
+              incVat: true;
+              /** @constant */
+              unit: 'c/kWh';
+            } | null;
+            /** @default null */
+            targetKwh?: number | null;
+            /** @default 00:00 */
+            windowFrom?: string;
+            /** @default 00:00 */
+            windowTo?: string;
+          };
+        };
       };
     };
     responses: {
@@ -103555,7 +109138,6 @@ export interface operations {
                   /** @default null */
                   powerKw: number | null;
                   priceLimit: {
-                    /** @default null */
                     amount: number;
                     /** @constant */
                     currency: 'EUR';
@@ -103741,6 +109323,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -104081,7 +109689,6 @@ export interface operations {
                   /** @default null */
                   powerKw: number | null;
                   priceLimit: {
-                    /** @default null */
                     amount: number;
                     /** @constant */
                     currency: 'EUR';
@@ -104267,6 +109874,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -104580,6 +110213,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -104752,6 +110411,50 @@ export interface operations {
             powerEntityId?: string | null;
             powerKw?: number | null;
             priceLimitCentsKwh?: number | null;
+            targetKwh?: number | null;
+            windowFrom?: string;
+            windowTo?: string;
+          };
+        };
+        /**
+         * @example {
+         *       "params": {
+         *         "priceLimit": {
+         *           "amount": 8.5,
+         *           "currency": "EUR",
+         *           "unit": "c/kWh",
+         *           "incVat": true
+         *         }
+         *       }
+         *     }
+         */
+        'application/vnd.hommik.v2+json': {
+          enabled?: boolean;
+          entityId?: string;
+          integrationId?: string;
+          /** @enum {string} */
+          kind?: 'cheapest_hours' | 'charge' | 'price_limit';
+          name?: string;
+          params?: {
+            allowForecast?: boolean;
+            deadline?: (string & (unknown & unknown)) | null;
+            energyEntityId?: string | null;
+            hours?: number | null;
+            maxRuntimeMinutes?: number;
+            minOnMinutesPerDay?: number;
+            /** @enum {string} */
+            planning?: 'daily' | 'deadline';
+            powerEntityId?: string | null;
+            powerKw?: number | null;
+            priceLimit?: {
+              amount: number;
+              /** @constant */
+              currency: 'EUR';
+              /** @constant */
+              incVat: true;
+              /** @constant */
+              unit: 'c/kWh';
+            } | null;
             targetKwh?: number | null;
             windowFrom?: string;
             windowTo?: string;
@@ -104942,7 +110645,6 @@ export interface operations {
                   /** @default null */
                   powerKw: number | null;
                   priceLimit: {
-                    /** @default null */
                     amount: number;
                     /** @constant */
                     currency: 'EUR';
@@ -105128,6 +110830,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -105533,6 +111261,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -105881,7 +111635,6 @@ export interface operations {
                   /** @default null */
                   powerKw: number | null;
                   priceLimit: {
-                    /** @default null */
                     amount: number;
                     /** @constant */
                     currency: 'EUR';
@@ -106067,6 +111820,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -106569,6 +112348,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -107056,6 +112861,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -107507,6 +113338,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -107808,6 +113665,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -108260,6 +114143,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -108688,6 +114597,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -109149,6 +115084,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -109598,6 +115559,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -109986,6 +115973,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -110516,6 +116529,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -110817,6 +116856,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -111420,6 +117485,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -111815,6 +117906,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -112234,6 +118351,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -112537,6 +118680,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -114691,6 +120860,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -115180,6 +121375,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -115607,6 +121828,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -116064,6 +122311,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -116477,6 +122750,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -116637,6 +122936,46 @@ export interface operations {
           package?: string;
           phaseCount?: 1 | 3;
           sellerMarginCentsKwh?: number;
+          /** @constant */
+          showVat?: true;
+        };
+        /**
+         * @example {
+         *       "sellerMargin": {
+         *         "amount": 0.2,
+         *         "currency": "EUR",
+         *         "unit": "c/kWh",
+         *         "incVat": false
+         *       },
+         *       "fixedPrice": null
+         *     }
+         */
+        'application/vnd.hommik.v2+json': {
+          /** @enum {string} */
+          contract?: 'spot' | 'fixed';
+          fixedPrice?: {
+            amount: number;
+            /** @constant */
+            currency: 'EUR';
+            /** @constant */
+            incVat: false;
+            /** @constant */
+            unit: 'c/kWh';
+          } | null;
+          fuseAmps?: number;
+          monthlyConsumptionKwh?: number | null;
+          operator?: string;
+          package?: string;
+          phaseCount?: 1 | 3;
+          sellerMargin?: {
+            amount: number;
+            /** @constant */
+            currency: 'EUR';
+            /** @constant */
+            incVat: false;
+            /** @constant */
+            unit: 'c/kWh';
+          };
           /** @constant */
           showVat?: true;
         };
@@ -116901,6 +123240,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -117404,6 +123769,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -117807,6 +124198,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -118771,6 +125188,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -119189,6 +125632,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -119477,7 +125946,15 @@ export interface operations {
                       )
                     | null;
                   expectedCountry: string | null;
-                  expectedPriceCentsKwh: number | null;
+                  expectedPrice: {
+                    amount: number;
+                    /** @constant */
+                    currency: 'EUR';
+                    /** @constant */
+                    incVat: null;
+                    /** @constant */
+                    unit: 'c/kWh';
+                  } | null;
                   sourceId: string | null;
                   title: string | null;
                 };
@@ -119671,6 +126148,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -119895,6 +126398,87 @@ export interface operations {
           /** Format: uuid */
           requestId: string;
         };
+        /**
+         * @example {
+         *       "itemType": "electricity",
+         *       "itemId": "2026-12-04T05:30:00Z",
+         *       "issue": "price",
+         *       "comment": "example",
+         *       "context": {
+         *         "title": null,
+         *         "sourceId": null,
+         *         "expectedCategory": null,
+         *         "expectedCountry": null,
+         *         "expectedPrice": {
+         *           "amount": 9.1,
+         *           "currency": "EUR",
+         *           "unit": "c/kWh",
+         *           "incVat": null
+         *         }
+         *       },
+         *       "requestId": "11111111-2222-4333-8444-555555555555"
+         *     }
+         */
+        'application/vnd.hommik.v2+json': {
+          comment: string;
+          context: {
+            expectedCategory:
+              | (
+                  | 'economy'
+                  | 'tech'
+                  | 'science'
+                  | 'health'
+                  | 'crime'
+                  | 'accident'
+                  | 'climate'
+                  | 'culture'
+                  | 'sport'
+                  | 'politics'
+                  | 'elections'
+                  | 'conflict'
+                  | 'muu'
+                  | 'world'
+                  | 'majandus'
+                  | 'tehnoloogia'
+                  | 'teadus'
+                  | 'tervis'
+                  | 'krimi'
+                  | 'õnnetus'
+                  | 'kliima'
+                  | 'kultuur'
+                  | 'poliitika'
+                  | 'valimised'
+                  | 'konflikt'
+                )
+              | null;
+            expectedCountry: string | null;
+            expectedPrice: {
+              amount: number;
+              /** @constant */
+              currency: 'EUR';
+              /** @constant */
+              incVat: null;
+              /** @constant */
+              unit: 'c/kWh';
+            } | null;
+            sourceId: string | null;
+            title: string | null;
+          };
+          /** @enum {string} */
+          issue: 'category' | 'location' | 'price' | 'source' | 'other';
+          itemId: string;
+          /** @enum {string} */
+          itemType:
+            | 'article'
+            | 'event'
+            | 'electricity'
+            | 'source'
+            | 'weather'
+            | 'market'
+            | 'transport'
+            | 'other';
+          requestId: string & (unknown & unknown);
+        };
       };
     };
     responses: {
@@ -120019,7 +126603,7 @@ export interface operations {
            *             "sourceId": null,
            *             "expectedCategory": null,
            *             "expectedCountry": null,
-           *             "expectedPriceCentsKwh": null
+           *             "expectedPrice": null
            *           },
            *           "status": "open",
            *           "createdAt": "2026-12-04T05:30:00.000Z",
@@ -120065,7 +126649,15 @@ export interface operations {
                       )
                     | null;
                   expectedCountry: string | null;
-                  expectedPriceCentsKwh: number | null;
+                  expectedPrice: {
+                    amount: number;
+                    /** @constant */
+                    currency: 'EUR';
+                    /** @constant */
+                    incVat: null;
+                    /** @constant */
+                    unit: 'c/kWh';
+                  } | null;
                   sourceId: string | null;
                   title: string | null;
                 };
@@ -120258,6 +126850,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -120658,6 +127276,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -120811,6 +127455,29 @@ export interface operations {
         'application/json': {
           minChangeCentsKwh?: number;
           minChangePercent?: number;
+          notifyChanges?: boolean;
+        };
+        /**
+         * @example {
+         *       "minimumChange": {
+         *         "amount": 2,
+         *         "currency": "EUR",
+         *         "unit": "c/kWh",
+         *         "incVat": true
+         *       }
+         *     }
+         */
+        'application/vnd.hommik.v2+json': {
+          minChangePercent?: number;
+          minimumChange?: {
+            amount: number;
+            /** @constant */
+            currency: 'EUR';
+            /** @constant */
+            incVat: true;
+            /** @constant */
+            unit: 'c/kWh';
+          };
           notifyChanges?: boolean;
         };
       };
@@ -121055,6 +127722,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -121529,6 +128222,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -121851,6 +128570,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -122149,6 +128894,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -122563,6 +129334,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -122955,6 +129752,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -123363,6 +130186,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -123779,6 +130628,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -124330,6 +131205,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -124733,6 +131634,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -125374,6 +132301,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -125672,6 +132625,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -126099,6 +133078,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -126665,6 +133670,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -127063,6 +134094,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -127479,6 +134536,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -128114,6 +135197,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -128606,6 +135715,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -128907,6 +136042,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -129476,6 +136637,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -130029,6 +137216,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -130407,6 +137620,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -130806,6 +138045,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -131107,6 +138372,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -131533,6 +138824,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -131982,6 +139299,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -132414,6 +139757,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -132815,6 +140184,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -133250,6 +140645,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -133551,6 +140972,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -134063,6 +141510,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -134225,6 +141698,36 @@ export interface operations {
           /** Format: date */
           boughtAt: string;
           buyPrice: number;
+          /** @enum {string} */
+          currency: 'EUR' | 'USD' | 'GBP' | 'SEK' | 'NOK' | 'PLN';
+          quantity: number;
+          symbol: string;
+        };
+        /**
+         * @example {
+         *       "symbol": "example",
+         *       "quantity": 1,
+         *       "buyPrice": {
+         *         "amount": 0,
+         *         "currency": "EUR",
+         *         "unit": "quote",
+         *         "incVat": null
+         *       },
+         *       "currency": "EUR",
+         *       "boughtAt": "2026-12-04"
+         *     }
+         */
+        'application/vnd.hommik.v2+json': {
+          boughtAt: string & (unknown & unknown);
+          buyPrice: {
+            amount: number;
+            /** @enum {string} */
+            currency: 'EUR' | 'USD' | 'GBP' | 'SEK' | 'NOK' | 'PLN';
+            /** @constant */
+            incVat: null;
+            /** @constant */
+            unit: 'quote';
+          };
           /** @enum {string} */
           currency: 'EUR' | 'USD' | 'GBP' | 'SEK' | 'NOK' | 'PLN';
           quantity: number;
@@ -134483,6 +141986,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -134645,6 +142174,31 @@ export interface operations {
           quantity?: number;
           symbol?: string;
         };
+        /** @example {} */
+        'application/vnd.hommik.v2+json':
+          | {
+              boughtAt?: string & (unknown & unknown);
+              /** @enum {string} */
+              currency?: 'EUR' | 'USD' | 'GBP' | 'SEK' | 'NOK' | 'PLN';
+              quantity?: number;
+              symbol?: string;
+            }
+          | {
+              boughtAt?: string & (unknown & unknown);
+              buyPrice: {
+                amount: number;
+                /** @enum {string} */
+                currency: 'EUR' | 'USD' | 'GBP' | 'SEK' | 'NOK' | 'PLN';
+                /** @constant */
+                incVat: null;
+                /** @constant */
+                unit: 'quote';
+              };
+              /** @enum {string} */
+              currency: 'EUR' | 'USD' | 'GBP' | 'SEK' | 'NOK' | 'PLN';
+              quantity?: number;
+              symbol?: string;
+            };
       };
     };
     responses: {
@@ -134892,6 +142446,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -135199,6 +142779,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -136080,6 +143686,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -136232,6 +143864,180 @@ export interface operations {
         /** @example {} */
         'application/json': {
           [key: string]: unknown;
+        };
+        /**
+         * @example {
+         *       "energy": {
+         *         "sellerMargin": {
+         *           "amount": 0.2,
+         *           "currency": "EUR",
+         *           "unit": "c/kWh",
+         *           "incVat": false
+         *         },
+         *         "fixedPrice": null
+         *       },
+         *       "notifications": {
+         *         "electricityBelow": {
+         *           "amount": 10,
+         *           "currency": "EUR",
+         *           "unit": "c/kWh",
+         *           "incVat": true
+         *         },
+         *         "electricityAbove": null
+         *       },
+         *       "display": {
+         *         "theme": "dark"
+         *       },
+         *       "readingHistoryEnabled": false
+         *     }
+         */
+        'application/vnd.hommik.v2+json': {
+          display?: {
+            /** @enum {string} */
+            density?: 'compact' | 'comfortable';
+            /** @enum {string} */
+            language?: 'et' | 'en' | 'ru';
+            narrationVoice?: string | null;
+            /** @enum {string} */
+            reducedMotion?: 'system' | 'on' | 'off';
+            /** @enum {string} */
+            theme?: 'light' | 'dark' | 'system';
+          };
+          energy?: {
+            /** @enum {string} */
+            contract?: 'spot' | 'fixed';
+            fixedPrice?: {
+              amount: number;
+              /** @constant */
+              currency: 'EUR';
+              /** @constant */
+              incVat: false;
+              /** @constant */
+              unit: 'c/kWh';
+            } | null;
+            fuseAmps?: number;
+            monthlyConsumptionKwh?: number | null;
+            operator?: string;
+            package?: string;
+            paysForElectricity?: boolean;
+            phaseCount?: 1 | 3;
+            sellerMargin?: {
+              amount: number;
+              /** @constant */
+              currency: 'EUR';
+              /** @constant */
+              incVat: false;
+              /** @constant */
+              unit: 'c/kWh';
+            };
+            /** @constant */
+            showVat?: true;
+          };
+          features?: {
+            enabled?: (
+              | 'news'
+              | 'weather'
+              | 'electricity'
+              | 'markets'
+              | 'currency'
+              | 'map'
+              | 'baltic'
+              | 'signals'
+              | 'transport'
+              | 'digest'
+            )[];
+            hidden?: (
+              | 'news'
+              | 'weather'
+              | 'electricity'
+              | 'markets'
+              | 'currency'
+              | 'map'
+              | 'baltic'
+              | 'signals'
+              | 'transport'
+              | 'digest'
+            )[];
+          };
+          location?: {
+            cityId?: string;
+            lat?: number;
+            lon?: number;
+            timezone?: string;
+            useGeolocation?: boolean;
+          };
+          map?: {
+            defaultView?: {
+              bbox?: [number, number, number, number];
+              zoom?: number;
+            };
+            layers?: (
+              | 'earthquakes'
+              | 'natural'
+              | 'disasters'
+              | 'wildfires'
+              | 'news-events'
+              | 'conflict'
+              | 'weather-alerts'
+              | 'flights'
+              | 'ships'
+              | 'cables'
+              | 'energy'
+            )[];
+            regionsOfInterest?: string[];
+          };
+          markets?: {
+            baseCurrency?: string;
+            presets?: string[];
+            showCommodities?: boolean;
+            showCrypto?: boolean;
+            watchlist?: string[];
+          };
+          news?: {
+            categories?: string[];
+            languages?: ('et' | 'en' | 'ru')[];
+            mutedCategories?: string[];
+            mutedKeywords?: string[];
+            mutedSources?: string[];
+            regionBalance?: number;
+            sources?: string[];
+          };
+          notifications?: {
+            breakingMinImportance?: number | null;
+            digest?: {
+              /** @enum {string} */
+              channel?: 'email' | 'push' | 'in-app';
+              enabled?: boolean;
+              time?: string;
+            };
+            electricityAbove?: {
+              amount: number;
+              /** @constant */
+              currency: 'EUR';
+              /** @constant */
+              incVat: true;
+              /** @constant */
+              unit: 'c/kWh';
+            } | null;
+            electricityBelow?: {
+              amount: number;
+              /** @constant */
+              currency: 'EUR';
+              /** @constant */
+              incVat: true;
+              /** @constant */
+              unit: 'c/kWh';
+            } | null;
+            emailEnabled?: boolean;
+            quietHours?: {
+              from?: string;
+              to?: string;
+            };
+          };
+          readingHistoryEnabled?: boolean;
+          transport?: {
+            favouriteStops?: string[];
+          };
         };
       };
     };
@@ -136962,6 +144768,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -137413,6 +145245,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -137903,6 +145761,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -138302,6 +146186,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -138680,6 +146590,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -138981,6 +146917,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -139462,6 +147424,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -139919,6 +147907,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -140234,6 +148248,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -140535,6 +148575,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -140924,6 +148990,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -141239,6 +149331,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -141540,6 +149658,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -141849,6 +149993,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -142217,6 +150387,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -142520,6 +150716,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -143030,6 +151252,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -143504,6 +151752,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -143932,6 +152206,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -144519,6 +152819,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -145203,6 +153529,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -145738,6 +154090,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -146218,6 +154596,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -146602,6 +155006,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -147044,6 +155474,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -148042,6 +156498,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -148199,6 +156681,184 @@ export interface operations {
         'application/json': {
           preferences: {
             [key: string]: unknown;
+          };
+        };
+        /**
+         * @example {
+         *       "preferences": {
+         *         "energy": {
+         *           "sellerMargin": {
+         *             "amount": 0.2,
+         *             "currency": "EUR",
+         *             "unit": "c/kWh",
+         *             "incVat": false
+         *           },
+         *           "fixedPrice": null
+         *         },
+         *         "notifications": {
+         *           "electricityBelow": {
+         *             "amount": 10,
+         *             "currency": "EUR",
+         *             "unit": "c/kWh",
+         *             "incVat": true
+         *           },
+         *           "electricityAbove": null
+         *         },
+         *         "display": {
+         *           "theme": "dark"
+         *         },
+         *         "readingHistoryEnabled": false
+         *       }
+         *     }
+         */
+        'application/vnd.hommik.v2+json': {
+          preferences: {
+            display?: {
+              /** @enum {string} */
+              density?: 'compact' | 'comfortable';
+              /** @enum {string} */
+              language?: 'et' | 'en' | 'ru';
+              narrationVoice?: string | null;
+              /** @enum {string} */
+              reducedMotion?: 'system' | 'on' | 'off';
+              /** @enum {string} */
+              theme?: 'light' | 'dark' | 'system';
+            };
+            energy?: {
+              /** @enum {string} */
+              contract?: 'spot' | 'fixed';
+              fixedPrice?: {
+                amount: number;
+                /** @constant */
+                currency: 'EUR';
+                /** @constant */
+                incVat: false;
+                /** @constant */
+                unit: 'c/kWh';
+              } | null;
+              fuseAmps?: number;
+              monthlyConsumptionKwh?: number | null;
+              operator?: string;
+              package?: string;
+              paysForElectricity?: boolean;
+              phaseCount?: 1 | 3;
+              sellerMargin?: {
+                amount: number;
+                /** @constant */
+                currency: 'EUR';
+                /** @constant */
+                incVat: false;
+                /** @constant */
+                unit: 'c/kWh';
+              };
+              /** @constant */
+              showVat?: true;
+            };
+            features?: {
+              enabled?: (
+                | 'news'
+                | 'weather'
+                | 'electricity'
+                | 'markets'
+                | 'currency'
+                | 'map'
+                | 'baltic'
+                | 'signals'
+                | 'transport'
+                | 'digest'
+              )[];
+              hidden?: (
+                | 'news'
+                | 'weather'
+                | 'electricity'
+                | 'markets'
+                | 'currency'
+                | 'map'
+                | 'baltic'
+                | 'signals'
+                | 'transport'
+                | 'digest'
+              )[];
+            };
+            location?: {
+              cityId?: string;
+              lat?: number;
+              lon?: number;
+              timezone?: string;
+              useGeolocation?: boolean;
+            };
+            map?: {
+              defaultView?: {
+                bbox?: [number, number, number, number];
+                zoom?: number;
+              };
+              layers?: (
+                | 'earthquakes'
+                | 'natural'
+                | 'disasters'
+                | 'wildfires'
+                | 'news-events'
+                | 'conflict'
+                | 'weather-alerts'
+                | 'flights'
+                | 'ships'
+                | 'cables'
+                | 'energy'
+              )[];
+              regionsOfInterest?: string[];
+            };
+            markets?: {
+              baseCurrency?: string;
+              presets?: string[];
+              showCommodities?: boolean;
+              showCrypto?: boolean;
+              watchlist?: string[];
+            };
+            news?: {
+              categories?: string[];
+              languages?: ('et' | 'en' | 'ru')[];
+              mutedCategories?: string[];
+              mutedKeywords?: string[];
+              mutedSources?: string[];
+              regionBalance?: number;
+              sources?: string[];
+            };
+            notifications?: {
+              breakingMinImportance?: number | null;
+              digest?: {
+                /** @enum {string} */
+                channel?: 'email' | 'push' | 'in-app';
+                enabled?: boolean;
+                time?: string;
+              };
+              electricityAbove?: {
+                amount: number;
+                /** @constant */
+                currency: 'EUR';
+                /** @constant */
+                incVat: true;
+                /** @constant */
+                unit: 'c/kWh';
+              } | null;
+              electricityBelow?: {
+                amount: number;
+                /** @constant */
+                currency: 'EUR';
+                /** @constant */
+                incVat: true;
+                /** @constant */
+                unit: 'c/kWh';
+              } | null;
+              emailEnabled?: boolean;
+              quietHours?: {
+                from?: string;
+                to?: string;
+              };
+            };
+            readingHistoryEnabled?: boolean;
+            transport?: {
+              favouriteStops?: string[];
+            };
           };
         };
       };
@@ -149559,6 +158219,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -150551,6 +159237,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -150697,7 +159409,16 @@ export interface operations {
       header?: never;
       path: {
         /** @example location */
-        stepId: string;
+        stepId:
+          | 'location'
+          | 'features'
+          | 'news'
+          | 'energy'
+          | 'markets'
+          | 'map'
+          | 'transport'
+          | 'notifications'
+          | 'display';
       };
       cookie?: never;
     };
@@ -150713,6 +159434,16 @@ export interface operations {
             [key: string]: unknown;
           };
         };
+        'application/vnd.hommik.v2+json':
+          | components['schemas']['CanonicalOnboardingLocationInput']
+          | components['schemas']['CanonicalOnboardingFeaturesInput']
+          | components['schemas']['CanonicalOnboardingNewsInput']
+          | components['schemas']['CanonicalOnboardingEnergyInput']
+          | components['schemas']['CanonicalOnboardingMarketsInput']
+          | components['schemas']['CanonicalOnboardingMapInput']
+          | components['schemas']['CanonicalOnboardingTransportInput']
+          | components['schemas']['CanonicalOnboardingNotificationsInput']
+          | components['schemas']['CanonicalOnboardingDisplayInput'];
       };
     };
     responses: {
@@ -151576,6 +160307,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -151961,6 +160718,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -152355,6 +161138,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -152709,6 +161518,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -153138,6 +161973,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -153657,6 +162518,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -154066,6 +162953,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -154372,6 +163285,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -155126,6 +164065,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -155540,6 +164505,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -155971,6 +164962,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -156414,6 +165431,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -156825,6 +165868,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -157140,6 +166209,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -157562,6 +166657,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -158004,6 +167125,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -158426,6 +167573,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -158895,6 +168068,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -159393,6 +168592,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -159808,6 +169033,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -160195,6 +169446,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -160774,6 +170051,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -161231,6 +170534,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */
@@ -161747,6 +171076,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -162177,6 +171532,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -162599,6 +171980,32 @@ export interface operations {
           'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
         };
       };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
       /** @description Rate limited */
       429: {
         headers: {
@@ -162908,6 +172315,32 @@ export interface operations {
            *       "error": {
            *         "code": "BODY_TOO_LARGE",
            *         "message": "Request body too large"
+           *       }
+           *     }
+           */
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['Error'];
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "UNSUPPORTED_MEDIA_TYPE",
+           *         "message": "Request body media type is not supported"
            *       }
            *     }
            */

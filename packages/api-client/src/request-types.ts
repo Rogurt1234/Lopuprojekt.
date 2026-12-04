@@ -18,3 +18,16 @@ export type LegacyRequest<
       }
     : Options[Key];
 };
+
+// Preserve the relationship between an onboarding path and its section body.
+export type RequestByPathBody<Options, Parameter extends string, Value extends string, Body> = Omit<
+  Options,
+  'params' | 'body'
+> & {
+  params: Omit<Options extends { params: infer Params } ? Params : never, 'path'> & {
+    path: Omit<Options extends { params: { path: infer Path } } ? Path : never, Parameter> & {
+      [Key in Parameter]: Value;
+    };
+  };
+  body: Body;
+};

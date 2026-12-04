@@ -1,6 +1,6 @@
 {
   "version": "27.0.0",
-  "schemaSha256": "e6eda1a5d2f51716ee86c4e36a859d06d0a5435f900fc694131afb820901f88d",
+  "schemaSha256": "f7a8443a39d7cbc850e6877ecf9954753a4711e2797df8206571f7434070fb68",
   "operations": [
     {
       "id": "deleteApiV1AdminBroadcastsById",
@@ -1981,7 +1981,8 @@
       "required": true,
       "representation": "application/json",
       "hook": "usePatchApiV1MeAutomationsById",
-      "canonicalHook": "usePatchApiV1MeAutomationsByIdV2"
+      "canonicalHook": "usePatchApiV1MeAutomationsByIdV2",
+      "moneyHook": "usePatchApiV1MeAutomationsByIdMoney"
     },
     {
       "id": "patchApiV1MeCalendarsConnectionsById",
@@ -2098,7 +2099,8 @@
       "required": true,
       "representation": "application/json",
       "hook": "usePostApiV1AdminTariffsComponents",
-      "canonicalHook": "usePostApiV1AdminTariffsComponentsV2"
+      "canonicalHook": "usePostApiV1AdminTariffsComponentsV2",
+      "moneyHook": "usePostApiV1AdminTariffsComponentsMoney"
     },
     {
       "id": "postApiV1AdminTariffsNetwork",
@@ -2107,7 +2109,8 @@
       "required": true,
       "representation": "application/json",
       "hook": "usePostApiV1AdminTariffsNetwork",
-      "canonicalHook": "usePostApiV1AdminTariffsNetworkV2"
+      "canonicalHook": "usePostApiV1AdminTariffsNetworkV2",
+      "moneyHook": "usePostApiV1AdminTariffsNetworkMoney"
     },
     {
       "id": "postApiV1AnalyticsEvents",
@@ -2250,7 +2253,8 @@
       "required": true,
       "representation": "application/json",
       "hook": "usePostApiV1DevicesByIdFeedback",
-      "canonicalHook": "usePostApiV1DevicesByIdFeedbackV2"
+      "canonicalHook": "usePostApiV1DevicesByIdFeedbackV2",
+      "moneyHook": "usePostApiV1DevicesByIdFeedbackMoney"
     },
     {
       "id": "postApiV1DevicesByIdHeartbeat",
@@ -2463,7 +2467,8 @@
       "required": true,
       "representation": "application/json",
       "hook": "usePostApiV1MeAlerts",
-      "canonicalHook": "usePostApiV1MeAlertsV2"
+      "canonicalHook": "usePostApiV1MeAlertsV2",
+      "moneyHook": "usePostApiV1MeAlertsMoney"
     },
     {
       "id": "postApiV1MeAutomations",
@@ -2472,7 +2477,8 @@
       "required": true,
       "representation": "application/json",
       "hook": "usePostApiV1MeAutomations",
-      "canonicalHook": "usePostApiV1MeAutomationsV2"
+      "canonicalHook": "usePostApiV1MeAutomationsV2",
+      "moneyHook": "usePostApiV1MeAutomationsMoney"
     },
     {
       "id": "postApiV1MeAutomationsByIdOverride",
@@ -2544,7 +2550,8 @@
       "required": true,
       "representation": "application/json",
       "hook": "usePostApiV1MeFeedback",
-      "canonicalHook": "usePostApiV1MeFeedbackV2"
+      "canonicalHook": "usePostApiV1MeFeedbackV2",
+      "moneyHook": "usePostApiV1MeFeedbackMoney"
     },
     {
       "id": "postApiV1MeHistory",
@@ -2642,7 +2649,8 @@
       "required": true,
       "representation": "application/json",
       "hook": "usePostApiV1MePortfolio",
-      "canonicalHook": "usePostApiV1MePortfolioV2"
+      "canonicalHook": "usePostApiV1MePortfolioV2",
+      "moneyHook": "usePostApiV1MePortfolioMoney"
     },
     {
       "id": "postApiV1MePushSubscriptions",
@@ -2694,7 +2702,8 @@
       "required": true,
       "representation": "application/json",
       "hook": "usePostApiV1OnboardingPreview",
-      "canonicalHook": "usePostApiV1OnboardingPreviewV2"
+      "canonicalHook": "usePostApiV1OnboardingPreviewV2",
+      "moneyHook": "usePostApiV1OnboardingPreviewMoney"
     },
     {
       "id": "postApiV1OnboardingSkip",
@@ -2793,7 +2802,8 @@
       "required": true,
       "representation": "application/json",
       "hook": "usePutApiV1MeEnergySettings",
-      "canonicalHook": "usePutApiV1MeEnergySettingsV2"
+      "canonicalHook": "usePutApiV1MeEnergySettingsV2",
+      "moneyHook": "usePutApiV1MeEnergySettingsMoney"
     },
     {
       "id": "putApiV1MeForecastSettings",
@@ -2802,7 +2812,8 @@
       "required": true,
       "representation": "application/json",
       "hook": "usePutApiV1MeForecastSettings",
-      "canonicalHook": "usePutApiV1MeForecastSettingsV2"
+      "canonicalHook": "usePutApiV1MeForecastSettingsV2",
+      "moneyHook": "usePutApiV1MeForecastSettingsMoney"
     },
     {
       "id": "putApiV1MeIntegrationsHomeassistant",
@@ -2820,7 +2831,8 @@
       "required": true,
       "representation": "application/json",
       "hook": "usePutApiV1MePortfolioById",
-      "canonicalHook": "usePutApiV1MePortfolioByIdV2"
+      "canonicalHook": "usePutApiV1MePortfolioByIdV2",
+      "moneyHook": "usePutApiV1MePortfolioByIdMoney"
     },
     {
       "id": "putApiV1MePreferences",
@@ -2829,7 +2841,8 @@
       "required": true,
       "representation": "application/json",
       "hook": "usePutApiV1MePreferences",
-      "canonicalHook": "usePutApiV1MePreferencesV2"
+      "canonicalHook": "usePutApiV1MePreferencesV2",
+      "moneyHook": "usePutApiV1MePreferencesMoney"
     },
     {
       "id": "putApiV1MePushSettings",
@@ -2847,7 +2860,8 @@
       "required": true,
       "representation": "application/json",
       "hook": "usePutApiV1OnboardingStepsByStepId",
-      "canonicalHook": "usePutApiV1OnboardingStepsByStepIdV2"
+      "canonicalHook": "usePutApiV1OnboardingStepsByStepIdV2",
+      "moneyHook": "usePutApiV1OnboardingStepsByStepIdMoney"
     }
   ]
 }

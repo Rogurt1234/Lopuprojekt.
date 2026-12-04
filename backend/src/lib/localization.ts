@@ -8,6 +8,7 @@ import httpErrors from '../api/conventions/errors.json' with { type: 'json' };
 import { UI_LOCALES, requestUiLocale, type UiLocale } from './ui-locale.js';
 import { wantsCanonical } from '../api/conventions/negotiation.js';
 import { dataLabelMessages } from './ui-data.js';
+import inputSpecification from '../api/conventions/inputs.json' with { type: 'json' };
 export const languageSchema = z.enum(['et', 'en', 'ru']);
 export type Language = z.infer<typeof languageSchema>;
 type Text = readonly [string, string, string];
@@ -313,6 +314,7 @@ export function uiCatalogueMessages(locale: UiLocale): Record<string, string> {
           : (extra.statuses[String(info.httpStatuses[0])] ?? extra.statuses['500'])![index]!;
   for (const [key, values] of Object.entries(extra.special)) messages[key] = values[locale]!;
   Object.assign(messages, dataLabelMessages(locale));
+  messages['error.' + inputSpecification.error.code] = inputSpecification.error.messages[locale];
   interfaceCatalogues.set(locale, messages);
   return { ...messages };
 }

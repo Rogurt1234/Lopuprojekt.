@@ -20,7 +20,7 @@ const routes = Object.entries(document.paths)
 const seen = new Set();
 let functions =
   banner +
-  "import type { FetchOptions } from 'openapi-fetch';\nimport type { operations } from './schema.generated.js';\nimport type { LegacyRequest } from './request-types.js';\nimport type { WireOperation } from './transport-types.js';\nimport { requestSignal, type HommikClient } from './client.js';\n";
+  "import type { FetchOptions } from 'openapi-fetch';\nimport type { operations, components } from './schema.generated.js';\nimport type { LegacyRequest, RequestByPathBody } from './request-types.js';\nimport type { WireOperation } from './transport-types.js';\nimport { requestSignal, type HommikClient } from './client.js';\n";
 let hooks =
   banner +
   "import { skipToken, useQuery, useMutation, useQueryClient, type UseQueryOptions, type UseMutationOptions } from '@tanstack/react-query';\nimport { useHommikClient } from './react-context.js';\nimport { queryPolicy, queryRetry, queryRetryDelay } from './policies.js';\nimport { requestSignal, type HommikApiError } from './client.js';\nimport * as api from './operations.generated.js';\n";
@@ -98,6 +98,31 @@ for (const { path, method, operation } of routes) {
       hooks += `\nexport function use${canonicalName}(options?: Omit<UseMutationOptions<api.${canonicalName}Response, HommikApiError, api.${canonicalName}Request>, 'mutationFn' | 'mutationKey'>) {\nconst client = useHommikClient(), cache = useQueryClient();\nreturn useMutation({ retry: false, gcTime: 0, ...options, mutationKey: [client.id, client.getSnapshot(), ${JSON.stringify(canonicalId)}], mutationFn: request => api.${canonicalId}(client, request), onSuccess: (...args) => { void cache.invalidateQueries({ queryKey: [client.id] }); return options?.onSuccess?.(...args); } });\n}\n`;
     }
   }
+  const money = Boolean(operation.requestBody?.content?.['application/vnd.hommik.v2+json']);
+  if (money) {
+    if (!canonical || method === 'get' || stream)
+      throw new Error('Unsupported canonical input operation: ' + id);
+    const moneyName = name + 'Money',
+      moneyId = id + 'Money',
+      moneyDescriptor = JSON.stringify({ id: moneyId, method, path, canonical: true }),
+      base = `Omit<FetchOptions<WireOperation<operations[${JSON.stringify(id)}], 'application/vnd.hommik.v2+json'>>, 'parseAs'>`,
+      selector = operation['x-hommik-body-by-path'];
+    const request = selector
+      ? Object.entries(selector.schemas)
+          .map(([value, schema]) => {
+            const prefix = '#/components/schemas/';
+            if (!schema.$ref?.startsWith(prefix))
+              throw new Error('Unsupported canonical input reference: ' + id);
+            const component = schema.$ref.slice(prefix.length);
+            if (!document.components.schemas[component])
+              throw new Error('Missing canonical input component: ' + component);
+            return `RequestByPathBody<${base}, ${JSON.stringify(selector.parameter)}, ${JSON.stringify(value)}, components['schemas'][${JSON.stringify(component)}]>`;
+          })
+          .join(' | ')
+      : base;
+    functions += `\nexport type ${moneyName}Request = ${request};\nexport function ${moneyId}(client: HommikClient, options: ${moneyName}Request) {\nreturn client.execute(signal => client.rawMoney.${method.toUpperCase()}(${JSON.stringify(path)}, { ...options, signal: requestSignal(signal, options.signal), parseAs: 'json' }), ${moneyDescriptor}, options.signal);\n}\nexport type ${moneyName}Response = Awaited<ReturnType<typeof ${moneyId}>>;\n`;
+    hooks += `\nexport function use${moneyName}(options?: Omit<UseMutationOptions<api.${moneyName}Response, HommikApiError, api.${moneyName}Request>, 'mutationFn' | 'mutationKey'>) {\nconst client = useHommikClient(), cache = useQueryClient();\nreturn useMutation({ retry: false, gcTime: 0, ...options, mutationKey: [client.id, client.getSnapshot(), ${JSON.stringify(moneyId)}], mutationFn: request => api.${moneyId}(client, request), onSuccess: (...args) => { void cache.invalidateQueries({ queryKey: [client.id] }); return options?.onSuccess?.(...args); } });\n}\n`;
+  }
   manifest.operations.push({
     id,
     method,
@@ -112,6 +137,7 @@ for (const { path, method, operation } of routes) {
           : (type ?? 'empty'),
     hook: 'use' + name,
     ...(canonical ? { canonicalHook: 'use' + name + 'V2' } : {}),
+    ...(money ? { moneyHook: 'use' + name + 'Money' } : {}),
   });
 }
 const aliases = {

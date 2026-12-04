@@ -1,6 +1,6 @@
 import createFetchClient, { type Client } from 'openapi-fetch';
 import type { paths, components } from './schema.generated.js';
-import type { WirePaths } from './transport-types.js';
+import type { WirePaths, MoneyPaths, MoneyMedia } from './transport-types.js';
 import { httpErrors, isServerErrorCode, type ServerErrorInfo } from './error-codes.generated.js';
 
 export class HommikApiError extends Error {
@@ -101,16 +101,29 @@ export class HommikClient {
   private principal: string | null | undefined;
   private transport: Client<WirePaths<paths>, 'application/json'>;
   private canonicalTransport: Client<WirePaths<paths>, 'application/vnd.hommik.v2+json'>;
+  private moneyTransport: Client<MoneyPaths<paths>, MoneyMedia>;
   constructor(private readonly options: ClientOptions = {}) {
     this.baseUrl = (options.baseUrl ?? '').replace(/\/$/, '');
-    this.transport = this.makeTransport('application/json', options.headers);
-    this.canonicalTransport = this.makeTransport('application/vnd.hommik.v2+json', options.headers);
+    this.transport = this.makeTransport<WirePaths<paths>, 'application/json'>(
+      'application/json',
+      options.headers,
+    );
+    this.canonicalTransport = this.makeTransport<WirePaths<paths>, MoneyMedia>(
+      'application/vnd.hommik.v2+json',
+      options.headers,
+    );
+    this.moneyTransport = this.makeTransport<MoneyPaths<paths>, MoneyMedia>(
+      'application/vnd.hommik.v2+json',
+      options.headers,
+      true,
+    );
   }
-  private makeTransport<Media extends 'application/json' | 'application/vnd.hommik.v2+json'>(
+  private makeTransport<Paths extends {}, Media extends 'application/json' | MoneyMedia>(
     media: Media,
     headers?: HeadersInit,
+    money = false,
   ) {
-    const transport = createFetchClient<WirePaths<paths>, Media>({
+    const transport = createFetchClient<Paths, Media>({
       baseUrl: this.baseUrl,
       credentials: 'include',
       headers: new Headers(headers),
@@ -120,6 +133,11 @@ export class HommikClient {
       onRequest({ request }) {
         if (new URL(request.url).pathname !== '/api/v1/stream')
           request.headers.set('Accept', media);
+        if (money) request.headers.set('Content-Type', 'application/vnd.hommik.v2+json');
+        else if (
+          request.headers.get('Content-Type')?.split(';')[0] === 'application/vnd.hommik.v2+json'
+        )
+          request.headers.set('Content-Type', 'application/json');
         return request;
       },
     });
@@ -131,6 +149,9 @@ export class HommikClient {
   get rawCanonical() {
     return this.canonicalTransport;
   }
+  get rawMoney() {
+    return this.moneyTransport;
+  }
   getSnapshot = () => this.id + ':' + this.revision;
   subscribe = (listener: () => void) => {
     this.listeners.add(listener);
@@ -139,8 +160,19 @@ export class HommikClient {
     };
   };
   changeAuthentication(headers?: HeadersInit) {
-    this.transport = this.makeTransport('application/json', headers);
-    this.canonicalTransport = this.makeTransport('application/vnd.hommik.v2+json', headers);
+    this.transport = this.makeTransport<WirePaths<paths>, 'application/json'>(
+      'application/json',
+      headers,
+    );
+    this.canonicalTransport = this.makeTransport<WirePaths<paths>, MoneyMedia>(
+      'application/vnd.hommik.v2+json',
+      headers,
+    );
+    this.moneyTransport = this.makeTransport<MoneyPaths<paths>, MoneyMedia>(
+      'application/vnd.hommik.v2+json',
+      headers,
+      true,
+    );
     this.rotateScope();
   }
   rotateScope(rejected = false) {

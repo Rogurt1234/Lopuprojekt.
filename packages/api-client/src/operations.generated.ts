@@ -1,7 +1,7 @@
 // Generated from backend/openapi.json; run npm run client:generate.
 import type { FetchOptions } from 'openapi-fetch';
-import type { operations } from './schema.generated.js';
-import type { LegacyRequest } from './request-types.js';
+import type { operations, components } from './schema.generated.js';
+import type { LegacyRequest, RequestByPathBody } from './request-types.js';
 import type { WireOperation } from './transport-types.js';
 import { requestSignal, type HommikClient } from './client.js';
 
@@ -9700,6 +9700,36 @@ export type PatchApiV1MeAutomationsByIdV2Response = Awaited<
   ReturnType<typeof patchApiV1MeAutomationsByIdV2>
 >;
 
+export type PatchApiV1MeAutomationsByIdMoneyRequest = Omit<
+  FetchOptions<
+    WireOperation<operations['patchApiV1MeAutomationsById'], 'application/vnd.hommik.v2+json'>
+  >,
+  'parseAs'
+>;
+export function patchApiV1MeAutomationsByIdMoney(
+  client: HommikClient,
+  options: PatchApiV1MeAutomationsByIdMoneyRequest,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawMoney.PATCH('/api/v1/me/automations/{id}', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'patchApiV1MeAutomationsByIdMoney',
+      method: 'patch',
+      path: '/api/v1/me/automations/{id}',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PatchApiV1MeAutomationsByIdMoneyResponse = Awaited<
+  ReturnType<typeof patchApiV1MeAutomationsByIdMoney>
+>;
+
 export type PatchApiV1MeCalendarsConnectionsByIdRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['patchApiV1MeCalendarsConnectionsById']>>, 'parseAs'>,
   'lang' | 'tz'
@@ -10378,6 +10408,36 @@ export type PostApiV1AdminTariffsComponentsV2Response = Awaited<
   ReturnType<typeof postApiV1AdminTariffsComponentsV2>
 >;
 
+export type PostApiV1AdminTariffsComponentsMoneyRequest = Omit<
+  FetchOptions<
+    WireOperation<operations['postApiV1AdminTariffsComponents'], 'application/vnd.hommik.v2+json'>
+  >,
+  'parseAs'
+>;
+export function postApiV1AdminTariffsComponentsMoney(
+  client: HommikClient,
+  options: PostApiV1AdminTariffsComponentsMoneyRequest,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawMoney.POST('/api/v1/admin/tariffs/components', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1AdminTariffsComponentsMoney',
+      method: 'post',
+      path: '/api/v1/admin/tariffs/components',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1AdminTariffsComponentsMoneyResponse = Awaited<
+  ReturnType<typeof postApiV1AdminTariffsComponentsMoney>
+>;
+
 export type PostApiV1AdminTariffsNetworkRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['postApiV1AdminTariffsNetwork']>>, 'parseAs'>,
   'lang' | 'tz'
@@ -10427,6 +10487,36 @@ export function postApiV1AdminTariffsNetworkV2(
 }
 export type PostApiV1AdminTariffsNetworkV2Response = Awaited<
   ReturnType<typeof postApiV1AdminTariffsNetworkV2>
+>;
+
+export type PostApiV1AdminTariffsNetworkMoneyRequest = Omit<
+  FetchOptions<
+    WireOperation<operations['postApiV1AdminTariffsNetwork'], 'application/vnd.hommik.v2+json'>
+  >,
+  'parseAs'
+>;
+export function postApiV1AdminTariffsNetworkMoney(
+  client: HommikClient,
+  options: PostApiV1AdminTariffsNetworkMoneyRequest,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawMoney.POST('/api/v1/admin/tariffs/network', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1AdminTariffsNetworkMoney',
+      method: 'post',
+      path: '/api/v1/admin/tariffs/network',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1AdminTariffsNetworkMoneyResponse = Awaited<
+  ReturnType<typeof postApiV1AdminTariffsNetworkMoney>
 >;
 
 export type PostApiV1AnalyticsEventsRequest = LegacyRequest<
@@ -11185,6 +11275,36 @@ export function postApiV1DevicesByIdFeedbackV2(
 }
 export type PostApiV1DevicesByIdFeedbackV2Response = Awaited<
   ReturnType<typeof postApiV1DevicesByIdFeedbackV2>
+>;
+
+export type PostApiV1DevicesByIdFeedbackMoneyRequest = Omit<
+  FetchOptions<
+    WireOperation<operations['postApiV1DevicesByIdFeedback'], 'application/vnd.hommik.v2+json'>
+  >,
+  'parseAs'
+>;
+export function postApiV1DevicesByIdFeedbackMoney(
+  client: HommikClient,
+  options: PostApiV1DevicesByIdFeedbackMoneyRequest,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawMoney.POST('/api/v1/devices/{id}/feedback', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1DevicesByIdFeedbackMoney',
+      method: 'post',
+      path: '/api/v1/devices/{id}/feedback',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1DevicesByIdFeedbackMoneyResponse = Awaited<
+  ReturnType<typeof postApiV1DevicesByIdFeedbackMoney>
 >;
 
 export type PostApiV1DevicesByIdHeartbeatRequest = LegacyRequest<
@@ -12348,6 +12468,27 @@ export function postApiV1MeAlertsV2(client: HommikClient, options: PostApiV1MeAl
 }
 export type PostApiV1MeAlertsV2Response = Awaited<ReturnType<typeof postApiV1MeAlertsV2>>;
 
+export type PostApiV1MeAlertsMoneyRequest = Omit<
+  FetchOptions<WireOperation<operations['postApiV1MeAlerts'], 'application/vnd.hommik.v2+json'>>,
+  'parseAs'
+>;
+export function postApiV1MeAlertsMoney(
+  client: HommikClient,
+  options: PostApiV1MeAlertsMoneyRequest,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawMoney.POST('/api/v1/me/alerts', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'postApiV1MeAlertsMoney', method: 'post', path: '/api/v1/me/alerts', canonical: true },
+    options.signal,
+  );
+}
+export type PostApiV1MeAlertsMoneyResponse = Awaited<ReturnType<typeof postApiV1MeAlertsMoney>>;
+
 export type PostApiV1MeAutomationsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['postApiV1MeAutomations']>>, 'parseAs'>,
   'lang' | 'tz'
@@ -12394,6 +12535,36 @@ export function postApiV1MeAutomationsV2(
   );
 }
 export type PostApiV1MeAutomationsV2Response = Awaited<ReturnType<typeof postApiV1MeAutomationsV2>>;
+
+export type PostApiV1MeAutomationsMoneyRequest = Omit<
+  FetchOptions<
+    WireOperation<operations['postApiV1MeAutomations'], 'application/vnd.hommik.v2+json'>
+  >,
+  'parseAs'
+>;
+export function postApiV1MeAutomationsMoney(
+  client: HommikClient,
+  options: PostApiV1MeAutomationsMoneyRequest,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawMoney.POST('/api/v1/me/automations', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1MeAutomationsMoney',
+      method: 'post',
+      path: '/api/v1/me/automations',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1MeAutomationsMoneyResponse = Awaited<
+  ReturnType<typeof postApiV1MeAutomationsMoney>
+>;
 
 export type PostApiV1MeAutomationsByIdOverrideRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['postApiV1MeAutomationsByIdOverride']>>, 'parseAs'>,
@@ -12818,6 +12989,32 @@ export function postApiV1MeFeedbackV2(client: HommikClient, options: PostApiV1Me
   );
 }
 export type PostApiV1MeFeedbackV2Response = Awaited<ReturnType<typeof postApiV1MeFeedbackV2>>;
+
+export type PostApiV1MeFeedbackMoneyRequest = Omit<
+  FetchOptions<WireOperation<operations['postApiV1MeFeedback'], 'application/vnd.hommik.v2+json'>>,
+  'parseAs'
+>;
+export function postApiV1MeFeedbackMoney(
+  client: HommikClient,
+  options: PostApiV1MeFeedbackMoneyRequest,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawMoney.POST('/api/v1/me/feedback', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1MeFeedbackMoney',
+      method: 'post',
+      path: '/api/v1/me/feedback',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1MeFeedbackMoneyResponse = Awaited<ReturnType<typeof postApiV1MeFeedbackMoney>>;
 
 export type PostApiV1MeHistoryRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['postApiV1MeHistory']>>, 'parseAs'>,
@@ -13334,6 +13531,34 @@ export function postApiV1MePortfolioV2(
 }
 export type PostApiV1MePortfolioV2Response = Awaited<ReturnType<typeof postApiV1MePortfolioV2>>;
 
+export type PostApiV1MePortfolioMoneyRequest = Omit<
+  FetchOptions<WireOperation<operations['postApiV1MePortfolio'], 'application/vnd.hommik.v2+json'>>,
+  'parseAs'
+>;
+export function postApiV1MePortfolioMoney(
+  client: HommikClient,
+  options: PostApiV1MePortfolioMoneyRequest,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawMoney.POST('/api/v1/me/portfolio', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1MePortfolioMoney',
+      method: 'post',
+      path: '/api/v1/me/portfolio',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1MePortfolioMoneyResponse = Awaited<
+  ReturnType<typeof postApiV1MePortfolioMoney>
+>;
+
 export type PostApiV1MePushSubscriptionsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['postApiV1MePushSubscriptions']>>, 'parseAs'>,
   'lang' | 'tz'
@@ -13570,6 +13795,36 @@ export function postApiV1OnboardingPreviewV2(
 }
 export type PostApiV1OnboardingPreviewV2Response = Awaited<
   ReturnType<typeof postApiV1OnboardingPreviewV2>
+>;
+
+export type PostApiV1OnboardingPreviewMoneyRequest = Omit<
+  FetchOptions<
+    WireOperation<operations['postApiV1OnboardingPreview'], 'application/vnd.hommik.v2+json'>
+  >,
+  'parseAs'
+>;
+export function postApiV1OnboardingPreviewMoney(
+  client: HommikClient,
+  options: PostApiV1OnboardingPreviewMoneyRequest,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawMoney.POST('/api/v1/onboarding/preview', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1OnboardingPreviewMoney',
+      method: 'post',
+      path: '/api/v1/onboarding/preview',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1OnboardingPreviewMoneyResponse = Awaited<
+  ReturnType<typeof postApiV1OnboardingPreviewMoney>
 >;
 
 export type PostApiV1OnboardingSkipRequest = LegacyRequest<
@@ -14141,6 +14396,36 @@ export type PutApiV1MeEnergySettingsV2Response = Awaited<
   ReturnType<typeof putApiV1MeEnergySettingsV2>
 >;
 
+export type PutApiV1MeEnergySettingsMoneyRequest = Omit<
+  FetchOptions<
+    WireOperation<operations['putApiV1MeEnergySettings'], 'application/vnd.hommik.v2+json'>
+  >,
+  'parseAs'
+>;
+export function putApiV1MeEnergySettingsMoney(
+  client: HommikClient,
+  options: PutApiV1MeEnergySettingsMoneyRequest,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawMoney.PUT('/api/v1/me/energy-settings', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'putApiV1MeEnergySettingsMoney',
+      method: 'put',
+      path: '/api/v1/me/energy-settings',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PutApiV1MeEnergySettingsMoneyResponse = Awaited<
+  ReturnType<typeof putApiV1MeEnergySettingsMoney>
+>;
+
 export type PutApiV1MeForecastSettingsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['putApiV1MeForecastSettings']>>, 'parseAs'>,
   'lang' | 'tz'
@@ -14190,6 +14475,36 @@ export function putApiV1MeForecastSettingsV2(
 }
 export type PutApiV1MeForecastSettingsV2Response = Awaited<
   ReturnType<typeof putApiV1MeForecastSettingsV2>
+>;
+
+export type PutApiV1MeForecastSettingsMoneyRequest = Omit<
+  FetchOptions<
+    WireOperation<operations['putApiV1MeForecastSettings'], 'application/vnd.hommik.v2+json'>
+  >,
+  'parseAs'
+>;
+export function putApiV1MeForecastSettingsMoney(
+  client: HommikClient,
+  options: PutApiV1MeForecastSettingsMoneyRequest,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawMoney.PUT('/api/v1/me/forecast-settings', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'putApiV1MeForecastSettingsMoney',
+      method: 'put',
+      path: '/api/v1/me/forecast-settings',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PutApiV1MeForecastSettingsMoneyResponse = Awaited<
+  ReturnType<typeof putApiV1MeForecastSettingsMoney>
 >;
 
 export type PutApiV1MeIntegrationsHomeassistantRequest = LegacyRequest<
@@ -14296,6 +14611,36 @@ export type PutApiV1MePortfolioByIdV2Response = Awaited<
   ReturnType<typeof putApiV1MePortfolioByIdV2>
 >;
 
+export type PutApiV1MePortfolioByIdMoneyRequest = Omit<
+  FetchOptions<
+    WireOperation<operations['putApiV1MePortfolioById'], 'application/vnd.hommik.v2+json'>
+  >,
+  'parseAs'
+>;
+export function putApiV1MePortfolioByIdMoney(
+  client: HommikClient,
+  options: PutApiV1MePortfolioByIdMoneyRequest,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawMoney.PUT('/api/v1/me/portfolio/{id}', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'putApiV1MePortfolioByIdMoney',
+      method: 'put',
+      path: '/api/v1/me/portfolio/{id}',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PutApiV1MePortfolioByIdMoneyResponse = Awaited<
+  ReturnType<typeof putApiV1MePortfolioByIdMoney>
+>;
+
 export type PutApiV1MePreferencesRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['putApiV1MePreferences']>>, 'parseAs'>,
   'lang' | 'tz'
@@ -14339,6 +14684,36 @@ export function putApiV1MePreferencesV2(
   );
 }
 export type PutApiV1MePreferencesV2Response = Awaited<ReturnType<typeof putApiV1MePreferencesV2>>;
+
+export type PutApiV1MePreferencesMoneyRequest = Omit<
+  FetchOptions<
+    WireOperation<operations['putApiV1MePreferences'], 'application/vnd.hommik.v2+json'>
+  >,
+  'parseAs'
+>;
+export function putApiV1MePreferencesMoney(
+  client: HommikClient,
+  options: PutApiV1MePreferencesMoneyRequest,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawMoney.PUT('/api/v1/me/preferences', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'putApiV1MePreferencesMoney',
+      method: 'put',
+      path: '/api/v1/me/preferences',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PutApiV1MePreferencesMoneyResponse = Awaited<
+  ReturnType<typeof putApiV1MePreferencesMoney>
+>;
 
 export type PutApiV1MePushSettingsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['putApiV1MePushSettings']>>, 'parseAs'>,
@@ -14440,4 +14815,155 @@ export function putApiV1OnboardingStepsByStepIdV2(
 }
 export type PutApiV1OnboardingStepsByStepIdV2Response = Awaited<
   ReturnType<typeof putApiV1OnboardingStepsByStepIdV2>
+>;
+
+export type PutApiV1OnboardingStepsByStepIdMoneyRequest =
+  | RequestByPathBody<
+      Omit<
+        FetchOptions<
+          WireOperation<
+            operations['putApiV1OnboardingStepsByStepId'],
+            'application/vnd.hommik.v2+json'
+          >
+        >,
+        'parseAs'
+      >,
+      'stepId',
+      'location',
+      components['schemas']['CanonicalOnboardingLocationInput']
+    >
+  | RequestByPathBody<
+      Omit<
+        FetchOptions<
+          WireOperation<
+            operations['putApiV1OnboardingStepsByStepId'],
+            'application/vnd.hommik.v2+json'
+          >
+        >,
+        'parseAs'
+      >,
+      'stepId',
+      'features',
+      components['schemas']['CanonicalOnboardingFeaturesInput']
+    >
+  | RequestByPathBody<
+      Omit<
+        FetchOptions<
+          WireOperation<
+            operations['putApiV1OnboardingStepsByStepId'],
+            'application/vnd.hommik.v2+json'
+          >
+        >,
+        'parseAs'
+      >,
+      'stepId',
+      'news',
+      components['schemas']['CanonicalOnboardingNewsInput']
+    >
+  | RequestByPathBody<
+      Omit<
+        FetchOptions<
+          WireOperation<
+            operations['putApiV1OnboardingStepsByStepId'],
+            'application/vnd.hommik.v2+json'
+          >
+        >,
+        'parseAs'
+      >,
+      'stepId',
+      'energy',
+      components['schemas']['CanonicalOnboardingEnergyInput']
+    >
+  | RequestByPathBody<
+      Omit<
+        FetchOptions<
+          WireOperation<
+            operations['putApiV1OnboardingStepsByStepId'],
+            'application/vnd.hommik.v2+json'
+          >
+        >,
+        'parseAs'
+      >,
+      'stepId',
+      'markets',
+      components['schemas']['CanonicalOnboardingMarketsInput']
+    >
+  | RequestByPathBody<
+      Omit<
+        FetchOptions<
+          WireOperation<
+            operations['putApiV1OnboardingStepsByStepId'],
+            'application/vnd.hommik.v2+json'
+          >
+        >,
+        'parseAs'
+      >,
+      'stepId',
+      'map',
+      components['schemas']['CanonicalOnboardingMapInput']
+    >
+  | RequestByPathBody<
+      Omit<
+        FetchOptions<
+          WireOperation<
+            operations['putApiV1OnboardingStepsByStepId'],
+            'application/vnd.hommik.v2+json'
+          >
+        >,
+        'parseAs'
+      >,
+      'stepId',
+      'transport',
+      components['schemas']['CanonicalOnboardingTransportInput']
+    >
+  | RequestByPathBody<
+      Omit<
+        FetchOptions<
+          WireOperation<
+            operations['putApiV1OnboardingStepsByStepId'],
+            'application/vnd.hommik.v2+json'
+          >
+        >,
+        'parseAs'
+      >,
+      'stepId',
+      'notifications',
+      components['schemas']['CanonicalOnboardingNotificationsInput']
+    >
+  | RequestByPathBody<
+      Omit<
+        FetchOptions<
+          WireOperation<
+            operations['putApiV1OnboardingStepsByStepId'],
+            'application/vnd.hommik.v2+json'
+          >
+        >,
+        'parseAs'
+      >,
+      'stepId',
+      'display',
+      components['schemas']['CanonicalOnboardingDisplayInput']
+    >;
+export function putApiV1OnboardingStepsByStepIdMoney(
+  client: HommikClient,
+  options: PutApiV1OnboardingStepsByStepIdMoneyRequest,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawMoney.PUT('/api/v1/onboarding/steps/{stepId}', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'putApiV1OnboardingStepsByStepIdMoney',
+      method: 'put',
+      path: '/api/v1/onboarding/steps/{stepId}',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PutApiV1OnboardingStepsByStepIdMoneyResponse = Awaited<
+  ReturnType<typeof putApiV1OnboardingStepsByStepIdMoney>
 >;

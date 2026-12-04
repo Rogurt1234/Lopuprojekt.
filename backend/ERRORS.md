@@ -245,6 +245,7 @@ SDK-only transport/handler codes and operational log markers are separate from H
 | `UNAUTHORIZED`                     | 401         | Please sign in.                                                                                                  | authenticate |
 | `UNKNOWN_FEATURE_FLAG`             | 400         | Unknown feature flag.                                                                                            | correct      |
 | `UNSUPPORTED_CURRENCY`             | 400         | Unsupported currency.                                                                                            | correct      |
+| `UNSUPPORTED_MEDIA_TYPE`           | 415         | The request body media type is not supported by this operation.                                                  | correct      |
 | `UPSTREAM_UNAVAILABLE`             | 502, 503    | Data exceeded its response deadline; retry shortly.                                                              | wait         |
 | `VALIDATION_ERROR`                 | 400         | The request does not match the endpoint input schema.                                                            | correct      |
 | `VERSION_CONFLICT`                 | 409         | This entry changed; reload it before retrying.                                                                   | refresh      |

@@ -303,3 +303,7 @@ Use the local agent proxy with the paired device paths `GET /devices/:id/home`, 
 Refresh that snapshot on `device.home.updated` from the device's `/stream`. Follow the existing generation and reconnect protocol. OFF commands have priority over routine refresh/discovery work; keep showing the last observed relay state until confirmation arrives.
 
 The operator-only phase-1 pages can use `GET /admin/status` and `GET /admin/dead-letters`; `/metrics` remains a private monitoring endpoint. All DTOs, error shapes and complete curl examples are in `CONTRACT.md` and `backend/API_EXAMPLES.md`.
+
+# Canonical write integration
+
+The generated client now has additive `Money` helpers/hooks for fourteen documented writes. Existing JSON and `V2` helper bodies remain compatible. Use `usePutApiV1MeEnergySettingsMoney`, `usePutApiV1MePreferencesMoney`, and the corresponding automation, price alert, portfolio, feedback and onboarding helpers when adopting canonical amounts. Their request types specify the exact units and VAT basis, and select the correct onboarding section for its path. Omitted preference fields retain saved values. A portfolio price edit must send the matching quote currency. See [client usage](packages/api-client/README.md) and the request examples in [OpenAPI](backend/openapi.json). This is backend/SDK support; the owner's current UI has not been changed.

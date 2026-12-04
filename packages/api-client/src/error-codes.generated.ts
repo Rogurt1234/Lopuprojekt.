@@ -1073,6 +1073,11 @@ export const httpErrors = {
     meaning: 'Unsupported currency.',
     recovery: 'correct',
   },
+  UNSUPPORTED_MEDIA_TYPE: {
+    httpStatuses: [415],
+    meaning: 'The request body media type is not supported by this operation.',
+    recovery: 'correct',
+  },
   UPSTREAM_UNAVAILABLE: {
     httpStatuses: [502, 503],
     meaning: 'Data exceeded its response deadline; retry shortly.',

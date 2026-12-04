@@ -1,4 +1,5 @@
 import { createContractMiddleware } from './contract.js';
+import { configureInputSchemas } from './conventions/inputs.js';
 import { configureAggregateSchemas } from './conventions/sections.js';
 import { configurePreviewSchemas } from './conventions/preview.js';
 import { configureCatalogueSamples } from './conventions/catalogue-samples.js';
@@ -916,6 +917,7 @@ configureCatalogueSamples(endpoints);
 configureAggregateSchemas(endpoints);
 configureEmbeddedSchemas(endpoints);
 configurePresentationQueries(endpoints);
+configureInputSchemas(endpoints);
 export const contractMiddleware = createContractMiddleware(endpoints);
 export const openApiDocument = () =>
   createOpenApiDocument(endpoints, healthSchema, errorResponseSchema, streamSchemas);

@@ -8,7 +8,7 @@ it('matches the complete published catalogue without manual error DTOs', async (
     await readFile(new URL('../../../backend/openapi.json', import.meta.url), 'utf8'),
   ) as { 'x-hommik-errors': unknown };
   expect(httpErrors).toEqual(document['x-hommik-errors']);
-  expect(Object.keys(httpErrors)).toHaveLength(241);
+  expect(Object.keys(httpErrors)).toHaveLength(242);
   expect(isServerErrorCode('MARKET_KEY_REQUIRED')).toBe(true);
   expect(isServerErrorCode('USD')).toBe(false);
   expect(isServerErrorCode('__proto__')).toBe(false);

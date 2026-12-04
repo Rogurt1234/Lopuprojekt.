@@ -61,6 +61,18 @@ Canonical dashboard, digest and country sections now expose discriminated status
 
 The transport preserves required-null fields, including financial Money.incVat=null, in both generated helpers and raw calls. Internal directional type markers work around the fetch helper's null-key filter; no marker is serialized or appears in returned JSON. Compile-time regressions cover required/optional nulls, nested objects, arrays and missing required request fields.
 
+Fourteen writes also accept canonical Money input through additive `Money` helpers/hooks, for example `putApiV1MeEnergySettingsMoney` / `usePutApiV1MeEnergySettingsMoney`. They pin both Content-Type and Accept to `application/vnd.hommik.v2+json`; `rawMoney` exposes only those supported writes. Existing helpers, including `V2`, still send native JSON bodies. Input objects are bare patches, without a `data` resource envelope, except the documented onboarding `data`/preview `preferences` wrappers.
+
+```ts
+await putApiV1MeEnergySettingsMoney(api, {
+  body: {
+    sellerMargin: { amount: 0.5, currency: 'EUR', unit: 'c/kWh', incVat: false },
+  },
+});
+```
+
+Use the exact unit, currency and tax basis from the generated type. Electricity final-price thresholds include VAT; seller margins and tariffs exclude VAT; feedback expected-price tax basis is unknown (`null`). A portfolio buy-price update requires a matching explicit `currency` sibling. Structured preference patches accept writable sections only and preserve omitted fields. Onboarding request types correlate `stepId` with its flat section body. Unsupported canonical body media returns415 `UNSUPPORTED_MEDIA_TYPE` before any handler write. All errors are in the generated error catalogue.
+
 ## Server-sent events
 
 ```ts

@@ -12756,6 +12756,31 @@ export function usePatchApiV1MeAutomationsByIdV2(
   });
 }
 
+export function usePatchApiV1MeAutomationsByIdMoney(
+  options?: Omit<
+    UseMutationOptions<
+      api.PatchApiV1MeAutomationsByIdMoneyResponse,
+      HommikApiError,
+      api.PatchApiV1MeAutomationsByIdMoneyRequest
+    >,
+    'mutationFn' | 'mutationKey'
+  >,
+) {
+  const client = useHommikClient(),
+    cache = useQueryClient();
+  return useMutation({
+    retry: false,
+    gcTime: 0,
+    ...options,
+    mutationKey: [client.id, client.getSnapshot(), 'patchApiV1MeAutomationsByIdMoney'],
+    mutationFn: (request) => api.patchApiV1MeAutomationsByIdMoney(client, request),
+    onSuccess: (...args) => {
+      void cache.invalidateQueries({ queryKey: [client.id] });
+      return options?.onSuccess?.(...args);
+    },
+  });
+}
+
 export function usePatchApiV1MeCalendarsConnectionsById(
   options?: Omit<
     UseMutationOptions<
@@ -13406,6 +13431,31 @@ export function usePostApiV1AdminTariffsComponentsV2(
   });
 }
 
+export function usePostApiV1AdminTariffsComponentsMoney(
+  options?: Omit<
+    UseMutationOptions<
+      api.PostApiV1AdminTariffsComponentsMoneyResponse,
+      HommikApiError,
+      api.PostApiV1AdminTariffsComponentsMoneyRequest
+    >,
+    'mutationFn' | 'mutationKey'
+  >,
+) {
+  const client = useHommikClient(),
+    cache = useQueryClient();
+  return useMutation({
+    retry: false,
+    gcTime: 0,
+    ...options,
+    mutationKey: [client.id, client.getSnapshot(), 'postApiV1AdminTariffsComponentsMoney'],
+    mutationFn: (request) => api.postApiV1AdminTariffsComponentsMoney(client, request),
+    onSuccess: (...args) => {
+      void cache.invalidateQueries({ queryKey: [client.id] });
+      return options?.onSuccess?.(...args);
+    },
+  });
+}
+
 export function usePostApiV1AdminTariffsNetwork(
   options?: Omit<
     UseMutationOptions<
@@ -13449,6 +13499,31 @@ export function usePostApiV1AdminTariffsNetworkV2(
     ...options,
     mutationKey: [client.id, client.getSnapshot(), 'postApiV1AdminTariffsNetworkV2'],
     mutationFn: (request) => api.postApiV1AdminTariffsNetworkV2(client, request),
+    onSuccess: (...args) => {
+      void cache.invalidateQueries({ queryKey: [client.id] });
+      return options?.onSuccess?.(...args);
+    },
+  });
+}
+
+export function usePostApiV1AdminTariffsNetworkMoney(
+  options?: Omit<
+    UseMutationOptions<
+      api.PostApiV1AdminTariffsNetworkMoneyResponse,
+      HommikApiError,
+      api.PostApiV1AdminTariffsNetworkMoneyRequest
+    >,
+    'mutationFn' | 'mutationKey'
+  >,
+) {
+  const client = useHommikClient(),
+    cache = useQueryClient();
+  return useMutation({
+    retry: false,
+    gcTime: 0,
+    ...options,
+    mutationKey: [client.id, client.getSnapshot(), 'postApiV1AdminTariffsNetworkMoney'],
+    mutationFn: (request) => api.postApiV1AdminTariffsNetworkMoney(client, request),
     onSuccess: (...args) => {
       void cache.invalidateQueries({ queryKey: [client.id] });
       return options?.onSuccess?.(...args);
@@ -14242,6 +14317,31 @@ export function usePostApiV1DevicesByIdFeedbackV2(
     ...options,
     mutationKey: [client.id, client.getSnapshot(), 'postApiV1DevicesByIdFeedbackV2'],
     mutationFn: (request) => api.postApiV1DevicesByIdFeedbackV2(client, request),
+    onSuccess: (...args) => {
+      void cache.invalidateQueries({ queryKey: [client.id] });
+      return options?.onSuccess?.(...args);
+    },
+  });
+}
+
+export function usePostApiV1DevicesByIdFeedbackMoney(
+  options?: Omit<
+    UseMutationOptions<
+      api.PostApiV1DevicesByIdFeedbackMoneyResponse,
+      HommikApiError,
+      api.PostApiV1DevicesByIdFeedbackMoneyRequest
+    >,
+    'mutationFn' | 'mutationKey'
+  >,
+) {
+  const client = useHommikClient(),
+    cache = useQueryClient();
+  return useMutation({
+    retry: false,
+    gcTime: 0,
+    ...options,
+    mutationKey: [client.id, client.getSnapshot(), 'postApiV1DevicesByIdFeedbackMoney'],
+    mutationFn: (request) => api.postApiV1DevicesByIdFeedbackMoney(client, request),
     onSuccess: (...args) => {
       void cache.invalidateQueries({ queryKey: [client.id] });
       return options?.onSuccess?.(...args);
@@ -15383,6 +15483,31 @@ export function usePostApiV1MeAlertsV2(
   });
 }
 
+export function usePostApiV1MeAlertsMoney(
+  options?: Omit<
+    UseMutationOptions<
+      api.PostApiV1MeAlertsMoneyResponse,
+      HommikApiError,
+      api.PostApiV1MeAlertsMoneyRequest
+    >,
+    'mutationFn' | 'mutationKey'
+  >,
+) {
+  const client = useHommikClient(),
+    cache = useQueryClient();
+  return useMutation({
+    retry: false,
+    gcTime: 0,
+    ...options,
+    mutationKey: [client.id, client.getSnapshot(), 'postApiV1MeAlertsMoney'],
+    mutationFn: (request) => api.postApiV1MeAlertsMoney(client, request),
+    onSuccess: (...args) => {
+      void cache.invalidateQueries({ queryKey: [client.id] });
+      return options?.onSuccess?.(...args);
+    },
+  });
+}
+
 export function usePostApiV1MeAutomations(
   options?: Omit<
     UseMutationOptions<
@@ -15426,6 +15551,31 @@ export function usePostApiV1MeAutomationsV2(
     ...options,
     mutationKey: [client.id, client.getSnapshot(), 'postApiV1MeAutomationsV2'],
     mutationFn: (request) => api.postApiV1MeAutomationsV2(client, request),
+    onSuccess: (...args) => {
+      void cache.invalidateQueries({ queryKey: [client.id] });
+      return options?.onSuccess?.(...args);
+    },
+  });
+}
+
+export function usePostApiV1MeAutomationsMoney(
+  options?: Omit<
+    UseMutationOptions<
+      api.PostApiV1MeAutomationsMoneyResponse,
+      HommikApiError,
+      api.PostApiV1MeAutomationsMoneyRequest
+    >,
+    'mutationFn' | 'mutationKey'
+  >,
+) {
+  const client = useHommikClient(),
+    cache = useQueryClient();
+  return useMutation({
+    retry: false,
+    gcTime: 0,
+    ...options,
+    mutationKey: [client.id, client.getSnapshot(), 'postApiV1MeAutomationsMoney'],
+    mutationFn: (request) => api.postApiV1MeAutomationsMoney(client, request),
     onSuccess: (...args) => {
       void cache.invalidateQueries({ queryKey: [client.id] });
       return options?.onSuccess?.(...args);
@@ -15826,6 +15976,31 @@ export function usePostApiV1MeFeedbackV2(
     ...options,
     mutationKey: [client.id, client.getSnapshot(), 'postApiV1MeFeedbackV2'],
     mutationFn: (request) => api.postApiV1MeFeedbackV2(client, request),
+    onSuccess: (...args) => {
+      void cache.invalidateQueries({ queryKey: [client.id] });
+      return options?.onSuccess?.(...args);
+    },
+  });
+}
+
+export function usePostApiV1MeFeedbackMoney(
+  options?: Omit<
+    UseMutationOptions<
+      api.PostApiV1MeFeedbackMoneyResponse,
+      HommikApiError,
+      api.PostApiV1MeFeedbackMoneyRequest
+    >,
+    'mutationFn' | 'mutationKey'
+  >,
+) {
+  const client = useHommikClient(),
+    cache = useQueryClient();
+  return useMutation({
+    retry: false,
+    gcTime: 0,
+    ...options,
+    mutationKey: [client.id, client.getSnapshot(), 'postApiV1MeFeedbackMoney'],
+    mutationFn: (request) => api.postApiV1MeFeedbackMoney(client, request),
     onSuccess: (...args) => {
       void cache.invalidateQueries({ queryKey: [client.id] });
       return options?.onSuccess?.(...args);
@@ -16362,6 +16537,31 @@ export function usePostApiV1MePortfolioV2(
   });
 }
 
+export function usePostApiV1MePortfolioMoney(
+  options?: Omit<
+    UseMutationOptions<
+      api.PostApiV1MePortfolioMoneyResponse,
+      HommikApiError,
+      api.PostApiV1MePortfolioMoneyRequest
+    >,
+    'mutationFn' | 'mutationKey'
+  >,
+) {
+  const client = useHommikClient(),
+    cache = useQueryClient();
+  return useMutation({
+    retry: false,
+    gcTime: 0,
+    ...options,
+    mutationKey: [client.id, client.getSnapshot(), 'postApiV1MePortfolioMoney'],
+    mutationFn: (request) => api.postApiV1MePortfolioMoney(client, request),
+    onSuccess: (...args) => {
+      void cache.invalidateQueries({ queryKey: [client.id] });
+      return options?.onSuccess?.(...args);
+    },
+  });
+}
+
 export function usePostApiV1MePushSubscriptions(
   options?: Omit<
     UseMutationOptions<
@@ -16597,6 +16797,31 @@ export function usePostApiV1OnboardingPreviewV2(
     ...options,
     mutationKey: [client.id, client.getSnapshot(), 'postApiV1OnboardingPreviewV2'],
     mutationFn: (request) => api.postApiV1OnboardingPreviewV2(client, request),
+    onSuccess: (...args) => {
+      void cache.invalidateQueries({ queryKey: [client.id] });
+      return options?.onSuccess?.(...args);
+    },
+  });
+}
+
+export function usePostApiV1OnboardingPreviewMoney(
+  options?: Omit<
+    UseMutationOptions<
+      api.PostApiV1OnboardingPreviewMoneyResponse,
+      HommikApiError,
+      api.PostApiV1OnboardingPreviewMoneyRequest
+    >,
+    'mutationFn' | 'mutationKey'
+  >,
+) {
+  const client = useHommikClient(),
+    cache = useQueryClient();
+  return useMutation({
+    retry: false,
+    gcTime: 0,
+    ...options,
+    mutationKey: [client.id, client.getSnapshot(), 'postApiV1OnboardingPreviewMoney'],
+    mutationFn: (request) => api.postApiV1OnboardingPreviewMoney(client, request),
     onSuccess: (...args) => {
       void cache.invalidateQueries({ queryKey: [client.id] });
       return options?.onSuccess?.(...args);
@@ -17154,6 +17379,31 @@ export function usePutApiV1MeEnergySettingsV2(
   });
 }
 
+export function usePutApiV1MeEnergySettingsMoney(
+  options?: Omit<
+    UseMutationOptions<
+      api.PutApiV1MeEnergySettingsMoneyResponse,
+      HommikApiError,
+      api.PutApiV1MeEnergySettingsMoneyRequest
+    >,
+    'mutationFn' | 'mutationKey'
+  >,
+) {
+  const client = useHommikClient(),
+    cache = useQueryClient();
+  return useMutation({
+    retry: false,
+    gcTime: 0,
+    ...options,
+    mutationKey: [client.id, client.getSnapshot(), 'putApiV1MeEnergySettingsMoney'],
+    mutationFn: (request) => api.putApiV1MeEnergySettingsMoney(client, request),
+    onSuccess: (...args) => {
+      void cache.invalidateQueries({ queryKey: [client.id] });
+      return options?.onSuccess?.(...args);
+    },
+  });
+}
+
 export function usePutApiV1MeForecastSettings(
   options?: Omit<
     UseMutationOptions<
@@ -17197,6 +17447,31 @@ export function usePutApiV1MeForecastSettingsV2(
     ...options,
     mutationKey: [client.id, client.getSnapshot(), 'putApiV1MeForecastSettingsV2'],
     mutationFn: (request) => api.putApiV1MeForecastSettingsV2(client, request),
+    onSuccess: (...args) => {
+      void cache.invalidateQueries({ queryKey: [client.id] });
+      return options?.onSuccess?.(...args);
+    },
+  });
+}
+
+export function usePutApiV1MeForecastSettingsMoney(
+  options?: Omit<
+    UseMutationOptions<
+      api.PutApiV1MeForecastSettingsMoneyResponse,
+      HommikApiError,
+      api.PutApiV1MeForecastSettingsMoneyRequest
+    >,
+    'mutationFn' | 'mutationKey'
+  >,
+) {
+  const client = useHommikClient(),
+    cache = useQueryClient();
+  return useMutation({
+    retry: false,
+    gcTime: 0,
+    ...options,
+    mutationKey: [client.id, client.getSnapshot(), 'putApiV1MeForecastSettingsMoney'],
+    mutationFn: (request) => api.putApiV1MeForecastSettingsMoney(client, request),
     onSuccess: (...args) => {
       void cache.invalidateQueries({ queryKey: [client.id] });
       return options?.onSuccess?.(...args);
@@ -17304,6 +17579,31 @@ export function usePutApiV1MePortfolioByIdV2(
   });
 }
 
+export function usePutApiV1MePortfolioByIdMoney(
+  options?: Omit<
+    UseMutationOptions<
+      api.PutApiV1MePortfolioByIdMoneyResponse,
+      HommikApiError,
+      api.PutApiV1MePortfolioByIdMoneyRequest
+    >,
+    'mutationFn' | 'mutationKey'
+  >,
+) {
+  const client = useHommikClient(),
+    cache = useQueryClient();
+  return useMutation({
+    retry: false,
+    gcTime: 0,
+    ...options,
+    mutationKey: [client.id, client.getSnapshot(), 'putApiV1MePortfolioByIdMoney'],
+    mutationFn: (request) => api.putApiV1MePortfolioByIdMoney(client, request),
+    onSuccess: (...args) => {
+      void cache.invalidateQueries({ queryKey: [client.id] });
+      return options?.onSuccess?.(...args);
+    },
+  });
+}
+
 export function usePutApiV1MePreferences(
   options?: Omit<
     UseMutationOptions<
@@ -17347,6 +17647,31 @@ export function usePutApiV1MePreferencesV2(
     ...options,
     mutationKey: [client.id, client.getSnapshot(), 'putApiV1MePreferencesV2'],
     mutationFn: (request) => api.putApiV1MePreferencesV2(client, request),
+    onSuccess: (...args) => {
+      void cache.invalidateQueries({ queryKey: [client.id] });
+      return options?.onSuccess?.(...args);
+    },
+  });
+}
+
+export function usePutApiV1MePreferencesMoney(
+  options?: Omit<
+    UseMutationOptions<
+      api.PutApiV1MePreferencesMoneyResponse,
+      HommikApiError,
+      api.PutApiV1MePreferencesMoneyRequest
+    >,
+    'mutationFn' | 'mutationKey'
+  >,
+) {
+  const client = useHommikClient(),
+    cache = useQueryClient();
+  return useMutation({
+    retry: false,
+    gcTime: 0,
+    ...options,
+    mutationKey: [client.id, client.getSnapshot(), 'putApiV1MePreferencesMoney'],
+    mutationFn: (request) => api.putApiV1MePreferencesMoney(client, request),
     onSuccess: (...args) => {
       void cache.invalidateQueries({ queryKey: [client.id] });
       return options?.onSuccess?.(...args);
@@ -17447,6 +17772,31 @@ export function usePutApiV1OnboardingStepsByStepIdV2(
     ...options,
     mutationKey: [client.id, client.getSnapshot(), 'putApiV1OnboardingStepsByStepIdV2'],
     mutationFn: (request) => api.putApiV1OnboardingStepsByStepIdV2(client, request),
+    onSuccess: (...args) => {
+      void cache.invalidateQueries({ queryKey: [client.id] });
+      return options?.onSuccess?.(...args);
+    },
+  });
+}
+
+export function usePutApiV1OnboardingStepsByStepIdMoney(
+  options?: Omit<
+    UseMutationOptions<
+      api.PutApiV1OnboardingStepsByStepIdMoneyResponse,
+      HommikApiError,
+      api.PutApiV1OnboardingStepsByStepIdMoneyRequest
+    >,
+    'mutationFn' | 'mutationKey'
+  >,
+) {
+  const client = useHommikClient(),
+    cache = useQueryClient();
+  return useMutation({
+    retry: false,
+    gcTime: 0,
+    ...options,
+    mutationKey: [client.id, client.getSnapshot(), 'putApiV1OnboardingStepsByStepIdMoney'],
+    mutationFn: (request) => api.putApiV1OnboardingStepsByStepIdMoney(client, request),
     onSuccess: (...args) => {
       void cache.invalidateQueries({ queryKey: [client.id] });
       return options?.onSuccess?.(...args);

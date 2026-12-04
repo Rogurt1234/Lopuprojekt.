@@ -183,7 +183,7 @@ export function createApp() {
         },
       }),
     );
-  app.use(express.json({ limit: '64kb' }));
+  app.use(express.json({ limit: '64kb', type: ['application/json', CANONICAL_JSON] }));
   app.use(
     '/api/v1/email/unsubscribe',
     express.urlencoded({ extended: false, limit: '4kb', parameterLimit: 2 }),

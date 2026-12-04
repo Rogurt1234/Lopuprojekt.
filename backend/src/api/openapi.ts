@@ -5,6 +5,7 @@ import { annotateOpenApiExamples, openApiStreamCatalog } from './openapi-example
 import { annotateCanonicalOpenApi } from './conventions/openapi.js';
 import { canonicalErrorSchema } from './conventions/representation.js';
 import { apiErrorCatalog } from './conventions/error-catalog.js';
+import { annotateCanonicalInputs } from './conventions/inputs-openapi.js';
 const jsonSchema = (schema: z.ZodType) => z.toJSONSchema(schema, { target: 'draft-2020-12' });
 export function createOpenApiDocument(
   endpoints: Endpoint[],
@@ -138,6 +139,7 @@ export function createOpenApiDocument(
       '404': 'Not found',
       '409': 'Conflict',
       '413': 'Request body too large',
+      '415': 'Request body media type is not supported',
       '429': 'Rate limited',
       '500': 'Internal error',
       '502': 'Upstream request failed',
@@ -253,12 +255,14 @@ export function createOpenApiDocument(
   };
   annotateOpenApiExamples(paths, endpoints);
   annotateCanonicalOpenApi(paths, endpoints);
+  const inputComponents = annotateCanonicalInputs(paths, endpoints);
   return {
     openapi: '3.1.0',
     info: { title: 'Hommik API', version: '27.0.0' },
     servers: [{ url: '/' }],
     components: {
       schemas: {
+        ...inputComponents,
         Error: jsonSchema(errorResponseSchema),
         CanonicalError: jsonSchema(canonicalErrorSchema),
         OpenApiDocument: jsonSchema(openApiResponseSchema),

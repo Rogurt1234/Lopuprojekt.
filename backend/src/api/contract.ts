@@ -5,6 +5,7 @@ import { logger } from '../logger.js';
 import { errorResponseSchema } from './error-types.js';
 import { CursorInputError } from '../lib/cursor-error.js';
 import { compileEndpointMatcher } from './endpoint-matcher.js';
+import { parseCanonicalInput } from './conventions/inputs.js';
 import {
   canonicalErrorSchema,
   canonicalResponse,
@@ -26,6 +27,7 @@ export function createContractMiddleware(endpoints: Endpoint[]): RequestHandler 
     if (supportsCanonical(endpoint)) res.vary('Accept');
     if (canonical) res.vary('Accept-Language');
     (endpoint.query ?? empty).parse(req.query);
+    parseCanonicalInput(endpoint, req);
     if (endpoint.body) endpoint.body.parse(req.body);
     endpoint.headers?.parse(req.headers);
     const json = res.json.bind(res);

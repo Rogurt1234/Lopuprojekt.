@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import specification from './money-rules.json' with { type: 'json' };
+import { explicitSchemaTypes } from './schema-types.js';
 
 type Schema = Record<string, unknown>;
 type JsonSchema = Parameters<typeof z.fromJSONSchema>[0];
@@ -20,7 +21,12 @@ const ruleSchema = z
   })
   .strict();
 type Rule = z.infer<typeof ruleSchema>;
+export type MonetaryRule = Rule;
 const rules = z.array(ruleSchema).parse(specification.rules);
+export const monetaryRules = (operation: string, direction: Rule['direction']) =>
+  rules
+    .filter((rule) => rule.operation === operation && rule.direction === direction)
+    .map((rule) => ({ ...rule }));
 const priorities = [
   'spotCentsKwh',
   'avgSpotCentsKwh',
@@ -46,6 +52,7 @@ function moneySchema(original: Schema, rule: Rule, unit?: string): Schema {
   const amount: Schema = { ...original, type: 'number' };
   delete amount.anyOf;
   delete amount.oneOf;
+  delete amount.default;
   for (const bound of ['minimum', 'maximum', 'exclusiveMinimum', 'exclusiveMaximum', 'multipleOf'])
     if (typeof original[bound] === 'number') amount[bound] = original[bound] * rule.factor;
   const shape = {
@@ -270,4 +277,160 @@ export function assertMonetaryRules(operation: string, original: z.ZodType) {
           : undefined;
     if (!node) throw new Error('Obsolete monetary contract rule: ' + operation + rule.pointer);
   }
+}
+
+const inputValidators = new WeakMap<object, z.ZodType>();
+function inputFits(schema: Schema, value: unknown) {
+  let validator = inputValidators.get(schema);
+  if (!validator) {
+    validator = z.fromJSONSchema(explicitSchemaTypes(schema) as JsonSchema);
+    inputValidators.set(schema, validator);
+  }
+  return validator.safeParse(value).success;
+}
+function inputFailure(path: PropertyKey[], message: string): never {
+  throw new z.ZodError([
+    {
+      code: 'custom',
+      path: path.filter((part): part is string | number => typeof part !== 'symbol'),
+      message,
+    },
+  ]);
+}
+function invert(
+  value: unknown,
+  original: Schema,
+  canonical: Schema,
+  map: Map<string, Rule>,
+  pointer = '',
+  ancestors: Record<string, unknown>[] = [],
+  path: PropertyKey[] = [],
+  unit?: string,
+): unknown {
+  if (value === null || value === undefined) return value;
+  for (const union of ['anyOf', 'oneOf'] as const)
+    if (Array.isArray(original[union])) {
+      const source = original[union] as Schema[],
+        translated = canonical[union];
+      if (!Array.isArray(translated) || translated.length !== source.length)
+        throw new Error('Input union binding changed');
+      const index = translated.findIndex((branch) => object(branch) && inputFits(branch, value));
+      if (index < 0) return inputFailure(path, 'No canonical input variant matches.');
+      return invert(
+        value,
+        source[index]!,
+        translated[index] as Schema,
+        map,
+        pointer + '/' + union + '/' + index,
+        ancestors,
+        path,
+        unit,
+      );
+    }
+  // Conditional tariff units introduce canonical variants around one native object.
+  for (const union of ['anyOf', 'oneOf'] as const)
+    if (Array.isArray(canonical[union])) {
+      const branch = (canonical[union] as Schema[]).find((branch) => inputFits(branch, value));
+      if (!branch) return inputFailure(path, 'No canonical input variant matches.');
+      return invert(value, original, branch, map, pointer, ancestors, path, unit);
+    }
+  if (Array.isArray(value))
+    return object(original.items) && object(canonical.items)
+      ? value.map((row, index) =>
+          invert(
+            row,
+            original.items as Schema,
+            canonical.items as Schema,
+            map,
+            pointer + '/items',
+            ancestors,
+            [...path, index],
+            unit,
+          ),
+        )
+      : value;
+  if (!object(value) || !object(original.properties) || !object(canonical.properties)) return value;
+  const selected = selectedRules(map, pointer, original.properties),
+    next = [...ancestors, value],
+    currentUnit = typeof value.unit === 'string' ? value.unit : unit,
+    output: Record<string, unknown> = {};
+  for (const [field, source] of Object.entries(original.properties)) {
+    if (!object(source)) continue;
+    const rule = map.get(pointer + '/properties/' + field),
+      name = fieldName(field, source, rule);
+    if (!Object.hasOwn(value, name) || (rule && selected.get(name)?.field !== field)) continue;
+    const item = value[name],
+      target = canonical.properties[name];
+    if (!object(target)) throw new Error('Missing canonical input field');
+    if (!rule) {
+      output[field] = invert(
+        item,
+        source,
+        target,
+        map,
+        pointer + '/properties/' + field,
+        next,
+        [...path, name],
+        currentUnit,
+      );
+      continue;
+    }
+    if (item === null || (rule.conditionalUnit && currentUnit === '%')) {
+      output[field] = item;
+      continue;
+    }
+    if (!object(item) || typeof item.amount !== 'number' || !Number.isFinite(item.amount))
+      return inputFailure([...path, name, 'amount'], 'A finite monetary amount is required.');
+    if (item.currency !== currency(rule, next))
+      return inputFailure([...path, name, 'currency'], 'Currency must match the request currency.');
+    output[field] = item.amount / rule.factor;
+  }
+  return output;
+}
+export function monetaryInputModel(
+  operation: string,
+  original: z.ZodType,
+  entries = monetaryRules(operation, 'body'),
+) {
+  const native = z.toJSONSchema(original, { target: 'draft-2020-12', io: 'input' }) as Schema;
+  for (const rule of entries) {
+    let node: unknown = native;
+    for (const token of rule.pointer.split('/').slice(1))
+      node = object(node) || Array.isArray(node) ? Reflect.get(node, token) : undefined;
+    if (!node) throw new Error('Obsolete monetary input rule: ' + operation + rule.pointer);
+  }
+  const map = new Map(entries.map((rule) => [rule.pointer, rule]));
+  let canonical = convertSchema(native, map);
+  for (const rule of entries.filter((rule) => rule.currency === 'ancestor:currency')) {
+    const sourceCurrency = object(native.properties) ? native.properties.currency : undefined,
+      target = object(canonical.properties) ? canonical.properties[rule.name] : undefined;
+    if (!object(sourceCurrency) || !object(target) || !object(target.properties))
+      throw new Error('Unsupported input currency binding: ' + operation);
+    target.properties.currency = structuredClone(sourceCurrency);
+    if (!(Array.isArray(native.required) && native.required.includes('currency'))) {
+      const without = structuredClone(canonical),
+        withPrice = structuredClone(canonical);
+      if (!object(without.properties)) throw new Error('Missing optional portfolio input fields');
+      delete without.properties[rule.name];
+      without.required = (Array.isArray(without.required) ? without.required : []).filter(
+        (field) => field !== rule.name,
+      );
+      withPrice.required = [
+        ...new Set([
+          ...(Array.isArray(withPrice.required) ? withPrice.required : []),
+          rule.name,
+          'currency',
+        ]),
+      ];
+      canonical = { anyOf: [without, withPrice] };
+    }
+  }
+  const schema = z.fromJSONSchema(explicitSchemaTypes(canonical) as JsonSchema);
+  return {
+    schema,
+    toNative(input: unknown) {
+      const parsed = schema.parse(input);
+      return original.parse(invert(parsed, native, canonical, map));
+    },
+  };
 }

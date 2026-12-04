@@ -66,6 +66,7 @@ export function annotateOpenApiExamples(
               '404': 'NOT_FOUND',
               '409': 'CONFLICT',
               '413': 'BODY_TOO_LARGE',
+              '415': 'UNSUPPORTED_MEDIA_TYPE',
               '429': 'RATE_LIMITED',
               '500': 'INTERNAL_ERROR',
               '502': 'UPSTREAM_UNAVAILABLE',

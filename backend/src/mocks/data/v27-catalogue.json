@@ -396,7 +396,10 @@
               "windMs": 0,
               "windDir": 0,
               "precipMm": 0,
-              "code": 0
+              "code": 0,
+              "localized": {
+                "description": "Selge"
+              }
             },
             "hourly": [],
             "daily": []
@@ -613,6 +616,10 @@
             "sourceName": "Hommiku näidisallikas",
             "url": "https://example.com/hommik/news",
             "publishedAt": "2026-12-04T05:30:00Z"
+          },
+          "localized": {
+            "name": "Uudised",
+            "description": "Valitud allikate pealkirjad"
           }
         },
         {
@@ -631,10 +638,17 @@
               "windMs": 0,
               "windDir": 0,
               "precipMm": 0,
-              "code": 0
+              "code": 0,
+              "localized": {
+                "description": "Selge"
+              }
             },
             "hourly": [],
             "daily": []
+          },
+          "localized": {
+            "name": "Ilm",
+            "description": "Kohalik ilm ja prognoos"
           }
         },
         {
@@ -719,6 +733,10 @@
             },
             "networkPeriod": "day",
             "networkBand": "day"
+          },
+          "localized": {
+            "name": "Elekter",
+            "description": "Elektrihind ja soodsaim aeg"
           }
         },
         {
@@ -762,6 +780,10 @@
                 "incVat": null
               }
             ]
+          },
+          "localized": {
+            "name": "Turud",
+            "description": "Jälgitavad väärtpaberid"
           }
         },
         {
@@ -777,6 +799,10 @@
             "base": "EUR",
             "date": "2026-12-04",
             "rates": []
+          },
+          "localized": {
+            "name": "Valuutad",
+            "description": "Euro võrdluskursid"
           }
         },
         {
@@ -796,6 +822,10 @@
               "lon": 24.7536
             },
             "importance": 60
+          },
+          "localized": {
+            "name": "Maailmakaart",
+            "description": "Sündmused kaardil"
           }
         },
         {
@@ -814,6 +844,10 @@
             "systemBalanceMw": -200,
             "renewableMw": 350,
             "solarMw": 50
+          },
+          "localized": {
+            "name": "Läänemeri",
+            "description": "Energia ja ühendused"
           }
         },
         {
@@ -835,6 +869,10 @@
               }
             ],
             "nextMeeting": null
+          },
+          "localized": {
+            "name": "Signaalid",
+            "description": "Majandusnäitajad"
           }
         },
         {
@@ -856,7 +894,11 @@
               "delaySeconds": 0,
               "realtime": false
             }
-          ]
+          ],
+          "localized": {
+            "name": "Transport",
+            "description": "Peatuste väljumised"
+          }
         },
         {
           "id": "digest",
@@ -883,6 +925,10 @@
               "incVat": null
             },
             "unavailable": []
+          },
+          "localized": {
+            "name": "Hommikukokkuvõte",
+            "description": "Päeva alguse ülevaade"
           }
         }
       ],

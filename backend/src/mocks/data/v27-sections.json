@@ -239,7 +239,10 @@
                 "windDir": 0,
                 "precipMm": 0,
                 "code": 0,
-                "description": "example"
+                "description": "example",
+                "localized": {
+                  "description": "Selge"
+                }
               },
               "hourly": [],
               "daily": [],

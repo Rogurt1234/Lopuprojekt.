@@ -160,7 +160,10 @@
               "windMs": 0,
               "windDir": 0,
               "precipMm": 0,
-              "code": 0
+              "code": 0,
+              "localized": {
+                "description": "Selge"
+              }
             },
             "hourly": [],
             "daily": []
@@ -301,7 +304,10 @@
           "windMs": 0,
           "windDir": 0,
           "precipMm": 0,
-          "code": 0
+          "code": 0,
+          "localized": {
+            "description": "Selge"
+          }
         },
         "hourly": [],
         "daily": []

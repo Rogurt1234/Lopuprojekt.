@@ -1,0 +1,715 @@
+{
+  "capturedAt": "2026-12-04T16:46:20.751Z",
+  "reports": [
+    {
+      "path": "/layers",
+      "http": 200
+    },
+    {
+      "path": "/presets",
+      "http": 200
+    },
+    {
+      "path": "/chokepoints",
+      "http": 200
+    },
+    {
+      "path": "/signals/commodities",
+      "http": 200
+    },
+    {
+      "path": "/signals/macro?region=ee",
+      "http": 200
+    },
+    {
+      "path": "/baltic/grid",
+      "http": 200
+    },
+    {
+      "path": "/baltic/ships",
+      "http": 200
+    },
+    {
+      "path": "/catalog/news",
+      "http": 200
+    },
+    {
+      "path": "/catalog/markets/presets",
+      "http": 200
+    },
+    {
+      "path": "/catalog/energy",
+      "http": 200
+    },
+    {
+      "path": "/electricity/tariffs",
+      "http": 200
+    },
+    {
+      "path": "/calendar/holidays?year=2026",
+      "http": 200
+    }
+  ],
+  "labels": [
+    {
+      "et": "Päeva alguse ülevaade",
+      "en": "A briefing to start your day",
+      "ru": null
+    },
+    {
+      "et": "Õnnetus",
+      "en": "Accidents",
+      "ru": "Происшествия"
+    },
+    {
+      "et": "Tulekahjud",
+      "en": "Active fires",
+      "ru": "Пожары"
+    },
+    {
+      "et": "Koondkasutuse loendus",
+      "en": "Aggregate usage counters",
+      "ru": "Сводные счётчики использования"
+    },
+    {
+      "et": "Alpha Vantage",
+      "en": "Alpha Vantage",
+      "ru": "Alpha Vantage"
+    },
+    {
+      "et": "Ameerika",
+      "en": "Americas",
+      "ru": "Америка"
+    },
+    {
+      "et": "Selle andmeallika API võti on seadistamata.",
+      "en": "An API key has not been configured for this source.",
+      "ru": "Для этого источника не настроен ключ API."
+    },
+    {
+      "et": "Bab el Mandeb",
+      "en": "Bab-el-Mandeb",
+      "ru": null
+    },
+    {
+      "et": "Tasakaalustamisvõimsuse tasu",
+      "en": "Balancing capacity fee",
+      "ru": null
+    },
+    {
+      "et": "Baltikumi börsid",
+      "en": "Baltic exchanges",
+      "ru": null
+    },
+    {
+      "et": "LÃ¤Ã¤nemeri",
+      "en": "Baltic Sea",
+      "ru": "Балтийское море"
+    },
+    {
+      "et": "Bosporus",
+      "en": "Bosporus",
+      "ru": null
+    },
+    {
+      "et": "Teine jõulupüha",
+      "en": "Boxing Day",
+      "ru": "Второй день Рождества"
+    },
+    {
+      "et": "Brenti toornafta futuur",
+      "en": "Brent crude futures",
+      "ru": "Фьючерсы на нефть Brent"
+    },
+    {
+      "et": "Brauseri kõnesüntees",
+      "en": "Browser speech fallback",
+      "ru": "Резервная озвучка в браузере"
+    },
+    {
+      "et": "Kaablid ja torud",
+      "en": "Cables and pipelines",
+      "ru": "Кабели и трубопроводы"
+    },
+    {
+      "et": "Esimene jõulupüha",
+      "en": "Christmas Day",
+      "ru": "Первый день Рождества"
+    },
+    {
+      "et": "Jõululaupäev",
+      "en": "Christmas Eve",
+      "ru": "Сочельник"
+    },
+    {
+      "et": "Kliima",
+      "en": "Climate",
+      "ru": "Климат"
+    },
+    {
+      "et": "Toorained",
+      "en": "Commodities",
+      "ru": null
+    },
+    {
+      "et": "Konflikt",
+      "en": "Conflict",
+      "ru": "Конфликты"
+    },
+    {
+      "et": "Konfliktide kajastus",
+      "en": "Conflict coverage",
+      "ru": "Освещение конфликтов"
+    },
+    {
+      "et": "Nõusolekuga katsed",
+      "en": "Consented experiments",
+      "ru": "Эксперименты с согласия"
+    },
+    {
+      "et": "Riikide andmed",
+      "en": "Country data",
+      "ru": "Данные стран"
+    },
+    {
+      "et": "Krimi",
+      "en": "Crime",
+      "ru": "Криминал"
+    },
+    {
+      "et": "Krüptovara",
+      "en": "Crypto",
+      "ru": null
+    },
+    {
+      "et": "Kultuur",
+      "en": "Culture",
+      "ru": "Культура"
+    },
+    {
+      "et": "Valuutad",
+      "en": "Currency",
+      "ru": null
+    },
+    {
+      "et": "Valuutakursid",
+      "en": "Currency rates",
+      "ru": "Курсы валют"
+    },
+    {
+      "et": "Taani väinad",
+      "en": "Danish straits",
+      "ru": null
+    },
+    {
+      "et": "Taasiseseisvumispäev",
+      "en": "Day of Restoration of Independence",
+      "ru": "День восстановления независимости"
+    },
+    {
+      "et": "Seadme diagnostika",
+      "en": "Device diagnostics",
+      "ru": "Диагностика устройства"
+    },
+    {
+      "et": "Muudatusteated seadmes",
+      "en": "Device release notes",
+      "ru": "Заметки об обновлениях на устройстве"
+    },
+    {
+      "et": "Katastroofihoiatused",
+      "en": "Disaster alerts",
+      "ru": "Предупреждения о бедствиях"
+    },
+    {
+      "et": "Katastroofid",
+      "en": "Disasters",
+      "ru": "Катастрофы"
+    },
+    {
+      "et": "Teated ekraanile",
+      "en": "Display broadcasts",
+      "ru": "Объявления на экране"
+    },
+    {
+      "et": "TTF maagaasi futuur",
+      "en": "Dutch TTF natural gas futures",
+      "ru": "Фьючерсы на природный газ TTF"
+    },
+    {
+      "et": "Maavärinad",
+      "en": "Earthquakes",
+      "ru": "Землетрясения"
+    },
+    {
+      "et": "Ida-Aasia",
+      "en": "East Asia",
+      "ru": "Восточная Азия"
+    },
+    {
+      "et": "Ülestõusmispühade 1. püha",
+      "en": "Easter Sunday",
+      "ru": "Пасха"
+    },
+    {
+      "et": "Majandusnäitajad",
+      "en": "Economic indicators",
+      "ru": null
+    },
+    {
+      "et": "Majandus",
+      "en": "Economy",
+      "ru": "Экономика"
+    },
+    {
+      "et": "Valimised",
+      "en": "Elections",
+      "ru": "Выборы"
+    },
+    {
+      "et": "Elekter",
+      "en": "Electricity",
+      "ru": null
+    },
+    {
+      "et": "Elektriaktsiis",
+      "en": "Electricity excise",
+      "ru": null
+    },
+    {
+      "et": "Elektrihinna prognoos",
+      "en": "Electricity forecast",
+      "ru": "Прогноз цены электроэнергии"
+    },
+    {
+      "et": "Elektrihinnad",
+      "en": "Electricity prices",
+      "ru": "Цены на электроэнергию"
+    },
+    {
+      "et": "E-post",
+      "en": "Email",
+      "ru": "Электронная почта"
+    },
+    {
+      "et": "Energia ja ühendused",
+      "en": "Energy and connections",
+      "ru": null
+    },
+    {
+      "et": "Energiataristu",
+      "en": "Energy infrastructure",
+      "ru": "Энергетическая инфраструктура"
+    },
+    {
+      "et": "ENTSO-E",
+      "en": "ENTSO-E",
+      "ru": "ENTSO-E"
+    },
+    {
+      "et": "Euro võrdluskursid",
+      "en": "Euro reference rates",
+      "ru": null
+    },
+    {
+      "et": "Euroopa",
+      "en": "Europe",
+      "ru": "Европа"
+    },
+    {
+      "et": "Euroopa suurettevõtted",
+      "en": "European large caps",
+      "ru": null
+    },
+    {
+      "et": "Lõpphind ja soodsaim aeg",
+      "en": "Final prices and cheapest windows",
+      "ru": null
+    },
+    {
+      "et": "Leia võrguettevõtja ja pakett oma võrguarvelt.",
+      "en": "Find the operator and package on your network invoice.",
+      "ru": "Найдите оператора и пакет в счёте за сетевые услуги."
+    },
+    {
+      "et": "Fingrid",
+      "en": "Fingrid",
+      "ru": "Fingrid"
+    },
+    {
+      "et": "Finnhub",
+      "en": "Finnhub",
+      "ru": "Finnhub"
+    },
+    {
+      "et": "Lennuliiklus",
+      "en": "Flight traffic",
+      "ru": "Воздушное движение"
+    },
+    {
+      "et": "Lennud",
+      "en": "Flights",
+      "ru": "Самолеты"
+    },
+    {
+      "et": "Värskeid andmeid ei saadud; võimalusel kuvatakse varasemad pärisandmed.",
+      "en": "Fresh source data is unavailable; previously collected real data may still be shown.",
+      "ru": "Свежие данные недоступны; могут отображаться ранее полученные данные."
+    },
+    {
+      "et": "SKP kasv",
+      "en": "GDP growth",
+      "ru": "Рост ВВП"
+    },
+    {
+      "et": "Kulla futuur",
+      "en": "Gold futures",
+      "ru": "Фьючерсы на золото"
+    },
+    {
+      "et": "Suur reede",
+      "en": "Good Friday",
+      "ru": "Страстная пятница"
+    },
+    {
+      "et": "Google'i kalender",
+      "en": "Google Calendar",
+      "ru": "Google Календарь"
+    },
+    {
+      "et": "Soome laht",
+      "en": "Gulf of Finland",
+      "ru": null
+    },
+    {
+      "et": "Tervis",
+      "en": "Health",
+      "ru": "Здоровье"
+    },
+    {
+      "et": "iCali kalender",
+      "en": "iCal calendar",
+      "ru": "Календарь iCal"
+    },
+    {
+      "et": "Arve päises: Imatra Elekter. Väikese tarbimise korral võib kehtida miinimumarve.",
+      "en": "Imatra Elekter on your network invoice. A minimum invoice may apply at low consumption.",
+      "ru": "Imatra Elekter в заголовке счёта. При малом потреблении может действовать минимальная сумма счёта."
+    },
+    {
+      "et": "Olulised lood sinu valitud allikatest",
+      "en": "Important stories from your selected outlets",
+      "ru": null
+    },
+    {
+      "et": "Iseseisvuspäev",
+      "en": "Independence Day",
+      "ru": "День независимости"
+    },
+    {
+      "et": "Indeksid",
+      "en": "Indices",
+      "ru": null
+    },
+    {
+      "et": "Inflatsioon",
+      "en": "Inflation",
+      "ru": "Инфляция"
+    },
+    {
+      "et": "Kohalik Argose tõlge",
+      "en": "Local Argos translation",
+      "ru": "Локальный перевод Argos"
+    },
+    {
+      "et": "Kohalik ilm ja prognoos",
+      "en": "Local conditions and forecast",
+      "ru": null
+    },
+    {
+      "et": "Sündmused kaardil",
+      "en": "Mapped events",
+      "ru": null
+    },
+    {
+      "et": "Turud",
+      "en": "Markets",
+      "ru": null
+    },
+    {
+      "et": "LÃ¤his-Ida",
+      "en": "Middle East",
+      "ru": "Ближний Восток"
+    },
+    {
+      "et": "Jaanipäev",
+      "en": "Midsummer Day",
+      "ru": "Иванов день"
+    },
+    {
+      "et": "Hommikukokkuvõte",
+      "en": "Morning digest",
+      "ru": null
+    },
+    {
+      "et": "Mitme allika lausevalik",
+      "en": "Multi-source sentence selection",
+      "ru": "Подборка предложений из нескольких источников"
+    },
+    {
+      "et": "NASA FIRMS",
+      "en": "NASA FIRMS",
+      "ru": "NASA FIRMS"
+    },
+    {
+      "et": "Loodussündmused",
+      "en": "Natural events",
+      "ru": "Природные события"
+    },
+    {
+      "et": "Uusaasta",
+      "en": "New Year’s Day",
+      "ru": "Новый год"
+    },
+    {
+      "et": "Uudised",
+      "en": "News",
+      "ru": null
+    },
+    {
+      "et": "Uudiste liigitusreeglite õppimine",
+      "en": "News classifier learning",
+      "ru": "Обучение классификаторов новостей"
+    },
+    {
+      "et": "Uudissündmused",
+      "en": "News events",
+      "ru": "Новостные события"
+    },
+    {
+      "et": "Uudiste masintõlge",
+      "en": "News machine translation",
+      "ru": "Машинный перевод новостей"
+    },
+    {
+      "et": "Uudiste ettelugemine",
+      "en": "News narration",
+      "ru": "Озвучивание новостей"
+    },
+    {
+      "et": "Mittetaastuv ja muu tootmine",
+      "en": "Non-renewable and other generation",
+      "ru": null
+    },
+    {
+      "et": "Ametiasutuste uudistevood",
+      "en": "Official publisher feeds",
+      "ru": "Новостные ленты госучреждений"
+    },
+    {
+      "et": "Andmeallika kasutamiseks vajalik luba on kinnitamata.",
+      "en": "Operational use permission has not been confirmed.",
+      "ru": "Разрешение на использование источника в приложении не подтверждено."
+    },
+    {
+      "et": "Muu",
+      "en": "Other",
+      "ru": "Другое"
+    },
+    {
+      "et": "Muu taastuvenergia",
+      "en": "Other renewables",
+      "ru": null
+    },
+    {
+      "et": "Outlooki kalender",
+      "en": "Outlook Calendar",
+      "ru": "Календарь Outlook"
+    },
+    {
+      "et": "Panama kanal",
+      "en": "Panama Canal",
+      "ru": null
+    },
+    {
+      "et": "Nelipühade 1. püha",
+      "en": "Pentecost",
+      "ru": "Троица"
+    },
+    {
+      "et": "Poliitika",
+      "en": "Politics",
+      "ru": "Политика"
+    },
+    {
+      "et": "Taastuvenergia tasu",
+      "en": "Renewable energy fee",
+      "ru": null
+    },
+    {
+      "et": "Teadus",
+      "en": "Science",
+      "ru": "Наука"
+    },
+    {
+      "et": "Varustuskindluse tasu",
+      "en": "Security of supply fee",
+      "ru": null
+    },
+    {
+      "et": "Valitud peatuste väljumised",
+      "en": "Selected stop departures",
+      "ru": null
+    },
+    {
+      "et": "Laevaliiklus",
+      "en": "Ship traffic",
+      "ru": "Движение судов"
+    },
+    {
+      "et": "Laevad",
+      "en": "Ships",
+      "ru": "Суда"
+    },
+    {
+      "et": "Signaalid",
+      "en": "Signals",
+      "ru": null
+    },
+    {
+      "et": "Tark kodu",
+      "en": "Smart home",
+      "ru": "Умный дом"
+    },
+    {
+      "et": "Päike",
+      "en": "Solar",
+      "ru": null
+    },
+    {
+      "et": "Sport",
+      "en": "Sport",
+      "ru": "Спорт"
+    },
+    {
+      "et": "Kevadpüha",
+      "en": "Spring Day",
+      "ru": "Праздник весны"
+    },
+    {
+      "et": "Uudise kajastus",
+      "en": "Story coverage",
+      "ru": "Освещение события"
+    },
+    {
+      "et": "Hormuzi väin",
+      "en": "Strait of Hormuz",
+      "ru": null
+    },
+    {
+      "et": "Malaka väin",
+      "en": "Strait of Malacca",
+      "ru": null
+    },
+    {
+      "et": "Merekaablid ja torud",
+      "en": "Subsea cables and pipelines",
+      "ru": "Подводные кабели и трубопроводы"
+    },
+    {
+      "et": "Suessi kanal",
+      "en": "Suez Canal",
+      "ru": null
+    },
+    {
+      "et": "Tallinna börs",
+      "en": "Tallinn exchange",
+      "ru": null
+    },
+    {
+      "et": "TartuNLP sünteeskõne",
+      "en": "TartuNLP synthetic speech",
+      "ru": "Синтез речи TartuNLP"
+    },
+    {
+      "et": "TartuNLP tõlge",
+      "en": "TartuNLP translation",
+      "ru": "Перевод TartuNLP"
+    },
+    {
+      "et": "Tehnoloogia",
+      "en": "Technology",
+      "ru": "Технологии"
+    },
+    {
+      "et": "Transport",
+      "en": "Transport",
+      "ru": null
+    },
+    {
+      "et": "Twelve Data",
+      "en": "Twelve Data",
+      "ru": "Twelve Data"
+    },
+    {
+      "et": "Töötus",
+      "en": "Unemployment",
+      "ru": "Безработица"
+    },
+    {
+      "et": "USA tehnoloogia",
+      "en": "US technology",
+      "ru": null
+    },
+    {
+      "et": "Käibemaks",
+      "en": "VAT",
+      "ru": null
+    },
+    {
+      "et": "Võidupüha",
+      "en": "Victory Day",
+      "ru": "День победы"
+    },
+    {
+      "et": "Ilm",
+      "en": "Weather",
+      "ru": null
+    },
+    {
+      "et": "Ilmahoiatused",
+      "en": "Weather warnings",
+      "ru": "Предупреждения о погоде"
+    },
+    {
+      "et": "Tõuketeated",
+      "en": "Web Push",
+      "ru": "Push-уведомления"
+    },
+    {
+      "et": "Nisu futuur",
+      "en": "Wheat futures",
+      "ru": "Фьючерсы на пшеницу"
+    },
+    {
+      "et": "Metsatulekahjud",
+      "en": "Wildfires",
+      "ru": "Лесные пожары"
+    },
+    {
+      "et": "Maailm",
+      "en": "World",
+      "ru": "Мир"
+    },
+    {
+      "et": "Maailmakaart",
+      "en": "World map",
+      "ru": null
+    },
+    {
+      "et": "Sinu jälgitavad väärtpaberid",
+      "en": "Your watched instruments",
+      "ru": null
+    }
+  ]
+}

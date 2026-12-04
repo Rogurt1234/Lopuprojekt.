@@ -611,5 +611,12 @@
       "updatedAt": "2026-12-04T00:00:00Z",
       "stale": false
     }
+  },
+  "blockedLayerReason": {
+    "sourceId": "feature-flags",
+    "code": "FEATURE_DISABLED",
+    "message_et": "Funktsioon on keelatud.",
+    "message_en": "Feature is disabled.",
+    "message_ru": "Funktsiya otklyuchena."
   }
 }

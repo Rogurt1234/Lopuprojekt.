@@ -1,4 +1,6 @@
-# Hommik backend v24
+# Hommik backend v25
+
+V25 adds the reviewed-feedback classifier loop: GET /admin/classifiers/status, GET /admin/classifiers/accuracy and POST /admin/classifiers/retrain (default evaluate; train permits gated activation). Apply migration41 with normal db:migrate/db:generate commands; no article reset or new environment variable is needed. The weekly Monday04:00 Europe/Tallinn job learns conservative context rules from approved public RSS snapshots, holds out whole story groups and preserves static rules unless every quality/lineage gate passes. data.classifier-learning is the global ingestion/training switch. Missing labels produce unavailable status and null accuracy, never invented training data. See CLASSIFIERS.md and CONTRACT.md v25; exact commands for every endpoint remain in API_EXAMPLES.md.
 
 Phase2.6 adds npm run ranking:evaluate for strict offline fixture evaluation and read-only current-real diagnostics. See ../RANKING.md for commands, actual tables and the missing historical-slate/engagement limitation. Default publisher diversity caps now combine language editions, with versioned ranking fingerprints. No new HTTP endpoint, provider, flag or agent version is added.
 

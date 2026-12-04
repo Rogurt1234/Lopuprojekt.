@@ -24,6 +24,8 @@ export async function assertDatabaseMode() {
     parcel,
     forecast,
     observation,
+    classifierModel,
+    classifierEvaluation,
   ] = await Promise.all([
     db.apiCache.findUnique({ where: { key: 'system:fixtures' } }),
     db.article.findFirst({
@@ -42,6 +44,14 @@ export async function assertDatabaseMode() {
     db.parcelBookmark.findFirst({ where: { origin: 'fixture' }, select: { id: true } }),
     db.forecastSnapshot.findFirst({ where: { origin: 'fixture' }, select: { id: true } }),
     db.forecastObservation.findFirst({ where: { origin: 'fixture' }, select: { id: true } }),
+    db.classifierModel.findFirst({
+      where: { OR: [{ origin: 'fixture' }, { id: { startsWith: 'fixture-' } }] },
+      select: { id: true },
+    }),
+    db.classifierEvaluation.findFirst({
+      where: { OR: [{ origin: 'fixture' }, { id: { startsWith: 'fixture-' } }] },
+      select: { id: true },
+    }),
   ]);
   if (
     marker ||
@@ -57,7 +67,9 @@ export async function assertDatabaseMode() {
     calendar ||
     parcel ||
     forecast ||
-    observation
+    observation ||
+    classifierModel ||
+    classifierEvaluation
   )
     throw new Error('Refusing fixture-backed data in a real server. Use a clean live database.');
 }

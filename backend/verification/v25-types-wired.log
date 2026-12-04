@@ -1,0 +1,1 @@
+src/services/classifiers/train.ts(34,13): error TS2322: Type 'string' is not assignable to type '"INSUFFICIENT_LABELS" | "INSUFFICIENT_CONTROLS" | "LABELS_CHANGED" | "NO_RULES" | "NO_IMPROVEMENT" | "REGRESSION" | "WOULD_ACTIVATE" | "ACTIVATED" | "UNCHANGED"'.

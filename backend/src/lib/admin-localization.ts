@@ -1,4 +1,14 @@
 export const ADMIN_ERROR_TEXT: Record<string, readonly [string, string, string]> = {
+  CLASSIFIER_BUSY: [
+    'Liigitusreeglite uuendamine on hõivatud.',
+    'Classifier update is busy.',
+    'Обновление классификаторов занято.',
+  ],
+  CLASSIFIER_STATUS_UNAVAILABLE: [
+    'Liigitusreeglite andmed pole ajutiselt saadaval.',
+    'Classifier metadata is temporarily unavailable.',
+    'Данные классификаторов временно недоступны.',
+  ],
   STORY_PROJECTION_BUSY: [
     'Uudiste uuendamine on hõivatud. Proovi peagi uuesti.',
     'Story updates are busy. Retry shortly.',

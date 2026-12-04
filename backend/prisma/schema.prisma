@@ -714,6 +714,7 @@ model Article {
   story Story? @relation(fields:[storyId],references:[id],onDelete:SetNull)
   opened ReadingHistory[]
   classifierExamples ClassifierExample[]
+  classification ArticleClassification?
   @@index([publishedAt, id])
   @@index([sourceId, publishedAt])
   @@index([sourceId,category,publishedAt,id])
@@ -1359,7 +1360,76 @@ model ClassifierExample {
   updatedAt DateTime @updatedAt
   feedback FeedbackReport @relation(fields:[feedbackId],references:[id],onDelete:Cascade)
   article Article @relation(fields:[articleId],references:[id],onDelete:Cascade)
+  modelLinks ClassifierModelExample[]
   @@index([origin,kind,updatedAt,id])
+}
+
+model ClassifierModel {
+  id String @id @default(cuid())
+  version String @unique
+  origin String @default("real")
+  kind String
+  baselineVersion String
+  payload Json
+  expectedExamples Int
+  metrics Json
+  corpusHash String
+  createdAt DateTime @default(now())
+  examples ClassifierModelExample[]
+  heads ClassifierHead[]
+  evaluations ClassifierEvaluation[]
+  categoryArticles ArticleClassification[] @relation("CategoryClassifier")
+  locationArticles ArticleClassification[] @relation("LocationClassifier")
+  @@index([origin,kind,createdAt])
+}
+
+model ClassifierHead {
+  origin String @default("real")
+  kind String
+  modelId String?
+  revision Int @default(0)
+  updatedAt DateTime @updatedAt
+  model ClassifierModel? @relation(fields:[modelId],references:[id],onDelete:SetNull)
+  @@id([origin,kind])
+}
+
+model ClassifierModelExample {
+  modelId String
+  exampleId String
+  contentHash String
+  model ClassifierModel @relation(fields:[modelId],references:[id],onDelete:Cascade)
+  example ClassifierExample @relation(fields:[exampleId],references:[id],onDelete:Cascade)
+  @@id([modelId,exampleId])
+  @@index([exampleId])
+}
+
+model ClassifierEvaluation {
+  id String @id @default(cuid())
+  origin String @default("real")
+  kind String
+  mode String
+  status String
+  decision String
+  modelId String?
+  metrics Json
+  corpusHash String
+  createdAt DateTime @default(now())
+  model ClassifierModel? @relation(fields:[modelId],references:[id],onDelete:SetNull)
+  @@index([origin,kind,createdAt,id])
+}
+
+model ArticleClassification {
+  articleId String @id
+  categoryModelId String?
+  locationModelId String?
+  baselineCategory String
+  baselineCountry String?
+  updatedAt DateTime @updatedAt
+  article Article @relation(fields:[articleId],references:[id],onDelete:Cascade)
+  categoryModel ClassifierModel? @relation("CategoryClassifier",fields:[categoryModelId],references:[id],onDelete:SetNull)
+  locationModel ClassifierModel? @relation("LocationClassifier",fields:[locationModelId],references:[id],onDelete:SetNull)
+  @@index([categoryModelId])
+  @@index([locationModelId])
 }
 
 model DeviceLogConsent {

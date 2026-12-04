@@ -1,0 +1,25 @@
+# Reviewed-feedback classifier loop
+
+Contract v25 adds administrator status, accuracy history and queued evaluation/training. Migration41 adds five tables on SQLite/PostgreSQL without rebuilding existing articles. No frontend or device code changes.
+
+Only administrator-approved, matching-origin snapshots of visible public RSS articles are eligible. Comments, reporter/device identifiers, private context and engagement are excluded. The latest2000 reviewed records are scanned, then deduplicated by article/kind; the newest approval wins. Changed text is excluded from new training. The status exposes counts and truncation rather than implying complete coverage.
+
+The learner builds normalized two/three-word context rules for et/en/ru. Each needs three distinct supporting story groups and at least90% label purity. Prediction requires two matching rules spanning three distinct words and a20% winning-score margin. These phrases can overlap; they are contextual evidence, not independent statistical votes. Confident static classifications are preserved. Country rules may reorder detected countries only, using the reference centroid for a changed primary country. No arbitrary coordinates, city accuracy or outlet-quality rating is learned.
+
+Chronological splitting holds out the newest quarter of whole story groups. An unclustered article uses its content hash as its group. Held-out labels never enter rule generation. This does not detect every unclustered paraphrase. Feedback selection bias, small samples, correlated stories and repeated weekly reuse of the holdout prevent a population-accuracy claim. Original feed annotations were not stored with old feedback: offline category baselines use available text, URL and source section, while live feed annotations may make ingestion more conservative. Gazetteer policy changes require a baseline-version bump and new training.
+
+Activation requires at least24 training and8 held-out examples, two correct baseline controls, three improved held-out predictions, a gain of five percentage points and zero regressions. Evaluation stores metrics without activation. A failed candidate leaves the previous pointer intact; it does not make an invalid old model usable. The weekly training job runs Monday04:00 Europe/Tallinn. Both jobs use the existing audited administrator queue and JobRun journal. A database lease serializes updates; expired ownership prevents publication. Approved snapshot hashes and visibility are rechecked transactionally before activation and before applying a prepared model inside RSS ingestion. No global-client database call is nested inside that ingestion transaction.
+
+Cleared/replaced labels, deleted/hidden articles, inactive sources, invalid lineage/metrics, mismatched origins or a baseline-version change disable learned inference. Historical text edits do not rewrite old metrics. Ingestion retains the static category/geotag rules whenever learning is unavailable. Model ids and baseline decisions are stored separately as article provenance; public Article response fields remain unchanged. Evaluation history lasts52weeks; active or article-referenced model rows remain resolvable. Deleted feedback cascades remove example lineage and prevent continued use of affected versions.
+
+The global `data.classifier-learning` switch and `data.news` are checked outside operational metadata caches and again by queued workers. Status/history remain readable when disabled. Their strict origin caches are fresh60seconds and may serve real stale metadata after reload failure for at most24hours. Cached status never authorizes inference; live lineage checks do. Complete database failure returns the ordinary503 envelope. No upstream, account, model download, delivery or new environment variable is involved.
+
+| Endpoint                                                      | Purpose                                                               |
+| ------------------------------------------------------------- | --------------------------------------------------------------------- |
+| GET /api/v1/admin/classifiers/status                          | Availability, counts, current validated versions and schedule         |
+| GET /api/v1/admin/classifiers/accuracy?kind=category&limit=20 | Measured history, decisions, group/sample counts and cursor           |
+| POST /api/v1/admin/classifiers/retrain                        | `{ "mode": "evaluate" }` by default; `train` permits gated activation |
+
+Use the existing verified-admin session and Origin header. Full commands are in [API_EXAMPLES.md](API_EXAMPLES.md). Explicit dev:mock fixtures include insufficient-data status, history and an audited queue receipt. They are never a real-server fallback. The real audit only requests evaluation, so it cannot activate a model.
+
+Qualification results and the live data gap are recorded in verification/v25-checks.json and V25_CLASSIFIER_NOTES.md after acceptance. Synthetic mechanism checks do not represent real-news accuracy.

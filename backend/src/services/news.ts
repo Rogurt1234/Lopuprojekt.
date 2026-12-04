@@ -10,7 +10,20 @@ import { AppError } from '../lib/errors.js';
 import { cached } from './cache.js';
 import { logger } from '../logger.js';
 import { normalizeArticleUrl, normalizeTitle, titleSimilarity } from '../lib/news-normalization.js';
-import { classifyEditorial, canonicalCategory, NEWS_CATEGORIES } from '../lib/news-categories.js';
+import {
+  classifyEditorial,
+  canonicalCategory,
+  NEWS_CATEGORIES,
+  type EditorialInput,
+} from '../lib/news-categories.js';
+import {
+  loadClassifierContext,
+  recheckClassifierContext,
+  classifierCountries,
+  categoryWithClassifier,
+  geographyWithClassifier,
+  persistClassifierTrace,
+} from './classifiers/context.js';
 import {
   rankArticles,
   rankingFingerprint,
@@ -120,6 +133,7 @@ export async function parseFeedObserved(
   if (/<!DOCTYPE|<!ENTITY/i.test(xml)) throw new Error('RSS document declarations are not allowed');
   const feed = await parser.parseString(xml);
   const candidates: NewsCandidate[] = [];
+  const editorialInputs = new WeakMap<NewsCandidate, EditorialInput>();
   for (const item of feed.items.slice(0, 200)) {
     const url = safeUrl(item.link),
       title = textOnly(item.title ?? '').slice(0, 500);
@@ -143,7 +157,14 @@ export async function parseFeedObserved(
       const parsed = z.object({ _: z.string() }).safeParse(category);
       return parsed.success ? [parsed.data._] : [];
     });
-    candidates.push({
+    const editorial: EditorialInput = {
+      title,
+      summary: textOnly(item.content ?? item.summary ?? item.contentSnippet ?? ''),
+      url: canonical,
+      feedCategories: categories,
+      sourceCategory: options.sourceCategory,
+    };
+    const candidate: NewsCandidate = {
       guid: `${sourceId}:${createHash('sha256').update(rawGuid).digest('hex')}`,
       url: canonical,
       title,
@@ -154,19 +175,16 @@ export async function parseFeedObserved(
           (item.enclosure?.type?.startsWith('image/') ? item.enclosure.url : undefined),
       ),
       topic: classifyTopic([...categories, title].join(' ')),
-      category: classifyEditorial({
-        title,
-        summary: textOnly(item.content ?? item.summary ?? item.contentSnippet ?? ''),
-        url: canonical,
-        feedCategories: categories,
-        sourceCategory: options.sourceCategory,
-      }).category,
+      category: classifyEditorial(editorial).category,
       ...publication,
-    });
+    };
+    candidates.push(candidate);
+    editorialInputs.set(candidate, editorial);
   }
   const items = deduplicateArticles(candidates);
   return {
     items,
+    editorialInputs,
     inputCount: Math.min(200, feed.items.length),
     invalidCount: Math.min(200, feed.items.length) - candidates.length,
     duplicateCount: candidates.length - items.length,
@@ -204,18 +222,34 @@ export async function ingestFeed(source: NewsSource) {
         const candidates = observed.items;
         if (!candidates.length) throw new Error(`Feed ${source.id} has no valid articles`);
         phase = 'ingest';
-        const geotags = new Map(
+        const classifiers = await loadClassifierContext(),
+          countries = await classifierCountries(classifiers);
+        const prepared = new Map(
           await Promise.all(
             candidates.map(async (item) => {
               const geo = await geotagArticle(item.title, item.summary);
               return [
                 item.guid,
                 {
-                  countries: geo.countries,
-                  primaryCountry: geo.primaryCountry,
-                  mentionedCountries: geo.mentionedCountries,
-                  location: geo.location ?? Prisma.DbNull,
-                  geoVersion: GEOTAG_VERSION,
+                  baselineGeo: geo,
+                  geography: geographyWithClassifier(
+                    geo,
+                    item.title,
+                    item.summary,
+                    source.language,
+                    classifiers.location,
+                    countries,
+                  ),
+                  category: categoryWithClassifier(
+                    observed!.editorialInputs.get(item) ?? {
+                      title: item.title,
+                      summary: item.summary,
+                      url: item.url,
+                      sourceCategory: source.category,
+                    },
+                    source.language,
+                    classifiers.category,
+                  ),
                 },
               ] as const;
             }),
@@ -228,7 +262,34 @@ export async function ingestFeed(source: NewsSource) {
         await persistFeed(() =>
           db.$transaction(
             async (tx) => {
+              const active = await recheckClassifierContext(tx, classifiers);
               for (const item of candidates) {
+                const calculated = prepared.get(item.guid)!,
+                  categoryModelId =
+                    calculated.category.modelId === active.category?.id
+                      ? calculated.category.modelId
+                      : null,
+                  locationModelId =
+                    calculated.geography.modelId === active.location?.id
+                      ? calculated.geography.modelId
+                      : null,
+                  geo = locationModelId ? calculated.geography.geo : calculated.baselineGeo,
+                  classification = {
+                    categoryModelId,
+                    locationModelId,
+                    baselineCategory: calculated.category.baseline,
+                    baselineCountry: calculated.baselineGeo.primaryCountry,
+                  },
+                  geotag = {
+                    countries: geo.countries,
+                    primaryCountry: geo.primaryCountry,
+                    mentionedCountries: geo.mentionedCountries,
+                    location: geo.location ?? Prisma.DbNull,
+                    geoVersion: GEOTAG_VERSION,
+                  },
+                  category = categoryModelId
+                    ? calculated.category.category
+                    : calculated.category.baseline;
                 const existing = await tx.article.findFirst({
                   where: {
                     OR: [
@@ -245,7 +306,7 @@ export async function ingestFeed(source: NewsSource) {
                       where: { id: existing.id },
                       data: {
                         ...content,
-                        ...geotags.get(item.guid),
+                        ...geotag,
                         ...mergePublication(existing, {
                           publishedAt,
                           publishedAtEstimated: item.publishedAtEstimated ?? false,
@@ -259,16 +320,10 @@ export async function ingestFeed(source: NewsSource) {
                         fetchedAt: new Date(),
                         normalizedTitle: normalizeTitle(item.title),
                         region: source.region,
-                        category:
-                          item.category ??
-                          classifyEditorial({
-                            title: item.title,
-                            summary: item.summary,
-                            url: item.url,
-                            sourceCategory: source.category,
-                          }).category,
+                        category,
                       },
                     });
+                    await persistClassifierTrace(tx, existing.id, classification);
                   }
                 } else {
                   const recent = await tx.article.findMany({
@@ -283,24 +338,18 @@ export async function ingestFeed(source: NewsSource) {
                   });
                   if (recent.some((article) => titleSimilarity(article.title, item.title) > 0.85))
                     continue;
-                  await tx.article.create({
+                  const created = await tx.article.create({
                     data: {
                       ...item,
-                      ...geotags.get(item.guid),
+                      ...geotag,
                       sourceId: source.id,
                       normalizedUrl: canonicalUrl(item.url),
                       normalizedTitle: normalizeTitle(item.title),
                       region: source.region,
-                      category:
-                        item.category ??
-                        classifyEditorial({
-                          title: item.title,
-                          summary: item.summary,
-                          url: item.url,
-                          sourceCategory: source.category,
-                        }).category,
+                      category,
                     },
                   });
+                  await persistClassifierTrace(tx, created.id, classification);
                   createdCount++;
                 }
               }

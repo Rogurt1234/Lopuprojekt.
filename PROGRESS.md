@@ -1,12 +1,18 @@
 # Autonomous night run
 
-Latest accepted backend audit:379/379 across320 operations. Phase2 items1–6 backend work is committed; native Argos acceptance now passes after storage recovery; item7 and the full Phase2 gate remain. Frontend files remain unchanged.
+Latest accepted backend audit:382/382 across323 operations. All seven Phase2 backend content items and native Argos acceptance are complete; the full Phase2 gate is running. Frontend files remain unchanged.
 
 Updated: 4 December 2026, Europe/Tallinn. Branch: codex/night-run.
 
-## Current work — Phase2.7 classifier loop specification
+## Current work — full Phase2 gate
 
-News projection fix committed as8e12209. Contract25 and exact mock fixtures are being specified before implementation: admin status/history plus audited evaluate/train queue; weekly conservative context-rule learning from reviewed public snapshots only, group-held-out metrics and strict activation gates. Private comments/actors/engagement are excluded. Missing labels/controls stays explicitly unavailable with static classifiers retained; no population-accuracy claim. Relational lineage, matching origins, visibility and baseline-version fences protect active use. No new upstream, key, paid service, UI/agent code or recipient action. After this final content item, run the full Phase2 SQL/PG/E2E/device/Python/audit gate.
+All seven content items are implemented. Full SQLite/PostgreSQL suites are running; device68 tests, forecast19 and installed-model translation21 checks already pass. Current frontend162-file snapshot is unchanged and prepared for local E2E after the SQL helper releases its generated-client alias. No Phase3 implementation starts until the gate passes.
+
+## Current checkpoint — Phase2.7 backend complete
+
+Contract25/exact fixtures first705ba0a; migration41 applied without rebuilding Article. Weekly context-rule learning, audited evaluate/train queue, group-held-out metrics, conservative activation, transactional lineage/visibility/origin checks and flag-independent retention are complete. Real data has0 reviewed labels,0 models and null accuracy: static classifiers remain active. Private comments/actors/engagement never enter features. [Operation](backend/CLASSIFIERS.md), [report](backend/V25_CLASSIFIER_NOTES.md).
+
+SQLite/PostgreSQL each passed106 unique focused/regression tests/10files (105broad plus34 follow-up,33overlap); type/build/format,244 localized errors,49 flags and323 curl syntax/argv checks passed. Final real audit382/382 across323 operations,0 HTTP500/schema failures. [Complete table](backend/verification/audit-phase2-classifiers-final.md), [checks](backend/verification/v25-checks.json). Both APIs ready/real, main jobs enabled and all162 frontend files unchanged. No model activation, invented labels, upstream/key, delivery, playback, OTA or hardware action. Full Phase2 gate remains in progress.
 
 ## Current checkpoint — news projection race fixed
 
@@ -147,20 +153,21 @@ Phase1 item2 is committed as f7f25d4. In item3, ordinary RSS repeats between fet
 - Have the frontend owner commit the current frontend and lockfile for remote CI. Local E2E uses the existing working tree as requested.
 - Configure optional provider access when wanted: FINNHUB_KEY / ALPHAVANTAGE_KEY, or TWELVE_DATA_KEY with the required external-display entitlement and approved symbols; FIRMS_MAP_KEY; AISSTREAM_KEY; permitted OpenSky access; ENTSOE_TOKEN; FINGRID_API_KEY. Keys alone do not grant redistribution rights.
 - Narration requires operator permission for the intended editorial use before TARTU_TTS_USE_APPROVED can be set: hosted commercial use needs written consent; political/military use is prohibited by current terms. Browser fallback stays usable without that provider, subject to a suitable voice and playback consent.
+- Review actual public-article feedback and include correct baseline controls before expecting a learned classifier. Real approved labels are currently absent; status stays unavailable rather than fabricating accuracy. Evaluate first; explicit training or the weekly job can activate only after all quality/lineage gates pass.
 - Before commercial launch, resolve publisher summary/image rights, hosted weather access and every source marked unclear in DATA-SOURCES.md. OpenSky terms/access and Polymarket connectivity remain warnings, not API failures. No paid plan/account was opened.
 - To enable delivery, configure SMTP_HOST/SMTP_FROM and any required credentials, VAPID public/private keys and subject, plus separate Google/Outlook calendar OAuth credentials/redirects. No real mail, push or calendar write was sent during qualification.
 - For Web Push, `npm run push:keys` generates a local matching VAPID pair; keep the private key in env and set an operator contact. `npm run push:verify` needs no configured secret and blocks network transports. Implement the frontend permission/service-worker/category/logout flow before an explicitly opted-in real browser acceptance test. Every category stays off by default. Preserve MPL dependency/source notices when distributing backend images.
 - Email delivery additionally needs relay TLS/STARTTLS, sender-domain authorization and a provider adapter that authenticates vendor events before signing the normalized bounce protocol with SMTP_BOUNCE_SECRET. Set SMTP_DKIM_SIGNED only after both unsubscribe headers are DKIM-covered. Optional local Mailpit configuration is provided, without launching Docker. Preserve SESSION_SECRET/backups and plan privacy-key rotation before replacing it. The weekly-recap template is ready; its real producer still belongs to Phase4.7.
 - Physical acceptance still needs a Raspberry Pi, display/touch, any optional sensors, and real Home Assistant/Shelly loads. Simulations do not qualify hardware or authorize a real load.
 - Coordinate the frontend P0/P1 changes listed in FRONTEND-TODO.md: independent section states, typed errors/502 recovery, offline basemap, pairing without an account on the display, and image fallback.
-- Deploy an agent7.2.7 bundle together with the frontend owner's UI work before offering diagnostic sessions, feedback or analytics on physical displays. Add the composed-view generation header to screen submissions. The operational protocol is tested without hardware; no remote screenshots or shell access were added. Review the v11-v15 admin, consent, broadcast, flag, source-quality, feedback, analytics and privacy UI handoffs. Analytics stays off until explicit consent and the frontend event hooks are implemented.
+- Deploy an agent7.2.9 bundle together with the frontend owner's UI work before offering diagnostic sessions, feedback or analytics on physical displays. Add the composed-view generation header to screen submissions. The operational protocol is tested without hardware; no remote screenshots or shell access were added. Review the v11-v15 admin, consent, broadcast, flag, source-quality, feedback, analytics and privacy UI handoffs. Analytics stays off until explicit consent and the frontend event hooks are implemented.
 - Review the six observed source-silence warnings against expected overnight publication patterns; they are operational threshold warnings, not evidence that these otherwise reachable feeds must be removed.
 
 ## Phase status
 
 - Incident completion: done, fully qualified at b3771c2; report/evidence committed as559bbc2.
 - Phase1 foundations: all nine items done; interrupted-job follow-up complete; full SQLite/PostgreSQL/E2E/real-audit phase gate passed.
-- Phase2: items1-6 and local Argos native acceptance complete; hosted narration permission and Docker/container acceptance remain unavailable. Item7 and the full phase gate follow.
+- Phase2: all seven backend items and local Argos native acceptance complete; full phase gate running. Hosted narration permission and Docker/container acceptance remain unavailable.
 - Phases3-10: pending in the requested order.
 - Phase 11: pending after features, including the actual six-hour soak, broader performance/security/restore checks and documentation.
 - Backlog: pending after all phases. No speculative completion claims or placeholder implementations.

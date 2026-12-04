@@ -1,6 +1,6 @@
 {
   "openapi": "3.1.0",
-  "info": { "title": "Hommik API", "version": "24.0.0" },
+  "info": { "title": "Hommik API", "version": "25.0.0" },
   "servers": [{ "url": "/" }],
   "components": {
     "schemas": {
@@ -10470,6 +10470,736 @@
             }
           }
         }
+      }
+    },
+    "/api/v1/admin/classifiers/status": {
+      "get": {
+        "summary": "GET /admin/classifiers/status",
+        "tags": ["admin"],
+        "parameters": [],
+        "security": [{ "cookieSession": [] }],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "enabled": { "type": "boolean" },
+                    "available": { "type": "boolean" },
+                    "reason": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "enum": [
+                            "INSUFFICIENT_LABELS",
+                            "INSUFFICIENT_CONTROLS",
+                            "NO_VALID_MODEL",
+                            "NOT_TRAINED",
+                            "LABELS_CHANGED",
+                            "BASELINE_CHANGED",
+                            "FEATURE_DISABLED",
+                            "FLAGS_UNAVAILABLE",
+                            "DATA_UNAVAILABLE"
+                          ]
+                        },
+                        { "type": "null" }
+                      ]
+                    },
+                    "reasonText": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "et": { "type": "string", "minLength": 1, "maxLength": 10000 },
+                            "en": { "type": "string", "minLength": 1, "maxLength": 10000 },
+                            "ru": { "type": "string", "minLength": 1, "maxLength": 10000 }
+                          },
+                          "required": ["et", "en", "ru"],
+                          "additionalProperties": false
+                        },
+                        { "type": "null" }
+                      ]
+                    },
+                    "models": {
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "kind": { "type": "string", "enum": ["category", "location"] },
+                          "available": { "type": "boolean" },
+                          "reason": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "enum": [
+                                  "INSUFFICIENT_LABELS",
+                                  "INSUFFICIENT_CONTROLS",
+                                  "NO_VALID_MODEL",
+                                  "NOT_TRAINED",
+                                  "LABELS_CHANGED",
+                                  "BASELINE_CHANGED",
+                                  "FEATURE_DISABLED",
+                                  "FLAGS_UNAVAILABLE",
+                                  "DATA_UNAVAILABLE"
+                                ]
+                              },
+                              { "type": "null" }
+                            ]
+                          },
+                          "reasonText": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "et": { "type": "string", "minLength": 1, "maxLength": 10000 },
+                                  "en": { "type": "string", "minLength": 1, "maxLength": 10000 },
+                                  "ru": { "type": "string", "minLength": 1, "maxLength": 10000 }
+                                },
+                                "required": ["et", "en", "ru"],
+                                "additionalProperties": false
+                              },
+                              { "type": "null" }
+                            ]
+                          },
+                          "version": {
+                            "anyOf": [
+                              { "type": "string", "minLength": 1, "maxLength": 160 },
+                              { "type": "null" }
+                            ]
+                          },
+                          "ruleCount": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "trainedAt": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "format": "date-time",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                              },
+                              { "type": "null" }
+                            ]
+                          },
+                          "accuracy": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "baseline": { "type": "number", "minimum": 0, "maximum": 1 },
+                                  "candidate": { "type": "number", "minimum": 0, "maximum": 1 },
+                                  "samples": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 9007199254740991
+                                  }
+                                },
+                                "required": ["baseline", "candidate", "samples"],
+                                "additionalProperties": false
+                              },
+                              { "type": "null" }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "available",
+                          "reason",
+                          "reasonText",
+                          "version",
+                          "ruleCount",
+                          "trainedAt",
+                          "accuracy"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "reviewed": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "scanned": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+                        "current": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+                        "truncated": { "type": "boolean" }
+                      },
+                      "required": ["reviewed", "scanned", "current", "truncated"],
+                      "additionalProperties": false
+                    },
+                    "schedule": {
+                      "type": "object",
+                      "properties": {
+                        "cron": { "type": "string", "const": "0 4 * * 1" },
+                        "timezone": { "type": "string", "const": "Europe/Tallinn" },
+                        "lastRun": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "status": { "type": "string" },
+                                "startedAt": {
+                                  "type": "string",
+                                  "format": "date-time",
+                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                },
+                                "finishedAt": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "format": "date-time",
+                                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                    },
+                                    { "type": "null" }
+                                  ]
+                                },
+                                "error": { "type": ["string", "null"] }
+                              },
+                              "required": ["status", "startedAt", "finishedAt", "error"],
+                              "additionalProperties": false
+                            },
+                            { "type": "null" }
+                          ]
+                        }
+                      },
+                      "required": ["cron", "timezone", "lastRun"],
+                      "additionalProperties": false
+                    },
+                    "notice": {
+                      "type": "object",
+                      "properties": {
+                        "et": { "type": "string", "minLength": 1, "maxLength": 10000 },
+                        "en": { "type": "string", "minLength": 1, "maxLength": 10000 },
+                        "ru": { "type": "string", "minLength": 1, "maxLength": 10000 }
+                      },
+                      "required": ["et", "en", "ru"],
+                      "additionalProperties": false
+                    },
+                    "updatedAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                    },
+                    "stale": { "type": "boolean" }
+                  },
+                  "required": [
+                    "enabled",
+                    "available",
+                    "reason",
+                    "reasonText",
+                    "models",
+                    "data",
+                    "schedule",
+                    "notice",
+                    "updatedAt",
+                    "stale"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation error",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "413": {
+            "description": "Request body too large",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "500": {
+            "description": "Internal error",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "503": {
+            "description": "Upstream unavailable",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          }
+        },
+        "description": "Requires an administrator session."
+      }
+    },
+    "/api/v1/admin/classifiers/accuracy": {
+      "get": {
+        "summary": "GET /admin/classifiers/accuracy",
+        "tags": ["admin"],
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string", "enum": ["category", "location"] }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string", "minLength": 1, "maxLength": 500 }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": true,
+            "schema": { "default": 20, "type": "integer", "minimum": 1, "maximum": 50 }
+          }
+        ],
+        "security": [{ "cookieSession": [] }],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "evaluations": {
+                      "maxItems": 50,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "trainingSamples": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "evaluationSamples": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "trainingGroups": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "evaluationGroups": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "controlSamples": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "baselineAccuracy": {
+                            "anyOf": [
+                              { "type": "number", "minimum": 0, "maximum": 1 },
+                              { "type": "null" }
+                            ]
+                          },
+                          "candidateAccuracy": {
+                            "anyOf": [
+                              { "type": "number", "minimum": 0, "maximum": 1 },
+                              { "type": "null" }
+                            ]
+                          },
+                          "coverage": {
+                            "anyOf": [
+                              { "type": "number", "minimum": 0, "maximum": 1 },
+                              { "type": "null" }
+                            ]
+                          },
+                          "changedPredictions": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "improvedPredictions": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "regressedPredictions": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "ruleCount": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "id": { "type": "string", "minLength": 1, "maxLength": 160 },
+                          "kind": { "type": "string", "enum": ["category", "location"] },
+                          "mode": { "type": "string", "enum": ["evaluate", "train"] },
+                          "status": {
+                            "type": "string",
+                            "enum": [
+                              "evaluated",
+                              "activated",
+                              "retained",
+                              "rejected",
+                              "insufficient_data"
+                            ]
+                          },
+                          "decision": {
+                            "type": "string",
+                            "enum": [
+                              "INSUFFICIENT_LABELS",
+                              "INSUFFICIENT_CONTROLS",
+                              "NO_RULES",
+                              "NO_IMPROVEMENT",
+                              "REGRESSION",
+                              "WOULD_ACTIVATE",
+                              "ACTIVATED",
+                              "UNCHANGED",
+                              "LABELS_CHANGED"
+                            ]
+                          },
+                          "decisionText": {
+                            "type": "object",
+                            "properties": {
+                              "et": { "type": "string", "minLength": 1, "maxLength": 10000 },
+                              "en": { "type": "string", "minLength": 1, "maxLength": 10000 },
+                              "ru": { "type": "string", "minLength": 1, "maxLength": 10000 }
+                            },
+                            "required": ["et", "en", "ru"],
+                            "additionalProperties": false
+                          },
+                          "modelVersion": {
+                            "anyOf": [
+                              { "type": "string", "minLength": 1, "maxLength": 160 },
+                              { "type": "null" }
+                            ]
+                          },
+                          "createdAt": {
+                            "type": "string",
+                            "format": "date-time",
+                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                          },
+                          "corpusHash": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+                        },
+                        "required": [
+                          "trainingSamples",
+                          "evaluationSamples",
+                          "trainingGroups",
+                          "evaluationGroups",
+                          "controlSamples",
+                          "baselineAccuracy",
+                          "candidateAccuracy",
+                          "coverage",
+                          "changedPredictions",
+                          "improvedPredictions",
+                          "regressedPredictions",
+                          "ruleCount",
+                          "id",
+                          "kind",
+                          "mode",
+                          "status",
+                          "decision",
+                          "decisionText",
+                          "modelVersion",
+                          "createdAt",
+                          "corpusHash"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "nextCursor": { "type": ["string", "null"] },
+                    "notice": {
+                      "type": "object",
+                      "properties": {
+                        "et": { "type": "string", "minLength": 1, "maxLength": 10000 },
+                        "en": { "type": "string", "minLength": 1, "maxLength": 10000 },
+                        "ru": { "type": "string", "minLength": 1, "maxLength": 10000 }
+                      },
+                      "required": ["et", "en", "ru"],
+                      "additionalProperties": false
+                    },
+                    "updatedAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                    },
+                    "stale": { "type": "boolean" }
+                  },
+                  "required": ["evaluations", "nextCursor", "notice", "updatedAt", "stale"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation error",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "413": {
+            "description": "Request body too large",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "500": {
+            "description": "Internal error",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "503": {
+            "description": "Upstream unavailable",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          }
+        },
+        "description": "Requires an administrator session."
+      }
+    },
+    "/api/v1/admin/classifiers/retrain": {
+      "post": {
+        "summary": "POST /admin/classifiers/retrain",
+        "tags": ["admin"],
+        "parameters": [],
+        "security": [{ "cookieSession": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                  "mode": { "default": "evaluate", "type": "string", "enum": ["evaluate", "train"] }
+                },
+                "required": ["mode"],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "request": {
+                      "type": "object",
+                      "properties": {
+                        "id": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,100}$" },
+                        "name": { "type": "string" },
+                        "status": {
+                          "type": "string",
+                          "enum": ["queued", "running", "success", "failed", "skipped"]
+                        },
+                        "jobRunId": {
+                          "anyOf": [
+                            { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,100}$" },
+                            { "type": "null" }
+                          ]
+                        },
+                        "errorCode": { "type": ["string", "null"] },
+                        "createdAt": {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                        },
+                        "startedAt": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "format": "date-time",
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            },
+                            { "type": "null" }
+                          ]
+                        },
+                        "finishedAt": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "format": "date-time",
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            },
+                            { "type": "null" }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name",
+                        "status",
+                        "jobRunId",
+                        "errorCode",
+                        "createdAt",
+                        "startedAt",
+                        "finishedAt"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "updatedAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                    },
+                    "stale": { "type": "boolean" }
+                  },
+                  "required": ["request", "updatedAt", "stale"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation error",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "413": {
+            "description": "Request body too large",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "500": {
+            "description": "Internal error",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "503": {
+            "description": "Upstream unavailable",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          }
+        },
+        "description": "Requires an administrator session."
       }
     },
     "/api/v1/me/admin-access": {

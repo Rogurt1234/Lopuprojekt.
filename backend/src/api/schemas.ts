@@ -15,6 +15,7 @@ import { narrationEndpoints } from './v21-narration.js';
 import { coverageEndpoints } from './v22-coverage.js';
 import { storySummaryEndpoints } from './v23-summary.js';
 import { officialSourceEndpoints } from './v24-official.js';
+import { classifierEndpoints } from './v25-classifiers.js';
 import { pushSubscriptionInputSchema } from './push-types.js';
 import { createOpenApiDocument } from './openapi.js';
 import { articleSchema } from './article.js';
@@ -293,6 +294,7 @@ export const endpoints: Endpoint[] = [
   ...coverageEndpoints,
   ...storySummaryEndpoints,
   ...officialSourceEndpoints,
+  ...classifierEndpoints,
   ...adminEndpoints,
   ...basemapEndpoints,
   ...dailyEndpoints,

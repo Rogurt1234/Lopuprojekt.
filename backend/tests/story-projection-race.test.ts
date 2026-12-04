@@ -104,9 +104,14 @@ it('releases the projection lease after a failed snapshot and permits the next s
   try {
     await expect(synchronizeEvents()).rejects.toBe(failure);
     expect(await db.jobLease.findUnique({ where: { name: 'story-clustering' } })).toBeNull();
+    // Isolate the retry snapshot from stories seeded by other integration files.
+    capture.mockImplementationOnce((async () => {
+      expect(await db.jobLease.findUnique({ where: { name: 'story-clustering' } })).toBeTruthy();
+      return [];
+    }) as typeof db.story.findMany);
+    expect(await synchronizeEvents()).toBe(0);
+    expect(await db.jobLease.findUnique({ where: { name: 'story-clustering' } })).toBeNull();
   } finally {
     capture.mockRestore();
   }
-  expect(await synchronizeEvents()).toBe(0);
-  expect(await db.jobLease.findUnique({ where: { name: 'story-clustering' } })).toBeNull();
 });

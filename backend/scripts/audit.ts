@@ -55,6 +55,8 @@ function inspect(body: unknown) {
         depth === 1 &&
         [
           'items',
+          'evaluations',
+          'models',
           'outlets',
           'sentences',
           'mappings',

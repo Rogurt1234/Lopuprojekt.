@@ -393,6 +393,14 @@
           "reason": null,
           "matchedScope": null,
           "revision": null
+        },
+        {
+          "key": "data.classifier-learning",
+          "enabled": true,
+          "available": true,
+          "reason": null,
+          "matchedScope": null,
+          "revision": null
         }
       ],
       "environment": "development",
@@ -779,6 +787,14 @@
         },
         {
           "key": "integration.official-feeds",
+          "enabled": true,
+          "available": true,
+          "reason": null,
+          "matchedScope": null,
+          "revision": null
+        },
+        {
+          "key": "data.classifier-learning",
           "enabled": true,
           "available": true,
           "reason": null,

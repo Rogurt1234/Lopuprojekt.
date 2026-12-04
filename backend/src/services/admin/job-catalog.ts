@@ -6,6 +6,22 @@ import { config } from '../../config.js';
 
 const definitions = [
   [
+    'classifier-evaluation',
+    'Liigitusreeglite hindamine',
+    'Classifier evaluation',
+    'Проверка классификаторов',
+    'manual',
+    true,
+  ],
+  [
+    'classifier-training',
+    'Liigitusreeglite õppimine',
+    'Classifier training',
+    'Обучение классификаторов',
+    '0 4 * * 1',
+    true,
+  ],
+  [
     'narration',
     'Kõnefailide loomine',
     'Narration synthesis',
@@ -322,6 +338,10 @@ export async function executeManualJob(name: string) {
   if (!manualJobAllowed(name))
     throw new AppError(403, 'JOB_MANUAL_FORBIDDEN', 'This job cannot be run manually.');
   switch (name) {
+    case 'classifier-evaluation':
+      return (await import('../classifiers/train.js')).updateClassifiers('evaluate');
+    case 'classifier-training':
+      return (await import('../classifiers/train.js')).updateClassifiers('train');
     case 'narration':
       return (await import('../narration/service.js')).processPendingNarration();
     case 'narration-cleanup':

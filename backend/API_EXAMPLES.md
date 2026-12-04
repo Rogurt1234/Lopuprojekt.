@@ -95,13 +95,13 @@ curl -i -H "Authorization: Bearer $DEVICE_TOKEN" -X GET 'http://localhost:3001/a
 ## POST /api/v1/analytics/events
 
 ```sh
-curl -i -X POST -H 'Content-Type: application/json' --data '{"batchId":"ed928ab5-0439-41b8-8ee8-e4ee9a763b60","consented":true,"events":[{"kind":"feature.use","feature":"weather","scene":null,"occurredAt":"2026-12-04T09:09:56.886Z","count":1}]}' 'http://localhost:3001/api/v1/analytics/events'
+curl -i -X POST -H 'Content-Type: application/json' --data '{"batchId":"ed928ab5-0439-41b8-8ee8-e4ee9a763b60","consented":true,"events":[{"kind":"feature.use","feature":"weather","scene":null,"occurredAt":"2026-12-04T10:30:52.577Z","count":1}]}' 'http://localhost:3001/api/v1/analytics/events'
 ```
 
 ## POST /api/v1/devices/:id/analytics/events
 
 ```sh
-curl -i -H "Authorization: Bearer $DEVICE_TOKEN" -H "X-Hommik-Generation: $DEVICE_GENERATION" -X POST -H 'Content-Type: application/json' --data '{"batchId":"fb63df14-a839-4a2d-b547-86a3f245be5d","consented":true,"events":[{"kind":"scene.view","feature":"weather","scene":"weather","occurredAt":"2026-12-04T09:09:56.886Z","count":1}]}' 'http://localhost:3001/api/v1/devices/ID/analytics/events'
+curl -i -H "Authorization: Bearer $DEVICE_TOKEN" -H "X-Hommik-Generation: $DEVICE_GENERATION" -X POST -H 'Content-Type: application/json' --data '{"batchId":"fb63df14-a839-4a2d-b547-86a3f245be5d","consented":true,"events":[{"kind":"scene.view","feature":"weather","scene":"weather","occurredAt":"2026-12-04T10:30:52.577Z","count":1}]}' 'http://localhost:3001/api/v1/devices/ID/analytics/events'
 ```
 
 ## GET /api/v1/admin/analytics
@@ -324,6 +324,24 @@ curl -i -H "Authorization: Bearer $DEVICE_TOKEN" -H "X-Hommik-Generation: $DEVIC
 
 ```sh
 curl -i -X GET 'http://localhost:3001/api/v1/reference/official-sources'
+```
+
+## GET /api/v1/admin/classifiers/status
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/admin/classifiers/status'
+```
+
+## GET /api/v1/admin/classifiers/accuracy
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/admin/classifiers/accuracy?kind=category&limit=20'
+```
+
+## POST /api/v1/admin/classifiers/retrain
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST -H 'Content-Type: application/json' --data '{"mode":"evaluate"}' 'http://localhost:3001/api/v1/admin/classifiers/retrain'
 ```
 
 ## GET /api/v1/me/admin-access

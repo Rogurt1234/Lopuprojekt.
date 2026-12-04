@@ -31,6 +31,7 @@ import { emailRetention } from '../services/email/retention.js';
 import { deliverQueuedPush } from '../services/push/queue.js';
 import { cleanupPush } from '../services/push/cleanup.js';
 import { processPendingNarration, cleanupNarration } from '../services/narration/service.js';
+import { updateClassifiers, pruneClassifierHistory } from '../services/classifiers/train.js';
 
 async function report(
   name: string,
@@ -76,6 +77,7 @@ export async function cleanup() {
     ]),
   );
   await privacyRetention(now);
+  await pruneClassifierHistory();
 }
 export async function ingestNewsJob() {
   const results = await refreshNews(undefined, true);
@@ -126,6 +128,7 @@ export function startJobs() {
     timezone = ZONE,
   ) => cron.schedule(expression, () => report(name, work, 'cron'), { timezone, noOverlap: true });
   const tasks = [
+    schedule('0 4 * * 1', 'classifier-training', () => updateClassifiers('train')),
     schedule('*/10 * * * *', 'news', ingestNewsJob),
     schedule('* * * * *', 'narration', processPendingNarration),
     schedule('*/15 * * * *', 'narration-cleanup', cleanupNarration),

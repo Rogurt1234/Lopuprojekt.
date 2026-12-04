@@ -45,6 +45,8 @@ Models, evaluation history, relational example lineage and optional article-clas
 
 Exact initial/empty-data mock fixtures: backend/src/mocks/data/v25-classifiers.json. No production accuracy or training examples are fabricated. Frontend handoffs are in FRONTEND-TODO.md.
 
+Classifier implementation clarifications: repeated reports for an article/kind contribute only the newest eligible approved example, so they cannot inflate sample counts. Original feed-category annotations can make live ingestion more conservative than the reconstructed offline baseline. A busy/expired update lease returns503 CLASSIFIER_BUSY. Active model/provenance rows may outlive the52-week evaluation-history window so existing article provenance remains resolvable; inactive unreferenced versions are pruned. These limitations are shown with the reviewed-feedback accuracy scope.
+
 Operational clarification: existing JobRun.error remains string|null. It preserves AppError codes and now records verified Prisma engine codes as PRISMA_Pnnnn; unknown failures remain JOB_FAILED. Raw database messages, SQL, metadata and user values are never stored in that field. This adds no endpoint or response field.
 
 Story cluster merges and event synchronization share the existing cross-process story-clustering lease (180s). Contenders wait with backoff for at most30s; exhausted event/news updates fail503 STORY_PROJECTION_BUSY instead of reporting an incomplete refresh as successful. The public JSON shapes and route set are unchanged.

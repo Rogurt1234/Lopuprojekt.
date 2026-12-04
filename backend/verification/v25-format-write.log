@@ -1,0 +1,29 @@
+src/api/classifier-types.ts 98ms (unchanged)
+src/api/v25-classifiers.ts 6ms
+src/api/schemas.ts 97ms (unchanged)
+src/app.ts 66ms (unchanged)
+src/jobs/index.ts 21ms (unchanged)
+src/lib/admin-localization.ts 19ms
+src/mocks/v25-classifiers.ts 5ms
+src/mocks/fixtures.ts 47ms (unchanged)
+src/mocks/data/v12-flags.json 53ms (unchanged)
+src/services/classifiers/context.ts 20ms
+src/services/classifiers/data.ts 14ms (unchanged)
+src/services/classifiers/evaluate.ts 12ms
+src/services/classifiers/metadata.ts 27ms
+src/services/classifiers/policy.ts 3ms (unchanged)
+src/services/classifiers/rules.ts 20ms (unchanged)
+src/services/classifiers/texts.ts 7ms
+src/services/classifiers/train.ts 23ms
+src/services/admin/flag-catalog.ts 13ms
+src/services/admin/job-catalog.ts 21ms
+src/services/news.ts 68ms
+src/services/runtime.ts 5ms
+scripts/audit-classifiers.ts 2ms
+scripts/audit-admin.ts 23ms (unchanged)
+scripts/audit.ts 63ms (unchanged)
+scripts/write-api-examples.ts 30ms (unchanged)
+tests/classifier-rules.test.ts 17ms
+tests/v25-classifiers.test.ts 67ms
+tests/v12-flags.test.ts 33ms (unchanged)
+../CONTRACT.md 724ms (unchanged)

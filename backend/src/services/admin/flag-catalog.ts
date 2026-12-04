@@ -2,6 +2,13 @@ import { config } from '../../config.js';
 
 const definitions: readonly (readonly [string, string, string, string, readonly string[]])[] = [
   [
+    'data.classifier-learning',
+    'Uudiste liigitusreeglite õppimine',
+    'News classifier learning',
+    'Обучение классификаторов новостей',
+    [],
+  ],
+  [
     'integration.official-feeds',
     'Ametiasutuste uudistevood',
     'Official publisher feeds',

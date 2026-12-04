@@ -1,0 +1,74 @@
+{
+  "capturedAt": "2026-12-04T10:39:53.711Z",
+  "contract": 25,
+  "migrations": 41,
+  "agent": "7.2.9",
+  "digest": 10,
+  "export": {
+    "version": 19,
+    "groups": 57
+  },
+  "tests": {
+    "sqlite": {
+      "unique": 106,
+      "files": 10,
+      "broad": 105,
+      "retention": 34,
+      "overlap": 33
+    },
+    "postgresql": {
+      "unique": 106,
+      "files": 10,
+      "broad": 105,
+      "retention": 34,
+      "overlap": 33
+    }
+  },
+  "typecheck": true,
+  "build": true,
+  "format": true,
+  "localizedErrors": 244,
+  "flags": 49,
+  "curl": {
+    "operations": 323,
+    "syntax": true,
+    "argv": true,
+    "networkRequests": 0
+  },
+  "audit": {
+    "passed": 382,
+    "rows": 382,
+    "operations": 323,
+    "failed": 0,
+    "http500": 0
+  },
+  "synthetic": {
+    "scope": "self-authored mechanism checks only; not real-news accuracy",
+    "training": 24,
+    "heldOut": 8,
+    "baselineAccuracy": 0.375,
+    "candidateAccuracy": 1,
+    "improved": 5,
+    "regressed": 0
+  },
+  "real": {
+    "reviewed": 0,
+    "activeModels": 0,
+    "accuracy": null,
+    "reason": "INSUFFICIENT_LABELS",
+    "evaluationJob": "success"
+  },
+  "frontend": {
+    "files": 162,
+    "acceptedSha256": "9b762b5e9a1fc0a1cef92b673d197fbb8f3365f65c28b551d11033a823f00b03",
+    "matchesAcceptedSnapshot": true,
+    "changed": []
+  },
+  "limitations": [
+    "Reviewed-feedback selection bias; no population accuracy claim",
+    "Stored story/hash grouping does not detect every unclustered paraphrase",
+    "Historical RSS annotations are absent; live classification can be more conservative",
+    "Location selects only detected countries; no city accuracy claim",
+    "Full Phase2 gate running separately; later phases pending"
+  ]
+}

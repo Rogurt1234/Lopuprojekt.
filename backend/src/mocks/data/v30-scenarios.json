@@ -1,0 +1,787 @@
+{
+  "version": 30,
+  "settings": {
+    "slowDelayMs": 3000,
+    "negativeSpotEurMwh": -50,
+    "offlineAfterMinutes": 30,
+    "breakingImportance": 95,
+    "nightBrightness": 10
+  },
+  "cases": [
+    {
+      "scenario": "empty",
+      "operation": "GET /news",
+      "request": {},
+      "status": 200,
+      "response": {
+        "items": [],
+        "nextCursor": null,
+        "updatedAt": "2026-12-04T05:30:00.000Z",
+        "stale": false
+      }
+    },
+    {
+      "scenario": "stale",
+      "operation": "GET /weather",
+      "request": {},
+      "status": 200,
+      "response": {
+        "city": {
+          "id": "example",
+          "name": "example",
+          "lat": 0,
+          "lon": 0
+        },
+        "current": {
+          "tempC": 0,
+          "feelsLikeC": 0,
+          "windMs": 0,
+          "windDir": 0,
+          "precipMm": 0,
+          "code": 0,
+          "description": "example"
+        },
+        "hourly": [],
+        "daily": [],
+        "extras": {
+          "airQuality": {
+            "pm25": null,
+            "pm10": null,
+            "europeanAqi": null,
+            "alderPollen": null,
+            "birchPollen": null,
+            "grassPollen": null,
+            "available": false,
+            "stale": false
+          },
+          "sun": {
+            "sunrise": "2026-12-04T05:30:00.000Z",
+            "sunset": "2026-12-04T05:30:00.000Z",
+            "dayLengthMinutes": 0,
+            "uvIndexMax": null
+          },
+          "warnings": [],
+          "warningsAvailable": false,
+          "stale": false
+        },
+        "updatedAt": "2026-12-04T05:30:00.000Z",
+        "stale": true
+      }
+    },
+    {
+      "scenario": "error-upstream",
+      "operation": "GET /weather",
+      "request": {},
+      "status": 503,
+      "response": {
+        "error": {
+          "code": "UPSTREAM_UNAVAILABLE",
+          "message": "The data provider is currently unavailable."
+        }
+      }
+    },
+    {
+      "scenario": "error-not-configured",
+      "operation": "GET /weather",
+      "request": {},
+      "status": 503,
+      "response": {
+        "error": {
+          "code": "NOT_CONFIGURED",
+          "message": "The data provider is currently unavailable."
+        }
+      }
+    },
+    {
+      "scenario": "slow",
+      "operation": "GET /weather",
+      "request": {},
+      "status": 200,
+      "response": {
+        "city": {
+          "id": "example",
+          "name": "example",
+          "lat": 0,
+          "lon": 0
+        },
+        "current": {
+          "tempC": 0,
+          "feelsLikeC": 0,
+          "windMs": 0,
+          "windDir": 0,
+          "precipMm": 0,
+          "code": 0,
+          "description": "example"
+        },
+        "hourly": [],
+        "daily": [],
+        "extras": {
+          "airQuality": {
+            "pm25": null,
+            "pm10": null,
+            "europeanAqi": null,
+            "alderPollen": null,
+            "birchPollen": null,
+            "grassPollen": null,
+            "available": false,
+            "stale": false
+          },
+          "sun": {
+            "sunrise": "2026-12-04T05:30:00.000Z",
+            "sunset": "2026-12-04T05:30:00.000Z",
+            "dayLengthMinutes": 0,
+            "uvIndexMax": null
+          },
+          "warnings": [],
+          "warningsAvailable": false,
+          "stale": false
+        },
+        "updatedAt": "2026-12-04T05:30:00.000Z",
+        "stale": false
+      }
+    },
+    {
+      "scenario": "breaking-news",
+      "operation": "GET /events",
+      "request": {},
+      "status": 200,
+      "response": {
+        "events": [
+          {
+            "id": "example",
+            "title": "example",
+            "category": "example",
+            "importance": 95,
+            "isBreaking": true,
+            "location": {
+              "name": "example",
+              "lat": 0,
+              "lon": 0
+            },
+            "countries": [],
+            "startedAt": "2026-12-04T05:30:00.000Z",
+            "updatedAt": "2026-12-04T05:30:00.000Z",
+            "outletCount": 2,
+            "articles": []
+          }
+        ],
+        "updatedAt": "2026-12-04T20:00:00.000Z",
+        "stale": false
+      }
+    },
+    {
+      "scenario": "negative-prices",
+      "operation": "GET /electricity",
+      "request": {
+        "headers": {
+          "X-Hommik-Now": "2026-11-30T12:05:00+02:00"
+        }
+      },
+      "status": 200,
+      "response": {
+        "area": "ee",
+        "unit": "EUR/MWh",
+        "resolutionMinutes": 15,
+        "vatRate": 0.24,
+        "current": {
+          "from": "2026-11-30T10:00:00Z",
+          "to": "2026-11-30T10:15:00Z",
+          "spotCentsKwh": -5,
+          "breakdown": {
+            "energy": -5,
+            "sellerMargin": 0,
+            "network": 6.07,
+            "renewable": 0.84,
+            "supplySecurity": 0.758,
+            "balancing": 0.373,
+            "excise": 0.21,
+            "vat": 0.7802399999999999
+          },
+          "finalCentsKwh": 4.0312399999999995,
+          "networkPeriod": "day",
+          "networkBand": "day",
+          "price": -50,
+          "priceEurMwh": -50,
+          "priceCentsKwh": -5,
+          "priceCentsKwhWithVat": -6.2
+        },
+        "prices": [
+          {
+            "from": "2026-11-30T10:00:00Z",
+            "to": "2026-11-30T10:15:00Z",
+            "spotCentsKwh": -5,
+            "breakdown": {
+              "energy": -5,
+              "sellerMargin": 0,
+              "network": 6.07,
+              "renewable": 0.84,
+              "supplySecurity": 0.758,
+              "balancing": 0.373,
+              "excise": 0.21,
+              "vat": 0.7802399999999999
+            },
+            "finalCentsKwh": 4.0312399999999995,
+            "networkPeriod": "day",
+            "networkBand": "day",
+            "price": -50,
+            "priceEurMwh": -50,
+            "priceCentsKwh": -5,
+            "priceCentsKwhWithVat": -6.2
+          }
+        ],
+        "hourlyAverage": [],
+        "cheapestWindow": null,
+        "energySettings": {
+          "operator": "elektrilevi",
+          "package": "vork-2",
+          "fuseAmps": 25,
+          "phaseCount": 3,
+          "contract": "spot",
+          "sellerMarginCentsKwh": 0,
+          "fixedPriceCentsKwh": null,
+          "monthlyConsumptionKwh": 250,
+          "showVat": true
+        },
+        "monthlyFixedCosts": {
+          "networkExVatEur": 9.83,
+          "vatEur": 2.3592,
+          "totalEur": 12.1892
+        },
+        "available": true,
+        "updatedAt": "2026-12-04T05:30:00.000Z",
+        "stale": false
+      }
+    },
+    {
+      "scenario": "no-tomorrow-prices",
+      "operation": "GET /electricity",
+      "request": {
+        "query": {
+          "day": "tomorrow"
+        }
+      },
+      "status": 200,
+      "response": {
+        "area": "ee",
+        "unit": "EUR/MWh",
+        "resolutionMinutes": 15,
+        "vatRate": 0,
+        "current": null,
+        "prices": [],
+        "hourlyAverage": [],
+        "cheapestWindow": null,
+        "energySettings": {
+          "operator": "example",
+          "package": "example",
+          "fuseAmps": 0,
+          "phaseCount": 1,
+          "contract": "spot",
+          "sellerMarginCentsKwh": 0,
+          "fixedPriceCentsKwh": null,
+          "monthlyConsumptionKwh": null,
+          "showVat": true
+        },
+        "monthlyFixedCosts": {
+          "networkExVatEur": 0,
+          "vatEur": 0,
+          "totalEur": 0
+        },
+        "available": false,
+        "updatedAt": "2026-12-04T05:30:00.000Z",
+        "stale": false
+      }
+    },
+    {
+      "scenario": "offline-device",
+      "operation": "GET /devices/:id/status",
+      "request": {},
+      "status": 200,
+      "response": {
+        "device": {
+          "id": "fixture-wall-display",
+          "name": "Köögi Hommik",
+          "room": "Köök",
+          "serialSuffix": "DEMO",
+          "paired": true,
+          "createdAt": "2026-11-29T10:00:00Z",
+          "lastSeenAt": "2026-12-04T19:30:00.000Z",
+          "offline": true,
+          "health": {
+            "appVersion": "7.0.0",
+            "osVersion": "Raspberry Pi OS Trixie",
+            "uptimeSec": 3600,
+            "cpuTempC": 48.5,
+            "freeDiskBytes": 8000000000,
+            "wifiSignalDbm": -52,
+            "currentScene": "news",
+            "lastError": null
+          },
+          "displaySettings": {
+            "orientation": "portrait",
+            "rotationDegrees": 0,
+            "screenSize": {
+              "widthPx": 720,
+              "heightPx": 1280,
+              "diagonalInch": 7
+            },
+            "scenes": [
+              {
+                "type": "news",
+                "enabled": true,
+                "durationSec": 30
+              },
+              {
+                "type": "weather",
+                "enabled": true,
+                "durationSec": 30
+              },
+              {
+                "type": "electricity",
+                "enabled": true,
+                "durationSec": 30
+              },
+              {
+                "type": "markets",
+                "enabled": true,
+                "durationSec": 30
+              },
+              {
+                "type": "world-event",
+                "enabled": true,
+                "durationSec": 40
+              },
+              {
+                "type": "baltic",
+                "enabled": true,
+                "durationSec": 30
+              },
+              {
+                "type": "transport",
+                "enabled": true,
+                "durationSec": 20
+              },
+              {
+                "type": "calendar",
+                "enabled": true,
+                "durationSec": 15
+              },
+              {
+                "type": "digest",
+                "enabled": true,
+                "durationSec": 40
+              },
+              {
+                "type": "signals",
+                "enabled": true,
+                "durationSec": 30
+              }
+            ],
+            "sceneOrder": "smart",
+            "fixedZones": {
+              "top": "clock-weather-electricity",
+              "bottom": "ticker"
+            },
+            "idleReturnSec": 30,
+            "nightMode": {
+              "enabled": true,
+              "from": "23:00",
+              "to": "06:30",
+              "behaviour": "dim",
+              "brightness": 10
+            },
+            "dayBrightness": 80,
+            "performance": "auto",
+            "burnInProtection": true,
+            "revision": 1,
+            "updatedAt": "2026-11-30T10:00:00Z"
+          }
+        },
+        "owner": {
+          "displayName": "Demo Mari"
+        },
+        "generation": 1
+      }
+    },
+    {
+      "scenario": "subscription-lapsed",
+      "operation": "GET /demo/catalog",
+      "request": {},
+      "status": 200,
+      "response": {
+        "demo": true,
+        "profile": {
+          "userId": "demo-mari",
+          "kind": "family"
+        },
+        "items": [
+          {
+            "id": "solar.setup",
+            "preview": true,
+            "actionable": false,
+            "unavailableReason": "NOT_IMPLEMENTED",
+            "data": {
+              "setup": {
+                "capacityKwp": 6.4,
+                "tiltDegrees": 35,
+                "azimuthDegrees": 180,
+                "lat": 59.437,
+                "lon": 24.7536
+              },
+              "hourly": [
+                {
+                  "from": "2026-12-04T10:00:00+02:00",
+                  "to": "2026-12-04T11:00:00+02:00",
+                  "productionKwh": 0.42,
+                  "suggestion": "use"
+                }
+              ]
+            }
+          },
+          {
+            "id": "loan",
+            "preview": true,
+            "actionable": false,
+            "unavailableReason": "NOT_IMPLEMENTED",
+            "data": {
+              "loan": {
+                "balance": {
+                  "amount": 134000,
+                  "currency": "EUR",
+                  "unit": "EUR",
+                  "incVat": null
+                },
+                "marginPercent": 1.65,
+                "referenceEuriborPercent": 3.25,
+                "euriborTenorMonths": 6,
+                "remainingMonths": 288,
+                "resetDate": "2027-01-15"
+              },
+              "monthlyPayment": {
+                "amount": 792.13,
+                "currency": "EUR",
+                "unit": "EUR",
+                "incVat": null
+              }
+            }
+          },
+          {
+            "id": "photos",
+            "preview": true,
+            "actionable": false,
+            "unavailableReason": "NOT_IMPLEMENTED",
+            "data": {
+              "items": [
+                {
+                  "id": "demo-photo-landscape",
+                  "title": "Joonistatud maastik",
+                  "width": 640,
+                  "height": 360,
+                  "mimeType": "image/webp",
+                  "dataUrl": "data:image/webp;base64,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"
+                }
+              ]
+            }
+          },
+          {
+            "id": "support.tickets",
+            "preview": true,
+            "actionable": false,
+            "unavailableReason": "NOT_IMPLEMENTED",
+            "data": {
+              "items": [
+                {
+                  "id": "demo-ticket-mari",
+                  "subject": "Ekraani heleduse seadistamine",
+                  "status": "waiting_customer",
+                  "createdAt": "2026-12-02T09:00:00.000Z",
+                  "updatedAt": "2026-12-03T11:00:00.000Z",
+                  "messages": [
+                    {
+                      "id": "demo-message-question",
+                      "author": "customer",
+                      "text": "Kuidas muuta köögiekraani õhtust heledust?",
+                      "createdAt": "2026-12-02T09:00:00.000Z"
+                    },
+                    {
+                      "id": "demo-message-answer",
+                      "author": "support",
+                      "text": "See on näidispilet. Päris tugisõnumit ei saadeta.",
+                      "createdAt": "2026-12-03T11:00:00.000Z"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "support.rma",
+            "preview": true,
+            "actionable": false,
+            "unavailableReason": "NOT_IMPLEMENTED",
+            "data": {
+              "items": [
+                {
+                  "id": "demo-rma-mari",
+                  "deviceId": "fixture-wall-display",
+                  "serialSuffix": "DEMO",
+                  "status": "approved",
+                  "createdAt": "2026-12-01T10:00:00.000Z",
+                  "updatedAt": "2026-12-03T08:00:00.000Z"
+                }
+              ]
+            }
+          },
+          {
+            "id": "referrals",
+            "preview": true,
+            "actionable": false,
+            "unavailableReason": "NOT_IMPLEMENTED",
+            "data": {
+              "code": "DEMO-MARI",
+              "joinedCount": 2,
+              "rewardMonths": 2
+            }
+          },
+          {
+            "id": "billing.subscription",
+            "preview": true,
+            "actionable": false,
+            "unavailableReason": "NOT_IMPLEMENTED",
+            "data": {
+              "status": "lapsed",
+              "plan": "demo",
+              "nextBillingAt": null
+            }
+          },
+          {
+            "id": "organization.management",
+            "preview": true,
+            "actionable": false,
+            "unavailableReason": "NOT_IMPLEMENTED",
+            "data": {
+              "organization": null
+            }
+          },
+          {
+            "id": "parcels.tracking",
+            "preview": true,
+            "actionable": false,
+            "unavailableReason": "NOT_IMPLEMENTED",
+            "data": {
+              "automaticTracking": false,
+              "reason": "NO_VERIFIED_FREE_API",
+              "items": [
+                {
+                  "id": "demo-parcel-created",
+                  "label": "Raamatud",
+                  "carrier": "omniva",
+                  "status": "created",
+                  "updatedAt": "2026-12-04T06:00:00Z"
+                },
+                {
+                  "id": "demo-parcel-transit",
+                  "label": "Talvekindad",
+                  "carrier": "dpd",
+                  "status": "in_transit",
+                  "updatedAt": "2026-12-04T06:00:00Z"
+                },
+                {
+                  "id": "demo-parcel-delivery",
+                  "label": "Kontoritarbed",
+                  "carrier": "smartposti",
+                  "status": "out_for_delivery",
+                  "updatedAt": "2026-12-04T06:00:00Z"
+                },
+                {
+                  "id": "demo-parcel-pickup",
+                  "label": "Köögikaal",
+                  "carrier": "omniva",
+                  "status": "ready_for_pickup",
+                  "updatedAt": "2026-12-04T06:00:00Z"
+                },
+                {
+                  "id": "demo-parcel-delivered",
+                  "label": "Kohv",
+                  "carrier": "dpd",
+                  "status": "delivered",
+                  "updatedAt": "2026-12-04T06:00:00Z"
+                },
+                {
+                  "id": "demo-parcel-returned",
+                  "label": "Tagastatud jakk",
+                  "carrier": "smartposti",
+                  "status": "returned",
+                  "updatedAt": "2026-12-04T06:00:00Z"
+                },
+                {
+                  "id": "demo-parcel-exception",
+                  "label": "Habras saadetis",
+                  "carrier": "omniva",
+                  "status": "exception",
+                  "updatedAt": "2026-12-04T06:00:00Z"
+                },
+                {
+                  "id": "demo-parcel-unknown",
+                  "label": "Värske jälgimiskood",
+                  "carrier": "dpd",
+                  "status": "unknown",
+                  "updatedAt": "2026-12-04T06:00:00Z"
+                }
+              ]
+            }
+          }
+        ],
+        "nextCursor": null,
+        "updatedAt": "2026-12-04T06:00:00.000Z",
+        "stale": false,
+        "source": {
+          "id": "hommik:demo-catalog",
+          "type": "mock",
+          "observedAt": "2026-12-04T06:00:00.000Z"
+        }
+      }
+    },
+    {
+      "scenario": "night-mode",
+      "operation": "GET /devices/:id/display-settings",
+      "request": {},
+      "status": 200,
+      "response": {
+        "orientation": "portrait",
+        "rotationDegrees": 0,
+        "screenSize": {
+          "widthPx": 720,
+          "heightPx": 1280,
+          "diagonalInch": 7
+        },
+        "scenes": [
+          {
+            "type": "news",
+            "enabled": true,
+            "durationSec": 30
+          },
+          {
+            "type": "weather",
+            "enabled": true,
+            "durationSec": 30
+          },
+          {
+            "type": "electricity",
+            "enabled": true,
+            "durationSec": 30
+          },
+          {
+            "type": "markets",
+            "enabled": true,
+            "durationSec": 30
+          },
+          {
+            "type": "world-event",
+            "enabled": true,
+            "durationSec": 40
+          },
+          {
+            "type": "baltic",
+            "enabled": true,
+            "durationSec": 30
+          },
+          {
+            "type": "transport",
+            "enabled": true,
+            "durationSec": 20
+          },
+          {
+            "type": "calendar",
+            "enabled": true,
+            "durationSec": 15
+          },
+          {
+            "type": "digest",
+            "enabled": true,
+            "durationSec": 40
+          },
+          {
+            "type": "signals",
+            "enabled": true,
+            "durationSec": 30
+          }
+        ],
+        "sceneOrder": "smart",
+        "fixedZones": {
+          "top": "clock-weather-electricity",
+          "bottom": "ticker"
+        },
+        "idleReturnSec": 30,
+        "nightMode": {
+          "enabled": true,
+          "from": "00:00",
+          "to": "23:59",
+          "behaviour": "dim",
+          "brightness": 10
+        },
+        "dayBrightness": 10,
+        "performance": "auto",
+        "burnInProtection": true,
+        "revision": 1,
+        "updatedAt": "2026-11-30T10:00:00Z"
+      }
+    }
+  ],
+  "streams": {
+    "empty": [],
+    "breaking-news": [
+      {
+        "type": "event.breaking",
+        "payload": {
+          "event": {
+            "id": "example",
+            "title": "example",
+            "category": "example",
+            "importance": 95,
+            "isBreaking": true,
+            "location": {
+              "name": "example",
+              "lat": 0,
+              "lon": 0
+            },
+            "countries": [],
+            "startedAt": "2026-12-04T05:30:00.000Z",
+            "updatedAt": "2026-12-04T05:30:00.000Z",
+            "outletCount": 2,
+            "articles": []
+          },
+          "updatedAt": "2026-12-04T20:00:00.000Z",
+          "stale": false
+        }
+      }
+    ],
+    "stale": [
+      {
+        "type": "price.tick",
+        "payload": {
+          "symbol": "example",
+          "price": 1,
+          "currency": "EUR",
+          "time": "2026-12-04T05:30:00.000Z",
+          "live": false,
+          "provider": "example",
+          "updatedAt": "2026-12-04T05:30:00.000Z",
+          "stale": true
+        }
+      }
+    ],
+    "negative-prices": [
+      {
+        "type": "electricity.published",
+        "payload": {
+          "area": "ee",
+          "date": "2026-12-04",
+          "resolutionMinutes": 15,
+          "slotCount": 1,
+          "updatedAt": "2026-12-04T05:30:00.000Z",
+          "stale": false
+        }
+      }
+    ]
+  }
+}

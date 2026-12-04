@@ -1,4 +1,99 @@
-# Hommik API contract v29
+# Hommik API contract v30
+
+## Explicit development scenarios (specified before implementation)
+
+`X-Hommik-Scenario` selects one of the following read fixtures in explicit
+non-production mock/demo mode only:
+
+```ts
+type DevelopmentScenario =
+  | "empty"
+  | "stale"
+  | "error-upstream"
+  | "error-not-configured"
+  | "slow"
+  | "breaking-news"
+  | "negative-prices"
+  | "no-tomorrow-prices"
+  | "offline-device"
+  | "subscription-lapsed"
+  | "night-mode";
+type ScenarioPolicy = {
+  operation: string; // METHOD /actual/OpenAPI/path/{parameter}
+  scenarios: DevelopmentScenario[];
+  emptyFields: string[];
+  unchangedReason: string | null;
+};
+```
+
+The exact operation matrix is
+[development-policies.json](backend/src/api/development-policies.json), covering
+all 324 current OpenAPI operations. Each operation publishes this policy as
+`x-hommik-development` and documents the optional header when applicable. New
+operations must receive an explicit policy before implementation. Unsupported
+combinations return the ordinary authorized result. Mandatory identities,
+configuration/protocol objects, binary payloads, privacy exports and operational
+probes cannot be emptied by guessing fields. Operational probes always retain
+actual health. Mutations ignore scenarios, including invalid headers.
+
+All controls are ignored in real mode and production. Invalid enabled read
+controls return 400 `VALIDATION_ERROR`. Successful selection is echoed in
+`X-Hommik-Scenario`, which is exposed through CORS and included in `Vary` for
+enabled reads. Selection does not assert that a conditional fixture matched.
+Apply authentication, ownership, permissions, input validation, feature flags
+and actual error responses normally. JSON transformations run only on a valid
+successful read and must themselves validate against the published schema.
+They never change a completed write into a simulated failure or success.
+
+| State                  | Exact read behavior                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `empty`                | Clear the matrix's root collection fields, reset `nextCursor` to null and collection counts to zero. Price collections also clear `current`/`cheapestWindow` and become unavailable. Forecast slots also report their missing delivery dates. Search groups keep their identities with empty items, zero totals and `match:"none"`. Other mandatory resource fields remain.                                                                      |
+| `stale`                | Mark eligible freshness booleans true; eligible aggregate `ok` sections become `stale`. Literal fresh-only metadata stays unchanged. Preserve source observation timestamps.                                                                                                                                                                                                                                                                     |
+| `error-upstream`       | After a valid successful authorized JSON read, return 503 `{error:{code:"UPSTREAM_UNAVAILABLE",message:string}}`. Existing errors retain their actual status/code.                                                                                                                                                                                                                                                                               |
+| `error-not-configured` | Same boundary, using 503 `NOT_CONFIGURED`. Messages use existing six-language error localization.                                                                                                                                                                                                                                                                                                                                                |
+| `slow`                 | Delay an eligible read by 3,000 ms before route work. Cancellation clears the timer. The real application response budget starts after the injected delay; upstream attempt limits remain.                                                                                                                                                                                                                                                       |
+| `breaking-news`        | Mark the first existing visible event object `isBreaking:true`, `importance:95`. Preserve article ids, source texts, outlet counts, country and curation/user filters. No event is invented when the visible selection is empty. Article DTOs do not acquire a breaking field.                                                                                                                                                                   |
+| `negative-prices`      | Use the declared -50 EUR/MWh mock spot fixture before normal final-price/quantile conversion. Respect spot/fixed contracts, margins, dated fees, network periods and VAT. Planner/digest/display reads share that scoped calculation. Forecast quantiles and official mock observations are adjusted in memory before merging; official/forecast source labels retain their meaning within the mock dataset. Missing model dates remain missing. |
+| `no-tomorrow-prices`   | Tomorrow's electricity is unavailable with empty prices/current/window. Today's read remains ordinary. Forecast merging omits tomorrow's official mock observations and may retain model forecasts. No persisted prices are removed.                                                                                                                                                                                                             |
+| `offline-device`       | Existing device DTOs show `offline:true` and a last-seen instant 30 real minutes ago. Preserve owner, pairing state, generation, tokens, settings revisions and stored health. No heartbeat row changes.                                                                                                                                                                                                                                         |
+| `subscription-lapsed`  | Only the private demo catalogue's `billing.subscription` preview changes to `status:"lapsed"`, `nextBillingAt:null`. Real billing remains `NOT_IMPLEMENTED`; capabilities/entitlements are not fabricated.                                                                                                                                                                                                                                       |
+| `night-mode`           | Existing display-settings views show the declared dimmed night fixture and brightness. If no explicit `X-Hommik-Now` was supplied, use 23:30 Tallinn time on the current mock day and echo that business clock. Explicit clocks win. Preserve stored settings, revisions and hardware.                                                                                                                                                           |
+
+The supported domain reads are conditional on existing visible data and actual
+configuration. Fixtures are cloned per request. Scenario/clock-dependent
+display plans use separate namespaces; controlled digests remain ephemeral.
+No transformed prices, models, preferences, events or heartbeat observations
+enter ordinary caches/history. Exact illustrative JSON and typed stream frames
+are committed first in
+[v30-scenarios.json](backend/src/mocks/data/v30-scenarios.json).
+
+### Scenario SSE transport
+
+`GET /stream?scenario=<DevelopmentScenario>` selects the same state for clients
+that cannot set headers. When both query and header are present they must agree.
+The query parameter is stripped before ordinary route validation, including in
+real/production mode where its value is ignored. The enabled header/query uses
+the shared enum. The SDK includes scenario and business-clock settings in its
+subscription/checkpoint scope; changing either requires a fresh scope.
+
+Supported stream states are declared in the same matrix. `empty` yields only
+connection/25-second heartbeat comments. `stale` can replay a typed stale AAPL
+price fixture when that symbol is subscribed; `breaking-news` replays an
+eligible visible event; `negative-prices` signals the mock electricity snapshot.
+No matching fixture means heartbeat-only delivery. Other domain states use
+ordinary stream behavior and their declared REST views. Error states return
+their 503 before opening SSE, after session/cursor/input checks. `slow` adds the
+declared connection delay.
+
+Synthetic durable frames keep the existing numeric `Last-Event-ID` protocol and
+real retention timestamps. Their origin is
+`fixture:scenario:<scope-hash>`, where scope binds scenario, clock, authenticated
+user or device/generation, symbols and viewport. Normal subscribers exclude
+these origins. Replay from a different/expired scope returns the existing 409
+`STREAM_CURSOR_EXPIRED`; no silent reuse of another scenario's checkpoint.
+Real startup rejects all fixture-prefixed origins. Broker fan-out preserves
+origin, recipient, generation and feature checks. Scoped fixture streams do
+not mix ordinary position/unread snapshots into their selected synthetic state.
 
 ## Request-local development clock (specified before implementation)
 
@@ -48,8 +143,8 @@ header and the clock's applicability; exact native examples precede runtime in
 
 This increment specifies the isolated demo seed and its read-only preview API.
 The seed and preview runtime implement this contract-first specification.
-Scenario controls remain preparation drafts and are not enabled. The v29 clock
-runtime follows the specification above.
+The v30 scenario increment is specified above before runtime. The v29 clock
+runtime follows its specification below.
 
 ### Bounded device-feed reads (specified before implementation)
 

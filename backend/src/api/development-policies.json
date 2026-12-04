@@ -1,0 +1,2085 @@
+{
+  "version": 30,
+  "scenarios": [
+    "empty",
+    "stale",
+    "error-upstream",
+    "error-not-configured",
+    "slow",
+    "breaking-news",
+    "negative-prices",
+    "no-tomorrow-prices",
+    "offline-device",
+    "subscription-lapsed",
+    "night-mode"
+  ],
+  "operations": [
+    {
+      "operation": "DELETE /api/v1/admin/broadcasts/{id}",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "DELETE /api/v1/admin/curated-stories/{storyId}",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "DELETE /api/v1/admin/email/suppressions/{id}",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "DELETE /api/v1/admin/feature-flags/{id}",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "DELETE /api/v1/households/{id}",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "DELETE /api/v1/households/{id}/devices/{deviceId}",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "DELETE /api/v1/households/{id}/invites/{inviteId}",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "DELETE /api/v1/households/{id}/lists/{listId}",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "DELETE /api/v1/households/{id}/lists/{listId}/items/{itemId}",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "DELETE /api/v1/households/{id}/members/{userId}",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "DELETE /api/v1/households/{id}/notes/{noteId}",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "DELETE /api/v1/households/{id}/reminders/{reminderId}",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "DELETE /api/v1/me",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "DELETE /api/v1/me/alert-rules",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "DELETE /api/v1/me/alert-rules/{id}",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "DELETE /api/v1/me/alerts/{id}",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "DELETE /api/v1/me/automations/{id}",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "DELETE /api/v1/me/calendars/connections/{id}",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "DELETE /api/v1/me/devices/{id}",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "DELETE /api/v1/me/devices/{id}/log-consents/{consentId}",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "DELETE /api/v1/me/history",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "DELETE /api/v1/me/integrations/homeassistant",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "DELETE /api/v1/me/integrations/shelly/{id}",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "DELETE /api/v1/me/news-filters/{id}",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "DELETE /api/v1/me/parcels/{id}",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "DELETE /api/v1/me/portfolio/{id}",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "DELETE /api/v1/me/push-subscriptions/{id}",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "DELETE /api/v1/me/saved/{articleId}",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "DELETE /api/v1/me/stops/{stopId}",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "GET /api/openapi.json",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Operational endpoint retains its actual state."
+    },
+    {
+      "operation": "GET /api/v1/admin/analytics",
+      "scenarios": ["empty", "stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": ["days", "features"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/admin/audit-log",
+      "scenarios": ["empty", "stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": ["items"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/admin/broadcasts",
+      "scenarios": ["empty", "stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": ["broadcasts"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/admin/classifier-examples",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/admin/classifiers/accuracy",
+      "scenarios": ["empty", "stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": ["evaluations"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/admin/classifiers/status",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/admin/curated-stories",
+      "scenarios": ["empty", "stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": ["items"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/admin/data-quality",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/admin/data-quality/alerts",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/admin/data-sources",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/admin/dead-letters",
+      "scenarios": ["empty", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": ["items"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/admin/device-releases",
+      "scenarios": ["empty", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": ["releases"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/admin/devices",
+      "scenarios": [
+        "empty",
+        "error-upstream",
+        "error-not-configured",
+        "slow",
+        "offline-device",
+        "night-mode"
+      ],
+      "emptyFields": ["devices"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/admin/devices/{id}",
+      "scenarios": [
+        "stale",
+        "error-upstream",
+        "error-not-configured",
+        "slow",
+        "offline-device",
+        "night-mode"
+      ],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/admin/devices/{id}/log-requests",
+      "scenarios": ["empty", "stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": ["requests"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/admin/devices/{id}/log-requests/{requestId}",
+      "scenarios": ["empty", "stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": ["records"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/admin/email/deliveries",
+      "scenarios": ["empty", "stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": ["items"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/admin/email/suppressions",
+      "scenarios": ["empty", "stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": ["items"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/admin/experiments",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/admin/experiments/{id}/results",
+      "scenarios": ["empty", "stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": ["days"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/admin/feature-flags",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/admin/feature-flags/catalog",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/admin/feature-flags/evaluate",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/admin/feedback",
+      "scenarios": ["empty", "stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": ["items"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/admin/feeds",
+      "scenarios": ["empty", "stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": ["feeds"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/admin/forecast",
+      "scenarios": ["empty", "stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": ["models"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/admin/job-catalog",
+      "scenarios": ["empty", "stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": ["jobs"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/admin/job-requests",
+      "scenarios": ["empty", "stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": ["requests"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/admin/jobs",
+      "scenarios": ["empty", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": ["jobs"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/admin/status",
+      "scenarios": ["empty", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": ["jobs"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/admin/users",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/auth/me",
+      "scenarios": ["error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/baltic/grid",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/baltic/incidents",
+      "scenarios": ["empty", "stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": ["incidents"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/baltic/interconnectors",
+      "scenarios": ["empty", "stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": ["interconnectors"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/baltic/ships",
+      "scenarios": ["empty", "stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": ["byType"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/calendar/holidays",
+      "scenarios": ["error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/calendar/today",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/capabilities",
+      "scenarios": ["empty", "stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": ["items"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/catalog/energy",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/catalog/features",
+      "scenarios": ["empty", "stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": ["features"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/catalog/i18n",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/catalog/map",
+      "scenarios": ["empty", "stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": ["layers"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/catalog/markets/presets",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/catalog/news",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/chokepoints",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/cities",
+      "scenarios": ["error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/cities/nearest",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/countries/{iso2}",
+      "scenarios": [
+        "empty",
+        "stale",
+        "error-upstream",
+        "error-not-configured",
+        "slow",
+        "breaking-news"
+      ],
+      "emptyFields": ["events"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/countries/{iso2}/timeline",
+      "scenarios": [
+        "empty",
+        "stale",
+        "error-upstream",
+        "error-not-configured",
+        "slow",
+        "breaking-news"
+      ],
+      "emptyFields": ["events"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/currency",
+      "scenarios": ["empty", "stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": ["rates"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/currency/convert",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/currency/history",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/dashboard",
+      "scenarios": [
+        "stale",
+        "error-upstream",
+        "error-not-configured",
+        "slow",
+        "negative-prices",
+        "no-tomorrow-prices"
+      ],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/demo/catalog",
+      "scenarios": [
+        "empty",
+        "error-upstream",
+        "error-not-configured",
+        "slow",
+        "subscription-lapsed"
+      ],
+      "emptyFields": ["items"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/devices/{id}/actions",
+      "scenarios": ["empty", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": ["actions"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/devices/{id}/agenda",
+      "scenarios": ["empty", "stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": ["items"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/devices/{id}/analytics-settings",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/devices/{id}/broadcasts",
+      "scenarios": ["empty", "stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": ["broadcasts"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/devices/{id}/display-settings",
+      "scenarios": ["error-upstream", "error-not-configured", "slow", "night-mode"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/devices/{id}/experiments",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/devices/{id}/feature-flags",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/devices/{id}/feed",
+      "scenarios": [
+        "stale",
+        "error-upstream",
+        "error-not-configured",
+        "slow",
+        "breaking-news",
+        "negative-prices",
+        "no-tomorrow-prices",
+        "night-mode"
+      ],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/devices/{id}/home",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/devices/{id}/household",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/devices/{id}/log-requests",
+      "scenarios": ["empty", "stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": ["requests"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/devices/{id}/releases",
+      "scenarios": ["empty", "stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": ["releases"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/devices/{id}/status",
+      "scenarios": [
+        "error-upstream",
+        "error-not-configured",
+        "slow",
+        "offline-device",
+        "night-mode"
+      ],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/devices/{id}/update",
+      "scenarios": ["error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/electricity",
+      "scenarios": [
+        "empty",
+        "stale",
+        "error-upstream",
+        "error-not-configured",
+        "slow",
+        "negative-prices",
+        "no-tomorrow-prices"
+      ],
+      "emptyFields": ["prices", "hourlyAverage"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/electricity/appliances",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/electricity/cost",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/electricity/forecast",
+      "scenarios": [
+        "empty",
+        "stale",
+        "error-upstream",
+        "error-not-configured",
+        "slow",
+        "negative-prices",
+        "no-tomorrow-prices"
+      ],
+      "emptyFields": ["slots"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/electricity/forecast/accuracy",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/electricity/forecast/best-days",
+      "scenarios": [
+        "empty",
+        "stale",
+        "error-upstream",
+        "error-not-configured",
+        "slow",
+        "negative-prices",
+        "no-tomorrow-prices"
+      ],
+      "emptyFields": ["windows"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/electricity/forecast/summary",
+      "scenarios": [
+        "empty",
+        "stale",
+        "error-upstream",
+        "error-not-configured",
+        "slow",
+        "negative-prices",
+        "no-tomorrow-prices"
+      ],
+      "emptyFields": ["days"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/electricity/monthly-estimate",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/electricity/stats",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/electricity/tariffs",
+      "scenarios": ["error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/electricity/window",
+      "scenarios": [
+        "error-upstream",
+        "error-not-configured",
+        "slow",
+        "negative-prices",
+        "no-tomorrow-prices"
+      ],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/email/unsubscribe",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/events",
+      "scenarios": [
+        "empty",
+        "stale",
+        "error-upstream",
+        "error-not-configured",
+        "slow",
+        "breaking-news"
+      ],
+      "emptyFields": ["events"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/events/{id}/briefing",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/events/{id}/briefing/audio",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/health",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Operational probe or privacy export retains its actual state."
+    },
+    {
+      "operation": "GET /api/v1/households/{id}",
+      "scenarios": ["empty", "stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": ["devices"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/households/{id}/invites",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/households/{id}/space",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/layers",
+      "scenarios": ["empty", "stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": ["layers"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/layers/{id}",
+      "scenarios": ["empty", "stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": ["features"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/map/basemap",
+      "scenarios": ["error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/map/style.json",
+      "scenarios": ["error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/map/tiles/{z}/{x}/{y}.mvt",
+      "scenarios": ["slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/map/world.pmtiles",
+      "scenarios": ["slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/markets",
+      "scenarios": ["empty", "stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": ["quotes"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/markets/{symbol}",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/markets/{symbol}/candles",
+      "scenarios": ["empty", "stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": ["candles"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/markets/{symbol}/news",
+      "scenarios": ["empty", "stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": ["items"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/markets/{symbol}/profile",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/markets/compare",
+      "scenarios": ["empty", "stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": ["series"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/markets/heatmap",
+      "scenarios": ["empty", "stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": ["sectors"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/markets/movers",
+      "scenarios": ["empty", "stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": ["gainers", "losers", "mostActive"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/markets/search",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/markets/whatif",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/me/admin-access",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/me/agenda",
+      "scenarios": ["empty", "stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": ["items"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/me/alert-rules",
+      "scenarios": ["empty", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": ["rules"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/me/alerts",
+      "scenarios": ["error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/me/analytics-settings",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/me/automations",
+      "scenarios": ["empty", "stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": ["rules"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/me/automations/{id}",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/me/automations/{id}/actions",
+      "scenarios": ["empty", "stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": ["items"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/me/automations/{id}/schedule",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/me/automations/savings",
+      "scenarios": ["empty", "stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": ["rules"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/me/calendars/connections",
+      "scenarios": ["empty", "stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": ["connections"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/me/devices",
+      "scenarios": [
+        "empty",
+        "error-upstream",
+        "error-not-configured",
+        "slow",
+        "offline-device",
+        "night-mode"
+      ],
+      "emptyFields": ["devices"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/me/devices/{id}/log-consents",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/me/digest/today",
+      "scenarios": [
+        "stale",
+        "error-upstream",
+        "error-not-configured",
+        "slow",
+        "negative-prices",
+        "no-tomorrow-prices"
+      ],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/me/digest/today/audio",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/me/email-settings",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/me/energy-settings",
+      "scenarios": ["error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/me/experiments",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/me/export",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Operational probe or privacy export retains its actual state."
+    },
+    {
+      "operation": "GET /api/v1/me/feature-flags",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/me/feedback",
+      "scenarios": ["empty", "stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": ["items"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/me/forecast-settings",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/me/history",
+      "scenarios": ["empty", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": ["items"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/me/households",
+      "scenarios": ["empty", "stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": ["households"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/me/integrations",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/me/integrations/actions/{id}",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/me/integrations/homeassistant",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/me/integrations/homeassistant/entities",
+      "scenarios": ["empty", "stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": ["items"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/me/integrations/indoor",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/me/integrations/shelly",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/me/integrations/shelly/{id}",
+      "scenarios": ["empty", "stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": ["items"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/me/news-filters",
+      "scenarios": ["error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/me/notifications",
+      "scenarios": ["empty", "stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": ["notifications"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/me/parcels",
+      "scenarios": ["empty", "stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": ["items"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/me/portfolio",
+      "scenarios": ["empty", "stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": ["holdings"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/me/preferences",
+      "scenarios": ["error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/me/push-settings",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/me/push-subscriptions",
+      "scenarios": ["empty", "stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": ["subscriptions"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/me/recommendations",
+      "scenarios": ["empty", "stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": ["items"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/me/saved",
+      "scenarios": ["empty", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": ["items"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/me/stops",
+      "scenarios": ["empty", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": ["stops"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/media/{key}.webp",
+      "scenarios": ["slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/nameday",
+      "scenarios": ["error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/narration/audio/{id}",
+      "scenarios": ["slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/news",
+      "scenarios": ["empty", "stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": ["items"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/news/{id}/translation",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/news/sources",
+      "scenarios": ["error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/news/stories",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/news/stories/{id}/coverage",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/news/stories/{id}/summary",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/news/trending",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/onboarding",
+      "scenarios": ["error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/parcels/carriers",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/presets",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/push/key",
+      "scenarios": ["error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/reference/coverage-regions",
+      "scenarios": ["error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/reference/official-sources",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/releases",
+      "scenarios": ["empty", "stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": ["releases"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/s/{code}",
+      "scenarios": ["slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/search",
+      "scenarios": ["empty", "stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": ["items"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/signals/central-banks",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/signals/commodities",
+      "scenarios": ["empty", "stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": ["items"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/signals/macro",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/signals/predictions",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/stream",
+      "scenarios": [
+        "empty",
+        "stale",
+        "error-upstream",
+        "error-not-configured",
+        "slow",
+        "breaking-news",
+        "negative-prices"
+      ],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/timeline/summary",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/transport/airport",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/transport/departures",
+      "scenarios": ["empty", "stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": ["departures"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/transport/ferries",
+      "scenarios": ["empty", "stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": ["departures"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/transport/roads",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/transport/status",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/transport/stops",
+      "scenarios": ["empty", "stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": ["stops"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/weather",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/weather/compare",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/weather/nature",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/weather/nowcast",
+      "scenarios": ["empty", "stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": ["slots"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/weather/radar",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/weather/radar/tiles/{time}/{z}/{x}/{y}.png",
+      "scenarios": ["slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /health",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Operational endpoint retains its actual state."
+    },
+    {
+      "operation": "GET /health/ready",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Operational endpoint retains its actual state."
+    },
+    {
+      "operation": "GET /live",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Operational endpoint retains its actual state."
+    },
+    {
+      "operation": "GET /metrics",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Operational endpoint retains its actual state."
+    },
+    {
+      "operation": "GET /ready",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Operational endpoint retains its actual state."
+    },
+    {
+      "operation": "PATCH /api/v1/admin/device-releases/{id}",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "PATCH /api/v1/admin/experiments/{id}",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "PATCH /api/v1/admin/feedback/{id}",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "PATCH /api/v1/admin/users/{id}",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "PATCH /api/v1/households/{id}",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "PATCH /api/v1/households/{id}/lists/{listId}",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "PATCH /api/v1/households/{id}/lists/{listId}/items/{itemId}",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "PATCH /api/v1/households/{id}/notes/{noteId}",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "PATCH /api/v1/households/{id}/reminders/{reminderId}",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "PATCH /api/v1/me/automations/{id}",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "PATCH /api/v1/me/calendars/connections/{id}",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "PATCH /api/v1/me/devices/{id}",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "PATCH /api/v1/me/notifications/{id}",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/admin/broadcasts",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/admin/classifiers/retrain",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/admin/data-quality/alerts/{id}/ack",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/admin/device-releases",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/admin/devices/{id}/log-requests",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/admin/experiments",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/admin/feature-flags",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/admin/jobs/{name}/runs",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/admin/releases",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/admin/tariffs/components",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/admin/tariffs/network",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/analytics/events",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/auth/forgot",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/auth/login",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/auth/logout",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/auth/register",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/auth/resend-verification",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/auth/reset",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/auth/verify-email",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/devices/{id}/actions",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/devices/{id}/actions/{actionId}/ack",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/devices/{id}/analytics/events",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/devices/{id}/automations/{ruleId}/override",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/devices/{id}/coverage",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/devices/{id}/events",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/devices/{id}/experiments/{experimentId}/events",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/devices/{id}/feedback",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/devices/{id}/heartbeat",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/devices/{id}/home-commands/{commandId}/result",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/devices/{id}/home-commands/claim",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/devices/{id}/home/actions",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/devices/{id}/household/actions",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/devices/{id}/log-requests/{requestId}/result",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/devices/{id}/narration",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/devices/{id}/releases/{releaseId}/seen",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/devices/{id}/story-summary",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/devices/{id}/translations",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/devices/pair",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/devices/pairing-code",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/devices/register",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/email/bounces",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/email/unsubscribe",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/households/{id}/invites",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/households/{id}/lists",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/households/{id}/lists/{listId}/items",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/households/{id}/notes",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/households/{id}/notices/{noticeId}/read",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/households/{id}/reminders",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/households/{id}/transfer",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/me/alert-rules",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/me/alerts",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/me/automations",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/me/automations/{id}/override",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/me/calendars/connections/{id}/events",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/me/calendars/ics",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/me/calendars/oauth/{provider}/complete",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/me/calendars/oauth/{provider}/start",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/me/devices/{id}/log-consents",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/me/experiments/{id}/events",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/me/feedback",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/me/history",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/me/household-invites/accept",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/me/households",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/me/integrations/homeassistant/services",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/me/integrations/shelly",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/me/integrations/shelly/{id}/switch",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/me/integrations/shelly/discover",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/me/news-filters",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/me/notifications/{id}/read",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/me/parcels",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/me/portfolio",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/me/push-subscriptions",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/me/saved",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/me/stops",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/news/translations",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/onboarding/complete",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/onboarding/preview",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/onboarding/skip",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "PUT /api/v1/admin/curated-stories/{storyId}",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "PUT /api/v1/admin/feature-flags/{id}",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "PUT /api/v1/admin/feedback/{id}/label",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "PUT /api/v1/devices/{id}/display-settings",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "PUT /api/v1/households/{id}/devices/{deviceId}",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "PUT /api/v1/me/alert-rules",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "PUT /api/v1/me/alert-rules/{id}",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "PUT /api/v1/me/analytics-settings",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "PUT /api/v1/me/email-settings",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "PUT /api/v1/me/energy-settings",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "PUT /api/v1/me/forecast-settings",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "PUT /api/v1/me/integrations/homeassistant",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "PUT /api/v1/me/portfolio/{id}",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "PUT /api/v1/me/preferences",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "PUT /api/v1/me/push-settings",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "PUT /api/v1/onboarding/steps/{stepId}",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    }
+  ]
+}

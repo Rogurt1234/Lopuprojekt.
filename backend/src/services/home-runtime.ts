@@ -450,7 +450,7 @@ export async function refreshHomeConnections() {
         row.userId,
         row,
         integrationRequest(row),
-        'refresh:' + Math.floor(Date.now() / 30000),
+        'refresh:' + row.id + ':' + Math.floor(Date.now() / 30000),
       );
     } catch (error) {
       logger.error({ err: error, integrationId: row.id }, 'Home refresh could not be queued');

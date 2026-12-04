@@ -14,13 +14,20 @@ unless `PORT` is explicitly supplied. The existing plain `dev:mock` remains the
 ordinary fixture runtime. All fixture HTTP serving still requires `dev:mock`.
 
 Both launchers refuse a resolved production environment before database/client
-commands. They pin `MOCK_MODE=true`, disable jobs/outbound delivery, and never
+commands. They pin `MOCK_MODE=true`, disable live ingestion/outbound delivery, and never
 accept an arbitrary database URL. `DEMO_MODE` defaults false and requires mock
 mode plus the owned demo path. A stable ignored secret file keeps local sessions
 and encrypted integration fixtures usable across restarts. It is not a public
 fixture. A demo-ready marker makes ordinary restarts preserve user edits; only
 the explicit seed command updates named seed records. Do not remove unrelated
 records or reuse a real database.
+
+Existing mock home-action, home-refresh, automation-planning and household
+workers remain active so explicit mock interactions complete. They use fixtures
+and do not contact providers; `JOBS_ENABLED=false` does not disable that existing
+mock-worker exception. Periodic refresh idempotency is scoped to the user,
+integration and 30-second bucket, so two integrations cannot suppress each other.
+The JSON response shapes are unchanged by this internal key correction.
 
 Five independent logins resolve the requested persona count:
 

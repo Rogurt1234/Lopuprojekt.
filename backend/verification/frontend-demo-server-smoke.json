@@ -1,0 +1,61 @@
+{
+  "checkedAt": "2026-12-04T20:57:10.277Z",
+  "origin": "http://127.0.0.1:3102",
+  "mode": "mock",
+  "ready": true,
+  "liveJobsEnabled": false,
+  "mockHomeAndHouseholdWorkers": "active by existing mock policy",
+  "rows": [
+    {
+      "endpoint": "GET /health",
+      "status": 200,
+      "pass": true
+    },
+    {
+      "endpoint": "GET /api/v1/demo/catalog (anonymous)",
+      "status": 401,
+      "pass": true
+    },
+    {
+      "endpoint": "GET /api/v1/demo/catalog (mari)",
+      "status": 200,
+      "count": 9,
+      "ownSnapshot": true,
+      "pass": true
+    },
+    {
+      "endpoint": "GET /api/v1/demo/catalog (juri)",
+      "status": 200,
+      "count": 9,
+      "ownSnapshot": true,
+      "pass": true
+    },
+    {
+      "endpoint": "GET /api/v1/demo/catalog (liis)",
+      "status": 200,
+      "count": 9,
+      "ownSnapshot": true,
+      "pass": true
+    },
+    {
+      "endpoint": "GET /api/v1/demo/catalog (kati)",
+      "status": 200,
+      "count": 9,
+      "ownSnapshot": true,
+      "pass": true
+    },
+    {
+      "endpoint": "GET /api/v1/demo/catalog (admin)",
+      "status": 200,
+      "count": 9,
+      "ownSnapshot": true,
+      "pass": true
+    },
+    {
+      "endpoint": "GET /api/v1/demo/catalog (real server)",
+      "status": 404,
+      "pass": true
+    }
+  ],
+  "credentialsPersisted": false
+}

@@ -23,9 +23,13 @@ shared between ports on the same host. No frontend source change is required.
 
 The owned database is `backend/var/demo/demo.db`. Stable random secrets live in
 ignored `backend/var/demo/local-secrets.json`. The launcher pins mock mode,
-disables jobs/outbound delivery, and never accepts the real `DATABASE_URL`.
+disables live ingestion/outbound delivery, and never accepts the real `DATABASE_URL`.
 It preserves `.env`, the real database and the older `backend/demo.db`.
 Keep the secret file with its demo database across restarts.
+
+Local mock home-action/refresh, automation-planning and household workers stay
+active to process simulated interactions. They use fixture providers. This is
+the existing mock exception to `JOBS_ENABLED=false`; live source jobs stay off.
 
 Ordinary restarts preserve preferences, notes and device ownership. Explicit
 seeding refreshes named seed records while preserving unrelated records. A bad

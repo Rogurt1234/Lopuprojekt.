@@ -6,7 +6,8 @@ previews. [DEMO.md](../DEMO.md) contains commands, personas and limitations.
 The original demo seed command omitted mock mode and could not safely load its
 fixtures. It now owns a new `var/demo/demo.db`, pins explicit mock mode, refuses
 production before database commands, keeps stable local secrets and disables
-jobs/outbound delivery. The older `demo.db`, operator `.env` and live database
+live ingestion/outbound delivery. Existing fixture-only home/household workers
+remain active to service mock interactions. The older `demo.db`, operator `.env` and live database
 are preserved. Plain `dev:mock` keeps its previous dataset.
 
 Persistent `dev:mock -- --demo` creates five personas, a three-person household,
@@ -65,3 +66,26 @@ complete Phase 2 gate, scenario/clock controls, simulator upgrade, mock/scenario
 matrix, Phase 3 APIs and final handoff remain due. The complete Phase 1 SQLite
 and PostgreSQL gates are recorded separately in [FRONTEND_PHASE1.md](FRONTEND_PHASE1.md).
 No frontend source, provider credentials, production delivery or hardware changed.
+
+## Runtime follow-up
+
+The actual root `dev:mock -- --demo` launcher runs on localhost3102. Eight HTTP
+checks cover readiness, anonymous refusal, all five private nine-module snapshots
+and real-server refusal. A startup observation exposed a shared refresh key for
+Home Assistant/Shelly: the user and30-second bucket were included, but the
+integration id was missing. Periodic refreshes now use all three. Two-provider
+queueing/retry checks and existing home API/unit regressions pass28 tests on each
+database. Both live demo integrations subsequently reported recent successful
+refreshes, with no repeat conflict in the bounded observation. This is not a
+soak-test claim. See `verification/frontend-demo-server-smoke.json` and
+`verification/frontend-demo-home-refresh-live.json`.
+
+Mock home/household workers intentionally remain active to service simulated
+interactions despite `JOBS_ENABLED=false`; the documentation now distinguishes
+those workers from disabled live ingestion and outbound delivery.
+
+A later strict real audit found a new-device feed request exceeding its8-second
+deadline, then stopped because the audit parsed its error as a successful feed.
+That incomplete341/343 result remains open investigation; the previous384/384
+result is not a qualification of this new failure. Scenario implementation waits
+for the feed and audit-continuation fixes.

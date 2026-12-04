@@ -1,0 +1,19 @@
+{
+  "checkedAt": "2026-12-04T20:58:19.626Z",
+  "origin": "http://127.0.0.1:3102/api/v1",
+  "integrations": [
+    {
+      "id": "fixture-ha",
+      "lastSuccessAt": "2026-12-04T20:57:35.072Z",
+      "lastError": null
+    },
+    {
+      "id": "fixture-shelly",
+      "lastSuccessAt": "2026-12-04T20:57:35.034Z",
+      "lastError": null
+    }
+  ],
+  "initialConflictCaptured": true,
+  "conflictAfterRestart": false,
+  "note": "Bounded live observation plus deterministic two-provider retry tests; not a soak test."
+}

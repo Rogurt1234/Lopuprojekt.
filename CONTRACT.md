@@ -1,4 +1,43 @@
-# Hommik API contract v26
+# Hommik API contract v27
+
+## Explicit v2 JSON representation: freshness and money (specified first)
+
+Request `Accept: application/vnd.hommik.v2+json` on an existing `/api/v1` operation to opt into the canonical representation. The URL, cookie path, authorization, side effects, request JSON and HTTP status remain those of that operation. Missing Accept, `*/*` and `application/json` select the existing representation. The server sends `Vary: Accept` and the selected Content-Type. There is no implicit upgrade. Existing frontend and Pi callers can continue using their current contract.
+
+This is the first conventions increment. Cursor normalization, aggregate statuses, six-language presentation and request-local timezone handling follow in separately specified increments; this increment does not claim those migrations are complete.
+
+Every registered JSON success response other than operational `/health` and the versioned `/me/export` download has this exact envelope in the canonical representation:
+
+```ts
+type Resource<T> = {
+  data: T;
+  updatedAt: string; // ISO8601 with offset; native snapshot timestamp, otherwise representation time
+  stale: boolean; // native cached-fallback indication; missing native flag means false
+  locale: "et" | "en" | "ru" | "lv" | "lt" | "fi";
+  timezone: string; // IANA timezone; Europe/Tallinn until the timezone increment
+  source: {
+    id: string; // hommik:<first path segment>, identifies this composed resource
+    type: "derived" | "mock";
+    observedAt: string | null; // explicit native observedAt only; never inferred from generatedAt
+  };
+};
+type Money = {
+  amount: number;
+  currency: string | null; // provider currency spelling preserved, including GBp; null = unknown
+  unit: "currency" | "quote" | "c/kWh" | "month" | "A·month";
+  incVat: boolean | null; // null for financial quotes/cash without an electricity VAT interpretation
+};
+```
+
+`data` is the operation's existing validated response with only the exact monetary field transformations in [the v27 money rulebook](backend/src/api/conventions/money-rules.json). Each rule identifies the HTTP operation, direction and JSON Schema pointer, the canonical field name, unit, currency source, VAT interpretation and conversion factor. Only response rules apply in this increment; request bodies remain the published application/json schemas. The rulebook is contract data, not a pattern matcher enabled against arbitrary application payloads. Nonmonetary values, exchange rates, percentages, coordinates, durations, counts and identifiers retain their units and types. Nullable money remains null. Quote sparklines contain Money values. Currency is resolved from the containing quote/instrument or explicitly named currency field; missing currency is reported as null. Provider quote subunits are preserved and must not be relabelled GBP.
+
+Electricity exchange prices and forecast errors/quantiles convert from EUR/MWh to c/kWh with factor0.1 and incVat=false; final rates have incVat=true. Seller/network/statutory rates are ex VAT, with the VAT component separately identified. Monthly bills and fixed fees remain EUR cash/monthly amounts. The monthly `breakdownEur` and per-kWh `breakdown` deliberately use different units. Equivalent legacy aliases collapse to one canonical field using the explicit field priority: spotCentsKwh, avgSpotCentsKwh, avgPriceEurMwh, avgSpotEurMwh, priceEurMwh, priceCentsKwh, avgPriceCentsKwh, price, avgPrice. A legacy `unit: "EUR/MWh"` becomes `sourceUnit`, describing provenance rather than the normalized values. This conversion does not change tariff calculation or round intermediate amounts.
+
+The exact canonical fixtures for all271 eligible responses and the two extended error examples are [v27.json](backend/src/mocks/data/v27.json). They are illustrative development values. Real mode never reads them. Runtime conversion first validates the original Zod response (including refinements), then validates the converted representation against its generated canonical Zod/JSON Schema. Invalid output returns a safe RESPONSE_SCHEMA_ERROR. Empty204 responses, SSE frames, binary downloads, operational health and account-export schemas retain their own documented protocols.
+
+Canonical errors use `{error:{code:string,message:string,details?:{path:string,code:string}[],retryAfter?:number}}`. details contains safe validation paths/codes, never submitted values, credentials or provider internals; retryAfter is nonnegative seconds and agrees with Retry-After when present. Legacy errors retain their strict two-field body. Both representations use the existing correct HTTP status and X-Request-ID. Six-language error messages and the complete code-meaning reference follow in the localization increment.
+
+OpenAPI3.1 version27.0.0 publishes both JSON response media types and exact schemas/examples per operation. The default generated client pins application/json; canonical calls will receive separate typed access so existing callers do not acquire a union of incompatible response DTOs.
 
 ## Frontend readiness: generated OpenAPI and examples (specified first)
 

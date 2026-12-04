@@ -368,7 +368,7 @@
         "lon": 0,
         "source": "example",
         "sourceUrl": "example",
-        "available": false,
+        "available": true,
         "updatedAt": "2026-12-04T05:30:00.000Z",
         "stale": false
       },
@@ -539,7 +539,7 @@
           "lon": 0,
           "source": "example",
           "sourceUrl": "example",
-          "available": false,
+          "available": true,
           "updatedAt": "2026-12-04T05:30:00.000Z",
           "stale": false
         },

@@ -1,0 +1,30 @@
+{
+  "capturedAt": "2026-12-04T16:33:44.099Z",
+  "results": [
+    {
+      "path": "/api/v1/countries/EE",
+      "http": 200,
+      "ms": 1418,
+      "section": {
+        "status": "unavailable",
+        "error": {
+          "code": "NOT_FOUND",
+          "message": "Trade with Estonia is not applicable to Estonia."
+        }
+      }
+    },
+    {
+      "path": "/api/v1/catalog/features",
+      "http": 200,
+      "ms": 79,
+      "section": {
+        "status": "unavailable",
+        "error": {
+          "code": "UNAUTHORIZED",
+          "message": "Sign in to see your morning digest."
+        }
+      },
+      "digestSample": null
+    }
+  ]
+}

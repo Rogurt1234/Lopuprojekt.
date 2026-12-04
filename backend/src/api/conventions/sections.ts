@@ -7,6 +7,7 @@ import catalogue from './catalogue-sections.json' with { type: 'json' };
 import { catalogueSample } from './catalogue-samples.js';
 import { serverErrorCodeSchema } from './error-catalog.js';
 import { logger } from '../../logger.js';
+import { applySectionStates, assertSectionStates } from './section-states.js';
 
 const binding = z.union([
   z.object({ operation: z.string() }).strict(),
@@ -40,6 +41,7 @@ export function configureAggregateSchemas(endpoints: Endpoint[]) {
   );
 }
 export function assertAggregatePolicies(endpoints: Endpoint[]) {
+  assertSectionStates(policies);
   const operations = new Map(
     endpoints.map((endpoint) => [endpoint.method.toUpperCase() + ' ' + endpoint.path, endpoint]),
   );
@@ -190,12 +192,15 @@ export function typedSectionModel(
   return {
     schema: base.schema.extend({ sections }),
     convert(validated) {
-      const converted = base.convert(validated);
-      if (!object(converted) || !object(converted.sections))
+      const initial = base.convert(validated);
+      if (!object(initial) || !object(initial.sections))
         throw new Error('Invalid aggregate response');
-      const sourceSections = converted.sections;
+      const { converted, overrides } = applySectionStates(operation, initial);
+      const sourceSections = initial.sections;
       const values = Object.fromEntries(
         Object.entries(models).map(([field, model]) => {
+          const override = overrides.get(field);
+          if (override) return [field, override];
           const source = sourceSections[field];
           if (!object(source)) return [field, invalid()];
           const rule = policy[field]!;

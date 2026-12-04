@@ -119,9 +119,11 @@ it('types digest portfolio values using the normalized content and applies VAT/m
 });
 it('uses the normalized country event page and trade amounts in their typed sections', () => {
   const input = structuredClone(apiExamples.responses['GET /countries/:iso2']) as {
+    iso2: string;
     estonia: { trade: { exportsEur: number; importsEur: number } };
     sections: Record<string, unknown>;
   };
+  input.iso2 = 'FI';
   input.estonia.trade.exportsEur = 20;
   input.estonia.trade.importsEur = 30;
   input.sections.trade = { status: 'stale', data: input.estonia.trade };

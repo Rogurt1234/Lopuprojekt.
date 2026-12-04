@@ -1321,7 +1321,6 @@
       },
       "data": {
         "version": 1,
-        "mappings": [],
         "attribution": {
           "name": "mledoze/countries",
           "url": "https://github.com/mledoze/countries",
@@ -1331,7 +1330,9 @@
         },
         "sourceSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
         "updatedAt": "2026-12-04T05:30:00.000Z",
-        "stale": false
+        "stale": false,
+        "items": [],
+        "nextCursor": null
       }
     },
     "GET /news/stories/:id/summary": {
@@ -1494,9 +1495,10 @@
           "en": "example",
           "ru": "example"
         },
-        "sources": [],
         "updatedAt": "2026-12-04T05:30:00.000Z",
-        "stale": false
+        "stale": false,
+        "items": [],
+        "nextCursor": null
       }
     },
     "GET /admin/classifiers/status": {
@@ -1755,9 +1757,10 @@
         "observedAt": null
       },
       "data": {
-        "jobs": [],
         "updatedAt": "2026-12-04T05:30:00.000Z",
-        "stale": false
+        "stale": false,
+        "items": [],
+        "nextCursor": null
       }
     },
     "POST /admin/jobs/:name/runs": {
@@ -1830,10 +1833,11 @@
         "observedAt": null
       },
       "data": {
-        "keys": [],
         "environment": "example",
         "updatedAt": "2026-12-04T05:30:00.000Z",
-        "stale": false
+        "stale": false,
+        "items": [],
+        "nextCursor": null
       }
     },
     "GET /admin/feature-flags": {
@@ -4135,9 +4139,10 @@
         "observedAt": null
       },
       "data": {
-        "carriers": [],
         "updatedAt": "2026-12-04T05:30:00.000Z",
-        "stale": false
+        "stale": false,
+        "items": [],
+        "nextCursor": null
       }
     },
     "GET /me/parcels": {
@@ -5419,9 +5424,10 @@
         "observedAt": null
       },
       "data": {
-        "presets": [],
         "updatedAt": "2026-12-04T05:30:00.000Z",
-        "stale": false
+        "stale": false,
+        "items": [],
+        "nextCursor": null
       }
     },
     "GET /catalog/energy": {
@@ -5492,9 +5498,10 @@
         "observedAt": null
       },
       "data": {
-        "presets": [],
         "updatedAt": "2026-12-04T05:30:00.000Z",
-        "stale": false
+        "stale": false,
+        "items": [],
+        "nextCursor": null
       }
     },
     "GET /chokepoints": {
@@ -5768,9 +5775,10 @@
         "observedAt": null
       },
       "data": {
-        "layers": [],
         "updatedAt": "2026-12-04T05:30:00.000Z",
-        "stale": false
+        "stale": false,
+        "items": [],
+        "nextCursor": null
       }
     },
     "GET /layers/:id": {
@@ -6610,7 +6618,8 @@
         "observedAt": null
       },
       "data": {
-        "sources": []
+        "items": [],
+        "nextCursor": null
       }
     },
     "GET /news/stories": {
@@ -6770,7 +6779,8 @@
         "observedAt": null
       },
       "data": {
-        "cities": []
+        "items": [],
+        "nextCursor": null
       }
     },
     "GET /electricity": {
@@ -6927,9 +6937,10 @@
         "observedAt": null
       },
       "data": {
-        "appliances": [],
         "updatedAt": "2026-12-04T05:30:00.000Z",
-        "stale": false
+        "stale": false,
+        "items": [],
+        "nextCursor": null
       }
     },
     "GET /electricity/cost": {

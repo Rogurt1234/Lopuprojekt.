@@ -2,6 +2,16 @@
 
 ## Explicit v2 JSON representation: freshness and money (specified first)
 
+### Catalogue cursors (specified before implementation)
+
+The11 complete catalogue routes listed in [catalogues.json](backend/src/api/conventions/catalogues.json) additionally accept canonical-only `cursor?:string` (1..512 characters) and `pageSize?:integer` (1..200, default50). Original query parameters retain their meaning. Their canonical Resource.data shape is `{items:T[],nextCursor:string|null,...context}`; the prior collection alias is removed and every other field is preserved. Default JSON stays unpaged with its existing field/query names. Exact terminal/empty response fixtures for all11 are updated in [v27.json](backend/src/mocks/data/v27.json).
+
+Pages keep the source catalogue order. nextCursor is an opaque authenticated token, valid for ten real-clock minutes. It binds the operation/path, filters, effective timezone/language, authenticated session/device generation (or public/guest scope), collection field and ordered item identities. The exact stable identity paths are part of the policy file. Changing membership/order invalidates continuation; changing nonidentity values does not freeze them, and each response reports its own freshness. This is pagination of a live complete catalogue, not a stored snapshot of item values. These routes have no hidden candidate cap. A null cursor means all catalogue items in this view have been traversed.
+
+Pass the cursor unchanged with the same filters/scope; pageSize may change between pages. Malformed/unverifiable tokens return400 INVALID_CURSOR. Expired tokens, changed scope or changed ordering/membership return400 CURSOR_EXPIRED. Both require refreshing the first page (including any cached first-page response) and discarding old continuation state. Cursor bytes contain no cookie, session identifier or private filter text. Server signing keys are never sent. Business time travel cannot extend expiry. Public pages still run the normal auth/feature/route checks; cursors cannot bypass them. No fixture or snapshot cache is used in real mode.
+
+The two cursor error meanings/recovery hints are broadened in the exact [error catalogue](backend/src/api/conventions/errors.json) and the self-documentation example. Other unpaged user/history/selection lists and aggregate collections follow in later increments; this catalogue step does not claim their migration is complete.
+
 ### Complete HTTP error catalogue (specified before implementation)
 
 OpenAPI adds the required top-level extension `"x-hommik-errors": Record<ServerErrorCode,ErrorInfo>`, where `ErrorInfo = {httpStatuses:number[],meaning:string,recovery:"correct"|"authenticate"|"permissions"|"refresh"|"wait"|"configure"|"report"}`. httpStatuses is a nonempty list of possible HTTP statuses for that code; meaning is its English technical reference (not a localized UI label). The exact241-code catalogue is [errors.json](backend/src/api/conventions/errors.json). The exact self-documentation mock/example includes the complete same catalogue in [examples.json](backend/src/api/examples.json). Backend/ERRORS.md will render the list for readers.

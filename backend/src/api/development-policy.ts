@@ -15,14 +15,20 @@ const document = z
   .parse(table);
 const policies = new Map(document.operations.map((row) => [row.operation, row]));
 const match = compileEndpointMatcher(
-  document.operations.map((policy) => {
-    const space = policy.operation.indexOf(' ');
-    return {
-      ...policy,
-      method: policy.operation.slice(0, space).toLowerCase(),
-      path: policy.operation.slice(space + 1).replace(/\{([A-Za-z][A-Za-z0-9_]*)\}/g, ':$1'),
-    };
-  }),
+  document.operations
+    .map((policy) => {
+      const space = policy.operation.indexOf(' ');
+      return {
+        ...policy,
+        method: policy.operation.slice(0, space).toLowerCase(),
+        path: policy.operation.slice(space + 1).replace(/\{([A-Za-z][A-Za-z0-9_]*)\}/g, ':$1'),
+      };
+    })
+    .sort(
+      (left, right) =>
+        (left.path.match(/:[A-Za-z][A-Za-z0-9_]*/g)?.length ?? 0) -
+        (right.path.match(/:[A-Za-z][A-Za-z0-9_]*/g)?.length ?? 0),
+    ),
 );
 export const developmentPolicyForPath = (method: string, path: string) => match(method, path);
 export const developmentPolicy = (method: string, path: string) =>

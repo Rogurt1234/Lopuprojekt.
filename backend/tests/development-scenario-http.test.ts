@@ -238,3 +238,60 @@ it('delays an actual HTTP read for three seconds within its extended budget', as
   await request(app).get('/api/v1/cities').set('X-Hommik-Scenario', 'slow').expect(200);
   expect(performance.now() - start).toBeGreaterThanOrEqual(2950);
 });
+it.each([
+  ['/markets/heatmap?universe=us', 'sectors'],
+  ['/markets/movers?universe=us', 'gainers'],
+  ['/markets/compare?symbols=AAPL,MSFT&range=1M', 'series'],
+])('empties the populated static collection %s in both representations', async (path, field) => {
+  const size = (body: Record<string, unknown>) => {
+    const value = body[field!] ?? body.items;
+    return Array.isArray(value)
+      ? value.length
+      : z.object({ items: z.array(z.unknown()) }).parse(value).items.length;
+  };
+  for (const accept of ['application/json', CANONICAL_JSON]) {
+    const original = await request(app)
+      .get('/api/v1' + path)
+      .set('Accept', accept)
+      .expect(200);
+    expect(size(accept === CANONICAL_JSON ? original.body.data : original.body)).toBeGreaterThan(0);
+    const empty = await request(app)
+      .get('/api/v1' + path)
+      .set('Accept', accept)
+      .set('X-Hommik-Scenario', 'empty')
+      .expect(200);
+    expect(size(accept === CANONICAL_JSON ? empty.body.data : empty.body)).toBe(0);
+  }
+});
+it('retains the declared ordinary search/what-if and savings schemas on static paths', async () => {
+  for (const path of [
+    '/markets/search?q=apple',
+    '/markets/whatif?symbol=AAPL&amount=1000&date=2025-01-02',
+    '/me/automations/savings',
+  ]) {
+    const contract = path.split('?')[0]!;
+    for (const accept of ['application/json', CANONICAL_JSON]) {
+      const response = await request(app)
+        .get('/api/v1' + path)
+        .set('Cookie', cookie)
+        .set('Accept', accept)
+        .set('X-Hommik-Scenario', 'empty')
+        .expect(200);
+      schema(contract, accept === CANONICAL_JSON).parse(response.body);
+    }
+  }
+});
+it('retains canonical validation details before empty simulation', async () => {
+  for (const path of [
+    '/electricity/forecast?days=8',
+    '/electricity/forecast/best-days?hours=1.1',
+  ]) {
+    const response = await request(app)
+      .get('/api/v1' + path)
+      .set('Accept', CANONICAL_JSON)
+      .set('X-Hommik-Scenario', 'empty')
+      .expect(400);
+    expect(response.body.error.code).toBe('VALIDATION_ERROR');
+    expect(response.body.error.details.length).toBeGreaterThan(0);
+  }
+});

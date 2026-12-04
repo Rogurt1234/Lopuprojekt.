@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-04T23:08:43.665Z",
+  "qualified": false,
+  "scenarios": [
+    {
+      "scenario": "empty",
+      "exitCode": 1,
+      "complete": true,
+      "passed": 790,
+      "failed": 24,
+      "report": "verification/audit-mock-scenarios-1796425591718-empty.json",
+      "log": "verification/audit-mock-scenarios-1796425591718-empty.log"
+    }
+  ],
+  "expected": [
+    "empty",
+    "stale",
+    "error-upstream",
+    "error-not-configured",
+    "slow",
+    "breaking-news",
+    "negative-prices",
+    "no-tomorrow-prices",
+    "offline-device",
+    "subscription-lapsed",
+    "night-mode"
+  ]
+}

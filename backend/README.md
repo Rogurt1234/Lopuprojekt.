@@ -280,6 +280,19 @@ See [DEMO.md](../DEMO.md) for limits, cleanup and repeated-run behavior.
 
 With the real server running against the same `.env`/database, run `npm run audit:api -- --label=after`. The script exercises every contract operation, including authenticated writes with its own temporary account, and validates responses against runtime Zod schemas. Reports go to `verification/audit-after.md` and `.json`. Outbound SMTP and Web Push must be disabled for the audit; their disabled behavior is explicitly reported. The script checks registry coverage and refuses mock mode. It deletes only its audit-owned account and related data.
 
+`npm run audit:scenarios` runs the separate isolated mock HTTP contract matrix.
+It owns a fresh hash-bound test database and loopback app, reseeds the actual
+demo producers for each of the eleven states, and checks native/canonical reads,
+selected-state mutations and typed/empty SSE. Ordinary setup reads supply real
+ids without counting as scenario coverage. Every published operation must have
+a passing probe carrying that selector. A failed state stops the run and leaves
+the complete matrix unqualified. Reports have unique timestamped names under
+`verification/`; only the new owned temporary database is removed. Use
+`-- --scenario=baseline` for ordinary mock parity, or `-- --scenario=empty` for
+one state. This test harness does not run live ingestion, physical devices or
+outbound mail/push. The default real audit keeps refusing fixtures; direct
+`--mode=mock` is accepted only inside the hash-bound test environment.
+
 `npm run audit:evidence` records feed health, provenance counts and actual cron-triggered JobRun rows. Admins can inspect `GET /api/v1/admin/feeds` and `/api/v1/admin/jobs`; verify their email, list it in `ADMIN_EMAILS`, then grant the role with `npm run admin:grant -- ADDRESS`. Each RSS attempt records its last success, last historical error, upstream newest date and number of first insertions in 24 hours. An old publication date alone does not mean ingestion is broken: compare upstream freshness and `lagging`. Cron news refresh forces a real fetch every ten minutes even when the on-demand cache is warm.
 
 `GET /api/v1/news` defaults to `sort=top`: independent outlet coverage squared, six-hour recency half-life, duplicate collapse, promotional/old re-emission penalties, at most two per category/topic in the top ten, three per source in the top twenty and two consecutive items per source. ERR language feeds and BBC feeds each count as one outlet for importance. Ranking considers the newest 2,000 candidates; similarity clustering examines 36 hours. Explicit category/topic filters waive their broad topic cap. Ranked pagination uses persisted 30-minute snapshots bound to filters and user; an expired/changed cursor returns 400 `CURSOR_EXPIRED`. Refresh from page one then. `sort=latest` retains strict publication/id pagination and chronological outlet coverage. Both modes apply stored source/category/keyword exclusions through `/me/news-filters` (GET/POST/DELETE). An existing article's publication date never advances when a feed re-emits it.

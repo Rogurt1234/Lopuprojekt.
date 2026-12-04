@@ -23,6 +23,14 @@ import { setTimeout as delay } from 'node:timers/promises';
 import { auditJsonShape } from './lib/audit-response.js';
 import { serverErrorCodeSchema } from '../src/api/conventions/error-catalog.js';
 import { localDate } from '../src/lib/time.js';
+import {
+  auditDevelopmentOptions,
+  auditScenarioExpectation,
+  auditScenarioSchema,
+} from './lib/audit-development.js';
+import { developmentPolicyForPath, developmentPolicy } from '../src/api/development-policy.js';
+import { CANONICAL_JSON, supportsCanonical } from '../src/api/conventions/representation.js';
+import { auditScenarioStream } from './lib/audit-scenario-stream.js';
 
 type Row = {
   endpoint: string;
@@ -34,16 +42,32 @@ type Row = {
   shape: boolean;
   pass: boolean;
   note: string;
+  scenario?: string;
+  representation?: 'native' | 'canonical';
+  controlled?: boolean;
 };
 const argument = (key: string, fallback: string) =>
   process.argv.find((value) => value.startsWith(`--${key}=`))?.slice(key.length + 3) ?? fallback;
 const base = argument('base', 'http://localhost:3001').replace(/\/$/, '');
 const label = argument('label', 'after');
+const { mode, scenario } = auditDevelopmentOptions(process.argv.slice(2), process.env);
 if (!/^[a-z0-9-]+$/.test(label)) throw new Error('Invalid report label');
 const cookies = new Map<string, string>(),
   ownedUsers: string[] = [],
   ids: Record<string, string> = {},
   rows: Row[] = [];
+const scenarioOperations = () =>
+  [
+    ...new Set(
+      rows
+        .filter((row) => row.controlled && row.pass)
+        .flatMap((row) => {
+          const [method, path] = row.endpoint.split(' ');
+          const policy = developmentPolicyForPath(method!, path!.split('?')[0]!);
+          return policy ? [policy.operation] : [];
+        }),
+    ),
+  ].sort();
 let auditComplete = false;
 let articleId = 'missing',
   city: unknown,
@@ -51,7 +75,7 @@ let articleId = 'missing',
 let lastWriteAt = 0;
 const password = randomBytes(24).toString('hex'),
   email = `audit-${randomBytes(8).toString('hex')}@hommik.invalid`;
-function inspect(body: unknown) {
+function inspect(body: unknown, canonical = false): Pick<Row, 'count' | 'newest' | 'stale'> {
   const arrays: unknown[][] = [],
     times: string[] = [];
   let stale: boolean | null = null;
@@ -60,7 +84,7 @@ function inspect(body: unknown) {
     if (['query', 'coverage', 'data'].includes(key)) return;
     if (Array.isArray(value)) {
       if (
-        depth === 1 &&
+        (depth === 1 || (canonical && depth === 2 && key === 'items')) &&
         [
           'items',
           'evaluations',
@@ -183,7 +207,9 @@ async function call(
   schema?: z.ZodType,
   note = '',
   extraHeaders: Record<string, string> = {},
+  controlled: 'native' | 'canonical' | null = null,
 ) {
+  const policy = developmentPolicyForPath(method, path.split('?')[0]!);
   if (!['GET', 'HEAD', 'OPTIONS'].includes(method)) {
     await delay(Math.max(0, 600 - (Date.now() - lastWriteAt)));
     lastWriteAt = Date.now();
@@ -203,6 +229,9 @@ async function call(
         ...(body !== undefined ? { 'Content-Type': 'application/json' } : {}),
         ...(cookies.size
           ? { Cookie: [...cookies].map(([key, value]) => `${key}=${value}`).join('; ') }
+          : {}),
+        ...(scenario && (method !== 'GET' || !policy?.scenarios.includes(scenario))
+          ? { 'X-Hommik-Scenario': scenario }
           : {}),
         ...extraHeaders,
       },
@@ -262,13 +291,33 @@ async function call(
               (path === '/metrics'
                 ? payload.includes('# TYPE hommik_sse_clients gauge')
                 : payload.includes('swagger'));
+      if (controlled && schema) valid = schema.safeParse(payload).success;
     }
   } catch (caught) {
     error = caught instanceof Error ? caught.message : 'Request failed';
   }
-  const details = inspect(payload);
+  const resource =
+    controlled === 'canonical'
+      ? z
+          .object({ data: z.unknown(), stale: z.boolean(), updatedAt: z.string() })
+          .safeParse(payload)
+      : null;
+  const details = inspect(
+    resource?.success ? resource.data.data : payload,
+    controlled === 'canonical',
+  );
+  if (resource?.success) {
+    details.stale = resource.data.stale;
+    details.newest ??= resource.data.updatedAt;
+  }
   const milliseconds = Math.round(performance.now() - started),
-    slowPreview = path.split('?')[0] === '/api/v1/onboarding/preview' && milliseconds >= 300;
+    slowPreview =
+      !controlled && path.split('?')[0] === '/api/v1/onboarding/preview' && milliseconds >= 300;
+  const slowStateFailed =
+    controlled &&
+    scenario === 'slow' &&
+    policy?.scenarios.includes(scenario) &&
+    milliseconds < 2950;
   rows.push({
     endpoint: `${method} ${path}`.replace(
       /([?&](?:token|code|secret|key|state|signature|sig)=)[^&\s]*/gi,
@@ -278,11 +327,62 @@ async function call(
     ...details,
     milliseconds,
     shape: valid,
-    pass: status === expected && valid && !slowPreview,
-    note: [note, error, ...(slowPreview ? ['Preview exceeds the 300 ms limit.'] : [])]
+    pass: status === expected && valid && !slowPreview && !slowStateFailed,
+    ...(scenario
+      ? {
+          scenario,
+          representation: controlled ?? ('native' as const),
+          controlled: Boolean(
+            controlled || method !== 'GET' || !policy?.scenarios.includes(scenario),
+          ),
+        }
+      : {}),
+    note: [
+      note,
+      error,
+      ...(slowPreview ? ['Preview exceeds the 300 ms limit.'] : []),
+      ...(slowStateFailed ? ['Scenario delay was shorter than three seconds.'] : []),
+    ]
       .filter(Boolean)
       .join(' '),
   });
+  if (mode === 'mock' && rows.length % 20 === 0)
+    console.log(
+      JSON.stringify({ completed: rows.length, endpoint: rows.at(-1)!.endpoint, status }),
+    );
+  if (scenario && !controlled && method === 'GET') {
+    const endpoint = endpoints.find(
+      (row) => developmentPolicy(row.method, row.path)?.operation === policy?.operation,
+    );
+    if (endpoint?.response && !endpoint.binary && !endpoint.stream) {
+      const expectedState =
+        status === expected ? auditScenarioExpectation(endpoint, scenario, expected) : expected;
+      for (const representation of [
+        'native',
+        ...(supportsCanonical(endpoint) ? (['canonical'] as const) : []),
+      ] as const)
+        await call(
+          method,
+          path,
+          undefined,
+          expectedState,
+          auditScenarioSchema(
+            endpoint,
+            scenario,
+            representation === 'canonical',
+            expectedState,
+            status,
+          ),
+          `Selected ${scenario} state; ${representation} response.`,
+          {
+            ...extraHeaders,
+            'X-Hommik-Scenario': scenario,
+            Accept: representation === 'canonical' ? CANONICAL_JSON : 'application/json',
+          },
+          representation,
+        );
+    }
+  }
   return payload;
 }
 const record = (value: unknown) => z.record(z.string(), z.unknown()).parse(value);
@@ -363,10 +463,23 @@ async function auditStream(cursor?: string, authenticated = false) {
     pass: status === 200 && shape,
     note,
   });
+  if (scenario)
+    rows.push(
+      await auditScenarioStream(
+        base,
+        scenario,
+        authenticated
+          ? [...cookies].map(([key, value]) => `${key}=${value}`).join('; ')
+          : undefined,
+      ),
+    );
   return id;
 }
 try {
-  if (config.MOCK_MODE || (await db.apiCache.findUnique({ where: { key: 'system:fixtures' } })))
+  if (
+    mode === 'real' &&
+    (config.MOCK_MODE || (await db.apiCache.findUnique({ where: { key: 'system:fixtures' } })))
+  )
     throw new Error('Audit refuses a fixture-backed database. Use the real server/environment.');
   if (config.VAPID_PRIVATE_KEY || config.SMTP_HOST)
     throw new Error(
@@ -379,10 +492,12 @@ try {
       undefined,
       200,
       healthSchema,
-      'Real server; provenance checked in local database',
+      mode === 'real'
+        ? 'Real server; provenance checked in local database'
+        : 'Explicit isolated mock contract audit.',
     ),
   );
-  if (health.mode !== 'real') throw new Error('Audit refuses a mock server.');
+  if (health.mode !== mode) throw new Error('Audit/server mode mismatch.');
   await call('GET', '/api/v1/health', undefined, 200, healthSchema);
   await call(
     'GET',
@@ -399,7 +514,7 @@ try {
   await call('GET', '/api/v1/map/world.pmtiles', undefined, 200);
   await call('GET', '/api/v1/map/tiles/0/0/0.mvt', undefined, 200);
   city = dashboard.city;
-  for (const now of ['2000-12-24T07:30:00+02:00', 'invalid'])
+  for (const now of mode === 'real' ? ['2000-12-24T07:30:00+02:00', 'invalid'] : [])
     await call(
       'GET',
       '/api/v1/nameday',
@@ -413,11 +528,11 @@ try {
     'GET',
     '/api/v1/demo/catalog',
     undefined,
-    404,
+    mode === 'mock' && config.DEMO_MODE ? 401 : 404,
     undefined,
     'Demo previews require their explicit isolated runtime; real and ordinary mock servers do not expose them.',
   );
-  for (const scenario of ['empty', 'error-upstream', 'invalid'])
+  for (const scenario of mode === 'real' ? ['empty', 'error-upstream', 'invalid'] : [])
     await call(
       'GET',
       '/api/v1/cities',
@@ -427,6 +542,17 @@ try {
       `Real mode must ignore development scenario ${scenario}.`,
       { 'X-Hommik-Scenario': scenario },
     );
+  if (mode === 'mock' && config.DEMO_MODE) {
+    await call(
+      'POST',
+      '/api/v1/auth/login',
+      { email: 'mari@hommik.example', password: 'Hommik-demo-2026!' },
+      200,
+      responseFor('post', '/auth/login'),
+    );
+    await call('GET', '/api/v1/demo/catalog', undefined, 200, responseFor('get', '/demo/catalog'));
+    await call('POST', '/api/v1/auth/logout', undefined, 204);
+  }
   for (const path of [
     '/capabilities?pageSize=200',
     '/news/sources',
@@ -864,6 +990,27 @@ try {
     throw new Error(
       `Audit omitted contract operations: ${missing.map((item) => item.method + ' ' + item.path).join(', ')}`,
     );
+  if (scenario) {
+    const covered = new Set(scenarioOperations());
+    for (const [path, methods] of Object.entries(openApiDocument().paths))
+      for (const method of Object.keys(methods).filter((value) =>
+        ['get', 'post', 'put', 'patch', 'delete', 'head', 'options'].includes(value),
+      )) {
+        const key = method.toUpperCase() + ' ' + path;
+        if (!covered.has(key))
+          rows.push({
+            endpoint: 'COVERAGE ' + key,
+            status: 0,
+            count: null,
+            newest: null,
+            stale: null,
+            milliseconds: 0,
+            shape: false,
+            pass: false,
+            note: 'No passing actual HTTP probe carried the selected scenario for this operation.',
+          });
+      }
+  }
   auditComplete = true;
 } finally {
   if (ownedUsers.length) {
@@ -894,7 +1041,9 @@ try {
   const summary = {
     date: new Date().toISOString(),
     base,
-    mode: 'real',
+    mode,
+    ...(scenario ? { scenario } : {}),
+    ...(scenario ? { scenarioOperations: scenarioOperations() } : {}),
     complete: auditComplete,
     contractOperations: Object.values(openApiDocument().paths).reduce(
       (count, methods) =>
@@ -911,7 +1060,7 @@ try {
   await writeFile(`verification/audit-${label}.json`, JSON.stringify(summary, null, 2) + '\n');
   await writeFile(
     `verification/audit-${label}.md`,
-    `# Real backend endpoint audit (${label})\n\n${table}\n\nPassed ${summary.passed}/${rows.length}. Disabled outbound push and absent notification checks are explicitly labeled expected errors.\n`,
+    `# ${mode === 'real' ? 'Real' : 'Isolated mock'} backend endpoint audit (${label})\n\n${table}\n\nPassed ${summary.passed}/${rows.length}. Disabled outbound push and absent notification checks are explicitly labeled expected errors.\n`,
   );
   console.log(table);
   console.log(`Passed ${summary.passed}/${rows.length}`);

@@ -28,6 +28,7 @@
     "docs:generate": "tsx scripts/write-api-examples.ts",
     "jobs": "tsx src/jobs/run.ts",
     "audit:api": "tsx scripts/audit.ts",
+    "audit:scenarios": "node scripts/scenario-audit.mjs",
     "audit:evidence": "tsx scripts/audit-evidence.ts",
     "ranking:evaluate": "tsx scripts/ranking-evaluate.ts",
     "test:devices": "npm --prefix ../device test",

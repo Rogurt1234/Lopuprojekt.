@@ -1,5 +1,6 @@
 import { db } from '../src/db/client.js';
 import { visibleEventWhere } from '../src/services/admin/curation.js';
+import { config } from '../src/config.js';
 type Invoke = (
   method: string,
   path: string,
@@ -15,7 +16,10 @@ export async function auditNarration(
   headers: Record<string, string>,
 ) {
   const event = await db.worldEvent.findFirst({
-      where: { ...visibleEventWhere(), story: { articles: { some: { origin: 'real' } } } },
+      where: {
+        ...visibleEventWhere(),
+        story: { articles: { some: { origin: config.MOCK_MODE ? 'fixture' : 'real' } } },
+      },
       orderBy: { updatedAt: 'desc' },
       select: { id: true },
     }),
@@ -57,8 +61,10 @@ export async function auditNarration(
     '/narration/audio/' + '0'.repeat(64),
     '/narration/audio/:id',
     undefined,
-    503,
+    config.MOCK_MODE ? 404 : 503,
     undefined,
-    'Explicit permission/configuration guard, not a fake audio success. Binary success is separately validated with genuine self-authored test-synthesis WAVs.',
+    config.MOCK_MODE
+      ? 'An unknown fixture audio id must return NARRATION_NOT_FOUND.'
+      : 'Explicit permission/configuration guard, not a fake audio success. Binary success is separately validated with genuine self-authored test-synthesis WAVs.',
   );
 }

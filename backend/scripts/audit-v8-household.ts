@@ -68,9 +68,11 @@ export async function auditHouseholds({
       base + '/invites',
       templ + '/invites',
       { email: 'unreachable-' + randomBytes(8).toString('hex') + '@hommik.invalid' },
-      verified.emailVerified ? 503 : 403,
+      verified.emailVerified ? (config.MOCK_MODE ? 202 : 503) : 403,
       undefined,
-      'Configuration guard only; outbound household email is not qualified by this audit.',
+      config.MOCK_MODE
+        ? 'Mock-only queued invitation; no external email delivery.'
+        : 'Configuration guard only; outbound household email is not qualified by this audit.',
     );
     await invoke(
       'DELETE',

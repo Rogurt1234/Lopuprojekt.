@@ -56,6 +56,7 @@ export const exportKinds = [
   'emailSuppressions',
   'pushPreferences',
   'pushDeliveries',
+  'releaseAcknowledgements',
 ] as const;
 export type ExportKind = (typeof exportKinds)[number];
 export const exportExclusions = [
@@ -68,7 +69,7 @@ export const exportExclusions = [
 ] as const;
 export const additionalExportSchema = z
   .object({
-    schemaVersion: z.literal(17),
+    schemaVersion: z.literal(19),
     records: z
       .array(z.object({ kind: z.enum(exportKinds), items: z.array(z.unknown()) }).strict())
       .length(exportKinds.length)

@@ -313,6 +313,14 @@
           "reason": null,
           "matchedScope": null,
           "revision": null
+        },
+        {
+          "key": "device.release-notes",
+          "enabled": true,
+          "available": true,
+          "reason": null,
+          "matchedScope": null,
+          "revision": null
         }
       ],
       "environment": "development",
@@ -619,6 +627,14 @@
         },
         {
           "key": "data.experiments",
+          "enabled": true,
+          "available": true,
+          "reason": null,
+          "matchedScope": null,
+          "revision": null
+        },
+        {
+          "key": "device.release-notes",
           "enabled": true,
           "available": true,
           "reason": null,

@@ -1,4 +1,19 @@
 export const ADMIN_ERROR_TEXT: Record<string, readonly [string, string, string]> = {
+  RELEASE_NOT_FOUND: [
+    'Muudatusteateid ei leitud.',
+    'Release notes not found.',
+    'Заметки об обновлении не найдены.',
+  ],
+  RELEASE_CONFLICT: [
+    'Selle versiooni muudatusteated on juba avaldatud.',
+    'Notes already exist for this version and channel.',
+    'Заметки для этой версии и канала уже существуют.',
+  ],
+  RELEASE_MISMATCH: [
+    'Muudatusteated on teise versiooni või kanali jaoks.',
+    'These notes belong to another runtime version or channel.',
+    'Эти заметки относятся к другой версии или каналу.',
+  ],
   EXPERIMENT_NOT_FOUND: ['Katset ei leitud.', 'Experiment not found.', 'Эксперимент не найден.'],
   EXPERIMENT_CONFLICT: [
     'Katse muutus või selle olek kattub teise katsega.',

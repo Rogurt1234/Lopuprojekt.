@@ -1,5 +1,7 @@
 # Security review and operations
 
+Release notes (v19): audited publication requires a current verified administrator under the account-administration lock. Immutable canonical version/channel notes contain bounded plain text and no artifact URL or executable content. Private offers and acknowledgements recheck current owner/generation transactionally; old views cannot dismiss a new owner's notes. Runtime versions and displayed acknowledgements are client assertions, not attestation. The local agent requires its existing local authentication/origin checks, a previously offered note, captured generation and independent guard confirmation before acknowledgement. It never uses an offline private offer or turns a note into an OTA instruction.
+
 ## V17 Web Push
 
 Every category starts off independently of browser permission. Only persisted requester-owned notifications enqueue, and leased workers recheck account/read/consent/flag/subscription revision/expiry before provider work. Refresh/revoke/opt-out fences late acknowledgements. Quiet-hour deferrals are marked separately from retry backoff; changing any preference cannot bypass Retry-After. Shared provider cooldowns contain only timestamps and do not consume network attempts. Ordinary expired recipients/quota responses do not open the outage circuit, and circuit error fingerprints use a provider origin rather than a private subscription path.

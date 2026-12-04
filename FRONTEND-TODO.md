@@ -1,5 +1,7 @@
 # Hommik v19 frontend work
 
+Current compatibility: contract19, portable export19/57 groups, digest10 and agent7.2.5. Older sections below record earlier feature iterations. Backend Phase1 passed its full tests, E2E and real audit; the UI work listed here remains with the frontend owner.
+
 ## Release notes — Phase1.9, P1
 
 - Public “Mis on uut” page: paginate GET `/releases?since=&channel=&version=`. Render authored et/en/ru title/bullets as plain text, publication time and stale state. This is separate from OTA download/install controls. Admin authoring uses POST `/admin/releases`; version/channel/content are immutable, with audited duplicate conflicts.

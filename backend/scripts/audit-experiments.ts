@@ -17,6 +17,7 @@ export async function auditExperiments(
   headers: Record<string, string>,
 ) {
   let id: string | undefined;
+  const key = 'audit-' + randomUUID();
   try {
     await invoke('GET', '/admin/experiments');
     const created = await invoke(
@@ -25,7 +26,7 @@ export async function auditExperiments(
       '/admin/experiments',
       {
         ...fixture.input,
-        key: 'audit-' + randomUUID(),
+        key,
         startsAt: new Date().toISOString(),
         endsAt: new Date(Date.now() + 86400000).toISOString(),
       },
@@ -74,7 +75,7 @@ export async function auditExperiments(
       await db.apiCache.deleteMany({
         where: { key: { startsWith: 'experiments:results:real:' + id + ':' } },
       });
-      await db.experiment.deleteMany({ where: { id } });
     }
+    await db.experiment.deleteMany({ where: { origin: 'real', key } });
   }
 }

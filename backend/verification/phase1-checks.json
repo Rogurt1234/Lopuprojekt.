@@ -1,0 +1,124 @@
+{
+  "capturedAt": "2026-12-04T03:34:20.418Z",
+  "accepted": {
+    "sqlite": {
+      "passed": 1187,
+      "skipped": 2,
+      "passedFiles": 105,
+      "skippedFiles": 1,
+      "seconds": 932.69
+    },
+    "postgresql": {
+      "passed": 1188,
+      "skipped": 1,
+      "passedFiles": 105,
+      "skippedFiles": 1,
+      "seconds": 774.56,
+      "overlapsSqlite": true
+    },
+    "device": {
+      "passed": 58,
+      "checkedFiles": 62,
+      "hardwareCommands": 0
+    },
+    "forecast": {
+      "passed": 19,
+      "ruffCheck": true,
+      "ruffFormatFiles": 17,
+      "deprecationWarnings": 1
+    },
+    "launcher": {
+      "passed": 9
+    },
+    "e2e": {
+      "passed": 4,
+      "frontend": {
+        "source": "current owner working tree, copied without edits",
+        "files": 162,
+        "sha256": "9b762b5e9a1fc0a1cef92b673d197fbb8f3365f65c28b551d11033a823f00b03"
+      },
+      "fontServingErrors": 0
+    },
+    "audit": {
+      "passed": 366,
+      "rows": 366,
+      "operations": 307,
+      "unexpected500": 0
+    },
+    "localizedCodes": 228,
+    "featureKeys": 39,
+    "portableExport": {
+      "schemaVersion": 19,
+      "groups": 57
+    },
+    "curlExamples": {
+      "syntaxPassed": 307,
+      "argvPassed": 307,
+      "jsonBodies": 98,
+      "originHeaders": 186,
+      "networkRequests": 0
+    }
+  },
+  "evidence": [
+    {
+      "file": "verification/v19-first-tests.log.gz",
+      "sha256": "916829571e282ef3ee5daa5f1dee38df4ef35300df872bcc913af4f6a08384e2"
+    },
+    {
+      "file": "verification/v19-fixed-tests.log.gz",
+      "sha256": "f2dab037513f29953821e6f35d6ecc37bf7c5463c850a516d10d23b3049b0024"
+    },
+    {
+      "file": "verification/phase1-full-sqlite.log.gz",
+      "sha256": "2fb660041905fec71af46771dcf8da50ea6fa17ab606f020b81651f678323c24"
+    },
+    {
+      "file": "verification/phase1-full-postgresql.log.gz",
+      "sha256": "be9f2df17cd775af6ea84ea0a2ae4a8bb470d2a8ea20a5ba01d938098e8c036d"
+    },
+    {
+      "file": "verification/phase1-e2e.log.gz",
+      "sha256": "83423d7a3b203b756ceb4e1c07e4ab337034f9719da5de773ec97f96795e5d67"
+    },
+    {
+      "file": "verification/phase1-audit.log.gz",
+      "sha256": "d8a18ec7861a2c331eb437dd2d0a1b77c30235e803f0f8765c5e1acf5a40a527"
+    }
+  ],
+  "manifest": {
+    "capturedAt": "2026-12-04T03:32:43.534Z",
+    "runtimeAndTests": [
+      {
+        "name": "backend/src",
+        "files": 383,
+        "sha256": "6942bc5b42e893791da6a87ce8246c5e337a95153409433e42f9a8c763d09f69",
+        "matchesE2eCopy": true
+      },
+      {
+        "name": "backend/tests",
+        "files": 122,
+        "sha256": "cd135a4112760df4374a820c08aaa8b10767b7ce2b8b8c7337ca56c0b361c755",
+        "matchesE2eCopy": true
+      },
+      {
+        "name": "device/agent",
+        "files": 18,
+        "sha256": "f3d4285aac47fd18f16753ca516d542b75b8d1d395cfe244bad9d673666e88f5",
+        "matchesE2eCopy": true
+      },
+      {
+        "name": "device/guard",
+        "files": 1,
+        "sha256": "34e5d8f73518054300cf4b6c256efc6ea8b7335c7a29e51b8d598cd76e7fe53c",
+        "matchesE2eCopy": true
+      }
+    ],
+    "frontend": {
+      "source": "current owner working tree, copied without edits",
+      "files": 162,
+      "sha256": "9b762b5e9a1fc0a1cef92b673d197fbb8f3365f65c28b551d11033a823f00b03",
+      "currentSourceMatches": true
+    },
+    "note": "Runtime/tests/device sources match the E2E snapshot. Documentation and audit tooling were adjusted separately during the gate."
+  }
+}

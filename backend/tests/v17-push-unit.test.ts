@@ -32,8 +32,8 @@ it('validates all new/changed fixture shapes and the current portable export', (
     if (value && typeof value === 'object') {
       if ('schemaVersion' in value && 'records' in value) {
         const d = additionalExportSchema.parse(value);
-        expect(d.schemaVersion).toBe(17);
-        expect(d.records).toHaveLength(56);
+        expect(d.schemaVersion).toBe(19);
+        expect(d.records).toHaveLength(57);
       }
       Object.values(value).forEach(scan);
     }

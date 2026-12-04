@@ -1,0 +1,938 @@
+{
+    "capturedAt":  "2026-12-04T03:06:35.5429525Z",
+    "operation":  "Reversible NTFS compression only; every file remains in place and every SHA-256 verified before/after",
+    "boundary":  "C:\\Users\\radev\\OneDrive\\vsc projects\\project\\backend\\node_modules\\.prisma",
+    "excluded":  "Active/current SQLite39 and preceding SQLite38; current PostgreSQL38; all eight rejected deletion targets for migrations30-33; all application data and PostgreSQL tools/archives",
+    "freeBefore":  271253504,
+    "freeAfter":  393105408,
+    "directories":  [
+                        {
+                            "name":  "hommik-sqlite-604adbf070650548",
+                            "files":  27,
+                            "logicalBytes":  33536354,
+                            "allSha256Unchanged":  true,
+                            "hashes":  [
+                                           {
+                                               "file":  "client.d.ts",
+                                               "sha256":  "D5EB5865D4CBAA9985CC3CFB920B230CDCF3363F1E70903A08DC4BAAB80B0CE1"
+                                           },
+                                           {
+                                               "file":  "client.js",
+                                               "sha256":  "7FB2958626FF9BD585EC82AF0935A4F71E852A183A0345145B828E2A9C1FD44A"
+                                           },
+                                           {
+                                               "file":  "default.d.ts",
+                                               "sha256":  "D5EB5865D4CBAA9985CC3CFB920B230CDCF3363F1E70903A08DC4BAAB80B0CE1"
+                                           },
+                                           {
+                                               "file":  "default.js",
+                                               "sha256":  "773F2836A698A5FE850CF320D1F849CA04E620E9B47F05816683260CBA2B8B1C"
+                                           },
+                                           {
+                                               "file":  "edge.d.ts",
+                                               "sha256":  "7378DD41401BA1ACFF435B9C317A5B919A3D38479ED3DBD4A25C8B4FD623A224"
+                                           },
+                                           {
+                                               "file":  "edge.js",
+                                               "sha256":  "E3E43FF8A9835BC0A78CC296469A9CEBE5149A700B604A648A8F6C6C73B22570"
+                                           },
+                                           {
+                                               "file":  "index-browser.js",
+                                               "sha256":  "4A1337964818881A74805F207FB587CB811106ACDD97D8C59060034762993EB9"
+                                           },
+                                           {
+                                               "file":  "index.d.ts",
+                                               "sha256":  "0A9085DD5A6510BC5F232C55151285ED417C9255ED941551C844320D5BB14339"
+                                           },
+                                           {
+                                               "file":  "index.js",
+                                               "sha256":  "7A3C325E8CB05974F738358B05B21CBC9CFE96FD57F88A27F4AD9EE50535F498"
+                                           },
+                                           {
+                                               "file":  "package.json",
+                                               "sha256":  "DAAE8BF195CED16408396D4A4CC57D350291916479F89144D0473B287293030D"
+                                           },
+                                           {
+                                               "file":  "query_engine-windows.dll.node",
+                                               "sha256":  "5064F5F630D46A0849E323CCE69C5F46C5EA3C0C6FF284DEB46560F740897C13"
+                                           },
+                                           {
+                                               "file":  "query_engine_bg.js",
+                                               "sha256":  "7BEB67F0D750A1CB5277BA06910F114A96F19545C0BED82A03F01DFD9DE10D26"
+                                           },
+                                           {
+                                               "file":  "query_engine_bg.wasm",
+                                               "sha256":  "7EC8CD57E69E5E061C71ACCB0AE4EA5A258B074E51DA112C6D871D398E259EBA"
+                                           },
+                                           {
+                                               "file":  "schema.prisma",
+                                               "sha256":  "E7FC034637B46B051FB342A495B01517AF4A3563AB7DBD6EC3FF66203A56A68C"
+                                           },
+                                           {
+                                               "file":  "wasm-edge-light-loader.mjs",
+                                               "sha256":  "48311A316DAAB3B1C21DD227B7277D03436A7D10D78B19B3B625CD25FFA1674B"
+                                           },
+                                           {
+                                               "file":  "wasm-worker-loader.mjs",
+                                               "sha256":  "48B4F73D61FE341EA5B59F09059F730DFB600249985A64F0456508DD4C81B01B"
+                                           },
+                                           {
+                                               "file":  "wasm.d.ts",
+                                               "sha256":  "7378DD41401BA1ACFF435B9C317A5B919A3D38479ED3DBD4A25C8B4FD623A224"
+                                           },
+                                           {
+                                               "file":  "wasm.js",
+                                               "sha256":  "15C607E40054974BD3CD522915D4F4E035051B2D11A438DE281B649E46DAE004"
+                                           },
+                                           {
+                                               "file":  "runtime\\edge-esm.js",
+                                               "sha256":  "220E2E7AB5A6226188AF9F4EDB5135B377CE93ED4FE889DC092728660EAA2618"
+                                           },
+                                           {
+                                               "file":  "runtime\\edge.js",
+                                               "sha256":  "F1BE4A7B0F31230E9FFCDD01965E512930C3836580232BC0ED2A200F0278C76E"
+                                           },
+                                           {
+                                               "file":  "runtime\\index-browser.d.ts",
+                                               "sha256":  "556CA4C51DF0DD6BDC52F3423A65108B044841195FED9B36BC4384849291E850"
+                                           },
+                                           {
+                                               "file":  "runtime\\index-browser.js",
+                                               "sha256":  "1EBB5EFFBF49AE68F1CE58A13D6263212AB3F8F2F262A4D8A1D4322CA5C56A0A"
+                                           },
+                                           {
+                                               "file":  "runtime\\library.d.ts",
+                                               "sha256":  "B845876DE475C230A1E012150DB8D2C2A62BD6835A93E8CD23EBB10F7DE16266"
+                                           },
+                                           {
+                                               "file":  "runtime\\library.js",
+                                               "sha256":  "DE43018998DC344B687837C47F07257B1DA0A502ADACFB164AF84BA47C47F147"
+                                           },
+                                           {
+                                               "file":  "runtime\\react-native.js",
+                                               "sha256":  "6144CCD35957D8B6EDD372D510FDCE4B7908DF177690ED538AAE923E51CF91E0"
+                                           },
+                                           {
+                                               "file":  "runtime\\wasm-compiler-edge.js",
+                                               "sha256":  "3F8CB4FB199606CC37F1EC27E8D9E4D24992003396FD4CA59652C306B7E6816A"
+                                           },
+                                           {
+                                               "file":  "runtime\\wasm-engine-edge.js",
+                                               "sha256":  "7381964DEC15D2603385602A475A36666855D856EEB303D177888C48D9A0467B"
+                                           }
+                                       ]
+                        },
+                        {
+                            "name":  "hommik-sqlite-6efa38ebd36f4ba5",
+                            "files":  27,
+                            "logicalBytes":  33916816,
+                            "allSha256Unchanged":  true,
+                            "hashes":  [
+                                           {
+                                               "file":  "client.d.ts",
+                                               "sha256":  "D5EB5865D4CBAA9985CC3CFB920B230CDCF3363F1E70903A08DC4BAAB80B0CE1"
+                                           },
+                                           {
+                                               "file":  "client.js",
+                                               "sha256":  "7FB2958626FF9BD585EC82AF0935A4F71E852A183A0345145B828E2A9C1FD44A"
+                                           },
+                                           {
+                                               "file":  "default.d.ts",
+                                               "sha256":  "D5EB5865D4CBAA9985CC3CFB920B230CDCF3363F1E70903A08DC4BAAB80B0CE1"
+                                           },
+                                           {
+                                               "file":  "default.js",
+                                               "sha256":  "773F2836A698A5FE850CF320D1F849CA04E620E9B47F05816683260CBA2B8B1C"
+                                           },
+                                           {
+                                               "file":  "edge.d.ts",
+                                               "sha256":  "7378DD41401BA1ACFF435B9C317A5B919A3D38479ED3DBD4A25C8B4FD623A224"
+                                           },
+                                           {
+                                               "file":  "edge.js",
+                                               "sha256":  "60C6A4A00AAC47D708427A3CD4DBC9AD51E16B6D92E900E0022CBA083690B2C8"
+                                           },
+                                           {
+                                               "file":  "index-browser.js",
+                                               "sha256":  "28C9718B6BA905FC7F1BD217319333202DD8868C15E7BB8E005D1CC5E2CF1685"
+                                           },
+                                           {
+                                               "file":  "index.d.ts",
+                                               "sha256":  "4A37C7C0504C2A8D057C944BD7572602A2542F32F4944FB0C5054F9C4A8686FC"
+                                           },
+                                           {
+                                               "file":  "index.js",
+                                               "sha256":  "E7424B3D51B0A0D0731033CD7677F3D7355CD6B1FE4AF40B08B6DE57BD32A23F"
+                                           },
+                                           {
+                                               "file":  "package.json",
+                                               "sha256":  "75E8D9E266074626A372CEB4ECD0761981356BB53789E2AC9111B5395B89FE3D"
+                                           },
+                                           {
+                                               "file":  "query_engine-windows.dll.node",
+                                               "sha256":  "5064F5F630D46A0849E323CCE69C5F46C5EA3C0C6FF284DEB46560F740897C13"
+                                           },
+                                           {
+                                               "file":  "query_engine_bg.js",
+                                               "sha256":  "7BEB67F0D750A1CB5277BA06910F114A96F19545C0BED82A03F01DFD9DE10D26"
+                                           },
+                                           {
+                                               "file":  "query_engine_bg.wasm",
+                                               "sha256":  "7EC8CD57E69E5E061C71ACCB0AE4EA5A258B074E51DA112C6D871D398E259EBA"
+                                           },
+                                           {
+                                               "file":  "schema.prisma",
+                                               "sha256":  "320DC581671A2F8DCC614676169065B3CB68E41D90966CD7F17C1CF72AF00D0F"
+                                           },
+                                           {
+                                               "file":  "wasm-edge-light-loader.mjs",
+                                               "sha256":  "48311A316DAAB3B1C21DD227B7277D03436A7D10D78B19B3B625CD25FFA1674B"
+                                           },
+                                           {
+                                               "file":  "wasm-worker-loader.mjs",
+                                               "sha256":  "48B4F73D61FE341EA5B59F09059F730DFB600249985A64F0456508DD4C81B01B"
+                                           },
+                                           {
+                                               "file":  "wasm.d.ts",
+                                               "sha256":  "7378DD41401BA1ACFF435B9C317A5B919A3D38479ED3DBD4A25C8B4FD623A224"
+                                           },
+                                           {
+                                               "file":  "wasm.js",
+                                               "sha256":  "619BD769E6195CB2BF069574662E8DD16973AE55FE68B9F4471A908F7331F874"
+                                           },
+                                           {
+                                               "file":  "runtime\\edge-esm.js",
+                                               "sha256":  "220E2E7AB5A6226188AF9F4EDB5135B377CE93ED4FE889DC092728660EAA2618"
+                                           },
+                                           {
+                                               "file":  "runtime\\edge.js",
+                                               "sha256":  "F1BE4A7B0F31230E9FFCDD01965E512930C3836580232BC0ED2A200F0278C76E"
+                                           },
+                                           {
+                                               "file":  "runtime\\index-browser.d.ts",
+                                               "sha256":  "556CA4C51DF0DD6BDC52F3423A65108B044841195FED9B36BC4384849291E850"
+                                           },
+                                           {
+                                               "file":  "runtime\\index-browser.js",
+                                               "sha256":  "1EBB5EFFBF49AE68F1CE58A13D6263212AB3F8F2F262A4D8A1D4322CA5C56A0A"
+                                           },
+                                           {
+                                               "file":  "runtime\\library.d.ts",
+                                               "sha256":  "B845876DE475C230A1E012150DB8D2C2A62BD6835A93E8CD23EBB10F7DE16266"
+                                           },
+                                           {
+                                               "file":  "runtime\\library.js",
+                                               "sha256":  "DE43018998DC344B687837C47F07257B1DA0A502ADACFB164AF84BA47C47F147"
+                                           },
+                                           {
+                                               "file":  "runtime\\react-native.js",
+                                               "sha256":  "6144CCD35957D8B6EDD372D510FDCE4B7908DF177690ED538AAE923E51CF91E0"
+                                           },
+                                           {
+                                               "file":  "runtime\\wasm-compiler-edge.js",
+                                               "sha256":  "3F8CB4FB199606CC37F1EC27E8D9E4D24992003396FD4CA59652C306B7E6816A"
+                                           },
+                                           {
+                                               "file":  "runtime\\wasm-engine-edge.js",
+                                               "sha256":  "7381964DEC15D2603385602A475A36666855D856EEB303D177888C48D9A0467B"
+                                           }
+                                       ]
+                        },
+                        {
+                            "name":  "hommik-sqlite-48ae934d1cf39f04",
+                            "files":  27,
+                            "logicalBytes":  34126791,
+                            "allSha256Unchanged":  true,
+                            "hashes":  [
+                                           {
+                                               "file":  "client.d.ts",
+                                               "sha256":  "D5EB5865D4CBAA9985CC3CFB920B230CDCF3363F1E70903A08DC4BAAB80B0CE1"
+                                           },
+                                           {
+                                               "file":  "client.js",
+                                               "sha256":  "7FB2958626FF9BD585EC82AF0935A4F71E852A183A0345145B828E2A9C1FD44A"
+                                           },
+                                           {
+                                               "file":  "default.d.ts",
+                                               "sha256":  "D5EB5865D4CBAA9985CC3CFB920B230CDCF3363F1E70903A08DC4BAAB80B0CE1"
+                                           },
+                                           {
+                                               "file":  "default.js",
+                                               "sha256":  "773F2836A698A5FE850CF320D1F849CA04E620E9B47F05816683260CBA2B8B1C"
+                                           },
+                                           {
+                                               "file":  "edge.d.ts",
+                                               "sha256":  "7378DD41401BA1ACFF435B9C317A5B919A3D38479ED3DBD4A25C8B4FD623A224"
+                                           },
+                                           {
+                                               "file":  "edge.js",
+                                               "sha256":  "548798AE81B97E924CA4EF58B2E63BDAB0C3789DFFE4120458B089E24A6628FC"
+                                           },
+                                           {
+                                               "file":  "index-browser.js",
+                                               "sha256":  "B50EB12DC465A734C06D05AB7B89A4745439C200453E8305AFE591A08CC952C9"
+                                           },
+                                           {
+                                               "file":  "index.d.ts",
+                                               "sha256":  "809FCC1060DC0F150A17AB3E795EF1F42D016CF8067CB487B308B53C632C5B59"
+                                           },
+                                           {
+                                               "file":  "index.js",
+                                               "sha256":  "9DDDFF289E70CD3B641B295B5EE27A8B0D562AA1353C4368F0CA3131FE30F0D4"
+                                           },
+                                           {
+                                               "file":  "package.json",
+                                               "sha256":  "450BDBD7D928DF58733A9AAA1A3666BF32E15B359789CF6C004DB9E1311CAEEF"
+                                           },
+                                           {
+                                               "file":  "query_engine-windows.dll.node",
+                                               "sha256":  "5064F5F630D46A0849E323CCE69C5F46C5EA3C0C6FF284DEB46560F740897C13"
+                                           },
+                                           {
+                                               "file":  "query_engine_bg.js",
+                                               "sha256":  "7BEB67F0D750A1CB5277BA06910F114A96F19545C0BED82A03F01DFD9DE10D26"
+                                           },
+                                           {
+                                               "file":  "query_engine_bg.wasm",
+                                               "sha256":  "7EC8CD57E69E5E061C71ACCB0AE4EA5A258B074E51DA112C6D871D398E259EBA"
+                                           },
+                                           {
+                                               "file":  "schema.prisma",
+                                               "sha256":  "520A3EFCA66FFDA4E9A21E31C3006E781A127B1F0B1ADC80504261689E984E7A"
+                                           },
+                                           {
+                                               "file":  "wasm-edge-light-loader.mjs",
+                                               "sha256":  "48311A316DAAB3B1C21DD227B7277D03436A7D10D78B19B3B625CD25FFA1674B"
+                                           },
+                                           {
+                                               "file":  "wasm-worker-loader.mjs",
+                                               "sha256":  "48B4F73D61FE341EA5B59F09059F730DFB600249985A64F0456508DD4C81B01B"
+                                           },
+                                           {
+                                               "file":  "wasm.d.ts",
+                                               "sha256":  "7378DD41401BA1ACFF435B9C317A5B919A3D38479ED3DBD4A25C8B4FD623A224"
+                                           },
+                                           {
+                                               "file":  "wasm.js",
+                                               "sha256":  "A9770C53B417E6ED4A8C11CAD1343A73F4F42BE0D9EE0C9B03232DB9ECA8DDC5"
+                                           },
+                                           {
+                                               "file":  "runtime\\edge-esm.js",
+                                               "sha256":  "220E2E7AB5A6226188AF9F4EDB5135B377CE93ED4FE889DC092728660EAA2618"
+                                           },
+                                           {
+                                               "file":  "runtime\\edge.js",
+                                               "sha256":  "F1BE4A7B0F31230E9FFCDD01965E512930C3836580232BC0ED2A200F0278C76E"
+                                           },
+                                           {
+                                               "file":  "runtime\\index-browser.d.ts",
+                                               "sha256":  "556CA4C51DF0DD6BDC52F3423A65108B044841195FED9B36BC4384849291E850"
+                                           },
+                                           {
+                                               "file":  "runtime\\index-browser.js",
+                                               "sha256":  "1EBB5EFFBF49AE68F1CE58A13D6263212AB3F8F2F262A4D8A1D4322CA5C56A0A"
+                                           },
+                                           {
+                                               "file":  "runtime\\library.d.ts",
+                                               "sha256":  "B845876DE475C230A1E012150DB8D2C2A62BD6835A93E8CD23EBB10F7DE16266"
+                                           },
+                                           {
+                                               "file":  "runtime\\library.js",
+                                               "sha256":  "DE43018998DC344B687837C47F07257B1DA0A502ADACFB164AF84BA47C47F147"
+                                           },
+                                           {
+                                               "file":  "runtime\\react-native.js",
+                                               "sha256":  "6144CCD35957D8B6EDD372D510FDCE4B7908DF177690ED538AAE923E51CF91E0"
+                                           },
+                                           {
+                                               "file":  "runtime\\wasm-compiler-edge.js",
+                                               "sha256":  "3F8CB4FB199606CC37F1EC27E8D9E4D24992003396FD4CA59652C306B7E6816A"
+                                           },
+                                           {
+                                               "file":  "runtime\\wasm-engine-edge.js",
+                                               "sha256":  "7381964DEC15D2603385602A475A36666855D856EEB303D177888C48D9A0467B"
+                                           }
+                                       ]
+                        },
+                        {
+                            "name":  "hommik-sqlite-f65473703c3cd6b3",
+                            "files":  27,
+                            "logicalBytes":  34129732,
+                            "allSha256Unchanged":  true,
+                            "hashes":  [
+                                           {
+                                               "file":  "client.d.ts",
+                                               "sha256":  "D5EB5865D4CBAA9985CC3CFB920B230CDCF3363F1E70903A08DC4BAAB80B0CE1"
+                                           },
+                                           {
+                                               "file":  "client.js",
+                                               "sha256":  "7FB2958626FF9BD585EC82AF0935A4F71E852A183A0345145B828E2A9C1FD44A"
+                                           },
+                                           {
+                                               "file":  "default.d.ts",
+                                               "sha256":  "D5EB5865D4CBAA9985CC3CFB920B230CDCF3363F1E70903A08DC4BAAB80B0CE1"
+                                           },
+                                           {
+                                               "file":  "default.js",
+                                               "sha256":  "773F2836A698A5FE850CF320D1F849CA04E620E9B47F05816683260CBA2B8B1C"
+                                           },
+                                           {
+                                               "file":  "edge.d.ts",
+                                               "sha256":  "7378DD41401BA1ACFF435B9C317A5B919A3D38479ED3DBD4A25C8B4FD623A224"
+                                           },
+                                           {
+                                               "file":  "edge.js",
+                                               "sha256":  "48FF9F4EAB8346AA6CE28B78DE23C2C939DEFBE61BB94BB563E963A5A3BF69F6"
+                                           },
+                                           {
+                                               "file":  "index-browser.js",
+                                               "sha256":  "E7BB63F8D96F6C18DF87F160C0B6E99C7D75F148E727022F9D04D78A74DE8F91"
+                                           },
+                                           {
+                                               "file":  "index.d.ts",
+                                               "sha256":  "78A3EBDCD6EF33079D08B62FDAE2B6E0F5BF3A8A8CCAC248FAD5578D0E51AC65"
+                                           },
+                                           {
+                                               "file":  "index.js",
+                                               "sha256":  "09A1E25FCEE711CD04196467F54D538F6FFF79084239BB71D16E865BB57A0AB7"
+                                           },
+                                           {
+                                               "file":  "package.json",
+                                               "sha256":  "331F3F30F2D02567CA8F365C9DED2D788BDB3DE3205090B2979084DD3EEB8DA7"
+                                           },
+                                           {
+                                               "file":  "query_engine-windows.dll.node",
+                                               "sha256":  "5064F5F630D46A0849E323CCE69C5F46C5EA3C0C6FF284DEB46560F740897C13"
+                                           },
+                                           {
+                                               "file":  "query_engine_bg.js",
+                                               "sha256":  "7BEB67F0D750A1CB5277BA06910F114A96F19545C0BED82A03F01DFD9DE10D26"
+                                           },
+                                           {
+                                               "file":  "query_engine_bg.wasm",
+                                               "sha256":  "7EC8CD57E69E5E061C71ACCB0AE4EA5A258B074E51DA112C6D871D398E259EBA"
+                                           },
+                                           {
+                                               "file":  "schema.prisma",
+                                               "sha256":  "147014481176C0787F5932E52970D31B0682A72CDF8A5DE6FB21D0B5A19076B1"
+                                           },
+                                           {
+                                               "file":  "wasm-edge-light-loader.mjs",
+                                               "sha256":  "48311A316DAAB3B1C21DD227B7277D03436A7D10D78B19B3B625CD25FFA1674B"
+                                           },
+                                           {
+                                               "file":  "wasm-worker-loader.mjs",
+                                               "sha256":  "48B4F73D61FE341EA5B59F09059F730DFB600249985A64F0456508DD4C81B01B"
+                                           },
+                                           {
+                                               "file":  "wasm.d.ts",
+                                               "sha256":  "7378DD41401BA1ACFF435B9C317A5B919A3D38479ED3DBD4A25C8B4FD623A224"
+                                           },
+                                           {
+                                               "file":  "wasm.js",
+                                               "sha256":  "C9ED9E43B8649A70ED994DA054650D9925B84E7940FC1B359D1F1B183E92C57D"
+                                           },
+                                           {
+                                               "file":  "runtime\\edge-esm.js",
+                                               "sha256":  "220E2E7AB5A6226188AF9F4EDB5135B377CE93ED4FE889DC092728660EAA2618"
+                                           },
+                                           {
+                                               "file":  "runtime\\edge.js",
+                                               "sha256":  "F1BE4A7B0F31230E9FFCDD01965E512930C3836580232BC0ED2A200F0278C76E"
+                                           },
+                                           {
+                                               "file":  "runtime\\index-browser.d.ts",
+                                               "sha256":  "556CA4C51DF0DD6BDC52F3423A65108B044841195FED9B36BC4384849291E850"
+                                           },
+                                           {
+                                               "file":  "runtime\\index-browser.js",
+                                               "sha256":  "1EBB5EFFBF49AE68F1CE58A13D6263212AB3F8F2F262A4D8A1D4322CA5C56A0A"
+                                           },
+                                           {
+                                               "file":  "runtime\\library.d.ts",
+                                               "sha256":  "B845876DE475C230A1E012150DB8D2C2A62BD6835A93E8CD23EBB10F7DE16266"
+                                           },
+                                           {
+                                               "file":  "runtime\\library.js",
+                                               "sha256":  "DE43018998DC344B687837C47F07257B1DA0A502ADACFB164AF84BA47C47F147"
+                                           },
+                                           {
+                                               "file":  "runtime\\react-native.js",
+                                               "sha256":  "6144CCD35957D8B6EDD372D510FDCE4B7908DF177690ED538AAE923E51CF91E0"
+                                           },
+                                           {
+                                               "file":  "runtime\\wasm-compiler-edge.js",
+                                               "sha256":  "3F8CB4FB199606CC37F1EC27E8D9E4D24992003396FD4CA59652C306B7E6816A"
+                                           },
+                                           {
+                                               "file":  "runtime\\wasm-engine-edge.js",
+                                               "sha256":  "7381964DEC15D2603385602A475A36666855D856EEB303D177888C48D9A0467B"
+                                           }
+                                       ]
+                        },
+                        {
+                            "name":  "hommik-postgresql-086f809ce71e02a2",
+                            "files":  27,
+                            "logicalBytes":  33487129,
+                            "allSha256Unchanged":  true,
+                            "hashes":  [
+                                           {
+                                               "file":  "client.d.ts",
+                                               "sha256":  "D5EB5865D4CBAA9985CC3CFB920B230CDCF3363F1E70903A08DC4BAAB80B0CE1"
+                                           },
+                                           {
+                                               "file":  "client.js",
+                                               "sha256":  "7FB2958626FF9BD585EC82AF0935A4F71E852A183A0345145B828E2A9C1FD44A"
+                                           },
+                                           {
+                                               "file":  "default.d.ts",
+                                               "sha256":  "D5EB5865D4CBAA9985CC3CFB920B230CDCF3363F1E70903A08DC4BAAB80B0CE1"
+                                           },
+                                           {
+                                               "file":  "default.js",
+                                               "sha256":  "773F2836A698A5FE850CF320D1F849CA04E620E9B47F05816683260CBA2B8B1C"
+                                           },
+                                           {
+                                               "file":  "edge.d.ts",
+                                               "sha256":  "7378DD41401BA1ACFF435B9C317A5B919A3D38479ED3DBD4A25C8B4FD623A224"
+                                           },
+                                           {
+                                               "file":  "edge.js",
+                                               "sha256":  "88399757F83967B57E3F9301CA2E642521DDD36D036C5DC16101E6F82A504C2E"
+                                           },
+                                           {
+                                               "file":  "index-browser.js",
+                                               "sha256":  "1A21D0D9C344C6510B0E2AFB0A1D20A7B49B1491EBFC1911FA091BA9479922E9"
+                                           },
+                                           {
+                                               "file":  "index.d.ts",
+                                               "sha256":  "EFF7DC184D3C73727AE140F0714693C7C6F1E31FBD3DA6BB4D0FED940261A3D7"
+                                           },
+                                           {
+                                               "file":  "index.js",
+                                               "sha256":  "E47F790CDD035332C048A877CC30A7E45A28ADC7F89916D6F84150279960622C"
+                                           },
+                                           {
+                                               "file":  "package.json",
+                                               "sha256":  "07846AAC74021221FCDF43BA050C99FFD4910D025AF23D5FC3EB6367BBC16DC9"
+                                           },
+                                           {
+                                               "file":  "query_engine-windows.dll.node",
+                                               "sha256":  "5064F5F630D46A0849E323CCE69C5F46C5EA3C0C6FF284DEB46560F740897C13"
+                                           },
+                                           {
+                                               "file":  "query_engine_bg.js",
+                                               "sha256":  "2B50B4328595B0FB99A73CFED34CF11FA8E56511DCC4FB808AF4516952448514"
+                                           },
+                                           {
+                                               "file":  "query_engine_bg.wasm",
+                                               "sha256":  "B199ED8BF8F3610C20A3F7398B3CBB875F99B7D6565F4887FC0AF2B47DCEB30F"
+                                           },
+                                           {
+                                               "file":  "schema.prisma",
+                                               "sha256":  "FE67AC54D167AE21A648ED429166E60F30C07579E721BF73FA75BEEB1AC876A6"
+                                           },
+                                           {
+                                               "file":  "wasm-edge-light-loader.mjs",
+                                               "sha256":  "48311A316DAAB3B1C21DD227B7277D03436A7D10D78B19B3B625CD25FFA1674B"
+                                           },
+                                           {
+                                               "file":  "wasm-worker-loader.mjs",
+                                               "sha256":  "48B4F73D61FE341EA5B59F09059F730DFB600249985A64F0456508DD4C81B01B"
+                                           },
+                                           {
+                                               "file":  "wasm.d.ts",
+                                               "sha256":  "7378DD41401BA1ACFF435B9C317A5B919A3D38479ED3DBD4A25C8B4FD623A224"
+                                           },
+                                           {
+                                               "file":  "wasm.js",
+                                               "sha256":  "C4879993085CC5C8456713B59EC179AC049AD20FD34C8F86CC1CC55CE224D76C"
+                                           },
+                                           {
+                                               "file":  "runtime\\edge-esm.js",
+                                               "sha256":  "220E2E7AB5A6226188AF9F4EDB5135B377CE93ED4FE889DC092728660EAA2618"
+                                           },
+                                           {
+                                               "file":  "runtime\\edge.js",
+                                               "sha256":  "F1BE4A7B0F31230E9FFCDD01965E512930C3836580232BC0ED2A200F0278C76E"
+                                           },
+                                           {
+                                               "file":  "runtime\\index-browser.d.ts",
+                                               "sha256":  "556CA4C51DF0DD6BDC52F3423A65108B044841195FED9B36BC4384849291E850"
+                                           },
+                                           {
+                                               "file":  "runtime\\index-browser.js",
+                                               "sha256":  "1EBB5EFFBF49AE68F1CE58A13D6263212AB3F8F2F262A4D8A1D4322CA5C56A0A"
+                                           },
+                                           {
+                                               "file":  "runtime\\library.d.ts",
+                                               "sha256":  "B845876DE475C230A1E012150DB8D2C2A62BD6835A93E8CD23EBB10F7DE16266"
+                                           },
+                                           {
+                                               "file":  "runtime\\library.js",
+                                               "sha256":  "DE43018998DC344B687837C47F07257B1DA0A502ADACFB164AF84BA47C47F147"
+                                           },
+                                           {
+                                               "file":  "runtime\\react-native.js",
+                                               "sha256":  "6144CCD35957D8B6EDD372D510FDCE4B7908DF177690ED538AAE923E51CF91E0"
+                                           },
+                                           {
+                                               "file":  "runtime\\wasm-compiler-edge.js",
+                                               "sha256":  "3F8CB4FB199606CC37F1EC27E8D9E4D24992003396FD4CA59652C306B7E6816A"
+                                           },
+                                           {
+                                               "file":  "runtime\\wasm-engine-edge.js",
+                                               "sha256":  "7381964DEC15D2603385602A475A36666855D856EEB303D177888C48D9A0467B"
+                                           }
+                                       ]
+                        },
+                        {
+                            "name":  "hommik-postgresql-aeb1a35e4cc26a13",
+                            "files":  27,
+                            "logicalBytes":  33678569,
+                            "allSha256Unchanged":  true,
+                            "hashes":  [
+                                           {
+                                               "file":  "client.d.ts",
+                                               "sha256":  "D5EB5865D4CBAA9985CC3CFB920B230CDCF3363F1E70903A08DC4BAAB80B0CE1"
+                                           },
+                                           {
+                                               "file":  "client.js",
+                                               "sha256":  "7FB2958626FF9BD585EC82AF0935A4F71E852A183A0345145B828E2A9C1FD44A"
+                                           },
+                                           {
+                                               "file":  "default.d.ts",
+                                               "sha256":  "D5EB5865D4CBAA9985CC3CFB920B230CDCF3363F1E70903A08DC4BAAB80B0CE1"
+                                           },
+                                           {
+                                               "file":  "default.js",
+                                               "sha256":  "773F2836A698A5FE850CF320D1F849CA04E620E9B47F05816683260CBA2B8B1C"
+                                           },
+                                           {
+                                               "file":  "edge.d.ts",
+                                               "sha256":  "7378DD41401BA1ACFF435B9C317A5B919A3D38479ED3DBD4A25C8B4FD623A224"
+                                           },
+                                           {
+                                               "file":  "edge.js",
+                                               "sha256":  "F18F9E34E2610BE029696802FD40194EB31E809024AA6FE36CB67F38C042AE15"
+                                           },
+                                           {
+                                               "file":  "index-browser.js",
+                                               "sha256":  "DB0F852561BCDE116DDEA855C941D4121A137D602E063ECBACBD0A52B115A2BC"
+                                           },
+                                           {
+                                               "file":  "index.d.ts",
+                                               "sha256":  "1150B95D8612FF9522F4C02164FD3C528564B1D389076BF1D758FF49C18A18F7"
+                                           },
+                                           {
+                                               "file":  "index.js",
+                                               "sha256":  "16D1CDA1E28C56DEE4716DA7972CDC014C27BD0B879AB26E33FB0A0BB4DC5948"
+                                           },
+                                           {
+                                               "file":  "package.json",
+                                               "sha256":  "0AC62F09F0951FFCCFA4B024975CE2CC3E836D995BA4CEEDED0490D18B50D118"
+                                           },
+                                           {
+                                               "file":  "query_engine-windows.dll.node",
+                                               "sha256":  "5064F5F630D46A0849E323CCE69C5F46C5EA3C0C6FF284DEB46560F740897C13"
+                                           },
+                                           {
+                                               "file":  "query_engine_bg.js",
+                                               "sha256":  "2B50B4328595B0FB99A73CFED34CF11FA8E56511DCC4FB808AF4516952448514"
+                                           },
+                                           {
+                                               "file":  "query_engine_bg.wasm",
+                                               "sha256":  "B199ED8BF8F3610C20A3F7398B3CBB875F99B7D6565F4887FC0AF2B47DCEB30F"
+                                           },
+                                           {
+                                               "file":  "schema.prisma",
+                                               "sha256":  "25327B03E662DCAF24FD0721F4DD68982A06F925EC1982FED137A27EF22F9867"
+                                           },
+                                           {
+                                               "file":  "wasm-edge-light-loader.mjs",
+                                               "sha256":  "48311A316DAAB3B1C21DD227B7277D03436A7D10D78B19B3B625CD25FFA1674B"
+                                           },
+                                           {
+                                               "file":  "wasm-worker-loader.mjs",
+                                               "sha256":  "48B4F73D61FE341EA5B59F09059F730DFB600249985A64F0456508DD4C81B01B"
+                                           },
+                                           {
+                                               "file":  "wasm.d.ts",
+                                               "sha256":  "7378DD41401BA1ACFF435B9C317A5B919A3D38479ED3DBD4A25C8B4FD623A224"
+                                           },
+                                           {
+                                               "file":  "wasm.js",
+                                               "sha256":  "BE04A3D0214DF2F6141685C0F79B5D147DD321D4B25EC67E81DE8F7EAC35D9A1"
+                                           },
+                                           {
+                                               "file":  "runtime\\edge-esm.js",
+                                               "sha256":  "220E2E7AB5A6226188AF9F4EDB5135B377CE93ED4FE889DC092728660EAA2618"
+                                           },
+                                           {
+                                               "file":  "runtime\\edge.js",
+                                               "sha256":  "F1BE4A7B0F31230E9FFCDD01965E512930C3836580232BC0ED2A200F0278C76E"
+                                           },
+                                           {
+                                               "file":  "runtime\\index-browser.d.ts",
+                                               "sha256":  "556CA4C51DF0DD6BDC52F3423A65108B044841195FED9B36BC4384849291E850"
+                                           },
+                                           {
+                                               "file":  "runtime\\index-browser.js",
+                                               "sha256":  "1EBB5EFFBF49AE68F1CE58A13D6263212AB3F8F2F262A4D8A1D4322CA5C56A0A"
+                                           },
+                                           {
+                                               "file":  "runtime\\library.d.ts",
+                                               "sha256":  "B845876DE475C230A1E012150DB8D2C2A62BD6835A93E8CD23EBB10F7DE16266"
+                                           },
+                                           {
+                                               "file":  "runtime\\library.js",
+                                               "sha256":  "DE43018998DC344B687837C47F07257B1DA0A502ADACFB164AF84BA47C47F147"
+                                           },
+                                           {
+                                               "file":  "runtime\\react-native.js",
+                                               "sha256":  "6144CCD35957D8B6EDD372D510FDCE4B7908DF177690ED538AAE923E51CF91E0"
+                                           },
+                                           {
+                                               "file":  "runtime\\wasm-compiler-edge.js",
+                                               "sha256":  "3F8CB4FB199606CC37F1EC27E8D9E4D24992003396FD4CA59652C306B7E6816A"
+                                           },
+                                           {
+                                               "file":  "runtime\\wasm-engine-edge.js",
+                                               "sha256":  "7381964DEC15D2603385602A475A36666855D856EEB303D177888C48D9A0467B"
+                                           }
+                                       ]
+                        },
+                        {
+                            "name":  "hommik-postgresql-74d364925a5f2ac1",
+                            "files":  27,
+                            "logicalBytes":  34059350,
+                            "allSha256Unchanged":  true,
+                            "hashes":  [
+                                           {
+                                               "file":  "client.d.ts",
+                                               "sha256":  "D5EB5865D4CBAA9985CC3CFB920B230CDCF3363F1E70903A08DC4BAAB80B0CE1"
+                                           },
+                                           {
+                                               "file":  "client.js",
+                                               "sha256":  "7FB2958626FF9BD585EC82AF0935A4F71E852A183A0345145B828E2A9C1FD44A"
+                                           },
+                                           {
+                                               "file":  "default.d.ts",
+                                               "sha256":  "D5EB5865D4CBAA9985CC3CFB920B230CDCF3363F1E70903A08DC4BAAB80B0CE1"
+                                           },
+                                           {
+                                               "file":  "default.js",
+                                               "sha256":  "773F2836A698A5FE850CF320D1F849CA04E620E9B47F05816683260CBA2B8B1C"
+                                           },
+                                           {
+                                               "file":  "edge.d.ts",
+                                               "sha256":  "7378DD41401BA1ACFF435B9C317A5B919A3D38479ED3DBD4A25C8B4FD623A224"
+                                           },
+                                           {
+                                               "file":  "edge.js",
+                                               "sha256":  "F8320CDDCF67AB4F136C2681AA70C8777466D597BE1A23930CBBE0588186909A"
+                                           },
+                                           {
+                                               "file":  "index-browser.js",
+                                               "sha256":  "6BA60DFF44DD67E5A26072CEE1A5A9A0530DAD7B3A78497AC1CFEB525E229A21"
+                                           },
+                                           {
+                                               "file":  "index.d.ts",
+                                               "sha256":  "846472EAF03700EB675922BFEC6BC7C29636B0442A6358517D9EB0D7D8B3EC2F"
+                                           },
+                                           {
+                                               "file":  "index.js",
+                                               "sha256":  "ABCAD1747D7880426C01A46FD595AFA563F24F9CBBCC84AD9328DDC83C773373"
+                                           },
+                                           {
+                                               "file":  "package.json",
+                                               "sha256":  "4053F535140EC7B80628AE5939A66BB2602FBD9EFD1108920B926BBE527AACF9"
+                                           },
+                                           {
+                                               "file":  "query_engine-windows.dll.node",
+                                               "sha256":  "5064F5F630D46A0849E323CCE69C5F46C5EA3C0C6FF284DEB46560F740897C13"
+                                           },
+                                           {
+                                               "file":  "query_engine_bg.js",
+                                               "sha256":  "2B50B4328595B0FB99A73CFED34CF11FA8E56511DCC4FB808AF4516952448514"
+                                           },
+                                           {
+                                               "file":  "query_engine_bg.wasm",
+                                               "sha256":  "B199ED8BF8F3610C20A3F7398B3CBB875F99B7D6565F4887FC0AF2B47DCEB30F"
+                                           },
+                                           {
+                                               "file":  "schema.prisma",
+                                               "sha256":  "28485DD289CA4A8120FAD8C0A9E3971F98AED65856CD96595EDB32F6938093D5"
+                                           },
+                                           {
+                                               "file":  "wasm-edge-light-loader.mjs",
+                                               "sha256":  "48311A316DAAB3B1C21DD227B7277D03436A7D10D78B19B3B625CD25FFA1674B"
+                                           },
+                                           {
+                                               "file":  "wasm-worker-loader.mjs",
+                                               "sha256":  "48B4F73D61FE341EA5B59F09059F730DFB600249985A64F0456508DD4C81B01B"
+                                           },
+                                           {
+                                               "file":  "wasm.d.ts",
+                                               "sha256":  "7378DD41401BA1ACFF435B9C317A5B919A3D38479ED3DBD4A25C8B4FD623A224"
+                                           },
+                                           {
+                                               "file":  "wasm.js",
+                                               "sha256":  "92117E96BA938B3729635A6D7A2AE77BDC475189AABD622DF6047977C6CC114A"
+                                           },
+                                           {
+                                               "file":  "runtime\\edge-esm.js",
+                                               "sha256":  "220E2E7AB5A6226188AF9F4EDB5135B377CE93ED4FE889DC092728660EAA2618"
+                                           },
+                                           {
+                                               "file":  "runtime\\edge.js",
+                                               "sha256":  "F1BE4A7B0F31230E9FFCDD01965E512930C3836580232BC0ED2A200F0278C76E"
+                                           },
+                                           {
+                                               "file":  "runtime\\index-browser.d.ts",
+                                               "sha256":  "556CA4C51DF0DD6BDC52F3423A65108B044841195FED9B36BC4384849291E850"
+                                           },
+                                           {
+                                               "file":  "runtime\\index-browser.js",
+                                               "sha256":  "1EBB5EFFBF49AE68F1CE58A13D6263212AB3F8F2F262A4D8A1D4322CA5C56A0A"
+                                           },
+                                           {
+                                               "file":  "runtime\\library.d.ts",
+                                               "sha256":  "B845876DE475C230A1E012150DB8D2C2A62BD6835A93E8CD23EBB10F7DE16266"
+                                           },
+                                           {
+                                               "file":  "runtime\\library.js",
+                                               "sha256":  "DE43018998DC344B687837C47F07257B1DA0A502ADACFB164AF84BA47C47F147"
+                                           },
+                                           {
+                                               "file":  "runtime\\react-native.js",
+                                               "sha256":  "6144CCD35957D8B6EDD372D510FDCE4B7908DF177690ED538AAE923E51CF91E0"
+                                           },
+                                           {
+                                               "file":  "runtime\\wasm-compiler-edge.js",
+                                               "sha256":  "3F8CB4FB199606CC37F1EC27E8D9E4D24992003396FD4CA59652C306B7E6816A"
+                                           },
+                                           {
+                                               "file":  "runtime\\wasm-engine-edge.js",
+                                               "sha256":  "7381964DEC15D2603385602A475A36666855D856EEB303D177888C48D9A0467B"
+                                           }
+                                       ]
+                        },
+                        {
+                            "name":  "hommik-postgresql-327deba799de1355",
+                            "files":  27,
+                            "logicalBytes":  34272440,
+                            "allSha256Unchanged":  true,
+                            "hashes":  [
+                                           {
+                                               "file":  "client.d.ts",
+                                               "sha256":  "D5EB5865D4CBAA9985CC3CFB920B230CDCF3363F1E70903A08DC4BAAB80B0CE1"
+                                           },
+                                           {
+                                               "file":  "client.js",
+                                               "sha256":  "7FB2958626FF9BD585EC82AF0935A4F71E852A183A0345145B828E2A9C1FD44A"
+                                           },
+                                           {
+                                               "file":  "default.d.ts",
+                                               "sha256":  "D5EB5865D4CBAA9985CC3CFB920B230CDCF3363F1E70903A08DC4BAAB80B0CE1"
+                                           },
+                                           {
+                                               "file":  "default.js",
+                                               "sha256":  "773F2836A698A5FE850CF320D1F849CA04E620E9B47F05816683260CBA2B8B1C"
+                                           },
+                                           {
+                                               "file":  "edge.d.ts",
+                                               "sha256":  "7378DD41401BA1ACFF435B9C317A5B919A3D38479ED3DBD4A25C8B4FD623A224"
+                                           },
+                                           {
+                                               "file":  "edge.js",
+                                               "sha256":  "F9641E330DD65ACA669DAC21C43C2DAB355BCB86640D59A7A3192623B3624D23"
+                                           },
+                                           {
+                                               "file":  "index-browser.js",
+                                               "sha256":  "145FFAD2E1DDD84B5D89384994B5B0160630754A02D7C431E35195C0E919D14F"
+                                           },
+                                           {
+                                               "file":  "index.d.ts",
+                                               "sha256":  "4136E185432F7F2E99770A918C740E29E73FA157E036BF41982F52CBC99715C4"
+                                           },
+                                           {
+                                               "file":  "index.js",
+                                               "sha256":  "151D2598219712C496E82BC4D739259E888F024BD16B8750CB4BF7EBF1B5EF93"
+                                           },
+                                           {
+                                               "file":  "package.json",
+                                               "sha256":  "7EBF03BC3F3C26223ED3586CE8A91220DF31402527E9216D316362FEDC42EBC2"
+                                           },
+                                           {
+                                               "file":  "query_engine-windows.dll.node",
+                                               "sha256":  "5064F5F630D46A0849E323CCE69C5F46C5EA3C0C6FF284DEB46560F740897C13"
+                                           },
+                                           {
+                                               "file":  "query_engine_bg.js",
+                                               "sha256":  "2B50B4328595B0FB99A73CFED34CF11FA8E56511DCC4FB808AF4516952448514"
+                                           },
+                                           {
+                                               "file":  "query_engine_bg.wasm",
+                                               "sha256":  "B199ED8BF8F3610C20A3F7398B3CBB875F99B7D6565F4887FC0AF2B47DCEB30F"
+                                           },
+                                           {
+                                               "file":  "schema.prisma",
+                                               "sha256":  "4A46791139B048E351B416D8484A1FCBF25FB3B867CC8CB1B3B5DFF32F71DCC3"
+                                           },
+                                           {
+                                               "file":  "wasm-edge-light-loader.mjs",
+                                               "sha256":  "48311A316DAAB3B1C21DD227B7277D03436A7D10D78B19B3B625CD25FFA1674B"
+                                           },
+                                           {
+                                               "file":  "wasm-worker-loader.mjs",
+                                               "sha256":  "48B4F73D61FE341EA5B59F09059F730DFB600249985A64F0456508DD4C81B01B"
+                                           },
+                                           {
+                                               "file":  "wasm.d.ts",
+                                               "sha256":  "7378DD41401BA1ACFF435B9C317A5B919A3D38479ED3DBD4A25C8B4FD623A224"
+                                           },
+                                           {
+                                               "file":  "wasm.js",
+                                               "sha256":  "0A44595919EB5274A13BA4C6CCC0CF8EC0D74FA522000C1CEDF499E8924E4006"
+                                           },
+                                           {
+                                               "file":  "runtime\\edge-esm.js",
+                                               "sha256":  "220E2E7AB5A6226188AF9F4EDB5135B377CE93ED4FE889DC092728660EAA2618"
+                                           },
+                                           {
+                                               "file":  "runtime\\edge.js",
+                                               "sha256":  "F1BE4A7B0F31230E9FFCDD01965E512930C3836580232BC0ED2A200F0278C76E"
+                                           },
+                                           {
+                                               "file":  "runtime\\index-browser.d.ts",
+                                               "sha256":  "556CA4C51DF0DD6BDC52F3423A65108B044841195FED9B36BC4384849291E850"
+                                           },
+                                           {
+                                               "file":  "runtime\\index-browser.js",
+                                               "sha256":  "1EBB5EFFBF49AE68F1CE58A13D6263212AB3F8F2F262A4D8A1D4322CA5C56A0A"
+                                           },
+                                           {
+                                               "file":  "runtime\\library.d.ts",
+                                               "sha256":  "B845876DE475C230A1E012150DB8D2C2A62BD6835A93E8CD23EBB10F7DE16266"
+                                           },
+                                           {
+                                               "file":  "runtime\\library.js",
+                                               "sha256":  "DE43018998DC344B687837C47F07257B1DA0A502ADACFB164AF84BA47C47F147"
+                                           },
+                                           {
+                                               "file":  "runtime\\react-native.js",
+                                               "sha256":  "6144CCD35957D8B6EDD372D510FDCE4B7908DF177690ED538AAE923E51CF91E0"
+                                           },
+                                           {
+                                               "file":  "runtime\\wasm-compiler-edge.js",
+                                               "sha256":  "3F8CB4FB199606CC37F1EC27E8D9E4D24992003396FD4CA59652C306B7E6816A"
+                                           },
+                                           {
+                                               "file":  "runtime\\wasm-engine-edge.js",
+                                               "sha256":  "7381964DEC15D2603385602A475A36666855D856EEB303D177888C48D9A0467B"
+                                           }
+                                       ]
+                        }
+                    ]
+}

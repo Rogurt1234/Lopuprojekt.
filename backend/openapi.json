@@ -1,6 +1,6 @@
 {
   "openapi": "3.1.0",
-  "info": { "title": "Hommik API", "version": "18.0.0" },
+  "info": { "title": "Hommik API", "version": "19.0.0" },
   "servers": [{ "url": "/" }],
   "components": {
     "schemas": {
@@ -7033,6 +7033,639 @@
               }
             }
           },
+          "400": {
+            "description": "Validation error",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "413": {
+            "description": "Request body too large",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "500": {
+            "description": "Internal error",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "503": {
+            "description": "Upstream unavailable",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/releases": {
+      "get": {
+        "summary": "GET /releases",
+        "tags": ["releases"],
+        "parameters": [
+          {
+            "name": "since",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+            }
+          },
+          {
+            "name": "version",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string", "maxLength": 80 }
+          },
+          {
+            "name": "channel",
+            "in": "query",
+            "required": true,
+            "schema": { "default": "stable", "type": "string", "enum": ["stable", "beta"] }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,100}$" }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": true,
+            "schema": { "default": 20, "type": "integer", "minimum": 1, "maximum": 100 }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "releases": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "version": { "type": "string", "maxLength": 80 },
+                          "channel": { "type": "string", "enum": ["stable", "beta"] },
+                          "title": {
+                            "type": "object",
+                            "properties": {
+                              "et": { "type": "string", "minLength": 1, "maxLength": 160 },
+                              "en": { "type": "string", "minLength": 1, "maxLength": 160 },
+                              "ru": { "type": "string", "minLength": 1, "maxLength": 160 }
+                            },
+                            "required": ["et", "en", "ru"],
+                            "additionalProperties": false
+                          },
+                          "notes": {
+                            "type": "object",
+                            "properties": {
+                              "et": {
+                                "minItems": 1,
+                                "maxItems": 10,
+                                "type": "array",
+                                "items": { "type": "string", "minLength": 1, "maxLength": 500 }
+                              },
+                              "en": {
+                                "minItems": 1,
+                                "maxItems": 10,
+                                "type": "array",
+                                "items": { "type": "string", "minLength": 1, "maxLength": 500 }
+                              },
+                              "ru": {
+                                "minItems": 1,
+                                "maxItems": 10,
+                                "type": "array",
+                                "items": { "type": "string", "minLength": 1, "maxLength": 500 }
+                              }
+                            },
+                            "required": ["et", "en", "ru"],
+                            "additionalProperties": false
+                          },
+                          "publishedAt": {
+                            "type": "string",
+                            "format": "date-time",
+                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                          },
+                          "id": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,100}$" }
+                        },
+                        "required": ["version", "channel", "title", "notes", "publishedAt", "id"],
+                        "additionalProperties": false
+                      }
+                    },
+                    "nextCursor": {
+                      "anyOf": [
+                        { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,100}$" },
+                        { "type": "null" }
+                      ]
+                    },
+                    "updatedAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                    },
+                    "stale": { "type": "boolean" }
+                  },
+                  "required": ["releases", "nextCursor", "updatedAt", "stale"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation error",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "413": {
+            "description": "Request body too large",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "500": {
+            "description": "Internal error",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "503": {
+            "description": "Upstream unavailable",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/releases": {
+      "post": {
+        "summary": "POST /admin/releases",
+        "tags": ["admin"],
+        "parameters": [],
+        "security": [{ "cookieSession": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                  "version": { "type": "string", "maxLength": 80 },
+                  "channel": { "type": "string", "enum": ["stable", "beta"] },
+                  "title": {
+                    "type": "object",
+                    "properties": {
+                      "et": { "type": "string", "minLength": 1, "maxLength": 160 },
+                      "en": { "type": "string", "minLength": 1, "maxLength": 160 },
+                      "ru": { "type": "string", "minLength": 1, "maxLength": 160 }
+                    },
+                    "required": ["et", "en", "ru"],
+                    "additionalProperties": false
+                  },
+                  "notes": {
+                    "type": "object",
+                    "properties": {
+                      "et": {
+                        "minItems": 1,
+                        "maxItems": 10,
+                        "type": "array",
+                        "items": { "type": "string", "minLength": 1, "maxLength": 500 }
+                      },
+                      "en": {
+                        "minItems": 1,
+                        "maxItems": 10,
+                        "type": "array",
+                        "items": { "type": "string", "minLength": 1, "maxLength": 500 }
+                      },
+                      "ru": {
+                        "minItems": 1,
+                        "maxItems": 10,
+                        "type": "array",
+                        "items": { "type": "string", "minLength": 1, "maxLength": 500 }
+                      }
+                    },
+                    "required": ["et", "en", "ru"],
+                    "additionalProperties": false
+                  },
+                  "publishedAt": {
+                    "type": "string",
+                    "format": "date-time",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                  }
+                },
+                "required": ["version", "channel", "title", "notes", "publishedAt"],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "release": {
+                      "type": "object",
+                      "properties": {
+                        "version": { "type": "string", "maxLength": 80 },
+                        "channel": { "type": "string", "enum": ["stable", "beta"] },
+                        "title": {
+                          "type": "object",
+                          "properties": {
+                            "et": { "type": "string", "minLength": 1, "maxLength": 160 },
+                            "en": { "type": "string", "minLength": 1, "maxLength": 160 },
+                            "ru": { "type": "string", "minLength": 1, "maxLength": 160 }
+                          },
+                          "required": ["et", "en", "ru"],
+                          "additionalProperties": false
+                        },
+                        "notes": {
+                          "type": "object",
+                          "properties": {
+                            "et": {
+                              "minItems": 1,
+                              "maxItems": 10,
+                              "type": "array",
+                              "items": { "type": "string", "minLength": 1, "maxLength": 500 }
+                            },
+                            "en": {
+                              "minItems": 1,
+                              "maxItems": 10,
+                              "type": "array",
+                              "items": { "type": "string", "minLength": 1, "maxLength": 500 }
+                            },
+                            "ru": {
+                              "minItems": 1,
+                              "maxItems": 10,
+                              "type": "array",
+                              "items": { "type": "string", "minLength": 1, "maxLength": 500 }
+                            }
+                          },
+                          "required": ["et", "en", "ru"],
+                          "additionalProperties": false
+                        },
+                        "publishedAt": {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                        },
+                        "id": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,100}$" }
+                      },
+                      "required": ["version", "channel", "title", "notes", "publishedAt", "id"],
+                      "additionalProperties": false
+                    },
+                    "updatedAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                    },
+                    "stale": { "type": "boolean" }
+                  },
+                  "required": ["release", "updatedAt", "stale"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation error",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "413": {
+            "description": "Request body too large",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "500": {
+            "description": "Internal error",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "503": {
+            "description": "Upstream unavailable",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          }
+        },
+        "description": "Requires an administrator session."
+      }
+    },
+    "/api/v1/devices/{id}/releases": {
+      "get": {
+        "summary": "GET /devices/:id/releases",
+        "tags": ["devices"],
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } },
+          {
+            "name": "version",
+            "in": "query",
+            "required": true,
+            "schema": { "type": "string", "maxLength": 80 }
+          },
+          {
+            "name": "channel",
+            "in": "query",
+            "required": true,
+            "schema": { "default": "stable", "type": "string", "enum": ["stable", "beta"] }
+          }
+        ],
+        "security": [{ "deviceToken": [] }],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "releases": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "version": { "type": "string", "maxLength": 80 },
+                          "channel": { "type": "string", "enum": ["stable", "beta"] },
+                          "title": {
+                            "type": "object",
+                            "properties": {
+                              "et": { "type": "string", "minLength": 1, "maxLength": 160 },
+                              "en": { "type": "string", "minLength": 1, "maxLength": 160 },
+                              "ru": { "type": "string", "minLength": 1, "maxLength": 160 }
+                            },
+                            "required": ["et", "en", "ru"],
+                            "additionalProperties": false
+                          },
+                          "notes": {
+                            "type": "object",
+                            "properties": {
+                              "et": {
+                                "minItems": 1,
+                                "maxItems": 10,
+                                "type": "array",
+                                "items": { "type": "string", "minLength": 1, "maxLength": 500 }
+                              },
+                              "en": {
+                                "minItems": 1,
+                                "maxItems": 10,
+                                "type": "array",
+                                "items": { "type": "string", "minLength": 1, "maxLength": 500 }
+                              },
+                              "ru": {
+                                "minItems": 1,
+                                "maxItems": 10,
+                                "type": "array",
+                                "items": { "type": "string", "minLength": 1, "maxLength": 500 }
+                              }
+                            },
+                            "required": ["et", "en", "ru"],
+                            "additionalProperties": false
+                          },
+                          "publishedAt": {
+                            "type": "string",
+                            "format": "date-time",
+                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                          },
+                          "id": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,100}$" }
+                        },
+                        "required": ["version", "channel", "title", "notes", "publishedAt", "id"],
+                        "additionalProperties": false
+                      }
+                    },
+                    "version": { "type": "string", "maxLength": 80 },
+                    "channel": { "type": "string", "enum": ["stable", "beta"] },
+                    "generation": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+                    "available": { "type": "boolean" },
+                    "reason": {
+                      "anyOf": [
+                        { "type": "string", "enum": ["FEATURE_DISABLED", "FLAGS_UNAVAILABLE"] },
+                        { "type": "null" }
+                      ]
+                    },
+                    "updatedAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                    },
+                    "stale": { "type": "boolean" }
+                  },
+                  "required": [
+                    "releases",
+                    "version",
+                    "channel",
+                    "generation",
+                    "available",
+                    "reason",
+                    "updatedAt",
+                    "stale"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation error",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "413": {
+            "description": "Request body too large",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "500": {
+            "description": "Internal error",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "503": {
+            "description": "Upstream unavailable",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/devices/{id}/releases/{releaseId}/seen": {
+      "post": {
+        "summary": "POST /devices/:id/releases/:releaseId/seen",
+        "tags": ["devices"],
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } },
+          { "name": "releaseId", "in": "path", "required": true, "schema": { "type": "string" } },
+          {
+            "name": "x-hommik-generation",
+            "in": "header",
+            "required": true,
+            "schema": { "type": "integer", "exclusiveMinimum": 0, "maximum": 9007199254740991 }
+          }
+        ],
+        "security": [{ "deviceToken": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                  "version": { "type": "string", "maxLength": 80 },
+                  "channel": { "type": "string", "enum": ["stable", "beta"] }
+                },
+                "required": ["version", "channel"],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": { "description": "Success" },
           "400": {
             "description": "Validation error",
             "content": {
@@ -38395,10 +39028,10 @@
                     "additionalData": {
                       "type": "object",
                       "properties": {
-                        "schemaVersion": { "type": "number", "const": 17 },
+                        "schemaVersion": { "type": "number", "const": 19 },
                         "records": {
-                          "minItems": 56,
-                          "maxItems": 56,
+                          "minItems": 57,
+                          "maxItems": 57,
                           "type": "array",
                           "items": {
                             "type": "object",
@@ -38461,7 +39094,8 @@
                                   "emailDeliveries",
                                   "emailSuppressions",
                                   "pushPreferences",
-                                  "pushDeliveries"
+                                  "pushDeliveries",
+                                  "releaseAcknowledgements"
                                 ]
                               },
                               "items": { "type": "array", "items": {} }

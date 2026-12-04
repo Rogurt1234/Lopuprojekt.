@@ -20,6 +20,7 @@ import { loadAnalyticsFixtures } from './v15-analytics.js';
 import { loadEmailFixtures } from './v16-email.js';
 import { loadPushFixtures } from './v17-push.js';
 import { loadExperimentFixtures } from './v18-experiments.js';
+import { loadReleaseFixtures } from './v19-releases.js';
 import {
   normalizeArticleUrl,
   normalizeTitle,
@@ -238,5 +239,6 @@ export async function loadFixtures() {
   if ((await import('../config.js')).config.MOCK_MODE) await loadEmailFixtures();
   if ((await import('../config.js')).config.MOCK_MODE) await loadPushFixtures();
   if ((await import('../config.js')).config.MOCK_MODE) await loadExperimentFixtures();
+  if ((await import('../config.js')).config.MOCK_MODE) await loadReleaseFixtures();
   await precomputeNewsRankings();
 }

@@ -139,6 +139,7 @@ export async function unpairDevice(id: string, ownerId?: string) {
       await tx.pairingCode.deleteMany({ where: { deviceId: id } });
       await tx.devicePlan.deleteMany({ where: { deviceId: id } });
       await tx.deviceAction.deleteMany({ where: { deviceId: id } });
+      await tx.releaseAcknowledgement.deleteMany({ where: { deviceId: id } });
       await tx.deviceEngagement.deleteMany({ where: { deviceId: id } });
       await tx.deviceShown.deleteMany({ where: { deviceId: id } });
       await tx.shortLink.deleteMany({ where: { deviceId: id } });

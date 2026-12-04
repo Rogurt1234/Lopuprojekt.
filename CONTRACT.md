@@ -6,7 +6,7 @@ Public notes are separate from the existing DeviceRelease OTA artifact/rollout t
 
 ```ts
 ReleaseInput = {
-  version:string, //valid semantic version, <=80 characters
+  version:string, //canonical semantic version without build metadata, <=80 characters
   channel:"stable"|"beta",
   title:Text3, //1..160 characters per language
   notes:{et:string[],en:string[],ru:string[]}, //1..10 plain-text bullets,1..500 chars each; equal counts

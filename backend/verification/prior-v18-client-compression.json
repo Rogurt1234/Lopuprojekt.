@@ -1,0 +1,26 @@
+{
+    "capturedAt":  "2026-12-04T03:22:31.8452049Z",
+    "operation":  "Reversible compression of prior migration38 clients only, after checking every accessible Node query-engine module path; all files and hashes preserved",
+    "activeEngines":  [
+                          "C:\\Users\\radev\\OneDrive\\vsc projects\\project\\backend\\node_modules\\.prisma\\hommik-postgresql-aa60de9fb0c7ea35\\query_engine-windows.dll.node",
+                          "C:\\Users\\radev\\OneDrive\\vsc projects\\project\\backend\\node_modules\\.prisma\\hommik-sqlite-c81c5d28e161406d\\query_engine-windows.dll.node",
+                          "C:\\Users\\radev\\OneDrive\\vsc projects\\project\\backend\\node_modules\\.prisma\\hommik-sqlite-c81c5d28e161406d\\query_engine-windows.dll.node"
+                      ],
+    "freeBefore":  72642560,
+    "freeAfter":  102379520,
+    "clients":  [
+                    {
+                        "name":  "hommik-sqlite-fdb37f58ed5d05c8",
+                        "files":  27,
+                        "logicalBytes":  34345715,
+                        "allSha256Unchanged":  true
+                    },
+                    {
+                        "name":  "hommik-postgresql-fb8519eb567ae27c",
+                        "files":  27,
+                        "logicalBytes":  34488688,
+                        "allSha256Unchanged":  true
+                    }
+                ],
+    "excluded":  "Current SQLite39/PostgreSQL39, all rejected deletion targets, all data and PostgreSQL tools/archives"
+}

@@ -26,6 +26,7 @@ import { pushOrigin } from './push/configuration.js';
 import { pushCategoriesSchema } from '../api/push-types.js';
 import { pushSubscriptionDto } from './push/subscriptions.js';
 import { pushDeliveryDto } from './push/dto.js';
+import { releaseOrigin } from './releases.js';
 
 const record = (kind: ExportKind, items: unknown[]) => ({ kind, items });
 async function digestRecord(row: Digest, timezone: string) {
@@ -60,6 +61,22 @@ async function exportFeatureFlags(userId: string) {
     },
   });
   return record('featureFlags', rows.map(flagDto));
+}
+async function exportReleaseAcknowledgements(userId: string) {
+  const devices = await db.device.findMany({
+    where: { ownerId: userId },
+    select: { id: true, generation: true },
+  });
+  const rows = devices.length
+    ? await db.releaseAcknowledgement.findMany({
+        where: {
+          release: { origin: releaseOrigin() },
+          OR: devices.map((device) => ({ deviceId: device.id, generation: device.generation })),
+        },
+        select: { releaseId: true, deviceId: true, generation: true, seenAt: true },
+      })
+    : [];
+  return record('releaseAcknowledgements', rows);
 }
 /** Portable, owner-scoped records. Explicit DTO projections keep credentials out of exports. */
 export async function additionalAccountData(userId: string) {
@@ -313,10 +330,11 @@ export async function additionalAccountData(userId: string) {
         where: { notification: { userId }, subscription: { userId, origin: pushOrigin() } },
       })
       .then((rows) => record('pushDeliveries', rows.map(pushDeliveryDto))),
+    exportReleaseAcknowledgements(userId),
   ]);
   return additionalExportSchema.parse(
     JSON.parse(
-      JSON.stringify({ schemaVersion: 17, records, excluded: exportExclusions }),
+      JSON.stringify({ schemaVersion: 19, records, excluded: exportExclusions }),
     ) as Prisma.JsonValue,
   );
 }

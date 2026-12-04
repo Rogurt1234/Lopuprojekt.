@@ -12,6 +12,7 @@ import { Updater } from "./ota.mjs";
 import { Controller } from "./controller.mjs";
 import { Provisioning } from "./provisioning.mjs";
 import { HomeBridge } from "./home.mjs";
+import { ReleaseNotes } from "./release-notes.mjs";
 import { run } from "./commands.mjs";
 const mime = {
   ".html": "text/html; charset=utf-8",
@@ -31,6 +32,7 @@ export async function createAgent(
 ) {
   const state = await StateStore.open(path.join(config.dataDir, "state.json")),
     backend = new Backend(config, state, { fetcher, clock }),
+    releaseNotes = new ReleaseNotes(config, state, backend),
     home = new HomeBridge(backend, state, runner),
     wifi = new Wifi(config, runner),
     brightness = new Brightness(runner),
@@ -53,6 +55,7 @@ export async function createAgent(
     cookie = "hommik_local";
   let writeWindow = 0,
     writeCount = 0;
+  await releaseNotes.initialize();
   const server = createServer(async (req, res) => {
     res.setHeader("X-Content-Type-Options", "nosniff");
     res.setHeader("Referrer-Policy", "no-referrer");
@@ -94,6 +97,31 @@ export async function createAgent(
       }
       if (route === "/local/status" && req.method === "GET")
         return json(res, 200, backend.status(await updater.status()));
+      if (route === "/local/release-notes" && req.method === "GET")
+        return json(res, 200, await releaseNotes.read());
+      if (
+        /^\/local\/release-notes\/[A-Za-z0-9_-]{1,100}\/seen$/.test(route) &&
+        req.method === "POST"
+      ) {
+        const input = await body(req);
+        if (
+          !input ||
+          typeof input !== "object" ||
+          Array.isArray(input) ||
+          Object.keys(input).length
+        )
+          throw Object.assign(new Error("An empty object is required."), {
+            status: 400,
+            code: "VALIDATION_ERROR",
+          });
+        const header = req.headers["x-hommik-generation"];
+        await releaseNotes.acknowledge(
+          route.split("/")[3],
+          Array.isArray(header) ? NaN : Number(header),
+        );
+        res.writeHead(204);
+        return res.end();
+      }
       if (route === "/local/wifi/scan" && req.method === "GET")
         return json(res, 200, await wifi.scan());
       if (route === "/local/wifi/status" && req.method === "GET")

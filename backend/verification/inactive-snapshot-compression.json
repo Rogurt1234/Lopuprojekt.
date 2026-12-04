@@ -1,0 +1,58 @@
+{
+    "capturedAt":  "2026-12-04T03:19:29.4994436Z",
+    "operation":  "Reversible NTFS compression of inactive copied text files only; every file remains in place and every SHA-256 verified before/after",
+    "boundary":  "C:\\Users\\radev\\OneDrive\\vsc projects\\project\\backend\\.verification-tools",
+    "excluded":  "All reparse points, node_modules, nested verification tools, databases, archives, binary assets, active phase1 test/E2E snapshots and every rejected cleanup target",
+    "freeBefore":  53956608,
+    "freeAfter":  89427968,
+    "snapshots":  [
+                      {
+                          "name":  "frozen-incident-dOcIug",
+                          "files":  874,
+                          "logicalBytes":  12129137,
+                          "allSha256Unchanged":  true
+                      },
+                      {
+                          "name":  "frozen-incident-F8FoXF",
+                          "files":  1214,
+                          "logicalBytes":  15005237,
+                          "allSha256Unchanged":  true
+                      },
+                      {
+                          "name":  "frozen-incident-gE2R1z",
+                          "files":  933,
+                          "logicalBytes":  12672132,
+                          "allSha256Unchanged":  true
+                      },
+                      {
+                          "name":  "frozen-incident-hw6Ete",
+                          "files":  677,
+                          "logicalBytes":  8116284,
+                          "allSha256Unchanged":  true
+                      },
+                      {
+                          "name":  "frozen-incident-IkRGgV",
+                          "files":  785,
+                          "logicalBytes":  17138905,
+                          "allSha256Unchanged":  true
+                      },
+                      {
+                          "name":  "frozen-incident-PiqCAL",
+                          "files":  876,
+                          "logicalBytes":  12138062,
+                          "allSha256Unchanged":  true
+                      },
+                      {
+                          "name":  "frozen-incident-xqVTvr",
+                          "files":  1211,
+                          "logicalBytes":  14984893,
+                          "allSha256Unchanged":  true
+                      },
+                      {
+                          "name":  "frozen-incident-z1GqPC",
+                          "files":  714,
+                          "logicalBytes":  11441798,
+                          "allSha256Unchanged":  true
+                      }
+                  ]
+}

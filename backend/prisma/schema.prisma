@@ -14,6 +14,32 @@ model JobLease {
   @@index([expiresAt])
 }
 
+model Release {
+  id String @id @default(cuid())
+  origin String @default("real")
+  version String
+  channel String
+  title Json
+  notes Json
+  publishedAt DateTime
+  createdAt DateTime @default(now())
+  acknowledgements ReleaseAcknowledgement[]
+  @@unique([origin,version,channel])
+  @@index([origin,channel,publishedAt,id])
+}
+
+model ReleaseAcknowledgement {
+  releaseId String
+  release Release @relation(fields:[releaseId],references:[id],onDelete:Cascade)
+  deviceId String
+  device Device @relation(fields:[deviceId],references:[id],onDelete:Cascade)
+  generation Int
+  seenAt DateTime @default(now())
+  @@id([releaseId,deviceId,generation])
+  @@index([deviceId,generation])
+  @@index([seenAt])
+}
+
 model Experiment {
   id String @id @default(cuid())
   origin String @default("real")
@@ -838,6 +864,7 @@ model AccountToken {
 }
 
 model Device {
+  releaseAcknowledgements ReleaseAcknowledgement[]
   id String @id @default(cuid())
   serialHash String @unique
   serialSuffix String

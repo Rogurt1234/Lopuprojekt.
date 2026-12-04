@@ -3,6 +3,8 @@ import { format, resolveConfig } from 'prettier';
 process.env.SESSION_SECRET ??= 'documentation-generator-secret-over-32-characters';
 const { endpoints, openApiDocument } = await import('../src/api/schemas.js');
 const queries: Record<string, string> = {
+  '/releases': '?channel=stable&limit=20',
+  '/devices/:id/releases': '?version=7.2.5&channel=stable',
   '/email/unsubscribe': '?token=TOKEN_FROM_EMAIL',
   '/admin/email/deliveries': '?status=failed&limit=20',
   '/admin/email/suppressions': '?reason=hard_bounce&limit=20',
@@ -52,7 +54,10 @@ const queries: Record<string, string> = {
   '/transport/departures': '?stopId=1627',
 };
 import experimentFixture from '../src/mocks/data/v18-experiments.json' with { type: 'json' };
+import releaseFixture from '../src/mocks/data/v19-releases.json' with { type: 'json' };
 const bodies: Record<string, object> = {
+  'post /admin/releases': releaseFixture.input,
+  'post /devices/:id/releases/:releaseId/seen': releaseFixture.seen,
   'post /admin/experiments': experimentFixture.input,
   'patch /admin/experiments/:id': experimentFixture.patch,
   'post /me/experiments/:id/events': {
@@ -447,7 +452,8 @@ for (const endpoint of endpoints) {
           ? ' -b cookies.txt -c cookies.txt -H \"Origin: http://localhost:5173\"'
           : '';
   const body = bodies[`${endpoint.method} ${endpoint.path}`];
-  markdown += `## ${endpoint.method.toUpperCase()} /api/v1${endpoint.path}\n\n\`\`\`sh\ncurl -i${endpoint.stream ? ' -N' : ''}${auth} -X ${endpoint.method.toUpperCase()}${body ? ` -H 'Content-Type: application/json' --data '${JSON.stringify(body)}'` : ''} 'http://localhost:3001/api/v1${path}'\n\`\`\`\n\n`;
+  const shellBody = body ? JSON.stringify(body).replaceAll("'", "'\"'\"'") : '';
+  markdown += `## ${endpoint.method.toUpperCase()} /api/v1${endpoint.path}\n\n\`\`\`sh\ncurl -i${endpoint.stream ? ' -N' : ''}${auth} -X ${endpoint.method.toUpperCase()}${body ? ` -H 'Content-Type: application/json' --data '${shellBody}'` : ''} 'http://localhost:3001/api/v1${path}'\n\`\`\`\n\n`;
 }
 for (const path of [
   '/health',

@@ -2,6 +2,13 @@ import { config } from '../../config.js';
 
 const definitions: readonly (readonly [string, string, string, string, readonly string[]])[] = [
   [
+    'device.release-notes',
+    'Muudatusteated seadmes',
+    'Device release notes',
+    'Заметки об обновлениях на устройстве',
+    [],
+  ],
+  [
     'data.experiments',
     'Nõusolekuga katsed',
     'Consented experiments',

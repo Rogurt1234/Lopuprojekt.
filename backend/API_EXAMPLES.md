@@ -95,13 +95,13 @@ curl -i -H "Authorization: Bearer $DEVICE_TOKEN" -X GET 'http://localhost:3001/a
 ## POST /api/v1/analytics/events
 
 ```sh
-curl -i -X POST -H 'Content-Type: application/json' --data '{"batchId":"ed928ab5-0439-41b8-8ee8-e4ee9a763b60","consented":true,"events":[{"kind":"feature.use","feature":"weather","scene":null,"occurredAt":"2026-12-04T03:00:25.333Z","count":1}]}' 'http://localhost:3001/api/v1/analytics/events'
+curl -i -X POST -H 'Content-Type: application/json' --data '{"batchId":"ed928ab5-0439-41b8-8ee8-e4ee9a763b60","consented":true,"events":[{"kind":"feature.use","feature":"weather","scene":null,"occurredAt":"2026-12-04T03:17:06.106Z","count":1}]}' 'http://localhost:3001/api/v1/analytics/events'
 ```
 
 ## POST /api/v1/devices/:id/analytics/events
 
 ```sh
-curl -i -H "Authorization: Bearer $DEVICE_TOKEN" -H "X-Hommik-Generation: $DEVICE_GENERATION" -X POST -H 'Content-Type: application/json' --data '{"batchId":"fb63df14-a839-4a2d-b547-86a3f245be5d","consented":true,"events":[{"kind":"scene.view","feature":"weather","scene":"weather","occurredAt":"2026-12-04T03:00:25.333Z","count":1}]}' 'http://localhost:3001/api/v1/devices/ID/analytics/events'
+curl -i -H "Authorization: Bearer $DEVICE_TOKEN" -H "X-Hommik-Generation: $DEVICE_GENERATION" -X POST -H 'Content-Type: application/json' --data '{"batchId":"fb63df14-a839-4a2d-b547-86a3f245be5d","consented":true,"events":[{"kind":"scene.view","feature":"weather","scene":"weather","occurredAt":"2026-12-04T03:17:06.106Z","count":1}]}' 'http://localhost:3001/api/v1/devices/ID/analytics/events'
 ```
 
 ## GET /api/v1/admin/analytics
@@ -222,6 +222,30 @@ curl -i -H "Authorization: Bearer $DEVICE_TOKEN" -X GET 'http://localhost:3001/a
 
 ```sh
 curl -i -H "Authorization: Bearer $DEVICE_TOKEN" -H "X-Hommik-Generation: $DEVICE_GENERATION" -X POST -H 'Content-Type: application/json' --data '{"day":"2026-12-04","kind":"exposure"}' 'http://localhost:3001/api/v1/devices/ID/experiments/EXPERIMENT_ID/events'
+```
+
+## GET /api/v1/releases
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/releases?channel=stable&limit=20'
+```
+
+## POST /api/v1/admin/releases
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST -H 'Content-Type: application/json' --data '{"version":"7.2.5","channel":"stable","title":{"et":"Mis on uut","en":"What'"'"'s new","ru":"Что нового"},"notes":{"et":["Uuenduse järel saab lugeda lühikesi muudatusteateid."],"en":["Read short release notes after an update."],"ru":["Читайте краткие заметки после обновления."]},"publishedAt":"2026-12-03T08:00:00.000Z"}' 'http://localhost:3001/api/v1/admin/releases'
+```
+
+## GET /api/v1/devices/:id/releases
+
+```sh
+curl -i -H "Authorization: Bearer $DEVICE_TOKEN" -X GET 'http://localhost:3001/api/v1/devices/ID/releases?version=7.2.5&channel=stable'
+```
+
+## POST /api/v1/devices/:id/releases/:releaseId/seen
+
+```sh
+curl -i -H "Authorization: Bearer $DEVICE_TOKEN" -H "X-Hommik-Generation: $DEVICE_GENERATION" -X POST -H 'Content-Type: application/json' --data '{"version":"7.2.5","channel":"stable"}' 'http://localhost:3001/api/v1/devices/ID/releases/RELEASE_ID/seen'
 ```
 
 ## GET /api/v1/me/admin-access

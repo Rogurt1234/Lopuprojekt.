@@ -1,0 +1,78 @@
+{
+  "capturedAt": "2026-12-04T03:34:20.262Z",
+  "health": [
+    {
+      "port": 3001,
+      "status": 200,
+      "mode": "real",
+      "ready": true,
+      "jobsEnabled": true
+    },
+    {
+      "port": 3002,
+      "status": 200,
+      "mode": "real",
+      "ready": true,
+      "jobsEnabled": false
+    }
+  ],
+  "counts": {
+    "experiments": 0,
+    "experimentCounters": 0,
+    "experimentLedgers": 0,
+    "releases": 0,
+    "releaseAcknowledgements": 0,
+    "realAnalyticsCounters": 0,
+    "realPushSubscriptions": 0
+  },
+  "migrations": [
+    {
+      "migration_name": "20261204080000_experiments",
+      "checksum": "c07ae86e9aa0efd03267f7e2d1d600187e48fffa8ed7fad269e9bdd0b170f42a",
+      "finished_at": "2026-12-04T02:53:06.840Z"
+    },
+    {
+      "migration_name": "20261204090000_release_notes",
+      "checksum": "a8bc23aeb326c02e823ecc754e14ff8d610ff2497799a6ca7e45b717bd99dacb",
+      "finished_at": "2026-12-04T03:05:39.298Z"
+    }
+  ],
+  "jobs": [
+    {
+      "name": "news",
+      "status": "success",
+      "startedAt": "2026-12-04T03:30:00.209Z",
+      "finishedAt": "2026-12-04T03:30:09.800Z",
+      "error": null
+    },
+    {
+      "name": "analytics-retention",
+      "status": "success",
+      "startedAt": "2026-12-04T03:30:00.221Z",
+      "finishedAt": "2026-12-04T03:30:01.566Z",
+      "error": null
+    },
+    {
+      "name": "email-retention",
+      "status": "success",
+      "startedAt": "2026-12-04T03:30:00.226Z",
+      "finishedAt": "2026-12-04T03:30:01.575Z",
+      "error": null
+    },
+    {
+      "name": "push-delivery",
+      "status": "success",
+      "startedAt": "2026-12-04T03:34:00.138Z",
+      "finishedAt": "2026-12-04T03:34:00.836Z",
+      "error": null
+    },
+    {
+      "name": "push-cleanup",
+      "status": "success",
+      "startedAt": "2026-12-04T03:17:00.894Z",
+      "finishedAt": "2026-12-04T03:17:01.029Z",
+      "error": null
+    }
+  ],
+  "outboundAuditDelivery": "SMTP/VAPID explicitly disabled in the temporary audit process; no real email, push, OTA or fleet message"
+}

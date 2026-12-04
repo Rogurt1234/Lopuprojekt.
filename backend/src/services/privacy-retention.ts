@@ -32,6 +32,13 @@ export async function privacyRetention(now = new Date()) {
       await tx.adminJobRequest.deleteMany({ where: { finishedAt: { lt: ago(90) } } });
       await tx.deviceEngagement.deleteMany({ where: { occurredAt: { lt: ago(90) } } });
       await tx.deviceAction.deleteMany({ where: { createdAt: { lt: ago(14) } } });
+      await tx.releaseAcknowledgement.deleteMany({
+        where: {
+          seenAt: {
+            lt: DateTime.fromJSDate(now, { zone: 'utc' }).minus({ months: 13 }).toJSDate(),
+          },
+        },
+      });
       await tx.device.updateMany({
         where: { lastSeenAt: { lt: ago(14) } },
         data: { health: Prisma.DbNull },

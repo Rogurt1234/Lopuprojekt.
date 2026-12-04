@@ -2,6 +2,12 @@
 
 ## Explicit v2 JSON representation: freshness and money (specified first)
 
+### Native cursor pages (specified before implementation)
+
+The18 existing cursor-based operations use one canonical collection shape inside Resource.data: `{items:T[],nextCursor:string|null,...context}`. Context is exactly the operation's remaining noncollection fields; OpenAPI publishes each concrete schema. The original collection property (for example users, devices or requests) is replaced by items, without a duplicate alias. Operations already using items keep it. The complete exact operation/property mapping is [pages.json](backend/src/api/conventions/pages.json), and all18 canonical page examples are updated in [v27.json](backend/src/mocks/data/v27.json).
+
+Their cursor/limit query parameters, ordering, authorization, filtering, cursor validation/expiry and cursor tokens keep the original service's semantics. Pass nextCursor unchanged as that same operation's cursor query value. Null means the service has no further page. A cursor is scoped data, separate from Last-Event-ID and timezone preferences; do not share it between accounts or different filters. Default application/json collections retain their original property names. No extra reads, snapshots, offset tokens or simulated rows are introduced by this naming increment. Catalogues and legacy lists without cursors are the next pagination increment; this18-operation normalization does not claim that migration is finished.
+
 ### Request-local calendar increment (specified before implementation)
 
 Canonical requests additionally accept `?tz=<IANA timezone>` on every eligible JSON operation. It is optional, case-sensitive, max100 characters, and validated using the installed IANA/Intl timezone database (UTC is allowed; raw offsets and unknown identifiers are rejected with400 VALIDATION_ERROR). It applies only with the explicit canonical Accept header. Default application/json query schemas stay unchanged.

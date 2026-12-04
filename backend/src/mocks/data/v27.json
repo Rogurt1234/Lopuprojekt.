@@ -112,10 +112,10 @@
         "observedAt": null
       },
       "data": {
-        "alerts": [],
         "nextCursor": null,
         "updatedAt": "2026-12-04T05:30:00.000Z",
-        "stale": false
+        "stale": false,
+        "items": []
       }
     },
     "POST /admin/data-quality/alerts/:id/ack": {
@@ -258,10 +258,10 @@
         "observedAt": null
       },
       "data": {
-        "examples": [],
         "nextCursor": null,
         "updatedAt": "2026-12-04T05:30:00.000Z",
-        "stale": false
+        "stale": false,
+        "items": []
       }
     },
     "GET /me/analytics-settings": {
@@ -657,10 +657,10 @@
         "observedAt": null
       },
       "data": {
-        "experiments": [],
         "nextCursor": null,
         "updatedAt": "2026-12-04T05:30:00.000Z",
-        "stale": false
+        "stale": false,
+        "items": []
       }
     },
     "POST /admin/experiments": {
@@ -932,10 +932,10 @@
         "observedAt": null
       },
       "data": {
-        "releases": [],
         "nextCursor": null,
         "updatedAt": "2026-12-04T05:30:00.000Z",
-        "stale": false
+        "stale": false,
+        "items": []
       }
     },
     "POST /admin/releases": {
@@ -1567,7 +1567,6 @@
         "observedAt": null
       },
       "data": {
-        "evaluations": [],
         "nextCursor": null,
         "notice": {
           "et": "example",
@@ -1575,7 +1574,8 @@
           "ru": "example"
         },
         "updatedAt": "2026-12-04T05:30:00.000Z",
-        "stale": false
+        "stale": false,
+        "items": []
       }
     },
     "POST /admin/classifiers/retrain": {
@@ -1697,10 +1697,10 @@
         "observedAt": null
       },
       "data": {
-        "users": [],
         "nextCursor": null,
         "updatedAt": "2026-12-04T05:30:00.000Z",
-        "stale": false
+        "stale": false,
+        "items": []
       }
     },
     "PATCH /admin/users/:id": {
@@ -1796,10 +1796,10 @@
         "observedAt": null
       },
       "data": {
-        "requests": [],
         "nextCursor": null,
         "updatedAt": "2026-12-04T05:30:00.000Z",
-        "stale": false
+        "stale": false,
+        "items": []
       }
     },
     "GET /admin/audit-log": {
@@ -1945,10 +1945,10 @@
         "observedAt": null
       },
       "data": {
-        "broadcasts": [],
         "nextCursor": null,
         "updatedAt": "2026-12-04T05:30:00.000Z",
-        "stale": false
+        "stale": false,
+        "items": []
       }
     },
     "GET /devices/:id/broadcasts": {
@@ -4701,10 +4701,10 @@
         "observedAt": null
       },
       "data": {
-        "devices": [],
         "nextCursor": null,
         "updatedAt": "2026-12-04T05:30:00.000Z",
-        "stale": false
+        "stale": false,
+        "items": []
       }
     },
     "POST /devices/:id/actions": {

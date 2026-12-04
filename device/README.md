@@ -82,6 +82,10 @@ SSH is masked in production. For physical maintenance, power off, put a `hommik-
 
 ## Acceptance evidence
 
+Agent7.2.10 supports canonical JSON negotiation on its permitted cloud JSON proxy routes. `Accept: application/vnd.hommik.v2+json`, Money request bodies and Accept-Language are forwarded. These requests are online only; native feed/media requests use the established owner-bound offline cache. Bind the generated client to the agent's same origin and use its native feed helper for offline wall rendering. Use the canonical helpers for online views/settings. No cloud bearer credential is given to browser code.
+
+The capability proxy works before and after pairing, validates its cloud generation header and never caches capability decisions. Late responses are rejected if the local device/token/generation changes, and a verified upstream ownership change purges the previous owner's snapshots. Invalid upstream metadata fails without clearing otherwise valid native snapshots. Local transport failures retain the sanitized `LOCAL_REQUEST_FAILED` envelope. Shutdown flushes queued state writes. The new tests use temporary directories and a fake command runner; no hardware commands or OTA activation are performed.
+
 `npm test` covers loopback protection, private Wi-Fi arguments, all four rotation configurations, owner leases/unpair caching, guarded reset, archive validation, checksum enforcement and an independent supervisor restart/rollback. `npm run check` parses all JavaScript/JSON and checks shell syntax without running hardware operations.
 
 On the actual Pi, run `scripts/hardware-acceptance.sh` within its Wayland session and record the manual tests it lists. In particular test four corners at every rotation; 24-hour graphics/thermal behavior; DSI and at least one HDMI touch display; power interruption during cache and update writes; offline expiry; a crashing OTA release; AP recovery from a phone; and watchdog recovery. These checks are a release gate for a physical product, not claims already established on Windows. The backend's isolated 1,000-stream and world-view load measurements live in `backend/verification/v7-device-load.json`.

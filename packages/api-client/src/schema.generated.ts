@@ -21964,6 +21964,11 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /**
+           * @description Verified generation when a device is selected; absent for an unscoped web request.
+           * @example 1
+           */
+          'X-Hommik-Generation'?: number;
           [name: string]: unknown;
         };
         content: {

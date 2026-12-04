@@ -7940,8 +7940,8 @@
       "status": 503,
       "body": {
         "error": {
-          "code": "AGENT_ERROR",
-          "message": "Backend unavailable; no valid offline data"
+          "code": "LOCAL_REQUEST_FAILED",
+          "message": "The local device service could not complete this request."
         }
       }
     },

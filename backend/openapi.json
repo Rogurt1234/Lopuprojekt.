@@ -8581,6 +8581,11 @@
               }
             },
             "headers": {
+              "X-Hommik-Generation": {
+                "description": "Verified generation when a device is selected; absent for an unscoped web request.",
+                "schema": { "type": "integer", "minimum": 0 },
+                "example": 1
+              },
               "Vary": { "schema": { "type": "string" }, "example": "Accept, Accept-Language" }
             }
           },

@@ -198,6 +198,7 @@ export async function createAgent(
           });
         const pathIn = route.slice("/api/v1".length),
           permitted =
+            (pathIn === "/capabilities" && req.method === "GET") ||
             (pathIn === "/devices/pairing-code" && req.method === "POST") ||
             (pathIn === "/devices/" + id + "/translations" &&
               req.method === "POST") ||
@@ -220,6 +221,16 @@ export async function createAgent(
             new Error("Endpoint is outside the local device scope"),
             { status: 403 },
           );
+        if (
+          pathIn === "/capabilities" &&
+          url.searchParams.getAll("deviceId").some((value) => value !== id)
+        )
+          return json(res, 403, {
+            error: {
+              code: "DEVICE_SCOPE_FORBIDDEN",
+              message: "Endpoint is outside the local device scope",
+            },
+          });
         if (pathIn === "/stream" && req.method === "GET") {
           const cursor = Number(
               req.headers["last-event-id"] ??
@@ -320,9 +331,24 @@ export async function createAgent(
               },
             });
         }
+        const canonicalMedia = "application/vnd.hommik.v2+json",
+          acceptsCanonical =
+            typeof req.headers.accept === "string" &&
+            req.headers.accept.toLowerCase().includes(canonicalMedia),
+          canonicalBody =
+            typeof req.headers["content-type"] === "string" &&
+            req.headers["content-type"].split(";")[0].trim().toLowerCase() ===
+              canonicalMedia,
+          presentation =
+            acceptsCanonical || canonicalBody || pathIn === "/capabilities";
         const response = await backend.request(route + url.search, {
           method: req.method,
           body: requestBody,
+          ...(acceptsCanonical ? { accept: req.headers.accept } : {}),
+          ...(canonicalBody ? { contentType: canonicalMedia } : {}),
+          ...(presentation && typeof req.headers["accept-language"] === "string"
+            ? { language: req.headers["accept-language"].slice(0, 1000) }
+            : {}),
         });
         if (pathIn.endsWith("/events") && response.status === 202) {
           const feed = await backend.cache.get(`/api/v1/devices/${id}/feed`);
@@ -437,6 +463,7 @@ export async function createAgent(
         server.close(resolve);
         server.closeAllConnections();
       });
+      await state.pending;
     },
   };
 }

@@ -8,6 +8,7 @@ import { config } from '../config.js';
 import { db } from '../db/client.js';
 import { requestUiLocale } from '../lib/ui-locale.js';
 import { dataOrigin } from '../lib/data.js';
+import { AppError } from '../lib/errors.js';
 import { capabilityContext } from '../services/capability-context.js';
 import { capabilityInventory } from '../services/capability-inventory.js';
 import { capabilityPage } from '../services/capability-page.js';
@@ -20,7 +21,7 @@ capabilityRouter.get('/capabilities', async (req, res) => {
   res.set('Cache-Control', 'private, no-store');
   res.vary('Authorization').vary('Cookie').vary('Accept-Language');
   const query = capabilityQuerySchema.parse(req.query);
-  const { context, subject, deviceGeneration } = await capabilityContext(req, query);
+  const { context, subject, deviceGeneration, deviceOwnerId } = await capabilityContext(req, query);
   const [effective, home] = await Promise.all([
     effectiveFeatures(subject),
     req.user
@@ -61,6 +62,15 @@ capabilityRouter.get('/capabilities', async (req, res) => {
     marketEntitlement: config.MOCK_MODE ? null : marketEntitlementError(),
     missingConfiguration,
   });
+  if (context.deviceId) {
+    const current = await db.device.findUnique({
+      where: { id: context.deviceId },
+      select: { generation: true, ownerId: true },
+    });
+    if (!current || current.generation !== deviceGeneration || current.ownerId !== deviceOwnerId)
+      throw new AppError(409, 'OWNERSHIP_CHANGED', 'Display ownership changed.');
+    res.set('X-Hommik-Generation', String(deviceGeneration));
+  }
   res.json(
     capabilitiesSchema.parse({
       context,

@@ -49,5 +49,10 @@ export async function capabilityContext(
     plan: { id: null, status: 'not_implemented' },
     hardware: { state: 'unknown', lastReportedAt: null, capabilities: null },
   };
-  return { context, subject, deviceGeneration: device?.generation ?? null };
+  return {
+    context,
+    subject,
+    deviceGeneration: device?.generation ?? null,
+    deviceOwnerId: device?.ownerId ?? null,
+  };
 }

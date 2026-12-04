@@ -359,3 +359,43 @@ it('distinguishes a site administrator from an organization administrator', asyn
     await db.user.update({ where: { id: userId }, data: { role: 'user' } });
   }
 });
+it('returns a verified device-generation header without adding it to the JSON context', async () => {
+  const response = await request(app)
+    .get('/api/v1/capabilities')
+    .set('Authorization', 'Bearer ' + token)
+    .expect(200);
+  const current = await db.device.findUniqueOrThrow({ where: { id: deviceId } });
+  expect(response.headers['x-hommik-generation']).toBe(String(current.generation));
+  expect(read(response.body).context).not.toHaveProperty('generation');
+  const anonymous = await request(app).get('/api/v1/capabilities').expect(200);
+  expect(anonymous.headers['x-hommik-generation']).toBeUndefined();
+});
+it('rejects a capability snapshot if ownership changes while flag decisions are loading', async () => {
+  const original = await db.device.findUniqueOrThrow({ where: { id: deviceId } });
+  vi.spyOn(db.featureFlag, 'findMany').mockImplementation(() => {
+    const pending = db.device
+      .update({
+        where: { id: deviceId },
+        data: { generation: original.generation + 1, ownerId: otherId },
+      })
+      .then(() => []);
+    // This reader is only awaited; the native test promise lacks Prisma's brand.
+    return pending as ReturnType<typeof db.featureFlag.findMany>;
+  });
+  invalidateFeatureRules();
+  try {
+    const response = await request(app)
+      .get('/api/v1/capabilities')
+      .set('Accept', CANONICAL_JSON)
+      .set('Authorization', 'Bearer ' + token)
+      .expect(409);
+    expect(response.body.error.code).toBe('OWNERSHIP_CHANGED');
+    expect(response.body).not.toHaveProperty('data');
+  } finally {
+    await db.device.update({
+      where: { id: deviceId },
+      data: { generation: original.generation, ownerId: original.ownerId },
+    });
+    invalidateFeatureRules();
+  }
+});

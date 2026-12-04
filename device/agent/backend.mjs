@@ -159,8 +159,40 @@ export class Backend extends EventEmitter {
     });
     return this.feedRefresh;
   }
-  async request(route, { method = "GET", body } = {}) {
+  async request(
+    route,
+    {
+      method = "GET",
+      body,
+      accept = "application/json",
+      contentType = "application/json",
+      language,
+    } = {},
+  ) {
+    const canonicalMedia = "application/vnd.hommik.v2+json",
+      target = new URL(route, this.config.backendUrl),
+      capabilityRequest = target.pathname === "/api/v1/capabilities",
+      scoped =
+        capabilityRequest ||
+        accept.toLowerCase().includes(canonicalMedia) ||
+        contentType === canonicalMedia;
+    if (
+      scoped &&
+      (target.origin !== new URL(this.config.backendUrl).origin ||
+        !target.pathname.startsWith("/api/v1/"))
+    )
+      throw Object.assign(
+        new Error("Endpoint is outside the local device scope"),
+        { status: 403, code: "DEVICE_SCOPE_FORBIDDEN" },
+      );
+    const captured = {
+      id: this.state.value.deviceId,
+      token: this.state.value.deviceToken,
+      generation: this.state.value.generation,
+      paired: this.state.value.paired,
+    };
     const transient =
+      scoped ||
       /\/devices\/[^/]+\/(?:log-requests(?:\/|$)|broadcasts(?:\?|$)|analytics-settings(?:\?|$)|experiments(?:\/|\?|$)|releases(?:\/|\?|$))/.test(
         route,
       );
@@ -174,6 +206,23 @@ export class Backend extends EventEmitter {
           : null,
       feedEpoch = this.feedEpoch,
       householdEpoch = this.cache.householdEpoch,
+      ownershipChanged = () => ({
+        status: 409,
+        body: {
+          error: {
+            code: "OWNERSHIP_CHANGED",
+            message: "Display ownership changed.",
+          },
+        },
+        headers: {},
+        offline: false,
+      }),
+      changed = () =>
+        epoch !== this.cache.epoch ||
+        captured.id !== this.state.value.deviceId ||
+        captured.token !== this.state.value.deviceToken ||
+        captured.generation !== this.state.value.generation ||
+        captured.paired !== this.state.value.paired,
       privateChanged = () =>
         this.cache.privateKey(route) &&
         householdEpoch !== this.cache.householdEpoch,
@@ -190,37 +239,102 @@ export class Backend extends EventEmitter {
       });
     let failure;
     for (let attempt = 0; attempt < (method === "GET" ? 2 : 1); attempt++) {
+      if (scoped && changed()) return ownershipChanged();
       if (this.retryAt > this.clock()) {
         failure = new Error("Backend circuit is open");
         break;
       }
       try {
-        const response = await this.fetch(
-          new URL(route, this.config.backendUrl),
-          {
-            method,
-            signal: AbortSignal.timeout(8000),
-            redirect: "error",
-            headers: {
-              Accept: "application/json",
-              ...(requestGeneration === null
-                ? {}
-                : { "X-Hommik-Generation": String(requestGeneration) }),
-              ...(this.state.value.deviceToken
-                ? { Authorization: "Bearer " + this.state.value.deviceToken }
-                : {}),
-              ...(body === undefined
-                ? {}
-                : { "Content-Type": "application/json" }),
-            },
-            ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+        const token = scoped ? captured.token : this.state.value.deviceToken;
+        const response = await this.fetch(target, {
+          method,
+          signal: AbortSignal.timeout(8000),
+          redirect: "error",
+          headers: {
+            Accept: accept,
+            ...(language ? { "Accept-Language": language } : {}),
+            ...(requestGeneration === null
+              ? {}
+              : { "X-Hommik-Generation": String(requestGeneration) }),
+            ...(token ? { Authorization: "Bearer " + token } : {}),
+            ...(body === undefined ? {} : { "Content-Type": contentType }),
           },
-        );
+          ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+        });
+        if (scoped && changed()) {
+          await response.body?.cancel();
+          return ownershipChanged();
+        }
+        const responseType = response.headers
+            .get("content-type")
+            ?.split(";")[0]
+            ?.trim()
+            .toLowerCase(),
+          responseGeneration = response.headers.get("x-hommik-generation"),
+          replyHeaders = scoped
+            ? {
+                "Content-Type":
+                  responseType === canonicalMedia
+                    ? canonicalMedia
+                    : "application/json",
+                "Cache-Control": "private, no-store",
+                Vary: "Accept, Accept-Language",
+                ...(response.headers.get("retry-after")
+                  ? { "Retry-After": response.headers.get("retry-after") }
+                  : {}),
+                ...(responseGeneration !== null
+                  ? { "X-Hommik-Generation": responseGeneration }
+                  : {}),
+              }
+            : {};
         let payload;
         try {
           payload = await responseJson(response);
         } catch {
           throw new Error("Invalid backend response");
+        }
+        if (scoped && changed()) return ownershipChanged();
+        if (capabilityRequest && response.ok) {
+          const context =
+            responseType === canonicalMedia
+              ? payload?.data?.context
+              : payload?.context;
+          const validGeneration =
+            responseGeneration !== null &&
+            /^\d+$/.test(responseGeneration) &&
+            Number.isSafeInteger(Number(responseGeneration));
+          if (
+            !validGeneration ||
+            context?.kind !== "device" ||
+            context.deviceId !== captured.id ||
+            typeof context.paired !== "boolean"
+          )
+            throw new Error("Invalid backend capability response");
+          if (
+            context.paired !== captured.paired ||
+            (captured.paired &&
+              Number(responseGeneration) !== captured.generation)
+          ) {
+            await this.cache.purge();
+            this.frames = [];
+            this.operations.clear();
+            this.emit("unpaired");
+            return ownershipChanged();
+          }
+        }
+        if (
+          scoped &&
+          response.ok &&
+          captured.paired &&
+          responseType === canonicalMedia &&
+          Number.isSafeInteger(payload?.data?.generation) &&
+          payload.data.generation !== captured.generation
+        ) {
+          await this.cache.purge();
+          this.frames = [];
+          this.operations.clear();
+          this.emit("unpaired");
+          return ownershipChanged();
         }
         if (
           requestGeneration !== null &&
@@ -238,7 +352,7 @@ export class Backend extends EventEmitter {
           return {
             status: response.status,
             body: payload,
-            headers: {},
+            headers: replyHeaders,
             offline: false,
           };
         }
@@ -252,7 +366,11 @@ export class Backend extends EventEmitter {
               "DEVICE_SCOPE_FORBIDDEN",
               "DIAGNOSTIC_CONSENT_REQUIRED",
               "DIAGNOSTIC_CONSENT_EXPIRED",
-            ].includes(payload?.error?.code)) ||
+            ].includes(payload?.error?.code) &&
+            !(
+              capabilityRequest &&
+              payload?.error?.code === "FLAG_CONTEXT_FORBIDDEN"
+            )) ||
           (response.status === 409 &&
             payload?.error?.code === "OWNERSHIP_CHANGED")
         ) {
@@ -263,15 +381,16 @@ export class Backend extends EventEmitter {
           return {
             status: response.status,
             body: payload,
-            headers: {},
+            headers: replyHeaders,
             offline: false,
           };
         }
         if (
-          response.status === 503 &&
-          ["FEATURE_DISABLED", "FEATURE_FLAGS_UNAVAILABLE"].includes(
-            payload?.error?.code,
-          )
+          (scoped && response.status >= 500) ||
+          (response.status === 503 &&
+            ["FEATURE_DISABLED", "FEATURE_FLAGS_UNAVAILABLE"].includes(
+              payload?.error?.code,
+            ))
         ) {
           this.online = true;
           this.failures = 0;
@@ -280,7 +399,7 @@ export class Backend extends EventEmitter {
           return {
             status: response.status,
             body: payload,
-            headers: {},
+            headers: replyHeaders,
             offline: false,
           };
         }
@@ -319,7 +438,12 @@ export class Backend extends EventEmitter {
         this.failures = 0;
         this.retryAt = 0;
         this.lastSuccessAt = new Date(this.clock()).toISOString();
-        if (response.ok && route.endsWith("/status") && payload?.device) {
+        if (
+          !scoped &&
+          response.ok &&
+          route.endsWith("/status") &&
+          payload?.device
+        ) {
           if (
             !payload.device.paired ||
             (this.state.value.generation !== undefined &&
@@ -388,10 +512,11 @@ export class Backend extends EventEmitter {
             offline: false,
           };
         if (privateChanged()) return contextChanged();
+        if (scoped && changed()) return ownershipChanged();
         return {
           status: response.status,
           body: payload,
-          headers: {},
+          headers: replyHeaders,
           offline: false,
         };
       } catch (e) {
@@ -408,6 +533,7 @@ export class Backend extends EventEmitter {
         if (attempt === 0 && method === "GET") await delay(200);
       }
     }
+    if (scoped && changed()) return ownershipChanged();
     if (privateChanged()) return contextChanged();
     if (method === "GET" && !transient) {
       const entry = await this.cache.get(route);

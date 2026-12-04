@@ -73,6 +73,56 @@ test('final electricity price includes network, dated fees and VAT', async ({ re
     expect(slot.finalCentsKwh).toBeCloseTo(ex * 1.24, 7);
   }
 });
+test('wall agent forwards canonical capabilities and Money feedback to the actual test backend', async ({
+  page,
+}) => {
+  const local = 'http://127.0.0.1:8788',
+    media = 'application/vnd.hommik.v2+json';
+  await page.goto(local + '/ekraan');
+  const capabilities = await page.request.get(local + '/api/v1/capabilities?pageSize=200', {
+    headers: { Accept: media },
+  });
+  expect(capabilities.status()).toBe(200);
+  expect(capabilities.headers()['content-type']).toContain(media);
+  expect(capabilities.headers()['x-hommik-generation']).toBe('1');
+  expect((await capabilities.json()).data.context).toMatchObject({
+    kind: 'device',
+    deviceId: 'fixture-wall-display',
+    userId: null,
+    paired: true,
+  });
+  const electricity = await page.request.get(local + '/api/v1/electricity?day=today');
+  expect(electricity.status()).toBe(200);
+  const slot = (await electricity.json()).prices[0];
+  const expectedPrice = {
+    amount: slot.finalCentsKwh,
+    currency: 'EUR',
+    unit: 'c/kWh',
+    incVat: null,
+  };
+  const reported = await page.request.post(
+    local + '/api/v1/devices/fixture-wall-display/feedback',
+    {
+      headers: { Origin: local, Accept: media, 'Content-Type': media, 'X-Hommik-Generation': '1' },
+      data: {
+        requestId: randomUUID(),
+        itemType: 'electricity',
+        itemId: slot.from,
+        issue: 'price',
+        comment: 'Isolated wall proxy protocol test.',
+        context: {
+          title: null,
+          sourceId: null,
+          expectedCategory: null,
+          expectedCountry: null,
+          expectedPrice,
+        },
+      },
+    },
+  );
+  expect(reported.status(), await reported.text()).toBe(201);
+  expect((await reported.json()).data.feedback.context.expectedPrice).toEqual(expectedPrice);
+});
 test('simulated display rotates feed scenes and uses the agent cache during a network outage', async ({
   page,
 }) => {

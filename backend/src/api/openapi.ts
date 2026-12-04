@@ -115,6 +115,20 @@ export function createOpenApiDocument(
       responses: Record<string, unknown>;
     };
     if (endpoint.admin) operation.description = 'Requires an administrator session.';
+    if (endpoint.path === '/capabilities') {
+      const success = operation.responses['200'] as object;
+      operation.responses['200'] = {
+        ...success,
+        headers: {
+          'X-Hommik-Generation': {
+            description:
+              'Verified generation when a device is selected; absent for an unscoped web request.',
+            schema: { type: 'integer', minimum: 0 },
+            example: 1,
+          },
+        },
+      };
+    }
     if (endpoint.binary)
       operation.responses['200'] = {
         description: 'Binary data',

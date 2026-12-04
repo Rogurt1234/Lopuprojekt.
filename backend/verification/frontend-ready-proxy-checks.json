@@ -1,0 +1,54 @@
+{
+  "recordedAt": "2026-12-04T18:59:32.264Z",
+  "implementationBase": "bcf93f967bd597b01a8779432217c1028e5adfe4",
+  "sourceHashes": {
+    "device/agent/backend.mjs": "f3ed0af200c976f52a0af2871b07526cd2beffe38534253ac1677c7136817168",
+    "device/agent/server.mjs": "7c426e58353c229d053be34ee892d58d433ca359f4ae43b40d3f3921f4a3e6a1",
+    "device/package.json": "170f6a98b6beb1b60046ff1a93f31b63b02554366b81cea2bcff186657c3600d",
+    "backend/src/routes/capabilities.ts": "47365bb94f61bd4e75a904d4069db6460eefe5d5e6d4c62e879e1d97791004c3",
+    "backend/src/services/capability-context.ts": "5b8238f4dc3eb1f00ce79dd30fb499d7c421463abb728a4a6eefa65a58bc8748",
+    "backend/openapi.json": "9d31b39714b60632a48a324aca5f099274d153bd8b29c7edc92de58b94f6723d"
+  },
+  "sqlite": {
+    "passed": 343,
+    "files": 5
+  },
+  "postgres": {
+    "passed": 348,
+    "skipped": 1,
+    "files": 7,
+    "skip": "SQLite-specific disconnected-engine recovery"
+  },
+  "device": {
+    "passed": 80,
+    "checkedFiles": 66,
+    "physicalCommands": 0
+  },
+  "sdk": {
+    "passed": 49,
+    "files": 9,
+    "typecheck": "passed",
+    "build": "passed",
+    "generationDrift": "passed"
+  },
+  "browser": {
+    "passed": 5,
+    "frontend": "Current local owner source; no UI edits; not committed for CI"
+  },
+  "api": {
+    "routes": 323,
+    "operations": 323,
+    "events": 21,
+    "examples": "valid"
+  },
+  "backend": {
+    "typecheck": "passed",
+    "build": "passed",
+    "localization": "passed"
+  },
+  "completeDatabaseSuites": "running; not qualified by targeted checks",
+  "limitations": [
+    "No OTA, physical Pi or real recipient delivery",
+    "Canonical proxy calls are online-only; native device feed retains its offline protocol"
+  ]
+}

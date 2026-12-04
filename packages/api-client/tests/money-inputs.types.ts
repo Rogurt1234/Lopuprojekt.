@@ -71,10 +71,18 @@ putApiV1OnboardingStepsByStepIdMoney(client, nestedSection);
 putApiV1MePreferencesMoney(client, { body: { language: 'fi' } });
 const wrongFeedbackTax = {
   body: {
+    requestId: '00000000-0000-4000-8000-000000000001',
     itemType: 'electricity',
     itemId: 'slot',
     issue: 'price',
-    context: { expectedPrice: { amount: 1, currency: 'EUR', unit: 'c/kWh', incVat: true } },
+    comment: '',
+    context: {
+      title: null,
+      sourceId: null,
+      expectedCategory: null,
+      expectedCountry: null,
+      expectedPrice: { amount: 1, currency: 'EUR', unit: 'c/kWh', incVat: true },
+    },
   },
 } as const;
 // @ts-expect-error Feedback price tax basis is unknown and must be null.

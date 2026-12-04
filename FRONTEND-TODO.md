@@ -1,4 +1,10 @@
-# Hommik v18 frontend work
+# Hommik v19 frontend work
+
+## Release notes — Phase1.9, P1
+
+- Public “Mis on uut” page: paginate GET `/releases?since=&channel=&version=`. Render authored et/en/ru title/bullets as plain text, publication time and stale state. This is separate from OTA download/install controls. Admin authoring uses POST `/admin/releases`; version/channel/content are immutable, with audited duplicate conflicts.
+- Display after OTA: poll the protected agent GET `/local/release-notes` only when the screen can show it, render short localized notes and acknowledge **after visible display** using POST `/local/release-notes/:id/seen` with `{}` and the captured generation header. Handle unavailable/offline/pending-update states and clear old offers on owner/version changes. Fetching alone is not display. No analytics event is implied; a crash before ack can repeat the offer. Fixed zones/critical alerts take priority.
+- Account export reader: schemaVersion19 has57 groups, adding current-owner/current-generation releaseAcknowledgements. Keep digest schemaVersion10 handling separate.
 
 ## Experiments — Phase1.8, P1
 

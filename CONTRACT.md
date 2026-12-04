@@ -1,4 +1,50 @@
-# Hommik API contract v18
+# Hommik API contract v19
+
+## Phase1.9: localized release notes after OTA (specified first)
+
+Public notes are separate from the existing DeviceRelease OTA artifact/rollout table. Publishing notes never uploads, installs or enables a bundle and never pushes a fleet message. No production note is seeded. The new Release table uses real/fixture separation and immutable version/channel/text. Exact fixtures: `backend/src/mocks/data/v19-releases.json`; the portable mock is upgraded to19 before implementation. Existing digest content remains10.
+
+```ts
+ReleaseInput = {
+  version:string, //valid semantic version, <=80 characters
+  channel:"stable"|"beta",
+  title:Text3, //1..160 characters per language
+  notes:{et:string[],en:string[],ru:string[]}, //1..10 plain-text bullets,1..500 chars each; equal counts
+  publishedAt:ISO8601 //at most30days ahead; no more than5years in the past
+};
+ReleaseNote = ReleaseInput & {id:string};
+ReleaseList = {releases:ReleaseNote[],nextCursor:string|null,updatedAt:ISO8601,stale:boolean};
+DeviceReleaseNotes = {
+  releases:ReleaseNote[],version:string,channel:"stable"|"beta",generation:integer>=0,
+  available:boolean,reason:null|"FEATURE_DISABLED"|"FLAGS_UNAVAILABLE",
+  updatedAt:ISO8601,stale:boolean
+};
+```
+
+| Method/path                                  | Input/auth                                                                                                                                                | Exact response                                                                      |
+| -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| GET `/releases`                              | public; optional `since` ISO8601 exclusive publication time, `version` exact semver, `channel`stable(default)/beta, `cursor` id, `limit`1..100(default20) | ReleaseList, newest publication/id first; only published rows                       |
+| POST `/admin/releases`                       | verified enabled admin; ReleaseInput                                                                                                                      | 201 `{release:ReleaseNote,updatedAt,stale}`; audited; unique origin/version/channel |
+| GET `/devices/:id/releases`                  | paired device bearer; required `version` runtime agent semver, optional `channel`stable(default)/beta                                                     | DeviceReleaseNotes; only unseen published notes for that exact version/channel      |
+| POST `/devices/:id/releases/:releaseId/seen` | paired device bearer, captured `X-Hommik-Generation`; `{version:string,channel:"stable"                                                                   | "beta"}`                                                                            | 204; idempotent acknowledgement, only the matching published release |
+
+Public reads cache60s with stale real fallback and always re-filter future publication times. Private reads use no-store and no offline/stale assignment/ack fallback; database failures are typed503. A new39th `device.release-notes` feature flag gates private offers (empty unavailable response when disabled), while an already displayed note can still be acknowledged after disabling. No flags change the existing OTA selection or rollback safety. Runtime version is self-reported by an authenticated agent; it is not hardware attestation or proof of rendering. Unknown release404 RELEASE_NOT_FOUND; duplicate publication409 RELEASE_CONFLICT; mismatched version/channel409 RELEASE_MISMATCH. All inputs are strict and errors localized in et/en/ru.
+
+Acknowledgements store releaseId/deviceId/current ownership generation/seenAt, unique per tuple, and cascade on device/release deletion. They are cleared on unpair/account erasure, so an old owner's view cannot hide a new owner's notes. Account export is now **schemaVersion19**, with57 groups: the previous56 plus `releaseAcknowledgements` containing `{releaseId,deviceId,generation,seenAt}` for the requester's currently owned device generations. No provider secret/salt is added. Acknowledgements older than13calendar months expire through privacy retention; versioned public notes remain public product documentation.
+
+The agent7.2.5 local API additionally uses its existing local bearer/cookie and origin protection:
+
+```ts
+GET /local/release-notes -> {
+  releases:ReleaseNote[],version:string,generation:integer|null,
+  available:boolean,
+  reason:null|"NOT_PAIRED"|"UPDATE_NOT_CONFIRMED"|"OFFLINE"|"FEATURE_DISABLED"|"FLAGS_UNAVAILABLE",
+  updatedAt:ISO8601,stale:false
+}
+POST /local/release-notes/:id/seen //{}, captured X-Hommik-Generation ->204
+```
+
+The agent records its last observed runtime version. A fresh installation establishes a baseline without showing notes. A later version change (or the existing stored awaiting-supervisor target matching this runtime) queues this version. Offers require the independent OTA guard's healthy status/version and no pending version; testing/failed/rolled-back bundles cannot offer notes. An empty lookup keeps eligibility for delayed publication. Local acknowledgement requires a note offered under the same runtime/owner generation, then proxies the backend's idempotent204. Offline/error responses never claim acknowledgement. Only the renderer decides when a note was visibly shown and calls ack afterward. Repeated polls/restarts after a successful ack offer no note; a crash before ack can repeat an offer, so exactly-once visual display is not claimed. A backend receipt is a client assertion, not an impression or analytics conversion. No browser/UI or physical OTA action is implemented by this item.
 
 ## Phase1.8: consented device/user experiments (specified first)
 

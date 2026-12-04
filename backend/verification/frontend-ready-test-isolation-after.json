@@ -1,0 +1,41 @@
+{
+  "fixtureTables": {},
+  "protectedTables": {
+    "User": {
+      "rowsBefore": 0,
+      "rowsAfter": 0,
+      "identical": true
+    },
+    "Preferences": {
+      "rowsBefore": 0,
+      "rowsAfter": 0,
+      "identical": true
+    },
+    "Device": {
+      "rowsBefore": 2,
+      "rowsAfter": 2,
+      "identical": true
+    },
+    "SavedArticle": {
+      "rowsBefore": 0,
+      "rowsAfter": 0,
+      "identical": true
+    }
+  },
+  "electricity": {
+    "rows": 192,
+    "referenceRows": 192,
+    "equal": true
+  },
+  "currency": {
+    "rows": 105,
+    "referenceRows": 105,
+    "equal": true
+  },
+  "realArticles": {
+    "before": 4685,
+    "after": 4703,
+    "missing": 0
+  },
+  "integrity": "ok"
+}

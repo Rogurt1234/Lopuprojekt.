@@ -2,11 +2,12 @@ import 'dotenv/config';
 import { mkdtemp, rm } from 'node:fs/promises';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { isolatedTestEnvironment } from './test-environment.mjs';
 const root = process.cwd();
 const folder = await mkdtemp(path.join(root, '.test-'));
 if (!path.resolve(folder).startsWith(path.join(root, '.test-')))
   throw new Error('Test database must stay within backend workspace');
-const env = {
+const env = isolatedTestEnvironment({
   ...process.env,
   DATABASE_URL: `file:${path.join(folder, 'test.db').replaceAll('\\', '/')}`,
   MEDIA_DIR: path.join(folder, 'media'),
@@ -19,10 +20,11 @@ const env = {
   HTTP_RETRIES: '0',
   HTTP_TIMEOUT_MS: '200',
   MARKET_MIN_INTERVAL_MS: '0',
-};
+});
 let code = 0;
 try {
   for (const args of [
+    ['--test', 'scripts/test-environment.test.mjs'],
     ['scripts/database.mjs', 'generate'],
     ['scripts/database.mjs', 'migrate'],
     ['node_modules/vitest/vitest.mjs', 'run', ...process.argv.slice(2)],

@@ -191,7 +191,7 @@ jobs:
           node-version: 24
       - run: npm ci
       - run: npm run db:generate && npm run db:migrate
-      - run: npx vitest run
+      - run: node scripts/test-configured.mjs
       - run: docker build -f Dockerfile.backup -t hommik-backup-test .
       - name: Exercise PostgreSQL dump and restore with matching client tools
         run: docker run --rm --network host -v "$PWD:/app" -e NODE_ENV -e BACKUP_TEST_DATABASE_URL hommik-backup-test node scripts/test-backup.mjs

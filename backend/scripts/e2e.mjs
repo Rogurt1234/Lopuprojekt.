@@ -2,9 +2,10 @@ import 'dotenv/config';
 import { mkdtemp, rm } from 'node:fs/promises';
 import path from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
+import { isolatedTestEnvironment } from './test-environment.mjs';
 const root = process.cwd(),
   folder = await mkdtemp(path.join(root, '.test-e2e-'));
-const env = {
+const env = isolatedTestEnvironment({
   ...process.env,
   DATABASE_URL: 'file:' + path.join(folder, 'test.db').replaceAll('\\', '/'),
   MEDIA_DIR: path.join(folder, 'media'),
@@ -22,7 +23,7 @@ const env = {
   MARKET_MIN_INTERVAL_MS: '0',
   WRITE_RATE_LIMIT: '1000',
   LOG_LEVEL: 'warn',
-};
+});
 const run = (args) => {
   const r = spawnSync(process.execPath, args, { env, stdio: 'inherit' });
   if (r.status !== 0) throw new Error('E2E command failed ' + args[0]);

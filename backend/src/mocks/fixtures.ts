@@ -1,5 +1,7 @@
 import { DateTime } from 'luxon';
 import { db } from '../db/client.js';
+import { assertFixtureDatabase } from '../../scripts/test-environment.mjs';
+import { config } from '../config.js';
 import { CITIES, SOURCES } from '../db/seed.js';
 import { writeCache as saveCache } from '../services/cache.js';
 const writeCache = (key: string, payload: unknown, ttl: number) =>
@@ -34,6 +36,12 @@ import {
 } from '../lib/news-normalization.js';
 
 export async function loadFixtures() {
+  assertFixtureDatabase({
+    ...process.env,
+    NODE_ENV: config.NODE_ENV,
+    MOCK_MODE: String(config.MOCK_MODE),
+    DATABASE_URL: config.DATABASE_URL,
+  });
   await writeCache('system:fixtures', { mode: 'fixtures' }, 365 * 86400_000);
   const now = DateTime.now().setZone(ZONE),
     hour = now.startOf('hour');

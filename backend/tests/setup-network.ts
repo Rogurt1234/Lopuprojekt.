@@ -1,5 +1,7 @@
 import { beforeEach, vi } from 'vitest';
 import { clearCircuitState } from '../src/lib/circuit.js';
+import { assertTestDatabase } from '../scripts/test-environment.mjs';
+assertTestDatabase(process.env);
 vi.mock('undici', async (importOriginal) => ({
   ...(await importOriginal<typeof import('undici')>()),
   fetch: (...args: Parameters<typeof fetch>) => globalThis.fetch(...args),

@@ -1,0 +1,13 @@
+✔ only an explicitly marked target is accepted (2.0975ms)
+✔ changing the database invalidates a marker (0.3003ms)
+✔ the marker cannot be created for production (0.2487ms)
+✔ errors never print connection strings or passwords (0.2484ms)
+✔ fixture loading refuses real mode and an ordinary development database (0.4553ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 114.7007

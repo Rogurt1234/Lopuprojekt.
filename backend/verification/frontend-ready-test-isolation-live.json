@@ -1,0 +1,35 @@
+{
+  "checkedAt": "2026-12-04T14:13:02.890Z",
+  "records": [
+    {
+      "path": "/health",
+      "status": 200,
+      "mode": "real",
+      "jobsEnabled": true,
+      "database": "ok",
+      "ready": true
+    },
+    {
+      "path": "/api/v1/currency",
+      "status": 200,
+      "count": 5,
+      "stale": false,
+      "updatedAt": "2026-12-04T12:14:24.916Z",
+      "date": "2026-12-03"
+    },
+    {
+      "path": "/api/v1/electricity?day=today",
+      "status": 200,
+      "count": 96,
+      "stale": false,
+      "updatedAt": "2026-12-04T14:05:00.749Z"
+    },
+    {
+      "path": "/api/v1/electricity?day=tomorrow",
+      "status": 200,
+      "count": 96,
+      "stale": false,
+      "updatedAt": "2026-12-04T14:11:13.367Z"
+    }
+  ]
+}

@@ -2,11 +2,12 @@ import 'dotenv/config';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
+import { isolatedTestEnvironment } from './test-environment.mjs';
 const root = process.cwd(),
   dir = await mkdtemp(path.join(root, '.test-device-load-'));
 if (!path.resolve(dir).startsWith(path.join(root, '.test-device-load-')))
   throw new Error('Invalid load database path');
-const env = {
+const env = isolatedTestEnvironment({
   ...process.env,
   DATABASE_URL: `file:${path.join(dir, 'load.db').replaceAll('\\', '/')}`,
   SESSION_SECRET: 'isolated-device-load-secret-32-characters-minimum',
@@ -20,7 +21,7 @@ const env = {
   FINNHUB_KEY: '',
   AISSTREAM_KEY: '',
   FIRMS_MAP_KEY: '',
-};
+});
 let code = 0;
 try {
   for (const args of [

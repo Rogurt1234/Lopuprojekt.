@@ -1,0 +1,27 @@
+
+ RUN  v4.1.12 C:/Users/radev/OneDrive/vsc projects/project/backend
+
+ ❯ tests/presentation-timezone.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/presentation-timezone.test.ts [ tests/presentation-timezone.test.ts ]
+Error: TEST_DATABASE_NOT_ISOLATED: use npm test, or the documented isolated PostgreSQL harness. Direct Vitest execution is refused.
+ ❯ assertTestDatabase scripts/test-environment.mjs:17:11
+     15|     !timingSafeEqual(Buffer.from(supplied), Buffer.from(token(environm…
+     16|   )
+     17|     throw new Error(
+       |           ^
+     18|       'TEST_DATABASE_NOT_ISOLATED: use npm test, or the documented iso…
+     19|     );
+ ❯ src/db/client.ts:4:36
+ ❯ src/lib/circuit.ts:3:1
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  16:12:28
+   Duration  534ms (transform 74ms, setup 0ms, import 0ms, tests 0ms, environment 0ms)
+

@@ -1,0 +1,16 @@
+{
+  "scope": {
+    "from": 1796393152150,
+    "to": 1796393170556
+  },
+  "cacheRestored": 175,
+  "cacheRemoved": 563,
+  "pricesRestored": 96,
+  "currencySyntheticRemoved": 110,
+  "currencyOfficialWritten": 105,
+  "stopRestored": 1,
+  "articlesRemoved": 130,
+  "remainingFixtureArticles": 0,
+  "remainingFixtureCaches": 0,
+  "foreignKeyFailures": 0
+}

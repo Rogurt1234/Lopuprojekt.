@@ -1,5 +1,12 @@
 import { PrismaClient } from '@prisma/client';
 import { config } from '../config.js';
+import { assertTestDatabase } from '../../scripts/test-environment.mjs';
+if (process.env.VITEST === 'true')
+  assertTestDatabase({
+    ...process.env,
+    NODE_ENV: config.NODE_ENV,
+    DATABASE_URL: config.DATABASE_URL,
+  });
 const databaseUrl = config.DATABASE_URL.startsWith('file:')
   ? config.DATABASE_URL + (config.DATABASE_URL.includes('?') ? '&' : '?') + 'connection_limit=1'
   : (() => {

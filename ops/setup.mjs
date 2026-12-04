@@ -2,6 +2,7 @@ import { spawnSync } from "node:child_process";
 import { access } from "node:fs/promises";
 import path from "node:path";
 import { ensurePythonPip } from "./python-environment.mjs";
+import { findPython } from "./find-python.mjs";
 const root = path.resolve(import.meta.dirname, "..");
 const npm = process.env.npm_execpath;
 if (!npm) throw new Error("Run npm run setup from the repository root");
@@ -46,10 +47,17 @@ if (
     () => false,
   ))
 ) {
-  const launcher = process.platform === "win32" ? "py" : "python3";
+  const interpreter = await findPython();
+  if (!interpreter) {
+    console.warn(
+      "Backend ready. Forecast unavailable: install Python >=3.12 or set HOMMIK_PYTHON to its executable, then rerun setup.",
+    );
+    process.exit(0);
+  }
+  console.log(`Creating the forecast environment with ${interpreter.version}.`);
   run(
-    launcher,
-    [...(process.platform === "win32" ? ["-3.12"] : []), "-m", "venv", ".venv"],
+    interpreter.command,
+    [...interpreter.args, "-m", "venv", ".venv"],
     forecast,
   );
 }

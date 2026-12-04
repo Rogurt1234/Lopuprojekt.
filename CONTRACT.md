@@ -6,6 +6,27 @@ Static path segments are case-sensitive, including `/api/v1`. Use the exact path
 
 ## Explicit v2 JSON representation: freshness and money (specified first)
 
+### Typed feature-catalogue samples (specified before implementation)
+
+Canonical `GET /catalog/features` gives concrete types to all ten `data.sections` and every returned feature item's sample. The existing current-view page and feature metadata remain. Each item is discriminated by id; sample is null or the exact type for that id. Bindings, projections and renaming are [catalogue-sections.json](backend/src/api/conventions/catalogue-sections.json), with exact native/canonical fixtures in [v27-catalogue.json](backend/src/mocks/data/v27-catalogue.json).
+
+| Feature id | Canonical sample / section data |
+| --- | --- |
+| news | `{title,summary,sourceName,url,publishedAt}`; sourceName is the cached sample's outlet display name, not a source id |
+| weather | The concrete cached weather shape specified for onboarding preview, without city/extras/freshness/current.description |
+| electricity | One canonical `/electricity` delivery slot, including final-price breakdown and Money/VAT units |
+| markets | One canonical `/markets` quote with Money price/change/sparkline, retaining its currency/subunits |
+| currency | `{base:"EUR",date,rates:{code,rate,changePct}[]}`, using the concrete `/currency` field schemas |
+| map | `{title,location,importance}`, using the concrete event field schemas |
+| baltic | `{observedAt:Timestamp,productionMw:number|null,consumptionMw:number|null,systemBalanceMw:number|null,renewableMw:number|null,solarMw:number|null}`; the latest retained Elering EE system row, without invented flow/mix values |
+| signals | `{rates:{id,name,ratePct,from:Date|null}[],nextMeeting:Date|null}`, using the concrete central-bank field schemas |
+| transport | A bounded attached cached departure array with the concrete `/transport/departures` item schema |
+| digest | The canonical digest content object, including normalized electricity, forecast and EUR portfolio values |
+
+Sections use the strict Section union already defined. Native source constraints validate before conversion; exact inherited monetary rules apply once. The item sample and successful/stale corresponding section data agree. Missing observations yield null item samples; a successful null observation is unavailable. Malformed samples yield null item samples and safe section-local RESPONSE_SCHEMA_ERROR, preserving other sections. Empty valid arrays remain valid observations. No additional upstream/database reads, fixture fallback, preference write or cache mutation is introduced; default JSON remains unchanged.
+
+For baltic, the native cached source has `{success:true,data:{real:{timestamp:number,production:number|null,consumption:number|null,system_balance:number|null,production_renewable?:number|null,solar_energy_production?:number|null}[]}}`. timestamp is Unix seconds in that internal provider payload only. The canonical sample selects the last row, converts its instant to ISO8601 with offset and projects/renames the listed measurements; absent optional measurements become null. An empty real array yields no sample. Provider arrays and attached sample content retain their bounded sample semantics; dedicated data routes provide browsing/history. Applicability states on other composed resources and six-language presentation remain pending.
+
 ### Typed onboarding preview samples (specified before implementation)
 
 Canonical `POST /onboarding/preview` gives concrete types to its cached weather/market samples and all five sections. The exact source-schema selectors and section rules are [preview-sections.json](backend/src/api/conventions/preview-sections.json); exact native/canonical success/stale/unavailable examples are [v27-preview.json](backend/src/mocks/data/v27-preview.json). The request body, cache-only behavior and default JSON representation are unchanged.

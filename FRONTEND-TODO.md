@@ -1,4 +1,11 @@
-# Hommik v14 frontend work
+# Hommik v15 frontend work
+
+## Opt-in aggregate analytics — Phase1.5, P1
+
+- Privacy/settings: use `GET/PUT /me/analytics-settings`; default off. Show localized notice and independent stored enabled/available/reason values. Anonymous collection requires a first-party explicit opt-in and `consented:true`; no tracking cookie or third-party script is needed. Stop collection and discard queued observations on opt-out.
+- Web/display: only after consent, send small UUID batches to `POST /analytics/events` or the current screen's `POST /devices/:id/analytics/events`. Include only fixed event/feature/scene enums, count and original event time. Screen batches require the composed-view generation header; settings use `/devices/:id/analytics-settings` online. Never send titles, URLs, symbols, coordinates, keywords or item/person ids. Keep batch UUIDs for retries, drop ignored/expired data, and handle duplicate:true without recounting. No renderer events are wired by backend code.
+- Admin trends: read `/admin/analytics?from=&to=&feature=&event=`; compare daily totals and feature/scene breakdowns in Europe/Tallinn. These are aggregate interactions, not unique visitors or billable impressions. Empty arrays/zero totals mean no accepted observations. Show stale timestamps. Counter retention is13 calendar months.
+- Portable export is version15/51 groups, adding only requester consent metadata. Global unlinkable counters and short-lived batch ledger keys are not personal histories.
 
 ## Report a problem and review corrections — Phase1.4, P1
 

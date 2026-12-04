@@ -1,4 +1,50 @@
-# Hommik API contract v14
+# Hommik API contract v15
+
+## Phase1.5: aggregate-only analytics (specified before implementation)
+
+No existing response shape changes except the explicit export extension below. Add the catalogued `data.analytics` collection flag (37 keys total), evaluated for environment/verified org/user/device as in v12. The complete effective-decision fixtures are extended first. It gates collection; consent administration and historical aggregate inspection remain accessible. No third-party analytics provider, advertising identifier or tracking cookie is introduced.
+
+```ts
+AnalyticsReason = null|"CONSENT_REQUIRED"|"FEATURE_DISABLED"|"FLAGS_UNAVAILABLE";
+AnalyticsSettings = {
+  enabled:boolean; available:boolean; reason:AnalyticsReason; notice:Text3;
+  updatedAt:ISO8601; stale:boolean;
+};
+AnalyticsFeature = "news"|"weather"|"electricity"|"markets"|"currency"|"events"|
+  "map"|"baltic"|"signals"|"countries"|"transport"|"calendar"|"digest"|
+  "household"|"home"|"settings"|"onboarding";
+AnalyticsEvent = {
+  kind:"scene.view"|"tap"|"scene.skip"|"qr.scan"|"feature.use";
+  feature:AnalyticsFeature; scene:DisplaySceneType|null;
+  occurredAt:ISO8601; count:integer[1,100]=1;
+};
+AnalyticsBatch = {batchId:UUID,consented:true,events:AnalyticsEvent[]};
+AnalyticsTotals = {
+  sceneViews:nonnegativeInteger; taps:nonnegativeInteger;
+  skips:nonnegativeInteger; qrScans:nonnegativeInteger; featureUses:nonnegativeInteger;
+};
+```
+
+| Method/path                           | Input/authentication                                                                                   | Exact response                                                                                                                                                                                                                                                                      |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| GET `/me/analytics-settings`          | user session                                                                                           | AnalyticsSettings                                                                                                                                                                                                                                                                   |
+| PUT `/me/analytics-settings`          | user session; `{enabled:boolean}`                                                                      | AnalyticsSettings                                                                                                                                                                                                                                                                   |
+| GET `/devices/:id/analytics-settings` | that paired device's bearer                                                                            | `AnalyticsSettings & {generation:number}`                                                                                                                                                                                                                                           |
+| POST `/analytics/events`              | anonymous or user session; body AnalyticsBatch                                                         | 202 `{accepted:number,ignored:number,duplicate:boolean,available:boolean,reason:AnalyticsReason,...Meta}`                                                                                                                                                                           |
+| POST `/devices/:id/analytics/events`  | that paired device's bearer, required `X-Hommik-Generation`; body AnalyticsBatch                       | 202 `{accepted:number,ignored:number,duplicate:boolean,available:boolean,reason:AnalyticsReason,...Meta}`                                                                                                                                                                           |
+| GET `/admin/analytics`                | verified admin; `from?:YYYY-MM-DD,to?:YYYY-MM-DD,feature?:AnalyticsFeature,event?:AnalyticsEvent.kind` | `{from:string,to:string,timezone:"Europe/Tallinn",days:({date:string}&AnalyticsTotals)[],features:({feature:AnalyticsFeature}&AnalyticsTotals)[],scenes:({scene:DisplaySceneType}&AnalyticsTotals)[],totals:AnalyticsTotals,storage:"daily_aggregates",retentionMonths:13,...Meta}` |
+
+Account collection defaults off; a paired device inherits its current owner's consent. `enabled` is the stored consent; `available` also requires the effective collection flag. No consent returns reason CONSENT_REQUIRED; disabled/rollout-excluded collection returns FEATURE_DISABLED, and unavailable flag resolution fails closed with FLAGS_UNAVAILABLE/stale:true. Explicit anonymous batches assert `consented:true` from a first-party opt-in and retain no browser identifier. A server cannot apply account preferences to a caller that withholds its session without tracking it. Frontends must stop collection and discard queued observations on opt-out. Settings/history reads do not create usage observations.
+
+Each batch has1–100 entries and a total count≤1000. Event timestamps must be within48h of receipt and at most5min in the future; no raw timestamp is retained. Scene names must be real display scene types and match the feature: electricity-week→electricity, world-event→events, and other existing scenes use their corresponding feature. Non-scene interactions use scene:null. Arbitrary names, IDs, labels, URLs, article symbols, coordinates, keywords or payload properties are rejected. There are no per-person/per-device dimensions, unique-visitor counts or engagement profiles in these tables.
+
+Accepted/ignored count event units (sum of count), not batch entries. Policy/consent blocks return202 with accepted:0, ignored:the sum, available:false and a reason, without writing counters or deduplication records. Accepted batches normalize immediately to day/event/feature/scene counters in Europe/Tallinn. Duplicate retries return accepted:0, ignored:0, duplicate:true. A global random batch UUID is HMAC-indexed with a hash of only the sanitized daily counts; neither source identity nor raw event time is retained in the ledger. Reusing the UUID with different normalized counts returns409 `ANALYTICS_BATCH_CONFLICT`. Ledger entries expire after48h and are pruned by a15min retention job; no raw analytics event table exists. Collection is rate-limited to120 batches/minute per authenticated subject or anonymous network bucket; counters are operational totals, not billable impressions.
+
+Device batches follow the v14 composed-view generation header protocol at UI/agent/server/transaction boundaries. A stale generation returns409 before writing counts, and old responses cannot erase a newer pairing. The agent's analytics-settings read is online-only so revoked consent cannot be resurrected from offline cache. The new agent version is7.2.3; its proxy forwards only the current screen's settings/batches. Existing device recommendation/engagement storage is not repurposed as this analytics feed; only explicit new opt-in submissions are counted.
+
+Admin dates are inclusive, default to the last30 local dates, may not extend into future dates, and span at most400days. Invalid ranges return400 `VALIDATION_ERROR`. Aggregation uses a constant number of grouped database queries. Arrays contain only observed nonzero buckets; a fresh empty database returns empty arrays and real zero totals. Responses cache30s with the existing real-cache stale fallback. Daily counters retain13 calendar months; the `analytics-retention` safe manual/scheduled job prunes counters and expired ledgers. Consent metadata cascades on account deletion; already unlinked aggregate totals cannot be assigned back to a deleted account and remain until aggregate retention.
+
+Export becomes `additionalData.schemaVersion:15` with51 groups, adding exactly `analyticsConsent` to the prior50. Its items are exactly `{enabled:boolean,updatedAt:ISO8601}` for the requester only, or an empty array before a setting was stored. It includes no global counters, ledger keys, other subjects or raw events. All unchanged feedback/diagnostic export policies still apply. The full portable fixture and exact six-endpoint mocks are committed before implementation in `backend/src/mocks/data/v10-privacy.json` and `backend/src/mocks/data/v15-analytics.json`. No external source or licence is added.
 
 ## Phase1.4: feedback and reviewed classifier examples (specified before implementation)
 

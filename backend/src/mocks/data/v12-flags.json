@@ -11,167 +11,7 @@
     "GET /me/feature-flags": {
       "flags": [
         {
-          "key": "integration.forecast",
-          "enabled": true,
-          "available": false,
-          "reason": "CONFIGURATION_REQUIRED",
-          "matchedScope": null,
-          "revision": null
-        },
-        {
-          "key": "integration.finnhub",
-          "enabled": true,
-          "available": true,
-          "reason": null,
-          "matchedScope": null,
-          "revision": null
-        },
-        {
-          "key": "integration.alpha-vantage",
-          "enabled": true,
-          "available": true,
-          "reason": null,
-          "matchedScope": null,
-          "revision": null
-        },
-        {
-          "key": "integration.twelve-data",
-          "enabled": true,
-          "available": true,
-          "reason": null,
-          "matchedScope": null,
-          "revision": null
-        },
-        {
-          "key": "integration.firms",
-          "enabled": true,
-          "available": true,
-          "reason": null,
-          "matchedScope": null,
-          "revision": null
-        },
-        {
-          "key": "integration.ais",
-          "enabled": true,
-          "available": true,
-          "reason": null,
-          "matchedScope": null,
-          "revision": null
-        },
-        {
-          "key": "integration.opensky",
-          "enabled": true,
-          "available": true,
-          "reason": null,
-          "matchedScope": null,
-          "revision": null
-        },
-        {
-          "key": "integration.entsoe",
-          "enabled": true,
-          "available": true,
-          "reason": null,
-          "matchedScope": null,
-          "revision": null
-        },
-        {
-          "key": "integration.fingrid",
-          "enabled": true,
-          "available": true,
-          "reason": null,
-          "matchedScope": null,
-          "revision": null
-        },
-        {
-          "key": "integration.email",
-          "enabled": true,
-          "available": true,
-          "reason": null,
-          "matchedScope": null,
-          "revision": null
-        },
-        {
-          "key": "integration.web-push",
-          "enabled": true,
-          "available": true,
-          "reason": null,
-          "matchedScope": null,
-          "revision": null
-        },
-        {
-          "key": "integration.smart-home",
-          "enabled": true,
-          "available": true,
-          "reason": null,
-          "matchedScope": null,
-          "revision": null
-        },
-        {
-          "key": "integration.google-calendar",
-          "enabled": true,
-          "available": true,
-          "reason": null,
-          "matchedScope": null,
-          "revision": null
-        },
-        {
-          "key": "integration.outlook-calendar",
-          "enabled": true,
-          "available": true,
-          "reason": null,
-          "matchedScope": null,
-          "revision": null
-        },
-        {
-          "key": "integration.ics",
-          "enabled": true,
-          "available": true,
-          "reason": null,
-          "matchedScope": null,
-          "revision": null
-        },
-        {
-          "key": "data.news",
-          "enabled": true,
-          "available": true,
-          "reason": null,
-          "matchedScope": null,
-          "revision": null
-        },
-        {
-          "key": "data.weather",
-          "enabled": true,
-          "available": true,
-          "reason": null,
-          "matchedScope": null,
-          "revision": null
-        },
-        {
-          "key": "data.electricity",
-          "enabled": true,
-          "available": true,
-          "reason": null,
-          "matchedScope": null,
-          "revision": null
-        },
-        {
-          "key": "data.currency",
-          "enabled": true,
-          "available": true,
-          "reason": null,
-          "matchedScope": null,
-          "revision": null
-        },
-        {
-          "key": "data.markets",
-          "enabled": true,
-          "available": true,
-          "reason": null,
-          "matchedScope": null,
-          "revision": null
-        },
-        {
-          "key": "data.transport",
+          "key": "data.analytics",
           "enabled": true,
           "available": true,
           "reason": null,
@@ -187,6 +27,38 @@
           "revision": null
         },
         {
+          "key": "data.currency",
+          "enabled": true,
+          "available": true,
+          "reason": null,
+          "matchedScope": null,
+          "revision": null
+        },
+        {
+          "key": "data.electricity",
+          "enabled": true,
+          "available": true,
+          "reason": null,
+          "matchedScope": null,
+          "revision": null
+        },
+        {
+          "key": "data.markets",
+          "enabled": true,
+          "available": true,
+          "reason": null,
+          "matchedScope": null,
+          "revision": null
+        },
+        {
+          "key": "data.news",
+          "enabled": true,
+          "available": true,
+          "reason": null,
+          "matchedScope": null,
+          "revision": null
+        },
+        {
           "key": "data.signals",
           "enabled": true,
           "available": true,
@@ -195,7 +67,7 @@
           "revision": null
         },
         {
-          "key": "layer.earthquakes",
+          "key": "data.transport",
           "enabled": true,
           "available": true,
           "reason": null,
@@ -203,79 +75,7 @@
           "revision": null
         },
         {
-          "key": "layer.natural",
-          "enabled": true,
-          "available": true,
-          "reason": null,
-          "matchedScope": null,
-          "revision": null
-        },
-        {
-          "key": "layer.disasters",
-          "enabled": true,
-          "available": true,
-          "reason": null,
-          "matchedScope": null,
-          "revision": null
-        },
-        {
-          "key": "layer.wildfires",
-          "enabled": true,
-          "available": true,
-          "reason": null,
-          "matchedScope": null,
-          "revision": null
-        },
-        {
-          "key": "layer.news-events",
-          "enabled": true,
-          "available": true,
-          "reason": null,
-          "matchedScope": null,
-          "revision": null
-        },
-        {
-          "key": "layer.conflict",
-          "enabled": true,
-          "available": true,
-          "reason": null,
-          "matchedScope": null,
-          "revision": null
-        },
-        {
-          "key": "layer.weather-alerts",
-          "enabled": true,
-          "available": true,
-          "reason": null,
-          "matchedScope": null,
-          "revision": null
-        },
-        {
-          "key": "layer.flights",
-          "enabled": true,
-          "available": true,
-          "reason": null,
-          "matchedScope": null,
-          "revision": null
-        },
-        {
-          "key": "layer.ships",
-          "enabled": true,
-          "available": true,
-          "reason": null,
-          "matchedScope": null,
-          "revision": null
-        },
-        {
-          "key": "layer.cables",
-          "enabled": true,
-          "available": true,
-          "reason": null,
-          "matchedScope": null,
-          "revision": null
-        },
-        {
-          "key": "layer.energy",
+          "key": "data.weather",
           "enabled": true,
           "available": true,
           "reason": null,
@@ -297,24 +97,9 @@
           "reason": null,
           "matchedScope": null,
           "revision": null
-        }
-      ],
-      "environment": "development",
-      "updatedAt": "2026-12-04T00:00:00Z",
-      "stale": false
-    },
-    "GET /devices/:id/feature-flags": {
-      "flags": [
-        {
-          "key": "integration.forecast",
-          "enabled": true,
-          "available": false,
-          "reason": "CONFIGURATION_REQUIRED",
-          "matchedScope": null,
-          "revision": null
         },
         {
-          "key": "integration.finnhub",
+          "key": "integration.ais",
           "enabled": true,
           "available": true,
           "reason": null,
@@ -330,31 +115,7 @@
           "revision": null
         },
         {
-          "key": "integration.twelve-data",
-          "enabled": true,
-          "available": true,
-          "reason": null,
-          "matchedScope": null,
-          "revision": null
-        },
-        {
-          "key": "integration.firms",
-          "enabled": true,
-          "available": true,
-          "reason": null,
-          "matchedScope": null,
-          "revision": null
-        },
-        {
-          "key": "integration.ais",
-          "enabled": true,
-          "available": true,
-          "reason": null,
-          "matchedScope": null,
-          "revision": null
-        },
-        {
-          "key": "integration.opensky",
+          "key": "integration.email",
           "enabled": true,
           "available": true,
           "reason": null,
@@ -378,7 +139,7 @@
           "revision": null
         },
         {
-          "key": "integration.email",
+          "key": "integration.finnhub",
           "enabled": true,
           "available": true,
           "reason": null,
@@ -386,7 +147,7 @@
           "revision": null
         },
         {
-          "key": "integration.web-push",
+          "key": "integration.firms",
           "enabled": true,
           "available": true,
           "reason": null,
@@ -394,23 +155,15 @@
           "revision": null
         },
         {
-          "key": "integration.smart-home",
+          "key": "integration.forecast",
           "enabled": true,
-          "available": true,
-          "reason": null,
+          "available": false,
+          "reason": "CONFIGURATION_REQUIRED",
           "matchedScope": null,
           "revision": null
         },
         {
           "key": "integration.google-calendar",
-          "enabled": true,
-          "available": true,
-          "reason": null,
-          "matchedScope": null,
-          "revision": null
-        },
-        {
-          "key": "integration.outlook-calendar",
           "enabled": true,
           "available": true,
           "reason": null,
@@ -426,7 +179,7 @@
           "revision": null
         },
         {
-          "key": "data.news",
+          "key": "integration.opensky",
           "enabled": true,
           "available": true,
           "reason": null,
@@ -434,7 +187,7 @@
           "revision": null
         },
         {
-          "key": "data.weather",
+          "key": "integration.outlook-calendar",
           "enabled": true,
           "available": true,
           "reason": null,
@@ -442,7 +195,7 @@
           "revision": null
         },
         {
-          "key": "data.electricity",
+          "key": "integration.smart-home",
           "enabled": true,
           "available": true,
           "reason": null,
@@ -450,7 +203,7 @@
           "revision": null
         },
         {
-          "key": "data.currency",
+          "key": "integration.twelve-data",
           "enabled": true,
           "available": true,
           "reason": null,
@@ -458,103 +211,7 @@
           "revision": null
         },
         {
-          "key": "data.markets",
-          "enabled": true,
-          "available": true,
-          "reason": null,
-          "matchedScope": null,
-          "revision": null
-        },
-        {
-          "key": "data.transport",
-          "enabled": true,
-          "available": true,
-          "reason": null,
-          "matchedScope": null,
-          "revision": null
-        },
-        {
-          "key": "data.countries",
-          "enabled": true,
-          "available": true,
-          "reason": null,
-          "matchedScope": null,
-          "revision": null
-        },
-        {
-          "key": "data.signals",
-          "enabled": true,
-          "available": true,
-          "reason": null,
-          "matchedScope": null,
-          "revision": null
-        },
-        {
-          "key": "layer.earthquakes",
-          "enabled": true,
-          "available": true,
-          "reason": null,
-          "matchedScope": null,
-          "revision": null
-        },
-        {
-          "key": "layer.natural",
-          "enabled": true,
-          "available": true,
-          "reason": null,
-          "matchedScope": null,
-          "revision": null
-        },
-        {
-          "key": "layer.disasters",
-          "enabled": true,
-          "available": true,
-          "reason": null,
-          "matchedScope": null,
-          "revision": null
-        },
-        {
-          "key": "layer.wildfires",
-          "enabled": true,
-          "available": true,
-          "reason": null,
-          "matchedScope": null,
-          "revision": null
-        },
-        {
-          "key": "layer.news-events",
-          "enabled": true,
-          "available": true,
-          "reason": null,
-          "matchedScope": null,
-          "revision": null
-        },
-        {
-          "key": "layer.conflict",
-          "enabled": true,
-          "available": true,
-          "reason": null,
-          "matchedScope": null,
-          "revision": null
-        },
-        {
-          "key": "layer.weather-alerts",
-          "enabled": true,
-          "available": true,
-          "reason": null,
-          "matchedScope": null,
-          "revision": null
-        },
-        {
-          "key": "layer.flights",
-          "enabled": true,
-          "available": true,
-          "reason": null,
-          "matchedScope": null,
-          "revision": null
-        },
-        {
-          "key": "layer.ships",
+          "key": "integration.web-push",
           "enabled": true,
           "available": true,
           "reason": null,
@@ -570,7 +227,158 @@
           "revision": null
         },
         {
+          "key": "layer.conflict",
+          "enabled": true,
+          "available": true,
+          "reason": null,
+          "matchedScope": null,
+          "revision": null
+        },
+        {
+          "key": "layer.disasters",
+          "enabled": true,
+          "available": true,
+          "reason": null,
+          "matchedScope": null,
+          "revision": null
+        },
+        {
+          "key": "layer.earthquakes",
+          "enabled": true,
+          "available": true,
+          "reason": null,
+          "matchedScope": null,
+          "revision": null
+        },
+        {
           "key": "layer.energy",
+          "enabled": true,
+          "available": true,
+          "reason": null,
+          "matchedScope": null,
+          "revision": null
+        },
+        {
+          "key": "layer.flights",
+          "enabled": true,
+          "available": true,
+          "reason": null,
+          "matchedScope": null,
+          "revision": null
+        },
+        {
+          "key": "layer.natural",
+          "enabled": true,
+          "available": true,
+          "reason": null,
+          "matchedScope": null,
+          "revision": null
+        },
+        {
+          "key": "layer.news-events",
+          "enabled": true,
+          "available": true,
+          "reason": null,
+          "matchedScope": null,
+          "revision": null
+        },
+        {
+          "key": "layer.ships",
+          "enabled": true,
+          "available": true,
+          "reason": null,
+          "matchedScope": null,
+          "revision": null
+        },
+        {
+          "key": "layer.weather-alerts",
+          "enabled": true,
+          "available": true,
+          "reason": null,
+          "matchedScope": null,
+          "revision": null
+        },
+        {
+          "key": "layer.wildfires",
+          "enabled": true,
+          "available": true,
+          "reason": null,
+          "matchedScope": null,
+          "revision": null
+        }
+      ],
+      "environment": "development",
+      "updatedAt": "2026-12-04T00:00:00Z",
+      "stale": false
+    },
+    "GET /devices/:id/feature-flags": {
+      "flags": [
+        {
+          "key": "data.analytics",
+          "enabled": true,
+          "available": true,
+          "reason": null,
+          "matchedScope": null,
+          "revision": null
+        },
+        {
+          "key": "data.countries",
+          "enabled": true,
+          "available": true,
+          "reason": null,
+          "matchedScope": null,
+          "revision": null
+        },
+        {
+          "key": "data.currency",
+          "enabled": true,
+          "available": true,
+          "reason": null,
+          "matchedScope": null,
+          "revision": null
+        },
+        {
+          "key": "data.electricity",
+          "enabled": true,
+          "available": true,
+          "reason": null,
+          "matchedScope": null,
+          "revision": null
+        },
+        {
+          "key": "data.markets",
+          "enabled": true,
+          "available": true,
+          "reason": null,
+          "matchedScope": null,
+          "revision": null
+        },
+        {
+          "key": "data.news",
+          "enabled": true,
+          "available": true,
+          "reason": null,
+          "matchedScope": null,
+          "revision": null
+        },
+        {
+          "key": "data.signals",
+          "enabled": true,
+          "available": true,
+          "reason": null,
+          "matchedScope": null,
+          "revision": null
+        },
+        {
+          "key": "data.transport",
+          "enabled": true,
+          "available": true,
+          "reason": null,
+          "matchedScope": null,
+          "revision": null
+        },
+        {
+          "key": "data.weather",
           "enabled": true,
           "available": true,
           "reason": null,
@@ -587,6 +395,214 @@
         },
         {
           "key": "device.diagnostics",
+          "enabled": true,
+          "available": true,
+          "reason": null,
+          "matchedScope": null,
+          "revision": null
+        },
+        {
+          "key": "integration.ais",
+          "enabled": true,
+          "available": true,
+          "reason": null,
+          "matchedScope": null,
+          "revision": null
+        },
+        {
+          "key": "integration.alpha-vantage",
+          "enabled": true,
+          "available": true,
+          "reason": null,
+          "matchedScope": null,
+          "revision": null
+        },
+        {
+          "key": "integration.email",
+          "enabled": true,
+          "available": true,
+          "reason": null,
+          "matchedScope": null,
+          "revision": null
+        },
+        {
+          "key": "integration.entsoe",
+          "enabled": true,
+          "available": true,
+          "reason": null,
+          "matchedScope": null,
+          "revision": null
+        },
+        {
+          "key": "integration.fingrid",
+          "enabled": true,
+          "available": true,
+          "reason": null,
+          "matchedScope": null,
+          "revision": null
+        },
+        {
+          "key": "integration.finnhub",
+          "enabled": true,
+          "available": true,
+          "reason": null,
+          "matchedScope": null,
+          "revision": null
+        },
+        {
+          "key": "integration.firms",
+          "enabled": true,
+          "available": true,
+          "reason": null,
+          "matchedScope": null,
+          "revision": null
+        },
+        {
+          "key": "integration.forecast",
+          "enabled": true,
+          "available": false,
+          "reason": "CONFIGURATION_REQUIRED",
+          "matchedScope": null,
+          "revision": null
+        },
+        {
+          "key": "integration.google-calendar",
+          "enabled": true,
+          "available": true,
+          "reason": null,
+          "matchedScope": null,
+          "revision": null
+        },
+        {
+          "key": "integration.ics",
+          "enabled": true,
+          "available": true,
+          "reason": null,
+          "matchedScope": null,
+          "revision": null
+        },
+        {
+          "key": "integration.opensky",
+          "enabled": true,
+          "available": true,
+          "reason": null,
+          "matchedScope": null,
+          "revision": null
+        },
+        {
+          "key": "integration.outlook-calendar",
+          "enabled": true,
+          "available": true,
+          "reason": null,
+          "matchedScope": null,
+          "revision": null
+        },
+        {
+          "key": "integration.smart-home",
+          "enabled": true,
+          "available": true,
+          "reason": null,
+          "matchedScope": null,
+          "revision": null
+        },
+        {
+          "key": "integration.twelve-data",
+          "enabled": true,
+          "available": true,
+          "reason": null,
+          "matchedScope": null,
+          "revision": null
+        },
+        {
+          "key": "integration.web-push",
+          "enabled": true,
+          "available": true,
+          "reason": null,
+          "matchedScope": null,
+          "revision": null
+        },
+        {
+          "key": "layer.cables",
+          "enabled": true,
+          "available": true,
+          "reason": null,
+          "matchedScope": null,
+          "revision": null
+        },
+        {
+          "key": "layer.conflict",
+          "enabled": true,
+          "available": true,
+          "reason": null,
+          "matchedScope": null,
+          "revision": null
+        },
+        {
+          "key": "layer.disasters",
+          "enabled": true,
+          "available": true,
+          "reason": null,
+          "matchedScope": null,
+          "revision": null
+        },
+        {
+          "key": "layer.earthquakes",
+          "enabled": true,
+          "available": true,
+          "reason": null,
+          "matchedScope": null,
+          "revision": null
+        },
+        {
+          "key": "layer.energy",
+          "enabled": true,
+          "available": true,
+          "reason": null,
+          "matchedScope": null,
+          "revision": null
+        },
+        {
+          "key": "layer.flights",
+          "enabled": true,
+          "available": true,
+          "reason": null,
+          "matchedScope": null,
+          "revision": null
+        },
+        {
+          "key": "layer.natural",
+          "enabled": true,
+          "available": true,
+          "reason": null,
+          "matchedScope": null,
+          "revision": null
+        },
+        {
+          "key": "layer.news-events",
+          "enabled": true,
+          "available": true,
+          "reason": null,
+          "matchedScope": null,
+          "revision": null
+        },
+        {
+          "key": "layer.ships",
+          "enabled": true,
+          "available": true,
+          "reason": null,
+          "matchedScope": null,
+          "revision": null
+        },
+        {
+          "key": "layer.weather-alerts",
+          "enabled": true,
+          "available": true,
+          "reason": null,
+          "matchedScope": null,
+          "revision": null
+        },
+        {
+          "key": "layer.wildfires",
           "enabled": true,
           "available": true,
           "reason": null,

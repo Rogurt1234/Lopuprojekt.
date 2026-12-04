@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 14,
+  "schemaVersion": 15,
   "records": [
     {
       "kind": "account",
@@ -199,6 +199,10 @@
     },
     {
       "kind": "classifierExamples",
+      "items": []
+    },
+    {
+      "kind": "analyticsConsent",
       "items": []
     }
   ],

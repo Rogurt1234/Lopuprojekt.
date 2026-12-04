@@ -6,6 +6,12 @@ Static path segments are case-sensitive, including `/api/v1`. Use the exact path
 
 ## Explicit v2 JSON representation: freshness and money (specified first)
 
+### Embedded device-feed aggregate (specified before implementation)
+
+Canonical `GET /devices/:id/feed` also applies the canonical digest data schema to `data.scenes[]` entries whose type is digest. The exact binding and nested section pointer are [embedded-sections.json](backend/src/api/conventions/embedded-sections.json), with an exact native/canonical feed example in [v27-scenes.json](backend/src/mocks/data/v27-scenes.json). This closes the nested aggregate in addition to the five top-level sectioned operations.
+
+That scene's data is exactly the canonical data payload of `/me/digest/today`, including typed section statuses, normalized content and EUR/cents-per-kWh money. It does not contain another Resource envelope. Conversion uses the already validated native scene subtree, never an already converted monetary value, so factors/VAT are applied once. Scene order/ids/durations, leases, generation, freshness, article references, other scene variants and default JSON stay unchanged. No extra reads, writes or source calls occur. Invalid native data retains the original response-schema failure behavior; safe section-local validation errors retain the digest's documented behavior. CI must detect a new unbound nested sections schema. Six-language presentation and applicability distinctions are still pending.
+
 ### Typed feature-catalogue samples (specified before implementation)
 
 Canonical `GET /catalog/features` gives concrete types to all ten `data.sections` and every returned feature item's sample. The existing current-view page and feature metadata remain. Each item is discriminated by id; sample is null or the exact type for that id. Bindings, projections and renaming are [catalogue-sections.json](backend/src/api/conventions/catalogue-sections.json), with exact native/canonical fixtures in [v27-catalogue.json](backend/src/mocks/data/v27-catalogue.json).

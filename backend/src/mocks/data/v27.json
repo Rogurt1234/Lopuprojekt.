@@ -13,10 +13,15 @@
         "observedAt": null
       },
       "data": {
-        "flags": [],
         "environment": "example",
         "updatedAt": "2026-12-04T05:30:00.000Z",
-        "stale": false
+        "stale": false,
+        "items": [],
+        "nextCursor": null,
+        "selection": {
+          "kind": "current-view",
+          "size": 0
+        }
       }
     },
     "GET /devices/:id/feature-flags": {
@@ -30,10 +35,15 @@
         "observedAt": null
       },
       "data": {
-        "flags": [],
         "environment": "example",
         "updatedAt": "2026-12-04T05:30:00.000Z",
-        "stale": false
+        "stale": false,
+        "items": [],
+        "nextCursor": null,
+        "selection": {
+          "kind": "current-view",
+          "size": 0
+        }
       }
     },
     "GET /admin/feature-flags/evaluate": {
@@ -71,7 +81,6 @@
         "observedAt": null
       },
       "data": {
-        "sources": [],
         "windowHours": 0,
         "policy": {
           "baselineDays": 7,
@@ -98,7 +107,13 @@
           }
         },
         "updatedAt": "2026-12-04T05:30:00.000Z",
-        "stale": false
+        "stale": false,
+        "items": [],
+        "nextCursor": null,
+        "selection": {
+          "kind": "current-view",
+          "size": 0
+        }
       }
     },
     "GET /admin/data-quality/alerts": {
@@ -641,9 +656,14 @@
         "observedAt": null
       },
       "data": {
-        "subscriptions": [],
         "updatedAt": "2026-12-04T05:30:00.000Z",
-        "stale": false
+        "stale": false,
+        "items": [],
+        "nextCursor": null,
+        "selection": {
+          "kind": "current-view",
+          "size": 0
+        }
       }
     },
     "GET /admin/experiments": {
@@ -847,7 +867,6 @@
         "observedAt": null
       },
       "data": {
-        "assignments": [],
         "available": false,
         "reason": null,
         "notice": {
@@ -856,7 +875,13 @@
           "ru": "example"
         },
         "updatedAt": "2026-12-04T05:30:00.000Z",
-        "stale": false
+        "stale": false,
+        "items": [],
+        "nextCursor": null,
+        "selection": {
+          "kind": "current-view",
+          "size": 0
+        }
       }
     },
     "POST /me/experiments/:id/events": {
@@ -889,7 +914,6 @@
         "observedAt": null
       },
       "data": {
-        "assignments": [],
         "available": false,
         "reason": null,
         "notice": {
@@ -899,7 +923,13 @@
         },
         "updatedAt": "2026-12-04T05:30:00.000Z",
         "stale": false,
-        "generation": 0
+        "generation": 0,
+        "items": [],
+        "nextCursor": null,
+        "selection": {
+          "kind": "current-view",
+          "size": 0
+        }
       }
     },
     "POST /devices/:id/experiments/:experimentId/events": {
@@ -980,14 +1010,19 @@
         "observedAt": null
       },
       "data": {
-        "releases": [],
         "version": "1.0.0",
         "channel": "stable",
         "generation": 0,
         "available": false,
         "reason": null,
         "updatedAt": "2026-12-04T05:30:00.000Z",
-        "stale": false
+        "stale": false,
+        "items": [],
+        "nextCursor": null,
+        "selection": {
+          "kind": "current-view",
+          "size": 0
+        }
       }
     },
     "GET /news/:id/translation": {
@@ -1179,46 +1214,60 @@
         "articleCount": 1,
         "firstReportedAt": "2026-12-04T05:30:00.000Z",
         "latestReportedAt": "2026-12-04T05:30:00.000Z",
-        "outlets": [
-          {
-            "id": "example",
-            "name": "example",
-            "sourceIds": [],
-            "sourceNames": [],
-            "countryIso2": null,
-            "region": "estonia",
-            "firstReportedAt": "2026-12-04T05:30:00.000Z",
-            "firstReportedEstimated": false,
-            "firstObservedAt": "2026-12-04T05:30:00.000Z",
-            "articleCount": 1,
-            "headlines": [
-              {
-                "articleId": "example",
-                "title": "example",
-                "url": "https://example.com/hommik",
-                "sourceId": "example",
-                "sourceName": "example",
-                "language": null,
-                "publishedAt": "2026-12-04T05:30:00.000Z",
-                "publishedAtEstimated": false,
-                "firstSeenAt": "2026-12-04T05:30:00.000Z"
-              }
-            ],
-            "headlinesTruncated": false
+        "outlets": {
+          "items": [
+            {
+              "id": "example",
+              "name": "example",
+              "sourceIds": [],
+              "sourceNames": [],
+              "countryIso2": null,
+              "region": "estonia",
+              "firstReportedAt": "2026-12-04T05:30:00.000Z",
+              "firstReportedEstimated": false,
+              "firstObservedAt": "2026-12-04T05:30:00.000Z",
+              "articleCount": 1,
+              "headlines": [
+                {
+                  "articleId": "example",
+                  "title": "example",
+                  "url": "https://example.com/hommik",
+                  "sourceId": "example",
+                  "sourceName": "example",
+                  "language": null,
+                  "publishedAt": "2026-12-04T05:30:00.000Z",
+                  "publishedAtEstimated": false,
+                  "firstSeenAt": "2026-12-04T05:30:00.000Z"
+                }
+              ],
+              "headlinesTruncated": false
+            }
+          ],
+          "nextCursor": null,
+          "selection": {
+            "kind": "current-view",
+            "size": 1
           }
-        ],
-        "regions": [
-          {
-            "id": "estonia",
-            "name": {
-              "et": "example",
-              "en": "example",
-              "ru": "example"
-            },
-            "outletCount": 1,
-            "outletIds": ["example"]
+        },
+        "regions": {
+          "items": [
+            {
+              "id": "estonia",
+              "name": {
+                "et": "example",
+                "en": "example",
+                "ru": "example"
+              },
+              "outletCount": 1,
+              "outletIds": ["example"]
+            }
+          ],
+          "nextCursor": null,
+          "selection": {
+            "kind": "current-view",
+            "size": 1
           }
-        ],
+        },
         "notice": {
           "et": "example",
           "en": "example",
@@ -1516,7 +1565,25 @@
         "available": false,
         "reason": null,
         "reasonText": null,
-        "models": [
+        "data": {
+          "reviewed": 0,
+          "scanned": 0,
+          "current": 0,
+          "truncated": false
+        },
+        "schedule": {
+          "cron": "0 4 * * 1",
+          "timezone": "Europe/Tallinn",
+          "lastRun": null
+        },
+        "notice": {
+          "et": "example",
+          "en": "example",
+          "ru": "example"
+        },
+        "updatedAt": "2026-12-04T05:30:00.000Z",
+        "stale": false,
+        "items": [
           {
             "kind": "category",
             "available": false,
@@ -1538,24 +1605,11 @@
             "accuracy": null
           }
         ],
-        "data": {
-          "reviewed": 0,
-          "scanned": 0,
-          "current": 0,
-          "truncated": false
-        },
-        "schedule": {
-          "cron": "0 4 * * 1",
-          "timezone": "Europe/Tallinn",
-          "lastRun": null
-        },
-        "notice": {
-          "et": "example",
-          "en": "example",
-          "ru": "example"
-        },
-        "updatedAt": "2026-12-04T05:30:00.000Z",
-        "stale": false
+        "nextCursor": null,
+        "selection": {
+          "kind": "current-view",
+          "size": 2
+        }
       }
     },
     "GET /admin/classifiers/accuracy": {
@@ -1741,9 +1795,14 @@
         "observedAt": null
       },
       "data": {
-        "sources": [],
         "updatedAt": "2026-12-04T05:30:00.000Z",
-        "stale": false
+        "stale": false,
+        "items": [],
+        "nextCursor": null,
+        "selection": {
+          "kind": "current-view",
+          "size": 0
+        }
       }
     },
     "GET /admin/job-catalog": {
@@ -1851,9 +1910,14 @@
         "observedAt": null
       },
       "data": {
-        "flags": [],
         "updatedAt": "2026-12-04T05:30:00.000Z",
-        "stale": false
+        "stale": false,
+        "items": [],
+        "nextCursor": null,
+        "selection": {
+          "kind": "current-view",
+          "size": 0
+        }
       }
     },
     "POST /admin/feature-flags": {
@@ -1966,9 +2030,14 @@
         "observedAt": null
       },
       "data": {
-        "broadcasts": [],
         "updatedAt": "2026-12-04T05:30:00.000Z",
-        "stale": false
+        "stale": false,
+        "items": [],
+        "nextCursor": null,
+        "selection": {
+          "kind": "current-view",
+          "size": 0
+        }
       }
     },
     "GET /admin/curated-stories": {
@@ -2072,9 +2141,14 @@
         "observedAt": null
       },
       "data": {
-        "consents": [],
         "updatedAt": "2026-12-04T05:30:00.000Z",
-        "stale": false
+        "stale": false,
+        "items": [],
+        "nextCursor": null,
+        "selection": {
+          "kind": "current-view",
+          "size": 0
+        }
       }
     },
     "POST /me/devices/:id/log-consents": {
@@ -2138,9 +2212,14 @@
         "observedAt": null
       },
       "data": {
-        "requests": [],
         "updatedAt": "2026-12-04T05:30:00.000Z",
-        "stale": false
+        "stale": false,
+        "items": [],
+        "nextCursor": null,
+        "selection": {
+          "kind": "current-view",
+          "size": 0
+        }
       }
     },
     "GET /admin/devices/:id/log-requests/:requestId": {
@@ -2165,9 +2244,14 @@
           "expiresAt": "2026-12-04T05:30:00.000Z",
           "completedAt": null
         },
-        "records": [],
         "updatedAt": "2026-12-04T05:30:00.000Z",
-        "stale": false
+        "stale": false,
+        "items": [],
+        "nextCursor": null,
+        "selection": {
+          "kind": "current-view",
+          "size": 0
+        }
       }
     },
     "GET /devices/:id/log-requests": {
@@ -2181,9 +2265,14 @@
         "observedAt": null
       },
       "data": {
-        "requests": [],
         "updatedAt": "2026-12-04T05:30:00.000Z",
-        "stale": false
+        "stale": false,
+        "items": [],
+        "nextCursor": null,
+        "selection": {
+          "kind": "current-view",
+          "size": 0
+        }
       }
     },
     "POST /devices/:id/log-requests/:requestId/result": {
@@ -2319,8 +2408,22 @@
       "data": {
         "date": "2026-12-04",
         "timezone": "Europe/Tallinn",
-        "routes": [],
-        "departures": [],
+        "routes": {
+          "items": [],
+          "nextCursor": null,
+          "selection": {
+            "kind": "current-view",
+            "size": 0
+          }
+        },
+        "departures": {
+          "items": [],
+          "nextCursor": null,
+          "selection": {
+            "kind": "current-view",
+            "size": 0
+          }
+        },
         "capacityAvailable": false,
         "available": false,
         "updatedAt": "2026-12-04T05:30:00.000Z",
@@ -2345,14 +2448,19 @@
         "airport": "TLL",
         "direction": "departures",
         "date": "2026-12-04",
-        "flights": [],
         "available": false,
         "updatedAt": "2026-12-04T05:30:00.000Z",
         "stale": false,
         "source": "example",
         "sourceUrl": "example",
         "attribution": "example",
-        "reason": null
+        "reason": null,
+        "items": [],
+        "nextCursor": null,
+        "selection": {
+          "kind": "current-view",
+          "size": 0
+        }
       }
     },
     "GET /transport/roads": {
@@ -2366,9 +2474,30 @@
         "observedAt": null
       },
       "data": {
-        "weather": [],
-        "warnings": [],
-        "iceRoads": [],
+        "weather": {
+          "items": [],
+          "nextCursor": null,
+          "selection": {
+            "kind": "current-view",
+            "size": 0
+          }
+        },
+        "warnings": {
+          "items": [],
+          "nextCursor": null,
+          "selection": {
+            "kind": "current-view",
+            "size": 0
+          }
+        },
+        "iceRoads": {
+          "items": [],
+          "nextCursor": null,
+          "selection": {
+            "kind": "current-view",
+            "size": 0
+          }
+        },
         "available": false,
         "updatedAt": "2026-12-04T05:30:00.000Z",
         "stale": false,
@@ -2491,10 +2620,15 @@
       },
       "data": {
         "year": 0,
-        "holidays": [],
         "sourceUrl": "example",
         "updatedAt": "2026-12-04T05:30:00.000Z",
-        "stale": false
+        "stale": false,
+        "items": [],
+        "nextCursor": null,
+        "selection": {
+          "kind": "current-view",
+          "size": 0
+        }
       }
     },
     "GET /electricity/forecast": {
@@ -2799,10 +2933,38 @@
         "observedAt": null
       },
       "data": {
-        "sources": [],
-        "datasets": [],
-        "models": [],
-        "runs": [],
+        "sources": {
+          "items": [],
+          "nextCursor": null,
+          "selection": {
+            "kind": "current-view",
+            "size": 0
+          }
+        },
+        "datasets": {
+          "items": [],
+          "nextCursor": null,
+          "selection": {
+            "kind": "current-view",
+            "size": 0
+          }
+        },
+        "models": {
+          "items": [],
+          "nextCursor": null,
+          "selection": {
+            "kind": "current-view",
+            "size": 0
+          }
+        },
+        "runs": {
+          "items": [],
+          "nextCursor": null,
+          "selection": {
+            "kind": "current-view",
+            "size": 0
+          }
+        },
         "updatedAt": "2026-12-04T05:30:00.000Z",
         "stale": false
       }
@@ -2818,9 +2980,14 @@
         "observedAt": null
       },
       "data": {
-        "integrations": [],
         "updatedAt": "2026-12-04T05:30:00.000Z",
-        "stale": false
+        "stale": false,
+        "items": [],
+        "nextCursor": null,
+        "selection": {
+          "kind": "current-view",
+          "size": 0
+        }
       }
     },
     "GET /me/integrations/homeassistant": {
@@ -2898,7 +3065,12 @@
         "truncated": false,
         "available": false,
         "updatedAt": "2026-12-04T05:30:00.000Z",
-        "stale": false
+        "stale": false,
+        "nextCursor": null,
+        "selection": {
+          "kind": "current-view",
+          "size": 0
+        }
       }
     },
     "POST /me/integrations/homeassistant/services": {
@@ -2941,9 +3113,14 @@
         "temperatureC": null,
         "humidityPct": null,
         "available": false,
-        "sensors": [],
         "updatedAt": "2026-12-04T05:30:00.000Z",
-        "stale": false
+        "stale": false,
+        "items": [],
+        "nextCursor": null,
+        "selection": {
+          "kind": "current-view",
+          "size": 0
+        }
       }
     },
     "GET /me/integrations/shelly": {
@@ -2957,9 +3134,14 @@
         "observedAt": null
       },
       "data": {
-        "integrations": [],
         "updatedAt": "2026-12-04T05:30:00.000Z",
-        "stale": false
+        "stale": false,
+        "items": [],
+        "nextCursor": null,
+        "selection": {
+          "kind": "current-view",
+          "size": 0
+        }
       }
     },
     "POST /me/integrations/shelly": {
@@ -3059,7 +3241,12 @@
         },
         "items": [],
         "updatedAt": "2026-12-04T05:30:00.000Z",
-        "stale": false
+        "stale": false,
+        "nextCursor": null,
+        "selection": {
+          "kind": "current-view",
+          "size": 0
+        }
       }
     },
     "POST /me/integrations/shelly/:id/switch": {
@@ -3125,9 +3312,14 @@
         "observedAt": null
       },
       "data": {
-        "rules": [],
         "updatedAt": "2026-12-04T05:30:00.000Z",
-        "stale": false
+        "stale": false,
+        "items": [],
+        "nextCursor": null,
+        "selection": {
+          "kind": "current-view",
+          "size": 0
+        }
       }
     },
     "POST /me/automations": {
@@ -3186,7 +3378,9 @@
       },
       "data": {
         "month": "2026-12",
-        "rules": [
+        "updatedAt": "2026-12-01T08:00:00Z",
+        "stale": false,
+        "items": [
           {
             "ruleId": "fixture-boiler-rule",
             "name": "Boiler neljal odaval tunnil",
@@ -3220,8 +3414,11 @@
             }
           }
         ],
-        "updatedAt": "2026-12-01T08:00:00Z",
-        "stale": false
+        "nextCursor": null,
+        "selection": {
+          "kind": "current-view",
+          "size": 1
+        }
       }
     },
     "GET /me/automations/:id": {
@@ -3413,9 +3610,30 @@
         "observedAt": null
       },
       "data": {
-        "integrations": [],
-        "entities": [],
-        "automations": [],
+        "integrations": {
+          "items": [],
+          "nextCursor": null,
+          "selection": {
+            "kind": "current-view",
+            "size": 0
+          }
+        },
+        "entities": {
+          "items": [],
+          "nextCursor": null,
+          "selection": {
+            "kind": "current-view",
+            "size": 0
+          }
+        },
+        "automations": {
+          "items": [],
+          "nextCursor": null,
+          "selection": {
+            "kind": "current-view",
+            "size": 0
+          }
+        },
         "indoor": {
           "temperatureC": null,
           "humidityPct": null,
@@ -3525,8 +3743,22 @@
         "observedAt": null
       },
       "data": {
-        "connections": [],
-        "providers": [],
+        "connections": {
+          "items": [],
+          "nextCursor": null,
+          "selection": {
+            "kind": "current-view",
+            "size": 0
+          }
+        },
+        "providers": {
+          "items": [],
+          "nextCursor": null,
+          "selection": {
+            "kind": "current-view",
+            "size": 0
+          }
+        },
         "updatedAt": "2026-12-04T05:30:00.000Z",
         "stale": false
       }
@@ -3658,8 +3890,22 @@
         "from": "2026-12-04T05:30:00.000Z",
         "to": "2026-12-04T06:30:00.000Z",
         "timezone": "Europe/Tallinn",
-        "calendars": [],
-        "items": [],
+        "calendars": {
+          "items": [],
+          "nextCursor": null,
+          "selection": {
+            "kind": "current-view",
+            "size": 0
+          }
+        },
+        "items": {
+          "items": [],
+          "nextCursor": null,
+          "selection": {
+            "kind": "current-view",
+            "size": 0
+          }
+        },
         "available": false,
         "truncated": false,
         "unavailableConnectionIds": [],
@@ -3704,9 +3950,14 @@
         "observedAt": null
       },
       "data": {
-        "households": [],
         "updatedAt": "2026-12-04T05:30:00.000Z",
-        "stale": false
+        "stale": false,
+        "items": [],
+        "nextCursor": null,
+        "selection": {
+          "kind": "current-view",
+          "size": 0
+        }
       }
     },
     "POST /me/households": {
@@ -3751,8 +4002,22 @@
           "createdAt": "2026-12-04T05:30:00.000Z",
           "updatedAt": "2026-12-04T05:30:00.000Z"
         },
-        "members": [],
-        "devices": [],
+        "members": {
+          "items": [],
+          "nextCursor": null,
+          "selection": {
+            "kind": "current-view",
+            "size": 0
+          }
+        },
+        "devices": {
+          "items": [],
+          "nextCursor": null,
+          "selection": {
+            "kind": "current-view",
+            "size": 0
+          }
+        },
         "updatedAt": "2026-12-04T05:30:00.000Z",
         "stale": false
       }
@@ -3814,9 +4079,14 @@
         "observedAt": null
       },
       "data": {
-        "invites": [],
         "updatedAt": "2026-12-04T05:30:00.000Z",
-        "stale": false
+        "stale": false,
+        "items": [],
+        "nextCursor": null,
+        "selection": {
+          "kind": "current-view",
+          "size": 0
+        }
       }
     },
     "POST /households/:id/invites": {
@@ -3901,11 +4171,46 @@
       },
       "data": {
         "household": null,
-        "lists": [],
-        "notes": [],
-        "reminders": [],
-        "notices": [],
-        "parcels": [],
+        "lists": {
+          "items": [],
+          "nextCursor": null,
+          "selection": {
+            "kind": "current-view",
+            "size": 0
+          }
+        },
+        "notes": {
+          "items": [],
+          "nextCursor": null,
+          "selection": {
+            "kind": "current-view",
+            "size": 0
+          }
+        },
+        "reminders": {
+          "items": [],
+          "nextCursor": null,
+          "selection": {
+            "kind": "current-view",
+            "size": 0
+          }
+        },
+        "notices": {
+          "items": [],
+          "nextCursor": null,
+          "selection": {
+            "kind": "current-view",
+            "size": 0
+          }
+        },
+        "parcels": {
+          "items": [],
+          "nextCursor": null,
+          "selection": {
+            "kind": "current-view",
+            "size": 0
+          }
+        },
         "updatedAt": "2026-12-04T05:30:00.000Z",
         "stale": false
       }
@@ -4158,7 +4463,12 @@
       "data": {
         "items": [],
         "updatedAt": "2026-12-04T05:30:00.000Z",
-        "stale": false
+        "stale": false,
+        "nextCursor": null,
+        "selection": {
+          "kind": "current-view",
+          "size": 0
+        }
       }
     },
     "POST /me/parcels": {
@@ -4199,11 +4509,46 @@
       },
       "data": {
         "household": null,
-        "lists": [],
-        "notes": [],
-        "reminders": [],
-        "notices": [],
-        "parcels": [],
+        "lists": {
+          "items": [],
+          "nextCursor": null,
+          "selection": {
+            "kind": "current-view",
+            "size": 0
+          }
+        },
+        "notes": {
+          "items": [],
+          "nextCursor": null,
+          "selection": {
+            "kind": "current-view",
+            "size": 0
+          }
+        },
+        "reminders": {
+          "items": [],
+          "nextCursor": null,
+          "selection": {
+            "kind": "current-view",
+            "size": 0
+          }
+        },
+        "notices": {
+          "items": [],
+          "nextCursor": null,
+          "selection": {
+            "kind": "current-view",
+            "size": 0
+          }
+        },
+        "parcels": {
+          "items": [],
+          "nextCursor": null,
+          "selection": {
+            "kind": "current-view",
+            "size": 0
+          }
+        },
         "updatedAt": "2026-12-04T05:30:00.000Z",
         "stale": false
       }
@@ -4222,8 +4567,22 @@
         "from": "2026-12-04T05:30:00.000Z",
         "to": "2026-12-04T06:30:00.000Z",
         "timezone": "Europe/Tallinn",
-        "calendars": [],
-        "items": [],
+        "calendars": {
+          "items": [],
+          "nextCursor": null,
+          "selection": {
+            "kind": "current-view",
+            "size": 0
+          }
+        },
+        "items": {
+          "items": [],
+          "nextCursor": null,
+          "selection": {
+            "kind": "current-view",
+            "size": 0
+          }
+        },
         "available": false,
         "truncated": false,
         "unavailableConnectionIds": [],
@@ -4452,9 +4811,14 @@
         "observedAt": null
       },
       "data": {
-        "devices": [],
         "updatedAt": "2026-12-04T05:30:00.000Z",
-        "stale": false
+        "stale": false,
+        "items": [],
+        "nextCursor": null,
+        "selection": {
+          "kind": "current-view",
+          "size": 0
+        }
       }
     },
     "PATCH /me/devices/:id": {
@@ -4742,9 +5106,14 @@
         "observedAt": null
       },
       "data": {
-        "actions": [],
         "updatedAt": "2026-12-04T05:30:00.000Z",
-        "stale": false
+        "stale": false,
+        "items": [],
+        "nextCursor": null,
+        "selection": {
+          "kind": "current-view",
+          "size": 0
+        }
       }
     },
     "POST /devices/:id/actions/:actionId/ack": {
@@ -4814,9 +5183,14 @@
         "observedAt": null
       },
       "data": {
-        "releases": [],
         "updatedAt": "2026-12-04T05:30:00.000Z",
-        "stale": false
+        "stale": false,
+        "items": [],
+        "nextCursor": null,
+        "selection": {
+          "kind": "current-view",
+          "size": 0
+        }
       }
     },
     "PATCH /admin/device-releases/:id": {
@@ -5390,9 +5764,14 @@
             "data": null
           }
         },
-        "features": [],
         "updatedAt": "2026-12-04T05:30:00.000Z",
-        "stale": false
+        "stale": false,
+        "items": [],
+        "nextCursor": null,
+        "selection": {
+          "kind": "current-view",
+          "size": 0
+        }
       }
     },
     "GET /catalog/news": {
@@ -5406,9 +5785,30 @@
         "observedAt": null
       },
       "data": {
-        "categories": [],
-        "sources": [],
-        "suggestedMutedTopics": [],
+        "categories": {
+          "items": [],
+          "nextCursor": null,
+          "selection": {
+            "kind": "current-view",
+            "size": 0
+          }
+        },
+        "sources": {
+          "items": [],
+          "nextCursor": null,
+          "selection": {
+            "kind": "current-view",
+            "size": 0
+          }
+        },
+        "suggestedMutedTopics": {
+          "items": [],
+          "nextCursor": null,
+          "selection": {
+            "kind": "current-view",
+            "size": 0
+          }
+        },
         "updatedAt": "2026-12-04T05:30:00.000Z",
         "stale": false
       }
@@ -5441,8 +5841,22 @@
         "observedAt": null
       },
       "data": {
-        "operators": [],
-        "components": [],
+        "operators": {
+          "items": [],
+          "nextCursor": null,
+          "selection": {
+            "kind": "current-view",
+            "size": 0
+          }
+        },
+        "components": {
+          "items": [],
+          "nextCursor": null,
+          "selection": {
+            "kind": "current-view",
+            "size": 0
+          }
+        },
         "updatedAt": "2026-12-04T05:30:00.000Z",
         "stale": false
       }
@@ -5458,8 +5872,22 @@
         "observedAt": null
       },
       "data": {
-        "layers": [],
-        "presets": [],
+        "layers": {
+          "items": [],
+          "nextCursor": null,
+          "selection": {
+            "kind": "current-view",
+            "size": 0
+          }
+        },
+        "presets": {
+          "items": [],
+          "nextCursor": null,
+          "selection": {
+            "kind": "current-view",
+            "size": 0
+          }
+        },
         "updatedAt": "2026-12-04T05:30:00.000Z",
         "stale": false
       }
@@ -5515,10 +5943,15 @@
         "observedAt": null
       },
       "data": {
-        "chokepoints": [],
         "available": false,
         "updatedAt": "2026-12-04T05:30:00.000Z",
-        "stale": false
+        "stale": false,
+        "items": [],
+        "nextCursor": null,
+        "selection": {
+          "kind": "current-view",
+          "size": 0
+        }
       }
     },
     "GET /me/energy-settings": {
@@ -5586,8 +6019,22 @@
         "observedAt": null
       },
       "data": {
-        "components": [],
-        "networks": [],
+        "components": {
+          "items": [],
+          "nextCursor": null,
+          "selection": {
+            "kind": "current-view",
+            "size": 0
+          }
+        },
+        "networks": {
+          "items": [],
+          "nextCursor": null,
+          "selection": {
+            "kind": "current-view",
+            "size": 0
+          }
+        },
         "updatedAt": "2026-12-04T05:30:00.000Z",
         "stale": false
       }
@@ -5825,12 +6272,17 @@
         "observedAt": null
       },
       "data": {
-        "interconnectors": [],
         "source": "example",
         "sourceUrl": "example",
         "available": false,
         "updatedAt": "2026-12-04T05:30:00.000Z",
-        "stale": false
+        "stale": false,
+        "items": [],
+        "nextCursor": null,
+        "selection": {
+          "kind": "current-view",
+          "size": 0
+        }
       }
     },
     "GET /baltic/grid": {
@@ -5870,10 +6322,15 @@
         "observedAt": null
       },
       "data": {
-        "incidents": [],
         "available": false,
         "updatedAt": "2026-12-04T05:30:00.000Z",
-        "stale": false
+        "stale": false,
+        "items": [],
+        "nextCursor": null,
+        "selection": {
+          "kind": "current-view",
+          "size": 0
+        }
       }
     },
     "GET /baltic/ships": {
@@ -5998,7 +6455,6 @@
           "updatedAt": "2026-12-04T05:30:00.000Z",
           "stale": false
         },
-        "events": [],
         "layers": {
           "type": "FeatureCollection",
           "features": [],
@@ -6044,7 +6500,13 @@
         },
         "available": false,
         "updatedAt": "2026-12-04T05:30:00.000Z",
-        "stale": false
+        "stale": false,
+        "items": [],
+        "nextCursor": null,
+        "selection": {
+          "kind": "current-view",
+          "size": 0
+        }
       }
     },
     "GET /countries/:iso2/timeline": {
@@ -6062,8 +6524,22 @@
         "language": "et",
         "from": "2026-12-04T05:30:00.000Z",
         "to": "2026-12-04T06:30:00.000Z",
-        "events": [],
-        "news": [],
+        "events": {
+          "items": [],
+          "nextCursor": null,
+          "selection": {
+            "kind": "current-view",
+            "size": 0
+          }
+        },
+        "news": {
+          "items": [],
+          "nextCursor": null,
+          "selection": {
+            "kind": "current-view",
+            "size": 0
+          }
+        },
         "truncated": false,
         "available": false,
         "updatedAt": "2026-12-04T05:30:00.000Z",
@@ -6081,10 +6557,15 @@
         "observedAt": null
       },
       "data": {
-        "banks": [],
         "available": false,
         "updatedAt": "2026-12-04T05:30:00.000Z",
-        "stale": false
+        "stale": false,
+        "items": [],
+        "nextCursor": null,
+        "selection": {
+          "kind": "current-view",
+          "size": 0
+        }
       }
     },
     "GET /signals/commodities": {
@@ -6101,7 +6582,12 @@
         "items": [],
         "available": false,
         "updatedAt": "2026-12-04T05:30:00.000Z",
-        "stale": false
+        "stale": false,
+        "nextCursor": null,
+        "selection": {
+          "kind": "current-view",
+          "size": 0
+        }
       }
     },
     "GET /signals/predictions": {
@@ -6115,12 +6601,17 @@
         "observedAt": null
       },
       "data": {
-        "markets": [],
         "informationalOnly": true,
         "attribution": "example",
         "available": false,
         "updatedAt": "2026-12-04T05:30:00.000Z",
-        "stale": false
+        "stale": false,
+        "items": [],
+        "nextCursor": null,
+        "selection": {
+          "kind": "current-view",
+          "size": 0
+        }
       }
     },
     "GET /signals/macro": {
@@ -6155,9 +6646,14 @@
         "observedAt": null
       },
       "data": {
-        "rules": [],
         "updatedAt": "2026-12-04T05:30:00.000Z",
-        "stale": false
+        "stale": false,
+        "items": [],
+        "nextCursor": null,
+        "selection": {
+          "kind": "current-view",
+          "size": 0
+        }
       }
     },
     "POST /me/alert-rules": {
@@ -6285,9 +6781,14 @@
         "observedAt": null
       },
       "data": {
-        "events": [],
         "updatedAt": "2026-12-04T05:30:00.000Z",
-        "stale": false
+        "stale": false,
+        "items": [],
+        "nextCursor": null,
+        "selection": {
+          "kind": "current-view",
+          "size": 0
+        }
       }
     },
     "GET /events/:id/briefing": {
@@ -6338,9 +6839,30 @@
       },
       "data": {
         "universe": "baltic",
-        "gainers": [],
-        "losers": [],
-        "mostActive": [],
+        "gainers": {
+          "items": [],
+          "nextCursor": null,
+          "selection": {
+            "kind": "current-view",
+            "size": 0
+          }
+        },
+        "losers": {
+          "items": [],
+          "nextCursor": null,
+          "selection": {
+            "kind": "current-view",
+            "size": 0
+          }
+        },
+        "mostActive": {
+          "items": [],
+          "nextCursor": null,
+          "selection": {
+            "kind": "current-view",
+            "size": 0
+          }
+        },
         "updatedAt": "2026-12-04T05:30:00.000Z",
         "stale": false
       }
@@ -6460,7 +6982,12 @@
         "symbol": "example",
         "items": [],
         "updatedAt": "2026-12-04T05:30:00.000Z",
-        "stale": false
+        "stale": false,
+        "nextCursor": null,
+        "selection": {
+          "kind": "current-view",
+          "size": 0
+        }
       }
     },
     "GET /markets/:symbol/profile": {
@@ -6502,9 +7029,14 @@
         "observedAt": null
       },
       "data": {
-        "feeds": [],
         "updatedAt": "2026-12-04T05:30:00.000Z",
-        "stale": false
+        "stale": false,
+        "items": [],
+        "nextCursor": null,
+        "selection": {
+          "kind": "current-view",
+          "size": 0
+        }
       }
     },
     "GET /me/news-filters": {
@@ -6518,7 +7050,12 @@
         "observedAt": null
       },
       "data": {
-        "filters": []
+        "items": [],
+        "nextCursor": null,
+        "selection": {
+          "kind": "current-view",
+          "size": 0
+        }
       }
     },
     "POST /me/news-filters": {
@@ -6633,9 +7170,14 @@
         "observedAt": null
       },
       "data": {
-        "stories": [],
         "updatedAt": "2026-12-04T05:30:00.000Z",
-        "stale": false
+        "stale": false,
+        "items": [],
+        "nextCursor": null,
+        "selection": {
+          "kind": "current-view",
+          "size": 0
+        }
       }
     },
     "GET /news/trending": {
@@ -6649,9 +7191,14 @@
         "observedAt": null
       },
       "data": {
-        "topics": [],
         "updatedAt": "2026-12-04T05:30:00.000Z",
-        "stale": false
+        "stale": false,
+        "items": [],
+        "nextCursor": null,
+        "selection": {
+          "kind": "current-view",
+          "size": 0
+        }
       }
     },
     "GET /search": {
@@ -6696,7 +7243,12 @@
           }
         },
         "updatedAt": "2026-12-04T05:30:00.000Z",
-        "stale": false
+        "stale": false,
+        "nextCursor": null,
+        "selection": {
+          "kind": "current-view",
+          "size": 0
+        }
       }
     },
     "GET /weather": {
@@ -6996,9 +7548,14 @@
         "observedAt": null
       },
       "data": {
-        "quotes": [],
         "updatedAt": "2026-12-04T05:30:00.000Z",
-        "stale": false
+        "stale": false,
+        "items": [],
+        "nextCursor": null,
+        "selection": {
+          "kind": "current-view",
+          "size": 0
+        }
       }
     },
     "GET /markets/search": {
@@ -7012,9 +7569,14 @@
         "observedAt": null
       },
       "data": {
-        "instruments": [],
         "updatedAt": "2026-12-04T05:30:00.000Z",
-        "stale": false
+        "stale": false,
+        "items": [],
+        "nextCursor": null,
+        "selection": {
+          "kind": "current-view",
+          "size": 0
+        }
       }
     },
     "GET /markets/:symbol": {
@@ -7056,10 +7618,15 @@
       },
       "data": {
         "base": "EUR",
-        "rates": [],
         "date": "2026-12-04",
         "updatedAt": "2026-12-04T05:30:00.000Z",
-        "stale": false
+        "stale": false,
+        "items": [],
+        "nextCursor": null,
+        "selection": {
+          "kind": "current-view",
+          "size": 0
+        }
       }
     },
     "GET /currency/convert": {
@@ -7139,7 +7706,6 @@
       "data": {
         "date": "2026-12-04",
         "names": [],
-        "holidays": [],
         "nextHoliday": {
           "date": "2026-12-04",
           "name": "example",
@@ -7147,7 +7713,13 @@
         },
         "daysUntilNextHoliday": 0,
         "updatedAt": "2026-12-04T05:30:00.000Z",
-        "stale": false
+        "stale": false,
+        "items": [],
+        "nextCursor": null,
+        "selection": {
+          "kind": "current-view",
+          "size": 0
+        }
       }
     },
     "GET /transport/stops": {
@@ -7161,9 +7733,14 @@
         "observedAt": null
       },
       "data": {
-        "stops": [],
         "updatedAt": "2026-12-04T05:30:00.000Z",
-        "stale": false
+        "stale": false,
+        "items": [],
+        "nextCursor": null,
+        "selection": {
+          "kind": "current-view",
+          "size": 0
+        }
       }
     },
     "GET /transport/departures": {
@@ -7184,9 +7761,14 @@
           "lon": 0,
           "code": null
         },
-        "departures": [],
         "updatedAt": "2026-12-04T05:30:00.000Z",
-        "stale": false
+        "stale": false,
+        "items": [],
+        "nextCursor": null,
+        "selection": {
+          "kind": "current-view",
+          "size": 0
+        }
       }
     },
     "GET /push/key": {
@@ -7507,7 +8089,12 @@
         "observedAt": null
       },
       "data": {
-        "alerts": []
+        "items": [],
+        "nextCursor": null,
+        "selection": {
+          "kind": "current-view",
+          "size": 0
+        }
       }
     },
     "POST /me/alerts": {
@@ -7602,7 +8189,6 @@
         "observedAt": null
       },
       "data": {
-        "holdings": [],
         "totalCost": {
           "amount": 0,
           "currency": "EUR",
@@ -7624,7 +8210,13 @@
         "profitLossPct": null,
         "partial": false,
         "updatedAt": "2026-12-04T05:30:00.000Z",
-        "stale": false
+        "stale": false,
+        "items": [],
+        "nextCursor": null,
+        "selection": {
+          "kind": "current-view",
+          "size": 0
+        }
       }
     },
     "POST /me/portfolio": {
@@ -7690,7 +8282,12 @@
         "observedAt": null
       },
       "data": {
-        "stops": []
+        "items": [],
+        "nextCursor": null,
+        "selection": {
+          "kind": "current-view",
+          "size": 0
+        }
       }
     },
     "GET /me/digest/today": {
@@ -7777,7 +8374,12 @@
       "data": {
         "items": [],
         "updatedAt": "2026-12-04T05:30:00.000Z",
-        "stale": false
+        "stale": false,
+        "nextCursor": null,
+        "selection": {
+          "kind": "current-view",
+          "size": 0
+        }
       }
     },
     "GET /admin/jobs": {

@@ -6,6 +6,26 @@ Static path segments are case-sensitive, including `/api/v1`. Use the exact path
 
 ## Explicit v2 JSON representation: freshness and money (specified first)
 
+### Remaining collection views (specified before implementation)
+
+The exact73 operation/102 collection-field policies and41 explicit vector/protocol exclusions are [views.json](backend/src/api/conventions/views.json). All73 canonical reads accept `cursor?:string` (1..512) and `pageSize?:integer` (1..200, default50). A one-collection operation replaces its old collection alias with `items`, adds `nextCursor` and `selection`, and retains all other context. An operation with several collections retains each collection's name, replacing its array with the following concrete page shape:
+
+```ts
+type ViewPage<T> = {
+  items: T[];
+  nextCursor: string | null;
+  selection: { kind: "current-view"; size: number };
+};
+```
+
+Multi-collection operations also accept `collection?:string`, whose enum is the exact policy field names; use it to identify the collection being continued. A signed cursor already identifies its collection, so collection can be omitted on continuation. If provided it must agree. Other collections return their first page; merge only the requested collection's page into frontend continuation state. Filters and pageSize apply as documented; pageSize may change between calls. Every response reports the size of the full authorized current selection, before pagination, not a database-wide total.
+
+These are pages of the existing live selection, preserving source ordering and the original source/ranking/date-window/candidate limits. They are not additional historical backfills. In particular ranked recommendations, viewport-independent top events, active device command/log queues and bounded third-party selections retain their existing extents. Null means the end of that current selection. The four stored-history routes above use database keysets instead. No unbounded in-memory result cache or fixture fallback is introduced. Individual item values may refresh, while changes to ordered identities invalidate the token.
+
+Tokens are authenticated, expire after ten real-clock minutes, and bind the exact operation/path, selected collection, original filters, effective calendar/language and caller session/device generation. Invalid tokens return400 INVALID_CURSOR; expired, changed-scope or changed-order/membership tokens return400 CURSOR_EXPIRED. Each continuation runs the current authorization, feature and source checks. Default JSON retains its old query/response contracts. Exact terminal/empty canonical fixtures for all73 operations are updated in [v27.json](backend/src/mocks/data/v27.json).
+
+Pagination applies to browseable collections. Ordered chart/forecast/calendar-metric vectors, comparison samples explicitly selected by the request, coordinates, preference/enum sets, attached entity content and GeoJSON/MapLibre/device-playback/narration/export/operational protocols retain their value/protocol semantics. The exclusion catalogue names each affected top-level array field and its reason. CI must reject a new unclassified top-level collection rather than silently omit its pagination policy.
+
 ### Stored-history cursors (specified before implementation)
 
 Canonical `GET /me/saved`, `/me/history`, `/me/notifications` and `/admin/jobs` accept `cursor?:string` (1..512) and `pageSize?:integer` (1..200, default50). Each returns Resource.data `{items:T[],nextCursor:string|null,...context}` with its existing item fields and remaining context (`trackingEnabled` or `unreadCount/updatedAt/stale`). Legacy collection aliases are removed only in canonical JSON. The exact four field/time/identity policies are [histories.json](backend/src/api/conventions/histories.json); canonical fixtures are updated in [v27.json](backend/src/mocks/data/v27.json). Default JSON keeps its original shapes and limits.

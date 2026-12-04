@@ -1,10 +1,55 @@
-# Hommik API contract v28
+# Hommik API contract v29
+
+## Request-local development clock (specified before implementation)
+
+`X-Hommik-Now: 2026-12-24T07:30:00+02:00` is an optional header on
+`GET /api/v1/*` requests. It is enabled only with `MOCK_MODE=true` and
+`NODE_ENV!=production`, through the explicit mock/demo launcher. Real mode and
+production ignore it, including invalid values. Mutations ignore it. Enabled
+reads require an ISO 8601 instant with an explicit offset, year 2000–2100;
+invalid input returns the existing 400 `VALIDATION_ERROR` envelope. A query's
+explicit `date`, `from` or `to` retains precedence over a default business date.
+
+The accepted instant is echoed as normalized UTC in the `X-Hommik-Now` response
+header, included in CORS exposed headers and `Vary`. It is stored in request-local
+context, including after canonical `lang`/`tz` negotiation. Concurrent requests
+and ordinary requests cannot inherit it. Native JSON keeps its existing calendar
+zone; canonical `tz` retains its existing IANA-zone override.
+
+The clock changes business dates and time-of-day decisions in name days,
+holidays, calendar agendas, daily digests, electricity day/current-slot selection,
+the forecast query range and display scene ordering. It does not change session
+or account-token validity, request timeouts, rate limits, job/worker leases,
+cache TTLs, signed cursor validity, SSE retention, ownership generations,
+freshness timestamps, device owner leases or recorded engagement timestamps.
+It does not rewrite publisher dates or invent historical weather observations.
+An unavailable stored forecast date remains explicitly missing.
+
+Clocked mock electricity reads replay the isolated database's latest seeded
+EE daily price curve onto the requested local day in memory, using consecutive
+real UTC slots between its local midnights. DST days therefore contain 23 or
+25 hours. The fixture publication time is 14:00 `Europe/Paris`; clocked tomorrow
+is unavailable before that time and available afterwards when a seeded curve
+and dated tariffs exist. This is a declared mock rule, not a guarantee of actual
+Nord Pool publication. All network components/fees/VAT still use the slot's
+actual requested date. Missing dated tariffs return `TARIFF_UNAVAILABLE` rather
+than using today's rate. Replayed prices never enter price history, normal
+caches, jobs, notifications or SSE publication.
+
+Clocked digests and computed holiday calendars are ephemeral. Clocked display
+plans use a separate clock-specific cache namespace, preserving the existing
+ownership, revision, real-time expiry and generation checks; ordinary requests
+cannot select them. No authentication, authorization or input validation is
+bypassed. Response JSON shapes are unchanged. Generated OpenAPI documents this
+header and the clock's applicability; exact native examples precede runtime in
+[v29-clock.json](backend/src/mocks/data/v29-clock.json).
 
 ## Frontend demo runtime (specified before implementation)
 
 This increment specifies the isolated demo seed and its read-only preview API.
 The seed and preview runtime implement this contract-first specification.
-Scenario/time controls remain preparation drafts and are not enabled.
+Scenario controls remain preparation drafts and are not enabled. The v29 clock
+increment is specified above and precedes its implementation.
 
 ### Bounded device-feed reads (specified before implementation)
 

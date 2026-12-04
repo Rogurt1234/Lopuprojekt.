@@ -2,10 +2,6 @@ import { z } from 'zod';
 import { strict as o, timestamp as t } from './v4-types.js';
 import { adminMeta, feedbackSchema, pageQuery, resourceId } from './admin-types.js';
 import { NEWS_CATEGORIES } from '../lib/news-categories.js';
-export const feedbackGenerationHeaderSchema = z.object({
-  'x-hommik-generation': z.coerce.number().int().positive(),
-});
-
 export const feedbackSubmissionSchema = feedbackSchema
   .pick({ itemType: true, itemId: true, issue: true, comment: true, context: true })
   .extend({ requestId: z.uuid().toLowerCase(), comment: z.string().trim().max(2000) })

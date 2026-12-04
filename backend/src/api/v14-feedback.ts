@@ -10,8 +10,8 @@ import {
   classifierLabelResponse,
   classifierExamplesQuery,
   classifierExampleSchema,
-  feedbackGenerationHeaderSchema,
 } from './feedback-types.js';
+import { deviceGenerationHeaderSchema } from './device-generation.js';
 export const feedbackEndpoints: Endpoint[] = [
   {
     method: 'post',
@@ -35,7 +35,7 @@ export const feedbackEndpoints: Endpoint[] = [
   {
     method: 'post',
     path: '/devices/:id/feedback',
-    headers: feedbackGenerationHeaderSchema,
+    headers: deviceGenerationHeaderSchema,
     body: feedbackSubmissionSchema,
     status: 201,
     response: feedbackSubmissionResponse,

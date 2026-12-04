@@ -3,6 +3,7 @@ import { format, resolveConfig } from 'prettier';
 process.env.SESSION_SECRET ??= 'documentation-generator-secret-over-32-characters';
 const { endpoints, openApiDocument } = await import('../src/api/schemas.js');
 const queries: Record<string, string> = {
+  '/admin/analytics': '?from=2026-12-01&to=2026-12-04',
   '/admin/classifier-examples': '?kind=category&limit=50',
   '/me/feedback': '?limit=50',
   '/admin/data-quality': '?hours=24&sourceId=err-et',
@@ -48,6 +49,33 @@ const queries: Record<string, string> = {
   '/transport/departures': '?stopId=1627',
 };
 const bodies: Record<string, object> = {
+  'put /me/analytics-settings': { enabled: true },
+  'post /analytics/events': {
+    batchId: 'ed928ab5-0439-41b8-8ee8-e4ee9a763b60',
+    consented: true,
+    events: [
+      {
+        kind: 'feature.use',
+        feature: 'weather',
+        scene: null,
+        occurredAt: new Date().toISOString(),
+        count: 1,
+      },
+    ],
+  },
+  'post /devices/:id/analytics/events': {
+    batchId: 'fb63df14-a839-4a2d-b547-86a3f245be5d',
+    consented: true,
+    events: [
+      {
+        kind: 'scene.view',
+        feature: 'weather',
+        scene: 'weather',
+        occurredAt: new Date().toISOString(),
+        count: 1,
+      },
+    ],
+  },
   'post /me/feedback': {
     requestId: 'f7da7a90-2035-491f-a89a-a32bd3f76695',
     itemType: 'article',
@@ -380,9 +408,7 @@ for (const endpoint of endpoints) {
     endpoint.path !== '/devices/register';
   const auth = deviceAuth
     ? ' -H "Authorization: Bearer $DEVICE_TOKEN"' +
-      (endpoint.path === '/devices/:id/feedback'
-        ? ' -H "X-Hommik-Generation: $DEVICE_GENERATION"'
-        : '')
+      (endpoint.headers ? ' -H "X-Hommik-Generation: $DEVICE_GENERATION"' : '')
     : endpoint.auth || endpoint.path.startsWith('/auth/') || endpoint.path.startsWith('/onboarding')
       ? ' -b cookies.txt -c cookies.txt -H \"Origin: http://localhost:5173\"'
       : '';

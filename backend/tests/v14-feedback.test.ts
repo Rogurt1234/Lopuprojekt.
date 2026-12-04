@@ -10,7 +10,7 @@ import { createApp } from '../src/app.js';
 import { config } from '../src/config.js';
 import { feedbackEndpoints } from '../src/api/v14-feedback.js';
 import { feedbackSubmissionSchema } from '../src/api/feedback-types.js';
-import { feedbackGenerationHeaderSchema } from '../src/api/feedback-types.js';
+import { deviceGenerationHeaderSchema } from '../src/api/device-generation.js';
 import { openApiDocument } from '../src/api/schemas.js';
 import { submitFeedback } from '../src/services/feedback/submit.js';
 import { articleContentHash } from '../src/services/feedback/examples.js';
@@ -126,7 +126,7 @@ afterAll(async () => {
 });
 it('validates every exact fixture and its source-text hash', () => {
   expect(
-    feedbackGenerationHeaderSchema.parse({
+    deviceGenerationHeaderSchema.parse({
       'x-hommik-generation': raw.deviceHeaders['X-Hommik-Generation'],
     })['x-hommik-generation'],
   ).toBe(1);
@@ -428,11 +428,11 @@ it('checks enabled account state again inside report creation', async () => {
     await db.user.update({ where: { id: otherId }, data: { disabledAt: null } });
   }
 });
-it('exports50 requester-only groups without RSS snapshots or request keys', async () => {
+it('exports51 requester-only groups without RSS snapshots or request keys', async () => {
   const mine = await additionalAccountData(userId),
     theirs = await additionalAccountData(otherId);
-  expect(mine.schemaVersion).toBe(14);
-  expect(mine.records).toHaveLength(50);
+  expect(mine.schemaVersion).toBe(15);
+  expect(mine.records).toHaveLength(51);
   const examples = mine.records.find((row) => row.kind === 'classifierExamples')!.items;
   expect(examples.length).toBeGreaterThan(0);
   expect(theirs.records.find((row) => row.kind === 'classifierExamples')!.items).toEqual([]);

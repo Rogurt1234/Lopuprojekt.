@@ -75,6 +75,31 @@ export async function auditAdmin({
   try {
     await invoke('GET', '/me/admin-access');
     await invoke('GET', '/me/feature-flags');
+    await invoke('GET', '/me/analytics-settings');
+    await invoke('PUT', '/me/analytics-settings', '/me/analytics-settings', { enabled: false });
+    const analyticsProbe = {
+      batchId: randomUUID(),
+      consented: true,
+      events: [
+        {
+          kind: 'scene.view',
+          feature: 'electricity',
+          scene: 'electricity',
+          occurredAt: new Date().toISOString(),
+          count: 1,
+        },
+      ],
+    };
+    await invoke(
+      'POST',
+      '/analytics/events',
+      '/analytics/events',
+      analyticsProbe,
+      202,
+      undefined,
+      'Authenticated consent-off probe; no production analytics counters or batch ledger are written.',
+    );
+    await invoke('GET', '/admin/analytics');
     const submission = {
       requestId: randomUUID(),
       itemType: 'other',
@@ -158,6 +183,28 @@ export async function auditAdmin({
         await invoke('POST', '/devices/pairing-code', '/devices/pairing-code', {}, 200, headers),
       ).code;
     await invoke('POST', '/devices/pair', '/devices/pair', { code });
+    await invoke(
+      'GET',
+      `/devices/${deviceId}/analytics-settings`,
+      '/devices/:id/analytics-settings',
+      undefined,
+      200,
+      headers,
+    );
+    await invoke(
+      'POST',
+      `/devices/${deviceId}/analytics/events`,
+      '/devices/:id/analytics/events',
+      { ...analyticsProbe, batchId: randomUUID() },
+      202,
+      {
+        ...headers,
+        'X-Hommik-Generation': String(
+          (await db.device.findUniqueOrThrow({ where: { id: deviceId } })).generation,
+        ),
+      },
+      'Virtual device consent-off probe; no production analytics are collected.',
+    );
     await invoke(
       'POST',
       `/devices/${deviceId}/feedback`,

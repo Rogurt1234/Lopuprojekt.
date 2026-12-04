@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-04T01:39:45.446Z",
+  "accepted": {
+    "sqlite": 170,
+    "postgresql": 105,
+    "device": 49,
+    "deviceFiles": 59,
+    "audit": {
+      "rows": 343,
+      "operations": 284
+    }
+  },
+  "logs": [
+    {
+      "path": "verification/v15-accepted-sqlite.log.gz",
+      "sha256": "1a80ea8917ae061e20beb7a0562cbd3a1c8b25e2fa65a3241ae81af576762b1a"
+    },
+    {
+      "path": "verification/v15-accepted-postgresql.log.gz",
+      "sha256": "70181a7a08456a69b4febe28374a5473f945934e6233df2d867257b8346569ec"
+    },
+    {
+      "path": "verification/v15-first-tests.log.gz",
+      "sha256": "6ac8e8d070ce1d6ea1d706e19d51ddc8de72fe926ad16f24135b4829d836a2ff"
+    },
+    {
+      "path": "verification/v15-regression.log.gz",
+      "sha256": "ca33230a740982fd8285680d247e534e5a8114414866a5a77da92f662ec89b74"
+    },
+    {
+      "path": "verification/v15-final-postgresql.log.gz",
+      "sha256": "93e78e50c0f26dccc3a3883e14ac4376cab92bbe011b85da6fb1c3ac9013c550"
+    },
+    {
+      "path": "verification/v15-real-audit.log.gz",
+      "sha256": "be8b26056f3f962f6d741d150d46764a3a27794fa6fda1e507ecb92fea1e93f8"
+    },
+    {
+      "path": "verification/v15-compiled-audit.log.gz",
+      "sha256": "897c4f738b8b65ff798a8f344f2d01a3a2adcde506fb2ea850ddcd189f01819d"
+    }
+  ]
+}

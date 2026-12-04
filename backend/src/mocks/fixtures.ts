@@ -16,6 +16,7 @@ import { loadDailyFixtures } from './v10-daily.js';
 import { loadAdminFixtures } from './v11-admin.js';
 import { loadQualityFixtures } from './v13-quality.js';
 import { loadFeedbackFixtures } from './v14-feedback.js';
+import { loadAnalyticsFixtures } from './v15-analytics.js';
 import {
   normalizeArticleUrl,
   normalizeTitle,
@@ -230,5 +231,6 @@ export async function loadFixtures() {
   if ((await import('../config.js')).config.MOCK_MODE) await loadAdminFixtures();
   if ((await import('../config.js')).config.MOCK_MODE) await loadQualityFixtures();
   if ((await import('../config.js')).config.MOCK_MODE) await loadFeedbackFixtures();
+  if ((await import('../config.js')).config.MOCK_MODE) await loadAnalyticsFixtures();
   await precomputeNewsRankings();
 }

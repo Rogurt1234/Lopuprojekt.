@@ -1,5 +1,11 @@
 # Security review and operations
 
+## V15 aggregate analytics
+
+The collection schema accepts only fixed enums, bounded counts and recent times. It rejects user/item/device identifiers, arbitrary labels, URLs, keywords, symbols, coordinates and extra fields. Raw times reduce immediately to local dates. Counter keys have no subject dimension; the retry ledger stores only domain-separated HMACs and expiry, with no source identity. Consent is off by default, checked again under the account-access lock and never restored from an offline device cache. Current-generation checks and late-response fencing extend to screen batches. First-party anonymous clients explicitly assert consent; the server does not secretly identify an anonymous caller to apply account preferences.
+
+The collection flag fails closed, with per-subject/network quotas for abuse control. Consent/flag blocks do not write counter or retry rows. Counter updates and idempotency are transactional across replicas. Read/export/erasure scopes preserve the requester-only consent preference; global already-unlinked totals have no account join. Admin trends require verified enabled administration, are audit-logged and use a consistent grouped snapshot. Fixture origins never substitute into real statistics. These counters do not grant any billing, publishing or physical-control entitlement.
+
 ## V14 feedback and reviewed examples
 
 Reports require an authenticated enabled account or its current paired display. The submission transaction shares the account-access mutex with disable/session operations and conditionally locks the device's current owner/generation before inserting. A required generation header binds the comment to its composed screen view: both local agent and server reject stale generations, and a late rejection cannot erase newer pairing state. Namespace-HMAC request keys and body hashes make concurrent retries idempotent without exposing credentials. Per-subject hourly quotas bound abuse. Reported URLs are never fetched; caller-supplied context cannot reveal source content behind a feature gate. Feedback/history cursors are scoped to the requester.

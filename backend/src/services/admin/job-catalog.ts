@@ -6,6 +6,14 @@ import { config } from '../../config.js';
 
 const definitions = [
   [
+    'analytics-retention',
+    'Koondloenduste säilitamine',
+    'Aggregate analytics retention',
+    'Срок хранения сводных счётчиков',
+    '*/15 * * * *',
+    true,
+  ],
+  [
     'data-quality',
     'Andmekvaliteedi kontroll',
     'Source quality check',
@@ -274,6 +282,8 @@ export async function executeManualJob(name: string) {
   if (!manualJobAllowed(name))
     throw new AppError(403, 'JOB_MANUAL_FORBIDDEN', 'This job cannot be run manually.');
   switch (name) {
+    case 'analytics-retention':
+      return (await import('../analytics/retention.js')).analyticsRetention();
     case 'data-quality':
       return (await import('../quality/report.js')).checkDataQuality();
     case 'news':

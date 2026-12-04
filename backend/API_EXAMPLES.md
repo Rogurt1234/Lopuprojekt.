@@ -74,6 +74,42 @@ curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X PUT 
 curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/admin/classifier-examples?kind=category&limit=50'
 ```
 
+## GET /api/v1/me/analytics-settings
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/me/analytics-settings'
+```
+
+## PUT /api/v1/me/analytics-settings
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X PUT -H 'Content-Type: application/json' --data '{"enabled":true}' 'http://localhost:3001/api/v1/me/analytics-settings'
+```
+
+## GET /api/v1/devices/:id/analytics-settings
+
+```sh
+curl -i -H "Authorization: Bearer $DEVICE_TOKEN" -X GET 'http://localhost:3001/api/v1/devices/ID/analytics-settings'
+```
+
+## POST /api/v1/analytics/events
+
+```sh
+curl -i -X POST -H 'Content-Type: application/json' --data '{"batchId":"ed928ab5-0439-41b8-8ee8-e4ee9a763b60","consented":true,"events":[{"kind":"feature.use","feature":"weather","scene":null,"occurredAt":"2026-12-04T01:23:19.996Z","count":1}]}' 'http://localhost:3001/api/v1/analytics/events'
+```
+
+## POST /api/v1/devices/:id/analytics/events
+
+```sh
+curl -i -H "Authorization: Bearer $DEVICE_TOKEN" -H "X-Hommik-Generation: $DEVICE_GENERATION" -X POST -H 'Content-Type: application/json' --data '{"batchId":"fb63df14-a839-4a2d-b547-86a3f245be5d","consented":true,"events":[{"kind":"scene.view","feature":"weather","scene":"weather","occurredAt":"2026-12-04T01:23:19.997Z","count":1}]}' 'http://localhost:3001/api/v1/devices/ID/analytics/events'
+```
+
+## GET /api/v1/admin/analytics
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/admin/analytics?from=2026-12-01&to=2026-12-04'
+```
+
 ## GET /api/v1/me/admin-access
 
 ```sh

@@ -56,6 +56,7 @@ function inspect(body: unknown) {
         [
           'items',
           'examples',
+          'days',
           'quotes',
           'instruments',
           'prices',

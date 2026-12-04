@@ -286,10 +286,13 @@ export async function additionalAccountData(userId: string) {
     db.classifierExample
       .findMany({ where: { feedback: { reporterUserId: userId } } })
       .then((rows) => record('classifierExamples', rows.map(classifierExampleCore))),
+    db.analyticsConsent
+      .findUnique({ where: { userId }, select: { enabled: true, updatedAt: true } })
+      .then((row) => record('analyticsConsent', row ? [row] : [])),
   ]);
   return additionalExportSchema.parse(
     JSON.parse(
-      JSON.stringify({ schemaVersion: 14, records, excluded: exportExclusions }),
+      JSON.stringify({ schemaVersion: 15, records, excluded: exportExclusions }),
     ) as Prisma.JsonValue,
   );
 }

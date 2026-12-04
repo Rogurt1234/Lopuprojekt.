@@ -172,7 +172,7 @@ export async function createAgent(
           permitted =
             (pathIn === "/devices/pairing-code" && req.method === "POST") ||
             (pathIn.startsWith("/devices/" + id + "/") &&
-              /\/(?:status|feed|display-settings|heartbeat|events|broadcasts|feature-flags|feedback|actions(?:\/[^/]+\/ack)?|update|home|home\/actions|household|household\/actions|agenda|automations\/[^/]+\/override)$/.test(
+              /\/(?:status|feed|display-settings|heartbeat|events|broadcasts|feature-flags|feedback|analytics-settings|analytics\/events|actions(?:\/[^/]+\/ack)?|update|home|home\/actions|household|household\/actions|agenda|automations\/[^/]+\/override)$/.test(
                 pathIn,
               )) ||
             (req.method === "GET" &&
@@ -242,7 +242,10 @@ export async function createAgent(
         const requestBody = ["GET", "HEAD"].includes(req.method)
           ? undefined
           : await body(req);
-        if (req.method === "POST" && pathIn.endsWith("/feedback")) {
+        if (
+          req.method === "POST" &&
+          (pathIn.endsWith("/feedback") || pathIn.endsWith("/analytics/events"))
+        ) {
           const value = req.headers["x-hommik-generation"],
             generation = Number(value);
           if (

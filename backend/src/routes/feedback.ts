@@ -6,7 +6,7 @@ import { submitFeedback, ownFeedback } from '../services/feedback/submit.js';
 import { labelFeedback, classifierExamples } from '../services/feedback/examples.js';
 import { resourceId } from '../api/admin-types.js';
 import { AppError } from '../lib/errors.js';
-import { feedbackGenerationHeaderSchema } from '../api/feedback-types.js';
+import { deviceGenerationHeaderSchema } from '../api/device-generation.js';
 
 export const feedbackRouter = Router();
 const limit = rateLimit({
@@ -26,7 +26,7 @@ feedbackRouter.get('/me/feedback', requireUser, async (req, res) => {
   res.json(await ownFeedback(req.user!.id, req.query));
 });
 feedbackRouter.post('/devices/:id/feedback', requireDevice, limit, async (req, res) => {
-  const generation = feedbackGenerationHeaderSchema.parse(req.headers)['x-hommik-generation'];
+  const generation = deviceGenerationHeaderSchema.parse(req.headers)['x-hommik-generation'];
   if (generation !== req.device!.generation)
     throw new AppError(409, 'OWNERSHIP_CHANGED', 'Display ownership changed.');
   const device = await ownedDevice(req, String(req.params.id));

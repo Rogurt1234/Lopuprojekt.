@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-04T01:38:21.890Z",
+  "health": [
+    {
+      "port": 3001,
+      "status": 200,
+      "mode": "real",
+      "ready": true,
+      "jobsEnabled": true
+    },
+    {
+      "port": 3002,
+      "status": 200,
+      "mode": "real",
+      "ready": true,
+      "jobsEnabled": false
+    }
+  ],
+  "counters": 0,
+  "batches": 0,
+  "consents": 0,
+  "jobs": [
+    {
+      "name": "analytics-retention",
+      "trigger": "startup",
+      "status": "success",
+      "startedAt": "2026-12-04T01:30:23.750Z",
+      "finishedAt": "2026-12-04T01:30:24.443Z",
+      "error": null
+    },
+    {
+      "name": "analytics-retention",
+      "trigger": "cron",
+      "status": "success",
+      "startedAt": "2026-12-04T01:30:00.133Z",
+      "finishedAt": "2026-12-04T01:30:01.193Z",
+      "error": null
+    },
+    {
+      "name": "analytics-retention",
+      "trigger": "startup",
+      "status": "success",
+      "startedAt": "2026-12-04T01:27:16.102Z",
+      "finishedAt": "2026-12-04T01:27:17.406Z",
+      "error": null
+    },
+    {
+      "name": "analytics-retention",
+      "trigger": "startup",
+      "status": "success",
+      "startedAt": "2026-12-04T01:26:01.569Z",
+      "finishedAt": "2026-12-04T01:26:02.849Z",
+      "error": null
+    },
+    {
+      "name": "analytics-retention",
+      "trigger": "startup",
+      "status": "success",
+      "startedAt": "2026-12-04T01:23:22.597Z",
+      "finishedAt": "2026-12-04T01:23:23.909Z",
+      "error": null
+    }
+  ],
+  "hashes": [
+    {
+      "path": "src/services/analytics/report.ts",
+      "sha256": "c0f61cb32fd617aba74f7611ceabe40db143dec86ec0915aa5cbd3ba01fa056d"
+    },
+    {
+      "path": "dist/src/services/analytics/report.js",
+      "sha256": "c2e209edee264b69de917c5e3992dcdb23a3c1ff5c09cc3d7c902dad03be0d6e"
+    },
+    {
+      "path": "src/api/v15-analytics.ts",
+      "sha256": "cad4e422ca96a5bc5ca1ac5a03e97d0139d884b2dde39155e60a4e7d81479abf"
+    },
+    {
+      "path": "dist/src/api/v15-analytics.js",
+      "sha256": "5c31aed1d2a82d28d13dc7b36ac599347f9418babef692e3263541208dbd9dd2"
+    }
+  ]
+}

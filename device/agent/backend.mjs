@@ -45,13 +45,15 @@ export class Backend extends EventEmitter {
   }
   async request(route, { method = "GET", body } = {}) {
     const transient =
-      /\/devices\/[^/]+\/(?:log-requests(?:\/|$)|broadcasts(?:\?|$))/.test(
+      /\/devices\/[^/]+\/(?:log-requests(?:\/|$)|broadcasts(?:\?|$)|analytics-settings(?:\?|$))/.test(
         route,
       );
     const epoch = this.cache.epoch,
-      feedbackGeneration =
+      requestGeneration =
         method === "POST" &&
-        /^\/api\/v1\/devices\/[^/]+\/feedback(?:\?|$)/.test(route)
+        /^\/api\/v1\/devices\/[^/]+\/(?:feedback|analytics\/events)(?:\?|$)/.test(
+          route,
+        )
           ? this.state.value.generation
           : null,
       feedEpoch = this.feedEpoch,
@@ -85,9 +87,9 @@ export class Backend extends EventEmitter {
             redirect: "error",
             headers: {
               Accept: "application/json",
-              ...(feedbackGeneration === null
+              ...(requestGeneration === null
                 ? {}
-                : { "X-Hommik-Generation": String(feedbackGeneration) }),
+                : { "X-Hommik-Generation": String(requestGeneration) }),
               ...(this.state.value.deviceToken
                 ? { Authorization: "Bearer " + this.state.value.deviceToken }
                 : {}),
@@ -105,8 +107,8 @@ export class Backend extends EventEmitter {
           throw new Error("Invalid backend response");
         }
         if (
-          feedbackGeneration !== null &&
-          feedbackGeneration !== this.state.value.generation
+          requestGeneration !== null &&
+          requestGeneration !== this.state.value.generation
         )
           return contextChanged();
         if (

@@ -2,6 +2,13 @@ import { config } from '../../config.js';
 
 const definitions: readonly (readonly [string, string, string, string, readonly string[]])[] = [
   [
+    'data.analytics',
+    'Koondkasutuse loendus',
+    'Aggregate usage counters',
+    'Сводные счётчики использования',
+    [],
+  ],
+  [
     'integration.forecast',
     'Elektrihinna prognoos',
     'Electricity forecast',

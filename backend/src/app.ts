@@ -39,6 +39,7 @@ import { requireAdmin } from './routes/v5.js';
 import { adminAudit } from './middleware/admin-audit.js';
 import { adminRouter } from './routes/admin.js';
 import { feedbackRouter } from './routes/feedback.js';
+import { analyticsRouter } from './routes/analytics.js';
 import { featureGates } from './middleware/features.js';
 
 function boundedAuthentication(handler: RequestHandler): RequestHandler {
@@ -225,6 +226,7 @@ export function createApp() {
   );
   app.use('/api/v1', adminRouter);
   app.use('/api/v1', feedbackRouter);
+  app.use('/api/v1', analyticsRouter);
   app.use('/api/v1/admin', adminStatusRouter);
   app.use('/api/v1', forecastRouter);
   app.use('/api/v1', basemapRouter);

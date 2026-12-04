@@ -40,6 +40,7 @@ model User {
   broadcasts AdminBroadcast[]
   storyCurations StoryCuration[]
   feedbackReports FeedbackReport[]
+  analyticsConsent AnalyticsConsent?
   logConsents DeviceLogConsent[]
   requestedLogs DeviceLogRequest[]
   adminJobRequests AdminJobRequest[]
@@ -1558,6 +1559,33 @@ model SourceQualitySample {
   errorCode String?
   @@index([origin,sourceId,observedAt])
   @@index([observedAt])
+}
+
+model AnalyticsConsent {
+  userId String @id
+  enabled Boolean @default(false)
+  updatedAt DateTime @updatedAt
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+}
+
+model AnalyticsCounter {
+  origin String @default("real")
+  day String
+  kind String
+  feature String
+  scene String @default("")
+  count BigInt @default(0)
+  @@id([origin,day,kind,feature,scene])
+  @@index([day])
+}
+
+model AnalyticsBatch {
+  origin String @default("real")
+  key String
+  countsHash String
+  expiresAt DateTime
+  @@id([origin,key])
+  @@index([expiresAt])
 }
 
 model SourceQualityAlert {

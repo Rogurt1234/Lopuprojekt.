@@ -1,4 +1,24 @@
 export const ADMIN_ERROR_TEXT: Record<string, readonly [string, string, string]> = {
+  ANALYTICS_TIME_INVALID: [
+    'Kasutusloenduse sündmus peab olema hiljutine.',
+    'Analytics observations must be recent.',
+    'Данные использования должны быть недавними.',
+  ],
+  ANALYTICS_SCENE_INVALID: [
+    'Stseen ja funktsioon ei sobi kokku.',
+    'The scene and feature do not match.',
+    'Сцена и функция не соответствуют друг другу.',
+  ],
+  ANALYTICS_CAPACITY_BOUND: [
+    'Koondloendus ületab vastuse mahu piiri.',
+    'The aggregate exceeds the response capacity.',
+    'Сводный счётчик превышает допустимый объём ответа.',
+  ],
+  ANALYTICS_BATCH_CONFLICT: [
+    'Saadetise tunnust kasutati teise koondloenduse jaoks.',
+    'The batch id was used for different counts.',
+    'Идентификатор пакета использован для других итогов.',
+  ],
   FEEDBACK_ITEM_NOT_FOUND: [
     'Teatatud kirjet ei leitud.',
     'The reported item was not found.',

@@ -118,7 +118,7 @@ async function put(scopeType: string, scopeId: string, enabled: boolean) {
 it('exposes all catalog decisions to the correct user/device and audits admin evaluation', async () => {
   const mine = await admin.get('/api/v1/me/feature-flags').expect(200);
   effectiveFlagEndpoints[0]!.response!.parse(mine.body);
-  expect(mine.body.flags).toHaveLength(36);
+  expect(mine.body.flags).toHaveLength(37);
   const device = await request(app)
     .get(`/api/v1/devices/${deviceId}/feature-flags`)
     .set('Authorization', 'Bearer ' + token)
@@ -407,7 +407,7 @@ it('denies new smart-home actions while keeping bounded OFF requests available',
 });
 it('exports only the requester’s org records and clears assignments/authority on unpair', async () => {
   const exported = await additionalAccountData(userId);
-  expect(exported.schemaVersion).toBe(14);
+  expect(exported.schemaVersion).toBe(15);
   expect(
     exported.records.find((row) => row.kind === 'organizationMemberships')?.items,
   ).toHaveLength(1);

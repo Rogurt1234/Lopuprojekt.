@@ -5,6 +5,7 @@ import { adminEndpoints } from './v11-admin.js';
 import { effectiveFlagEndpoints } from './v12-flags.js';
 import { qualityEndpoints } from './v13-quality.js';
 import { feedbackEndpoints } from './v14-feedback.js';
+import { analyticsEndpoints } from './v15-analytics.js';
 import { createOpenApiDocument } from './openapi.js';
 import { articleSchema } from './article.js';
 import { v3Endpoints, eventSchema } from './v3-schemas.js';
@@ -268,6 +269,7 @@ export const endpoints: Endpoint[] = [
   ...effectiveFlagEndpoints,
   ...qualityEndpoints,
   ...feedbackEndpoints,
+  ...analyticsEndpoints,
   ...adminEndpoints,
   ...basemapEndpoints,
   ...dailyEndpoints,

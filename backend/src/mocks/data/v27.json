@@ -7492,7 +7492,8 @@
         "observedAt": null
       },
       "data": {
-        "items": []
+        "items": [],
+        "nextCursor": null
       }
     },
     "GET /me/alerts": {
@@ -7544,10 +7545,11 @@
         "observedAt": null
       },
       "data": {
-        "notifications": [],
         "unreadCount": 0,
         "updatedAt": "2026-12-04T05:30:00.000Z",
-        "stale": false
+        "stale": false,
+        "items": [],
+        "nextCursor": null
       }
     },
     "PATCH /me/notifications/:id": {
@@ -7758,7 +7760,8 @@
       },
       "data": {
         "items": [],
-        "trackingEnabled": false
+        "trackingEnabled": false,
+        "nextCursor": null
       }
     },
     "GET /me/recommendations": {
@@ -7788,7 +7791,8 @@
         "observedAt": null
       },
       "data": {
-        "jobs": []
+        "items": [],
+        "nextCursor": null
       }
     }
   },

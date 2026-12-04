@@ -1,0 +1,188 @@
+{
+  "at": "2026-12-04T19:26:10.090Z",
+  "pid": 36156,
+  "durationMs": 20034,
+  "results": [
+    {
+      "path": "/news/stories",
+      "status": 200,
+      "milliseconds": 7107,
+      "stale": false,
+      "code": null
+    },
+    {
+      "path": "/events",
+      "status": 503,
+      "milliseconds": 7908,
+      "stale": null,
+      "code": "UPSTREAM_UNAVAILABLE"
+    }
+  ],
+  "lag": {
+    "maxMs": 34.504703,
+    "meanMs": 20.974740125786163,
+    "p99Ms": 22.642687
+  },
+  "top": [
+    {
+      "functionName": "(idle)",
+      "scriptId": "0",
+      "url": "",
+      "lineNumber": -1,
+      "columnNumber": -1,
+      "milliseconds": 19612
+    },
+    {
+      "functionName": "(program)",
+      "scriptId": "0",
+      "url": "",
+      "lineNumber": -1,
+      "columnNumber": -1,
+      "milliseconds": 416
+    },
+    {
+      "functionName": "parseEngineResponse",
+      "scriptId": "294",
+      "url": "file:///C:/Users/radev/OneDrive/vsc%20projects/project/backend/node_modules/.prisma/hommik-sqlite-bf3108e40241b170/runtime/library.js",
+      "lineNumber": 115,
+      "columnNumber": 135,
+      "milliseconds": 20
+    },
+    {
+      "functionName": "",
+      "scriptId": "154",
+      "url": "node:internal/source_map/prepare_stack_trace",
+      "lineNumber": 41,
+      "columnNumber": 68,
+      "milliseconds": 15
+    },
+    {
+      "functionName": "getLocation",
+      "scriptId": "294",
+      "url": "file:///C:/Users/radev/OneDrive/vsc%20projects/project/backend/node_modules/.prisma/hommik-sqlite-bf3108e40241b170/runtime/library.js",
+      "lineNumber": 34,
+      "columnNumber": 1843,
+      "milliseconds": 12
+    },
+    {
+      "functionName": "(garbage collector)",
+      "scriptId": "0",
+      "url": "",
+      "lineNumber": -1,
+      "columnNumber": -1,
+      "milliseconds": 10
+    },
+    {
+      "functionName": "commitTransaction",
+      "scriptId": "0",
+      "url": "",
+      "lineNumber": -1,
+      "columnNumber": -1,
+      "milliseconds": 10
+    },
+    {
+      "functionName": "getPathFromURLWin32",
+      "scriptId": "39",
+      "url": "node:internal/url",
+      "lineNumber": 1489,
+      "columnNumber": 28,
+      "milliseconds": 10
+    },
+    {
+      "functionName": "existsSync",
+      "scriptId": "0",
+      "url": "",
+      "lineNumber": -1,
+      "columnNumber": -1,
+      "milliseconds": 10
+    },
+    {
+      "functionName": "getGlobalTracingHelper",
+      "scriptId": "294",
+      "url": "file:///C:/Users/radev/OneDrive/vsc%20projects/project/backend/node_modules/.prisma/hommik-sqlite-bf3108e40241b170/runtime/library.js",
+      "lineNumber": 124,
+      "columnNumber": 1954,
+      "milliseconds": 10
+    },
+    {
+      "functionName": "dm",
+      "scriptId": "294",
+      "url": "file:///C:/Users/radev/OneDrive/vsc%20projects/project/backend/node_modules/.prisma/hommik-sqlite-bf3108e40241b170/runtime/library.js",
+      "lineNumber": 34,
+      "columnNumber": 297,
+      "milliseconds": 10
+    },
+    {
+      "functionName": "finish",
+      "scriptId": "155",
+      "url": "file:///C:/Users/radev/OneDrive/vsc%20projects/project/backend/.verification-tools/projection-transaction-preload.mjs",
+      "lineNumber": 23,
+      "columnNumber": 23,
+      "milliseconds": 10
+    },
+    {
+      "functionName": "pathToFileURL",
+      "scriptId": "0",
+      "url": "",
+      "lineNumber": -1,
+      "columnNumber": -1,
+      "milliseconds": 9
+    },
+    {
+      "functionName": "enabled",
+      "scriptId": "294",
+      "url": "file:///C:/Users/radev/OneDrive/vsc%20projects/project/backend/node_modules/.prisma/hommik-sqlite-bf3108e40241b170/runtime/library.js",
+      "lineNumber": 6,
+      "columnNumber": 8028,
+      "milliseconds": 9
+    },
+    {
+      "functionName": "Li",
+      "scriptId": "294",
+      "url": "file:///C:/Users/radev/OneDrive/vsc%20projects/project/backend/node_modules/.prisma/hommik-sqlite-bf3108e40241b170/runtime/library.js",
+      "lineNumber": 15,
+      "columnNumber": 1360,
+      "milliseconds": 8
+    },
+    {
+      "functionName": "serializeArticle",
+      "scriptId": "938",
+      "url": "file:///C:/Users/radev/OneDrive/vsc%20projects/project/backend/src/services/news.ts",
+      "lineNumber": 0,
+      "columnNumber": 11348,
+      "milliseconds": 8
+    },
+    {
+      "functionName": "Km",
+      "scriptId": "294",
+      "url": "file:///C:/Users/radev/OneDrive/vsc%20projects/project/backend/node_modules/.prisma/hommik-sqlite-bf3108e40241b170/runtime/library.js",
+      "lineNumber": 113,
+      "columnNumber": 126,
+      "milliseconds": 7
+    },
+    {
+      "functionName": "pathToFileURL",
+      "scriptId": "39",
+      "url": "node:internal/url",
+      "lineNumber": 1668,
+      "columnNumber": 22,
+      "milliseconds": 5
+    },
+    {
+      "functionName": "wrapped",
+      "scriptId": "155",
+      "url": "file:///C:/Users/radev/OneDrive/vsc%20projects/project/backend/.verification-tools/projection-transaction-preload.mjs",
+      "lineNumber": 16,
+      "columnNumber": 31,
+      "milliseconds": 5
+    },
+    {
+      "functionName": "Vr",
+      "scriptId": "294",
+      "url": "file:///C:/Users/radev/OneDrive/vsc%20projects/project/backend/node_modules/.prisma/hommik-sqlite-bf3108e40241b170/runtime/library.js",
+      "lineNumber": 113,
+      "columnNumber": 204,
+      "milliseconds": 5
+    }
+  ]
+}

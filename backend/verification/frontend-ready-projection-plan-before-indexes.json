@@ -1,0 +1,127 @@
+{
+  "at": "2026-12-04T19:28:11.947Z",
+  "readOnly": true,
+  "label": "before-indexes",
+  "measurements": [
+    {
+      "stage": "stories-with-articles",
+      "milliseconds": 4828,
+      "count": 129
+    },
+    {
+      "stage": "event-list",
+      "milliseconds": 1892,
+      "count": 100
+    },
+    {
+      "stage": "single-event",
+      "milliseconds": 62,
+      "count": 1
+    },
+    {
+      "stage": "single-event-articles",
+      "milliseconds": 2,
+      "count": 3
+    }
+  ],
+  "statementCount": 9,
+  "resultIdentityHash": "c07551ae971f572d767e853dbe93534aa40799015938f44da1240afa924711cf",
+  "plans": [
+    {
+      "stage": "stories-with-articles",
+      "databaseMilliseconds": 4625,
+      "queryHash": "2e2c4779b54c81c136372dc11eb4279e9ceda8a26760c85a183a1db98816e5e6",
+      "plan": [
+        "SCAN main.Story",
+        "CORRELATED SCALAR SUBQUERY 1",
+        "SCAN t1",
+        "CORRELATED SCALAR SUBQUERY 2",
+        "SCAN t2",
+        "CORRELATED SCALAR SUBQUERY 3",
+        "SEARCH t3 USING INDEX Article_publishedAt_id_idx (publishedAt>?)",
+        "SEARCH j0 USING INDEX sqlite_autoindex_StoryCuration_1 (storyId=?) LEFT-JOIN"
+      ]
+    },
+    {
+      "stage": "stories-with-articles",
+      "databaseMilliseconds": 127,
+      "queryHash": "012e0661838665be203e8e6d439ce6e35a9ee4dbee015226d7cc4862f77c8fd1",
+      "plan": [
+        "SEARCH main.Article USING INDEX Article_publishedAt_id_idx (publishedAt>?)",
+        "SEARCH j0 USING INDEX sqlite_autoindex_NewsSource_1 (id=?)"
+      ]
+    },
+    {
+      "stage": "stories-with-articles",
+      "databaseMilliseconds": 0,
+      "queryHash": "8ce3d86111d2235f45275261da1fdceaa10a250ae31c9e296fbc501465f5fe56",
+      "plan": [
+        "SEARCH main.NewsSource USING INDEX sqlite_autoindex_NewsSource_1 (id=?)"
+      ]
+    },
+    {
+      "stage": "stories-with-articles",
+      "databaseMilliseconds": 0,
+      "queryHash": "c78fa6e736db1552b6922f0e5ba99aca0db2a04c0384b0bba45bbc7470515477",
+      "plan": [
+        "SEARCH main.SavedArticle USING COVERING INDEX sqlite_autoindex_SavedArticle_1 (userId=? AND articleId=?)"
+      ]
+    },
+    {
+      "stage": "event-list",
+      "databaseMilliseconds": 1887,
+      "queryHash": "65b95ed276c1389552022427671095d759a3380343b85de37e99c26f1059c57a",
+      "plan": [
+        "SEARCH main.WorldEvent USING INDEX WorldEvent_updatedAt_importance_idx (updatedAt>?)",
+        "SEARCH j0 USING COVERING INDEX sqlite_autoindex_Story_1 (id=?) LEFT-JOIN",
+        "SEARCH j1 USING INDEX sqlite_autoindex_StoryCuration_1 (storyId=?) LEFT-JOIN",
+        "SEARCH j2 USING COVERING INDEX sqlite_autoindex_Story_1 (id=?) LEFT-JOIN",
+        "CORRELATED SCALAR SUBQUERY 1",
+        "SCAN t3",
+        "CORRELATED SCALAR SUBQUERY 2",
+        "SCAN t4",
+        "USE TEMP B-TREE FOR ORDER BY"
+      ]
+    },
+    {
+      "stage": "single-event",
+      "databaseMilliseconds": 59,
+      "queryHash": "005c7de4b5aab25e25e4bcb2aac3dbe3ed92a5f95cd2078075b483b62d64600b",
+      "plan": [
+        "SEARCH main.WorldEvent USING INDEX sqlite_autoindex_WorldEvent_1 (id=?)",
+        "SEARCH j0 USING COVERING INDEX sqlite_autoindex_Story_1 (id=?) LEFT-JOIN",
+        "SEARCH j1 USING INDEX sqlite_autoindex_StoryCuration_1 (storyId=?) LEFT-JOIN",
+        "SEARCH j2 USING COVERING INDEX sqlite_autoindex_Story_1 (id=?) LEFT-JOIN",
+        "CORRELATED SCALAR SUBQUERY 1",
+        "SCAN t3",
+        "CORRELATED SCALAR SUBQUERY 2",
+        "SCAN t4"
+      ]
+    },
+    {
+      "stage": "single-event-articles",
+      "databaseMilliseconds": 0,
+      "queryHash": "0cc755f537c5fbf0698fc4bdcbec5ac5e4dce219fbbd3658277508bae0c6634d",
+      "plan": [
+        "SEARCH main.Article USING INDEX sqlite_autoindex_Article_1 (id=?)",
+        "USE TEMP B-TREE FOR ORDER BY"
+      ]
+    },
+    {
+      "stage": "single-event-articles",
+      "databaseMilliseconds": 0,
+      "queryHash": "3a73b561e1430e93b511df038b65323c69e10eb344b00f1c5d0ce79072ed63ee",
+      "plan": [
+        "SEARCH main.NewsSource USING INDEX sqlite_autoindex_NewsSource_1 (id=?)"
+      ]
+    },
+    {
+      "stage": "single-event-articles",
+      "databaseMilliseconds": 0,
+      "queryHash": "d9a048f7b1e2c3feba0bf713b5f4bfa4a3b4fb35fd642709c70603b85688eeb0",
+      "plan": [
+        "SEARCH main.SavedArticle USING COVERING INDEX sqlite_autoindex_SavedArticle_1 (userId=? AND articleId=?)"
+      ]
+    }
+  ]
+}

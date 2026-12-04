@@ -1,0 +1,5584 @@
+{
+  "sourceVersion": "26.0.0",
+  "lists": [
+    {
+      "route": "GET /api/v1/me/feature-flags",
+      "arrays": [
+        "flags"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/devices/{id}/feature-flags",
+      "arrays": [
+        "flags"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/admin/data-quality",
+      "arrays": [
+        "sources"
+      ],
+      "query": [
+        "sourceId",
+        "hours"
+      ],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/admin/data-quality/alerts",
+      "arrays": [
+        "alerts"
+      ],
+      "query": [
+        "cursor",
+        "limit",
+        "status"
+      ],
+      "nextCursor": true
+    },
+    {
+      "route": "GET /api/v1/me/feedback",
+      "arrays": [
+        "items"
+      ],
+      "query": [
+        "cursor",
+        "limit"
+      ],
+      "nextCursor": true
+    },
+    {
+      "route": "GET /api/v1/admin/classifier-examples",
+      "arrays": [
+        "examples"
+      ],
+      "query": [
+        "cursor",
+        "limit",
+        "feedbackId",
+        "kind"
+      ],
+      "nextCursor": true
+    },
+    {
+      "route": "GET /api/v1/admin/analytics",
+      "arrays": [
+        "days",
+        "features",
+        "scenes"
+      ],
+      "query": [
+        "from",
+        "to",
+        "feature",
+        "event"
+      ],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/admin/email/deliveries",
+      "arrays": [
+        "items"
+      ],
+      "query": [
+        "cursor",
+        "limit",
+        "status",
+        "template"
+      ],
+      "nextCursor": true
+    },
+    {
+      "route": "GET /api/v1/admin/email/suppressions",
+      "arrays": [
+        "items"
+      ],
+      "query": [
+        "cursor",
+        "limit",
+        "reason"
+      ],
+      "nextCursor": true
+    },
+    {
+      "route": "GET /api/v1/me/push-subscriptions",
+      "arrays": [
+        "subscriptions"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/admin/experiments",
+      "arrays": [
+        "experiments"
+      ],
+      "query": [
+        "cursor",
+        "limit",
+        "status"
+      ],
+      "nextCursor": true
+    },
+    {
+      "route": "GET /api/v1/admin/experiments/{id}/results",
+      "arrays": [
+        "variants",
+        "days"
+      ],
+      "query": [
+        "from",
+        "to"
+      ],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/me/experiments",
+      "arrays": [
+        "assignments"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/devices/{id}/experiments",
+      "arrays": [
+        "assignments"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/releases",
+      "arrays": [
+        "releases"
+      ],
+      "query": [
+        "since",
+        "version",
+        "channel",
+        "cursor",
+        "limit"
+      ],
+      "nextCursor": true
+    },
+    {
+      "route": "GET /api/v1/devices/{id}/releases",
+      "arrays": [
+        "releases"
+      ],
+      "query": [
+        "version",
+        "channel"
+      ],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/events/{id}/briefing/audio",
+      "arrays": [
+        "segments"
+      ],
+      "query": [
+        "lang"
+      ],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/me/digest/today/audio",
+      "arrays": [
+        "segments"
+      ],
+      "query": [
+        "lang"
+      ],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/news/stories/{id}/coverage",
+      "arrays": [
+        "outlets",
+        "regions"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/reference/coverage-regions",
+      "arrays": [
+        "mappings"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/news/stories/{id}/summary",
+      "arrays": [
+        "sentences"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/reference/official-sources",
+      "arrays": [
+        "sources"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/admin/classifiers/status",
+      "arrays": [
+        "models"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/admin/classifiers/accuracy",
+      "arrays": [
+        "evaluations"
+      ],
+      "query": [
+        "kind",
+        "from",
+        "to",
+        "cursor",
+        "limit"
+      ],
+      "nextCursor": true
+    },
+    {
+      "route": "GET /api/v1/admin/users",
+      "arrays": [
+        "users"
+      ],
+      "query": [
+        "cursor",
+        "limit",
+        "search"
+      ],
+      "nextCursor": true
+    },
+    {
+      "route": "GET /api/v1/admin/data-sources",
+      "arrays": [
+        "sources"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/admin/job-catalog",
+      "arrays": [
+        "jobs"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/admin/job-requests",
+      "arrays": [
+        "requests"
+      ],
+      "query": [
+        "cursor",
+        "limit"
+      ],
+      "nextCursor": true
+    },
+    {
+      "route": "GET /api/v1/admin/audit-log",
+      "arrays": [
+        "items"
+      ],
+      "query": [
+        "cursor",
+        "limit",
+        "actorId",
+        "action"
+      ],
+      "nextCursor": true
+    },
+    {
+      "route": "GET /api/v1/admin/feature-flags/catalog",
+      "arrays": [
+        "keys"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/admin/feature-flags",
+      "arrays": [
+        "flags"
+      ],
+      "query": [
+        "environment",
+        "scopeType",
+        "scopeId"
+      ],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/admin/broadcasts",
+      "arrays": [
+        "broadcasts"
+      ],
+      "query": [
+        "cursor",
+        "limit"
+      ],
+      "nextCursor": true
+    },
+    {
+      "route": "GET /api/v1/devices/{id}/broadcasts",
+      "arrays": [
+        "broadcasts"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/admin/curated-stories",
+      "arrays": [
+        "items"
+      ],
+      "query": [
+        "cursor",
+        "limit"
+      ],
+      "nextCursor": true
+    },
+    {
+      "route": "GET /api/v1/admin/feedback",
+      "arrays": [
+        "items"
+      ],
+      "query": [
+        "cursor",
+        "limit",
+        "status"
+      ],
+      "nextCursor": true
+    },
+    {
+      "route": "GET /api/v1/me/devices/{id}/log-consents",
+      "arrays": [
+        "consents"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/admin/devices/{id}/log-requests",
+      "arrays": [
+        "requests"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/admin/devices/{id}/log-requests/{requestId}",
+      "arrays": [
+        "records"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/devices/{id}/log-requests",
+      "arrays": [
+        "requests"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/map/basemap",
+      "arrays": [
+        "bounds"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/map/style.json",
+      "arrays": [
+        "layers"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/transport/ferries",
+      "arrays": [
+        "routes",
+        "departures"
+      ],
+      "query": [
+        "date",
+        "q"
+      ],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/transport/airport",
+      "arrays": [
+        "flights"
+      ],
+      "query": [
+        "date",
+        "direction"
+      ],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/transport/roads",
+      "arrays": [
+        "weather",
+        "warnings",
+        "iceRoads"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/weather/radar",
+      "arrays": [
+        "frames",
+        "bounds"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/weather/nowcast",
+      "arrays": [
+        "slots"
+      ],
+      "query": [
+        "lat",
+        "lon"
+      ],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/calendar/holidays",
+      "arrays": [
+        "holidays"
+      ],
+      "query": [
+        "year",
+        "language"
+      ],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/electricity/forecast",
+      "arrays": [
+        "slots",
+        "missingDates",
+        "warnings"
+      ],
+      "query": [
+        "days"
+      ],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/electricity/forecast/accuracy",
+      "arrays": [
+        "metrics",
+        "warnings"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/electricity/forecast/summary",
+      "arrays": [
+        "days",
+        "warnings"
+      ],
+      "query": [
+        "language",
+        "days"
+      ],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/electricity/forecast/best-days",
+      "arrays": [
+        "windows",
+        "warnings"
+      ],
+      "query": [
+        "hours",
+        "kwh"
+      ],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/admin/forecast",
+      "arrays": [
+        "sources",
+        "datasets",
+        "models",
+        "runs"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/me/integrations",
+      "arrays": [
+        "integrations"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/me/integrations/homeassistant/entities",
+      "arrays": [
+        "items"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/me/integrations/indoor",
+      "arrays": [
+        "sensors"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/me/integrations/shelly",
+      "arrays": [
+        "integrations"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/me/integrations/shelly/{id}",
+      "arrays": [
+        "items"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/me/automations",
+      "arrays": [
+        "rules"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/me/automations/savings",
+      "arrays": [
+        "rules"
+      ],
+      "query": [
+        "month"
+      ],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/me/automations/{id}/schedule",
+      "arrays": [
+        "intervals"
+      ],
+      "query": [
+        "date"
+      ],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/me/automations/{id}/actions",
+      "arrays": [
+        "items"
+      ],
+      "query": [
+        "cursor",
+        "limit"
+      ],
+      "nextCursor": true
+    },
+    {
+      "route": "GET /api/v1/devices/{id}/home",
+      "arrays": [
+        "integrations",
+        "entities",
+        "automations"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/me/calendars/connections",
+      "arrays": [
+        "connections",
+        "providers"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/me/agenda",
+      "arrays": [
+        "calendars",
+        "items",
+        "unavailableConnectionIds"
+      ],
+      "query": [
+        "date",
+        "days"
+      ],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/me/households",
+      "arrays": [
+        "households"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/households/{id}",
+      "arrays": [
+        "members",
+        "devices"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/households/{id}/invites",
+      "arrays": [
+        "invites"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/households/{id}/space",
+      "arrays": [
+        "lists",
+        "notes",
+        "reminders",
+        "notices",
+        "parcels"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/parcels/carriers",
+      "arrays": [
+        "carriers"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/me/parcels",
+      "arrays": [
+        "items"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/devices/{id}/household",
+      "arrays": [
+        "lists",
+        "notes",
+        "reminders",
+        "notices",
+        "parcels"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/devices/{id}/agenda",
+      "arrays": [
+        "calendars",
+        "items",
+        "unavailableConnectionIds"
+      ],
+      "query": [
+        "date",
+        "days"
+      ],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/admin/status",
+      "arrays": [
+        "locks",
+        "circuits",
+        "jobs"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/admin/dead-letters",
+      "arrays": [
+        "items"
+      ],
+      "query": [
+        "cursor",
+        "limit"
+      ],
+      "nextCursor": true
+    },
+    {
+      "route": "GET /api/v1/me/devices",
+      "arrays": [
+        "devices"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/devices/{id}/display-settings",
+      "arrays": [
+        "scenes"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/devices/{id}/feed",
+      "arrays": [
+        "scenes"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/admin/devices",
+      "arrays": [
+        "devices"
+      ],
+      "query": [
+        "cursor",
+        "limit",
+        "ownerId",
+        "paired",
+        "online"
+      ],
+      "nextCursor": true
+    },
+    {
+      "route": "GET /api/v1/devices/{id}/actions",
+      "arrays": [
+        "actions"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/admin/device-releases",
+      "arrays": [
+        "releases"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/onboarding",
+      "arrays": [
+        "completedSteps",
+        "skippedSteps"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/catalog/features",
+      "arrays": [
+        "features"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/catalog/news",
+      "arrays": [
+        "categories",
+        "sources",
+        "suggestedMutedTopics"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/catalog/markets/presets",
+      "arrays": [
+        "presets"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/catalog/energy",
+      "arrays": [
+        "operators",
+        "components"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/catalog/map",
+      "arrays": [
+        "layers",
+        "presets"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/me/export",
+      "arrays": [
+        "savedArticles",
+        "history",
+        "holdings",
+        "alerts",
+        "notifications",
+        "engagement",
+        "devices"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/presets",
+      "arrays": [
+        "presets"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/chokepoints",
+      "arrays": [
+        "chokepoints"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/electricity/tariffs",
+      "arrays": [
+        "components",
+        "networks"
+      ],
+      "query": [
+        "at"
+      ],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/electricity/monthly-estimate",
+      "arrays": [
+        "assumptions"
+      ],
+      "query": [
+        "month"
+      ],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/layers",
+      "arrays": [
+        "layers"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/layers/{id}",
+      "arrays": [
+        "features",
+        "bbox",
+        "unavailableReasons"
+      ],
+      "query": [
+        "bbox",
+        "zoom",
+        "from",
+        "to",
+        "limit"
+      ],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/baltic/interconnectors",
+      "arrays": [
+        "interconnectors"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/baltic/grid",
+      "arrays": [
+        "mix"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/baltic/incidents",
+      "arrays": [
+        "incidents"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/baltic/ships",
+      "arrays": [
+        "byType"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/countries/{iso2}",
+      "arrays": [
+        "events"
+      ],
+      "query": [
+        "language"
+      ],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/countries/{iso2}/timeline",
+      "arrays": [
+        "events",
+        "news"
+      ],
+      "query": [
+        "from",
+        "to",
+        "limit",
+        "language"
+      ],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/signals/central-banks",
+      "arrays": [
+        "banks"
+      ],
+      "query": [
+        "language"
+      ],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/signals/commodities",
+      "arrays": [
+        "items"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/signals/predictions",
+      "arrays": [
+        "markets"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/signals/macro",
+      "arrays": [
+        "indicators"
+      ],
+      "query": [
+        "region"
+      ],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/me/alert-rules",
+      "arrays": [
+        "rules"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/timeline/summary",
+      "arrays": [
+        "buckets"
+      ],
+      "query": [
+        "from",
+        "to",
+        "bucket"
+      ],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/events",
+      "arrays": [
+        "events"
+      ],
+      "query": [
+        "since",
+        "language",
+        "from",
+        "to",
+        "minImportance",
+        "limit"
+      ],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/events/{id}/briefing",
+      "arrays": [
+        "steps"
+      ],
+      "query": [
+        "language"
+      ],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/markets/heatmap",
+      "arrays": [
+        "sectors"
+      ],
+      "query": [
+        "universe",
+        "language"
+      ],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/markets/movers",
+      "arrays": [
+        "gainers",
+        "losers",
+        "mostActive"
+      ],
+      "query": [
+        "universe",
+        "limit"
+      ],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/markets/compare",
+      "arrays": [
+        "series"
+      ],
+      "query": [
+        "symbols",
+        "range"
+      ],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/markets/{symbol}/candles",
+      "arrays": [
+        "candles"
+      ],
+      "query": [
+        "range",
+        "interval"
+      ],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/markets/{symbol}/news",
+      "arrays": [
+        "items"
+      ],
+      "query": [
+        "limit"
+      ],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/admin/feeds",
+      "arrays": [
+        "feeds"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/me/news-filters",
+      "arrays": [
+        "filters"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/dashboard",
+      "arrays": [
+        "layout",
+        "sources",
+        "watchlist"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/health",
+      "arrays": [
+        "jobs",
+        "integrations",
+        "dataSources",
+        "upstreams"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/news",
+      "arrays": [
+        "items"
+      ],
+      "query": [
+        "source",
+        "topic",
+        "sort",
+        "region",
+        "category",
+        "cursor",
+        "limit"
+      ],
+      "nextCursor": true
+    },
+    {
+      "route": "GET /api/v1/news/sources",
+      "arrays": [
+        "sources"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/news/stories",
+      "arrays": [
+        "stories"
+      ],
+      "query": [
+        "limit",
+        "region"
+      ],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/news/trending",
+      "arrays": [
+        "topics"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/search",
+      "arrays": [
+        "items"
+      ],
+      "query": [
+        "q",
+        "from",
+        "to",
+        "source",
+        "limit",
+        "language"
+      ],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/weather",
+      "arrays": [
+        "hourly",
+        "daily"
+      ],
+      "query": [
+        "city",
+        "language"
+      ],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/weather/compare",
+      "arrays": [
+        "cities"
+      ],
+      "query": [
+        "cities",
+        "language"
+      ],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/cities",
+      "arrays": [
+        "cities"
+      ],
+      "query": [
+        "language"
+      ],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/electricity",
+      "arrays": [
+        "prices",
+        "hourlyAverage"
+      ],
+      "query": [
+        "day"
+      ],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/electricity/appliances",
+      "arrays": [
+        "appliances"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/markets",
+      "arrays": [
+        "quotes"
+      ],
+      "query": [
+        "symbols"
+      ],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/markets/search",
+      "arrays": [
+        "instruments"
+      ],
+      "query": [
+        "q"
+      ],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/markets/{symbol}",
+      "arrays": [
+        "history"
+      ],
+      "query": [
+        "range"
+      ],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/currency",
+      "arrays": [
+        "rates"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/currency/history",
+      "arrays": [
+        "history"
+      ],
+      "query": [
+        "code",
+        "days"
+      ],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/nameday",
+      "arrays": [
+        "names"
+      ],
+      "query": [
+        "date"
+      ],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/calendar/today",
+      "arrays": [
+        "names",
+        "holidays"
+      ],
+      "query": [
+        "date",
+        "language"
+      ],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/transport/stops",
+      "arrays": [
+        "stops"
+      ],
+      "query": [
+        "q"
+      ],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/transport/departures",
+      "arrays": [
+        "departures"
+      ],
+      "query": [
+        "stopId"
+      ],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/me/preferences",
+      "arrays": [
+        "sources",
+        "topics",
+        "watchlist",
+        "layout"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/me/saved",
+      "arrays": [
+        "items"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/me/alerts",
+      "arrays": [
+        "alerts"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/me/notifications",
+      "arrays": [
+        "notifications"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/me/portfolio",
+      "arrays": [
+        "holdings"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/me/stops",
+      "arrays": [
+        "stops"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/me/history",
+      "arrays": [
+        "items"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/me/recommendations",
+      "arrays": [
+        "items"
+      ],
+      "query": [],
+      "nextCursor": false
+    },
+    {
+      "route": "GET /api/v1/admin/jobs",
+      "arrays": [
+        "jobs"
+      ],
+      "query": [
+        "limit",
+        "name",
+        "status"
+      ],
+      "nextCursor": false
+    }
+  ],
+  "money": [
+    {
+      "field": "finalCentsKwhP50",
+      "container": "response.slots[]",
+      "parentFields": [
+        "from",
+        "to",
+        "p10",
+        "p50",
+        "p90",
+        "finalCentsKwhP50",
+        "confidence",
+        "source",
+        "modelVersion"
+      ],
+      "routes": [
+        "GET /api/v1/electricity/forecast"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "avgSpotEurMwh",
+      "container": "response.days[]",
+      "parentFields": [
+        "date",
+        "source",
+        "avgSpotEurMwh",
+        "avgFinalCentsKwh",
+        "minFinalCentsKwh",
+        "maxFinalCentsKwh",
+        "confidence",
+        "outlook",
+        "text"
+      ],
+      "routes": [
+        "GET /api/v1/electricity/forecast/summary"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "avgFinalCentsKwh",
+      "container": "response.days[]",
+      "parentFields": [
+        "date",
+        "source",
+        "avgSpotEurMwh",
+        "avgFinalCentsKwh",
+        "minFinalCentsKwh",
+        "maxFinalCentsKwh",
+        "confidence",
+        "outlook",
+        "text"
+      ],
+      "routes": [
+        "GET /api/v1/electricity/forecast/summary"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "minFinalCentsKwh",
+      "container": "response.days[]",
+      "parentFields": [
+        "date",
+        "source",
+        "avgSpotEurMwh",
+        "avgFinalCentsKwh",
+        "minFinalCentsKwh",
+        "maxFinalCentsKwh",
+        "confidence",
+        "outlook",
+        "text"
+      ],
+      "routes": [
+        "GET /api/v1/electricity/forecast/summary"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "maxFinalCentsKwh",
+      "container": "response.days[]",
+      "parentFields": [
+        "date",
+        "source",
+        "avgSpotEurMwh",
+        "avgFinalCentsKwh",
+        "minFinalCentsKwh",
+        "maxFinalCentsKwh",
+        "confidence",
+        "outlook",
+        "text"
+      ],
+      "routes": [
+        "GET /api/v1/electricity/forecast/summary"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "avgFinalCentsKwhP50",
+      "container": "response.windows[]",
+      "parentFields": [
+        "date",
+        "from",
+        "to",
+        "hours",
+        "kwh",
+        "avgFinalCentsKwhP50",
+        "costEurP50",
+        "costEurP10",
+        "costEurP90",
+        "source",
+        "confidence"
+      ],
+      "routes": [
+        "GET /api/v1/electricity/forecast/best-days"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "minChangeCentsKwh",
+      "container": "response.settings",
+      "parentFields": [
+        "notifyChanges",
+        "minChangeCentsKwh",
+        "minChangePercent"
+      ],
+      "routes": [
+        "GET /api/v1/me/forecast-settings",
+        "PUT /api/v1/me/forecast-settings"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "minChangeCentsKwh",
+      "container": "body",
+      "parentFields": [
+        "notifyChanges",
+        "minChangeCentsKwh",
+        "minChangePercent"
+      ],
+      "routes": [
+        "PUT /api/v1/me/forecast-settings"
+      ],
+      "modes": [
+        "body"
+      ]
+    },
+    {
+      "field": "priceLimitCentsKwh",
+      "container": "response.rules[].params",
+      "parentFields": [
+        "planning",
+        "deadline",
+        "allowForecast",
+        "powerEntityId",
+        "energyEntityId",
+        "hours",
+        "targetKwh",
+        "powerKw",
+        "windowFrom",
+        "windowTo",
+        "priceLimitCentsKwh",
+        "minOnMinutesPerDay",
+        "maxRuntimeMinutes"
+      ],
+      "routes": [
+        "GET /api/v1/me/automations"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "priceLimitCentsKwh",
+      "container": "response.rule.params",
+      "parentFields": [
+        "planning",
+        "deadline",
+        "allowForecast",
+        "powerEntityId",
+        "energyEntityId",
+        "hours",
+        "targetKwh",
+        "powerKw",
+        "windowFrom",
+        "windowTo",
+        "priceLimitCentsKwh",
+        "minOnMinutesPerDay",
+        "maxRuntimeMinutes"
+      ],
+      "routes": [
+        "POST /api/v1/me/automations",
+        "GET /api/v1/me/automations/{id}",
+        "PATCH /api/v1/me/automations/{id}",
+        "POST /api/v1/me/automations/{id}/override",
+        "POST /api/v1/devices/{id}/automations/{ruleId}/override"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "priceLimitCentsKwh",
+      "container": "body.params",
+      "parentFields": [
+        "planning",
+        "deadline",
+        "allowForecast",
+        "powerEntityId",
+        "energyEntityId",
+        "hours",
+        "targetKwh",
+        "powerKw",
+        "windowFrom",
+        "windowTo",
+        "priceLimitCentsKwh",
+        "minOnMinutesPerDay",
+        "maxRuntimeMinutes"
+      ],
+      "routes": [
+        "POST /api/v1/me/automations"
+      ],
+      "modes": [
+        "body"
+      ]
+    },
+    {
+      "field": "priceLimitCentsKwh",
+      "container": "body.params",
+      "parentFields": [
+        "planning",
+        "deadline",
+        "allowForecast",
+        "hours",
+        "targetKwh",
+        "powerKw",
+        "powerEntityId",
+        "energyEntityId",
+        "windowFrom",
+        "windowTo",
+        "priceLimitCentsKwh",
+        "minOnMinutesPerDay",
+        "maxRuntimeMinutes"
+      ],
+      "routes": [
+        "PATCH /api/v1/me/automations/{id}"
+      ],
+      "modes": [
+        "body"
+      ]
+    },
+    {
+      "field": "avgFinalCentsKwh",
+      "container": "response.intervals[]",
+      "parentFields": [
+        "from",
+        "to",
+        "avgFinalCentsKwh",
+        "kwh",
+        "costEur",
+        "reason"
+      ],
+      "routes": [
+        "GET /api/v1/me/automations/{id}/schedule"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "priceLimitCentsKwh",
+      "container": "response.automations[].params",
+      "parentFields": [
+        "planning",
+        "deadline",
+        "allowForecast",
+        "powerEntityId",
+        "energyEntityId",
+        "hours",
+        "targetKwh",
+        "powerKw",
+        "windowFrom",
+        "windowTo",
+        "priceLimitCentsKwh",
+        "minOnMinutesPerDay",
+        "maxRuntimeMinutes"
+      ],
+      "routes": [
+        "GET /api/v1/devices/{id}/home"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "feelsLikeC",
+      "container": "response.scenes[].data.current",
+      "parentFields": [
+        "tempC",
+        "feelsLikeC",
+        "windMs",
+        "windDir",
+        "precipMm",
+        "code",
+        "description"
+      ],
+      "routes": [
+        "GET /api/v1/devices/{id}/feed"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "vatRate",
+      "container": "response.scenes[].data",
+      "parentFields": [
+        "area",
+        "unit",
+        "resolutionMinutes",
+        "vatRate",
+        "current",
+        "prices",
+        "hourlyAverage",
+        "cheapestWindow",
+        "energySettings",
+        "monthlyFixedCosts",
+        "available",
+        "updatedAt",
+        "stale"
+      ],
+      "routes": [
+        "GET /api/v1/devices/{id}/feed"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "price",
+      "container": "response.scenes[].data.current",
+      "parentFields": [
+        "from",
+        "to",
+        "price",
+        "priceEurMwh",
+        "priceCentsKwh",
+        "priceCentsKwhWithVat",
+        "spotCentsKwh",
+        "breakdown",
+        "finalCentsKwh",
+        "networkPeriod",
+        "networkBand"
+      ],
+      "routes": [
+        "GET /api/v1/devices/{id}/feed"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "priceEurMwh",
+      "container": "response.scenes[].data.current",
+      "parentFields": [
+        "from",
+        "to",
+        "price",
+        "priceEurMwh",
+        "priceCentsKwh",
+        "priceCentsKwhWithVat",
+        "spotCentsKwh",
+        "breakdown",
+        "finalCentsKwh",
+        "networkPeriod",
+        "networkBand"
+      ],
+      "routes": [
+        "GET /api/v1/devices/{id}/feed"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "priceCentsKwh",
+      "container": "response.scenes[].data.current",
+      "parentFields": [
+        "from",
+        "to",
+        "price",
+        "priceEurMwh",
+        "priceCentsKwh",
+        "priceCentsKwhWithVat",
+        "spotCentsKwh",
+        "breakdown",
+        "finalCentsKwh",
+        "networkPeriod",
+        "networkBand"
+      ],
+      "routes": [
+        "GET /api/v1/devices/{id}/feed"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "priceCentsKwhWithVat",
+      "container": "response.scenes[].data.current",
+      "parentFields": [
+        "from",
+        "to",
+        "price",
+        "priceEurMwh",
+        "priceCentsKwh",
+        "priceCentsKwhWithVat",
+        "spotCentsKwh",
+        "breakdown",
+        "finalCentsKwh",
+        "networkPeriod",
+        "networkBand"
+      ],
+      "routes": [
+        "GET /api/v1/devices/{id}/feed"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "spotCentsKwh",
+      "container": "response.scenes[].data.current",
+      "parentFields": [
+        "from",
+        "to",
+        "price",
+        "priceEurMwh",
+        "priceCentsKwh",
+        "priceCentsKwhWithVat",
+        "spotCentsKwh",
+        "breakdown",
+        "finalCentsKwh",
+        "networkPeriod",
+        "networkBand"
+      ],
+      "routes": [
+        "GET /api/v1/devices/{id}/feed"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "sellerMargin",
+      "container": "response.scenes[].data.current.breakdown",
+      "parentFields": [
+        "energy",
+        "sellerMargin",
+        "network",
+        "renewable",
+        "supplySecurity",
+        "balancing",
+        "excise",
+        "vat"
+      ],
+      "routes": [
+        "GET /api/v1/devices/{id}/feed",
+        "GET /api/v1/electricity"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "excise",
+      "container": "response.scenes[].data.current.breakdown",
+      "parentFields": [
+        "energy",
+        "sellerMargin",
+        "network",
+        "renewable",
+        "supplySecurity",
+        "balancing",
+        "excise",
+        "vat"
+      ],
+      "routes": [
+        "GET /api/v1/devices/{id}/feed",
+        "GET /api/v1/electricity"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "vat",
+      "container": "response.scenes[].data.current.breakdown",
+      "parentFields": [
+        "energy",
+        "sellerMargin",
+        "network",
+        "renewable",
+        "supplySecurity",
+        "balancing",
+        "excise",
+        "vat"
+      ],
+      "routes": [
+        "GET /api/v1/devices/{id}/feed",
+        "GET /api/v1/electricity"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "finalCentsKwh",
+      "container": "response.scenes[].data.current",
+      "parentFields": [
+        "from",
+        "to",
+        "price",
+        "priceEurMwh",
+        "priceCentsKwh",
+        "priceCentsKwhWithVat",
+        "spotCentsKwh",
+        "breakdown",
+        "finalCentsKwh",
+        "networkPeriod",
+        "networkBand"
+      ],
+      "routes": [
+        "GET /api/v1/devices/{id}/feed"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "price",
+      "container": "response.scenes[].data.prices[]",
+      "parentFields": [
+        "from",
+        "to",
+        "price",
+        "priceEurMwh",
+        "priceCentsKwh",
+        "priceCentsKwhWithVat",
+        "spotCentsKwh",
+        "breakdown",
+        "finalCentsKwh",
+        "networkPeriod",
+        "networkBand"
+      ],
+      "routes": [
+        "GET /api/v1/devices/{id}/feed"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "priceEurMwh",
+      "container": "response.scenes[].data.prices[]",
+      "parentFields": [
+        "from",
+        "to",
+        "price",
+        "priceEurMwh",
+        "priceCentsKwh",
+        "priceCentsKwhWithVat",
+        "spotCentsKwh",
+        "breakdown",
+        "finalCentsKwh",
+        "networkPeriod",
+        "networkBand"
+      ],
+      "routes": [
+        "GET /api/v1/devices/{id}/feed"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "priceCentsKwh",
+      "container": "response.scenes[].data.prices[]",
+      "parentFields": [
+        "from",
+        "to",
+        "price",
+        "priceEurMwh",
+        "priceCentsKwh",
+        "priceCentsKwhWithVat",
+        "spotCentsKwh",
+        "breakdown",
+        "finalCentsKwh",
+        "networkPeriod",
+        "networkBand"
+      ],
+      "routes": [
+        "GET /api/v1/devices/{id}/feed"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "priceCentsKwhWithVat",
+      "container": "response.scenes[].data.prices[]",
+      "parentFields": [
+        "from",
+        "to",
+        "price",
+        "priceEurMwh",
+        "priceCentsKwh",
+        "priceCentsKwhWithVat",
+        "spotCentsKwh",
+        "breakdown",
+        "finalCentsKwh",
+        "networkPeriod",
+        "networkBand"
+      ],
+      "routes": [
+        "GET /api/v1/devices/{id}/feed"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "spotCentsKwh",
+      "container": "response.scenes[].data.prices[]",
+      "parentFields": [
+        "from",
+        "to",
+        "price",
+        "priceEurMwh",
+        "priceCentsKwh",
+        "priceCentsKwhWithVat",
+        "spotCentsKwh",
+        "breakdown",
+        "finalCentsKwh",
+        "networkPeriod",
+        "networkBand"
+      ],
+      "routes": [
+        "GET /api/v1/devices/{id}/feed"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "sellerMargin",
+      "container": "response.scenes[].data.prices[].breakdown",
+      "parentFields": [
+        "energy",
+        "sellerMargin",
+        "network",
+        "renewable",
+        "supplySecurity",
+        "balancing",
+        "excise",
+        "vat"
+      ],
+      "routes": [
+        "GET /api/v1/devices/{id}/feed",
+        "GET /api/v1/electricity"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "excise",
+      "container": "response.scenes[].data.prices[].breakdown",
+      "parentFields": [
+        "energy",
+        "sellerMargin",
+        "network",
+        "renewable",
+        "supplySecurity",
+        "balancing",
+        "excise",
+        "vat"
+      ],
+      "routes": [
+        "GET /api/v1/devices/{id}/feed",
+        "GET /api/v1/electricity"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "vat",
+      "container": "response.scenes[].data.prices[].breakdown",
+      "parentFields": [
+        "energy",
+        "sellerMargin",
+        "network",
+        "renewable",
+        "supplySecurity",
+        "balancing",
+        "excise",
+        "vat"
+      ],
+      "routes": [
+        "GET /api/v1/devices/{id}/feed",
+        "GET /api/v1/electricity"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "finalCentsKwh",
+      "container": "response.scenes[].data.prices[]",
+      "parentFields": [
+        "from",
+        "to",
+        "price",
+        "priceEurMwh",
+        "priceCentsKwh",
+        "priceCentsKwhWithVat",
+        "spotCentsKwh",
+        "breakdown",
+        "finalCentsKwh",
+        "networkPeriod",
+        "networkBand"
+      ],
+      "routes": [
+        "GET /api/v1/devices/{id}/feed"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "price",
+      "container": "response.scenes[].data.hourlyAverage[]",
+      "parentFields": [
+        "from",
+        "to",
+        "price",
+        "priceEurMwh",
+        "priceCentsKwh",
+        "priceCentsKwhWithVat",
+        "spotCentsKwh",
+        "breakdown",
+        "finalCentsKwh",
+        "networkPeriod",
+        "networkBand"
+      ],
+      "routes": [
+        "GET /api/v1/devices/{id}/feed"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "priceEurMwh",
+      "container": "response.scenes[].data.hourlyAverage[]",
+      "parentFields": [
+        "from",
+        "to",
+        "price",
+        "priceEurMwh",
+        "priceCentsKwh",
+        "priceCentsKwhWithVat",
+        "spotCentsKwh",
+        "breakdown",
+        "finalCentsKwh",
+        "networkPeriod",
+        "networkBand"
+      ],
+      "routes": [
+        "GET /api/v1/devices/{id}/feed"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "priceCentsKwh",
+      "container": "response.scenes[].data.hourlyAverage[]",
+      "parentFields": [
+        "from",
+        "to",
+        "price",
+        "priceEurMwh",
+        "priceCentsKwh",
+        "priceCentsKwhWithVat",
+        "spotCentsKwh",
+        "breakdown",
+        "finalCentsKwh",
+        "networkPeriod",
+        "networkBand"
+      ],
+      "routes": [
+        "GET /api/v1/devices/{id}/feed"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "priceCentsKwhWithVat",
+      "container": "response.scenes[].data.hourlyAverage[]",
+      "parentFields": [
+        "from",
+        "to",
+        "price",
+        "priceEurMwh",
+        "priceCentsKwh",
+        "priceCentsKwhWithVat",
+        "spotCentsKwh",
+        "breakdown",
+        "finalCentsKwh",
+        "networkPeriod",
+        "networkBand"
+      ],
+      "routes": [
+        "GET /api/v1/devices/{id}/feed"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "spotCentsKwh",
+      "container": "response.scenes[].data.hourlyAverage[]",
+      "parentFields": [
+        "from",
+        "to",
+        "price",
+        "priceEurMwh",
+        "priceCentsKwh",
+        "priceCentsKwhWithVat",
+        "spotCentsKwh",
+        "breakdown",
+        "finalCentsKwh",
+        "networkPeriod",
+        "networkBand"
+      ],
+      "routes": [
+        "GET /api/v1/devices/{id}/feed"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "sellerMargin",
+      "container": "response.scenes[].data.hourlyAverage[].breakdown",
+      "parentFields": [
+        "energy",
+        "sellerMargin",
+        "network",
+        "renewable",
+        "supplySecurity",
+        "balancing",
+        "excise",
+        "vat"
+      ],
+      "routes": [
+        "GET /api/v1/devices/{id}/feed",
+        "GET /api/v1/electricity"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "excise",
+      "container": "response.scenes[].data.hourlyAverage[].breakdown",
+      "parentFields": [
+        "energy",
+        "sellerMargin",
+        "network",
+        "renewable",
+        "supplySecurity",
+        "balancing",
+        "excise",
+        "vat"
+      ],
+      "routes": [
+        "GET /api/v1/devices/{id}/feed",
+        "GET /api/v1/electricity"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "vat",
+      "container": "response.scenes[].data.hourlyAverage[].breakdown",
+      "parentFields": [
+        "energy",
+        "sellerMargin",
+        "network",
+        "renewable",
+        "supplySecurity",
+        "balancing",
+        "excise",
+        "vat"
+      ],
+      "routes": [
+        "GET /api/v1/devices/{id}/feed",
+        "GET /api/v1/electricity"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "finalCentsKwh",
+      "container": "response.scenes[].data.hourlyAverage[]",
+      "parentFields": [
+        "from",
+        "to",
+        "price",
+        "priceEurMwh",
+        "priceCentsKwh",
+        "priceCentsKwhWithVat",
+        "spotCentsKwh",
+        "breakdown",
+        "finalCentsKwh",
+        "networkPeriod",
+        "networkBand"
+      ],
+      "routes": [
+        "GET /api/v1/devices/{id}/feed"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "avgPrice",
+      "container": "response.scenes[].data.cheapestWindow",
+      "parentFields": [
+        "hours",
+        "from",
+        "to",
+        "avgPrice",
+        "avgPriceEurMwh",
+        "avgPriceCentsKwh",
+        "avgPriceCentsKwhWithVat",
+        "avgFinalCentsKwh",
+        "avgBreakdown"
+      ],
+      "routes": [
+        "GET /api/v1/devices/{id}/feed"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "avgPriceEurMwh",
+      "container": "response.scenes[].data.cheapestWindow",
+      "parentFields": [
+        "hours",
+        "from",
+        "to",
+        "avgPrice",
+        "avgPriceEurMwh",
+        "avgPriceCentsKwh",
+        "avgPriceCentsKwhWithVat",
+        "avgFinalCentsKwh",
+        "avgBreakdown"
+      ],
+      "routes": [
+        "GET /api/v1/devices/{id}/feed"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "avgPriceCentsKwh",
+      "container": "response.scenes[].data.cheapestWindow",
+      "parentFields": [
+        "hours",
+        "from",
+        "to",
+        "avgPrice",
+        "avgPriceEurMwh",
+        "avgPriceCentsKwh",
+        "avgPriceCentsKwhWithVat",
+        "avgFinalCentsKwh",
+        "avgBreakdown"
+      ],
+      "routes": [
+        "GET /api/v1/devices/{id}/feed"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "avgPriceCentsKwhWithVat",
+      "container": "response.scenes[].data.cheapestWindow",
+      "parentFields": [
+        "hours",
+        "from",
+        "to",
+        "avgPrice",
+        "avgPriceEurMwh",
+        "avgPriceCentsKwh",
+        "avgPriceCentsKwhWithVat",
+        "avgFinalCentsKwh",
+        "avgBreakdown"
+      ],
+      "routes": [
+        "GET /api/v1/devices/{id}/feed"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "avgFinalCentsKwh",
+      "container": "response.scenes[].data.cheapestWindow",
+      "parentFields": [
+        "hours",
+        "from",
+        "to",
+        "avgPrice",
+        "avgPriceEurMwh",
+        "avgPriceCentsKwh",
+        "avgPriceCentsKwhWithVat",
+        "avgFinalCentsKwh",
+        "avgBreakdown"
+      ],
+      "routes": [
+        "GET /api/v1/devices/{id}/feed"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "sellerMargin",
+      "container": "response.scenes[].data.cheapestWindow.avgBreakdown",
+      "parentFields": [
+        "energy",
+        "sellerMargin",
+        "network",
+        "renewable",
+        "supplySecurity",
+        "balancing",
+        "excise",
+        "vat"
+      ],
+      "routes": [
+        "GET /api/v1/devices/{id}/feed",
+        "GET /api/v1/electricity"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "excise",
+      "container": "response.scenes[].data.cheapestWindow.avgBreakdown",
+      "parentFields": [
+        "energy",
+        "sellerMargin",
+        "network",
+        "renewable",
+        "supplySecurity",
+        "balancing",
+        "excise",
+        "vat"
+      ],
+      "routes": [
+        "GET /api/v1/devices/{id}/feed",
+        "GET /api/v1/electricity"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "vat",
+      "container": "response.scenes[].data.cheapestWindow.avgBreakdown",
+      "parentFields": [
+        "energy",
+        "sellerMargin",
+        "network",
+        "renewable",
+        "supplySecurity",
+        "balancing",
+        "excise",
+        "vat"
+      ],
+      "routes": [
+        "GET /api/v1/devices/{id}/feed",
+        "GET /api/v1/electricity"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "sellerMarginCentsKwh",
+      "container": "response.scenes[].data.energySettings",
+      "parentFields": [
+        "operator",
+        "package",
+        "fuseAmps",
+        "phaseCount",
+        "contract",
+        "sellerMarginCentsKwh",
+        "fixedPriceCentsKwh",
+        "monthlyConsumptionKwh",
+        "showVat"
+      ],
+      "routes": [
+        "GET /api/v1/devices/{id}/feed"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "fixedPriceCentsKwh",
+      "container": "response.scenes[].data.energySettings",
+      "parentFields": [
+        "operator",
+        "package",
+        "fuseAmps",
+        "phaseCount",
+        "contract",
+        "sellerMarginCentsKwh",
+        "fixedPriceCentsKwh",
+        "monthlyConsumptionKwh",
+        "showVat"
+      ],
+      "routes": [
+        "GET /api/v1/devices/{id}/feed"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "networkExVatEur",
+      "container": "response.scenes[].data.monthlyFixedCosts",
+      "parentFields": [
+        "networkExVatEur",
+        "vatEur",
+        "totalEur"
+      ],
+      "routes": [
+        "GET /api/v1/devices/{id}/feed"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "vatEur",
+      "container": "response.scenes[].data.monthlyFixedCosts",
+      "parentFields": [
+        "networkExVatEur",
+        "vatEur",
+        "totalEur"
+      ],
+      "routes": [
+        "GET /api/v1/devices/{id}/feed"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "totalEur",
+      "container": "response.scenes[].data.monthlyFixedCosts",
+      "parentFields": [
+        "networkExVatEur",
+        "vatEur",
+        "totalEur"
+      ],
+      "routes": [
+        "GET /api/v1/devices/{id}/feed"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "avgSpotEurMwh",
+      "container": "response.scenes[].data.days[]",
+      "parentFields": [
+        "date",
+        "source",
+        "avgSpotEurMwh",
+        "avgFinalCentsKwh",
+        "minFinalCentsKwh",
+        "maxFinalCentsKwh",
+        "confidence",
+        "outlook",
+        "text"
+      ],
+      "routes": [
+        "GET /api/v1/devices/{id}/feed"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "avgFinalCentsKwh",
+      "container": "response.scenes[].data.days[]",
+      "parentFields": [
+        "date",
+        "source",
+        "avgSpotEurMwh",
+        "avgFinalCentsKwh",
+        "minFinalCentsKwh",
+        "maxFinalCentsKwh",
+        "confidence",
+        "outlook",
+        "text"
+      ],
+      "routes": [
+        "GET /api/v1/devices/{id}/feed"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "minFinalCentsKwh",
+      "container": "response.scenes[].data.days[]",
+      "parentFields": [
+        "date",
+        "source",
+        "avgSpotEurMwh",
+        "avgFinalCentsKwh",
+        "minFinalCentsKwh",
+        "maxFinalCentsKwh",
+        "confidence",
+        "outlook",
+        "text"
+      ],
+      "routes": [
+        "GET /api/v1/devices/{id}/feed"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "maxFinalCentsKwh",
+      "container": "response.scenes[].data.days[]",
+      "parentFields": [
+        "date",
+        "source",
+        "avgSpotEurMwh",
+        "avgFinalCentsKwh",
+        "minFinalCentsKwh",
+        "maxFinalCentsKwh",
+        "confidence",
+        "outlook",
+        "text"
+      ],
+      "routes": [
+        "GET /api/v1/devices/{id}/feed"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "price",
+      "container": "response.scenes[].data.quotes[]",
+      "parentFields": [
+        "symbol",
+        "name",
+        "exchange",
+        "price",
+        "currency",
+        "change",
+        "changePct",
+        "sparkline"
+      ],
+      "routes": [
+        "GET /api/v1/devices/{id}/feed"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "feelsLikeC",
+      "container": "response.scenes[].data.content.weather.current",
+      "parentFields": [
+        "tempC",
+        "feelsLikeC",
+        "windMs",
+        "windDir",
+        "precipMm",
+        "code",
+        "description"
+      ],
+      "routes": [
+        "GET /api/v1/devices/{id}/feed",
+        "GET /api/v1/me/digest/today"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "avgPrice",
+      "container": "response.scenes[].data.content.electricity",
+      "parentFields": [
+        "hours",
+        "from",
+        "to",
+        "avgPrice",
+        "avgPriceEurMwh",
+        "avgPriceCentsKwh",
+        "avgPriceCentsKwhWithVat",
+        "avgFinalCentsKwh",
+        "avgBreakdown"
+      ],
+      "routes": [
+        "GET /api/v1/devices/{id}/feed",
+        "GET /api/v1/me/digest/today"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "avgPriceEurMwh",
+      "container": "response.scenes[].data.content.electricity",
+      "parentFields": [
+        "hours",
+        "from",
+        "to",
+        "avgPrice",
+        "avgPriceEurMwh",
+        "avgPriceCentsKwh",
+        "avgPriceCentsKwhWithVat",
+        "avgFinalCentsKwh",
+        "avgBreakdown"
+      ],
+      "routes": [
+        "GET /api/v1/devices/{id}/feed",
+        "GET /api/v1/me/digest/today"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "avgPriceCentsKwh",
+      "container": "response.scenes[].data.content.electricity",
+      "parentFields": [
+        "hours",
+        "from",
+        "to",
+        "avgPrice",
+        "avgPriceEurMwh",
+        "avgPriceCentsKwh",
+        "avgPriceCentsKwhWithVat",
+        "avgFinalCentsKwh",
+        "avgBreakdown"
+      ],
+      "routes": [
+        "GET /api/v1/devices/{id}/feed",
+        "GET /api/v1/me/digest/today"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "avgPriceCentsKwhWithVat",
+      "container": "response.scenes[].data.content.electricity",
+      "parentFields": [
+        "hours",
+        "from",
+        "to",
+        "avgPrice",
+        "avgPriceEurMwh",
+        "avgPriceCentsKwh",
+        "avgPriceCentsKwhWithVat",
+        "avgFinalCentsKwh",
+        "avgBreakdown"
+      ],
+      "routes": [
+        "GET /api/v1/devices/{id}/feed",
+        "GET /api/v1/me/digest/today"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "avgFinalCentsKwh",
+      "container": "response.scenes[].data.content.electricity",
+      "parentFields": [
+        "hours",
+        "from",
+        "to",
+        "avgPrice",
+        "avgPriceEurMwh",
+        "avgPriceCentsKwh",
+        "avgPriceCentsKwhWithVat",
+        "avgFinalCentsKwh",
+        "avgBreakdown"
+      ],
+      "routes": [
+        "GET /api/v1/devices/{id}/feed",
+        "GET /api/v1/me/digest/today"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "sellerMargin",
+      "container": "response.scenes[].data.content.electricity.avgBreakdown",
+      "parentFields": [
+        "energy",
+        "sellerMargin",
+        "network",
+        "renewable",
+        "supplySecurity",
+        "balancing",
+        "excise",
+        "vat"
+      ],
+      "routes": [
+        "GET /api/v1/devices/{id}/feed",
+        "GET /api/v1/me/digest/today"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "excise",
+      "container": "response.scenes[].data.content.electricity.avgBreakdown",
+      "parentFields": [
+        "energy",
+        "sellerMargin",
+        "network",
+        "renewable",
+        "supplySecurity",
+        "balancing",
+        "excise",
+        "vat"
+      ],
+      "routes": [
+        "GET /api/v1/devices/{id}/feed",
+        "GET /api/v1/me/digest/today"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "vat",
+      "container": "response.scenes[].data.content.electricity.avgBreakdown",
+      "parentFields": [
+        "energy",
+        "sellerMargin",
+        "network",
+        "renewable",
+        "supplySecurity",
+        "balancing",
+        "excise",
+        "vat"
+      ],
+      "routes": [
+        "GET /api/v1/devices/{id}/feed",
+        "GET /api/v1/me/digest/today"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "avgSpotEurMwh",
+      "container": "response.scenes[].data.content.forecast.days[]",
+      "parentFields": [
+        "date",
+        "source",
+        "avgSpotEurMwh",
+        "avgFinalCentsKwh",
+        "minFinalCentsKwh",
+        "maxFinalCentsKwh",
+        "confidence",
+        "outlook",
+        "text"
+      ],
+      "routes": [
+        "GET /api/v1/devices/{id}/feed",
+        "GET /api/v1/me/digest/today"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "avgFinalCentsKwh",
+      "container": "response.scenes[].data.content.forecast.days[]",
+      "parentFields": [
+        "date",
+        "source",
+        "avgSpotEurMwh",
+        "avgFinalCentsKwh",
+        "minFinalCentsKwh",
+        "maxFinalCentsKwh",
+        "confidence",
+        "outlook",
+        "text"
+      ],
+      "routes": [
+        "GET /api/v1/devices/{id}/feed",
+        "GET /api/v1/me/digest/today"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "minFinalCentsKwh",
+      "container": "response.scenes[].data.content.forecast.days[]",
+      "parentFields": [
+        "date",
+        "source",
+        "avgSpotEurMwh",
+        "avgFinalCentsKwh",
+        "minFinalCentsKwh",
+        "maxFinalCentsKwh",
+        "confidence",
+        "outlook",
+        "text"
+      ],
+      "routes": [
+        "GET /api/v1/devices/{id}/feed",
+        "GET /api/v1/me/digest/today"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "maxFinalCentsKwh",
+      "container": "response.scenes[].data.content.forecast.days[]",
+      "parentFields": [
+        "date",
+        "source",
+        "avgSpotEurMwh",
+        "avgFinalCentsKwh",
+        "minFinalCentsKwh",
+        "maxFinalCentsKwh",
+        "confidence",
+        "outlook",
+        "text"
+      ],
+      "routes": [
+        "GET /api/v1/devices/{id}/feed",
+        "GET /api/v1/me/digest/today"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "regionBalance",
+      "container": "response.preferences.news",
+      "parentFields": [
+        "regionBalance",
+        "categories",
+        "sources",
+        "languages",
+        "mutedKeywords",
+        "mutedSources",
+        "mutedCategories"
+      ],
+      "routes": [
+        "PUT /api/v1/onboarding/steps/{stepId}",
+        "POST /api/v1/onboarding/complete",
+        "POST /api/v1/onboarding/skip",
+        "GET /api/v1/me/export"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "sellerMarginCentsKwh",
+      "container": "response.preferences.energy",
+      "parentFields": [
+        "operator",
+        "package",
+        "fuseAmps",
+        "phaseCount",
+        "contract",
+        "sellerMarginCentsKwh",
+        "fixedPriceCentsKwh",
+        "monthlyConsumptionKwh",
+        "showVat",
+        "paysForElectricity"
+      ],
+      "routes": [
+        "PUT /api/v1/onboarding/steps/{stepId}",
+        "POST /api/v1/onboarding/complete",
+        "POST /api/v1/onboarding/skip",
+        "GET /api/v1/me/export"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "fixedPriceCentsKwh",
+      "container": "response.preferences.energy",
+      "parentFields": [
+        "operator",
+        "package",
+        "fuseAmps",
+        "phaseCount",
+        "contract",
+        "sellerMarginCentsKwh",
+        "fixedPriceCentsKwh",
+        "monthlyConsumptionKwh",
+        "showVat",
+        "paysForElectricity"
+      ],
+      "routes": [
+        "PUT /api/v1/onboarding/steps/{stepId}",
+        "POST /api/v1/onboarding/complete",
+        "POST /api/v1/onboarding/skip",
+        "GET /api/v1/me/export"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "electricityBelowCents",
+      "container": "response.preferences.notifications",
+      "parentFields": [
+        "emailEnabled",
+        "electricityBelowCents",
+        "electricityAboveCents",
+        "breakingMinImportance",
+        "quietHours",
+        "digest"
+      ],
+      "routes": [
+        "PUT /api/v1/onboarding/steps/{stepId}",
+        "POST /api/v1/onboarding/complete",
+        "POST /api/v1/onboarding/skip",
+        "GET /api/v1/me/export"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "electricityAboveCents",
+      "container": "response.preferences.notifications",
+      "parentFields": [
+        "emailEnabled",
+        "electricityBelowCents",
+        "electricityAboveCents",
+        "breakingMinImportance",
+        "quietHours",
+        "digest"
+      ],
+      "routes": [
+        "PUT /api/v1/onboarding/steps/{stepId}",
+        "POST /api/v1/onboarding/complete",
+        "POST /api/v1/onboarding/skip",
+        "GET /api/v1/me/export"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "price",
+      "container": "response.electricity",
+      "parentFields": [
+        "from",
+        "to",
+        "price",
+        "priceEurMwh",
+        "priceCentsKwh",
+        "priceCentsKwhWithVat",
+        "spotCentsKwh",
+        "breakdown",
+        "finalCentsKwh",
+        "networkPeriod",
+        "networkBand"
+      ],
+      "routes": [
+        "POST /api/v1/onboarding/preview"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "priceEurMwh",
+      "container": "response.electricity",
+      "parentFields": [
+        "from",
+        "to",
+        "price",
+        "priceEurMwh",
+        "priceCentsKwh",
+        "priceCentsKwhWithVat",
+        "spotCentsKwh",
+        "breakdown",
+        "finalCentsKwh",
+        "networkPeriod",
+        "networkBand"
+      ],
+      "routes": [
+        "POST /api/v1/onboarding/preview"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "priceCentsKwh",
+      "container": "response.electricity",
+      "parentFields": [
+        "from",
+        "to",
+        "price",
+        "priceEurMwh",
+        "priceCentsKwh",
+        "priceCentsKwhWithVat",
+        "spotCentsKwh",
+        "breakdown",
+        "finalCentsKwh",
+        "networkPeriod",
+        "networkBand"
+      ],
+      "routes": [
+        "POST /api/v1/onboarding/preview"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "priceCentsKwhWithVat",
+      "container": "response.electricity",
+      "parentFields": [
+        "from",
+        "to",
+        "price",
+        "priceEurMwh",
+        "priceCentsKwh",
+        "priceCentsKwhWithVat",
+        "spotCentsKwh",
+        "breakdown",
+        "finalCentsKwh",
+        "networkPeriod",
+        "networkBand"
+      ],
+      "routes": [
+        "POST /api/v1/onboarding/preview"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "spotCentsKwh",
+      "container": "response.electricity",
+      "parentFields": [
+        "from",
+        "to",
+        "price",
+        "priceEurMwh",
+        "priceCentsKwh",
+        "priceCentsKwhWithVat",
+        "spotCentsKwh",
+        "breakdown",
+        "finalCentsKwh",
+        "networkPeriod",
+        "networkBand"
+      ],
+      "routes": [
+        "POST /api/v1/onboarding/preview"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "sellerMargin",
+      "container": "response.electricity.breakdown",
+      "parentFields": [
+        "energy",
+        "sellerMargin",
+        "network",
+        "renewable",
+        "supplySecurity",
+        "balancing",
+        "excise",
+        "vat"
+      ],
+      "routes": [
+        "POST /api/v1/onboarding/preview"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "excise",
+      "container": "response.electricity.breakdown",
+      "parentFields": [
+        "energy",
+        "sellerMargin",
+        "network",
+        "renewable",
+        "supplySecurity",
+        "balancing",
+        "excise",
+        "vat"
+      ],
+      "routes": [
+        "POST /api/v1/onboarding/preview"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "vat",
+      "container": "response.electricity.breakdown",
+      "parentFields": [
+        "energy",
+        "sellerMargin",
+        "network",
+        "renewable",
+        "supplySecurity",
+        "balancing",
+        "excise",
+        "vat"
+      ],
+      "routes": [
+        "POST /api/v1/onboarding/preview"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "finalCentsKwh",
+      "container": "response.electricity",
+      "parentFields": [
+        "from",
+        "to",
+        "price",
+        "priceEurMwh",
+        "priceCentsKwh",
+        "priceCentsKwhWithVat",
+        "spotCentsKwh",
+        "breakdown",
+        "finalCentsKwh",
+        "networkPeriod",
+        "networkBand"
+      ],
+      "routes": [
+        "POST /api/v1/onboarding/preview"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "fixedEur",
+      "container": "response.operators[].packages[].monthlyFee[]",
+      "parentFields": [
+        "phaseCount",
+        "fromAmps",
+        "toAmps",
+        "fixedEur",
+        "perAmpEur"
+      ],
+      "routes": [
+        "GET /api/v1/catalog/energy"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "perAmpEur",
+      "container": "response.operators[].packages[].monthlyFee[]",
+      "parentFields": [
+        "phaseCount",
+        "fromAmps",
+        "toAmps",
+        "fixedEur",
+        "perAmpEur"
+      ],
+      "routes": [
+        "GET /api/v1/catalog/energy"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "valueExVat",
+      "container": "response.components[]",
+      "parentFields": [
+        "id",
+        "code",
+        "name_et",
+        "name_en",
+        "unit",
+        "valueExVat",
+        "validFrom",
+        "validTo",
+        "sourceUrl"
+      ],
+      "routes": [
+        "GET /api/v1/catalog/energy",
+        "GET /api/v1/electricity/tariffs"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "sellerMarginCentsKwh",
+      "container": "response",
+      "parentFields": [
+        "operator",
+        "package",
+        "fuseAmps",
+        "phaseCount",
+        "contract",
+        "sellerMarginCentsKwh",
+        "fixedPriceCentsKwh",
+        "monthlyConsumptionKwh",
+        "showVat"
+      ],
+      "routes": [
+        "GET /api/v1/me/energy-settings",
+        "PUT /api/v1/me/energy-settings"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "fixedPriceCentsKwh",
+      "container": "response",
+      "parentFields": [
+        "operator",
+        "package",
+        "fuseAmps",
+        "phaseCount",
+        "contract",
+        "sellerMarginCentsKwh",
+        "fixedPriceCentsKwh",
+        "monthlyConsumptionKwh",
+        "showVat"
+      ],
+      "routes": [
+        "GET /api/v1/me/energy-settings",
+        "PUT /api/v1/me/energy-settings"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "sellerMarginCentsKwh",
+      "container": "body",
+      "parentFields": [
+        "operator",
+        "package",
+        "fuseAmps",
+        "phaseCount",
+        "contract",
+        "sellerMarginCentsKwh",
+        "fixedPriceCentsKwh",
+        "monthlyConsumptionKwh",
+        "showVat"
+      ],
+      "routes": [
+        "PUT /api/v1/me/energy-settings"
+      ],
+      "modes": [
+        "body"
+      ]
+    },
+    {
+      "field": "fixedPriceCentsKwh",
+      "container": "body",
+      "parentFields": [
+        "operator",
+        "package",
+        "fuseAmps",
+        "phaseCount",
+        "contract",
+        "sellerMarginCentsKwh",
+        "fixedPriceCentsKwh",
+        "monthlyConsumptionKwh",
+        "showVat"
+      ],
+      "routes": [
+        "PUT /api/v1/me/energy-settings"
+      ],
+      "modes": [
+        "body"
+      ]
+    },
+    {
+      "field": "fixedEur",
+      "container": "response.networks[].monthlyFee[]",
+      "parentFields": [
+        "phaseCount",
+        "fromAmps",
+        "toAmps",
+        "fixedEur",
+        "perAmpEur"
+      ],
+      "routes": [
+        "GET /api/v1/electricity/tariffs"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "perAmpEur",
+      "container": "response.networks[].monthlyFee[]",
+      "parentFields": [
+        "phaseCount",
+        "fromAmps",
+        "toAmps",
+        "fixedEur",
+        "perAmpEur"
+      ],
+      "routes": [
+        "GET /api/v1/electricity/tariffs"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "valueExVat",
+      "container": "response.component",
+      "parentFields": [
+        "id",
+        "code",
+        "name_et",
+        "name_en",
+        "unit",
+        "valueExVat",
+        "validFrom",
+        "validTo",
+        "sourceUrl"
+      ],
+      "routes": [
+        "POST /api/v1/admin/tariffs/components"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "valueExVat",
+      "container": "body",
+      "parentFields": [
+        "code",
+        "name_et",
+        "name_en",
+        "unit",
+        "valueExVat",
+        "validFrom",
+        "validTo",
+        "sourceUrl",
+        "supersedePrevious"
+      ],
+      "routes": [
+        "POST /api/v1/admin/tariffs/components"
+      ],
+      "modes": [
+        "body"
+      ]
+    },
+    {
+      "field": "fixedEur",
+      "container": "response.tariff.monthlyFee[]",
+      "parentFields": [
+        "phaseCount",
+        "fromAmps",
+        "toAmps",
+        "fixedEur",
+        "perAmpEur"
+      ],
+      "routes": [
+        "POST /api/v1/admin/tariffs/network"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "perAmpEur",
+      "container": "response.tariff.monthlyFee[]",
+      "parentFields": [
+        "phaseCount",
+        "fromAmps",
+        "toAmps",
+        "fixedEur",
+        "perAmpEur"
+      ],
+      "routes": [
+        "POST /api/v1/admin/tariffs/network"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "fixedEur",
+      "container": "body.monthlyFee[]",
+      "parentFields": [
+        "phaseCount",
+        "fromAmps",
+        "toAmps",
+        "fixedEur",
+        "perAmpEur"
+      ],
+      "routes": [
+        "POST /api/v1/admin/tariffs/network"
+      ],
+      "modes": [
+        "body"
+      ]
+    },
+    {
+      "field": "perAmpEur",
+      "container": "body.monthlyFee[]",
+      "parentFields": [
+        "phaseCount",
+        "fromAmps",
+        "toAmps",
+        "fixedEur",
+        "perAmpEur"
+      ],
+      "routes": [
+        "POST /api/v1/admin/tariffs/network"
+      ],
+      "modes": [
+        "body"
+      ]
+    },
+    {
+      "field": "avgSpotCentsKwh",
+      "container": "response.spotReference",
+      "parentFields": [
+        "from",
+        "to",
+        "avgSpotCentsKwh",
+        "observedSlots"
+      ],
+      "routes": [
+        "GET /api/v1/electricity/monthly-estimate"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "sellerMargin",
+      "container": "response.breakdownEur",
+      "parentFields": [
+        "energy",
+        "sellerMargin",
+        "network",
+        "renewable",
+        "supplySecurity",
+        "balancing",
+        "excise",
+        "vat"
+      ],
+      "routes": [
+        "GET /api/v1/electricity/monthly-estimate"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "excise",
+      "container": "response.breakdownEur",
+      "parentFields": [
+        "energy",
+        "sellerMargin",
+        "network",
+        "renewable",
+        "supplySecurity",
+        "balancing",
+        "excise",
+        "vat"
+      ],
+      "routes": [
+        "GET /api/v1/electricity/monthly-estimate"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "vat",
+      "container": "response.breakdownEur",
+      "parentFields": [
+        "energy",
+        "sellerMargin",
+        "network",
+        "renewable",
+        "supplySecurity",
+        "balancing",
+        "excise",
+        "vat"
+      ],
+      "routes": [
+        "GET /api/v1/electricity/monthly-estimate"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "networkFixedExVatEur",
+      "container": "response",
+      "parentFields": [
+        "month",
+        "consumptionKwh",
+        "estimated",
+        "assumptions",
+        "spotReference",
+        "breakdownEur",
+        "networkFixedExVatEur",
+        "networkFixedVatEur",
+        "totalEur",
+        "updatedAt",
+        "stale"
+      ],
+      "routes": [
+        "GET /api/v1/electricity/monthly-estimate"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "networkFixedVatEur",
+      "container": "response",
+      "parentFields": [
+        "month",
+        "consumptionKwh",
+        "estimated",
+        "assumptions",
+        "spotReference",
+        "breakdownEur",
+        "networkFixedExVatEur",
+        "networkFixedVatEur",
+        "totalEur",
+        "updatedAt",
+        "stale"
+      ],
+      "routes": [
+        "GET /api/v1/electricity/monthly-estimate"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "totalEur",
+      "container": "response",
+      "parentFields": [
+        "month",
+        "consumptionKwh",
+        "estimated",
+        "assumptions",
+        "spotReference",
+        "breakdownEur",
+        "networkFixedExVatEur",
+        "networkFixedVatEur",
+        "totalEur",
+        "updatedAt",
+        "stale"
+      ],
+      "routes": [
+        "GET /api/v1/electricity/monthly-estimate"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "price",
+      "container": "response.gainers[]",
+      "parentFields": [
+        "symbol",
+        "name",
+        "currency",
+        "price",
+        "changePct",
+        "volume"
+      ],
+      "routes": [
+        "GET /api/v1/markets/movers"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "price",
+      "container": "response.losers[]",
+      "parentFields": [
+        "symbol",
+        "name",
+        "currency",
+        "price",
+        "changePct",
+        "volume"
+      ],
+      "routes": [
+        "GET /api/v1/markets/movers"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "price",
+      "container": "response.mostActive[]",
+      "parentFields": [
+        "symbol",
+        "name",
+        "currency",
+        "price",
+        "changePct",
+        "volume"
+      ],
+      "routes": [
+        "GET /api/v1/markets/movers"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "amountEur",
+      "container": "response",
+      "parentFields": [
+        "symbol",
+        "amountEur",
+        "requestedDate",
+        "purchaseDate",
+        "valuationDate",
+        "currency",
+        "shares",
+        "purchasePrice",
+        "currentPrice",
+        "initialFxRate",
+        "currentFxRate",
+        "priceValueEur",
+        "dividendsEur",
+        "dividendsIncluded",
+        "finalValueEur",
+        "gainEur",
+        "returnPct",
+        "dividendMethod",
+        "updatedAt",
+        "stale"
+      ],
+      "routes": [
+        "GET /api/v1/markets/whatif"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "purchasePrice",
+      "container": "response",
+      "parentFields": [
+        "symbol",
+        "amountEur",
+        "requestedDate",
+        "purchaseDate",
+        "valuationDate",
+        "currency",
+        "shares",
+        "purchasePrice",
+        "currentPrice",
+        "initialFxRate",
+        "currentFxRate",
+        "priceValueEur",
+        "dividendsEur",
+        "dividendsIncluded",
+        "finalValueEur",
+        "gainEur",
+        "returnPct",
+        "dividendMethod",
+        "updatedAt",
+        "stale"
+      ],
+      "routes": [
+        "GET /api/v1/markets/whatif"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "currentPrice",
+      "container": "response",
+      "parentFields": [
+        "symbol",
+        "amountEur",
+        "requestedDate",
+        "purchaseDate",
+        "valuationDate",
+        "currency",
+        "shares",
+        "purchasePrice",
+        "currentPrice",
+        "initialFxRate",
+        "currentFxRate",
+        "priceValueEur",
+        "dividendsEur",
+        "dividendsIncluded",
+        "finalValueEur",
+        "gainEur",
+        "returnPct",
+        "dividendMethod",
+        "updatedAt",
+        "stale"
+      ],
+      "routes": [
+        "GET /api/v1/markets/whatif"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "priceValueEur",
+      "container": "response",
+      "parentFields": [
+        "symbol",
+        "amountEur",
+        "requestedDate",
+        "purchaseDate",
+        "valuationDate",
+        "currency",
+        "shares",
+        "purchasePrice",
+        "currentPrice",
+        "initialFxRate",
+        "currentFxRate",
+        "priceValueEur",
+        "dividendsEur",
+        "dividendsIncluded",
+        "finalValueEur",
+        "gainEur",
+        "returnPct",
+        "dividendMethod",
+        "updatedAt",
+        "stale"
+      ],
+      "routes": [
+        "GET /api/v1/markets/whatif"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "finalValueEur",
+      "container": "response",
+      "parentFields": [
+        "symbol",
+        "amountEur",
+        "requestedDate",
+        "purchaseDate",
+        "valuationDate",
+        "currency",
+        "shares",
+        "purchasePrice",
+        "currentPrice",
+        "initialFxRate",
+        "currentFxRate",
+        "priceValueEur",
+        "dividendsEur",
+        "dividendsIncluded",
+        "finalValueEur",
+        "gainEur",
+        "returnPct",
+        "dividendMethod",
+        "updatedAt",
+        "stale"
+      ],
+      "routes": [
+        "GET /api/v1/markets/whatif"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "gainEur",
+      "container": "response",
+      "parentFields": [
+        "symbol",
+        "amountEur",
+        "requestedDate",
+        "purchaseDate",
+        "valuationDate",
+        "currency",
+        "shares",
+        "purchasePrice",
+        "currentPrice",
+        "initialFxRate",
+        "currentFxRate",
+        "priceValueEur",
+        "dividendsEur",
+        "dividendsIncluded",
+        "finalValueEur",
+        "gainEur",
+        "returnPct",
+        "dividendMethod",
+        "updatedAt",
+        "stale"
+      ],
+      "routes": [
+        "GET /api/v1/markets/whatif"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "feelsLikeC",
+      "container": "response.current",
+      "parentFields": [
+        "tempC",
+        "feelsLikeC",
+        "windMs",
+        "windDir",
+        "precipMm",
+        "code",
+        "description"
+      ],
+      "routes": [
+        "GET /api/v1/weather"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "feelsLikeC",
+      "container": "response.cities[].current",
+      "parentFields": [
+        "tempC",
+        "feelsLikeC",
+        "windMs",
+        "windDir",
+        "precipMm",
+        "code",
+        "description"
+      ],
+      "routes": [
+        "GET /api/v1/weather/compare"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "vatRate",
+      "container": "response",
+      "parentFields": [
+        "area",
+        "unit",
+        "resolutionMinutes",
+        "vatRate",
+        "current",
+        "prices",
+        "hourlyAverage",
+        "cheapestWindow",
+        "energySettings",
+        "monthlyFixedCosts",
+        "available",
+        "updatedAt",
+        "stale"
+      ],
+      "routes": [
+        "GET /api/v1/electricity"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "price",
+      "container": "response.current",
+      "parentFields": [
+        "from",
+        "to",
+        "price",
+        "priceEurMwh",
+        "priceCentsKwh",
+        "priceCentsKwhWithVat",
+        "spotCentsKwh",
+        "breakdown",
+        "finalCentsKwh",
+        "networkPeriod",
+        "networkBand"
+      ],
+      "routes": [
+        "GET /api/v1/electricity"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "priceEurMwh",
+      "container": "response.current",
+      "parentFields": [
+        "from",
+        "to",
+        "price",
+        "priceEurMwh",
+        "priceCentsKwh",
+        "priceCentsKwhWithVat",
+        "spotCentsKwh",
+        "breakdown",
+        "finalCentsKwh",
+        "networkPeriod",
+        "networkBand"
+      ],
+      "routes": [
+        "GET /api/v1/electricity"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "priceCentsKwh",
+      "container": "response.current",
+      "parentFields": [
+        "from",
+        "to",
+        "price",
+        "priceEurMwh",
+        "priceCentsKwh",
+        "priceCentsKwhWithVat",
+        "spotCentsKwh",
+        "breakdown",
+        "finalCentsKwh",
+        "networkPeriod",
+        "networkBand"
+      ],
+      "routes": [
+        "GET /api/v1/electricity"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "priceCentsKwhWithVat",
+      "container": "response.current",
+      "parentFields": [
+        "from",
+        "to",
+        "price",
+        "priceEurMwh",
+        "priceCentsKwh",
+        "priceCentsKwhWithVat",
+        "spotCentsKwh",
+        "breakdown",
+        "finalCentsKwh",
+        "networkPeriod",
+        "networkBand"
+      ],
+      "routes": [
+        "GET /api/v1/electricity"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "spotCentsKwh",
+      "container": "response.current",
+      "parentFields": [
+        "from",
+        "to",
+        "price",
+        "priceEurMwh",
+        "priceCentsKwh",
+        "priceCentsKwhWithVat",
+        "spotCentsKwh",
+        "breakdown",
+        "finalCentsKwh",
+        "networkPeriod",
+        "networkBand"
+      ],
+      "routes": [
+        "GET /api/v1/electricity"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "finalCentsKwh",
+      "container": "response.current",
+      "parentFields": [
+        "from",
+        "to",
+        "price",
+        "priceEurMwh",
+        "priceCentsKwh",
+        "priceCentsKwhWithVat",
+        "spotCentsKwh",
+        "breakdown",
+        "finalCentsKwh",
+        "networkPeriod",
+        "networkBand"
+      ],
+      "routes": [
+        "GET /api/v1/electricity"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "price",
+      "container": "response.prices[]",
+      "parentFields": [
+        "from",
+        "to",
+        "price",
+        "priceEurMwh",
+        "priceCentsKwh",
+        "priceCentsKwhWithVat",
+        "spotCentsKwh",
+        "breakdown",
+        "finalCentsKwh",
+        "networkPeriod",
+        "networkBand"
+      ],
+      "routes": [
+        "GET /api/v1/electricity"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "priceEurMwh",
+      "container": "response.prices[]",
+      "parentFields": [
+        "from",
+        "to",
+        "price",
+        "priceEurMwh",
+        "priceCentsKwh",
+        "priceCentsKwhWithVat",
+        "spotCentsKwh",
+        "breakdown",
+        "finalCentsKwh",
+        "networkPeriod",
+        "networkBand"
+      ],
+      "routes": [
+        "GET /api/v1/electricity"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "priceCentsKwh",
+      "container": "response.prices[]",
+      "parentFields": [
+        "from",
+        "to",
+        "price",
+        "priceEurMwh",
+        "priceCentsKwh",
+        "priceCentsKwhWithVat",
+        "spotCentsKwh",
+        "breakdown",
+        "finalCentsKwh",
+        "networkPeriod",
+        "networkBand"
+      ],
+      "routes": [
+        "GET /api/v1/electricity"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "priceCentsKwhWithVat",
+      "container": "response.prices[]",
+      "parentFields": [
+        "from",
+        "to",
+        "price",
+        "priceEurMwh",
+        "priceCentsKwh",
+        "priceCentsKwhWithVat",
+        "spotCentsKwh",
+        "breakdown",
+        "finalCentsKwh",
+        "networkPeriod",
+        "networkBand"
+      ],
+      "routes": [
+        "GET /api/v1/electricity"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "spotCentsKwh",
+      "container": "response.prices[]",
+      "parentFields": [
+        "from",
+        "to",
+        "price",
+        "priceEurMwh",
+        "priceCentsKwh",
+        "priceCentsKwhWithVat",
+        "spotCentsKwh",
+        "breakdown",
+        "finalCentsKwh",
+        "networkPeriod",
+        "networkBand"
+      ],
+      "routes": [
+        "GET /api/v1/electricity"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "finalCentsKwh",
+      "container": "response.prices[]",
+      "parentFields": [
+        "from",
+        "to",
+        "price",
+        "priceEurMwh",
+        "priceCentsKwh",
+        "priceCentsKwhWithVat",
+        "spotCentsKwh",
+        "breakdown",
+        "finalCentsKwh",
+        "networkPeriod",
+        "networkBand"
+      ],
+      "routes": [
+        "GET /api/v1/electricity"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "price",
+      "container": "response.hourlyAverage[]",
+      "parentFields": [
+        "from",
+        "to",
+        "price",
+        "priceEurMwh",
+        "priceCentsKwh",
+        "priceCentsKwhWithVat",
+        "spotCentsKwh",
+        "breakdown",
+        "finalCentsKwh",
+        "networkPeriod",
+        "networkBand"
+      ],
+      "routes": [
+        "GET /api/v1/electricity"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "priceEurMwh",
+      "container": "response.hourlyAverage[]",
+      "parentFields": [
+        "from",
+        "to",
+        "price",
+        "priceEurMwh",
+        "priceCentsKwh",
+        "priceCentsKwhWithVat",
+        "spotCentsKwh",
+        "breakdown",
+        "finalCentsKwh",
+        "networkPeriod",
+        "networkBand"
+      ],
+      "routes": [
+        "GET /api/v1/electricity"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "priceCentsKwh",
+      "container": "response.hourlyAverage[]",
+      "parentFields": [
+        "from",
+        "to",
+        "price",
+        "priceEurMwh",
+        "priceCentsKwh",
+        "priceCentsKwhWithVat",
+        "spotCentsKwh",
+        "breakdown",
+        "finalCentsKwh",
+        "networkPeriod",
+        "networkBand"
+      ],
+      "routes": [
+        "GET /api/v1/electricity"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "priceCentsKwhWithVat",
+      "container": "response.hourlyAverage[]",
+      "parentFields": [
+        "from",
+        "to",
+        "price",
+        "priceEurMwh",
+        "priceCentsKwh",
+        "priceCentsKwhWithVat",
+        "spotCentsKwh",
+        "breakdown",
+        "finalCentsKwh",
+        "networkPeriod",
+        "networkBand"
+      ],
+      "routes": [
+        "GET /api/v1/electricity"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "spotCentsKwh",
+      "container": "response.hourlyAverage[]",
+      "parentFields": [
+        "from",
+        "to",
+        "price",
+        "priceEurMwh",
+        "priceCentsKwh",
+        "priceCentsKwhWithVat",
+        "spotCentsKwh",
+        "breakdown",
+        "finalCentsKwh",
+        "networkPeriod",
+        "networkBand"
+      ],
+      "routes": [
+        "GET /api/v1/electricity"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "finalCentsKwh",
+      "container": "response.hourlyAverage[]",
+      "parentFields": [
+        "from",
+        "to",
+        "price",
+        "priceEurMwh",
+        "priceCentsKwh",
+        "priceCentsKwhWithVat",
+        "spotCentsKwh",
+        "breakdown",
+        "finalCentsKwh",
+        "networkPeriod",
+        "networkBand"
+      ],
+      "routes": [
+        "GET /api/v1/electricity"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "avgPrice",
+      "container": "response.cheapestWindow",
+      "parentFields": [
+        "hours",
+        "from",
+        "to",
+        "avgPrice",
+        "avgPriceEurMwh",
+        "avgPriceCentsKwh",
+        "avgPriceCentsKwhWithVat",
+        "avgFinalCentsKwh",
+        "avgBreakdown"
+      ],
+      "routes": [
+        "GET /api/v1/electricity"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "avgPriceEurMwh",
+      "container": "response.cheapestWindow",
+      "parentFields": [
+        "hours",
+        "from",
+        "to",
+        "avgPrice",
+        "avgPriceEurMwh",
+        "avgPriceCentsKwh",
+        "avgPriceCentsKwhWithVat",
+        "avgFinalCentsKwh",
+        "avgBreakdown"
+      ],
+      "routes": [
+        "GET /api/v1/electricity"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "avgPriceCentsKwh",
+      "container": "response.cheapestWindow",
+      "parentFields": [
+        "hours",
+        "from",
+        "to",
+        "avgPrice",
+        "avgPriceEurMwh",
+        "avgPriceCentsKwh",
+        "avgPriceCentsKwhWithVat",
+        "avgFinalCentsKwh",
+        "avgBreakdown"
+      ],
+      "routes": [
+        "GET /api/v1/electricity"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "avgPriceCentsKwhWithVat",
+      "container": "response.cheapestWindow",
+      "parentFields": [
+        "hours",
+        "from",
+        "to",
+        "avgPrice",
+        "avgPriceEurMwh",
+        "avgPriceCentsKwh",
+        "avgPriceCentsKwhWithVat",
+        "avgFinalCentsKwh",
+        "avgBreakdown"
+      ],
+      "routes": [
+        "GET /api/v1/electricity"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "avgFinalCentsKwh",
+      "container": "response.cheapestWindow",
+      "parentFields": [
+        "hours",
+        "from",
+        "to",
+        "avgPrice",
+        "avgPriceEurMwh",
+        "avgPriceCentsKwh",
+        "avgPriceCentsKwhWithVat",
+        "avgFinalCentsKwh",
+        "avgBreakdown"
+      ],
+      "routes": [
+        "GET /api/v1/electricity"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "sellerMarginCentsKwh",
+      "container": "response.energySettings",
+      "parentFields": [
+        "operator",
+        "package",
+        "fuseAmps",
+        "phaseCount",
+        "contract",
+        "sellerMarginCentsKwh",
+        "fixedPriceCentsKwh",
+        "monthlyConsumptionKwh",
+        "showVat"
+      ],
+      "routes": [
+        "GET /api/v1/electricity"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "fixedPriceCentsKwh",
+      "container": "response.energySettings",
+      "parentFields": [
+        "operator",
+        "package",
+        "fuseAmps",
+        "phaseCount",
+        "contract",
+        "sellerMarginCentsKwh",
+        "fixedPriceCentsKwh",
+        "monthlyConsumptionKwh",
+        "showVat"
+      ],
+      "routes": [
+        "GET /api/v1/electricity"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "networkExVatEur",
+      "container": "response.monthlyFixedCosts",
+      "parentFields": [
+        "networkExVatEur",
+        "vatEur",
+        "totalEur"
+      ],
+      "routes": [
+        "GET /api/v1/electricity"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "vatEur",
+      "container": "response.monthlyFixedCosts",
+      "parentFields": [
+        "networkExVatEur",
+        "vatEur",
+        "totalEur"
+      ],
+      "routes": [
+        "GET /api/v1/electricity"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "totalEur",
+      "container": "response.monthlyFixedCosts",
+      "parentFields": [
+        "networkExVatEur",
+        "vatEur",
+        "totalEur"
+      ],
+      "routes": [
+        "GET /api/v1/electricity"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "avgPrice",
+      "container": "response",
+      "parentFields": [
+        "from",
+        "to",
+        "avgPrice",
+        "avgPriceEurMwh",
+        "avgPriceCentsKwh",
+        "avgPriceCentsKwhWithVat",
+        "avgFinalCentsKwh",
+        "avgBreakdown"
+      ],
+      "routes": [
+        "GET /api/v1/electricity/window"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "avgPriceEurMwh",
+      "container": "response",
+      "parentFields": [
+        "from",
+        "to",
+        "avgPrice",
+        "avgPriceEurMwh",
+        "avgPriceCentsKwh",
+        "avgPriceCentsKwhWithVat",
+        "avgFinalCentsKwh",
+        "avgBreakdown"
+      ],
+      "routes": [
+        "GET /api/v1/electricity/window"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "avgPriceCentsKwh",
+      "container": "response",
+      "parentFields": [
+        "from",
+        "to",
+        "avgPrice",
+        "avgPriceEurMwh",
+        "avgPriceCentsKwh",
+        "avgPriceCentsKwhWithVat",
+        "avgFinalCentsKwh",
+        "avgBreakdown"
+      ],
+      "routes": [
+        "GET /api/v1/electricity/window"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "avgPriceCentsKwhWithVat",
+      "container": "response",
+      "parentFields": [
+        "from",
+        "to",
+        "avgPrice",
+        "avgPriceEurMwh",
+        "avgPriceCentsKwh",
+        "avgPriceCentsKwhWithVat",
+        "avgFinalCentsKwh",
+        "avgBreakdown"
+      ],
+      "routes": [
+        "GET /api/v1/electricity/window"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "avgFinalCentsKwh",
+      "container": "response",
+      "parentFields": [
+        "from",
+        "to",
+        "avgPrice",
+        "avgPriceEurMwh",
+        "avgPriceCentsKwh",
+        "avgPriceCentsKwhWithVat",
+        "avgFinalCentsKwh",
+        "avgBreakdown"
+      ],
+      "routes": [
+        "GET /api/v1/electricity/window"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "sellerMargin",
+      "container": "response.avgBreakdown",
+      "parentFields": [
+        "energy",
+        "sellerMargin",
+        "network",
+        "renewable",
+        "supplySecurity",
+        "balancing",
+        "excise",
+        "vat"
+      ],
+      "routes": [
+        "GET /api/v1/electricity/window"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "excise",
+      "container": "response.avgBreakdown",
+      "parentFields": [
+        "energy",
+        "sellerMargin",
+        "network",
+        "renewable",
+        "supplySecurity",
+        "balancing",
+        "excise",
+        "vat"
+      ],
+      "routes": [
+        "GET /api/v1/electricity/window"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "vat",
+      "container": "response.avgBreakdown",
+      "parentFields": [
+        "energy",
+        "sellerMargin",
+        "network",
+        "renewable",
+        "supplySecurity",
+        "balancing",
+        "excise",
+        "vat"
+      ],
+      "routes": [
+        "GET /api/v1/electricity/window"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "vatRate",
+      "container": "response",
+      "parentFields": [
+        "kwh",
+        "durationMinutes",
+        "vatRate",
+        "now",
+        "cheapest",
+        "mostExpensive",
+        "updatedAt",
+        "stale"
+      ],
+      "routes": [
+        "GET /api/v1/electricity/cost"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "avgPriceEurMwh",
+      "container": "response.now",
+      "parentFields": [
+        "from",
+        "to",
+        "avgPriceEurMwh",
+        "avgPriceCentsKwhWithVat",
+        "costEur",
+        "costEurWithVat"
+      ],
+      "routes": [
+        "GET /api/v1/electricity/cost"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "avgPriceCentsKwhWithVat",
+      "container": "response.now",
+      "parentFields": [
+        "from",
+        "to",
+        "avgPriceEurMwh",
+        "avgPriceCentsKwhWithVat",
+        "costEur",
+        "costEurWithVat"
+      ],
+      "routes": [
+        "GET /api/v1/electricity/cost"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "costEur",
+      "container": "response.now",
+      "parentFields": [
+        "from",
+        "to",
+        "avgPriceEurMwh",
+        "avgPriceCentsKwhWithVat",
+        "costEur",
+        "costEurWithVat"
+      ],
+      "routes": [
+        "GET /api/v1/electricity/cost"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "costEurWithVat",
+      "container": "response.now",
+      "parentFields": [
+        "from",
+        "to",
+        "avgPriceEurMwh",
+        "avgPriceCentsKwhWithVat",
+        "costEur",
+        "costEurWithVat"
+      ],
+      "routes": [
+        "GET /api/v1/electricity/cost"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "avgPriceEurMwh",
+      "container": "response.cheapest",
+      "parentFields": [
+        "from",
+        "to",
+        "avgPriceEurMwh",
+        "avgPriceCentsKwhWithVat",
+        "costEur",
+        "costEurWithVat"
+      ],
+      "routes": [
+        "GET /api/v1/electricity/cost"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "avgPriceCentsKwhWithVat",
+      "container": "response.cheapest",
+      "parentFields": [
+        "from",
+        "to",
+        "avgPriceEurMwh",
+        "avgPriceCentsKwhWithVat",
+        "costEur",
+        "costEurWithVat"
+      ],
+      "routes": [
+        "GET /api/v1/electricity/cost"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "costEur",
+      "container": "response.cheapest",
+      "parentFields": [
+        "from",
+        "to",
+        "avgPriceEurMwh",
+        "avgPriceCentsKwhWithVat",
+        "costEur",
+        "costEurWithVat"
+      ],
+      "routes": [
+        "GET /api/v1/electricity/cost"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "costEurWithVat",
+      "container": "response.cheapest",
+      "parentFields": [
+        "from",
+        "to",
+        "avgPriceEurMwh",
+        "avgPriceCentsKwhWithVat",
+        "costEur",
+        "costEurWithVat"
+      ],
+      "routes": [
+        "GET /api/v1/electricity/cost"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "avgPriceEurMwh",
+      "container": "response.mostExpensive",
+      "parentFields": [
+        "from",
+        "to",
+        "avgPriceEurMwh",
+        "avgPriceCentsKwhWithVat",
+        "costEur",
+        "costEurWithVat"
+      ],
+      "routes": [
+        "GET /api/v1/electricity/cost"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "avgPriceCentsKwhWithVat",
+      "container": "response.mostExpensive",
+      "parentFields": [
+        "from",
+        "to",
+        "avgPriceEurMwh",
+        "avgPriceCentsKwhWithVat",
+        "costEur",
+        "costEurWithVat"
+      ],
+      "routes": [
+        "GET /api/v1/electricity/cost"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "costEur",
+      "container": "response.mostExpensive",
+      "parentFields": [
+        "from",
+        "to",
+        "avgPriceEurMwh",
+        "avgPriceCentsKwhWithVat",
+        "costEur",
+        "costEurWithVat"
+      ],
+      "routes": [
+        "GET /api/v1/electricity/cost"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "costEurWithVat",
+      "container": "response.mostExpensive",
+      "parentFields": [
+        "from",
+        "to",
+        "avgPriceEurMwh",
+        "avgPriceCentsKwhWithVat",
+        "costEur",
+        "costEurWithVat"
+      ],
+      "routes": [
+        "GET /api/v1/electricity/cost"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "avgPriceEurMwh",
+      "container": "response.current",
+      "parentFields": [
+        "avgPriceEurMwh",
+        "minPriceEurMwh",
+        "maxPriceEurMwh",
+        "avgPriceCentsKwhWithVat",
+        "slotCount",
+        "coveragePct"
+      ],
+      "routes": [
+        "GET /api/v1/electricity/stats"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "minPriceEurMwh",
+      "container": "response.current",
+      "parentFields": [
+        "avgPriceEurMwh",
+        "minPriceEurMwh",
+        "maxPriceEurMwh",
+        "avgPriceCentsKwhWithVat",
+        "slotCount",
+        "coveragePct"
+      ],
+      "routes": [
+        "GET /api/v1/electricity/stats"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "maxPriceEurMwh",
+      "container": "response.current",
+      "parentFields": [
+        "avgPriceEurMwh",
+        "minPriceEurMwh",
+        "maxPriceEurMwh",
+        "avgPriceCentsKwhWithVat",
+        "slotCount",
+        "coveragePct"
+      ],
+      "routes": [
+        "GET /api/v1/electricity/stats"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "avgPriceCentsKwhWithVat",
+      "container": "response.current",
+      "parentFields": [
+        "avgPriceEurMwh",
+        "minPriceEurMwh",
+        "maxPriceEurMwh",
+        "avgPriceCentsKwhWithVat",
+        "slotCount",
+        "coveragePct"
+      ],
+      "routes": [
+        "GET /api/v1/electricity/stats"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "avgPriceEurMwh",
+      "container": "response.previousYear",
+      "parentFields": [
+        "avgPriceEurMwh",
+        "minPriceEurMwh",
+        "maxPriceEurMwh",
+        "avgPriceCentsKwhWithVat",
+        "slotCount",
+        "coveragePct"
+      ],
+      "routes": [
+        "GET /api/v1/electricity/stats"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "minPriceEurMwh",
+      "container": "response.previousYear",
+      "parentFields": [
+        "avgPriceEurMwh",
+        "minPriceEurMwh",
+        "maxPriceEurMwh",
+        "avgPriceCentsKwhWithVat",
+        "slotCount",
+        "coveragePct"
+      ],
+      "routes": [
+        "GET /api/v1/electricity/stats"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "maxPriceEurMwh",
+      "container": "response.previousYear",
+      "parentFields": [
+        "avgPriceEurMwh",
+        "minPriceEurMwh",
+        "maxPriceEurMwh",
+        "avgPriceCentsKwhWithVat",
+        "slotCount",
+        "coveragePct"
+      ],
+      "routes": [
+        "GET /api/v1/electricity/stats"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "avgPriceCentsKwhWithVat",
+      "container": "response.previousYear",
+      "parentFields": [
+        "avgPriceEurMwh",
+        "minPriceEurMwh",
+        "maxPriceEurMwh",
+        "avgPriceCentsKwhWithVat",
+        "slotCount",
+        "coveragePct"
+      ],
+      "routes": [
+        "GET /api/v1/electricity/stats"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "price",
+      "container": "response.quotes[]",
+      "parentFields": [
+        "symbol",
+        "name",
+        "exchange",
+        "price",
+        "currency",
+        "change",
+        "changePct",
+        "sparkline"
+      ],
+      "routes": [
+        "GET /api/v1/markets"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "price",
+      "container": "response.quote",
+      "parentFields": [
+        "symbol",
+        "name",
+        "exchange",
+        "price",
+        "currency",
+        "change",
+        "changePct",
+        "sparkline"
+      ],
+      "routes": [
+        "GET /api/v1/markets/{symbol}"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "amount",
+      "container": "response",
+      "parentFields": [
+        "from",
+        "to",
+        "amount",
+        "rate",
+        "convertedAmount",
+        "date",
+        "updatedAt",
+        "stale"
+      ],
+      "routes": [
+        "GET /api/v1/currency/convert"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "convertedAmount",
+      "container": "response",
+      "parentFields": [
+        "from",
+        "to",
+        "amount",
+        "rate",
+        "convertedAmount",
+        "date",
+        "updatedAt",
+        "stale"
+      ],
+      "routes": [
+        "GET /api/v1/currency/convert"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "regionBalance",
+      "container": "response.news",
+      "parentFields": [
+        "regionBalance",
+        "categories",
+        "sources",
+        "languages",
+        "mutedKeywords",
+        "mutedSources",
+        "mutedCategories"
+      ],
+      "routes": [
+        "GET /api/v1/me/preferences",
+        "PUT /api/v1/me/preferences"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "sellerMarginCentsKwh",
+      "container": "response.energy",
+      "parentFields": [
+        "operator",
+        "package",
+        "fuseAmps",
+        "phaseCount",
+        "contract",
+        "sellerMarginCentsKwh",
+        "fixedPriceCentsKwh",
+        "monthlyConsumptionKwh",
+        "showVat",
+        "paysForElectricity"
+      ],
+      "routes": [
+        "GET /api/v1/me/preferences",
+        "PUT /api/v1/me/preferences"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "fixedPriceCentsKwh",
+      "container": "response.energy",
+      "parentFields": [
+        "operator",
+        "package",
+        "fuseAmps",
+        "phaseCount",
+        "contract",
+        "sellerMarginCentsKwh",
+        "fixedPriceCentsKwh",
+        "monthlyConsumptionKwh",
+        "showVat",
+        "paysForElectricity"
+      ],
+      "routes": [
+        "GET /api/v1/me/preferences",
+        "PUT /api/v1/me/preferences"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "electricityBelowCents",
+      "container": "response.notifications",
+      "parentFields": [
+        "emailEnabled",
+        "electricityBelowCents",
+        "electricityAboveCents",
+        "breakingMinImportance",
+        "quietHours",
+        "digest"
+      ],
+      "routes": [
+        "GET /api/v1/me/preferences",
+        "PUT /api/v1/me/preferences"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "electricityAboveCents",
+      "container": "response.notifications",
+      "parentFields": [
+        "emailEnabled",
+        "electricityBelowCents",
+        "electricityAboveCents",
+        "breakingMinImportance",
+        "quietHours",
+        "digest"
+      ],
+      "routes": [
+        "GET /api/v1/me/preferences",
+        "PUT /api/v1/me/preferences"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "thresholdCentsKwhWithVat",
+      "container": "response.alerts[]",
+      "parentFields": [
+        "id",
+        "thresholdCentsKwhWithVat",
+        "enabled",
+        "createdAt"
+      ],
+      "routes": [
+        "GET /api/v1/me/alerts"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "thresholdCentsKwhWithVat",
+      "container": "response.alert",
+      "parentFields": [
+        "id",
+        "thresholdCentsKwhWithVat",
+        "enabled",
+        "createdAt"
+      ],
+      "routes": [
+        "POST /api/v1/me/alerts"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "thresholdCentsKwhWithVat",
+      "container": "body",
+      "parentFields": [
+        "thresholdCentsKwhWithVat",
+        "enabled"
+      ],
+      "routes": [
+        "POST /api/v1/me/alerts"
+      ],
+      "modes": [
+        "body"
+      ]
+    },
+    {
+      "field": "buyPrice",
+      "container": "response.holdings[]",
+      "parentFields": [
+        "symbol",
+        "quantity",
+        "buyPrice",
+        "currency",
+        "boughtAt",
+        "id",
+        "currentPrice",
+        "currentValueEur",
+        "costEur",
+        "profitLossEur",
+        "profitLossPct",
+        "allocationPct"
+      ],
+      "routes": [
+        "GET /api/v1/me/portfolio"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "totalCostEur",
+      "container": "response",
+      "parentFields": [
+        "holdings",
+        "totalCostEur",
+        "totalValueEur",
+        "profitLossEur",
+        "profitLossPct",
+        "partial",
+        "updatedAt",
+        "stale"
+      ],
+      "routes": [
+        "GET /api/v1/me/portfolio"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "totalValueEur",
+      "container": "response",
+      "parentFields": [
+        "holdings",
+        "totalCostEur",
+        "totalValueEur",
+        "profitLossEur",
+        "profitLossPct",
+        "partial",
+        "updatedAt",
+        "stale"
+      ],
+      "routes": [
+        "GET /api/v1/me/portfolio"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "profitLossEur",
+      "container": "response",
+      "parentFields": [
+        "holdings",
+        "totalCostEur",
+        "totalValueEur",
+        "profitLossEur",
+        "profitLossPct",
+        "partial",
+        "updatedAt",
+        "stale"
+      ],
+      "routes": [
+        "GET /api/v1/me/portfolio"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "buyPrice",
+      "container": "response.holding",
+      "parentFields": [
+        "symbol",
+        "quantity",
+        "buyPrice",
+        "currency",
+        "boughtAt",
+        "id"
+      ],
+      "routes": [
+        "POST /api/v1/me/portfolio",
+        "PUT /api/v1/me/portfolio/{id}"
+      ],
+      "modes": [
+        "response"
+      ]
+    },
+    {
+      "field": "buyPrice",
+      "container": "body",
+      "parentFields": [
+        "symbol",
+        "quantity",
+        "buyPrice",
+        "currency",
+        "boughtAt"
+      ],
+      "routes": [
+        "POST /api/v1/me/portfolio",
+        "PUT /api/v1/me/portfolio/{id}"
+      ],
+      "modes": [
+        "body"
+      ]
+    }
+  ]
+}

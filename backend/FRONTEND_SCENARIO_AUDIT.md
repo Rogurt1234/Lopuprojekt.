@@ -56,3 +56,27 @@ selected-state operations and both representations. Their full tables are
 [stale](verification/audit-mock-scenarios-1796425907630-stale.md). The remaining
 nine states and complete SQLite/PostgreSQL suites are running. No full-matrix or
 full-suite success is claimed at this checkpoint.
+
+Subsequent checkpoint: error-upstream808/808 and error-not-configured808/808 also
+pass with324 selected-state operations each. Slow has419 deliberate3-second
+delays (20.95 minutes minimum); the full matrix remains incomplete. The default
+compiled real audit on the same serving code passes389/389, and SDK54, route
+coverage and localization pass.
+
+The first full database suites were stopped unqualified. A forecast test deleted
+one fixture snapshot and assumed none remained after the new30-day demo history;
+it now tests production origin filtering with fixtures retained. The simulator
+HTTP test had also seeded the entire persistent demo, changing shared technical
+fixture ownership/disabled state. Its setup now uses ordinary fixtures plus an
+owned persona/catalogue, preserves existing accounts, and checks that the
+technical account/rule remain intact. Initial focused setup-collision evidence
+is retained. Corrected focused gates precede the full-suite restart. These are
+test changes; serving code, real audit and the running matrix are unchanged.
+
+The corrected four-file isolation sequence passes34/34 on each database, with
+typecheck passing. Ordinary seeded personas are reused without overwriting
+existing accounts; only newly owned users/cache/device records are removed.
+The technical account and its automation retain their original enabled/owner
+state. The initial corrected-setup attempt collided with an already seeded
+persona; that failed evidence is retained. Complete suites will restart after
+this test-only correction is committed. Serving modules still match9ed7e7b.

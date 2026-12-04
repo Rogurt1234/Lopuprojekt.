@@ -208,21 +208,24 @@ it('rejects invalid horizons, duration increments, languages and unknown query k
       .expect(400);
 });
 it('does not fall back to forecast fixtures in real mode and refuses a fixture database', async () => {
-  config.MOCK_MODE = false;
-  await expect(loadForecastFixtures()).rejects.toThrow('dev:mock');
-  await expect(assertDatabaseMode()).rejects.toThrow('fixture-backed');
-  const row = await db.forecastSnapshot.findUniqueOrThrow({
-    where: { id: 'fixture-forecast-snapshot' },
-  });
-  await db.forecastSnapshot.delete({ where: { id: row.id } });
-  const data = await getElectricityForecast(7, undefined, false);
-  expect(data.slots.every((slot) => slot.source === 'official')).toBe(true);
-  expect(data.warnings).toContain('NO_EVALUATED_FORECAST_AVAILABLE');
-  const accuracy = forecastAccuracySchema.parse(
-    (await request(app).get('/api/v1/electricity/forecast/accuracy').expect(200)).body,
-  );
-  expect(accuracy.available).toBe(false);
-  expect(accuracy.metrics.every((metric) => metric.mae === null)).toBe(true);
-  config.MOCK_MODE = true;
-  await loadForecastFixtures();
+  const initial = { MOCK_MODE: config.MOCK_MODE, NODE_ENV: config.NODE_ENV };
+  const fixtures = await db.forecastSnapshot.count({ where: { origin: 'fixture' } });
+  expect(fixtures).toBeGreaterThan(0);
+  try {
+    config.MOCK_MODE = false;
+    config.NODE_ENV = 'production';
+    await expect(loadForecastFixtures()).rejects.toThrow('dev:mock');
+    await expect(assertDatabaseMode()).rejects.toThrow('fixture-backed');
+    const data = await getElectricityForecast(7, undefined, false);
+    expect(data.slots.every((slot) => slot.source === 'official')).toBe(true);
+    expect(data.warnings).toContain('NO_EVALUATED_FORECAST_AVAILABLE');
+    const accuracy = forecastAccuracySchema.parse(
+      (await request(app).get('/api/v1/electricity/forecast/accuracy').expect(200)).body,
+    );
+    expect(accuracy.available).toBe(false);
+    expect(accuracy.metrics.every((metric) => metric.mae === null)).toBe(true);
+    expect(await db.forecastSnapshot.count({ where: { origin: 'fixture' } })).toBe(fixtures);
+  } finally {
+    Object.assign(config, initial);
+  }
 });

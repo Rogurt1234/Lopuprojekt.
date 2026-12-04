@@ -5,10 +5,15 @@ import type { AddressInfo } from 'node:net';
 import type { Server } from 'node:http';
 import { afterAll, afterEach, beforeAll, expect, it, vi } from 'vitest';
 import { z } from 'zod';
+import bcrypt from 'bcryptjs';
 import { createApp } from '../src/app.js';
 import { config } from '../src/config.js';
 import { db } from '../src/db/client.js';
-import { seedDemo } from '../src/mocks/demo.js';
+import { seed } from '../src/db/seed.js';
+import { loadFixtures } from '../src/mocks/fixtures.js';
+import { defaultPreferences, persistPreferences } from '../src/services/preferences.js';
+import { demoCatalogueSchema } from '../src/api/demo-types.js';
+import catalogue from '../src/mocks/data/v28-demo-catalog.json' with { type: 'json' };
 import { runDeviceSimulator } from '../scripts/lib/device-simulator.js';
 import { simulatorOptions, type SimulatorOptions } from '../scripts/lib/simulator-options.js';
 import { SimulatorState } from '../scripts/lib/simulator-state.js';
@@ -19,7 +24,9 @@ const initial = {
 };
 const roots: string[] = [],
   messages: string[] = [],
-  existingSessions: string[] = [];
+  existingSessions: string[] = [],
+  ownedUsers: string[] = [],
+  ownedCacheKeys: string[] = [];
 let server: Server,
   base = '',
   root = '';
@@ -27,7 +34,38 @@ beforeAll(async () => {
   config.MOCK_MODE = true;
   config.DEMO_MODE = true;
   config.NODE_ENV = 'test';
-  await seedDemo({ refresh: true });
+  await seed();
+  await loadFixtures();
+  const passwordHash = await bcrypt.hash('Hommik-demo-2026!', 4);
+  for (const [email, displayName] of [
+    ['mari@hommik.example', 'Mari'],
+    ['juri@hommik.example', 'Jüri'],
+  ]) {
+    if (!(await db.user.findUnique({ where: { email: email! } }))) {
+      const user = await db.user.create({
+        data: { email: email!, displayName: displayName!, passwordHash, emailVerified: true },
+      });
+      ownedUsers.push(user.id);
+      await persistPreferences(user.id, await defaultPreferences());
+    }
+  }
+  const persona = await db.user.findUniqueOrThrow({ where: { email: 'mari@hommik.example' } });
+  const key = 'demo:catalog:' + persona.id;
+  if (!(await db.apiCache.findUnique({ where: { key } }))) {
+    await db.apiCache.create({
+      data: {
+        key,
+        origin: 'fixture',
+        payload: demoCatalogueSchema.parse({
+          ...catalogue.response,
+          profile: { ...catalogue.response.profile, userId: persona.id },
+        }),
+        fetchedAt: new Date(),
+        expiresAt: new Date(Date.now() + 3600000),
+      },
+    });
+    ownedCacheKeys.push(key);
+  }
   existingSessions.push(
     ...(
       await db.session.findMany({
@@ -63,6 +101,8 @@ afterAll(async () => {
     await db.device.deleteMany({ where: { id: { in: ids } } });
     await rm(owned, { recursive: true, force: true });
   }
+  await db.apiCache.deleteMany({ where: { key: { in: ownedCacheKeys } } });
+  await db.user.deleteMany({ where: { id: { in: ownedUsers } } });
   Object.assign(config, initial);
   await db.$disconnect();
 });
@@ -250,4 +290,11 @@ it('cannot reuse a transferred display under the previous demo persona', async (
       data: { ownerId: before.ownerId, generation: before.generation },
     });
   }
+});
+it('preserves the enabled ordinary fixture account and its automation ownership', async () => {
+  const technical = await db.user.findUniqueOrThrow({ where: { email: 'maps@hommik.example' } });
+  expect(technical.disabledAt).toBeNull();
+  expect(
+    (await db.automationRule.findUniqueOrThrow({ where: { id: 'fixture-boiler-rule' } })).userId,
+  ).toBe(technical.id);
 });

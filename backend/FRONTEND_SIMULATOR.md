@@ -48,3 +48,12 @@ across324 operations, recorded in [the scenario report](FRONTEND_SCENARIOS.md).
 Mock parity and the full HTTP per-operation/per-scenario matrix remain pending.
 
 Usage and cleanup: [DEMO.md](../DEMO.md).
+
+Full-suite follow-up: the HTTP test now uses ordinary fixture data plus its own
+demo persona/catalogue instead of running the entire persistent demo seeder in
+the shared test database. It reuses existing personas, removes only owned
+records and proves ordinary fixture-account/rule ownership remains intact.
+Together with forecast-origin/automation/sector regressions,34 checks pass on
+each database. This changes test setup only; the actual CLI/persistent-demo
+acceptance above is unchanged. Initial full-suite and setup-collision failures
+remain retained and unqualified.

@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-04T23:23:08.943Z",
+  "head": "9b11f322455c461840a57c7bd5a87392ec55e370",
+  "files": 1048,
+  "sha256": "00c5f7ca26ca540983bd4c35956f4d50f552b7a8cac88d52469d47156e70c803",
+  "scope": [
+    "backend/src",
+    "backend/scripts",
+    "backend/prisma",
+    "backend/tests",
+    "packages/api-client/src",
+    "packages/api-client/tests",
+    "device",
+    "forecast"
+  ],
+  "note": "Runtime snapshot for the full Phase2 suites/matrix; documentation-only evidence commits may follow."
+}

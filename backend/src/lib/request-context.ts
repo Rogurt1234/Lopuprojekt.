@@ -19,4 +19,11 @@ export const requestContext = new AsyncLocalStorage<{
     scope: string;
     nextCursor?: string | null;
   };
+  view?: {
+    operation: string;
+    cursor?: string;
+    pageSize: number;
+    collection?: string;
+    scopes: Record<string, string>;
+  };
 }>();

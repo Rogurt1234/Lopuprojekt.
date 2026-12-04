@@ -1,0 +1,31 @@
+{
+  "checkedAt": "2026-12-04T15:33:52.257Z",
+  "contract": 27,
+  "viewOperations": 73,
+  "viewFields": 102,
+  "exclusionOperations": 41,
+  "backend": {
+    "passed": 678,
+    "files": 11,
+    "typecheck": "passed",
+    "build": "passed"
+  },
+  "sdk": {
+    "passed": 45,
+    "files": 7,
+    "typecheck": "passed",
+    "build": "passed",
+    "drift": "passed"
+  },
+  "routeCoverage": 322,
+  "fixtures": "Specified first in b9fc1de; all271 canonical response fixtures validate and match converted legacy examples",
+  "live": "frontend-ready-view-live.json",
+  "semantics": "Pages traverse existing authorized selections; selection.size is not a database-wide total. Four stored-history routes use real keysets.",
+  "pending": [
+    "typed aggregate sections and availability statuses",
+    "six-language presentation",
+    "canonical monetary inputs",
+    "capabilities",
+    "full Phase1 gate and later phases"
+  ]
+}

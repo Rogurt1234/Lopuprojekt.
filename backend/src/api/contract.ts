@@ -4,6 +4,7 @@ import type { Endpoint } from './schemas.js';
 import { logger } from '../logger.js';
 import { errorResponseSchema } from './error-types.js';
 import { CursorInputError } from '../lib/cursor-error.js';
+import { compileEndpointMatcher } from './endpoint-matcher.js';
 import {
   canonicalErrorSchema,
   canonicalResponse,
@@ -13,13 +14,9 @@ import {
 } from './conventions/representation.js';
 export function createContractMiddleware(endpoints: Endpoint[]): RequestHandler {
   const empty = z.object({}).strict();
-  const matcher = (path: string) =>
-    new RegExp('^' + path.replace(/:[A-Za-z][A-Za-z0-9_]*/g, '[^/]+') + '/?$');
-  const routes = endpoints.map((endpoint) => ({ ...endpoint, matcher: matcher(endpoint.path) }));
+  const match = compileEndpointMatcher(endpoints);
   return (req, res, next) => {
-    const endpoint = routes.find(
-      (item) => item.method === req.method.toLowerCase() && item.matcher.test(req.path),
-    );
+    const endpoint = match(req.method, req.path);
     if (!endpoint) {
       next();
       return;

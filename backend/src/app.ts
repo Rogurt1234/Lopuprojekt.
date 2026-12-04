@@ -56,6 +56,7 @@ import { presentationContext } from './middleware/presentation.js';
 import { endpoints } from './api/schemas.js';
 import { createCatalogueQueries } from './api/conventions/catalogues.js';
 import { createHistoryQueries } from './api/conventions/histories.js';
+import { createViewQueries } from './api/conventions/views.js';
 import {
   canonicalError,
   CANONICAL_JSON,
@@ -266,6 +267,7 @@ export function createApp() {
     }),
     createCatalogueQueries(endpoints),
     createHistoryQueries(endpoints),
+    createViewQueries(endpoints),
     contractMiddleware,
     featureGates,
   );

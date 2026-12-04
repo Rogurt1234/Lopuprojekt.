@@ -9,6 +9,9 @@ import {
   type GetApiV1MeNotificationsV2Response,
   type GetApiV1MeHistoryV2Response,
   type GetApiV1AdminJobsV2Response,
+  type GetApiV1MarketsV2Response,
+  type GetApiV1TransportFerriesV2Response,
+  getApiV1TransportFerriesV2,
   getApiV1AuthMe,
   getApiV1CountriesByIso2,
   postApiV1AuthLogin,
@@ -23,6 +26,17 @@ import {
 import type { HommikClient } from '../src/client.js';
 import type { HommikStream, StreamEvents } from '../src/stream.js';
 declare const client: HommikClient;
+expectTypeOf<
+  GetApiV1MarketsV2Response['data']['items'][number]['symbol']
+>().toEqualTypeOf<string>();
+expectTypeOf<
+  GetApiV1TransportFerriesV2Response['data']['routes']['items'][number]['id']
+>().toEqualTypeOf<string>();
+getApiV1TransportFerriesV2(client, {
+  params: { query: { collection: 'departures', pageSize: 2, cursor: 'opaque' } },
+});
+// @ts-expect-error Multi-collection selectors use the published field enum.
+getApiV1TransportFerriesV2(client, { params: { query: { collection: 'unknown' } } });
 expectTypeOf<GetApiV1CitiesV2Response['data']['items'][number]['id']>().toEqualTypeOf<string>();
 expectTypeOf<GetApiV1CitiesV2Response['data']['nextCursor']>().toEqualTypeOf<string | null>();
 expectTypeOf<

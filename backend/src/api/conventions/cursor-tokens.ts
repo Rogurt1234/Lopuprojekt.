@@ -27,12 +27,13 @@ export function cursorCodec<T>(namespace: string, prefix: string, schema: z.ZodT
   };
   return {
     hash,
-    scope(req: Request, res: Response, operation: string, field: string) {
+    scope(req: Request, res: Response, operation: string, field: string, ignored: string[] = []) {
       const at = req.originalUrl.indexOf('?'),
         path = at < 0 ? req.originalUrl : req.originalUrl.slice(0, at),
         parameters = new URLSearchParams(at < 0 ? '' : req.originalUrl.slice(at + 1));
       parameters.delete('cursor');
       parameters.delete('pageSize');
+      for (const name of ignored) parameters.delete(name);
       parameters.sort();
       const cookies: unknown = req.cookies,
         guest =

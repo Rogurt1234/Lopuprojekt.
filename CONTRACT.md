@@ -60,7 +60,7 @@ Their cursor/limit query parameters, ordering, authorization, filtering, cursor 
 
 ### Request-local calendar increment (specified before implementation)
 
-Canonical requests additionally accept `?tz=<IANA timezone>` on every eligible JSON operation. It is optional, case-sensitive, max100 characters, and validated using the installed IANA/Intl timezone database (UTC is allowed; raw offsets and unknown identifiers are rejected with400 VALIDATION_ERROR). It applies only with the explicit canonical Accept header. Default application/json query schemas stay unchanged.
+Canonical requests additionally accept `?tz=<IANA timezone>` on every eligible JSON operation. It is optional, max100 characters, and validated using the installed IANA/Intl timezone database, including its accepted identifier aliases and casing (UTC is allowed; raw offsets and unknown identifiers are rejected with400 VALIDATION_ERROR). It applies only with the explicit canonical Accept header. Default application/json query schemas stay unchanged.
 
 Timezone precedence: explicit tz; authenticated user's preferences.location.timezone; paired device owner's preferences.location.timezone (the device's inherited timezone); valid unconsumed guest preferences; Europe/Tallinn. An unpaired device uses Europe/Tallinn unless tz is explicit. No setting, cookie or device assignment is mutated by this override. The canonical envelope's timezone reports the resolved timezone.
 

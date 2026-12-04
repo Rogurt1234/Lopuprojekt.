@@ -10957,6 +10957,10 @@ export interface operations {
   getApiV1AdminClassifiersStatus: {
     parameters: {
       query?: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -11121,7 +11125,25 @@ export interface operations {
            *         "available": false,
            *         "reason": null,
            *         "reasonText": null,
-           *         "models": [
+           *         "data": {
+           *           "reviewed": 0,
+           *           "scanned": 0,
+           *           "current": 0,
+           *           "truncated": false
+           *         },
+           *         "schedule": {
+           *           "cron": "0 4 * * 1",
+           *           "timezone": "Europe/Tallinn",
+           *           "lastRun": null
+           *         },
+           *         "notice": {
+           *           "et": "example",
+           *           "en": "example",
+           *           "ru": "example"
+           *         },
+           *         "updatedAt": "2026-12-04T05:30:00.000Z",
+           *         "stale": false,
+           *         "items": [
            *           {
            *             "kind": "category",
            *             "available": false,
@@ -11143,24 +11165,11 @@ export interface operations {
            *             "accuracy": null
            *           }
            *         ],
-           *         "data": {
-           *           "reviewed": 0,
-           *           "scanned": 0,
-           *           "current": 0,
-           *           "truncated": false
-           *         },
-           *         "schedule": {
-           *           "cron": "0 4 * * 1",
-           *           "timezone": "Europe/Tallinn",
-           *           "lastRun": null
-           *         },
-           *         "notice": {
-           *           "et": "example",
-           *           "en": "example",
-           *           "ru": "example"
-           *         },
-           *         "updatedAt": "2026-12-04T05:30:00.000Z",
-           *         "stale": false
+           *         "nextCursor": null,
+           *         "selection": {
+           *           "kind": "current-view",
+           *           "size": 2
+           *         }
            *       }
            *     }
            */
@@ -11174,7 +11183,7 @@ export interface operations {
                 truncated: boolean;
               };
               enabled: boolean;
-              models: {
+              items: {
                 accuracy: {
                   baseline: number;
                   candidate: number;
@@ -11205,6 +11214,7 @@ export interface operations {
                 trainedAt: (string & (unknown & unknown)) | null;
                 version: string | null;
               }[];
+              nextCursor: string | null;
               notice: {
                 en: string;
                 et: string;
@@ -11239,6 +11249,11 @@ export interface operations {
                 } | null;
                 /** @constant */
                 timezone: 'Europe/Tallinn';
+              };
+              selection: {
+                /** @constant */
+                kind: 'current-view';
+                size: number;
               };
               stale: boolean;
               updatedAt: string & (unknown & unknown);
@@ -12661,8 +12676,12 @@ export interface operations {
   getApiV1AdminDataQuality: {
     parameters: {
       query: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
         /** @example 24 */
         hours: number;
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         sourceId?: string;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
@@ -12800,7 +12819,6 @@ export interface operations {
            *         "observedAt": null
            *       },
            *       "data": {
-           *         "sources": [],
            *         "windowHours": 0,
            *         "policy": {
            *           "baselineDays": 7,
@@ -12827,12 +12845,45 @@ export interface operations {
            *           }
            *         },
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
-           *         "stale": false
+           *         "stale": false,
+           *         "items": [],
+           *         "nextCursor": null,
+           *         "selection": {
+           *           "kind": "current-view",
+           *           "size": 0
+           *         }
            *       }
            *     }
            */
           'application/vnd.hommik.v2+json': {
             data: {
+              items: {
+                available: boolean;
+                id: string;
+                issues: ('silent' | 'flood' | 'parse-errors' | 'duplicates' | 'implausible')[];
+                /** @enum {string} */
+                kind: 'rss' | 'api' | 'map';
+                metrics: {
+                  baselineHours: number;
+                  baselineItemsPerHour: number | null;
+                  duplicateRate: number | null;
+                  invalidItemRate: number | null;
+                  itemsLast3Hours: number;
+                  itemsLastHour: number;
+                  lastSuccessAt: (string & (unknown & unknown)) | null;
+                  latestItemAgeSeconds: number | null;
+                  latestItemAt: (string & (unknown & unknown)) | null;
+                  parseErrorRate: number | null;
+                  sampleCount: number;
+                };
+                name: string;
+                paused: boolean;
+                /** @enum {string} */
+                state: 'ok' | 'warning' | 'critical' | 'unobserved' | 'paused';
+                /** @enum {string} */
+                unit: 'articles' | 'observations';
+              }[];
+              nextCursor: string | null;
               policy: {
                 /** @constant */
                 alertRetentionDays: 90;
@@ -12873,32 +12924,11 @@ export interface operations {
                   min: 0;
                 };
               };
-              sources: {
-                available: boolean;
-                id: string;
-                issues: ('silent' | 'flood' | 'parse-errors' | 'duplicates' | 'implausible')[];
-                /** @enum {string} */
-                kind: 'rss' | 'api' | 'map';
-                metrics: {
-                  baselineHours: number;
-                  baselineItemsPerHour: number | null;
-                  duplicateRate: number | null;
-                  invalidItemRate: number | null;
-                  itemsLast3Hours: number;
-                  itemsLastHour: number;
-                  lastSuccessAt: (string & (unknown & unknown)) | null;
-                  latestItemAgeSeconds: number | null;
-                  latestItemAt: (string & (unknown & unknown)) | null;
-                  parseErrorRate: number | null;
-                  sampleCount: number;
-                };
-                name: string;
-                paused: boolean;
-                /** @enum {string} */
-                state: 'ok' | 'warning' | 'critical' | 'unobserved' | 'paused';
-                /** @enum {string} */
-                unit: 'articles' | 'observations';
-              }[];
+              selection: {
+                /** @constant */
+                kind: 'current-view';
+                size: number;
+              };
               stale: boolean;
               updatedAt: string & (unknown & unknown);
               windowHours: number;
@@ -14048,6 +14078,10 @@ export interface operations {
   getApiV1AdminDataSources: {
     parameters: {
       query?: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -14109,15 +14143,20 @@ export interface operations {
            *         "observedAt": null
            *       },
            *       "data": {
-           *         "sources": [],
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
-           *         "stale": false
+           *         "stale": false,
+           *         "items": [],
+           *         "nextCursor": null,
+           *         "selection": {
+           *           "kind": "current-view",
+           *           "size": 0
+           *         }
            *       }
            *     }
            */
           'application/vnd.hommik.v2+json': {
             data: {
-              sources: {
+              items: {
                 available: boolean;
                 configured: boolean;
                 errorRate24h: number | null;
@@ -14134,6 +14173,12 @@ export interface operations {
                 name: string;
                 storedItems: number | null;
               }[];
+              nextCursor: string | null;
+              selection: {
+                /** @constant */
+                kind: 'current-view';
+                size: number;
+              };
               stale: boolean;
               updatedAt: string & (unknown & unknown);
             };
@@ -14833,6 +14878,10 @@ export interface operations {
   getApiV1AdminDeviceReleases: {
     parameters: {
       query?: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -14893,15 +14942,20 @@ export interface operations {
            *         "observedAt": null
            *       },
            *       "data": {
-           *         "releases": [],
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
-           *         "stale": false
+           *         "stale": false,
+           *         "items": [],
+           *         "nextCursor": null,
+           *         "selection": {
+           *           "kind": "current-view",
+           *           "size": 0
+           *         }
            *       }
            *     }
            */
           'application/vnd.hommik.v2+json': {
             data: {
-              releases: {
+              items: {
                 active: boolean;
                 /** @enum {string} */
                 channel: 'stable' | 'beta';
@@ -14915,6 +14969,12 @@ export interface operations {
                 sizeBytes: number;
                 version: string;
               }[];
+              nextCursor: string | null;
+              selection: {
+                /** @constant */
+                kind: 'current-view';
+                size: number;
+              };
               /** @constant */
               stale: false;
               updatedAt: string & (unknown & unknown);
@@ -17220,6 +17280,10 @@ export interface operations {
   getApiV1AdminDevicesByIdLogRequests: {
     parameters: {
       query?: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -17281,15 +17345,20 @@ export interface operations {
            *         "observedAt": null
            *       },
            *       "data": {
-           *         "requests": [],
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
-           *         "stale": false
+           *         "stale": false,
+           *         "items": [],
+           *         "nextCursor": null,
+           *         "selection": {
+           *           "kind": "current-view",
+           *           "size": 0
+           *         }
            *       }
            *     }
            */
           'application/vnd.hommik.v2+json': {
             data: {
-              requests: {
+              items: {
                 completedAt: (string & (unknown & unknown)) | null;
                 consentId: string;
                 createdAt: string & (unknown & unknown);
@@ -17301,6 +17370,12 @@ export interface operations {
                 /** @enum {string} */
                 status: 'pending' | 'completed' | 'unavailable' | 'expired';
               }[];
+              nextCursor: string | null;
+              selection: {
+                /** @constant */
+                kind: 'current-view';
+                size: number;
+              };
               stale: boolean;
               updatedAt: string & (unknown & unknown);
             };
@@ -18031,6 +18106,10 @@ export interface operations {
   getApiV1AdminDevicesByIdLogRequestsByRequestId: {
     parameters: {
       query?: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -18138,15 +18217,20 @@ export interface operations {
            *           "expiresAt": "2026-12-04T05:30:00.000Z",
            *           "completedAt": null
            *         },
-           *         "records": [],
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
-           *         "stale": false
+           *         "stale": false,
+           *         "items": [],
+           *         "nextCursor": null,
+           *         "selection": {
+           *           "kind": "current-view",
+           *           "size": 0
+           *         }
            *       }
            *     }
            */
           'application/vnd.hommik.v2+json': {
             data: {
-              records: {
+              items: {
                 at: string & (unknown & unknown);
                 code: string | null;
                 /** @enum {string} */
@@ -18167,6 +18251,7 @@ export interface operations {
                 /** @enum {string} */
                 level: 'info' | 'warn' | 'error';
               }[];
+              nextCursor: string | null;
               request: {
                 completedAt: (string & (unknown & unknown)) | null;
                 consentId: string;
@@ -18178,6 +18263,11 @@ export interface operations {
                 reason: string | null;
                 /** @enum {string} */
                 status: 'pending' | 'completed' | 'unavailable' | 'expired';
+              };
+              selection: {
+                /** @constant */
+                kind: 'current-view';
+                size: number;
               };
               stale: boolean;
               updatedAt: string & (unknown & unknown);
@@ -22099,7 +22189,11 @@ export interface operations {
   getApiV1AdminFeatureFlags: {
     parameters: {
       query?: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
         environment?: string;
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         scopeId?: string;
         scopeType?: 'global' | 'org' | 'user' | 'device';
         /**
@@ -22161,15 +22255,20 @@ export interface operations {
            *         "observedAt": null
            *       },
            *       "data": {
-           *         "flags": [],
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
-           *         "stale": false
+           *         "stale": false,
+           *         "items": [],
+           *         "nextCursor": null,
+           *         "selection": {
+           *           "kind": "current-view",
+           *           "size": 0
+           *         }
            *       }
            *     }
            */
           'application/vnd.hommik.v2+json': {
             data: {
-              flags: {
+              items: {
                 createdAt: string & (unknown & unknown);
                 enabled: boolean;
                 environment: string;
@@ -22182,6 +22281,12 @@ export interface operations {
                 scopeType: 'global' | 'org' | 'user' | 'device';
                 updatedAt: string & (unknown & unknown);
               }[];
+              nextCursor: string | null;
+              selection: {
+                /** @constant */
+                kind: 'current-view';
+                size: number;
+              };
               stale: boolean;
               updatedAt: string & (unknown & unknown);
             };
@@ -25977,6 +26082,10 @@ export interface operations {
   getApiV1AdminFeeds: {
     parameters: {
       query?: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -26066,15 +26175,20 @@ export interface operations {
            *         "observedAt": null
            *       },
            *       "data": {
-           *         "feeds": [],
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
-           *         "stale": false
+           *         "stale": false,
+           *         "items": [],
+           *         "nextCursor": null,
+           *         "selection": {
+           *           "kind": "current-view",
+           *           "size": 0
+           *         }
            *       }
            *     }
            */
           'application/vnd.hommik.v2+json': {
             data: {
-              feeds: {
+              items: {
                 active: boolean;
                 /** @enum {string} */
                 category:
@@ -26119,6 +26233,12 @@ export interface operations {
                 region: 'ee' | 'world';
                 upstreamNewestAt: (string & (unknown & unknown)) | null;
               }[];
+              nextCursor: string | null;
+              selection: {
+                /** @constant */
+                kind: 'current-view';
+                size: number;
+              };
               stale: boolean;
               updatedAt: string & (unknown & unknown);
             };
@@ -26428,6 +26548,12 @@ export interface operations {
   getApiV1AdminForecast: {
     parameters: {
       query?: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        collection?: 'sources' | 'datasets' | 'models' | 'runs';
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -26513,10 +26639,38 @@ export interface operations {
            *         "observedAt": null
            *       },
            *       "data": {
-           *         "sources": [],
-           *         "datasets": [],
-           *         "models": [],
-           *         "runs": [],
+           *         "sources": {
+           *           "items": [],
+           *           "nextCursor": null,
+           *           "selection": {
+           *             "kind": "current-view",
+           *             "size": 0
+           *           }
+           *         },
+           *         "datasets": {
+           *           "items": [],
+           *           "nextCursor": null,
+           *           "selection": {
+           *             "kind": "current-view",
+           *             "size": 0
+           *           }
+           *         },
+           *         "models": {
+           *           "items": [],
+           *           "nextCursor": null,
+           *           "selection": {
+           *             "kind": "current-view",
+           *             "size": 0
+           *           }
+           *         },
+           *         "runs": {
+           *           "items": [],
+           *           "nextCursor": null,
+           *           "selection": {
+           *             "kind": "current-view",
+           *             "size": 0
+           *           }
+           *         },
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
            *         "stale": false
            *       }
@@ -26525,41 +26679,73 @@ export interface operations {
           'application/vnd.hommik.v2+json': {
             data: {
               datasets: {
-                area: string;
-                from: (string & (unknown & unknown)) | null;
-                kind: string;
-                rows: number;
-                to: (string & (unknown & unknown)) | null;
-              }[];
+                items: {
+                  area: string;
+                  from: (string & (unknown & unknown)) | null;
+                  kind: string;
+                  rows: number;
+                  to: (string & (unknown & unknown)) | null;
+                }[];
+                nextCursor: string | null;
+                selection: {
+                  /** @constant */
+                  kind: 'current-view';
+                  size: number;
+                };
+              };
               models: {
-                createdAt: string & (unknown & unknown);
-                reason: string | null;
-                /** @enum {string} */
-                status: 'candidate' | 'active' | 'rejected' | 'retired';
-                trainedThrough: (string & (unknown & unknown)) | null;
-                version: string;
-              }[];
+                items: {
+                  createdAt: string & (unknown & unknown);
+                  reason: string | null;
+                  /** @enum {string} */
+                  status: 'candidate' | 'active' | 'rejected' | 'retired';
+                  trainedThrough: (string & (unknown & unknown)) | null;
+                  version: string;
+                }[];
+                nextCursor: string | null;
+                selection: {
+                  /** @constant */
+                  kind: 'current-view';
+                  size: number;
+                };
+              };
               runs: {
-                error: string | null;
-                finishedAt: (string & (unknown & unknown)) | null;
-                id: string;
-                kind: string;
-                startedAt: string & (unknown & unknown);
-                status: string;
-              }[];
+                items: {
+                  error: string | null;
+                  finishedAt: (string & (unknown & unknown)) | null;
+                  id: string;
+                  kind: string;
+                  startedAt: string & (unknown & unknown);
+                  status: string;
+                }[];
+                nextCursor: string | null;
+                selection: {
+                  /** @constant */
+                  kind: 'current-view';
+                  size: number;
+                };
+              };
               sources: {
-                attribution: string;
-                available: boolean;
-                configured: boolean;
-                gaps: string[];
-                id: string;
-                lastAttemptAt: (string & (unknown & unknown)) | null;
-                lastError: string | null;
-                lastSuccessAt: (string & (unknown & unknown)) | null;
-                /** Format: uri */
-                licenseUrl: string;
-                name: string;
-              }[];
+                items: {
+                  attribution: string;
+                  available: boolean;
+                  configured: boolean;
+                  gaps: string[];
+                  id: string;
+                  lastAttemptAt: (string & (unknown & unknown)) | null;
+                  lastError: string | null;
+                  lastSuccessAt: (string & (unknown & unknown)) | null;
+                  /** Format: uri */
+                  licenseUrl: string;
+                  name: string;
+                }[];
+                nextCursor: string | null;
+                selection: {
+                  /** @constant */
+                  kind: 'current-view';
+                  size: number;
+                };
+              };
               stale: boolean;
               updatedAt: string & (unknown & unknown);
             };
@@ -35229,6 +35415,10 @@ export interface operations {
   getApiV1BalticIncidents: {
     parameters: {
       query?: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -35294,17 +35484,22 @@ export interface operations {
            *         "observedAt": null
            *       },
            *       "data": {
-           *         "incidents": [],
            *         "available": false,
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
-           *         "stale": false
+           *         "stale": false,
+           *         "items": [],
+           *         "nextCursor": null,
+           *         "selection": {
+           *           "kind": "current-view",
+           *           "size": 0
+           *         }
            *       }
            *     }
            */
           'application/vnd.hommik.v2+json': {
             data: {
               available: boolean;
-              incidents: {
+              items: {
                 articleIds: string[];
                 assetIds: string[];
                 endedAt: (string & (unknown & unknown)) | null;
@@ -35322,6 +35517,12 @@ export interface operations {
                 status: 'historical' | 'reported';
                 title: string;
               }[];
+              nextCursor: string | null;
+              selection: {
+                /** @constant */
+                kind: 'current-view';
+                size: number;
+              };
               stale: boolean;
               updatedAt: string & (unknown & unknown);
             };
@@ -35631,6 +35832,10 @@ export interface operations {
   getApiV1BalticInterconnectors: {
     parameters: {
       query?: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -35698,19 +35903,24 @@ export interface operations {
            *         "observedAt": null
            *       },
            *       "data": {
-           *         "interconnectors": [],
            *         "source": "example",
            *         "sourceUrl": "example",
            *         "available": false,
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
-           *         "stale": false
+           *         "stale": false,
+           *         "items": [],
+           *         "nextCursor": null,
+           *         "selection": {
+           *           "kind": "current-view",
+           *           "size": 0
+           *         }
            *       }
            *     }
            */
           'application/vnd.hommik.v2+json': {
             data: {
               available: boolean;
-              interconnectors: {
+              items: {
                 available: boolean;
                 capacityExportMw: number | null;
                 capacityImportMw: number | null;
@@ -35727,6 +35937,12 @@ export interface operations {
                 /** @enum {string} */
                 to: 'FI' | 'LV';
               }[];
+              nextCursor: string | null;
+              selection: {
+                /** @constant */
+                kind: 'current-view';
+                size: number;
+              };
               source: string;
               sourceUrl: string;
               stale: boolean;
@@ -36443,7 +36659,11 @@ export interface operations {
   getApiV1CalendarHolidays: {
     parameters: {
       query?: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
         language?: 'et' | 'en' | 'ru';
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -36503,22 +36723,33 @@ export interface operations {
            *       },
            *       "data": {
            *         "year": 0,
-           *         "holidays": [],
            *         "sourceUrl": "example",
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
-           *         "stale": false
+           *         "stale": false,
+           *         "items": [],
+           *         "nextCursor": null,
+           *         "selection": {
+           *           "kind": "current-view",
+           *           "size": 0
+           *         }
            *       }
            *     }
            */
           'application/vnd.hommik.v2+json': {
             data: {
-              holidays: {
+              items: {
                 date: string & (unknown & unknown);
                 name: string;
                 name_en: string;
                 name_et: string;
                 name_ru: string;
               }[];
+              nextCursor: string | null;
+              selection: {
+                /** @constant */
+                kind: 'current-view';
+                size: number;
+              };
               sourceUrl: string;
               /** @constant */
               stale: false;
@@ -36831,8 +37062,12 @@ export interface operations {
   getApiV1CalendarToday: {
     parameters: {
       query?: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
         date?: string;
         language?: 'et' | 'en' | 'ru';
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -36903,7 +37138,6 @@ export interface operations {
            *       "data": {
            *         "date": "2026-12-04",
            *         "names": [],
-           *         "holidays": [],
            *         "nextHoliday": {
            *           "date": "2026-12-04",
            *           "name": "example",
@@ -36911,7 +37145,13 @@ export interface operations {
            *         },
            *         "daysUntilNextHoliday": 0,
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
-           *         "stale": false
+           *         "stale": false,
+           *         "items": [],
+           *         "nextCursor": null,
+           *         "selection": {
+           *           "kind": "current-view",
+           *           "size": 0
+           *         }
            *       }
            *     }
            */
@@ -36919,16 +37159,22 @@ export interface operations {
             data: {
               date: string & (unknown & unknown);
               daysUntilNextHoliday: number;
-              holidays: {
+              items: {
                 date: string & (unknown & unknown);
                 name: string;
                 nameEn: string;
               }[];
               names: string[];
+              nextCursor: string | null;
               nextHoliday: {
                 date: string & (unknown & unknown);
                 name: string;
                 nameEn: string;
+              };
+              selection: {
+                /** @constant */
+                kind: 'current-view';
+                size: number;
               };
               stale: boolean;
               updatedAt: string & (unknown & unknown);
@@ -37239,6 +37485,12 @@ export interface operations {
   getApiV1CatalogEnergy: {
     parameters: {
       query?: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        collection?: 'operators' | 'components';
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -37361,8 +37613,22 @@ export interface operations {
            *         "observedAt": null
            *       },
            *       "data": {
-           *         "operators": [],
-           *         "components": [],
+           *         "operators": {
+           *           "items": [],
+           *           "nextCursor": null,
+           *           "selection": {
+           *             "kind": "current-view",
+           *             "size": 0
+           *           }
+           *         },
+           *         "components": {
+           *           "items": [],
+           *           "nextCursor": null,
+           *           "selection": {
+           *             "kind": "current-view",
+           *             "size": 0
+           *           }
+           *         },
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
            *         "stale": false
            *       }
@@ -37370,20 +37636,85 @@ export interface operations {
            */
           'application/vnd.hommik.v2+json': {
             data: {
-              components: (
-                | {
-                    /** @enum {string} */
-                    code: 'renewable' | 'supplySecurity' | 'balancing' | 'excise' | 'vat';
-                    id: string;
-                    name_en: string;
-                    name_et: string;
+              components: {
+                items: (
+                  | {
+                      /** @enum {string} */
+                      code: 'renewable' | 'supplySecurity' | 'balancing' | 'excise' | 'vat';
+                      id: string;
+                      name_en: string;
+                      name_et: string;
+                      /** Format: uri */
+                      sourceUrl: string;
+                      /** @constant */
+                      unit: 'c/kWh';
+                      validFrom: string & (unknown & unknown);
+                      validTo: (string & (unknown & unknown)) | null;
+                      value: {
+                        amount: number;
+                        /** @constant */
+                        currency: 'EUR';
+                        /** @constant */
+                        incVat: false;
+                        /** @constant */
+                        unit: 'c/kWh';
+                      };
+                    }
+                  | {
+                      /** @enum {string} */
+                      code: 'renewable' | 'supplySecurity' | 'balancing' | 'excise' | 'vat';
+                      id: string;
+                      name_en: string;
+                      name_et: string;
+                      /** Format: uri */
+                      sourceUrl: string;
+                      /** @constant */
+                      unit: '€/month';
+                      validFrom: string & (unknown & unknown);
+                      validTo: (string & (unknown & unknown)) | null;
+                      value: {
+                        amount: number;
+                        /** @constant */
+                        currency: 'EUR';
+                        /** @constant */
+                        incVat: false;
+                        /** @constant */
+                        unit: 'month';
+                      };
+                    }
+                  | {
+                      /** @enum {string} */
+                      code: 'renewable' | 'supplySecurity' | 'balancing' | 'excise' | 'vat';
+                      id: string;
+                      name_en: string;
+                      name_et: string;
+                      /** Format: uri */
+                      sourceUrl: string;
+                      /** @constant */
+                      unit: '%';
+                      validFrom: string & (unknown & unknown);
+                      validTo: (string & (unknown & unknown)) | null;
+                      value: number;
+                    }
+                )[];
+                nextCursor: string | null;
+                selection: {
+                  /** @constant */
+                  kind: 'current-view';
+                  size: number;
+                };
+              };
+              operators: {
+                items: {
+                  billHint_en: string;
+                  billHint_et: string;
+                  billHint_ru: string;
+                  id: string;
+                  name: string;
+                  packages: {
                     /** Format: uri */
-                    sourceUrl: string;
-                    /** @constant */
-                    unit: 'c/kWh';
-                    validFrom: string & (unknown & unknown);
-                    validTo: (string & (unknown & unknown)) | null;
-                    value: {
+                    approvedSourceUrl: string;
+                    dayRate: {
                       amount: number;
                       /** @constant */
                       currency: 'EUR';
@@ -37392,153 +37723,104 @@ export interface operations {
                       /** @constant */
                       unit: 'c/kWh';
                     };
-                  }
-                | {
-                    /** @enum {string} */
-                    code: 'renewable' | 'supplySecurity' | 'balancing' | 'excise' | 'vat';
                     id: string;
-                    name_en: string;
-                    name_et: string;
+                    monthlyFee: {
+                      fixed: {
+                        amount: number;
+                        /** @constant */
+                        currency: 'EUR';
+                        /** @constant */
+                        incVat: false;
+                        /** @constant */
+                        unit: 'month';
+                      };
+                      fromAmps: number;
+                      perAmp: {
+                        amount: number;
+                        /** @constant */
+                        currency: 'EUR';
+                        /** @constant */
+                        incVat: false;
+                        /** @constant */
+                        unit: 'A·month';
+                      };
+                      phaseCount: 1 | 3;
+                      toAmps: number;
+                    }[];
+                    nightRate: {
+                      amount: number;
+                      /** @constant */
+                      currency: 'EUR';
+                      /** @constant */
+                      incVat: false;
+                      /** @constant */
+                      unit: 'c/kWh';
+                    };
+                    operator: string;
+                    operatorName: string;
+                    package: string;
+                    packageName: string;
+                    peakRate: {
+                      amount: number;
+                      /** @constant */
+                      currency: 'EUR';
+                      /** @constant */
+                      incVat: false;
+                      /** @constant */
+                      unit: 'c/kWh';
+                    } | null;
+                    rules: {
+                      day: {
+                        /** @enum {string} */
+                        clock: 'local' | 'standard';
+                        from: string;
+                        holidays: boolean;
+                        months: number[];
+                        to: string;
+                        weekdays: number[];
+                      }[];
+                      peak: {
+                        /** @enum {string} */
+                        clock: 'local' | 'standard';
+                        from: string;
+                        holidays: boolean;
+                        months: number[];
+                        to: string;
+                        weekdays: number[];
+                      }[];
+                      timezone: string;
+                      weekendPeak: {
+                        /** @enum {string} */
+                        clock: 'local' | 'standard';
+                        from: string;
+                        holidays: boolean;
+                        months: number[];
+                        to: string;
+                        weekdays: number[];
+                      }[];
+                    };
                     /** Format: uri */
                     sourceUrl: string;
-                    /** @constant */
-                    unit: '€/month';
                     validFrom: string & (unknown & unknown);
                     validTo: (string & (unknown & unknown)) | null;
-                    value: {
+                    weekendPeakRate: {
                       amount: number;
                       /** @constant */
                       currency: 'EUR';
                       /** @constant */
                       incVat: false;
                       /** @constant */
-                      unit: 'month';
-                    };
-                  }
-                | {
-                    /** @enum {string} */
-                    code: 'renewable' | 'supplySecurity' | 'balancing' | 'excise' | 'vat';
-                    id: string;
-                    name_en: string;
-                    name_et: string;
-                    /** Format: uri */
-                    sourceUrl: string;
-                    /** @constant */
-                    unit: '%';
-                    validFrom: string & (unknown & unknown);
-                    validTo: (string & (unknown & unknown)) | null;
-                    value: number;
-                  }
-              )[];
-              operators: {
-                billHint_en: string;
-                billHint_et: string;
-                billHint_ru: string;
-                id: string;
-                name: string;
-                packages: {
-                  /** Format: uri */
-                  approvedSourceUrl: string;
-                  dayRate: {
-                    amount: number;
-                    /** @constant */
-                    currency: 'EUR';
-                    /** @constant */
-                    incVat: false;
-                    /** @constant */
-                    unit: 'c/kWh';
-                  };
-                  id: string;
-                  monthlyFee: {
-                    fixed: {
-                      amount: number;
-                      /** @constant */
-                      currency: 'EUR';
-                      /** @constant */
-                      incVat: false;
-                      /** @constant */
-                      unit: 'month';
-                    };
-                    fromAmps: number;
-                    perAmp: {
-                      amount: number;
-                      /** @constant */
-                      currency: 'EUR';
-                      /** @constant */
-                      incVat: false;
-                      /** @constant */
-                      unit: 'A·month';
-                    };
-                    phaseCount: 1 | 3;
-                    toAmps: number;
+                      unit: 'c/kWh';
+                    } | null;
                   }[];
-                  nightRate: {
-                    amount: number;
-                    /** @constant */
-                    currency: 'EUR';
-                    /** @constant */
-                    incVat: false;
-                    /** @constant */
-                    unit: 'c/kWh';
-                  };
-                  operator: string;
-                  operatorName: string;
-                  package: string;
-                  packageName: string;
-                  peakRate: {
-                    amount: number;
-                    /** @constant */
-                    currency: 'EUR';
-                    /** @constant */
-                    incVat: false;
-                    /** @constant */
-                    unit: 'c/kWh';
-                  } | null;
-                  rules: {
-                    day: {
-                      /** @enum {string} */
-                      clock: 'local' | 'standard';
-                      from: string;
-                      holidays: boolean;
-                      months: number[];
-                      to: string;
-                      weekdays: number[];
-                    }[];
-                    peak: {
-                      /** @enum {string} */
-                      clock: 'local' | 'standard';
-                      from: string;
-                      holidays: boolean;
-                      months: number[];
-                      to: string;
-                      weekdays: number[];
-                    }[];
-                    timezone: string;
-                    weekendPeak: {
-                      /** @enum {string} */
-                      clock: 'local' | 'standard';
-                      from: string;
-                      holidays: boolean;
-                      months: number[];
-                      to: string;
-                      weekdays: number[];
-                    }[];
-                  };
-                  /** Format: uri */
-                  sourceUrl: string;
-                  validFrom: string & (unknown & unknown);
-                  validTo: (string & (unknown & unknown)) | null;
-                  weekendPeakRate: {
-                    amount: number;
-                    /** @constant */
-                    currency: 'EUR';
-                    /** @constant */
-                    incVat: false;
-                    /** @constant */
-                    unit: 'c/kWh';
-                  } | null;
                 }[];
-              }[];
+                nextCursor: string | null;
+                selection: {
+                  /** @constant */
+                  kind: 'current-view';
+                  size: number;
+                };
+              };
               stale: boolean;
               updatedAt: string & (unknown & unknown);
             };
@@ -37848,6 +38130,10 @@ export interface operations {
   getApiV1CatalogFeatures: {
     parameters: {
       query?: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -38022,15 +38308,20 @@ export interface operations {
            *             "data": null
            *           }
            *         },
-           *         "features": [],
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
-           *         "stale": false
+           *         "stale": false,
+           *         "items": [],
+           *         "nextCursor": null,
+           *         "selection": {
+           *           "kind": "current-view",
+           *           "size": 0
+           *         }
            *       }
            *     }
            */
           'application/vnd.hommik.v2+json': {
             data: {
-              features: {
+              items: {
                 description_en: string;
                 description_et: string;
                 description_ru: string;
@@ -38052,6 +38343,7 @@ export interface operations {
                 requirements: string[];
                 sample: unknown | null;
               }[];
+              nextCursor: string | null;
               sections: {
                 [key: string]:
                   | {
@@ -38075,6 +38367,11 @@ export interface operations {
                       /** @constant */
                       status: 'error';
                     };
+              };
+              selection: {
+                /** @constant */
+                kind: 'current-view';
+                size: number;
               };
               stale: boolean;
               updatedAt: string & (unknown & unknown);
@@ -38759,6 +39056,12 @@ export interface operations {
   getApiV1CatalogMap: {
     parameters: {
       query?: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        collection?: 'layers' | 'presets';
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -38851,8 +39154,22 @@ export interface operations {
            *         "observedAt": null
            *       },
            *       "data": {
-           *         "layers": [],
-           *         "presets": [],
+           *         "layers": {
+           *           "items": [],
+           *           "nextCursor": null,
+           *           "selection": {
+           *             "kind": "current-view",
+           *             "size": 0
+           *           }
+           *         },
+           *         "presets": {
+           *           "items": [],
+           *           "nextCursor": null,
+           *           "selection": {
+           *             "kind": "current-view",
+           *             "size": 0
+           *           }
+           *         },
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
            *         "stale": false
            *       }
@@ -38861,52 +39178,68 @@ export interface operations {
           'application/vnd.hommik.v2+json': {
             data: {
               layers: {
-                attribution: string;
-                available: boolean;
-                category: string;
-                /** @enum {string} */
-                id:
-                  | 'earthquakes'
-                  | 'natural'
-                  | 'disasters'
-                  | 'wildfires'
-                  | 'news-events'
-                  | 'conflict'
-                  | 'weather-alerts'
-                  | 'flights'
-                  | 'ships'
-                  | 'cables'
-                  | 'energy';
-                name_en: string;
-                name_et: string;
-                name_ru: string;
-                reason: string | null;
-                sourceIds: string[];
-                unavailableReasons: {
+                items: {
+                  attribution: string;
+                  available: boolean;
+                  category: string;
                   /** @enum {string} */
-                  code:
-                    | 'KEY_NOT_CONFIGURED'
-                    | 'LICENSE_REQUIRED'
-                    | 'NOT_FETCHED'
-                    | 'UPSTREAM_FAILED'
-                    | 'SOURCE_NOT_SELECTED'
-                    | 'FEATURE_DISABLED'
-                    | 'FEATURE_FLAGS_UNAVAILABLE';
-                  message_en: string;
-                  message_et: string;
-                  message_ru: string;
-                  sourceId: string;
+                  id:
+                    | 'earthquakes'
+                    | 'natural'
+                    | 'disasters'
+                    | 'wildfires'
+                    | 'news-events'
+                    | 'conflict'
+                    | 'weather-alerts'
+                    | 'flights'
+                    | 'ships'
+                    | 'cables'
+                    | 'energy';
+                  name_en: string;
+                  name_et: string;
+                  name_ru: string;
+                  reason: string | null;
+                  sourceIds: string[];
+                  unavailableReasons: {
+                    /** @enum {string} */
+                    code:
+                      | 'KEY_NOT_CONFIGURED'
+                      | 'LICENSE_REQUIRED'
+                      | 'NOT_FETCHED'
+                      | 'UPSTREAM_FAILED'
+                      | 'SOURCE_NOT_SELECTED'
+                      | 'FEATURE_DISABLED'
+                      | 'FEATURE_FLAGS_UNAVAILABLE';
+                    message_en: string;
+                    message_et: string;
+                    message_ru: string;
+                    sourceId: string;
+                  }[];
+                  updateInterval: number;
                 }[];
-                updateInterval: number;
-              }[];
+                nextCursor: string | null;
+                selection: {
+                  /** @constant */
+                  kind: 'current-view';
+                  size: number;
+                };
+              };
               presets: {
-                bbox: [number, number, number, number];
-                id: string;
-                name_en: string;
-                name_et: string;
-                name_ru: string;
-                zoom: number;
-              }[];
+                items: {
+                  bbox: [number, number, number, number];
+                  id: string;
+                  name_en: string;
+                  name_et: string;
+                  name_ru: string;
+                  zoom: number;
+                }[];
+                nextCursor: string | null;
+                selection: {
+                  /** @constant */
+                  kind: 'current-view';
+                  size: number;
+                };
+              };
               stale: boolean;
               updatedAt: string & (unknown & unknown);
             };
@@ -39597,6 +39930,12 @@ export interface operations {
   getApiV1CatalogNews: {
     parameters: {
       query?: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        collection?: 'categories' | 'sources' | 'suggestedMutedTopics';
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -39664,9 +40003,30 @@ export interface operations {
            *         "observedAt": null
            *       },
            *       "data": {
-           *         "categories": [],
-           *         "sources": [],
-           *         "suggestedMutedTopics": [],
+           *         "categories": {
+           *           "items": [],
+           *           "nextCursor": null,
+           *           "selection": {
+           *             "kind": "current-view",
+           *             "size": 0
+           *           }
+           *         },
+           *         "sources": {
+           *           "items": [],
+           *           "nextCursor": null,
+           *           "selection": {
+           *             "kind": "current-view",
+           *             "size": 0
+           *           }
+           *         },
+           *         "suggestedMutedTopics": {
+           *           "items": [],
+           *           "nextCursor": null,
+           *           "selection": {
+           *             "kind": "current-view",
+           *             "size": 0
+           *           }
+           *         },
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
            *         "stale": false
            *       }
@@ -39675,27 +40035,51 @@ export interface operations {
           'application/vnd.hommik.v2+json': {
             data: {
               categories: {
-                id: string;
-                name_en: string;
-                name_et: string;
-                name_ru: string;
-              }[];
+                items: {
+                  id: string;
+                  name_en: string;
+                  name_et: string;
+                  name_ru: string;
+                }[];
+                nextCursor: string | null;
+                selection: {
+                  /** @constant */
+                  kind: 'current-view';
+                  size: number;
+                };
+              };
               sources: {
-                articlesPerDay: number;
-                id: string;
-                initials: string;
-                /** @enum {string} */
-                language: 'et' | 'en' | 'ru';
-                logoUrl: string | null;
-                name: string;
-                /** @enum {string} */
-                region: 'ee' | 'world';
-              }[];
+                items: {
+                  articlesPerDay: number;
+                  id: string;
+                  initials: string;
+                  /** @enum {string} */
+                  language: 'et' | 'en' | 'ru';
+                  logoUrl: string | null;
+                  name: string;
+                  /** @enum {string} */
+                  region: 'ee' | 'world';
+                }[];
+                nextCursor: string | null;
+                selection: {
+                  /** @constant */
+                  kind: 'current-view';
+                  size: number;
+                };
+              };
               stale: boolean;
               suggestedMutedTopics: {
-                count: number;
-                keyword: string;
-              }[];
+                items: {
+                  count: number;
+                  keyword: string;
+                }[];
+                nextCursor: string | null;
+                selection: {
+                  /** @constant */
+                  kind: 'current-view';
+                  size: number;
+                };
+              };
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
@@ -40004,6 +40388,10 @@ export interface operations {
   getApiV1Chokepoints: {
     parameters: {
       query?: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -40092,17 +40480,22 @@ export interface operations {
            *         "observedAt": null
            *       },
            *       "data": {
-           *         "chokepoints": [],
            *         "available": false,
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
-           *         "stale": false
+           *         "stale": false,
+           *         "items": [],
+           *         "nextCursor": null,
+           *         "selection": {
+           *           "kind": "current-view",
+           *           "size": 0
+           *         }
            *       }
            *     }
            */
           'application/vnd.hommik.v2+json': {
             data: {
               available: boolean;
-              chokepoints: {
+              items: {
                 average7d: number | null;
                 complete7d: boolean;
                 currentVesselCount: number;
@@ -40143,6 +40536,12 @@ export interface operations {
                 observedHours: number;
                 updatedAt: string & (unknown & unknown);
               }[];
+              nextCursor: string | null;
+              selection: {
+                /** @constant */
+                kind: 'current-view';
+                size: number;
+              };
               stale: boolean;
               updatedAt: string & (unknown & unknown);
             };
@@ -41219,7 +41618,11 @@ export interface operations {
   getApiV1CountriesByIso2: {
     parameters: {
       query?: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
         language?: 'et' | 'en' | 'ru';
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -41955,7 +42358,6 @@ export interface operations {
            *           "updatedAt": "2026-12-04T05:30:00.000Z",
            *           "stale": false
            *         },
-           *         "events": [],
            *         "layers": {
            *           "type": "FeatureCollection",
            *           "features": [],
@@ -42001,7 +42403,13 @@ export interface operations {
            *         },
            *         "available": false,
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
-           *         "stale": false
+           *         "stale": false,
+           *         "items": [],
+           *         "nextCursor": null,
+           *         "selection": {
+           *           "kind": "current-view",
+           *           "size": 0
+           *         }
            *       }
            *     }
            */
@@ -42045,7 +42453,44 @@ export interface operations {
                   url: string | null;
                 };
               };
-              events: {
+              exchangeRate: {
+                available: boolean;
+                /** @constant */
+                base: 'EUR';
+                code: string | null;
+                date: (string & (unknown & unknown)) | null;
+                rate: number | null;
+                source: string;
+                stale: boolean;
+                updatedAt: string & (unknown & unknown);
+              };
+              indicators: {
+                available: boolean;
+                items: {
+                  id: string;
+                  name: string;
+                  unit: string;
+                  values: {
+                    value:
+                      | (number | null)
+                      | ({
+                          amount: number;
+                          currency: string | null;
+                          /** @constant */
+                          incVat: null;
+                          /** @constant */
+                          unit: 'currency';
+                        } | null);
+                    year: number;
+                  }[];
+                }[];
+                source: string;
+                sourceUrl: string;
+                stale: boolean;
+                updatedAt: string & (unknown & unknown);
+              };
+              iso2: string;
+              items: {
                 articles: {
                   /** @enum {string} */
                   category:
@@ -42112,43 +42557,6 @@ export interface operations {
                 title: string;
                 updatedAt: string & (unknown & unknown);
               }[];
-              exchangeRate: {
-                available: boolean;
-                /** @constant */
-                base: 'EUR';
-                code: string | null;
-                date: (string & (unknown & unknown)) | null;
-                rate: number | null;
-                source: string;
-                stale: boolean;
-                updatedAt: string & (unknown & unknown);
-              };
-              indicators: {
-                available: boolean;
-                items: {
-                  id: string;
-                  name: string;
-                  unit: string;
-                  values: {
-                    value:
-                      | (number | null)
-                      | ({
-                          amount: number;
-                          currency: string | null;
-                          /** @constant */
-                          incVat: null;
-                          /** @constant */
-                          unit: 'currency';
-                        } | null);
-                    year: number;
-                  }[];
-                }[];
-                source: string;
-                sourceUrl: string;
-                stale: boolean;
-                updatedAt: string & (unknown & unknown);
-              };
-              iso2: string;
               /** @enum {string} */
               language: 'et' | 'en' | 'ru';
               layers: {
@@ -42275,6 +42683,7 @@ export interface operations {
               name_en: string;
               name_et: string;
               name_ru: string;
+              nextCursor: string | null;
               profile: {
                 available: boolean;
                 capital: string | null;
@@ -42470,6 +42879,11 @@ export interface operations {
                       /** @constant */
                       status: 'error';
                     };
+              };
+              selection: {
+                /** @constant */
+                kind: 'current-view';
+                size: number;
               };
               stale: boolean;
               updatedAt: string & (unknown & unknown);
@@ -42795,9 +43209,15 @@ export interface operations {
   getApiV1CountriesByIso2Timeline: {
     parameters: {
       query?: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        collection?: 'events' | 'news';
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
         from?: string;
         language?: 'et' | 'en' | 'ru';
         limit?: number;
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         to?: string;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
@@ -42985,8 +43405,22 @@ export interface operations {
            *         "language": "et",
            *         "from": "2026-12-04T05:30:00.000Z",
            *         "to": "2026-12-04T06:30:00.000Z",
-           *         "events": [],
-           *         "news": [],
+           *         "events": {
+           *           "items": [],
+           *           "nextCursor": null,
+           *           "selection": {
+           *             "kind": "current-view",
+           *             "size": 0
+           *           }
+           *         },
+           *         "news": {
+           *           "items": [],
+           *           "nextCursor": null,
+           *           "selection": {
+           *             "kind": "current-view",
+           *             "size": 0
+           *           }
+           *         },
            *         "truncated": false,
            *         "available": false,
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
@@ -42998,7 +43432,86 @@ export interface operations {
             data: {
               available: boolean;
               events: {
-                articles: {
+                items: {
+                  articles: {
+                    /** @enum {string} */
+                    category:
+                      | 'economy'
+                      | 'tech'
+                      | 'science'
+                      | 'health'
+                      | 'crime'
+                      | 'accident'
+                      | 'climate'
+                      | 'culture'
+                      | 'sport'
+                      | 'politics'
+                      | 'elections'
+                      | 'conflict'
+                      | 'muu';
+                    countries: {
+                      confidence: number;
+                      iso2: string;
+                    }[];
+                    id: string;
+                    imageUrl: string | null;
+                    location: {
+                      lat: number;
+                      lon: number;
+                      name: string;
+                    } | null;
+                    mentionedCountries: {
+                      confidence: number;
+                      iso2: string;
+                    }[];
+                    /** @constant */
+                    official?: true;
+                    primaryCountry: string | null;
+                    publishedAt: string & (unknown & unknown);
+                    publishedAtEstimated: boolean;
+                    /** @enum {string} */
+                    region: 'ee' | 'world';
+                    saved: boolean;
+                    source: string;
+                    sourceName: string;
+                    storyId: string | null;
+                    summary: string;
+                    title: string;
+                    topic: string | null;
+                    /** Format: uri */
+                    url: string;
+                  }[];
+                  category: string;
+                  countries: {
+                    confidence: number;
+                    iso2: string;
+                  }[];
+                  id: string;
+                  importance: number;
+                  isBreaking: boolean;
+                  location: {
+                    lat: number;
+                    lon: number;
+                    name: string;
+                  };
+                  outletCount: number;
+                  startedAt: string & (unknown & unknown);
+                  title: string;
+                  updatedAt: string & (unknown & unknown);
+                }[];
+                nextCursor: string | null;
+                selection: {
+                  /** @constant */
+                  kind: 'current-view';
+                  size: number;
+                };
+              };
+              from: string & (unknown & unknown);
+              iso2: string;
+              /** @enum {string} */
+              language: 'et' | 'en' | 'ru';
+              news: {
+                items: {
                   /** @enum {string} */
                   category:
                     | 'economy'
@@ -43046,76 +43559,13 @@ export interface operations {
                   /** Format: uri */
                   url: string;
                 }[];
-                category: string;
-                countries: {
-                  confidence: number;
-                  iso2: string;
-                }[];
-                id: string;
-                importance: number;
-                isBreaking: boolean;
-                location: {
-                  lat: number;
-                  lon: number;
-                  name: string;
+                nextCursor: string | null;
+                selection: {
+                  /** @constant */
+                  kind: 'current-view';
+                  size: number;
                 };
-                outletCount: number;
-                startedAt: string & (unknown & unknown);
-                title: string;
-                updatedAt: string & (unknown & unknown);
-              }[];
-              from: string & (unknown & unknown);
-              iso2: string;
-              /** @enum {string} */
-              language: 'et' | 'en' | 'ru';
-              news: {
-                /** @enum {string} */
-                category:
-                  | 'economy'
-                  | 'tech'
-                  | 'science'
-                  | 'health'
-                  | 'crime'
-                  | 'accident'
-                  | 'climate'
-                  | 'culture'
-                  | 'sport'
-                  | 'politics'
-                  | 'elections'
-                  | 'conflict'
-                  | 'muu';
-                countries: {
-                  confidence: number;
-                  iso2: string;
-                }[];
-                id: string;
-                imageUrl: string | null;
-                location: {
-                  lat: number;
-                  lon: number;
-                  name: string;
-                } | null;
-                mentionedCountries: {
-                  confidence: number;
-                  iso2: string;
-                }[];
-                /** @constant */
-                official?: true;
-                primaryCountry: string | null;
-                publishedAt: string & (unknown & unknown);
-                publishedAtEstimated: boolean;
-                /** @enum {string} */
-                region: 'ee' | 'world';
-                saved: boolean;
-                source: string;
-                sourceName: string;
-                storyId: string | null;
-                summary: string;
-                title: string;
-                topic: string | null;
-                /** Format: uri */
-                url: string;
-              }[];
+              };
               stale: boolean;
               to: string & (unknown & unknown);
               truncated: boolean;
@@ -43427,6 +43877,10 @@ export interface operations {
   getApiV1Currency: {
     parameters: {
       query?: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -43483,10 +43937,15 @@ export interface operations {
            *       },
            *       "data": {
            *         "base": "EUR",
-           *         "rates": [],
            *         "date": "2026-12-04",
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
-           *         "stale": false
+           *         "stale": false,
+           *         "items": [],
+           *         "nextCursor": null,
+           *         "selection": {
+           *           "kind": "current-view",
+           *           "size": 0
+           *         }
            *       }
            *     }
            */
@@ -43495,11 +43954,17 @@ export interface operations {
               /** @constant */
               base: 'EUR';
               date: string & (unknown & unknown);
-              rates: {
+              items: {
                 changePct: number;
                 code: string;
                 rate: number;
               }[];
+              nextCursor: string | null;
+              selection: {
+                /** @constant */
+                kind: 'current-view';
+                size: number;
+              };
               stale: boolean;
               updatedAt: string & (unknown & unknown);
             };
@@ -45339,6 +45804,10 @@ export interface operations {
   getApiV1DevicesByIdActions: {
     parameters: {
       query?: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -45396,21 +45865,32 @@ export interface operations {
            *         "observedAt": null
            *       },
            *       "data": {
-           *         "actions": [],
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
-           *         "stale": false
+           *         "stale": false,
+           *         "items": [],
+           *         "nextCursor": null,
+           *         "selection": {
+           *           "kind": "current-view",
+           *           "size": 0
+           *         }
            *       }
            *     }
            */
           'application/vnd.hommik.v2+json': {
             data: {
-              actions: {
+              items: {
                 createdAt: string & (unknown & unknown);
                 expiresAt: string & (unknown & unknown);
                 id: string;
                 /** @enum {string} */
                 type: 'reload' | 'reboot' | 'identify';
               }[];
+              nextCursor: string | null;
+              selection: {
+                /** @constant */
+                kind: 'current-view';
+                size: number;
+              };
               /** @constant */
               stale: false;
               updatedAt: string & (unknown & unknown);
@@ -46488,9 +46968,15 @@ export interface operations {
   getApiV1DevicesByIdAgenda: {
     parameters: {
       query: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        collection?: 'calendars' | 'items';
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
         date?: string;
         /** @example 1 */
         days: number;
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -46576,8 +47062,22 @@ export interface operations {
            *         "from": "2026-12-04T05:30:00.000Z",
            *         "to": "2026-12-04T06:30:00.000Z",
            *         "timezone": "Europe/Tallinn",
-           *         "calendars": [],
-           *         "items": [],
+           *         "calendars": {
+           *           "items": [],
+           *           "nextCursor": null,
+           *           "selection": {
+           *             "kind": "current-view",
+           *             "size": 0
+           *           }
+           *         },
+           *         "items": {
+           *           "items": [],
+           *           "nextCursor": null,
+           *           "selection": {
+           *             "kind": "current-view",
+           *             "size": 0
+           *           }
+           *         },
            *         "available": false,
            *         "truncated": false,
            *         "unavailableConnectionIds": [],
@@ -46590,24 +47090,40 @@ export interface operations {
             data: {
               available: boolean;
               calendars: {
-                color: string;
-                id: string;
-                name: string;
-                ownerId: string;
-                ownerName: string;
-              }[];
+                items: {
+                  color: string;
+                  id: string;
+                  name: string;
+                  ownerId: string;
+                  ownerName: string;
+                }[];
+                nextCursor: string | null;
+                selection: {
+                  /** @constant */
+                  kind: 'current-view';
+                  size: number;
+                };
+              };
               from: string & (unknown & unknown);
               items: {
-                allDay: boolean;
-                calendarIds: string[];
-                description: string | null;
-                from: string & (unknown & unknown);
-                id: string;
-                location: string | null;
-                title: string;
-                to: string & (unknown & unknown);
-                url: string | null;
-              }[];
+                items: {
+                  allDay: boolean;
+                  calendarIds: string[];
+                  description: string | null;
+                  from: string & (unknown & unknown);
+                  id: string;
+                  location: string | null;
+                  title: string;
+                  to: string & (unknown & unknown);
+                  url: string | null;
+                }[];
+                nextCursor: string | null;
+                selection: {
+                  /** @constant */
+                  kind: 'current-view';
+                  size: number;
+                };
+              };
               stale: boolean;
               timezone: string;
               to: string & (unknown & unknown);
@@ -48310,6 +48826,10 @@ export interface operations {
   getApiV1DevicesByIdBroadcasts: {
     parameters: {
       query?: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -48369,15 +48889,20 @@ export interface operations {
            *         "observedAt": null
            *       },
            *       "data": {
-           *         "broadcasts": [],
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
-           *         "stale": false
+           *         "stale": false,
+           *         "items": [],
+           *         "nextCursor": null,
+           *         "selection": {
+           *           "kind": "current-view",
+           *           "size": 0
+           *         }
            *       }
            *     }
            */
           'application/vnd.hommik.v2+json': {
             data: {
-              broadcasts: {
+              items: {
                 createdAt: string & (unknown & unknown);
                 expiresAt: string & (unknown & unknown);
                 id: string;
@@ -48387,6 +48912,12 @@ export interface operations {
                   ru: string;
                 };
               }[];
+              nextCursor: string | null;
+              selection: {
+                /** @constant */
+                kind: 'current-view';
+                size: number;
+              };
               stale: boolean;
               updatedAt: string & (unknown & unknown);
             };
@@ -50784,6 +51315,10 @@ export interface operations {
   getApiV1DevicesByIdExperiments: {
     parameters: {
       query?: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -50893,7 +51428,6 @@ export interface operations {
            *         "observedAt": null
            *       },
            *       "data": {
-           *         "assignments": [],
            *         "available": false,
            *         "reason": null,
            *         "notice": {
@@ -50903,13 +51437,21 @@ export interface operations {
            *         },
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
            *         "stale": false,
-           *         "generation": 0
+           *         "generation": 0,
+           *         "items": [],
+           *         "nextCursor": null,
+           *         "selection": {
+           *           "kind": "current-view",
+           *           "size": 0
+           *         }
            *       }
            *     }
            */
           'application/vnd.hommik.v2+json': {
             data: {
-              assignments: {
+              available: boolean;
+              generation: number;
+              items: {
                 /** @enum {string} */
                 conversion: 'tap' | 'qr.scan' | 'feature.use';
                 endsAt: string & (unknown & unknown);
@@ -50947,8 +51489,7 @@ export interface operations {
                   weightBps: number;
                 };
               }[];
-              available: boolean;
-              generation: number;
+              nextCursor: string | null;
               notice: {
                 en: string;
                 et: string;
@@ -50962,6 +51503,11 @@ export interface operations {
                     | 'EXPERIMENT_INACTIVE'
                   )
                 | null;
+              selection: {
+                /** @constant */
+                kind: 'current-view';
+                size: number;
+              };
               stale: boolean;
               updatedAt: string & (unknown & unknown);
             };
@@ -51683,6 +52229,10 @@ export interface operations {
   getApiV1DevicesByIdFeatureFlags: {
     parameters: {
       query?: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -51750,17 +52300,22 @@ export interface operations {
            *         "observedAt": null
            *       },
            *       "data": {
-           *         "flags": [],
            *         "environment": "example",
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
-           *         "stale": false
+           *         "stale": false,
+           *         "items": [],
+           *         "nextCursor": null,
+           *         "selection": {
+           *           "kind": "current-view",
+           *           "size": 0
+           *         }
            *       }
            *     }
            */
           'application/vnd.hommik.v2+json': {
             data: {
               environment: string;
-              flags: {
+              items: {
                 available: boolean;
                 enabled: boolean;
                 key: string;
@@ -51778,6 +52333,12 @@ export interface operations {
                   | null;
                 revision: number | null;
               }[];
+              nextCursor: string | null;
+              selection: {
+                /** @constant */
+                kind: 'current-view';
+                size: number;
+              };
               stale: boolean;
               updatedAt: string & (unknown & unknown);
             };
@@ -56304,6 +56865,12 @@ export interface operations {
   getApiV1DevicesByIdHome: {
     parameters: {
       query?: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        collection?: 'integrations' | 'entities' | 'automations';
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -56466,9 +57033,30 @@ export interface operations {
            *         "observedAt": null
            *       },
            *       "data": {
-           *         "integrations": [],
-           *         "entities": [],
-           *         "automations": [],
+           *         "integrations": {
+           *           "items": [],
+           *           "nextCursor": null,
+           *           "selection": {
+           *             "kind": "current-view",
+           *             "size": 0
+           *           }
+           *         },
+           *         "entities": {
+           *           "items": [],
+           *           "nextCursor": null,
+           *           "selection": {
+           *             "kind": "current-view",
+           *             "size": 0
+           *           }
+           *         },
+           *         "automations": {
+           *           "items": [],
+           *           "nextCursor": null,
+           *           "selection": {
+           *             "kind": "current-view",
+           *             "size": 0
+           *           }
+           *         },
            *         "indoor": {
            *           "temperatureC": null,
            *           "humidityPct": null,
@@ -56485,80 +57073,96 @@ export interface operations {
           'application/vnd.hommik.v2+json': {
             data: {
               automations: {
-                createdAt: string & (unknown & unknown);
-                enabled: boolean;
-                entityId: string;
-                id: string;
-                integrationId: string;
-                /** @enum {string} */
-                kind: 'cheapest_hours' | 'charge' | 'price_limit';
-                name: string;
-                override: {
+                items: {
+                  createdAt: string & (unknown & unknown);
+                  enabled: boolean;
+                  entityId: string;
+                  id: string;
+                  integrationId: string;
                   /** @enum {string} */
-                  mode: 'auto' | 'on' | 'off';
-                  until: (string & (unknown & unknown)) | null;
-                };
-                params: {
-                  /** @default false */
-                  allowForecast: boolean;
-                  /** @default null */
-                  deadline: (string & (unknown & unknown)) | null;
-                  /** @default null */
-                  energyEntityId: string | null;
-                  /** @default null */
-                  hours: number | null;
-                  /** @default 120 */
-                  maxRuntimeMinutes: number;
-                  /** @default 0 */
-                  minOnMinutesPerDay: number;
-                  /**
-                   * @default daily
-                   * @enum {string}
-                   */
-                  planning: 'daily' | 'deadline';
-                  /** @default null */
-                  powerEntityId: string | null;
-                  /** @default null */
-                  powerKw: number | null;
-                  priceLimit: {
+                  kind: 'cheapest_hours' | 'charge' | 'price_limit';
+                  name: string;
+                  override: {
+                    /** @enum {string} */
+                    mode: 'auto' | 'on' | 'off';
+                    until: (string & (unknown & unknown)) | null;
+                  };
+                  params: {
+                    /** @default false */
+                    allowForecast: boolean;
                     /** @default null */
-                    amount: number;
-                    /** @constant */
-                    currency: 'EUR';
-                    /** @constant */
-                    incVat: true;
-                    /** @constant */
-                    unit: 'c/kWh';
-                  } | null;
-                  /** @default null */
-                  targetKwh: number | null;
-                  /** @default 00:00 */
-                  windowFrom: string;
-                  /** @default 00:00 */
-                  windowTo: string;
+                    deadline: (string & (unknown & unknown)) | null;
+                    /** @default null */
+                    energyEntityId: string | null;
+                    /** @default null */
+                    hours: number | null;
+                    /** @default 120 */
+                    maxRuntimeMinutes: number;
+                    /** @default 0 */
+                    minOnMinutesPerDay: number;
+                    /**
+                     * @default daily
+                     * @enum {string}
+                     */
+                    planning: 'daily' | 'deadline';
+                    /** @default null */
+                    powerEntityId: string | null;
+                    /** @default null */
+                    powerKw: number | null;
+                    priceLimit: {
+                      /** @default null */
+                      amount: number;
+                      /** @constant */
+                      currency: 'EUR';
+                      /** @constant */
+                      incVat: true;
+                      /** @constant */
+                      unit: 'c/kWh';
+                    } | null;
+                    /** @default null */
+                    targetKwh: number | null;
+                    /** @default 00:00 */
+                    windowFrom: string;
+                    /** @default 00:00 */
+                    windowTo: string;
+                  };
+                  updatedAt: string & (unknown & unknown);
+                }[];
+                nextCursor: string | null;
+                selection: {
+                  /** @constant */
+                  kind: 'current-view';
+                  size: number;
                 };
-                updatedAt: string & (unknown & unknown);
-              }[];
+              };
               entities: {
-                available: boolean;
-                deviceClass: string | null;
-                /** @enum {string} */
-                domain: 'light' | 'switch' | 'climate' | 'sensor';
-                energyKwh: number | null;
-                humidityPct: number | null;
-                id: string;
-                integrationId: string;
-                maxC: number | null;
-                minC: number | null;
-                name: string;
-                powerW: number | null;
-                stale: boolean;
-                state: string;
-                targetC: number | null;
-                temperatureC: number | null;
-                unit: string | null;
-                updatedAt: string & (unknown & unknown);
-              }[];
+                items: {
+                  available: boolean;
+                  deviceClass: string | null;
+                  /** @enum {string} */
+                  domain: 'light' | 'switch' | 'climate' | 'sensor';
+                  energyKwh: number | null;
+                  humidityPct: number | null;
+                  id: string;
+                  integrationId: string;
+                  maxC: number | null;
+                  minC: number | null;
+                  name: string;
+                  powerW: number | null;
+                  stale: boolean;
+                  state: string;
+                  targetC: number | null;
+                  temperatureC: number | null;
+                  unit: string | null;
+                  updatedAt: string & (unknown & unknown);
+                }[];
+                nextCursor: string | null;
+                selection: {
+                  /** @constant */
+                  kind: 'current-view';
+                  size: number;
+                };
+              };
               indoor: {
                 available: boolean;
                 humidityPct: number | null;
@@ -56574,23 +57178,31 @@ export interface operations {
                 updatedAt: string & (unknown & unknown);
               };
               integrations: {
-                automationReady: boolean;
-                connected: boolean;
-                createdAt: string & (unknown & unknown);
-                deviceId: string | null;
-                id: string;
-                indoorHumidityEntityId: string | null;
-                indoorTemperatureEntityId: string | null;
-                /** @enum {string} */
-                kind: 'homeassistant' | 'shelly';
-                lastError: string | null;
-                lastSuccessAt: (string & (unknown & unknown)) | null;
-                name: string;
-                /** @enum {string} */
-                transport: 'public' | 'agent';
-                updatedAt: string & (unknown & unknown);
-                url: string;
-              }[];
+                items: {
+                  automationReady: boolean;
+                  connected: boolean;
+                  createdAt: string & (unknown & unknown);
+                  deviceId: string | null;
+                  id: string;
+                  indoorHumidityEntityId: string | null;
+                  indoorTemperatureEntityId: string | null;
+                  /** @enum {string} */
+                  kind: 'homeassistant' | 'shelly';
+                  lastError: string | null;
+                  lastSuccessAt: (string & (unknown & unknown)) | null;
+                  name: string;
+                  /** @enum {string} */
+                  transport: 'public' | 'agent';
+                  updatedAt: string & (unknown & unknown);
+                  url: string;
+                }[];
+                nextCursor: string | null;
+                selection: {
+                  /** @constant */
+                  kind: 'current-view';
+                  size: number;
+                };
+              };
               stale: boolean;
               updatedAt: string & (unknown & unknown);
             };
@@ -58231,6 +58843,12 @@ export interface operations {
   getApiV1DevicesByIdHousehold: {
     parameters: {
       query?: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        collection?: 'lists' | 'notes' | 'reminders' | 'notices' | 'parcels';
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -58383,11 +59001,46 @@ export interface operations {
            *       },
            *       "data": {
            *         "household": null,
-           *         "lists": [],
-           *         "notes": [],
-           *         "reminders": [],
-           *         "notices": [],
-           *         "parcels": [],
+           *         "lists": {
+           *           "items": [],
+           *           "nextCursor": null,
+           *           "selection": {
+           *             "kind": "current-view",
+           *             "size": 0
+           *           }
+           *         },
+           *         "notes": {
+           *           "items": [],
+           *           "nextCursor": null,
+           *           "selection": {
+           *             "kind": "current-view",
+           *             "size": 0
+           *           }
+           *         },
+           *         "reminders": {
+           *           "items": [],
+           *           "nextCursor": null,
+           *           "selection": {
+           *             "kind": "current-view",
+           *             "size": 0
+           *           }
+           *         },
+           *         "notices": {
+           *           "items": [],
+           *           "nextCursor": null,
+           *           "selection": {
+           *             "kind": "current-view",
+           *             "size": 0
+           *           }
+           *         },
+           *         "parcels": {
+           *           "items": [],
+           *           "nextCursor": null,
+           *           "selection": {
+           *             "kind": "current-view",
+           *             "size": 0
+           *           }
+           *         },
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
            *         "stale": false
            *       }
@@ -58405,81 +59058,121 @@ export interface operations {
                 updatedAt: string & (unknown & unknown);
               } | null;
               lists: {
-                createdAt: string & (unknown & unknown);
-                householdId: string;
-                id: string;
                 items: {
                   createdAt: string & (unknown & unknown);
-                  done: boolean;
+                  householdId: string;
                   id: string;
-                  listId: string;
-                  quantity: string | null;
+                  items: {
+                    createdAt: string & (unknown & unknown);
+                    done: boolean;
+                    id: string;
+                    listId: string;
+                    quantity: string | null;
+                    text: string;
+                    updatedAt: string & (unknown & unknown);
+                    version: number;
+                  }[];
+                  /** @enum {string} */
+                  kind: 'todo' | 'shopping';
+                  name: string;
+                  updatedAt: string & (unknown & unknown);
+                  version: number;
+                }[];
+                nextCursor: string | null;
+                selection: {
+                  /** @constant */
+                  kind: 'current-view';
+                  size: number;
+                };
+              };
+              notes: {
+                items: {
+                  createdAt: string & (unknown & unknown);
+                  householdId: string;
+                  id: string;
+                  pinned: boolean;
                   text: string;
                   updatedAt: string & (unknown & unknown);
                   version: number;
                 }[];
-                /** @enum {string} */
-                kind: 'todo' | 'shopping';
-                name: string;
-                updatedAt: string & (unknown & unknown);
-                version: number;
-              }[];
-              notes: {
-                createdAt: string & (unknown & unknown);
-                householdId: string;
-                id: string;
-                pinned: boolean;
-                text: string;
-                updatedAt: string & (unknown & unknown);
-                version: number;
-              }[];
-              notices: {
-                createdAt: string & (unknown & unknown);
-                householdId: string;
-                id: string;
-                late: boolean;
-                readAt: (string & (unknown & unknown)) | null;
-                reminderId: string;
-                scheduledFor: string & (unknown & unknown);
-                title: string;
-              }[];
-              parcels: {
-                /** @enum {string} */
-                carrier: 'omniva' | 'dpd' | 'smartposti';
-                createdAt: string & (unknown & unknown);
-                householdId: string | null;
-                id: string;
-                label: string;
-                /** @constant */
-                mode: 'manual';
-                ownerId: string;
-                trackingCode: string;
-                /** Format: uri */
-                trackingUrl: string;
-              }[];
-              reminders: {
-                createdAt: string & (unknown & unknown);
-                enabled: boolean;
-                householdId: string;
-                id: string;
-                lastError: string | null;
-                lastTriggeredAt: (string & (unknown & unknown)) | null;
-                nextAt: (string & (unknown & unknown)) | null;
-                schedule: {
-                  /** @default null */
-                  monthDay: number | null;
-                  /** @enum {string} */
-                  repeat: 'once' | 'daily' | 'weekly' | 'monthly';
-                  startDate: string & (unknown & unknown);
-                  time: string;
-                  timezone: string;
-                  /** @default [] */
-                  weekdays: number[];
+                nextCursor: string | null;
+                selection: {
+                  /** @constant */
+                  kind: 'current-view';
+                  size: number;
                 };
-                title: string;
-                updatedAt: string & (unknown & unknown);
-                version: number;
-              }[];
+              };
+              notices: {
+                items: {
+                  createdAt: string & (unknown & unknown);
+                  householdId: string;
+                  id: string;
+                  late: boolean;
+                  readAt: (string & (unknown & unknown)) | null;
+                  reminderId: string;
+                  scheduledFor: string & (unknown & unknown);
+                  title: string;
+                }[];
+                nextCursor: string | null;
+                selection: {
+                  /** @constant */
+                  kind: 'current-view';
+                  size: number;
+                };
+              };
+              parcels: {
+                items: {
+                  /** @enum {string} */
+                  carrier: 'omniva' | 'dpd' | 'smartposti';
+                  createdAt: string & (unknown & unknown);
+                  householdId: string | null;
+                  id: string;
+                  label: string;
+                  /** @constant */
+                  mode: 'manual';
+                  ownerId: string;
+                  trackingCode: string;
+                  /** Format: uri */
+                  trackingUrl: string;
+                }[];
+                nextCursor: string | null;
+                selection: {
+                  /** @constant */
+                  kind: 'current-view';
+                  size: number;
+                };
+              };
+              reminders: {
+                items: {
+                  createdAt: string & (unknown & unknown);
+                  enabled: boolean;
+                  householdId: string;
+                  id: string;
+                  lastError: string | null;
+                  lastTriggeredAt: (string & (unknown & unknown)) | null;
+                  nextAt: (string & (unknown & unknown)) | null;
+                  schedule: {
+                    /** @default null */
+                    monthDay: number | null;
+                    /** @enum {string} */
+                    repeat: 'once' | 'daily' | 'weekly' | 'monthly';
+                    startDate: string & (unknown & unknown);
+                    time: string;
+                    timezone: string;
+                    /** @default [] */
+                    weekdays: number[];
+                  };
+                  title: string;
+                  updatedAt: string & (unknown & unknown);
+                  version: number;
+                }[];
+                nextCursor: string | null;
+                selection: {
+                  /** @constant */
+                  kind: 'current-view';
+                  size: number;
+                };
+              };
               stale: boolean;
               updatedAt: string & (unknown & unknown);
             };
@@ -59224,6 +59917,10 @@ export interface operations {
   getApiV1DevicesByIdLogRequests: {
     parameters: {
       query?: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -59285,15 +59982,20 @@ export interface operations {
            *         "observedAt": null
            *       },
            *       "data": {
-           *         "requests": [],
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
-           *         "stale": false
+           *         "stale": false,
+           *         "items": [],
+           *         "nextCursor": null,
+           *         "selection": {
+           *           "kind": "current-view",
+           *           "size": 0
+           *         }
            *       }
            *     }
            */
           'application/vnd.hommik.v2+json': {
             data: {
-              requests: {
+              items: {
                 completedAt: (string & (unknown & unknown)) | null;
                 consentId: string;
                 createdAt: string & (unknown & unknown);
@@ -59305,6 +60007,12 @@ export interface operations {
                 /** @enum {string} */
                 status: 'pending' | 'completed' | 'unavailable' | 'expired';
               }[];
+              nextCursor: string | null;
+              selection: {
+                /** @constant */
+                kind: 'current-view';
+                size: number;
+              };
               stale: boolean;
               updatedAt: string & (unknown & unknown);
             };
@@ -60562,6 +61270,10 @@ export interface operations {
       query: {
         /** @example stable */
         channel: 'stable' | 'beta';
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -60640,14 +61352,19 @@ export interface operations {
            *         "observedAt": null
            *       },
            *       "data": {
-           *         "releases": [],
            *         "version": "1.0.0",
            *         "channel": "stable",
            *         "generation": 0,
            *         "available": false,
            *         "reason": null,
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
-           *         "stale": false
+           *         "stale": false,
+           *         "items": [],
+           *         "nextCursor": null,
+           *         "selection": {
+           *           "kind": "current-view",
+           *           "size": 0
+           *         }
            *       }
            *     }
            */
@@ -60657,8 +61374,7 @@ export interface operations {
               /** @enum {string} */
               channel: 'stable' | 'beta';
               generation: number;
-              reason: ('FEATURE_DISABLED' | 'FLAGS_UNAVAILABLE') | null;
-              releases: {
+              items: {
                 /** @enum {string} */
                 channel: 'stable' | 'beta';
                 id: string;
@@ -60675,6 +61391,13 @@ export interface operations {
                 };
                 version: string;
               }[];
+              nextCursor: string | null;
+              reason: ('FEATURE_DISABLED' | 'FLAGS_UNAVAILABLE') | null;
+              selection: {
+                /** @constant */
+                kind: 'current-view';
+                size: number;
+              };
               stale: boolean;
               updatedAt: string & (unknown & unknown);
               version: string;
@@ -69890,6 +70613,12 @@ export interface operations {
     parameters: {
       query?: {
         at?: string;
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        collection?: 'components' | 'networks';
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -70006,8 +70735,22 @@ export interface operations {
            *         "observedAt": null
            *       },
            *       "data": {
-           *         "components": [],
-           *         "networks": [],
+           *         "components": {
+           *           "items": [],
+           *           "nextCursor": null,
+           *           "selection": {
+           *             "kind": "current-view",
+           *             "size": 0
+           *           }
+           *         },
+           *         "networks": {
+           *           "items": [],
+           *           "nextCursor": null,
+           *           "selection": {
+           *             "kind": "current-view",
+           *             "size": 0
+           *           }
+           *         },
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
            *         "stale": false
            *       }
@@ -70015,42 +70758,90 @@ export interface operations {
            */
           'application/vnd.hommik.v2+json': {
             data: {
-              components: (
-                | {
-                    /** @enum {string} */
-                    code: 'renewable' | 'supplySecurity' | 'balancing' | 'excise' | 'vat';
-                    id: string;
-                    name_en: string;
-                    name_et: string;
-                    /** Format: uri */
-                    sourceUrl: string;
-                    /** @constant */
-                    unit: 'c/kWh';
-                    validFrom: string & (unknown & unknown);
-                    validTo: (string & (unknown & unknown)) | null;
-                    value: {
-                      amount: number;
-                      /** @constant */
-                      currency: 'EUR';
-                      /** @constant */
-                      incVat: false;
+              components: {
+                items: (
+                  | {
+                      /** @enum {string} */
+                      code: 'renewable' | 'supplySecurity' | 'balancing' | 'excise' | 'vat';
+                      id: string;
+                      name_en: string;
+                      name_et: string;
+                      /** Format: uri */
+                      sourceUrl: string;
                       /** @constant */
                       unit: 'c/kWh';
-                    };
-                  }
-                | {
-                    /** @enum {string} */
-                    code: 'renewable' | 'supplySecurity' | 'balancing' | 'excise' | 'vat';
-                    id: string;
-                    name_en: string;
-                    name_et: string;
-                    /** Format: uri */
-                    sourceUrl: string;
+                      validFrom: string & (unknown & unknown);
+                      validTo: (string & (unknown & unknown)) | null;
+                      value: {
+                        amount: number;
+                        /** @constant */
+                        currency: 'EUR';
+                        /** @constant */
+                        incVat: false;
+                        /** @constant */
+                        unit: 'c/kWh';
+                      };
+                    }
+                  | {
+                      /** @enum {string} */
+                      code: 'renewable' | 'supplySecurity' | 'balancing' | 'excise' | 'vat';
+                      id: string;
+                      name_en: string;
+                      name_et: string;
+                      /** Format: uri */
+                      sourceUrl: string;
+                      /** @constant */
+                      unit: '€/month';
+                      validFrom: string & (unknown & unknown);
+                      validTo: (string & (unknown & unknown)) | null;
+                      value: {
+                        amount: number;
+                        /** @constant */
+                        currency: 'EUR';
+                        /** @constant */
+                        incVat: false;
+                        /** @constant */
+                        unit: 'month';
+                      };
+                    }
+                  | {
+                      /** @enum {string} */
+                      code: 'renewable' | 'supplySecurity' | 'balancing' | 'excise' | 'vat';
+                      id: string;
+                      name_en: string;
+                      name_et: string;
+                      /** Format: uri */
+                      sourceUrl: string;
+                      /** @constant */
+                      unit: '%';
+                      validFrom: string & (unknown & unknown);
+                      validTo: (string & (unknown & unknown)) | null;
+                      value: number;
+                    }
+                )[];
+                nextCursor: string | null;
+                selection: {
+                  /** @constant */
+                  kind: 'current-view';
+                  size: number;
+                };
+              };
+              networks: {
+                items: {
+                  /** Format: uri */
+                  approvedSourceUrl: string;
+                  dayRate: {
+                    amount: number;
                     /** @constant */
-                    unit: '€/month';
-                    validFrom: string & (unknown & unknown);
-                    validTo: (string & (unknown & unknown)) | null;
-                    value: {
+                    currency: 'EUR';
+                    /** @constant */
+                    incVat: false;
+                    /** @constant */
+                    unit: 'c/kWh';
+                  };
+                  id: string;
+                  monthlyFee: {
+                    fixed: {
                       amount: number;
                       /** @constant */
                       currency: 'EUR';
@@ -70059,124 +70850,92 @@ export interface operations {
                       /** @constant */
                       unit: 'month';
                     };
-                  }
-                | {
-                    /** @enum {string} */
-                    code: 'renewable' | 'supplySecurity' | 'balancing' | 'excise' | 'vat';
-                    id: string;
-                    name_en: string;
-                    name_et: string;
-                    /** Format: uri */
-                    sourceUrl: string;
-                    /** @constant */
-                    unit: '%';
-                    validFrom: string & (unknown & unknown);
-                    validTo: (string & (unknown & unknown)) | null;
-                    value: number;
-                  }
-              )[];
-              networks: {
-                /** Format: uri */
-                approvedSourceUrl: string;
-                dayRate: {
-                  amount: number;
-                  /** @constant */
-                  currency: 'EUR';
-                  /** @constant */
-                  incVat: false;
-                  /** @constant */
-                  unit: 'c/kWh';
-                };
-                id: string;
-                monthlyFee: {
-                  fixed: {
+                    fromAmps: number;
+                    perAmp: {
+                      amount: number;
+                      /** @constant */
+                      currency: 'EUR';
+                      /** @constant */
+                      incVat: false;
+                      /** @constant */
+                      unit: 'A·month';
+                    };
+                    phaseCount: 1 | 3;
+                    toAmps: number;
+                  }[];
+                  nightRate: {
                     amount: number;
                     /** @constant */
                     currency: 'EUR';
                     /** @constant */
                     incVat: false;
                     /** @constant */
-                    unit: 'month';
+                    unit: 'c/kWh';
                   };
-                  fromAmps: number;
-                  perAmp: {
+                  operator: string;
+                  operatorName: string;
+                  package: string;
+                  packageName: string;
+                  peakRate: {
                     amount: number;
                     /** @constant */
                     currency: 'EUR';
                     /** @constant */
                     incVat: false;
                     /** @constant */
-                    unit: 'A·month';
+                    unit: 'c/kWh';
+                  } | null;
+                  rules: {
+                    day: {
+                      /** @enum {string} */
+                      clock: 'local' | 'standard';
+                      from: string;
+                      holidays: boolean;
+                      months: number[];
+                      to: string;
+                      weekdays: number[];
+                    }[];
+                    peak: {
+                      /** @enum {string} */
+                      clock: 'local' | 'standard';
+                      from: string;
+                      holidays: boolean;
+                      months: number[];
+                      to: string;
+                      weekdays: number[];
+                    }[];
+                    timezone: string;
+                    weekendPeak: {
+                      /** @enum {string} */
+                      clock: 'local' | 'standard';
+                      from: string;
+                      holidays: boolean;
+                      months: number[];
+                      to: string;
+                      weekdays: number[];
+                    }[];
                   };
-                  phaseCount: 1 | 3;
-                  toAmps: number;
+                  /** Format: uri */
+                  sourceUrl: string;
+                  validFrom: string & (unknown & unknown);
+                  validTo: (string & (unknown & unknown)) | null;
+                  weekendPeakRate: {
+                    amount: number;
+                    /** @constant */
+                    currency: 'EUR';
+                    /** @constant */
+                    incVat: false;
+                    /** @constant */
+                    unit: 'c/kWh';
+                  } | null;
                 }[];
-                nightRate: {
-                  amount: number;
+                nextCursor: string | null;
+                selection: {
                   /** @constant */
-                  currency: 'EUR';
-                  /** @constant */
-                  incVat: false;
-                  /** @constant */
-                  unit: 'c/kWh';
+                  kind: 'current-view';
+                  size: number;
                 };
-                operator: string;
-                operatorName: string;
-                package: string;
-                packageName: string;
-                peakRate: {
-                  amount: number;
-                  /** @constant */
-                  currency: 'EUR';
-                  /** @constant */
-                  incVat: false;
-                  /** @constant */
-                  unit: 'c/kWh';
-                } | null;
-                rules: {
-                  day: {
-                    /** @enum {string} */
-                    clock: 'local' | 'standard';
-                    from: string;
-                    holidays: boolean;
-                    months: number[];
-                    to: string;
-                    weekdays: number[];
-                  }[];
-                  peak: {
-                    /** @enum {string} */
-                    clock: 'local' | 'standard';
-                    from: string;
-                    holidays: boolean;
-                    months: number[];
-                    to: string;
-                    weekdays: number[];
-                  }[];
-                  timezone: string;
-                  weekendPeak: {
-                    /** @enum {string} */
-                    clock: 'local' | 'standard';
-                    from: string;
-                    holidays: boolean;
-                    months: number[];
-                    to: string;
-                    weekdays: number[];
-                  }[];
-                };
-                /** Format: uri */
-                sourceUrl: string;
-                validFrom: string & (unknown & unknown);
-                validTo: (string & (unknown & unknown)) | null;
-                weekendPeakRate: {
-                  amount: number;
-                  /** @constant */
-                  currency: 'EUR';
-                  /** @constant */
-                  incVat: false;
-                  /** @constant */
-                  unit: 'c/kWh';
-                } | null;
-              }[];
+              };
               /** @constant */
               stale: false;
               updatedAt: string & (unknown & unknown);
@@ -72233,10 +72992,14 @@ export interface operations {
   getApiV1Events: {
     parameters: {
       query?: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
         from?: string;
         language?: 'et' | 'en' | 'ru';
         limit?: number;
         minImportance?: number;
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         since?: string;
         to?: string;
         /**
@@ -72353,15 +73116,20 @@ export interface operations {
            *         "observedAt": null
            *       },
            *       "data": {
-           *         "events": [],
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
-           *         "stale": false
+           *         "stale": false,
+           *         "items": [],
+           *         "nextCursor": null,
+           *         "selection": {
+           *           "kind": "current-view",
+           *           "size": 0
+           *         }
            *       }
            *     }
            */
           'application/vnd.hommik.v2+json': {
             data: {
-              events: {
+              items: {
                 articles: {
                   /** @enum {string} */
                   category:
@@ -72428,6 +73196,12 @@ export interface operations {
                 title: string;
                 updatedAt: string & (unknown & unknown);
               }[];
+              nextCursor: string | null;
+              selection: {
+                /** @constant */
+                kind: 'current-view';
+                size: number;
+              };
               stale: boolean;
               updatedAt: string & (unknown & unknown);
             };
@@ -73980,6 +74754,12 @@ export interface operations {
   getApiV1HouseholdsById: {
     parameters: {
       query?: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        collection?: 'members' | 'devices';
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -74069,8 +74849,22 @@ export interface operations {
            *           "createdAt": "2026-12-04T05:30:00.000Z",
            *           "updatedAt": "2026-12-04T05:30:00.000Z"
            *         },
-           *         "members": [],
-           *         "devices": [],
+           *         "members": {
+           *           "items": [],
+           *           "nextCursor": null,
+           *           "selection": {
+           *             "kind": "current-view",
+           *             "size": 0
+           *           }
+           *         },
+           *         "devices": {
+           *           "items": [],
+           *           "nextCursor": null,
+           *           "selection": {
+           *             "kind": "current-view",
+           *             "size": 0
+           *           }
+           *         },
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
            *         "stale": false
            *       }
@@ -74079,11 +74873,19 @@ export interface operations {
           'application/vnd.hommik.v2+json': {
             data: {
               devices: {
-                id: string;
-                name: string;
-                ownerId: string;
-                room: string | null;
-              }[];
+                items: {
+                  id: string;
+                  name: string;
+                  ownerId: string;
+                  room: string | null;
+                }[];
+                nextCursor: string | null;
+                selection: {
+                  /** @constant */
+                  kind: 'current-view';
+                  size: number;
+                };
+              };
               household: {
                 createdAt: string & (unknown & unknown);
                 id: string;
@@ -74094,12 +74896,20 @@ export interface operations {
                 updatedAt: string & (unknown & unknown);
               };
               members: {
-                displayName: string;
-                joinedAt: string & (unknown & unknown);
-                /** @enum {string} */
-                role: 'owner' | 'member';
-                userId: string;
-              }[];
+                items: {
+                  displayName: string;
+                  joinedAt: string & (unknown & unknown);
+                  /** @enum {string} */
+                  role: 'owner' | 'member';
+                  userId: string;
+                }[];
+                nextCursor: string | null;
+                selection: {
+                  /** @constant */
+                  kind: 'current-view';
+                  size: number;
+                };
+              };
               stale: boolean;
               updatedAt: string & (unknown & unknown);
             };
@@ -75839,6 +76649,10 @@ export interface operations {
   getApiV1HouseholdsByIdInvites: {
     parameters: {
       query?: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -75900,15 +76714,20 @@ export interface operations {
            *         "observedAt": null
            *       },
            *       "data": {
-           *         "invites": [],
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
-           *         "stale": false
+           *         "stale": false,
+           *         "items": [],
+           *         "nextCursor": null,
+           *         "selection": {
+           *           "kind": "current-view",
+           *           "size": 0
+           *         }
            *       }
            *     }
            */
           'application/vnd.hommik.v2+json': {
             data: {
-              invites: {
+              items: {
                 createdAt: string & (unknown & unknown);
                 /** @enum {string} */
                 delivery: 'queued' | 'sent' | 'failed';
@@ -75919,6 +76738,12 @@ export interface operations {
                 /** @enum {string} */
                 status: 'pending' | 'accepted' | 'revoked' | 'expired';
               }[];
+              nextCursor: string | null;
+              selection: {
+                /** @constant */
+                kind: 'current-view';
+                size: number;
+              };
               stale: boolean;
               updatedAt: string & (unknown & unknown);
             };
@@ -82328,6 +83153,12 @@ export interface operations {
   getApiV1HouseholdsByIdSpace: {
     parameters: {
       query?: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        collection?: 'lists' | 'notes' | 'reminders' | 'notices' | 'parcels';
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -82480,11 +83311,46 @@ export interface operations {
            *       },
            *       "data": {
            *         "household": null,
-           *         "lists": [],
-           *         "notes": [],
-           *         "reminders": [],
-           *         "notices": [],
-           *         "parcels": [],
+           *         "lists": {
+           *           "items": [],
+           *           "nextCursor": null,
+           *           "selection": {
+           *             "kind": "current-view",
+           *             "size": 0
+           *           }
+           *         },
+           *         "notes": {
+           *           "items": [],
+           *           "nextCursor": null,
+           *           "selection": {
+           *             "kind": "current-view",
+           *             "size": 0
+           *           }
+           *         },
+           *         "reminders": {
+           *           "items": [],
+           *           "nextCursor": null,
+           *           "selection": {
+           *             "kind": "current-view",
+           *             "size": 0
+           *           }
+           *         },
+           *         "notices": {
+           *           "items": [],
+           *           "nextCursor": null,
+           *           "selection": {
+           *             "kind": "current-view",
+           *             "size": 0
+           *           }
+           *         },
+           *         "parcels": {
+           *           "items": [],
+           *           "nextCursor": null,
+           *           "selection": {
+           *             "kind": "current-view",
+           *             "size": 0
+           *           }
+           *         },
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
            *         "stale": false
            *       }
@@ -82502,81 +83368,121 @@ export interface operations {
                 updatedAt: string & (unknown & unknown);
               } | null;
               lists: {
-                createdAt: string & (unknown & unknown);
-                householdId: string;
-                id: string;
                 items: {
                   createdAt: string & (unknown & unknown);
-                  done: boolean;
+                  householdId: string;
                   id: string;
-                  listId: string;
-                  quantity: string | null;
+                  items: {
+                    createdAt: string & (unknown & unknown);
+                    done: boolean;
+                    id: string;
+                    listId: string;
+                    quantity: string | null;
+                    text: string;
+                    updatedAt: string & (unknown & unknown);
+                    version: number;
+                  }[];
+                  /** @enum {string} */
+                  kind: 'todo' | 'shopping';
+                  name: string;
+                  updatedAt: string & (unknown & unknown);
+                  version: number;
+                }[];
+                nextCursor: string | null;
+                selection: {
+                  /** @constant */
+                  kind: 'current-view';
+                  size: number;
+                };
+              };
+              notes: {
+                items: {
+                  createdAt: string & (unknown & unknown);
+                  householdId: string;
+                  id: string;
+                  pinned: boolean;
                   text: string;
                   updatedAt: string & (unknown & unknown);
                   version: number;
                 }[];
-                /** @enum {string} */
-                kind: 'todo' | 'shopping';
-                name: string;
-                updatedAt: string & (unknown & unknown);
-                version: number;
-              }[];
-              notes: {
-                createdAt: string & (unknown & unknown);
-                householdId: string;
-                id: string;
-                pinned: boolean;
-                text: string;
-                updatedAt: string & (unknown & unknown);
-                version: number;
-              }[];
-              notices: {
-                createdAt: string & (unknown & unknown);
-                householdId: string;
-                id: string;
-                late: boolean;
-                readAt: (string & (unknown & unknown)) | null;
-                reminderId: string;
-                scheduledFor: string & (unknown & unknown);
-                title: string;
-              }[];
-              parcels: {
-                /** @enum {string} */
-                carrier: 'omniva' | 'dpd' | 'smartposti';
-                createdAt: string & (unknown & unknown);
-                householdId: string | null;
-                id: string;
-                label: string;
-                /** @constant */
-                mode: 'manual';
-                ownerId: string;
-                trackingCode: string;
-                /** Format: uri */
-                trackingUrl: string;
-              }[];
-              reminders: {
-                createdAt: string & (unknown & unknown);
-                enabled: boolean;
-                householdId: string;
-                id: string;
-                lastError: string | null;
-                lastTriggeredAt: (string & (unknown & unknown)) | null;
-                nextAt: (string & (unknown & unknown)) | null;
-                schedule: {
-                  /** @default null */
-                  monthDay: number | null;
-                  /** @enum {string} */
-                  repeat: 'once' | 'daily' | 'weekly' | 'monthly';
-                  startDate: string & (unknown & unknown);
-                  time: string;
-                  timezone: string;
-                  /** @default [] */
-                  weekdays: number[];
+                nextCursor: string | null;
+                selection: {
+                  /** @constant */
+                  kind: 'current-view';
+                  size: number;
                 };
-                title: string;
-                updatedAt: string & (unknown & unknown);
-                version: number;
-              }[];
+              };
+              notices: {
+                items: {
+                  createdAt: string & (unknown & unknown);
+                  householdId: string;
+                  id: string;
+                  late: boolean;
+                  readAt: (string & (unknown & unknown)) | null;
+                  reminderId: string;
+                  scheduledFor: string & (unknown & unknown);
+                  title: string;
+                }[];
+                nextCursor: string | null;
+                selection: {
+                  /** @constant */
+                  kind: 'current-view';
+                  size: number;
+                };
+              };
+              parcels: {
+                items: {
+                  /** @enum {string} */
+                  carrier: 'omniva' | 'dpd' | 'smartposti';
+                  createdAt: string & (unknown & unknown);
+                  householdId: string | null;
+                  id: string;
+                  label: string;
+                  /** @constant */
+                  mode: 'manual';
+                  ownerId: string;
+                  trackingCode: string;
+                  /** Format: uri */
+                  trackingUrl: string;
+                }[];
+                nextCursor: string | null;
+                selection: {
+                  /** @constant */
+                  kind: 'current-view';
+                  size: number;
+                };
+              };
+              reminders: {
+                items: {
+                  createdAt: string & (unknown & unknown);
+                  enabled: boolean;
+                  householdId: string;
+                  id: string;
+                  lastError: string | null;
+                  lastTriggeredAt: (string & (unknown & unknown)) | null;
+                  nextAt: (string & (unknown & unknown)) | null;
+                  schedule: {
+                    /** @default null */
+                    monthDay: number | null;
+                    /** @enum {string} */
+                    repeat: 'once' | 'daily' | 'weekly' | 'monthly';
+                    startDate: string & (unknown & unknown);
+                    time: string;
+                    timezone: string;
+                    /** @default [] */
+                    weekdays: number[];
+                  };
+                  title: string;
+                  updatedAt: string & (unknown & unknown);
+                  version: number;
+                }[];
+                nextCursor: string | null;
+                selection: {
+                  /** @constant */
+                  kind: 'current-view';
+                  size: number;
+                };
+              };
               stale: boolean;
               updatedAt: string & (unknown & unknown);
             };
@@ -85971,6 +86877,10 @@ export interface operations {
   getApiV1Markets: {
     parameters: {
       query?: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         symbols?: string;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
@@ -86026,15 +86936,20 @@ export interface operations {
            *         "observedAt": null
            *       },
            *       "data": {
-           *         "quotes": [],
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
-           *         "stale": false
+           *         "stale": false,
+           *         "items": [],
+           *         "nextCursor": null,
+           *         "selection": {
+           *           "kind": "current-view",
+           *           "size": 0
+           *         }
            *       }
            *     }
            */
           'application/vnd.hommik.v2+json': {
             data: {
-              quotes: {
+              items: {
                 change: {
                   amount: number;
                   currency: string | null;
@@ -86065,6 +86980,12 @@ export interface operations {
                 }[];
                 symbol: string;
               }[];
+              nextCursor: string | null;
+              selection: {
+                /** @constant */
+                kind: 'current-view';
+                size: number;
+              };
               stale: boolean;
               updatedAt: string & (unknown & unknown);
             };
@@ -87304,7 +88225,11 @@ export interface operations {
   getApiV1MarketsBySymbolNews: {
     parameters: {
       query?: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
         limit?: number;
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -87406,7 +88331,12 @@ export interface operations {
            *         "symbol": "example",
            *         "items": [],
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
-           *         "stale": false
+           *         "stale": false,
+           *         "nextCursor": null,
+           *         "selection": {
+           *           "kind": "current-view",
+           *           "size": 0
+           *         }
            *       }
            *     }
            */
@@ -87460,6 +88390,12 @@ export interface operations {
                 /** Format: uri */
                 url: string;
               }[];
+              nextCursor: string | null;
+              selection: {
+                /** @constant */
+                kind: 'current-view';
+                size: number;
+              };
               stale: boolean;
               symbol: string;
               updatedAt: string & (unknown & unknown);
@@ -89022,7 +89958,13 @@ export interface operations {
   getApiV1MarketsMovers: {
     parameters: {
       query?: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        collection?: 'gainers' | 'losers' | 'mostActive';
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
         limit?: number;
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -89098,9 +90040,30 @@ export interface operations {
            *       },
            *       "data": {
            *         "universe": "baltic",
-           *         "gainers": [],
-           *         "losers": [],
-           *         "mostActive": [],
+           *         "gainers": {
+           *           "items": [],
+           *           "nextCursor": null,
+           *           "selection": {
+           *             "kind": "current-view",
+           *             "size": 0
+           *           }
+           *         },
+           *         "losers": {
+           *           "items": [],
+           *           "nextCursor": null,
+           *           "selection": {
+           *             "kind": "current-view",
+           *             "size": 0
+           *           }
+           *         },
+           *         "mostActive": {
+           *           "items": [],
+           *           "nextCursor": null,
+           *           "selection": {
+           *             "kind": "current-view",
+           *             "size": 0
+           *           }
+           *         },
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
            *         "stale": false
            *       }
@@ -89109,50 +90072,74 @@ export interface operations {
           'application/vnd.hommik.v2+json': {
             data: {
               gainers: {
-                changePct: number;
-                currency: string;
-                name: string;
-                price: {
-                  amount: number;
-                  currency: string | null;
+                items: {
+                  changePct: number;
+                  currency: string;
+                  name: string;
+                  price: {
+                    amount: number;
+                    currency: string | null;
+                    /** @constant */
+                    incVat: null;
+                    /** @constant */
+                    unit: 'quote';
+                  };
+                  symbol: string;
+                  volume: number | null;
+                }[];
+                nextCursor: string | null;
+                selection: {
                   /** @constant */
-                  incVat: null;
-                  /** @constant */
-                  unit: 'quote';
+                  kind: 'current-view';
+                  size: number;
                 };
-                symbol: string;
-                volume: number | null;
-              }[];
+              };
               losers: {
-                changePct: number;
-                currency: string;
-                name: string;
-                price: {
-                  amount: number;
-                  currency: string | null;
+                items: {
+                  changePct: number;
+                  currency: string;
+                  name: string;
+                  price: {
+                    amount: number;
+                    currency: string | null;
+                    /** @constant */
+                    incVat: null;
+                    /** @constant */
+                    unit: 'quote';
+                  };
+                  symbol: string;
+                  volume: number | null;
+                }[];
+                nextCursor: string | null;
+                selection: {
                   /** @constant */
-                  incVat: null;
-                  /** @constant */
-                  unit: 'quote';
+                  kind: 'current-view';
+                  size: number;
                 };
-                symbol: string;
-                volume: number | null;
-              }[];
+              };
               mostActive: {
-                changePct: number;
-                currency: string;
-                name: string;
-                price: {
-                  amount: number;
-                  currency: string | null;
+                items: {
+                  changePct: number;
+                  currency: string;
+                  name: string;
+                  price: {
+                    amount: number;
+                    currency: string | null;
+                    /** @constant */
+                    incVat: null;
+                    /** @constant */
+                    unit: 'quote';
+                  };
+                  symbol: string;
+                  volume: number | null;
+                }[];
+                nextCursor: string | null;
+                selection: {
                   /** @constant */
-                  incVat: null;
-                  /** @constant */
-                  unit: 'quote';
+                  kind: 'current-view';
+                  size: number;
                 };
-                symbol: string;
-                volume: number | null;
-              }[];
+              };
               stale: boolean;
               /** @enum {string} */
               universe: 'baltic' | 'us' | 'eu';
@@ -89464,6 +90451,10 @@ export interface operations {
   getApiV1MarketsSearch: {
     parameters: {
       query?: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         q?: string;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
@@ -89519,15 +90510,20 @@ export interface operations {
            *         "observedAt": null
            *       },
            *       "data": {
-           *         "instruments": [],
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
-           *         "stale": false
+           *         "stale": false,
+           *         "items": [],
+           *         "nextCursor": null,
+           *         "selection": {
+           *           "kind": "current-view",
+           *           "size": 0
+           *         }
            *       }
            *     }
            */
           'application/vnd.hommik.v2+json': {
             data: {
-              instruments: {
+              items: {
                 active: boolean;
                 currency: string;
                 exchange: string;
@@ -89537,6 +90533,12 @@ export interface operations {
                 providerSymbol: string;
                 symbol: string;
               }[];
+              nextCursor: string | null;
+              selection: {
+                /** @constant */
+                kind: 'current-view';
+                size: number;
+              };
               stale: boolean;
               updatedAt: string & (unknown & unknown);
             };
@@ -91050,9 +92052,15 @@ export interface operations {
   getApiV1MeAgenda: {
     parameters: {
       query: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        collection?: 'calendars' | 'items';
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
         date?: string;
         /** @example 1 */
         days: number;
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -91135,8 +92143,22 @@ export interface operations {
            *         "from": "2026-12-04T05:30:00.000Z",
            *         "to": "2026-12-04T06:30:00.000Z",
            *         "timezone": "Europe/Tallinn",
-           *         "calendars": [],
-           *         "items": [],
+           *         "calendars": {
+           *           "items": [],
+           *           "nextCursor": null,
+           *           "selection": {
+           *             "kind": "current-view",
+           *             "size": 0
+           *           }
+           *         },
+           *         "items": {
+           *           "items": [],
+           *           "nextCursor": null,
+           *           "selection": {
+           *             "kind": "current-view",
+           *             "size": 0
+           *           }
+           *         },
            *         "available": false,
            *         "truncated": false,
            *         "unavailableConnectionIds": [],
@@ -91149,24 +92171,40 @@ export interface operations {
             data: {
               available: boolean;
               calendars: {
-                color: string;
-                id: string;
-                name: string;
-                ownerId: string;
-                ownerName: string;
-              }[];
+                items: {
+                  color: string;
+                  id: string;
+                  name: string;
+                  ownerId: string;
+                  ownerName: string;
+                }[];
+                nextCursor: string | null;
+                selection: {
+                  /** @constant */
+                  kind: 'current-view';
+                  size: number;
+                };
+              };
               from: string & (unknown & unknown);
               items: {
-                allDay: boolean;
-                calendarIds: string[];
-                description: string | null;
-                from: string & (unknown & unknown);
-                id: string;
-                location: string | null;
-                title: string;
-                to: string & (unknown & unknown);
-                url: string | null;
-              }[];
+                items: {
+                  allDay: boolean;
+                  calendarIds: string[];
+                  description: string | null;
+                  from: string & (unknown & unknown);
+                  id: string;
+                  location: string | null;
+                  title: string;
+                  to: string & (unknown & unknown);
+                  url: string | null;
+                }[];
+                nextCursor: string | null;
+                selection: {
+                  /** @constant */
+                  kind: 'current-view';
+                  size: number;
+                };
+              };
               stale: boolean;
               timezone: string;
               to: string & (unknown & unknown);
@@ -91480,6 +92518,10 @@ export interface operations {
   getApiV1MeAlertRules: {
     parameters: {
       query?: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -91547,15 +92589,20 @@ export interface operations {
            *         "observedAt": null
            *       },
            *       "data": {
-           *         "rules": [],
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
-           *         "stale": false
+           *         "stale": false,
+           *         "items": [],
+           *         "nextCursor": null,
+           *         "selection": {
+           *           "kind": "current-view",
+           *           "size": 0
+           *         }
            *       }
            *     }
            */
           'application/vnd.hommik.v2+json': {
             data: {
-              rules: {
+              items: {
                 createdAt: string & (unknown & unknown);
                 enabled: boolean;
                 id: string;
@@ -91575,6 +92622,12 @@ export interface operations {
                   | 'price';
                 updatedAt: string & (unknown & unknown);
               }[];
+              nextCursor: string | null;
+              selection: {
+                /** @constant */
+                kind: 'current-view';
+                size: number;
+              };
               /** @constant */
               stale: false;
               updatedAt: string & (unknown & unknown);
@@ -93816,6 +94869,10 @@ export interface operations {
   getApiV1MeAlerts: {
     parameters: {
       query?: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -93862,13 +94919,18 @@ export interface operations {
            *         "observedAt": null
            *       },
            *       "data": {
-           *         "alerts": []
+           *         "items": [],
+           *         "nextCursor": null,
+           *         "selection": {
+           *           "kind": "current-view",
+           *           "size": 0
+           *         }
            *       }
            *     }
            */
           'application/vnd.hommik.v2+json': {
             data: {
-              alerts: {
+              items: {
                 createdAt: string & (unknown & unknown);
                 enabled: boolean;
                 id: string;
@@ -93882,6 +94944,12 @@ export interface operations {
                   unit: 'c/kWh';
                 };
               }[];
+              nextCursor: string | null;
+              selection: {
+                /** @constant */
+                kind: 'current-view';
+                size: number;
+              };
             };
             /** @enum {string} */
             locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
@@ -95689,6 +96757,10 @@ export interface operations {
   getApiV1MeAutomations: {
     parameters: {
       query?: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -95782,15 +96854,20 @@ export interface operations {
            *         "observedAt": null
            *       },
            *       "data": {
-           *         "rules": [],
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
-           *         "stale": false
+           *         "stale": false,
+           *         "items": [],
+           *         "nextCursor": null,
+           *         "selection": {
+           *           "kind": "current-view",
+           *           "size": 0
+           *         }
            *       }
            *     }
            */
           'application/vnd.hommik.v2+json': {
             data: {
-              rules: {
+              items: {
                 createdAt: string & (unknown & unknown);
                 enabled: boolean;
                 entityId: string;
@@ -95845,6 +96922,12 @@ export interface operations {
                 };
                 updatedAt: string & (unknown & unknown);
               }[];
+              nextCursor: string | null;
+              selection: {
+                /** @constant */
+                kind: 'current-view';
+                size: number;
+              };
               stale: boolean;
               updatedAt: string & (unknown & unknown);
             };
@@ -99554,7 +100637,11 @@ export interface operations {
   getApiV1MeAutomationsSavings: {
     parameters: {
       query?: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
         month?: string;
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -99628,7 +100715,9 @@ export interface operations {
            *       },
            *       "data": {
            *         "month": "2026-12",
-           *         "rules": [
+           *         "updatedAt": "2026-12-01T08:00:00Z",
+           *         "stale": false,
+           *         "items": [
            *           {
            *             "ruleId": "fixture-boiler-rule",
            *             "name": "Boiler neljal odaval tunnil",
@@ -99662,15 +100751,17 @@ export interface operations {
            *             }
            *           }
            *         ],
-           *         "updatedAt": "2026-12-01T08:00:00Z",
-           *         "stale": false
+           *         "nextCursor": null,
+           *         "selection": {
+           *           "kind": "current-view",
+           *           "size": 1
+           *         }
            *       }
            *     }
            */
           'application/vnd.hommik.v2+json': {
             data: {
-              month: string;
-              rules: {
+              items: {
                 actualCost: {
                   amount: number;
                   /** @constant */
@@ -99715,6 +100806,13 @@ export interface operations {
                   unit: 'currency';
                 } | null;
               }[];
+              month: string;
+              nextCursor: string | null;
+              selection: {
+                /** @constant */
+                kind: 'current-view';
+                size: number;
+              };
               stale: boolean;
               updatedAt: string & (unknown & unknown);
             };
@@ -100024,6 +101122,12 @@ export interface operations {
   getApiV1MeCalendarsConnections: {
     parameters: {
       query?: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        collection?: 'connections' | 'providers';
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -100095,8 +101199,22 @@ export interface operations {
            *         "observedAt": null
            *       },
            *       "data": {
-           *         "connections": [],
-           *         "providers": [],
+           *         "connections": {
+           *           "items": [],
+           *           "nextCursor": null,
+           *           "selection": {
+           *             "kind": "current-view",
+           *             "size": 0
+           *           }
+           *         },
+           *         "providers": {
+           *           "items": [],
+           *           "nextCursor": null,
+           *           "selection": {
+           *             "kind": "current-view",
+           *             "size": 0
+           *           }
+           *         },
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
            *         "stale": false
            *       }
@@ -100105,29 +101223,45 @@ export interface operations {
           'application/vnd.hommik.v2+json': {
             data: {
               connections: {
-                canCreate: boolean;
-                color: string;
-                connected: boolean;
-                createdAt: string & (unknown & unknown);
-                displayOnDevices: boolean;
-                householdId: string | null;
-                id: string;
-                /** @enum {string} */
-                kind: 'google' | 'outlook' | 'ics';
-                lastError: string | null;
-                lastSuccessAt: (string & (unknown & unknown)) | null;
-                name: string;
-                ownerId: string;
-                ownerName: string;
-                sourceHost: string;
-                updatedAt: string & (unknown & unknown);
-              }[];
+                items: {
+                  canCreate: boolean;
+                  color: string;
+                  connected: boolean;
+                  createdAt: string & (unknown & unknown);
+                  displayOnDevices: boolean;
+                  householdId: string | null;
+                  id: string;
+                  /** @enum {string} */
+                  kind: 'google' | 'outlook' | 'ics';
+                  lastError: string | null;
+                  lastSuccessAt: (string & (unknown & unknown)) | null;
+                  name: string;
+                  ownerId: string;
+                  ownerName: string;
+                  sourceHost: string;
+                  updatedAt: string & (unknown & unknown);
+                }[];
+                nextCursor: string | null;
+                selection: {
+                  /** @constant */
+                  kind: 'current-view';
+                  size: number;
+                };
+              };
               providers: {
-                available: boolean;
-                creationEnabled: boolean;
-                /** @enum {string} */
-                id: 'google' | 'outlook' | 'ics';
-              }[];
+                items: {
+                  available: boolean;
+                  creationEnabled: boolean;
+                  /** @enum {string} */
+                  id: 'google' | 'outlook' | 'ics';
+                }[];
+                nextCursor: string | null;
+                selection: {
+                  /** @constant */
+                  kind: 'current-view';
+                  size: number;
+                };
+              };
               stale: boolean;
               updatedAt: string & (unknown & unknown);
             };
@@ -102912,6 +104046,10 @@ export interface operations {
   getApiV1MeDevices: {
     parameters: {
       query?: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -103030,15 +104168,20 @@ export interface operations {
            *         "observedAt": null
            *       },
            *       "data": {
-           *         "devices": [],
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
-           *         "stale": false
+           *         "stale": false,
+           *         "items": [],
+           *         "nextCursor": null,
+           *         "selection": {
+           *           "kind": "current-view",
+           *           "size": 0
+           *         }
            *       }
            *     }
            */
           'application/vnd.hommik.v2+json': {
             data: {
-              devices: {
+              items: {
                 createdAt: string & (unknown & unknown);
                 displaySettings: {
                   burnInProtection: boolean;
@@ -103109,6 +104252,12 @@ export interface operations {
                 room: string | null;
                 serialSuffix: string;
               }[];
+              nextCursor: string | null;
+              selection: {
+                /** @constant */
+                kind: 'current-view';
+                size: number;
+              };
               /** @constant */
               stale: false;
               updatedAt: string & (unknown & unknown);
@@ -104321,6 +105470,10 @@ export interface operations {
   getApiV1MeDevicesByIdLogConsents: {
     parameters: {
       query?: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -104379,15 +105532,20 @@ export interface operations {
            *         "observedAt": null
            *       },
            *       "data": {
-           *         "consents": [],
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
-           *         "stale": false
+           *         "stale": false,
+           *         "items": [],
+           *         "nextCursor": null,
+           *         "selection": {
+           *           "kind": "current-view",
+           *           "size": 0
+           *         }
            *       }
            *     }
            */
           'application/vnd.hommik.v2+json': {
             data: {
-              consents: {
+              items: {
                 createdAt: string & (unknown & unknown);
                 deviceId: string;
                 expiresAt: string & (unknown & unknown);
@@ -104396,6 +105554,12 @@ export interface operations {
                 revokedAt: (string & (unknown & unknown)) | null;
                 usedAt: (string & (unknown & unknown)) | null;
               }[];
+              nextCursor: string | null;
+              selection: {
+                /** @constant */
+                kind: 'current-view';
+                size: number;
+              };
               stale: boolean;
               updatedAt: string & (unknown & unknown);
             };
@@ -108976,6 +110140,10 @@ export interface operations {
   getApiV1MeExperiments: {
     parameters: {
       query?: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -109080,7 +110248,6 @@ export interface operations {
            *         "observedAt": null
            *       },
            *       "data": {
-           *         "assignments": [],
            *         "available": false,
            *         "reason": null,
            *         "notice": {
@@ -109089,13 +110256,20 @@ export interface operations {
            *           "ru": "example"
            *         },
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
-           *         "stale": false
+           *         "stale": false,
+           *         "items": [],
+           *         "nextCursor": null,
+           *         "selection": {
+           *           "kind": "current-view",
+           *           "size": 0
+           *         }
            *       }
            *     }
            */
           'application/vnd.hommik.v2+json': {
             data: {
-              assignments: {
+              available: boolean;
+              items: {
                 /** @enum {string} */
                 conversion: 'tap' | 'qr.scan' | 'feature.use';
                 endsAt: string & (unknown & unknown);
@@ -109133,7 +110307,7 @@ export interface operations {
                   weightBps: number;
                 };
               }[];
-              available: boolean;
+              nextCursor: string | null;
               notice: {
                 en: string;
                 et: string;
@@ -109147,6 +110321,11 @@ export interface operations {
                     | 'EXPERIMENT_INACTIVE'
                   )
                 | null;
+              selection: {
+                /** @constant */
+                kind: 'current-view';
+                size: number;
+              };
               stale: boolean;
               updatedAt: string & (unknown & unknown);
             };
@@ -110821,6 +112000,10 @@ export interface operations {
   getApiV1MeFeatureFlags: {
     parameters: {
       query?: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -110885,17 +112068,22 @@ export interface operations {
            *         "observedAt": null
            *       },
            *       "data": {
-           *         "flags": [],
            *         "environment": "example",
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
-           *         "stale": false
+           *         "stale": false,
+           *         "items": [],
+           *         "nextCursor": null,
+           *         "selection": {
+           *           "kind": "current-view",
+           *           "size": 0
+           *         }
            *       }
            *     }
            */
           'application/vnd.hommik.v2+json': {
             data: {
               environment: string;
-              flags: {
+              items: {
                 available: boolean;
                 enabled: boolean;
                 key: string;
@@ -110913,6 +112101,12 @@ export interface operations {
                   | null;
                 revision: number | null;
               }[];
+              nextCursor: string | null;
+              selection: {
+                /** @constant */
+                kind: 'current-view';
+                size: number;
+              };
               stale: boolean;
               updatedAt: string & (unknown & unknown);
             };
@@ -114584,6 +115778,10 @@ export interface operations {
   getApiV1MeHouseholds: {
     parameters: {
       query?: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -114639,15 +115837,20 @@ export interface operations {
            *         "observedAt": null
            *       },
            *       "data": {
-           *         "households": [],
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
-           *         "stale": false
+           *         "stale": false,
+           *         "items": [],
+           *         "nextCursor": null,
+           *         "selection": {
+           *           "kind": "current-view",
+           *           "size": 0
+           *         }
            *       }
            *     }
            */
           'application/vnd.hommik.v2+json': {
             data: {
-              households: {
+              items: {
                 createdAt: string & (unknown & unknown);
                 id: string;
                 name: string;
@@ -114656,6 +115859,12 @@ export interface operations {
                 role: 'owner' | 'member';
                 updatedAt: string & (unknown & unknown);
               }[];
+              nextCursor: string | null;
+              selection: {
+                /** @constant */
+                kind: 'current-view';
+                size: number;
+              };
               stale: boolean;
               updatedAt: string & (unknown & unknown);
             };
@@ -115371,6 +116580,10 @@ export interface operations {
   getApiV1MeIntegrations: {
     parameters: {
       query?: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -115435,15 +116648,20 @@ export interface operations {
            *         "observedAt": null
            *       },
            *       "data": {
-           *         "integrations": [],
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
-           *         "stale": false
+           *         "stale": false,
+           *         "items": [],
+           *         "nextCursor": null,
+           *         "selection": {
+           *           "kind": "current-view",
+           *           "size": 0
+           *         }
            *       }
            *     }
            */
           'application/vnd.hommik.v2+json': {
             data: {
-              integrations: {
+              items: {
                 automationReady: boolean;
                 connected: boolean;
                 createdAt: string & (unknown & unknown);
@@ -115461,6 +116679,12 @@ export interface operations {
                 updatedAt: string & (unknown & unknown);
                 url: string;
               }[];
+              nextCursor: string | null;
+              selection: {
+                /** @constant */
+                kind: 'current-view';
+                size: number;
+              };
               stale: boolean;
               updatedAt: string & (unknown & unknown);
             };
@@ -117657,6 +118881,10 @@ export interface operations {
   getApiV1MeIntegrationsHomeassistantEntities: {
     parameters: {
       query?: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -117730,7 +118958,12 @@ export interface operations {
            *         "truncated": false,
            *         "available": false,
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
-           *         "stale": false
+           *         "stale": false,
+           *         "nextCursor": null,
+           *         "selection": {
+           *           "kind": "current-view",
+           *           "size": 0
+           *         }
            *       }
            *     }
            */
@@ -117757,6 +118990,12 @@ export interface operations {
                 unit: string | null;
                 updatedAt: string & (unknown & unknown);
               }[];
+              nextCursor: string | null;
+              selection: {
+                /** @constant */
+                kind: 'current-view';
+                size: number;
+              };
               stale: boolean;
               truncated: boolean;
               updatedAt: string & (unknown & unknown);
@@ -118625,6 +119864,10 @@ export interface operations {
   getApiV1MeIntegrationsIndoor: {
     parameters: {
       query?: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -118685,9 +119928,14 @@ export interface operations {
            *         "temperatureC": null,
            *         "humidityPct": null,
            *         "available": false,
-           *         "sensors": [],
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
-           *         "stale": false
+           *         "stale": false,
+           *         "items": [],
+           *         "nextCursor": null,
+           *         "selection": {
+           *           "kind": "current-view",
+           *           "size": 0
+           *         }
            *       }
            *     }
            */
@@ -118695,13 +119943,19 @@ export interface operations {
             data: {
               available: boolean;
               humidityPct: number | null;
-              sensors: {
+              items: {
                 available: boolean;
                 entityId: string;
                 integrationId: string;
                 /** @enum {string} */
                 kind: 'temperature' | 'humidity';
               }[];
+              nextCursor: string | null;
+              selection: {
+                /** @constant */
+                kind: 'current-view';
+                size: number;
+              };
               stale: boolean;
               temperatureC: number | null;
               updatedAt: string & (unknown & unknown);
@@ -119012,6 +120266,10 @@ export interface operations {
   getApiV1MeIntegrationsShelly: {
     parameters: {
       query?: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -119076,15 +120334,20 @@ export interface operations {
            *         "observedAt": null
            *       },
            *       "data": {
-           *         "integrations": [],
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
-           *         "stale": false
+           *         "stale": false,
+           *         "items": [],
+           *         "nextCursor": null,
+           *         "selection": {
+           *           "kind": "current-view",
+           *           "size": 0
+           *         }
            *       }
            *     }
            */
           'application/vnd.hommik.v2+json': {
             data: {
-              integrations: {
+              items: {
                 automationReady: boolean;
                 connected: boolean;
                 createdAt: string & (unknown & unknown);
@@ -119102,6 +120365,12 @@ export interface operations {
                 updatedAt: string & (unknown & unknown);
                 url: string;
               }[];
+              nextCursor: string | null;
+              selection: {
+                /** @constant */
+                kind: 'current-view';
+                size: number;
+              };
               stale: boolean;
               updatedAt: string & (unknown & unknown);
             };
@@ -120038,6 +121307,10 @@ export interface operations {
   getApiV1MeIntegrationsShellyById: {
     parameters: {
       query?: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -120160,7 +121433,12 @@ export interface operations {
            *         },
            *         "items": [],
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
-           *         "stale": false
+           *         "stale": false,
+           *         "nextCursor": null,
+           *         "selection": {
+           *           "kind": "current-view",
+           *           "size": 0
+           *         }
            *       }
            *     }
            */
@@ -120204,6 +121482,12 @@ export interface operations {
                 unit: string | null;
                 updatedAt: string & (unknown & unknown);
               }[];
+              nextCursor: string | null;
+              selection: {
+                /** @constant */
+                kind: 'current-view';
+                size: number;
+              };
               stale: boolean;
               updatedAt: string & (unknown & unknown);
             };
@@ -121932,6 +123216,10 @@ export interface operations {
   getApiV1MeNewsFilters: {
     parameters: {
       query?: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -121979,19 +123267,30 @@ export interface operations {
            *         "observedAt": null
            *       },
            *       "data": {
-           *         "filters": []
+           *         "items": [],
+           *         "nextCursor": null,
+           *         "selection": {
+           *           "kind": "current-view",
+           *           "size": 0
+           *         }
            *       }
            *     }
            */
           'application/vnd.hommik.v2+json': {
             data: {
-              filters: {
+              items: {
                 createdAt: string & (unknown & unknown);
                 id: string;
                 /** @enum {string} */
                 kind: 'source' | 'category' | 'keyword';
                 value: string;
               }[];
+              nextCursor: string | null;
+              selection: {
+                /** @constant */
+                kind: 'current-view';
+                size: number;
+              };
             };
             /** @enum {string} */
             locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
@@ -124292,6 +125591,10 @@ export interface operations {
   getApiV1MeParcels: {
     parameters: {
       query?: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -124353,7 +125656,12 @@ export interface operations {
            *       "data": {
            *         "items": [],
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
-           *         "stale": false
+           *         "stale": false,
+           *         "nextCursor": null,
+           *         "selection": {
+           *           "kind": "current-view",
+           *           "size": 0
+           *         }
            *       }
            *     }
            */
@@ -124373,6 +125681,12 @@ export interface operations {
                 /** Format: uri */
                 trackingUrl: string;
               }[];
+              nextCursor: string | null;
+              selection: {
+                /** @constant */
+                kind: 'current-view';
+                size: number;
+              };
               stale: boolean;
               updatedAt: string & (unknown & unknown);
             };
@@ -125416,6 +126730,10 @@ export interface operations {
   getApiV1MePortfolio: {
     parameters: {
       query?: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -125486,7 +126804,6 @@ export interface operations {
            *         "observedAt": null
            *       },
            *       "data": {
-           *         "holdings": [],
            *         "totalCost": {
            *           "amount": 0,
            *           "currency": "EUR",
@@ -125508,13 +126825,19 @@ export interface operations {
            *         "profitLossPct": null,
            *         "partial": false,
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
-           *         "stale": false
+           *         "stale": false,
+           *         "items": [],
+           *         "nextCursor": null,
+           *         "selection": {
+           *           "kind": "current-view",
+           *           "size": 0
+           *         }
            *       }
            *     }
            */
           'application/vnd.hommik.v2+json': {
             data: {
-              holdings: {
+              items: {
                 allocationPct: number | null;
                 boughtAt: string & (unknown & unknown);
                 buyPrice: {
@@ -125567,6 +126890,7 @@ export interface operations {
                 quantity: number;
                 symbol: string;
               }[];
+              nextCursor: string | null;
               partial: boolean;
               profitLoss: {
                 amount: number;
@@ -125578,6 +126902,11 @@ export interface operations {
                 unit: 'currency';
               };
               profitLossPct: number | null;
+              selection: {
+                /** @constant */
+                kind: 'current-view';
+                size: number;
+              };
               stale: boolean;
               totalCost: {
                 amount: number;
@@ -129733,6 +131062,10 @@ export interface operations {
   getApiV1MePushSubscriptions: {
     parameters: {
       query?: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -129788,16 +131121,20 @@ export interface operations {
            *         "observedAt": null
            *       },
            *       "data": {
-           *         "subscriptions": [],
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
-           *         "stale": false
+           *         "stale": false,
+           *         "items": [],
+           *         "nextCursor": null,
+           *         "selection": {
+           *           "kind": "current-view",
+           *           "size": 0
+           *         }
            *       }
            *     }
            */
           'application/vnd.hommik.v2+json': {
             data: {
-              stale: boolean;
-              subscriptions: {
+              items: {
                 active: boolean;
                 createdAt: string & (unknown & unknown);
                 expiresAt: (string & (unknown & unknown)) | null;
@@ -129807,6 +131144,13 @@ export interface operations {
                 /** @enum {string} */
                 service: 'google' | 'mozilla' | 'apple' | 'windows';
               }[];
+              nextCursor: string | null;
+              selection: {
+                /** @constant */
+                kind: 'current-view';
+                size: number;
+              };
+              stale: boolean;
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
@@ -130798,6 +132142,10 @@ export interface operations {
   getApiV1MeRecommendations: {
     parameters: {
       query?: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -130893,7 +132241,12 @@ export interface operations {
            *       "data": {
            *         "items": [],
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
-           *         "stale": false
+           *         "stale": false,
+           *         "nextCursor": null,
+           *         "selection": {
+           *           "kind": "current-view",
+           *           "size": 0
+           *         }
            *       }
            *     }
            */
@@ -130947,6 +132300,12 @@ export interface operations {
                 /** Format: uri */
                 url: string;
               }[];
+              nextCursor: string | null;
+              selection: {
+                /** @constant */
+                kind: 'current-view';
+                size: number;
+              };
               stale: boolean;
               updatedAt: string & (unknown & unknown);
             };
@@ -132333,6 +133692,10 @@ export interface operations {
   getApiV1MeStops: {
     parameters: {
       query?: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -132379,19 +133742,30 @@ export interface operations {
            *         "observedAt": null
            *       },
            *       "data": {
-           *         "stops": []
+           *         "items": [],
+           *         "nextCursor": null,
+           *         "selection": {
+           *           "kind": "current-view",
+           *           "size": 0
+           *         }
            *       }
            *     }
            */
           'application/vnd.hommik.v2+json': {
             data: {
-              stops: {
+              items: {
                 code: string | null;
                 id: string;
                 lat: number;
                 lon: number;
                 name: string;
               }[];
+              nextCursor: string | null;
+              selection: {
+                /** @constant */
+                kind: 'current-view';
+                size: number;
+              };
             };
             /** @enum {string} */
             locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
@@ -135705,7 +137079,11 @@ export interface operations {
   getApiV1NewsStories: {
     parameters: {
       query?: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
         limit?: number;
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         region?: 'ee' | 'world';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
@@ -135856,16 +137234,20 @@ export interface operations {
            *         "observedAt": null
            *       },
            *       "data": {
-           *         "stories": [],
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
-           *         "stale": false
+           *         "stale": false,
+           *         "items": [],
+           *         "nextCursor": null,
+           *         "selection": {
+           *           "kind": "current-view",
+           *           "size": 0
+           *         }
            *       }
            *     }
            */
           'application/vnd.hommik.v2+json': {
             data: {
-              stale: boolean;
-              stories: {
+              items: {
                 articles: {
                   /** @enum {string} */
                   category:
@@ -135967,6 +137349,13 @@ export interface operations {
                 title: string;
                 updatedAt: string & (unknown & unknown);
               }[];
+              nextCursor: string | null;
+              selection: {
+                /** @constant */
+                kind: 'current-view';
+                size: number;
+              };
+              stale: boolean;
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
@@ -136275,6 +137664,12 @@ export interface operations {
   getApiV1NewsStoriesByIdCoverage: {
     parameters: {
       query?: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        collection?: 'outlets' | 'regions';
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -136469,48 +137864,62 @@ export interface operations {
            *         "articleCount": 1,
            *         "firstReportedAt": "2026-12-04T05:30:00.000Z",
            *         "latestReportedAt": "2026-12-04T05:30:00.000Z",
-           *         "outlets": [
-           *           {
-           *             "id": "example",
-           *             "name": "example",
-           *             "sourceIds": [],
-           *             "sourceNames": [],
-           *             "countryIso2": null,
-           *             "region": "estonia",
-           *             "firstReportedAt": "2026-12-04T05:30:00.000Z",
-           *             "firstReportedEstimated": false,
-           *             "firstObservedAt": "2026-12-04T05:30:00.000Z",
-           *             "articleCount": 1,
-           *             "headlines": [
-           *               {
-           *                 "articleId": "example",
-           *                 "title": "example",
-           *                 "url": "https://example.com/hommik",
-           *                 "sourceId": "example",
-           *                 "sourceName": "example",
-           *                 "language": null,
-           *                 "publishedAt": "2026-12-04T05:30:00.000Z",
-           *                 "publishedAtEstimated": false,
-           *                 "firstSeenAt": "2026-12-04T05:30:00.000Z"
-           *               }
-           *             ],
-           *             "headlinesTruncated": false
+           *         "outlets": {
+           *           "items": [
+           *             {
+           *               "id": "example",
+           *               "name": "example",
+           *               "sourceIds": [],
+           *               "sourceNames": [],
+           *               "countryIso2": null,
+           *               "region": "estonia",
+           *               "firstReportedAt": "2026-12-04T05:30:00.000Z",
+           *               "firstReportedEstimated": false,
+           *               "firstObservedAt": "2026-12-04T05:30:00.000Z",
+           *               "articleCount": 1,
+           *               "headlines": [
+           *                 {
+           *                   "articleId": "example",
+           *                   "title": "example",
+           *                   "url": "https://example.com/hommik",
+           *                   "sourceId": "example",
+           *                   "sourceName": "example",
+           *                   "language": null,
+           *                   "publishedAt": "2026-12-04T05:30:00.000Z",
+           *                   "publishedAtEstimated": false,
+           *                   "firstSeenAt": "2026-12-04T05:30:00.000Z"
+           *                 }
+           *               ],
+           *               "headlinesTruncated": false
+           *             }
+           *           ],
+           *           "nextCursor": null,
+           *           "selection": {
+           *             "kind": "current-view",
+           *             "size": 1
            *           }
-           *         ],
-           *         "regions": [
-           *           {
-           *             "id": "estonia",
-           *             "name": {
-           *               "et": "example",
-           *               "en": "example",
-           *               "ru": "example"
-           *             },
-           *             "outletCount": 1,
-           *             "outletIds": [
-           *               "example"
-           *             ]
+           *         },
+           *         "regions": {
+           *           "items": [
+           *             {
+           *               "id": "estonia",
+           *               "name": {
+           *                 "et": "example",
+           *                 "en": "example",
+           *                 "ru": "example"
+           *               },
+           *               "outletCount": 1,
+           *               "outletIds": [
+           *                 "example"
+           *               ]
+           *             }
+           *           ],
+           *           "nextCursor": null,
+           *           "selection": {
+           *             "kind": "current-view",
+           *             "size": 1
            *           }
-           *         ],
+           *         },
            *         "notice": {
            *           "et": "example",
            *           "en": "example",
@@ -136552,58 +137961,74 @@ export interface operations {
               };
               outletCount: number;
               outlets: {
-                articleCount: number;
-                countryIso2: string | null;
-                firstObservedAt: string & (unknown & unknown);
-                firstReportedAt: string & (unknown & unknown);
-                firstReportedEstimated: boolean;
-                headlines: {
-                  articleId: string;
-                  firstSeenAt: string & (unknown & unknown);
-                  language: string | null;
-                  publishedAt: string & (unknown & unknown);
-                  publishedAtEstimated: boolean;
-                  sourceId: string;
-                  sourceName: string;
-                  title: string;
-                  /** Format: uri */
-                  url: string;
+                items: {
+                  articleCount: number;
+                  countryIso2: string | null;
+                  firstObservedAt: string & (unknown & unknown);
+                  firstReportedAt: string & (unknown & unknown);
+                  firstReportedEstimated: boolean;
+                  headlines: {
+                    articleId: string;
+                    firstSeenAt: string & (unknown & unknown);
+                    language: string | null;
+                    publishedAt: string & (unknown & unknown);
+                    publishedAtEstimated: boolean;
+                    sourceId: string;
+                    sourceName: string;
+                    title: string;
+                    /** Format: uri */
+                    url: string;
+                  }[];
+                  headlinesTruncated: boolean;
+                  id: string;
+                  name: string;
+                  /** @enum {string} */
+                  region:
+                    | 'estonia'
+                    | 'europe'
+                    | 'americas'
+                    | 'asia'
+                    | 'africa'
+                    | 'oceania'
+                    | 'antarctica'
+                    | 'unknown';
+                  sourceIds: string[];
+                  sourceNames: string[];
                 }[];
-                headlinesTruncated: boolean;
-                id: string;
-                name: string;
-                /** @enum {string} */
-                region:
-                  | 'estonia'
-                  | 'europe'
-                  | 'americas'
-                  | 'asia'
-                  | 'africa'
-                  | 'oceania'
-                  | 'antarctica'
-                  | 'unknown';
-                sourceIds: string[];
-                sourceNames: string[];
-              }[];
-              regions: {
-                /** @enum {string} */
-                id:
-                  | 'estonia'
-                  | 'europe'
-                  | 'americas'
-                  | 'asia'
-                  | 'africa'
-                  | 'oceania'
-                  | 'antarctica'
-                  | 'unknown';
-                name: {
-                  en: string;
-                  et: string;
-                  ru: string;
+                nextCursor: string | null;
+                selection: {
+                  /** @constant */
+                  kind: 'current-view';
+                  size: number;
                 };
-                outletCount: number;
-                outletIds: string[];
-              }[];
+              };
+              regions: {
+                items: {
+                  /** @enum {string} */
+                  id:
+                    | 'estonia'
+                    | 'europe'
+                    | 'americas'
+                    | 'asia'
+                    | 'africa'
+                    | 'oceania'
+                    | 'antarctica'
+                    | 'unknown';
+                  name: {
+                    en: string;
+                    et: string;
+                    ru: string;
+                  };
+                  outletCount: number;
+                  outletIds: string[];
+                }[];
+                nextCursor: string | null;
+                selection: {
+                  /** @constant */
+                  kind: 'current-view';
+                  size: number;
+                };
+              };
               stale: boolean;
               storyId: string;
               title: string;
@@ -137926,6 +139351,10 @@ export interface operations {
   getApiV1NewsTrending: {
     parameters: {
       query?: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -137976,21 +139405,32 @@ export interface operations {
            *         "observedAt": null
            *       },
            *       "data": {
-           *         "topics": [],
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
-           *         "stale": false
+           *         "stale": false,
+           *         "items": [],
+           *         "nextCursor": null,
+           *         "selection": {
+           *           "kind": "current-view",
+           *           "size": 0
+           *         }
            *       }
            *     }
            */
           'application/vnd.hommik.v2+json': {
             data: {
-              stale: boolean;
-              topics: {
+              items: {
                 baselineDaily: number;
                 count: number;
                 growthPct: number;
                 keyword: string;
               }[];
+              nextCursor: string | null;
+              selection: {
+                /** @constant */
+                kind: 'current-view';
+                size: number;
+              };
+              stale: boolean;
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
@@ -145479,9 +146919,13 @@ export interface operations {
   getApiV1Search: {
     parameters: {
       query: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
         from?: string;
         language?: 'et' | 'en' | 'ru';
         limit?: number;
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /** @example example */
         q: string;
         source?: string;
@@ -145742,7 +147186,12 @@ export interface operations {
            *           }
            *         },
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
-           *         "stale": false
+           *         "stale": false,
+           *         "nextCursor": null,
+           *         "selection": {
+           *           "kind": "current-view",
+           *           "size": 0
+           *         }
            *       }
            *     }
            */
@@ -145896,7 +147345,13 @@ export interface operations {
               }[];
               /** @enum {string} */
               language: 'et' | 'en' | 'ru';
+              nextCursor: string | null;
               query: string;
+              selection: {
+                /** @constant */
+                kind: 'current-view';
+                size: number;
+              };
               stale: boolean;
               total: number;
               updatedAt: string & (unknown & unknown);
@@ -146207,7 +147662,11 @@ export interface operations {
   getApiV1SignalsCentralBanks: {
     parameters: {
       query?: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
         language?: 'et' | 'en' | 'ru';
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -146273,17 +147732,22 @@ export interface operations {
            *         "observedAt": null
            *       },
            *       "data": {
-           *         "banks": [],
            *         "available": false,
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
-           *         "stale": false
+           *         "stale": false,
+           *         "items": [],
+           *         "nextCursor": null,
+           *         "selection": {
+           *           "kind": "current-view",
+           *           "size": 0
+           *         }
            *       }
            *     }
            */
           'application/vnd.hommik.v2+json': {
             data: {
               available: boolean;
-              banks: {
+              items: {
                 available: boolean;
                 /** @enum {string} */
                 id: 'ecb' | 'fed' | 'boe';
@@ -146301,6 +147765,12 @@ export interface operations {
                 stale: boolean;
                 updatedAt: string & (unknown & unknown);
               }[];
+              nextCursor: string | null;
+              selection: {
+                /** @constant */
+                kind: 'current-view';
+                size: number;
+              };
               stale: boolean;
               updatedAt: string & (unknown & unknown);
             };
@@ -146610,6 +148080,10 @@ export interface operations {
   getApiV1SignalsCommodities: {
     parameters: {
       query?: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -146679,7 +148153,12 @@ export interface operations {
            *         "items": [],
            *         "available": false,
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
-           *         "stale": false
+           *         "stale": false,
+           *         "nextCursor": null,
+           *         "selection": {
+           *           "kind": "current-view",
+           *           "size": 0
+           *         }
            *       }
            *     }
            */
@@ -146712,6 +148191,12 @@ export interface operations {
                 unit: string;
                 updatedAt: string & (unknown & unknown);
               }[];
+              nextCursor: string | null;
+              selection: {
+                /** @constant */
+                kind: 'current-view';
+                size: number;
+              };
               stale: boolean;
               updatedAt: string & (unknown & unknown);
             };
@@ -147453,6 +148938,10 @@ export interface operations {
   getApiV1SignalsPredictions: {
     parameters: {
       query?: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -147514,12 +149003,17 @@ export interface operations {
            *         "observedAt": null
            *       },
            *       "data": {
-           *         "markets": [],
            *         "informationalOnly": true,
            *         "attribution": "example",
            *         "available": false,
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
-           *         "stale": false
+           *         "stale": false,
+           *         "items": [],
+           *         "nextCursor": null,
+           *         "selection": {
+           *           "kind": "current-view",
+           *           "size": 0
+           *         }
            *       }
            *     }
            */
@@ -147529,7 +149023,7 @@ export interface operations {
               available: boolean;
               /** @constant */
               informationalOnly: true;
-              markets: {
+              items: {
                 change7d: number | null;
                 id: string;
                 observedAt: string & (unknown & unknown);
@@ -147538,6 +149032,12 @@ export interface operations {
                 provider: 'polymarket' | 'manifold';
                 title: string;
               }[];
+              nextCursor: string | null;
+              selection: {
+                /** @constant */
+                kind: 'current-view';
+                size: number;
+              };
               stale: boolean;
               updatedAt: string & (unknown & unknown);
             };
@@ -148588,8 +150088,12 @@ export interface operations {
   getApiV1TransportAirport: {
     parameters: {
       query?: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
         date?: string;
         direction?: 'departures' | 'arrivals';
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -148666,14 +150170,19 @@ export interface operations {
            *         "airport": "TLL",
            *         "direction": "departures",
            *         "date": "2026-12-04",
-           *         "flights": [],
            *         "available": false,
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
            *         "stale": false,
            *         "source": "example",
            *         "sourceUrl": "example",
            *         "attribution": "example",
-           *         "reason": null
+           *         "reason": null,
+           *         "items": [],
+           *         "nextCursor": null,
+           *         "selection": {
+           *           "kind": "current-view",
+           *           "size": 0
+           *         }
            *       }
            *     }
            */
@@ -148686,7 +150195,7 @@ export interface operations {
               date: string & (unknown & unknown);
               /** @enum {string} */
               direction: 'departures' | 'arrivals';
-              flights: {
+              items: {
                 airline: string | null;
                 destination: string;
                 estimatedAt: (string & (unknown & unknown)) | null;
@@ -148695,7 +150204,13 @@ export interface operations {
                 scheduledAt: string & (unknown & unknown);
                 status: string | null;
               }[];
+              nextCursor: string | null;
               reason: string | null;
+              selection: {
+                /** @constant */
+                kind: 'current-view';
+                size: number;
+              };
               source: string;
               sourceUrl: string;
               stale: boolean;
@@ -149007,6 +150522,10 @@ export interface operations {
   getApiV1TransportDepartures: {
     parameters: {
       query: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /** @example 0 */
         stopId: string;
         /**
@@ -149085,15 +150604,20 @@ export interface operations {
            *           "lon": 0,
            *           "code": null
            *         },
-           *         "departures": [],
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
-           *         "stale": false
+           *         "stale": false,
+           *         "items": [],
+           *         "nextCursor": null,
+           *         "selection": {
+           *           "kind": "current-view",
+           *           "size": 0
+           *         }
            *       }
            *     }
            */
           'application/vnd.hommik.v2+json': {
             data: {
-              departures: {
+              items: {
                 delaySeconds: number;
                 destination: string;
                 expectedAt: string & (unknown & unknown);
@@ -149102,6 +150626,12 @@ export interface operations {
                 route: string;
                 scheduledAt: string & (unknown & unknown);
               }[];
+              nextCursor: string | null;
+              selection: {
+                /** @constant */
+                kind: 'current-view';
+                size: number;
+              };
               stale: boolean;
               stop: {
                 code: string | null;
@@ -149418,7 +150948,13 @@ export interface operations {
   getApiV1TransportFerries: {
     parameters: {
       query?: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        collection?: 'routes' | 'departures';
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
         date?: string;
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         q?: string;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
@@ -149501,8 +151037,22 @@ export interface operations {
            *       "data": {
            *         "date": "2026-12-04",
            *         "timezone": "Europe/Tallinn",
-           *         "routes": [],
-           *         "departures": [],
+           *         "routes": {
+           *           "items": [],
+           *           "nextCursor": null,
+           *           "selection": {
+           *             "kind": "current-view",
+           *             "size": 0
+           *           }
+           *         },
+           *         "departures": {
+           *           "items": [],
+           *           "nextCursor": null,
+           *           "selection": {
+           *             "kind": "current-view",
+           *             "size": 0
+           *           }
+           *         },
            *         "capacityAvailable": false,
            *         "available": false,
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
@@ -149522,20 +151072,36 @@ export interface operations {
               capacityAvailable: false;
               date: string & (unknown & unknown);
               departures: {
-                from: string;
-                id: string;
-                /** @constant */
-                realtime: false;
-                route: string;
-                routeId: string;
-                scheduledAt: string & (unknown & unknown);
-                to: string;
-              }[];
+                items: {
+                  from: string;
+                  id: string;
+                  /** @constant */
+                  realtime: false;
+                  route: string;
+                  routeId: string;
+                  scheduledAt: string & (unknown & unknown);
+                  to: string;
+                }[];
+                nextCursor: string | null;
+                selection: {
+                  /** @constant */
+                  kind: 'current-view';
+                  size: number;
+                };
+              };
               reason: string | null;
               routes: {
-                id: string;
-                name: string;
-              }[];
+                items: {
+                  id: string;
+                  name: string;
+                }[];
+                nextCursor: string | null;
+                selection: {
+                  /** @constant */
+                  kind: 'current-view';
+                  size: number;
+                };
+              };
               source: string;
               sourceUrl: string;
               stale: boolean;
@@ -149849,6 +151415,12 @@ export interface operations {
   getApiV1TransportRoads: {
     parameters: {
       query?: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        collection?: 'weather' | 'warnings' | 'iceRoads';
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -149932,9 +151504,30 @@ export interface operations {
            *         "observedAt": null
            *       },
            *       "data": {
-           *         "weather": [],
-           *         "warnings": [],
-           *         "iceRoads": [],
+           *         "weather": {
+           *           "items": [],
+           *           "nextCursor": null,
+           *           "selection": {
+           *             "kind": "current-view",
+           *             "size": 0
+           *           }
+           *         },
+           *         "warnings": {
+           *           "items": [],
+           *           "nextCursor": null,
+           *           "selection": {
+           *             "kind": "current-view",
+           *             "size": 0
+           *           }
+           *         },
+           *         "iceRoads": {
+           *           "items": [],
+           *           "nextCursor": null,
+           *           "selection": {
+           *             "kind": "current-view",
+           *             "size": 0
+           *           }
+           *         },
            *         "available": false,
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
            *         "stale": false,
@@ -149951,12 +151544,20 @@ export interface operations {
               attribution: string;
               available: boolean;
               iceRoads: {
-                description: string;
-                id: string;
-                maxWeightTonnes: number | null;
-                open: boolean | null;
-                updatedAt: (string & (unknown & unknown)) | null;
-              }[];
+                items: {
+                  description: string;
+                  id: string;
+                  maxWeightTonnes: number | null;
+                  open: boolean | null;
+                  updatedAt: (string & (unknown & unknown)) | null;
+                }[];
+                nextCursor: string | null;
+                selection: {
+                  /** @constant */
+                  kind: 'current-view';
+                  size: number;
+                };
+              };
               iceRoadsReason: string | null;
               reason: string | null;
               source: string;
@@ -149964,23 +151565,39 @@ export interface operations {
               stale: boolean;
               updatedAt: string & (unknown & unknown);
               warnings: {
-                description: string;
-                id: string;
-                lat: number | null;
-                lon: number | null;
-                title: string;
-                updatedAt: (string & (unknown & unknown)) | null;
-              }[];
+                items: {
+                  description: string;
+                  id: string;
+                  lat: number | null;
+                  lon: number | null;
+                  title: string;
+                  updatedAt: (string & (unknown & unknown)) | null;
+                }[];
+                nextCursor: string | null;
+                selection: {
+                  /** @constant */
+                  kind: 'current-view';
+                  size: number;
+                };
+              };
               weather: {
-                airTempC: number | null;
-                id: string;
-                lat: number;
-                lon: number;
-                name: string;
-                observedAt: (string & (unknown & unknown)) | null;
-                roadTempC: number | null;
-                surface: string | null;
-              }[];
+                items: {
+                  airTempC: number | null;
+                  id: string;
+                  lat: number;
+                  lon: number;
+                  name: string;
+                  observedAt: (string & (unknown & unknown)) | null;
+                  roadTempC: number | null;
+                  surface: string | null;
+                }[];
+                nextCursor: string | null;
+                selection: {
+                  /** @constant */
+                  kind: 'current-view';
+                  size: number;
+                };
+              };
             };
             /** @enum {string} */
             locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
@@ -150701,6 +152318,10 @@ export interface operations {
   getApiV1TransportStops: {
     parameters: {
       query?: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         q?: string;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
@@ -150753,22 +152374,33 @@ export interface operations {
            *         "observedAt": null
            *       },
            *       "data": {
-           *         "stops": [],
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
-           *         "stale": false
+           *         "stale": false,
+           *         "items": [],
+           *         "nextCursor": null,
+           *         "selection": {
+           *           "kind": "current-view",
+           *           "size": 0
+           *         }
            *       }
            *     }
            */
           'application/vnd.hommik.v2+json': {
             data: {
-              stale: boolean;
-              stops: {
+              items: {
                 code: string | null;
                 id: string;
                 lat: number;
                 lon: number;
                 name: string;
               }[];
+              nextCursor: string | null;
+              selection: {
+                /** @constant */
+                kind: 'current-view';
+                size: number;
+              };
+              stale: boolean;
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */

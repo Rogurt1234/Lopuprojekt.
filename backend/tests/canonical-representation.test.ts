@@ -111,15 +111,17 @@ it('retains percentage tariff values and converts monetary fee units', () => {
     { ...template, unit: 'c/kWh', valueExVat: 0.84 },
     { ...template, unit: '€/month', valueExVat: 5 },
   ];
-  const result = data('/electricity/tariffs', original) as { components: { value: unknown }[] };
-  expect(result.components[0]!.value).toBe(24);
-  expect(result.components[1]!.value).toEqual({
+  const result = data('/electricity/tariffs', original) as {
+    components: { items: { value: unknown }[] };
+  };
+  expect(result.components.items[0]!.value).toBe(24);
+  expect(result.components.items[1]!.value).toEqual({
     amount: 0.84,
     currency: 'EUR',
     unit: 'c/kWh',
     incVat: false,
   });
-  expect(result.components[2]!.value).toEqual({
+  expect(result.components.items[2]!.value).toEqual({
     amount: 5,
     currency: 'EUR',
     unit: 'month',
@@ -140,7 +142,7 @@ it('preserves provider quote subunits, unknown currency, percentage change and n
   };
   const original = { quotes: [quote], updatedAt: '2026-12-04T05:30:00Z', stale: false };
   expect(model.convert(endpoint('/markets').response!.parse(original))).toMatchObject({
-    quotes: [
+    items: [
       {
         price: { amount: 99, currency: 'GBp', unit: 'quote' },
         changePct: -1,

@@ -1,0 +1,59 @@
+{
+  "checkedAt": "2026-12-04T15:31:05.089Z",
+  "results": [
+    {
+      "path": "/api/v1/currency?pageSize=2",
+      "status": 200,
+      "ms": 52,
+      "count": 2,
+      "nextCursor": true,
+      "selection": {
+        "kind": "current-view",
+        "size": 5
+      },
+      "collections": {}
+    },
+    {
+      "path": "/api/v1/catalog/news?pageSize=2",
+      "status": 200,
+      "ms": 65,
+      "nextCursor": false,
+      "collections": {
+        "categories": {
+          "count": 2,
+          "hasMore": true,
+          "selection": {
+            "kind": "current-view",
+            "size": 13
+          }
+        },
+        "sources": {
+          "count": 2,
+          "hasMore": true,
+          "selection": {
+            "kind": "current-view",
+            "size": 24
+          }
+        },
+        "suggestedMutedTopics": {
+          "count": 2,
+          "hasMore": true,
+          "selection": {
+            "kind": "current-view",
+            "size": 10
+          }
+        }
+      }
+    },
+    {
+      "path": "/api/v1/currency?pageSize=2&cursor=invalid",
+      "status": 400,
+      "ms": 5,
+      "code": "INVALID_CURSOR"
+    }
+  ],
+  "health": {
+    "mode": "real",
+    "database": "ok"
+  }
+}

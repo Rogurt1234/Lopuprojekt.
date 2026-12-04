@@ -76,36 +76,45 @@ async function runMonitoredJob<T>(
 ): Promise<T | undefined> {
   const lease = await acquireJobLease(name);
   if (!lease) {
+    const skippedAt = new Date();
     const skipped = await databaseWrite(() =>
       db.jobRun.create({
-        data: { name, trigger, status: 'skipped', finishedAt: new Date(), error: 'LEASE_HELD' },
+        data: {
+          name,
+          trigger,
+          status: 'skipped',
+          startedAt: skippedAt,
+          finishedAt: skippedAt,
+          error: 'LEASE_HELD',
+        },
       }),
     );
     await onStart?.(skipped.id);
     return undefined;
   }
-  let owned = true;
   const renewal = setInterval(() => {
-    void renewJobLease(lease)
-      .then((value) => {
-        owned = value;
-      })
-      .catch(() => {
-        owned = false;
-      });
+    void renewJobLease(lease).catch(() => undefined);
   }, 30000);
   renewal.unref();
   const stopTimer = startTimer('hommik_job_duration_seconds', { job: name });
   let row: { id: string } | undefined;
   try {
-    row = await databaseWrite(() => db.jobRun.create({ data: { name, trigger } }));
+    row = await databaseWrite(() =>
+      db.jobRun.create({ data: { name, trigger, startedAt: new Date() } }),
+    );
     await onStart?.(row.id);
     const result = await runBackgroundJob(name, work);
-    if (!owned) throw new AppError(503, 'JOB_LEASE_LOST', 'The job lease was lost.');
     await databaseWrite(() =>
-      db.jobRun.update({
-        where: { id: row!.id },
-        data: { status: 'success', finishedAt: new Date() },
+      db.$transaction(async (tx) => {
+        const current = await tx.jobLease.updateMany({
+          where: { ...lease, expiresAt: { gt: new Date() } },
+          data: { owner: lease.owner },
+        });
+        if (!current.count) throw new AppError(503, 'JOB_LEASE_LOST', 'The job lease was lost.');
+        await tx.jobRun.update({
+          where: { id: row!.id },
+          data: { status: 'success', finishedAt: new Date() },
+        });
       }),
     );
     return result;

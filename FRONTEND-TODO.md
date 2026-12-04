@@ -42,6 +42,8 @@
 
 ## Admin operations — Phase 1.1
 
+- Job history: show JOB_INTERRUPTED as an interrupted former worker, and JOB_LEASE_LOST as a displaced worker; localize those codes in et/en/ru. A failed/interrupted journal record does not claim that its external effects were rolled back. Reconciliation does not rerun work; keep safe manual reruns behind the server's catalog permissions.
+
 - Admin pages, P1: use `GET /me/admin-access` for navigation and handle 401/403 on every operation. List/search users with `/admin/users`; show disable/enable controls with explicit confirmation of the selected account. The backend preserves an enabled administrator and prevents self-disable. Clear private cached content when account/device access is denied.
 - Admin devices, P1: add owner/paired/online filters to `/admin/devices`, and load `/admin/devices/:id` for details and diagnostic availability. Operational health is separate from consented logs. An older agent reports AGENT_UPDATE_REQUIRED; an offline one reports DEVICE_OFFLINE.
 - Display/account access, P1: on ACCOUNT_DISABLED clear private scenes and account queries while retaining the agent's physical credential. Agent 7.2.3 reports `health.agentVersion` separately from renderer `appVersion`; do not infer diagnostics capability from the browser version. Explicit FEATURE_DISABLED/FEATURE_FLAGS_UNAVAILABLE503s are online policy decisions; clear only the affected panel and never substitute cached private content. Export now has `additionalData.schemaVersion:17` with56 groups; digest content remains version10.

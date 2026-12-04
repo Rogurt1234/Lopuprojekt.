@@ -1,0 +1,327 @@
+{
+  "capturedAt": "2026-12-04T02:49:28.215Z",
+  "health": [
+    {
+      "port": 3001,
+      "status": 200,
+      "mode": "real",
+      "ready": true,
+      "jobsEnabled": true
+    },
+    {
+      "port": 3002,
+      "status": 200,
+      "mode": "real",
+      "ready": true,
+      "jobsEnabled": false
+    }
+  ],
+  "recovered": [
+    {
+      "name": "map-alerts",
+      "status": "failed",
+      "trigger": "cron",
+      "startedAt": "2026-12-01T07:10:00.067Z",
+      "finishedAt": "2026-12-04T02:45:00.143Z",
+      "error": "JOB_INTERRUPTED"
+    },
+    {
+      "name": "home-actions",
+      "status": "failed",
+      "trigger": "cron",
+      "startedAt": "2026-12-03T19:03:15.914Z",
+      "finishedAt": "2026-12-04T02:43:25.273Z",
+      "error": "JOB_INTERRUPTED"
+    },
+    {
+      "name": "home-actions",
+      "status": "failed",
+      "trigger": "cron",
+      "startedAt": "2026-12-03T23:47:30.797Z",
+      "finishedAt": "2026-12-04T02:43:25.273Z",
+      "error": "JOB_INTERRUPTED"
+    },
+    {
+      "name": "map-layers",
+      "status": "failed",
+      "trigger": "cron",
+      "startedAt": "2026-11-30T21:31:00.017Z",
+      "finishedAt": "2026-12-04T02:43:24.060Z",
+      "error": "JOB_INTERRUPTED"
+    },
+    {
+      "name": "map-layers",
+      "status": "failed",
+      "trigger": "cron",
+      "startedAt": "2026-12-01T07:10:00.062Z",
+      "finishedAt": "2026-12-04T02:43:24.060Z",
+      "error": "JOB_INTERRUPTED"
+    },
+    {
+      "name": "map-layers",
+      "status": "failed",
+      "trigger": "cron",
+      "startedAt": "2026-12-01T16:33:00.087Z",
+      "finishedAt": "2026-12-04T02:43:24.060Z",
+      "error": "JOB_INTERRUPTED"
+    },
+    {
+      "name": "map-layers",
+      "status": "failed",
+      "trigger": "cron",
+      "startedAt": "2026-12-01T17:02:00.061Z",
+      "finishedAt": "2026-12-04T02:43:24.060Z",
+      "error": "JOB_INTERRUPTED"
+    },
+    {
+      "name": "map-layers",
+      "status": "failed",
+      "trigger": "startup",
+      "startedAt": "2026-12-03T19:03:07.414Z",
+      "finishedAt": "2026-12-04T02:43:24.060Z",
+      "error": "JOB_INTERRUPTED"
+    },
+    {
+      "name": "map-layers",
+      "status": "failed",
+      "trigger": "startup",
+      "startedAt": "2026-12-03T23:47:29.778Z",
+      "finishedAt": "2026-12-04T02:43:24.060Z",
+      "error": "JOB_INTERRUPTED"
+    },
+    {
+      "name": "map-layers",
+      "status": "failed",
+      "trigger": "cron",
+      "startedAt": "2026-12-04T00:20:00.173Z",
+      "finishedAt": "2026-12-04T02:43:24.060Z",
+      "error": "JOB_INTERRUPTED"
+    },
+    {
+      "name": "map-layers",
+      "status": "failed",
+      "trigger": "cron",
+      "startedAt": "2026-12-04T00:36:00.074Z",
+      "finishedAt": "2026-12-04T02:43:24.060Z",
+      "error": "JOB_INTERRUPTED"
+    },
+    {
+      "name": "map-layers",
+      "status": "failed",
+      "trigger": "cron",
+      "startedAt": "2026-12-04T01:01:00.078Z",
+      "finishedAt": "2026-12-04T02:43:24.060Z",
+      "error": "JOB_INTERRUPTED"
+    },
+    {
+      "name": "map-layers",
+      "status": "failed",
+      "trigger": "cron",
+      "startedAt": "2026-12-04T01:30:00.428Z",
+      "finishedAt": "2026-12-04T02:43:24.060Z",
+      "error": "JOB_INTERRUPTED"
+    },
+    {
+      "name": "map-layers",
+      "status": "failed",
+      "trigger": "startup",
+      "startedAt": "2026-12-04T01:52:06.460Z",
+      "finishedAt": "2026-12-04T02:43:24.060Z",
+      "error": "JOB_INTERRUPTED"
+    },
+    {
+      "name": "map-layers",
+      "status": "failed",
+      "trigger": "cron",
+      "startedAt": "2026-12-04T02:12:00.102Z",
+      "finishedAt": "2026-12-04T02:43:24.060Z",
+      "error": "JOB_INTERRUPTED"
+    },
+    {
+      "name": "national-transit",
+      "status": "failed",
+      "trigger": "startup",
+      "startedAt": "2026-12-03T19:03:07.406Z",
+      "finishedAt": "2026-12-04T02:43:24.055Z",
+      "error": "JOB_INTERRUPTED"
+    },
+    {
+      "name": "national-transit",
+      "status": "failed",
+      "trigger": "startup",
+      "startedAt": "2026-12-04T01:52:06.262Z",
+      "finishedAt": "2026-12-04T02:43:24.055Z",
+      "error": "JOB_INTERRUPTED"
+    },
+    {
+      "name": "email-retention",
+      "status": "failed",
+      "trigger": "startup",
+      "startedAt": "2026-12-04T01:52:06.172Z",
+      "finishedAt": "2026-12-04T02:43:24.040Z",
+      "error": "JOB_INTERRUPTED"
+    },
+    {
+      "name": "analytics-retention",
+      "status": "failed",
+      "trigger": "startup",
+      "startedAt": "2026-12-04T01:52:06.164Z",
+      "finishedAt": "2026-12-04T02:43:24.035Z",
+      "error": "JOB_INTERRUPTED"
+    },
+    {
+      "name": "data-quality",
+      "status": "failed",
+      "trigger": "startup",
+      "startedAt": "2026-12-04T01:52:06.156Z",
+      "finishedAt": "2026-12-04T02:43:24.029Z",
+      "error": "JOB_INTERRUPTED"
+    },
+    {
+      "name": "notification-email",
+      "status": "failed",
+      "trigger": "startup",
+      "startedAt": "2026-12-04T01:52:06.149Z",
+      "finishedAt": "2026-12-04T02:43:24.023Z",
+      "error": "JOB_INTERRUPTED"
+    },
+    {
+      "name": "alert-rules",
+      "status": "failed",
+      "trigger": "startup",
+      "startedAt": "2026-12-04T01:52:06.142Z",
+      "finishedAt": "2026-12-04T02:43:24.018Z",
+      "error": "JOB_INTERRUPTED"
+    },
+    {
+      "name": "market-retention",
+      "status": "failed",
+      "trigger": "startup",
+      "startedAt": "2026-12-04T01:52:06.099Z",
+      "finishedAt": "2026-12-04T02:43:24.012Z",
+      "error": "JOB_INTERRUPTED"
+    },
+    {
+      "name": "cleanup",
+      "status": "failed",
+      "trigger": "startup",
+      "startedAt": "2026-11-29T20:45:58.486Z",
+      "finishedAt": "2026-12-04T02:43:24.006Z",
+      "error": "JOB_INTERRUPTED"
+    },
+    {
+      "name": "cleanup",
+      "status": "failed",
+      "trigger": "startup",
+      "startedAt": "2026-11-29T20:48:28.734Z",
+      "finishedAt": "2026-12-04T02:43:24.006Z",
+      "error": "JOB_INTERRUPTED"
+    },
+    {
+      "name": "cleanup",
+      "status": "failed",
+      "trigger": "startup",
+      "startedAt": "2026-11-29T21:30:32.608Z",
+      "finishedAt": "2026-12-04T02:43:24.006Z",
+      "error": "JOB_INTERRUPTED"
+    },
+    {
+      "name": "cleanup",
+      "status": "failed",
+      "trigger": "startup",
+      "startedAt": "2026-11-29T21:35:08.621Z",
+      "finishedAt": "2026-12-04T02:43:24.006Z",
+      "error": "JOB_INTERRUPTED"
+    },
+    {
+      "name": "cleanup",
+      "status": "failed",
+      "trigger": "startup",
+      "startedAt": "2026-11-29T21:39:04.239Z",
+      "finishedAt": "2026-12-04T02:43:24.006Z",
+      "error": "JOB_INTERRUPTED"
+    },
+    {
+      "name": "cleanup",
+      "status": "failed",
+      "trigger": "startup",
+      "startedAt": "2026-12-04T01:52:06.093Z",
+      "finishedAt": "2026-12-04T02:43:24.006Z",
+      "error": "JOB_INTERRUPTED"
+    },
+    {
+      "name": "markets",
+      "status": "failed",
+      "trigger": "startup",
+      "startedAt": "2026-11-29T20:45:58.486Z",
+      "finishedAt": "2026-12-04T02:43:23.998Z",
+      "error": "JOB_INTERRUPTED"
+    }
+  ],
+  "active": [
+    {
+      "name": "forecast-refresh",
+      "startedAt": "2026-12-02T13:05:00.094Z"
+    },
+    {
+      "name": "forecast-refresh",
+      "startedAt": "2026-12-04T00:05:00.126Z"
+    },
+    {
+      "name": "map-layers",
+      "startedAt": "2026-12-04T02:47:00.233Z"
+    }
+  ],
+  "leases": [
+    {
+      "name": "live-connections",
+      "expiresAt": "2026-12-04T02:50:12.574Z"
+    },
+    {
+      "name": "map-layers",
+      "expiresAt": "2026-12-04T03:02:00.015Z"
+    }
+  ],
+  "latestScheduled": [
+    {
+      "name": "news",
+      "status": "success",
+      "trigger": "cron",
+      "startedAt": "2026-12-04T02:40:00.098Z",
+      "finishedAt": "2026-12-04T02:40:11.942Z",
+      "error": null
+    },
+    {
+      "name": "email-retention",
+      "status": "success",
+      "trigger": "cron",
+      "startedAt": "2026-12-04T02:45:00.202Z",
+      "finishedAt": "2026-12-04T02:45:01.460Z",
+      "error": null
+    },
+    {
+      "name": "push-delivery",
+      "status": "success",
+      "trigger": "cron",
+      "startedAt": "2026-12-04T02:49:00.127Z",
+      "finishedAt": "2026-12-04T02:49:00.183Z",
+      "error": null
+    },
+    {
+      "name": "push-cleanup",
+      "status": "success",
+      "trigger": "cron",
+      "startedAt": "2026-12-04T02:17:00.071Z",
+      "finishedAt": "2026-12-04T02:17:00.181Z",
+      "error": null
+    },
+    {
+      "name": "analytics-retention",
+      "status": "success",
+      "trigger": "cron",
+      "startedAt": "2026-12-04T02:45:00.196Z",
+      "finishedAt": "2026-12-04T02:45:01.453Z",
+      "error": null
+    }
+  ]
+}

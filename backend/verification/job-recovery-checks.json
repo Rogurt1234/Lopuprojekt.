@@ -1,0 +1,57 @@
+{
+  "capturedAt": "2026-12-04T02:51:05.642Z",
+  "sqlite": {
+    "passed": 77,
+    "files": 8
+  },
+  "postgresql": {
+    "passed": 77,
+    "files": 8,
+    "overlapsSqlite": true
+  },
+  "audit": {
+    "passed": 354,
+    "rows": 354,
+    "operations": 295
+  },
+  "evidence": [
+    {
+      "file": "verification/job-recovery-first.log.gz",
+      "sha256": "659dcc386c50f4bcdaf1e323e53f8c1ed6aadb8e77af104c7205b9b2dd02ab1b"
+    },
+    {
+      "file": "verification/job-recovery-postgres.log.gz",
+      "sha256": "9c11519bfcffb2500ce514042ddf477e7526581645f9eae28a000e9cd16f273c"
+    },
+    {
+      "file": "verification/job-recovery-audit.log.gz",
+      "sha256": "566a142ac88c1775b9a2ae77dc36b8a9d55b888e1ebe41cb63283d7c6e7a1ec5"
+    }
+  ],
+  "source": [
+    {
+      "file": "src/services/job-leases.ts",
+      "sha256": "ca3f06b959aeb39625a59ec20ba92808667c74fab46ca799ea42d143e3e64a35"
+    },
+    {
+      "file": "src/services/monitoring.ts",
+      "sha256": "a6c2989df447a8a5144fe0ec1f844f867c5746839e98dc548ede9339b0dea0db"
+    },
+    {
+      "file": "tests/job-recovery.test.ts",
+      "sha256": "1b65413ae637aadaf1b51efa725dff5f0cd12948c5719070ba743310675683f1"
+    },
+    {
+      "file": "tests/fixtures/job-recovery.json",
+      "sha256": "5bbbf4d1862ac5a0c53b269c858e91270f42bc0fe22097dc8178b9e6b8a5226a"
+    },
+    {
+      "file": "dist/src/services/job-leases.js",
+      "sha256": "08457778cc74b6036a90f96a5876e8c6b208228d8fbbcd4b3fc410332b15a153"
+    },
+    {
+      "file": "dist/src/services/monitoring.js",
+      "sha256": "3879e86344a620544867938cbf02720e03de8e8e4f001fb63ad6e22830f6d747"
+    }
+  ]
+}

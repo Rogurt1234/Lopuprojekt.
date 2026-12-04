@@ -1,0 +1,9 @@
+{"host":"www.gov.uk","addresses":[{"address":"2a04:4e42:6b::144","family":6},{"address":"199.232.172.144","family":4}]}
+{"host":"www.gov.uk","phase":"destination","address":{"address":"2a04:4e42:6b::144","family":6}}
+{"host":"www.gov.uk","phase":"fetch","status":200,"bytes":16448}
+{"host":"query1.finance.yahoo.com","addresses":[{"address":"2a00:1288:f032:1fa::2000","family":6},{"address":"2a00:1288:f032:1fa::4000","family":6},{"address":"188.125.94.206","family":4},{"address":"188.125.94.204","family":4}]}
+{"host":"query1.finance.yahoo.com","phase":"destination","address":{"address":"2a00:1288:f032:1fa::2000","family":6}}
+{"host":"query1.finance.yahoo.com","phase":"fetch","status":200,"bytes":3547}
+{"host":"nasdaqbaltic.com","addresses":[{"address":"45.60.177.80","family":4},{"address":"107.154.116.80","family":4}]}
+{"host":"nasdaqbaltic.com","phase":"destination","address":{"address":"45.60.177.80","family":4}}
+{"host":"nasdaqbaltic.com","phase":"fetch","status":200,"bytes":227464}

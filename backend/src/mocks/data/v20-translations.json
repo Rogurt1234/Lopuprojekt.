@@ -192,5 +192,42 @@
       "en": "Machine translation can contain mistakes. The original text is always retained.",
       "ru": "Машинный перевод может содержать ошибки. Исходный текст всегда сохранён."
     }
+  },
+  "deviceBatch": {
+    "items": [
+      {
+        "articleId": "fixture-translation-en",
+        "original": {
+          "title": "The train arrives in Tallinn.",
+          "summary": "The sea is calm.",
+          "language": "en"
+        },
+        "targetLanguage": "et",
+        "translation": {
+          "title": "Rong saabub Tallinnasse.",
+          "summary": "Meri on rahulik.",
+          "language": "et",
+          "machineTranslated": true,
+          "provider": "tartunlp",
+          "attribution": {
+            "name": "TartuNLP, University of Tartu",
+            "url": "https://tartunlp.ai/"
+          }
+        },
+        "available": true,
+        "reason": null,
+        "updatedAt": "2026-12-04T03:00:00.000Z",
+        "stale": false
+      }
+    ],
+    "notFound": ["missing-article"],
+    "notice": {
+      "et": "Masintõlge võib eksida. Algtekst on alati alles.",
+      "en": "Machine translation can contain mistakes. The original text is always retained.",
+      "ru": "Машинный перевод может содержать ошибки. Исходный текст всегда сохранён."
+    },
+    "updatedAt": "2026-12-04T03:00:00.000Z",
+    "stale": false,
+    "generation": 1
   }
 }

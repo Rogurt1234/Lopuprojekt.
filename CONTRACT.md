@@ -2,7 +2,7 @@
 
 ## Phase2.1: cached headline/RSS-summary translation (specified first)
 
-Existing Article, news/event/feed, export19/57-group, digest10 and device7.2.5 shapes remain unchanged. Translation is an explicit separate lookup; original Article rows are never overwritten. Only existing public, visible, matching-origin news articles can be requested. No arbitrary text/URL, article body, feedback comment, calendar or household content is accepted. Global curation is checked before returning either original or cached translated text; missing/hidden/wrong-origin ids are indistinguishable.
+Existing Article, news/event/feed, export19/57-group and digest10 shapes remain unchanged. Agent7.2.6 adds a scoped translation proxy. Translation is an explicit separate lookup; original Article rows are never overwritten. Only existing public, visible, matching-origin news articles can be requested. No arbitrary text/URL, article body, feedback comment, calendar or household content is accepted. Global curation is checked before returning either original or cached translated text; missing/hidden/wrong-origin ids are indistinguishable.
 
 ```ts
 TranslationLanguage = "et" | "ru";
@@ -34,10 +34,13 @@ TranslationItem = {
 };
 ```
 
-| Method/path                 | Strict input/auth                           | Exact response          |
-| --------------------------- | ------------------------------------------- | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| GET `/news/:id/translation` | public; `?language=et                       | ru` (required)          | TranslationItem plus `{notice:Text3}`; unknown/hidden id404 TRANSLATION_ARTICLE_NOT_FOUND                                                     |
-| POST `/news/translations`   | public; `{articleIds:string[],language:"et" | "ru"}`;1..20 unique ids | `{items:TranslationItem[],notFound:string[],notice:Text3,updatedAt,stale}`; found items and missing ids preserve their respective input order |
+| Method/path                      | Strict input/auth                                                            | Exact response                                                                                                  |
+| -------------------------------- | ---------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| GET `/news/:id/translation`      | public; `?language=et                                                        | ru` (required)                                                                                                  | TranslationItem plus `{notice:Text3}`; unknown/hidden id404 TRANSLATION_ARTICLE_NOT_FOUND                                                     |
+| POST `/news/translations`        | public; `{articleIds:string[],language:"et"                                  | "ru"}`;1..20 unique ids                                                                                         | `{items:TranslationItem[],notFound:string[],notice:Text3,updatedAt,stale}`; found items and missing ids preserve their respective input order |
+| POST `/devices/:id/translations` | paired device bearer, captured `X-Hommik-Generation`; same strict batch body | same batch response plus `{generation:integer>=0}`; ownership is checked before work and again before returning |
+
+The agent proxies only its own device endpoint and forwards the generation captured when the view was composed. A late response cannot clear a newer pairing. No translation batch is cached/offline-replayed by the agent; the renderer keeps original feed text while offline. No broader news/account bypass is added to device credentials.
 
 Title/summary are the existing bounded RSS fields (at most500/1500characters); no full article is fetched. Source languages et/en/ru are supported; others return available:false/UNSUPPORTED_LANGUAGE with originals intact. When original language already equals the target, available:true, reason:null and translation:null indicate that no machine translation was needed or counted. Successful output always carries machineTranslated:true and its provider credit. The localized notice explains that translation can contain mistakes and originals remain available. No reliability score or political assessment is generated.
 

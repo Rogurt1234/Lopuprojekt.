@@ -30,3 +30,16 @@ it('publishes the correct iso2 path/parameter in OpenAPI', () => {
   });
   expect(document.paths['/api/v1/countries/{iso}2']).toBeUndefined();
 });
+it('turns malformed error responses into a safe JSON contract error', async () => {
+  const app = express();
+  app.use(createContractMiddleware([endpoint]));
+  app.get('/countries/:iso2', (_req, res) =>
+    res.status(503).json({ stack: 'private upstream detail' }),
+  );
+  const response = await request(app).get('/countries/EE');
+  expect(response.status).toBe(500);
+  expect(response.body).toEqual({
+    error: { code: 'RESPONSE_SCHEMA_ERROR', message: 'Unexpected response from the server.' },
+  });
+  expect(response.text).not.toContain('private upstream detail');
+});

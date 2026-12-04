@@ -1,4 +1,8 @@
-# Hommik v25 frontend work
+# Hommik v26 frontend work
+
+## API contract tooling — frontend readiness, P0
+
+Use GET /api/openapi.json or backend/openapi.json as the machine-readable contract. All322 owned operations have stable operationIds and validated examples; x-hommik-sse lists all21 event types with component payload schemas, audience and replay behavior. Examples contain development values and fixed timestamps; obtain current ids/tokens and fresh event times for real writes. Handle typed cold-upstream errors while real caches populate. The generated shared client/hooks and scenario support follow in this readiness task. No UI source was edited for this tooling step.
 
 ## Classifier review and accuracy — Phase2.7, P1
 

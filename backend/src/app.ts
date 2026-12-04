@@ -51,6 +51,7 @@ import { storySummaryRouter } from './routes/story-summary.js';
 import { officialSourcesRouter } from './routes/official-sources.js';
 import { classifiersRouter } from './routes/classifiers.js';
 import { featureGates } from './middleware/features.js';
+import { openApiResponseSchema } from './api/documentation-types.js';
 
 function boundedAuthentication(handler: RequestHandler): RequestHandler {
   return (req, res, next) => {
@@ -167,7 +168,9 @@ export function createApp() {
     const status = healthSchema.parse(await healthStatus());
     res.status(status.database === 'ok' ? 200 : 503).json(status);
   });
-  app.get('/api/openapi.json', (_req, res) => res.json(openApiDocument()));
+  app.get('/api/openapi.json', (_req, res) =>
+    res.json(openApiResponseSchema.parse(openApiDocument())),
+  );
   app.use(
     '/api/docs',
     swaggerUi.serve,

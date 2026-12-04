@@ -1,0 +1,46 @@
+import type { z } from 'zod';
+import fixture from './examples.json' with { type: 'json' };
+import type { Endpoint } from './schemas.js';
+
+type RequestExample = { body?: unknown; query?: unknown; headers?: unknown };
+export const apiExamples: {
+  responses: Record<string, unknown>;
+  requests: Record<string, RequestExample>;
+  events: Record<string, unknown>;
+} = fixture;
+
+export const exampleKey = (endpoint: Pick<Endpoint, 'method' | 'path'>) =>
+  endpoint.method.toUpperCase() + ' ' + endpoint.path;
+
+export function assertApiExamples(endpoints: Endpoint[], events: Record<string, z.ZodType>) {
+  const problems: string[] = [];
+  const check = (key: string, schema: z.ZodType, example: unknown) => {
+    const parsed = schema.safeParse(example);
+    if (!parsed.success)
+      problems.push(
+        key + ': ' + parsed.error.issues.map((issue) => issue.path.join('.') || 'body').join(', '),
+      );
+  };
+  for (const endpoint of endpoints) {
+    const key = exampleKey(endpoint);
+    if (endpoint.response) {
+      if (!Object.hasOwn(apiExamples.responses, key)) problems.push(key + ': missing response');
+      else check(key, endpoint.response, apiExamples.responses[key]);
+    }
+    for (const kind of ['body', 'query', 'headers'] as const) {
+      const schema = endpoint[kind];
+      if (!schema) continue;
+      const request = apiExamples.requests[key];
+      if (!request || !Object.hasOwn(request, kind)) problems.push(key + ': missing ' + kind);
+      else check(key + ' ' + kind, schema, request[kind]);
+    }
+  }
+  for (const [name, schema] of Object.entries(events)) {
+    if (!Object.hasOwn(apiExamples.events, name))
+      problems.push('SSE ' + name + ': missing example');
+    else check('SSE ' + name, schema, apiExamples.events[name]);
+  }
+  for (const name of Object.keys(apiExamples.events))
+    if (!(name in events)) problems.push('SSE ' + name + ': obsolete example');
+  if (problems.length) throw new Error('Invalid API examples:\n' + problems.join('\n'));
+}

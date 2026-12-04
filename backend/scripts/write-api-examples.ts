@@ -2,6 +2,9 @@ import { writeFile } from 'node:fs/promises';
 import { format, resolveConfig } from 'prettier';
 process.env.SESSION_SECRET ??= 'documentation-generator-secret-over-32-characters';
 const { endpoints, openApiDocument } = await import('../src/api/schemas.js');
+const { assertApiExamples } = await import('../src/api/examples.js');
+const { streamSchemas } = await import('../src/api/v3-schemas.js');
+assertApiExamples(endpoints, streamSchemas);
 const queries: Record<string, string> = {
   '/admin/classifiers/accuracy': '?kind=category&limit=20',
   '/events/:id/briefing/audio': '?lang=et',
@@ -73,11 +76,11 @@ const bodies: Record<string, object> = {
   'patch /admin/experiments/:id': experimentFixture.patch,
   'post /me/experiments/:id/events': {
     ...experimentFixture.event,
-    day: new Date().toISOString().slice(0, 10),
+    day: '2026-12-04',
   },
   'post /devices/:id/experiments/:experimentId/events': {
     ...experimentFixture.event,
-    day: new Date().toISOString().slice(0, 10),
+    day: '2026-12-04',
   },
   'put /me/push-settings': {
     categories: { electricity: true, world: false },
@@ -102,7 +105,7 @@ const bodies: Record<string, object> = {
         kind: 'feature.use',
         feature: 'weather',
         scene: null,
-        occurredAt: new Date().toISOString(),
+        occurredAt: '2026-12-04T07:30:00+02:00',
         count: 1,
       },
     ],
@@ -115,7 +118,7 @@ const bodies: Record<string, object> = {
         kind: 'scene.view',
         feature: 'weather',
         scene: 'weather',
-        occurredAt: new Date().toISOString(),
+        occurredAt: '2026-12-04T07:30:00+02:00',
         count: 1,
       },
     ],

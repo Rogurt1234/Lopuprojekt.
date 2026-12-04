@@ -1,4 +1,6 @@
-# Hommik backend v25
+# Hommik backend v26
+
+OpenAPI3.1 is generated from the runtime Zod registry. After editing a contract, update its exact examples in src/api/examples.json, run `npm run docs:generate` and `npm run contract:check`, and commit openapi.json/API_EXAMPLES.md. The check compares mounted Express routes with the spec, rejects duplicate operationIds and validates request/response/SSE examples. CI also runs response-enforcement and OpenAPI tests and rejects generated drift. Documentation examples never supply production data. The typed SSE catalog is the x-hommik-sse extension; its payloads have named component schemas.
 
 Phase2 serving fixes replace bulk ranking expiry with a transactional shared revision and handle concurrent speech-cache rename/delete races. npm test and test:e2e use media/narration directories inside their temporary workspace. For direct PostgreSQL Vitest runs, set the connection string, MEDIA_DIR and NARRATION_DIR to an isolated test workspace. No endpoint, schema, new environment option or frontend change is required. See PHASE2_RACE_NOTES.md.
 

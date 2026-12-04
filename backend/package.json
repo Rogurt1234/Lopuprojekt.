@@ -1,6 +1,6 @@
 {
   "name": "hommik-backend",
-  "version": "25.0.0",
+  "version": "26.0.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -43,7 +43,8 @@
     "soak": "node scripts/frozen-soak.mjs",
     "admin:grant": "node dist/scripts/grant-admin.js",
     "push:keys": "node scripts/generate-vapid.mjs",
-    "push:verify": "node scripts/verify-push.mjs"
+    "push:verify": "node scripts/verify-push.mjs",
+    "contract:check": "tsx scripts/check-api-contract.ts"
   },
   "dependencies": {
     "@prisma/client": "6.19.0",

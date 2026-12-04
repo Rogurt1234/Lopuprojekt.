@@ -1,0 +1,28 @@
+import 'dotenv/config';
+process.env.SESSION_SECRET ??= 'contract-check-secret-with-more-than-32-characters';
+const { createApp } = await import('../src/app.js');
+const { endpoints, openApiDocument } = await import('../src/api/schemas.js');
+const { assertApiExamples } = await import('../src/api/examples.js');
+const { assertRouteCoverage } = await import('../src/api/route-inventory.js');
+const { streamSchemas } = await import('../src/api/v3-schemas.js');
+const { db } = await import('../src/db/client.js');
+try {
+  const document = openApiDocument();
+  assertApiExamples(endpoints, streamSchemas);
+  const routes = assertRouteCoverage(createApp().router, document);
+  const operations = Object.values(document.paths).flatMap((methods) => Object.values(methods)),
+    ids = operations.map((operation) => (operation as { operationId?: unknown }).operationId);
+  if (ids.some((id) => typeof id !== 'string' || !id) || new Set(ids).size !== ids.length)
+    throw new Error('Every operation must have a unique stable operationId');
+  console.log(
+    JSON.stringify({
+      routes: routes.length,
+      operations: operations.length,
+      events: Object.keys(streamSchemas).length,
+      examples: 'valid',
+      coverage: 'complete',
+    }),
+  );
+} finally {
+  await db.$disconnect();
+}

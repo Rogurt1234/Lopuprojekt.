@@ -1,4 +1,6 @@
 import { createContractMiddleware } from './contract.js';
+import { errorResponseSchema } from './error-types.js';
+export { errorResponseSchema } from './error-types.js';
 import { sectionSchema } from './availability.js';
 import { basemapEndpoints } from './basemap.js';
 import { adminEndpoints } from './v11-admin.js';
@@ -19,7 +21,7 @@ import { classifierEndpoints } from './v25-classifiers.js';
 import { pushSubscriptionInputSchema } from './push-types.js';
 import { createOpenApiDocument } from './openapi.js';
 import { articleSchema } from './article.js';
-import { v3Endpoints, eventSchema } from './v3-schemas.js';
+import { v3Endpoints, eventSchema, streamSchemas } from './v3-schemas.js';
 import { configureSceneSchemas, newsSceneDataSchema } from './device-types.js';
 import { v4Endpoints } from './v4-schemas.js';
 import { v5Endpoints } from './v5-schemas.js';
@@ -62,7 +64,6 @@ const timestamp = z.iso.datetime({ offset: true }),
   text = z.string(),
   nullableNumber = number.nullable();
 const meta = { updatedAt: timestamp, stale: z.boolean() };
-export const errorResponseSchema = object({ error: object({ code: text, message: text }) });
 const city = object({ id: text, name: text, lat: number, lon: number });
 const region = z.enum(['ee', 'world']),
   category = categorySchema;
@@ -907,4 +908,4 @@ configureSceneSchemas({
 });
 export const contractMiddleware = createContractMiddleware(endpoints);
 export const openApiDocument = () =>
-  createOpenApiDocument(endpoints, healthSchema, errorResponseSchema);
+  createOpenApiDocument(endpoints, healthSchema, errorResponseSchema, streamSchemas);

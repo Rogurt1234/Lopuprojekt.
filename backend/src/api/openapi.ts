@@ -1,10 +1,13 @@
 import { z } from 'zod';
 import type { Endpoint } from './schemas.js';
+import { openApiResponseSchema, streamComponentName } from './documentation-types.js';
+import { annotateOpenApiExamples, openApiStreamCatalog } from './openapi-examples.js';
 const jsonSchema = (schema: z.ZodType) => z.toJSONSchema(schema, { target: 'draft-2020-12' });
 export function createOpenApiDocument(
   endpoints: Endpoint[],
   healthSchema: z.ZodType,
   errorResponseSchema: z.ZodType,
+  streamSchemas: Record<string, z.ZodType> = {},
 ) {
   const paths: Record<string, Record<string, unknown>> = {};
   for (const endpoint of endpoints) {
@@ -85,6 +88,13 @@ export function createOpenApiDocument(
       },
     };
     if (endpoint.stream) {
+      parameters.push({
+        name: 'Last-Event-ID',
+        in: 'header',
+        required: false,
+        schema: { type: 'string', pattern: '^\\d{1,10}$' },
+        example: '1',
+      });
       const streamOperation = paths[path]![endpoint.method] as {
         responses: Record<string, unknown>;
       };
@@ -127,12 +137,17 @@ export function createOpenApiDocument(
       '413': 'Request body too large',
       '429': 'Rate limited',
       '500': 'Internal error',
+      '502': 'Upstream request failed',
       '503': 'Upstream unavailable',
     }))
       operation.responses[status] = {
         description,
         content: { 'application/json': { schema: { $ref: '#/components/schemas/Error' } } },
       };
+    operation.responses.default = {
+      description: 'Error; inspect the documented error code before retrying',
+      content: { 'application/json': { schema: { $ref: '#/components/schemas/Error' } } },
+    };
     if (endpoint.path === '/me/history' && endpoint.method === 'post')
       operation.responses['204'] = { description: 'Tracking disabled; nothing recorded' };
   }
@@ -145,7 +160,7 @@ export function createOpenApiDocument(
           description: 'Database reachable; upstream status may be degraded',
           content: healthContent,
         },
-        '503': { description: 'Database unavailable', content: healthContent },
+        '503': { description: 'Database unavailable', content: structuredClone(healthContent) },
       },
     },
   };
@@ -196,7 +211,7 @@ export function createOpenApiDocument(
       },
     },
   };
-  paths['/health/ready'] = paths['/ready']!;
+  paths['/health/ready'] = structuredClone(paths['/ready']!);
   paths['/metrics'] = {
     get: {
       summary: 'Private Prometheus metrics',
@@ -206,16 +221,42 @@ export function createOpenApiDocument(
           description: 'Prometheus exposition',
           content: { 'text/plain': { schema: { type: 'string' } } },
         },
-        '403': { description: 'Metrics token or explicit admin cookie required' },
+        '403': {
+          description: 'Metrics token or explicit admin cookie required',
+          content: { 'application/json': { schema: { $ref: '#/components/schemas/Error' } } },
+        },
       },
     },
   };
+  paths['/api/openapi.json'] = {
+    get: {
+      summary: 'Generated OpenAPI 3.1 contract',
+      responses: {
+        '200': {
+          description: 'OpenAPI document generated from the runtime Zod schemas',
+          content: {
+            'application/json': { schema: { $ref: '#/components/schemas/OpenApiDocument' } },
+          },
+        },
+      },
+    },
+  };
+  annotateOpenApiExamples(paths, endpoints);
   return {
     openapi: '3.1.0',
-    info: { title: 'Hommik API', version: '25.0.0' },
+    info: { title: 'Hommik API', version: '26.0.0' },
     servers: [{ url: '/' }],
     components: {
-      schemas: { Error: jsonSchema(errorResponseSchema) },
+      schemas: {
+        Error: jsonSchema(errorResponseSchema),
+        OpenApiDocument: jsonSchema(openApiResponseSchema),
+        ...Object.fromEntries(
+          Object.entries(streamSchemas).map(([name, schema]) => [
+            streamComponentName(name),
+            jsonSchema(schema),
+          ]),
+        ),
+      },
       securitySchemes: {
         cookieSession: { type: 'apiKey', in: 'cookie', name: 'hommik_session' },
         deviceToken: { type: 'http', scheme: 'bearer', bearerFormat: 'Hommik device token' },
@@ -230,5 +271,6 @@ export function createOpenApiDocument(
       },
     },
     paths,
+    'x-hommik-sse': openApiStreamCatalog(streamSchemas),
   };
 }

@@ -29,6 +29,122 @@ export class Backend extends EventEmitter {
     this.operations = new OperationalLog(clock);
     this.operations.record("agent", "agent.started");
   }
+  async narrationAudio(route) {
+    if (
+      !/^\/api\/v1\/narration\/audio\/[a-f0-9]{64}$/.test(route) ||
+      !this.state.value.paired
+    )
+      return {
+        status: 403,
+        body: {
+          error: {
+            code: "DEVICE_SCOPE_FORBIDDEN",
+            message: "Pair this display first.",
+          },
+        },
+      };
+    const generation = this.state.value.generation;
+    try {
+      const response = await this.fetch(
+        new URL(route, this.config.backendUrl),
+        {
+          signal: AbortSignal.timeout(8000),
+          redirect: "error",
+          headers: {
+            Accept: "audio/wav",
+            Authorization: "Bearer " + this.state.value.deviceToken,
+          },
+        },
+      );
+      if (
+        generation !== this.state.value.generation ||
+        !this.state.value.paired
+      )
+        return {
+          status: 409,
+          body: {
+            error: {
+              code: "PRIVATE_CONTEXT_CHANGED",
+              message: "Display ownership changed.",
+            },
+          },
+        };
+      if (!response.ok) {
+        const body = await responseJson(response);
+        if (
+          generation !== this.state.value.generation ||
+          !this.state.value.paired
+        )
+          return {
+            status: 409,
+            body: {
+              error: {
+                code: "PRIVATE_CONTEXT_CHANGED",
+                message: "Display ownership changed.",
+              },
+            },
+          };
+        return { status: response.status, body };
+      }
+      if (
+        !/^audio\/wav(?:;|$)/i.test(
+          response.headers.get("content-type") ?? "",
+        ) ||
+        Number(response.headers.get("content-length")) > 16 * 1024 * 1024
+      )
+        throw new Error("Invalid narration response");
+      const reader = response.body?.getReader(),
+        parts = [];
+      if (!reader) throw new Error("Missing narration response");
+      let total = 0;
+      try {
+        for (;;) {
+          const part = await reader.read();
+          if (part.done) break;
+          total += part.value.length;
+          if (total > 16 * 1024 * 1024) throw new Error("Narration too large");
+          parts.push(part.value);
+        }
+      } finally {
+        await reader.cancel().catch(() => undefined);
+      }
+      if (
+        generation !== this.state.value.generation ||
+        !this.state.value.paired
+      )
+        return {
+          status: 409,
+          body: {
+            error: {
+              code: "PRIVATE_CONTEXT_CHANGED",
+              message: "Display ownership changed.",
+            },
+          },
+        };
+      const bytes = Buffer.concat(parts);
+      if (
+        bytes.length < 44 ||
+        bytes.toString("ascii", 0, 4) !== "RIFF" ||
+        bytes.toString("ascii", 8, 12) !== "WAVE"
+      )
+        throw new Error("Invalid narration WAV");
+      return {
+        status: 200,
+        bytes,
+        stale: response.headers.get("x-hommik-stale") === "true",
+      };
+    } catch {
+      return {
+        status: 503,
+        body: {
+          error: {
+            code: "NARRATION_UNAVAILABLE",
+            message: "Narration is unavailable while offline.",
+          },
+        },
+      };
+    }
+  }
   async refreshFeed() {
     if (this.feedRefresh) return this.feedRefresh;
     if (!this.state.value.paired || !this.state.value.deviceId) return;
@@ -51,7 +167,7 @@ export class Backend extends EventEmitter {
     const epoch = this.cache.epoch,
       requestGeneration =
         method === "POST" &&
-        /^\/api\/v1\/devices\/[^/]+\/(?:feedback|translations|analytics\/events|experiments\/[^/]+\/events|releases\/[^/]+\/seen)(?:\?|$)/.test(
+        /^\/api\/v1\/devices\/[^/]+\/(?:feedback|translations|narration|analytics\/events|experiments\/[^/]+\/events|releases\/[^/]+\/seen)(?:\?|$)/.test(
           route,
         )
           ? this.state.value.generation

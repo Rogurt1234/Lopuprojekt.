@@ -1,4 +1,19 @@
 export const ADMIN_ERROR_TEXT: Record<string, readonly [string, string, string]> = {
+  NARRATION_NOT_FOUND: [
+    'Kõnefaili või selle allikaid ei leitud.',
+    'Narration or its sources were not found.',
+    'Озвучка или её источники не найдены.',
+  ],
+  NARRATION_UNAVAILABLE: [
+    'Ettelugemine pole saadaval.',
+    'Narration is unavailable.',
+    'Озвучка недоступна.',
+  ],
+  NARRATION_REFRESH_FAILED: [
+    'Mõne kõnefaili uuendamine ebaõnnestus.',
+    'Some narration assets could not be refreshed.',
+    'Не удалось обновить некоторые аудиофайлы.',
+  ],
   TRANSLATION_ARTICLE_NOT_FOUND: [
     'Artiklit ei leitud.',
     'Article not found.',

@@ -1,0 +1,337 @@
+Environment variables loaded from .env
+Prisma schema loaded from prisma\.generated\schema.prisma
+Datasource "db": SQLite database "test.db" at "file:C:/Users/radev/OneDrive/vsc projects/project/backend/.test-bQissn/test.db"
+
+39 migrations found in prisma/migrations
+
+Applying migration `20261129000000_init`
+Applying migration `20261129010000_phase0`
+Applying migration `20261129020000_phase1`
+Applying migration `20261129020001_search`
+Applying migration `20261129030000_operations`
+Applying migration `20261129030001_unicode_search`
+Applying migration `20261129040000_backend_audit`
+Applying migration `20261129040001_search_and_provenance`
+Applying migration `20261129050000_globe_and_markets`
+Applying migration `20261129050001_article_json_default`
+Applying migration `20261130000000_layers_countries_signals`
+Applying migration `20261130010000_baltic_incident_history`
+Applying migration `20261130100000_final_tariffs_global_traffic`
+Applying migration `20261130110000_onboarding_devices`
+Applying migration `20261201000000_hardening`
+Applying migration `20261201001000_verified_admins`
+Applying migration `20261201010000_smart_home`
+Applying migration `20261201020000_households_calendars`
+Applying migration `20261201151000_forecast_data`
+Applying migration `20261201154500_forecast_automations`
+Applying migration `20261201170500_story_merges`
+Applying migration `20261201173000_primary_countries`
+Applying migration `20261201174000_localized_gazetteer`
+Applying migration `20261201175000_publication_dates`
+Applying migration `20261201181000_news_rankings`
+Applying migration `20261201190000_market_policy`
+Applying migration `20261201193000_notification_delivery`
+Applying migration `20261201194000_national_transit`
+Applying migration `20261201200000_grouped_search`
+Applying migration `20261204010000_admin_operations`
+Applying migration `20261204020000_feature_context`
+Applying migration `20261204030000_source_quality`
+Applying migration `20261204040000_feedback_examples`
+Applying migration `20261204050000_aggregate_analytics`
+Applying migration `20261204060000_email_system`
+Applying migration `20261204070000_queued_push`
+Applying migration `20261204070500_push_quiet_deferral`
+Applying migration `20261204080000_experiments`
+Applying migration `20261204090000_release_notes`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261129000000_init/
+    └─ migration.sql
+  └─ 20261129010000_phase0/
+    └─ migration.sql
+  └─ 20261129020000_phase1/
+    └─ migration.sql
+  └─ 20261129020001_search/
+    └─ migration.sql
+  └─ 20261129030000_operations/
+    └─ migration.sql
+  └─ 20261129030001_unicode_search/
+    └─ migration.sql
+  └─ 20261129040000_backend_audit/
+    └─ migration.sql
+  └─ 20261129040001_search_and_provenance/
+    └─ migration.sql
+  └─ 20261129050000_globe_and_markets/
+    └─ migration.sql
+  └─ 20261129050001_article_json_default/
+    └─ migration.sql
+  └─ 20261130000000_layers_countries_signals/
+    └─ migration.sql
+  └─ 20261130010000_baltic_incident_history/
+    └─ migration.sql
+  └─ 20261130100000_final_tariffs_global_traffic/
+    └─ migration.sql
+  └─ 20261130110000_onboarding_devices/
+    └─ migration.sql
+  └─ 20261201000000_hardening/
+    └─ migration.sql
+  └─ 20261201001000_verified_admins/
+    └─ migration.sql
+  └─ 20261201010000_smart_home/
+    └─ migration.sql
+  └─ 20261201020000_households_calendars/
+    └─ migration.sql
+  └─ 20261201151000_forecast_data/
+    └─ migration.sql
+  └─ 20261201154500_forecast_automations/
+    └─ migration.sql
+  └─ 20261201170500_story_merges/
+    └─ migration.sql
+  └─ 20261201173000_primary_countries/
+    └─ migration.sql
+  └─ 20261201174000_localized_gazetteer/
+    └─ migration.sql
+  └─ 20261201175000_publication_dates/
+    └─ migration.sql
+  └─ 20261201181000_news_rankings/
+    └─ migration.sql
+  └─ 20261201190000_market_policy/
+    └─ migration.sql
+  └─ 20261201193000_notification_delivery/
+    └─ migration.sql
+  └─ 20261201194000_national_transit/
+    └─ migration.sql
+  └─ 20261201200000_grouped_search/
+    └─ migration.sql
+  └─ 20261204010000_admin_operations/
+    └─ migration.sql
+  └─ 20261204020000_feature_context/
+    └─ migration.sql
+  └─ 20261204030000_source_quality/
+    └─ migration.sql
+  └─ 20261204040000_feedback_examples/
+    └─ migration.sql
+  └─ 20261204050000_aggregate_analytics/
+    └─ migration.sql
+  └─ 20261204060000_email_system/
+    └─ migration.sql
+  └─ 20261204070000_queued_push/
+    └─ migration.sql
+  └─ 20261204070500_push_quiet_deferral/
+    └─ migration.sql
+  └─ 20261204080000_experiments/
+    └─ migration.sql
+  └─ 20261204090000_release_notes/
+    └─ migration.sql
+      
+All migrations have been successfully applied.
+
+ RUN  v4.1.12 C:/Users/radev/OneDrive/vsc projects/project/backend
+
+ ❯ tests/v21-narration.test.ts (19 tests | 13 failed) 4448ms
+   × defaults to license-required plus usable browser fallback with no hosted call 348ms
+   × durably queues, records a successful job, caches and serves a validated WAV 216ms
+   × digest narration excludes private context and does not synthesize without approval 83ms
+   × does not resurrect cached audio after data.narration is disabled 143ms
+   × does not resurrect cached audio after integration.tartunlp-tts is disabled 113ms
+   × browser fallback can be disabled independently 118ms
+   × retains real stale audio after an upstream failure and reports stale on binary reads 101ms
+   × invalidates changed/hidden source content before metadata or binary playback 89ms
+   × regenerates a missing file instead of offering a dead fresh-cache URL 91ms
+   × drops output if curation changes during synthesis 79ms
+   × applies device generation fences to metadata 99ms
+   × rejects a transfer during script building before returning either success or an old error 95ms
+   × cleans only expired owned cache files and preserves unrelated files 6ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/v21-narration.test.ts > defaults to license-required plus usable browser fallback with no hosted call
+Error: expected 200 "OK", got 404 "Not Found"
+ ❯ tests/v21-narration.test.ts:190:42
+    188| it('defaults to license-required plus usable browser fallback with no …
+    189|   const synth = synthesis(),
+    190|     r = await request(app).get(endpoint).expect(200);
+       |                                          ^
+    191|   narrationResponse.parse(r.body);
+    192|   expect(r.body).toMatchObject({
+ ❯ Test._assertStatus node_modules/supertest/lib/test.js:535:14
+ ❯ node_modules/supertest/lib/test.js:591:13
+ ❯ Test._assertFunction node_modules/supertest/lib/test.js:568:13
+ ❯ Test.assert node_modules/supertest/lib/test.js:432:23
+ ❯ localAssert node_modules/supertest/lib/test.js:382:38
+ ❯ Server.<anonymous> node_modules/supertest/lib/test.js:126:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/13]⎯
+
+ FAIL  tests/v21-narration.test.ts > durably queues, records a successful job, caches and serves a validated WAV
+Error: expected 200 "OK", got 404 "Not Found"
+ ❯ tests/v21-narration.test.ts:221:52
+    219|   const synth = synthesis();
+    220|   await approved();
+    221|   const pending = await request(app).get(endpoint).expect(200);
+       |                                                    ^
+    222|   expect(pending.body.reason).toBe('AUDIO_PENDING');
+    223|   await drainJobs();
+ ❯ Test._assertStatus node_modules/supertest/lib/test.js:535:14
+ ❯ node_modules/supertest/lib/test.js:591:13
+ ❯ Test._assertFunction node_modules/supertest/lib/test.js:568:13
+ ❯ Test.assert node_modules/supertest/lib/test.js:432:23
+ ❯ localAssert node_modules/supertest/lib/test.js:382:38
+ ❯ Server.<anonymous> node_modules/supertest/lib/test.js:126:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/13]⎯
+
+ FAIL  tests/v21-narration.test.ts > digest narration excludes private context and does not synthesize without approval
+Error: Narration sources are unavailable.
+ ❯ buildSpeechScript src/services/narration/scripts.ts:84:11
+     82|     rows = await currentSpeechSources(ids);
+     83|   if (ids.length !== rows.length)
+     84|     throw new AppError(404, 'NARRATION_NOT_FOUND', 'Narration sources …
+       |           ^
+     85|   const text = segments.map((segment) => segment.text).join(' ');
+     86|   if (text.length > 24000 || segments.length > 200 || ids.length > 200)
+ ❯ getNarration src/services/narration/service.ts:236:18
+ ❯ tests/v21-narration.test.ts:243:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/13]⎯
+
+ FAIL  tests/v21-narration.test.ts > does not resurrect cached audio after data.narration is disabled
+ FAIL  tests/v21-narration.test.ts > does not resurrect cached audio after integration.tartunlp-tts is disabled
+Error: Narration sources are unavailable.
+ ❯ buildSpeechScript src/services/narration/scripts.ts:84:11
+     82|     rows = await currentSpeechSources(ids);
+     83|   if (ids.length !== rows.length)
+     84|     throw new AppError(404, 'NARRATION_NOT_FOUND', 'Narration sources …
+       |           ^
+     85|   const text = segments.map((segment) => segment.text).join(' ');
+     86|   if (text.length > 24000 || segments.length > 200 || ids.length > 200)
+ ❯ getNarration src/services/narration/service.ts:236:18
+ ❯ ready tests/v21-narration.test.ts:63:17
+ ❯ tests/v21-narration.test.ts:258:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/13]⎯
+
+ FAIL  tests/v21-narration.test.ts > browser fallback can be disabled independently
+Error: Narration sources are unavailable.
+ ❯ buildSpeechScript src/services/narration/scripts.ts:84:11
+     82|     rows = await currentSpeechSources(ids);
+     83|   if (ids.length !== rows.length)
+     84|     throw new AppError(404, 'NARRATION_NOT_FOUND', 'Narration sources …
+       |           ^
+     85|   const text = segments.map((segment) => segment.text).join(' ');
+     86|   if (text.length > 24000 || segments.length > 200 || ids.length > 200)
+ ❯ getNarration src/services/narration/service.ts:236:18
+ ❯ tests/v21-narration.test.ts:271:10
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/13]⎯
+
+ FAIL  tests/v21-narration.test.ts > retains real stale audio after an upstream failure and reports stale on binary reads
+Error: Narration sources are unavailable.
+ ❯ buildSpeechScript src/services/narration/scripts.ts:84:11
+     82|     rows = await currentSpeechSources(ids);
+     83|   if (ids.length !== rows.length)
+     84|     throw new AppError(404, 'NARRATION_NOT_FOUND', 'Narration sources …
+       |           ^
+     85|   const text = segments.map((segment) => segment.text).join(' ');
+     86|   if (text.length > 24000 || segments.length > 200 || ids.length > 200)
+ ❯ getNarration src/services/narration/service.ts:236:18
+ ❯ ready tests/v21-narration.test.ts:63:17
+ ❯ tests/v21-narration.test.ts:282:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/13]⎯
+
+ FAIL  tests/v21-narration.test.ts > invalidates changed/hidden source content before metadata or binary playback
+Error: Narration sources are unavailable.
+ ❯ buildSpeechScript src/services/narration/scripts.ts:84:11
+     82|     rows = await currentSpeechSources(ids);
+     83|   if (ids.length !== rows.length)
+     84|     throw new AppError(404, 'NARRATION_NOT_FOUND', 'Narration sources …
+       |           ^
+     85|   const text = segments.map((segment) => segment.text).join(' ');
+     86|   if (text.length > 24000 || segments.length > 200 || ids.length > 200)
+ ❯ getNarration src/services/narration/service.ts:236:18
+ ❯ ready tests/v21-narration.test.ts:63:17
+ ❯ tests/v21-narration.test.ts:299:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/13]⎯
+
+ FAIL  tests/v21-narration.test.ts > regenerates a missing file instead of offering a dead fresh-cache URL
+Error: Narration sources are unavailable.
+ ❯ buildSpeechScript src/services/narration/scripts.ts:84:11
+     82|     rows = await currentSpeechSources(ids);
+     83|   if (ids.length !== rows.length)
+     84|     throw new AppError(404, 'NARRATION_NOT_FOUND', 'Narration sources …
+       |           ^
+     85|   const text = segments.map((segment) => segment.text).join(' ');
+     86|   if (text.length > 24000 || segments.length > 200 || ids.length > 200)
+ ❯ getNarration src/services/narration/service.ts:236:18
+ ❯ ready tests/v21-narration.test.ts:63:17
+ ❯ tests/v21-narration.test.ts:319:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/13]⎯
+
+ FAIL  tests/v21-narration.test.ts > drops output if curation changes during synthesis
+Error: Narration sources are unavailable.
+ ❯ buildSpeechScript src/services/narration/scripts.ts:84:11
+     82|     rows = await currentSpeechSources(ids);
+     83|   if (ids.length !== rows.length)
+     84|     throw new AppError(404, 'NARRATION_NOT_FOUND', 'Narration sources …
+       |           ^
+     85|   const text = segments.map((segment) => segment.text).join(' ');
+     86|   if (text.length > 24000 || segments.length > 200 || ids.length > 200)
+ ❯ getNarration src/services/narration/service.ts:236:18
+ ❯ tests/v21-narration.test.ts:340:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/13]⎯
+
+ FAIL  tests/v21-narration.test.ts > applies device generation fences to metadata
+Error: expected 200 "OK", got 404 "Not Found"
+ ❯ tests/v21-narration.test.ts:351:6
+    349|     .set(headers())
+    350|     .send({ kind: 'event', eventId: storyId })
+    351|     .expect(200);
+       |      ^
+    352|   narrationEndpoints[2]!.response!.parse(r.body);
+    353|   expect(r.body.generation).toBe(generation);
+ ❯ Test._assertStatus node_modules/supertest/lib/test.js:535:14
+ ❯ node_modules/supertest/lib/test.js:591:13
+ ❯ Test._assertFunction node_modules/supertest/lib/test.js:568:13
+ ❯ Test.assert node_modules/supertest/lib/test.js:432:23
+ ❯ localAssert node_modules/supertest/lib/test.js:382:38
+ ❯ Server.<anonymous> node_modules/supertest/lib/test.js:126:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/13]⎯
+
+ FAIL  tests/v21-narration.test.ts > rejects a transfer during script building before returning either success or an old error
+Error: Display not found.
+ ❯ src/services/devices.ts:125:15
+    123|       const old = await tx.device.findUniqueOrThrow({ where: { id } });
+    124|       if (ownerId && old.ownerId !== ownerId)
+    125|         throw new AppError(404, 'DEVICE_NOT_FOUND', 'Display not found…
+       |               ^
+    126|       const row = await tx.device.update({
+    127|         where: { id },
+ ❯ Proxy._transactionWithCallback node_modules/.prisma/hommik-sqlite-c81c5d28e161406d/runtime/library.js:134:8120
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/13]⎯
+
+ FAIL  tests/v21-narration.test.ts > cleans only expired owned cache files and preserves unrelated files
+Error: ENOENT: no such file or directory, open 'C:\Users\radev\OneDrive\vsc projects\project\backend\.verification-tools\narration-gstjNZ\real\bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.wav'
+ ❯ tests/v21-narration.test.ts:427:3
+    425|   const target = path.resolve(directory, 'real', 'b'.repeat(64) + '.wa…
+    426|     unrelated = path.resolve(directory, 'real', 'owner-note.txt');
+    427|   await writeFile(target, wav);
+       |   ^
+    428|   await writeFile(unrelated, 'keep');
+    429|   const old = new Date(Date.now() - 15 * 86400000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/13]⎯
+
+
+ Test Files  1 failed | 8 passed (9)
+      Tests  13 failed | 102 passed (115)
+   Start at  06:28:10
+   Duration  62.90s (transform 4.23s, setup 2.43s, import 18.73s, tests 39.44s, environment 1ms)
+

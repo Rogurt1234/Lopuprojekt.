@@ -30,6 +30,7 @@ import { analyticsRetention } from '../services/analytics/retention.js';
 import { emailRetention } from '../services/email/retention.js';
 import { deliverQueuedPush } from '../services/push/queue.js';
 import { cleanupPush } from '../services/push/cleanup.js';
+import { processPendingNarration, cleanupNarration } from '../services/narration/service.js';
 
 async function report(
   name: string,
@@ -109,6 +110,8 @@ export async function runJobs(trigger: 'manual' | 'startup' = 'manual') {
     report('email-retention', emailRetention, trigger),
     report('push-delivery', deliverQueuedPush, trigger),
     report('push-cleanup', cleanupPush, trigger),
+    report('narration', processPendingNarration, trigger),
+    report('narration-cleanup', cleanupNarration, trigger),
     ...(trigger === 'manual' ? [report('national-transit', refreshNationalTransit, trigger)] : []),
   ]);
 }
@@ -122,6 +125,8 @@ export function startJobs() {
   ) => cron.schedule(expression, () => report(name, work, 'cron'), { timezone, noOverlap: true });
   const tasks = [
     schedule('*/10 * * * *', 'news', ingestNewsJob),
+    schedule('* * * * *', 'narration', processPendingNarration),
+    schedule('*/15 * * * *', 'narration-cleanup', cleanupNarration),
     schedule('*/15 * * * *', 'data-quality', checkDataQuality),
     schedule('*/15 * * * *', 'analytics-retention', analyticsRetention),
     schedule('*/15 * * * *', 'email-retention', emailRetention),

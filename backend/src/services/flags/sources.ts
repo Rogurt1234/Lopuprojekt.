@@ -1,6 +1,7 @@
 import type { FlagDecision } from '../../api/feature-types.js';
 
 const keys: Record<string, string[]> = {
+  'tartunlp-tts': ['data.news', 'data.narration', 'integration.tartunlp-tts'],
   'api.tartunlp.ai': ['data.news', 'data.translations', 'integration.tartunlp-translation'],
   'translation.local': ['data.news', 'data.translations', 'integration.argos-translation'],
   usgs: ['layer.earthquakes'],

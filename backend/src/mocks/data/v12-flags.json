@@ -345,6 +345,30 @@
           "reason": null,
           "matchedScope": null,
           "revision": null
+        },
+        {
+          "key": "data.narration",
+          "enabled": true,
+          "available": true,
+          "reason": null,
+          "matchedScope": null,
+          "revision": null
+        },
+        {
+          "key": "integration.tartunlp-tts",
+          "enabled": true,
+          "available": true,
+          "reason": null,
+          "matchedScope": null,
+          "revision": null
+        },
+        {
+          "key": "narration.browser-fallback",
+          "enabled": true,
+          "available": true,
+          "reason": null,
+          "matchedScope": null,
+          "revision": null
         }
       ],
       "environment": "development",
@@ -683,6 +707,30 @@
         },
         {
           "key": "integration.argos-translation",
+          "enabled": true,
+          "available": true,
+          "reason": null,
+          "matchedScope": null,
+          "revision": null
+        },
+        {
+          "key": "data.narration",
+          "enabled": true,
+          "available": true,
+          "reason": null,
+          "matchedScope": null,
+          "revision": null
+        },
+        {
+          "key": "integration.tartunlp-tts",
+          "enabled": true,
+          "available": true,
+          "reason": null,
+          "matchedScope": null,
+          "revision": null
+        },
+        {
+          "key": "narration.browser-fallback",
           "enabled": true,
           "available": true,
           "reason": null,

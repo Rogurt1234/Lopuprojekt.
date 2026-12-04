@@ -6,6 +6,22 @@ import { config } from '../../config.js';
 
 const definitions = [
   [
+    'narration',
+    'Kõnefailide loomine',
+    'Narration synthesis',
+    'Создание озвучки',
+    '* * * * *',
+    true,
+  ],
+  [
+    'narration-cleanup',
+    'Kõnefailide korrastus',
+    'Narration cache cleanup',
+    'Очистка кэша озвучки',
+    '*/15 * * * *',
+    true,
+  ],
+  [
     'push-delivery',
     'Tõuketeadete saatmine',
     'Web Push delivery',
@@ -306,6 +322,10 @@ export async function executeManualJob(name: string) {
   if (!manualJobAllowed(name))
     throw new AppError(403, 'JOB_MANUAL_FORBIDDEN', 'This job cannot be run manually.');
   switch (name) {
+    case 'narration':
+      return (await import('../narration/service.js')).processPendingNarration();
+    case 'narration-cleanup':
+      return (await import('../narration/service.js')).cleanupNarration();
     case 'push-delivery':
       return (await import('../push/queue.js')).deliverQueuedPush();
     case 'push-cleanup':

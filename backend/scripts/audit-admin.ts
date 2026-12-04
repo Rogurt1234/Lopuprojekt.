@@ -9,6 +9,7 @@ import { config } from '../src/config.js';
 import { auditExperiments } from './audit-experiments.js';
 import { auditReleases } from './audit-releases.js';
 import { auditTranslations } from './audit-translations.js';
+import { auditNarration } from './audit-narration.js';
 
 type Call = (
   method: string,
@@ -237,6 +238,7 @@ export async function auditAdmin({
     await auditExperiments(invoke, deviceId, headers);
     await auditReleases(invoke, deviceId, headers);
     await auditTranslations(invoke, deviceId, headers);
+    await auditNarration(invoke, deviceId, headers);
     await invoke(
       'GET',
       `/devices/${deviceId}/analytics-settings`,

@@ -2,6 +2,7 @@
 
 ## Estonian narration — Phase2.2, P1
 
+- Credit hosted audio to TartuNLP, University of Tartu, linked to https://tartunlp.ai/. The health source entry tartunlp-tts exposes its attribution/license URL. Browser speech has its own engine attribution; fallback.available is server permission, and the frontend must still detect an installed suitable voice.
 - Event briefing and morning digest: GET /events/:id/briefing/audio?lang=et or authenticated GET /me/digest/today/audio?lang=et. Poll while AUDIO_PENDING; play only after an explicit user gesture. Never block rendering on audio. Ready audio is a first-party WAV URL; show source text/references, synthetic-speech notice and stale timestamp. Digest hosted audio includes public headlines only; private calendar/household/portfolio/weather/energy content stays out of that request. Quotes can retain their original language.
 - Display player uses agent7.2.7 POST /devices/:id/narration with captured generation and the same-origin protected asset proxy. Clear old responses on transfer; no offline audio success is fabricated. This backend does not play a speaker or alter quiet hours.
 - Honor the separate browser fallback flag and feature/provider states. LICENSE_REQUIRED is a deployment state; do not expose approval secrets or imply that a key grants rights. Browser speech requires a suitable et-EE voice and user/device sound consent; disclose whether the chosen engine is local/networked. Render a text-only state when no voice exists. Do not silently narrate personal data or autoplay alerts. Show genuine fixture examples only in dev:mock.
@@ -14,7 +15,7 @@
 - Preserve original text during loading, unsupported language, unavailable or missing results; don't block a whole panel. Same-language available:true with translation:null means show the original. Render the localized notice and stale timestamp; missing/hidden ids reveal no text. Don't submit free text, URLs, feedback, calendars or household data. No full article body is translated.
 - Integration availability/health: honor data.translations and provider flags; hosted TartuNLP stores public input excerpts for service improvement, documented in PRIVACY.md. Argos fallback needs operator-installed models/storage and reports unavailable while absent. No user-facing model installation, service token or private internal URL belongs in the UI.
 
-Current compatibility: contract20, portable export19/57 groups, digest10 and agent7.2.6. Older sections below record earlier feature iterations. Backend Phase1 passed its full tests, E2E and real audit; the UI work listed here remains with the frontend owner.
+Current compatibility: contract21, portable export19/57 groups, digest10 and agent7.2.7. Older sections below record earlier feature iterations. Backend Phase1 passed its full tests, E2E and real audit; the UI work listed here remains with the frontend owner.
 
 ## Release notes — Phase1.9, P1
 

@@ -1,0 +1,10 @@
+{
+  "capturedAt": "2026-12-04T04:28:40.907Z",
+  "calls": 314,
+  "jsonBodies": 101,
+  "origins": 187,
+  "exitCode": 0,
+  "networkRequests": 0,
+  "method": "Bash curl function stub; inspected actual argv, no curl binary or HTTP requests",
+  "failures": []
+}

@@ -1,6 +1,21 @@
 import { config } from '../../config.js';
 
 const definitions: readonly (readonly [string, string, string, string, readonly string[]])[] = [
+  ['data.narration', 'Uudiste ettelugemine', 'News narration', 'Озвучивание новостей', []],
+  [
+    'integration.tartunlp-tts',
+    'TartuNLP sünteeskõne',
+    'TartuNLP synthetic speech',
+    'Синтез речи TartuNLP',
+    ['TARTU_TTS_ENABLED', 'TARTU_TTS_USE_APPROVED'],
+  ],
+  [
+    'narration.browser-fallback',
+    'Brauseri kõnesüntees',
+    'Browser speech fallback',
+    'Резервная озвучка в браузере',
+    [],
+  ],
   [
     'data.translations',
     'Uudiste masintõlge',

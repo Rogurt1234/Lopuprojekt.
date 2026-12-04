@@ -11,6 +11,7 @@ import { pushEndpoints } from './v17-push.js';
 import { experimentEndpoints } from './v18-experiments.js';
 import { releaseEndpoints } from './v19-releases.js';
 import { translationEndpoints } from './v20-translations.js';
+import { narrationEndpoints } from './v21-narration.js';
 import { pushSubscriptionInputSchema } from './push-types.js';
 import { createOpenApiDocument } from './openapi.js';
 import { articleSchema } from './article.js';
@@ -266,7 +267,11 @@ export type Endpoint = {
   auth?: boolean;
   admin?: boolean;
   stream?: boolean;
-  binary?: 'image/png' | 'application/vnd.pmtiles' | 'application/vnd.mapbox-vector-tile';
+  binary?:
+    | 'audio/wav'
+    | 'image/png'
+    | 'application/vnd.pmtiles'
+    | 'application/vnd.mapbox-vector-tile';
 };
 const empty = object({}),
   limit = z.coerce.number().int().min(1).max(100).optional(),
@@ -281,6 +286,7 @@ export const endpoints: Endpoint[] = [
   ...experimentEndpoints,
   ...releaseEndpoints,
   ...translationEndpoints,
+  ...narrationEndpoints,
   ...adminEndpoints,
   ...basemapEndpoints,
   ...dailyEndpoints,

@@ -1,0 +1,200 @@
+Environment variables loaded from .env
+Prisma schema loaded from prisma\.generated\schema.prisma
+Datasource "db": SQLite database "test.db" at "file:C:/Users/radev/OneDrive/vsc projects/project/backend/.test-DkeYbV/test.db"
+
+39 migrations found in prisma/migrations
+
+Applying migration `20261129000000_init`
+Applying migration `20261129010000_phase0`
+Applying migration `20261129020000_phase1`
+Applying migration `20261129020001_search`
+Applying migration `20261129030000_operations`
+Applying migration `20261129030001_unicode_search`
+Applying migration `20261129040000_backend_audit`
+Applying migration `20261129040001_search_and_provenance`
+Applying migration `20261129050000_globe_and_markets`
+Applying migration `20261129050001_article_json_default`
+Applying migration `20261130000000_layers_countries_signals`
+Applying migration `20261130010000_baltic_incident_history`
+Applying migration `20261130100000_final_tariffs_global_traffic`
+Applying migration `20261130110000_onboarding_devices`
+Applying migration `20261201000000_hardening`
+Applying migration `20261201001000_verified_admins`
+Applying migration `20261201010000_smart_home`
+Applying migration `20261201020000_households_calendars`
+Applying migration `20261201151000_forecast_data`
+Applying migration `20261201154500_forecast_automations`
+Applying migration `20261201170500_story_merges`
+Applying migration `20261201173000_primary_countries`
+Applying migration `20261201174000_localized_gazetteer`
+Applying migration `20261201175000_publication_dates`
+Applying migration `20261201181000_news_rankings`
+Applying migration `20261201190000_market_policy`
+Applying migration `20261201193000_notification_delivery`
+Applying migration `20261201194000_national_transit`
+Applying migration `20261201200000_grouped_search`
+Applying migration `20261204010000_admin_operations`
+Applying migration `20261204020000_feature_context`
+Applying migration `20261204030000_source_quality`
+Applying migration `20261204040000_feedback_examples`
+Applying migration `20261204050000_aggregate_analytics`
+Applying migration `20261204060000_email_system`
+Applying migration `20261204070000_queued_push`
+Applying migration `20261204070500_push_quiet_deferral`
+Applying migration `20261204080000_experiments`
+Applying migration `20261204090000_release_notes`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261129000000_init/
+    └─ migration.sql
+  └─ 20261129010000_phase0/
+    └─ migration.sql
+  └─ 20261129020000_phase1/
+    └─ migration.sql
+  └─ 20261129020001_search/
+    └─ migration.sql
+  └─ 20261129030000_operations/
+    └─ migration.sql
+  └─ 20261129030001_unicode_search/
+    └─ migration.sql
+  └─ 20261129040000_backend_audit/
+    └─ migration.sql
+  └─ 20261129040001_search_and_provenance/
+    └─ migration.sql
+  └─ 20261129050000_globe_and_markets/
+    └─ migration.sql
+  └─ 20261129050001_article_json_default/
+    └─ migration.sql
+  └─ 20261130000000_layers_countries_signals/
+    └─ migration.sql
+  └─ 20261130010000_baltic_incident_history/
+    └─ migration.sql
+  └─ 20261130100000_final_tariffs_global_traffic/
+    └─ migration.sql
+  └─ 20261130110000_onboarding_devices/
+    └─ migration.sql
+  └─ 20261201000000_hardening/
+    └─ migration.sql
+  └─ 20261201001000_verified_admins/
+    └─ migration.sql
+  └─ 20261201010000_smart_home/
+    └─ migration.sql
+  └─ 20261201020000_households_calendars/
+    └─ migration.sql
+  └─ 20261201151000_forecast_data/
+    └─ migration.sql
+  └─ 20261201154500_forecast_automations/
+    └─ migration.sql
+  └─ 20261201170500_story_merges/
+    └─ migration.sql
+  └─ 20261201173000_primary_countries/
+    └─ migration.sql
+  └─ 20261201174000_localized_gazetteer/
+    └─ migration.sql
+  └─ 20261201175000_publication_dates/
+    └─ migration.sql
+  └─ 20261201181000_news_rankings/
+    └─ migration.sql
+  └─ 20261201190000_market_policy/
+    └─ migration.sql
+  └─ 20261201193000_notification_delivery/
+    └─ migration.sql
+  └─ 20261201194000_national_transit/
+    └─ migration.sql
+  └─ 20261201200000_grouped_search/
+    └─ migration.sql
+  └─ 20261204010000_admin_operations/
+    └─ migration.sql
+  └─ 20261204020000_feature_context/
+    └─ migration.sql
+  └─ 20261204030000_source_quality/
+    └─ migration.sql
+  └─ 20261204040000_feedback_examples/
+    └─ migration.sql
+  └─ 20261204050000_aggregate_analytics/
+    └─ migration.sql
+  └─ 20261204060000_email_system/
+    └─ migration.sql
+  └─ 20261204070000_queued_push/
+    └─ migration.sql
+  └─ 20261204070500_push_quiet_deferral/
+    └─ migration.sql
+  └─ 20261204080000_experiments/
+    └─ migration.sql
+  └─ 20261204090000_release_notes/
+    └─ migration.sql
+      
+All migrations have been successfully applied.
+
+ RUN  v4.1.12 C:/Users/radev/OneDrive/vsc projects/project/backend
+
+ ❯ tests/v21-narration.test.ts (18 tests | 3 failed) 6368ms
+   × digest narration excludes private context and does not synthesize without approval 35ms
+   × invalidates changed/hidden source content before metadata or binary playback 185ms
+   × drops output if curation changes during synthesis 106ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/v21-narration.test.ts > digest narration excludes private context and does not synthesize without approval
+Error: expected 200 "OK", got 400 "Bad Request"
+ ❯ tests/v21-narration.test.ts:247:75
+    245| it('digest narration excludes private context and does not synthesize …
+    246|   const synth = synthesis(),
+    247|     response = await account.get('/api/v1/me/digest/today/audio?lang=e…
+       |                                                                           ^
+    248|   narrationResponse.parse(response.body);
+    249|   expect(response.body.kind).toBe('digest');
+ ❯ Test._assertStatus node_modules/supertest/lib/test.js:535:14
+ ❯ node_modules/supertest/lib/test.js:591:13
+ ❯ Test._assertFunction node_modules/supertest/lib/test.js:568:13
+ ❯ Test.assert node_modules/supertest/lib/test.js:432:23
+ ❯ localAssert node_modules/supertest/lib/test.js:382:38
+ ❯ Server.<anonymous> node_modules/supertest/lib/test.js:126:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/v21-narration.test.ts > invalidates changed/hidden source content before metadata or binary playback
+Error: expected 404 "Not Found", got 200 "OK"
+ ❯ tests/v21-narration.test.ts:314:44
+    312|     data: { storyId, actorId: userId, mode: 'hide', expiresAt: new Dat…
+    313|   });
+    314|   await request(app).get(value.audio!.url).expect(404);
+       |                                            ^
+    315|   await request(app).get(endpoint).expect(404);
+    316| });
+ ❯ Test._assertStatus node_modules/supertest/lib/test.js:535:14
+ ❯ node_modules/supertest/lib/test.js:591:13
+ ❯ Test._assertFunction node_modules/supertest/lib/test.js:568:13
+ ❯ Test.assert node_modules/supertest/lib/test.js:432:23
+ ❯ localAssert node_modules/supertest/lib/test.js:382:38
+ ❯ Server.<anonymous> node_modules/supertest/lib/test.js:126:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/v21-narration.test.ts > drops output if curation changes during synthesis
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/v21-narration.test.ts:342:94
+    340|   await getNarration('event', storyId);
+    341|   await drainJobs();
+    342|   expect(await db.apiCache.count({ where: { key: { startsWith: 'narrat…
+       |                                                                                              ^
+    343|     0,
+    344|   );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  3 failed | 44 passed (47)
+   Start at  06:22:26
+   Duration  17.95s (transform 3.60s, setup 842ms, import 8.38s, tests 8.00s, environment 0ms)
+

@@ -201,12 +201,14 @@ export async function createAgent(
             (pathIn === "/devices/pairing-code" && req.method === "POST") ||
             (pathIn === "/devices/" + id + "/translations" &&
               req.method === "POST") ||
+            (pathIn === "/devices/" + id + "/narration" &&
+              req.method === "POST") ||
             (pathIn.startsWith("/devices/" + id + "/") &&
               /\/(?:status|feed|display-settings|heartbeat|events|broadcasts|feature-flags|feedback|analytics-settings|analytics\/events|experiments(?:\/[^/]+\/events)?|actions(?:\/[^/]+\/ack)?|update|home|home\/actions|household|household\/actions|agenda|automations\/[^/]+\/override)$/.test(
                 pathIn,
               )) ||
             (req.method === "GET" &&
-              /^\/(weather|electricity(?:\/window)?|markets|currency|nameday|calendar\/today|layers(?:\/[a-z-]+)?|presets|media\/[a-f0-9]{64}\.webp|stream)$/.test(
+              /^\/(weather|electricity(?:\/window)?|markets|currency|nameday|calendar\/today|layers(?:\/[a-z-]+)?|presets|media\/[a-f0-9]{64}\.webp|narration\/audio\/[a-f0-9]{64}|stream)$/.test(
                 pathIn,
               ));
         if (!permitted)
@@ -246,6 +248,17 @@ export async function createAgent(
           });
           return;
         }
+        if (pathIn.startsWith("/narration/audio/") && req.method === "GET") {
+          const audio = await backend.narrationAudio(route);
+          if (!audio.bytes) return json(res, audio.status, audio.body);
+          res.writeHead(200, {
+            "Content-Type": "audio/wav",
+            "Content-Length": audio.bytes.length,
+            "Cache-Control": "no-store",
+            ...(audio.stale ? { "X-Hommik-Stale": "true" } : {}),
+          });
+          return res.end(audio.bytes);
+        }
         const image = /^\/media\/([a-f0-9]{64})\.webp$/.exec(pathIn);
         if (image) {
           let buffer = await backend.cache.image(image[1]);
@@ -276,6 +289,7 @@ export async function createAgent(
           req.method === "POST" &&
           (pathIn.endsWith("/feedback") ||
             pathIn.endsWith("/translations") ||
+            pathIn.endsWith("/narration") ||
             pathIn.endsWith("/analytics/events") ||
             /\/experiments\/[^/]+\/events$/.test(pathIn))
         ) {

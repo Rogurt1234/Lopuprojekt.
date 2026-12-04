@@ -211,6 +211,12 @@ async function call(
       const bytes = Buffer.from(await response.arrayBuffer());
       valid = bytes.length > 0 && bytes[0] === 26;
       payload = null;
+    } else if (response.headers.get('content-type')?.includes('audio/wav')) {
+      const { parseWav } = await import('../src/services/narration/wav.js');
+      const bytes = Buffer.from(await response.arrayBuffer());
+      parseWav(bytes);
+      valid = true;
+      payload = null;
     } else if (response.headers.get('content-type')?.includes('image/png')) {
       const bytes = Buffer.from(await response.arrayBuffer());
       valid = bytes.subarray(0, 8).equals(Buffer.from('89504e470d0a1a0a', 'hex'));

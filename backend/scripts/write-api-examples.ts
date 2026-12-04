@@ -3,6 +3,8 @@ import { format, resolveConfig } from 'prettier';
 process.env.SESSION_SECRET ??= 'documentation-generator-secret-over-32-characters';
 const { endpoints, openApiDocument } = await import('../src/api/schemas.js');
 const queries: Record<string, string> = {
+  '/events/:id/briefing/audio': '?lang=et',
+  '/me/digest/today/audio': '?lang=et',
   '/news/:id/translation': '?language=et',
   '/releases': '?channel=stable&limit=20',
   '/devices/:id/releases': '?version=7.2.5&channel=stable',
@@ -58,6 +60,7 @@ import experimentFixture from '../src/mocks/data/v18-experiments.json' with { ty
 import releaseFixture from '../src/mocks/data/v19-releases.json' with { type: 'json' };
 import translationFixture from '../src/mocks/data/v20-translations.json' with { type: 'json' };
 const bodies: Record<string, object> = {
+  'post /devices/:id/narration': { kind: 'digest' },
   'post /news/translations': translationFixture.input,
   'post /devices/:id/translations': translationFixture.input,
   'post /admin/releases': releaseFixture.input,

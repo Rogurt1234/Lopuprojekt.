@@ -1,6 +1,19 @@
 import { z } from 'zod';
 const boolean = z.enum(['true', 'false']).transform((value) => value === 'true');
 export const environmentSchema = z.object({
+  TARTU_TTS_ENABLED: boolean.default(true),
+  TARTU_TTS_USE_APPROVED: boolean.default(false),
+  TARTU_TTS_API_KEY: z
+    .string()
+    .max(2048)
+    .refine((value) => !/[\r\n]/.test(value))
+    .default(''),
+  NARRATION_DIR: z
+    .string()
+    .trim()
+    .min(1)
+    .refine((value) => !/[\0\r\n]/.test(value))
+    .default('./var/narration'),
   TARTUNLP_ENABLED: boolean.default(true),
   TARTUNLP_API_KEY: z
     .string()
@@ -185,7 +198,7 @@ export function readEnvironment(input: NodeJS.ProcessEnv) {
     for (const issue of initial.error.issues) {
       const key = String(issue.path[0] ?? '');
       if (
-        !/^(HOMMIK_|TARTUNLP_|TRANSLATION_|FORECAST_|FINNHUB_|ALPHAVANTAGE_|TWELVE_DATA_|FIRMS_|AISSTREAM_|OPENSKY_|SMTP_|VAPID_|GOOGLE_CALENDAR_|OUTLOOK_|CALENDAR_WRITES_|MAP_)/.test(
+        !/^(HOMMIK_|NARRATION_|TARTU_TTS_|TARTUNLP_|TRANSLATION_|FORECAST_|FINNHUB_|ALPHAVANTAGE_|TWELVE_DATA_|FIRMS_|AISSTREAM_|OPENSKY_|SMTP_|VAPID_|GOOGLE_CALENDAR_|OUTLOOK_|CALENDAR_WRITES_|MAP_)/.test(
           key,
         )
       )
@@ -200,6 +213,11 @@ export function readEnvironment(input: NodeJS.ProcessEnv) {
       if (key.startsWith('TARTUNLP_')) {
         values.TARTUNLP_ENABLED = 'false';
         values.TARTUNLP_API_KEY = '';
+      }
+      if (key.startsWith('TARTU_TTS_') || key.startsWith('NARRATION_')) {
+        values.TARTU_TTS_ENABLED = 'false';
+        values.TARTU_TTS_USE_APPROVED = 'false';
+        values.TARTU_TTS_API_KEY = '';
       }
       if (key === 'TRANSLATION_LOCAL_URL' || key === 'TRANSLATION_SERVICE_TOKEN') {
         values.TRANSLATION_LOCAL_URL = '';

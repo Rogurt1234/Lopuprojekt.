@@ -1,7 +1,7 @@
 {
   "name": "hommik-device",
   "private": true,
-  "version": "7.2.6",
+  "version": "7.2.7",
   "type": "module",
   "engines": {
     "node": ">=20.19"

@@ -9,6 +9,12 @@ import type { FeatureSubject } from '../../api/feature-types.js';
 export const definitions = [
   ...dailyDefinitions,
   [
+    'tartunlp-tts',
+    'TartuNLP Neurokõne',
+    'TartuNLP, University of Tartu; prior written permission required for commercial use; original publisher rights apply',
+    'https://api.tartunlp.ai/text-to-speech/openapi.json',
+  ],
+  [
     'api.tartunlp.ai',
     'TartuNLP translation',
     'TartuNLP, University of Tartu; machine translation; original RSS publisher rights apply',
@@ -181,23 +187,25 @@ export type SourceId = (typeof definitions)[number][0];
 export function sourceConfigured(id: string) {
   return (
     config.MOCK_MODE ||
-    (id === 'api.tartunlp.ai'
-      ? config.TARTUNLP_ENABLED
-      : id === 'translation.local'
-        ? Boolean(config.TRANSLATION_LOCAL_URL && config.TRANSLATION_SERVICE_TOKEN)
-        : id === 'market-data'
-          ? !marketEntitlementError()
-          : id === 'commodities' && config.MARKET_DATA_COMMERCIAL
-            ? false
-            : id === 'polymarket'
-              ? config.PREDICTIONS_PROVIDER === 'polymarket'
-              : id === 'firms'
-                ? Boolean(config.FIRMS_MAP_KEY)
-                : id === 'opensky'
-                  ? config.OPENSKY_LICENSED
-                  : id === 'aisstream'
-                    ? Boolean(config.AISSTREAM_KEY)
-                    : true)
+    (id === 'tartunlp-tts'
+      ? Boolean(config.TARTU_TTS_ENABLED && config.TARTU_TTS_USE_APPROVED)
+      : id === 'api.tartunlp.ai'
+        ? config.TARTUNLP_ENABLED
+        : id === 'translation.local'
+          ? Boolean(config.TRANSLATION_LOCAL_URL && config.TRANSLATION_SERVICE_TOKEN)
+          : id === 'market-data'
+            ? !marketEntitlementError()
+            : id === 'commodities' && config.MARKET_DATA_COMMERCIAL
+              ? false
+              : id === 'polymarket'
+                ? config.PREDICTIONS_PROVIDER === 'polymarket'
+                : id === 'firms'
+                  ? Boolean(config.FIRMS_MAP_KEY)
+                  : id === 'opensky'
+                    ? config.OPENSKY_LICENSED
+                    : id === 'aisstream'
+                      ? Boolean(config.AISSTREAM_KEY)
+                      : true)
   );
 }
 export async function seedSources() {
@@ -225,11 +233,15 @@ export async function seedSources() {
                 lastError:
                   id === 'market-data' || id === 'commodities'
                     ? 'MARKET_DISPLAY_LICENSE_REQUIRED'
-                    : id === 'opensky'
-                      ? 'LICENSE_REQUIRED'
-                      : id === 'polymarket'
-                        ? 'SOURCE_NOT_SELECTED'
-                        : 'KEY_NOT_CONFIGURED',
+                    : id === 'tartunlp-tts'
+                      ? config.TARTU_TTS_ENABLED
+                        ? 'LICENSE_REQUIRED'
+                        : 'NOT_CONFIGURED'
+                      : id === 'opensky'
+                        ? 'LICENSE_REQUIRED'
+                        : id === 'polymarket'
+                          ? 'SOURCE_NOT_SELECTED'
+                          : 'KEY_NOT_CONFIGURED',
               }
             : {}),
         },
@@ -281,11 +293,15 @@ export async function sourceHealth(subject?: FeatureSubject) {
         blocked ??
         (sourceConfigured(id)
           ? (row?.lastError ?? null)
-          : id === 'opensky'
-            ? 'LICENSE_REQUIRED'
-            : id === 'polymarket'
-              ? 'SOURCE_NOT_SELECTED'
-              : 'KEY_NOT_CONFIGURED'),
+          : id === 'tartunlp-tts'
+            ? config.TARTU_TTS_ENABLED
+              ? 'LICENSE_REQUIRED'
+              : 'NOT_CONFIGURED'
+            : id === 'opensky'
+              ? 'LICENSE_REQUIRED'
+              : id === 'polymarket'
+                ? 'SOURCE_NOT_SELECTED'
+                : 'KEY_NOT_CONFIGURED'),
     };
   });
 }

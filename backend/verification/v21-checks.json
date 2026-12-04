@@ -1,0 +1,81 @@
+{
+  "capturedAt": "2026-12-04T04:45:16.268Z",
+  "contract": 21,
+  "export": {
+    "version": 19,
+    "groups": 57
+  },
+  "digest": 10,
+  "agent": "7.2.7",
+  "broadFocused": {
+    "sqlite": {
+      "passed": 119,
+      "files": 10,
+      "log": "v21-sqlite-storage-qualified.log"
+    },
+    "postgresql": {
+      "passed": 119,
+      "files": 10,
+      "log": "v21-postgres-storage-qualified.log"
+    }
+  },
+  "finalChangedPaths": {
+    "sqlite": {
+      "passed": 42,
+      "files": 4,
+      "log": "v21-digest-final.log"
+    },
+    "postgresql": {
+      "passed": 42,
+      "files": 4,
+      "log": "v21-postgres-digest-final.log"
+    },
+    "overlapsBroad": true
+  },
+  "storageFaultInjection": {
+    "passed": true,
+    "partialWriteBytesRemoved": true,
+    "orphanTemporaryFilesExpire": true,
+    "activeTemporaryFilesPreserved": true
+  },
+  "device": {
+    "passed": 62,
+    "checkedFiles": 64,
+    "hardwareCommands": false
+  },
+  "typecheck": true,
+  "build": true,
+  "format": true,
+  "localizedErrors": 232,
+  "flags": 45,
+  "curl": {
+    "operations": 314,
+    "syntax": true,
+    "argv": true,
+    "networkRequests": 0
+  },
+  "audit": {
+    "passed": 373,
+    "failed": 0,
+    "operations": 314,
+    "http500": 0
+  },
+  "frontend": {
+    "files": 162,
+    "sha256": "9b762b5e9a1fc0a1cef92b673d197fbb8f3365f65c28b551d11033a823f00b03",
+    "unchanged": true
+  },
+  "source": {
+    "verified": true,
+    "selfAuthoredWav": true,
+    "audioPlayed": false,
+    "hostedNewsSynthesis": false,
+    "operatorApproval": false
+  },
+  "limitations": [
+    "Hosted synthesis requires operator permission for the intended use; commercial use requires prior written consent",
+    "Browser voice availability/engine privacy and physical playback need frontend/device acceptance",
+    "Original RSS quotations can retain their source language; long scripts use explicit browser fallback",
+    "No full Phase2 gate yet; it follows items3-7"
+  ]
+}

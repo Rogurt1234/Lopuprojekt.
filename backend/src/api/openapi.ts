@@ -100,7 +100,7 @@ export function createOpenApiDocument(
     if (endpoint.admin) operation.description = 'Requires an administrator session.';
     if (endpoint.binary)
       operation.responses['200'] = {
-        description: 'Binary map/image data',
+        description: 'Binary data',
         content: { [endpoint.binary]: { schema: { type: 'string', format: 'binary' } } },
       };
     if (endpoint.path === '/media/:key.webp')
@@ -212,7 +212,7 @@ export function createOpenApiDocument(
   };
   return {
     openapi: '3.1.0',
-    info: { title: 'Hommik API', version: '20.0.0' },
+    info: { title: 'Hommik API', version: '21.0.0' },
     servers: [{ url: '/' }],
     components: {
       schemas: { Error: jsonSchema(errorResponseSchema) },

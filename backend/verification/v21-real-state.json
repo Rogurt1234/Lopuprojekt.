@@ -1,0 +1,65 @@
+{
+  "capturedAt": "2026-12-04T04:45:16.004Z",
+  "origin": "real",
+  "health": [
+    {
+      "port": 3001,
+      "status": 200,
+      "mode": "real",
+      "ready": true,
+      "jobsEnabled": true,
+      "tts": {
+        "id": "tartunlp-tts",
+        "enabled": false,
+        "missing": [
+          "TARTU_TTS_USE_APPROVED"
+        ]
+      }
+    },
+    {
+      "port": 3002,
+      "status": 200,
+      "mode": "real",
+      "ready": true,
+      "jobsEnabled": false,
+      "tts": {
+        "id": "tartunlp-tts",
+        "enabled": false,
+        "missing": [
+          "TARTU_TTS_USE_APPROVED"
+        ]
+      }
+    }
+  ],
+  "jobs": [
+    {
+      "name": "narration",
+      "status": "success",
+      "startedAt": "2026-12-04T04:45:00.202Z",
+      "finishedAt": "2026-12-04T04:45:01.341Z",
+      "error": null
+    },
+    {
+      "name": "narration-cleanup",
+      "status": "success",
+      "startedAt": "2026-12-04T04:45:01.317Z",
+      "finishedAt": "2026-12-04T04:45:01.459Z",
+      "error": null
+    },
+    {
+      "name": "news",
+      "status": "success",
+      "startedAt": "2026-12-04T04:40:00.181Z",
+      "finishedAt": "2026-12-04T04:40:08.545Z",
+      "error": null
+    }
+  ],
+  "counts": {
+    "realNarrationCache": 0,
+    "realNarrationQueue": 0,
+    "realExperiments": 0,
+    "realReleases": 0,
+    "realPushSubscriptions": 0
+  },
+  "note": "Operator speech permission intentionally absent. No hosted news/private synthesis, actual playback, mail, push, OTA, relay or fleet delivery. Audit owns temporary account/device data and cleans it up."
+}

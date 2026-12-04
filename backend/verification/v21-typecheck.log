@@ -1,0 +1,2 @@
+tests/v21-narration.test.ts(16,3): error TS6133: 'processPendingNarration' is declared but its value is never read.
+tests/v21-narration.test.ts(23,51): error TS6133: 'unpairDevice' is declared but its value is never read.

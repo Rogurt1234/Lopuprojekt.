@@ -3,6 +3,14 @@ import { pushConfigured } from './push/configuration.js';
 export function capabilities() {
   return [
     {
+      id: 'tartunlp-tts',
+      enabled: Boolean(config.TARTU_TTS_ENABLED && config.TARTU_TTS_USE_APPROVED),
+      missing: [
+        ...(!config.TARTU_TTS_ENABLED ? ['TARTU_TTS_ENABLED'] : []),
+        ...(!config.TARTU_TTS_USE_APPROVED ? ['TARTU_TTS_USE_APPROVED'] : []),
+      ],
+    },
+    {
       id: 'tartunlp-translation',
       enabled: config.TARTUNLP_ENABLED,
       missing: config.TARTUNLP_ENABLED ? [] : ['TARTUNLP_ENABLED'],

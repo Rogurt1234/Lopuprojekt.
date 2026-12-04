@@ -1,16 +1,50 @@
 {
   "requirements": {
-    "data.electricity": { "regions": ["EE"] },
-    "data.transport": { "regions": ["EE"] },
-    "integration.forecast": { "regions": ["EE"] },
-    "layer.wildfires": { "allOf": ["integration.firms"] },
-    "layer.flights": { "allOf": ["integration.opensky"] },
-    "layer.ships": { "allOf": ["integration.ais"] },
-    "data.translations": {
-      "anyOf": ["integration.tartunlp-translation", "integration.argos-translation"]
+    "data.electricity": {
+      "regions": [
+        "EE"
+      ]
     },
-    "data.narration": { "anyOf": ["integration.tartunlp-tts", "narration.browser-fallback"] },
-    "narration.browser-fallback": { "clientCheck": "speechSynthesis" }
+    "data.transport": {
+      "regions": [
+        "EE"
+      ]
+    },
+    "integration.forecast": {
+      "regions": [
+        "EE"
+      ]
+    },
+    "layer.wildfires": {
+      "allOf": [
+        "integration.firms"
+      ]
+    },
+    "layer.flights": {
+      "allOf": [
+        "integration.opensky"
+      ]
+    },
+    "layer.ships": {
+      "allOf": [
+        "integration.ais"
+      ]
+    },
+    "data.translations": {
+      "anyOf": [
+        "integration.tartunlp-translation",
+        "integration.argos-translation"
+      ]
+    },
+    "data.narration": {
+      "anyOf": [
+        "integration.tartunlp-tts",
+        "narration.browser-fallback"
+      ]
+    },
+    "narration.browser-fallback": {
+      "clientCheck": "speechSynthesis"
+    }
   },
   "extras": [
     {
@@ -23,7 +57,9 @@
         "lt": "Skaityti vėliau",
         "fi": "Lue myöhemmin"
       },
-      "requires": { "auth": "user" },
+      "requires": {
+        "auth": "user"
+      },
       "implemented": true
     },
     {
@@ -36,7 +72,9 @@
         "lt": "Asmeninės nuostatos",
         "fi": "Omat asetukset"
       },
-      "requires": { "auth": "user" },
+      "requires": {
+        "auth": "user"
+      },
       "implemented": true
     },
     {
@@ -49,7 +87,9 @@
         "lt": "Namų ūkis",
         "fi": "Kotitalous"
       },
-      "requires": { "auth": "user" },
+      "requires": {
+        "auth": "user"
+      },
       "implemented": true
     },
     {
@@ -62,7 +102,13 @@
         "lt": "Namų automatizavimas",
         "fi": "Kotiautomaatio"
       },
-      "requires": { "auth": "user", "allOf": ["integration.smart-home"], "connection": "home" },
+      "requires": {
+        "auth": "user",
+        "allOf": [
+          "integration.smart-home"
+        ],
+        "connection": "home"
+      },
       "implemented": true
     },
     {
@@ -75,7 +121,9 @@
         "lt": "Asmeninis kalendorius",
         "fi": "Oma kalenteri"
       },
-      "requires": { "auth": "user" },
+      "requires": {
+        "auth": "user"
+      },
       "implemented": true
     },
     {
@@ -88,7 +136,9 @@
         "lt": "Ekrano susiejimas",
         "fi": "Näytön yhdistäminen"
       },
-      "requires": { "auth": "user" },
+      "requires": {
+        "auth": "user"
+      },
       "implemented": true
     },
     {
@@ -101,7 +151,15 @@
         "lt": "Pasaulio rinkų kotiruotės",
         "fi": "Maailman markkinanoteeraukset"
       },
-      "requires": { "allOf": ["data.markets"] },
+      "requires": {
+        "allOf": [
+          "data.markets"
+        ],
+        "anyOf": [
+          "integration.finnhub",
+          "integration.alpha-vantage"
+        ]
+      },
       "implemented": true
     },
     {
@@ -114,7 +172,10 @@
         "lt": "Ekrano apšvietimas",
         "fi": "Näytön taustavalo"
       },
-      "requires": { "auth": "device", "hardware": "backlight" },
+      "requires": {
+        "auth": "device",
+        "hardware": "backlight"
+      },
       "implemented": true
     },
     {
@@ -127,7 +188,10 @@
         "lt": "Jutiklinis ekranas",
         "fi": "Kosketusnäyttö"
       },
-      "requires": { "auth": "device", "hardware": "touch" },
+      "requires": {
+        "auth": "device",
+        "hardware": "touch"
+      },
       "implemented": true
     },
     {
@@ -140,7 +204,9 @@
         "lt": "Nuotraukos",
         "fi": "Valokuvat"
       },
-      "requires": { "auth": "user" },
+      "requires": {
+        "auth": "user"
+      },
       "implemented": false
     },
     {
@@ -153,7 +219,9 @@
         "lt": "Saulės elektrinės nustatymas",
         "fi": "Aurinkovoimalan asetukset"
       },
-      "requires": { "auth": "user" },
+      "requires": {
+        "auth": "user"
+      },
       "implemented": false
     },
     {
@@ -166,7 +234,9 @@
         "lt": "Būsto paskola",
         "fi": "Asuntolaina"
       },
-      "requires": { "auth": "user" },
+      "requires": {
+        "auth": "user"
+      },
       "implemented": false
     },
     {
@@ -179,7 +249,9 @@
         "lt": "Pagalbos užklausos",
         "fi": "Tukipyynnöt"
       },
-      "requires": { "auth": "user" },
+      "requires": {
+        "auth": "user"
+      },
       "implemented": false
     },
     {
@@ -192,7 +264,9 @@
         "lt": "Įrenginio grąžinimas",
         "fi": "Laitteen palautus"
       },
-      "requires": { "auth": "user" },
+      "requires": {
+        "auth": "user"
+      },
       "implemented": false
     },
     {
@@ -205,7 +279,9 @@
         "lt": "Draugų rekomendacijos",
         "fi": "Kaverisuositukset"
       },
-      "requires": { "auth": "user" },
+      "requires": {
+        "auth": "user"
+      },
       "implemented": false
     },
     {
@@ -218,7 +294,9 @@
         "lt": "Prenumerata",
         "fi": "Tilaus"
       },
-      "requires": { "auth": "user" },
+      "requires": {
+        "auth": "user"
+      },
       "implemented": false
     },
     {
@@ -231,7 +309,10 @@
         "lt": "Organizacijos valdymas",
         "fi": "Organisaation hallinta"
       },
-      "requires": { "auth": "user", "organization": true },
+      "requires": {
+        "auth": "user",
+        "organization": true
+      },
       "implemented": false
     }
   ],

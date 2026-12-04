@@ -55,6 +55,8 @@ The canonical saved articles, reading history, notifications and admin jobs help
 
 The remaining73 collection reads use the same cursor/pageSize controls. A single collection is data.items/nextCursor; several collections retain their names as pages, for example data.routes.items and data.departures.items on useGetApiV1TransportFerriesV2. Continue one field with its cursor (optionally collection=departures); other fields return their first page. selection.kind=current-view and selection.size describe the existing authorized selection, including its original ranking/provider/window limits. A null cursor ends that selection. Chart vectors and GeoJSON/MapLibre/playback/export protocols keep their documented semantics. All top-level array fields have a CI-checked page policy or an explicit value/protocol exclusion.
 
+Canonical dashboard, digest and country sections now expose discriminated status unions with concrete data types. Check status before reading data: ok/stale include typed data; error/unavailable include error. Nested prices use the same Money units as their dedicated endpoints. Invalid child data fails only that section. Other aggregate/sample resources are still being qualified; no all-aggregates-complete claim is made.
+
 ## Server-sent events
 
 ```ts

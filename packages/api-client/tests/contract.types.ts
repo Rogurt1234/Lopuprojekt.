@@ -12,6 +12,8 @@ import {
   type GetApiV1MarketsV2Response,
   type GetApiV1TransportFerriesV2Response,
   getApiV1TransportFerriesV2,
+  type GetApiV1DashboardV2Response,
+  type GetApiV1CountriesByIso2V2Response,
   getApiV1AuthMe,
   getApiV1CountriesByIso2,
   postApiV1AuthLogin,
@@ -26,6 +28,20 @@ import {
 import type { HommikClient } from '../src/client.js';
 import type { HommikStream, StreamEvents } from '../src/stream.js';
 declare const client: HommikClient;
+declare const dashboard: GetApiV1DashboardV2Response;
+const electricitySection = dashboard.data.sections.electricity;
+if (electricitySection.status === 'ok' || electricitySection.status === 'stale') {
+  expectTypeOf(electricitySection.data.prices[0]!.final.amount).toEqualTypeOf<number>();
+}
+if (electricitySection.status === 'error') {
+  expectTypeOf(electricitySection.error.code).toEqualTypeOf<string>();
+  // @ts-expect-error Failed sections do not expose unchecked data.
+  electricitySection.data;
+}
+declare const countryPage: GetApiV1CountriesByIso2V2Response;
+if (countryPage.data.sections.events.status === 'ok') {
+  expectTypeOf(countryPage.data.sections.events.data.nextCursor).toEqualTypeOf<string | null>();
+}
 expectTypeOf<
   GetApiV1MarketsV2Response['data']['items'][number]['symbol']
 >().toEqualTypeOf<string>();

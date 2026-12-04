@@ -1,0 +1,62 @@
+{
+  "checkedAt": "2026-12-04T15:42:48.473Z",
+  "results": [
+    {
+      "path": "/api/v1/dashboard",
+      "status": 200,
+      "ms": 274,
+      "sections": {
+        "news": {
+          "status": "ok"
+        },
+        "weather": {
+          "status": "ok"
+        },
+        "electricity": {
+          "status": "ok"
+        },
+        "markets": {
+          "status": "ok"
+        },
+        "currency": {
+          "status": "ok"
+        },
+        "nameday": {
+          "status": "ok"
+        }
+      }
+    },
+    {
+      "path": "/api/v1/countries/EE",
+      "status": 200,
+      "ms": 474,
+      "sections": {
+        "profile": {
+          "status": "ok"
+        },
+        "indicators": {
+          "status": "ok"
+        },
+        "exchangeRate": {
+          "status": "ok"
+        },
+        "weather": {
+          "status": "ok"
+        },
+        "events": {
+          "status": "ok"
+        },
+        "layers": {
+          "status": "stale"
+        },
+        "trade": {
+          "status": "error",
+          "code": "UPSTREAM_UNAVAILABLE"
+        },
+        "travelAdvisory": {
+          "status": "ok"
+        }
+      }
+    }
+  ]
+}

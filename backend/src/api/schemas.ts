@@ -1,4 +1,5 @@
 import { createContractMiddleware } from './contract.js';
+import { configureAggregateSchemas } from './conventions/sections.js';
 import { errorResponseSchema } from './error-types.js';
 export { errorResponseSchema } from './error-types.js';
 import { sectionSchema } from './availability.js';
@@ -906,6 +907,7 @@ configureSceneSchemas({
     macro: sceneResponse('/signals/macro').nullable(),
   }),
 });
+configureAggregateSchemas(endpoints);
 export const contractMiddleware = createContractMiddleware(endpoints);
 export const openApiDocument = () =>
   createOpenApiDocument(endpoints, healthSchema, errorResponseSchema, streamSchemas);

@@ -42272,36 +42272,60 @@ export interface operations {
            *       "data": {
            *         "sections": {
            *           "profile": {
-           *             "status": "ok",
-           *             "data": null
+           *             "status": "unavailable",
+           *             "error": {
+           *               "code": "UPSTREAM_UNAVAILABLE",
+           *               "message": "No observation is available for this section."
+           *             }
            *           },
            *           "indicators": {
-           *             "status": "ok",
-           *             "data": null
+           *             "status": "unavailable",
+           *             "error": {
+           *               "code": "UPSTREAM_UNAVAILABLE",
+           *               "message": "No observation is available for this section."
+           *             }
            *           },
            *           "exchangeRate": {
-           *             "status": "ok",
-           *             "data": null
+           *             "status": "unavailable",
+           *             "error": {
+           *               "code": "UPSTREAM_UNAVAILABLE",
+           *               "message": "No observation is available for this section."
+           *             }
            *           },
            *           "weather": {
-           *             "status": "ok",
-           *             "data": null
+           *             "status": "unavailable",
+           *             "error": {
+           *               "code": "UPSTREAM_UNAVAILABLE",
+           *               "message": "No observation is available for this section."
+           *             }
            *           },
            *           "events": {
-           *             "status": "ok",
-           *             "data": null
+           *             "status": "unavailable",
+           *             "error": {
+           *               "code": "UPSTREAM_UNAVAILABLE",
+           *               "message": "No observation is available for this section."
+           *             }
            *           },
            *           "layers": {
-           *             "status": "ok",
-           *             "data": null
+           *             "status": "unavailable",
+           *             "error": {
+           *               "code": "UPSTREAM_UNAVAILABLE",
+           *               "message": "No observation is available for this section."
+           *             }
            *           },
            *           "trade": {
-           *             "status": "ok",
-           *             "data": null
+           *             "status": "unavailable",
+           *             "error": {
+           *               "code": "UPSTREAM_UNAVAILABLE",
+           *               "message": "No observation is available for this section."
+           *             }
            *           },
            *           "travelAdvisory": {
-           *             "status": "ok",
-           *             "data": null
+           *             "status": "unavailable",
+           *             "error": {
+           *               "code": "UPSTREAM_UNAVAILABLE",
+           *               "message": "No observation is available for this section."
+           *             }
            *           }
            *         },
            *         "iso2": "EE",
@@ -42705,17 +42729,162 @@ export interface operations {
               sections: {
                 events:
                   | {
-                      data:
-                        | null
-                        | string
-                        | number
-                        | boolean
-                        | unknown[]
-                        | {
-                            [key: string]: unknown;
+                      data: {
+                        items: {
+                          articles: {
+                            /** @enum {string} */
+                            category:
+                              | 'economy'
+                              | 'tech'
+                              | 'science'
+                              | 'health'
+                              | 'crime'
+                              | 'accident'
+                              | 'climate'
+                              | 'culture'
+                              | 'sport'
+                              | 'politics'
+                              | 'elections'
+                              | 'conflict'
+                              | 'muu';
+                            countries: {
+                              confidence: number;
+                              iso2: string;
+                            }[];
+                            id: string;
+                            imageUrl: string | null;
+                            location: {
+                              lat: number;
+                              lon: number;
+                              name: string;
+                            } | null;
+                            mentionedCountries: {
+                              confidence: number;
+                              iso2: string;
+                            }[];
+                            /** @constant */
+                            official?: true;
+                            primaryCountry: string | null;
+                            publishedAt: string & (unknown & unknown);
+                            publishedAtEstimated: boolean;
+                            /** @enum {string} */
+                            region: 'ee' | 'world';
+                            saved: boolean;
+                            source: string;
+                            sourceName: string;
+                            storyId: string | null;
+                            summary: string;
+                            title: string;
+                            topic: string | null;
+                            /** Format: uri */
+                            url: string;
+                          }[];
+                          category: string;
+                          countries: {
+                            confidence: number;
+                            iso2: string;
+                          }[];
+                          id: string;
+                          importance: number;
+                          isBreaking: boolean;
+                          location: {
+                            lat: number;
+                            lon: number;
+                            name: string;
                           };
-                      /** @enum {string} */
-                      status: 'ok' | 'stale';
+                          outletCount: number;
+                          startedAt: string & (unknown & unknown);
+                          title: string;
+                          updatedAt: string & (unknown & unknown);
+                        }[];
+                        nextCursor: string | null;
+                        selection: {
+                          /** @constant */
+                          kind: 'current-view';
+                          size: number;
+                        };
+                      };
+                      /** @constant */
+                      status: 'ok';
+                    }
+                  | {
+                      data: {
+                        items: {
+                          articles: {
+                            /** @enum {string} */
+                            category:
+                              | 'economy'
+                              | 'tech'
+                              | 'science'
+                              | 'health'
+                              | 'crime'
+                              | 'accident'
+                              | 'climate'
+                              | 'culture'
+                              | 'sport'
+                              | 'politics'
+                              | 'elections'
+                              | 'conflict'
+                              | 'muu';
+                            countries: {
+                              confidence: number;
+                              iso2: string;
+                            }[];
+                            id: string;
+                            imageUrl: string | null;
+                            location: {
+                              lat: number;
+                              lon: number;
+                              name: string;
+                            } | null;
+                            mentionedCountries: {
+                              confidence: number;
+                              iso2: string;
+                            }[];
+                            /** @constant */
+                            official?: true;
+                            primaryCountry: string | null;
+                            publishedAt: string & (unknown & unknown);
+                            publishedAtEstimated: boolean;
+                            /** @enum {string} */
+                            region: 'ee' | 'world';
+                            saved: boolean;
+                            source: string;
+                            sourceName: string;
+                            storyId: string | null;
+                            summary: string;
+                            title: string;
+                            topic: string | null;
+                            /** Format: uri */
+                            url: string;
+                          }[];
+                          category: string;
+                          countries: {
+                            confidence: number;
+                            iso2: string;
+                          }[];
+                          id: string;
+                          importance: number;
+                          isBreaking: boolean;
+                          location: {
+                            lat: number;
+                            lon: number;
+                            name: string;
+                          };
+                          outletCount: number;
+                          startedAt: string & (unknown & unknown);
+                          title: string;
+                          updatedAt: string & (unknown & unknown);
+                        }[];
+                        nextCursor: string | null;
+                        selection: {
+                          /** @constant */
+                          kind: 'current-view';
+                          size: number;
+                        };
+                      };
+                      /** @constant */
+                      status: 'stale';
                     }
                   | {
                       error: {
@@ -42724,20 +42893,45 @@ export interface operations {
                       };
                       /** @constant */
                       status: 'error';
+                    }
+                  | {
+                      error: {
+                        code: string;
+                        message: string;
+                      };
+                      /** @constant */
+                      status: 'unavailable';
                     };
                 exchangeRate:
                   | {
-                      data:
-                        | null
-                        | string
-                        | number
-                        | boolean
-                        | unknown[]
-                        | {
-                            [key: string]: unknown;
-                          };
-                      /** @enum {string} */
-                      status: 'ok' | 'stale';
+                      data: {
+                        available: boolean;
+                        /** @constant */
+                        base: 'EUR';
+                        code: string | null;
+                        date: (string & (unknown & unknown)) | null;
+                        rate: number | null;
+                        source: string;
+                        stale: boolean;
+                        updatedAt: string & (unknown & unknown);
+                      };
+                      /** @constant */
+                      status: 'ok';
+                    }
+                  | {
+                      data: {
+                        available: boolean;
+                        /** @constant */
+                        base: 'EUR';
+                        code: string | null;
+                        date: (string & (unknown & unknown)) | null;
+                        rate: number | null;
+                        source: string;
+                        stale: boolean;
+                        updatedAt: string & (unknown & unknown);
+                      };
+                      /** @constant */
+                      status: 'stale';
                     }
                   | {
                       error: {
@@ -42746,20 +42940,73 @@ export interface operations {
                       };
                       /** @constant */
                       status: 'error';
+                    }
+                  | {
+                      error: {
+                        code: string;
+                        message: string;
+                      };
+                      /** @constant */
+                      status: 'unavailable';
                     };
                 indicators:
                   | {
-                      data:
-                        | null
-                        | string
-                        | number
-                        | boolean
-                        | unknown[]
-                        | {
-                            [key: string]: unknown;
-                          };
-                      /** @enum {string} */
-                      status: 'ok' | 'stale';
+                      data: {
+                        available: boolean;
+                        items: {
+                          id: string;
+                          name: string;
+                          unit: string;
+                          values: {
+                            value:
+                              | (number | null)
+                              | ({
+                                  amount: number;
+                                  currency: string | null;
+                                  /** @constant */
+                                  incVat: null;
+                                  /** @constant */
+                                  unit: 'currency';
+                                } | null);
+                            year: number;
+                          }[];
+                        }[];
+                        source: string;
+                        sourceUrl: string;
+                        stale: boolean;
+                        updatedAt: string & (unknown & unknown);
+                      };
+                      /** @constant */
+                      status: 'ok';
+                    }
+                  | {
+                      data: {
+                        available: boolean;
+                        items: {
+                          id: string;
+                          name: string;
+                          unit: string;
+                          values: {
+                            value:
+                              | (number | null)
+                              | ({
+                                  amount: number;
+                                  currency: string | null;
+                                  /** @constant */
+                                  incVat: null;
+                                  /** @constant */
+                                  unit: 'currency';
+                                } | null);
+                            year: number;
+                          }[];
+                        }[];
+                        source: string;
+                        sourceUrl: string;
+                        stale: boolean;
+                        updatedAt: string & (unknown & unknown);
+                      };
+                      /** @constant */
+                      status: 'stale';
                     }
                   | {
                       error: {
@@ -42768,20 +43015,263 @@ export interface operations {
                       };
                       /** @constant */
                       status: 'error';
+                    }
+                  | {
+                      error: {
+                        code: string;
+                        message: string;
+                      };
+                      /** @constant */
+                      status: 'unavailable';
                     };
                 layers:
                   | {
-                      data:
-                        | null
-                        | string
-                        | number
-                        | boolean
-                        | unknown[]
-                        | {
-                            [key: string]: unknown;
+                      data: {
+                        attribution: string;
+                        available: boolean;
+                        bbox?: [number, number, number, number];
+                        coverage: {
+                          earliest: (string & (unknown & unknown)) | null;
+                          latest: (string & (unknown & unknown)) | null;
+                        };
+                        features: {
+                          geometry:
+                            | {
+                                coordinates: [number, number];
+                                /** @constant */
+                                type: 'Point';
+                              }
+                            | {
+                                coordinates: [number, number][];
+                                /** @constant */
+                                type: 'MultiPoint';
+                              }
+                            | {
+                                coordinates: [number, number][];
+                                /** @constant */
+                                type: 'LineString';
+                              }
+                            | {
+                                coordinates: [number, number][][];
+                                /** @constant */
+                                type: 'MultiLineString';
+                              }
+                            | {
+                                coordinates: [number, number][][];
+                                /** @constant */
+                                type: 'Polygon';
+                              }
+                            | {
+                                coordinates: [number, number][][][];
+                                /** @constant */
+                                type: 'MultiPolygon';
+                              };
+                          id: string;
+                          properties: {
+                            data: {
+                              [key: string]: unknown;
+                            };
+                            id: string;
+                            /** @enum {string} */
+                            layer:
+                              | 'earthquakes'
+                              | 'natural'
+                              | 'disasters'
+                              | 'wildfires'
+                              | 'news-events'
+                              | 'conflict'
+                              | 'weather-alerts'
+                              | 'flights'
+                              | 'ships'
+                              | 'cables'
+                              | 'energy';
+                            severity: number;
+                            source: string;
+                            /** Format: uri */
+                            sourceUrl: string;
+                            startedAt: string & (unknown & unknown);
+                            title: string;
+                            updatedAt: string & (unknown & unknown);
                           };
-                      /** @enum {string} */
-                      status: 'ok' | 'stale';
+                          /** @constant */
+                          type: 'Feature';
+                        }[];
+                        layer:
+                          | (
+                              | 'earthquakes'
+                              | 'natural'
+                              | 'disasters'
+                              | 'wildfires'
+                              | 'news-events'
+                              | 'conflict'
+                              | 'weather-alerts'
+                              | 'flights'
+                              | 'ships'
+                              | 'cables'
+                              | 'energy'
+                            )
+                          | null;
+                        limit: number;
+                        query: {
+                          bbox: [number, number, number, number] | null;
+                          from: string & (unknown & unknown);
+                          to: string & (unknown & unknown);
+                        };
+                        rendering?: {
+                          cellSizeDegrees: number | null;
+                          /** @enum {string} */
+                          mode: 'grid' | 'features';
+                          pointCount: number;
+                          zoom: number;
+                        };
+                        stale: boolean;
+                        total: number;
+                        truncated: boolean;
+                        /** @constant */
+                        type: 'FeatureCollection';
+                        unavailableReasons: {
+                          /** @enum {string} */
+                          code:
+                            | 'KEY_NOT_CONFIGURED'
+                            | 'LICENSE_REQUIRED'
+                            | 'NOT_FETCHED'
+                            | 'UPSTREAM_FAILED'
+                            | 'SOURCE_NOT_SELECTED'
+                            | 'FEATURE_DISABLED'
+                            | 'FEATURE_FLAGS_UNAVAILABLE';
+                          message_en: string;
+                          message_et: string;
+                          message_ru: string;
+                          sourceId: string;
+                        }[];
+                        updatedAt: string & (unknown & unknown);
+                      };
+                      /** @constant */
+                      status: 'ok';
+                    }
+                  | {
+                      data: {
+                        attribution: string;
+                        available: boolean;
+                        bbox?: [number, number, number, number];
+                        coverage: {
+                          earliest: (string & (unknown & unknown)) | null;
+                          latest: (string & (unknown & unknown)) | null;
+                        };
+                        features: {
+                          geometry:
+                            | {
+                                coordinates: [number, number];
+                                /** @constant */
+                                type: 'Point';
+                              }
+                            | {
+                                coordinates: [number, number][];
+                                /** @constant */
+                                type: 'MultiPoint';
+                              }
+                            | {
+                                coordinates: [number, number][];
+                                /** @constant */
+                                type: 'LineString';
+                              }
+                            | {
+                                coordinates: [number, number][][];
+                                /** @constant */
+                                type: 'MultiLineString';
+                              }
+                            | {
+                                coordinates: [number, number][][];
+                                /** @constant */
+                                type: 'Polygon';
+                              }
+                            | {
+                                coordinates: [number, number][][][];
+                                /** @constant */
+                                type: 'MultiPolygon';
+                              };
+                          id: string;
+                          properties: {
+                            data: {
+                              [key: string]: unknown;
+                            };
+                            id: string;
+                            /** @enum {string} */
+                            layer:
+                              | 'earthquakes'
+                              | 'natural'
+                              | 'disasters'
+                              | 'wildfires'
+                              | 'news-events'
+                              | 'conflict'
+                              | 'weather-alerts'
+                              | 'flights'
+                              | 'ships'
+                              | 'cables'
+                              | 'energy';
+                            severity: number;
+                            source: string;
+                            /** Format: uri */
+                            sourceUrl: string;
+                            startedAt: string & (unknown & unknown);
+                            title: string;
+                            updatedAt: string & (unknown & unknown);
+                          };
+                          /** @constant */
+                          type: 'Feature';
+                        }[];
+                        layer:
+                          | (
+                              | 'earthquakes'
+                              | 'natural'
+                              | 'disasters'
+                              | 'wildfires'
+                              | 'news-events'
+                              | 'conflict'
+                              | 'weather-alerts'
+                              | 'flights'
+                              | 'ships'
+                              | 'cables'
+                              | 'energy'
+                            )
+                          | null;
+                        limit: number;
+                        query: {
+                          bbox: [number, number, number, number] | null;
+                          from: string & (unknown & unknown);
+                          to: string & (unknown & unknown);
+                        };
+                        rendering?: {
+                          cellSizeDegrees: number | null;
+                          /** @enum {string} */
+                          mode: 'grid' | 'features';
+                          pointCount: number;
+                          zoom: number;
+                        };
+                        stale: boolean;
+                        total: number;
+                        truncated: boolean;
+                        /** @constant */
+                        type: 'FeatureCollection';
+                        unavailableReasons: {
+                          /** @enum {string} */
+                          code:
+                            | 'KEY_NOT_CONFIGURED'
+                            | 'LICENSE_REQUIRED'
+                            | 'NOT_FETCHED'
+                            | 'UPSTREAM_FAILED'
+                            | 'SOURCE_NOT_SELECTED'
+                            | 'FEATURE_DISABLED'
+                            | 'FEATURE_FLAGS_UNAVAILABLE';
+                          message_en: string;
+                          message_et: string;
+                          message_ru: string;
+                          sourceId: string;
+                        }[];
+                        updatedAt: string & (unknown & unknown);
+                      };
+                      /** @constant */
+                      status: 'stale';
                     }
                   | {
                       error: {
@@ -42790,20 +43280,59 @@ export interface operations {
                       };
                       /** @constant */
                       status: 'error';
+                    }
+                  | {
+                      error: {
+                        code: string;
+                        message: string;
+                      };
+                      /** @constant */
+                      status: 'unavailable';
                     };
                 profile:
                   | {
-                      data:
-                        | null
-                        | string
-                        | number
-                        | boolean
-                        | unknown[]
-                        | {
-                            [key: string]: unknown;
-                          };
-                      /** @enum {string} */
-                      status: 'ok' | 'stale';
+                      data: {
+                        available: boolean;
+                        capital: string | null;
+                        currencies: {
+                          code: string;
+                          name: string | null;
+                        }[];
+                        flagSvgUrl: string | null;
+                        languages: string[];
+                        lat: number;
+                        lon: number;
+                        population: number | null;
+                        populationYear: number | null;
+                        source: string;
+                        sourceUrl: string;
+                        stale: boolean;
+                        updatedAt: string & (unknown & unknown);
+                      };
+                      /** @constant */
+                      status: 'ok';
+                    }
+                  | {
+                      data: {
+                        available: boolean;
+                        capital: string | null;
+                        currencies: {
+                          code: string;
+                          name: string | null;
+                        }[];
+                        flagSvgUrl: string | null;
+                        languages: string[];
+                        lat: number;
+                        lon: number;
+                        population: number | null;
+                        populationYear: number | null;
+                        source: string;
+                        sourceUrl: string;
+                        stale: boolean;
+                        updatedAt: string & (unknown & unknown);
+                      };
+                      /** @constant */
+                      status: 'stale';
                     }
                   | {
                       error: {
@@ -42812,20 +43341,75 @@ export interface operations {
                       };
                       /** @constant */
                       status: 'error';
+                    }
+                  | {
+                      error: {
+                        code: string;
+                        message: string;
+                      };
+                      /** @constant */
+                      status: 'unavailable';
                     };
                 trade:
                   | {
-                      data:
-                        | null
-                        | string
-                        | number
-                        | boolean
-                        | unknown[]
-                        | {
-                            [key: string]: unknown;
-                          };
-                      /** @enum {string} */
-                      status: 'ok' | 'stale';
+                      data: {
+                        available: boolean;
+                        exports: {
+                          amount: number;
+                          /** @constant */
+                          currency: 'EUR';
+                          /** @constant */
+                          incVat: null;
+                          /** @constant */
+                          unit: 'currency';
+                        } | null;
+                        imports: {
+                          amount: number;
+                          /** @constant */
+                          currency: 'EUR';
+                          /** @constant */
+                          incVat: null;
+                          /** @constant */
+                          unit: 'currency';
+                        } | null;
+                        source: string;
+                        sourceUrl: string;
+                        stale: boolean;
+                        updatedAt: string & (unknown & unknown);
+                        year: number | null;
+                      };
+                      /** @constant */
+                      status: 'ok';
+                    }
+                  | {
+                      data: {
+                        available: boolean;
+                        exports: {
+                          amount: number;
+                          /** @constant */
+                          currency: 'EUR';
+                          /** @constant */
+                          incVat: null;
+                          /** @constant */
+                          unit: 'currency';
+                        } | null;
+                        imports: {
+                          amount: number;
+                          /** @constant */
+                          currency: 'EUR';
+                          /** @constant */
+                          incVat: null;
+                          /** @constant */
+                          unit: 'currency';
+                        } | null;
+                        source: string;
+                        sourceUrl: string;
+                        stale: boolean;
+                        updatedAt: string & (unknown & unknown);
+                        year: number | null;
+                      };
+                      /** @constant */
+                      status: 'stale';
                     }
                   | {
                       error: {
@@ -42834,20 +43418,41 @@ export interface operations {
                       };
                       /** @constant */
                       status: 'error';
+                    }
+                  | {
+                      error: {
+                        code: string;
+                        message: string;
+                      };
+                      /** @constant */
+                      status: 'unavailable';
                     };
                 travelAdvisory:
                   | {
-                      data:
-                        | null
-                        | string
-                        | number
-                        | boolean
-                        | unknown[]
-                        | {
-                            [key: string]: unknown;
-                          };
-                      /** @enum {string} */
-                      status: 'ok' | 'stale';
+                      data: {
+                        available: boolean;
+                        exists: boolean | null;
+                        source: string;
+                        stale: boolean;
+                        title: string | null;
+                        updatedAt: string & (unknown & unknown);
+                        url: string | null;
+                      };
+                      /** @constant */
+                      status: 'ok';
+                    }
+                  | {
+                      data: {
+                        available: boolean;
+                        exists: boolean | null;
+                        source: string;
+                        stale: boolean;
+                        title: string | null;
+                        updatedAt: string & (unknown & unknown);
+                        url: string | null;
+                      };
+                      /** @constant */
+                      status: 'stale';
                     }
                   | {
                       error: {
@@ -42856,20 +43461,53 @@ export interface operations {
                       };
                       /** @constant */
                       status: 'error';
+                    }
+                  | {
+                      error: {
+                        code: string;
+                        message: string;
+                      };
+                      /** @constant */
+                      status: 'unavailable';
                     };
                 weather:
                   | {
-                      data:
-                        | null
-                        | string
-                        | number
-                        | boolean
-                        | unknown[]
-                        | {
-                            [key: string]: unknown;
-                          };
-                      /** @enum {string} */
-                      status: 'ok' | 'stale';
+                      data: {
+                        available: boolean;
+                        capital: string | null;
+                        code: number | null;
+                        description: string | null;
+                        description_en: string | null;
+                        description_et: string | null;
+                        description_ru: string | null;
+                        observedAt: (string & (unknown & unknown)) | null;
+                        source: string;
+                        stale: boolean;
+                        tempC: number | null;
+                        updatedAt: string & (unknown & unknown);
+                        windMs: number | null;
+                      };
+                      /** @constant */
+                      status: 'ok';
+                    }
+                  | {
+                      data: {
+                        available: boolean;
+                        capital: string | null;
+                        code: number | null;
+                        description: string | null;
+                        description_en: string | null;
+                        description_et: string | null;
+                        description_ru: string | null;
+                        observedAt: (string & (unknown & unknown)) | null;
+                        source: string;
+                        stale: boolean;
+                        tempC: number | null;
+                        updatedAt: string & (unknown & unknown);
+                        windMs: number | null;
+                      };
+                      /** @constant */
+                      status: 'stale';
                     }
                   | {
                       error: {
@@ -42878,6 +43516,14 @@ export interface operations {
                       };
                       /** @constant */
                       status: 'error';
+                    }
+                  | {
+                      error: {
+                        code: string;
+                        message: string;
+                      };
+                      /** @constant */
+                      status: 'unavailable';
                     };
               };
               selection: {
@@ -45310,28 +45956,46 @@ export interface operations {
            *         "watchlist": [],
            *         "sections": {
            *           "news": {
-           *             "status": "ok",
-           *             "data": null
+           *             "status": "unavailable",
+           *             "error": {
+           *               "code": "UPSTREAM_UNAVAILABLE",
+           *               "message": "No observation is available for this section."
+           *             }
            *           },
            *           "weather": {
-           *             "status": "ok",
-           *             "data": null
+           *             "status": "unavailable",
+           *             "error": {
+           *               "code": "UPSTREAM_UNAVAILABLE",
+           *               "message": "No observation is available for this section."
+           *             }
            *           },
            *           "electricity": {
-           *             "status": "ok",
-           *             "data": null
+           *             "status": "unavailable",
+           *             "error": {
+           *               "code": "UPSTREAM_UNAVAILABLE",
+           *               "message": "No observation is available for this section."
+           *             }
            *           },
            *           "markets": {
-           *             "status": "ok",
-           *             "data": null
+           *             "status": "unavailable",
+           *             "error": {
+           *               "code": "UPSTREAM_UNAVAILABLE",
+           *               "message": "No observation is available for this section."
+           *             }
            *           },
            *           "currency": {
-           *             "status": "ok",
-           *             "data": null
+           *             "status": "unavailable",
+           *             "error": {
+           *               "code": "UPSTREAM_UNAVAILABLE",
+           *               "message": "No observation is available for this section."
+           *             }
            *           },
            *           "nameday": {
-           *             "status": "ok",
-           *             "data": null
+           *             "status": "unavailable",
+           *             "error": {
+           *               "code": "UPSTREAM_UNAVAILABLE",
+           *               "message": "No observation is available for this section."
+           *             }
            *           }
            *         },
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
@@ -45362,17 +46026,48 @@ export interface operations {
               sections: {
                 currency:
                   | {
-                      data:
-                        | null
-                        | string
-                        | number
-                        | boolean
-                        | unknown[]
-                        | {
-                            [key: string]: unknown;
-                          };
-                      /** @enum {string} */
-                      status: 'ok' | 'stale';
+                      data: {
+                        /** @constant */
+                        base: 'EUR';
+                        date: string & (unknown & unknown);
+                        items: {
+                          changePct: number;
+                          code: string;
+                          rate: number;
+                        }[];
+                        nextCursor: string | null;
+                        selection: {
+                          /** @constant */
+                          kind: 'current-view';
+                          size: number;
+                        };
+                        stale: boolean;
+                        updatedAt: string & (unknown & unknown);
+                      };
+                      /** @constant */
+                      status: 'ok';
+                    }
+                  | {
+                      data: {
+                        /** @constant */
+                        base: 'EUR';
+                        date: string & (unknown & unknown);
+                        items: {
+                          changePct: number;
+                          code: string;
+                          rate: number;
+                        }[];
+                        nextCursor: string | null;
+                        selection: {
+                          /** @constant */
+                          kind: 'current-view';
+                          size: number;
+                        };
+                        stale: boolean;
+                        updatedAt: string & (unknown & unknown);
+                      };
+                      /** @constant */
+                      status: 'stale';
                     }
                   | {
                       error: {
@@ -45381,20 +46076,1027 @@ export interface operations {
                       };
                       /** @constant */
                       status: 'error';
+                    }
+                  | {
+                      error: {
+                        code: string;
+                        message: string;
+                      };
+                      /** @constant */
+                      status: 'unavailable';
                     };
                 electricity:
                   | {
-                      data:
-                        | null
-                        | string
-                        | number
-                        | boolean
-                        | unknown[]
-                        | {
-                            [key: string]: unknown;
+                      data: {
+                        /** @constant */
+                        area: 'ee';
+                        available: boolean;
+                        cheapestWindow: {
+                          averageFinal: {
+                            amount: number;
+                            /** @constant */
+                            currency: 'EUR';
+                            /** @constant */
+                            incVat: true;
+                            /** @constant */
+                            unit: 'c/kWh';
                           };
-                      /** @enum {string} */
-                      status: 'ok' | 'stale';
+                          averageSpot: {
+                            amount: number;
+                            /** @constant */
+                            currency: 'EUR';
+                            /** @constant */
+                            incVat: false;
+                            /** @constant */
+                            unit: 'c/kWh';
+                          };
+                          averageSpotWithVat: {
+                            amount: number;
+                            /** @constant */
+                            currency: 'EUR';
+                            /** @constant */
+                            incVat: true;
+                            /** @constant */
+                            unit: 'c/kWh';
+                          };
+                          avgBreakdown: {
+                            balancing: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: false;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                            energy: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: false;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                            excise: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: false;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                            network: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: false;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                            renewable: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: false;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                            sellerMargin: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: false;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                            supplySecurity: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: false;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                            vat: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: true;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                          };
+                          from: string & (unknown & unknown);
+                          hours: number;
+                          to: string & (unknown & unknown);
+                        } | null;
+                        current: {
+                          breakdown: {
+                            balancing: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: false;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                            energy: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: false;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                            excise: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: false;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                            network: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: false;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                            renewable: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: false;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                            sellerMargin: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: false;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                            supplySecurity: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: false;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                            vat: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: true;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                          };
+                          final: {
+                            amount: number;
+                            /** @constant */
+                            currency: 'EUR';
+                            /** @constant */
+                            incVat: true;
+                            /** @constant */
+                            unit: 'c/kWh';
+                          };
+                          from: string & (unknown & unknown);
+                          /** @enum {string} */
+                          networkBand: 'day' | 'night' | 'peak' | 'weekend-peak';
+                          /** @enum {string} */
+                          networkPeriod: 'day' | 'night';
+                          spot: {
+                            amount: number;
+                            /** @constant */
+                            currency: 'EUR';
+                            /** @constant */
+                            incVat: false;
+                            /** @constant */
+                            unit: 'c/kWh';
+                          };
+                          spotWithVat: {
+                            amount: number;
+                            /** @constant */
+                            currency: 'EUR';
+                            /** @constant */
+                            incVat: true;
+                            /** @constant */
+                            unit: 'c/kWh';
+                          };
+                          to: string & (unknown & unknown);
+                        } | null;
+                        energySettings: {
+                          /** @enum {string} */
+                          contract: 'spot' | 'fixed';
+                          fixedPrice: {
+                            amount: number;
+                            /** @constant */
+                            currency: 'EUR';
+                            /** @constant */
+                            incVat: false;
+                            /** @constant */
+                            unit: 'c/kWh';
+                          } | null;
+                          fuseAmps: number;
+                          monthlyConsumptionKwh: number | null;
+                          operator: string;
+                          package: string;
+                          phaseCount: 1 | 3;
+                          sellerMargin: {
+                            amount: number;
+                            /** @constant */
+                            currency: 'EUR';
+                            /** @constant */
+                            incVat: false;
+                            /** @constant */
+                            unit: 'c/kWh';
+                          };
+                          /** @constant */
+                          showVat: true;
+                        };
+                        hourlyAverage: {
+                          breakdown: {
+                            balancing: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: false;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                            energy: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: false;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                            excise: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: false;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                            network: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: false;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                            renewable: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: false;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                            sellerMargin: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: false;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                            supplySecurity: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: false;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                            vat: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: true;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                          };
+                          final: {
+                            amount: number;
+                            /** @constant */
+                            currency: 'EUR';
+                            /** @constant */
+                            incVat: true;
+                            /** @constant */
+                            unit: 'c/kWh';
+                          };
+                          from: string & (unknown & unknown);
+                          /** @enum {string} */
+                          networkBand: 'day' | 'night' | 'peak' | 'weekend-peak';
+                          /** @enum {string} */
+                          networkPeriod: 'day' | 'night';
+                          spot: {
+                            amount: number;
+                            /** @constant */
+                            currency: 'EUR';
+                            /** @constant */
+                            incVat: false;
+                            /** @constant */
+                            unit: 'c/kWh';
+                          };
+                          spotWithVat: {
+                            amount: number;
+                            /** @constant */
+                            currency: 'EUR';
+                            /** @constant */
+                            incVat: true;
+                            /** @constant */
+                            unit: 'c/kWh';
+                          };
+                          to: string & (unknown & unknown);
+                        }[];
+                        monthlyFixedCosts: {
+                          networkExVat: {
+                            amount: number;
+                            /** @constant */
+                            currency: 'EUR';
+                            /** @constant */
+                            incVat: false;
+                            /** @constant */
+                            unit: 'currency';
+                          };
+                          total: {
+                            amount: number;
+                            /** @constant */
+                            currency: 'EUR';
+                            /** @constant */
+                            incVat: true;
+                            /** @constant */
+                            unit: 'currency';
+                          };
+                          vat: {
+                            amount: number;
+                            /** @constant */
+                            currency: 'EUR';
+                            /** @constant */
+                            incVat: true;
+                            /** @constant */
+                            unit: 'currency';
+                          };
+                        };
+                        prices: {
+                          breakdown: {
+                            balancing: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: false;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                            energy: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: false;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                            excise: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: false;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                            network: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: false;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                            renewable: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: false;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                            sellerMargin: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: false;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                            supplySecurity: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: false;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                            vat: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: true;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                          };
+                          final: {
+                            amount: number;
+                            /** @constant */
+                            currency: 'EUR';
+                            /** @constant */
+                            incVat: true;
+                            /** @constant */
+                            unit: 'c/kWh';
+                          };
+                          from: string & (unknown & unknown);
+                          /** @enum {string} */
+                          networkBand: 'day' | 'night' | 'peak' | 'weekend-peak';
+                          /** @enum {string} */
+                          networkPeriod: 'day' | 'night';
+                          spot: {
+                            amount: number;
+                            /** @constant */
+                            currency: 'EUR';
+                            /** @constant */
+                            incVat: false;
+                            /** @constant */
+                            unit: 'c/kWh';
+                          };
+                          spotWithVat: {
+                            amount: number;
+                            /** @constant */
+                            currency: 'EUR';
+                            /** @constant */
+                            incVat: true;
+                            /** @constant */
+                            unit: 'c/kWh';
+                          };
+                          to: string & (unknown & unknown);
+                        }[];
+                        resolutionMinutes: 15 | 60;
+                        /** @constant */
+                        sourceUnit: 'EUR/MWh';
+                        stale: boolean;
+                        updatedAt: string & (unknown & unknown);
+                        vatRate: number;
+                      };
+                      /** @constant */
+                      status: 'ok';
+                    }
+                  | {
+                      data: {
+                        /** @constant */
+                        area: 'ee';
+                        available: boolean;
+                        cheapestWindow: {
+                          averageFinal: {
+                            amount: number;
+                            /** @constant */
+                            currency: 'EUR';
+                            /** @constant */
+                            incVat: true;
+                            /** @constant */
+                            unit: 'c/kWh';
+                          };
+                          averageSpot: {
+                            amount: number;
+                            /** @constant */
+                            currency: 'EUR';
+                            /** @constant */
+                            incVat: false;
+                            /** @constant */
+                            unit: 'c/kWh';
+                          };
+                          averageSpotWithVat: {
+                            amount: number;
+                            /** @constant */
+                            currency: 'EUR';
+                            /** @constant */
+                            incVat: true;
+                            /** @constant */
+                            unit: 'c/kWh';
+                          };
+                          avgBreakdown: {
+                            balancing: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: false;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                            energy: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: false;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                            excise: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: false;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                            network: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: false;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                            renewable: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: false;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                            sellerMargin: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: false;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                            supplySecurity: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: false;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                            vat: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: true;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                          };
+                          from: string & (unknown & unknown);
+                          hours: number;
+                          to: string & (unknown & unknown);
+                        } | null;
+                        current: {
+                          breakdown: {
+                            balancing: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: false;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                            energy: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: false;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                            excise: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: false;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                            network: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: false;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                            renewable: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: false;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                            sellerMargin: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: false;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                            supplySecurity: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: false;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                            vat: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: true;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                          };
+                          final: {
+                            amount: number;
+                            /** @constant */
+                            currency: 'EUR';
+                            /** @constant */
+                            incVat: true;
+                            /** @constant */
+                            unit: 'c/kWh';
+                          };
+                          from: string & (unknown & unknown);
+                          /** @enum {string} */
+                          networkBand: 'day' | 'night' | 'peak' | 'weekend-peak';
+                          /** @enum {string} */
+                          networkPeriod: 'day' | 'night';
+                          spot: {
+                            amount: number;
+                            /** @constant */
+                            currency: 'EUR';
+                            /** @constant */
+                            incVat: false;
+                            /** @constant */
+                            unit: 'c/kWh';
+                          };
+                          spotWithVat: {
+                            amount: number;
+                            /** @constant */
+                            currency: 'EUR';
+                            /** @constant */
+                            incVat: true;
+                            /** @constant */
+                            unit: 'c/kWh';
+                          };
+                          to: string & (unknown & unknown);
+                        } | null;
+                        energySettings: {
+                          /** @enum {string} */
+                          contract: 'spot' | 'fixed';
+                          fixedPrice: {
+                            amount: number;
+                            /** @constant */
+                            currency: 'EUR';
+                            /** @constant */
+                            incVat: false;
+                            /** @constant */
+                            unit: 'c/kWh';
+                          } | null;
+                          fuseAmps: number;
+                          monthlyConsumptionKwh: number | null;
+                          operator: string;
+                          package: string;
+                          phaseCount: 1 | 3;
+                          sellerMargin: {
+                            amount: number;
+                            /** @constant */
+                            currency: 'EUR';
+                            /** @constant */
+                            incVat: false;
+                            /** @constant */
+                            unit: 'c/kWh';
+                          };
+                          /** @constant */
+                          showVat: true;
+                        };
+                        hourlyAverage: {
+                          breakdown: {
+                            balancing: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: false;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                            energy: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: false;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                            excise: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: false;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                            network: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: false;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                            renewable: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: false;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                            sellerMargin: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: false;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                            supplySecurity: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: false;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                            vat: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: true;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                          };
+                          final: {
+                            amount: number;
+                            /** @constant */
+                            currency: 'EUR';
+                            /** @constant */
+                            incVat: true;
+                            /** @constant */
+                            unit: 'c/kWh';
+                          };
+                          from: string & (unknown & unknown);
+                          /** @enum {string} */
+                          networkBand: 'day' | 'night' | 'peak' | 'weekend-peak';
+                          /** @enum {string} */
+                          networkPeriod: 'day' | 'night';
+                          spot: {
+                            amount: number;
+                            /** @constant */
+                            currency: 'EUR';
+                            /** @constant */
+                            incVat: false;
+                            /** @constant */
+                            unit: 'c/kWh';
+                          };
+                          spotWithVat: {
+                            amount: number;
+                            /** @constant */
+                            currency: 'EUR';
+                            /** @constant */
+                            incVat: true;
+                            /** @constant */
+                            unit: 'c/kWh';
+                          };
+                          to: string & (unknown & unknown);
+                        }[];
+                        monthlyFixedCosts: {
+                          networkExVat: {
+                            amount: number;
+                            /** @constant */
+                            currency: 'EUR';
+                            /** @constant */
+                            incVat: false;
+                            /** @constant */
+                            unit: 'currency';
+                          };
+                          total: {
+                            amount: number;
+                            /** @constant */
+                            currency: 'EUR';
+                            /** @constant */
+                            incVat: true;
+                            /** @constant */
+                            unit: 'currency';
+                          };
+                          vat: {
+                            amount: number;
+                            /** @constant */
+                            currency: 'EUR';
+                            /** @constant */
+                            incVat: true;
+                            /** @constant */
+                            unit: 'currency';
+                          };
+                        };
+                        prices: {
+                          breakdown: {
+                            balancing: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: false;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                            energy: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: false;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                            excise: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: false;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                            network: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: false;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                            renewable: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: false;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                            sellerMargin: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: false;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                            supplySecurity: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: false;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                            vat: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: true;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                          };
+                          final: {
+                            amount: number;
+                            /** @constant */
+                            currency: 'EUR';
+                            /** @constant */
+                            incVat: true;
+                            /** @constant */
+                            unit: 'c/kWh';
+                          };
+                          from: string & (unknown & unknown);
+                          /** @enum {string} */
+                          networkBand: 'day' | 'night' | 'peak' | 'weekend-peak';
+                          /** @enum {string} */
+                          networkPeriod: 'day' | 'night';
+                          spot: {
+                            amount: number;
+                            /** @constant */
+                            currency: 'EUR';
+                            /** @constant */
+                            incVat: false;
+                            /** @constant */
+                            unit: 'c/kWh';
+                          };
+                          spotWithVat: {
+                            amount: number;
+                            /** @constant */
+                            currency: 'EUR';
+                            /** @constant */
+                            incVat: true;
+                            /** @constant */
+                            unit: 'c/kWh';
+                          };
+                          to: string & (unknown & unknown);
+                        }[];
+                        resolutionMinutes: 15 | 60;
+                        /** @constant */
+                        sourceUnit: 'EUR/MWh';
+                        stale: boolean;
+                        updatedAt: string & (unknown & unknown);
+                        vatRate: number;
+                      };
+                      /** @constant */
+                      status: 'stale';
                     }
                   | {
                       error: {
@@ -45403,20 +47105,105 @@ export interface operations {
                       };
                       /** @constant */
                       status: 'error';
+                    }
+                  | {
+                      error: {
+                        code: string;
+                        message: string;
+                      };
+                      /** @constant */
+                      status: 'unavailable';
                     };
                 markets:
                   | {
-                      data:
-                        | null
-                        | string
-                        | number
-                        | boolean
-                        | unknown[]
-                        | {
-                            [key: string]: unknown;
+                      data: {
+                        items: {
+                          change: {
+                            amount: number;
+                            currency: string | null;
+                            /** @constant */
+                            incVat: null;
+                            /** @constant */
+                            unit: 'quote';
                           };
-                      /** @enum {string} */
-                      status: 'ok' | 'stale';
+                          changePct: number;
+                          currency: string;
+                          exchange: string;
+                          name: string;
+                          price: {
+                            amount: number;
+                            currency: string | null;
+                            /** @constant */
+                            incVat: null;
+                            /** @constant */
+                            unit: 'quote';
+                          };
+                          sparkline: {
+                            amount: number;
+                            currency: string | null;
+                            /** @constant */
+                            incVat: null;
+                            /** @constant */
+                            unit: 'quote';
+                          }[];
+                          symbol: string;
+                        }[];
+                        nextCursor: string | null;
+                        selection: {
+                          /** @constant */
+                          kind: 'current-view';
+                          size: number;
+                        };
+                        stale: boolean;
+                        updatedAt: string & (unknown & unknown);
+                      };
+                      /** @constant */
+                      status: 'ok';
+                    }
+                  | {
+                      data: {
+                        items: {
+                          change: {
+                            amount: number;
+                            currency: string | null;
+                            /** @constant */
+                            incVat: null;
+                            /** @constant */
+                            unit: 'quote';
+                          };
+                          changePct: number;
+                          currency: string;
+                          exchange: string;
+                          name: string;
+                          price: {
+                            amount: number;
+                            currency: string | null;
+                            /** @constant */
+                            incVat: null;
+                            /** @constant */
+                            unit: 'quote';
+                          };
+                          sparkline: {
+                            amount: number;
+                            currency: string | null;
+                            /** @constant */
+                            incVat: null;
+                            /** @constant */
+                            unit: 'quote';
+                          }[];
+                          symbol: string;
+                        }[];
+                        nextCursor: string | null;
+                        selection: {
+                          /** @constant */
+                          kind: 'current-view';
+                          size: number;
+                        };
+                        stale: boolean;
+                        updatedAt: string & (unknown & unknown);
+                      };
+                      /** @constant */
+                      status: 'stale';
                     }
                   | {
                       error: {
@@ -45425,20 +47212,31 @@ export interface operations {
                       };
                       /** @constant */
                       status: 'error';
+                    }
+                  | {
+                      error: {
+                        code: string;
+                        message: string;
+                      };
+                      /** @constant */
+                      status: 'unavailable';
                     };
                 nameday:
                   | {
-                      data:
-                        | null
-                        | string
-                        | number
-                        | boolean
-                        | unknown[]
-                        | {
-                            [key: string]: unknown;
-                          };
-                      /** @enum {string} */
-                      status: 'ok' | 'stale';
+                      data: {
+                        date: string & (unknown & unknown);
+                        names: string[];
+                      };
+                      /** @constant */
+                      status: 'ok';
+                    }
+                  | {
+                      data: {
+                        date: string & (unknown & unknown);
+                        names: string[];
+                      };
+                      /** @constant */
+                      status: 'stale';
                     }
                   | {
                       error: {
@@ -45447,20 +47245,129 @@ export interface operations {
                       };
                       /** @constant */
                       status: 'error';
+                    }
+                  | {
+                      error: {
+                        code: string;
+                        message: string;
+                      };
+                      /** @constant */
+                      status: 'unavailable';
                     };
                 news:
                   | {
-                      data:
-                        | null
-                        | string
-                        | number
-                        | boolean
-                        | unknown[]
-                        | {
-                            [key: string]: unknown;
-                          };
-                      /** @enum {string} */
-                      status: 'ok' | 'stale';
+                      data: {
+                        items: {
+                          /** @enum {string} */
+                          category:
+                            | 'economy'
+                            | 'tech'
+                            | 'science'
+                            | 'health'
+                            | 'crime'
+                            | 'accident'
+                            | 'climate'
+                            | 'culture'
+                            | 'sport'
+                            | 'politics'
+                            | 'elections'
+                            | 'conflict'
+                            | 'muu';
+                          countries: {
+                            confidence: number;
+                            iso2: string;
+                          }[];
+                          id: string;
+                          imageUrl: string | null;
+                          location: {
+                            lat: number;
+                            lon: number;
+                            name: string;
+                          } | null;
+                          mentionedCountries: {
+                            confidence: number;
+                            iso2: string;
+                          }[];
+                          /** @constant */
+                          official?: true;
+                          primaryCountry: string | null;
+                          publishedAt: string & (unknown & unknown);
+                          publishedAtEstimated: boolean;
+                          /** @enum {string} */
+                          region: 'ee' | 'world';
+                          saved: boolean;
+                          source: string;
+                          sourceName: string;
+                          storyId: string | null;
+                          summary: string;
+                          title: string;
+                          topic: string | null;
+                          /** Format: uri */
+                          url: string;
+                        }[];
+                        nextCursor: string | null;
+                        stale: boolean;
+                        updatedAt: string & (unknown & unknown);
+                      };
+                      /** @constant */
+                      status: 'ok';
+                    }
+                  | {
+                      data: {
+                        items: {
+                          /** @enum {string} */
+                          category:
+                            | 'economy'
+                            | 'tech'
+                            | 'science'
+                            | 'health'
+                            | 'crime'
+                            | 'accident'
+                            | 'climate'
+                            | 'culture'
+                            | 'sport'
+                            | 'politics'
+                            | 'elections'
+                            | 'conflict'
+                            | 'muu';
+                          countries: {
+                            confidence: number;
+                            iso2: string;
+                          }[];
+                          id: string;
+                          imageUrl: string | null;
+                          location: {
+                            lat: number;
+                            lon: number;
+                            name: string;
+                          } | null;
+                          mentionedCountries: {
+                            confidence: number;
+                            iso2: string;
+                          }[];
+                          /** @constant */
+                          official?: true;
+                          primaryCountry: string | null;
+                          publishedAt: string & (unknown & unknown);
+                          publishedAtEstimated: boolean;
+                          /** @enum {string} */
+                          region: 'ee' | 'world';
+                          saved: boolean;
+                          source: string;
+                          sourceName: string;
+                          storyId: string | null;
+                          summary: string;
+                          title: string;
+                          topic: string | null;
+                          /** Format: uri */
+                          url: string;
+                        }[];
+                        nextCursor: string | null;
+                        stale: boolean;
+                        updatedAt: string & (unknown & unknown);
+                      };
+                      /** @constant */
+                      status: 'stale';
                     }
                   | {
                       error: {
@@ -45469,20 +47376,147 @@ export interface operations {
                       };
                       /** @constant */
                       status: 'error';
+                    }
+                  | {
+                      error: {
+                        code: string;
+                        message: string;
+                      };
+                      /** @constant */
+                      status: 'unavailable';
                     };
                 weather:
                   | {
-                      data:
-                        | null
-                        | string
-                        | number
-                        | boolean
-                        | unknown[]
-                        | {
-                            [key: string]: unknown;
+                      data: {
+                        city: {
+                          id: string;
+                          lat: number;
+                          lon: number;
+                          name: string;
+                        };
+                        current: {
+                          code: number;
+                          description: string;
+                          feelsLikeC: number;
+                          precipMm: number;
+                          tempC: number;
+                          windDir: number;
+                          windMs: number;
+                        };
+                        daily: {
+                          code: number;
+                          date: string & (unknown & unknown);
+                          maxC: number;
+                          minC: number;
+                          precipMm: number;
+                          sunrise: string & (unknown & unknown);
+                          sunset: string & (unknown & unknown);
+                        }[];
+                        extras: {
+                          airQuality: {
+                            alderPollen: number | null;
+                            available: boolean;
+                            birchPollen: number | null;
+                            europeanAqi: number | null;
+                            grassPollen: number | null;
+                            pm10: number | null;
+                            pm25: number | null;
+                            stale: boolean;
                           };
-                      /** @enum {string} */
-                      status: 'ok' | 'stale';
+                          stale: boolean;
+                          sun: {
+                            dayLengthMinutes: number;
+                            sunrise: string & (unknown & unknown);
+                            sunset: string & (unknown & unknown);
+                            uvIndexMax: number | null;
+                          };
+                          warnings: {
+                            description: string;
+                            from: (string & (unknown & unknown)) | null;
+                            id: string;
+                            severity: string;
+                            title: string;
+                            to: (string & (unknown & unknown)) | null;
+                          }[];
+                          warningsAvailable: boolean;
+                        };
+                        hourly: {
+                          code: number;
+                          precipProb: number;
+                          tempC: number;
+                          time: string & (unknown & unknown);
+                        }[];
+                        stale: boolean;
+                        updatedAt: string & (unknown & unknown);
+                      };
+                      /** @constant */
+                      status: 'ok';
+                    }
+                  | {
+                      data: {
+                        city: {
+                          id: string;
+                          lat: number;
+                          lon: number;
+                          name: string;
+                        };
+                        current: {
+                          code: number;
+                          description: string;
+                          feelsLikeC: number;
+                          precipMm: number;
+                          tempC: number;
+                          windDir: number;
+                          windMs: number;
+                        };
+                        daily: {
+                          code: number;
+                          date: string & (unknown & unknown);
+                          maxC: number;
+                          minC: number;
+                          precipMm: number;
+                          sunrise: string & (unknown & unknown);
+                          sunset: string & (unknown & unknown);
+                        }[];
+                        extras: {
+                          airQuality: {
+                            alderPollen: number | null;
+                            available: boolean;
+                            birchPollen: number | null;
+                            europeanAqi: number | null;
+                            grassPollen: number | null;
+                            pm10: number | null;
+                            pm25: number | null;
+                            stale: boolean;
+                          };
+                          stale: boolean;
+                          sun: {
+                            dayLengthMinutes: number;
+                            sunrise: string & (unknown & unknown);
+                            sunset: string & (unknown & unknown);
+                            uvIndexMax: number | null;
+                          };
+                          warnings: {
+                            description: string;
+                            from: (string & (unknown & unknown)) | null;
+                            id: string;
+                            severity: string;
+                            title: string;
+                            to: (string & (unknown & unknown)) | null;
+                          }[];
+                          warningsAvailable: boolean;
+                        };
+                        hourly: {
+                          code: number;
+                          precipProb: number;
+                          tempC: number;
+                          time: string & (unknown & unknown);
+                        }[];
+                        stale: boolean;
+                        updatedAt: string & (unknown & unknown);
+                      };
+                      /** @constant */
+                      status: 'stale';
                     }
                   | {
                       error: {
@@ -45491,6 +47525,14 @@ export interface operations {
                       };
                       /** @constant */
                       status: 'error';
+                    }
+                  | {
+                      error: {
+                        code: string;
+                        message: string;
+                      };
+                      /** @constant */
+                      status: 'unavailable';
                     };
               };
               sources: string[];
@@ -107076,28 +109118,46 @@ export interface operations {
            *       "data": {
            *         "sections": {
            *           "stories": {
-           *             "status": "ok",
-           *             "data": null
+           *             "status": "unavailable",
+           *             "error": {
+           *               "code": "UPSTREAM_UNAVAILABLE",
+           *               "message": "No observation is available for this section."
+           *             }
            *           },
            *           "weather": {
-           *             "status": "ok",
-           *             "data": null
+           *             "status": "unavailable",
+           *             "error": {
+           *               "code": "UPSTREAM_UNAVAILABLE",
+           *               "message": "No observation is available for this section."
+           *             }
            *           },
            *           "electricity": {
-           *             "status": "ok",
-           *             "data": null
+           *             "status": "unavailable",
+           *             "error": {
+           *               "code": "UPSTREAM_UNAVAILABLE",
+           *               "message": "No observation is available for this section."
+           *             }
            *           },
            *           "portfolio": {
-           *             "status": "ok",
-           *             "data": null
+           *             "status": "unavailable",
+           *             "error": {
+           *               "code": "UPSTREAM_UNAVAILABLE",
+           *               "message": "No observation is available for this section."
+           *             }
            *           },
            *           "forecast": {
-           *             "status": "ok",
-           *             "data": null
+           *             "status": "unavailable",
+           *             "error": {
+           *               "code": "UPSTREAM_UNAVAILABLE",
+           *               "message": "No observation is available for this section."
+           *             }
            *           },
            *           "agenda": {
-           *             "status": "ok",
-           *             "data": null
+           *             "status": "unavailable",
+           *             "error": {
+           *               "code": "UPSTREAM_UNAVAILABLE",
+           *               "message": "No observation is available for this section."
+           *             }
            *           }
            *         },
            *         "date": "2026-12-04",
@@ -107497,17 +109557,68 @@ export interface operations {
               sections: {
                 agenda:
                   | {
-                      data:
-                        | null
-                        | string
-                        | number
-                        | boolean
-                        | unknown[]
-                        | {
-                            [key: string]: unknown;
-                          };
-                      /** @enum {string} */
-                      status: 'ok' | 'stale';
+                      data: {
+                        available: boolean;
+                        calendars: {
+                          color: string;
+                          id: string;
+                          name: string;
+                          ownerId: string;
+                          ownerName: string;
+                        }[];
+                        from: string & unknown & unknown;
+                        items: {
+                          allDay: boolean;
+                          calendarIds: string[];
+                          description: string | null;
+                          from: string & unknown & unknown;
+                          id: string;
+                          location: string | null;
+                          title: string;
+                          to: string & unknown & unknown;
+                          url: string | null;
+                        }[];
+                        stale: boolean;
+                        timezone: string;
+                        to: string & unknown & unknown;
+                        truncated: boolean;
+                        unavailableConnectionIds: string[];
+                        updatedAt: string & unknown & unknown;
+                      };
+                      /** @constant */
+                      status: 'ok';
+                    }
+                  | {
+                      data: {
+                        available: boolean;
+                        calendars: {
+                          color: string;
+                          id: string;
+                          name: string;
+                          ownerId: string;
+                          ownerName: string;
+                        }[];
+                        from: string & unknown & unknown;
+                        items: {
+                          allDay: boolean;
+                          calendarIds: string[];
+                          description: string | null;
+                          from: string & unknown & unknown;
+                          id: string;
+                          location: string | null;
+                          title: string;
+                          to: string & unknown & unknown;
+                          url: string | null;
+                        }[];
+                        stale: boolean;
+                        timezone: string;
+                        to: string & unknown & unknown;
+                        truncated: boolean;
+                        unavailableConnectionIds: string[];
+                        updatedAt: string & unknown & unknown;
+                      };
+                      /** @constant */
+                      status: 'stale';
                     }
                   | {
                       error: {
@@ -107516,20 +109627,235 @@ export interface operations {
                       };
                       /** @constant */
                       status: 'error';
+                    }
+                  | {
+                      error: {
+                        code: string;
+                        message: string;
+                      };
+                      /** @constant */
+                      status: 'unavailable';
                     };
                 electricity:
                   | {
-                      data:
-                        | null
-                        | string
-                        | number
-                        | boolean
-                        | unknown[]
-                        | {
-                            [key: string]: unknown;
+                      data: {
+                        averageFinal?: {
+                          amount: number;
+                          /** @constant */
+                          currency: 'EUR';
+                          /** @constant */
+                          incVat: true;
+                          /** @constant */
+                          unit: 'c/kWh';
+                        };
+                        averageSpot: {
+                          amount: number;
+                          /** @constant */
+                          currency: 'EUR';
+                          /** @constant */
+                          incVat: false;
+                          /** @constant */
+                          unit: 'c/kWh';
+                        };
+                        averageSpotWithVat: {
+                          amount: number;
+                          /** @constant */
+                          currency: 'EUR';
+                          /** @constant */
+                          incVat: true;
+                          /** @constant */
+                          unit: 'c/kWh';
+                        };
+                        avgBreakdown?: {
+                          balancing: {
+                            amount: number;
+                            /** @constant */
+                            currency: 'EUR';
+                            /** @constant */
+                            incVat: false;
+                            /** @constant */
+                            unit: 'c/kWh';
                           };
-                      /** @enum {string} */
-                      status: 'ok' | 'stale';
+                          energy: {
+                            amount: number;
+                            /** @constant */
+                            currency: 'EUR';
+                            /** @constant */
+                            incVat: false;
+                            /** @constant */
+                            unit: 'c/kWh';
+                          };
+                          excise: {
+                            amount: number;
+                            /** @constant */
+                            currency: 'EUR';
+                            /** @constant */
+                            incVat: false;
+                            /** @constant */
+                            unit: 'c/kWh';
+                          };
+                          network: {
+                            amount: number;
+                            /** @constant */
+                            currency: 'EUR';
+                            /** @constant */
+                            incVat: false;
+                            /** @constant */
+                            unit: 'c/kWh';
+                          };
+                          renewable: {
+                            amount: number;
+                            /** @constant */
+                            currency: 'EUR';
+                            /** @constant */
+                            incVat: false;
+                            /** @constant */
+                            unit: 'c/kWh';
+                          };
+                          sellerMargin: {
+                            amount: number;
+                            /** @constant */
+                            currency: 'EUR';
+                            /** @constant */
+                            incVat: false;
+                            /** @constant */
+                            unit: 'c/kWh';
+                          };
+                          supplySecurity: {
+                            amount: number;
+                            /** @constant */
+                            currency: 'EUR';
+                            /** @constant */
+                            incVat: false;
+                            /** @constant */
+                            unit: 'c/kWh';
+                          };
+                          vat: {
+                            amount: number;
+                            /** @constant */
+                            currency: 'EUR';
+                            /** @constant */
+                            incVat: true;
+                            /** @constant */
+                            unit: 'c/kWh';
+                          };
+                        };
+                        from: string & unknown & unknown;
+                        hours: number;
+                        to: string & unknown & unknown;
+                      };
+                      /** @constant */
+                      status: 'ok';
+                    }
+                  | {
+                      data: {
+                        averageFinal?: {
+                          amount: number;
+                          /** @constant */
+                          currency: 'EUR';
+                          /** @constant */
+                          incVat: true;
+                          /** @constant */
+                          unit: 'c/kWh';
+                        };
+                        averageSpot: {
+                          amount: number;
+                          /** @constant */
+                          currency: 'EUR';
+                          /** @constant */
+                          incVat: false;
+                          /** @constant */
+                          unit: 'c/kWh';
+                        };
+                        averageSpotWithVat: {
+                          amount: number;
+                          /** @constant */
+                          currency: 'EUR';
+                          /** @constant */
+                          incVat: true;
+                          /** @constant */
+                          unit: 'c/kWh';
+                        };
+                        avgBreakdown?: {
+                          balancing: {
+                            amount: number;
+                            /** @constant */
+                            currency: 'EUR';
+                            /** @constant */
+                            incVat: false;
+                            /** @constant */
+                            unit: 'c/kWh';
+                          };
+                          energy: {
+                            amount: number;
+                            /** @constant */
+                            currency: 'EUR';
+                            /** @constant */
+                            incVat: false;
+                            /** @constant */
+                            unit: 'c/kWh';
+                          };
+                          excise: {
+                            amount: number;
+                            /** @constant */
+                            currency: 'EUR';
+                            /** @constant */
+                            incVat: false;
+                            /** @constant */
+                            unit: 'c/kWh';
+                          };
+                          network: {
+                            amount: number;
+                            /** @constant */
+                            currency: 'EUR';
+                            /** @constant */
+                            incVat: false;
+                            /** @constant */
+                            unit: 'c/kWh';
+                          };
+                          renewable: {
+                            amount: number;
+                            /** @constant */
+                            currency: 'EUR';
+                            /** @constant */
+                            incVat: false;
+                            /** @constant */
+                            unit: 'c/kWh';
+                          };
+                          sellerMargin: {
+                            amount: number;
+                            /** @constant */
+                            currency: 'EUR';
+                            /** @constant */
+                            incVat: false;
+                            /** @constant */
+                            unit: 'c/kWh';
+                          };
+                          supplySecurity: {
+                            amount: number;
+                            /** @constant */
+                            currency: 'EUR';
+                            /** @constant */
+                            incVat: false;
+                            /** @constant */
+                            unit: 'c/kWh';
+                          };
+                          vat: {
+                            amount: number;
+                            /** @constant */
+                            currency: 'EUR';
+                            /** @constant */
+                            incVat: true;
+                            /** @constant */
+                            unit: 'c/kWh';
+                          };
+                        };
+                        from: string & unknown & unknown;
+                        hours: number;
+                        to: string & unknown & unknown;
+                      };
+                      /** @constant */
+                      status: 'stale';
                     }
                   | {
                       error: {
@@ -107538,20 +109864,135 @@ export interface operations {
                       };
                       /** @constant */
                       status: 'error';
+                    }
+                  | {
+                      error: {
+                        code: string;
+                        message: string;
+                      };
+                      /** @constant */
+                      status: 'unavailable';
                     };
                 forecast:
                   | {
-                      data:
-                        | null
-                        | string
-                        | number
-                        | boolean
-                        | unknown[]
-                        | {
-                            [key: string]: unknown;
+                      data: {
+                        available: boolean;
+                        days: {
+                          averageFinal: {
+                            amount: number;
+                            /** @constant */
+                            currency: 'EUR';
+                            /** @constant */
+                            incVat: true;
+                            /** @constant */
+                            unit: 'c/kWh';
                           };
-                      /** @enum {string} */
-                      status: 'ok' | 'stale';
+                          averageSpot: {
+                            amount: number;
+                            /** @constant */
+                            currency: 'EUR';
+                            /** @constant */
+                            incVat: false;
+                            /** @constant */
+                            unit: 'c/kWh';
+                          };
+                          /** @enum {string} */
+                          confidence: 'high' | 'medium' | 'low';
+                          date: string & unknown & unknown;
+                          maximumFinal: {
+                            amount: number;
+                            /** @constant */
+                            currency: 'EUR';
+                            /** @constant */
+                            incVat: true;
+                            /** @constant */
+                            unit: 'c/kWh';
+                          };
+                          minimumFinal: {
+                            amount: number;
+                            /** @constant */
+                            currency: 'EUR';
+                            /** @constant */
+                            incVat: true;
+                            /** @constant */
+                            unit: 'c/kWh';
+                          };
+                          /** @enum {string} */
+                          outlook: 'cheap' | 'typical' | 'expensive';
+                          /** @enum {string} */
+                          source: 'official' | 'forecast' | 'mixed';
+                          text: string;
+                        }[];
+                        generatedAt: (string & unknown & unknown) | null;
+                        /** @enum {string} */
+                        language: 'et' | 'en' | 'ru';
+                        modelVersion: string | null;
+                        stale: boolean;
+                        updatedAt: string & unknown & unknown;
+                        warnings: string[];
+                      };
+                      /** @constant */
+                      status: 'ok';
+                    }
+                  | {
+                      data: {
+                        available: boolean;
+                        days: {
+                          averageFinal: {
+                            amount: number;
+                            /** @constant */
+                            currency: 'EUR';
+                            /** @constant */
+                            incVat: true;
+                            /** @constant */
+                            unit: 'c/kWh';
+                          };
+                          averageSpot: {
+                            amount: number;
+                            /** @constant */
+                            currency: 'EUR';
+                            /** @constant */
+                            incVat: false;
+                            /** @constant */
+                            unit: 'c/kWh';
+                          };
+                          /** @enum {string} */
+                          confidence: 'high' | 'medium' | 'low';
+                          date: string & unknown & unknown;
+                          maximumFinal: {
+                            amount: number;
+                            /** @constant */
+                            currency: 'EUR';
+                            /** @constant */
+                            incVat: true;
+                            /** @constant */
+                            unit: 'c/kWh';
+                          };
+                          minimumFinal: {
+                            amount: number;
+                            /** @constant */
+                            currency: 'EUR';
+                            /** @constant */
+                            incVat: true;
+                            /** @constant */
+                            unit: 'c/kWh';
+                          };
+                          /** @enum {string} */
+                          outlook: 'cheap' | 'typical' | 'expensive';
+                          /** @enum {string} */
+                          source: 'official' | 'forecast' | 'mixed';
+                          text: string;
+                        }[];
+                        generatedAt: (string & unknown & unknown) | null;
+                        /** @enum {string} */
+                        language: 'et' | 'en' | 'ru';
+                        modelVersion: string | null;
+                        stale: boolean;
+                        updatedAt: string & unknown & unknown;
+                        warnings: string[];
+                      };
+                      /** @constant */
+                      status: 'stale';
                     }
                   | {
                       error: {
@@ -107560,20 +110001,41 @@ export interface operations {
                       };
                       /** @constant */
                       status: 'error';
+                    }
+                  | {
+                      error: {
+                        code: string;
+                        message: string;
+                      };
+                      /** @constant */
+                      status: 'unavailable';
                     };
                 portfolio:
                   | {
-                      data:
-                        | null
-                        | string
-                        | number
-                        | boolean
-                        | unknown[]
-                        | {
-                            [key: string]: unknown;
-                          };
-                      /** @enum {string} */
-                      status: 'ok' | 'stale';
+                      data: {
+                        amount: number;
+                        /** @constant */
+                        currency: 'EUR';
+                        /** @constant */
+                        incVat: null;
+                        /** @constant */
+                        unit: 'currency';
+                      };
+                      /** @constant */
+                      status: 'ok';
+                    }
+                  | {
+                      data: {
+                        amount: number;
+                        /** @constant */
+                        currency: 'EUR';
+                        /** @constant */
+                        incVat: null;
+                        /** @constant */
+                        unit: 'currency';
+                      };
+                      /** @constant */
+                      status: 'stale';
                     }
                   | {
                       error: {
@@ -107582,20 +110044,227 @@ export interface operations {
                       };
                       /** @constant */
                       status: 'error';
+                    }
+                  | {
+                      error: {
+                        code: string;
+                        message: string;
+                      };
+                      /** @constant */
+                      status: 'unavailable';
                     };
                 stories:
                   | {
-                      data:
-                        | null
-                        | string
-                        | number
-                        | boolean
-                        | unknown[]
-                        | {
-                            [key: string]: unknown;
-                          };
-                      /** @enum {string} */
-                      status: 'ok' | 'stale';
+                      data: {
+                        articles: {
+                          /** @enum {string} */
+                          category:
+                            | 'economy'
+                            | 'tech'
+                            | 'science'
+                            | 'health'
+                            | 'crime'
+                            | 'accident'
+                            | 'climate'
+                            | 'culture'
+                            | 'sport'
+                            | 'politics'
+                            | 'elections'
+                            | 'conflict'
+                            | 'muu';
+                          countries: {
+                            confidence: number;
+                            iso2: string;
+                          }[];
+                          id: string;
+                          imageUrl: string | null;
+                          location: {
+                            lat: number;
+                            lon: number;
+                            name: string;
+                          } | null;
+                          mentionedCountries: {
+                            confidence: number;
+                            iso2: string;
+                          }[];
+                          /** @constant */
+                          official?: true;
+                          primaryCountry: string | null;
+                          publishedAt: string & (unknown & unknown);
+                          publishedAtEstimated: boolean;
+                          /** @enum {string} */
+                          region: 'ee' | 'world';
+                          saved: boolean;
+                          source: string;
+                          sourceName: string;
+                          storyId: string | null;
+                          summary: string;
+                          title: string;
+                          topic: string | null;
+                          /** Format: uri */
+                          url: string;
+                        }[];
+                        id: string;
+                        lead: {
+                          /** @enum {string} */
+                          category:
+                            | 'economy'
+                            | 'tech'
+                            | 'science'
+                            | 'health'
+                            | 'crime'
+                            | 'accident'
+                            | 'climate'
+                            | 'culture'
+                            | 'sport'
+                            | 'politics'
+                            | 'elections'
+                            | 'conflict'
+                            | 'muu';
+                          countries: {
+                            confidence: number;
+                            iso2: string;
+                          }[];
+                          id: string;
+                          imageUrl: string | null;
+                          location: {
+                            lat: number;
+                            lon: number;
+                            name: string;
+                          } | null;
+                          mentionedCountries: {
+                            confidence: number;
+                            iso2: string;
+                          }[];
+                          /** @constant */
+                          official?: true;
+                          primaryCountry: string | null;
+                          publishedAt: string & (unknown & unknown);
+                          publishedAtEstimated: boolean;
+                          /** @enum {string} */
+                          region: 'ee' | 'world';
+                          saved: boolean;
+                          source: string;
+                          sourceName: string;
+                          storyId: string | null;
+                          summary: string;
+                          title: string;
+                          topic: string | null;
+                          /** Format: uri */
+                          url: string;
+                        };
+                        outletCount: number;
+                        title: string;
+                        updatedAt: string & (unknown & unknown);
+                      }[];
+                      /** @constant */
+                      status: 'ok';
+                    }
+                  | {
+                      data: {
+                        articles: {
+                          /** @enum {string} */
+                          category:
+                            | 'economy'
+                            | 'tech'
+                            | 'science'
+                            | 'health'
+                            | 'crime'
+                            | 'accident'
+                            | 'climate'
+                            | 'culture'
+                            | 'sport'
+                            | 'politics'
+                            | 'elections'
+                            | 'conflict'
+                            | 'muu';
+                          countries: {
+                            confidence: number;
+                            iso2: string;
+                          }[];
+                          id: string;
+                          imageUrl: string | null;
+                          location: {
+                            lat: number;
+                            lon: number;
+                            name: string;
+                          } | null;
+                          mentionedCountries: {
+                            confidence: number;
+                            iso2: string;
+                          }[];
+                          /** @constant */
+                          official?: true;
+                          primaryCountry: string | null;
+                          publishedAt: string & (unknown & unknown);
+                          publishedAtEstimated: boolean;
+                          /** @enum {string} */
+                          region: 'ee' | 'world';
+                          saved: boolean;
+                          source: string;
+                          sourceName: string;
+                          storyId: string | null;
+                          summary: string;
+                          title: string;
+                          topic: string | null;
+                          /** Format: uri */
+                          url: string;
+                        }[];
+                        id: string;
+                        lead: {
+                          /** @enum {string} */
+                          category:
+                            | 'economy'
+                            | 'tech'
+                            | 'science'
+                            | 'health'
+                            | 'crime'
+                            | 'accident'
+                            | 'climate'
+                            | 'culture'
+                            | 'sport'
+                            | 'politics'
+                            | 'elections'
+                            | 'conflict'
+                            | 'muu';
+                          countries: {
+                            confidence: number;
+                            iso2: string;
+                          }[];
+                          id: string;
+                          imageUrl: string | null;
+                          location: {
+                            lat: number;
+                            lon: number;
+                            name: string;
+                          } | null;
+                          mentionedCountries: {
+                            confidence: number;
+                            iso2: string;
+                          }[];
+                          /** @constant */
+                          official?: true;
+                          primaryCountry: string | null;
+                          publishedAt: string & (unknown & unknown);
+                          publishedAtEstimated: boolean;
+                          /** @enum {string} */
+                          region: 'ee' | 'world';
+                          saved: boolean;
+                          source: string;
+                          sourceName: string;
+                          storyId: string | null;
+                          summary: string;
+                          title: string;
+                          topic: string | null;
+                          /** Format: uri */
+                          url: string;
+                        };
+                        outletCount: number;
+                        title: string;
+                        updatedAt: string & (unknown & unknown);
+                      }[];
+                      /** @constant */
+                      status: 'stale';
                     }
                   | {
                       error: {
@@ -107604,20 +110273,147 @@ export interface operations {
                       };
                       /** @constant */
                       status: 'error';
+                    }
+                  | {
+                      error: {
+                        code: string;
+                        message: string;
+                      };
+                      /** @constant */
+                      status: 'unavailable';
                     };
                 weather:
                   | {
-                      data:
-                        | null
-                        | string
-                        | number
-                        | boolean
-                        | unknown[]
-                        | {
-                            [key: string]: unknown;
+                      data: {
+                        city: {
+                          id: string;
+                          lat: number;
+                          lon: number;
+                          name: string;
+                        };
+                        current: {
+                          code: number;
+                          description: string;
+                          feelsLikeC: number;
+                          precipMm: number;
+                          tempC: number;
+                          windDir: number;
+                          windMs: number;
+                        };
+                        daily: {
+                          code: number;
+                          date: string & unknown & unknown;
+                          maxC: number;
+                          minC: number;
+                          precipMm: number;
+                          sunrise: string & unknown & unknown;
+                          sunset: string & unknown & unknown;
+                        }[];
+                        extras: {
+                          airQuality: {
+                            alderPollen: number | null;
+                            available: boolean;
+                            birchPollen: number | null;
+                            europeanAqi: number | null;
+                            grassPollen: number | null;
+                            pm10: number | null;
+                            pm25: number | null;
+                            stale: boolean;
                           };
-                      /** @enum {string} */
-                      status: 'ok' | 'stale';
+                          stale: boolean;
+                          sun: {
+                            dayLengthMinutes: number;
+                            sunrise: string & unknown & unknown;
+                            sunset: string & unknown & unknown;
+                            uvIndexMax: number | null;
+                          };
+                          warnings: {
+                            description: string;
+                            from: (string & unknown & unknown) | null;
+                            id: string;
+                            severity: string;
+                            title: string;
+                            to: (string & unknown & unknown) | null;
+                          }[];
+                          warningsAvailable: boolean;
+                        };
+                        hourly: {
+                          code: number;
+                          precipProb: number;
+                          tempC: number;
+                          time: string & unknown & unknown;
+                        }[];
+                        stale: boolean;
+                        updatedAt: string & unknown & unknown;
+                      };
+                      /** @constant */
+                      status: 'ok';
+                    }
+                  | {
+                      data: {
+                        city: {
+                          id: string;
+                          lat: number;
+                          lon: number;
+                          name: string;
+                        };
+                        current: {
+                          code: number;
+                          description: string;
+                          feelsLikeC: number;
+                          precipMm: number;
+                          tempC: number;
+                          windDir: number;
+                          windMs: number;
+                        };
+                        daily: {
+                          code: number;
+                          date: string & unknown & unknown;
+                          maxC: number;
+                          minC: number;
+                          precipMm: number;
+                          sunrise: string & unknown & unknown;
+                          sunset: string & unknown & unknown;
+                        }[];
+                        extras: {
+                          airQuality: {
+                            alderPollen: number | null;
+                            available: boolean;
+                            birchPollen: number | null;
+                            europeanAqi: number | null;
+                            grassPollen: number | null;
+                            pm10: number | null;
+                            pm25: number | null;
+                            stale: boolean;
+                          };
+                          stale: boolean;
+                          sun: {
+                            dayLengthMinutes: number;
+                            sunrise: string & unknown & unknown;
+                            sunset: string & unknown & unknown;
+                            uvIndexMax: number | null;
+                          };
+                          warnings: {
+                            description: string;
+                            from: (string & unknown & unknown) | null;
+                            id: string;
+                            severity: string;
+                            title: string;
+                            to: (string & unknown & unknown) | null;
+                          }[];
+                          warningsAvailable: boolean;
+                        };
+                        hourly: {
+                          code: number;
+                          precipProb: number;
+                          tempC: number;
+                          time: string & unknown & unknown;
+                        }[];
+                        stale: boolean;
+                        updatedAt: string & unknown & unknown;
+                      };
+                      /** @constant */
+                      status: 'stale';
                     }
                   | {
                       error: {
@@ -107626,6 +110422,14 @@ export interface operations {
                       };
                       /** @constant */
                       status: 'error';
+                    }
+                  | {
+                      error: {
+                        code: string;
+                        message: string;
+                      };
+                      /** @constant */
+                      status: 'unavailable';
                     };
               };
               stale: boolean;

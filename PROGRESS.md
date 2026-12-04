@@ -2,7 +2,9 @@
 
 ## Active task — frontend readiness
 
-The typed-section schema check caught old canonical country/digest examples that labelled null as successful data. Corrected those exact fixtures to the already specified unavailable state before implementation qualification; original default JSON examples remain unchanged. Actual normalized parent fields are not used to invent an observation when the section itself reports null.
+Phase1.4 first typed aggregate increment qualified after4edc1e8/f091f10: dashboard, digest and country pages have20 concrete section bindings and ok/stale/error/unavailable unions. Nested money and event pages use their canonical schemas; parent fields are not used to invent an observation when native section data is null. A malformed child becomes a safe section-local error; configured-disable/key/rights failures become unavailable. All691 backend tests/12files,45 SDK tests/7files, both typechecks/builds, generated drift and322-route/example check passed. Live real dashboard200/274ms, countryEE200/474ms; stale map/trade error remain isolated. [Checks](backend/verification/frontend-ready-sections-checks.json). Onboarding/catalogue sample typing, statuses on other aggregates/not-applicable distinctions, six-language presentation, canonical inputs and capabilities remain before the full Phase1 gate.
+
+The typed-section schema check caught old canonical dashboard/country/digest examples that labelled null as successful data. Corrected those exact fixtures to the already specified unavailable state before implementation qualification; original default JSON examples remain unchanged. Actual normalized parent fields are not used to invent an observation when the section itself reports null.
 
 Typed aggregate sections specified first for dashboard, digest and country pages:20 concrete data bindings, canonical nested money/pages, four section states and isolated safe child-validation errors. Exact success/stale electricity/configuration/error fixtures precede implementation. Other aggregate/sample schemas and localization remain pending; this increment makes no all-aggregates-complete claim.
 

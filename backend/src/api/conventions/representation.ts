@@ -6,6 +6,7 @@ import { nativePageModel } from './pages.js';
 import { cataloguePageModel } from './catalogues.js';
 import { historyPageModel } from './histories.js';
 import { viewPageModel } from './views.js';
+import { typedSectionModel } from './sections.js';
 export { CANONICAL_JSON, wantsCanonical } from './negotiation.js';
 import { serverErrorCodeSchema, apiErrorCatalog } from './error-catalog.js';
 import { requestLanguage } from '../../lib/localization.js';
@@ -58,7 +59,14 @@ function createModel(endpoint: Endpoint) {
       cataloguePageModel(operation, nativePageModel(operation, monetary)),
     ),
   );
-  return { schema: z.object({ data: page.schema, ...metadata }).strict(), convert: page.convert };
+  const aggregate = typedSectionModel(operation, page, (child) => {
+    const model = canonicalModel(child);
+    return { schema: model.schema.shape.data, convert: model.convert };
+  });
+  return {
+    schema: z.object({ data: aggregate.schema, ...metadata }).strict(),
+    convert: aggregate.convert,
+  };
 }
 export function canonicalModel(endpoint: Endpoint) {
   let model = models.get(endpoint);

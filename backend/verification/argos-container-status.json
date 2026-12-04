@@ -1,0 +1,5 @@
+{
+  "available": false,
+  "reason": "DOCKER_CLI_NOT_INSTALLED",
+  "imageBuilt": false
+}

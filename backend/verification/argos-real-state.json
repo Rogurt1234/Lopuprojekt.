@@ -1,0 +1,26 @@
+{
+  "capturedAt": "2026-12-04T09:43:38.244Z",
+  "main": {
+    "status": 200,
+    "mode": "real",
+    "database": "ok",
+    "ready": true,
+    "jobsEnabled": true
+  },
+  "persistentLocalProviderConfigured": false,
+  "frontend": {
+    "files": 162,
+    "acceptedSha256": "9b762b5e9a1fc0a1cef92b673d197fbb8f3365f65c28b551d11033a823f00b03",
+    "matchesAcceptedSnapshot": true,
+    "changed": []
+  },
+  "latestNewsCron": {
+    "status": "failed",
+    "startedAt": "2026-12-04T09:40:00.308Z",
+    "finishedAt": "2026-12-04T09:40:10.944Z",
+    "error": "JOB_FAILED"
+  },
+  "lockProbeRows": 0,
+  "failedAuditWindowAccounts": 0,
+  "note": "Local model acceptance is complete; main environment remains opt-in/unmodified. No real recipient, playback, OTA or hardware action. Old interrupted-job leases recover on normal same-name acquisition; no forced unlock."
+}

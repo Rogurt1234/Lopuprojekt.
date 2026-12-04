@@ -1,0 +1,38 @@
+{
+  "models": [
+    {
+      "pair": "en_et",
+      "url": "https://argos-net.com/v1/translate-en_et-1_9.argosmodel",
+      "sha256": "a9497b139efb09d59861e11219e7be4b2fc884b878d700945080a038889cda88",
+      "bytes": 156422931,
+      "unpackedBytes": 172658598,
+      "entries": 13
+    },
+    {
+      "pair": "en_ru",
+      "url": "https://argos-net.com/v1/translate-en_ru-1_9.argosmodel",
+      "sha256": "591d743ae103752b88ffc38785c50421320f4eff93c8967e0d3d2e14d4e27811",
+      "bytes": 195746693,
+      "unpackedBytes": 217259288,
+      "entries": 13
+    },
+    {
+      "pair": "et_en",
+      "url": "https://argos-net.com/v1/translate-et_en-1_9.argosmodel",
+      "sha256": "385c288fa814f60734a0668672f205b71e1e81c5a5d4862b96a41dba649618f0",
+      "bytes": 156230482,
+      "unpackedBytes": 172661348,
+      "entries": 13
+    },
+    {
+      "pair": "ru_en",
+      "url": "https://argos-net.com/v1/translate-ru_en-1_9.argosmodel",
+      "sha256": "e9ba8bf722d10a4a4c39f74289d5938fd47eac08dbe4ed0afd22d89445a5c3ac",
+      "bytes": 156239112,
+      "unpackedBytes": 173455367,
+      "entries": 13
+    }
+  ],
+  "noticesRetained": true,
+  "productionEnabled": false
+}

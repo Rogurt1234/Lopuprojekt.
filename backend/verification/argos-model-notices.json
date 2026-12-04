@@ -1,0 +1,65 @@
+{
+  "models": [
+    {
+      "pair": "en_et",
+      "archiveSha256": "a9497b139efb09d59861e11219e7be4b2fc884b878d700945080a038889cda88",
+      "notices": [
+        {
+          "path": "translate-en_et-1_9/README.md",
+          "sha256": "ff38d427a9e5bfe5e2a77d5b8058c84058ad4b9ef65324b8ac6d874710ee51c6",
+          "bytes": 5109
+        }
+      ],
+      "researchOnlyCorpusMention": false,
+      "shareAlikeCorpusMention": true,
+      "separateWeightLicenseFound": false,
+      "commercialUse": "unclear"
+    },
+    {
+      "pair": "en_ru",
+      "archiveSha256": "591d743ae103752b88ffc38785c50421320f4eff93c8967e0d3d2e14d4e27811",
+      "notices": [
+        {
+          "path": "translate-en_ru-1_9/README.md",
+          "sha256": "ae9d1fa7d28837433eb979e5e442c3907fa84d10458ff9f3d23eb372bf0061cd",
+          "bytes": 7704
+        }
+      ],
+      "researchOnlyCorpusMention": true,
+      "shareAlikeCorpusMention": false,
+      "separateWeightLicenseFound": false,
+      "commercialUse": "unclear"
+    },
+    {
+      "pair": "et_en",
+      "archiveSha256": "385c288fa814f60734a0668672f205b71e1e81c5a5d4862b96a41dba649618f0",
+      "notices": [
+        {
+          "path": "translate-et_en-1_9/README.md",
+          "sha256": "55836feb95aa9eddb72ca624ee02957efeb2974f15a8fa7b62602b5a55afc471",
+          "bytes": 5108
+        }
+      ],
+      "researchOnlyCorpusMention": false,
+      "shareAlikeCorpusMention": true,
+      "separateWeightLicenseFound": false,
+      "commercialUse": "unclear"
+    },
+    {
+      "pair": "ru_en",
+      "archiveSha256": "e9ba8bf722d10a4a4c39f74289d5938fd47eac08dbe4ed0afd22d89445a5c3ac",
+      "notices": [
+        {
+          "path": "translate-ru_en-1_9/README.md",
+          "sha256": "5a157fd062b9786eb4c7d5aa8fce0f3f01de0fa71c2f34fbf16e222c66ecd090",
+          "bytes": 7704
+        }
+      ],
+      "researchOnlyCorpusMention": true,
+      "shareAlikeCorpusMention": false,
+      "separateWeightLicenseFound": false,
+      "commercialUse": "unclear"
+    }
+  ],
+  "note": "Full original notices remain inside the downloaded archives and extracted private model directories; no weights or corpus text is committed."
+}

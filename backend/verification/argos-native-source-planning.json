@@ -1,0 +1,82 @@
+[
+  {
+    "url": "https://pypi.org/pypi/argostranslate/1.11.0/json",
+    "status": 200,
+    "sha256": "ebd51ff4966238d9eca8539c0f1dd0e9e7143999f126bad6dcfa00b459cf509f",
+    "dependencies": [
+      "ctranslate2<5,>=4.0",
+      "minisbd",
+      "packaging",
+      "sacremoses<0.2,>=0.0.53",
+      "sentencepiece<0.3,>=0.2.0",
+      "spacy",
+      "stanza==1.10.1"
+    ]
+  },
+  {
+    "url": "https://raw.githubusercontent.com/argosopentech/argos-translate/v1.11.0/argostranslate/package.py",
+    "status": 200,
+    "sha256": "a119e95d155591ab11623743992c7a2f5e5c0c8c69223738b44c823cbef20ac5",
+    "imports": [
+      "from __future__ import annotations",
+      "import copy",
+      "import json",
+      "import shutil",
+      "import urllib.request",
+      "import zipfile",
+      "from pathlib import Path",
+      "from threading import Lock",
+      "import packaging.version",
+      "from argostranslate import networking, settings",
+      "from argostranslate.tokenizer import BPETokenizer, SentencePieceTokenizer",
+      "from argostranslate.utils import error, info, warning",
+      "from argostranslate import package"
+    ]
+  },
+  {
+    "url": "https://raw.githubusercontent.com/argosopentech/argos-translate/v1.11.0/argostranslate/tokenizer.py",
+    "status": 200,
+    "sha256": "e56ac286bd7a9a5524236e67728a9b417e06799585cb492e019b1dbda0e479ff",
+    "imports": [
+      "from pathlib import Path",
+      "from typing import List",
+      "import sentencepiece as spm"
+    ]
+  },
+  {
+    "url": "https://raw.githubusercontent.com/argosopentech/argos-translate/v1.11.0/argostranslate/networking.py",
+    "status": 200,
+    "sha256": "7630b4bf3220a7a66dbe40bf4520e281f30637c7ce7f569a0f7fd8137097b372",
+    "imports": [
+      "from __future__ import annotations",
+      "import random",
+      "import urllib.request",
+      "from os import makedirs",
+      "from pathlib import Path",
+      "from argostranslate import settings",
+      "from argostranslate.utils import error, info"
+    ]
+  },
+  {
+    "url": "https://raw.githubusercontent.com/argosopentech/argos-translate/v1.11.0/argostranslate/settings.py",
+    "status": 200,
+    "sha256": "58e83f5a20738f960e00a39e8881aada795cbbe399d613a931f7f6f175d96ff8",
+    "imports": [
+      "import json",
+      "import os",
+      "from enum import Enum",
+      "from pathlib import Path",
+      "from typing import Any, Dict"
+    ]
+  },
+  {
+    "url": "https://raw.githubusercontent.com/argosopentech/argos-translate/v1.11.0/argostranslate/utils.py",
+    "status": 200,
+    "sha256": "bb57c3804b3a87fc1225c273cb6aaa5acb65f5cd6df44f16a408549555e4af07",
+    "imports": [
+      "import logging",
+      "import sys",
+      "from argostranslate import settings"
+    ]
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "method": "HEAD",
+    "status": 200,
+    "url": "https://argos-net.com/v1/translate-en_et-1_9.argosmodel",
+    "length": "156422931",
+    "type": "application/zip",
+    "server": "cloudflare",
+    "body": null
+  },
+  {
+    "method": "GET",
+    "status": 200,
+    "url": "https://argos-net.com/v1/translate-en_et-1_9.argosmodel",
+    "length": "156422931",
+    "type": "application/zip",
+    "server": "cloudflare",
+    "body": null
+  }
+]

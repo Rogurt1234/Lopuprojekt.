@@ -1,0 +1,43 @@
+{
+  "capturedAt": "2026-12-04T09:41:18.029Z",
+  "mode": "real",
+  "health": {
+    "available": true,
+    "reason": null,
+    "provider": "argos",
+    "engineVersion": "1.11.0",
+    "pairs": [
+      {
+        "source": "en",
+        "target": "et"
+      },
+      {
+        "source": "en",
+        "target": "ru"
+      },
+      {
+        "source": "et",
+        "target": "ru"
+      },
+      {
+        "source": "ru",
+        "target": "et"
+      }
+    ]
+  },
+  "unauthenticatedStatus": 401,
+  "nodeProvider": "argos",
+  "input": [
+    "The train arrives in Tallinn.",
+    "The sea is calm."
+  ],
+  "output": [
+    "Rong saabub Tallinna.",
+    "Meri on rahulik."
+  ],
+  "elapsedMs": 492,
+  "workerStoppedAfterAcceptance": true,
+  "productionEnvironmentChanged": false,
+  "hostedProviderCalls": 0,
+  "fixtureRowsCreated": 0
+}

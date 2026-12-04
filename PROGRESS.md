@@ -1,8 +1,14 @@
 # Autonomous night run
 
-The10:40 Europe/Tallinn (08:40UTC) news job subsequently succeeded: the earlier partial upstream timeouts recovered. The final real audit passed378/378; a genuine three-outlet Estonian cluster returned two exact, directly matching source quotations in55ms. The broad11-outlet counterexample safely returned insufficient source text with0 old quotations retained.
+Latest accepted backend audit:379/379 across320 operations. Phase2 items1–6 backend work is committed; native Argos acceptance now passes after storage recovery; item7 and the full Phase2 gate remain. Frontend files remain unchanged.
 
 Updated: 4 December 2026, Europe/Tallinn. Branch: codex/night-run.
+
+## Current checkpoint — native Argos acceptance complete
+
+The owner’s restored storage enabled a separate Python3.12 environment, declared dependencies (pip check passed), four official1.9 archives (634MiB compressed/702MiB unpacked), SHA-pinned safe extraction and retained notices. All four direct/pivot native directions passed with external DNS/connect/downloads blocked and zero attempted requests; short desktop calls500–735ms, memory repeat<1ms. Node’s real provider-to-private-worker HTTP call passed in492ms, unauthenticated health401; the owned worker stopped cleanly. Default worker tests20 passed/1 native skip, opt-in installed-model tests21 passed; Ruff check/format passed. No runtime source, main environment, production flag, public contract, frontend, recipient or hosted call changed. [Worker setup/results](translation/README.md), [model inventory](translation/models.lock.json), [native evidence](backend/verification/argos-native-acceptance.json).
+
+Docker CLI is absent: container acceptance is unavailable, no longer storage-blocked. Package READMEs list mixed training-corpus terms (including share-alike/research-only wording), but no separate weight redistribution licence; commercial model use remains unclear and needs owner review. Weights/notices remain in ignored private directories. Existing URL/token/service configuration stays opt-in. Ranking/recovery is048a760 and the latest backend audit remains379/379 across320 operations; no backend runtime source changed in this acceptance step. The11:40 Tallinn news cron failed with generic JOB_FAILED even though the main API remains ready; investigate that job before adding Phase2.7. No probe rows or failed-audit accounts remained. Full Phase2 gate follows item7.
 
 ## Current checkpoint — Phase2.6 backend complete
 
@@ -127,7 +133,7 @@ Phase1 item2 is committed as f7f25d4. In item3, ordinary RSS repeats between fet
 
 ## Owner needs to do
 
-- Storage was restored by the owner (about17.3GB free on4December); keep at least3GB available for imports/builds/soak. Argos fallback still needs reviewed native-model installation/acceptance (about634MiB compressed weights plus dependencies/unpacking) and container acceptance. Its missing-model state remains intentional until installation is verified.
+- Storage was restored by the owner (about17.3GB free on4December); keep at least3GB available for imports/builds/soak. Argos native installation/acceptance now passes locally. Before production use, review the recorded model/content rights, run the private worker and configure its existing URL/token. Docker/container acceptance still needs an installed Docker runtime; no commercial weight clearance is asserted.
 - Have the frontend owner commit the current frontend and lockfile for remote CI. Local E2E uses the existing working tree as requested.
 - Configure optional provider access when wanted: FINNHUB_KEY / ALPHAVANTAGE_KEY, or TWELVE_DATA_KEY with the required external-display entitlement and approved symbols; FIRMS_MAP_KEY; AISSTREAM_KEY; permitted OpenSky access; ENTSOE_TOKEN; FINGRID_API_KEY. Keys alone do not grant redistribution rights.
 - Narration requires operator permission for the intended editorial use before TARTU_TTS_USE_APPROVED can be set: hosted commercial use needs written consent; political/military use is prohibited by current terms. Browser fallback stays usable without that provider, subject to a suitable voice and playback consent.
@@ -144,7 +150,7 @@ Phase1 item2 is committed as f7f25d4. In item3, ordinary RSS repeats between fet
 
 - Incident completion: done, fully qualified at b3771c2; report/evidence committed as559bbc2.
 - Phase1 foundations: all nine items done; interrupted-job follow-up complete; full SQLite/PostgreSQL/E2E/real-audit phase gate passed.
-- Phase2: items1-6 backend complete (Argos native acceptance pending after storage recovery; hosted narration permission absent). Item7 and the full phase gate follow.
+- Phase2: items1-6 and local Argos native acceptance complete; hosted narration permission and Docker/container acceptance remain unavailable. Item7 and the full phase gate follow.
 - Phases3-10: pending in the requested order.
 - Phase 11: pending after features, including the actual six-hour soak, broader performance/security/restore checks and documentation.
 - Backlog: pending after all phases. No speculative completion claims or placeholder implementations.

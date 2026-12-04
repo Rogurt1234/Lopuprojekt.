@@ -1,0 +1,86 @@
+{
+  "health": {
+    "available": true,
+    "reason": null,
+    "provider": "argos",
+    "engineVersion": "1.11.0",
+    "pairs": [
+      {
+        "source": "en",
+        "target": "et"
+      },
+      {
+        "source": "en",
+        "target": "ru"
+      },
+      {
+        "source": "et",
+        "target": "ru"
+      },
+      {
+        "source": "ru",
+        "target": "et"
+      }
+    ]
+  },
+  "requests": [
+    {
+      "source": "en",
+      "target": "et",
+      "input": [
+        "The train arrives in Tallinn.",
+        "The sea is calm."
+      ],
+      "output": [
+        "Rong saabub Tallinna.",
+        "Meri on rahulik."
+      ],
+      "elapsedMs": 687,
+      "native": true
+    },
+    {
+      "source": "en",
+      "target": "ru",
+      "input": [
+        "The train arrives in Tallinn.",
+        "The sea is calm."
+      ],
+      "output": [
+        "Поезд прибывает в Таллинн.",
+        "Море спокойное."
+      ],
+      "elapsedMs": 735,
+      "native": true
+    },
+    {
+      "source": "et",
+      "target": "ru",
+      "input": [
+        "Rong saabub Tallinna."
+      ],
+      "output": [
+        "Поезд прибывает в Таллинн."
+      ],
+      "elapsedMs": 578,
+      "native": true
+    },
+    {
+      "source": "ru",
+      "target": "et",
+      "input": [
+        "Поезд прибывает в Таллинн."
+      ],
+      "output": [
+        "Rong saabub Tallinna."
+      ],
+      "elapsedMs": 500,
+      "native": true
+    }
+  ],
+  "repeatMs": 0,
+  "externalAttempts": [],
+  "requestTimeDownloadsBlocked": true,
+  "authGuard": 401,
+  "modelFixturesUsed": false,
+  "qualityNote": "Functional self-authored sentence acceptance only; not a human translation-quality score or commercial rights grant."
+}

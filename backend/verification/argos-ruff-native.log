@@ -1,0 +1,33 @@
+I001 [*] Import block is un-sorted or un-formatted
+  --> C:\Users\radev\OneDrive\vsc projects\project\translation\tests\test_native.py:3:1
+   |
+ 1 |   """Explicit installed-weight acceptance; normal tests never download models."""
+ 2 |
+ 3 | / import os
+ 4 | | from pathlib import Path
+ 5 | | import secrets
+ 6 | | import socket
+ 7 | | import urllib.request
+ 8 | |
+ 9 | | from fastapi.testclient import TestClient
+10 | | import pytest
+11 | |
+12 | | from hommik_translation.app import Settings, create_app
+   | |_______________________________________________________^
+help: Organize imports
+   |
+3  | import os
+   - from pathlib import Path
+4  | import secrets
+5  | import socket
+6  | import urllib.request
+7  + from pathlib import Path
+8  |
+9  + import pytest
+10 | from fastapi.testclient import TestClient
+   - import pytest
+11 |
+   |
+
+Found 1 error.
+[*] 1 fixable with `--fix`.

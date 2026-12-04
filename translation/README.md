@@ -27,4 +27,23 @@ python -m ruff check src tests
 python -m ruff format --check src tests
 ```
 
-Tests inject an engine only through the application factory; the production entry point always constructs the real installed-package adapter. This run tested the protocol/adapter without downloading weights. Actual model installation, native inference and the Docker build are storage-blocked and are not claimed as passed. Source evidence, attribution and commercial-use gaps are in the root DATA-SOURCES.md. No account or payment is required to build this optional service.
+Tests inject an engine only through the application factory; the production entry point always constructs the real installed-package adapter. After storage recovery, the separate Python3.12 environment installed the declared dependencies (pip check passed) and four reviewed1.9 packages. Native direct/pivot inference and the Node provider’s authenticated HTTP call passed; default tests20 passed/1 intentional native skip, explicit installed-model tests21 passed, Ruff check/format passed. No runtime source, public contract or model fixture changed. See models.lock.json and ../backend/verification/argos-native-acceptance.json. The Docker CLI is absent, so no image/build/container acceptance is claimed. Native acceptance does not activate the main backend: start the private worker and configure the existing URL/token only after reviewing the recorded commercial-use gaps. No account, payment or hosted-provider request was needed.
+
+Installed-model acceptance is explicit and never downloads anything:
+
+```sh
+RUN_NATIVE_TRANSLATION_TESTS=1 python -m pytest -q
+```
+
+In PowerShell, set $env:RUN_NATIVE_TRANSLATION_TESTS='1' for that test process. ARGOS_PACKAGES_DIR may override the local models directory. Missing packages fail this opt-in test; normal CI skips it. The test constructs the real adapter, blocks external DNS/connect/download calls and exercises all four supported direct/pivot directions plus authentication. It is a functional smoke test with self-authored text, not a human quality benchmark.
+
+| Pair    | Path          | Desktop request ms |
+| ------- | ------------- | -----------------: |
+| en → et | direct        |                687 |
+| en → ru | direct        |                735 |
+| et → ru | English pivot |                578 |
+| ru → et | English pivot |                500 |
+
+The Node provider used the real private HTTP worker and returned Estonian output in492ms; unauthenticated health returned401. Repeat inference was served from memory in under1ms on this desktop. These are small-sample desktop measurements, not Raspberry Pi latency promises. The owned acceptance worker stopped cleanly; no main .env or production flag was changed.
+
+Each archive’s README stays with the installed package. It references mixed OPUS training corpora, including share-alike and research-only corpus wording, but no separate weight redistribution licence. Do not equate the index/software MIT/CC0 notice with a resolved commercial weight grant; the exact scope remains an owner rights review. Retain all bundled notices and attribution if deployment is later approved.

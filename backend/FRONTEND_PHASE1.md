@@ -50,7 +50,7 @@ real records retained by other tests.
 | Clean real `dev:all`        | Running; readiness 200                         | `verification/frontend-ready-phase1-fresh-dev.log`                  |
 | Clean doctor                | Passed; optional configuration warnings remain | `verification/frontend-ready-phase1-fresh-doctor.md`                |
 | Complete clean SQLite tests | Running                                        | `verification/frontend-ready-phase1-fresh-test-stored-layer.log`    |
-| Complete PostgreSQL tests   | Running                                        | `verification/frontend-ready-phase1-full-postgres-stored-layer.log` |
+| Complete PostgreSQL tests   | 2,270 passed; 4 expected skips                 | `verification/frontend-ready-phase1-full-postgres-stored-layer.log` |
 | Browser E2E                 | 5 passed                                       | `verification/frontend-ready-stored-layer-e2e.log`                  |
 | Main strict real audit      | 383/383 passed on retry                        | `verification/audit-frontend-ready-stored-layer-source-retry.md`    |
 | Clean strict real audit     | 383/383 passed on retry                        | `verification/audit-frontend-ready-phase1-fresh-source-retry.md`    |
@@ -58,8 +58,9 @@ real records retained by other tests.
 The fresh checkout initially installed candidate `980a861`, then checked out the
 current candidate and applied migration 42. Dependency lockfiles did not change
 between those candidates. Its environment/database are independent; the owner's
-frontend was copied locally without source edits. The remote E2E job still
-needs the frontend owner's committed source.
+frontend was copied locally without source edits. The owner now has committed
+frontend source on `claude/frontend-all`; remote E2E needs that source included
+in its checkout. This backend branch does not yet track `frontend/src`.
 
 The clean database was warmed through actual news, weather, currency and
 electricity providers: 1,110 real articles, 42 events and zero fixture articles.

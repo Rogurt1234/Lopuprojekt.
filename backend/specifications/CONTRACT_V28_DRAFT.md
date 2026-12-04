@@ -82,11 +82,166 @@ provider request timeouts always use real time. No process-global clock patch.
 Concurrent requests with different clocks must remain isolated. Simulated feed
 plans must not be stored in a real device's ordinary private plan cache.
 
-## Missing-domain fixture decision still open
+## Explicit missing-domain previews
 
 The current backend does not implement private photo, solar-setup, loan,
 support-ticket, RMA, referral, subscription or organisation-management APIs.
-Their existing `NOT_IMPLEMENTED` capabilities must remain honest. A typed,
-explicitly marked demo preview catalogue could make those layouts testable, but
-cannot claim real CRUD, payments, production photo privacy or support delivery.
-Do not silently enable a capability merely because a seed record exists.
+Their existing `NOT_IMPLEMENTED` capabilities remain honest. An explicitly
+marked, account-scoped demo catalogue will let the frontend build previews for
+these modules. It cannot claim real CRUD, payments, production photo privacy or
+support delivery. Do not enable a capability merely because a seed record exists.
+
+Proposed new operation: `GET /demo/catalog` (session required). Available only
+with `DEMO_MODE=true`, mock mode and the owned isolated demo database; return the
+normal `404 NOT_FOUND` elsewhere, including production. A normal mock runtime
+without the demo opt-in also returns 404. Return only the signed-in seed
+account's immutable preview snapshot, never arbitrary user data or a different
+person's catalogue. Missing snapshots return 404. Device bearer credentials do
+not replace the required user session. Set `Cache-Control: private, no-store`.
+
+Exact proposed native types (all object keys strict; timestamps ISO 8601 with
+offset; all monetary amounts finite):
+
+```ts
+type DemoMoney = {
+  amount: number;
+  currency: 'EUR';
+  unit: 'EUR';
+  incVat: boolean | null;
+};
+type DemoPreview<Id, Data> = {
+  id: Id;
+  preview: true;
+  actionable: false;
+  unavailableReason: 'NOT_IMPLEMENTED';
+  data: Data;
+};
+type DemoModule =
+  | DemoPreview<
+      'solar.setup',
+      {
+        setup: {
+          capacityKwp: number;
+          tiltDegrees: number;
+          azimuthDegrees: number;
+          lat: number;
+          lon: number;
+        } | null;
+        hourly: {
+          from: string;
+          to: string;
+          productionKwh: number;
+          suggestion: 'use' | 'store' | 'sell';
+        }[];
+      }
+    >
+  | DemoPreview<
+      'loan',
+      {
+        loan: {
+          balance: DemoMoney;
+          marginPercent: number;
+          referenceEuriborPercent: number;
+          euriborTenorMonths: 3 | 6 | 12;
+          remainingMonths: number;
+          resetDate: string;
+        } | null;
+        monthlyPayment: DemoMoney | null;
+      }
+    >
+  | DemoPreview<
+      'photos',
+      {
+        items: {
+          id: string;
+          title: string;
+          width: number;
+          height: number;
+          mimeType: 'image/webp';
+          dataUrl: string;
+        }[];
+      }
+    >
+  | DemoPreview<
+      'support.tickets',
+      {
+        items: {
+          id: string;
+          subject: string;
+          status: 'open' | 'waiting_customer' | 'resolved';
+          createdAt: string;
+          updatedAt: string;
+          messages: {
+            id: string;
+            author: 'customer' | 'support';
+            text: string;
+            createdAt: string;
+          }[];
+        }[];
+      }
+    >
+  | DemoPreview<
+      'support.rma',
+      {
+        items: {
+          id: string;
+          deviceId: string | null;
+          serialSuffix: string;
+          status: 'requested' | 'approved' | 'received' | 'replacement_sent' | 'closed';
+          createdAt: string;
+          updatedAt: string;
+        }[];
+      }
+    >
+  | DemoPreview<
+      'referrals',
+      {
+        code: string | null;
+        joinedCount: number;
+        rewardMonths: number;
+      }
+    >
+  | DemoPreview<
+      'billing.subscription',
+      {
+        status: 'active' | 'lapsed' | 'not_configured';
+        plan: 'demo' | null;
+        nextBillingAt: string | null;
+      }
+    >
+  | DemoPreview<
+      'organization.management',
+      {
+        organization: {
+          id: string;
+          name: string;
+          role: 'owner' | 'admin' | 'editor';
+          screenIds: string[];
+        } | null;
+      }
+    >;
+type DemoCatalogue = {
+  demo: true;
+  profile: { userId: string; kind: 'family' | 'single' | 'organization-admin' };
+  items: DemoModule[];
+  nextCursor: null;
+  updatedAt: string;
+  stale: false;
+  source: { id: 'hommik:demo-catalog'; type: 'mock'; observedAt: string };
+};
+```
+
+The catalogue is a bounded eight-module selection, not an unbounded activity
+history. Canonical representation uses the standard Contract 27 resource
+envelope and explicit Money objects without converting their values again.
+Generated abstract WebP `dataUrl` values contain no people, uploads, credentials
+or remote URLs. They are demonstration assets, not an implementation of private
+photo storage. The existing real capabilities continue to report each missing
+domain as unavailable. All previews are read-only and have no corresponding
+simulated write/side effect.
+
+Exact draft native response: [v28-demo-catalog.json](fixtures/v28-demo-catalog.json).
+Its 640×360 abstract WebP is generated locally and checked for format, size and
+absence of EXIF. The demo loan payment uses a declared synthetic 4.9% annual
+interest assumption (3.25% Euribor plus 1.65% margin), 288 months and €134,000
+principal: €792.13/month. It is an illustrative fixture, not a quoted live rate.

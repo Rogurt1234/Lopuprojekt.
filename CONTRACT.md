@@ -3127,3 +3127,56 @@ Direct HTTP probes are reproducible with `cd backend && npm run verify:upstreams
 Delfi's legacy `/misc/export/rss.php` returns 404. Its verified HTTP 200 replacement is `https://api.delfi.ee/content-api-feed-exporter/v1/xml?channel[]=077cde60-2055-11ec-9724-0242c0a88502`; the source ID remains `delfi`.
 
 Primary references: [Open-Meteo](https://open-meteo.com/en/docs), [Elering](https://dashboard.elering.ee/api), [Frankfurter](https://frankfurter.dev/), [Nasdaq Baltic shares](https://nasdaqbaltic.com/statistics/en/shares), [Statistics Estonia name-day calendar](https://www.stat.ee/nimed/NIMEPAEVAD), [Prisma datasource reference](https://docs.prisma.io/docs/orm/reference/prisma-schema-reference).
+# Frontend readiness: capability inventory (v27 additive)
+
+Specified before implementation. `GET /api/v1/capabilities?region=EE&deviceId=&orgId=&cursor=&pageSize=50` accepts anonymous sessions, cookie sessions or the current device bearer credential. `region` is an uppercase country ISO2, default `EE`; it selects product coverage, without geolocating an IP or changing electricity's EE market. `pageSize` is1–200. Unknown countries return404 `COUNTRY_NOT_FOUND`; malformed input returns400. A cookie user may select only their own `deviceId`. A device may select only itself. An explicit `orgId` requires the existing verified active membership and, with a device, its current-generation assignment. Scope violations use403 `FLAG_CONTEXT_FORBIDDEN` /400 `FLAG_CONTEXT_MISMATCH`. No caller can select another user or elevate a role.
+
+The exact native JSON shape is below (`UiText` has required nonempty `et,en,ru,lv,lt,fi` strings; ISO timestamps include an offset). Every field is required unless marked nullable. Canonical Accept wraps this same data in the existing Resource envelope. Canonical `lang`/`tz` controls and Accept-Language select `localized`; all six source translations remain available in `name`/`message`.
+
+```ts
+type CapabilityReasonCode =
+  | 'SIGN_IN_REQUIRED' | 'ADMIN_REQUIRED' | 'DEVICE_REQUIRED' | 'PAIRING_REQUIRED'
+  | 'ORGANIZATION_REQUIRED' | 'REGION_UNSUPPORTED' | 'MISSING_KEY'
+  | 'CONFIGURATION_REQUIRED' | 'LICENSE_REQUIRED' | 'FEATURE_DISABLED'
+  | 'ROLLOUT_EXCLUDED' | 'FLAGS_UNAVAILABLE' | 'ACCOUNT_DISABLED'
+  | 'CONNECTION_REQUIRED' | 'DEPENDENCY_UNAVAILABLE' | 'HARDWARE_UNKNOWN'
+  | 'HARDWARE_NOT_DETECTED' | 'PLAN_NOT_INCLUDED' | 'NOT_IMPLEMENTED';
+type CapabilityReason = { code: CapabilityReasonCode; message: UiText; missing: string[] };
+type Capability = {
+  id: string; name: UiText; localized: { name: string; reason: string|null };
+  available: boolean; reasons: CapabilityReason[];
+  flag: FlagDecision|null; // exact existing flag decision, no configuration secrets
+  requires: {
+    auth: 'none'|'user'|'admin'|'device'|'paired-device'; organization: boolean;
+    regions: string[]|null; allOf: string[]; anyOf: string[];
+    connection: 'home'|null; hardware: 'backlight'|'touch'|null;
+    clientCheck: 'speechSynthesis'|null;
+  };
+};
+type Capabilities = {
+  context: {
+    kind: 'anonymous'|'user'|'device'; userId: string|null; deviceId: string|null;
+    orgId: string|null; region: string; regionSource: 'default'|'request';
+    paired: boolean|null;
+    plan: { id: null; status: 'not_implemented' };
+    hardware: { state: 'unknown'; lastReportedAt: string|null; capabilities: null };
+  };
+  items: Capability[]; nextCursor: string|null;
+  limits: {
+    maxDevices: { state: 'unlimited'; value: null; unit: 'devices' };
+    photoStorage: { state: 'unavailable'; value: 0; unit: 'bytes' };
+    apiRate: { maxRequests: number; windowSeconds: 900; scope: 'ip'|'user'|'device' };
+    writeRate: { maxRequests: number; windowSeconds: 60; scope: 'ip'|'user'|'device' };
+    requestBodyBytes: 65536;
+  };
+  updatedAt: string; stale: boolean;
+  source: { id: 'hommik:capabilities'; type: 'derived'|'mock'; observedAt: string|null };
+};
+```
+
+`available` is true exactly when `reasons` is empty. The inventory includes every registered feature flag plus the account/household/automation/device/global-market capabilities and explicitly unsupported product modules in `backend/src/api/capabilities-policy.json`. Dependencies, selected country, verified scope, provider prerequisites and actual home connection readiness all contribute reasons. `missing` contains only public prerequisite variable names or capability ids, never values, tokens, URLs or provider errors. Feature-flag storage failure closes availability and sets `stale:true`. These decisions describe eligibility/configuration, not a guarantee of upstream freshness; the corresponding data endpoint's section/error/freshness fields remain authoritative. No upstream network call, payment, hardware action or notification is triggered by this endpoint.
+
+Current billing entitlements, photo storage, dedicated solar/loan setup, support/RMA/referral APIs and organization management APIs are absent. They return `NOT_IMPLEMENTED`; there is no invented subscription or paid tier. `PLAN_NOT_INCLUDED` is reserved for a future real entitlement adapter and is represented only by an explicit fixture. Device count has no configured product cap (`unlimited`); this does not remove request limits. Limits come from the same API/user/write configuration used by middleware; specialized endpoint limits still apply. The heartbeat currently carries no backlight/touch capability report, so hardware is explicitly unknown, never inferred from temperature, screen dimensions or a recent heartbeat. `HARDWARE_NOT_DETECTED` is reserved for a future negative hardware report. Browser narration requires the indicated local `speechSynthesis` probe.
+
+Results are sorted by capability id. Cursors expire after10minutes and bind the authenticated principal/session, selected user-owned device, verified organization, region, locale and complete capability/limit snapshot. Changed policy/configuration/connection state yields409 `CURSOR_EXPIRED`; malformed cursors yield400 `INVALID_CURSOR`. Reads use `Cache-Control: private, no-store` and vary by authorization/cookies/Accept-Language. Exact complete-inventory and scope/unconfigured/disabled/region/hardware/future-plan fixtures are in `backend/src/mocks/data/v27-capabilities.json`. `dev:mock` uses the same scoped evaluator with explicitly seeded mock flags and reports `source.type:"mock"`; real mode never imports capability fixtures as a fallback.
+

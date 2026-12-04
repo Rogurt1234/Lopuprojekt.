@@ -1,4 +1,24 @@
 export const ADMIN_ERROR_TEXT: Record<string, readonly [string, string, string]> = {
+  SUMMARY_NOT_FOUND: [
+    'Uudise lausevalikut ei leitud.',
+    'Story sentence selection not found.',
+    'Подборка предложений события не найдена.',
+  ],
+  SUMMARY_UNAVAILABLE: [
+    'Uudise lausevalik pole ajutiselt saadaval.',
+    'Story sentence selection is temporarily unavailable.',
+    'Подборка предложений события временно недоступна.',
+  ],
+  SUMMARY_CAPACITY_BOUND: [
+    'Uudis ületab lausevaliku päringu mahu.',
+    'The story exceeds the sentence-selection capacity bound.',
+    'Объём события превышает предел подбора предложений.',
+  ],
+  SUMMARY_SOURCES_CHANGED: [
+    'Valitud lausete allikad muutusid. Proovi uuesti.',
+    'The selected sentences or their sources changed; retry.',
+    'Выбранные предложения или их источники изменились. Повторите запрос.',
+  ],
   COVERAGE_NOT_FOUND: [
     'Uudise kajastust ei leitud.',
     'Story coverage not found.',

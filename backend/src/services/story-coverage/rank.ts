@@ -1,7 +1,7 @@
 import type { Article, NewsSource } from '@prisma/client';
 import { coverageResponse } from '../../api/coverage-types.js';
 import { outletId } from '../news-ranking.js';
-import { normalizeArticleUrl } from '../../lib/news-normalization.js';
+import { eligibleStoryArticles } from '../story-articles.js';
 import { coverageNotice } from './policy.js';
 import { coverageCredit, publisherRegion, regionNames } from './regions.js';
 import { AppError } from '../../lib/errors.js';
@@ -9,8 +9,6 @@ export type CoverageRow = Pick<
   Article,
   'id' | 'sourceId' | 'title' | 'url' | 'publishedAt' | 'publishedAtEstimated' | 'firstSeenAt'
 > & { source: Pick<NewsSource, 'name' | 'language' | 'countryIso2'> };
-const compare = (a: CoverageRow, b: CoverageRow) =>
-  +a.publishedAt - +b.publishedAt || a.id.localeCompare(b.id);
 export function buildCoverage(storyId: string, rows: CoverageRow[], now = new Date()) {
   if (rows.length > 5000)
     throw new AppError(
@@ -18,32 +16,7 @@ export function buildCoverage(storyId: string, rows: CoverageRow[], now = new Da
       'COVERAGE_CAPACITY_BOUND',
       'The story exceeds the coverage capacity bound.',
     );
-  const unique = new Map<string, CoverageRow>(),
-    observations = new Map<string, CoverageRow[]>();
-  for (const row of [...rows].sort(compare)) {
-    try {
-      const url = new URL(row.url);
-      if (
-        !['http:', 'https:'].includes(url.protocol) ||
-        url.username ||
-        url.password ||
-        row.url.length > 4096 ||
-        !row.title ||
-        row.title.length > 500 ||
-        !row.source.name ||
-        row.source.name.length > 200
-      )
-        continue;
-      const key = outletId(row.sourceId) + '\0' + normalizeArticleUrl(row.url);
-      const observed = observations.get(outletId(row.sourceId)) ?? [];
-      observed.push(row);
-      observations.set(outletId(row.sourceId), observed);
-      if (!unique.has(key)) unique.set(key, row);
-    } catch {
-      continue;
-    }
-  }
-  const eligible = [...unique.values()].sort(compare),
+  const { articles: eligible, observations } = eligibleStoryArticles(rows),
     groups = new Map<string, CoverageRow[]>();
   for (const row of eligible) {
     const id = outletId(row.sourceId),

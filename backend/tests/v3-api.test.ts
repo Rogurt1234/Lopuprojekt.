@@ -10,6 +10,8 @@ import { eventSchema, briefingStepSchema } from '../src/api/v3-schemas.js';
 import { synchronizeEvents } from '../src/services/events.js';
 import { upgradeDigestArticles } from '../src/services/digest.js';
 import { z } from 'zod';
+import { coverageResponse } from '../src/api/coverage-types.js';
+import { storySummaryResponse } from '../src/api/summary-types.js';
 const app = createApp(),
   member = request.agent(app).set('Origin', 'http://localhost:5173'),
   fetchMock = vi.fn<typeof fetch>();
@@ -38,6 +40,18 @@ afterAll(async () => {
   await db.$disconnect();
 });
 describe('globe event and extractive briefing contract', () => {
+  it('serves the dedicated coverage and summary examples after complete mock initialization', async () => {
+    const coverage = await request(app)
+      .get('/api/v1/news/stories/fixture-coverage-story/coverage')
+      .expect(200);
+    coverageResponse.parse(coverage.body);
+    expect(coverage.body).toMatchObject({ outletCount: 3, articleCount: 4 });
+    const summary = await request(app)
+      .get('/api/v1/news/stories/fixture-summary-story/summary')
+      .expect(200);
+    storySummaryResponse.parse(summary.body);
+    expect(summary.body).toMatchObject({ available: true, outletCount: 3, selectedOutlets: 3 });
+  });
   it('upgrades archived v2 digest articles without losing their original text', async () => {
     const result = await upgradeDigestArticles({
       stories: [
@@ -125,6 +139,9 @@ describe('globe event and extractive briefing contract', () => {
         .expect(200);
       expect(response.body.mode).toBe('extractive');
       expect(response.body.language).toBe(language);
+      expect(JSON.stringify(response.body.steps)).not.toMatch(
+        /independent outlets|sõltumatut väljaannet|независимые издания/u,
+      );
       const steps = (response.body.steps as unknown[]).map((row) => briefingStepSchema.parse(row));
       expect(steps.map((row) => row.kind)).toEqual(
         expect.arrayContaining(['where', 'what', 'sources', 'context', 'timeline']),

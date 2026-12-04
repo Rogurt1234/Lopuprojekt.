@@ -5,6 +5,7 @@ export async function loadCoverageFixtures() {
   if (!config.MOCK_MODE || config.NODE_ENV === 'production')
     throw new Error('Coverage fixtures require explicit non-production mock mode.');
   const data = fixture.coverage;
+  await db.storyMerge.deleteMany({ where: { id: data.storyId } });
   await db.story.upsert({
     where: { id: data.storyId },
     create: { id: data.storyId, title: data.title },
@@ -24,22 +25,22 @@ export async function loadCoverageFixtures() {
         },
         update: {},
       });
+      const record = {
+        storyId: data.storyId,
+        sourceId: headline.sourceId,
+        guid: headline.articleId,
+        url: headline.url,
+        title: headline.title,
+        summary: '',
+        publishedAt: new Date(headline.publishedAt),
+        publishedAtEstimated: headline.publishedAtEstimated,
+        firstSeenAt: new Date(headline.firstSeenAt),
+        origin: 'fixture',
+      };
       await db.article.upsert({
         where: { id: headline.articleId },
-        create: {
-          id: headline.articleId,
-          storyId: data.storyId,
-          sourceId: headline.sourceId,
-          guid: headline.articleId,
-          url: headline.url,
-          title: headline.title,
-          summary: '',
-          publishedAt: new Date(headline.publishedAt),
-          publishedAtEstimated: headline.publishedAtEstimated,
-          firstSeenAt: new Date(headline.firstSeenAt),
-          origin: 'fixture',
-        },
-        update: {},
+        create: { id: headline.articleId, ...record },
+        update: record,
       });
     }
 }

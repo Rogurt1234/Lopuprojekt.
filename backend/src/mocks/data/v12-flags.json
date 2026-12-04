@@ -377,6 +377,14 @@
           "reason": null,
           "matchedScope": null,
           "revision": null
+        },
+        {
+          "key": "data.summaries",
+          "enabled": true,
+          "available": true,
+          "reason": null,
+          "matchedScope": null,
+          "revision": null
         }
       ],
       "environment": "development",
@@ -747,6 +755,14 @@
         },
         {
           "key": "data.coverage",
+          "enabled": true,
+          "available": true,
+          "reason": null,
+          "matchedScope": null,
+          "revision": null
+        },
+        {
+          "key": "data.summaries",
           "enabled": true,
           "available": true,
           "reason": null,

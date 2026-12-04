@@ -384,10 +384,10 @@ export async function eventBriefing(id: string, language: PlaceLanguage, userId?
     makeStep('sources', [
       {
         text: et
-          ? `Kajastab ${event.outletCount} sõltumatut väljaannet.`
+          ? `Kajastab ${event.outletCount} eri väljaannet.`
           : ru
-            ? `Освещают независимые издания: ${event.outletCount}.`
-            : `Covered by ${event.outletCount} independent outlets.`,
+            ? `Число изданий, освещающих событие: ${event.outletCount}.`
+            : `Covered by ${event.outletCount} distinct outlets.`,
         articleIds: event.articles.map((article) => article.id),
       },
       ...sources.slice(0, 5).map((article) => ({

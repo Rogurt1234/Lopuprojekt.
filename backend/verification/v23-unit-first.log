@@ -1,0 +1,9 @@
+
+ RUN  v4.1.12 C:/Users/radev/OneDrive/vsc projects/project/backend
+
+
+ Test Files  2 passed (2)
+      Tests  50 passed (50)
+   Start at  10:17:31
+   Duration  2.40s (transform 561ms, setup 598ms, import 1.19s, tests 82ms, environment 0ms)
+

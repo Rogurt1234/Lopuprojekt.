@@ -1,0 +1,86 @@
+{
+  "capturedAt": "2026-12-04T08:42:39.822Z",
+  "health": [
+    {
+      "port": 3001,
+      "status": 200,
+      "mode": "real",
+      "database": "ok",
+      "ready": true,
+      "jobsEnabled": true
+    },
+    {
+      "port": 3002,
+      "status": 200,
+      "mode": "real",
+      "database": "ok",
+      "ready": true,
+      "jobsEnabled": false
+    }
+  ],
+  "flags": 47,
+  "frontend": {
+    "files": 162,
+    "acceptedSha256": "9b762b5e9a1fc0a1cef92b673d197fbb8f3365f65c28b551d11033a823f00b03",
+    "matchesAcceptedSnapshot": true,
+    "changed": []
+  },
+  "realSummary": {
+    "storyId": "cmx8q4aby00dqigz09mtp7sx1",
+    "algorithm": "rss-mmr-2",
+    "available": true,
+    "reason": null,
+    "outletCount": 3,
+    "selectedOutlets": 2,
+    "sentences": [
+      {
+        "articleId": "cmx7xa57j008migsk55y9sbt5",
+        "sourceId": "err-et",
+        "language": "et",
+        "start": 0,
+        "end": 267,
+        "exactStoredSubstring": true,
+        "directHeadlineWitness": true
+      },
+      {
+        "articleId": "cmx8q3t6i00czigz049sn63nl",
+        "sourceId": "delfi",
+        "language": "et",
+        "start": 0,
+        "end": 278,
+        "exactStoredSubstring": true,
+        "directHeadlineWitness": true
+      }
+    ]
+  },
+  "jobs": [
+    {
+      "name": "news",
+      "status": "success",
+      "startedAt": "2026-12-04T08:40:01.008Z",
+      "finishedAt": "2026-12-04T08:40:12.197Z",
+      "error": null
+    },
+    {
+      "name": "narration",
+      "status": "success",
+      "startedAt": "2026-12-04T08:42:00.909Z",
+      "finishedAt": "2026-12-04T08:42:00.970Z",
+      "error": null
+    },
+    {
+      "name": "narration-cleanup",
+      "status": "success",
+      "startedAt": "2026-12-04T08:30:00.301Z",
+      "finishedAt": "2026-12-04T08:30:00.810Z",
+      "error": null
+    }
+  ],
+  "counts": {
+    "realSummaryCache": 3,
+    "realExperiments": 0,
+    "realReleases": 0,
+    "realPushSubscriptions": 0
+  },
+  "note": "Summary generation made no provider/model requests; other audited endpoints use their normal integrations. No UI, migration, recipient delivery, playback, OTA or hardware action. Audit temporary account/device data was cleaned up."
+}

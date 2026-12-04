@@ -1,0 +1,97 @@
+{
+  "capturedAt": "2026-12-04T08:31:02.967Z",
+  "contract": 23,
+  "export": {
+    "version": 19,
+    "groups": 57
+  },
+  "digest": 10,
+  "agent": "7.2.9",
+  "focused": {
+    "sqlite": {
+      "passed": 129,
+      "files": 6,
+      "log": "v23-sqlite-final.log"
+    },
+    "postgresql": {
+      "passed": 129,
+      "files": 6,
+      "log": "v23-postgres-accepted.log"
+    }
+  },
+  "device": {
+    "passed": 68,
+    "checkedFiles": 65,
+    "hardwareCommands": false
+  },
+  "typecheck": true,
+  "build": true,
+  "format": true,
+  "localizedErrors": 240,
+  "flags": 47,
+  "curl": {
+    "operations": 319,
+    "syntax": true,
+    "argv": true,
+    "networkRequests": 0
+  },
+  "audit": {
+    "passed": 378,
+    "failed": 0,
+    "operations": 319,
+    "http500": 0
+  },
+  "frontend": {
+    "files": 162,
+    "acceptedSha256": "9b762b5e9a1fc0a1cef92b673d197fbb8f3365f65c28b551d11033a823f00b03",
+    "matchesAcceptedSnapshot": true,
+    "changed": []
+  },
+  "realSummary": {
+    "storyId": "cmx8pe760013aighgi77d1r7l",
+    "available": true,
+    "reason": null,
+    "outletCount": 11,
+    "selectedOutlets": 3,
+    "sentences": [
+      {
+        "articleId": "cmx5y307f0c4nig4g3adrrq6e",
+        "sourceId": "the-hindu",
+        "language": "en",
+        "start": 0,
+        "end": 235,
+        "exactStoredSubstring": true
+      },
+      {
+        "articleId": "cmx7xa75c00lwigskt75hy8hx",
+        "sourceId": "npr",
+        "language": "en",
+        "start": 0,
+        "end": 157,
+        "exactStoredSubstring": true
+      },
+      {
+        "articleId": "cmx7xa7fr00q4igskjdgqws0x",
+        "sourceId": "abc-australia",
+        "language": "en",
+        "start": 0,
+        "end": 208,
+        "exactStoredSubstring": true
+      }
+    ]
+  },
+  "findingsFixed": [
+    "Explicit mock reloads restore their owned fixture cluster assignments and aliases",
+    "Complete mock initialization seeds dedicated examples after ordinary ranking",
+    "Malformed source-language prototype keys are treated as unknown",
+    "Legacy briefing reports distinct outlets without claiming independence",
+    "Temporary PostgreSQL cleanup retries transient Windows EBUSY only inside its fresh owned data directory"
+  ],
+  "limitations": [
+    "Lexical MMR does not verify claims or remove every cross-language paraphrase",
+    "Unusual abbreviations and unsupported tokenisation can reduce available complete source sentences",
+    "A cluster needs3 outlets and usable non-redundant text from2; otherwise availability is explicitly false",
+    "Candidate caps are explicit and preserve outlet counts",
+    "The full Phase2 suite/E2E gate follows items5-7"
+  ]
+}

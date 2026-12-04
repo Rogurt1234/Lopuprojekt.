@@ -1,6 +1,13 @@
 import { config } from '../../config.js';
 
 const definitions: readonly (readonly [string, string, string, string, readonly string[]])[] = [
+  [
+    'data.summaries',
+    'Mitme allika lausevalik',
+    'Multi-source sentence selection',
+    'Подборка предложений из нескольких источников',
+    [],
+  ],
   ['data.coverage', 'Uudise kajastus', 'Story coverage', 'Освещение события', []],
   ['data.narration', 'Uudiste ettelugemine', 'News narration', 'Озвучивание новостей', []],
   [

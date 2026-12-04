@@ -13,6 +13,7 @@ import { releaseEndpoints } from './v19-releases.js';
 import { translationEndpoints } from './v20-translations.js';
 import { narrationEndpoints } from './v21-narration.js';
 import { coverageEndpoints } from './v22-coverage.js';
+import { storySummaryEndpoints } from './v23-summary.js';
 import { pushSubscriptionInputSchema } from './push-types.js';
 import { createOpenApiDocument } from './openapi.js';
 import { articleSchema } from './article.js';
@@ -289,6 +290,7 @@ export const endpoints: Endpoint[] = [
   ...translationEndpoints,
   ...narrationEndpoints,
   ...coverageEndpoints,
+  ...storySummaryEndpoints,
   ...adminEndpoints,
   ...basemapEndpoints,
   ...dailyEndpoints,

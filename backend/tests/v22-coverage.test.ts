@@ -13,6 +13,7 @@ import { registerDevice, pairingCode, pairDevice, unpairDevice } from '../src/se
 import { defaultDisplaySettings } from '../src/api/device-types.js';
 import { loadCoverageFixtures } from '../src/mocks/v22-coverage.js';
 import * as coverage from '../src/services/story-coverage/service.js';
+import coverageFixture from '../src/mocks/data/v22-coverage.json' with { type: 'json' };
 const app = createApp(),
   prefix = 'cov-' + randomUUID().replaceAll('-', '').slice(0, 20),
   storyId = prefix + '-story',
@@ -266,6 +267,18 @@ it.each([false, true])(
 it('never imports or serves fixtures in real mode, including incorrectly labelled cached payloads', async () => {
   await expect(loadCoverageFixtures()).rejects.toThrow('explicit non-production mock mode');
   config.MOCK_MODE = true;
+  await loadCoverageFixtures();
+  await db.article.updateMany({
+    where: {
+      id: {
+        in: coverageFixture.coverage.outlets.flatMap((outlet) =>
+          outlet.headlines.map((row) => row.articleId),
+        ),
+      },
+    },
+    data: { storyId: otherStory },
+  });
+  await db.storyMerge.create({ data: { id: 'fixture-coverage-story', canonicalId: otherStory } });
   await loadCoverageFixtures();
   const sample = await storyCoverage('fixture-coverage-story');
   expect(sample.articleCount).toBe(4);

@@ -1,12 +1,14 @@
 # Autonomous night run
 
+The10:40 Europe/Tallinn (08:40UTC) news job subsequently succeeded: the earlier partial upstream timeouts recovered. The final real audit passed378/378; a genuine three-outlet Estonian cluster returned two exact, directly matching source quotations in55ms. The broad11-outlet counterexample safely returned insufficient source text with0 old quotations retained.
+
 Updated: 4 December 2026, Europe/Tallinn. Branch: codex/night-run.
 
-## Current work — Phase2.4 headline-cohesion follow-up
+## Current checkpoint — Phase2.4 backend complete
 
-Initial SQLite129/6, PostgreSQL129/6, device68/65 files, type/build/format and real audit378/378 passed. A live-data spot-check nevertheless exposed a quality gap: one upstream story cluster had11 outlets but mixed different developments through background context. Preserve the initial audit/checks as \*-initial evidence. Contract/fixtures now specify rss-mmr-2 before code: only the latest article and direct headline matches can contribute quotations; otherwise explicitly report insufficient source text. Cache algorithm version changes prevent replay of the older selection. English fixture headlines share a clear event; ET/RU exact quotation tests remain separate. This does not claim semantic understanding or source verification. Requalify tests/audit before the item commit.
+Contract23/exact fixtures first (319cfc9/2ff3ac9), then two source-linked TF-IDF/MMR summary routes, bounded fair sampling, exact current-quote/hash/origin/curation cache guards and generation-fenced agent7.2.9 transport. Final SQLite135/6 files and PostgreSQL135/6 passed; device68/65 checked files passed. Type/build/format passed;240 localized errors,47 flags and319 syntax/argv-qualified curl examples. Compiled real audit378/378 across319 operations passed with0 HTTP500/schema failures. [Item report](backend/V23_SUMMARY_NOTES.md), [complete audit table](backend/verification/audit-phase2-summary.md), [checks](backend/verification/v23-checks.json).
 
-The08:30 news job recorded partial upstream failures:15 feeds succeeded and7 failed; new ERR/Postimees/Delfi/DW articles were ingested. Source details and the live cluster check are in backend/verification/v23-feed-inspection.json. Investigate/reverify these alongside the next official-source step; cached real data remains available. No complete Phase2 gate or universal feed-health success is claimed.
+No generated prose, provider/model, new key, migration, UI or delivery. Every selected sentence retains its source id/link/language and exact offsets; insufficient outlets/text stays explicitly unavailable. Lexical cross-language repetition/abbreviation limits are disclosed. Broader tests fixed owned mock-row/alias restoration and initialization order; malformed language metadata is safe; briefing counts no longer claim independence. A temporary PostgreSQL cleanup EBUSY was fixed/requalified without touching rejected targets. Main real jobs stayed enabled; temporary audit jobs/outbound delivery were off. Direct headline cohesion (rss-mmr-2) rejects the live broad-cluster counterexample; selected/anchor hashes prevent stale replay. At10:30 Europe/Tallinn (08:30UTC), news ingestion had15 feed successes and7 upstream failures, with new articles still arriving; inspect these during the next source checks. Next is Phase2.5 official-source verification, contract/mocks first. Full Phase2 gate and the six-hour Phase11 soak remain pending in order.
 
 ## Current checkpoint — Phase2.3 backend complete
 
@@ -128,7 +130,7 @@ Phase1 item2 is committed as f7f25d4. In item3, ordinary RSS repeats between fet
 
 - Incident completion: done, fully qualified at b3771c2; report/evidence committed as559bbc2.
 - Phase1 foundations: all nine items done; interrupted-job follow-up complete; full SQLite/PostgreSQL/E2E/real-audit phase gate passed.
-- Phase2: items1-3 complete; item4 headline-cohesion follow-up under qualification. Items5-7/full phase gate follow; native Argos acceptance and hosted speech permission remain pending.
+- Phase2: items1-4 backend complete (Argos native acceptance pending after storage recovery; hosted narration permission absent). Items5-7 and the full phase gate follow.
 - Phases3-10: pending in the requested order.
 - Phase 11: pending after features, including the actual six-hour soak, broader performance/security/restore checks and documentation.
 - Backlog: pending after all phases. No speculative completion claims or placeholder implementations.

@@ -1,0 +1,205 @@
+{
+  "capturedAt": "2026-12-04T08:31:54.007Z",
+  "feeds": [
+    {
+      "id": "err-en",
+      "status": "success",
+      "startedAt": "2026-12-04T08:30:00.930Z",
+      "finishedAt": "2026-12-04T08:30:03.738Z",
+      "createdCount": 1,
+      "error": null
+    },
+    {
+      "id": "err-et",
+      "status": "success",
+      "startedAt": "2026-12-04T08:30:00.935Z",
+      "finishedAt": "2026-12-04T08:30:03.733Z",
+      "createdCount": 2,
+      "error": null
+    },
+    {
+      "id": "postimees",
+      "status": "success",
+      "startedAt": "2026-12-04T08:30:00.941Z",
+      "finishedAt": "2026-12-04T08:30:03.684Z",
+      "createdCount": 2,
+      "error": null
+    },
+    {
+      "id": "delfi",
+      "status": "success",
+      "startedAt": "2026-12-04T08:30:00.945Z",
+      "finishedAt": "2026-12-04T08:30:04.599Z",
+      "createdCount": 1,
+      "error": null
+    },
+    {
+      "id": "bbc",
+      "status": "success",
+      "startedAt": "2026-12-04T08:30:00.951Z",
+      "finishedAt": "2026-12-04T08:30:04.277Z",
+      "createdCount": 0,
+      "error": null
+    },
+    {
+      "id": "guardian",
+      "status": "success",
+      "startedAt": "2026-12-04T08:30:00.956Z",
+      "finishedAt": "2026-12-04T08:30:03.882Z",
+      "createdCount": 0,
+      "error": null
+    },
+    {
+      "id": "aljazeera",
+      "status": "success",
+      "startedAt": "2026-12-04T08:30:00.961Z",
+      "finishedAt": "2026-12-04T08:30:04.528Z",
+      "createdCount": 0,
+      "error": null
+    },
+    {
+      "id": "dw",
+      "status": "success",
+      "startedAt": "2026-12-04T08:30:00.966Z",
+      "finishedAt": "2026-12-04T08:30:04.580Z",
+      "createdCount": 1,
+      "error": null
+    },
+    {
+      "id": "france24",
+      "status": "success",
+      "startedAt": "2026-12-04T08:30:00.975Z",
+      "finishedAt": "2026-12-04T08:30:04.533Z",
+      "createdCount": 0,
+      "error": null
+    },
+    {
+      "id": "npr",
+      "status": "success",
+      "startedAt": "2026-12-04T08:30:00.980Z",
+      "finishedAt": "2026-12-04T08:30:04.559Z",
+      "createdCount": 0,
+      "error": null
+    },
+    {
+      "id": "ars",
+      "status": "success",
+      "startedAt": "2026-12-04T08:30:00.989Z",
+      "finishedAt": "2026-12-04T08:30:04.542Z",
+      "createdCount": 0,
+      "error": null
+    },
+    {
+      "id": "verge",
+      "status": "success",
+      "startedAt": "2026-12-04T08:30:00.995Z",
+      "finishedAt": "2026-12-04T08:30:04.585Z",
+      "createdCount": 0,
+      "error": null
+    },
+    {
+      "id": "bbc-business",
+      "status": "success",
+      "startedAt": "2026-12-04T08:30:01.000Z",
+      "finishedAt": "2026-12-04T08:30:04.565Z",
+      "createdCount": 0,
+      "error": null
+    },
+    {
+      "id": "the-hindu",
+      "status": "success",
+      "startedAt": "2026-12-04T08:30:01.006Z",
+      "finishedAt": "2026-12-04T08:30:04.595Z",
+      "createdCount": 0,
+      "error": null
+    },
+    {
+      "id": "cna",
+      "status": "success",
+      "startedAt": "2026-12-04T08:30:01.012Z",
+      "finishedAt": "2026-12-04T08:30:04.575Z",
+      "createdCount": 0,
+      "error": null
+    },
+    {
+      "id": "allafrica",
+      "status": "failed",
+      "startedAt": "2026-12-04T08:30:01.021Z",
+      "finishedAt": "2026-12-04T08:30:25.851Z",
+      "createdCount": 0,
+      "error": "Upstream allafrica.com failed"
+    },
+    {
+      "id": "buenosaires",
+      "status": "failed",
+      "startedAt": "2026-12-04T08:30:01.026Z",
+      "finishedAt": "2026-12-04T08:30:25.908Z",
+      "createdCount": 0,
+      "error": "Upstream www.batimes.com.ar failed"
+    },
+    {
+      "id": "abc-australia",
+      "status": "failed",
+      "startedAt": "2026-12-04T08:30:01.031Z",
+      "finishedAt": "2026-12-04T08:30:25.913Z",
+      "createdCount": 0,
+      "error": "Upstream www.abc.net.au failed"
+    },
+    {
+      "id": "mercopress",
+      "status": "failed",
+      "startedAt": "2026-12-04T08:30:01.037Z",
+      "finishedAt": "2026-12-04T08:30:25.944Z",
+      "createdCount": 0,
+      "error": "Upstream en.mercopress.com failed"
+    },
+    {
+      "id": "err-ru",
+      "status": "failed",
+      "startedAt": "2026-12-04T08:30:01.042Z",
+      "finishedAt": "2026-12-04T08:30:25.949Z",
+      "createdCount": 0,
+      "error": "Upstream rus.err.ee failed"
+    },
+    {
+      "id": "postimees-ru",
+      "status": "failed",
+      "startedAt": "2026-12-04T08:30:01.048Z",
+      "finishedAt": "2026-12-04T08:30:25.955Z",
+      "createdCount": 0,
+      "error": "Upstream rus.postimees.ee failed"
+    },
+    {
+      "id": "delfi-ru",
+      "status": "failed",
+      "startedAt": "2026-12-04T08:30:01.054Z",
+      "finishedAt": "2026-12-04T08:30:25.960Z",
+      "createdCount": 0,
+      "error": "Upstream api.delfi.ee failed"
+    }
+  ],
+  "story": {
+    "id": "cmx8pe760013aighgi77d1r7l",
+    "title": "US State Department’s top lawyer Brock Dahl resigns amid wave of exits"
+  },
+  "selected": [
+    {
+      "id": "cmx5y307f0c4nig4g3adrrq6e",
+      "title": "Rubio warns against widening Ukraine war as Poland seeks missile shootdowns at NATO",
+      "sourceId": "the-hindu",
+      "publishedAt": "2026-12-02T09:47:35.000Z"
+    },
+    {
+      "id": "cmx7xa75c00lwigskt75hy8hx",
+      "title": "Marco Rubio says Russia-Ukraine war could spill into other countries",
+      "sourceId": "npr",
+      "publishedAt": "2026-12-03T11:44:42.000Z"
+    },
+    {
+      "id": "cmx7xa7fr00q4igskjdgqws0x",
+      "title": "Russian strike on Kyiv shopping centre kills four",
+      "sourceId": "abc-australia",
+      "publishedAt": "2026-12-03T13:30:09.000Z"
+    }
+  ]
+}

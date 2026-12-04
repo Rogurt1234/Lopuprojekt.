@@ -1,5 +1,7 @@
 # Hommik wall display
 
+Agent7.2.9 adds the authenticated own-device POST /api/v1/devices/:id/story-summary proxy with captured X-Hommik-Generation. It remains online-only; late success/errors cannot expose or purge a later pairing. Existing protected comparison transport tests cover both coverage and sentence-selection routes. No UI, hardware operation or public account/news bypass is added.
+
 Agent7.2.8 adds the authenticated own-device POST /api/v1/devices/:id/coverage proxy. The caller must supply the generation captured when the view was composed. Replies are online-only and cannot expose or purge a later pairing. It adds no UI, public-news bypass, hardware command or automatic interaction.
 
 Agent 7.2.0 adds owner-consented operational diagnostics. The cloud owner grants a 5–20minute session; an administrator may then request one snapshot. The agent polls only online, keeps at most 200 structured in-memory events and uploads no raw journals, arbitrary error text, personal content, URLs or screenshots. Upload retries preserve the same snapshot; expiry/revocation and ownership generations are enforced by the backend. `agentVersion` in heartbeats identifies this capability independently of the renderer version. A disabled owner clears private caches but retains the physical device credential for later recovery. Private broadcasts are checked against the online active list before local SSE replay and expire locally. No new Pi commands or hardware controls are introduced.

@@ -6,30 +6,17 @@ import { logger } from '../../logger.js';
 import { coverageCache } from '../../api/coverage-types.js';
 import type { FeatureSubject } from '../../api/feature-types.js';
 import { singleFlight } from '../cache.js';
-import { visibleStoryWhere, visibleArticleWhere } from '../admin/curation.js';
+import { visibleArticleWhere } from '../admin/curation.js';
+import { visibleStoredStoryId, visibleStoryArticleIds } from '../story-data.js';
 import { assertCoverage, coverageOrigin } from './policy.js';
 import { buildCoverage } from './rank.js';
 async function story(id: string) {
-  const alias = await db.storyMerge.findUnique({ where: { id } }),
-    row = await db.story.findFirst({
-      where: { id: alias?.canonicalId ?? id, ...visibleStoryWhere() },
-      select: { id: true },
-    });
-  if (
-    !row ||
-    !(await db.article.count({
-      where: { storyId: row.id, origin: coverageOrigin(), ...visibleArticleWhere() },
-    }))
-  )
-    throw new AppError(404, 'COVERAGE_NOT_FOUND', 'Story coverage not found.');
-  return row.id;
+  const canonical = await visibleStoredStoryId(id, coverageOrigin());
+  if (!canonical) throw new AppError(404, 'COVERAGE_NOT_FOUND', 'Story coverage not found.');
+  return canonical;
 }
 async function visibleIds(storyId: string, ids: string[]) {
-  return (
-    (await db.article.count({
-      where: { id: { in: ids }, storyId, origin: coverageOrigin(), ...visibleArticleWhere() },
-    })) === ids.length
-  );
+  return visibleStoryArticleIds(storyId, coverageOrigin(), ids);
 }
 export async function storyCoverage(id: string, subject?: FeatureSubject) {
   await assertCoverage(subject);

@@ -1,0 +1,108 @@
+{
+  "capturedAt": "2026-12-04T08:42:39.931Z",
+  "contract": 23,
+  "export": {
+    "version": 19,
+    "groups": 57
+  },
+  "digest": 10,
+  "agent": "7.2.9",
+  "focused": {
+    "sqlite": {
+      "passed": 135,
+      "files": 6,
+      "log": "v23-cohesion-sqlite-first.log"
+    },
+    "postgresql": {
+      "passed": 135,
+      "files": 6,
+      "log": "v23-cohesion-postgres.log"
+    }
+  },
+  "device": {
+    "passed": 68,
+    "checkedFiles": 65,
+    "hardwareCommands": false
+  },
+  "typecheck": true,
+  "build": true,
+  "format": true,
+  "localizedErrors": 240,
+  "flags": 47,
+  "curl": {
+    "operations": 319,
+    "syntax": true,
+    "argv": true,
+    "networkRequests": 0
+  },
+  "audit": {
+    "passed": 378,
+    "failed": 0,
+    "operations": 319,
+    "http500": 0
+  },
+  "frontend": {
+    "files": 162,
+    "acceptedSha256": "9b762b5e9a1fc0a1cef92b673d197fbb8f3365f65c28b551d11033a823f00b03",
+    "matchesAcceptedSnapshot": true,
+    "changed": []
+  },
+  "realSummary": {
+    "storyId": "cmx8q4aby00dqigz09mtp7sx1",
+    "algorithm": "rss-mmr-2",
+    "available": true,
+    "reason": null,
+    "outletCount": 3,
+    "selectedOutlets": 2,
+    "sentences": [
+      {
+        "articleId": "cmx7xa57j008migsk55y9sbt5",
+        "sourceId": "err-et",
+        "language": "et",
+        "start": 0,
+        "end": 267,
+        "exactStoredSubstring": true,
+        "directHeadlineWitness": true
+      },
+      {
+        "articleId": "cmx8q3t6i00czigz049sn63nl",
+        "sourceId": "delfi",
+        "language": "et",
+        "start": 0,
+        "end": 278,
+        "exactStoredSubstring": true,
+        "directHeadlineWitness": true
+      }
+    ]
+  },
+  "algorithm": "rss-mmr-2",
+  "cohesionProbe": {
+    "capturedAt": "2026-12-04T08:36:50.367Z",
+    "storyId": "cmx8pe760013aighgi77d1r7l",
+    "previousTitle": "US State Department’s top lawyer Brock Dahl resigns amid wave of exits",
+    "currentTitle": "US State Department’s top lawyer Brock Dahl resigns amid wave of exits",
+    "algorithm": "rss-mmr-2",
+    "available": false,
+    "reason": "INSUFFICIENT_SOURCE_TEXT",
+    "outletCount": 11,
+    "candidateOutlets": 1,
+    "selected": [],
+    "previousQuoteIdsRetained": 0
+  },
+  "findingsFixed": [
+    "Live broad-cluster counterexample now requires direct headline cohesion and fails closed",
+    "Selected sources plus the latest headline anchor are current-content snapshots",
+    "Explicit mock reloads restore their owned fixture cluster assignments and aliases",
+    "Complete mock initialization seeds dedicated examples after ordinary ranking",
+    "Malformed source-language prototype keys are treated as unknown",
+    "Legacy briefing reports distinct outlets without claiming independence",
+    "Temporary PostgreSQL cleanup retries transient Windows EBUSY only inside its fresh owned data directory"
+  ],
+  "limitations": [
+    "Lexical MMR does not verify claims or remove every cross-language paraphrase",
+    "Unusual abbreviations and unsupported tokenisation can reduce available complete source sentences",
+    "A cluster needs3 outlets and usable non-redundant text from2; otherwise availability is explicitly false",
+    "Candidate caps are explicit and preserve outlet counts",
+    "The full Phase2 suite/E2E gate follows items5-7"
+  ]
+}

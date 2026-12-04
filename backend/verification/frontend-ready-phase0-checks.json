@@ -1,0 +1,56 @@
+{
+  "checkedAt": "2026-12-04T12:30:22.969Z",
+  "branch": "codex/frontend-ready",
+  "source": "71f2f38",
+  "initialCleanCommit": "79319d599acf3ea7892fdcde0bc30c437c80dfcd",
+  "setup": {
+    "initialDependenciesAbsent": true,
+    "initialDatabaseAbsent": true,
+    "initialEnvironmentAbsent": true,
+    "passed": true
+  },
+  "runtime": {
+    "api": "http://127.0.0.1:3331",
+    "forecast": "http://127.0.0.1:8031",
+    "real": true,
+    "jobs": true,
+    "frontend": "uncommitted source absent from clean checkout; skipped explicitly"
+  },
+  "tests": {
+    "backend": {
+      "passed": 1426,
+      "skipped": 2,
+      "filesPassed": 126,
+      "filesSkipped": 1
+    },
+    "auditRegression": {
+      "passed": 3
+    },
+    "ops": {
+      "passed": 14
+    }
+  },
+  "audit": {
+    "initial": {
+      "passed": 365,
+      "total": 381
+    },
+    "final": {
+      "passed": 382,
+      "total": 382
+    },
+    "unexpectedStatusesAccepted": 0
+  },
+  "diagnosticWindow": {
+    "from": "2026-12-04T12:25:22.345Z",
+    "to": "2026-12-04T12:30:21.001Z",
+    "samples": 120,
+    "pids": [
+      27704
+    ],
+    "unready": 0,
+    "samplesWithOperationsOver5s": 0,
+    "scope": "rolling five-minute operation metadata observation, not the requested later six-hour soak",
+    "oldIncidentRootCause": "unproven"
+  }
+}

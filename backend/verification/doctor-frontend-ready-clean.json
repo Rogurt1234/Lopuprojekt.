@@ -1,0 +1,497 @@
+{
+  "checkedAt": "2026-12-04T12:15:29.705Z",
+  "rows": [
+    {
+      "check": "Node",
+      "status": "ok",
+      "detail": "v24.21.0",
+      "fix": "Install Node >=20.19"
+    },
+    {
+      "check": "Required environment",
+      "status": "ok",
+      "detail": "DATABASE_URL/default; SESSION_SECRET >=32 characters",
+      "fix": "—"
+    },
+    {
+      "check": "Free disk",
+      "status": "ok",
+      "detail": "8.39 GiB",
+      "fix": "Free 2 GiB before bulk GTFS import; retain the main database"
+    },
+    {
+      "check": "Database + migration checksums",
+      "status": "ok",
+      "detail": "ok",
+      "fix": "npm run db:migrate; check DATABASE_URL and disk space"
+    },
+    {
+      "check": "Schema structure",
+      "status": "ok",
+      "detail": "Every Prisma model/table column is readable",
+      "fix": "—"
+    },
+    {
+      "check": "Migration indexes",
+      "status": "ok",
+      "detail": "182 migration-defined indexes present",
+      "fix": "Inspect schema drift; apply a corrective migration without resetting user data"
+    },
+    {
+      "check": "Forecast Python",
+      "status": "ok",
+      "detail": "Python 3.12.16",
+      "fix": "npm run setup from the repository root"
+    },
+    {
+      "check": "Dependency versions",
+      "status": "ok",
+      "detail": "Installed production dependencies satisfy package.json",
+      "fix": "npm install in backend, then npm run db:generate"
+    },
+    {
+      "check": "Backend port 3331",
+      "status": "ok",
+      "detail": "Listening",
+      "fix": "Run npm run dev:all from the repository root"
+    },
+    {
+      "check": "Frontend proxy",
+      "status": "warn",
+      "detail": "Frontend package is not checked out; API-only development",
+      "fix": "Have its owner check out the frontend when needed"
+    },
+    {
+      "check": "Feature tartunlp-tts",
+      "status": "warn",
+      "detail": "disabled",
+      "fix": "Optional: set TARTU_TTS_USE_APPROVED"
+    },
+    {
+      "check": "Feature tartunlp-translation",
+      "status": "ok",
+      "detail": "enabled",
+      "fix": "—"
+    },
+    {
+      "check": "Feature argos-translation",
+      "status": "warn",
+      "detail": "disabled",
+      "fix": "Optional: set TRANSLATION_LOCAL_URL, TRANSLATION_SERVICE_TOKEN"
+    },
+    {
+      "check": "Feature forecast",
+      "status": "ok",
+      "detail": "enabled",
+      "fix": "—"
+    },
+    {
+      "check": "Feature finnhub",
+      "status": "warn",
+      "detail": "disabled",
+      "fix": "Optional: set FINNHUB_KEY"
+    },
+    {
+      "check": "Feature alpha-vantage",
+      "status": "warn",
+      "detail": "disabled",
+      "fix": "Optional: set ALPHAVANTAGE_KEY"
+    },
+    {
+      "check": "Feature twelve-data",
+      "status": "warn",
+      "detail": "disabled",
+      "fix": "Optional: set TWELVE_DATA_KEY, TWELVE_DATA_EXTERNAL_DISPLAY_APPROVED"
+    },
+    {
+      "check": "Feature firms",
+      "status": "warn",
+      "detail": "disabled",
+      "fix": "Optional: set FIRMS_MAP_KEY"
+    },
+    {
+      "check": "Feature ais",
+      "status": "warn",
+      "detail": "disabled",
+      "fix": "Optional: set AISSTREAM_KEY"
+    },
+    {
+      "check": "Feature opensky",
+      "status": "warn",
+      "detail": "disabled",
+      "fix": "Optional: set OPENSKY_LICENSED"
+    },
+    {
+      "check": "Feature entsoe",
+      "status": "warn",
+      "detail": "disabled",
+      "fix": "Optional: set ENTSOE_TOKEN"
+    },
+    {
+      "check": "Feature fingrid",
+      "status": "warn",
+      "detail": "disabled",
+      "fix": "Optional: set FINGRID_API_KEY"
+    },
+    {
+      "check": "Feature email",
+      "status": "warn",
+      "detail": "disabled",
+      "fix": "Optional: set SMTP_HOST, SMTP_FROM"
+    },
+    {
+      "check": "Feature web-push",
+      "status": "warn",
+      "detail": "disabled",
+      "fix": "Optional: set VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, VAPID_SUBJECT"
+    },
+    {
+      "check": "Feature smart-home",
+      "status": "ok",
+      "detail": "enabled",
+      "fix": "—"
+    },
+    {
+      "check": "Feature google-calendar",
+      "status": "warn",
+      "detail": "disabled",
+      "fix": "Optional: set GOOGLE_CALENDAR_CLIENT_ID, GOOGLE_CALENDAR_CLIENT_SECRET"
+    },
+    {
+      "check": "Feature outlook-calendar",
+      "status": "warn",
+      "detail": "disabled",
+      "fix": "Optional: set OUTLOOK_CLIENT_ID, OUTLOOK_CLIENT_SECRET"
+    },
+    {
+      "check": "Source RSS official-health",
+      "status": "warn",
+      "detail": "Unreachable within 8s",
+      "fix": "Check provider/network; API must remain available"
+    },
+    {
+      "check": "Source RSS delfi-ru",
+      "status": "warn",
+      "detail": "Unreachable within 8s",
+      "fix": "Check provider/network; API must remain available"
+    },
+    {
+      "check": "Source RSS the-hindu",
+      "status": "warn",
+      "detail": "Unreachable within 8s",
+      "fix": "Check provider/network; API must remain available"
+    },
+    {
+      "check": "Source RSS cna",
+      "status": "warn",
+      "detail": "Unreachable within 8s",
+      "fix": "Check provider/network; API must remain available"
+    },
+    {
+      "check": "Source RSS buenosaires",
+      "status": "warn",
+      "detail": "Unreachable within 8s",
+      "fix": "Check provider/network; API must remain available"
+    },
+    {
+      "check": "Source RSS abc-australia",
+      "status": "warn",
+      "detail": "Unreachable within 8s",
+      "fix": "Check provider/network; API must remain available"
+    },
+    {
+      "check": "Source RSS err-en",
+      "status": "warn",
+      "detail": "Unreachable within 8s",
+      "fix": "Check provider/network; API must remain available"
+    },
+    {
+      "check": "Source RSS postimees-ru",
+      "status": "ok",
+      "detail": "HTTP 206",
+      "fix": "—"
+    },
+    {
+      "check": "Source RSS err-et",
+      "status": "ok",
+      "detail": "HTTP 200",
+      "fix": "—"
+    },
+    {
+      "check": "Source RSS delfi",
+      "status": "warn",
+      "detail": "Unreachable within 8s",
+      "fix": "Check provider/network; API must remain available"
+    },
+    {
+      "check": "Source RSS bbc",
+      "status": "warn",
+      "detail": "Unreachable within 8s",
+      "fix": "Check provider/network; API must remain available"
+    },
+    {
+      "check": "Source RSS err-ru",
+      "status": "ok",
+      "detail": "HTTP 206",
+      "fix": "—"
+    },
+    {
+      "check": "Source RSS aljazeera",
+      "status": "warn",
+      "detail": "Unreachable within 8s",
+      "fix": "Check provider/network; API must remain available"
+    },
+    {
+      "check": "Source RSS dw",
+      "status": "warn",
+      "detail": "Unreachable within 8s",
+      "fix": "Check provider/network; API must remain available"
+    },
+    {
+      "check": "Source RSS france24",
+      "status": "warn",
+      "detail": "Unreachable within 8s",
+      "fix": "Check provider/network; API must remain available"
+    },
+    {
+      "check": "Source RSS npr",
+      "status": "warn",
+      "detail": "Unreachable within 8s",
+      "fix": "Check provider/network; API must remain available"
+    },
+    {
+      "check": "Source RSS ars",
+      "status": "warn",
+      "detail": "Unreachable within 8s",
+      "fix": "Check provider/network; API must remain available"
+    },
+    {
+      "check": "Source RSS verge",
+      "status": "warn",
+      "detail": "Unreachable within 8s",
+      "fix": "Check provider/network; API must remain available"
+    },
+    {
+      "check": "Source RSS bbc-business",
+      "status": "warn",
+      "detail": "Unreachable within 8s",
+      "fix": "Check provider/network; API must remain available"
+    },
+    {
+      "check": "Source weather",
+      "status": "warn",
+      "detail": "Unreachable within 8s",
+      "fix": "Check provider/network; API must remain available"
+    },
+    {
+      "check": "Source RSS postimees",
+      "status": "ok",
+      "detail": "HTTP 206",
+      "fix": "—"
+    },
+    {
+      "check": "Source RSS guardian",
+      "status": "ok",
+      "detail": "HTTP 206",
+      "fix": "—"
+    },
+    {
+      "check": "Source USGS",
+      "status": "warn",
+      "detail": "Unreachable within 8s",
+      "fix": "Check provider/network; API must remain available"
+    },
+    {
+      "check": "Source electricity",
+      "status": "ok",
+      "detail": "HTTP 200",
+      "fix": "—"
+    },
+    {
+      "check": "Source currency",
+      "status": "ok",
+      "detail": "HTTP 206",
+      "fix": "—"
+    },
+    {
+      "check": "Source RSS official-government",
+      "status": "ok",
+      "detail": "HTTP 200",
+      "fix": "—"
+    },
+    {
+      "check": "Source GDELT",
+      "status": "ok",
+      "detail": "HTTP 206",
+      "fix": "—"
+    },
+    {
+      "check": "Source RSS allafrica",
+      "status": "ok",
+      "detail": "HTTP 206",
+      "fix": "—"
+    },
+    {
+      "check": "Source RSS mercopress",
+      "status": "ok",
+      "detail": "HTTP 200",
+      "fix": "—"
+    },
+    {
+      "check": "Source Estonian warnings",
+      "status": "ok",
+      "detail": "HTTP 200",
+      "fix": "—"
+    },
+    {
+      "check": "Source EONET",
+      "status": "ok",
+      "detail": "HTTP 200",
+      "fix": "—"
+    },
+    {
+      "check": "Source GDACS",
+      "status": "ok",
+      "detail": "HTTP 200",
+      "fix": "—"
+    },
+    {
+      "check": "Source Meteoalarm",
+      "status": "ok",
+      "detail": "HTTP 200",
+      "fix": "—"
+    },
+    {
+      "check": "Source FIRMS documentation",
+      "status": "warn",
+      "detail": "Unreachable within 8s",
+      "fix": "Check provider/network; API must remain available"
+    },
+    {
+      "check": "Source AIS documentation",
+      "status": "warn",
+      "detail": "Unreachable within 8s",
+      "fix": "Check provider/network; API must remain available"
+    },
+    {
+      "check": "Source OpenSky terms",
+      "status": "warn",
+      "detail": "Unreachable within 8s",
+      "fix": "Check provider/network; API must remain available"
+    },
+    {
+      "check": "Source Baltic grid",
+      "status": "warn",
+      "detail": "Unreachable within 8s",
+      "fix": "Check provider/network; API must remain available"
+    },
+    {
+      "check": "Source Countries",
+      "status": "warn",
+      "detail": "Unreachable within 8s",
+      "fix": "Check provider/network; API must remain available"
+    },
+    {
+      "check": "Source World Bank",
+      "status": "warn",
+      "detail": "Unreachable within 8s",
+      "fix": "Check provider/network; API must remain available"
+    },
+    {
+      "check": "Source Statistics Estonia",
+      "status": "warn",
+      "detail": "Unreachable within 8s",
+      "fix": "Check provider/network; API must remain available"
+    },
+    {
+      "check": "Source Travel advisory",
+      "status": "warn",
+      "detail": "Unreachable within 8s",
+      "fix": "Check provider/network; API must remain available"
+    },
+    {
+      "check": "Source ECB",
+      "status": "warn",
+      "detail": "Unreachable within 8s",
+      "fix": "Check provider/network; API must remain available"
+    },
+    {
+      "check": "Source Fed",
+      "status": "warn",
+      "detail": "Unreachable within 8s",
+      "fix": "Check provider/network; API must remain available"
+    },
+    {
+      "check": "Source BoE",
+      "status": "warn",
+      "detail": "Unreachable within 8s",
+      "fix": "Check provider/network; API must remain available"
+    },
+    {
+      "check": "Source Eurostat",
+      "status": "warn",
+      "detail": "Unreachable within 8s",
+      "fix": "Check provider/network; API must remain available"
+    },
+    {
+      "check": "Source Manifold",
+      "status": "warn",
+      "detail": "Unreachable within 8s",
+      "fix": "Check provider/network; API must remain available"
+    },
+    {
+      "check": "Source Polymarket",
+      "status": "warn",
+      "detail": "Unreachable within 8s",
+      "fix": "Check provider/network; API must remain available"
+    },
+    {
+      "check": "Source National GTFS (range)",
+      "status": "warn",
+      "detail": "Unreachable within 8s",
+      "fix": "Check provider/network; API must remain available"
+    },
+    {
+      "check": "Source Radar",
+      "status": "warn",
+      "detail": "Unreachable within 8s",
+      "fix": "Check provider/network; API must remain available"
+    },
+    {
+      "check": "Source Air quality",
+      "status": "warn",
+      "detail": "Unreachable within 8s",
+      "fix": "Check provider/network; API must remain available"
+    },
+    {
+      "check": "Source Aurora",
+      "status": "warn",
+      "detail": "Unreachable within 8s",
+      "fix": "Check provider/network; API must remain available"
+    },
+    {
+      "check": "Source Forecast service",
+      "status": "ok",
+      "detail": "HTTP 200",
+      "fix": "—"
+    },
+    {
+      "check": "Source Tallinn transit",
+      "status": "ok",
+      "detail": "HTTP 200",
+      "fix": "—"
+    },
+    {
+      "check": "Source Roads",
+      "status": "ok",
+      "detail": "HTTP 206",
+      "fix": "—"
+    },
+    {
+      "check": "Source Airport",
+      "status": "ok",
+      "detail": "HTTP 200",
+      "fix": "—"
+    }
+  ]
+}

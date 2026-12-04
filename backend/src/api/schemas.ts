@@ -60,6 +60,7 @@ import {
 } from './energy-types.js';
 import { notificationSchema, sourceHealthSchema } from './v4-types.js';
 import { z } from 'zod';
+import { configurePresentationQueries } from '../middleware/presentation.js';
 import { panelSchema, topicSchema, categorySchema } from '../validation.js';
 const object = <T extends z.ZodRawShape>(shape: T) => z.object(shape).strict();
 const timestamp = z.iso.datetime({ offset: true }),
@@ -914,6 +915,7 @@ configurePreviewSchemas(endpoints);
 configureCatalogueSamples(endpoints);
 configureAggregateSchemas(endpoints);
 configureEmbeddedSchemas(endpoints);
+configurePresentationQueries(endpoints);
 export const contractMiddleware = createContractMiddleware(endpoints);
 export const openApiDocument = () =>
   createOpenApiDocument(endpoints, healthSchema, errorResponseSchema, streamSchemas);

@@ -7539,6 +7539,8 @@ export interface operations {
           | 'settings'
           | 'onboarding';
         from?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         to?: string;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
@@ -7555,7 +7557,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -8073,6 +8075,8 @@ export interface operations {
         action?: string;
         actorId?: string;
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @example 50 */
         limit: number;
         /**
@@ -8090,7 +8094,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -8468,6 +8472,8 @@ export interface operations {
     parameters: {
       query: {
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @example 50 */
         limit: number;
         /**
@@ -8485,7 +8491,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -8865,6 +8871,8 @@ export interface operations {
   postApiV1AdminBroadcasts: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -8915,7 +8923,7 @@ export interface operations {
       /** @description Success */
       201: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -9625,6 +9633,8 @@ export interface operations {
         cursor?: string;
         feedbackId?: string;
         kind?: 'category' | 'location';
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @example 50 */
         limit: number;
         /**
@@ -9642,7 +9652,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -10071,6 +10081,8 @@ export interface operations {
         cursor?: string;
         from?: string;
         kind?: 'category' | 'location';
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @example 20 */
         limit: number;
         to?: string;
@@ -10089,7 +10101,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -10540,6 +10552,8 @@ export interface operations {
   postApiV1AdminClassifiersRetrain: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -10570,7 +10584,7 @@ export interface operations {
       /** @description Success */
       202: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -10959,6 +10973,8 @@ export interface operations {
       query?: {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -10976,7 +10992,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -11565,6 +11581,8 @@ export interface operations {
     parameters: {
       query: {
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @example 50 */
         limit: number;
         /**
@@ -11582,7 +11600,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -11953,6 +11971,8 @@ export interface operations {
   putApiV1AdminCuratedStoriesByStoryId: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -11988,7 +12008,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -12680,6 +12700,8 @@ export interface operations {
         cursor?: string;
         /** @example 24 */
         hours: number;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         sourceId?: string;
@@ -12698,7 +12720,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -13240,6 +13262,8 @@ export interface operations {
     parameters: {
       query: {
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @example 50 */
         limit: number;
         /** @example open */
@@ -13259,7 +13283,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -13645,6 +13669,8 @@ export interface operations {
   postApiV1AdminDataQualityAlertsByIdAck: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -13668,7 +13694,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -14080,6 +14106,8 @@ export interface operations {
       query?: {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -14097,7 +14125,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -14489,6 +14517,8 @@ export interface operations {
     parameters: {
       query: {
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @example 50 */
         limit: number;
         /**
@@ -14506,7 +14536,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -14880,6 +14910,8 @@ export interface operations {
       query?: {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -14897,7 +14929,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -15285,6 +15317,8 @@ export interface operations {
   postApiV1AdminDeviceReleases: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -15326,7 +15360,7 @@ export interface operations {
       /** @description Success */
       201: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -15714,6 +15748,8 @@ export interface operations {
   patchApiV1AdminDeviceReleasesById: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -15741,7 +15777,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -16130,6 +16166,8 @@ export interface operations {
     parameters: {
       query?: {
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         limit?: number;
         online?: 'true' | 'false';
         ownerId?: string;
@@ -16149,7 +16187,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -16645,6 +16683,8 @@ export interface operations {
   getApiV1AdminDevicesById: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -16663,7 +16703,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -17282,6 +17322,8 @@ export interface operations {
       query?: {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -17302,7 +17344,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -17685,6 +17727,8 @@ export interface operations {
   postApiV1AdminDevicesByIdLogRequests: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -17714,7 +17758,7 @@ export interface operations {
       /** @description Success */
       202: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -18108,6 +18152,8 @@ export interface operations {
       query?: {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -18130,7 +18176,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -18579,6 +18625,8 @@ export interface operations {
     parameters: {
       query: {
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @example 20 */
         limit: number;
         status?: 'sending' | 'accepted' | 'failed' | 'suppressed' | 'bounced';
@@ -18598,7 +18646,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -18984,6 +19032,8 @@ export interface operations {
     parameters: {
       query: {
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @example 20 */
         limit: number;
         reason?: 'unsubscribe' | 'hard_bounce' | 'complaint';
@@ -19002,7 +19052,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -19681,6 +19731,8 @@ export interface operations {
     parameters: {
       query: {
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @example 20 */
         limit: number;
         status?: 'draft' | 'running' | 'paused' | 'completed';
@@ -19699,7 +19751,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -20187,6 +20239,8 @@ export interface operations {
   postApiV1AdminExperiments: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -20304,7 +20358,7 @@ export interface operations {
       /** @description Success */
       201: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -20868,6 +20922,8 @@ export interface operations {
   patchApiV1AdminExperimentsById: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -20900,7 +20956,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -21465,6 +21521,8 @@ export interface operations {
     parameters: {
       query?: {
         from?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         to?: string;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
@@ -21484,7 +21542,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -22192,6 +22250,8 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         environment?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         scopeId?: string;
@@ -22211,7 +22271,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -22596,6 +22656,8 @@ export interface operations {
   postApiV1AdminFeatureFlags: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -22633,7 +22695,7 @@ export interface operations {
       /** @description Success */
       201: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -23029,6 +23091,8 @@ export interface operations {
   putApiV1AdminFeatureFlagsById: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -23069,7 +23133,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -23774,6 +23838,8 @@ export interface operations {
       query?: {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -23791,7 +23857,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -24160,6 +24226,8 @@ export interface operations {
         deviceId?: string;
         /** @example example */
         key: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         orgId?: string;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
@@ -24177,7 +24245,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -24578,6 +24646,8 @@ export interface operations {
     parameters: {
       query: {
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @example 50 */
         limit: number;
         status?: 'open' | 'reviewed' | 'dismissed';
@@ -24596,7 +24666,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -25064,6 +25134,8 @@ export interface operations {
   patchApiV1AdminFeedbackById: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -25094,7 +25166,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -25592,6 +25664,8 @@ export interface operations {
   putApiV1AdminFeedbackByIdLabel: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -25660,7 +25734,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -26084,6 +26158,8 @@ export interface operations {
       query?: {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -26101,7 +26177,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -26552,6 +26628,8 @@ export interface operations {
         collection?: 'sources' | 'datasets' | 'models' | 'runs';
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -26569,7 +26647,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -27057,6 +27135,8 @@ export interface operations {
       query?: {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -27074,7 +27154,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -27466,6 +27546,8 @@ export interface operations {
     parameters: {
       query: {
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @example 50 */
         limit: number;
         /**
@@ -27483,7 +27565,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -27858,6 +27940,8 @@ export interface operations {
       query?: {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         limit?: number;
         name?: string;
         /** @description Cursor pagination. Canonical JSON representation only. */
@@ -27878,7 +27962,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -28240,6 +28324,8 @@ export interface operations {
   postApiV1AdminJobsByNameRuns: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -28263,7 +28349,7 @@ export interface operations {
       /** @description Success */
       202: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -28650,6 +28736,8 @@ export interface operations {
   postApiV1AdminReleases: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -28708,7 +28796,7 @@ export interface operations {
       /** @description Success */
       201: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -29131,6 +29219,8 @@ export interface operations {
   getApiV1AdminStatus: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -29146,7 +29236,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -29576,6 +29666,8 @@ export interface operations {
   postApiV1AdminTariffsComponents: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -29623,7 +29715,7 @@ export interface operations {
       /** @description Success */
       201: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -30059,6 +30151,8 @@ export interface operations {
   postApiV1AdminTariffsNetwork: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -30157,7 +30251,7 @@ export interface operations {
       /** @description Success */
       201: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -30704,6 +30798,8 @@ export interface operations {
     parameters: {
       query: {
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @example 50 */
         limit: number;
         search?: string;
@@ -30722,7 +30818,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -31096,6 +31192,8 @@ export interface operations {
   patchApiV1AdminUsersById: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -31128,7 +31226,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -31516,6 +31614,8 @@ export interface operations {
   postApiV1AnalyticsEvents: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -31597,7 +31697,7 @@ export interface operations {
       /** @description Success */
       202: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -31961,6 +32061,8 @@ export interface operations {
   postApiV1AuthForgot: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -31988,7 +32090,7 @@ export interface operations {
       /** @description Success */
       202: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -32329,6 +32431,8 @@ export interface operations {
   postApiV1AuthLogin: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -32359,7 +32463,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -33048,6 +33152,8 @@ export interface operations {
   getApiV1AuthMe: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -33063,7 +33169,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -33443,6 +33549,8 @@ export interface operations {
   postApiV1AuthRegister: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -33475,7 +33583,7 @@ export interface operations {
       /** @description Success */
       201: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -33855,6 +33963,8 @@ export interface operations {
   postApiV1AuthResendVerification: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -33882,7 +33992,7 @@ export interface operations {
       /** @description Success */
       202: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -34223,6 +34333,8 @@ export interface operations {
   postApiV1AuthReset: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -34251,7 +34363,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -34592,6 +34704,8 @@ export interface operations {
   postApiV1AuthVerifyEmail: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -34618,7 +34732,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -34998,6 +35112,8 @@ export interface operations {
   getApiV1BalticGrid: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -35013,7 +35129,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -35417,6 +35533,8 @@ export interface operations {
       query?: {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -35434,7 +35552,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -35834,6 +35952,8 @@ export interface operations {
       query?: {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -35851,7 +35971,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -36254,6 +36374,8 @@ export interface operations {
   getApiV1BalticShips: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -36269,7 +36391,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -36661,6 +36783,8 @@ export interface operations {
       query?: {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         language?: 'et' | 'en' | 'ru';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
@@ -36680,7 +36804,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -37065,6 +37189,8 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         date?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         language?: 'et' | 'en' | 'ru';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
@@ -37083,7 +37209,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -37489,6 +37615,8 @@ export interface operations {
         collection?: 'operators' | 'components';
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -37506,7 +37634,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -38132,6 +38260,8 @@ export interface operations {
       query?: {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -38149,7 +38279,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -38271,70 +38401,70 @@ export interface operations {
            *             "status": "unavailable",
            *             "error": {
            *               "code": "UPSTREAM_UNAVAILABLE",
-           *               "message": "No observation is available for this section."
+           *               "message": "Selle jaotise kohta pole andmeid."
            *             }
            *           },
            *           "weather": {
            *             "status": "unavailable",
            *             "error": {
            *               "code": "UPSTREAM_UNAVAILABLE",
-           *               "message": "No observation is available for this section."
+           *               "message": "Selle jaotise kohta pole andmeid."
            *             }
            *           },
            *           "electricity": {
            *             "status": "unavailable",
            *             "error": {
            *               "code": "UPSTREAM_UNAVAILABLE",
-           *               "message": "No observation is available for this section."
+           *               "message": "Selle jaotise kohta pole andmeid."
            *             }
            *           },
            *           "markets": {
            *             "status": "unavailable",
            *             "error": {
            *               "code": "UPSTREAM_UNAVAILABLE",
-           *               "message": "No observation is available for this section."
+           *               "message": "Selle jaotise kohta pole andmeid."
            *             }
            *           },
            *           "currency": {
            *             "status": "unavailable",
            *             "error": {
            *               "code": "UPSTREAM_UNAVAILABLE",
-           *               "message": "No observation is available for this section."
+           *               "message": "Selle jaotise kohta pole andmeid."
            *             }
            *           },
            *           "map": {
            *             "status": "unavailable",
            *             "error": {
            *               "code": "UPSTREAM_UNAVAILABLE",
-           *               "message": "No observation is available for this section."
+           *               "message": "Selle jaotise kohta pole andmeid."
            *             }
            *           },
            *           "baltic": {
            *             "status": "unavailable",
            *             "error": {
            *               "code": "UPSTREAM_UNAVAILABLE",
-           *               "message": "No observation is available for this section."
+           *               "message": "Selle jaotise kohta pole andmeid."
            *             }
            *           },
            *           "signals": {
            *             "status": "unavailable",
            *             "error": {
            *               "code": "UPSTREAM_UNAVAILABLE",
-           *               "message": "No observation is available for this section."
+           *               "message": "Selle jaotise kohta pole andmeid."
            *             }
            *           },
            *           "transport": {
            *             "status": "unavailable",
            *             "error": {
            *               "code": "UPSTREAM_UNAVAILABLE",
-           *               "message": "No observation is available for this section."
+           *               "message": "Selle jaotise kohta pole andmeid."
            *             }
            *           },
            *           "digest": {
            *             "status": "unavailable",
            *             "error": {
            *               "code": "UPSTREAM_UNAVAILABLE",
-           *               "message": "No observation is available for this section."
+           *               "message": "Selle jaotise kohta pole andmeid."
            *             }
            *           }
            *         },
@@ -40814,6 +40944,8 @@ export interface operations {
   getApiV1CatalogI18n: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         language?: 'et' | 'en' | 'ru';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
@@ -40830,7 +40962,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -40866,7 +40998,310 @@ export interface operations {
            *       },
            *       "data": {
            *         "language": "et",
-           *         "messages": {},
+           *         "messages": {
+           *           "status.online": "Võrgus",
+           *           "status.offline": "Võrguühendus puudub",
+           *           "status.stale": "Vananenud andmed",
+           *           "status.unavailable": "Pole saadaval",
+           *           "status.loading": "Laadimine",
+           *           "weather.unknown": "Teadmata",
+           *           "price.official": "Avaldatud hind",
+           *           "price.forecast": "Prognoos",
+           *           "price.final": "Lõpphind",
+           *           "price.uncertain": "Prognoos on ebakindel",
+           *           "price.day": "Päev",
+           *           "price.night": "Öö",
+           *           "energy.energy": "Energia",
+           *           "energy.sellerMargin": "Müüja marginaal",
+           *           "energy.network": "Võrgutasu",
+           *           "energy.renewable": "Taastuvenergia tasu",
+           *           "energy.supplySecurity": "Varustuskindluse tasu",
+           *           "energy.balancing": "Tasakaalustamisvõimsuse tasu",
+           *           "energy.excise": "Elektriaktsiis",
+           *           "energy.vat": "Käibemaks",
+           *           "energy.monthly": "Kuutasu",
+           *           "automation.AUTO": "Automaatne",
+           *           "automation.ON": "Sees",
+           *           "automation.OFF": "Väljas",
+           *           "automation.tentative": "Esialgne plaan",
+           *           "automation.manual": "Käsitsi juhtimine",
+           *           "transport.static": "Sõiduplaan",
+           *           "transport.realtime": "Reaalajas",
+           *           "transport.departures": "Väljumised",
+           *           "transport.arrivals": "Saabumised",
+           *           "transport.capacityUnavailable": "Kohtade saadavus teadmata",
+           *           "connector.normal": "Tavapärane",
+           *           "connector.reduced": "Piiratud",
+           *           "connector.outage": "Katkestus",
+           *           "alert.severity": "Tõsidus",
+           *           "alert.electricity": "Elektrihinna teavitus",
+           *           "alert.aurora": "Virmaliste Kp-teavitus",
+           *           "notification.read": "Loetud",
+           *           "notification.unread": "Lugemata",
+           *           "calendar.agenda": "Päevakava",
+           *           "calendar.allDay": "Kogu päev",
+           *           "data.noSample": "Näidis puudub",
+           *           "error.ACCOUNT_DISABLED": "Konto on peatatud.",
+           *           "error.ACTION_NOT_FOUND": "Andmeid ei leitud.",
+           *           "error.AGENT_UPDATE_REQUIRED": "Logide jagamiseks uuenda seadme tarkvara.",
+           *           "error.ALERT_LIMIT": "Andmed on muutunud; laadi need uuesti.",
+           *           "error.ANALYTICS_BATCH_CONFLICT": "Saadetise tunnust kasutati teise koondloenduse jaoks.",
+           *           "error.ANALYTICS_CAPACITY_BOUND": "Koondloendus ületab vastuse mahu piiri.",
+           *           "error.ANALYTICS_SCENE_INVALID": "Stseen ja funktsioon ei sobi kokku.",
+           *           "error.ANALYTICS_TIME_INVALID": "Kasutusloenduse sündmus peab olema hiljutine.",
+           *           "error.ARTICLE_NOT_FOUND": "Andmeid ei leitud.",
+           *           "error.AUTOMATION_BUSY": "Andmed on muutunud; laadi need uuesti.",
+           *           "error.AUTOMATION_DEADLINE_RANGE": "Kontrolli päringu andmeid.",
+           *           "error.AUTOMATION_ENTITY_IN_USE": "Andmed on muutunud; laadi need uuesti.",
+           *           "error.AUTOMATION_LIMIT": "Andmed on muutunud; laadi need uuesti.",
+           *           "error.AUTOMATION_NOT_FOUND": "Andmeid ei leitud.",
+           *           "error.AUTOMATION_OVERRIDE_EXPIRY": "Kontrolli päringu andmeid.",
+           *           "error.AUTOMATION_RUNTIME_LIMIT": "Kontrolli päringu andmeid.",
+           *           "error.AUTOMATION_SENSOR_INVALID": "Kontrolli päringu andmeid.",
+           *           "error.AUTOMATION_TARGET_IMMUTABLE": "Andmed on muutunud; laadi need uuesti.",
+           *           "error.BASEMAP_UNAVAILABLE": "Andmeallikas pole praegu saadaval.",
+           *           "error.BODY_TOO_LARGE": "Päringu sisu on liiga suur.",
+           *           "error.BRIEFING_SOURCES_CHANGED": "Andmeallikas pole praegu saadaval.",
+           *           "error.BROADCAST_NOT_FOUND": "Teadet ei leitud.",
+           *           "error.BROADCAST_TARGET_INVALID": "Vali olemasolevad seotud ekraanid.",
+           *           "error.CALENDAR_ALL_DAY_INVALID": "Kontrolli päringu andmeid.",
+           *           "error.CALENDAR_AUTH_RATE_LIMITED": "Liiga palju päringuid. Proovi hiljem uuesti.",
+           *           "error.CALENDAR_AUTH_REQUIRED": "Tekkis ootamatu viga.",
+           *           "error.CALENDAR_BUSY": "Andmed on muutunud; laadi need uuesti.",
+           *           "error.CALENDAR_CREATION_DISABLED": "Andmeallikas pole praegu saadaval.",
+           *           "error.CALENDAR_LIMIT": "Andmed on muutunud; laadi need uuesti.",
+           *           "error.CALENDAR_NOT_FOUND": "Andmeid ei leitud.",
+           *           "error.CALENDAR_OAUTH_STATE_INVALID": "Andmed on muutunud; laadi need uuesti.",
+           *           "error.CALENDAR_PROVIDER_INVALID": "Kontrolli päringu andmeid.",
+           *           "error.CALENDAR_PROVIDER_NOT_CONFIGURED": "Andmeallikas pole praegu saadaval.",
+           *           "error.CALENDAR_PROVIDER_UNAVAILABLE": "Tekkis ootamatu viga.",
+           *           "error.CALENDAR_READ_ONLY": "Selleks toiminguks puudub õigus.",
+           *           "error.CALENDAR_SOURCE_INVALID": "Tekkis ootamatu viga.",
+           *           "error.CALENDAR_TIMEZONE_UNSUPPORTED": "Tekkis ootamatu viga.",
+           *           "error.CALENDAR_TOO_COMPLEX": "Tekkis ootamatu viga.",
+           *           "error.CALENDAR_TOO_LARGE": "Tekkis ootamatu viga.",
+           *           "error.CITY_NOT_FOUND": "Tundmatu linn.",
+           *           "error.CLASSIFIER_BUSY": "Liigitusreeglite uuendamine on hõivatud.",
+           *           "error.CLASSIFIER_STATUS_UNAVAILABLE": "Liigitusreeglite andmed pole ajutiselt saadaval.",
+           *           "error.CONFLICT": "Andmed on muutunud; laadi need uuesti.",
+           *           "error.CONSENT_ALREADY_ACTIVE": "Selle seadme jaoks on kehtiv nõusolek juba olemas.",
+           *           "error.CONSUMPTION_REQUIRED": "Kontrolli päringu andmeid.",
+           *           "error.COUNTRY_NOT_FOUND": "Andmeid ei leitud.",
+           *           "error.COVERAGE_CAPACITY_BOUND": "Uudise kajastus ületab päringu mahu.",
+           *           "error.COVERAGE_NOT_FOUND": "Uudise kajastust ei leitud.",
+           *           "error.COVERAGE_SOURCES_CHANGED": "Uudise allikad muutusid. Proovi uuesti.",
+           *           "error.COVERAGE_UNAVAILABLE": "Uudise kajastus pole ajutiselt saadaval.",
+           *           "error.CURSOR_EXPIRED": "Kontrolli päringu andmeid.",
+           *           "error.DATA_QUALITY_REJECTED": "Allikas tagastas ebausutavad andmed.",
+           *           "error.DATABASE_UNAVAILABLE": "Andmeallikas pole praegu saadaval.",
+           *           "error.DEVICE_ALREADY_PAIRED": "Andmed on muutunud; laadi need uuesti.",
+           *           "error.DEVICE_AUTH_REQUIRED": "Palun logi sisse.",
+           *           "error.DEVICE_EXISTS": "Andmed on muutunud; laadi need uuesti.",
+           *           "error.DEVICE_HOUSEHOLD_REQUIRED": "Selleks toiminguks puudub õigus.",
+           *           "error.DEVICE_NOT_FOUND": "Andmeid ei leitud.",
+           *           "error.DEVICE_OFFLINE": "Seade pole praegu võrgus.",
+           *           "error.DEVICE_SCOPE_FORBIDDEN": "Selleks toiminguks puudub õigus.",
+           *           "error.DEVICE_TOKEN_INVALID": "Palun logi sisse.",
+           *           "error.DEVICE_UNPAIRED": "Seo ekraan esmalt oma kontoga.",
+           *           "error.DIAGNOSTIC_CONSENT_EXPIRED": "Logide jagamise nõusolek on aegunud või tühistatud.",
+           *           "error.DIAGNOSTIC_CONSENT_REQUIRED": "Logide jagamiseks on vaja seadme omaniku nõusolekut.",
+           *           "error.DIAGNOSTIC_CONSENT_USED": "Seda nõusolekut on juba kasutatud.",
+           *           "error.DISK_LOW": "Andmeallikas pole praegu saadaval.",
+           *           "error.DRAINING": "Andmeallikas pole praegu saadaval.",
+           *           "error.DUPLICATE_SYMBOL": "Kontrolli päringu andmeid.",
+           *           "error.EMAIL_BOUNCE_CONFLICT": "Veateate tunnust kasutati teise sündmuse jaoks.",
+           *           "error.EMAIL_BOUNCE_UNAUTHORIZED": "E-kirja veateate allkirja ei saanud kinnitada.",
+           *           "error.EMAIL_BOUNCES_NOT_CONFIGURED": "E-kirjade veateadete vastuvõtt pole seadistatud.",
+           *           "error.EMAIL_IN_USE": "Andmed on muutunud; laadi need uuesti.",
+           *           "error.EMAIL_LINK_INVALID": "E-kirja link on vigane või aegunud.",
+           *           "error.EMAIL_NOT_CONFIGURED": "Andmeallikas pole praegu saadaval.",
+           *           "error.EMAIL_VERIFICATION_REQUIRED": "Selleks toiminguks puudub õigus.",
+           *           "error.ENCRYPTION_NOT_CONFIGURED": "Ühenduste krüptimine pole seadistatud.",
+           *           "error.EVENT_ID_CONFLICT": "Kontrolli päringu andmeid.",
+           *           "error.EVENT_NOT_FOUND": "Andmeid ei leitud.",
+           *           "error.EVENT_TIME_INVALID": "Kontrolli päringu andmeid.",
+           *           "error.EXPERIMENT_CONFLICT": "Katse muutus või selle olek kattub teise katsega.",
+           *           "error.EXPERIMENT_NOT_FOUND": "Katset ei leitud.",
+           *           "error.EXPIRY_OUT_OF_RANGE": "Aegumisaeg peab jääma lubatud ajavahemikku.",
+           *           "error.EXPOSURE_REQUIRED": "Enne tegevuse loendamist peab katsevariant olema kuvatud.",
+           *           "error.FEATURE_DISABLED": "See funktsioon on praegu välja lülitatud.",
+           *           "error.FEATURE_FLAG_CONFLICT": "Selle sihtrühma ja keskkonna reegel on juba olemas.",
+           *           "error.FEATURE_FLAG_NOT_FOUND": "Funktsioonilülitit ei leitud.",
+           *           "error.FEATURE_FLAGS_UNAVAILABLE": "Funktsioonide seaded pole ajutiselt saadaval.",
+           *           "error.FEED_CHANGED": "Esitusloend muutus. Laadi uuesti.",
+           *           "error.FEED_REFRESH_FAILED": "Andmeallikas pole praegu saadaval.",
+           *           "error.FEEDBACK_CONTEXT_INVALID": "Tagasiside allikas või riik on tundmatu.",
+           *           "error.FEEDBACK_IDEMPOTENCY_CONFLICT": "Päringu tunnust on juba kasutatud teise teate jaoks.",
+           *           "error.FEEDBACK_ITEM_NOT_FOUND": "Teatatud kirjet ei leitud.",
+           *           "error.FEEDBACK_LABEL_UNSUPPORTED": "Parandus peab viitama teatatud loo artiklile.",
+           *           "error.FEEDBACK_NOT_FOUND": "Tagasisidet ei leitud.",
+           *           "error.FILTER_LIMIT": "Andmed on muutunud; laadi need uuesti.",
+           *           "error.FIXED_PRICE_REQUIRED": "Kontrolli päringu andmeid.",
+           *           "error.FLAG_CONTEXT_FORBIDDEN": "Organisatsiooni kontekst pole lubatud.",
+           *           "error.FLAG_CONTEXT_MISMATCH": "Seade ei kuulu valitud kontole.",
+           *           "error.FLAG_TARGET_NOT_FOUND": "Lüliti sihtkontot või seadet ei leitud.",
+           *           "error.FORBIDDEN": "Selleks toiminguks puudub õigus.",
+           *           "error.FORECAST_SERVICE_UNAVAILABLE": "Andmeallikas pole praegu saadaval.",
+           *           "error.FRAME_NOT_FOUND": "Andmeid ei leitud.",
+           *           "error.FX_UNAVAILABLE": "Tekkis ootamatu viga.",
+           *           "error.GUEST_SESSION_INVALID": "Kontrolli päringu andmeid.",
+           *           "error.HISTORY_UNAVAILABLE": "Tekkis ootamatu viga.",
+           *           "error.HOLDING_NOT_FOUND": "Andmeid ei leitud.",
+           *           "error.HOME_ACTION_EXPIRED": "Andmed on muutunud; laadi need uuesti.",
+           *           "error.HOME_ACTION_NOT_FOUND": "Andmeid ei leitud.",
+           *           "error.HOME_ACTION_PENDING": "Andmed on muutunud; laadi need uuesti.",
+           *           "error.HOME_AUTH_REJECTED": "Andmeallikas pole praegu saadaval.",
+           *           "error.HOME_CLAIM_EXPIRED": "Andmed on muutunud; laadi need uuesti.",
+           *           "error.HOME_CONNECT_BUSY": "Andmed on muutunud; laadi need uuesti.",
+           *           "error.HOME_CONTROL_BUSY": "Andmed on muutunud; laadi need uuesti.",
+           *           "error.HOME_CONTROL_UNSUPPORTED": "Kontrolli päringu andmeid.",
+           *           "error.HOME_DEVICE_REQUIRED": "Kontrolli päringu andmeid.",
+           *           "error.HOME_ENTITY_INVALID": "Kontrolli päringu andmeid.",
+           *           "error.HOME_FAILSAFE_REQUIRED": "Andmed on muutunud; laadi need uuesti.",
+           *           "error.HOME_HTTPS_REQUIRED": "Kontrolli päringu andmeid.",
+           *           "error.HOME_INTEGRATION_NOT_FOUND": "Andmeid ei leitud.",
+           *           "error.HOME_LAN_URL_REQUIRED": "Kontrolli päringu andmeid.",
+           *           "error.HOME_PROVIDER_UNAVAILABLE": "Andmeallikas pole praegu saadaval.",
+           *           "error.HOME_PUBLIC_URL_REQUIRED": "Kontrolli päringu andmeid.",
+           *           "error.HOME_RESULT_INVALID": "Kontrolli päringu andmeid.",
+           *           "error.HOME_STATE_UNAVAILABLE": "Andmed on muutunud; laadi need uuesti.",
+           *           "error.HOME_STATE_UNCONFIRMED": "Andmed on muutunud; laadi need uuesti.",
+           *           "error.HOME_TEMPERATURE_RANGE": "Kontrolli päringu andmeid.",
+           *           "error.HOME_TEMPERATURE_UNSUPPORTED": "Kontrolli päringu andmeid.",
+           *           "error.HOME_TOKEN_REQUIRED": "Kontrolli päringu andmeid.",
+           *           "error.HOME_TRANSPORT_INVALID": "Kontrolli päringu andmeid.",
+           *           "error.HOME_URL_INVALID": "Kontrolli päringu andmeid.",
+           *           "error.HOUSEHOLD_CONTENT_NOT_FOUND": "Andmeid ei leitud.",
+           *           "error.HOUSEHOLD_LIMIT": "Andmed on muutunud; laadi need uuesti.",
+           *           "error.HOUSEHOLD_MEMBER_NOT_FOUND": "Andmeid ei leitud.",
+           *           "error.HOUSEHOLD_MEMBER_REQUIRED": "Kontrolli päringu andmeid.",
+           *           "error.HOUSEHOLD_NOT_FOUND": "Andmeid ei leitud.",
+           *           "error.HOUSEHOLD_OWNER_REQUIRED": "Selleks toiminguks puudub õigus.",
+           *           "error.HOUSEHOLD_TRANSFER_REQUIRED": "Andmed on muutunud; laadi need uuesti.",
+           *           "error.IDEMPOTENCY_CONFLICT": "Andmed on muutunud; laadi need uuesti.",
+           *           "error.INSTRUMENT_NOT_FOUND": "Andmeid ei leitud.",
+           *           "error.INTEGRATION_SECRET_UNAVAILABLE": "Andmeallikas pole praegu saadaval.",
+           *           "error.INTERNAL_ERROR": "Tekkis ootamatu viga.",
+           *           "error.INVALID_CALENDAR_URL": "Kontrolli päringu andmeid.",
+           *           "error.INVALID_CITY": "Kontrolli päringu andmeid.",
+           *           "error.INVALID_CREDENTIALS": "E-post või parool on vale.",
+           *           "error.INVALID_CURSOR": "Kontrolli päringu andmeid.",
+           *           "error.INVALID_DATE": "Kontrolli päringu andmeid.",
+           *           "error.INVALID_FILTER": "Kontrolli päringu andmeid.",
+           *           "error.INVALID_INSTRUMENT": "Kontrolli päringu andmeid.",
+           *           "error.INVALID_INTERVAL": "Kontrolli päringu andmeid.",
+           *           "error.INVALID_JSON": "Päringu sisu peab olema korrektne JSON.",
+           *           "error.INVALID_NETWORK_FUSE": "Kontrolli päringu andmeid.",
+           *           "error.INVALID_NETWORK_PACKAGE": "Kontrolli päringu andmeid.",
+           *           "error.INVALID_PERIOD": "Kontrolli päringu andmeid.",
+           *           "error.INVALID_PREFERENCES": "Kontrolli päringu andmeid.",
+           *           "error.INVALID_RELEASE": "Kontrolli päringu andmeid.",
+           *           "error.INVALID_SOURCE": "Vali aktiivne uudisteallikas.",
+           *           "error.INVALID_TARIFF": "Kontrolli päringu andmeid.",
+           *           "error.INVALID_TILE": "Kontrolli päringu andmeid.",
+           *           "error.INVALID_TIME_RANGE": "Kontrolli päringu andmeid.",
+           *           "error.INVALID_UNIT": "Kontrolli päringu andmeid.",
+           *           "error.INVALID_VERSION": "Kontrolli päringu andmeid.",
+           *           "error.INVITE_EXPIRED": "Andmed on muutunud; laadi need uuesti.",
+           *           "error.INVITE_NOT_FOUND": "Andmeid ei leitud.",
+           *           "error.INVITE_PENDING": "Andmed on muutunud; laadi need uuesti.",
+           *           "error.INVITE_RATE_LIMITED": "Liiga palju päringuid. Proovi hiljem uuesti.",
+           *           "error.JOB_LEASE_LOST": "Andmeallikas pole praegu saadaval.",
+           *           "error.JOB_MANUAL_FORBIDDEN": "Seda tööd ei saa käsitsi käivitada.",
+           *           "error.LAST_ADMIN_REQUIRED": "Vähemalt üks kinnitatud administraator peab jääma aktiivseks.",
+           *           "error.LAYER_NOT_FOUND": "Andmeid ei leitud.",
+           *           "error.LINK_NOT_FOUND": "Andmeid ei leitud.",
+           *           "error.LOG_REQUEST_EXPIRED": "Logipäringu tähtaeg on möödunud.",
+           *           "error.LOG_REQUEST_NOT_FOUND": "Logipäringut ei leitud.",
+           *           "error.LOG_RESULT_CONFLICT": "Selle päringu tulemus on juba salvestatud.",
+           *           "error.MARKET_DEFERRED": "Liiga palju päringuid. Proovi hiljem uuesti.",
+           *           "error.MARKET_DISPLAY_LICENSE_REQUIRED": "Turuandmete kuvamiseks puudub litsents.",
+           *           "error.MARKET_KEY_REQUIRED": "Andmeallikas pole praegu saadaval.",
+           *           "error.MARKET_MAPPING_UNAVAILABLE": "Andmeallikas pole praegu saadaval.",
+           *           "error.MARKET_PROVIDER_DISABLED": "See turuandmete pakkuja pole lubatud.",
+           *           "error.MARKET_PROVIDER_UNAVAILABLE": "Andmeallikas pole praegu saadaval.",
+           *           "error.MARKET_SYMBOL_NOT_LICENSED": "Andmeallikas pole praegu saadaval.",
+           *           "error.MEDIA_NOT_FOUND": "Andmeid ei leitud.",
+           *           "error.METRICS_FORBIDDEN": "Selleks toiminguks puudub õigus.",
+           *           "error.NARRATION_NOT_FOUND": "Kõnefaili või selle allikaid ei leitud.",
+           *           "error.NARRATION_REFRESH_FAILED": "Mõne kõnefaili uuendamine ebaõnnestus.",
+           *           "error.NARRATION_UNAVAILABLE": "Ettelugemine pole saadaval.",
+           *           "error.NOT_CONFIGURED": "Andmeallikas pole praegu saadaval.",
+           *           "error.NOT_FOUND": "Andmeid ei leitud.",
+           *           "error.NOTIFICATION_NOT_FOUND": "Andmeid ei leitud.",
+           *           "error.OFFICIAL_SOURCES_UNAVAILABLE": "Ametlike väljaandjate olek pole ajutiselt saadaval.",
+           *           "error.ORIGIN_FORBIDDEN": "Selleks toiminguks puudub õigus.",
+           *           "error.ORIGIN_REQUIRED": "Selleks toiminguks puudub õigus.",
+           *           "error.OWNERSHIP_CHANGED": "Andmed on muutunud; laadi need uuesti.",
+           *           "error.PAIRING_CODE_INVALID": "Kontrolli päringu andmeid.",
+           *           "error.PARCEL_CARRIER_INVALID": "Tekkis ootamatu viga.",
+           *           "error.PARCEL_EXISTS": "Andmed on muutunud; laadi need uuesti.",
+           *           "error.PARCEL_LIMIT": "Andmed on muutunud; laadi need uuesti.",
+           *           "error.PARCEL_NOT_FOUND": "Andmeid ei leitud.",
+           *           "error.PASSWORD_INCORRECT": "Selleks toiminguks puudub õigus.",
+           *           "error.PRICE_HISTORY_UNAVAILABLE": "Andmeallikas pole praegu saadaval.",
+           *           "error.PUSH_DISABLED": "Andmeallikas pole praegu saadaval.",
+           *           "error.PUSH_SUBSCRIPTION_LIMIT": "Kontol võib olla kuni kümme tõuketeadete tellimust.",
+           *           "error.QUALITY_ALERT_NOT_FOUND": "Andmekvaliteedi hoiatust ei leitud.",
+           *           "error.QUALITY_CAPACITY_BOUND": "Andmekvaliteedi päring ületas mahu piiri.",
+           *           "error.RADAR_RATE_LIMIT": "Andmeallikas pole praegu saadaval.",
+           *           "error.RADAR_UNAVAILABLE": "Andmeallikas pole praegu saadaval.",
+           *           "error.RANGE_NOT_SATISFIABLE": "Tekkis ootamatu viga.",
+           *           "error.RATE_LIMITED": "Liiga palju päringuid. Proovi hiljem uuesti.",
+           *           "error.READ_ONLY_SETTINGS": "Kontrolli päringu andmeid.",
+           *           "error.RELEASE_CONFLICT": "Selle versiooni muudatusteated on juba avaldatud.",
+           *           "error.RELEASE_MISMATCH": "Muudatusteated on teise versiooni või kanali jaoks.",
+           *           "error.RELEASE_NOT_FOUND": "Muudatusteateid ei leitud.",
+           *           "error.RESPONSE_SCHEMA_ERROR": "Tekkis ootamatu viga.",
+           *           "error.RULE_LIMIT": "Andmed on muutunud; laadi need uuesti.",
+           *           "error.RULE_NOT_FOUND": "Andmeid ei leitud.",
+           *           "error.SCENE_INVALID": "Kontrolli päringu andmeid.",
+           *           "error.SELF_DISABLE_FORBIDDEN": "Enda administraatorikontot ei saa peatada.",
+           *           "error.SERIAL_MISMATCH": "Kontrolli päringu andmeid.",
+           *           "error.SERVICE_STARTING": "Andmeallikas pole praegu saadaval.",
+           *           "error.SESSION_EXPIRED": "Palun logi sisse.",
+           *           "error.STOP_NOT_FOUND": "Tundmatu peatus.",
+           *           "error.STORY_NOT_FOUND": "Uudislugu ei leitud.",
+           *           "error.STORY_PROJECTION_BUSY": "Uudiste uuendamine on hõivatud. Proovi peagi uuesti.",
+           *           "error.STREAM_CAPACITY": "Andmeallikas pole praegu saadaval.",
+           *           "error.STREAM_CURSOR_EXPIRED": "Andmed on muutunud; laadi need uuesti.",
+           *           "error.SUBSCRIPTION_IN_USE": "Andmed on muutunud; laadi need uuesti.",
+           *           "error.SUMMARY_CAPACITY_BOUND": "Uudis ületab lausevaliku päringu mahu.",
+           *           "error.SUMMARY_NOT_FOUND": "Uudise lausevalikut ei leitud.",
+           *           "error.SUMMARY_SOURCES_CHANGED": "Valitud lausete allikad muutusid. Proovi uuesti.",
+           *           "error.SUMMARY_UNAVAILABLE": "Uudise lausevalik pole ajutiselt saadaval.",
+           *           "error.TARIFF_OVERLAP": "Andmed on muutunud; laadi need uuesti.",
+           *           "error.TARIFF_UNAVAILABLE": "Andmeallikas pole praegu saadaval.",
+           *           "error.TOKEN_INVALID": "Kontrolli päringu andmeid.",
+           *           "error.TRANSIT_UNAVAILABLE": "Andmeallikas pole praegu saadaval.",
+           *           "error.TRANSLATION_ARTICLE_NOT_FOUND": "Artiklit ei leitud.",
+           *           "error.UNAUTHORIZED": "Palun logi sisse.",
+           *           "error.UNKNOWN_FEATURE_FLAG": "Tundmatu funktsioonilüliti.",
+           *           "error.UNSUPPORTED_CURRENCY": "Kontrolli päringu andmeid.",
+           *           "error.UPSTREAM_UNAVAILABLE": "Andmeallikas pole praegu saadaval.",
+           *           "error.VALIDATION_ERROR": "Kontrolli päringu andmeid.",
+           *           "error.VERSION_CONFLICT": "Andmed on muutunud; laadi need uuesti.",
+           *           "error.WINDOW_UNAVAILABLE": "Andmeid ei leitud.",
+           *           "category.economy": "Majandus",
+           *           "category.tech": "Tehnoloogia",
+           *           "category.science": "Teadus",
+           *           "category.health": "Tervis",
+           *           "category.crime": "Krimi",
+           *           "category.accident": "Õnnetus",
+           *           "category.climate": "Kliima",
+           *           "category.culture": "Kultuur",
+           *           "category.sport": "Sport",
+           *           "category.politics": "Poliitika",
+           *           "category.elections": "Valimised",
+           *           "category.conflict": "Konflikt",
+           *           "category.muu": "Muu",
+           *           "section.selfTrade": "Kaubavahetus Eestiga ei kohaldu Eesti enda kohta.",
+           *           "section.noCapital": "Sellel riigil puudub pealinna ilma asukoht.",
+           *           "section.signInDigest": "Hommikukokkuvõtte nägemiseks logi sisse.",
+           *           "section.noObservation": "Selle jaotise kohta pole andmeid.",
+           *           "section.schemaError": "Serveri vastus oli ootamatu.",
+           *           "section.disabled": "See funktsioon on välja lülitatud."
+           *         },
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
            *         "stale": false
            *       }
@@ -40875,7 +41310,7 @@ export interface operations {
           'application/vnd.hommik.v2+json': {
             data: {
               /** @enum {string} */
-              language: 'et' | 'en' | 'ru';
+              language: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
               messages: {
                 [key: string]: string;
               };
@@ -41192,6 +41627,8 @@ export interface operations {
         collection?: 'layers' | 'presets';
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -41209,7 +41646,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -41683,6 +42120,8 @@ export interface operations {
       query?: {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -41700,7 +42139,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -42066,6 +42505,8 @@ export interface operations {
         collection?: 'categories' | 'sources' | 'suggestedMutedTopics';
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -42083,7 +42524,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -42522,6 +42963,8 @@ export interface operations {
       query?: {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -42539,7 +42982,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -42985,6 +43428,8 @@ export interface operations {
       query?: {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         language?: 'et' | 'en' | 'ru';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
@@ -43003,7 +43448,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -43354,6 +43799,8 @@ export interface operations {
   getApiV1CitiesNearest: {
     parameters: {
       query: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         language?: 'et' | 'en' | 'ru';
         /** @example 0 */
         lat: number;
@@ -43374,7 +43821,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -43752,6 +44199,8 @@ export interface operations {
       query?: {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         language?: 'et' | 'en' | 'ru';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
@@ -43773,7 +44222,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -44407,56 +44856,56 @@ export interface operations {
            *             "status": "unavailable",
            *             "error": {
            *               "code": "UPSTREAM_UNAVAILABLE",
-           *               "message": "No observation is available for this section."
+           *               "message": "Selle jaotise kohta pole andmeid."
            *             }
            *           },
            *           "indicators": {
            *             "status": "unavailable",
            *             "error": {
            *               "code": "UPSTREAM_UNAVAILABLE",
-           *               "message": "No observation is available for this section."
+           *               "message": "Selle jaotise kohta pole andmeid."
            *             }
            *           },
            *           "exchangeRate": {
            *             "status": "unavailable",
            *             "error": {
            *               "code": "UPSTREAM_UNAVAILABLE",
-           *               "message": "No observation is available for this section."
+           *               "message": "Selle jaotise kohta pole andmeid."
            *             }
            *           },
            *           "weather": {
            *             "status": "unavailable",
            *             "error": {
            *               "code": "UPSTREAM_UNAVAILABLE",
-           *               "message": "No observation is available for this section."
+           *               "message": "Selle jaotise kohta pole andmeid."
            *             }
            *           },
            *           "events": {
            *             "status": "unavailable",
            *             "error": {
            *               "code": "UPSTREAM_UNAVAILABLE",
-           *               "message": "No observation is available for this section."
+           *               "message": "Selle jaotise kohta pole andmeid."
            *             }
            *           },
            *           "layers": {
            *             "status": "unavailable",
            *             "error": {
            *               "code": "UPSTREAM_UNAVAILABLE",
-           *               "message": "No observation is available for this section."
+           *               "message": "Selle jaotise kohta pole andmeid."
            *             }
            *           },
            *           "trade": {
            *             "status": "unavailable",
            *             "error": {
-           *               "code": "UPSTREAM_UNAVAILABLE",
-           *               "message": "No observation is available for this section."
+           *               "code": "NOT_FOUND",
+           *               "message": "Kaubavahetus Eestiga ei kohaldu Eesti enda kohta."
            *             }
            *           },
            *           "travelAdvisory": {
            *             "status": "unavailable",
            *             "error": {
            *               "code": "UPSTREAM_UNAVAILABLE",
-           *               "message": "No observation is available for this section."
+           *               "message": "Selle jaotise kohta pole andmeid."
            *             }
            *           }
            *         },
@@ -45992,6 +46441,8 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         from?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         language?: 'et' | 'en' | 'ru';
         limit?: number;
         /** @description Cursor pagination. Canonical JSON representation only. */
@@ -46015,7 +46466,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -46657,6 +47108,8 @@ export interface operations {
       query?: {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -46674,7 +47127,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -47054,6 +47507,8 @@ export interface operations {
       query?: {
         amount?: number;
         from?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         to?: string;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
@@ -47070,7 +47525,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -47465,6 +47920,8 @@ export interface operations {
       query?: {
         code?: string;
         days?: number;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -47480,7 +47937,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -47845,6 +48302,8 @@ export interface operations {
   getApiV1Dashboard: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -47860,7 +48319,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -48091,42 +48550,42 @@ export interface operations {
            *             "status": "unavailable",
            *             "error": {
            *               "code": "UPSTREAM_UNAVAILABLE",
-           *               "message": "No observation is available for this section."
+           *               "message": "Selle jaotise kohta pole andmeid."
            *             }
            *           },
            *           "weather": {
            *             "status": "unavailable",
            *             "error": {
            *               "code": "UPSTREAM_UNAVAILABLE",
-           *               "message": "No observation is available for this section."
+           *               "message": "Selle jaotise kohta pole andmeid."
            *             }
            *           },
            *           "electricity": {
            *             "status": "unavailable",
            *             "error": {
            *               "code": "UPSTREAM_UNAVAILABLE",
-           *               "message": "No observation is available for this section."
+           *               "message": "Selle jaotise kohta pole andmeid."
            *             }
            *           },
            *           "markets": {
            *             "status": "unavailable",
            *             "error": {
            *               "code": "UPSTREAM_UNAVAILABLE",
-           *               "message": "No observation is available for this section."
+           *               "message": "Selle jaotise kohta pole andmeid."
            *             }
            *           },
            *           "currency": {
            *             "status": "unavailable",
            *             "error": {
            *               "code": "UPSTREAM_UNAVAILABLE",
-           *               "message": "No observation is available for this section."
+           *               "message": "Selle jaotise kohta pole andmeid."
            *             }
            *           },
            *           "nameday": {
            *             "status": "unavailable",
            *             "error": {
            *               "code": "UPSTREAM_UNAVAILABLE",
-           *               "message": "No observation is available for this section."
+           *               "message": "Selle jaotise kohta pole andmeid."
            *             }
            *           }
            *         },
@@ -49980,6 +50439,8 @@ export interface operations {
       query?: {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -50000,7 +50461,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -50375,6 +50836,8 @@ export interface operations {
   postApiV1DevicesByIdActions: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -50405,7 +50868,7 @@ export interface operations {
       /** @description Success */
       201: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -50768,6 +51231,8 @@ export interface operations {
   postApiV1DevicesByIdActionsByActionIdAck: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -50801,7 +51266,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -51149,6 +51614,8 @@ export interface operations {
         date?: string;
         /** @example 1 */
         days: number;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -51169,7 +51636,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -51611,6 +52078,8 @@ export interface operations {
   getApiV1DevicesByIdAnalyticsSettings: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -51629,7 +52098,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -52009,6 +52478,8 @@ export interface operations {
   postApiV1DevicesByIdAnalyticsEvents: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -52096,7 +52567,7 @@ export interface operations {
       /** @description Success */
       202: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -52460,6 +52931,8 @@ export interface operations {
   postApiV1DevicesByIdAutomationsByRuleIdOverride: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -52494,7 +52967,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -53002,6 +53475,8 @@ export interface operations {
       query?: {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -53022,7 +53497,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -53401,6 +53876,8 @@ export interface operations {
   postApiV1DevicesByIdCoverage: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -53433,7 +53910,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -54059,6 +54536,8 @@ export interface operations {
   getApiV1DevicesByIdDisplaySettings: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -54077,7 +54556,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -54573,6 +55052,8 @@ export interface operations {
   putApiV1DevicesByIdDisplaySettings: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -54598,7 +55079,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -55094,6 +55575,8 @@ export interface operations {
   postApiV1DevicesByIdEvents: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -55146,7 +55629,7 @@ export interface operations {
       /** @description Success */
       202: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -55491,6 +55974,8 @@ export interface operations {
       query?: {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -55511,7 +55996,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -55991,6 +56476,8 @@ export interface operations {
   postApiV1DevicesByIdExperimentsByExperimentIdEvents: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -56029,7 +56516,7 @@ export interface operations {
       /** @description Success */
       202: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -56405,6 +56892,8 @@ export interface operations {
       query?: {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -56425,7 +56914,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -56822,6 +57311,8 @@ export interface operations {
   getApiV1DevicesByIdFeed: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -56840,7 +57331,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -60778,6 +61269,8 @@ export interface operations {
   postApiV1DevicesByIdFeedback: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -60871,7 +61364,7 @@ export interface operations {
       /** @description Success */
       201: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -61369,6 +61862,8 @@ export interface operations {
   postApiV1DevicesByIdHeartbeat: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -61413,7 +61908,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -61787,6 +62282,8 @@ export interface operations {
         collection?: 'integrations' | 'entities' | 'automations';
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -61807,7 +62304,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -62788,6 +63285,8 @@ export interface operations {
   postApiV1DevicesByIdHomeCommandsClaim: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -62811,7 +63310,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -63198,6 +63697,8 @@ export interface operations {
   postApiV1DevicesByIdHomeActions: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -63236,7 +63737,7 @@ export interface operations {
       /** @description Success */
       202: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -63765,6 +64266,8 @@ export interface operations {
         collection?: 'lists' | 'notes' | 'reminders' | 'notices' | 'parcels';
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -63785,7 +64288,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -64400,6 +64903,8 @@ export interface operations {
   postApiV1DevicesByIdHouseholdActions: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -64477,7 +64982,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -64837,6 +65342,8 @@ export interface operations {
       query?: {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -64857,7 +65364,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -65240,6 +65747,8 @@ export interface operations {
   postApiV1DevicesByIdLogRequestsByRequestIdResult: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -65325,7 +65834,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -65675,6 +66184,8 @@ export interface operations {
   postApiV1DevicesByIdNarration: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -65715,7 +66226,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -66190,6 +66701,8 @@ export interface operations {
         channel: 'stable' | 'beta';
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -66212,7 +66725,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -66952,6 +67465,8 @@ export interface operations {
   getApiV1DevicesByIdStatus: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -66970,7 +67485,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -67551,6 +68066,8 @@ export interface operations {
   postApiV1DevicesByIdStorySummary: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -67583,7 +68100,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -68102,6 +68619,8 @@ export interface operations {
   postApiV1DevicesByIdTranslations: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -68139,7 +68658,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -68592,6 +69111,8 @@ export interface operations {
       query: {
         /** @example stable */
         channel: 'stable' | 'beta';
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -68612,7 +69133,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -68986,6 +69507,8 @@ export interface operations {
   postApiV1DevicesPair: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -69012,7 +69535,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -69581,6 +70104,8 @@ export interface operations {
   postApiV1DevicesPairingCode: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -69601,7 +70126,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -69951,6 +70476,8 @@ export interface operations {
   postApiV1DevicesRegister: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -69985,7 +70512,7 @@ export interface operations {
       /** @description Success */
       201: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -70329,6 +70856,8 @@ export interface operations {
     parameters: {
       query?: {
         day?: 'today' | 'tomorrow';
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -70344,7 +70873,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -71383,6 +71912,8 @@ export interface operations {
       query?: {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -71400,7 +71931,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -71767,6 +72298,8 @@ export interface operations {
         durationMinutes: number;
         /** @example 1 */
         kwh: number;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -71782,7 +72315,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -72272,6 +72805,8 @@ export interface operations {
       query?: {
         /** @example 7 */
         days?: number;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -72287,7 +72822,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -72741,6 +73276,8 @@ export interface operations {
   getApiV1ElectricityForecastAccuracy: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -72756,7 +73293,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -73551,6 +74088,8 @@ export interface operations {
         /** @example 3 */
         hours?: number;
         kwh?: number;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -73566,7 +74105,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -73995,6 +74534,8 @@ export interface operations {
       query?: {
         /** @example 7 */
         days?: number;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         language?: 'et' | 'en' | 'ru';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
@@ -74011,7 +74552,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -74440,6 +74981,8 @@ export interface operations {
   getApiV1ElectricityMonthlyEstimate: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         month?: string;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
@@ -74456,7 +74999,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -75052,6 +75595,8 @@ export interface operations {
   getApiV1ElectricityStats: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         period?: 'day' | 'week' | 'month';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
@@ -75068,7 +75613,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -75535,6 +76080,8 @@ export interface operations {
         collection?: 'components' | 'networks';
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -75552,7 +76099,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -76166,6 +76713,8 @@ export interface operations {
       query?: {
         day?: 'today' | 'tomorrow';
         hours?: number;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -76181,7 +76730,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -76725,6 +77274,8 @@ export interface operations {
   postApiV1EmailBounces: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -76766,7 +77317,7 @@ export interface operations {
       /** @description Success */
       202: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -77118,6 +77669,8 @@ export interface operations {
   getApiV1EmailUnsubscribe: {
     parameters: {
       query: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @example aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa */
         token: string;
         /**
@@ -77135,7 +77688,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -77511,6 +78064,8 @@ export interface operations {
   postApiV1EmailUnsubscribe: {
     parameters: {
       query: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @example aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa */
         token: string;
         /**
@@ -77554,7 +78109,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -77913,6 +78468,8 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         from?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         language?: 'et' | 'en' | 'ru';
         limit?: number;
         minImportance?: number;
@@ -77935,7 +78492,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -78429,6 +78986,8 @@ export interface operations {
   getApiV1EventsByIdBriefing: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         language?: 'et' | 'en' | 'ru';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
@@ -78448,7 +79007,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -78839,9 +79398,14 @@ export interface operations {
   };
   getApiV1EventsByIdBriefingAudio: {
     parameters: {
-      query: {
-        /** @example et */
-        lang: 'et';
+      query?: {
+        /** @description Original narration content language. Canonical JSON only. */
+        contentLanguage?: 'et';
+        /**
+         * @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language.
+         * @example et
+         */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -78860,7 +79424,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -79676,6 +80240,8 @@ export interface operations {
         collection?: 'members' | 'devices';
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -79696,7 +80262,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -80444,6 +81010,8 @@ export interface operations {
   patchApiV1HouseholdsById: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -80473,7 +81041,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -80853,6 +81421,8 @@ export interface operations {
   putApiV1HouseholdsByIdDevicesByDeviceId: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -80878,7 +81448,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -81569,6 +82139,8 @@ export interface operations {
       query?: {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -81589,7 +82161,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -81971,6 +82543,8 @@ export interface operations {
   postApiV1HouseholdsByIdInvites: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -82001,7 +82575,7 @@ export interface operations {
       /** @description Success */
       202: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -82697,6 +83271,8 @@ export interface operations {
   postApiV1HouseholdsByIdLists: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -82729,7 +83305,7 @@ export interface operations {
       /** @description Success */
       201: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -83446,6 +84022,8 @@ export interface operations {
   patchApiV1HouseholdsByIdListsByListId: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -83479,7 +84057,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -83887,6 +84465,8 @@ export interface operations {
   postApiV1HouseholdsByIdListsByListIdItems: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -83919,7 +84499,7 @@ export interface operations {
       /** @description Success */
       201: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -84616,6 +85196,8 @@ export interface operations {
   patchApiV1HouseholdsByIdListsByListIdItemsByItemId: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -84652,7 +85234,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -85347,6 +85929,8 @@ export interface operations {
   postApiV1HouseholdsByIdNotes: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -85379,7 +85963,7 @@ export interface operations {
       /** @description Success */
       201: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -86070,6 +86654,8 @@ export interface operations {
   patchApiV1HouseholdsByIdNotesByNoteId: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -86103,7 +86689,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -86799,6 +87385,8 @@ export interface operations {
   postApiV1HouseholdsByIdReminders: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -86851,7 +87439,7 @@ export interface operations {
       /** @description Success */
       201: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -87593,6 +88181,8 @@ export interface operations {
   patchApiV1HouseholdsByIdRemindersByReminderId: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -87638,7 +88228,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -88075,6 +88665,8 @@ export interface operations {
         collection?: 'lists' | 'notes' | 'reminders' | 'notices' | 'parcels';
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -88095,7 +88687,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -88710,6 +89302,8 @@ export interface operations {
   postApiV1HouseholdsByIdTransfer: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -88739,7 +89333,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -89121,6 +89715,8 @@ export interface operations {
       query?: {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -89138,7 +89734,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -89566,6 +90162,8 @@ export interface operations {
       query?: {
         bbox?: string;
         from?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         limit?: number;
         to?: string;
         /**
@@ -89587,7 +90185,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -90203,6 +90801,8 @@ export interface operations {
   getApiV1MapBasemap: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -90218,7 +90818,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -90626,6 +91226,8 @@ export interface operations {
   getApiV1MapStyleJson: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -90641,7 +91243,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -91797,6 +92399,8 @@ export interface operations {
       query?: {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         symbols?: string;
@@ -91815,7 +92419,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -92213,6 +92817,8 @@ export interface operations {
   getApiV1MarketsBySymbol: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         range?: 'intraday' | '1M' | '6M' | '1Y' | '5Y';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
@@ -92232,7 +92838,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -92709,6 +93315,8 @@ export interface operations {
     parameters: {
       query?: {
         interval?: '1m' | '5m' | '15m' | '30m' | '1h' | '1d' | '1wk' | '1mo';
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         range?: '1D' | '5D' | '1M' | '6M' | '1Y' | '5Y';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
@@ -92728,7 +93336,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -93145,6 +93753,8 @@ export interface operations {
       query?: {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         limit?: number;
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
@@ -93166,7 +93776,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -93624,6 +94234,8 @@ export interface operations {
   getApiV1MarketsBySymbolProfile: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         language?: 'et' | 'en' | 'ru';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
@@ -93643,7 +94255,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -94068,6 +94680,8 @@ export interface operations {
   getApiV1MarketsCompare: {
     parameters: {
       query: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         range?: '1D' | '5D' | '1M' | '6M' | '1Y' | '5Y';
         /** @example example */
         symbols: string;
@@ -94086,7 +94700,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -94459,6 +95073,8 @@ export interface operations {
   getApiV1MarketsHeatmap: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         language?: 'et' | 'en' | 'ru';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
@@ -94476,7 +95092,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -94880,6 +95496,8 @@ export interface operations {
         collection?: 'gainers' | 'losers' | 'mostActive';
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         limit?: number;
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
@@ -94899,7 +95517,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -95371,6 +95989,8 @@ export interface operations {
       query?: {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         q?: string;
@@ -95389,7 +96009,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -95770,6 +96390,8 @@ export interface operations {
         amount: number;
         /** @example 2026-12-04 */
         date: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @example example */
         symbol: string;
         /**
@@ -95787,7 +96409,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -96607,6 +97229,8 @@ export interface operations {
   getApiV1MeAdminAccess: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -96622,7 +97246,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -96977,6 +97601,8 @@ export interface operations {
         date?: string;
         /** @example 1 */
         days: number;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -96994,7 +97620,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -97438,6 +98064,8 @@ export interface operations {
       query?: {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -97455,7 +98083,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -97856,6 +98484,8 @@ export interface operations {
   putApiV1MeAlertRules: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -97896,7 +98526,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -98293,6 +98923,8 @@ export interface operations {
   postApiV1MeAlertRules: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -98333,7 +98965,7 @@ export interface operations {
       /** @description Success */
       201: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -99045,6 +99677,8 @@ export interface operations {
   putApiV1MeAlertRulesById: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -99083,7 +99717,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -99789,6 +100423,8 @@ export interface operations {
       query?: {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -99806,7 +100442,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -100175,6 +100811,8 @@ export interface operations {
   postApiV1MeAlerts: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -100202,7 +100840,7 @@ export interface operations {
       /** @description Success */
       201: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -100882,6 +101520,8 @@ export interface operations {
   getApiV1MeAnalyticsSettings: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -100897,7 +101537,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -101273,6 +101913,8 @@ export interface operations {
   putApiV1MeAnalyticsSettings: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -101299,7 +101941,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -101677,6 +102319,8 @@ export interface operations {
       query?: {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -101694,7 +102338,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -102155,6 +102799,8 @@ export interface operations {
   postApiV1MeAutomations: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -102237,7 +102883,7 @@ export interface operations {
       /** @description Success */
       201: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -102743,6 +103389,8 @@ export interface operations {
   getApiV1MeAutomationsById: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -102761,7 +103409,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -103574,6 +104222,8 @@ export interface operations {
   patchApiV1MeAutomationsById: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -103620,7 +104270,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -104127,6 +104777,8 @@ export interface operations {
     parameters: {
       query: {
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @example 20 */
         limit: number;
         /**
@@ -104147,7 +104799,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -104523,6 +105175,8 @@ export interface operations {
   postApiV1MeAutomationsByIdOverride: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -104555,7 +105209,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -105062,6 +105716,8 @@ export interface operations {
     parameters: {
       query?: {
         date?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -105080,7 +105736,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -105557,6 +106213,8 @@ export interface operations {
       query?: {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         month?: string;
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
@@ -105575,7 +106233,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -106044,6 +106702,8 @@ export interface operations {
         collection?: 'connections' | 'providers';
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -106061,7 +106721,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -106796,6 +107456,8 @@ export interface operations {
   patchApiV1MeCalendarsConnectionsById: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -106824,7 +107486,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -107240,6 +107902,8 @@ export interface operations {
   postApiV1MeCalendarsConnectionsByIdEvents: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -107282,7 +107946,7 @@ export interface operations {
       /** @description Success */
       201: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -107672,6 +108336,8 @@ export interface operations {
   postApiV1MeCalendarsIcs: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -107709,7 +108375,7 @@ export interface operations {
       /** @description Success */
       201: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -108125,6 +108791,8 @@ export interface operations {
   postApiV1MeCalendarsOauthByProviderComplete: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -108156,7 +108824,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -108572,6 +109240,8 @@ export interface operations {
   postApiV1MeCalendarsOauthByProviderStart: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -108609,7 +109279,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -108966,6 +109636,8 @@ export interface operations {
       query?: {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -108983,7 +109655,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -109793,6 +110465,8 @@ export interface operations {
   patchApiV1MeDevicesById: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -109819,7 +110493,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -110390,6 +111064,8 @@ export interface operations {
       query?: {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -110410,7 +111086,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -110787,6 +111463,8 @@ export interface operations {
   postApiV1MeDevicesByIdLogConsents: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -110816,7 +111494,7 @@ export interface operations {
       /** @description Success */
       201: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -111507,6 +112185,8 @@ export interface operations {
   getApiV1MeDigestToday: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -111522,7 +112202,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -111997,42 +112677,42 @@ export interface operations {
            *             "status": "unavailable",
            *             "error": {
            *               "code": "UPSTREAM_UNAVAILABLE",
-           *               "message": "No observation is available for this section."
+           *               "message": "Selle jaotise kohta pole andmeid."
            *             }
            *           },
            *           "weather": {
            *             "status": "unavailable",
            *             "error": {
            *               "code": "UPSTREAM_UNAVAILABLE",
-           *               "message": "No observation is available for this section."
+           *               "message": "Selle jaotise kohta pole andmeid."
            *             }
            *           },
            *           "electricity": {
            *             "status": "unavailable",
            *             "error": {
            *               "code": "UPSTREAM_UNAVAILABLE",
-           *               "message": "No observation is available for this section."
+           *               "message": "Selle jaotise kohta pole andmeid."
            *             }
            *           },
            *           "portfolio": {
            *             "status": "unavailable",
            *             "error": {
            *               "code": "UPSTREAM_UNAVAILABLE",
-           *               "message": "No observation is available for this section."
+           *               "message": "Selle jaotise kohta pole andmeid."
            *             }
            *           },
            *           "forecast": {
            *             "status": "unavailable",
            *             "error": {
            *               "code": "UPSTREAM_UNAVAILABLE",
-           *               "message": "No observation is available for this section."
+           *               "message": "Selle jaotise kohta pole andmeid."
            *             }
            *           },
            *           "agenda": {
            *             "status": "unavailable",
            *             "error": {
            *               "code": "UPSTREAM_UNAVAILABLE",
-           *               "message": "No observation is available for this section."
+           *               "message": "Selle jaotise kohta pole andmeid."
            *             }
            *           }
            *         },
@@ -113616,9 +114296,14 @@ export interface operations {
   };
   getApiV1MeDigestTodayAudio: {
     parameters: {
-      query: {
-        /** @example et */
-        lang: 'et';
+      query?: {
+        /** @description Original narration content language. Canonical JSON only. */
+        contentLanguage?: 'et';
+        /**
+         * @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language.
+         * @example et
+         */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -113634,7 +114319,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -114101,6 +114786,8 @@ export interface operations {
   getApiV1MeEmailSettings: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -114116,7 +114803,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -114532,6 +115219,8 @@ export interface operations {
   putApiV1MeEmailSettings: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -114565,7 +115254,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -114981,6 +115670,8 @@ export interface operations {
   getApiV1MeEnergySettings: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -114996,7 +115687,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -115392,6 +116083,8 @@ export interface operations {
   putApiV1MeEnergySettings: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -115424,7 +116117,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -115822,6 +116515,8 @@ export interface operations {
       query?: {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -115839,7 +116534,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -116315,6 +117010,8 @@ export interface operations {
   postApiV1MeExperimentsByIdEvents: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -116348,7 +117045,7 @@ export interface operations {
       /** @description Success */
       202: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -117682,6 +118379,8 @@ export interface operations {
       query?: {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -117699,7 +118398,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -118097,6 +118796,8 @@ export interface operations {
     parameters: {
       query: {
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @example 50 */
         limit: number;
         /**
@@ -118114,7 +118815,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -118582,6 +119283,8 @@ export interface operations {
   postApiV1MeFeedback: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -118669,7 +119372,7 @@ export interface operations {
       /** @description Success */
       201: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -119167,6 +119870,8 @@ export interface operations {
   getApiV1MeForecastSettings: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -119182,7 +119887,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -119559,6 +120264,8 @@ export interface operations {
   putApiV1MeForecastSettings: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -119583,7 +120290,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -119962,6 +120669,8 @@ export interface operations {
       query?: {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -119979,7 +120688,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -121052,6 +121761,8 @@ export interface operations {
   postApiV1MeHouseholdInvitesAccept: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -121078,7 +121789,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -121460,6 +122171,8 @@ export interface operations {
       query?: {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -121477,7 +122190,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -121854,6 +122567,8 @@ export interface operations {
   postApiV1MeHouseholds: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -121880,7 +122595,7 @@ export interface operations {
       /** @description Success */
       201: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -122262,6 +122977,8 @@ export interface operations {
       query?: {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -122279,7 +122996,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -122674,6 +123391,8 @@ export interface operations {
   getApiV1MeIntegrationsActionsById: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -122692,7 +123411,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -123217,6 +123936,8 @@ export interface operations {
   getApiV1MeIntegrationsHomeassistant: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -123232,7 +123953,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -123624,6 +124345,8 @@ export interface operations {
   putApiV1MeIntegrationsHomeassistant: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -123662,7 +124385,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -124563,6 +125286,8 @@ export interface operations {
       query?: {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -124580,7 +125305,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -124986,6 +125711,8 @@ export interface operations {
   postApiV1MeIntegrationsHomeassistantServices: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -125019,7 +125746,7 @@ export interface operations {
       /** @description Success */
       202: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -125546,6 +126273,8 @@ export interface operations {
       query?: {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -125563,7 +126292,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -125948,6 +126677,8 @@ export interface operations {
       query?: {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -125965,7 +126696,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -126360,6 +127091,8 @@ export interface operations {
   postApiV1MeIntegrationsShelly: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -126392,7 +127125,7 @@ export interface operations {
       /** @description Success */
       201: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -126989,6 +127722,8 @@ export interface operations {
       query?: {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -127009,7 +127744,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -127784,6 +128519,8 @@ export interface operations {
   postApiV1MeIntegrationsShellyByIdSwitch: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -127820,7 +128557,7 @@ export interface operations {
       /** @description Success */
       202: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -128345,6 +129082,8 @@ export interface operations {
   postApiV1MeIntegrationsShellyDiscover: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -128371,7 +129110,7 @@ export interface operations {
       /** @description Success */
       202: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -128898,6 +129637,8 @@ export interface operations {
       query?: {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -128915,7 +129656,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -129278,6 +130019,8 @@ export interface operations {
   postApiV1MeNewsFilters: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -129307,7 +130050,7 @@ export interface operations {
       /** @description Success */
       201: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -129978,6 +130721,8 @@ export interface operations {
       query?: {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -129995,7 +130740,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -130400,6 +131145,8 @@ export interface operations {
   patchApiV1MeNotificationsById: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -130429,7 +131176,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -130841,6 +131588,8 @@ export interface operations {
   postApiV1MeNotificationsByIdRead: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -130859,7 +131608,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -131273,6 +132022,8 @@ export interface operations {
       query?: {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -131290,7 +132041,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -131676,6 +132427,8 @@ export interface operations {
   postApiV1MeParcels: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -131708,7 +132461,7 @@ export interface operations {
       /** @description Success */
       201: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -132412,6 +133165,8 @@ export interface operations {
       query?: {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -132429,7 +133184,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -132914,6 +133669,8 @@ export interface operations {
   postApiV1MePortfolio: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -132950,7 +133707,7 @@ export interface operations {
       /** @description Success */
       201: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -133332,6 +134089,8 @@ export interface operations {
   putApiV1MePortfolioById: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -133363,7 +134122,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -134052,6 +134811,8 @@ export interface operations {
   getApiV1MePreferences: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -134067,7 +134828,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -134925,6 +135686,8 @@ export interface operations {
   putApiV1MePreferences: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -134947,7 +135710,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -135805,6 +136568,8 @@ export interface operations {
   getApiV1MePushSettings: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -135820,7 +136585,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -136260,6 +137025,8 @@ export interface operations {
   putApiV1MePushSettings: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -136302,7 +137069,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -136744,6 +137511,8 @@ export interface operations {
       query?: {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -136761,7 +137530,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -137139,6 +137908,8 @@ export interface operations {
   postApiV1MePushSubscriptions: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -137176,7 +137947,7 @@ export interface operations {
       /** @description Success */
       201: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -137824,6 +138595,8 @@ export interface operations {
       query?: {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -137841,7 +138614,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -138297,6 +139070,8 @@ export interface operations {
       query?: {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -138314,7 +139089,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -139374,6 +140149,8 @@ export interface operations {
       query?: {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -139391,7 +140168,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -140685,6 +141462,8 @@ export interface operations {
     parameters: {
       query?: {
         date?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -140700,7 +141479,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -141380,6 +142159,8 @@ export interface operations {
           | 'valimised'
           | 'konflikt';
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         limit?: number;
         region?: 'ee' | 'world';
         sort?: 'top' | 'latest';
@@ -141408,7 +142189,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -141855,6 +142636,8 @@ export interface operations {
   getApiV1NewsByIdTranslation: {
     parameters: {
       query: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @example et */
         language: 'et' | 'ru';
         /**
@@ -141875,7 +142658,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -142329,6 +143112,8 @@ export interface operations {
       query?: {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -142346,7 +143131,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -142761,6 +143546,8 @@ export interface operations {
       query?: {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         limit?: number;
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
@@ -142780,7 +143567,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -143348,6 +144135,8 @@ export interface operations {
         collection?: 'outlets' | 'regions';
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -143368,7 +144157,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -144020,6 +144809,8 @@ export interface operations {
   getApiV1NewsStoriesByIdSummary: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -144038,7 +144829,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -144553,6 +145344,8 @@ export interface operations {
   postApiV1NewsTranslations: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -144584,7 +145377,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -145033,6 +145826,8 @@ export interface operations {
       query?: {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -145050,7 +145845,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -145419,6 +146214,8 @@ export interface operations {
   getApiV1Onboarding: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -145434,7 +146231,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -145859,6 +146656,8 @@ export interface operations {
   postApiV1OnboardingComplete: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -145879,7 +146678,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -146849,6 +147648,8 @@ export interface operations {
   postApiV1OnboardingPreview: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -146877,7 +147678,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -147158,35 +147959,35 @@ export interface operations {
            *             "status": "unavailable",
            *             "error": {
            *               "code": "FEATURE_DISABLED",
-           *               "message": "This feature is disabled."
+           *               "message": "See funktsioon on välja lülitatud."
            *             }
            *           },
            *           "weather": {
            *             "status": "unavailable",
            *             "error": {
            *               "code": "FEATURE_DISABLED",
-           *               "message": "This feature is disabled."
+           *               "message": "See funktsioon on välja lülitatud."
            *             }
            *           },
            *           "electricity": {
            *             "status": "unavailable",
            *             "error": {
            *               "code": "FEATURE_DISABLED",
-           *               "message": "This feature is disabled."
+           *               "message": "See funktsioon on välja lülitatud."
            *             }
            *           },
            *           "markets": {
            *             "status": "unavailable",
            *             "error": {
            *               "code": "FEATURE_DISABLED",
-           *               "message": "This feature is disabled."
+           *               "message": "See funktsioon on välja lülitatud."
            *             }
            *           },
            *           "currency": {
            *             "status": "unavailable",
            *             "error": {
            *               "code": "FEATURE_DISABLED",
-           *               "message": "This feature is disabled."
+           *               "message": "See funktsioon on välja lülitatud."
            *             }
            *           }
            *         },
@@ -148341,6 +149142,8 @@ export interface operations {
   postApiV1OnboardingSkip: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -148361,7 +149164,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -149331,6 +150134,8 @@ export interface operations {
   putApiV1OnboardingStepsByStepId: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -149362,7 +150167,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -150356,6 +151161,8 @@ export interface operations {
       query?: {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -150373,7 +151180,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -150745,6 +151552,8 @@ export interface operations {
       query?: {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -150762,7 +151571,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -151126,6 +151935,8 @@ export interface operations {
   getApiV1PushKey: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -151141,7 +151952,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -151486,6 +152297,8 @@ export interface operations {
       query?: {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -151503,7 +152316,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -151913,6 +152726,8 @@ export interface operations {
       query?: {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -151930,7 +152745,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -152425,6 +153240,8 @@ export interface operations {
         /** @example stable */
         channel: 'stable' | 'beta';
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @example 20 */
         limit: number;
         since?: string;
@@ -152444,7 +153261,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -153144,6 +153961,8 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         from?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         language?: 'et' | 'en' | 'ru';
         limit?: number;
         /** @description Cursor pagination. Canonical JSON representation only. */
@@ -153167,7 +153986,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -153886,6 +154705,8 @@ export interface operations {
       query?: {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         language?: 'et' | 'en' | 'ru';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
@@ -153904,7 +154725,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -154304,6 +155125,8 @@ export interface operations {
       query?: {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -154321,7 +155144,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -154728,6 +155551,8 @@ export interface operations {
   getApiV1SignalsMacro: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         region?: 'ee' | 'eu';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
@@ -154744,7 +155569,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -155162,6 +155987,8 @@ export interface operations {
       query?: {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -155179,7 +156006,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -155892,6 +156719,8 @@ export interface operations {
       query?: {
         bucket?: 'hour' | 'day';
         from?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         to?: string;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
@@ -155908,7 +156737,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -156314,6 +157143,8 @@ export interface operations {
         cursor?: string;
         date?: string;
         direction?: 'departures' | 'arrivals';
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -156331,7 +157162,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -156746,6 +157577,8 @@ export interface operations {
       query: {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /** @example 0 */
@@ -156765,7 +157598,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -157175,6 +158008,8 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         date?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         q?: string;
@@ -157193,7 +158028,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -157641,6 +158476,8 @@ export interface operations {
         collection?: 'weather' | 'warnings' | 'iceRoads';
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -157658,7 +158495,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -158127,6 +158964,8 @@ export interface operations {
   getApiV1TransportStatus: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -158142,7 +158981,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -158542,6 +159381,8 @@ export interface operations {
       query?: {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         q?: string;
@@ -158560,7 +159401,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -158932,6 +159773,8 @@ export interface operations {
     parameters: {
       query?: {
         city?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         language?: 'et' | 'en' | 'ru';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
@@ -158948,7 +159791,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -159492,6 +160335,8 @@ export interface operations {
       query: {
         /** @example example */
         cities: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         language?: 'et' | 'en' | 'ru';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
@@ -159508,7 +160353,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -159949,6 +160794,8 @@ export interface operations {
     parameters: {
       query?: {
         city?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -159964,7 +160811,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -160456,6 +161303,8 @@ export interface operations {
   getApiV1WeatherNowcast: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         lat?: number;
         lon?: number;
         /**
@@ -160473,7 +161322,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };
@@ -160884,6 +161733,8 @@ export interface operations {
   getApiV1WeatherRadar: {
     parameters: {
       query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -160899,7 +161750,7 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
-          /** @example Accept */
+          /** @example Accept, Accept-Language */
           Vary?: string;
           [name: string]: unknown;
         };

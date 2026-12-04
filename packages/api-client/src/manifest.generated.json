@@ -1,6 +1,6 @@
 {
   "version": "27.0.0",
-  "schemaSha256": "b65d46762475c09b1e32bb5cd9b12eaef778040974cbeb5de9b8791e18fb905a",
+  "schemaSha256": "e05f0439201c9bf6c76fd12181771c0a8c0c3e5ae5789a09988766d7bd806363",
   "operations": [
     {
       "id": "deleteApiV1AdminBroadcastsById",
@@ -1295,7 +1295,7 @@
       "id": "getApiV1MeDigestTodayAudio",
       "method": "get",
       "path": "/api/v1/me/digest/today/audio",
-      "required": true,
+      "required": false,
       "representation": "application/json",
       "hook": "useGetApiV1MeDigestTodayAudio",
       "canonicalHook": "useGetApiV1MeDigestTodayAudioV2"

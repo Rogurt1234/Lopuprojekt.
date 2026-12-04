@@ -100,6 +100,7 @@ export function createApp() {
         path !== '/api/v1/health'
       ) {
         res.vary('Accept');
+        res.vary('Accept-Language');
         res.type(CANONICAL_JSON);
         return json(localizeErrorBody(canonicalError(body, res), req, res));
       }

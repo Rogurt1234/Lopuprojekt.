@@ -8,6 +8,7 @@ import {
   type ErrorEntry,
 } from './api-error-inventory.js';
 import { apiErrorCatalog } from '../src/api/conventions/error-catalog.js';
+import { assertUiCatalogues } from '../src/lib/localization.js';
 async function files(dir: string): Promise<string[]> {
   const result: string[] = [];
   for (const entry of await readdir(dir, { withFileTypes: true })) {
@@ -92,3 +93,4 @@ if (process.argv.includes('--write')) {
     'Localized catalogue and reference cover ' + inventory.size + ' actual HTTP error codes.',
   );
 }
+console.log('Interface catalogues: ' + JSON.stringify(assertUiCatalogues()));

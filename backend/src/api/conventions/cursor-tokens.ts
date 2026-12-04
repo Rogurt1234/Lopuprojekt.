@@ -3,7 +3,7 @@ import { createHmac, timingSafeEqual } from 'node:crypto';
 import { z } from 'zod';
 import { config } from '../../config.js';
 import { calendarZone } from '../../lib/time.js';
-import { requestLanguage } from '../../lib/localization.js';
+import { requestUiLocale } from '../../lib/ui-locale.js';
 import { CursorInputError } from '../../lib/cursor-error.js';
 
 export const cursorHashSchema = z.string().regex(/^[A-Za-z0-9_-]{43}$/);
@@ -52,7 +52,7 @@ export function cursorCodec<T>(namespace: string, prefix: string, schema: z.ZodT
           parameters.toString(),
           actor,
           calendarZone(),
-          requestLanguage(req, res),
+          requestUiLocale(req, res),
         ]),
       );
     },

@@ -3,6 +3,10 @@ import { z } from 'zod';
 import { CATEGORY_LABELS } from './news-categories.js';
 import errorCodes from './error-codes.json' with { type: 'json' };
 import { ADMIN_ERROR_TEXT } from './admin-localization.js';
+import extraInput from './ui-extra.json' with { type: 'json' };
+import httpErrors from '../api/conventions/errors.json' with { type: 'json' };
+import { UI_LOCALES, requestUiLocale, type UiLocale } from './ui-locale.js';
+import { wantsCanonical } from '../api/conventions/negotiation.js';
 export const languageSchema = z.enum(['et', 'en', 'ru']);
 export type Language = z.infer<typeof languageSchema>;
 type Text = readonly [string, string, string];
@@ -273,6 +277,61 @@ export function localizationCatalog(language: Language) {
     messages['category.' + code] = value[index(language)];
   return { language, messages, updatedAt: new Date().toISOString(), stale: false as const };
 }
+const triple = z.tuple([z.string().min(1), z.string().min(1), z.string().min(1)]);
+const extra = z
+  .object({
+    locales: z.tuple([z.literal('lv'), z.literal('lt'), z.literal('fi')]),
+    statuses: z.record(z.string(), triple),
+    configure: triple,
+    messages: z.record(z.string(), triple),
+    special: z.record(
+      z.string(),
+      z
+        .object(Object.fromEntries(UI_LOCALES.map((locale) => [locale, z.string().min(1)])))
+        .strict(),
+    ),
+  })
+  .strict()
+  .parse(extraInput);
+const interfaceCatalogues = new Map<UiLocale, Record<string, string>>();
+export function uiCatalogueMessages(locale: UiLocale): Record<string, string> {
+  const cached = interfaceCatalogues.get(locale);
+  if (cached) return { ...cached };
+  const primary = languageSchema.safeParse(locale),
+    index = extra.locales.findIndex((value) => value === locale);
+  const messages: Record<string, string> = primary.success
+    ? { ...localizationCatalog(primary.data).messages }
+    : Object.fromEntries(
+        Object.entries(extra.messages).map(([key, values]) => [key, values[index]!]),
+      );
+  if (!primary.success)
+    for (const [code, info] of Object.entries(httpErrors.errors))
+      messages['error.' + code] =
+        info.recovery === 'configure'
+          ? extra.configure[index]!
+          : (extra.statuses[String(info.httpStatuses[0])] ?? extra.statuses['500'])![index]!;
+  for (const [key, values] of Object.entries(extra.special)) messages[key] = values[locale]!;
+  interfaceCatalogues.set(locale, messages);
+  return { ...messages };
+}
+export function assertUiCatalogues() {
+  const keys = Object.keys(uiCatalogueMessages('et')).sort();
+  for (const locale of UI_LOCALES) {
+    const messages = uiCatalogueMessages(locale);
+    if (
+      JSON.stringify(Object.keys(messages).sort()) !== JSON.stringify(keys) ||
+      Object.values(messages).some((value) => typeof value !== 'string' || !value.trim())
+    )
+      throw new Error('Missing interface translations: ' + locale);
+  }
+  return { locales: UI_LOCALES.length, keys: keys.length };
+}
+export function uiErrorText(code: string, original: string, locale: UiLocale) {
+  for (const values of Object.values(extra.special))
+    if (Object.values(values).includes(original)) return values[locale]!;
+  const messages = uiCatalogueMessages(locale);
+  return messages['error.' + code] ?? messages['error.INTERNAL_ERROR']!;
+}
 export function localizeErrorBody(body: unknown, req: Request, res: Response): unknown {
   if (res.statusCode < 400 || !body || typeof body !== 'object' || !('error' in body)) return body;
   const error = body.error;
@@ -289,7 +348,9 @@ export function localizeErrorBody(body: unknown, req: Request, res: Response): u
     ...body,
     error: {
       ...error,
-      message: errorText(error.code, res.statusCode, error.message, requestLanguage(req, res)),
+      message: wantsCanonical(req)
+        ? uiErrorText(error.code, error.message, requestUiLocale(req, res))
+        : errorText(error.code, res.statusCode, error.message, requestLanguage(req, res)),
     },
   };
 }

@@ -3,6 +3,9 @@ import {
   getApiV1News,
   getApiV1Weather,
   getApiV1WeatherV2,
+  getApiV1EventsByIdBriefingAudio,
+  getApiV1EventsByIdBriefingAudioV2,
+  type GetApiV1CatalogI18nV2Response,
   getApiV1Cities,
   getApiV1CitiesV2,
   type GetApiV1CitiesV2Response,
@@ -31,6 +34,28 @@ import {
 import type { HommikClient } from '../src/client.js';
 import type { HommikStream, StreamEvents } from '../src/stream.js';
 declare const client: HommikClient;
+expectTypeOf<GetApiV1CatalogI18nV2Response['data']['language']>().toEqualTypeOf<
+  'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi'
+>();
+getApiV1WeatherV2(client, { params: { query: { lang: 'fi' } } });
+// @ts-expect-error Interface locale uses the exact six-language enum.
+getApiV1WeatherV2(client, { params: { query: { lang: 'de' } } });
+// @ts-expect-error Default JSON has no interface-locale query option.
+getApiV1Weather(client, { params: { query: { lang: 'fi' } } });
+getApiV1EventsByIdBriefingAudio(client, {
+  params: { path: { id: 'event' }, query: { lang: 'et' } },
+});
+getApiV1EventsByIdBriefingAudio(client, {
+  // @ts-expect-error Legacy narration retains its original content-language restriction.
+  params: { path: { id: 'event' }, query: { lang: 'fi' } },
+});
+getApiV1EventsByIdBriefingAudioV2(client, {
+  params: { path: { id: 'event' }, query: { lang: 'fi', contentLanguage: 'et' } },
+});
+getApiV1EventsByIdBriefingAudioV2(client, {
+  // @ts-expect-error Finnish UI does not promise Finnish audio synthesis.
+  params: { path: { id: 'event' }, query: { lang: 'fi', contentLanguage: 'fi' } },
+});
 declare const scene: GetApiV1DevicesByIdFeedV2Response['data']['scenes'][number];
 if (scene.type === 'digest' && scene.data.sections.portfolio.status === 'ok') {
   expectTypeOf(scene.data.sections.portfolio.data.amount).toEqualTypeOf<number>();

@@ -91,7 +91,7 @@ for (const id of [
     expect(response.status, response.text).toBe(200);
     expect(response.body.data.sections[id]).toEqual({
       status: 'error',
-      error: { code: 'RESPONSE_SCHEMA_ERROR', message: 'Unexpected response from the server.' },
+      error: { code: 'RESPONSE_SCHEMA_ERROR', message: 'Serveri vastus oli ootamatu.' },
     });
     expect(response.body.data.items.find((row: { id: string }) => row.id === id).sample).toBeNull();
     expect(response.text).not.toContain(secret);

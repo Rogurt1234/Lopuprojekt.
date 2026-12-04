@@ -91,7 +91,7 @@ it('uses unavailable for a null observation rather than inventing data from pare
     status: 'unavailable',
     error: {
       code: 'UPSTREAM_UNAVAILABLE',
-      message: 'No observation is available for this section.',
+      message: 'Selle jaotise kohta pole andmeid.',
     },
   });
 });

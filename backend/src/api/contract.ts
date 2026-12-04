@@ -24,6 +24,7 @@ export function createContractMiddleware(endpoints: Endpoint[]): RequestHandler 
     res.locals.routeName = endpoint.method.toUpperCase() + ' ' + endpoint.path;
     const canonical = supportsCanonical(endpoint) && wantsCanonical(req);
     if (supportsCanonical(endpoint)) res.vary('Accept');
+    if (canonical) res.vary('Accept-Language');
     (endpoint.query ?? empty).parse(req.query);
     if (endpoint.body) endpoint.body.parse(req.body);
     endpoint.headers?.parse(req.headers);

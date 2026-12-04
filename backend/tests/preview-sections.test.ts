@@ -57,7 +57,7 @@ for (const field of ['weather', 'markets'] as const)
     expect(response.body.data[field]).toBeNull();
     expect(response.body.data.sections[field]).toEqual({
       status: 'error',
-      error: { code: 'RESPONSE_SCHEMA_ERROR', message: 'Unexpected response from the server.' },
+      error: { code: 'RESPONSE_SCHEMA_ERROR', message: 'Serveri vastus oli ootamatu.' },
     });
     expect(response.text).not.toContain(secret);
     expect(response.body.data.sections.electricity.status).toBe('ok');

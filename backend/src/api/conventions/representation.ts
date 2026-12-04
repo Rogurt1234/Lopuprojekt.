@@ -12,7 +12,9 @@ import { catalogueSampleModel } from './catalogue-samples.js';
 import { embeddedSceneModel } from './embedded.js';
 export { CANONICAL_JSON, wantsCanonical } from './negotiation.js';
 import { serverErrorCodeSchema, apiErrorCatalog } from './error-catalog.js';
-import { requestLanguage } from '../../lib/localization.js';
+import { requestUiLocale, uiLocaleSchema } from '../../lib/ui-locale.js';
+import { requestContext } from '../../lib/request-context.js';
+import { localeModel } from './locale.js';
 import { config } from '../../config.js';
 import { calendarZone, timezoneSchema } from '../../lib/time.js';
 
@@ -32,7 +34,7 @@ const instant = z.iso.datetime({ offset: true });
 const metadata = {
   updatedAt: instant,
   stale: z.boolean(),
-  locale: z.enum(['et', 'en', 'ru', 'lv', 'lt', 'fi']),
+  locale: uiLocaleSchema,
   timezone: timezoneSchema,
   source: z
     .object({ id: z.string(), type: z.enum(['derived', 'mock']), observedAt: instant.nullable() })
@@ -72,10 +74,9 @@ function createModel(endpoint: Endpoint) {
     const model = canonicalModel(child);
     return { schema: model.schema.shape.data, convert: model.convert };
   };
-  const aggregate = embeddedSceneModel(
+  const aggregate = localeModel(
     operation,
-    typedSectionModel(operation, page, resolve),
-    resolve,
+    embeddedSceneModel(operation, typedSectionModel(operation, page, resolve), resolve),
   );
   return {
     schema: z.object({ data: aggregate.schema, ...metadata }).strict(),
@@ -99,14 +100,18 @@ export function canonicalResponse(
   res: Response,
 ) {
   const native = object(validated) ? validated : {},
-    model = canonicalModel(endpoint);
+    model = canonicalModel(endpoint),
+    locale = requestUiLocale(req, res);
   return model.schema.parse({
-    data: model.convert(validated),
+    data: requestContext.run(
+      { requestId: 'canonical-representation', ...requestContext.getStore(), locale },
+      () => model.convert(validated),
+    ),
     updatedAt: instant.safeParse(native.updatedAt).success
       ? native.updatedAt
       : new Date().toISOString(),
     stale: native.stale === true,
-    locale: requestLanguage(req, res),
+    locale,
     timezone: calendarZone(),
     source: {
       id: 'hommik:' + endpoint.path.split('/')[1],

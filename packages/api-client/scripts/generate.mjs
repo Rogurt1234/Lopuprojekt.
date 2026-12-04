@@ -66,7 +66,21 @@ for (const { path, method, operation } of routes) {
       )
       .map((parameter) => JSON.stringify(parameter.name))
       .join(' | ') || 'never';
-  functions += `\nexport type ${name}Request = LegacyRequest<Omit<FetchOptions<WireOperation<operations[${JSON.stringify(id)}]>>, 'parseAs'>, ${canonicalKeys}>;\nexport function ${id}(client: HommikClient, options: ${option}) {\nreturn client.execute(signal => client.raw.${method.toUpperCase()}(${JSON.stringify(path)}, { ...options, signal: requestSignal(signal, options.signal), ${parseAs ? "parseAs: '" + parseAs + "'," : ''}${!success ? " redirect: 'manual'," : ''} }), ${descriptor}, options.signal);\n}\nexport type ${name}Response = Awaited<ReturnType<typeof ${id}>>;\n`;
+  const legacyQuery = (operation.parameters ?? [])
+    .filter((parameter) => parameter.in === 'query' && parameter['x-hommik-legacy-schema'])
+    .map((parameter) => {
+      const schema = parameter['x-hommik-legacy-schema'];
+      const values = schema.enum ?? (Object.hasOwn(schema, 'const') ? [schema.const] : null);
+      if (!values || values.some((value) => typeof value !== 'string'))
+        throw new Error('Unsupported legacy query override: ' + parameter.name);
+      return (
+        JSON.stringify(parameter.name) +
+        (parameter.required ? ':' : '?:') +
+        values.map((value) => JSON.stringify(value)).join('|')
+      );
+    })
+    .join(';');
+  functions += `\nexport type ${name}Request = LegacyRequest<Omit<FetchOptions<WireOperation<operations[${JSON.stringify(id)}]>>, 'parseAs'>, ${canonicalKeys}${legacyQuery ? ', {' + legacyQuery + '}' : ''}>;\nexport function ${id}(client: HommikClient, options: ${option}) {\nreturn client.execute(signal => client.raw.${method.toUpperCase()}(${JSON.stringify(path)}, { ...options, signal: requestSignal(signal, options.signal), ${parseAs ? "parseAs: '" + parseAs + "'," : ''}${!success ? " redirect: 'manual'," : ''} }), ${descriptor}, options.signal);\n}\nexport type ${name}Response = Awaited<ReturnType<typeof ${id}>>;\n`;
   if (!stream && method === 'get') {
     hooks += `\nexport function use${name}<Selected = api.${name}Response>(request: api.${name}Request | typeof skipToken${required ? '' : ' = {}'}, options?: Omit<UseQueryOptions<api.${name}Response, HommikApiError, Selected>, 'queryFn' | 'queryKey'>) {\nconst client = useHommikClient();\nreturn useQuery({ ...queryPolicy(${JSON.stringify(path)}), retry: queryRetry, retryDelay: queryRetryDelay, refetchIntervalInBackground: false, ...options, queryKey: client.queryKey(${JSON.stringify(id)}, request === skipToken ? 'disabled' : request), queryFn: request === skipToken ? skipToken : ({ signal }) => api.${id}(client, { ...request, signal: requestSignal(signal, request.signal) }), meta: { hommik: true, path: ${JSON.stringify(path)}, operationId: ${JSON.stringify(id)} } });\n}\n`;
   } else if (!stream) {

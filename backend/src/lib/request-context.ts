@@ -3,6 +3,7 @@ export const requestContext = new AsyncLocalStorage<{
   requestId: string;
   deadlineAt?: number;
   signal?: AbortSignal;
+  locale?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
   featureSubject?: { userId?: string; deviceId?: string; orgId?: string };
   calendar?: { timezone: string; now?: number };
   catalogue?: {

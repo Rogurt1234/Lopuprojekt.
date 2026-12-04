@@ -6,6 +6,7 @@ import { timezoneSchema } from '../../lib/time.js';
 import { cataloguePolicy, cataloguePageQuery } from './catalogues.js';
 import { historyPolicy } from './histories.js';
 import { viewPageQuery } from './views.js';
+import { uiLocaleSchema } from '../../lib/ui-locale.js';
 type Media = { schema: unknown; example?: unknown };
 type Operation = {
   parameters?: Record<string, unknown>[];
@@ -24,6 +25,31 @@ export function annotateCanonicalOpenApi(
     const response = operation.responses[String(endpoint.status ?? 200)];
     if (supportsCanonical(endpoint) && response?.content?.['application/json']) {
       operation.parameters ??= [];
+      const nativeLang = operation.parameters.find(
+        (parameter) => parameter.in === 'query' && parameter.name === 'lang',
+      );
+      const localeParameter = {
+        name: 'lang',
+        in: 'query',
+        required: false,
+        schema: z.toJSONSchema(uiLocaleSchema, { target: 'draft-2020-12' }),
+        description:
+          'Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language.',
+        ...(nativeLang
+          ? { 'x-hommik-legacy-schema': nativeLang.schema }
+          : { 'x-hommik-representation': 'canonical' }),
+      };
+      if (nativeLang) {
+        operation.parameters.push({
+          name: 'contentLanguage',
+          in: 'query',
+          required: false,
+          schema: nativeLang.schema,
+          description: 'Original narration content language. Canonical JSON only.',
+          'x-hommik-representation': 'canonical',
+        });
+        Object.assign(nativeLang, localeParameter);
+      } else operation.parameters.push(localeParameter);
       operation.parameters.push({
         name: 'tz',
         in: 'query',
@@ -55,7 +81,7 @@ export function annotateCanonicalOpenApi(
       };
       response.headers = {
         ...response.headers,
-        Vary: { schema: { type: 'string' }, example: 'Accept' },
+        Vary: { schema: { type: 'string' }, example: 'Accept, Accept-Language' },
       };
     }
     for (const [status, error] of Object.entries(operation.responses)) {

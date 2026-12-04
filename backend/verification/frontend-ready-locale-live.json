@@ -1,0 +1,75 @@
+{
+  "capturedAt": "2026-12-04T16:43:10.216Z",
+  "results": [
+    {
+      "lang": "et",
+      "http": 200,
+      "ms": 74,
+      "locale": "et",
+      "language": "et",
+      "keys": 302,
+      "example": "Võrgus",
+      "vary": "Origin, Accept, Accept-Language"
+    },
+    {
+      "lang": "en",
+      "http": 200,
+      "ms": 12,
+      "locale": "en",
+      "language": "en",
+      "keys": 302,
+      "example": "Online",
+      "vary": "Origin, Accept, Accept-Language"
+    },
+    {
+      "lang": "ru",
+      "http": 200,
+      "ms": 6,
+      "locale": "ru",
+      "language": "ru",
+      "keys": 302,
+      "example": "В сети",
+      "vary": "Origin, Accept, Accept-Language"
+    },
+    {
+      "lang": "lv",
+      "http": 200,
+      "ms": 7,
+      "locale": "lv",
+      "language": "lv",
+      "keys": 302,
+      "example": "Tiešsaistē",
+      "vary": "Origin, Accept, Accept-Language"
+    },
+    {
+      "lang": "lt",
+      "http": 200,
+      "ms": 7,
+      "locale": "lt",
+      "language": "lt",
+      "keys": 302,
+      "example": "Prisijungta",
+      "vary": "Origin, Accept, Accept-Language"
+    },
+    {
+      "lang": "fi",
+      "http": 200,
+      "ms": 5,
+      "locale": "fi",
+      "language": "fi",
+      "keys": 302,
+      "example": "Verkossa",
+      "vary": "Origin, Accept, Accept-Language"
+    },
+    {
+      "path": "/auth/me?lang=fi",
+      "http": 401,
+      "body": {
+        "error": {
+          "code": "UNAUTHORIZED",
+          "message": "Kirjaudu sisään."
+        }
+      }
+    }
+  ]
+}

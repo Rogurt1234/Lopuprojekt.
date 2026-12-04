@@ -742,7 +742,7 @@ export type GetApiOpenapiJsonResponse = Awaited<ReturnType<typeof getApiOpenapiJ
 
 export type GetApiV1AdminAnalyticsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1AdminAnalytics']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1AdminAnalytics(
   client: HommikClient,
@@ -789,7 +789,7 @@ export type GetApiV1AdminAnalyticsV2Response = Awaited<ReturnType<typeof getApiV
 
 export type GetApiV1AdminAuditLogRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1AdminAuditLog']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1AdminAuditLog(client: HommikClient, options: GetApiV1AdminAuditLogRequest) {
   return client.execute(
@@ -833,7 +833,7 @@ export type GetApiV1AdminAuditLogV2Response = Awaited<ReturnType<typeof getApiV1
 
 export type GetApiV1AdminBroadcastsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1AdminBroadcasts']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1AdminBroadcasts(
   client: HommikClient,
@@ -882,7 +882,7 @@ export type GetApiV1AdminBroadcastsV2Response = Awaited<
 
 export type GetApiV1AdminClassifierExamplesRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1AdminClassifierExamples']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1AdminClassifierExamples(
   client: HommikClient,
@@ -937,7 +937,7 @@ export type GetApiV1AdminClassifierExamplesV2Response = Awaited<
 
 export type GetApiV1AdminClassifiersAccuracyRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1AdminClassifiersAccuracy']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1AdminClassifiersAccuracy(
   client: HommikClient,
@@ -992,7 +992,7 @@ export type GetApiV1AdminClassifiersAccuracyV2Response = Awaited<
 
 export type GetApiV1AdminClassifiersStatusRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1AdminClassifiersStatus']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize'
+  'lang' | 'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1AdminClassifiersStatus(
   client: HommikClient,
@@ -1047,7 +1047,7 @@ export type GetApiV1AdminClassifiersStatusV2Response = Awaited<
 
 export type GetApiV1AdminCuratedStoriesRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1AdminCuratedStories']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1AdminCuratedStories(
   client: HommikClient,
@@ -1098,7 +1098,7 @@ export type GetApiV1AdminCuratedStoriesV2Response = Awaited<
 
 export type GetApiV1AdminDataQualityRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1AdminDataQuality']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize'
+  'lang' | 'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1AdminDataQuality(
   client: HommikClient,
@@ -1147,7 +1147,7 @@ export type GetApiV1AdminDataQualityV2Response = Awaited<
 
 export type GetApiV1AdminDataQualityAlertsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1AdminDataQualityAlerts']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1AdminDataQualityAlerts(
   client: HommikClient,
@@ -1202,7 +1202,7 @@ export type GetApiV1AdminDataQualityAlertsV2Response = Awaited<
 
 export type GetApiV1AdminDataSourcesRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1AdminDataSources']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize'
+  'lang' | 'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1AdminDataSources(
   client: HommikClient,
@@ -1251,7 +1251,7 @@ export type GetApiV1AdminDataSourcesV2Response = Awaited<
 
 export type GetApiV1AdminDeadLettersRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1AdminDeadLetters']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1AdminDeadLetters(
   client: HommikClient,
@@ -1300,7 +1300,7 @@ export type GetApiV1AdminDeadLettersV2Response = Awaited<
 
 export type GetApiV1AdminDeviceReleasesRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1AdminDeviceReleases']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize'
+  'lang' | 'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1AdminDeviceReleases(
   client: HommikClient,
@@ -1351,7 +1351,7 @@ export type GetApiV1AdminDeviceReleasesV2Response = Awaited<
 
 export type GetApiV1AdminDevicesRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1AdminDevices']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1AdminDevices(
   client: HommikClient,
@@ -1393,7 +1393,7 @@ export type GetApiV1AdminDevicesV2Response = Awaited<ReturnType<typeof getApiV1A
 
 export type GetApiV1AdminDevicesByIdRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1AdminDevicesById']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1AdminDevicesById(
   client: HommikClient,
@@ -1442,7 +1442,7 @@ export type GetApiV1AdminDevicesByIdV2Response = Awaited<
 
 export type GetApiV1AdminDevicesByIdLogRequestsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1AdminDevicesByIdLogRequests']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize'
+  'lang' | 'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1AdminDevicesByIdLogRequests(
   client: HommikClient,
@@ -1500,7 +1500,7 @@ export type GetApiV1AdminDevicesByIdLogRequestsByRequestIdRequest = LegacyReques
     FetchOptions<WireOperation<operations['getApiV1AdminDevicesByIdLogRequestsByRequestId']>>,
     'parseAs'
   >,
-  'tz' | 'cursor' | 'pageSize'
+  'lang' | 'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1AdminDevicesByIdLogRequestsByRequestId(
   client: HommikClient,
@@ -1555,7 +1555,7 @@ export type GetApiV1AdminDevicesByIdLogRequestsByRequestIdV2Response = Awaited<
 
 export type GetApiV1AdminEmailDeliveriesRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1AdminEmailDeliveries']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1AdminEmailDeliveries(
   client: HommikClient,
@@ -1606,7 +1606,7 @@ export type GetApiV1AdminEmailDeliveriesV2Response = Awaited<
 
 export type GetApiV1AdminEmailSuppressionsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1AdminEmailSuppressions']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1AdminEmailSuppressions(
   client: HommikClient,
@@ -1661,7 +1661,7 @@ export type GetApiV1AdminEmailSuppressionsV2Response = Awaited<
 
 export type GetApiV1AdminExperimentsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1AdminExperiments']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1AdminExperiments(
   client: HommikClient,
@@ -1710,7 +1710,7 @@ export type GetApiV1AdminExperimentsV2Response = Awaited<
 
 export type GetApiV1AdminExperimentsByIdResultsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1AdminExperimentsByIdResults']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1AdminExperimentsByIdResults(
   client: HommikClient,
@@ -1765,7 +1765,7 @@ export type GetApiV1AdminExperimentsByIdResultsV2Response = Awaited<
 
 export type GetApiV1AdminFeatureFlagsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1AdminFeatureFlags']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize'
+  'lang' | 'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1AdminFeatureFlags(
   client: HommikClient,
@@ -1816,7 +1816,7 @@ export type GetApiV1AdminFeatureFlagsV2Response = Awaited<
 
 export type GetApiV1AdminFeatureFlagsCatalogRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1AdminFeatureFlagsCatalog']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize'
+  'lang' | 'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1AdminFeatureFlagsCatalog(
   client: HommikClient,
@@ -1871,7 +1871,7 @@ export type GetApiV1AdminFeatureFlagsCatalogV2Response = Awaited<
 
 export type GetApiV1AdminFeatureFlagsEvaluateRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1AdminFeatureFlagsEvaluate']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1AdminFeatureFlagsEvaluate(
   client: HommikClient,
@@ -1926,7 +1926,7 @@ export type GetApiV1AdminFeatureFlagsEvaluateV2Response = Awaited<
 
 export type GetApiV1AdminFeedbackRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1AdminFeedback']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1AdminFeedback(client: HommikClient, options: GetApiV1AdminFeedbackRequest) {
   return client.execute(
@@ -1970,7 +1970,7 @@ export type GetApiV1AdminFeedbackV2Response = Awaited<ReturnType<typeof getApiV1
 
 export type GetApiV1AdminFeedsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1AdminFeeds']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize'
+  'lang' | 'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1AdminFeeds(client: HommikClient, options: GetApiV1AdminFeedsRequest = {}) {
   return client.execute(
@@ -2009,7 +2009,7 @@ export type GetApiV1AdminFeedsV2Response = Awaited<ReturnType<typeof getApiV1Adm
 
 export type GetApiV1AdminForecastRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1AdminForecast']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize' | 'collection'
+  'lang' | 'tz' | 'cursor' | 'pageSize' | 'collection'
 >;
 export function getApiV1AdminForecast(
   client: HommikClient,
@@ -2056,7 +2056,7 @@ export type GetApiV1AdminForecastV2Response = Awaited<ReturnType<typeof getApiV1
 
 export type GetApiV1AdminJobCatalogRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1AdminJobCatalog']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize'
+  'lang' | 'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1AdminJobCatalog(
   client: HommikClient,
@@ -2105,7 +2105,7 @@ export type GetApiV1AdminJobCatalogV2Response = Awaited<
 
 export type GetApiV1AdminJobRequestsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1AdminJobRequests']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1AdminJobRequests(
   client: HommikClient,
@@ -2154,7 +2154,7 @@ export type GetApiV1AdminJobRequestsV2Response = Awaited<
 
 export type GetApiV1AdminJobsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1AdminJobs']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize'
+  'lang' | 'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1AdminJobs(client: HommikClient, options: GetApiV1AdminJobsRequest = {}) {
   return client.execute(
@@ -2193,7 +2193,7 @@ export type GetApiV1AdminJobsV2Response = Awaited<ReturnType<typeof getApiV1Admi
 
 export type GetApiV1AdminStatusRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1AdminStatus']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1AdminStatus(
   client: HommikClient,
@@ -2235,7 +2235,7 @@ export type GetApiV1AdminStatusV2Response = Awaited<ReturnType<typeof getApiV1Ad
 
 export type GetApiV1AdminUsersRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1AdminUsers']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1AdminUsers(client: HommikClient, options: GetApiV1AdminUsersRequest) {
   return client.execute(
@@ -2271,7 +2271,7 @@ export type GetApiV1AdminUsersV2Response = Awaited<ReturnType<typeof getApiV1Adm
 
 export type GetApiV1AuthMeRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1AuthMe']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1AuthMe(client: HommikClient, options: GetApiV1AuthMeRequest = {}) {
   return client.execute(
@@ -2307,7 +2307,7 @@ export type GetApiV1AuthMeV2Response = Awaited<ReturnType<typeof getApiV1AuthMeV
 
 export type GetApiV1BalticGridRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1BalticGrid']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1BalticGrid(client: HommikClient, options: GetApiV1BalticGridRequest = {}) {
   return client.execute(
@@ -2346,7 +2346,7 @@ export type GetApiV1BalticGridV2Response = Awaited<ReturnType<typeof getApiV1Bal
 
 export type GetApiV1BalticIncidentsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1BalticIncidents']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize'
+  'lang' | 'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1BalticIncidents(
   client: HommikClient,
@@ -2395,7 +2395,7 @@ export type GetApiV1BalticIncidentsV2Response = Awaited<
 
 export type GetApiV1BalticInterconnectorsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1BalticInterconnectors']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize'
+  'lang' | 'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1BalticInterconnectors(
   client: HommikClient,
@@ -2446,7 +2446,7 @@ export type GetApiV1BalticInterconnectorsV2Response = Awaited<
 
 export type GetApiV1BalticShipsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1BalticShips']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1BalticShips(
   client: HommikClient,
@@ -2488,7 +2488,7 @@ export type GetApiV1BalticShipsV2Response = Awaited<ReturnType<typeof getApiV1Ba
 
 export type GetApiV1CalendarHolidaysRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1CalendarHolidays']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize'
+  'lang' | 'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1CalendarHolidays(
   client: HommikClient,
@@ -2537,7 +2537,7 @@ export type GetApiV1CalendarHolidaysV2Response = Awaited<
 
 export type GetApiV1CalendarTodayRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1CalendarToday']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize'
+  'lang' | 'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1CalendarToday(
   client: HommikClient,
@@ -2584,7 +2584,7 @@ export type GetApiV1CalendarTodayV2Response = Awaited<ReturnType<typeof getApiV1
 
 export type GetApiV1CatalogEnergyRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1CatalogEnergy']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize' | 'collection'
+  'lang' | 'tz' | 'cursor' | 'pageSize' | 'collection'
 >;
 export function getApiV1CatalogEnergy(
   client: HommikClient,
@@ -2631,7 +2631,7 @@ export type GetApiV1CatalogEnergyV2Response = Awaited<ReturnType<typeof getApiV1
 
 export type GetApiV1CatalogFeaturesRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1CatalogFeatures']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize'
+  'lang' | 'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1CatalogFeatures(
   client: HommikClient,
@@ -2680,7 +2680,7 @@ export type GetApiV1CatalogFeaturesV2Response = Awaited<
 
 export type GetApiV1CatalogI18nRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1CatalogI18n']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1CatalogI18n(
   client: HommikClient,
@@ -2722,7 +2722,7 @@ export type GetApiV1CatalogI18nV2Response = Awaited<ReturnType<typeof getApiV1Ca
 
 export type GetApiV1CatalogMapRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1CatalogMap']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize' | 'collection'
+  'lang' | 'tz' | 'cursor' | 'pageSize' | 'collection'
 >;
 export function getApiV1CatalogMap(client: HommikClient, options: GetApiV1CatalogMapRequest = {}) {
   return client.execute(
@@ -2761,7 +2761,7 @@ export type GetApiV1CatalogMapV2Response = Awaited<ReturnType<typeof getApiV1Cat
 
 export type GetApiV1CatalogMarketsPresetsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1CatalogMarketsPresets']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize'
+  'lang' | 'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1CatalogMarketsPresets(
   client: HommikClient,
@@ -2812,7 +2812,7 @@ export type GetApiV1CatalogMarketsPresetsV2Response = Awaited<
 
 export type GetApiV1CatalogNewsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1CatalogNews']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize' | 'collection'
+  'lang' | 'tz' | 'cursor' | 'pageSize' | 'collection'
 >;
 export function getApiV1CatalogNews(
   client: HommikClient,
@@ -2854,7 +2854,7 @@ export type GetApiV1CatalogNewsV2Response = Awaited<ReturnType<typeof getApiV1Ca
 
 export type GetApiV1ChokepointsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1Chokepoints']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize'
+  'lang' | 'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1Chokepoints(
   client: HommikClient,
@@ -2896,7 +2896,7 @@ export type GetApiV1ChokepointsV2Response = Awaited<ReturnType<typeof getApiV1Ch
 
 export type GetApiV1CitiesRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1Cities']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize'
+  'lang' | 'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1Cities(client: HommikClient, options: GetApiV1CitiesRequest = {}) {
   return client.execute(
@@ -2932,7 +2932,7 @@ export type GetApiV1CitiesV2Response = Awaited<ReturnType<typeof getApiV1CitiesV
 
 export type GetApiV1CitiesNearestRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1CitiesNearest']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1CitiesNearest(client: HommikClient, options: GetApiV1CitiesNearestRequest) {
   return client.execute(
@@ -2976,7 +2976,7 @@ export type GetApiV1CitiesNearestV2Response = Awaited<ReturnType<typeof getApiV1
 
 export type GetApiV1CountriesByIso2Request = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1CountriesByIso2']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize'
+  'lang' | 'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1CountriesByIso2(
   client: HommikClient,
@@ -3025,7 +3025,7 @@ export type GetApiV1CountriesByIso2V2Response = Awaited<
 
 export type GetApiV1CountriesByIso2TimelineRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1CountriesByIso2Timeline']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize' | 'collection'
+  'lang' | 'tz' | 'cursor' | 'pageSize' | 'collection'
 >;
 export function getApiV1CountriesByIso2Timeline(
   client: HommikClient,
@@ -3080,7 +3080,7 @@ export type GetApiV1CountriesByIso2TimelineV2Response = Awaited<
 
 export type GetApiV1CurrencyRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1Currency']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize'
+  'lang' | 'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1Currency(client: HommikClient, options: GetApiV1CurrencyRequest = {}) {
   return client.execute(
@@ -3116,7 +3116,7 @@ export type GetApiV1CurrencyV2Response = Awaited<ReturnType<typeof getApiV1Curre
 
 export type GetApiV1CurrencyConvertRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1CurrencyConvert']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1CurrencyConvert(
   client: HommikClient,
@@ -3165,7 +3165,7 @@ export type GetApiV1CurrencyConvertV2Response = Awaited<
 
 export type GetApiV1CurrencyHistoryRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1CurrencyHistory']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1CurrencyHistory(
   client: HommikClient,
@@ -3214,7 +3214,7 @@ export type GetApiV1CurrencyHistoryV2Response = Awaited<
 
 export type GetApiV1DashboardRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1Dashboard']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1Dashboard(client: HommikClient, options: GetApiV1DashboardRequest = {}) {
   return client.execute(
@@ -3253,7 +3253,7 @@ export type GetApiV1DashboardV2Response = Awaited<ReturnType<typeof getApiV1Dash
 
 export type GetApiV1DevicesByIdActionsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1DevicesByIdActions']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize'
+  'lang' | 'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1DevicesByIdActions(
   client: HommikClient,
@@ -3304,7 +3304,7 @@ export type GetApiV1DevicesByIdActionsV2Response = Awaited<
 
 export type GetApiV1DevicesByIdAgendaRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1DevicesByIdAgenda']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize' | 'collection'
+  'lang' | 'tz' | 'cursor' | 'pageSize' | 'collection'
 >;
 export function getApiV1DevicesByIdAgenda(
   client: HommikClient,
@@ -3355,7 +3355,7 @@ export type GetApiV1DevicesByIdAgendaV2Response = Awaited<
 
 export type GetApiV1DevicesByIdAnalyticsSettingsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1DevicesByIdAnalyticsSettings']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1DevicesByIdAnalyticsSettings(
   client: HommikClient,
@@ -3410,7 +3410,7 @@ export type GetApiV1DevicesByIdAnalyticsSettingsV2Response = Awaited<
 
 export type GetApiV1DevicesByIdBroadcastsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1DevicesByIdBroadcasts']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize'
+  'lang' | 'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1DevicesByIdBroadcasts(
   client: HommikClient,
@@ -3461,7 +3461,7 @@ export type GetApiV1DevicesByIdBroadcastsV2Response = Awaited<
 
 export type GetApiV1DevicesByIdDisplaySettingsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1DevicesByIdDisplaySettings']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1DevicesByIdDisplaySettings(
   client: HommikClient,
@@ -3516,7 +3516,7 @@ export type GetApiV1DevicesByIdDisplaySettingsV2Response = Awaited<
 
 export type GetApiV1DevicesByIdExperimentsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1DevicesByIdExperiments']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize'
+  'lang' | 'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1DevicesByIdExperiments(
   client: HommikClient,
@@ -3571,7 +3571,7 @@ export type GetApiV1DevicesByIdExperimentsV2Response = Awaited<
 
 export type GetApiV1DevicesByIdFeatureFlagsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1DevicesByIdFeatureFlags']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize'
+  'lang' | 'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1DevicesByIdFeatureFlags(
   client: HommikClient,
@@ -3626,7 +3626,7 @@ export type GetApiV1DevicesByIdFeatureFlagsV2Response = Awaited<
 
 export type GetApiV1DevicesByIdFeedRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1DevicesByIdFeed']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1DevicesByIdFeed(
   client: HommikClient,
@@ -3675,7 +3675,7 @@ export type GetApiV1DevicesByIdFeedV2Response = Awaited<
 
 export type GetApiV1DevicesByIdHomeRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1DevicesByIdHome']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize' | 'collection'
+  'lang' | 'tz' | 'cursor' | 'pageSize' | 'collection'
 >;
 export function getApiV1DevicesByIdHome(
   client: HommikClient,
@@ -3724,7 +3724,7 @@ export type GetApiV1DevicesByIdHomeV2Response = Awaited<
 
 export type GetApiV1DevicesByIdHouseholdRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1DevicesByIdHousehold']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize' | 'collection'
+  'lang' | 'tz' | 'cursor' | 'pageSize' | 'collection'
 >;
 export function getApiV1DevicesByIdHousehold(
   client: HommikClient,
@@ -3775,7 +3775,7 @@ export type GetApiV1DevicesByIdHouseholdV2Response = Awaited<
 
 export type GetApiV1DevicesByIdLogRequestsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1DevicesByIdLogRequests']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize'
+  'lang' | 'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1DevicesByIdLogRequests(
   client: HommikClient,
@@ -3830,7 +3830,7 @@ export type GetApiV1DevicesByIdLogRequestsV2Response = Awaited<
 
 export type GetApiV1DevicesByIdReleasesRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1DevicesByIdReleases']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize'
+  'lang' | 'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1DevicesByIdReleases(
   client: HommikClient,
@@ -3881,7 +3881,7 @@ export type GetApiV1DevicesByIdReleasesV2Response = Awaited<
 
 export type GetApiV1DevicesByIdStatusRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1DevicesByIdStatus']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1DevicesByIdStatus(
   client: HommikClient,
@@ -3932,7 +3932,7 @@ export type GetApiV1DevicesByIdStatusV2Response = Awaited<
 
 export type GetApiV1DevicesByIdUpdateRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1DevicesByIdUpdate']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1DevicesByIdUpdate(
   client: HommikClient,
@@ -3983,7 +3983,7 @@ export type GetApiV1DevicesByIdUpdateV2Response = Awaited<
 
 export type GetApiV1ElectricityRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1Electricity']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1Electricity(
   client: HommikClient,
@@ -4025,7 +4025,7 @@ export type GetApiV1ElectricityV2Response = Awaited<ReturnType<typeof getApiV1El
 
 export type GetApiV1ElectricityAppliancesRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1ElectricityAppliances']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize'
+  'lang' | 'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1ElectricityAppliances(
   client: HommikClient,
@@ -4076,7 +4076,7 @@ export type GetApiV1ElectricityAppliancesV2Response = Awaited<
 
 export type GetApiV1ElectricityCostRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1ElectricityCost']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1ElectricityCost(
   client: HommikClient,
@@ -4125,7 +4125,7 @@ export type GetApiV1ElectricityCostV2Response = Awaited<
 
 export type GetApiV1ElectricityForecastRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1ElectricityForecast']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1ElectricityForecast(
   client: HommikClient,
@@ -4176,7 +4176,7 @@ export type GetApiV1ElectricityForecastV2Response = Awaited<
 
 export type GetApiV1ElectricityForecastAccuracyRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1ElectricityForecastAccuracy']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1ElectricityForecastAccuracy(
   client: HommikClient,
@@ -4231,7 +4231,7 @@ export type GetApiV1ElectricityForecastAccuracyV2Response = Awaited<
 
 export type GetApiV1ElectricityForecastBestDaysRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1ElectricityForecastBestDays']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1ElectricityForecastBestDays(
   client: HommikClient,
@@ -4286,7 +4286,7 @@ export type GetApiV1ElectricityForecastBestDaysV2Response = Awaited<
 
 export type GetApiV1ElectricityForecastSummaryRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1ElectricityForecastSummary']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1ElectricityForecastSummary(
   client: HommikClient,
@@ -4341,7 +4341,7 @@ export type GetApiV1ElectricityForecastSummaryV2Response = Awaited<
 
 export type GetApiV1ElectricityMonthlyEstimateRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1ElectricityMonthlyEstimate']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1ElectricityMonthlyEstimate(
   client: HommikClient,
@@ -4396,7 +4396,7 @@ export type GetApiV1ElectricityMonthlyEstimateV2Response = Awaited<
 
 export type GetApiV1ElectricityStatsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1ElectricityStats']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1ElectricityStats(
   client: HommikClient,
@@ -4445,7 +4445,7 @@ export type GetApiV1ElectricityStatsV2Response = Awaited<
 
 export type GetApiV1ElectricityTariffsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1ElectricityTariffs']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize' | 'collection'
+  'lang' | 'tz' | 'cursor' | 'pageSize' | 'collection'
 >;
 export function getApiV1ElectricityTariffs(
   client: HommikClient,
@@ -4496,7 +4496,7 @@ export type GetApiV1ElectricityTariffsV2Response = Awaited<
 
 export type GetApiV1ElectricityWindowRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1ElectricityWindow']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1ElectricityWindow(
   client: HommikClient,
@@ -4547,7 +4547,7 @@ export type GetApiV1ElectricityWindowV2Response = Awaited<
 
 export type GetApiV1EmailUnsubscribeRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1EmailUnsubscribe']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1EmailUnsubscribe(
   client: HommikClient,
@@ -4596,7 +4596,7 @@ export type GetApiV1EmailUnsubscribeV2Response = Awaited<
 
 export type GetApiV1EventsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1Events']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize'
+  'lang' | 'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1Events(client: HommikClient, options: GetApiV1EventsRequest = {}) {
   return client.execute(
@@ -4632,7 +4632,7 @@ export type GetApiV1EventsV2Response = Awaited<ReturnType<typeof getApiV1EventsV
 
 export type GetApiV1EventsByIdBriefingRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1EventsByIdBriefing']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1EventsByIdBriefing(
   client: HommikClient,
@@ -4683,7 +4683,8 @@ export type GetApiV1EventsByIdBriefingV2Response = Awaited<
 
 export type GetApiV1EventsByIdBriefingAudioRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1EventsByIdBriefingAudio']>>, 'parseAs'>,
-  'tz'
+  'contentLanguage' | 'tz',
+  { lang?: 'et' }
 >;
 export function getApiV1EventsByIdBriefingAudio(
   client: HommikClient,
@@ -4756,7 +4757,7 @@ export type GetApiV1HealthResponse = Awaited<ReturnType<typeof getApiV1Health>>;
 
 export type GetApiV1HouseholdsByIdRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1HouseholdsById']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize' | 'collection'
+  'lang' | 'tz' | 'cursor' | 'pageSize' | 'collection'
 >;
 export function getApiV1HouseholdsById(
   client: HommikClient,
@@ -4803,7 +4804,7 @@ export type GetApiV1HouseholdsByIdV2Response = Awaited<ReturnType<typeof getApiV
 
 export type GetApiV1HouseholdsByIdInvitesRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1HouseholdsByIdInvites']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize'
+  'lang' | 'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1HouseholdsByIdInvites(
   client: HommikClient,
@@ -4854,7 +4855,7 @@ export type GetApiV1HouseholdsByIdInvitesV2Response = Awaited<
 
 export type GetApiV1HouseholdsByIdSpaceRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1HouseholdsByIdSpace']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize' | 'collection'
+  'lang' | 'tz' | 'cursor' | 'pageSize' | 'collection'
 >;
 export function getApiV1HouseholdsByIdSpace(
   client: HommikClient,
@@ -4905,7 +4906,7 @@ export type GetApiV1HouseholdsByIdSpaceV2Response = Awaited<
 
 export type GetApiV1LayersRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1Layers']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize'
+  'lang' | 'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1Layers(client: HommikClient, options: GetApiV1LayersRequest = {}) {
   return client.execute(
@@ -4941,7 +4942,7 @@ export type GetApiV1LayersV2Response = Awaited<ReturnType<typeof getApiV1LayersV
 
 export type GetApiV1LayersByIdRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1LayersById']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1LayersById(client: HommikClient, options: GetApiV1LayersByIdRequest) {
   return client.execute(
@@ -4977,7 +4978,7 @@ export type GetApiV1LayersByIdV2Response = Awaited<ReturnType<typeof getApiV1Lay
 
 export type GetApiV1MapBasemapRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1MapBasemap']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1MapBasemap(client: HommikClient, options: GetApiV1MapBasemapRequest = {}) {
   return client.execute(
@@ -5016,7 +5017,7 @@ export type GetApiV1MapBasemapV2Response = Awaited<ReturnType<typeof getApiV1Map
 
 export type GetApiV1MapStyleJsonRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1MapStyleJson']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1MapStyleJson(
   client: HommikClient,
@@ -5111,7 +5112,7 @@ export type GetApiV1MapWorldPmtilesResponse = Awaited<ReturnType<typeof getApiV1
 
 export type GetApiV1MarketsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1Markets']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize'
+  'lang' | 'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1Markets(client: HommikClient, options: GetApiV1MarketsRequest = {}) {
   return client.execute(
@@ -5147,7 +5148,7 @@ export type GetApiV1MarketsV2Response = Awaited<ReturnType<typeof getApiV1Market
 
 export type GetApiV1MarketsBySymbolRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1MarketsBySymbol']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1MarketsBySymbol(
   client: HommikClient,
@@ -5196,7 +5197,7 @@ export type GetApiV1MarketsBySymbolV2Response = Awaited<
 
 export type GetApiV1MarketsBySymbolCandlesRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1MarketsBySymbolCandles']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1MarketsBySymbolCandles(
   client: HommikClient,
@@ -5251,7 +5252,7 @@ export type GetApiV1MarketsBySymbolCandlesV2Response = Awaited<
 
 export type GetApiV1MarketsBySymbolNewsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1MarketsBySymbolNews']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize'
+  'lang' | 'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1MarketsBySymbolNews(
   client: HommikClient,
@@ -5302,7 +5303,7 @@ export type GetApiV1MarketsBySymbolNewsV2Response = Awaited<
 
 export type GetApiV1MarketsBySymbolProfileRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1MarketsBySymbolProfile']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1MarketsBySymbolProfile(
   client: HommikClient,
@@ -5357,7 +5358,7 @@ export type GetApiV1MarketsBySymbolProfileV2Response = Awaited<
 
 export type GetApiV1MarketsCompareRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1MarketsCompare']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1MarketsCompare(
   client: HommikClient,
@@ -5404,7 +5405,7 @@ export type GetApiV1MarketsCompareV2Response = Awaited<ReturnType<typeof getApiV
 
 export type GetApiV1MarketsHeatmapRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1MarketsHeatmap']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1MarketsHeatmap(
   client: HommikClient,
@@ -5451,7 +5452,7 @@ export type GetApiV1MarketsHeatmapV2Response = Awaited<ReturnType<typeof getApiV
 
 export type GetApiV1MarketsMoversRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1MarketsMovers']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize' | 'collection'
+  'lang' | 'tz' | 'cursor' | 'pageSize' | 'collection'
 >;
 export function getApiV1MarketsMovers(
   client: HommikClient,
@@ -5498,7 +5499,7 @@ export type GetApiV1MarketsMoversV2Response = Awaited<ReturnType<typeof getApiV1
 
 export type GetApiV1MarketsSearchRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1MarketsSearch']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize'
+  'lang' | 'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1MarketsSearch(
   client: HommikClient,
@@ -5545,7 +5546,7 @@ export type GetApiV1MarketsSearchV2Response = Awaited<ReturnType<typeof getApiV1
 
 export type GetApiV1MarketsWhatifRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1MarketsWhatif']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1MarketsWhatif(client: HommikClient, options: GetApiV1MarketsWhatifRequest) {
   return client.execute(
@@ -5589,7 +5590,7 @@ export type GetApiV1MarketsWhatifV2Response = Awaited<ReturnType<typeof getApiV1
 
 export type GetApiV1MeAdminAccessRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1MeAdminAccess']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1MeAdminAccess(
   client: HommikClient,
@@ -5636,7 +5637,7 @@ export type GetApiV1MeAdminAccessV2Response = Awaited<ReturnType<typeof getApiV1
 
 export type GetApiV1MeAgendaRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1MeAgenda']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize' | 'collection'
+  'lang' | 'tz' | 'cursor' | 'pageSize' | 'collection'
 >;
 export function getApiV1MeAgenda(client: HommikClient, options: GetApiV1MeAgendaRequest) {
   return client.execute(
@@ -5672,7 +5673,7 @@ export type GetApiV1MeAgendaV2Response = Awaited<ReturnType<typeof getApiV1MeAge
 
 export type GetApiV1MeAlertRulesRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1MeAlertRules']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize'
+  'lang' | 'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1MeAlertRules(
   client: HommikClient,
@@ -5719,7 +5720,7 @@ export type GetApiV1MeAlertRulesV2Response = Awaited<ReturnType<typeof getApiV1M
 
 export type GetApiV1MeAlertsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1MeAlerts']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize'
+  'lang' | 'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1MeAlerts(client: HommikClient, options: GetApiV1MeAlertsRequest = {}) {
   return client.execute(
@@ -5755,7 +5756,7 @@ export type GetApiV1MeAlertsV2Response = Awaited<ReturnType<typeof getApiV1MeAle
 
 export type GetApiV1MeAnalyticsSettingsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1MeAnalyticsSettings']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1MeAnalyticsSettings(
   client: HommikClient,
@@ -5806,7 +5807,7 @@ export type GetApiV1MeAnalyticsSettingsV2Response = Awaited<
 
 export type GetApiV1MeAutomationsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1MeAutomations']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize'
+  'lang' | 'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1MeAutomations(
   client: HommikClient,
@@ -5853,7 +5854,7 @@ export type GetApiV1MeAutomationsV2Response = Awaited<ReturnType<typeof getApiV1
 
 export type GetApiV1MeAutomationsByIdRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1MeAutomationsById']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1MeAutomationsById(
   client: HommikClient,
@@ -5904,7 +5905,7 @@ export type GetApiV1MeAutomationsByIdV2Response = Awaited<
 
 export type GetApiV1MeAutomationsByIdActionsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1MeAutomationsByIdActions']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1MeAutomationsByIdActions(
   client: HommikClient,
@@ -5959,7 +5960,7 @@ export type GetApiV1MeAutomationsByIdActionsV2Response = Awaited<
 
 export type GetApiV1MeAutomationsByIdScheduleRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1MeAutomationsByIdSchedule']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1MeAutomationsByIdSchedule(
   client: HommikClient,
@@ -6014,7 +6015,7 @@ export type GetApiV1MeAutomationsByIdScheduleV2Response = Awaited<
 
 export type GetApiV1MeAutomationsSavingsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1MeAutomationsSavings']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize'
+  'lang' | 'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1MeAutomationsSavings(
   client: HommikClient,
@@ -6065,7 +6066,7 @@ export type GetApiV1MeAutomationsSavingsV2Response = Awaited<
 
 export type GetApiV1MeCalendarsConnectionsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1MeCalendarsConnections']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize' | 'collection'
+  'lang' | 'tz' | 'cursor' | 'pageSize' | 'collection'
 >;
 export function getApiV1MeCalendarsConnections(
   client: HommikClient,
@@ -6120,7 +6121,7 @@ export type GetApiV1MeCalendarsConnectionsV2Response = Awaited<
 
 export type GetApiV1MeDevicesRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1MeDevices']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize'
+  'lang' | 'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1MeDevices(client: HommikClient, options: GetApiV1MeDevicesRequest = {}) {
   return client.execute(
@@ -6159,7 +6160,7 @@ export type GetApiV1MeDevicesV2Response = Awaited<ReturnType<typeof getApiV1MeDe
 
 export type GetApiV1MeDevicesByIdLogConsentsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1MeDevicesByIdLogConsents']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize'
+  'lang' | 'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1MeDevicesByIdLogConsents(
   client: HommikClient,
@@ -6235,7 +6236,7 @@ export type GetApiV1MediaByKeyWebpResponse = Awaited<ReturnType<typeof getApiV1M
 
 export type GetApiV1MeDigestTodayRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1MeDigestToday']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1MeDigestToday(
   client: HommikClient,
@@ -6282,11 +6283,12 @@ export type GetApiV1MeDigestTodayV2Response = Awaited<ReturnType<typeof getApiV1
 
 export type GetApiV1MeDigestTodayAudioRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1MeDigestTodayAudio']>>, 'parseAs'>,
-  'tz'
+  'contentLanguage' | 'tz',
+  { lang?: 'et' }
 >;
 export function getApiV1MeDigestTodayAudio(
   client: HommikClient,
-  options: GetApiV1MeDigestTodayAudioRequest,
+  options: GetApiV1MeDigestTodayAudioRequest = {},
 ) {
   return client.execute(
     (signal) =>
@@ -6309,7 +6311,7 @@ export type GetApiV1MeDigestTodayAudioV2Request = Omit<
 >;
 export function getApiV1MeDigestTodayAudioV2(
   client: HommikClient,
-  options: GetApiV1MeDigestTodayAudioV2Request,
+  options: GetApiV1MeDigestTodayAudioV2Request = {},
 ) {
   return client.execute(
     (signal) =>
@@ -6333,7 +6335,7 @@ export type GetApiV1MeDigestTodayAudioV2Response = Awaited<
 
 export type GetApiV1MeEmailSettingsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1MeEmailSettings']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1MeEmailSettings(
   client: HommikClient,
@@ -6382,7 +6384,7 @@ export type GetApiV1MeEmailSettingsV2Response = Awaited<
 
 export type GetApiV1MeEnergySettingsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1MeEnergySettings']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1MeEnergySettings(
   client: HommikClient,
@@ -6431,7 +6433,7 @@ export type GetApiV1MeEnergySettingsV2Response = Awaited<
 
 export type GetApiV1MeExperimentsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1MeExperiments']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize'
+  'lang' | 'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1MeExperiments(
   client: HommikClient,
@@ -6496,7 +6498,7 @@ export type GetApiV1MeExportResponse = Awaited<ReturnType<typeof getApiV1MeExpor
 
 export type GetApiV1MeFeatureFlagsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1MeFeatureFlags']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize'
+  'lang' | 'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1MeFeatureFlags(
   client: HommikClient,
@@ -6543,7 +6545,7 @@ export type GetApiV1MeFeatureFlagsV2Response = Awaited<ReturnType<typeof getApiV
 
 export type GetApiV1MeFeedbackRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1MeFeedback']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1MeFeedback(client: HommikClient, options: GetApiV1MeFeedbackRequest) {
   return client.execute(
@@ -6579,7 +6581,7 @@ export type GetApiV1MeFeedbackV2Response = Awaited<ReturnType<typeof getApiV1MeF
 
 export type GetApiV1MeForecastSettingsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1MeForecastSettings']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1MeForecastSettings(
   client: HommikClient,
@@ -6630,7 +6632,7 @@ export type GetApiV1MeForecastSettingsV2Response = Awaited<
 
 export type GetApiV1MeHistoryRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1MeHistory']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize'
+  'lang' | 'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1MeHistory(client: HommikClient, options: GetApiV1MeHistoryRequest = {}) {
   return client.execute(
@@ -6669,7 +6671,7 @@ export type GetApiV1MeHistoryV2Response = Awaited<ReturnType<typeof getApiV1MeHi
 
 export type GetApiV1MeHouseholdsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1MeHouseholds']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize'
+  'lang' | 'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1MeHouseholds(
   client: HommikClient,
@@ -6711,7 +6713,7 @@ export type GetApiV1MeHouseholdsV2Response = Awaited<ReturnType<typeof getApiV1M
 
 export type GetApiV1MeIntegrationsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1MeIntegrations']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize'
+  'lang' | 'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1MeIntegrations(
   client: HommikClient,
@@ -6758,7 +6760,7 @@ export type GetApiV1MeIntegrationsV2Response = Awaited<ReturnType<typeof getApiV
 
 export type GetApiV1MeIntegrationsActionsByIdRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1MeIntegrationsActionsById']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1MeIntegrationsActionsById(
   client: HommikClient,
@@ -6813,7 +6815,7 @@ export type GetApiV1MeIntegrationsActionsByIdV2Response = Awaited<
 
 export type GetApiV1MeIntegrationsHomeassistantRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1MeIntegrationsHomeassistant']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1MeIntegrationsHomeassistant(
   client: HommikClient,
@@ -6871,7 +6873,7 @@ export type GetApiV1MeIntegrationsHomeassistantEntitiesRequest = LegacyRequest<
     FetchOptions<WireOperation<operations['getApiV1MeIntegrationsHomeassistantEntities']>>,
     'parseAs'
   >,
-  'tz' | 'cursor' | 'pageSize'
+  'lang' | 'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1MeIntegrationsHomeassistantEntities(
   client: HommikClient,
@@ -6926,7 +6928,7 @@ export type GetApiV1MeIntegrationsHomeassistantEntitiesV2Response = Awaited<
 
 export type GetApiV1MeIntegrationsIndoorRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1MeIntegrationsIndoor']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize'
+  'lang' | 'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1MeIntegrationsIndoor(
   client: HommikClient,
@@ -6977,7 +6979,7 @@ export type GetApiV1MeIntegrationsIndoorV2Response = Awaited<
 
 export type GetApiV1MeIntegrationsShellyRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1MeIntegrationsShelly']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize'
+  'lang' | 'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1MeIntegrationsShelly(
   client: HommikClient,
@@ -7028,7 +7030,7 @@ export type GetApiV1MeIntegrationsShellyV2Response = Awaited<
 
 export type GetApiV1MeIntegrationsShellyByIdRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1MeIntegrationsShellyById']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize'
+  'lang' | 'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1MeIntegrationsShellyById(
   client: HommikClient,
@@ -7083,7 +7085,7 @@ export type GetApiV1MeIntegrationsShellyByIdV2Response = Awaited<
 
 export type GetApiV1MeNewsFiltersRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1MeNewsFilters']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize'
+  'lang' | 'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1MeNewsFilters(
   client: HommikClient,
@@ -7130,7 +7132,7 @@ export type GetApiV1MeNewsFiltersV2Response = Awaited<ReturnType<typeof getApiV1
 
 export type GetApiV1MeNotificationsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1MeNotifications']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize'
+  'lang' | 'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1MeNotifications(
   client: HommikClient,
@@ -7179,7 +7181,7 @@ export type GetApiV1MeNotificationsV2Response = Awaited<
 
 export type GetApiV1MeParcelsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1MeParcels']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize'
+  'lang' | 'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1MeParcels(client: HommikClient, options: GetApiV1MeParcelsRequest = {}) {
   return client.execute(
@@ -7218,7 +7220,7 @@ export type GetApiV1MeParcelsV2Response = Awaited<ReturnType<typeof getApiV1MePa
 
 export type GetApiV1MePortfolioRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1MePortfolio']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize'
+  'lang' | 'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1MePortfolio(
   client: HommikClient,
@@ -7260,7 +7262,7 @@ export type GetApiV1MePortfolioV2Response = Awaited<ReturnType<typeof getApiV1Me
 
 export type GetApiV1MePreferencesRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1MePreferences']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1MePreferences(
   client: HommikClient,
@@ -7307,7 +7309,7 @@ export type GetApiV1MePreferencesV2Response = Awaited<ReturnType<typeof getApiV1
 
 export type GetApiV1MePushSettingsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1MePushSettings']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1MePushSettings(
   client: HommikClient,
@@ -7354,7 +7356,7 @@ export type GetApiV1MePushSettingsV2Response = Awaited<ReturnType<typeof getApiV
 
 export type GetApiV1MePushSubscriptionsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1MePushSubscriptions']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize'
+  'lang' | 'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1MePushSubscriptions(
   client: HommikClient,
@@ -7405,7 +7407,7 @@ export type GetApiV1MePushSubscriptionsV2Response = Awaited<
 
 export type GetApiV1MeRecommendationsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1MeRecommendations']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize'
+  'lang' | 'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1MeRecommendations(
   client: HommikClient,
@@ -7456,7 +7458,7 @@ export type GetApiV1MeRecommendationsV2Response = Awaited<
 
 export type GetApiV1MeSavedRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1MeSaved']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize'
+  'lang' | 'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1MeSaved(client: HommikClient, options: GetApiV1MeSavedRequest = {}) {
   return client.execute(
@@ -7492,7 +7494,7 @@ export type GetApiV1MeSavedV2Response = Awaited<ReturnType<typeof getApiV1MeSave
 
 export type GetApiV1MeStopsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1MeStops']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize'
+  'lang' | 'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1MeStops(client: HommikClient, options: GetApiV1MeStopsRequest = {}) {
   return client.execute(
@@ -7528,7 +7530,7 @@ export type GetApiV1MeStopsV2Response = Awaited<ReturnType<typeof getApiV1MeStop
 
 export type GetApiV1NamedayRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1Nameday']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1Nameday(client: HommikClient, options: GetApiV1NamedayRequest = {}) {
   return client.execute(
@@ -7587,7 +7589,7 @@ export type GetApiV1NarrationAudioByIdResponse = Awaited<
 
 export type GetApiV1NewsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1News']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1News(client: HommikClient, options: GetApiV1NewsRequest = {}) {
   return client.execute(
@@ -7623,7 +7625,7 @@ export type GetApiV1NewsV2Response = Awaited<ReturnType<typeof getApiV1NewsV2>>;
 
 export type GetApiV1NewsByIdTranslationRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1NewsByIdTranslation']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1NewsByIdTranslation(
   client: HommikClient,
@@ -7674,7 +7676,7 @@ export type GetApiV1NewsByIdTranslationV2Response = Awaited<
 
 export type GetApiV1NewsSourcesRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1NewsSources']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize'
+  'lang' | 'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1NewsSources(
   client: HommikClient,
@@ -7716,7 +7718,7 @@ export type GetApiV1NewsSourcesV2Response = Awaited<ReturnType<typeof getApiV1Ne
 
 export type GetApiV1NewsStoriesRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1NewsStories']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize'
+  'lang' | 'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1NewsStories(
   client: HommikClient,
@@ -7758,7 +7760,7 @@ export type GetApiV1NewsStoriesV2Response = Awaited<ReturnType<typeof getApiV1Ne
 
 export type GetApiV1NewsStoriesByIdCoverageRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1NewsStoriesByIdCoverage']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize' | 'collection'
+  'lang' | 'tz' | 'cursor' | 'pageSize' | 'collection'
 >;
 export function getApiV1NewsStoriesByIdCoverage(
   client: HommikClient,
@@ -7813,7 +7815,7 @@ export type GetApiV1NewsStoriesByIdCoverageV2Response = Awaited<
 
 export type GetApiV1NewsStoriesByIdSummaryRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1NewsStoriesByIdSummary']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1NewsStoriesByIdSummary(
   client: HommikClient,
@@ -7868,7 +7870,7 @@ export type GetApiV1NewsStoriesByIdSummaryV2Response = Awaited<
 
 export type GetApiV1NewsTrendingRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1NewsTrending']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize'
+  'lang' | 'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1NewsTrending(
   client: HommikClient,
@@ -7910,7 +7912,7 @@ export type GetApiV1NewsTrendingV2Response = Awaited<ReturnType<typeof getApiV1N
 
 export type GetApiV1OnboardingRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1Onboarding']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1Onboarding(client: HommikClient, options: GetApiV1OnboardingRequest = {}) {
   return client.execute(
@@ -7949,7 +7951,7 @@ export type GetApiV1OnboardingV2Response = Awaited<ReturnType<typeof getApiV1Onb
 
 export type GetApiV1ParcelsCarriersRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1ParcelsCarriers']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize'
+  'lang' | 'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1ParcelsCarriers(
   client: HommikClient,
@@ -7998,7 +8000,7 @@ export type GetApiV1ParcelsCarriersV2Response = Awaited<
 
 export type GetApiV1PresetsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1Presets']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize'
+  'lang' | 'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1Presets(client: HommikClient, options: GetApiV1PresetsRequest = {}) {
   return client.execute(
@@ -8034,7 +8036,7 @@ export type GetApiV1PresetsV2Response = Awaited<ReturnType<typeof getApiV1Preset
 
 export type GetApiV1PushKeyRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1PushKey']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1PushKey(client: HommikClient, options: GetApiV1PushKeyRequest = {}) {
   return client.execute(
@@ -8070,7 +8072,7 @@ export type GetApiV1PushKeyV2Response = Awaited<ReturnType<typeof getApiV1PushKe
 
 export type GetApiV1ReferenceCoverageRegionsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1ReferenceCoverageRegions']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize'
+  'lang' | 'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1ReferenceCoverageRegions(
   client: HommikClient,
@@ -8125,7 +8127,7 @@ export type GetApiV1ReferenceCoverageRegionsV2Response = Awaited<
 
 export type GetApiV1ReferenceOfficialSourcesRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1ReferenceOfficialSources']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize'
+  'lang' | 'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1ReferenceOfficialSources(
   client: HommikClient,
@@ -8180,7 +8182,7 @@ export type GetApiV1ReferenceOfficialSourcesV2Response = Awaited<
 
 export type GetApiV1ReleasesRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1Releases']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1Releases(client: HommikClient, options: GetApiV1ReleasesRequest) {
   return client.execute(
@@ -8235,7 +8237,7 @@ export type GetApiV1SByCodeResponse = Awaited<ReturnType<typeof getApiV1SByCode>
 
 export type GetApiV1SearchRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1Search']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize'
+  'lang' | 'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1Search(client: HommikClient, options: GetApiV1SearchRequest) {
   return client.execute(
@@ -8271,7 +8273,7 @@ export type GetApiV1SearchV2Response = Awaited<ReturnType<typeof getApiV1SearchV
 
 export type GetApiV1SignalsCentralBanksRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1SignalsCentralBanks']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize'
+  'lang' | 'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1SignalsCentralBanks(
   client: HommikClient,
@@ -8322,7 +8324,7 @@ export type GetApiV1SignalsCentralBanksV2Response = Awaited<
 
 export type GetApiV1SignalsCommoditiesRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1SignalsCommodities']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize'
+  'lang' | 'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1SignalsCommodities(
   client: HommikClient,
@@ -8373,7 +8375,7 @@ export type GetApiV1SignalsCommoditiesV2Response = Awaited<
 
 export type GetApiV1SignalsMacroRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1SignalsMacro']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1SignalsMacro(
   client: HommikClient,
@@ -8415,7 +8417,7 @@ export type GetApiV1SignalsMacroV2Response = Awaited<ReturnType<typeof getApiV1S
 
 export type GetApiV1SignalsPredictionsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1SignalsPredictions']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize'
+  'lang' | 'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1SignalsPredictions(
   client: HommikClient,
@@ -8484,7 +8486,7 @@ export type GetApiV1StreamResponse = Awaited<ReturnType<typeof getApiV1Stream>>;
 
 export type GetApiV1TimelineSummaryRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1TimelineSummary']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1TimelineSummary(
   client: HommikClient,
@@ -8533,7 +8535,7 @@ export type GetApiV1TimelineSummaryV2Response = Awaited<
 
 export type GetApiV1TransportAirportRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1TransportAirport']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize'
+  'lang' | 'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1TransportAirport(
   client: HommikClient,
@@ -8582,7 +8584,7 @@ export type GetApiV1TransportAirportV2Response = Awaited<
 
 export type GetApiV1TransportDeparturesRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1TransportDepartures']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize'
+  'lang' | 'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1TransportDepartures(
   client: HommikClient,
@@ -8633,7 +8635,7 @@ export type GetApiV1TransportDeparturesV2Response = Awaited<
 
 export type GetApiV1TransportFerriesRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1TransportFerries']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize' | 'collection'
+  'lang' | 'tz' | 'cursor' | 'pageSize' | 'collection'
 >;
 export function getApiV1TransportFerries(
   client: HommikClient,
@@ -8682,7 +8684,7 @@ export type GetApiV1TransportFerriesV2Response = Awaited<
 
 export type GetApiV1TransportRoadsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1TransportRoads']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize' | 'collection'
+  'lang' | 'tz' | 'cursor' | 'pageSize' | 'collection'
 >;
 export function getApiV1TransportRoads(
   client: HommikClient,
@@ -8729,7 +8731,7 @@ export type GetApiV1TransportRoadsV2Response = Awaited<ReturnType<typeof getApiV
 
 export type GetApiV1TransportStatusRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1TransportStatus']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1TransportStatus(
   client: HommikClient,
@@ -8778,7 +8780,7 @@ export type GetApiV1TransportStatusV2Response = Awaited<
 
 export type GetApiV1TransportStopsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1TransportStops']>>, 'parseAs'>,
-  'tz' | 'cursor' | 'pageSize'
+  'lang' | 'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1TransportStops(
   client: HommikClient,
@@ -8825,7 +8827,7 @@ export type GetApiV1TransportStopsV2Response = Awaited<ReturnType<typeof getApiV
 
 export type GetApiV1WeatherRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1Weather']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1Weather(client: HommikClient, options: GetApiV1WeatherRequest = {}) {
   return client.execute(
@@ -8861,7 +8863,7 @@ export type GetApiV1WeatherV2Response = Awaited<ReturnType<typeof getApiV1Weathe
 
 export type GetApiV1WeatherCompareRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1WeatherCompare']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1WeatherCompare(
   client: HommikClient,
@@ -8908,7 +8910,7 @@ export type GetApiV1WeatherCompareV2Response = Awaited<ReturnType<typeof getApiV
 
 export type GetApiV1WeatherNatureRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1WeatherNature']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1WeatherNature(
   client: HommikClient,
@@ -8955,7 +8957,7 @@ export type GetApiV1WeatherNatureV2Response = Awaited<ReturnType<typeof getApiV1
 
 export type GetApiV1WeatherNowcastRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1WeatherNowcast']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1WeatherNowcast(
   client: HommikClient,
@@ -9002,7 +9004,7 @@ export type GetApiV1WeatherNowcastV2Response = Awaited<ReturnType<typeof getApiV
 
 export type GetApiV1WeatherRadarRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1WeatherRadar']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function getApiV1WeatherRadar(
   client: HommikClient,
@@ -9164,7 +9166,7 @@ export type GetReadyResponse = Awaited<ReturnType<typeof getReady>>;
 
 export type PatchApiV1AdminDeviceReleasesByIdRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['patchApiV1AdminDeviceReleasesById']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function patchApiV1AdminDeviceReleasesById(
   client: HommikClient,
@@ -9219,7 +9221,7 @@ export type PatchApiV1AdminDeviceReleasesByIdV2Response = Awaited<
 
 export type PatchApiV1AdminExperimentsByIdRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['patchApiV1AdminExperimentsById']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function patchApiV1AdminExperimentsById(
   client: HommikClient,
@@ -9274,7 +9276,7 @@ export type PatchApiV1AdminExperimentsByIdV2Response = Awaited<
 
 export type PatchApiV1AdminFeedbackByIdRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['patchApiV1AdminFeedbackById']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function patchApiV1AdminFeedbackById(
   client: HommikClient,
@@ -9325,7 +9327,7 @@ export type PatchApiV1AdminFeedbackByIdV2Response = Awaited<
 
 export type PatchApiV1AdminUsersByIdRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['patchApiV1AdminUsersById']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function patchApiV1AdminUsersById(
   client: HommikClient,
@@ -9374,7 +9376,7 @@ export type PatchApiV1AdminUsersByIdV2Response = Awaited<
 
 export type PatchApiV1HouseholdsByIdRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['patchApiV1HouseholdsById']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function patchApiV1HouseholdsById(
   client: HommikClient,
@@ -9423,7 +9425,7 @@ export type PatchApiV1HouseholdsByIdV2Response = Awaited<
 
 export type PatchApiV1HouseholdsByIdListsByListIdRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['patchApiV1HouseholdsByIdListsByListId']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function patchApiV1HouseholdsByIdListsByListId(
   client: HommikClient,
@@ -9481,7 +9483,7 @@ export type PatchApiV1HouseholdsByIdListsByListIdItemsByItemIdRequest = LegacyRe
     FetchOptions<WireOperation<operations['patchApiV1HouseholdsByIdListsByListIdItemsByItemId']>>,
     'parseAs'
   >,
-  'tz'
+  'lang' | 'tz'
 >;
 export function patchApiV1HouseholdsByIdListsByListIdItemsByItemId(
   client: HommikClient,
@@ -9536,7 +9538,7 @@ export type PatchApiV1HouseholdsByIdListsByListIdItemsByItemIdV2Response = Await
 
 export type PatchApiV1HouseholdsByIdNotesByNoteIdRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['patchApiV1HouseholdsByIdNotesByNoteId']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function patchApiV1HouseholdsByIdNotesByNoteId(
   client: HommikClient,
@@ -9594,7 +9596,7 @@ export type PatchApiV1HouseholdsByIdRemindersByReminderIdRequest = LegacyRequest
     FetchOptions<WireOperation<operations['patchApiV1HouseholdsByIdRemindersByReminderId']>>,
     'parseAs'
   >,
-  'tz'
+  'lang' | 'tz'
 >;
 export function patchApiV1HouseholdsByIdRemindersByReminderId(
   client: HommikClient,
@@ -9649,7 +9651,7 @@ export type PatchApiV1HouseholdsByIdRemindersByReminderIdV2Response = Awaited<
 
 export type PatchApiV1MeAutomationsByIdRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['patchApiV1MeAutomationsById']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function patchApiV1MeAutomationsById(
   client: HommikClient,
@@ -9700,7 +9702,7 @@ export type PatchApiV1MeAutomationsByIdV2Response = Awaited<
 
 export type PatchApiV1MeCalendarsConnectionsByIdRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['patchApiV1MeCalendarsConnectionsById']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function patchApiV1MeCalendarsConnectionsById(
   client: HommikClient,
@@ -9755,7 +9757,7 @@ export type PatchApiV1MeCalendarsConnectionsByIdV2Response = Awaited<
 
 export type PatchApiV1MeDevicesByIdRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['patchApiV1MeDevicesById']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function patchApiV1MeDevicesById(
   client: HommikClient,
@@ -9804,7 +9806,7 @@ export type PatchApiV1MeDevicesByIdV2Response = Awaited<
 
 export type PatchApiV1MeNotificationsByIdRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['patchApiV1MeNotificationsById']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function patchApiV1MeNotificationsById(
   client: HommikClient,
@@ -9855,7 +9857,7 @@ export type PatchApiV1MeNotificationsByIdV2Response = Awaited<
 
 export type PostApiV1AdminBroadcastsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['postApiV1AdminBroadcasts']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function postApiV1AdminBroadcasts(
   client: HommikClient,
@@ -9904,7 +9906,7 @@ export type PostApiV1AdminBroadcastsV2Response = Awaited<
 
 export type PostApiV1AdminClassifiersRetrainRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['postApiV1AdminClassifiersRetrain']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function postApiV1AdminClassifiersRetrain(
   client: HommikClient,
@@ -9962,7 +9964,7 @@ export type PostApiV1AdminDataQualityAlertsByIdAckRequest = LegacyRequest<
     FetchOptions<WireOperation<operations['postApiV1AdminDataQualityAlertsByIdAck']>>,
     'parseAs'
   >,
-  'tz'
+  'lang' | 'tz'
 >;
 export function postApiV1AdminDataQualityAlertsByIdAck(
   client: HommikClient,
@@ -10017,7 +10019,7 @@ export type PostApiV1AdminDataQualityAlertsByIdAckV2Response = Awaited<
 
 export type PostApiV1AdminDeviceReleasesRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['postApiV1AdminDeviceReleases']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function postApiV1AdminDeviceReleases(
   client: HommikClient,
@@ -10068,7 +10070,7 @@ export type PostApiV1AdminDeviceReleasesV2Response = Awaited<
 
 export type PostApiV1AdminDevicesByIdLogRequestsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['postApiV1AdminDevicesByIdLogRequests']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function postApiV1AdminDevicesByIdLogRequests(
   client: HommikClient,
@@ -10123,7 +10125,7 @@ export type PostApiV1AdminDevicesByIdLogRequestsV2Response = Awaited<
 
 export type PostApiV1AdminExperimentsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['postApiV1AdminExperiments']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function postApiV1AdminExperiments(
   client: HommikClient,
@@ -10174,7 +10176,7 @@ export type PostApiV1AdminExperimentsV2Response = Awaited<
 
 export type PostApiV1AdminFeatureFlagsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['postApiV1AdminFeatureFlags']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function postApiV1AdminFeatureFlags(
   client: HommikClient,
@@ -10225,7 +10227,7 @@ export type PostApiV1AdminFeatureFlagsV2Response = Awaited<
 
 export type PostApiV1AdminJobsByNameRunsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['postApiV1AdminJobsByNameRuns']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function postApiV1AdminJobsByNameRuns(
   client: HommikClient,
@@ -10276,7 +10278,7 @@ export type PostApiV1AdminJobsByNameRunsV2Response = Awaited<
 
 export type PostApiV1AdminReleasesRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['postApiV1AdminReleases']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function postApiV1AdminReleases(
   client: HommikClient,
@@ -10323,7 +10325,7 @@ export type PostApiV1AdminReleasesV2Response = Awaited<ReturnType<typeof postApi
 
 export type PostApiV1AdminTariffsComponentsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['postApiV1AdminTariffsComponents']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function postApiV1AdminTariffsComponents(
   client: HommikClient,
@@ -10378,7 +10380,7 @@ export type PostApiV1AdminTariffsComponentsV2Response = Awaited<
 
 export type PostApiV1AdminTariffsNetworkRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['postApiV1AdminTariffsNetwork']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function postApiV1AdminTariffsNetwork(
   client: HommikClient,
@@ -10429,7 +10431,7 @@ export type PostApiV1AdminTariffsNetworkV2Response = Awaited<
 
 export type PostApiV1AnalyticsEventsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['postApiV1AnalyticsEvents']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function postApiV1AnalyticsEvents(
   client: HommikClient,
@@ -10478,7 +10480,7 @@ export type PostApiV1AnalyticsEventsV2Response = Awaited<
 
 export type PostApiV1AuthForgotRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['postApiV1AuthForgot']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function postApiV1AuthForgot(client: HommikClient, options: PostApiV1AuthForgotRequest) {
   return client.execute(
@@ -10514,7 +10516,7 @@ export type PostApiV1AuthForgotV2Response = Awaited<ReturnType<typeof postApiV1A
 
 export type PostApiV1AuthLoginRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['postApiV1AuthLogin']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function postApiV1AuthLogin(client: HommikClient, options: PostApiV1AuthLoginRequest) {
   return client.execute(
@@ -10570,7 +10572,7 @@ export type PostApiV1AuthLogoutResponse = Awaited<ReturnType<typeof postApiV1Aut
 
 export type PostApiV1AuthRegisterRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['postApiV1AuthRegister']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function postApiV1AuthRegister(client: HommikClient, options: PostApiV1AuthRegisterRequest) {
   return client.execute(
@@ -10614,7 +10616,7 @@ export type PostApiV1AuthRegisterV2Response = Awaited<ReturnType<typeof postApiV
 
 export type PostApiV1AuthResendVerificationRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['postApiV1AuthResendVerification']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function postApiV1AuthResendVerification(
   client: HommikClient,
@@ -10669,7 +10671,7 @@ export type PostApiV1AuthResendVerificationV2Response = Awaited<
 
 export type PostApiV1AuthResetRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['postApiV1AuthReset']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function postApiV1AuthReset(client: HommikClient, options: PostApiV1AuthResetRequest) {
   return client.execute(
@@ -10705,7 +10707,7 @@ export type PostApiV1AuthResetV2Response = Awaited<ReturnType<typeof postApiV1Au
 
 export type PostApiV1AuthVerifyEmailRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['postApiV1AuthVerifyEmail']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function postApiV1AuthVerifyEmail(
   client: HommikClient,
@@ -10754,7 +10756,7 @@ export type PostApiV1AuthVerifyEmailV2Response = Awaited<
 
 export type PostApiV1DevicesByIdActionsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['postApiV1DevicesByIdActions']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function postApiV1DevicesByIdActions(
   client: HommikClient,
@@ -10808,7 +10810,7 @@ export type PostApiV1DevicesByIdActionsByActionIdAckRequest = LegacyRequest<
     FetchOptions<WireOperation<operations['postApiV1DevicesByIdActionsByActionIdAck']>>,
     'parseAs'
   >,
-  'tz'
+  'lang' | 'tz'
 >;
 export function postApiV1DevicesByIdActionsByActionIdAck(
   client: HommikClient,
@@ -10863,7 +10865,7 @@ export type PostApiV1DevicesByIdActionsByActionIdAckV2Response = Awaited<
 
 export type PostApiV1DevicesByIdAnalyticsEventsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['postApiV1DevicesByIdAnalyticsEvents']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function postApiV1DevicesByIdAnalyticsEvents(
   client: HommikClient,
@@ -10921,7 +10923,7 @@ export type PostApiV1DevicesByIdAutomationsByRuleIdOverrideRequest = LegacyReque
     FetchOptions<WireOperation<operations['postApiV1DevicesByIdAutomationsByRuleIdOverride']>>,
     'parseAs'
   >,
-  'tz'
+  'lang' | 'tz'
 >;
 export function postApiV1DevicesByIdAutomationsByRuleIdOverride(
   client: HommikClient,
@@ -10976,7 +10978,7 @@ export type PostApiV1DevicesByIdAutomationsByRuleIdOverrideV2Response = Awaited<
 
 export type PostApiV1DevicesByIdCoverageRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['postApiV1DevicesByIdCoverage']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function postApiV1DevicesByIdCoverage(
   client: HommikClient,
@@ -11027,7 +11029,7 @@ export type PostApiV1DevicesByIdCoverageV2Response = Awaited<
 
 export type PostApiV1DevicesByIdEventsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['postApiV1DevicesByIdEvents']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function postApiV1DevicesByIdEvents(
   client: HommikClient,
@@ -11081,7 +11083,7 @@ export type PostApiV1DevicesByIdExperimentsByExperimentIdEventsRequest = LegacyR
     FetchOptions<WireOperation<operations['postApiV1DevicesByIdExperimentsByExperimentIdEvents']>>,
     'parseAs'
   >,
-  'tz'
+  'lang' | 'tz'
 >;
 export function postApiV1DevicesByIdExperimentsByExperimentIdEvents(
   client: HommikClient,
@@ -11136,7 +11138,7 @@ export type PostApiV1DevicesByIdExperimentsByExperimentIdEventsV2Response = Awai
 
 export type PostApiV1DevicesByIdFeedbackRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['postApiV1DevicesByIdFeedback']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function postApiV1DevicesByIdFeedback(
   client: HommikClient,
@@ -11187,7 +11189,7 @@ export type PostApiV1DevicesByIdFeedbackV2Response = Awaited<
 
 export type PostApiV1DevicesByIdHeartbeatRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['postApiV1DevicesByIdHeartbeat']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function postApiV1DevicesByIdHeartbeat(
   client: HommikClient,
@@ -11238,7 +11240,7 @@ export type PostApiV1DevicesByIdHeartbeatV2Response = Awaited<
 
 export type PostApiV1DevicesByIdHomeActionsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['postApiV1DevicesByIdHomeActions']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function postApiV1DevicesByIdHomeActions(
   client: HommikClient,
@@ -11322,7 +11324,7 @@ export type PostApiV1DevicesByIdHomeCommandsByCommandIdResultResponse = Awaited<
 
 export type PostApiV1DevicesByIdHomeCommandsClaimRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['postApiV1DevicesByIdHomeCommandsClaim']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function postApiV1DevicesByIdHomeCommandsClaim(
   client: HommikClient,
@@ -11377,7 +11379,7 @@ export type PostApiV1DevicesByIdHomeCommandsClaimV2Response = Awaited<
 
 export type PostApiV1DevicesByIdHouseholdActionsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['postApiV1DevicesByIdHouseholdActions']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function postApiV1DevicesByIdHouseholdActions(
   client: HommikClient,
@@ -11435,7 +11437,7 @@ export type PostApiV1DevicesByIdLogRequestsByRequestIdResultRequest = LegacyRequ
     FetchOptions<WireOperation<operations['postApiV1DevicesByIdLogRequestsByRequestIdResult']>>,
     'parseAs'
   >,
-  'tz'
+  'lang' | 'tz'
 >;
 export function postApiV1DevicesByIdLogRequestsByRequestIdResult(
   client: HommikClient,
@@ -11490,7 +11492,7 @@ export type PostApiV1DevicesByIdLogRequestsByRequestIdResultV2Response = Awaited
 
 export type PostApiV1DevicesByIdNarrationRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['postApiV1DevicesByIdNarration']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function postApiV1DevicesByIdNarration(
   client: HommikClient,
@@ -11570,7 +11572,7 @@ export type PostApiV1DevicesByIdReleasesByReleaseIdSeenResponse = Awaited<
 
 export type PostApiV1DevicesByIdStorySummaryRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['postApiV1DevicesByIdStorySummary']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function postApiV1DevicesByIdStorySummary(
   client: HommikClient,
@@ -11625,7 +11627,7 @@ export type PostApiV1DevicesByIdStorySummaryV2Response = Awaited<
 
 export type PostApiV1DevicesByIdTranslationsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['postApiV1DevicesByIdTranslations']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function postApiV1DevicesByIdTranslations(
   client: HommikClient,
@@ -11680,7 +11682,7 @@ export type PostApiV1DevicesByIdTranslationsV2Response = Awaited<
 
 export type PostApiV1DevicesPairRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['postApiV1DevicesPair']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function postApiV1DevicesPair(client: HommikClient, options: PostApiV1DevicesPairRequest) {
   return client.execute(
@@ -11719,7 +11721,7 @@ export type PostApiV1DevicesPairV2Response = Awaited<ReturnType<typeof postApiV1
 
 export type PostApiV1DevicesPairingCodeRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['postApiV1DevicesPairingCode']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function postApiV1DevicesPairingCode(
   client: HommikClient,
@@ -11770,7 +11772,7 @@ export type PostApiV1DevicesPairingCodeV2Response = Awaited<
 
 export type PostApiV1DevicesRegisterRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['postApiV1DevicesRegister']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function postApiV1DevicesRegister(
   client: HommikClient,
@@ -11819,7 +11821,7 @@ export type PostApiV1DevicesRegisterV2Response = Awaited<
 
 export type PostApiV1EmailBouncesRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['postApiV1EmailBounces']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function postApiV1EmailBounces(client: HommikClient, options: PostApiV1EmailBouncesRequest) {
   return client.execute(
@@ -11863,7 +11865,7 @@ export type PostApiV1EmailBouncesV2Response = Awaited<ReturnType<typeof postApiV
 
 export type PostApiV1EmailUnsubscribeRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['postApiV1EmailUnsubscribe']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function postApiV1EmailUnsubscribe(
   client: HommikClient,
@@ -11914,7 +11916,7 @@ export type PostApiV1EmailUnsubscribeV2Response = Awaited<
 
 export type PostApiV1HouseholdsByIdInvitesRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['postApiV1HouseholdsByIdInvites']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function postApiV1HouseholdsByIdInvites(
   client: HommikClient,
@@ -11969,7 +11971,7 @@ export type PostApiV1HouseholdsByIdInvitesV2Response = Awaited<
 
 export type PostApiV1HouseholdsByIdListsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['postApiV1HouseholdsByIdLists']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function postApiV1HouseholdsByIdLists(
   client: HommikClient,
@@ -12023,7 +12025,7 @@ export type PostApiV1HouseholdsByIdListsByListIdItemsRequest = LegacyRequest<
     FetchOptions<WireOperation<operations['postApiV1HouseholdsByIdListsByListIdItems']>>,
     'parseAs'
   >,
-  'tz'
+  'lang' | 'tz'
 >;
 export function postApiV1HouseholdsByIdListsByListIdItems(
   client: HommikClient,
@@ -12078,7 +12080,7 @@ export type PostApiV1HouseholdsByIdListsByListIdItemsV2Response = Awaited<
 
 export type PostApiV1HouseholdsByIdNotesRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['postApiV1HouseholdsByIdNotes']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function postApiV1HouseholdsByIdNotes(
   client: HommikClient,
@@ -12158,7 +12160,7 @@ export type PostApiV1HouseholdsByIdNoticesByNoticeIdReadResponse = Awaited<
 
 export type PostApiV1HouseholdsByIdRemindersRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['postApiV1HouseholdsByIdReminders']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function postApiV1HouseholdsByIdReminders(
   client: HommikClient,
@@ -12213,7 +12215,7 @@ export type PostApiV1HouseholdsByIdRemindersV2Response = Awaited<
 
 export type PostApiV1HouseholdsByIdTransferRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['postApiV1HouseholdsByIdTransfer']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function postApiV1HouseholdsByIdTransfer(
   client: HommikClient,
@@ -12268,7 +12270,7 @@ export type PostApiV1HouseholdsByIdTransferV2Response = Awaited<
 
 export type PostApiV1MeAlertRulesRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['postApiV1MeAlertRules']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function postApiV1MeAlertRules(client: HommikClient, options: PostApiV1MeAlertRulesRequest) {
   return client.execute(
@@ -12312,7 +12314,7 @@ export type PostApiV1MeAlertRulesV2Response = Awaited<ReturnType<typeof postApiV
 
 export type PostApiV1MeAlertsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['postApiV1MeAlerts']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function postApiV1MeAlerts(client: HommikClient, options: PostApiV1MeAlertsRequest) {
   return client.execute(
@@ -12348,7 +12350,7 @@ export type PostApiV1MeAlertsV2Response = Awaited<ReturnType<typeof postApiV1MeA
 
 export type PostApiV1MeAutomationsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['postApiV1MeAutomations']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function postApiV1MeAutomations(
   client: HommikClient,
@@ -12395,7 +12397,7 @@ export type PostApiV1MeAutomationsV2Response = Awaited<ReturnType<typeof postApi
 
 export type PostApiV1MeAutomationsByIdOverrideRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['postApiV1MeAutomationsByIdOverride']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function postApiV1MeAutomationsByIdOverride(
   client: HommikClient,
@@ -12453,7 +12455,7 @@ export type PostApiV1MeCalendarsConnectionsByIdEventsRequest = LegacyRequest<
     FetchOptions<WireOperation<operations['postApiV1MeCalendarsConnectionsByIdEvents']>>,
     'parseAs'
   >,
-  'tz'
+  'lang' | 'tz'
 >;
 export function postApiV1MeCalendarsConnectionsByIdEvents(
   client: HommikClient,
@@ -12508,7 +12510,7 @@ export type PostApiV1MeCalendarsConnectionsByIdEventsV2Response = Awaited<
 
 export type PostApiV1MeCalendarsIcsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['postApiV1MeCalendarsIcs']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function postApiV1MeCalendarsIcs(
   client: HommikClient,
@@ -12560,7 +12562,7 @@ export type PostApiV1MeCalendarsOauthByProviderCompleteRequest = LegacyRequest<
     FetchOptions<WireOperation<operations['postApiV1MeCalendarsOauthByProviderComplete']>>,
     'parseAs'
   >,
-  'tz'
+  'lang' | 'tz'
 >;
 export function postApiV1MeCalendarsOauthByProviderComplete(
   client: HommikClient,
@@ -12618,7 +12620,7 @@ export type PostApiV1MeCalendarsOauthByProviderStartRequest = LegacyRequest<
     FetchOptions<WireOperation<operations['postApiV1MeCalendarsOauthByProviderStart']>>,
     'parseAs'
   >,
-  'tz'
+  'lang' | 'tz'
 >;
 export function postApiV1MeCalendarsOauthByProviderStart(
   client: HommikClient,
@@ -12673,7 +12675,7 @@ export type PostApiV1MeCalendarsOauthByProviderStartV2Response = Awaited<
 
 export type PostApiV1MeDevicesByIdLogConsentsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['postApiV1MeDevicesByIdLogConsents']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function postApiV1MeDevicesByIdLogConsents(
   client: HommikClient,
@@ -12728,7 +12730,7 @@ export type PostApiV1MeDevicesByIdLogConsentsV2Response = Awaited<
 
 export type PostApiV1MeExperimentsByIdEventsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['postApiV1MeExperimentsByIdEvents']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function postApiV1MeExperimentsByIdEvents(
   client: HommikClient,
@@ -12783,7 +12785,7 @@ export type PostApiV1MeExperimentsByIdEventsV2Response = Awaited<
 
 export type PostApiV1MeFeedbackRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['postApiV1MeFeedback']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function postApiV1MeFeedback(client: HommikClient, options: PostApiV1MeFeedbackRequest) {
   return client.execute(
@@ -12836,7 +12838,7 @@ export type PostApiV1MeHistoryResponse = Awaited<ReturnType<typeof postApiV1MeHi
 
 export type PostApiV1MeHouseholdInvitesAcceptRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['postApiV1MeHouseholdInvitesAccept']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function postApiV1MeHouseholdInvitesAccept(
   client: HommikClient,
@@ -12891,7 +12893,7 @@ export type PostApiV1MeHouseholdInvitesAcceptV2Response = Awaited<
 
 export type PostApiV1MeHouseholdsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['postApiV1MeHouseholds']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function postApiV1MeHouseholds(client: HommikClient, options: PostApiV1MeHouseholdsRequest) {
   return client.execute(
@@ -12938,7 +12940,7 @@ export type PostApiV1MeIntegrationsHomeassistantServicesRequest = LegacyRequest<
     FetchOptions<WireOperation<operations['postApiV1MeIntegrationsHomeassistantServices']>>,
     'parseAs'
   >,
-  'tz'
+  'lang' | 'tz'
 >;
 export function postApiV1MeIntegrationsHomeassistantServices(
   client: HommikClient,
@@ -12993,7 +12995,7 @@ export type PostApiV1MeIntegrationsHomeassistantServicesV2Response = Awaited<
 
 export type PostApiV1MeIntegrationsShellyRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['postApiV1MeIntegrationsShelly']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function postApiV1MeIntegrationsShelly(
   client: HommikClient,
@@ -13047,7 +13049,7 @@ export type PostApiV1MeIntegrationsShellyByIdSwitchRequest = LegacyRequest<
     FetchOptions<WireOperation<operations['postApiV1MeIntegrationsShellyByIdSwitch']>>,
     'parseAs'
   >,
-  'tz'
+  'lang' | 'tz'
 >;
 export function postApiV1MeIntegrationsShellyByIdSwitch(
   client: HommikClient,
@@ -13102,7 +13104,7 @@ export type PostApiV1MeIntegrationsShellyByIdSwitchV2Response = Awaited<
 
 export type PostApiV1MeIntegrationsShellyDiscoverRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['postApiV1MeIntegrationsShellyDiscover']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function postApiV1MeIntegrationsShellyDiscover(
   client: HommikClient,
@@ -13157,7 +13159,7 @@ export type PostApiV1MeIntegrationsShellyDiscoverV2Response = Awaited<
 
 export type PostApiV1MeNewsFiltersRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['postApiV1MeNewsFilters']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function postApiV1MeNewsFilters(
   client: HommikClient,
@@ -13204,7 +13206,7 @@ export type PostApiV1MeNewsFiltersV2Response = Awaited<ReturnType<typeof postApi
 
 export type PostApiV1MeNotificationsByIdReadRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['postApiV1MeNotificationsByIdRead']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function postApiV1MeNotificationsByIdRead(
   client: HommikClient,
@@ -13259,7 +13261,7 @@ export type PostApiV1MeNotificationsByIdReadV2Response = Awaited<
 
 export type PostApiV1MeParcelsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['postApiV1MeParcels']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function postApiV1MeParcels(client: HommikClient, options: PostApiV1MeParcelsRequest) {
   return client.execute(
@@ -13295,7 +13297,7 @@ export type PostApiV1MeParcelsV2Response = Awaited<ReturnType<typeof postApiV1Me
 
 export type PostApiV1MePortfolioRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['postApiV1MePortfolio']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function postApiV1MePortfolio(client: HommikClient, options: PostApiV1MePortfolioRequest) {
   return client.execute(
@@ -13334,7 +13336,7 @@ export type PostApiV1MePortfolioV2Response = Awaited<ReturnType<typeof postApiV1
 
 export type PostApiV1MePushSubscriptionsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['postApiV1MePushSubscriptions']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function postApiV1MePushSubscriptions(
   client: HommikClient,
@@ -13419,7 +13421,7 @@ export type PostApiV1MeStopsResponse = Awaited<ReturnType<typeof postApiV1MeStop
 
 export type PostApiV1NewsTranslationsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['postApiV1NewsTranslations']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function postApiV1NewsTranslations(
   client: HommikClient,
@@ -13470,7 +13472,7 @@ export type PostApiV1NewsTranslationsV2Response = Awaited<
 
 export type PostApiV1OnboardingCompleteRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['postApiV1OnboardingComplete']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function postApiV1OnboardingComplete(
   client: HommikClient,
@@ -13521,7 +13523,7 @@ export type PostApiV1OnboardingCompleteV2Response = Awaited<
 
 export type PostApiV1OnboardingPreviewRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['postApiV1OnboardingPreview']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function postApiV1OnboardingPreview(
   client: HommikClient,
@@ -13572,7 +13574,7 @@ export type PostApiV1OnboardingPreviewV2Response = Awaited<
 
 export type PostApiV1OnboardingSkipRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['postApiV1OnboardingSkip']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function postApiV1OnboardingSkip(
   client: HommikClient,
@@ -13621,7 +13623,7 @@ export type PostApiV1OnboardingSkipV2Response = Awaited<
 
 export type PutApiV1AdminCuratedStoriesByStoryIdRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['putApiV1AdminCuratedStoriesByStoryId']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function putApiV1AdminCuratedStoriesByStoryId(
   client: HommikClient,
@@ -13676,7 +13678,7 @@ export type PutApiV1AdminCuratedStoriesByStoryIdV2Response = Awaited<
 
 export type PutApiV1AdminFeatureFlagsByIdRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['putApiV1AdminFeatureFlagsById']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function putApiV1AdminFeatureFlagsById(
   client: HommikClient,
@@ -13731,7 +13733,7 @@ export type PutApiV1AdminFeatureFlagsByIdV2Response = Awaited<
 
 export type PutApiV1AdminFeedbackByIdLabelRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['putApiV1AdminFeedbackByIdLabel']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function putApiV1AdminFeedbackByIdLabel(
   client: HommikClient,
@@ -13786,7 +13788,7 @@ export type PutApiV1AdminFeedbackByIdLabelV2Response = Awaited<
 
 export type PutApiV1DevicesByIdDisplaySettingsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['putApiV1DevicesByIdDisplaySettings']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function putApiV1DevicesByIdDisplaySettings(
   client: HommikClient,
@@ -13844,7 +13846,7 @@ export type PutApiV1HouseholdsByIdDevicesByDeviceIdRequest = LegacyRequest<
     FetchOptions<WireOperation<operations['putApiV1HouseholdsByIdDevicesByDeviceId']>>,
     'parseAs'
   >,
-  'tz'
+  'lang' | 'tz'
 >;
 export function putApiV1HouseholdsByIdDevicesByDeviceId(
   client: HommikClient,
@@ -13899,7 +13901,7 @@ export type PutApiV1HouseholdsByIdDevicesByDeviceIdV2Response = Awaited<
 
 export type PutApiV1MeAlertRulesRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['putApiV1MeAlertRules']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function putApiV1MeAlertRules(client: HommikClient, options: PutApiV1MeAlertRulesRequest) {
   return client.execute(
@@ -13943,7 +13945,7 @@ export type PutApiV1MeAlertRulesV2Response = Awaited<ReturnType<typeof putApiV1M
 
 export type PutApiV1MeAlertRulesByIdRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['putApiV1MeAlertRulesById']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function putApiV1MeAlertRulesById(
   client: HommikClient,
@@ -13992,7 +13994,7 @@ export type PutApiV1MeAlertRulesByIdV2Response = Awaited<
 
 export type PutApiV1MeAnalyticsSettingsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['putApiV1MeAnalyticsSettings']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function putApiV1MeAnalyticsSettings(
   client: HommikClient,
@@ -14043,7 +14045,7 @@ export type PutApiV1MeAnalyticsSettingsV2Response = Awaited<
 
 export type PutApiV1MeEmailSettingsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['putApiV1MeEmailSettings']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function putApiV1MeEmailSettings(
   client: HommikClient,
@@ -14092,7 +14094,7 @@ export type PutApiV1MeEmailSettingsV2Response = Awaited<
 
 export type PutApiV1MeEnergySettingsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['putApiV1MeEnergySettings']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function putApiV1MeEnergySettings(
   client: HommikClient,
@@ -14141,7 +14143,7 @@ export type PutApiV1MeEnergySettingsV2Response = Awaited<
 
 export type PutApiV1MeForecastSettingsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['putApiV1MeForecastSettings']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function putApiV1MeForecastSettings(
   client: HommikClient,
@@ -14192,7 +14194,7 @@ export type PutApiV1MeForecastSettingsV2Response = Awaited<
 
 export type PutApiV1MeIntegrationsHomeassistantRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['putApiV1MeIntegrationsHomeassistant']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function putApiV1MeIntegrationsHomeassistant(
   client: HommikClient,
@@ -14247,7 +14249,7 @@ export type PutApiV1MeIntegrationsHomeassistantV2Response = Awaited<
 
 export type PutApiV1MePortfolioByIdRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['putApiV1MePortfolioById']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function putApiV1MePortfolioById(
   client: HommikClient,
@@ -14296,7 +14298,7 @@ export type PutApiV1MePortfolioByIdV2Response = Awaited<
 
 export type PutApiV1MePreferencesRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['putApiV1MePreferences']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function putApiV1MePreferences(client: HommikClient, options: PutApiV1MePreferencesRequest) {
   return client.execute(
@@ -14340,7 +14342,7 @@ export type PutApiV1MePreferencesV2Response = Awaited<ReturnType<typeof putApiV1
 
 export type PutApiV1MePushSettingsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['putApiV1MePushSettings']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function putApiV1MePushSettings(
   client: HommikClient,
@@ -14387,7 +14389,7 @@ export type PutApiV1MePushSettingsV2Response = Awaited<ReturnType<typeof putApiV
 
 export type PutApiV1OnboardingStepsByStepIdRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['putApiV1OnboardingStepsByStepId']>>, 'parseAs'>,
-  'tz'
+  'lang' | 'tz'
 >;
 export function putApiV1OnboardingStepsByStepId(
   client: HommikClient,

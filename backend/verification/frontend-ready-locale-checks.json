@@ -1,0 +1,30 @@
+{
+  "capturedAt": "2026-12-04T16:45:59.378Z",
+  "contract": 27,
+  "step": "locale transport and owned errors/catalogue",
+  "backend": {
+    "passed": 749,
+    "files": 17,
+    "fullSuite": false
+  },
+  "sdk": {
+    "passed": 45,
+    "files": 7
+  },
+  "catalogues": {
+    "locales": 6,
+    "keys": 302
+  },
+  "types": true,
+  "builds": true,
+  "routeExamples": 322,
+  "sseEvents": 21,
+  "generatedDrift": true,
+  "live": "frontend-ready-locale-live.json",
+  "remaining": [
+    "selected owned data labels and outlook templates",
+    "canonical monetary input representation",
+    "capabilities",
+    "remaining active task phases"
+  ]
+}

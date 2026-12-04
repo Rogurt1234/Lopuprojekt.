@@ -1,4 +1,5 @@
 import { writeFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
 import { format, resolveConfig } from 'prettier';
 process.env.SESSION_SECRET ??= 'documentation-generator-secret-over-32-characters';
 const { endpoints, openApiDocument } = await import('../src/api/schemas.js');
@@ -495,10 +496,12 @@ for (const path of [
 ])
   markdown += `## GET ${path}\n\n\`\`\`sh\ncurl -i 'http://localhost:3001${path}'\n\`\`\`\n\n`;
 markdown += `## GET /metrics\n\n\`\`\`sh\ncurl -i -H "Authorization: Bearer $METRICS_TOKEN" 'http://localhost:3001/metrics'\n\`\`\`\n\n`;
-const options = (await resolveConfig('API_EXAMPLES.md')) ?? {};
-await writeFile('API_EXAMPLES.md', await format(markdown, { ...options, parser: 'markdown' }));
+const examplesPath = fileURLToPath(new URL('../API_EXAMPLES.md', import.meta.url)),
+  openApiPath = fileURLToPath(new URL('../openapi.json', import.meta.url)),
+  options = (await resolveConfig(examplesPath)) ?? {};
+await writeFile(examplesPath, await format(markdown, { ...options, parser: 'markdown' }));
 await writeFile(
-  'openapi.json',
+  openApiPath,
   await format(JSON.stringify(openApiDocument()), { ...options, parser: 'json' }),
 );
 console.log(`Generated ${endpoints.length + 7} endpoint examples and OpenAPI 3.1.`);

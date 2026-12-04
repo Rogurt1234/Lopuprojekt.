@@ -8304,7 +8304,7 @@ export function useGetApiV1MeDigestTodayV2<Selected = api.GetApiV1MeDigestTodayV
 }
 
 export function useGetApiV1MeDigestTodayAudio<Selected = api.GetApiV1MeDigestTodayAudioResponse>(
-  request: api.GetApiV1MeDigestTodayAudioRequest | typeof skipToken,
+  request: api.GetApiV1MeDigestTodayAudioRequest | typeof skipToken = {},
   options?: Omit<
     UseQueryOptions<api.GetApiV1MeDigestTodayAudioResponse, HommikApiError, Selected>,
     'queryFn' | 'queryKey'
@@ -8340,7 +8340,7 @@ export function useGetApiV1MeDigestTodayAudio<Selected = api.GetApiV1MeDigestTod
 export function useGetApiV1MeDigestTodayAudioV2<
   Selected = api.GetApiV1MeDigestTodayAudioV2Response,
 >(
-  request: api.GetApiV1MeDigestTodayAudioV2Request | typeof skipToken,
+  request: api.GetApiV1MeDigestTodayAudioV2Request | typeof skipToken = {},
   options?: Omit<
     UseQueryOptions<api.GetApiV1MeDigestTodayAudioV2Response, HommikApiError, Selected>,
     'queryFn' | 'queryKey'

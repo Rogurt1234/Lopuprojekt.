@@ -48,7 +48,7 @@ export const presentationContext: RequestHandler = async (req, res, next) => {
   req.url = path + (search ? '?' + search : '');
   const context = requestContext.getStore();
   if (context) {
-    context.calendar = { timezone };
+    context.calendar = { ...context.calendar, timezone };
     context.locale = locale;
     next();
   } else requestContext.run({ requestId: randomUUID(), calendar: { timezone }, locale }, next);

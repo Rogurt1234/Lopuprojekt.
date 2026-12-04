@@ -242,6 +242,17 @@ Use `npm run dev:mock` explicitly when fixtures are wanted. It migrates isolated
 
 `npm run seed:demo` (also `db:seed:demo`) creates persistent isolated `var/demo/demo.db`; the older `demo.db` is preserved. Serve it with `npm run dev:mock -- --demo`, normally on port3102. Production is refused before database/client commands. The launcher owns `DEMO_MODE`, pins mock mode, preserves local session secrets, disables live ingestion/outbound delivery and keeps edits across restarts. Existing fixture-only home/household workers continue to process simulated interactions. Five personas, household/screens,30-day histories and private read-only previews are documented in [DEMO.md](../DEMO.md). Run `npm run verify:demo` for the seed/login/ownership/restart checks. Fixture HTTP serving remains restricted to `dev:mock`; missing product APIs remain explicitly unavailable.
 
+## Development business clock
+
+Explicit mock/demo GET requests accept `X-Hommik-Now` with an ISO instant and
+offset, such as `2026-12-24T07:30:00+02:00`. It changes request-local business
+dates while authentication, deadlines, TTLs and jobs retain real time. Clocked
+electricity replays seeded prices in memory using dated tariffs and DST-aware
+days. Private plans keep the owner's timezone. Dates without verified tariffs
+or stored forecasts remain unavailable. Real mode, production and mutations
+ignore the header. See [DEMO.md](../DEMO.md) and Contract 29 for the fixture
+publication rule and generated-client usage.
+
 ## Audit and news health
 
 With the real server running against the same `.env`/database, run `npm run audit:api -- --label=after`. The script exercises every contract operation, including authenticated writes with its own temporary account, and validates responses against runtime Zod schemas. Reports go to `verification/audit-after.md` and `.json`. Outbound SMTP and Web Push must be disabled for the audit; their disabled behavior is explicitly reported. The script checks registry coverage and refuses mock mode. It deletes only its audit-owned account and related data.

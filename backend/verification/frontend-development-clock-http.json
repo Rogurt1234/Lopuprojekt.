@@ -1,0 +1,139 @@
+{
+  "checkedAt": "2026-12-04T21:44:08.660Z",
+  "mode": "actual HTTP, mock/demo controls plus real-mode refusal",
+  "rows": [
+    {
+      "endpoint": "GET /nameday",
+      "label": "Christmas nameday",
+      "mode": "mock",
+      "status": 200,
+      "milliseconds": 90,
+      "shape": true,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "endpoint": "GET /nameday?tz=Pacific%2FHonolulu&lang=en",
+      "label": "Canonical shared calendar zone",
+      "mode": "mock",
+      "status": 200,
+      "milliseconds": 69,
+      "shape": true,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "endpoint": "GET /calendar/today",
+      "label": "Holiday",
+      "mode": "mock",
+      "status": 200,
+      "milliseconds": 18,
+      "shape": true,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "endpoint": "GET /electricity?day=tomorrow",
+      "label": "Before fixture publication",
+      "mode": "mock",
+      "status": 200,
+      "milliseconds": 28,
+      "shape": true,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "endpoint": "GET /electricity?day=tomorrow",
+      "label": "After fixture publication",
+      "mode": "mock",
+      "status": 200,
+      "milliseconds": 97,
+      "shape": true,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "endpoint": "GET /electricity?day=today",
+      "label": "Current clocked slot",
+      "mode": "mock",
+      "status": 200,
+      "milliseconds": 50,
+      "shape": true,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "endpoint": "GET /electricity?day=today",
+      "label": "Autumn DST day",
+      "mode": "mock",
+      "status": 200,
+      "milliseconds": 45,
+      "shape": true,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "endpoint": "GET /electricity",
+      "label": "Missing dated tariff remains an error",
+      "mode": "mock",
+      "status": 503,
+      "milliseconds": 24,
+      "shape": true,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "endpoint": "GET /nameday",
+      "label": "Invalid mock header",
+      "mode": "mock",
+      "status": 400,
+      "milliseconds": 4,
+      "shape": true,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "endpoint": "GET /nameday",
+      "label": "Ordinary mock read",
+      "mode": "mock",
+      "status": 200,
+      "milliseconds": 9,
+      "shape": true,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "endpoint": "GET /nameday",
+      "label": "Real ignores valid clock",
+      "mode": "real",
+      "status": 200,
+      "milliseconds": 26,
+      "shape": true,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "endpoint": "GET /nameday",
+      "label": "Real ignores invalid clock",
+      "mode": "real",
+      "status": 200,
+      "milliseconds": 8,
+      "shape": true,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "endpoint": "GET /me/digest/today",
+      "label": "Private ephemeral digest",
+      "mode": "mock",
+      "status": 200,
+      "milliseconds": 215,
+      "shape": true,
+      "pass": true,
+      "note": ""
+    }
+  ],
+  "passed": 13,
+  "failed": 0,
+  "credentialsPersisted": false
+}

@@ -3,6 +3,7 @@ import { db } from '../db/client.js';
 import { ZONE, localDate } from '../lib/time.js';
 import type { Language } from '../lib/localization.js';
 import { russianHolidays } from './daily/holidays.js';
+import { developmentClockNow } from '../lib/development-clock.js';
 export function easterSunday(year: number) {
   const a = year % 19,
     b = Math.floor(year / 100),
@@ -54,15 +55,27 @@ export async function seedHolidays(year: number) {
 }
 export async function calendarToday(date = localDate(), language: Language = 'et') {
   const year = Number(date.slice(0, 4));
-  await seedHolidays(year);
-  await seedHolidays(year + 1);
+  const calendar =
+    developmentClockNow() === undefined
+      ? null
+      : [...holidaysForYear(year), ...holidaysForYear(year + 1)].sort((a, b) =>
+          a.date.localeCompare(b.date),
+        );
+  if (!calendar) {
+    await seedHolidays(year);
+    await seedHolidays(year + 1);
+  }
   const [, month, day] = date.split('-').map(Number),
     nameday = await db.nameDay.findUnique({ where: { month_day: { month: month!, day: day! } } });
-  const holidays = await db.holiday.findMany({ where: { date } }),
-    nextHoliday = await db.holiday.findFirstOrThrow({
-      where: { date: { gte: date } },
-      orderBy: { date: 'asc' },
-    });
+  const holidays =
+      calendar?.filter((row) => row.date === date) ??
+      (await db.holiday.findMany({ where: { date } })),
+    nextHoliday =
+      calendar?.find((row) => row.date >= date) ??
+      (await db.holiday.findFirstOrThrow({
+        where: { date: { gte: date } },
+        orderBy: { date: 'asc' },
+      }));
   const localize = (holiday: typeof nextHoliday) => ({
     ...holiday,
     name:

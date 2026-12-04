@@ -6,6 +6,7 @@ import { annotateCanonicalOpenApi } from './conventions/openapi.js';
 import { canonicalErrorSchema } from './conventions/representation.js';
 import { apiErrorCatalog } from './conventions/error-catalog.js';
 import { annotateCanonicalInputs } from './conventions/inputs-openapi.js';
+import { developmentNowSchema } from './development-types.js';
 const jsonSchema = (schema: z.ZodType) => z.toJSONSchema(schema, { target: 'draft-2020-12' });
 export function createOpenApiDocument(
   endpoints: Endpoint[],
@@ -19,6 +20,16 @@ export function createOpenApiDocument(
       parameters: Record<string, unknown>[] = [];
     for (const match of endpoint.path.matchAll(/:([A-Za-z][A-Za-z0-9_]*)/g))
       parameters.push({ name: match[1], in: 'path', required: true, schema: { type: 'string' } });
+    if (endpoint.method === 'get')
+      parameters.push({
+        name: 'X-Hommik-Now',
+        in: 'header',
+        required: false,
+        schema: jsonSchema(developmentNowSchema),
+        example: '2026-12-24T07:30:00+02:00',
+        description:
+          'Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.',
+      });
     if (endpoint.query) {
       const schema = jsonSchema(endpoint.query);
       for (const [name, value] of Object.entries(schema.properties ?? {}))
@@ -149,6 +160,19 @@ export function createOpenApiDocument(
           },
         },
       };
+    if (endpoint.method === 'get')
+      for (const [status, response] of Object.entries(operation.responses)) {
+        if (Number(status) >= 400) continue;
+        const metadata = response as { headers?: Record<string, unknown> };
+        metadata.headers = {
+          ...metadata.headers,
+          'X-Hommik-Now': {
+            description:
+              'Normalized accepted mock business clock; absent in real mode, production or without the header.',
+            schema: { type: 'string', format: 'date-time' },
+          },
+        };
+      }
     for (const [status, description] of Object.entries({
       '400': 'Validation error',
       '401': 'Authentication required',
@@ -275,7 +299,7 @@ export function createOpenApiDocument(
   const inputComponents = annotateCanonicalInputs(paths, endpoints);
   return {
     openapi: '3.1.0',
-    info: { title: 'Hommik API', version: '28.0.0' },
+    info: { title: 'Hommik API', version: '29.0.0' },
     servers: [{ url: '/' }],
     components: {
       schemas: {

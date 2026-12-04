@@ -49,7 +49,7 @@ header and the clock's applicability; exact native examples precede runtime in
 This increment specifies the isolated demo seed and its read-only preview API.
 The seed and preview runtime implement this contract-first specification.
 Scenario controls remain preparation drafts and are not enabled. The v29 clock
-increment is specified above and precedes its implementation.
+runtime follows the specification above.
 
 ### Bounded device-feed reads (specified before implementation)
 

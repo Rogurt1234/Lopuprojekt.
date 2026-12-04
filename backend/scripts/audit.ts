@@ -22,6 +22,7 @@ import { auditAdmin } from './audit-admin.js';
 import { setTimeout as delay } from 'node:timers/promises';
 import { auditJsonShape } from './lib/audit-response.js';
 import { serverErrorCodeSchema } from '../src/api/conventions/error-catalog.js';
+import { localDate } from '../src/lib/time.js';
 
 type Row = {
   endpoint: string;
@@ -398,6 +399,16 @@ try {
   await call('GET', '/api/v1/map/world.pmtiles', undefined, 200);
   await call('GET', '/api/v1/map/tiles/0/0/0.mvt', undefined, 200);
   city = dashboard.city;
+  for (const now of ['2000-12-24T07:30:00+02:00', 'invalid'])
+    await call(
+      'GET',
+      '/api/v1/nameday',
+      undefined,
+      200,
+      responseFor('get', '/nameday')!.and(z.object({ date: z.literal(localDate()) })),
+      `Real mode must ignore the ${now === 'invalid' ? 'invalid' : 'valid'} development clock.`,
+      { 'X-Hommik-Now': now },
+    );
   await call(
     'GET',
     '/api/v1/demo/catalog',

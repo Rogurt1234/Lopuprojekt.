@@ -1,0 +1,17 @@
+
+> client:test
+> npm test --workspace @hommik/api-client
+
+
+> @hommik/api-client@27.0.0 test
+> vitest run
+
+
+ RUN  v4.1.12 C:/Users/radev/OneDrive/vsc projects/project/packages/api-client
+
+
+ Test Files  10 passed (10)
+      Tests  51 passed (51)
+   Start at  23:42:12
+   Duration  1.74s (transform 3.39s, setup 0ms, import 6.39s, tests 1.23s, environment 2ms)
+

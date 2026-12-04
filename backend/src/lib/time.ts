@@ -1,6 +1,7 @@
 import { DateTime, IANAZone } from 'luxon';
 import { z } from 'zod';
 import { requestContext } from './request-context.js';
+import { randomUUID } from 'node:crypto';
 export const ZONE = 'Europe/Tallinn';
 export const timezoneSchema = z
   .string()
@@ -14,6 +15,10 @@ export function calendarZone() {
 export function calendarNow() {
   const context = requestContext.getStore()?.calendar;
   return DateTime.fromMillis(context?.now ?? Date.now(), { zone: calendarZone() });
+}
+export function withCalendarZone<T>(timezone: string, work: () => T): T {
+  const context = requestContext.getStore() ?? { requestId: randomUUID() };
+  return requestContext.run({ ...context, calendar: { ...context.calendar, timezone } }, work);
 }
 export function dayRange(day: 'today' | 'tomorrow', now: DateTime = calendarNow()) {
   const start = now

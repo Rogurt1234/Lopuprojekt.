@@ -1,4 +1,4 @@
-import { Prisma, type Device } from '@prisma/client';
+import { Prisma, type Device, type Digest } from '@prisma/client';
 import { db } from '../db/client.js';
 import { getPreferences } from './preferences.js';
 import { getStories } from './stories.js';
@@ -20,6 +20,8 @@ import { snapshotSection } from './sections.js';
 import { queueNotificationEmail } from './notification-email.js';
 import type { DigestContent } from '../api/schemas.js';
 import { filterCuratedDigest } from './admin/curation.js';
+import { calendarNow, withCalendarZone } from '../lib/time.js';
+import { developmentClockNow } from '../lib/development-clock.js';
 async function hydrateDigestLocations(value: Prisma.JsonValue): Promise<Prisma.JsonValue> {
   if (Array.isArray(value)) return Promise.all(value.map(hydrateDigestLocations));
   if (value && typeof value === 'object') {
@@ -52,62 +54,75 @@ export async function dailyDigest(userId: string, device?: Device) {
 async function scopedDailyDigest(userId: string, device?: Device) {
   if (device && device.ownerId !== userId) throw new Error('Digest device ownership mismatch');
   const preferences = await getPreferences(userId),
-    date = DateTime.now().setZone(preferences.location.timezone).toISODate()!;
-  const digest = await singleFlight(`digest-build:${userId}:${date}`, async () => {
-    let digest = await db.digest.findUnique({ where: { userId_date: { userId, date } } });
-    if (
-      !digest ||
-      !digest.content ||
-      typeof digest.content !== 'object' ||
-      Array.isArray(digest.content) ||
-      digest.content.schemaVersion !== 10
-    ) {
-      const results = await Promise.allSettled([
-        getStories(5, undefined, userId),
-        getWeather(preferences.city, preferences.language),
-        getElectricity('today', userId),
-        dailyPortfolioChange(userId),
-        forecastSummary(7, userId, preferences.language),
-        mergedAgenda(userId, { date, days: 1 }, () => accountCalendars(userId)),
-      ]);
-      const [stories, weather, electricity, holdings, forecast, agenda] = results,
-        unavailable = results.flatMap((result, index) =>
-          result.status === 'rejected' || result.value.stale
-            ? [['stories', 'weather', 'electricity', 'portfolio', 'forecast', 'agenda'][index]!]
-            : [],
-        );
-      if (forecast.status === 'fulfilled' && !forecast.value.available)
-        unavailable.push('forecast');
-      const content: DigestContent = {
-        schemaVersion: 10,
-        language: preferences.language,
-        text: '',
-        stories: stories.status === 'fulfilled' ? stories.value.stories : [],
-        weather: weather.status === 'fulfilled' ? weather.value : null,
-        electricity: electricity.status === 'fulfilled' ? electricity.value.cheapestWindow : null,
-        forecast: forecast.status === 'fulfilled' ? forecast.value : null,
-        agenda:
-          agenda.status === 'fulfilled' && agenda.value.calendars.length ? agenda.value : null,
-        portfolioChangeEur: holdings.status === 'fulfilled' ? holdings.value.changeEur : null,
-        unavailable,
-      };
-      content.text = digestText(content, date, preferences.location.timezone);
-      digest = await db.digest.upsert({
-        where: { userId_date: { userId, date } },
-        create: {
-          userId,
-          date,
-          marketPolicy: marketPolicyId(),
-          content: JSON.parse(JSON.stringify(content)) as Prisma.InputJsonValue,
-        },
-        update: {
-          content: JSON.parse(JSON.stringify(content)) as Prisma.InputJsonValue,
-          marketPolicy: marketPolicyId(),
-        },
-      });
-    }
-    return digest;
-  });
+    date = calendarNow().setZone(preferences.location.timezone).toISODate()!,
+    clock = developmentClockNow();
+  const digest = await withCalendarZone(preferences.location.timezone, () =>
+    singleFlight(`digest-build:${userId}:${date}:${clock ?? 'real'}`, async () => {
+      let digest: Pick<Digest, 'content' | 'createdAt' | 'marketPolicy'> | null =
+        clock === undefined
+          ? await db.digest.findUnique({ where: { userId_date: { userId, date } } })
+          : null;
+      if (
+        !digest ||
+        !digest.content ||
+        typeof digest.content !== 'object' ||
+        Array.isArray(digest.content) ||
+        digest.content.schemaVersion !== 10
+      ) {
+        const results = await Promise.allSettled([
+          getStories(5, undefined, userId),
+          getWeather(preferences.city, preferences.language),
+          getElectricity('today', userId),
+          dailyPortfolioChange(userId),
+          forecastSummary(7, userId, preferences.language),
+          mergedAgenda(userId, { date, days: 1 }, () => accountCalendars(userId)),
+        ]);
+        const [stories, weather, electricity, holdings, forecast, agenda] = results,
+          unavailable = results.flatMap((result, index) =>
+            result.status === 'rejected' || result.value.stale
+              ? [['stories', 'weather', 'electricity', 'portfolio', 'forecast', 'agenda'][index]!]
+              : [],
+          );
+        if (forecast.status === 'fulfilled' && !forecast.value.available)
+          unavailable.push('forecast');
+        const content: DigestContent = {
+          schemaVersion: 10,
+          language: preferences.language,
+          text: '',
+          stories: stories.status === 'fulfilled' ? stories.value.stories : [],
+          weather: weather.status === 'fulfilled' ? weather.value : null,
+          electricity: electricity.status === 'fulfilled' ? electricity.value.cheapestWindow : null,
+          forecast: forecast.status === 'fulfilled' ? forecast.value : null,
+          agenda:
+            agenda.status === 'fulfilled' && agenda.value.calendars.length ? agenda.value : null,
+          portfolioChangeEur: holdings.status === 'fulfilled' ? holdings.value.changeEur : null,
+          unavailable,
+        };
+        content.text = digestText(content, date, preferences.location.timezone);
+        digest =
+          clock === undefined
+            ? await db.digest.upsert({
+                where: { userId_date: { userId, date } },
+                create: {
+                  userId,
+                  date,
+                  marketPolicy: marketPolicyId(),
+                  content: JSON.parse(JSON.stringify(content)) as Prisma.InputJsonValue,
+                },
+                update: {
+                  content: JSON.parse(JSON.stringify(content)) as Prisma.InputJsonValue,
+                  marketPolicy: marketPolicyId(),
+                },
+              })
+            : {
+                content: JSON.parse(JSON.stringify(content)) as Prisma.JsonValue,
+                createdAt: new Date(),
+                marketPolicy: marketPolicyId(),
+              };
+      }
+      return digest;
+    }),
+  );
   const schema = (await import('../api/schemas.js')).digestContentSchema;
   const content = schema.parse(
     await upgradeDigestArticles(marketSafeDigest(digest.content, digest.marketPolicy)),

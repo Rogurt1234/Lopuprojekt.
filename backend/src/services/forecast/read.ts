@@ -13,8 +13,9 @@ import {
 import { completeRange, mergeOfficialPrices } from './merge.js';
 import { officialElectricityPrices } from './official.js';
 import type { EnergySettings } from '../../api/energy-types.js';
+import { calendarNow } from '../../lib/time.js';
 const ZONE = 'Europe/Tallinn';
-export function forecastRange(days = 7, now = new Date()) {
+export function forecastRange(days = 7, now = calendarNow().toJSDate()) {
   const start = DateTime.fromJSDate(now, { zone: ZONE }).startOf('day').plus({ days: 1 }),
     end = start.plus({ days });
   return { start, end };

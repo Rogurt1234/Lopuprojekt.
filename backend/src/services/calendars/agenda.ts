@@ -12,6 +12,7 @@ import {
 import { deviceHousehold } from '../households/access.js';
 import { getPreferences } from '../preferences.js';
 import { calendarSnapshot } from './snapshots.js';
+import { calendarNow } from '../../lib/time.js';
 export async function accountCalendars(userId: string) {
   return db.calendarConnection.findMany({
     where: { ...dataOrigin(), OR: [{ userId }, { household: { members: { some: { userId } } } }] },
@@ -68,7 +69,7 @@ export async function mergedAgenda(
 ) {
   const preferences = await getPreferences(ownerId),
     timezone = preferences.location.timezone,
-    from = DateTime.fromISO(query.date ?? DateTime.now().setZone(timezone).toISODate()!, {
+    from = DateTime.fromISO(query.date ?? calendarNow().setZone(timezone).toISODate()!, {
       zone: timezone,
     }).startOf('day'),
     to = from.plus({ days: query.days }),

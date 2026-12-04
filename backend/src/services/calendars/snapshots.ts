@@ -9,6 +9,7 @@ import { singleFlight } from '../cache.js';
 import { acquireJobLease, renewJobLease, releaseJobLease } from '../job-leases.js';
 import { recordUpstream } from '../monitoring.js';
 import { fetchCalendarEvents } from './providers.js';
+import { developmentClockNow } from '../../lib/development-clock.js';
 const snapshot = z.object({
   events: z.array(calendarSourceEventSchema).max(1000),
   truncated: z.boolean(),
@@ -27,6 +28,12 @@ export async function calendarSnapshot(
   ).assertFeatureRule('integration.' + (row.kind === 'ics' ? 'ics' : row.kind + '-calendar'), {
     userId: row.userId,
   });
+  if (developmentClockNow() !== undefined)
+    return {
+      data: (await import('../../mocks/v8-household.js')).mockCalendarEvents(from, to, timezone),
+      updatedAt: new Date().toISOString(),
+      stale: false,
+    };
   return singleFlight(
     'calendar:' + row.id + ':' + from.toISOString() + ':' + to.toISOString(),
     async () => {

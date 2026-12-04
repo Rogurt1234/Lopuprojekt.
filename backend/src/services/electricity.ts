@@ -2,7 +2,8 @@ import { z } from 'zod';
 import { DateTime } from 'luxon';
 import { db } from '../db/client.js';
 import { fetchJson } from '../lib/http.js';
-import { dayRange, calendarZone, ZONE } from '../lib/time.js';
+import { dayRange, calendarNow, calendarZone, ZONE } from '../lib/time.js';
+import { developmentClockNow } from '../lib/development-clock.js';
 import { cached } from './cache.js';
 import { hourlyAverages } from './electricity-pricing.js';
 import { publishStream } from './stream.js';
@@ -61,83 +62,91 @@ export async function getElectricity(
   const { start, end } = dayRange(day);
   await (await import('./flags/index.js')).assertUserFeature('data.electricity', userId);
   const key = `electricity:${start.toISOString()}${calendarZone() === ZONE ? '' : ':' + end.toISOString()}`;
-  const refresh = await cached(
-    key,
-    day === 'tomorrow' ? 10 * 60_000 : 60 * 60_000,
-    stamp.parse,
-    async () => {
-      const params = new URLSearchParams({ start: start.toISOString(), end: end.toISOString() });
-      const response = await observeSource(
-        'electricity',
-        async () => {
-          const parsed = upstream.parse(
-            await fetchJson(`https://dashboard.elering.ee/api/nps/price?${params}`),
-          );
-          assertPlausiblePrices(parsed.data.ee.map((slot) => slot.price));
-          return parsed;
-        },
-        (value) => ({ itemCount: value.data.ee.length }),
-      );
-      const slots = [
-        ...new Map(response.data.ee.map((slot) => [slot.timestamp, slot])).values(),
-      ].sort((a, b) => a.timestamp - b.timestamp);
-      const differences = slots
-        .slice(1)
-        .map((slot, i) => slot.timestamp - slots[i]!.timestamp)
-        .filter((gap) => gap === 900 || gap === 3600);
-      const step = differences.includes(900)
-        ? 900
-        : differences.includes(3600)
-          ? 3600
-          : slots.length && slots[0]!.timestamp >= Date.parse('2025-10-01') / 1000
-            ? 900
-            : 3600;
-      const rows = slots.filter(
-        (slot) => slot.timestamp * 1000 >= start.getTime() && slot.timestamp * 1000 < end.getTime(),
-      );
-      if (rows.length === 0 && day === 'today')
-        throw new Error('Elering returned no prices for today');
-      const previous = await db.electricityPrice.findMany({
-        where: { area: 'ee', from: { gte: start, lt: end } },
-        orderBy: { from: 'asc' },
-      });
-      const changed =
-        previous.length !== rows.length ||
-        previous.some(
-          (row, index) =>
-            row.from.getTime() !== rows[index]!.timestamp * 1000 ||
-            row.priceEurMwh !== rows[index]!.price,
+  const controlled =
+    developmentClockNow() === undefined
+      ? null
+      : await (await import('../mocks/clock.js')).clockedElectricity(day, start, end);
+  const refresh = controlled
+    ? {
+        data: { resolutionMinutes: controlled.resolutionMinutes },
+        updatedAt: new Date().toISOString(),
+        stale: false,
+      }
+    : await cached(key, day === 'tomorrow' ? 10 * 60_000 : 60 * 60_000, stamp.parse, async () => {
+        const params = new URLSearchParams({ start: start.toISOString(), end: end.toISOString() });
+        const response = await observeSource(
+          'electricity',
+          async () => {
+            const parsed = upstream.parse(
+              await fetchJson(`https://dashboard.elering.ee/api/nps/price?${params}`),
+            );
+            assertPlausiblePrices(parsed.data.ee.map((slot) => slot.price));
+            return parsed;
+          },
+          (value) => ({ itemCount: value.data.ee.length }),
         );
-      await databaseWrite(() =>
-        db.$transaction(
-          rows.map((slot) => {
-            const from = new Date(slot.timestamp * 1000),
-              to = new Date((slot.timestamp + step) * 1000);
-            return db.electricityPrice.upsert({
-              where: { area_from: { area: 'ee', from } },
-              create: { area: 'ee', from, to, priceEurMwh: slot.price },
-              update: { to, priceEurMwh: slot.price },
-            });
-          }),
-        ),
-      );
-      if (changed && rows.length) await invalidateElectricityPlans();
-      if (changed && rows.length)
-        await publishStream('electricity.published', {
-          area: 'ee',
-          date: DateTime.fromJSDate(start, { zone: 'Europe/Tallinn' }).toISODate(),
-          resolutionMinutes: step === 900 ? 15 : 60,
-          slotCount: rows.length,
-          updatedAt: new Date().toISOString(),
-          stale: false,
+        const slots = [
+          ...new Map(response.data.ee.map((slot) => [slot.timestamp, slot])).values(),
+        ].sort((a, b) => a.timestamp - b.timestamp);
+        const differences = slots
+          .slice(1)
+          .map((slot, i) => slot.timestamp - slots[i]!.timestamp)
+          .filter((gap) => gap === 900 || gap === 3600);
+        const step = differences.includes(900)
+          ? 900
+          : differences.includes(3600)
+            ? 3600
+            : slots.length && slots[0]!.timestamp >= Date.parse('2025-10-01') / 1000
+              ? 900
+              : 3600;
+        const rows = slots.filter(
+          (slot) =>
+            slot.timestamp * 1000 >= start.getTime() && slot.timestamp * 1000 < end.getTime(),
+        );
+        if (rows.length === 0 && day === 'today')
+          throw new Error('Elering returned no prices for today');
+        const previous = await db.electricityPrice.findMany({
+          where: { area: 'ee', from: { gte: start, lt: end } },
+          orderBy: { from: 'asc' },
         });
-      return { resolutionMinutes: step === 900 ? (15 as const) : (60 as const) };
-    },
-  );
-  const rows = await db.electricityPrice.findMany({
-    where: { area: 'ee', from: { gte: start, lt: end } },
-    orderBy: { from: 'asc' },
-  });
+        const changed =
+          previous.length !== rows.length ||
+          previous.some(
+            (row, index) =>
+              row.from.getTime() !== rows[index]!.timestamp * 1000 ||
+              row.priceEurMwh !== rows[index]!.price,
+          );
+        await databaseWrite(() =>
+          db.$transaction(
+            rows.map((slot) => {
+              const from = new Date(slot.timestamp * 1000),
+                to = new Date((slot.timestamp + step) * 1000);
+              return db.electricityPrice.upsert({
+                where: { area_from: { area: 'ee', from } },
+                create: { area: 'ee', from, to, priceEurMwh: slot.price },
+                update: { to, priceEurMwh: slot.price },
+              });
+            }),
+          ),
+        );
+        if (changed && rows.length) await invalidateElectricityPlans();
+        if (changed && rows.length)
+          await publishStream('electricity.published', {
+            area: 'ee',
+            date: DateTime.fromJSDate(start, { zone: 'Europe/Tallinn' }).toISODate(),
+            resolutionMinutes: step === 900 ? 15 : 60,
+            slotCount: rows.length,
+            updatedAt: new Date().toISOString(),
+            stale: false,
+          });
+        return { resolutionMinutes: step === 900 ? (15 as const) : (60 as const) };
+      });
+  const rows =
+    controlled?.rows ??
+    (await db.electricityPrice.findMany({
+      where: { area: 'ee', from: { gte: start, lt: end } },
+      orderBy: { from: 'asc' },
+    }));
   const prices = rows.map((row) => ({
     from: row.from.toISOString(),
     to: row.to.toISOString(),
@@ -145,7 +154,7 @@ export async function getElectricity(
   }));
   const settings = await energySettings(userId, guest),
     final = await priceFinal(prices, settings, start);
-  const now = Date.now();
+  const now = +calendarNow();
   const current =
     final.prices.find((slot) => Date.parse(slot.from) <= now && Date.parse(slot.to) > now) ?? null;
   const cheapest = finalWindow(final.prices, 3);

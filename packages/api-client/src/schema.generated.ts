@@ -5307,7 +5307,7 @@ export interface components {
         /** @constant */
         title: 'Hommik API';
         /** @constant */
-        version: '28.0.0';
+        version: '29.0.0';
       };
       /** @constant */
       openapi: '3.1.0';
@@ -6021,7 +6021,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -6032,6 +6038,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -6339,7 +6347,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -6350,6 +6364,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -6543,7 +6559,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -6554,6 +6576,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -7117,7 +7141,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -7128,6 +7158,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -7373,7 +7405,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -7384,6 +7422,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -7847,7 +7887,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -7858,6 +7904,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -8177,7 +8225,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -8188,6 +8242,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -8726,7 +8782,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -8737,6 +8799,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -9043,7 +9107,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -9054,6 +9124,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -9472,7 +9544,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -9483,6 +9561,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -9687,7 +9767,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -9698,6 +9784,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -9887,7 +9975,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -9898,6 +9992,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -10519,7 +10615,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -10530,6 +10632,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -10839,7 +10943,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path: {
         /** @example EXAMPLE_ID */
         id: string;
@@ -10853,6 +10963,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -11187,7 +11299,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path: {
         /** @example EXAMPLE_ID */
         id: string;
@@ -11201,6 +11319,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -11605,7 +11725,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path: {
         /** @example EXAMPLE_ID */
         id: string;
@@ -11621,6 +11747,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -11862,7 +11990,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -11873,6 +12007,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -12075,7 +12211,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -12086,6 +12228,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -12415,7 +12559,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -12426,6 +12576,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -13425,7 +13577,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path: {
         /** @example EXAMPLE_ID */
         id: string;
@@ -13439,6 +13597,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -13828,7 +13988,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -13839,6 +14005,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -14606,7 +14774,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -14617,6 +14791,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -14803,7 +14979,13 @@ export interface operations {
         tz?: string;
         userId?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -14814,6 +14996,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -15017,7 +15201,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -15028,6 +15218,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -15921,7 +16113,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -15932,6 +16130,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -16195,7 +16395,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -16206,6 +16412,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -16477,7 +16685,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -16488,6 +16702,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -16696,7 +16912,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -16707,6 +16929,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -16900,7 +17124,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -16911,6 +17141,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -17520,7 +17752,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -17531,6 +17769,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -18577,7 +18817,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -18588,6 +18834,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -19736,7 +19984,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -19747,6 +20001,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -20684,7 +20940,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -20695,6 +20957,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -20899,7 +21163,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -20910,6 +21180,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -21120,7 +21392,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -21131,6 +21409,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -21338,7 +21618,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -21349,6 +21635,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -21549,7 +21837,13 @@ export interface operations {
         tz?: string;
         year?: number;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -21560,6 +21854,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -21757,7 +22053,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -21768,6 +22070,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -21970,7 +22274,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -21986,6 +22296,8 @@ export interface operations {
            * @example 1
            */
           'X-Hommik-Generation'?: number;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -22433,7 +22745,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -22444,6 +22762,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -22883,7 +23203,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -22894,6 +23220,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -25344,7 +25672,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -25355,6 +25689,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -25532,7 +25868,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -25543,6 +25885,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -25827,7 +26171,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -25838,6 +26188,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -26023,7 +26375,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -26034,6 +26392,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -26268,7 +26628,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -26279,6 +26645,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -26539,7 +26907,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -26550,6 +26924,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -26724,7 +27100,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -26735,6 +27117,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -26917,7 +27301,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path: {
         /** @example EE */
         iso2: string;
@@ -26931,6 +27321,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -28737,7 +29129,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path: {
         /** @example EE */
         iso2: string;
@@ -28751,6 +29149,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -29182,7 +29582,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -29193,6 +29599,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -29380,7 +29788,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -29391,6 +29805,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -29581,7 +29997,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -29592,6 +30014,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -29768,7 +30192,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -29779,6 +30209,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -31644,7 +32076,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -31655,6 +32093,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -32297,7 +32737,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path: {
         /** @example EXAMPLE_ID */
         id: string;
@@ -32311,6 +32757,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -32882,7 +33330,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path: {
         /** @example EXAMPLE_ID */
         id: string;
@@ -32896,6 +33350,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -33125,7 +33581,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path: {
         /** @example EXAMPLE_ID */
         id: string;
@@ -33139,6 +33601,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -33850,7 +34314,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path: {
         /** @example EXAMPLE_ID */
         id: string;
@@ -33864,6 +34334,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -34397,7 +34869,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path: {
         /** @example EXAMPLE_ID */
         id: string;
@@ -34411,6 +34889,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -35137,7 +35617,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path: {
         /** @example EXAMPLE_ID */
         id: string;
@@ -35151,6 +35637,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -35640,7 +36128,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path: {
         /** @example EXAMPLE_ID */
         id: string;
@@ -35654,6 +36148,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -35859,7 +36355,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path: {
         /** @example EXAMPLE_ID */
         id: string;
@@ -35873,6 +36375,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -40236,7 +40740,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path: {
         /** @example EXAMPLE_ID */
         id: string;
@@ -40250,6 +40760,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -41404,7 +41916,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path: {
         /** @example EXAMPLE_ID */
         id: string;
@@ -41418,6 +41936,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -42042,7 +42562,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path: {
         /** @example EXAMPLE_ID */
         id: string;
@@ -42056,6 +42582,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -42778,7 +43306,13 @@ export interface operations {
         /** @example 1.0.0 */
         version: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path: {
         /** @example EXAMPLE_ID */
         id: string;
@@ -42792,6 +43326,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -43160,7 +43696,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path: {
         /** @example EXAMPLE_ID */
         id: string;
@@ -43174,6 +43716,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -44012,7 +44556,13 @@ export interface operations {
         /** @example 1.0.0 */
         version: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path: {
         /** @example EXAMPLE_ID */
         id: string;
@@ -44026,6 +44576,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -44896,7 +45448,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -44907,6 +45465,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -45695,7 +46255,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -45706,6 +46272,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -45887,7 +46455,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -45898,6 +46472,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -46193,7 +46769,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -46204,6 +46786,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -46453,7 +47037,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -46464,6 +47054,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -46758,7 +47350,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -46769,6 +47367,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -47006,7 +47606,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -47017,6 +47623,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -47255,7 +47863,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -47266,6 +47880,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -47574,7 +48190,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -47585,6 +48207,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -47859,7 +48483,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -47870,6 +48500,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -48292,7 +48924,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -48303,6 +48941,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -48777,7 +49417,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -48788,6 +49434,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -49175,7 +49823,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -49186,6 +49840,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -49491,7 +50147,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path: {
         /** @example EXAMPLE_ID */
         id: string;
@@ -49505,6 +50167,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -49711,7 +50375,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path: {
         /** @example EXAMPLE_ID */
         id: string;
@@ -49725,6 +50395,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -49967,7 +50639,13 @@ export interface operations {
   getApiV1Health: {
     parameters: {
       query?: never;
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -49976,6 +50654,8 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -50205,7 +50885,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path: {
         /** @example EXAMPLE_ID */
         id: string;
@@ -50219,6 +50905,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -51133,7 +51821,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path: {
         /** @example EXAMPLE_ID */
         id: string;
@@ -51147,6 +51841,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -54328,7 +55024,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path: {
         /** @example EXAMPLE_ID */
         id: string;
@@ -54342,6 +55044,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -54932,7 +55636,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -54943,6 +55653,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -55194,7 +55906,13 @@ export interface operations {
         tz?: string;
         zoom?: number;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path: {
         /** @example EXAMPLE_ID */
         id: string;
@@ -55208,6 +55926,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -55608,7 +56328,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -55619,6 +56345,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -55816,7 +56544,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -55827,6 +56561,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -56093,7 +56829,13 @@ export interface operations {
   getApiV1MapTilesByZByXByYMvt: {
     parameters: {
       query?: never;
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path: {
         /** @example 0 */
         x: string;
@@ -56109,6 +56851,8 @@ export interface operations {
       /** @description Binary data */
       200: {
         headers: {
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -56240,7 +56984,13 @@ export interface operations {
   getApiV1MapWorldPmtiles: {
     parameters: {
       query?: never;
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -56249,6 +56999,8 @@ export interface operations {
       /** @description Binary data */
       200: {
         headers: {
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -56393,7 +57145,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -56404,6 +57162,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -56613,7 +57373,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path: {
         /** @example AAPL */
         symbol: string;
@@ -56627,6 +57393,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -56898,7 +57666,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path: {
         /** @example AAPL */
         symbol: string;
@@ -56912,6 +57686,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -57137,7 +57913,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path: {
         /** @example AAPL */
         symbol: string;
@@ -57151,6 +57933,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -57418,7 +58202,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path: {
         /** @example AAPL */
         symbol: string;
@@ -57432,6 +58222,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -57651,7 +58443,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -57662,6 +58460,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -57850,7 +58650,13 @@ export interface operations {
         tz?: string;
         universe?: 'baltic' | 'us' | 'eu';
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -57861,6 +58667,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -58082,7 +58890,13 @@ export interface operations {
         tz?: string;
         universe?: 'baltic' | 'us' | 'eu';
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -58093,6 +58907,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -58356,7 +59172,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -58367,6 +59189,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -58560,7 +59384,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -58571,6 +59401,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -58971,7 +59803,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -58982,6 +59820,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -59154,7 +59994,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -59165,6 +60011,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -59398,7 +60246,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -59409,6 +60263,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -60597,7 +61453,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -60608,6 +61470,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -61139,7 +62003,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -61150,6 +62020,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -61525,7 +62397,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -61536,6 +62414,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -62171,7 +63051,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path: {
         /** @example EXAMPLE_ID */
         id: string;
@@ -62185,6 +63071,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -62930,7 +63818,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path: {
         /** @example EXAMPLE_ID */
         id: string;
@@ -62944,6 +63838,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -63421,7 +64317,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path: {
         /** @example EXAMPLE_ID */
         id: string;
@@ -63435,6 +64337,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -63704,7 +64608,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -63715,6 +64625,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -63948,7 +64860,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -63959,6 +64877,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -65403,7 +66323,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -65414,6 +66340,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -66193,7 +67121,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path: {
         /** @example EXAMPLE_ID */
         id: string;
@@ -66207,6 +67141,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -66738,7 +67674,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -66749,6 +67691,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -68604,7 +69548,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -68615,6 +69565,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -68865,7 +69817,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -68876,6 +69834,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -69308,7 +70268,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -69319,6 +70285,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -69767,7 +70735,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -69778,6 +70752,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -70248,7 +71224,13 @@ export interface operations {
   getApiV1MeExport: {
     parameters: {
       query?: never;
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -70257,6 +71239,8 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -70697,7 +71681,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -70708,6 +71698,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -70916,7 +71908,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -70927,6 +71925,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -71630,7 +72630,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -71641,6 +72647,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -72035,7 +73043,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -72046,6 +73060,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -72800,7 +73816,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -72811,6 +73833,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -73200,7 +74224,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -73211,6 +74241,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -73416,7 +74448,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path: {
         /** @example EXAMPLE_ID */
         id: string;
@@ -73430,6 +74468,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -73750,7 +74790,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -73761,6 +74807,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -74492,7 +75540,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -74503,6 +75557,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -75061,7 +76117,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -75072,6 +76134,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -75263,7 +76327,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -75274,6 +76344,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -75862,7 +76934,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path: {
         /** @example EXAMPLE_ID */
         id: string;
@@ -75876,6 +76954,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -76949,7 +78029,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -76960,6 +78046,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -77472,7 +78560,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -77483,6 +78577,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -78156,7 +79252,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -78167,6 +79269,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -78719,7 +79823,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -78730,6 +79840,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -79595,7 +80707,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -79606,6 +80724,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -80755,7 +81875,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -80766,6 +81892,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -81219,7 +82347,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -81230,6 +82364,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -81744,7 +82880,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -81755,6 +82897,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -82023,7 +83167,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -82034,6 +83184,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -82577,7 +83729,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -82588,6 +83746,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -83041,7 +84201,13 @@ export interface operations {
   getApiV1MediaByKeyWebp: {
     parameters: {
       query?: never;
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path: {
         /** @example EXAMPLE_ID */
         key: string;
@@ -83053,6 +84219,8 @@ export interface operations {
       /** @description Resized publisher image */
       200: {
         headers: {
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -83193,7 +84361,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -83204,6 +84378,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -83357,7 +84533,13 @@ export interface operations {
   getApiV1NarrationAudioById: {
     parameters: {
       query?: never;
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path: {
         /** @example EXAMPLE_ID */
         id: string;
@@ -83369,6 +84551,8 @@ export interface operations {
       /** @description Binary data */
       200: {
         headers: {
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -83548,7 +84732,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -83559,6 +84749,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -83821,7 +85013,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path: {
         /** @example EXAMPLE_ID */
         id: string;
@@ -83835,6 +85033,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -84078,7 +85278,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -84089,6 +85295,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -84326,7 +85534,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -84337,6 +85551,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -84717,7 +85933,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path: {
         /** @example EXAMPLE_ID */
         id: string;
@@ -84731,6 +85953,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -85066,7 +86290,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path: {
         /** @example EXAMPLE_ID */
         id: string;
@@ -85080,6 +86310,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -85577,7 +86809,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -85588,6 +86826,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -85767,7 +87007,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -85778,6 +87024,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -89249,7 +90497,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -89260,6 +90514,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -89448,7 +90704,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -89459,6 +90721,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -89640,7 +90904,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -89651,6 +90921,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -89815,7 +91087,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -89826,6 +91104,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -90034,7 +91314,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -90045,6 +91331,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -90338,7 +91626,13 @@ export interface operations {
         tz?: string;
         version?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -90349,6 +91643,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -90539,7 +91835,13 @@ export interface operations {
   getApiV1SByCode: {
     parameters: {
       query?: never;
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path: {
         /** @example EXAMPLE_ID */
         code: string;
@@ -90556,6 +91858,8 @@ export interface operations {
            * @example https://example.com/original-article
            */
           Location?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content?: never;
@@ -90704,7 +92008,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -90715,6 +92025,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -91192,7 +92504,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -91203,6 +92521,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -91413,7 +92733,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -91424,6 +92750,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -91643,7 +92971,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -91654,6 +92988,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -91882,7 +93218,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -91893,6 +93235,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -92087,6 +93431,11 @@ export interface operations {
       header?: {
         /** @example 1 */
         'Last-Event-ID'?: string;
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
       };
       path?: never;
       cookie?: never;
@@ -92096,6 +93445,8 @@ export interface operations {
       /** @description Server-Sent Events with durable Last-Event-ID replay; heartbeat every 25s */
       200: {
         headers: {
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -92238,7 +93589,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -92249,6 +93606,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -92464,7 +93823,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -92475,6 +93840,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -92688,7 +94055,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -92699,6 +94072,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -92908,7 +94283,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -92919,6 +94300,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -93152,7 +94535,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -93163,6 +94552,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -93410,7 +94801,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -93421,6 +94818,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -93615,7 +95014,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -93626,6 +95031,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -93809,7 +95216,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -93820,6 +95233,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -94115,7 +95530,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -94126,6 +95547,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -94385,7 +95808,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -94396,6 +95825,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -94643,7 +96074,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -94654,6 +96091,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -94854,7 +96293,13 @@ export interface operations {
          */
         tz?: string;
       };
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path?: never;
       cookie?: never;
     };
@@ -94865,6 +96310,8 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {
@@ -95051,7 +96498,13 @@ export interface operations {
   getApiV1WeatherRadarTilesByTimeByZByXByYPng: {
     parameters: {
       query?: never;
-      header?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
       path: {
         /** @example EXAMPLE_ID */
         time: string;
@@ -95069,6 +96522,8 @@ export interface operations {
       /** @description Binary data */
       200: {
         headers: {
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
           [name: string]: unknown;
         };
         content: {

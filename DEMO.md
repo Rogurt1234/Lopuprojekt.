@@ -106,5 +106,29 @@ household/screens/generations, encrypted scopes, 30-day history, restart
 preservation and repeat seeding. It removes its verification-owned note and
 writes a timestamped report in `backend/verification/`.
 
-Scenario headers, request-local time overrides and the multi-device simulator
-upgrade are subsequent Phase 2 increments and are not enabled by this seed.
+## Development clock
+
+In explicit mock/demo mode, GET requests accept a request-local business clock:
+
+```powershell
+Invoke-RestMethod "$base/nameday" -Headers @{ 'X-Hommik-Now' = '2026-12-24T07:30:00+02:00' }
+Invoke-RestMethod "$base/electricity?day=tomorrow" -Headers @{ 'X-Hommik-Now' = '2026-12-24T16:30:00+02:00' }
+```
+
+The accepted instant is echoed in `X-Hommik-Now` as UTC. Names/holidays and
+business-day defaults use that instant; canonical `tz` still controls shared
+read calendars. Private digests, agendas and display plans use the owner's
+timezone. Clocked mock electricity replays the seeded daily curve in memory,
+including 23/25-hour DST days, and uses the dated network/fees/VAT. Tomorrow's
+fixture appears at 14:00 Paris time. Dates without verified tariffs return an
+error; stored forecast dates outside the fixture range remain missing.
+
+Sessions, timeouts, rate limits, cache expiry, job leases, device ownership,
+freshness and security timestamps keep real time. Clocked digests/calendars are
+ephemeral and display-plan caches are separated from ordinary requests. No
+prices are persisted or published. Real mode, production and writes ignore the
+header. The UI can use its selected development instant to preview the clock
+and the existing night-mode schedule; this does not change physical hardware.
+
+Scenario headers and the multi-device simulator upgrade remain subsequent
+Phase 2 increments.

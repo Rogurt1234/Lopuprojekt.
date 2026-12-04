@@ -102,3 +102,20 @@ subscribe infers the payload from its event name and connects on the first liste
 Reconnects send Last-Event-ID and suppress duplicate durable frames. Volatile position frames without ids continue to arrive. Heartbeats keep the75second idle watchdog alive. Connection establishment has a12second deadline; oversized frames are rejected at8Mi characters. Transient reconnects back off to30seconds and respect HTTP Retry-After/SSE retry directives. Authentication, configuration, malformed-data and callback failures stop automatic retries. close() cancels its reader and timers; start() may reopen the same scope. Auth changes and device.unpaired invalidate the old scope permanently.
 
 getCheckpoint() returns {eventId,scope,subscription} only for the current client/filter context. To resume a recreated stream in that context, pass it as resume. Viewport/account mismatches throw STREAM_CHECKPOINT_MISMATCH. Checkpoints remain in memory. SDK stream errors include STREAM_CURSOR_EXPIRED, STREAM_CHECKPOINT_MISMATCH, STREAM_DISCONNECTED, INVALID_STREAM_FRAME and STREAM_HANDLER_FAILED, alongside the HTTP/transport codes above. getSnapshot()/listen expose connection status without retaining event payloads.
+
+## Development clock
+
+```ts
+import { getApiV1NamedayV2 } from '@hommik/api-client';
+const request = {
+  params: { header: { 'X-Hommik-Now': '2026-12-24T07:30:00+02:00' } },
+};
+const day = await getApiV1NamedayV2(api, request);
+```
+
+Generated GET hooks accept the same request. Keep the header in that request:
+query keys distinguish it from ordinary reads and other clock values. The
+backend enables the business clock only in explicit non-production mock/demo
+mode and echoes normalized UTC in `X-Hommik-Now`. Security clocks, freshness and
+device owner leases remain real. Production, real mode and mutations ignore
+the header. Missing tariff/history dates remain unavailable; see root `DEMO.md`.

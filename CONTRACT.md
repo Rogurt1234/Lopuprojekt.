@@ -6,6 +6,14 @@ Static path segments are case-sensitive, including `/api/v1`. Use the exact path
 
 ## Explicit v2 JSON representation: freshness and money (specified first)
 
+### Typed onboarding preview samples (specified before implementation)
+
+Canonical `POST /onboarding/preview` gives concrete types to its cached weather/market samples and all five sections. The exact source-schema selectors and section rules are [preview-sections.json](backend/src/api/conventions/preview-sections.json); exact native/canonical success/stale/unavailable examples are [v27-preview.json](backend/src/mocks/data/v27-preview.json). The request body, cache-only behavior and default JSON representation are unchanged.
+
+`data.weather` is null or `{current:{tempC,feelsLikeC,windMs,windDir,precipMm,code},hourly:{time,tempC,precipProb,code}[],daily:{date,minC,maxC,precipMm,code,sunrise,sunset}[]}`. All numbers/ISO dates/instants use the concrete `/weather` field schemas; these cached samples have no city/extras/freshness fields or current.description. `data.markets` is null or `{symbol,name,exchange,price:Money,currency,change:Money,changePct:number,sparkline:Money[]}[]`, using the canonical `/markets` quote schema and its exact inherited monetary rules. Each quote keeps its own currency/subunit spelling and incVat=null. These are bounded attached cache samples; use the dedicated data routes for browsing/continuations. The news, currency and electricity root fields keep their existing canonical shapes, including all final-price/VAT normalization.
+
+Each of news/weather/electricity/markets/currency uses the previously defined strict Section union, with its concrete corresponding root-field data type. The original source schema is validated before sample conversion; prices are normalized exactly once. A disabled panel (absent from enabled) is unavailable with FEATURE_DISABLED. A missing cached observation, or news.available=false, is unavailable with UPSTREAM_UNAVAILABLE. A malformed sample becomes null in its root field and a safe RESPONSE_SCHEMA_ERROR in that section; other sections remain usable. Unknown/provider/private fields and rejected sample values are not echoed. No upstream calls, invented observation, fixture fallback, preference write or cache mutation is introduced. Catalog-feature sample typing, other aggregate statuses and six-language presentation remain separate pending increments.
+
 ### Typed aggregate sections, first increment (specified before implementation)
 
 Canonical `/dashboard`, `/me/digest/today` and `/countries/:iso2` replace their opaque section-data schemas with concrete schemas. Exact bindings are [sections.json](backend/src/api/conventions/sections.json). Each field is this strict discriminated union:

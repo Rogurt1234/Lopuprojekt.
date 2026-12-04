@@ -14,6 +14,7 @@ import { completeRange, mergeOfficialPrices } from './merge.js';
 import { officialElectricityPrices } from './official.js';
 import type { EnergySettings } from '../../api/energy-types.js';
 import { calendarNow } from '../../lib/time.js';
+import { activeScenario } from '../../lib/development-controls.js';
 const ZONE = 'Europe/Tallinn';
 export function forecastRange(days = 7, now = calendarNow().toJSDate()) {
   const start = DateTime.fromJSDate(now, { zone: ZONE }).startOf('day').plus({ days: 1 }),
@@ -45,6 +46,15 @@ export async function getElectricityForecast(
     db.forecastSource.findUnique({ where: { id: 'elering-prices' } }),
   ]);
   const raw = snapshot ? rawForecastSchema.parse(snapshot.payload) : null;
+  const scenario = activeScenario();
+  const view =
+    scenario === 'negative-prices' || scenario === 'no-tomorrow-prices'
+      ? (await import('../../mocks/forecast-scenarios.js')).scenarioForecast(
+          raw?.slots ?? [],
+          observed,
+          start.plus({ days: 1 }).toJSDate(),
+        )
+      : { slots: raw?.slots ?? [], observed };
   const expired = Boolean(snapshot && +snapshot.expiresAt < Date.now()),
     refreshFailed = Boolean(
       snapshot &&
@@ -53,8 +63,8 @@ export async function getElectricityForecast(
     ),
     tooOld = Boolean(snapshot && Date.now() - +snapshot.generatedAt > 24 * 3600000),
     merged = mergeOfficialPrices(
-      tooOld ? [] : (raw?.slots ?? []),
-      observed,
+      tooOld ? [] : view.slots,
+      view.observed,
       start.toJSDate(),
       end.toJSDate(),
     ),

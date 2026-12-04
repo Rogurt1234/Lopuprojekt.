@@ -3,6 +3,8 @@ import { db } from '../db/client.js';
 import { developmentClockNow } from '../lib/development-clock.js';
 import { calendarNow, calendarZone, ZONE } from '../lib/time.js';
 import { AppError } from '../lib/errors.js';
+import { activeScenario, usesMockElectricity } from '../lib/development-controls.js';
+import fixture from './data/v30-scenarios.json' with { type: 'json' };
 type CurveSlot = { from: Date; to: Date; priceEurMwh: number };
 export function replayDailyCurve(reference: readonly CurveSlot[], start: Date, end: Date) {
   const step = reference.some((row) => +row.to - +row.from === 900000) ? 15 : 60;
@@ -23,10 +25,15 @@ export function replayDailyCurve(reference: readonly CurveSlot[], start: Date, e
   }
   return { rows, resolutionMinutes: step as 15 | 60 };
 }
-export async function clockedElectricity(day: 'today' | 'tomorrow', start: Date, end: Date) {
-  if (developmentClockNow() === undefined)
-    throw new Error('A mock business clock is required for fixture replay.');
-  if (day === 'tomorrow' && calendarNow().setZone('Europe/Paris').hour < 14)
+export async function controlledElectricity(day: 'today' | 'tomorrow', start: Date, end: Date) {
+  if (!usesMockElectricity(day))
+    throw new Error('An explicit mock electricity read is required for fixture replay.');
+  const scenario = activeScenario();
+  if (
+    day === 'tomorrow' &&
+    (scenario === 'no-tomorrow-prices' ||
+      (developmentClockNow() !== undefined && calendarNow().setZone('Europe/Paris').hour < 14))
+  )
     return { rows: [] as CurveSlot[], resolutionMinutes: 15 as const };
   const latest = await db.electricityPrice.findFirst({
     where: { area: 'ee' },
@@ -38,5 +45,8 @@ export async function clockedElectricity(day: 'today' | 'tomorrow', start: Date,
     where: { area: 'ee', from: { gte: from.toJSDate(), lt: from.plus({ days: 1 }).toJSDate() } },
     orderBy: { from: 'asc' },
   });
-  return replayDailyCurve(reference, start, end);
+  const replay = replayDailyCurve(reference, start, end);
+  if (scenario === 'negative-prices')
+    for (const slot of replay.rows) slot.priceEurMwh = fixture.settings.negativeSpotEurMwh;
+  return replay;
 }

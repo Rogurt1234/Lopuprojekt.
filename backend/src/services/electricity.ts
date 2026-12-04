@@ -3,7 +3,7 @@ import { DateTime } from 'luxon';
 import { db } from '../db/client.js';
 import { fetchJson } from '../lib/http.js';
 import { dayRange, calendarNow, calendarZone, ZONE } from '../lib/time.js';
-import { developmentClockNow } from '../lib/development-clock.js';
+import { usesMockElectricity } from '../lib/development-controls.js';
 import { cached } from './cache.js';
 import { hourlyAverages } from './electricity-pricing.js';
 import { publishStream } from './stream.js';
@@ -62,10 +62,9 @@ export async function getElectricity(
   const { start, end } = dayRange(day);
   await (await import('./flags/index.js')).assertUserFeature('data.electricity', userId);
   const key = `electricity:${start.toISOString()}${calendarZone() === ZONE ? '' : ':' + end.toISOString()}`;
-  const controlled =
-    developmentClockNow() === undefined
-      ? null
-      : await (await import('../mocks/clock.js')).clockedElectricity(day, start, end);
+  const controlled = usesMockElectricity(day)
+    ? await (await import('../mocks/clock.js')).controlledElectricity(day, start, end)
+    : null;
   const refresh = controlled
     ? {
         data: { resolutionMinutes: controlled.resolutionMinutes },

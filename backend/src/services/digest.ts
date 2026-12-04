@@ -21,7 +21,7 @@ import { queueNotificationEmail } from './notification-email.js';
 import type { DigestContent } from '../api/schemas.js';
 import { filterCuratedDigest } from './admin/curation.js';
 import { calendarNow, withCalendarZone } from '../lib/time.js';
-import { developmentClockNow } from '../lib/development-clock.js';
+import { developmentReadKey } from '../lib/development-controls.js';
 async function hydrateDigestLocations(value: Prisma.JsonValue): Promise<Prisma.JsonValue> {
   if (Array.isArray(value)) return Promise.all(value.map(hydrateDigestLocations));
   if (value && typeof value === 'object') {
@@ -55,11 +55,11 @@ async function scopedDailyDigest(userId: string, device?: Device) {
   if (device && device.ownerId !== userId) throw new Error('Digest device ownership mismatch');
   const preferences = await getPreferences(userId),
     date = calendarNow().setZone(preferences.location.timezone).toISODate()!,
-    clock = developmentClockNow();
+    scope = developmentReadKey();
   const digest = await withCalendarZone(preferences.location.timezone, () =>
-    singleFlight(`digest-build:${userId}:${date}:${clock ?? 'real'}`, async () => {
+    singleFlight(`digest-build:${userId}:${date}:${scope ?? 'real'}`, async () => {
       let digest: Pick<Digest, 'content' | 'createdAt' | 'marketPolicy'> | null =
-        clock === undefined
+        scope === null
           ? await db.digest.findUnique({ where: { userId_date: { userId, date } } })
           : null;
       if (
@@ -100,7 +100,7 @@ async function scopedDailyDigest(userId: string, device?: Device) {
         };
         content.text = digestText(content, date, preferences.location.timezone);
         digest =
-          clock === undefined
+          scope === null
             ? await db.digest.upsert({
                 where: { userId_date: { userId, date } },
                 create: {

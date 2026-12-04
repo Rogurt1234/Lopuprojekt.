@@ -30,6 +30,7 @@ import { effectiveFeatures } from './flags/index.js';
 import { within } from '../lib/deadline.js';
 import { logger } from '../logger.js';
 import { developmentClockNow } from '../lib/development-clock.js';
+import { activeScenario } from '../lib/development-controls.js';
 import { calendarNow, withCalendarZone } from '../lib/time.js';
 const MEDIA_BATCH_WAIT_MS = 150;
 const SCENE_WAIT_MS = 2500;
@@ -51,9 +52,10 @@ const featureFingerprint = async (deviceId: string) => {
 };
 export async function deviceFeed(device: Device) {
   if (!device.ownerId) throw new AppError(403, 'DEVICE_UNPAIRED', 'Pair this display first.');
-  const clock = developmentClockNow();
+  const clock = developmentClockNow(),
+    scenario = activeScenario();
   return singleFlight(
-    `device-feed:${device.id}:${device.ownerId}:${device.generation}:${clock ?? 'real'}`,
+    `device-feed:${device.id}:${device.ownerId}:${device.generation}:${clock ?? 'real'}:${scenario ?? 'ordinary'}`,
     async () => {
       const { flags: features, revision: flagsRevision } = await featureFingerprint(device.id);
       const ownerId = device.ownerId!,
@@ -65,7 +67,7 @@ export async function deviceFeed(device: Device) {
         }),
         feedRevision = await deviceFeedRevision(ownerId),
         curationRevision = await curationFingerprint(),
-        cacheKey = `v12-flags:${device.generation}:${settings.revision}:${revision.revision}:${marketPolicyId()}:${feedRevision}:${createHash('sha256').update(curationRevision).digest('hex')}:${flagsRevision}${clock === undefined ? '' : ':clock:' + clock}`,
+        cacheKey = `v12-flags:${device.generation}:${settings.revision}:${revision.revision}:${marketPolicyId()}:${feedRevision}:${createHash('sha256').update(curationRevision).digest('hex')}:${flagsRevision}${clock === undefined ? '' : ':clock:' + clock}${scenario ? ':scenario:' + scenario : ''}`,
         old = await db.devicePlan.findFirst({
           where: {
             deviceId: device.id,

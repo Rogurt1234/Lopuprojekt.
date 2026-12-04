@@ -4,6 +4,10 @@ The10:40 Europe/Tallinn (08:40UTC) news job subsequently succeeded: the earlier 
 
 Updated: 4 December 2026, Europe/Tallinn. Branch: codex/night-run.
 
+## Current work — Phase2.5 official-source contract
+
+Summary implementation committed ascfb699e. Contract24/exact fixtures are written before implementation: optional official:true Article/source markers, a public source-status catalogue, verified government/Health RSS, and unavailable PPA/Rescue entries until a real feed is verified. Decision: preserve old DTO/scene bytes instead of adding default false fields; provider flag pauses ingestion while ordinary data.news/curation still govern stored public history. Both verified feeds returned200/100 items; Health's latest item is19November and is not presented as new. Public sites/terms did not establish blanket commercial redistribution rights (unclear); retain attribution and record owner review. Plan migration40 on both providers, guarded real ingestion, mocks/tests/audit. No UI, account/payment, delivery or hardware action.
+
 ## Current checkpoint — Phase2.4 backend complete
 
 Contract23/exact fixtures first (319cfc9/2ff3ac9), then two source-linked TF-IDF/MMR summary routes, bounded fair sampling, exact current-quote/hash/origin/curation cache guards and generation-fenced agent7.2.9 transport. Final SQLite135/6 files and PostgreSQL135/6 passed; device68/65 checked files passed. Type/build/format passed;240 localized errors,47 flags and319 syntax/argv-qualified curl examples. Compiled real audit378/378 across319 operations passed with0 HTTP500/schema failures. [Item report](backend/V23_SUMMARY_NOTES.md), [complete audit table](backend/verification/audit-phase2-summary.md), [checks](backend/verification/v23-checks.json).

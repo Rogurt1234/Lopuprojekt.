@@ -1,4 +1,37 @@
-# Hommik API contract v23
+# Hommik API contract v24
+
+## Phase2.5: verified official RSS publishers (specified first)
+
+New GET /reference/official-sources is public and accepts no query parameters. It reports server ingestion availability, not personal entitlements or a guarantee of current articles. The metadata remains reachable when news/provider flags are off. It returns exactly:
+
+```ts
+OfficialSourceReason = null|"RSS_NOT_VERIFIED"|"FEATURE_DISABLED"|"FEATURE_FLAGS_UNAVAILABLE"|
+ "NOT_CONFIGURED"|"SOURCE_DISABLED"|"UPSTREAM_UNAVAILABLE";
+OfficialSource = {
+ id:"ppa"|"rescue"|"government"|"health",name:Text3,official:true,
+ sourceId:string|null,websiteUrl:string,feedUrl:string|null,
+ available:boolean,reason:OfficialSourceReason,reasonText:Text3|null,attribution:string,
+ license:{name:string|null,url:string|null,commercialUse:"yes"|"no"|"unclear"},
+ verification:{checkedAt:ISO8601,items:integer|null,newestItemAt:ISO8601|null,rssSha256:string|null},
+ lastSuccessfulFetch:ISO8601|null,
+ lastFetch:{status:"running"|"success"|"failed",startedAt:ISO8601,finishedAt:ISO8601|null}|null
+};
+OfficialSourceCatalogue = {label:Text3,notice:Text3,sources:OfficialSource[],updatedAt:ISO8601,stale:boolean};
+```
+
+Existing Article DTOs and entries in GET /news/sources gain optional official:true. Presence means the publisher is a verified public authority, not a credibility/accuracy/independence/party/emergency rating. Unmarked articles/source entries keep their exact previous shape; official:false is never emitted. No default field is inserted into old caches, archived digests or signed/hashed device scene payloads. Existing literal true markers are preserved. Fresh articles from verified seeded official sources carry the marker through ordinary serialization, saved news, events and device scenes that contain Article DTOs. This is additive; all existing fields and scene/digest/export versions remain unchanged. The agent already forwards optional Article metadata, so its version stays7.2.9. No frontend code is changed.
+
+Source metadata lives in a new NewsSource.official boolean, default false (migration40 for SQLite/PostgreSQL). Only verified government and Health Board feeds are seeded true/active, with EE publisher country and Europe/Tallinn timezone. Classification comes from configured publisher metadata, never a headline keyword, source language or a guessed domain. No duplicate Article column is added.
+
+Verified primary feeds: https://www.valitsus.ee/rss-feeds/rss.xml and https://www.terviseamet.ee/rss-feeds/rss.xml returned200/application/rss+xml and100 parseable items each. Latest feed dates were3December and19November2026 respectively; the Health Board homepage showed the same leading item, so no current-day publication is invented. Government/Health official websites advertise these endpoints. PPA and Rescue Board news listings returned200, but checked RSS candidates returned404 and no working RSS link was established. They remain sourceId:null/feedUrl:null/available:false/RSS_NOT_VERIFIED; no fake feed URL, HTML scraping or production placeholder source row is created. These are news feeds, not a machine-readable emergency warning channel.
+
+The government privacy/terms page and primary sites were reviewed; no blanket RSS/content redistribution licence was established. Licence name/url remain null and commercialUse:unclear for these sources. Public RSS reachability does not establish a commercial or photo redistribution grant. Always retain publisher name/original link and the catalogue attribution. Before a commercial launch, the operator must resolve publisher-content rights; enabling a flag does not create rights. Detailed response hashes/dates/gaps are in backend/verification/official-source-preliminary.json and official-source-followup.json and DATA-SOURCES.md. No account, payment or new environment variable is needed.
+
+New integration.official-feeds flag (48 keys total) is explicitly an ingestion switch, evaluated with the global job subject together with data.news. OFF stops official feed fetches, including direct refresh calls, and intentional skips do not make the aggregate news job fail. Source metadata/catalogue shows FEATURE_DISABLED; no unsupported PPA/Rescue endpoint can be enabled by a flag alone. Stored public articles remain historical facts under the existing data.news/curation/user preference rules; this ingestion switch does not rewrite, erase or grant access to personal data. Existing source selection/ranking/diversity and per-user filters continue to apply.
+
+RSS ingestion uses the existing timeout, retry/backoff,600second real cache, safe HTML stripping, publication-date preservation, dedupe, per-feed error isolation, FeedFetch/JobRun journal and source-quality pipeline. Optional provider health metadata/quality checks respect intentional ingestion pause. A failed real fetch returns cached real data/stale or an error; no fixture is used. Catalogue operational status is cached60seconds with a matching-origin stale fallback at most24hours on status reload failure; flags are evaluated outside that shared status cache. Its stale flag describes the status cache, while verification/newestItemAt and lastSuccessfulFetch show source data ages separately. Raw upstream errors/stack traces and actor details are not public catalogue fields. Database outage/cold failure is503 OFFICIAL_SOURCES_UNAVAILABLE or the standard database error.
+
+Catalogue unavailable-reason precedence is unverified RSS, unavailable/disabled global flags, missing/misclassified source configuration, inactive source, then latest failed fetch. available:true means configured, enabled and not currently failed; it can have null lastSuccessfulFetch before first ingestion. A quiet source is not given a fabricated recent publication. Explicit mock mode supplies normal/paused/stale catalogue and optional-marker Article/source fixtures; its loader is forbidden outside non-production dev:mock. Exact pre-implementation examples: backend/src/mocks/data/v24-official.json. No personal export group, new scene type, push, email or hardware action is introduced. FRONTEND-TODO.md covers source badges/catalogue states.
 
 ## Phase2.4: source-linked multi-outlet extractive summaries (specified first)
 

@@ -1,4 +1,10 @@
-# Hommik v23 frontend work
+# Hommik v24 frontend work
+
+## Official publishers — Phase2.5, P1
+
+- News/source picker, article cards, read-later and display scenes: render the optional official:true marker as “Ametlik allikas” / “Official source” / “Официальный источник”. Missing stays unmarked; preserve prior Article/scene handling and hashes. The marker identifies the public authority publishing the item and is not a trust score or emergency alarm.
+- Web sources/about/settings: GET /reference/official-sources shows verified government/Health feeds, real newest-publication/fetch dates, attribution and optional-source availability. PPA/Rescue stay unavailable until a working RSS source is verified; do not make up their headlines or substitute website scraping. Health feed currently leads with19November; do not label it today's news.
+- An ingestion pause stops future fetches while existing public articles remain readable under normal news/curation rules. Show paused/unverified/unavailable states and stale/as-of metadata without blocking other panels. Do not display raw implementation errors. Keep publisher/original links; commercial rights review belongs in the owner/admin launch checklist.
 
 ## Multi-source RSS sentence selection — Phase2.4, P1
 

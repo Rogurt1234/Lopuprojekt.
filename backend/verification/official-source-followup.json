@@ -1,0 +1,107 @@
+{
+  "capturedAt": "2026-12-04T08:41:30.779Z",
+  "method": "Primary-source discovery/licence review only; no integration enabled",
+  "rows": [
+    {
+      "url": "https://www.valitsus.ee/rss-feeds/rss.xml",
+      "status": 200,
+      "contentType": "application/rss+xml; charset=utf-8",
+      "milliseconds": 465,
+      "bytes": 69958,
+      "sha256": "b12019dad984589e39f6e1212b68c80f1c04b7fcd2669cd972cd3b2e1706f39a",
+      "feed": {
+        "title": "Eesti Vabariigi Valitsus",
+        "language": "et",
+        "items": 100,
+        "newest": "2026-12-03T09:03:36.000Z",
+        "sample": {
+          "title": "Valitsuse ja majanduskasvu nõukoja ühine pressikonverents, 3. detsember 2026",
+          "url": "https://valitsus.ee/uudised/valitsuse-ja-majanduskasvu-noukoja-uhine-pressikonverents-3-detsember-2026",
+          "date": "2026-12-03T09:03:36.000Z"
+        }
+      },
+      "links": [],
+      "termsMatches": []
+    },
+    {
+      "url": "https://www.terviseamet.ee/rss-feeds/rss.xml",
+      "status": 200,
+      "contentType": "application/rss+xml; charset=utf-8",
+      "milliseconds": 281,
+      "bytes": 66674,
+      "sha256": "5ce097f2c366a3153fe718e380d256ba62fa877be1fc0f53f94b3f34aa42701b",
+      "feed": {
+        "title": "Terviseamet",
+        "language": "et",
+        "items": 100,
+        "newest": "2026-11-19T09:45:57.000Z",
+        "sample": {
+          "title": "Resistentsete bakterite levik Euroopas kasvab – ka Eestis tuleb ennetustegevusi tugevdada",
+          "url": "https://terviseamet.ee/uudised/resistentsete-bakterite-levik-euroopas-kasvab-ka-eestis-tuleb-ennetustegevusi-tugevdada",
+          "date": "2026-11-19T09:45:57.000Z"
+        }
+      },
+      "links": [],
+      "termsMatches": []
+    },
+    {
+      "url": "https://www.politsei.ee/et/uudised/rss",
+      "status": 404,
+      "contentType": "text/html",
+      "milliseconds": 143,
+      "bytes": 65471,
+      "sha256": "578ef81d67f58a4a56cfaf290e5fc47aa9c738e71a7aa99e3a2d263032efb6c6",
+      "feed": null,
+      "links": [],
+      "termsMatches": []
+    },
+    {
+      "url": "https://www.rescue.ee/et/uudised/rss",
+      "status": 404,
+      "contentType": "text/html",
+      "milliseconds": 75,
+      "bytes": 69860,
+      "sha256": "ad686b52ce2187b497d104839add3f7dbbc79518da8e94d3f2a3c3469093978d",
+      "feed": null,
+      "links": [],
+      "termsMatches": []
+    },
+    {
+      "url": "https://www.valitsus.ee/privaatsuspoliitika-tingimused",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "milliseconds": 234,
+      "bytes": 106488,
+      "sha256": "2bdd6929d41d19f4726b0c5c7ea0e523540b59e0bac4249edb838c58c8aaac7d",
+      "feed": null,
+      "links": [
+        "https://www.valitsus.ee/privaatsuspoliitika-tingimused",
+        "https://www.valitsus.ee/uudised/peaministrikandidaadi-kristen-michali-kone-valitsuse-moodustamise-kohta",
+        "https://www.youtube.com/user/ValitsuseUudised",
+        "https://www.valitsus.ee/uudised-kontaktinfo/kommunikatsiooniburoo",
+        "https://www.valitsus.ee/uudised-kontaktinfo/valitsuse-pressikonverentsi-tookorraldus",
+        "https://www.valitsus.ee/uudised-kontaktinfo/ministeeriumide-pressikontaktid",
+        "https://www.valitsus.ee/rss-feeds/rss.xml",
+        "https://riigikantselei.ee/asutus-uudised-ja-kontakt/isikuandmete-tootlemine"
+      ],
+      "termsMatches": []
+    },
+    {
+      "url": "https://www.terviseamet.ee/",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "milliseconds": 62,
+      "bytes": 151274,
+      "sha256": "c1497929a6da6fd9937604720ff7d6e40366a06541762bb830bb9982220cd7a3",
+      "feed": null,
+      "links": [
+        "https://www.terviseamet.ee/amet-uudised-ja-kontakt/dokumendid-riigiloivud/dokumendiregister",
+        "https://www.terviseamet.ee/uudised/resistentsete-bakterite-levik-euroopas-kasvab-ka-eestis-tuleb-ennetustegevusi-tugevdada",
+        "https://www.terviseamet.ee/uudised/kiirabivork-uueneb-lisandub-kiirabibaase-ja-abi-tuleb-inimestele-lahemale",
+        "https://www.terviseamet.ee/uudised/terviseamet-juhib-tahelepanu-tatoveerimis-ja-juuksuriteenuste-ohutusele",
+        "https://www.terviseamet.ee/rss-feeds/rss.xml"
+      ],
+      "termsMatches": []
+    }
+  ]
+}

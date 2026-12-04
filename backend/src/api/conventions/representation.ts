@@ -9,6 +9,7 @@ import { viewPageModel } from './views.js';
 import { typedSectionModel } from './sections.js';
 import { previewSampleModel } from './preview.js';
 import { catalogueSampleModel } from './catalogue-samples.js';
+import { embeddedSceneModel } from './embedded.js';
 export { CANONICAL_JSON, wantsCanonical } from './negotiation.js';
 import { serverErrorCodeSchema, apiErrorCatalog } from './error-catalog.js';
 import { requestLanguage } from '../../lib/localization.js';
@@ -67,10 +68,15 @@ function createModel(endpoint: Endpoint) {
       ),
     ),
   );
-  const aggregate = typedSectionModel(operation, page, (child) => {
+  const resolve = (child: Endpoint) => {
     const model = canonicalModel(child);
     return { schema: model.schema.shape.data, convert: model.convert };
-  });
+  };
+  const aggregate = embeddedSceneModel(
+    operation,
+    typedSectionModel(operation, page, resolve),
+    resolve,
+  );
   return {
     schema: z.object({ data: aggregate.schema, ...metadata }).strict(),
     convert: aggregate.convert,

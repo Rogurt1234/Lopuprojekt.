@@ -1,0 +1,779 @@
+{
+  "checkedAt": "2026-12-04T16:21:27.601Z",
+  "results": [
+    {
+      "path": "/health",
+      "status": 503,
+      "ms": 75,
+      "health": {
+        "jobs": [
+          {
+            "name": "alert-rules",
+            "lastSuccessfulAt": null
+          },
+          {
+            "name": "cleanup",
+            "lastSuccessfulAt": null
+          },
+          {
+            "name": "currency",
+            "lastSuccessfulAt": null
+          },
+          {
+            "name": "digests",
+            "lastSuccessfulAt": null
+          },
+          {
+            "name": "electricity",
+            "lastSuccessfulAt": null
+          },
+          {
+            "name": "home-automations",
+            "lastSuccessfulAt": null
+          },
+          {
+            "name": "household-reminders",
+            "lastSuccessfulAt": null
+          },
+          {
+            "name": "map-layers",
+            "lastSuccessfulAt": null
+          },
+          {
+            "name": "markets",
+            "lastSuccessfulAt": null
+          },
+          {
+            "name": "national-transit",
+            "lastSuccessfulAt": null
+          },
+          {
+            "name": "news",
+            "lastSuccessfulAt": null
+          },
+          {
+            "name": "notification-email",
+            "lastSuccessfulAt": null
+          }
+        ],
+        "forecast": {
+          "configured": true,
+          "available": true,
+          "lastError": null,
+          "checkedAt": "2026-12-04T16:21:27.595Z"
+        },
+        "integrations": [
+          {
+            "id": "tartunlp-tts",
+            "enabled": false,
+            "missing": [
+              "TARTU_TTS_USE_APPROVED"
+            ]
+          },
+          {
+            "id": "tartunlp-translation",
+            "enabled": true,
+            "missing": []
+          },
+          {
+            "id": "argos-translation",
+            "enabled": false,
+            "missing": [
+              "TRANSLATION_LOCAL_URL",
+              "TRANSLATION_SERVICE_TOKEN"
+            ]
+          },
+          {
+            "id": "forecast",
+            "enabled": true,
+            "missing": []
+          },
+          {
+            "id": "finnhub",
+            "enabled": false,
+            "missing": [
+              "FINNHUB_KEY"
+            ]
+          },
+          {
+            "id": "alpha-vantage",
+            "enabled": false,
+            "missing": [
+              "ALPHAVANTAGE_KEY"
+            ]
+          },
+          {
+            "id": "twelve-data",
+            "enabled": false,
+            "missing": [
+              "TWELVE_DATA_KEY",
+              "TWELVE_DATA_EXTERNAL_DISPLAY_APPROVED"
+            ]
+          },
+          {
+            "id": "firms",
+            "enabled": false,
+            "missing": [
+              "FIRMS_MAP_KEY"
+            ]
+          },
+          {
+            "id": "ais",
+            "enabled": false,
+            "missing": [
+              "AISSTREAM_KEY"
+            ]
+          },
+          {
+            "id": "opensky",
+            "enabled": false,
+            "missing": [
+              "OPENSKY_LICENSED"
+            ]
+          },
+          {
+            "id": "entsoe",
+            "enabled": false,
+            "missing": [
+              "ENTSOE_TOKEN"
+            ]
+          },
+          {
+            "id": "fingrid",
+            "enabled": false,
+            "missing": [
+              "FINGRID_API_KEY"
+            ]
+          },
+          {
+            "id": "email",
+            "enabled": false,
+            "missing": [
+              "SMTP_HOST",
+              "SMTP_FROM"
+            ]
+          },
+          {
+            "id": "web-push",
+            "enabled": false,
+            "missing": [
+              "VAPID_PUBLIC_KEY",
+              "VAPID_PRIVATE_KEY",
+              "VAPID_SUBJECT"
+            ]
+          },
+          {
+            "id": "smart-home",
+            "enabled": true,
+            "missing": []
+          },
+          {
+            "id": "google-calendar",
+            "enabled": false,
+            "missing": [
+              "GOOGLE_CALENDAR_CLIENT_ID",
+              "GOOGLE_CALENDAR_CLIENT_SECRET"
+            ]
+          },
+          {
+            "id": "outlook-calendar",
+            "enabled": false,
+            "missing": [
+              "OUTLOOK_CLIENT_ID",
+              "OUTLOOK_CLIENT_SECRET"
+            ]
+          }
+        ],
+        "readiness": {
+          "ready": false,
+          "draining": false,
+          "reason": "DATABASE_UNAVAILABLE",
+          "checkedAt": "2026-12-04T16:21:20.392Z"
+        },
+        "dataSources": [
+          {
+            "id": "national-gtfs",
+            "name": "Estonian national public transport",
+            "available": false,
+            "configured": true,
+            "lastAttemptAt": null,
+            "lastSuccessAt": null,
+            "lastError": "DATABASE_UNAVAILABLE",
+            "attribution": "Regionaal- ja Põllumajandusministeerium / Peatus; originating transport agencies",
+            "licenseUrl": "https://agri.ee/regionaalareng-uhistransport/uhistransport-ja-reisimine/uhistranspordiregistri-avaandmed"
+          },
+          {
+            "id": "airport-tll",
+            "name": "Tallinn Airport",
+            "available": false,
+            "configured": true,
+            "lastAttemptAt": null,
+            "lastSuccessAt": null,
+            "lastError": "DATABASE_UNAVAILABLE",
+            "attribution": "Tallinn Airport — public flight board; redistribution terms unclear",
+            "licenseUrl": "https://airport.ee/en/flights/"
+          },
+          {
+            "id": "roads-ee",
+            "name": "Tark Tee",
+            "available": false,
+            "configured": true,
+            "lastAttemptAt": null,
+            "lastSuccessAt": null,
+            "lastError": "DATABASE_UNAVAILABLE",
+            "attribution": "Transpordiamet / Tark Tee; retain measurement times",
+            "licenseUrl": "https://tarktee.ee/"
+          },
+          {
+            "id": "radar",
+            "name": "RainViewer",
+            "available": false,
+            "configured": true,
+            "lastAttemptAt": null,
+            "lastSuccessAt": null,
+            "lastError": "DATABASE_UNAVAILABLE",
+            "attribution": "RainViewer — https://www.rainviewer.com/; personal/educational use",
+            "licenseUrl": "https://www.rainviewer.com/api/transition-faq.html"
+          },
+          {
+            "id": "nowcast",
+            "name": "Open-Meteo precipitation",
+            "available": false,
+            "configured": true,
+            "lastAttemptAt": null,
+            "lastSuccessAt": null,
+            "lastError": "DATABASE_UNAVAILABLE",
+            "attribution": "Weather data by Open-Meteo.com / DWD — CC BY 4.0; free hosted API noncommercial",
+            "licenseUrl": "https://open-meteo.com/en/terms"
+          },
+          {
+            "id": "kp",
+            "name": "NOAA SWPC",
+            "available": false,
+            "configured": true,
+            "lastAttemptAt": null,
+            "lastSuccessAt": null,
+            "lastError": "DATABASE_UNAVAILABLE",
+            "attribution": "NOAA / NWS Space Weather Prediction Center; no endorsement",
+            "licenseUrl": "https://www.weather.gov/disclaimer"
+          },
+          {
+            "id": "air-ee",
+            "name": "Open-Meteo air quality",
+            "available": false,
+            "configured": true,
+            "lastAttemptAt": null,
+            "lastSuccessAt": null,
+            "lastError": "DATABASE_UNAVAILABLE",
+            "attribution": "Open-Meteo / CAMS ENSEMBLE — CC BY 4.0; free hosted API noncommercial",
+            "licenseUrl": "https://open-meteo.com/en/terms"
+          },
+          {
+            "id": "tartunlp-tts",
+            "name": "TartuNLP Neurokõne",
+            "available": false,
+            "configured": false,
+            "lastAttemptAt": null,
+            "lastSuccessAt": null,
+            "lastError": "DATABASE_UNAVAILABLE",
+            "attribution": "TartuNLP, University of Tartu; prior written permission required for commercial use; original publisher rights apply",
+            "licenseUrl": "https://api.tartunlp.ai/text-to-speech/openapi.json"
+          },
+          {
+            "id": "api.tartunlp.ai",
+            "name": "TartuNLP translation",
+            "available": false,
+            "configured": true,
+            "lastAttemptAt": null,
+            "lastSuccessAt": null,
+            "lastError": "DATABASE_UNAVAILABLE",
+            "attribution": "TartuNLP, University of Tartu; machine translation; original RSS publisher rights apply",
+            "licenseUrl": "https://tartunlp.ai/data-protection-policy"
+          },
+          {
+            "id": "translation.local",
+            "name": "Local Argos translation",
+            "available": false,
+            "configured": false,
+            "lastAttemptAt": null,
+            "lastSuccessAt": null,
+            "lastError": "DATABASE_UNAVAILABLE",
+            "attribution": "Argos Translate; installed model notices apply; original RSS publisher rights apply",
+            "licenseUrl": "https://github.com/argosopentech/argos-translate"
+          },
+          {
+            "id": "market-data",
+            "name": "Market data",
+            "available": false,
+            "configured": true,
+            "lastAttemptAt": null,
+            "lastSuccessAt": null,
+            "lastError": "DATABASE_UNAVAILABLE",
+            "attribution": "Data provided by Twelve Data (approved external-display agreement); legacy sources for personal development only",
+            "licenseUrl": "https://twelvedata.com/terms"
+          },
+          {
+            "id": "news-events",
+            "name": "Hommik news events",
+            "available": false,
+            "configured": true,
+            "lastAttemptAt": null,
+            "lastSuccessAt": null,
+            "lastError": "DATABASE_UNAVAILABLE",
+            "attribution": "Hommik; original RSS publishers retain their rights",
+            "licenseUrl": "https://news.err.ee/"
+          },
+          {
+            "id": "usgs",
+            "name": "USGS",
+            "available": false,
+            "configured": true,
+            "lastAttemptAt": null,
+            "lastSuccessAt": null,
+            "lastError": "DATABASE_UNAVAILABLE",
+            "attribution": "U.S. Geological Survey — public domain",
+            "licenseUrl": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits"
+          },
+          {
+            "id": "eonet",
+            "name": "NASA EONET",
+            "available": false,
+            "configured": true,
+            "lastAttemptAt": null,
+            "lastSuccessAt": null,
+            "lastError": "DATABASE_UNAVAILABLE",
+            "attribution": "NASA EONET; retain original event-source credits",
+            "licenseUrl": "https://eonet.gsfc.nasa.gov/docs/v3"
+          },
+          {
+            "id": "gdacs",
+            "name": "GDACS",
+            "available": false,
+            "configured": true,
+            "lastAttemptAt": null,
+            "lastSuccessAt": null,
+            "lastError": "DATABASE_UNAVAILABLE",
+            "attribution": "Global Disaster Awareness and Coordination System, GDACS",
+            "licenseUrl": "https://www.gdacs.org/documents/2025/GDACS_Terms_of_use_Mar_25.pdf"
+          },
+          {
+            "id": "firms",
+            "name": "NASA FIRMS",
+            "available": false,
+            "configured": false,
+            "lastAttemptAt": null,
+            "lastSuccessAt": null,
+            "lastError": "DATABASE_UNAVAILABLE",
+            "attribution": "NASA/LANCE/FIRMS; NASA VIIRS active fire detections",
+            "licenseUrl": "https://www.earthdata.nasa.gov/data/tools/firms/citation"
+          },
+          {
+            "id": "gdelt",
+            "name": "GDELT",
+            "available": false,
+            "configured": true,
+            "lastAttemptAt": null,
+            "lastSuccessAt": null,
+            "lastError": "DATABASE_UNAVAILABLE",
+            "attribution": "GDELT Project — https://www.gdeltproject.org/",
+            "licenseUrl": "https://www.gdeltproject.org/about.html"
+          },
+          {
+            "id": "weather-ee",
+            "name": "Keskkonnaagentuur",
+            "available": false,
+            "configured": true,
+            "lastAttemptAt": null,
+            "lastSuccessAt": null,
+            "lastError": "DATABASE_UNAVAILABLE",
+            "attribution": "Keskkonnaagentuur / Estonian Environment Agency",
+            "licenseUrl": "https://www.ilmateenistus.ee/teenused/avaandmed/"
+          },
+          {
+            "id": "meteoalarm",
+            "name": "Meteoalarm",
+            "available": false,
+            "configured": true,
+            "lastAttemptAt": null,
+            "lastSuccessAt": null,
+            "lastError": "DATABASE_UNAVAILABLE",
+            "attribution": "EUMETNET / Meteoalarm and originating national meteorological services — CC BY 4.0",
+            "licenseUrl": "https://meteoalarm.org/en/live/page/terms-and-conditions"
+          },
+          {
+            "id": "opensky",
+            "name": "OpenSky Network",
+            "available": false,
+            "configured": false,
+            "lastAttemptAt": null,
+            "lastSuccessAt": null,
+            "lastError": "DATABASE_UNAVAILABLE",
+            "attribution": "OpenSky Network contributors; written operational license required",
+            "licenseUrl": "https://opensky-network.org/about/terms-of-use"
+          },
+          {
+            "id": "aisstream",
+            "name": "AISStream",
+            "available": false,
+            "configured": false,
+            "lastAttemptAt": null,
+            "lastSuccessAt": null,
+            "lastError": "DATABASE_UNAVAILABLE",
+            "attribution": "AISStream — provider API terms; global receiver coverage is incomplete",
+            "licenseUrl": "https://aisstream.io/documentation"
+          },
+          {
+            "id": "infrastructure",
+            "name": "Baltic infrastructure",
+            "available": false,
+            "configured": true,
+            "lastAttemptAt": null,
+            "lastSuccessAt": null,
+            "lastError": "DATABASE_UNAVAILABLE",
+            "attribution": "Operator reference facts; © OpenStreetMap contributors — ODbL 1.0; schematic routes",
+            "licenseUrl": "https://www.openstreetmap.org/copyright"
+          },
+          {
+            "id": "country-reference",
+            "name": "Country reference",
+            "available": false,
+            "configured": true,
+            "lastAttemptAt": null,
+            "lastSuccessAt": null,
+            "lastError": "DATABASE_UNAVAILABLE",
+            "attribution": "mledoze countries — ODbL 1.0; GeoNames — CC BY 4.0; Natural Earth — public domain",
+            "licenseUrl": "https://github.com/mledoze/countries"
+          },
+          {
+            "id": "worldbank",
+            "name": "World Bank",
+            "available": false,
+            "configured": true,
+            "lastAttemptAt": null,
+            "lastSuccessAt": null,
+            "lastError": "DATABASE_UNAVAILABLE",
+            "attribution": "World Bank WDI — CC BY 4.0, indicator-specific terms apply",
+            "licenseUrl": "https://data.worldbank.org/summary-terms-of-use"
+          },
+          {
+            "id": "stat-ee",
+            "name": "Statistics Estonia",
+            "available": false,
+            "configured": true,
+            "lastAttemptAt": null,
+            "lastSuccessAt": null,
+            "lastError": "DATABASE_UNAVAILABLE",
+            "attribution": "Source: Statistics Estonia; VKK12; retain reference period",
+            "licenseUrl": "https://www.stat.ee/en/about-statistics/principles-and-legal-basis/terms-use"
+          },
+          {
+            "id": "mfa",
+            "name": "Estonian MFA",
+            "available": false,
+            "configured": true,
+            "lastAttemptAt": null,
+            "lastSuccessAt": null,
+            "lastError": "DATABASE_UNAVAILABLE",
+            "attribution": "Estonian Ministry of Foreign Affairs / Reisi Targalt — source links and presence metadata only",
+            "licenseUrl": "https://reisitargalt.vm.ee/"
+          },
+          {
+            "id": "elering",
+            "name": "Elering",
+            "available": false,
+            "configured": true,
+            "lastAttemptAt": null,
+            "lastSuccessAt": null,
+            "lastError": "DATABASE_UNAVAILABLE",
+            "attribution": "Source: Elering AS / Elering Live; public dashboard provider terms",
+            "licenseUrl": "https://dashboard.elering.ee/"
+          },
+          {
+            "id": "ecb",
+            "name": "European Central Bank",
+            "available": false,
+            "configured": true,
+            "lastAttemptAt": null,
+            "lastSuccessAt": null,
+            "lastError": "DATABASE_UNAVAILABLE",
+            "attribution": "Source: ECB — statistics reuse policy",
+            "licenseUrl": "https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html"
+          },
+          {
+            "id": "fed",
+            "name": "Federal Reserve",
+            "available": false,
+            "configured": true,
+            "lastAttemptAt": null,
+            "lastSuccessAt": null,
+            "lastError": "DATABASE_UNAVAILABLE",
+            "attribution": "Source: Board of Governors of the Federal Reserve System",
+            "licenseUrl": "https://www.federalreserve.gov/"
+          },
+          {
+            "id": "boe",
+            "name": "Bank of England",
+            "available": false,
+            "configured": true,
+            "lastAttemptAt": null,
+            "lastSuccessAt": null,
+            "lastError": "DATABASE_UNAVAILABLE",
+            "attribution": "Source: Bank of England — provider terms",
+            "licenseUrl": "https://www.bankofengland.co.uk/legal"
+          },
+          {
+            "id": "commodities",
+            "name": "Commodity futures",
+            "available": false,
+            "configured": true,
+            "lastAttemptAt": null,
+            "lastSuccessAt": null,
+            "lastError": "DATABASE_UNAVAILABLE",
+            "attribution": "Yahoo Finance and underlying exchanges; personal/noncommercial provider terms",
+            "licenseUrl": "https://legal.yahoo.com/us/en/yahoo/terms/otos/index.html"
+          },
+          {
+            "id": "polymarket",
+            "name": "Polymarket",
+            "available": false,
+            "configured": false,
+            "lastAttemptAt": null,
+            "lastSuccessAt": null,
+            "lastError": "DATABASE_UNAVAILABLE",
+            "attribution": "Polymarket — public read-only market data; provider terms",
+            "licenseUrl": "https://docs.polymarket.com/"
+          },
+          {
+            "id": "manifold",
+            "name": "Manifold",
+            "available": false,
+            "configured": true,
+            "lastAttemptAt": null,
+            "lastSuccessAt": null,
+            "lastError": "DATABASE_UNAVAILABLE",
+            "attribution": "Manifold — informational API data; personal/noncommercial provider terms",
+            "licenseUrl": "https://docs.manifold.markets/api"
+          },
+          {
+            "id": "eurostat",
+            "name": "Eurostat",
+            "available": false,
+            "configured": true,
+            "lastAttemptAt": null,
+            "lastSuccessAt": null,
+            "lastError": "DATABASE_UNAVAILABLE",
+            "attribution": "Source: Eurostat / European Commission — CC BY 4.0; retain dataset and period",
+            "licenseUrl": "https://ec.europa.eu/eurostat/help/copyright-notice"
+          },
+          {
+            "id": "capital-weather",
+            "name": "Open-Meteo",
+            "available": false,
+            "configured": true,
+            "lastAttemptAt": null,
+            "lastSuccessAt": null,
+            "lastError": "DATABASE_UNAVAILABLE",
+            "attribution": "Weather data by Open-Meteo.com — CC BY 4.0; noncommercial endpoint terms",
+            "licenseUrl": "https://open-meteo.com/en/terms"
+          },
+          {
+            "id": "ecb-fx",
+            "name": "Frankfurter / ECB",
+            "available": false,
+            "configured": true,
+            "lastAttemptAt": null,
+            "lastSuccessAt": null,
+            "lastError": "DATABASE_UNAVAILABLE",
+            "attribution": "Frankfurter / European Central Bank reference rates",
+            "licenseUrl": "https://frankfurter.dev/"
+          }
+        ],
+        "mode": "real",
+        "jobsEnabled": true,
+        "status": "degraded",
+        "database": "error",
+        "upstreams": [
+          {
+            "name": "www.valitsus.ee",
+            "status": "unknown",
+            "lastSuccessAt": null
+          },
+          {
+            "name": "www.terviseamet.ee",
+            "status": "unknown",
+            "lastSuccessAt": null
+          },
+          {
+            "name": "tartunlp-tts",
+            "status": "unknown",
+            "lastSuccessAt": null
+          },
+          {
+            "name": "api.tartunlp.ai",
+            "status": "unknown",
+            "lastSuccessAt": null
+          },
+          {
+            "name": "translation.local",
+            "status": "unknown",
+            "lastSuccessAt": null
+          },
+          {
+            "name": "calendar.google",
+            "status": "unknown",
+            "lastSuccessAt": null
+          },
+          {
+            "name": "calendar.outlook",
+            "status": "unknown",
+            "lastSuccessAt": null
+          },
+          {
+            "name": "calendar.ics",
+            "status": "unknown",
+            "lastSuccessAt": null
+          },
+          {
+            "name": "api.open-meteo.com",
+            "status": "unknown",
+            "lastSuccessAt": null
+          },
+          {
+            "name": "air-quality-api.open-meteo.com",
+            "status": "unknown",
+            "lastSuccessAt": null
+          },
+          {
+            "name": "dashboard.elering.ee",
+            "status": "unknown",
+            "lastSuccessAt": null
+          },
+          {
+            "name": "api.frankfurter.dev",
+            "status": "unknown",
+            "lastSuccessAt": null
+          },
+          {
+            "name": "query1.finance.yahoo.com",
+            "status": "unknown",
+            "lastSuccessAt": null
+          },
+          {
+            "name": "api.coingecko.com",
+            "status": "unknown",
+            "lastSuccessAt": null
+          },
+          {
+            "name": "nasdaqbaltic.com",
+            "status": "unknown",
+            "lastSuccessAt": null
+          },
+          {
+            "name": "transport.tallinn.ee",
+            "status": "unknown",
+            "lastSuccessAt": null
+          },
+          {
+            "name": "www.ilmateenistus.ee",
+            "status": "unknown",
+            "lastSuccessAt": null
+          },
+          {
+            "name": "news.err.ee",
+            "status": "unknown",
+            "lastSuccessAt": null
+          },
+          {
+            "name": "www.err.ee",
+            "status": "unknown",
+            "lastSuccessAt": null
+          },
+          {
+            "name": "www.postimees.ee",
+            "status": "unknown",
+            "lastSuccessAt": null
+          },
+          {
+            "name": "api.delfi.ee",
+            "status": "unknown",
+            "lastSuccessAt": null
+          },
+          {
+            "name": "feeds.bbci.co.uk",
+            "status": "unknown",
+            "lastSuccessAt": null
+          },
+          {
+            "name": "www.theguardian.com",
+            "status": "unknown",
+            "lastSuccessAt": null
+          },
+          {
+            "name": "www.aljazeera.com",
+            "status": "unknown",
+            "lastSuccessAt": null
+          },
+          {
+            "name": "rss.dw.com",
+            "status": "unknown",
+            "lastSuccessAt": null
+          },
+          {
+            "name": "www.france24.com",
+            "status": "unknown",
+            "lastSuccessAt": null
+          },
+          {
+            "name": "feeds.npr.org",
+            "status": "unknown",
+            "lastSuccessAt": null
+          },
+          {
+            "name": "feeds.arstechnica.com",
+            "status": "unknown",
+            "lastSuccessAt": null
+          },
+          {
+            "name": "www.theverge.com",
+            "status": "unknown",
+            "lastSuccessAt": null
+          }
+        ],
+        "lastSuccessfulJobAt": null
+      }
+    },
+    {
+      "path": "/ready",
+      "status": 503,
+      "ms": 24,
+      "keys": [
+        "status",
+        "reason"
+      ]
+    },
+    {
+      "path": "/api/v1/cities",
+      "status": 503,
+      "ms": 25,
+      "keys": [
+        "error"
+      ],
+      "error": {
+        "code": "SERVICE_STARTING",
+        "message": "Andmeallikas pole praegu saadaval."
+      }
+    },
+    {
+      "path": "/api/v1/currency",
+      "status": 503,
+      "ms": 25,
+      "keys": [
+        "error"
+      ],
+      "error": {
+        "code": "SERVICE_STARTING",
+        "message": "Andmeallikas pole praegu saadaval."
+      }
+    }
+  ]
+}

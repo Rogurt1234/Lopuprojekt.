@@ -16,6 +16,7 @@ import {
   type GetApiV1CountriesByIso2V2Response,
   type PostApiV1OnboardingPreviewV2Response,
   type GetApiV1CatalogFeaturesV2Response,
+  type GetApiV1DevicesByIdFeedV2Response,
   getApiV1AuthMe,
   getApiV1CountriesByIso2,
   postApiV1AuthLogin,
@@ -30,6 +31,12 @@ import {
 import type { HommikClient } from '../src/client.js';
 import type { HommikStream, StreamEvents } from '../src/stream.js';
 declare const client: HommikClient;
+declare const scene: GetApiV1DevicesByIdFeedV2Response['data']['scenes'][number];
+if (scene.type === 'digest' && scene.data.sections.portfolio.status === 'ok') {
+  expectTypeOf(scene.data.sections.portfolio.data.amount).toEqualTypeOf<number>();
+  expectTypeOf(scene.data.sections.portfolio.data.currency).toEqualTypeOf<'EUR'>();
+  expectTypeOf(scene.data.sections.portfolio.data.incVat).toEqualTypeOf<null>();
+}
 declare const feature: GetApiV1CatalogFeaturesV2Response['data']['items'][number];
 if (feature.id === 'baltic' && feature.sample) {
   expectTypeOf(feature.sample.productionMw).toEqualTypeOf<number | null>();

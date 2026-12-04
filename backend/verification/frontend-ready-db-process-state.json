@@ -1,0 +1,27 @@
+{
+  "capturedAt": "2026-12-04T16:26:40.601Z",
+  "pid": 52488,
+  "status": 503,
+  "result": {
+    "id": 4,
+    "result": {
+      "result": {
+        "type": "object",
+        "value": {
+          "failures": 1,
+          "generation": 1,
+          "lastRecovery": 1796401580587,
+          "recovering": false,
+          "reason": "DATABASE_UNAVAILABLE",
+          "checkedAt": "2026-12-04T16:26:30.590Z",
+          "engine": {
+            "started": true,
+            "starting": false,
+            "stopping": false,
+            "executing": true
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "capturedAt": "2026-12-04T16:26:04.171Z",
+  "status": 503,
+  "result": {
+    "id": 6,
+    "result": {
+      "result": {
+        "type": "object",
+        "value": {
+          "pid": 52488,
+          "ok": false,
+          "type": "PrismaClientUnknownRequestError",
+          "code": null,
+          "message": "\nInvalid `prisma.$queryRawUnsafe()` invocation:\n\n\nEngine is not yet connected.\nBacktrace [{ fn: \"napi_register_module_v1\" }, { fn: \"napi_register_module_v1\" }, { fn: \"napi_register_module_v1\" }, { fn: \"napi_register_module_v1\" }, { fn: \"napi_register_module_v1\" }, { fn: \"napi_register_module_v1\" }, { fn: \"napi_register_module_v1\" }, { fn: \"napi_register_module_v1\" }, { fn: \"napi_register_module_v1\" }, { fn: \"BaseThreadInitThunk\" }, { fn: \"RtlUserThreadStart\" }]"
+        }
+      }
+    }
+  }
+}

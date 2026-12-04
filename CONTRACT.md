@@ -2,6 +2,14 @@
 
 ## Explicit v2 JSON representation: freshness and money (specified first)
 
+### Complete HTTP error catalogue (specified before implementation)
+
+OpenAPI adds the required top-level extension `"x-hommik-errors": Record<ServerErrorCode,ErrorInfo>`, where `ErrorInfo = {httpStatuses:number[],meaning:string,recovery:"correct"|"authenticate"|"permissions"|"refresh"|"wait"|"configure"|"report"}`. httpStatuses is a nonempty list of possible HTTP statuses for that code; meaning is its English technical reference (not a localized UI label). The exact241-code catalogue is [errors.json](backend/src/api/conventions/errors.json). The exact self-documentation mock/example includes the complete same catalogue in [examples.json](backend/src/api/examples.json). Backend/ERRORS.md will render the list for readers.
+
+Canonical error.code is the enum of these241 HTTP error codes; details/message/retryAfter retain their specified shapes. Default JSON retains its existing string code schema. A code can have more than one HTTP status: inspect the actual response status and code together. Recovery is a suggested action, not permission to automatically retry a mutation. wait must respect Retry-After; configure includes missing credentials/rights; report should include X-Request-ID without private payloads. Runtime/CI schema guards reject undocumented canonical codes. The development test-isolation startup failures and SDK transport/handler codes have their own documented scope and are not server HTTP codes.
+
+The audit corrected the previous generated catalogue: GBP/NOK/PLN/SEK/USD were currency data, STREAM_INTERRUPTED was a server log marker, and three real commercial market entitlement errors were missing. FRAME_NOT_FOUND is404 and RADAR_UNAVAILABLE is503; conditional branches must not be assigned a guessed500. The four codes with multiple statuses list all observed code paths. Future source changes require an updated meaning/status entry; the scanner must inspect actual AppError/error envelopes, not arbitrary fields named code.
+
 ### Native cursor pages (specified before implementation)
 
 The18 existing cursor-based operations use one canonical collection shape inside Resource.data: `{items:T[],nextCursor:string|null,...context}`. Context is exactly the operation's remaining noncollection fields; OpenAPI publishes each concrete schema. The original collection property (for example users, devices or requests) is replaced by items, without a duplicate alias. Operations already using items keep it. The complete exact operation/property mapping is [pages.json](backend/src/api/conventions/pages.json), and all18 canonical page examples are updated in [v27.json](backend/src/mocks/data/v27.json).

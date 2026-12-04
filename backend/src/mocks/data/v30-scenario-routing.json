@@ -1,0 +1,13 @@
+{
+  "version": 30,
+  "cases": [
+    { "path": "/api/v1/markets/heatmap", "operation": "GET /api/v1/markets/heatmap" },
+    { "path": "/api/v1/markets/movers", "operation": "GET /api/v1/markets/movers" },
+    { "path": "/api/v1/markets/compare", "operation": "GET /api/v1/markets/compare" },
+    { "path": "/api/v1/markets/whatif", "operation": "GET /api/v1/markets/whatif" },
+    { "path": "/api/v1/markets/search", "operation": "GET /api/v1/markets/search" },
+    { "path": "/api/v1/markets/AAPL", "operation": "GET /api/v1/markets/{symbol}" },
+    { "path": "/api/v1/me/automations/savings", "operation": "GET /api/v1/me/automations/savings" },
+    { "path": "/api/v1/me/automations/mock-id", "operation": "GET /api/v1/me/automations/{id}" }
+  ]
+}

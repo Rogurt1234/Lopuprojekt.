@@ -17,7 +17,9 @@ SSE checks typed frames or the explicitly empty comment-only connection state.
 
 `npm run audit:scenarios` owns a fresh isolated database and loopback HTTP app,
 seeds the actual demo/fixture producers and runs these workflows for all eleven
-states. Each state gets a new HTTP app/rate-limit context, with the same API and
+states. `--scenario=<DevelopmentScenario>` limits a troubleshooting run to one
+state; `--scenario=baseline` first checks the ordinary mock workflows. Each state
+gets a new HTTP app/rate-limit context, with the same API and
 service modules used by `dev:mock`. The test harness does not enable physical
 devices, outbound mail/push, provider writes or live ingestion. Reports retain
 the endpoint/status/count/newest/stale/latency/schema table, mode, scenario and
@@ -63,6 +65,12 @@ SIGINT/SIGTERM aborts requests/waits and logs out only the CLI-owned session;
 simulator registrations remain available for the next run and fleet UI.
 
 ## Explicit development scenarios (specified before implementation)
+
+Concrete static paths take precedence over parameter paths when resolving the
+development policy. For example `/markets/heatmap` uses its own policy rather
+than `/markets/:symbol`, and `/me/automations/savings` uses its own policy rather
+than `/me/automations/:id`. Exact resolution regressions are specified in
+[v30-scenario-routing.json](backend/src/mocks/data/v30-scenario-routing.json).
 
 `X-Hommik-Scenario` selects one of the following read fixtures in explicit
 non-production mock/demo mode only:

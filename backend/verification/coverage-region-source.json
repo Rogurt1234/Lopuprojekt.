@@ -1,0 +1,28 @@
+{
+  "capturedAt": "2026-12-04T04:48:27.108Z",
+  "results": [
+    {
+      "url": "https://raw.githubusercontent.com/mledoze/countries/master/countries.json",
+      "status": 200,
+      "bytes": 1398218,
+      "sha256": "c48c0d479fc71799c8f5b1b1a6eee4a4a6a86f626c29b9db62b542bf1b8d8741"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mledoze/countries/master/LICENSE",
+      "status": 200,
+      "bytes": 25313,
+      "sha256": "a221a27af5e4ef5a9cecce097c718c28f1aaf7d368cb57c994aa447c68d9defc",
+      "mentionsODbL": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mledoze/countries/master/README.md",
+      "status": 200,
+      "bytes": 27302,
+      "sha256": "9a09487edafe9fa0199a3d52c1b1866a2b08825da08d9f4c96fd80635dbab35f"
+    }
+  ],
+  "countries": 250,
+  "regions": ["Africa", "Americas", "Antarctic", "Asia", "Europe", "Oceania"],
+  "attribution": "mledoze/countries — ODbL1.0; static publisher-country grouping only, not event location, audience or political classification",
+  "commercialUse": "yes, subject to ODbL attribution/share-alike requirements"
+}

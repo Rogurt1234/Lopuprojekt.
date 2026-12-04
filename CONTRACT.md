@@ -1,4 +1,55 @@
-# Hommik API contract v21
+# Hommik API contract v22
+
+## Phase2.3: factual story coverage comparison (specified first)
+
+Existing Article/event/digest/export shapes are unchanged. Coverage is available for any stored story cluster, including ones without a globe location. Counts describe currently eligible stored articles from distinct canonical outlets, not political positions, trust or independence. All public headline text retains its article id, publisher name and original URL.
+
+| Method/path                     | Strict input/auth                                              | Exact response                                                                                           |
+| ------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| GET /news/stories/:id/coverage  | public; no query parameters                                    | CoverageResponse; resolves merge aliases;404 COVERAGE_NOT_FOUND for missing/hidden/wrong-origin stories  |
+| POST /devices/:id/coverage      | paired bearer + captured X-Hommik-Generation; {storyId:string} | CoverageResponse plus {generation:integer>=0}; before/after transactional ownership fence                |
+| GET /reference/coverage-regions | public static reference; no query                              | CoverageRegionReference; independent of news/coverage flags so the licensed derivative remains available |
+
+```ts
+CoverageAttribution = {
+  name:"mledoze/countries",url:"https://github.com/mledoze/countries",
+  license:"ODbL-1.0",licenseUrl:"https://opendatacommons.org/licenses/odbl/1-0/",
+  dataUrl:"/api/v1/reference/coverage-regions"
+};
+CoverageRegion = "estonia"|"europe"|"americas"|"asia"|"africa"|"oceania"|"antarctica"|"unknown";
+CoverageHeadline = {
+  articleId:string,title:string,url:string,sourceId:string,sourceName:string,
+  language:string|null,publishedAt:ISO8601,publishedAtEstimated:boolean,firstSeenAt:ISO8601
+};
+CoverageOutlet = {
+  id:string,name:string,sourceIds:string[],sourceNames:string[],countryIso2:string|null,
+  region:CoverageRegion,firstReportedAt:ISO8601,firstReportedEstimated:boolean,
+  firstObservedAt:ISO8601,articleCount:integer,headlines:CoverageHeadline[],headlinesTruncated:boolean
+};
+CoverageResponse = {
+  storyId:string,title:string,outletCount:integer,articleCount:integer,
+  firstReportedAt:ISO8601,latestReportedAt:ISO8601,
+  outlets:CoverageOutlet[],
+  regions:{id:CoverageRegion,name:Text3,outletCount:integer,outletIds:string[]}[],
+  notice:Text3,attribution:CoverageAttribution,updatedAt:ISO8601,stale:boolean
+};
+CoverageRegionReference = {
+  version:1,mappings:{iso2:string,region:"Europe"|"Americas"|"Asia"|"Africa"|"Oceania"|"Antarctic"}[],
+  attribution:CoverageAttribution,sourceSha256:string,updatedAt:ISO8601,stale:false
+};
+```
+
+Source ids are grouped through the existing canonical outlet mapping: ERR et/en/ru count once, Postimees/Delfi language editions count once, BBC world/business count once. Coverage labels use the earliest included article's actual source name; sourceNames preserves all included edition names. Identical normalized URLs within an outlet count once. Usable HTTP(S) headline links and matching data origin are required. No publisher body is fetched or stored by these endpoints. ArticleCount is the eligible deduplicated stored count; inactive historical feed articles remain facts, subject to global curation.
+
+Outlets are ordered by earliest included RSS publication time then id. Each shows at most10 earliest headlines ordered by publication time/id; headlinesTruncated states when more eligible articles exist. firstReportedEstimated reflects the earliest retained timestamp's existing estimate marker. firstObservedAt is the earliest stored firstSeenAt. These are dataset observations/claims, never proof that an outlet reported an event first. Root title is the latest eligible article title; root times/counts are computed across the same deduplicated dataset. Maximum5000 articles/100 outlets; exceeding the bound returns503 COVERAGE_CAPACITY_BOUND instead of misleading truncated totals.
+
+Region groups are disjoint: Estonia is separate from other Europe. Publisher geography comes only from NewsSource.countryIso2 and the pinned reference table, never article location, language or a guessed audience. Missing/unrecognized/conflicting country metadata for language editions becomes countryIso2:null/region:unknown. Known country metadata keeps its recorded country if its reference region is unavailable, with region unknown. Reference groupings are descriptive, not a sovereignty/recognition or political judgement. No outlet/party bias, reliability or quality score is returned. Personal feed suppressions do not rewrite the public coverage facts; global hiding does.
+
+New data.coverage flag (46 keys total) and existing data.news govern coverage reads, cached replies and device requests. Disabled/unavailable rules return the standard503 error. Cache freshness60seconds, stale real fallback at most7days on a failed dataset reload; origin and current story/article visibility are rechecked before either fresh or stale data is returned. If those safety checks cannot run, return503 instead of exposing a hidden item. A full database outage returns503. No fixtures or synthetic counts enter real paths. No actor, saved-state or listening/engagement field is cached. Device submission is online-only, scoped to its own screen and cannot return or purge a previous pairing's context. Agent7.2.8 adds the protected coverage proxy; no UI behavior is implemented here.
+
+GET /reference/coverage-regions supplies the250-row machine-readable derived lookup without a runtime upstream dependency. The upstream mledoze/countries JSON, README and ODbL licence returned200; the source hash matches the repository's existing verified gazetteer source. Attribution and ODbL URI are included in reference/coverage responses and the shipped table. Commercial database use is permitted subject to the licence conditions, including notices/share-alike and making the derived lookup available. Existing publisher/RSS content rights remain separate; this classification does not grant news redistribution rights. Source evidence: backend/verification/coverage-region-source.json. No account, payment or new live provider is required.
+
+Exact pre-implementation examples: backend/src/mocks/data/v22-coverage.json (normal/device/stale/reference). The explicit mock loader seeds the known fixture-coverage-story with four articles from three outlets; real mode never imports/seeds these fixtures. No migration or personal export group is needed.
 
 ## Phase2.2: bounded Estonian narration with browser fallback (specified first)
 

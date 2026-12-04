@@ -1,4 +1,11 @@
-# Hommik v21 frontend work
+# Hommik v22 frontend work
+
+## Story/event coverage comparison — Phase2.3, P1
+
+- Story detail, globe-event drawer and digest story cards: GET /news/stories/:id/coverage. Show source columns with their original headlines/links and the earliest stored publication/observation times. Preserve the estimated-time marker and explicit dataset-time notice. Do not label an outlet fastest, independent, unbiased or more reliable from these counts.
+- Display detail uses the own-device POST /devices/:id/coverage through agent7.2.8 with captured generation; clear in-flight state on transfer. No offline submission/cache replay is implied.
+- Render disjoint geographic counts: Estonia, other Europe, Americas, Asia, Africa, Oceania, Antarctica, unknown. Geography describes recorded publisher location, not the event, audience or political position. Show unknown rather than guessing; keep edition names and headlinesTruncated. Different-language editions of one canonical outlet count once.
+- Show original publisher attribution/link and the response's mledoze/countries ODbL credit/licence/data URL. GET /reference/coverage-regions is the public derived lookup. Handle stale/as-of data, feature503s, missing/hidden404s and large-cluster capacity errors without blocking the rest of the dashboard. No rating colours or political scores.
 
 ## Estonian narration — Phase2.2, P1
 

@@ -6,7 +6,7 @@ Updated: 4 December 2026, Europe/Tallinn. Branch: codex/night-run.
 
 ## Current work — full Phase2 gate
 
-All seven content items are implemented. Full SQLite/PostgreSQL suites are running; device68 tests, forecast19 and installed-model translation21 checks already pass. Current frontend162-file snapshot is unchanged and prepared for local E2E after the SQL helper releases its generated-client alias. No Phase3 implementation starts until the gate passes.
+All seven content items are implemented; item7 is committed as399ff47. Both first full runs completed with1417 passed,2 skipped and only2 outdated API-test schema failures: they rejected v24's documented optional official:true marker. Strict schemas and literal-true/omission assertions are corrected; all36 API tests now pass separately on SQLite and PostgreSQL, with type/format checks passed. Runtime code is unchanged and failed logs are preserved. Clean full reruns are now running on both databases. Browser E2E4 passed using the unchanged current162-file frontend; source/test/device hashes match its copy. Device68 tests/65 checked files, forecast19, installed-model translation21, launcher9 and formatting checks also pass. No Phase3 implementation starts until the full gate passes.
 
 ## Current checkpoint — Phase2.7 backend complete
 

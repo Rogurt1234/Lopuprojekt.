@@ -1,0 +1,2 @@
+tests/api.test.ts(113,18): error TS2339: Property 'official' does not exist on type '{ id: string; name: string; feedUrl: string; language: string; region: string; category: string; official: boolean; } | { id: string; name: string; feedUrl: string; language: string; region: string; category: string; } | { ...; }'.
+  Property 'official' does not exist on type '{ id: string; name: string; feedUrl: string; language: string; region: string; category: string; }'.

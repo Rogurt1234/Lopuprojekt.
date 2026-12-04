@@ -31,6 +31,7 @@ const article = z
     url: z.url(),
     source: z.string(),
     sourceName: z.string(),
+    official: z.literal(true).optional(),
     topic: z.string().nullable(),
     publishedAt: instant,
     publishedAtEstimated: z.boolean(),
@@ -87,7 +88,7 @@ describe('public API contract', () => {
     expect(response.body.city.id).toBe('tallinn');
     expect(response.body.sources).toHaveLength(SOURCES.length);
   });
-  it('GET /news/sources returns all five verified sources', async () => {
+  it('GET /news/sources returns the configured sources with literal authority markers', async () => {
     const response = await request(app).get('/api/v1/news/sources').expect(200);
     z.object({
       sources: z
@@ -99,6 +100,7 @@ describe('public API contract', () => {
               language: z.enum(['et', 'en', 'ru']),
               region: z.string(),
               category: z.string(),
+              official: z.literal(true).optional(),
             })
             .strict(),
         )
@@ -106,6 +108,11 @@ describe('public API contract', () => {
     })
       .strict()
       .parse(response.body);
+    for (const source of SOURCES) {
+      const actual = response.body.sources.find((row: { id: string }) => row.id === source.id);
+      if ('official' in source && source.official) expect(actual.official).toBe(true);
+      else expect(actual).not.toHaveProperty('official');
+    }
   });
   it('GET /news paginates without repeats and filters', async () => {
     const response = await request(app).get('/api/v1/news?limit=3&sort=latest').expect(200);

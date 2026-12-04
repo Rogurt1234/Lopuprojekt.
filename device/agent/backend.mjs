@@ -45,13 +45,13 @@ export class Backend extends EventEmitter {
   }
   async request(route, { method = "GET", body } = {}) {
     const transient =
-      /\/devices\/[^/]+\/(?:log-requests(?:\/|$)|broadcasts(?:\?|$)|analytics-settings(?:\?|$))/.test(
+      /\/devices\/[^/]+\/(?:log-requests(?:\/|$)|broadcasts(?:\?|$)|analytics-settings(?:\?|$)|experiments(?:\/|\?|$))/.test(
         route,
       );
     const epoch = this.cache.epoch,
       requestGeneration =
         method === "POST" &&
-        /^\/api\/v1\/devices\/[^/]+\/(?:feedback|analytics\/events)(?:\?|$)/.test(
+        /^\/api\/v1\/devices\/[^/]+\/(?:feedback|analytics\/events|experiments\/[^/]+\/events)(?:\?|$)/.test(
           route,
         )
           ? this.state.value.generation

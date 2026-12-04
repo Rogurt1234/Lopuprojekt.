@@ -2,6 +2,13 @@ import { config } from '../../config.js';
 
 const definitions: readonly (readonly [string, string, string, string, readonly string[]])[] = [
   [
+    'data.experiments',
+    'Nõusolekuga katsed',
+    'Consented experiments',
+    'Эксперименты с согласия',
+    [],
+  ],
+  [
     'data.analytics',
     'Koondkasutuse loendus',
     'Aggregate usage counters',

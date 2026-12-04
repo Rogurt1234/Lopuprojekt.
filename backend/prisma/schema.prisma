@@ -14,6 +14,53 @@ model JobLease {
   @@index([expiresAt])
 }
 
+model Experiment {
+  id String @id @default(cuid())
+  origin String @default("real")
+  key String
+  title Json
+  unit String
+  kind String
+  conversion String
+  startsAt DateTime
+  endsAt DateTime
+  variants Json
+  salt String
+  status String @default("draft")
+  revision Int @default(1)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  counters ExperimentCounter[]
+  ledgers ExperimentLedger[]
+  @@unique([origin,key])
+  @@index([origin,status,startsAt,endsAt])
+  @@index([origin,createdAt,id])
+}
+
+model ExperimentCounter {
+  origin String
+  experimentId String
+  experiment Experiment @relation(fields:[experimentId],references:[id],onDelete:Cascade)
+  day String
+  variantId String
+  exposures BigInt @default(0)
+  conversions BigInt @default(0)
+  @@id([origin,experimentId,day,variantId])
+  @@index([day])
+}
+
+model ExperimentLedger {
+  origin String
+  key String
+  experimentId String
+  experiment Experiment @relation(fields:[experimentId],references:[id],onDelete:Cascade)
+  variantId String
+  converted Boolean @default(false)
+  expiresAt DateTime
+  @@id([origin,key])
+  @@index([expiresAt])
+}
+
 model FetchFailure {
   id String @id @default(cuid())
   fingerprint String @unique

@@ -305,6 +305,14 @@
           "reason": null,
           "matchedScope": null,
           "revision": null
+        },
+        {
+          "key": "data.experiments",
+          "enabled": true,
+          "available": true,
+          "reason": null,
+          "matchedScope": null,
+          "revision": null
         }
       ],
       "environment": "development",
@@ -603,6 +611,14 @@
         },
         {
           "key": "layer.wildfires",
+          "enabled": true,
+          "available": true,
+          "reason": null,
+          "matchedScope": null,
+          "revision": null
+        },
+        {
+          "key": "data.experiments",
           "enabled": true,
           "available": true,
           "reason": null,

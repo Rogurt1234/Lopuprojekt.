@@ -10,6 +10,15 @@ export async function analyticsRetention(now = new Date()) {
     db.$transaction(async (tx) => {
       const counters = await tx.analyticsCounter.deleteMany({ where: { day: { lt: cutoff } } });
       const batches = await tx.analyticsBatch.deleteMany({ where: { expiresAt: { lte: now } } });
+      await tx.experimentLedger.deleteMany({ where: { expiresAt: { lte: now } } });
+      await tx.experimentCounter.deleteMany({
+        where: {
+          day: { lt: DateTime.fromJSDate(now, { zone: 'UTC' }).minus({ months: 13 }).toISODate()! },
+        },
+      });
+      await tx.apiCache.deleteMany({
+        where: { key: { startsWith: 'experiments:results:' }, expiresAt: { lt: now } },
+      });
       if (counters.count)
         await tx.apiCache.deleteMany({ where: { key: { startsWith: 'analytics:trends:' } } });
       return { counters: counters.count, batches: batches.count };

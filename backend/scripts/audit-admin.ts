@@ -6,6 +6,7 @@ import { unpairDevice } from '../src/services/devices.js';
 import { unsubscribeToken } from '../src/services/email/policy.js';
 import { bounceSignature } from '../src/services/email/bounces.js';
 import { config } from '../src/config.js';
+import { auditExperiments } from './audit-experiments.js';
 
 type Call = (
   method: string,
@@ -231,6 +232,7 @@ export async function auditAdmin({
         await invoke('POST', '/devices/pairing-code', '/devices/pairing-code', {}, 200, headers),
       ).code;
     await invoke('POST', '/devices/pair', '/devices/pair', { code });
+    await auditExperiments(invoke, deviceId, headers);
     await invoke(
       'GET',
       `/devices/${deviceId}/analytics-settings`,

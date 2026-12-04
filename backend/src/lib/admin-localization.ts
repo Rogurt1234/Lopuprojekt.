@@ -1,4 +1,15 @@
 export const ADMIN_ERROR_TEXT: Record<string, readonly [string, string, string]> = {
+  EXPERIMENT_NOT_FOUND: ['Katset ei leitud.', 'Experiment not found.', 'Эксперимент не найден.'],
+  EXPERIMENT_CONFLICT: [
+    'Katse muutus või selle olek kattub teise katsega.',
+    'The experiment changed or conflicts with another experiment.',
+    'Эксперимент изменился или конфликтует с другим.',
+  ],
+  EXPOSURE_REQUIRED: [
+    'Enne tegevuse loendamist peab katsevariant olema kuvatud.',
+    'Display the assigned variant before recording a conversion.',
+    'Перед учётом действия нужно показать назначенный вариант.',
+  ],
   PUSH_SUBSCRIPTION_LIMIT: [
     'Kontol võib olla kuni kümme tõuketeadete tellimust.',
     'An account supports at most ten push subscriptions.',

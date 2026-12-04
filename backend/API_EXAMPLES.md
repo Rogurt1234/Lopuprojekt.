@@ -95,13 +95,13 @@ curl -i -H "Authorization: Bearer $DEVICE_TOKEN" -X GET 'http://localhost:3001/a
 ## POST /api/v1/analytics/events
 
 ```sh
-curl -i -X POST -H 'Content-Type: application/json' --data '{"batchId":"ed928ab5-0439-41b8-8ee8-e4ee9a763b60","consented":true,"events":[{"kind":"feature.use","feature":"weather","scene":null,"occurredAt":"2026-12-04T02:30:49.273Z","count":1}]}' 'http://localhost:3001/api/v1/analytics/events'
+curl -i -X POST -H 'Content-Type: application/json' --data '{"batchId":"ed928ab5-0439-41b8-8ee8-e4ee9a763b60","consented":true,"events":[{"kind":"feature.use","feature":"weather","scene":null,"occurredAt":"2026-12-04T03:00:25.333Z","count":1}]}' 'http://localhost:3001/api/v1/analytics/events'
 ```
 
 ## POST /api/v1/devices/:id/analytics/events
 
 ```sh
-curl -i -H "Authorization: Bearer $DEVICE_TOKEN" -H "X-Hommik-Generation: $DEVICE_GENERATION" -X POST -H 'Content-Type: application/json' --data '{"batchId":"fb63df14-a839-4a2d-b547-86a3f245be5d","consented":true,"events":[{"kind":"scene.view","feature":"weather","scene":"weather","occurredAt":"2026-12-04T02:30:49.273Z","count":1}]}' 'http://localhost:3001/api/v1/devices/ID/analytics/events'
+curl -i -H "Authorization: Bearer $DEVICE_TOKEN" -H "X-Hommik-Generation: $DEVICE_GENERATION" -X POST -H 'Content-Type: application/json' --data '{"batchId":"fb63df14-a839-4a2d-b547-86a3f245be5d","consented":true,"events":[{"kind":"scene.view","feature":"weather","scene":"weather","occurredAt":"2026-12-04T03:00:25.333Z","count":1}]}' 'http://localhost:3001/api/v1/devices/ID/analytics/events'
 ```
 
 ## GET /api/v1/admin/analytics
@@ -174,6 +174,54 @@ curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X PUT 
 
 ```sh
 curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/me/push-subscriptions'
+```
+
+## GET /api/v1/admin/experiments
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/admin/experiments'
+```
+
+## POST /api/v1/admin/experiments
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST -H 'Content-Type: application/json' --data '{"key":"news-weather-order","title":{"et":"Uudiste ja ilma järjekord","en":"News and weather order","ru":"Порядок новостей и погоды"},"unit":"device","kind":"scene_order","conversion":"tap","startsAt":"2026-12-01T00:00:00.000Z","endsAt":"2026-12-20T00:00:00.000Z","variants":[{"id":"a","weightBps":5000,"sceneOrder":["news","weather","electricity"],"durationSec":null},{"id":"b","weightBps":5000,"sceneOrder":["weather","news","electricity"],"durationSec":null}]}' 'http://localhost:3001/api/v1/admin/experiments'
+```
+
+## PATCH /api/v1/admin/experiments/:id
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X PATCH -H 'Content-Type: application/json' --data '{"status":"running","expectedRevision":1}' 'http://localhost:3001/api/v1/admin/experiments/ID'
+```
+
+## GET /api/v1/admin/experiments/:id/results
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/admin/experiments/ID/results'
+```
+
+## GET /api/v1/me/experiments
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/me/experiments'
+```
+
+## POST /api/v1/me/experiments/:id/events
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST -H 'Content-Type: application/json' --data '{"day":"2026-12-04","kind":"exposure"}' 'http://localhost:3001/api/v1/me/experiments/ID/events'
+```
+
+## GET /api/v1/devices/:id/experiments
+
+```sh
+curl -i -H "Authorization: Bearer $DEVICE_TOKEN" -X GET 'http://localhost:3001/api/v1/devices/ID/experiments'
+```
+
+## POST /api/v1/devices/:id/experiments/:experimentId/events
+
+```sh
+curl -i -H "Authorization: Bearer $DEVICE_TOKEN" -H "X-Hommik-Generation: $DEVICE_GENERATION" -X POST -H 'Content-Type: application/json' --data '{"day":"2026-12-04","kind":"exposure"}' 'http://localhost:3001/api/v1/devices/ID/experiments/EXPERIMENT_ID/events'
 ```
 
 ## GET /api/v1/me/admin-access

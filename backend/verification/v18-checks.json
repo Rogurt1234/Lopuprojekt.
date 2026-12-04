@@ -1,0 +1,90 @@
+{
+  "capturedAt": "2026-12-04T03:03:14.993Z",
+  "accepted": {
+    "sqlite": {
+      "passed": 87,
+      "files": 6
+    },
+    "postgresql": {
+      "passed": 87,
+      "files": 6,
+      "overlapsSqlite": true
+    },
+    "device": {
+      "passed": 52,
+      "checkedFiles": 60,
+      "hardwareCommands": 0
+    },
+    "audit": {
+      "passed": 362,
+      "rows": 362,
+      "operations": 303
+    },
+    "localizedCodes": 226,
+    "featureKeys": 38
+  },
+  "evidence": [
+    {
+      "file": "verification/v18-first-tests.log.gz",
+      "sha256": "1198f24937a27d4f7e2054ce163528aae12cd933a3df6ef9d2571f0b5e22be64"
+    },
+    {
+      "file": "verification/v18-fixed-tests.log.gz",
+      "sha256": "aa67aa23b49532ab69606e264f8abb586fc7cbf7ce08f5e3e66b41abcc2696be"
+    },
+    {
+      "file": "verification/v18-postgresql.log.gz",
+      "sha256": "05710711014d2fdf950b0136570b07dd6ca88987a83fb488dc7c413002fde79b"
+    },
+    {
+      "file": "verification/v18-audit.log.gz",
+      "sha256": "edbaa20b60d1aa9fc868c5d6911ba811c5f05223324fcbbf9fc33d7603cf345d"
+    }
+  ],
+  "files": [
+    {
+      "file": "src/services/experiments/policy.ts",
+      "sha256": "e662d1ffd9fc2436f01bf931aef86a5efcbbc0c16d6b2665fae16bea8582cb28"
+    },
+    {
+      "file": "src/services/experiments/measure.ts",
+      "sha256": "fae974138f05d50c94a1d490f886e64718f5e126521526cc906cac19f8f1fced"
+    },
+    {
+      "file": "src/services/experiments/manage.ts",
+      "sha256": "90f15a972cd0de599e9fbd86bada3b1f24712db8637335d559746386e98294cd"
+    },
+    {
+      "file": "src/services/experiments/results.ts",
+      "sha256": "b1432784503d1bf3d12f043e6bdad644d5f07cd27b3143a2ef8b33419931b374"
+    },
+    {
+      "file": "dist/src/services/experiments/policy.js",
+      "sha256": "52669720372e37ae09940d7560a6e00ed32f2f06fd3ef7268324c6588c22d34e"
+    },
+    {
+      "file": "dist/src/services/experiments/measure.js",
+      "sha256": "63febc8de74c1776225c974d7dd637a30fbb05250a7e3a1b05a39c41416570f1"
+    },
+    {
+      "file": "tests/v18-experiments-unit.test.ts",
+      "sha256": "447b545c0e60a5e5cd41d021a7c9860c2e8228209e2ff105025bd15578138d6f"
+    },
+    {
+      "file": "tests/v18-experiments-api.test.ts",
+      "sha256": "25076279c0f6ae8fc3957b21331470fee0efffffcd5d46263af1e5741942a3f2"
+    },
+    {
+      "file": "../device/agent/backend.mjs",
+      "sha256": "afd5656386347cdcaf9c3cb30bb712b282303be7b311d8ba27a32072a397d6ef"
+    },
+    {
+      "file": "../device/agent/server.mjs",
+      "sha256": "5e4f0e28ca767e83ac2b57ef666d75521878175abfee64b1d92c50d5bf3f99e4"
+    },
+    {
+      "file": "../device/tests/experiments.test.mjs",
+      "sha256": "2ed51735443a274a916f31c4c57bfd5ce94305e6fe1aabf31961be375e8b56f7"
+    }
+  ]
+}

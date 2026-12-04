@@ -1,4 +1,6 @@
-# Hommik backend v17
+# Hommik backend v18
+
+Experiments are specified in CONTRACT.md v18; migration38 works with either database provider. Admins create immutable scene-order/duration definitions and use revision-fenced status changes. Authenticated users and current devices fetch deterministic assignments and explicitly report daily exposure/conversion only with analytics consent and both feature gates. No production experiment is seeded or launched. Results use aggregate subject-days with descriptive Wilson95% intervals; they do not declare winners or prove causal effects. The existing analytics-retention job expires dedupe metadata48h after UTC day start and totals after13months. Private assignments never use offline/stale policy fallback. Agent7.2.4 proxies these calls; renderer integration remains in FRONTEND-TODO.md. See [experiment acceptance](V18_EXPERIMENTS_NOTES.md) and generated curl examples for every endpoint below.
 
 Run `npm run push:verify` for a completely offline encryption/VAPID signature check with fresh ephemeral keys. Its process blocks network transports and prints only verification metadata. No provider account, configured secret or recipient is used. The optional `-- --out=verification/push.json` saves that metadata.
 

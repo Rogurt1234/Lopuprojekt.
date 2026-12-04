@@ -1,6 +1,6 @@
 {
   "openapi": "3.1.0",
-  "info": { "title": "Hommik API", "version": "17.0.0" },
+  "info": { "title": "Hommik API", "version": "18.0.0" },
   "servers": [{ "url": "/" }],
   "components": {
     "schemas": {
@@ -5009,6 +5009,2025 @@
                   "type": "object",
                   "properties": { "id": { "type": "string" } },
                   "required": ["id"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation error",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "413": {
+            "description": "Request body too large",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "500": {
+            "description": "Internal error",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "503": {
+            "description": "Upstream unavailable",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/experiments": {
+      "get": {
+        "summary": "GET /admin/experiments",
+        "tags": ["admin"],
+        "parameters": [
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string", "minLength": 1, "maxLength": 200 }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": true,
+            "schema": { "default": 20, "type": "integer", "minimum": 1, "maximum": 100 }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string", "enum": ["draft", "running", "paused", "completed"] }
+          }
+        ],
+        "security": [{ "cookieSession": [] }],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "experiments": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "key": { "type": "string", "pattern": "^[a-z][a-z0-9-]{2,63}$" },
+                          "title": {
+                            "type": "object",
+                            "properties": {
+                              "et": { "type": "string", "minLength": 1, "maxLength": 160 },
+                              "en": { "type": "string", "minLength": 1, "maxLength": 160 },
+                              "ru": { "type": "string", "minLength": 1, "maxLength": 160 }
+                            },
+                            "required": ["et", "en", "ru"],
+                            "additionalProperties": false
+                          },
+                          "unit": { "type": "string", "enum": ["user", "device"] },
+                          "kind": { "type": "string", "enum": ["scene_order", "scene_duration"] },
+                          "conversion": {
+                            "type": "string",
+                            "enum": ["tap", "qr.scan", "feature.use"]
+                          },
+                          "startsAt": {
+                            "type": "string",
+                            "format": "date-time",
+                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                          },
+                          "endsAt": {
+                            "type": "string",
+                            "format": "date-time",
+                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                          },
+                          "variants": {
+                            "type": "array",
+                            "prefixItems": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "id": { "type": "string", "enum": ["a", "b"] },
+                                  "weightBps": { "type": "integer", "minimum": 1, "maximum": 9999 },
+                                  "sceneOrder": {
+                                    "anyOf": [
+                                      {
+                                        "minItems": 1,
+                                        "maxItems": 11,
+                                        "type": "array",
+                                        "items": {
+                                          "type": "string",
+                                          "enum": [
+                                            "news",
+                                            "weather",
+                                            "electricity",
+                                            "electricity-week",
+                                            "markets",
+                                            "world-event",
+                                            "baltic",
+                                            "transport",
+                                            "calendar",
+                                            "digest",
+                                            "signals"
+                                          ]
+                                        }
+                                      },
+                                      { "type": "null" }
+                                    ]
+                                  },
+                                  "durationSec": {
+                                    "anyOf": [
+                                      { "type": "integer", "minimum": 5, "maximum": 600 },
+                                      { "type": "null" }
+                                    ]
+                                  }
+                                },
+                                "required": ["id", "weightBps", "sceneOrder", "durationSec"],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "id": { "type": "string", "enum": ["a", "b"] },
+                                  "weightBps": { "type": "integer", "minimum": 1, "maximum": 9999 },
+                                  "sceneOrder": {
+                                    "anyOf": [
+                                      {
+                                        "minItems": 1,
+                                        "maxItems": 11,
+                                        "type": "array",
+                                        "items": {
+                                          "type": "string",
+                                          "enum": [
+                                            "news",
+                                            "weather",
+                                            "electricity",
+                                            "electricity-week",
+                                            "markets",
+                                            "world-event",
+                                            "baltic",
+                                            "transport",
+                                            "calendar",
+                                            "digest",
+                                            "signals"
+                                          ]
+                                        }
+                                      },
+                                      { "type": "null" }
+                                    ]
+                                  },
+                                  "durationSec": {
+                                    "anyOf": [
+                                      { "type": "integer", "minimum": 5, "maximum": 600 },
+                                      { "type": "null" }
+                                    ]
+                                  }
+                                },
+                                "required": ["id", "weightBps", "sceneOrder", "durationSec"],
+                                "additionalProperties": false
+                              }
+                            ],
+                            "items": false,
+                            "minItems": 2,
+                            "maxItems": 2
+                          },
+                          "id": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,100}$" },
+                          "status": {
+                            "type": "string",
+                            "enum": ["draft", "running", "paused", "completed"]
+                          },
+                          "active": { "type": "boolean" },
+                          "revision": {
+                            "type": "integer",
+                            "exclusiveMinimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "createdAt": {
+                            "type": "string",
+                            "format": "date-time",
+                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                          },
+                          "updatedAt": {
+                            "type": "string",
+                            "format": "date-time",
+                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                          }
+                        },
+                        "required": [
+                          "key",
+                          "title",
+                          "unit",
+                          "kind",
+                          "conversion",
+                          "startsAt",
+                          "endsAt",
+                          "variants",
+                          "id",
+                          "status",
+                          "active",
+                          "revision",
+                          "createdAt",
+                          "updatedAt"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "nextCursor": {
+                      "anyOf": [
+                        { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,100}$" },
+                        { "type": "null" }
+                      ]
+                    },
+                    "updatedAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                    },
+                    "stale": { "type": "boolean" }
+                  },
+                  "required": ["experiments", "nextCursor", "updatedAt", "stale"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation error",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "413": {
+            "description": "Request body too large",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "500": {
+            "description": "Internal error",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "503": {
+            "description": "Upstream unavailable",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          }
+        },
+        "description": "Requires an administrator session."
+      },
+      "post": {
+        "summary": "POST /admin/experiments",
+        "tags": ["admin"],
+        "parameters": [],
+        "security": [{ "cookieSession": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                  "key": { "type": "string", "pattern": "^[a-z][a-z0-9-]{2,63}$" },
+                  "title": {
+                    "type": "object",
+                    "properties": {
+                      "et": { "type": "string", "minLength": 1, "maxLength": 160 },
+                      "en": { "type": "string", "minLength": 1, "maxLength": 160 },
+                      "ru": { "type": "string", "minLength": 1, "maxLength": 160 }
+                    },
+                    "required": ["et", "en", "ru"],
+                    "additionalProperties": false
+                  },
+                  "unit": { "type": "string", "enum": ["user", "device"] },
+                  "kind": { "type": "string", "enum": ["scene_order", "scene_duration"] },
+                  "conversion": { "type": "string", "enum": ["tap", "qr.scan", "feature.use"] },
+                  "startsAt": {
+                    "type": "string",
+                    "format": "date-time",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                  },
+                  "endsAt": {
+                    "type": "string",
+                    "format": "date-time",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                  },
+                  "variants": {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "id": { "type": "string", "enum": ["a", "b"] },
+                          "weightBps": { "type": "integer", "minimum": 1, "maximum": 9999 },
+                          "sceneOrder": {
+                            "anyOf": [
+                              {
+                                "minItems": 1,
+                                "maxItems": 11,
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "enum": [
+                                    "news",
+                                    "weather",
+                                    "electricity",
+                                    "electricity-week",
+                                    "markets",
+                                    "world-event",
+                                    "baltic",
+                                    "transport",
+                                    "calendar",
+                                    "digest",
+                                    "signals"
+                                  ]
+                                }
+                              },
+                              { "type": "null" }
+                            ]
+                          },
+                          "durationSec": {
+                            "anyOf": [
+                              { "type": "integer", "minimum": 5, "maximum": 600 },
+                              { "type": "null" }
+                            ]
+                          }
+                        },
+                        "required": ["id", "weightBps", "sceneOrder", "durationSec"],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "id": { "type": "string", "enum": ["a", "b"] },
+                          "weightBps": { "type": "integer", "minimum": 1, "maximum": 9999 },
+                          "sceneOrder": {
+                            "anyOf": [
+                              {
+                                "minItems": 1,
+                                "maxItems": 11,
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "enum": [
+                                    "news",
+                                    "weather",
+                                    "electricity",
+                                    "electricity-week",
+                                    "markets",
+                                    "world-event",
+                                    "baltic",
+                                    "transport",
+                                    "calendar",
+                                    "digest",
+                                    "signals"
+                                  ]
+                                }
+                              },
+                              { "type": "null" }
+                            ]
+                          },
+                          "durationSec": {
+                            "anyOf": [
+                              { "type": "integer", "minimum": 5, "maximum": 600 },
+                              { "type": "null" }
+                            ]
+                          }
+                        },
+                        "required": ["id", "weightBps", "sceneOrder", "durationSec"],
+                        "additionalProperties": false
+                      }
+                    ],
+                    "items": false,
+                    "minItems": 2,
+                    "maxItems": 2
+                  }
+                },
+                "required": [
+                  "key",
+                  "title",
+                  "unit",
+                  "kind",
+                  "conversion",
+                  "startsAt",
+                  "endsAt",
+                  "variants"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "experiment": {
+                      "type": "object",
+                      "properties": {
+                        "key": { "type": "string", "pattern": "^[a-z][a-z0-9-]{2,63}$" },
+                        "title": {
+                          "type": "object",
+                          "properties": {
+                            "et": { "type": "string", "minLength": 1, "maxLength": 160 },
+                            "en": { "type": "string", "minLength": 1, "maxLength": 160 },
+                            "ru": { "type": "string", "minLength": 1, "maxLength": 160 }
+                          },
+                          "required": ["et", "en", "ru"],
+                          "additionalProperties": false
+                        },
+                        "unit": { "type": "string", "enum": ["user", "device"] },
+                        "kind": { "type": "string", "enum": ["scene_order", "scene_duration"] },
+                        "conversion": {
+                          "type": "string",
+                          "enum": ["tap", "qr.scan", "feature.use"]
+                        },
+                        "startsAt": {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                        },
+                        "endsAt": {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                        },
+                        "variants": {
+                          "type": "array",
+                          "prefixItems": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "id": { "type": "string", "enum": ["a", "b"] },
+                                "weightBps": { "type": "integer", "minimum": 1, "maximum": 9999 },
+                                "sceneOrder": {
+                                  "anyOf": [
+                                    {
+                                      "minItems": 1,
+                                      "maxItems": 11,
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string",
+                                        "enum": [
+                                          "news",
+                                          "weather",
+                                          "electricity",
+                                          "electricity-week",
+                                          "markets",
+                                          "world-event",
+                                          "baltic",
+                                          "transport",
+                                          "calendar",
+                                          "digest",
+                                          "signals"
+                                        ]
+                                      }
+                                    },
+                                    { "type": "null" }
+                                  ]
+                                },
+                                "durationSec": {
+                                  "anyOf": [
+                                    { "type": "integer", "minimum": 5, "maximum": 600 },
+                                    { "type": "null" }
+                                  ]
+                                }
+                              },
+                              "required": ["id", "weightBps", "sceneOrder", "durationSec"],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "id": { "type": "string", "enum": ["a", "b"] },
+                                "weightBps": { "type": "integer", "minimum": 1, "maximum": 9999 },
+                                "sceneOrder": {
+                                  "anyOf": [
+                                    {
+                                      "minItems": 1,
+                                      "maxItems": 11,
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string",
+                                        "enum": [
+                                          "news",
+                                          "weather",
+                                          "electricity",
+                                          "electricity-week",
+                                          "markets",
+                                          "world-event",
+                                          "baltic",
+                                          "transport",
+                                          "calendar",
+                                          "digest",
+                                          "signals"
+                                        ]
+                                      }
+                                    },
+                                    { "type": "null" }
+                                  ]
+                                },
+                                "durationSec": {
+                                  "anyOf": [
+                                    { "type": "integer", "minimum": 5, "maximum": 600 },
+                                    { "type": "null" }
+                                  ]
+                                }
+                              },
+                              "required": ["id", "weightBps", "sceneOrder", "durationSec"],
+                              "additionalProperties": false
+                            }
+                          ],
+                          "items": false,
+                          "minItems": 2,
+                          "maxItems": 2
+                        },
+                        "id": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,100}$" },
+                        "status": {
+                          "type": "string",
+                          "enum": ["draft", "running", "paused", "completed"]
+                        },
+                        "active": { "type": "boolean" },
+                        "revision": {
+                          "type": "integer",
+                          "exclusiveMinimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "createdAt": {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                        },
+                        "updatedAt": {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                        }
+                      },
+                      "required": [
+                        "key",
+                        "title",
+                        "unit",
+                        "kind",
+                        "conversion",
+                        "startsAt",
+                        "endsAt",
+                        "variants",
+                        "id",
+                        "status",
+                        "active",
+                        "revision",
+                        "createdAt",
+                        "updatedAt"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "updatedAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                    },
+                    "stale": { "type": "boolean" }
+                  },
+                  "required": ["experiment", "updatedAt", "stale"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation error",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "413": {
+            "description": "Request body too large",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "500": {
+            "description": "Internal error",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "503": {
+            "description": "Upstream unavailable",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          }
+        },
+        "description": "Requires an administrator session."
+      }
+    },
+    "/api/v1/admin/experiments/{id}": {
+      "patch": {
+        "summary": "PATCH /admin/experiments/:id",
+        "tags": ["admin"],
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "security": [{ "cookieSession": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                  "status": { "type": "string", "enum": ["running", "paused", "completed"] },
+                  "expectedRevision": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": ["status", "expectedRevision"],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "experiment": {
+                      "type": "object",
+                      "properties": {
+                        "key": { "type": "string", "pattern": "^[a-z][a-z0-9-]{2,63}$" },
+                        "title": {
+                          "type": "object",
+                          "properties": {
+                            "et": { "type": "string", "minLength": 1, "maxLength": 160 },
+                            "en": { "type": "string", "minLength": 1, "maxLength": 160 },
+                            "ru": { "type": "string", "minLength": 1, "maxLength": 160 }
+                          },
+                          "required": ["et", "en", "ru"],
+                          "additionalProperties": false
+                        },
+                        "unit": { "type": "string", "enum": ["user", "device"] },
+                        "kind": { "type": "string", "enum": ["scene_order", "scene_duration"] },
+                        "conversion": {
+                          "type": "string",
+                          "enum": ["tap", "qr.scan", "feature.use"]
+                        },
+                        "startsAt": {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                        },
+                        "endsAt": {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                        },
+                        "variants": {
+                          "type": "array",
+                          "prefixItems": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "id": { "type": "string", "enum": ["a", "b"] },
+                                "weightBps": { "type": "integer", "minimum": 1, "maximum": 9999 },
+                                "sceneOrder": {
+                                  "anyOf": [
+                                    {
+                                      "minItems": 1,
+                                      "maxItems": 11,
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string",
+                                        "enum": [
+                                          "news",
+                                          "weather",
+                                          "electricity",
+                                          "electricity-week",
+                                          "markets",
+                                          "world-event",
+                                          "baltic",
+                                          "transport",
+                                          "calendar",
+                                          "digest",
+                                          "signals"
+                                        ]
+                                      }
+                                    },
+                                    { "type": "null" }
+                                  ]
+                                },
+                                "durationSec": {
+                                  "anyOf": [
+                                    { "type": "integer", "minimum": 5, "maximum": 600 },
+                                    { "type": "null" }
+                                  ]
+                                }
+                              },
+                              "required": ["id", "weightBps", "sceneOrder", "durationSec"],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "id": { "type": "string", "enum": ["a", "b"] },
+                                "weightBps": { "type": "integer", "minimum": 1, "maximum": 9999 },
+                                "sceneOrder": {
+                                  "anyOf": [
+                                    {
+                                      "minItems": 1,
+                                      "maxItems": 11,
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string",
+                                        "enum": [
+                                          "news",
+                                          "weather",
+                                          "electricity",
+                                          "electricity-week",
+                                          "markets",
+                                          "world-event",
+                                          "baltic",
+                                          "transport",
+                                          "calendar",
+                                          "digest",
+                                          "signals"
+                                        ]
+                                      }
+                                    },
+                                    { "type": "null" }
+                                  ]
+                                },
+                                "durationSec": {
+                                  "anyOf": [
+                                    { "type": "integer", "minimum": 5, "maximum": 600 },
+                                    { "type": "null" }
+                                  ]
+                                }
+                              },
+                              "required": ["id", "weightBps", "sceneOrder", "durationSec"],
+                              "additionalProperties": false
+                            }
+                          ],
+                          "items": false,
+                          "minItems": 2,
+                          "maxItems": 2
+                        },
+                        "id": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,100}$" },
+                        "status": {
+                          "type": "string",
+                          "enum": ["draft", "running", "paused", "completed"]
+                        },
+                        "active": { "type": "boolean" },
+                        "revision": {
+                          "type": "integer",
+                          "exclusiveMinimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "createdAt": {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                        },
+                        "updatedAt": {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                        }
+                      },
+                      "required": [
+                        "key",
+                        "title",
+                        "unit",
+                        "kind",
+                        "conversion",
+                        "startsAt",
+                        "endsAt",
+                        "variants",
+                        "id",
+                        "status",
+                        "active",
+                        "revision",
+                        "createdAt",
+                        "updatedAt"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "updatedAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                    },
+                    "stale": { "type": "boolean" }
+                  },
+                  "required": ["experiment", "updatedAt", "stale"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation error",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "413": {
+            "description": "Request body too large",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "500": {
+            "description": "Internal error",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "503": {
+            "description": "Upstream unavailable",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          }
+        },
+        "description": "Requires an administrator session."
+      }
+    },
+    "/api/v1/admin/experiments/{id}/results": {
+      "get": {
+        "summary": "GET /admin/experiments/:id/results",
+        "tags": ["admin"],
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } },
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+            }
+          }
+        ],
+        "security": [{ "cookieSession": [] }],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "experiment": {
+                      "type": "object",
+                      "properties": {
+                        "key": { "type": "string", "pattern": "^[a-z][a-z0-9-]{2,63}$" },
+                        "title": {
+                          "type": "object",
+                          "properties": {
+                            "et": { "type": "string", "minLength": 1, "maxLength": 160 },
+                            "en": { "type": "string", "minLength": 1, "maxLength": 160 },
+                            "ru": { "type": "string", "minLength": 1, "maxLength": 160 }
+                          },
+                          "required": ["et", "en", "ru"],
+                          "additionalProperties": false
+                        },
+                        "unit": { "type": "string", "enum": ["user", "device"] },
+                        "kind": { "type": "string", "enum": ["scene_order", "scene_duration"] },
+                        "conversion": {
+                          "type": "string",
+                          "enum": ["tap", "qr.scan", "feature.use"]
+                        },
+                        "startsAt": {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                        },
+                        "endsAt": {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                        },
+                        "variants": {
+                          "type": "array",
+                          "prefixItems": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "id": { "type": "string", "enum": ["a", "b"] },
+                                "weightBps": { "type": "integer", "minimum": 1, "maximum": 9999 },
+                                "sceneOrder": {
+                                  "anyOf": [
+                                    {
+                                      "minItems": 1,
+                                      "maxItems": 11,
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string",
+                                        "enum": [
+                                          "news",
+                                          "weather",
+                                          "electricity",
+                                          "electricity-week",
+                                          "markets",
+                                          "world-event",
+                                          "baltic",
+                                          "transport",
+                                          "calendar",
+                                          "digest",
+                                          "signals"
+                                        ]
+                                      }
+                                    },
+                                    { "type": "null" }
+                                  ]
+                                },
+                                "durationSec": {
+                                  "anyOf": [
+                                    { "type": "integer", "minimum": 5, "maximum": 600 },
+                                    { "type": "null" }
+                                  ]
+                                }
+                              },
+                              "required": ["id", "weightBps", "sceneOrder", "durationSec"],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "id": { "type": "string", "enum": ["a", "b"] },
+                                "weightBps": { "type": "integer", "minimum": 1, "maximum": 9999 },
+                                "sceneOrder": {
+                                  "anyOf": [
+                                    {
+                                      "minItems": 1,
+                                      "maxItems": 11,
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string",
+                                        "enum": [
+                                          "news",
+                                          "weather",
+                                          "electricity",
+                                          "electricity-week",
+                                          "markets",
+                                          "world-event",
+                                          "baltic",
+                                          "transport",
+                                          "calendar",
+                                          "digest",
+                                          "signals"
+                                        ]
+                                      }
+                                    },
+                                    { "type": "null" }
+                                  ]
+                                },
+                                "durationSec": {
+                                  "anyOf": [
+                                    { "type": "integer", "minimum": 5, "maximum": 600 },
+                                    { "type": "null" }
+                                  ]
+                                }
+                              },
+                              "required": ["id", "weightBps", "sceneOrder", "durationSec"],
+                              "additionalProperties": false
+                            }
+                          ],
+                          "items": false,
+                          "minItems": 2,
+                          "maxItems": 2
+                        },
+                        "id": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,100}$" },
+                        "status": {
+                          "type": "string",
+                          "enum": ["draft", "running", "paused", "completed"]
+                        },
+                        "active": { "type": "boolean" },
+                        "revision": {
+                          "type": "integer",
+                          "exclusiveMinimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "createdAt": {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                        },
+                        "updatedAt": {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                        }
+                      },
+                      "required": [
+                        "key",
+                        "title",
+                        "unit",
+                        "kind",
+                        "conversion",
+                        "startsAt",
+                        "endsAt",
+                        "variants",
+                        "id",
+                        "status",
+                        "active",
+                        "revision",
+                        "createdAt",
+                        "updatedAt"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "from": {
+                      "type": "string",
+                      "format": "date",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                    },
+                    "to": {
+                      "type": "string",
+                      "format": "date",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                    },
+                    "timezone": { "type": "string", "const": "UTC" },
+                    "unit": { "type": "string", "const": "subject_day" },
+                    "variants": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "variantId": { "type": "string", "enum": ["a", "b"] },
+                          "exposures": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "conversions": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "conversionRate": {
+                            "anyOf": [
+                              { "type": "number", "minimum": 0, "maximum": 1 },
+                              { "type": "null" }
+                            ]
+                          },
+                          "confidence95": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "low": { "type": "number", "minimum": 0, "maximum": 1 },
+                                  "high": { "type": "number", "minimum": 0, "maximum": 1 }
+                                },
+                                "required": ["low", "high"],
+                                "additionalProperties": false
+                              },
+                              { "type": "null" }
+                            ]
+                          },
+                          "sufficientSample": { "type": "boolean" }
+                        },
+                        "required": [
+                          "variantId",
+                          "exposures",
+                          "conversions",
+                          "conversionRate",
+                          "confidence95",
+                          "sufficientSample"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "days": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "day": {
+                            "type": "string",
+                            "format": "date",
+                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                          },
+                          "variants": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "variantId": { "type": "string", "enum": ["a", "b"] },
+                                "exposures": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "maximum": 9007199254740991
+                                },
+                                "conversions": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "maximum": 9007199254740991
+                                },
+                                "conversionRate": {
+                                  "anyOf": [
+                                    { "type": "number", "minimum": 0, "maximum": 1 },
+                                    { "type": "null" }
+                                  ]
+                                },
+                                "confidence95": {
+                                  "anyOf": [
+                                    {
+                                      "type": "object",
+                                      "properties": {
+                                        "low": { "type": "number", "minimum": 0, "maximum": 1 },
+                                        "high": { "type": "number", "minimum": 0, "maximum": 1 }
+                                      },
+                                      "required": ["low", "high"],
+                                      "additionalProperties": false
+                                    },
+                                    { "type": "null" }
+                                  ]
+                                },
+                                "sufficientSample": { "type": "boolean" }
+                              },
+                              "required": [
+                                "variantId",
+                                "exposures",
+                                "conversions",
+                                "conversionRate",
+                                "confidence95",
+                                "sufficientSample"
+                              ],
+                              "additionalProperties": false
+                            }
+                          }
+                        },
+                        "required": ["day", "variants"],
+                        "additionalProperties": false
+                      }
+                    },
+                    "confidenceMethod": { "type": "string", "const": "wilson_95_descriptive" },
+                    "notice": {
+                      "type": "object",
+                      "properties": {
+                        "et": { "type": "string", "minLength": 1, "maxLength": 1000 },
+                        "en": { "type": "string", "minLength": 1, "maxLength": 1000 },
+                        "ru": { "type": "string", "minLength": 1, "maxLength": 1000 }
+                      },
+                      "required": ["et", "en", "ru"],
+                      "additionalProperties": false
+                    },
+                    "updatedAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                    },
+                    "stale": { "type": "boolean" }
+                  },
+                  "required": [
+                    "experiment",
+                    "from",
+                    "to",
+                    "timezone",
+                    "unit",
+                    "variants",
+                    "days",
+                    "confidenceMethod",
+                    "notice",
+                    "updatedAt",
+                    "stale"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation error",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "413": {
+            "description": "Request body too large",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "500": {
+            "description": "Internal error",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "503": {
+            "description": "Upstream unavailable",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          }
+        },
+        "description": "Requires an administrator session."
+      }
+    },
+    "/api/v1/me/experiments": {
+      "get": {
+        "summary": "GET /me/experiments",
+        "tags": ["me"],
+        "parameters": [],
+        "security": [{ "cookieSession": [] }],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "assignments": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "experimentId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,100}$" },
+                          "key": { "type": "string", "pattern": "^[a-z][a-z0-9-]{2,63}$" },
+                          "title": {
+                            "type": "object",
+                            "properties": {
+                              "et": { "type": "string", "minLength": 1, "maxLength": 160 },
+                              "en": { "type": "string", "minLength": 1, "maxLength": 160 },
+                              "ru": { "type": "string", "minLength": 1, "maxLength": 160 }
+                            },
+                            "required": ["et", "en", "ru"],
+                            "additionalProperties": false
+                          },
+                          "unit": { "type": "string", "enum": ["user", "device"] },
+                          "kind": { "type": "string", "enum": ["scene_order", "scene_duration"] },
+                          "variant": {
+                            "type": "object",
+                            "properties": {
+                              "id": { "type": "string", "enum": ["a", "b"] },
+                              "weightBps": { "type": "integer", "minimum": 1, "maximum": 9999 },
+                              "sceneOrder": {
+                                "anyOf": [
+                                  {
+                                    "minItems": 1,
+                                    "maxItems": 11,
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string",
+                                      "enum": [
+                                        "news",
+                                        "weather",
+                                        "electricity",
+                                        "electricity-week",
+                                        "markets",
+                                        "world-event",
+                                        "baltic",
+                                        "transport",
+                                        "calendar",
+                                        "digest",
+                                        "signals"
+                                      ]
+                                    }
+                                  },
+                                  { "type": "null" }
+                                ]
+                              },
+                              "durationSec": {
+                                "anyOf": [
+                                  { "type": "integer", "minimum": 5, "maximum": 600 },
+                                  { "type": "null" }
+                                ]
+                              }
+                            },
+                            "required": ["id", "weightBps", "sceneOrder", "durationSec"],
+                            "additionalProperties": false
+                          },
+                          "conversion": {
+                            "type": "string",
+                            "enum": ["tap", "qr.scan", "feature.use"]
+                          },
+                          "endsAt": {
+                            "type": "string",
+                            "format": "date-time",
+                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                          },
+                          "revision": {
+                            "type": "integer",
+                            "exclusiveMinimum": 0,
+                            "maximum": 9007199254740991
+                          }
+                        },
+                        "required": [
+                          "experimentId",
+                          "key",
+                          "title",
+                          "unit",
+                          "kind",
+                          "variant",
+                          "conversion",
+                          "endsAt",
+                          "revision"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "available": { "type": "boolean" },
+                    "reason": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "enum": [
+                            "CONSENT_REQUIRED",
+                            "FEATURE_DISABLED",
+                            "FLAGS_UNAVAILABLE",
+                            "EXPERIMENT_INACTIVE"
+                          ]
+                        },
+                        { "type": "null" }
+                      ]
+                    },
+                    "notice": {
+                      "type": "object",
+                      "properties": {
+                        "et": { "type": "string", "minLength": 1, "maxLength": 1000 },
+                        "en": { "type": "string", "minLength": 1, "maxLength": 1000 },
+                        "ru": { "type": "string", "minLength": 1, "maxLength": 1000 }
+                      },
+                      "required": ["et", "en", "ru"],
+                      "additionalProperties": false
+                    },
+                    "updatedAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                    },
+                    "stale": { "type": "boolean" }
+                  },
+                  "required": [
+                    "assignments",
+                    "available",
+                    "reason",
+                    "notice",
+                    "updatedAt",
+                    "stale"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation error",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "413": {
+            "description": "Request body too large",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "500": {
+            "description": "Internal error",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "503": {
+            "description": "Upstream unavailable",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/me/experiments/{id}/events": {
+      "post": {
+        "summary": "POST /me/experiments/:id/events",
+        "tags": ["me"],
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "security": [{ "cookieSession": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                  "day": {
+                    "type": "string",
+                    "format": "date",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                  },
+                  "kind": { "type": "string", "enum": ["exposure", "conversion"] }
+                },
+                "required": ["day", "kind"],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "counted": { "type": "boolean" },
+                    "duplicate": { "type": "boolean" },
+                    "available": { "type": "boolean" },
+                    "reason": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "enum": [
+                            "CONSENT_REQUIRED",
+                            "FEATURE_DISABLED",
+                            "FLAGS_UNAVAILABLE",
+                            "EXPERIMENT_INACTIVE"
+                          ]
+                        },
+                        { "type": "null" }
+                      ]
+                    },
+                    "updatedAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                    },
+                    "stale": { "type": "boolean" }
+                  },
+                  "required": ["counted", "duplicate", "available", "reason", "updatedAt", "stale"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation error",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "413": {
+            "description": "Request body too large",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "500": {
+            "description": "Internal error",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "503": {
+            "description": "Upstream unavailable",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/devices/{id}/experiments": {
+      "get": {
+        "summary": "GET /devices/:id/experiments",
+        "tags": ["devices"],
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "security": [{ "deviceToken": [] }],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "assignments": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "experimentId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,100}$" },
+                          "key": { "type": "string", "pattern": "^[a-z][a-z0-9-]{2,63}$" },
+                          "title": {
+                            "type": "object",
+                            "properties": {
+                              "et": { "type": "string", "minLength": 1, "maxLength": 160 },
+                              "en": { "type": "string", "minLength": 1, "maxLength": 160 },
+                              "ru": { "type": "string", "minLength": 1, "maxLength": 160 }
+                            },
+                            "required": ["et", "en", "ru"],
+                            "additionalProperties": false
+                          },
+                          "unit": { "type": "string", "enum": ["user", "device"] },
+                          "kind": { "type": "string", "enum": ["scene_order", "scene_duration"] },
+                          "variant": {
+                            "type": "object",
+                            "properties": {
+                              "id": { "type": "string", "enum": ["a", "b"] },
+                              "weightBps": { "type": "integer", "minimum": 1, "maximum": 9999 },
+                              "sceneOrder": {
+                                "anyOf": [
+                                  {
+                                    "minItems": 1,
+                                    "maxItems": 11,
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string",
+                                      "enum": [
+                                        "news",
+                                        "weather",
+                                        "electricity",
+                                        "electricity-week",
+                                        "markets",
+                                        "world-event",
+                                        "baltic",
+                                        "transport",
+                                        "calendar",
+                                        "digest",
+                                        "signals"
+                                      ]
+                                    }
+                                  },
+                                  { "type": "null" }
+                                ]
+                              },
+                              "durationSec": {
+                                "anyOf": [
+                                  { "type": "integer", "minimum": 5, "maximum": 600 },
+                                  { "type": "null" }
+                                ]
+                              }
+                            },
+                            "required": ["id", "weightBps", "sceneOrder", "durationSec"],
+                            "additionalProperties": false
+                          },
+                          "conversion": {
+                            "type": "string",
+                            "enum": ["tap", "qr.scan", "feature.use"]
+                          },
+                          "endsAt": {
+                            "type": "string",
+                            "format": "date-time",
+                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                          },
+                          "revision": {
+                            "type": "integer",
+                            "exclusiveMinimum": 0,
+                            "maximum": 9007199254740991
+                          }
+                        },
+                        "required": [
+                          "experimentId",
+                          "key",
+                          "title",
+                          "unit",
+                          "kind",
+                          "variant",
+                          "conversion",
+                          "endsAt",
+                          "revision"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "available": { "type": "boolean" },
+                    "reason": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "enum": [
+                            "CONSENT_REQUIRED",
+                            "FEATURE_DISABLED",
+                            "FLAGS_UNAVAILABLE",
+                            "EXPERIMENT_INACTIVE"
+                          ]
+                        },
+                        { "type": "null" }
+                      ]
+                    },
+                    "notice": {
+                      "type": "object",
+                      "properties": {
+                        "et": { "type": "string", "minLength": 1, "maxLength": 1000 },
+                        "en": { "type": "string", "minLength": 1, "maxLength": 1000 },
+                        "ru": { "type": "string", "minLength": 1, "maxLength": 1000 }
+                      },
+                      "required": ["et", "en", "ru"],
+                      "additionalProperties": false
+                    },
+                    "updatedAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                    },
+                    "stale": { "type": "boolean" },
+                    "generation": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 }
+                  },
+                  "required": [
+                    "assignments",
+                    "available",
+                    "reason",
+                    "notice",
+                    "updatedAt",
+                    "stale",
+                    "generation"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation error",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "413": {
+            "description": "Request body too large",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "500": {
+            "description": "Internal error",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "503": {
+            "description": "Upstream unavailable",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/devices/{id}/experiments/{experimentId}/events": {
+      "post": {
+        "summary": "POST /devices/:id/experiments/:experimentId/events",
+        "tags": ["devices"],
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } },
+          {
+            "name": "experimentId",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "x-hommik-generation",
+            "in": "header",
+            "required": true,
+            "schema": { "type": "integer", "exclusiveMinimum": 0, "maximum": 9007199254740991 }
+          }
+        ],
+        "security": [{ "deviceToken": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                  "day": {
+                    "type": "string",
+                    "format": "date",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                  },
+                  "kind": { "type": "string", "enum": ["exposure", "conversion"] }
+                },
+                "required": ["day", "kind"],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "counted": { "type": "boolean" },
+                    "duplicate": { "type": "boolean" },
+                    "available": { "type": "boolean" },
+                    "reason": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "enum": [
+                            "CONSENT_REQUIRED",
+                            "FEATURE_DISABLED",
+                            "FLAGS_UNAVAILABLE",
+                            "EXPERIMENT_INACTIVE"
+                          ]
+                        },
+                        { "type": "null" }
+                      ]
+                    },
+                    "updatedAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                    },
+                    "stale": { "type": "boolean" }
+                  },
+                  "required": ["counted", "duplicate", "available", "reason", "updatedAt", "stale"],
                   "additionalProperties": false
                 }
               }

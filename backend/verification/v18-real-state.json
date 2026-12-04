@@ -1,0 +1,94 @@
+{
+  "capturedAt": "2026-12-04T03:03:13.403Z",
+  "health": [
+    {
+      "port": 3001,
+      "status": 200,
+      "mode": "real",
+      "ready": true,
+      "jobsEnabled": true
+    },
+    {
+      "port": 3002,
+      "status": 200,
+      "mode": "real",
+      "ready": true,
+      "jobsEnabled": false
+    }
+  ],
+  "counts": {
+    "experiments": 0,
+    "counters": 0,
+    "ledgers": 0,
+    "cachedResults": 0
+  },
+  "migrations": [
+    {
+      "migration_name": "20261204080000_experiments",
+      "checksum": "c07ae86e9aa0efd03267f7e2d1d600187e48fffa8ed7fad269e9bdd0b170f42a",
+      "finished_at": "2026-12-04T02:53:06.840Z"
+    }
+  ],
+  "jobs": [
+    {
+      "name": "news",
+      "status": "success",
+      "startedAt": "2026-12-04T03:00:00.247Z",
+      "finishedAt": "2026-12-04T03:00:09.854Z",
+      "error": null
+    },
+    {
+      "name": "analytics-retention",
+      "status": "success",
+      "startedAt": "2026-12-04T03:00:00.262Z",
+      "finishedAt": "2026-12-04T03:00:00.894Z",
+      "error": null
+    }
+  ],
+  "files": [
+    {
+      "file": "src/services/experiments/policy.ts",
+      "sha256": "e662d1ffd9fc2436f01bf931aef86a5efcbbc0c16d6b2665fae16bea8582cb28"
+    },
+    {
+      "file": "src/services/experiments/measure.ts",
+      "sha256": "fae974138f05d50c94a1d490f886e64718f5e126521526cc906cac19f8f1fced"
+    },
+    {
+      "file": "src/services/experiments/manage.ts",
+      "sha256": "90f15a972cd0de599e9fbd86bada3b1f24712db8637335d559746386e98294cd"
+    },
+    {
+      "file": "src/services/experiments/results.ts",
+      "sha256": "b1432784503d1bf3d12f043e6bdad644d5f07cd27b3143a2ef8b33419931b374"
+    },
+    {
+      "file": "dist/src/services/experiments/policy.js",
+      "sha256": "52669720372e37ae09940d7560a6e00ed32f2f06fd3ef7268324c6588c22d34e"
+    },
+    {
+      "file": "dist/src/services/experiments/measure.js",
+      "sha256": "63febc8de74c1776225c974d7dd637a30fbb05250a7e3a1b05a39c41416570f1"
+    },
+    {
+      "file": "tests/v18-experiments-unit.test.ts",
+      "sha256": "447b545c0e60a5e5cd41d021a7c9860c2e8228209e2ff105025bd15578138d6f"
+    },
+    {
+      "file": "tests/v18-experiments-api.test.ts",
+      "sha256": "25076279c0f6ae8fc3957b21331470fee0efffffcd5d46263af1e5741942a3f2"
+    },
+    {
+      "file": "../device/agent/backend.mjs",
+      "sha256": "afd5656386347cdcaf9c3cb30bb712b282303be7b311d8ba27a32072a397d6ef"
+    },
+    {
+      "file": "../device/agent/server.mjs",
+      "sha256": "5e4f0e28ca767e83ac2b57ef666d75521878175abfee64b1d92c50d5bf3f99e4"
+    },
+    {
+      "file": "../device/tests/experiments.test.mjs",
+      "sha256": "2ed51735443a274a916f31c4c57bfd5ce94305e6fe1aabf31961be375e8b56f7"
+    }
+  ]
+}

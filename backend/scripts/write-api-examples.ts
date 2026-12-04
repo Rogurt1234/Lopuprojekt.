@@ -51,7 +51,18 @@ const queries: Record<string, string> = {
   '/transport/stops': '?q=Estonia',
   '/transport/departures': '?stopId=1627',
 };
+import experimentFixture from '../src/mocks/data/v18-experiments.json' with { type: 'json' };
 const bodies: Record<string, object> = {
+  'post /admin/experiments': experimentFixture.input,
+  'patch /admin/experiments/:id': experimentFixture.patch,
+  'post /me/experiments/:id/events': {
+    ...experimentFixture.event,
+    day: new Date().toISOString().slice(0, 10),
+  },
+  'post /devices/:id/experiments/:experimentId/events': {
+    ...experimentFixture.event,
+    day: new Date().toISOString().slice(0, 10),
+  },
   'put /me/push-settings': {
     categories: { electricity: true, world: false },
     quietHours: { from: '23:00', to: '07:00' },
@@ -406,6 +417,7 @@ for (const endpoint of endpoints) {
       .replace(':iso2', 'FI')
       .replace(':stepId', 'display')
       .replace(':actionId', 'ACTION_ID')
+      .replace(':experimentId', 'EXPERIMENT_ID')
       .replace(':commandId', 'COMMAND_ID')
       .replace(':ruleId', 'RULE_ID')
       .replace(':key', 'WEBP_SHA256')

@@ -317,9 +317,17 @@
         "fields": ["description"]
       },
       {
+        "pointer": "/properties/sections/properties/weather/properties/data",
+        "kind": "weather"
+      },
+      {
         "pointer": "/properties/weather",
         "kind": "labels",
         "fields": ["description"]
+      },
+      {
+        "pointer": "/properties/weather",
+        "kind": "weather"
       }
     ],
     "GET /signals/commodities": [

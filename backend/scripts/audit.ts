@@ -2,7 +2,12 @@ import 'dotenv/config';
 import { randomBytes, createECDH } from 'node:crypto';
 import { writeFile, mkdir } from 'node:fs/promises';
 import { performance } from 'node:perf_hooks';
-import { endpoints, errorResponseSchema, healthSchema } from '../src/api/schemas.js';
+import {
+  endpoints,
+  errorResponseSchema,
+  healthSchema,
+  openApiDocument,
+} from '../src/api/schemas.js';
 import { db } from '../src/db/client.js';
 import { config } from '../src/config.js';
 import { checkPriceAlerts } from '../src/services/electricity-tools.js';
@@ -16,6 +21,7 @@ import { auditForecast } from './audit-v9.js';
 import { auditAdmin } from './audit-admin.js';
 import { setTimeout as delay } from 'node:timers/promises';
 import { auditJsonShape } from './lib/audit-response.js';
+import { serverErrorCodeSchema } from '../src/api/conventions/error-catalog.js';
 
 type Row = {
   endpoint: string;
@@ -238,6 +244,11 @@ async function call(
         content && response.headers.get('content-type')?.includes('json')
           ? (JSON.parse(content) as unknown)
           : content || null;
+      if (status !== expected) {
+        const body = errorResponseSchema.safeParse(payload);
+        const code = body.success ? serverErrorCodeSchema.safeParse(body.data.error.code) : null;
+        if (code?.success) error = 'Unexpected server error: ' + code.data + '.';
+      }
       valid =
         status === 302
           ? Boolean(
@@ -267,7 +278,7 @@ async function call(
     milliseconds,
     shape: valid,
     pass: status === expected && valid && !slowPreview,
-    note: [note || error, ...(slowPreview ? ['Preview exceeds the 300 ms limit.'] : [])]
+    note: [note, error, ...(slowPreview ? ['Preview exceeds the 300 ms limit.'] : [])]
       .filter(Boolean)
       .join(' '),
   });
@@ -388,6 +399,7 @@ try {
   await call('GET', '/api/v1/map/tiles/0/0/0.mvt', undefined, 200);
   city = dashboard.city;
   for (const path of [
+    '/capabilities?pageSize=200',
     '/news/sources',
     '/cities',
     '/catalog/i18n?language=ru',
@@ -853,7 +865,14 @@ try {
     base,
     mode: 'real',
     complete: auditComplete,
-    contractOperations: endpoints.length + 7,
+    contractOperations: Object.values(openApiDocument().paths).reduce(
+      (count, methods) =>
+        count +
+        Object.keys(methods).filter((method) =>
+          ['get', 'post', 'put', 'patch', 'delete', 'head', 'options'].includes(method),
+        ).length,
+      0,
+    ),
     rows,
     passed: rows.filter((row) => row.pass).length,
     failed: rows.filter((row) => !row.pass).length,

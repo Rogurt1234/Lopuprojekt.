@@ -9,34 +9,40 @@ afterEach(() => {
   vi.restoreAllMocks();
   config.DATABASE_URL = database;
 });
-it('joins the actual pending probe across caller timeouts and reopens only a repeatedly stalled SQLite connection', async () => {
-  config.DATABASE_URL = 'file:isolated-recovery-test.db';
-  vi.useFakeTimers();
-  let release: (value: unknown) => void = () => {};
-  const pending = new Promise((resolve) => {
-      release = resolve;
-    }),
-    query = vi
-      .spyOn(db, '$queryRaw')
-      .mockReturnValueOnce(pending as ReturnType<typeof db.$queryRaw>),
-    disconnect = vi.spyOn(db, '$disconnect').mockResolvedValue();
-  for (let i = 0; i < 3; i++) {
-    const result = checkDatabaseReadiness();
-    await vi.advanceTimersByTimeAsync(2501);
-    expect(await result).toBe(false);
-    await vi.advanceTimersByTimeAsync(10000);
-  }
-  expect(query).toHaveBeenCalledTimes(1);
-  expect(disconnect).toHaveBeenCalledTimes(1);
-  expect(databaseReadiness.reason).toBe('DATABASE_UNAVAILABLE');
-  query.mockRestore();
-  config.DATABASE_URL = database;
-  release([1]);
-  vi.useRealTimers();
-  await new Promise((resolve) => setTimeout(resolve, 30));
-  expect(await checkDatabaseReadiness()).toBe(true);
-  expect(databaseReadiness.reason).toBe('ok');
-});
+it.skipIf(!database.startsWith('file:'))(
+  'joins the actual pending probe across caller timeouts and reopens only a repeatedly stalled SQLite connection',
+  async () => {
+    config.DATABASE_URL = 'file:isolated-recovery-test.db';
+    vi.useFakeTimers();
+    let release: (value: unknown) => void = () => {};
+    const pending = new Promise((resolve) => {
+        release = resolve;
+      }),
+      query = vi
+        .spyOn(db, '$queryRaw')
+        .mockReturnValueOnce(pending as ReturnType<typeof db.$queryRaw>),
+      disconnect = vi.spyOn(db, '$disconnect').mockResolvedValue();
+    try {
+      for (let i = 0; i < 3; i++) {
+        const result = checkDatabaseReadiness();
+        await vi.advanceTimersByTimeAsync(2501);
+        expect(await result).toBe(false);
+        await vi.advanceTimersByTimeAsync(10000);
+      }
+      expect(query).toHaveBeenCalledTimes(1);
+      expect(disconnect).toHaveBeenCalledTimes(1);
+      expect(databaseReadiness.reason).toBe('DATABASE_UNAVAILABLE');
+    } finally {
+      query.mockRestore();
+      config.DATABASE_URL = database;
+      release([1]);
+      vi.useRealTimers();
+      await new Promise((resolve) => setTimeout(resolve, 30));
+    }
+    expect(await checkDatabaseReadiness()).toBe(true);
+    expect(databaseReadiness.reason).toBe('ok');
+  },
+);
 it('never attempts SQLite pool recovery for PostgreSQL or a pending migration', async () => {
   const disconnect = vi.spyOn(db, '$disconnect').mockResolvedValue(),
     query = vi.spyOn(db, '$queryRaw').mockRejectedValue(new Error('offline'));

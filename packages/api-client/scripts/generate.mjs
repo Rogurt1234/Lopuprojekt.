@@ -1,6 +1,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import openapiTS, { astToString } from 'openapi-typescript';
+import ts from 'typescript';
 import { format } from 'prettier';
 const schemaUrl = new URL('../../../backend/openapi.json', import.meta.url),
   raw = await readFile(schemaUrl, 'utf8'),
@@ -141,6 +142,7 @@ for (const { path, method, operation } of routes) {
   });
 }
 const aliases = {
+  Capabilities: 'getApiV1Capabilities',
   News: 'getApiV1News',
   Electricity: 'getApiV1Electricity',
   Weather: 'getApiV1Weather',
@@ -161,15 +163,37 @@ for (const [alias, id] of Object.entries(aliases)) {
   if (manifest.operations.find((operation) => operation.id === id)?.canonicalHook)
     hooks += `export const use${alias}V2 = use${id[0].toUpperCase() + id.slice(1)}V2;\n`;
 }
-// Download examples are HTTP resources, not schema dependencies. Keep generation offline.
+// Examples do not affect types. The pinned generator also walks example data as
+// schemas, so a legitimate data field named allOf would otherwise crash it.
+// Keep the published examples intact; remove media examples only from this copy.
 const typeDocument = structuredClone(document);
 for (const methods of Object.values(typeDocument.paths))
-  for (const operation of Object.values(methods))
+  for (const operation of Object.values(methods)) {
     for (const response of Object.values(operation.responses ?? {}))
-      for (const media of Object.values(response.content ?? {}))
-        for (const example of Object.values(media.examples ?? {}))
-          if (typeof example.externalValue === 'string') delete example.externalValue;
-const ast = await openapiTS(typeDocument, { alphabetize: true });
+      for (const media of Object.values(response.content ?? {})) {
+        delete media.example;
+        delete media.examples;
+      }
+    for (const media of Object.values(operation.requestBody?.content ?? {})) {
+      delete media.example;
+      delete media.examples;
+    }
+  }
+const ast = await openapiTS(typeDocument, {
+  alphabetize: true,
+  transform(schema) {
+    // JSON Schema "not: {}" forbids every value. Preserve that constraint in
+    // TypeScript; the pinned generator otherwise emits unknown for it.
+    if (
+      typeof schema === 'object' &&
+      schema !== null &&
+      schema.not &&
+      typeof schema.not === 'object' &&
+      Object.keys(schema.not).length === 0
+    )
+      return ts.factory.createKeywordTypeNode(ts.SyntaxKind.NeverKeyword);
+  },
+});
 const eventEntries = Object.entries(document['x-hommik-sse'].events).sort(([a], [b]) =>
   a.localeCompare(b, 'en'),
 );

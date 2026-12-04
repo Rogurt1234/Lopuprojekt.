@@ -456,9 +456,7 @@
         "requires": {
           "auth": "none",
           "organization": false,
-          "regions": [
-            "EE"
-          ],
+          "regions": ["EE"],
           "allOf": [],
           "anyOf": [],
           "connection": null,
@@ -565,10 +563,7 @@
           "organization": false,
           "regions": null,
           "allOf": [],
-          "anyOf": [
-            "integration.tartunlp-tts",
-            "narration.browser-fallback"
-          ],
+          "anyOf": ["integration.tartunlp-tts", "narration.browser-fallback"],
           "connection": null,
           "hardware": null,
           "clientCheck": null
@@ -708,10 +703,7 @@
           "organization": false,
           "regions": null,
           "allOf": [],
-          "anyOf": [
-            "integration.tartunlp-translation",
-            "integration.argos-translation"
-          ],
+          "anyOf": ["integration.tartunlp-translation", "integration.argos-translation"],
           "connection": null,
           "hardware": null,
           "clientCheck": null
@@ -744,9 +736,7 @@
         "requires": {
           "auth": "none",
           "organization": false,
-          "regions": [
-            "EE"
-          ],
+          "regions": ["EE"],
           "allOf": [],
           "anyOf": [],
           "connection": null,
@@ -973,9 +963,7 @@
               "lt": "Įrenginys nepranešė apie šios aparatinės įrangos palaikymą.",
               "fi": "Laite ei ole ilmoittanut tämän laitteiston tuesta."
             },
-            "missing": [
-              "backlight"
-            ]
+            "missing": ["backlight"]
           }
         ],
         "flag": null,
@@ -1028,9 +1016,7 @@
               "lt": "Įrenginys nepranešė apie šios aparatinės įrangos palaikymą.",
               "fi": "Laite ei ole ilmoittanut tämän laitteiston tuesta."
             },
-            "missing": [
-              "touch"
-            ]
+            "missing": ["touch"]
           }
         ],
         "flag": null,
@@ -1091,9 +1077,7 @@
           "auth": "user",
           "organization": false,
           "regions": null,
-          "allOf": [
-            "integration.smart-home"
-          ],
+          "allOf": ["integration.smart-home"],
           "anyOf": [],
           "connection": "home",
           "hardware": null,
@@ -1448,9 +1432,7 @@
         "requires": {
           "auth": "none",
           "organization": false,
-          "regions": [
-            "EE"
-          ],
+          "regions": ["EE"],
           "allOf": [],
           "anyOf": [],
           "connection": null,
@@ -2011,9 +1993,7 @@
           "auth": "none",
           "organization": false,
           "regions": null,
-          "allOf": [
-            "integration.opensky"
-          ],
+          "allOf": ["integration.opensky"],
           "anyOf": [],
           "connection": null,
           "hardware": null,
@@ -2118,9 +2098,7 @@
           "auth": "none",
           "organization": false,
           "regions": null,
-          "allOf": [
-            "integration.ais"
-          ],
+          "allOf": ["integration.ais"],
           "anyOf": [],
           "connection": null,
           "hardware": null,
@@ -2190,9 +2168,7 @@
           "auth": "none",
           "organization": false,
           "regions": null,
-          "allOf": [
-            "integration.firms"
-          ],
+          "allOf": ["integration.firms"],
           "anyOf": [],
           "connection": null,
           "hardware": null,
@@ -2273,13 +2249,8 @@
           "auth": "none",
           "organization": false,
           "regions": null,
-          "allOf": [
-            "data.markets"
-          ],
-          "anyOf": [
-            "integration.finnhub",
-            "integration.alpha-vantage"
-          ],
+          "allOf": ["data.markets"],
+          "anyOf": ["integration.finnhub", "integration.alpha-vantage"],
           "connection": null,
           "hardware": null,
           "clientCheck": null
@@ -2712,9 +2683,7 @@
               "lt": "Nesukonfigūruotas duomenų šaltinio raktas.",
               "fi": "Tietolähteen avainta ei ole määritetty."
             },
-            "missing": [
-              "FINNHUB_KEY"
-            ]
+            "missing": ["FINNHUB_KEY"]
           }
         ],
         "flag": {
@@ -2765,9 +2734,7 @@
               "lt": "Ši funkcija nepasiekiama pasirinktoje šalyje.",
               "fi": "Tämä toiminto ei ole saatavilla valitussa maassa."
             },
-            "missing": [
-              "EE"
-            ]
+            "missing": ["EE"]
           }
         ],
         "flag": {
@@ -2781,9 +2748,7 @@
         "requires": {
           "auth": "none",
           "organization": false,
-          "regions": [
-            "EE"
-          ],
+          "regions": ["EE"],
           "allOf": [],
           "anyOf": [],
           "connection": null,
@@ -2871,9 +2836,7 @@
               "lt": "Įrenginys nepranešė apie šios aparatinės įrangos palaikymą.",
               "fi": "Laite ei ole ilmoittanut tämän laitteiston tuesta."
             },
-            "missing": [
-              "touch"
-            ]
+            "missing": ["touch"]
           }
         ],
         "flag": null,
@@ -2917,9 +2880,7 @@
               "lt": "Reikalinga aparatinė įranga neaptikta.",
               "fi": "Vaadittua laitteistoa ei havaittu."
             },
-            "missing": [
-              "backlight"
-            ]
+            "missing": ["backlight"]
           }
         ],
         "flag": null,

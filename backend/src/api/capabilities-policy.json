@@ -1,46 +1,28 @@
 {
   "requirements": {
     "data.electricity": {
-      "regions": [
-        "EE"
-      ]
+      "regions": ["EE"]
     },
     "data.transport": {
-      "regions": [
-        "EE"
-      ]
+      "regions": ["EE"]
     },
     "integration.forecast": {
-      "regions": [
-        "EE"
-      ]
+      "regions": ["EE"]
     },
     "layer.wildfires": {
-      "allOf": [
-        "integration.firms"
-      ]
+      "allOf": ["integration.firms"]
     },
     "layer.flights": {
-      "allOf": [
-        "integration.opensky"
-      ]
+      "allOf": ["integration.opensky"]
     },
     "layer.ships": {
-      "allOf": [
-        "integration.ais"
-      ]
+      "allOf": ["integration.ais"]
     },
     "data.translations": {
-      "anyOf": [
-        "integration.tartunlp-translation",
-        "integration.argos-translation"
-      ]
+      "anyOf": ["integration.tartunlp-translation", "integration.argos-translation"]
     },
     "data.narration": {
-      "anyOf": [
-        "integration.tartunlp-tts",
-        "narration.browser-fallback"
-      ]
+      "anyOf": ["integration.tartunlp-tts", "narration.browser-fallback"]
     },
     "narration.browser-fallback": {
       "clientCheck": "speechSynthesis"
@@ -107,9 +89,7 @@
       },
       "requires": {
         "auth": "user",
-        "allOf": [
-          "integration.smart-home"
-        ],
+        "allOf": ["integration.smart-home"],
         "connection": "home"
       },
       "implemented": true
@@ -155,13 +135,8 @@
         "fi": "Maailman markkinanoteeraukset"
       },
       "requires": {
-        "allOf": [
-          "data.markets"
-        ],
-        "anyOf": [
-          "integration.finnhub",
-          "integration.alpha-vantage"
-        ]
+        "allOf": ["data.markets"],
+        "anyOf": ["integration.finnhub", "integration.alpha-vantage"]
       },
       "implemented": true
     },

@@ -411,7 +411,7 @@ export function monetaryInputModel(
       const without = structuredClone(canonical),
         withPrice = structuredClone(canonical);
       if (!object(without.properties)) throw new Error('Missing optional portfolio input fields');
-      delete without.properties[rule.name];
+      without.properties[rule.name] = { not: {} };
       without.required = (Array.isArray(without.required) ? without.required : []).filter(
         (field) => field !== rule.name,
       );

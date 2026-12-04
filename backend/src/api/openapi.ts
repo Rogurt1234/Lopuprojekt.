@@ -45,6 +45,9 @@ export function createOpenApiDocument(
       tags: [endpoint.path.split('/')[1]],
       parameters,
       ...(endpoint.path === '/email/bounces' ? { security: [{ emailBounce: [] }] } : {}),
+      ...(endpoint.path === '/capabilities'
+        ? { security: [{}, { cookieSession: [] }, { deviceToken: [] }] }
+        : {}),
       ...(endpoint.auth
         ? { security: [{ cookieSession: [] }] }
         : endpoint.path.startsWith('/devices/') && endpoint.path !== '/devices/register'

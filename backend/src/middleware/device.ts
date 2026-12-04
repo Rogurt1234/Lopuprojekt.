@@ -39,6 +39,7 @@ export const authenticateDevice: RequestHandler = async (req, res, next) => {
     req.path === '/devices/register' ||
     req.path === '/devices/pairing-code' ||
     req.path === '/stream' ||
+    (req.method === 'GET' && req.path === '/capabilities') ||
     req.path.startsWith(`/devices/${row.id}/`) ||
     (req.method === 'GET' &&
       /^\/(weather|electricity(?:\/window)?|markets|currency|nameday|calendar\/today|layers(?:\/[a-z-]+)?|presets|media\/[^/]+\.webp|narration\/audio\/[a-f0-9]{64})$/.test(
@@ -52,7 +53,9 @@ export const authenticateDevice: RequestHandler = async (req, res, next) => {
     );
   if (
     !row.ownerId &&
-    !['/devices/register', '/devices/pairing-code', '/stream'].includes(req.path) &&
+    !['/devices/register', '/devices/pairing-code', '/stream', '/capabilities'].includes(
+      req.path,
+    ) &&
     !/^\/devices\/[^/]+\/(status|heartbeat|update|broadcasts|log-requests|feature-flags|actions(?:\/[^/]+\/ack)?)$/.test(
       req.path,
     )

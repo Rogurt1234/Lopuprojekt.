@@ -83,6 +83,12 @@ it('requires explicit portfolio currency with a new price but accepts non-price 
       buyPrice: { amount: 1, currency: 'EUR', unit: 'quote', incVat: null },
     }),
   ).toThrow();
+  expect(() =>
+    native('PUT /me/portfolio/:id', {
+      quantity: 2,
+      buyPrice: { amount: 1, currency: 'EUR', unit: 'quote', incVat: null },
+    }),
+  ).toThrow();
   expect(native('PUT /me/portfolio/:id', { quantity: 2 })).toEqual({ quantity: 2 });
   expect(
     native('PUT /me/portfolio/:id', {

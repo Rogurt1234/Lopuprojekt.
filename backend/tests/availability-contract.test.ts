@@ -3,7 +3,7 @@ import request from 'supertest';
 import { expect, it } from 'vitest';
 import { z } from 'zod';
 import { createContractMiddleware } from '../src/api/contract.js';
-import { createOpenApiDocument } from '../src/api/openapi.js';
+import { openApiDocument } from '../src/api/schemas.js';
 import { errorHandler } from '../src/lib/errors.js';
 const endpoint = {
   method: 'get' as const,
@@ -22,7 +22,7 @@ it('validates paths with digits in parameter names and their response bodies', a
   expect(invalid.body.error.code).toBe('RESPONSE_SCHEMA_ERROR');
 });
 it('publishes the correct iso2 path/parameter in OpenAPI', () => {
-  const document = createOpenApiDocument([endpoint], z.object({}), z.object({}));
+  const document = openApiDocument();
   const path = document.paths['/api/v1/countries/{iso2}']!;
   expect(path).toBeDefined();
   const parameters = (

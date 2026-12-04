@@ -3278,6 +3278,63 @@ export function useGetApiV1CalendarTodayV2<Selected = api.GetApiV1CalendarTodayV
   });
 }
 
+export function useGetApiV1Capabilities<Selected = api.GetApiV1CapabilitiesResponse>(
+  request: api.GetApiV1CapabilitiesRequest | typeof skipToken = {},
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1CapabilitiesResponse, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/capabilities'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey('getApiV1Capabilities', request === skipToken ? 'disabled' : request),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1Capabilities(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: { hommik: true, path: '/api/v1/capabilities', operationId: 'getApiV1Capabilities' },
+  });
+}
+
+export function useGetApiV1CapabilitiesV2<Selected = api.GetApiV1CapabilitiesV2Response>(
+  request: api.GetApiV1CapabilitiesV2Request | typeof skipToken = {},
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1CapabilitiesV2Response, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/capabilities'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey(
+      'getApiV1CapabilitiesV2',
+      request === skipToken ? 'disabled' : request,
+    ),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1CapabilitiesV2(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: { hommik: true, path: '/api/v1/capabilities', operationId: 'getApiV1CapabilitiesV2' },
+  });
+}
+
 export function useGetApiV1CatalogEnergy<Selected = api.GetApiV1CatalogEnergyResponse>(
   request: api.GetApiV1CatalogEnergyRequest | typeof skipToken = {},
   options?: Omit<
@@ -17803,6 +17860,9 @@ export function usePutApiV1OnboardingStepsByStepIdMoney(
     },
   });
 }
+
+export const useCapabilities = useGetApiV1Capabilities;
+export const useCapabilitiesV2 = useGetApiV1CapabilitiesV2;
 
 export const useNews = useGetApiV1News;
 export const useNewsV2 = useGetApiV1NewsV2;

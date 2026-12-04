@@ -123,7 +123,7 @@ export const capabilityQuerySchema = z
     deviceId: resourceId.optional(),
     orgId: resourceId.optional(),
     cursor: z.string().min(1).max(512).optional(),
-    pageSize: z.coerce.number().int().min(1).max(200).default(50),
+    pageSize: z.coerce.number().int().min(1).max(200).optional().meta({ default: 50 }),
   })
   .strict();
 export type Capability = z.infer<typeof capabilitySchema>;

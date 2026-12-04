@@ -1,0 +1,2490 @@
+{
+  "startedAt": "2026-12-04T18:10:03.197Z",
+  "finishedAt": "2026-12-04T18:14:03.204Z",
+  "purpose": "Read-only audit diagnostic; not the Phase11 soak.",
+  "samples": [
+    {
+      "at": "2026-12-04T18:10:05.047Z",
+      "status": 200,
+      "ms": 1846,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:09:55.091Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:10:07.278Z",
+      "status": 200,
+      "ms": 1222,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:10:06.866Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:10:08.719Z",
+      "status": 200,
+      "ms": 428,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:10:06.866Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:10:10.799Z",
+      "status": 200,
+      "ms": 1068,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:10:06.866Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:10:12.542Z",
+      "status": 200,
+      "ms": 737,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:10:10.840Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:10:13.786Z",
+      "status": 200,
+      "ms": 240,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:10:10.840Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:10:16.130Z",
+      "status": 200,
+      "ms": 1344,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:10:10.840Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:10:17.330Z",
+      "status": 200,
+      "ms": 185,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:10:16.173Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:10:18.507Z",
+      "status": 200,
+      "ms": 176,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:10:16.173Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:10:19.677Z",
+      "status": 200,
+      "ms": 161,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:10:16.173Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:10:21.089Z",
+      "status": 200,
+      "ms": 400,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:10:16.173Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:10:23.535Z",
+      "status": 200,
+      "ms": 1444,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:10:16.173Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:10:24.816Z",
+      "status": 200,
+      "ms": 278,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:10:16.173Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:10:26.612Z",
+      "status": 200,
+      "ms": 789,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:10:25.327Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:10:28.030Z",
+      "status": 200,
+      "ms": 409,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:10:25.327Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:10:29.450Z",
+      "status": 200,
+      "ms": 406,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:10:25.327Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:10:30.655Z",
+      "status": 200,
+      "ms": 205,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:10:25.327Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:10:31.818Z",
+      "status": 200,
+      "ms": 152,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:10:25.327Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:10:32.986Z",
+      "status": 200,
+      "ms": 158,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:10:25.327Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:10:34.481Z",
+      "status": 200,
+      "ms": 486,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:10:25.327Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:10:35.798Z",
+      "status": 200,
+      "ms": 313,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:10:25.327Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:10:36.995Z",
+      "status": 200,
+      "ms": 193,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:10:35.833Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:10:38.184Z",
+      "status": 200,
+      "ms": 180,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:10:37.832Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:10:39.420Z",
+      "status": 200,
+      "ms": 228,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:10:37.832Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:10:40.737Z",
+      "status": 200,
+      "ms": 308,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:10:37.832Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:10:41.945Z",
+      "status": 200,
+      "ms": 194,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:10:37.832Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:10:43.156Z",
+      "status": 200,
+      "ms": 196,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:10:37.832Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:10:44.344Z",
+      "status": 200,
+      "ms": 176,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:10:37.832Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:10:45.507Z",
+      "status": 200,
+      "ms": 163,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:10:45.373Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:10:46.733Z",
+      "status": 200,
+      "ms": 213,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:10:45.373Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:10:47.923Z",
+      "status": 200,
+      "ms": 181,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:10:45.373Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:10:49.617Z",
+      "status": 200,
+      "ms": 682,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:10:45.373Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:10:51.248Z",
+      "status": 200,
+      "ms": 622,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:10:45.373Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:10:52.426Z",
+      "status": 200,
+      "ms": 170,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:10:45.373Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:10:53.707Z",
+      "status": 200,
+      "ms": 273,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:10:45.373Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:10:54.865Z",
+      "status": 200,
+      "ms": 149,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:10:45.373Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:10:56.020Z",
+      "status": 200,
+      "ms": 153,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:10:55.307Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:10:57.207Z",
+      "status": 200,
+      "ms": 182,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:10:55.307Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:10:58.387Z",
+      "status": 200,
+      "ms": 173,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:10:55.307Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:10:59.550Z",
+      "status": 200,
+      "ms": 158,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:10:55.307Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:11:00.811Z",
+      "status": 200,
+      "ms": 257,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:10:55.307Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:11:02.686Z",
+      "status": 200,
+      "ms": 869,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:10:55.307Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:11:03.939Z",
+      "status": 200,
+      "ms": 241,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:10:55.307Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:11:05.293Z",
+      "status": 200,
+      "ms": 352,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:10:55.307Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:11:06.541Z",
+      "status": 200,
+      "ms": 238,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:11:05.577Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:11:07.713Z",
+      "status": 200,
+      "ms": 157,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:11:05.577Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:11:08.883Z",
+      "status": 200,
+      "ms": 167,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:11:05.577Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:11:10.113Z",
+      "status": 200,
+      "ms": 219,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:11:05.577Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:11:11.296Z",
+      "status": 200,
+      "ms": 175,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:11:05.577Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:11:12.475Z",
+      "status": 200,
+      "ms": 176,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:11:05.577Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:11:13.641Z",
+      "status": 200,
+      "ms": 161,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:11:05.577Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:11:14.828Z",
+      "status": 200,
+      "ms": 172,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:11:05.577Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:11:15.987Z",
+      "status": 200,
+      "ms": 148,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:11:15.328Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:11:17.163Z",
+      "status": 200,
+      "ms": 173,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:11:15.328Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:11:18.355Z",
+      "status": 200,
+      "ms": 178,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:11:15.328Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:11:19.633Z",
+      "status": 200,
+      "ms": 262,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:11:15.328Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:11:20.836Z",
+      "status": 200,
+      "ms": 193,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:11:15.328Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:11:22.064Z",
+      "status": 200,
+      "ms": 216,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:11:15.328Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:11:23.260Z",
+      "status": 200,
+      "ms": 190,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:11:15.328Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:11:24.436Z",
+      "status": 200,
+      "ms": 169,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:11:15.328Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:11:25.655Z",
+      "status": 200,
+      "ms": 206,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:11:25.326Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:11:26.831Z",
+      "status": 200,
+      "ms": 160,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:11:25.326Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:11:27.993Z",
+      "status": 200,
+      "ms": 156,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:11:25.326Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:11:29.149Z",
+      "status": 200,
+      "ms": 149,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:11:25.326Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:11:30.348Z",
+      "status": 200,
+      "ms": 185,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:11:25.326Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:11:31.536Z",
+      "status": 200,
+      "ms": 179,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:11:25.326Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:11:32.725Z",
+      "status": 200,
+      "ms": 174,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:11:25.326Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:11:34.842Z",
+      "status": 200,
+      "ms": 1111,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:11:25.326Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:11:36.161Z",
+      "status": 200,
+      "ms": 310,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:11:35.344Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:11:37.399Z",
+      "status": 200,
+      "ms": 236,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:11:35.344Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:11:38.607Z",
+      "status": 200,
+      "ms": 193,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:11:35.344Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:11:39.836Z",
+      "status": 200,
+      "ms": 228,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:11:35.344Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:11:41.180Z",
+      "status": 200,
+      "ms": 336,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:11:35.344Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:11:42.663Z",
+      "status": 200,
+      "ms": 472,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:11:35.344Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:11:43.860Z",
+      "status": 200,
+      "ms": 183,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:11:35.344Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:11:45.142Z",
+      "status": 200,
+      "ms": 273,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:11:35.344Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:11:46.307Z",
+      "status": 200,
+      "ms": 158,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:11:45.356Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:11:47.491Z",
+      "status": 200,
+      "ms": 176,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:11:45.356Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:11:48.629Z",
+      "status": 200,
+      "ms": 136,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:11:45.356Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:11:49.765Z",
+      "status": 200,
+      "ms": 136,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:11:45.356Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:11:50.998Z",
+      "status": 200,
+      "ms": 220,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:11:45.356Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:11:52.452Z",
+      "status": 200,
+      "ms": 449,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:11:45.356Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:11:53.652Z",
+      "status": 200,
+      "ms": 188,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:11:45.356Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:11:54.802Z",
+      "status": 200,
+      "ms": 142,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:11:45.356Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:11:55.940Z",
+      "status": 200,
+      "ms": 135,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:11:55.359Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:11:57.127Z",
+      "status": 200,
+      "ms": 172,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:11:55.359Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:11:58.288Z",
+      "status": 200,
+      "ms": 148,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:11:55.359Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:11:59.441Z",
+      "status": 200,
+      "ms": 152,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:11:55.359Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:12:00.872Z",
+      "status": 200,
+      "ms": 423,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:11:55.359Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:12:02.194Z",
+      "status": 200,
+      "ms": 313,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:11:55.359Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:12:03.584Z",
+      "status": 200,
+      "ms": 383,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:11:55.359Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:12:04.754Z",
+      "status": 200,
+      "ms": 163,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:11:55.359Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:12:05.936Z",
+      "status": 200,
+      "ms": 176,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:12:05.370Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:12:07.089Z",
+      "status": 200,
+      "ms": 152,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:12:05.370Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:12:08.243Z",
+      "status": 200,
+      "ms": 152,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:12:05.370Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:12:09.415Z",
+      "status": 200,
+      "ms": 167,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:12:05.370Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:12:10.636Z",
+      "status": 200,
+      "ms": 220,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:12:05.370Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:12:11.893Z",
+      "status": 200,
+      "ms": 246,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:12:05.370Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:12:13.054Z",
+      "status": 200,
+      "ms": 149,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:12:05.370Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:12:14.229Z",
+      "status": 200,
+      "ms": 160,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:12:05.370Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:12:15.385Z",
+      "status": 200,
+      "ms": 149,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:12:05.370Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:12:16.560Z",
+      "status": 200,
+      "ms": 161,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:12:15.414Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:12:17.729Z",
+      "status": 200,
+      "ms": 164,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:12:15.414Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:12:18.928Z",
+      "status": 200,
+      "ms": 196,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:12:15.414Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:12:20.154Z",
+      "status": 200,
+      "ms": 221,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:12:15.414Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:12:21.376Z",
+      "status": 200,
+      "ms": 219,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:12:15.414Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:12:22.553Z",
+      "status": 200,
+      "ms": 169,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:12:15.414Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:12:23.729Z",
+      "status": 200,
+      "ms": 164,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:12:15.414Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:12:24.888Z",
+      "status": 200,
+      "ms": 160,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:12:15.414Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:12:26.073Z",
+      "status": 200,
+      "ms": 175,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:12:25.384Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:12:27.244Z",
+      "status": 200,
+      "ms": 165,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:12:25.384Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:12:28.396Z",
+      "status": 200,
+      "ms": 151,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:12:25.384Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:12:29.581Z",
+      "status": 200,
+      "ms": 170,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:12:25.384Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:12:31.428Z",
+      "status": 200,
+      "ms": 842,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:12:25.384Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:12:32.680Z",
+      "status": 200,
+      "ms": 245,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:12:25.384Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:12:33.877Z",
+      "status": 200,
+      "ms": 183,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:12:25.384Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:12:35.064Z",
+      "status": 200,
+      "ms": 175,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:12:25.384Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:12:36.237Z",
+      "status": 200,
+      "ms": 168,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:12:35.458Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:12:37.430Z",
+      "status": 200,
+      "ms": 193,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:12:35.458Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:12:38.601Z",
+      "status": 200,
+      "ms": 166,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:12:35.458Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:12:39.777Z",
+      "status": 200,
+      "ms": 162,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:12:35.458Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:12:40.932Z",
+      "status": 200,
+      "ms": 151,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:12:35.458Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:12:42.092Z",
+      "status": 200,
+      "ms": 156,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:12:35.458Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:12:43.257Z",
+      "status": 200,
+      "ms": 152,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:12:35.458Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:12:44.430Z",
+      "status": 200,
+      "ms": 160,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:12:35.458Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:12:45.600Z",
+      "status": 200,
+      "ms": 161,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:12:45.412Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:12:46.766Z",
+      "status": 200,
+      "ms": 165,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:12:45.412Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:12:47.934Z",
+      "status": 200,
+      "ms": 156,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:12:45.412Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:12:49.105Z",
+      "status": 200,
+      "ms": 166,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:12:45.412Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:12:50.265Z",
+      "status": 200,
+      "ms": 146,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:12:45.412Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:12:51.430Z",
+      "status": 200,
+      "ms": 151,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:12:45.412Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:12:52.601Z",
+      "status": 200,
+      "ms": 158,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:12:45.412Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:12:53.762Z",
+      "status": 200,
+      "ms": 157,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:12:45.412Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:12:54.906Z",
+      "status": 200,
+      "ms": 138,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:12:45.412Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:12:56.066Z",
+      "status": 200,
+      "ms": 152,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:12:55.421Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:12:57.243Z",
+      "status": 200,
+      "ms": 166,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:12:55.421Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:12:58.414Z",
+      "status": 200,
+      "ms": 157,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:12:55.421Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:12:59.585Z",
+      "status": 200,
+      "ms": 159,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:12:55.421Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:13:00.868Z",
+      "status": 200,
+      "ms": 269,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:12:55.421Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:13:02.145Z",
+      "status": 200,
+      "ms": 274,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:12:55.421Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:13:03.312Z",
+      "status": 200,
+      "ms": 162,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:12:55.421Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:13:04.476Z",
+      "status": 200,
+      "ms": 158,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:12:55.421Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:13:05.630Z",
+      "status": 200,
+      "ms": 146,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:13:05.425Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:13:06.792Z",
+      "status": 200,
+      "ms": 160,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:13:05.425Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:13:07.953Z",
+      "status": 200,
+      "ms": 156,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:13:05.425Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:13:09.107Z",
+      "status": 200,
+      "ms": 148,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:13:05.425Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:13:10.283Z",
+      "status": 200,
+      "ms": 162,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:13:05.425Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:13:11.504Z",
+      "status": 200,
+      "ms": 208,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:13:05.425Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:13:12.703Z",
+      "status": 200,
+      "ms": 188,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:13:05.425Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:13:13.903Z",
+      "status": 200,
+      "ms": 187,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:13:05.425Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:13:15.124Z",
+      "status": 200,
+      "ms": 214,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:13:05.425Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:13:16.291Z",
+      "status": 200,
+      "ms": 154,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:13:15.444Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:13:17.466Z",
+      "status": 200,
+      "ms": 166,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:13:15.444Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:13:18.648Z",
+      "status": 200,
+      "ms": 166,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:13:15.444Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:13:19.825Z",
+      "status": 200,
+      "ms": 163,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:13:15.444Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:13:20.999Z",
+      "status": 200,
+      "ms": 170,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:13:15.444Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:13:22.176Z",
+      "status": 200,
+      "ms": 165,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:13:15.444Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:13:23.341Z",
+      "status": 200,
+      "ms": 153,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:13:15.444Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:13:24.508Z",
+      "status": 200,
+      "ms": 153,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:13:15.444Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:13:25.676Z",
+      "status": 200,
+      "ms": 157,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:13:25.446Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:13:26.842Z",
+      "status": 200,
+      "ms": 154,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:13:25.446Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:13:28.009Z",
+      "status": 200,
+      "ms": 160,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:13:25.446Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:13:29.163Z",
+      "status": 200,
+      "ms": 151,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:13:25.446Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:13:30.329Z",
+      "status": 200,
+      "ms": 165,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:13:25.446Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:13:31.483Z",
+      "status": 200,
+      "ms": 153,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:13:25.446Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:13:32.662Z",
+      "status": 200,
+      "ms": 162,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:13:25.446Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:13:33.824Z",
+      "status": 200,
+      "ms": 157,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:13:25.446Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:13:34.988Z",
+      "status": 200,
+      "ms": 157,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:13:25.446Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:13:36.183Z",
+      "status": 200,
+      "ms": 181,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:13:35.457Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:13:37.400Z",
+      "status": 200,
+      "ms": 208,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:13:35.457Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:13:38.568Z",
+      "status": 200,
+      "ms": 165,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:13:35.457Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:13:39.731Z",
+      "status": 200,
+      "ms": 151,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:13:35.457Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:13:40.887Z",
+      "status": 200,
+      "ms": 155,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:13:35.457Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:13:42.041Z",
+      "status": 200,
+      "ms": 149,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:13:35.457Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:13:43.204Z",
+      "status": 200,
+      "ms": 152,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:13:35.457Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:13:44.378Z",
+      "status": 200,
+      "ms": 167,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:13:35.457Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:13:45.530Z",
+      "status": 200,
+      "ms": 150,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:13:35.457Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:13:46.696Z",
+      "status": 200,
+      "ms": 164,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:13:45.559Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:13:47.871Z",
+      "status": 200,
+      "ms": 161,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:13:45.559Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:13:49.037Z",
+      "status": 200,
+      "ms": 161,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:13:45.559Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:13:50.235Z",
+      "status": 200,
+      "ms": 182,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:13:45.559Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:13:51.421Z",
+      "status": 200,
+      "ms": 175,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:13:45.559Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:13:52.587Z",
+      "status": 200,
+      "ms": 160,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:13:45.559Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:13:53.746Z",
+      "status": 200,
+      "ms": 153,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:13:45.559Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:13:54.921Z",
+      "status": 200,
+      "ms": 161,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:13:45.559Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:13:56.083Z",
+      "status": 200,
+      "ms": 157,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:13:55.442Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:13:57.248Z",
+      "status": 200,
+      "ms": 159,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:13:55.442Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:13:58.413Z",
+      "status": 200,
+      "ms": 161,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:13:55.442Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:13:59.570Z",
+      "status": 200,
+      "ms": 153,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:13:55.442Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:14:00.921Z",
+      "status": 200,
+      "ms": 342,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:13:55.442Z"
+      }
+    },
+    {
+      "at": "2026-12-04T18:14:02.273Z",
+      "status": 200,
+      "ms": 344,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T18:13:55.442Z"
+      }
+    }
+  ]
+}

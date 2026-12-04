@@ -73,6 +73,12 @@ await putApiV1MeEnergySettingsMoney(api, {
 
 Use the exact unit, currency and tax basis from the generated type. Electricity final-price thresholds include VAT; seller margins and tariffs exclude VAT; feedback expected-price tax basis is unknown (`null`). A portfolio buy-price update requires a matching explicit `currency` sibling. Structured preference patches accept writable sections only and preserve omitted fields. Onboarding request types correlate `stepId` with its flat section body. Unsupported canonical body media returns415 `UNSUPPORTED_MEDIA_TYPE` before any handler write. All errors are in the generated error catalogue.
 
+## Capabilities
+
+Read `useCapabilitiesV2({ params: { query: { region: 'EE', pageSize: 200 } } })` to obtain the current inventory. The response is `data.items`/`data.nextCursor`; follow cursors when requesting smaller pages. `useCapabilities` and native helpers are also available. Add `deviceId` only for an owned display and `orgId` for a verified organization scope. Cache keys include those parameters and the authentication scope. The default polling interval is one minute; mutations invalidate active client queries.
+
+Use each item's `available` and `localized.reason`; its `name` and each reason's `message` also contain all six translations. `admin.console` means site administration, which organization membership alone does not grant. Unknown hardware, missing configuration and unimplemented modules are explicit states. Current device limits are uncapped, photo storage unavailable and billing unimplemented. Specialized endpoint limits and data freshness remain authoritative. Hardware controls that require a local probe identify it in `requires`.
+
 ## Server-sent events
 
 ```ts

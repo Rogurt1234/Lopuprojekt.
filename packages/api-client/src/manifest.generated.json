@@ -1,6 +1,6 @@
 {
   "version": "27.0.0",
-  "schemaSha256": "f7a8443a39d7cbc850e6877ecf9954753a4711e2797df8206571f7434070fb68",
+  "schemaSha256": "7d62c3d921493f1ca3572eeabd1b3ef37787bf6fc7f7ec7f92c5d4e9996cee73",
   "operations": [
     {
       "id": "deleteApiV1AdminBroadcastsById",
@@ -583,6 +583,15 @@
       "representation": "application/json",
       "hook": "useGetApiV1CalendarToday",
       "canonicalHook": "useGetApiV1CalendarTodayV2"
+    },
+    {
+      "id": "getApiV1Capabilities",
+      "method": "get",
+      "path": "/api/v1/capabilities",
+      "required": false,
+      "representation": "application/json",
+      "hook": "useGetApiV1Capabilities",
+      "canonicalHook": "useGetApiV1CapabilitiesV2"
     },
     {
       "id": "getApiV1CatalogEnergy",

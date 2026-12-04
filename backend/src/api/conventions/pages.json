@@ -1,6 +1,7 @@
 {
   "version": 27,
   "native": {
+    "GET /capabilities": "items",
     "GET /admin/data-quality/alerts": "alerts",
     "GET /me/feedback": "items",
     "GET /admin/classifier-examples": "examples",

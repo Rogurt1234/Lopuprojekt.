@@ -1,0 +1,84 @@
+import { Router } from 'express';
+import {
+  capabilityQuerySchema,
+  capabilitiesSchema,
+  type CapabilityLimits,
+} from '../api/capability-types.js';
+import { config } from '../config.js';
+import { db } from '../db/client.js';
+import { requestUiLocale } from '../lib/ui-locale.js';
+import { dataOrigin } from '../lib/data.js';
+import { capabilityContext } from '../services/capability-context.js';
+import { capabilityInventory } from '../services/capability-inventory.js';
+import { capabilityPage } from '../services/capability-page.js';
+import { flagCatalog } from '../services/admin/flag-catalog.js';
+import { effectiveFeatures } from '../services/flags/index.js';
+import { licensedMarketMode, marketEntitlementError } from '../services/market-policy.js';
+
+export const capabilityRouter = Router({ caseSensitive: true });
+capabilityRouter.get('/capabilities', async (req, res) => {
+  res.set('Cache-Control', 'private, no-store');
+  res.vary('Authorization').vary('Cookie').vary('Accept-Language');
+  const query = capabilityQuerySchema.parse(req.query);
+  const { context, subject, deviceGeneration } = await capabilityContext(req, query);
+  const [effective, home] = await Promise.all([
+    effectiveFeatures(subject),
+    req.user
+      ? db.homeIntegration.findFirst({
+          where: { userId: req.user.id, connected: true, automationReady: true, ...dataOrigin() },
+          select: { id: true },
+        })
+      : null,
+  ]);
+  const scope = context.kind === 'anonymous' ? 'ip' : context.kind;
+  const limits: CapabilityLimits = {
+    maxDevices: { state: 'unlimited', value: null, unit: 'devices' },
+    photoStorage: { state: 'unavailable', value: 0, unit: 'bytes' },
+    apiRate: {
+      maxRequests: scope === 'ip' ? config.API_RATE_LIMIT : config.USER_RATE_LIMIT,
+      windowSeconds: 900,
+      scope,
+    },
+    writeRate: { maxRequests: config.WRITE_RATE_LIMIT, windowSeconds: 60, scope },
+    requestBodyBytes: 65536,
+  };
+  const missingConfiguration = new Map(
+    flagCatalog().keys.map((entry) => [
+      entry.key,
+      entry.prerequisites.filter((key) => {
+        const value = config[key as keyof typeof config];
+        return value === undefined || value === '' || value === false;
+      }),
+    ]),
+  );
+  const items = capabilityInventory({
+    flags: effective.flags,
+    context,
+    locale: requestUiLocale(req, res),
+    role: req.role,
+    homeReady: Boolean(home),
+    licensedMarkets: licensedMarketMode(),
+    marketEntitlement: config.MOCK_MODE ? null : marketEntitlementError(),
+    missingConfiguration,
+  });
+  res.json(
+    capabilitiesSchema.parse({
+      context,
+      ...capabilityPage(
+        items,
+        req,
+        res,
+        { ...query, pageSize: query.pageSize ?? 50 },
+        { context, limits, deviceGeneration },
+      ),
+      limits,
+      updatedAt: new Date().toISOString(),
+      stale: effective.stale,
+      source: {
+        id: 'hommik:capabilities',
+        type: config.MOCK_MODE ? 'mock' : 'derived',
+        observedAt: effective.updatedAt,
+      },
+    }),
+  );
+});

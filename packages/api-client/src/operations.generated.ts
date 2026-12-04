@@ -2582,6 +2582,48 @@ export function getApiV1CalendarTodayV2(
 }
 export type GetApiV1CalendarTodayV2Response = Awaited<ReturnType<typeof getApiV1CalendarTodayV2>>;
 
+export type GetApiV1CapabilitiesRequest = LegacyRequest<
+  Omit<FetchOptions<WireOperation<operations['getApiV1Capabilities']>>, 'parseAs'>,
+  'lang' | 'tz'
+>;
+export function getApiV1Capabilities(
+  client: HommikClient,
+  options: GetApiV1CapabilitiesRequest = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.raw.GET('/api/v1/capabilities', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1Capabilities', method: 'get', path: '/api/v1/capabilities' },
+    options.signal,
+  );
+}
+export type GetApiV1CapabilitiesResponse = Awaited<ReturnType<typeof getApiV1Capabilities>>;
+
+export type GetApiV1CapabilitiesV2Request = Omit<
+  FetchOptions<WireOperation<operations['getApiV1Capabilities']>>,
+  'parseAs'
+>;
+export function getApiV1CapabilitiesV2(
+  client: HommikClient,
+  options: GetApiV1CapabilitiesV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/capabilities', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1CapabilitiesV2', method: 'get', path: '/api/v1/capabilities', canonical: true },
+    options.signal,
+  );
+}
+export type GetApiV1CapabilitiesV2Response = Awaited<ReturnType<typeof getApiV1CapabilitiesV2>>;
+
 export type GetApiV1CatalogEnergyRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1CatalogEnergy']>>, 'parseAs'>,
   'lang' | 'tz' | 'cursor' | 'pageSize' | 'collection'

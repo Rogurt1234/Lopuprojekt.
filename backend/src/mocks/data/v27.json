@@ -5718,7 +5718,44 @@
           "dataLabel.tanker": "Tanker",
           "dataLabel.tug": "Puksiir",
           "dataLabel.unknown": "Teadmata",
-          "error.UNSUPPORTED_MEDIA_TYPE": "Selle päringu sisutüüp pole toetatud."
+          "error.UNSUPPORTED_MEDIA_TYPE": "Selle päringu sisutüüp pole toetatud.",
+          "capabilities.reason.SIGN_IN_REQUIRED": "Logi selle funktsiooni kasutamiseks sisse.",
+          "capabilities.reason.ADMIN_REQUIRED": "Vajalik on administraatori õigus.",
+          "capabilities.reason.DEVICE_REQUIRED": "Vali oma ekraan või kasuta seadme ühendust.",
+          "capabilities.reason.PAIRING_REQUIRED": "Seo ekraan esmalt oma kontoga.",
+          "capabilities.reason.ORGANIZATION_REQUIRED": "Vajalik on kinnitatud organisatsiooni liikmesus.",
+          "capabilities.reason.REGION_UNSUPPORTED": "See funktsioon pole valitud riigis saadaval.",
+          "capabilities.reason.MISSING_KEY": "Andmeallika võti on seadistamata.",
+          "capabilities.reason.CONFIGURATION_REQUIRED": "Serveri vajalik seadistus on puudu.",
+          "capabilities.reason.LICENSE_REQUIRED": "Andmeallika kasutusluba vajab kinnitamist.",
+          "capabilities.reason.FEATURE_DISABLED": "See funktsioon on välja lülitatud.",
+          "capabilities.reason.ROLLOUT_EXCLUDED": "See funktsioon pole sellele kontole või seadmele veel avatud.",
+          "capabilities.reason.FLAGS_UNAVAILABLE": "Funktsioonide seaded pole ajutiselt saadaval.",
+          "capabilities.reason.ACCOUNT_DISABLED": "See konto on välja lülitatud.",
+          "capabilities.reason.CONNECTION_REQUIRED": "Ühenda automaatikaks valmis nutikodu.",
+          "capabilities.reason.DEPENDENCY_UNAVAILABLE": "Vajalik seotud funktsioon pole saadaval.",
+          "capabilities.reason.HARDWARE_UNKNOWN": "Seade pole selle riistvara tuge teatanud.",
+          "capabilities.reason.HARDWARE_NOT_DETECTED": "Vajalikku riistvara ei tuvastatud.",
+          "capabilities.reason.PLAN_NOT_INCLUDED": "Praegune pakett seda funktsiooni ei sisalda.",
+          "capabilities.reason.NOT_IMPLEMENTED": "Selle funktsiooni serveritugi pole veel valmis.",
+          "capabilities.feature.account.saved": "Loe hiljem",
+          "capabilities.feature.account.preferences": "Isiklikud seaded",
+          "capabilities.feature.household": "Leibkond",
+          "capabilities.feature.home.automations": "Kodu automaatika",
+          "capabilities.feature.calendar.personal": "Isiklik kalender",
+          "capabilities.feature.devices.pair": "Ekraani sidumine",
+          "capabilities.feature.markets.global": "Üleilmsed börsihinnad",
+          "capabilities.feature.hardware.backlight": "Ekraani taustvalgus",
+          "capabilities.feature.hardware.touch": "Puuteekraan",
+          "capabilities.feature.photos": "Fotod",
+          "capabilities.feature.solar.setup": "Päikesejaama seadistus",
+          "capabilities.feature.loan": "Kodulaen",
+          "capabilities.feature.support.tickets": "Kasutajatugi",
+          "capabilities.feature.support.rma": "Seadme tagastus",
+          "capabilities.feature.referrals": "Soovitused sõpradele",
+          "capabilities.feature.billing.subscription": "Tellimus",
+          "capabilities.feature.organization.management": "Organisatsiooni haldus",
+          "capabilities.feature.admin.console": "Haldus"
         },
         "updatedAt": "2026-12-04T05:30:00.000Z",
         "stale": false
@@ -9005,6 +9042,2667 @@
       "data": {
         "items": [],
         "nextCursor": null
+      }
+    },
+    "GET /capabilities": {
+      "data": {
+        "context": {
+          "kind": "anonymous",
+          "userId": null,
+          "deviceId": null,
+          "orgId": null,
+          "region": "EE",
+          "regionSource": "default",
+          "paired": null,
+          "plan": {
+            "id": null,
+            "status": "not_implemented"
+          },
+          "hardware": {
+            "state": "unknown",
+            "lastReportedAt": null,
+            "capabilities": null
+          }
+        },
+        "items": [
+          {
+            "id": "account.preferences",
+            "name": {
+              "et": "Isiklikud seaded",
+              "en": "Personal settings",
+              "ru": "Личные настройки",
+              "lv": "Personiskie iestatījumi",
+              "lt": "Asmeninės nuostatos",
+              "fi": "Omat asetukset"
+            },
+            "localized": {
+              "name": "Isiklikud seaded",
+              "reason": "Logi selle funktsiooni kasutamiseks sisse."
+            },
+            "available": false,
+            "reasons": [
+              {
+                "code": "SIGN_IN_REQUIRED",
+                "message": {
+                  "et": "Logi selle funktsiooni kasutamiseks sisse.",
+                  "en": "Sign in to use this feature.",
+                  "ru": "Войдите, чтобы использовать эту функцию.",
+                  "lv": "Piesakieties, lai izmantotu šo funkciju.",
+                  "lt": "Prisijunkite, kad naudotumėte šią funkciją.",
+                  "fi": "Kirjaudu sisään käyttääksesi tätä toimintoa."
+                },
+                "missing": []
+              }
+            ],
+            "flag": null,
+            "requires": {
+              "auth": "user",
+              "organization": false,
+              "regions": null,
+              "allOf": [],
+              "anyOf": [],
+              "connection": null,
+              "hardware": null,
+              "clientCheck": null
+            }
+          },
+          {
+            "id": "account.saved",
+            "name": {
+              "et": "Loe hiljem",
+              "en": "Read later",
+              "ru": "Прочитать позже",
+              "lv": "Lasīt vēlāk",
+              "lt": "Skaityti vėliau",
+              "fi": "Lue myöhemmin"
+            },
+            "localized": {
+              "name": "Loe hiljem",
+              "reason": "Logi selle funktsiooni kasutamiseks sisse."
+            },
+            "available": false,
+            "reasons": [
+              {
+                "code": "SIGN_IN_REQUIRED",
+                "message": {
+                  "et": "Logi selle funktsiooni kasutamiseks sisse.",
+                  "en": "Sign in to use this feature.",
+                  "ru": "Войдите, чтобы использовать эту функцию.",
+                  "lv": "Piesakieties, lai izmantotu šo funkciju.",
+                  "lt": "Prisijunkite, kad naudotumėte šią funkciją.",
+                  "fi": "Kirjaudu sisään käyttääksesi tätä toimintoa."
+                },
+                "missing": []
+              }
+            ],
+            "flag": null,
+            "requires": {
+              "auth": "user",
+              "organization": false,
+              "regions": null,
+              "allOf": [],
+              "anyOf": [],
+              "connection": null,
+              "hardware": null,
+              "clientCheck": null
+            }
+          },
+          {
+            "id": "admin.console",
+            "name": {
+              "et": "Haldus",
+              "en": "Administration",
+              "ru": "Администрирование",
+              "lv": "Administrēšana",
+              "lt": "Administravimas",
+              "fi": "Ylläpito"
+            },
+            "localized": {
+              "name": "Haldus",
+              "reason": "Vajalik on administraatori õigus."
+            },
+            "available": false,
+            "reasons": [
+              {
+                "code": "ADMIN_REQUIRED",
+                "message": {
+                  "et": "Vajalik on administraatori õigus.",
+                  "en": "Administrator access is required.",
+                  "ru": "Требуются права администратора.",
+                  "lv": "Nepieciešamas administratora tiesības.",
+                  "lt": "Reikalingos administratoriaus teisės.",
+                  "fi": "Tarvitaan ylläpitäjän oikeudet."
+                },
+                "missing": []
+              }
+            ],
+            "flag": null,
+            "requires": {
+              "auth": "admin",
+              "organization": false,
+              "regions": null,
+              "allOf": [],
+              "anyOf": [],
+              "connection": null,
+              "hardware": null,
+              "clientCheck": null
+            }
+          },
+          {
+            "id": "billing.subscription",
+            "name": {
+              "et": "Tellimus",
+              "en": "Subscription",
+              "ru": "Подписка",
+              "lv": "Abonements",
+              "lt": "Prenumerata",
+              "fi": "Tilaus"
+            },
+            "localized": {
+              "name": "Tellimus",
+              "reason": "Selle funktsiooni serveritugi pole veel valmis."
+            },
+            "available": false,
+            "reasons": [
+              {
+                "code": "NOT_IMPLEMENTED",
+                "message": {
+                  "et": "Selle funktsiooni serveritugi pole veel valmis.",
+                  "en": "Backend support for this feature is not implemented yet.",
+                  "ru": "Серверная поддержка этой функции ещё не реализована.",
+                  "lv": "Šīs funkcijas servera atbalsts vēl nav izstrādāts.",
+                  "lt": "Šios funkcijos serverio palaikymas dar neįgyvendintas.",
+                  "fi": "Tämän toiminnon palvelintukea ei ole vielä toteutettu."
+                },
+                "missing": []
+              },
+              {
+                "code": "SIGN_IN_REQUIRED",
+                "message": {
+                  "et": "Logi selle funktsiooni kasutamiseks sisse.",
+                  "en": "Sign in to use this feature.",
+                  "ru": "Войдите, чтобы использовать эту функцию.",
+                  "lv": "Piesakieties, lai izmantotu šo funkciju.",
+                  "lt": "Prisijunkite, kad naudotumėte šią funkciją.",
+                  "fi": "Kirjaudu sisään käyttääksesi tätä toimintoa."
+                },
+                "missing": []
+              }
+            ],
+            "flag": null,
+            "requires": {
+              "auth": "user",
+              "organization": false,
+              "regions": null,
+              "allOf": [],
+              "anyOf": [],
+              "connection": null,
+              "hardware": null,
+              "clientCheck": null
+            }
+          },
+          {
+            "id": "calendar.personal",
+            "name": {
+              "et": "Isiklik kalender",
+              "en": "Personal calendar",
+              "ru": "Личный календарь",
+              "lv": "Personiskais kalendārs",
+              "lt": "Asmeninis kalendorius",
+              "fi": "Oma kalenteri"
+            },
+            "localized": {
+              "name": "Isiklik kalender",
+              "reason": "Logi selle funktsiooni kasutamiseks sisse."
+            },
+            "available": false,
+            "reasons": [
+              {
+                "code": "SIGN_IN_REQUIRED",
+                "message": {
+                  "et": "Logi selle funktsiooni kasutamiseks sisse.",
+                  "en": "Sign in to use this feature.",
+                  "ru": "Войдите, чтобы использовать эту функцию.",
+                  "lv": "Piesakieties, lai izmantotu šo funkciju.",
+                  "lt": "Prisijunkite, kad naudotumėte šią funkciją.",
+                  "fi": "Kirjaudu sisään käyttääksesi tätä toimintoa."
+                },
+                "missing": []
+              }
+            ],
+            "flag": null,
+            "requires": {
+              "auth": "user",
+              "organization": false,
+              "regions": null,
+              "allOf": [],
+              "anyOf": [],
+              "connection": null,
+              "hardware": null,
+              "clientCheck": null
+            }
+          },
+          {
+            "id": "data.analytics",
+            "name": {
+              "et": "Koondkasutuse loendus",
+              "en": "Aggregate usage counters",
+              "ru": "Сводные счётчики использования",
+              "lv": "Apkopoti lietojuma skaitītāji",
+              "lt": "Suvestiniai naudojimo skaitikliai",
+              "fi": "Koostetut käyttölaskurit"
+            },
+            "localized": {
+              "name": "Koondkasutuse loendus",
+              "reason": null
+            },
+            "available": true,
+            "reasons": [],
+            "flag": {
+              "key": "data.analytics",
+              "enabled": true,
+              "available": true,
+              "reason": null,
+              "matchedScope": null,
+              "revision": null
+            },
+            "requires": {
+              "auth": "none",
+              "organization": false,
+              "regions": null,
+              "allOf": [],
+              "anyOf": [],
+              "connection": null,
+              "hardware": null,
+              "clientCheck": null
+            }
+          },
+          {
+            "id": "data.classifier-learning",
+            "name": {
+              "et": "Uudiste liigitusreeglite õppimine",
+              "en": "News classifier learning",
+              "ru": "Обучение классификаторов новостей",
+              "lv": "Ziņu klasifikatora apmācība",
+              "lt": "Naujienų klasifikatoriaus mokymas",
+              "fi": "Uutisluokittelijan opetus"
+            },
+            "localized": {
+              "name": "Uudiste liigitusreeglite õppimine",
+              "reason": "Vajalik on administraatori õigus."
+            },
+            "available": false,
+            "reasons": [
+              {
+                "code": "ADMIN_REQUIRED",
+                "message": {
+                  "et": "Vajalik on administraatori õigus.",
+                  "en": "Administrator access is required.",
+                  "ru": "Требуются права администратора.",
+                  "lv": "Nepieciešamas administratora tiesības.",
+                  "lt": "Reikalingos administratoriaus teisės.",
+                  "fi": "Tarvitaan ylläpitäjän oikeudet."
+                },
+                "missing": []
+              }
+            ],
+            "flag": {
+              "key": "data.classifier-learning",
+              "enabled": true,
+              "available": true,
+              "reason": null,
+              "matchedScope": null,
+              "revision": null
+            },
+            "requires": {
+              "auth": "admin",
+              "organization": false,
+              "regions": null,
+              "allOf": [],
+              "anyOf": [],
+              "connection": null,
+              "hardware": null,
+              "clientCheck": null
+            }
+          },
+          {
+            "id": "data.countries",
+            "name": {
+              "et": "Riikide andmed",
+              "en": "Country data",
+              "ru": "Данные стран",
+              "lv": "Valstu dati",
+              "lt": "Šalių duomenys",
+              "fi": "Maiden tiedot"
+            },
+            "localized": {
+              "name": "Riikide andmed",
+              "reason": null
+            },
+            "available": true,
+            "reasons": [],
+            "flag": {
+              "key": "data.countries",
+              "enabled": true,
+              "available": true,
+              "reason": null,
+              "matchedScope": null,
+              "revision": null
+            },
+            "requires": {
+              "auth": "none",
+              "organization": false,
+              "regions": null,
+              "allOf": [],
+              "anyOf": [],
+              "connection": null,
+              "hardware": null,
+              "clientCheck": null
+            }
+          },
+          {
+            "id": "data.coverage",
+            "name": {
+              "et": "Uudise kajastus",
+              "en": "Story coverage",
+              "ru": "Освещение события",
+              "lv": "Ziņas atspoguļojums",
+              "lt": "Naujienos nušvietimas",
+              "fi": "Uutisen kattavuus"
+            },
+            "localized": {
+              "name": "Uudise kajastus",
+              "reason": null
+            },
+            "available": true,
+            "reasons": [],
+            "flag": {
+              "key": "data.coverage",
+              "enabled": true,
+              "available": true,
+              "reason": null,
+              "matchedScope": null,
+              "revision": null
+            },
+            "requires": {
+              "auth": "none",
+              "organization": false,
+              "regions": null,
+              "allOf": [],
+              "anyOf": [],
+              "connection": null,
+              "hardware": null,
+              "clientCheck": null
+            }
+          },
+          {
+            "id": "data.currency",
+            "name": {
+              "et": "Valuutakursid",
+              "en": "Currency rates",
+              "ru": "Курсы валют",
+              "lv": "Valūtu kursi",
+              "lt": "Valiutų kursai",
+              "fi": "Valuuttakurssit"
+            },
+            "localized": {
+              "name": "Valuutakursid",
+              "reason": null
+            },
+            "available": true,
+            "reasons": [],
+            "flag": {
+              "key": "data.currency",
+              "enabled": true,
+              "available": true,
+              "reason": null,
+              "matchedScope": null,
+              "revision": null
+            },
+            "requires": {
+              "auth": "none",
+              "organization": false,
+              "regions": null,
+              "allOf": [],
+              "anyOf": [],
+              "connection": null,
+              "hardware": null,
+              "clientCheck": null
+            }
+          },
+          {
+            "id": "data.electricity",
+            "name": {
+              "et": "Elektrihinnad",
+              "en": "Electricity prices",
+              "ru": "Цены на электроэнергию",
+              "lv": "Elektroenerģijas cenas",
+              "lt": "Elektros kainos",
+              "fi": "Sähkön hinnat"
+            },
+            "localized": {
+              "name": "Elektrihinnad",
+              "reason": null
+            },
+            "available": true,
+            "reasons": [],
+            "flag": {
+              "key": "data.electricity",
+              "enabled": true,
+              "available": true,
+              "reason": null,
+              "matchedScope": null,
+              "revision": null
+            },
+            "requires": {
+              "auth": "none",
+              "organization": false,
+              "regions": ["EE"],
+              "allOf": [],
+              "anyOf": [],
+              "connection": null,
+              "hardware": null,
+              "clientCheck": null
+            }
+          },
+          {
+            "id": "data.experiments",
+            "name": {
+              "et": "Nõusolekuga katsed",
+              "en": "Consented experiments",
+              "ru": "Эксперименты с согласия",
+              "lv": "Eksperimenti ar piekrišanu",
+              "lt": "Eksperimentai su sutikimu",
+              "fi": "Suostumukseen perustuvat kokeet"
+            },
+            "localized": {
+              "name": "Nõusolekuga katsed",
+              "reason": null
+            },
+            "available": true,
+            "reasons": [],
+            "flag": {
+              "key": "data.experiments",
+              "enabled": true,
+              "available": true,
+              "reason": null,
+              "matchedScope": null,
+              "revision": null
+            },
+            "requires": {
+              "auth": "none",
+              "organization": false,
+              "regions": null,
+              "allOf": [],
+              "anyOf": [],
+              "connection": null,
+              "hardware": null,
+              "clientCheck": null
+            }
+          },
+          {
+            "id": "data.markets",
+            "name": {
+              "et": "Turud",
+              "en": "Markets",
+              "ru": "Рынки",
+              "lv": "Tirgi",
+              "lt": "Rinkos",
+              "fi": "Markkinat"
+            },
+            "localized": {
+              "name": "Turud",
+              "reason": null
+            },
+            "available": true,
+            "reasons": [],
+            "flag": {
+              "key": "data.markets",
+              "enabled": true,
+              "available": true,
+              "reason": null,
+              "matchedScope": null,
+              "revision": null
+            },
+            "requires": {
+              "auth": "none",
+              "organization": false,
+              "regions": null,
+              "allOf": [],
+              "anyOf": [],
+              "connection": null,
+              "hardware": null,
+              "clientCheck": null
+            }
+          },
+          {
+            "id": "data.narration",
+            "name": {
+              "et": "Uudiste ettelugemine",
+              "en": "News narration",
+              "ru": "Озвучивание новостей",
+              "lv": "Ziņu lasīšana balsī",
+              "lt": "Naujienų įgarsinimas",
+              "fi": "Uutisten ääneenluku"
+            },
+            "localized": {
+              "name": "Uudiste ettelugemine",
+              "reason": null
+            },
+            "available": true,
+            "reasons": [],
+            "flag": {
+              "key": "data.narration",
+              "enabled": true,
+              "available": true,
+              "reason": null,
+              "matchedScope": null,
+              "revision": null
+            },
+            "requires": {
+              "auth": "none",
+              "organization": false,
+              "regions": null,
+              "allOf": [],
+              "anyOf": ["integration.tartunlp-tts", "narration.browser-fallback"],
+              "connection": null,
+              "hardware": null,
+              "clientCheck": null
+            }
+          },
+          {
+            "id": "data.news",
+            "name": {
+              "et": "Uudised",
+              "en": "News",
+              "ru": "Новости",
+              "lv": "Ziņas",
+              "lt": "Naujienos",
+              "fi": "Uutiset"
+            },
+            "localized": {
+              "name": "Uudised",
+              "reason": null
+            },
+            "available": true,
+            "reasons": [],
+            "flag": {
+              "key": "data.news",
+              "enabled": true,
+              "available": true,
+              "reason": null,
+              "matchedScope": null,
+              "revision": null
+            },
+            "requires": {
+              "auth": "none",
+              "organization": false,
+              "regions": null,
+              "allOf": [],
+              "anyOf": [],
+              "connection": null,
+              "hardware": null,
+              "clientCheck": null
+            }
+          },
+          {
+            "id": "data.signals",
+            "name": {
+              "et": "Signaalid",
+              "en": "Signals",
+              "ru": "Сигналы",
+              "lv": "Signāli",
+              "lt": "Signalai",
+              "fi": "Signaalit"
+            },
+            "localized": {
+              "name": "Signaalid",
+              "reason": null
+            },
+            "available": true,
+            "reasons": [],
+            "flag": {
+              "key": "data.signals",
+              "enabled": true,
+              "available": true,
+              "reason": null,
+              "matchedScope": null,
+              "revision": null
+            },
+            "requires": {
+              "auth": "none",
+              "organization": false,
+              "regions": null,
+              "allOf": [],
+              "anyOf": [],
+              "connection": null,
+              "hardware": null,
+              "clientCheck": null
+            }
+          },
+          {
+            "id": "data.summaries",
+            "name": {
+              "et": "Mitme allika lausevalik",
+              "en": "Multi-source sentence selection",
+              "ru": "Подборка предложений из нескольких источников",
+              "lv": "Teikumu atlase no vairākiem avotiem",
+              "lt": "Sakinių atranka iš kelių šaltinių",
+              "fi": "Lauseiden valinta useista lähteistä"
+            },
+            "localized": {
+              "name": "Mitme allika lausevalik",
+              "reason": null
+            },
+            "available": true,
+            "reasons": [],
+            "flag": {
+              "key": "data.summaries",
+              "enabled": true,
+              "available": true,
+              "reason": null,
+              "matchedScope": null,
+              "revision": null
+            },
+            "requires": {
+              "auth": "none",
+              "organization": false,
+              "regions": null,
+              "allOf": [],
+              "anyOf": [],
+              "connection": null,
+              "hardware": null,
+              "clientCheck": null
+            }
+          },
+          {
+            "id": "data.translations",
+            "name": {
+              "et": "Uudiste masintõlge",
+              "en": "News machine translation",
+              "ru": "Машинный перевод новостей",
+              "lv": "Ziņu mašīntulkošana",
+              "lt": "Naujienų mašininis vertimas",
+              "fi": "Uutisten konekäännös"
+            },
+            "localized": {
+              "name": "Uudiste masintõlge",
+              "reason": null
+            },
+            "available": true,
+            "reasons": [],
+            "flag": {
+              "key": "data.translations",
+              "enabled": true,
+              "available": true,
+              "reason": null,
+              "matchedScope": null,
+              "revision": null
+            },
+            "requires": {
+              "auth": "none",
+              "organization": false,
+              "regions": null,
+              "allOf": [],
+              "anyOf": ["integration.tartunlp-translation", "integration.argos-translation"],
+              "connection": null,
+              "hardware": null,
+              "clientCheck": null
+            }
+          },
+          {
+            "id": "data.transport",
+            "name": {
+              "et": "Transport",
+              "en": "Transport",
+              "ru": "Транспорт",
+              "lv": "Transports",
+              "lt": "Transportas",
+              "fi": "Liikenne"
+            },
+            "localized": {
+              "name": "Transport",
+              "reason": null
+            },
+            "available": true,
+            "reasons": [],
+            "flag": {
+              "key": "data.transport",
+              "enabled": true,
+              "available": true,
+              "reason": null,
+              "matchedScope": null,
+              "revision": null
+            },
+            "requires": {
+              "auth": "none",
+              "organization": false,
+              "regions": ["EE"],
+              "allOf": [],
+              "anyOf": [],
+              "connection": null,
+              "hardware": null,
+              "clientCheck": null
+            }
+          },
+          {
+            "id": "data.weather",
+            "name": {
+              "et": "Ilm",
+              "en": "Weather",
+              "ru": "Погода",
+              "lv": "Laikapstākļi",
+              "lt": "Orai",
+              "fi": "Sää"
+            },
+            "localized": {
+              "name": "Ilm",
+              "reason": null
+            },
+            "available": true,
+            "reasons": [],
+            "flag": {
+              "key": "data.weather",
+              "enabled": true,
+              "available": true,
+              "reason": null,
+              "matchedScope": null,
+              "revision": null
+            },
+            "requires": {
+              "auth": "none",
+              "organization": false,
+              "regions": null,
+              "allOf": [],
+              "anyOf": [],
+              "connection": null,
+              "hardware": null,
+              "clientCheck": null
+            }
+          },
+          {
+            "id": "device.broadcasts",
+            "name": {
+              "et": "Teated ekraanile",
+              "en": "Display broadcasts",
+              "ru": "Объявления на экране",
+              "lv": "Paziņojumi ekrānos",
+              "lt": "Pranešimai ekranuose",
+              "fi": "Näyttötiedotteet"
+            },
+            "localized": {
+              "name": "Teated ekraanile",
+              "reason": null
+            },
+            "available": true,
+            "reasons": [],
+            "flag": {
+              "key": "device.broadcasts",
+              "enabled": true,
+              "available": true,
+              "reason": null,
+              "matchedScope": null,
+              "revision": null
+            },
+            "requires": {
+              "auth": "none",
+              "organization": false,
+              "regions": null,
+              "allOf": [],
+              "anyOf": [],
+              "connection": null,
+              "hardware": null,
+              "clientCheck": null
+            }
+          },
+          {
+            "id": "device.diagnostics",
+            "name": {
+              "et": "Seadme diagnostika",
+              "en": "Device diagnostics",
+              "ru": "Диагностика устройства",
+              "lv": "Ierīces diagnostika",
+              "lt": "Įrenginio diagnostika",
+              "fi": "Laitteen diagnostiikka"
+            },
+            "localized": {
+              "name": "Seadme diagnostika",
+              "reason": null
+            },
+            "available": true,
+            "reasons": [],
+            "flag": {
+              "key": "device.diagnostics",
+              "enabled": true,
+              "available": true,
+              "reason": null,
+              "matchedScope": null,
+              "revision": null
+            },
+            "requires": {
+              "auth": "none",
+              "organization": false,
+              "regions": null,
+              "allOf": [],
+              "anyOf": [],
+              "connection": null,
+              "hardware": null,
+              "clientCheck": null
+            }
+          },
+          {
+            "id": "device.release-notes",
+            "name": {
+              "et": "Muudatusteated seadmes",
+              "en": "Device release notes",
+              "ru": "Заметки об обновлениях на устройстве",
+              "lv": "Ierīces laidiena piezīmes",
+              "lt": "Įrenginio laidos pastabos",
+              "fi": "Laitteen julkaisutiedot"
+            },
+            "localized": {
+              "name": "Muudatusteated seadmes",
+              "reason": null
+            },
+            "available": true,
+            "reasons": [],
+            "flag": {
+              "key": "device.release-notes",
+              "enabled": true,
+              "available": true,
+              "reason": null,
+              "matchedScope": null,
+              "revision": null
+            },
+            "requires": {
+              "auth": "none",
+              "organization": false,
+              "regions": null,
+              "allOf": [],
+              "anyOf": [],
+              "connection": null,
+              "hardware": null,
+              "clientCheck": null
+            }
+          },
+          {
+            "id": "devices.pair",
+            "name": {
+              "et": "Ekraani sidumine",
+              "en": "Pair a display",
+              "ru": "Подключение экрана",
+              "lv": "Ekrāna savienošana",
+              "lt": "Ekrano susiejimas",
+              "fi": "Näytön yhdistäminen"
+            },
+            "localized": {
+              "name": "Ekraani sidumine",
+              "reason": "Logi selle funktsiooni kasutamiseks sisse."
+            },
+            "available": false,
+            "reasons": [
+              {
+                "code": "SIGN_IN_REQUIRED",
+                "message": {
+                  "et": "Logi selle funktsiooni kasutamiseks sisse.",
+                  "en": "Sign in to use this feature.",
+                  "ru": "Войдите, чтобы использовать эту функцию.",
+                  "lv": "Piesakieties, lai izmantotu šo funkciju.",
+                  "lt": "Prisijunkite, kad naudotumėte šią funkciją.",
+                  "fi": "Kirjaudu sisään käyttääksesi tätä toimintoa."
+                },
+                "missing": []
+              }
+            ],
+            "flag": null,
+            "requires": {
+              "auth": "user",
+              "organization": false,
+              "regions": null,
+              "allOf": [],
+              "anyOf": [],
+              "connection": null,
+              "hardware": null,
+              "clientCheck": null
+            }
+          },
+          {
+            "id": "hardware.backlight",
+            "name": {
+              "et": "Ekraani taustvalgus",
+              "en": "Display backlight",
+              "ru": "Подсветка экрана",
+              "lv": "Ekrāna fona apgaismojums",
+              "lt": "Ekrano apšvietimas",
+              "fi": "Näytön taustavalo"
+            },
+            "localized": {
+              "name": "Ekraani taustvalgus",
+              "reason": "Vali oma ekraan või kasuta seadme ühendust."
+            },
+            "available": false,
+            "reasons": [
+              {
+                "code": "DEVICE_REQUIRED",
+                "message": {
+                  "et": "Vali oma ekraan või kasuta seadme ühendust.",
+                  "en": "Select your display or use a device connection.",
+                  "ru": "Выберите свой экран или подключитесь с устройства.",
+                  "lv": "Izvēlieties savu ekrānu vai izmantojiet ierīces savienojumu.",
+                  "lt": "Pasirinkite savo ekraną arba naudokite įrenginio ryšį.",
+                  "fi": "Valitse oma näyttö tai käytä laitteen yhteyttä."
+                },
+                "missing": []
+              },
+              {
+                "code": "HARDWARE_UNKNOWN",
+                "message": {
+                  "et": "Seade pole selle riistvara tuge teatanud.",
+                  "en": "The device has not reported support for this hardware.",
+                  "ru": "Устройство не сообщило о поддержке этого оборудования.",
+                  "lv": "Ierīce nav ziņojusi par šīs aparatūras atbalstu.",
+                  "lt": "Įrenginys nepranešė apie šios aparatinės įrangos palaikymą.",
+                  "fi": "Laite ei ole ilmoittanut tämän laitteiston tuesta."
+                },
+                "missing": ["backlight"]
+              }
+            ],
+            "flag": null,
+            "requires": {
+              "auth": "device",
+              "organization": false,
+              "regions": null,
+              "allOf": [],
+              "anyOf": [],
+              "connection": null,
+              "hardware": "backlight",
+              "clientCheck": null
+            }
+          },
+          {
+            "id": "hardware.touch",
+            "name": {
+              "et": "Puuteekraan",
+              "en": "Touchscreen",
+              "ru": "Сенсорный экран",
+              "lv": "Skārienekrāns",
+              "lt": "Jutiklinis ekranas",
+              "fi": "Kosketusnäyttö"
+            },
+            "localized": {
+              "name": "Puuteekraan",
+              "reason": "Vali oma ekraan või kasuta seadme ühendust."
+            },
+            "available": false,
+            "reasons": [
+              {
+                "code": "DEVICE_REQUIRED",
+                "message": {
+                  "et": "Vali oma ekraan või kasuta seadme ühendust.",
+                  "en": "Select your display or use a device connection.",
+                  "ru": "Выберите свой экран или подключитесь с устройства.",
+                  "lv": "Izvēlieties savu ekrānu vai izmantojiet ierīces savienojumu.",
+                  "lt": "Pasirinkite savo ekraną arba naudokite įrenginio ryšį.",
+                  "fi": "Valitse oma näyttö tai käytä laitteen yhteyttä."
+                },
+                "missing": []
+              },
+              {
+                "code": "HARDWARE_UNKNOWN",
+                "message": {
+                  "et": "Seade pole selle riistvara tuge teatanud.",
+                  "en": "The device has not reported support for this hardware.",
+                  "ru": "Устройство не сообщило о поддержке этого оборудования.",
+                  "lv": "Ierīce nav ziņojusi par šīs aparatūras atbalstu.",
+                  "lt": "Įrenginys nepranešė apie šios aparatinės įrangos palaikymą.",
+                  "fi": "Laite ei ole ilmoittanut tämän laitteiston tuesta."
+                },
+                "missing": ["touch"]
+              }
+            ],
+            "flag": null,
+            "requires": {
+              "auth": "device",
+              "organization": false,
+              "regions": null,
+              "allOf": [],
+              "anyOf": [],
+              "connection": null,
+              "hardware": "touch",
+              "clientCheck": null
+            }
+          },
+          {
+            "id": "home.automations",
+            "name": {
+              "et": "Kodu automaatika",
+              "en": "Home automations",
+              "ru": "Домашняя автоматизация",
+              "lv": "Mājas automatizācija",
+              "lt": "Namų automatizavimas",
+              "fi": "Kotiautomaatio"
+            },
+            "localized": {
+              "name": "Kodu automaatika",
+              "reason": "Logi selle funktsiooni kasutamiseks sisse."
+            },
+            "available": false,
+            "reasons": [
+              {
+                "code": "SIGN_IN_REQUIRED",
+                "message": {
+                  "et": "Logi selle funktsiooni kasutamiseks sisse.",
+                  "en": "Sign in to use this feature.",
+                  "ru": "Войдите, чтобы использовать эту функцию.",
+                  "lv": "Piesakieties, lai izmantotu šo funkciju.",
+                  "lt": "Prisijunkite, kad naudotumėte šią funkciją.",
+                  "fi": "Kirjaudu sisään käyttääksesi tätä toimintoa."
+                },
+                "missing": []
+              },
+              {
+                "code": "CONNECTION_REQUIRED",
+                "message": {
+                  "et": "Ühenda automaatikaks valmis nutikodu.",
+                  "en": "Connect a smart home that is ready for automations.",
+                  "ru": "Подключите умный дом, готовый к автоматизации.",
+                  "lv": "Pievienojiet viedo māju, kas ir gatava automatizācijai.",
+                  "lt": "Prijunkite automatizavimui paruoštus išmaniuosius namus.",
+                  "fi": "Yhdistä automaatioon valmis älykoti."
+                },
+                "missing": []
+              }
+            ],
+            "flag": null,
+            "requires": {
+              "auth": "user",
+              "organization": false,
+              "regions": null,
+              "allOf": ["integration.smart-home"],
+              "anyOf": [],
+              "connection": "home",
+              "hardware": null,
+              "clientCheck": null
+            }
+          },
+          {
+            "id": "household",
+            "name": {
+              "et": "Leibkond",
+              "en": "Household",
+              "ru": "Домохозяйство",
+              "lv": "Mājsaimniecība",
+              "lt": "Namų ūkis",
+              "fi": "Kotitalous"
+            },
+            "localized": {
+              "name": "Leibkond",
+              "reason": "Logi selle funktsiooni kasutamiseks sisse."
+            },
+            "available": false,
+            "reasons": [
+              {
+                "code": "SIGN_IN_REQUIRED",
+                "message": {
+                  "et": "Logi selle funktsiooni kasutamiseks sisse.",
+                  "en": "Sign in to use this feature.",
+                  "ru": "Войдите, чтобы использовать эту функцию.",
+                  "lv": "Piesakieties, lai izmantotu šo funkciju.",
+                  "lt": "Prisijunkite, kad naudotumėte šią funkciją.",
+                  "fi": "Kirjaudu sisään käyttääksesi tätä toimintoa."
+                },
+                "missing": []
+              }
+            ],
+            "flag": null,
+            "requires": {
+              "auth": "user",
+              "organization": false,
+              "regions": null,
+              "allOf": [],
+              "anyOf": [],
+              "connection": null,
+              "hardware": null,
+              "clientCheck": null
+            }
+          },
+          {
+            "id": "integration.ais",
+            "name": {
+              "et": "Laevaliiklus",
+              "en": "Ship traffic",
+              "ru": "Движение судов",
+              "lv": "Kuģu satiksme",
+              "lt": "Laivų eismas",
+              "fi": "Laivaliikenne"
+            },
+            "localized": {
+              "name": "Laevaliiklus",
+              "reason": null
+            },
+            "available": true,
+            "reasons": [],
+            "flag": {
+              "key": "integration.ais",
+              "enabled": true,
+              "available": true,
+              "reason": null,
+              "matchedScope": null,
+              "revision": null
+            },
+            "requires": {
+              "auth": "none",
+              "organization": false,
+              "regions": null,
+              "allOf": [],
+              "anyOf": [],
+              "connection": null,
+              "hardware": null,
+              "clientCheck": null
+            }
+          },
+          {
+            "id": "integration.alpha-vantage",
+            "name": {
+              "et": "Alpha Vantage",
+              "en": "Alpha Vantage",
+              "ru": "Alpha Vantage",
+              "lv": "Alpha Vantage",
+              "lt": "Alpha Vantage",
+              "fi": "Alpha Vantage"
+            },
+            "localized": {
+              "name": "Alpha Vantage",
+              "reason": null
+            },
+            "available": true,
+            "reasons": [],
+            "flag": {
+              "key": "integration.alpha-vantage",
+              "enabled": true,
+              "available": true,
+              "reason": null,
+              "matchedScope": null,
+              "revision": null
+            },
+            "requires": {
+              "auth": "none",
+              "organization": false,
+              "regions": null,
+              "allOf": [],
+              "anyOf": [],
+              "connection": null,
+              "hardware": null,
+              "clientCheck": null
+            }
+          },
+          {
+            "id": "integration.argos-translation",
+            "name": {
+              "et": "Kohalik Argose tõlge",
+              "en": "Local Argos translation",
+              "ru": "Локальный перевод Argos",
+              "lv": "Vietējā Argos tulkošana",
+              "lt": "Vietinis Argos vertimas",
+              "fi": "Paikallinen Argos-käännös"
+            },
+            "localized": {
+              "name": "Kohalik Argose tõlge",
+              "reason": null
+            },
+            "available": true,
+            "reasons": [],
+            "flag": {
+              "key": "integration.argos-translation",
+              "enabled": true,
+              "available": true,
+              "reason": null,
+              "matchedScope": null,
+              "revision": null
+            },
+            "requires": {
+              "auth": "none",
+              "organization": false,
+              "regions": null,
+              "allOf": [],
+              "anyOf": [],
+              "connection": null,
+              "hardware": null,
+              "clientCheck": null
+            }
+          },
+          {
+            "id": "integration.email",
+            "name": {
+              "et": "E-post",
+              "en": "Email",
+              "ru": "Электронная почта",
+              "lv": "E-pasts",
+              "lt": "El. paštas",
+              "fi": "Sähköposti"
+            },
+            "localized": {
+              "name": "E-post",
+              "reason": null
+            },
+            "available": true,
+            "reasons": [],
+            "flag": {
+              "key": "integration.email",
+              "enabled": true,
+              "available": true,
+              "reason": null,
+              "matchedScope": null,
+              "revision": null
+            },
+            "requires": {
+              "auth": "none",
+              "organization": false,
+              "regions": null,
+              "allOf": [],
+              "anyOf": [],
+              "connection": null,
+              "hardware": null,
+              "clientCheck": null
+            }
+          },
+          {
+            "id": "integration.entsoe",
+            "name": {
+              "et": "ENTSO-E",
+              "en": "ENTSO-E",
+              "ru": "ENTSO-E",
+              "lv": "ENTSO-E",
+              "lt": "ENTSO-E",
+              "fi": "ENTSO-E"
+            },
+            "localized": {
+              "name": "ENTSO-E",
+              "reason": null
+            },
+            "available": true,
+            "reasons": [],
+            "flag": {
+              "key": "integration.entsoe",
+              "enabled": true,
+              "available": true,
+              "reason": null,
+              "matchedScope": null,
+              "revision": null
+            },
+            "requires": {
+              "auth": "none",
+              "organization": false,
+              "regions": null,
+              "allOf": [],
+              "anyOf": [],
+              "connection": null,
+              "hardware": null,
+              "clientCheck": null
+            }
+          },
+          {
+            "id": "integration.fingrid",
+            "name": {
+              "et": "Fingrid",
+              "en": "Fingrid",
+              "ru": "Fingrid",
+              "lv": "Fingrid",
+              "lt": "Fingrid",
+              "fi": "Fingrid"
+            },
+            "localized": {
+              "name": "Fingrid",
+              "reason": null
+            },
+            "available": true,
+            "reasons": [],
+            "flag": {
+              "key": "integration.fingrid",
+              "enabled": true,
+              "available": true,
+              "reason": null,
+              "matchedScope": null,
+              "revision": null
+            },
+            "requires": {
+              "auth": "none",
+              "organization": false,
+              "regions": null,
+              "allOf": [],
+              "anyOf": [],
+              "connection": null,
+              "hardware": null,
+              "clientCheck": null
+            }
+          },
+          {
+            "id": "integration.finnhub",
+            "name": {
+              "et": "Finnhub",
+              "en": "Finnhub",
+              "ru": "Finnhub",
+              "lv": "Finnhub",
+              "lt": "Finnhub",
+              "fi": "Finnhub"
+            },
+            "localized": {
+              "name": "Finnhub",
+              "reason": null
+            },
+            "available": true,
+            "reasons": [],
+            "flag": {
+              "key": "integration.finnhub",
+              "enabled": true,
+              "available": true,
+              "reason": null,
+              "matchedScope": null,
+              "revision": null
+            },
+            "requires": {
+              "auth": "none",
+              "organization": false,
+              "regions": null,
+              "allOf": [],
+              "anyOf": [],
+              "connection": null,
+              "hardware": null,
+              "clientCheck": null
+            }
+          },
+          {
+            "id": "integration.firms",
+            "name": {
+              "et": "NASA FIRMS",
+              "en": "NASA FIRMS",
+              "ru": "NASA FIRMS",
+              "lv": "NASA FIRMS",
+              "lt": "NASA FIRMS",
+              "fi": "NASA FIRMS"
+            },
+            "localized": {
+              "name": "NASA FIRMS",
+              "reason": null
+            },
+            "available": true,
+            "reasons": [],
+            "flag": {
+              "key": "integration.firms",
+              "enabled": true,
+              "available": true,
+              "reason": null,
+              "matchedScope": null,
+              "revision": null
+            },
+            "requires": {
+              "auth": "none",
+              "organization": false,
+              "regions": null,
+              "allOf": [],
+              "anyOf": [],
+              "connection": null,
+              "hardware": null,
+              "clientCheck": null
+            }
+          },
+          {
+            "id": "integration.forecast",
+            "name": {
+              "et": "Elektrihinna prognoos",
+              "en": "Electricity forecast",
+              "ru": "Прогноз цены электроэнергии",
+              "lv": "Elektroenerģijas cenas prognoze",
+              "lt": "Elektros kainos prognozė",
+              "fi": "Sähkön hintaennuste"
+            },
+            "localized": {
+              "name": "Elektrihinna prognoos",
+              "reason": null
+            },
+            "available": true,
+            "reasons": [],
+            "flag": {
+              "key": "integration.forecast",
+              "enabled": true,
+              "available": true,
+              "reason": null,
+              "matchedScope": null,
+              "revision": null
+            },
+            "requires": {
+              "auth": "none",
+              "organization": false,
+              "regions": ["EE"],
+              "allOf": [],
+              "anyOf": [],
+              "connection": null,
+              "hardware": null,
+              "clientCheck": null
+            }
+          },
+          {
+            "id": "integration.google-calendar",
+            "name": {
+              "et": "Google'i kalender",
+              "en": "Google Calendar",
+              "ru": "Google Календарь",
+              "lv": "Google Calendar",
+              "lt": "Google Calendar",
+              "fi": "Google Calendar"
+            },
+            "localized": {
+              "name": "Google'i kalender",
+              "reason": null
+            },
+            "available": true,
+            "reasons": [],
+            "flag": {
+              "key": "integration.google-calendar",
+              "enabled": true,
+              "available": true,
+              "reason": null,
+              "matchedScope": null,
+              "revision": null
+            },
+            "requires": {
+              "auth": "none",
+              "organization": false,
+              "regions": null,
+              "allOf": [],
+              "anyOf": [],
+              "connection": null,
+              "hardware": null,
+              "clientCheck": null
+            }
+          },
+          {
+            "id": "integration.ics",
+            "name": {
+              "et": "iCali kalender",
+              "en": "iCal calendar",
+              "ru": "Календарь iCal",
+              "lv": "iCal kalendārs",
+              "lt": "iCal kalendorius",
+              "fi": "iCal-kalenteri"
+            },
+            "localized": {
+              "name": "iCali kalender",
+              "reason": null
+            },
+            "available": true,
+            "reasons": [],
+            "flag": {
+              "key": "integration.ics",
+              "enabled": true,
+              "available": true,
+              "reason": null,
+              "matchedScope": null,
+              "revision": null
+            },
+            "requires": {
+              "auth": "none",
+              "organization": false,
+              "regions": null,
+              "allOf": [],
+              "anyOf": [],
+              "connection": null,
+              "hardware": null,
+              "clientCheck": null
+            }
+          },
+          {
+            "id": "integration.official-feeds",
+            "name": {
+              "et": "Ametiasutuste uudistevood",
+              "en": "Official publisher feeds",
+              "ru": "Новостные ленты госучреждений",
+              "lv": "Oficiālo izdevēju plūsmas",
+              "lt": "Oficialių leidėjų srautai",
+              "fi": "Virallisten julkaisijoiden syötteet"
+            },
+            "localized": {
+              "name": "Ametiasutuste uudistevood",
+              "reason": null
+            },
+            "available": true,
+            "reasons": [],
+            "flag": {
+              "key": "integration.official-feeds",
+              "enabled": true,
+              "available": true,
+              "reason": null,
+              "matchedScope": null,
+              "revision": null
+            },
+            "requires": {
+              "auth": "none",
+              "organization": false,
+              "regions": null,
+              "allOf": [],
+              "anyOf": [],
+              "connection": null,
+              "hardware": null,
+              "clientCheck": null
+            }
+          },
+          {
+            "id": "integration.opensky",
+            "name": {
+              "et": "Lennuliiklus",
+              "en": "Flight traffic",
+              "ru": "Воздушное движение",
+              "lv": "Gaisa satiksme",
+              "lt": "Oro eismas",
+              "fi": "Lentoliikenne"
+            },
+            "localized": {
+              "name": "Lennuliiklus",
+              "reason": null
+            },
+            "available": true,
+            "reasons": [],
+            "flag": {
+              "key": "integration.opensky",
+              "enabled": true,
+              "available": true,
+              "reason": null,
+              "matchedScope": null,
+              "revision": null
+            },
+            "requires": {
+              "auth": "none",
+              "organization": false,
+              "regions": null,
+              "allOf": [],
+              "anyOf": [],
+              "connection": null,
+              "hardware": null,
+              "clientCheck": null
+            }
+          },
+          {
+            "id": "integration.outlook-calendar",
+            "name": {
+              "et": "Outlooki kalender",
+              "en": "Outlook Calendar",
+              "ru": "Календарь Outlook",
+              "lv": "Outlook Calendar",
+              "lt": "Outlook Calendar",
+              "fi": "Outlook Calendar"
+            },
+            "localized": {
+              "name": "Outlooki kalender",
+              "reason": null
+            },
+            "available": true,
+            "reasons": [],
+            "flag": {
+              "key": "integration.outlook-calendar",
+              "enabled": true,
+              "available": true,
+              "reason": null,
+              "matchedScope": null,
+              "revision": null
+            },
+            "requires": {
+              "auth": "none",
+              "organization": false,
+              "regions": null,
+              "allOf": [],
+              "anyOf": [],
+              "connection": null,
+              "hardware": null,
+              "clientCheck": null
+            }
+          },
+          {
+            "id": "integration.smart-home",
+            "name": {
+              "et": "Tark kodu",
+              "en": "Smart home",
+              "ru": "Умный дом",
+              "lv": "Viedā māja",
+              "lt": "Išmanieji namai",
+              "fi": "Älykoti"
+            },
+            "localized": {
+              "name": "Tark kodu",
+              "reason": null
+            },
+            "available": true,
+            "reasons": [],
+            "flag": {
+              "key": "integration.smart-home",
+              "enabled": true,
+              "available": true,
+              "reason": null,
+              "matchedScope": null,
+              "revision": null
+            },
+            "requires": {
+              "auth": "none",
+              "organization": false,
+              "regions": null,
+              "allOf": [],
+              "anyOf": [],
+              "connection": null,
+              "hardware": null,
+              "clientCheck": null
+            }
+          },
+          {
+            "id": "integration.tartunlp-translation",
+            "name": {
+              "et": "TartuNLP tõlge",
+              "en": "TartuNLP translation",
+              "ru": "Перевод TartuNLP",
+              "lv": "TartuNLP tulkošana",
+              "lt": "TartuNLP vertimas",
+              "fi": "TartuNLP-käännös"
+            },
+            "localized": {
+              "name": "TartuNLP tõlge",
+              "reason": null
+            },
+            "available": true,
+            "reasons": [],
+            "flag": {
+              "key": "integration.tartunlp-translation",
+              "enabled": true,
+              "available": true,
+              "reason": null,
+              "matchedScope": null,
+              "revision": null
+            },
+            "requires": {
+              "auth": "none",
+              "organization": false,
+              "regions": null,
+              "allOf": [],
+              "anyOf": [],
+              "connection": null,
+              "hardware": null,
+              "clientCheck": null
+            }
+          },
+          {
+            "id": "integration.tartunlp-tts",
+            "name": {
+              "et": "TartuNLP sünteeskõne",
+              "en": "TartuNLP synthetic speech",
+              "ru": "Синтез речи TartuNLP",
+              "lv": "TartuNLP runas sintēze",
+              "lt": "TartuNLP kalbos sintezavimas",
+              "fi": "TartuNLP-puhesynteesi"
+            },
+            "localized": {
+              "name": "TartuNLP sünteeskõne",
+              "reason": null
+            },
+            "available": true,
+            "reasons": [],
+            "flag": {
+              "key": "integration.tartunlp-tts",
+              "enabled": true,
+              "available": true,
+              "reason": null,
+              "matchedScope": null,
+              "revision": null
+            },
+            "requires": {
+              "auth": "none",
+              "organization": false,
+              "regions": null,
+              "allOf": [],
+              "anyOf": [],
+              "connection": null,
+              "hardware": null,
+              "clientCheck": null
+            }
+          },
+          {
+            "id": "integration.twelve-data",
+            "name": {
+              "et": "Twelve Data",
+              "en": "Twelve Data",
+              "ru": "Twelve Data",
+              "lv": "Twelve Data",
+              "lt": "Twelve Data",
+              "fi": "Twelve Data"
+            },
+            "localized": {
+              "name": "Twelve Data",
+              "reason": null
+            },
+            "available": true,
+            "reasons": [],
+            "flag": {
+              "key": "integration.twelve-data",
+              "enabled": true,
+              "available": true,
+              "reason": null,
+              "matchedScope": null,
+              "revision": null
+            },
+            "requires": {
+              "auth": "none",
+              "organization": false,
+              "regions": null,
+              "allOf": [],
+              "anyOf": [],
+              "connection": null,
+              "hardware": null,
+              "clientCheck": null
+            }
+          },
+          {
+            "id": "integration.web-push",
+            "name": {
+              "et": "Tõuketeated",
+              "en": "Web Push",
+              "ru": "Push-уведомления",
+              "lv": "Web Push",
+              "lt": "Web Push",
+              "fi": "Web Push"
+            },
+            "localized": {
+              "name": "Tõuketeated",
+              "reason": null
+            },
+            "available": true,
+            "reasons": [],
+            "flag": {
+              "key": "integration.web-push",
+              "enabled": true,
+              "available": true,
+              "reason": null,
+              "matchedScope": null,
+              "revision": null
+            },
+            "requires": {
+              "auth": "none",
+              "organization": false,
+              "regions": null,
+              "allOf": [],
+              "anyOf": [],
+              "connection": null,
+              "hardware": null,
+              "clientCheck": null
+            }
+          },
+          {
+            "id": "layer.cables",
+            "name": {
+              "et": "Kaablid ja torud",
+              "en": "Cables and pipelines",
+              "ru": "Кабели и трубопроводы",
+              "lv": "Kabeļi un cauruļvadi",
+              "lt": "Kabeliai ir vamzdynai",
+              "fi": "Kaapelit ja putkilinjat"
+            },
+            "localized": {
+              "name": "Kaablid ja torud",
+              "reason": null
+            },
+            "available": true,
+            "reasons": [],
+            "flag": {
+              "key": "layer.cables",
+              "enabled": true,
+              "available": true,
+              "reason": null,
+              "matchedScope": null,
+              "revision": null
+            },
+            "requires": {
+              "auth": "none",
+              "organization": false,
+              "regions": null,
+              "allOf": [],
+              "anyOf": [],
+              "connection": null,
+              "hardware": null,
+              "clientCheck": null
+            }
+          },
+          {
+            "id": "layer.conflict",
+            "name": {
+              "et": "Konfliktide kajastus",
+              "en": "Conflict coverage",
+              "ru": "Освещение конфликтов",
+              "lv": "Konfliktu atspoguļojums",
+              "lt": "Konfliktų nušvietimas",
+              "fi": "Konfliktien uutisointi"
+            },
+            "localized": {
+              "name": "Konfliktide kajastus",
+              "reason": null
+            },
+            "available": true,
+            "reasons": [],
+            "flag": {
+              "key": "layer.conflict",
+              "enabled": true,
+              "available": true,
+              "reason": null,
+              "matchedScope": null,
+              "revision": null
+            },
+            "requires": {
+              "auth": "none",
+              "organization": false,
+              "regions": null,
+              "allOf": [],
+              "anyOf": [],
+              "connection": null,
+              "hardware": null,
+              "clientCheck": null
+            }
+          },
+          {
+            "id": "layer.disasters",
+            "name": {
+              "et": "Katastroofid",
+              "en": "Disasters",
+              "ru": "Катастрофы",
+              "lv": "Katastrofas",
+              "lt": "Nelaimės",
+              "fi": "Katastrofit"
+            },
+            "localized": {
+              "name": "Katastroofid",
+              "reason": null
+            },
+            "available": true,
+            "reasons": [],
+            "flag": {
+              "key": "layer.disasters",
+              "enabled": true,
+              "available": true,
+              "reason": null,
+              "matchedScope": null,
+              "revision": null
+            },
+            "requires": {
+              "auth": "none",
+              "organization": false,
+              "regions": null,
+              "allOf": [],
+              "anyOf": [],
+              "connection": null,
+              "hardware": null,
+              "clientCheck": null
+            }
+          },
+          {
+            "id": "layer.earthquakes",
+            "name": {
+              "et": "Maavärinad",
+              "en": "Earthquakes",
+              "ru": "Землетрясения",
+              "lv": "Zemestrīces",
+              "lt": "Žemės drebėjimai",
+              "fi": "Maanjäristykset"
+            },
+            "localized": {
+              "name": "Maavärinad",
+              "reason": null
+            },
+            "available": true,
+            "reasons": [],
+            "flag": {
+              "key": "layer.earthquakes",
+              "enabled": true,
+              "available": true,
+              "reason": null,
+              "matchedScope": null,
+              "revision": null
+            },
+            "requires": {
+              "auth": "none",
+              "organization": false,
+              "regions": null,
+              "allOf": [],
+              "anyOf": [],
+              "connection": null,
+              "hardware": null,
+              "clientCheck": null
+            }
+          },
+          {
+            "id": "layer.energy",
+            "name": {
+              "et": "Energiataristu",
+              "en": "Energy infrastructure",
+              "ru": "Энергетическая инфраструктура",
+              "lv": "Enerģētikas infrastruktūra",
+              "lt": "Energetikos infrastruktūra",
+              "fi": "Energiainfrastruktuuri"
+            },
+            "localized": {
+              "name": "Energiataristu",
+              "reason": null
+            },
+            "available": true,
+            "reasons": [],
+            "flag": {
+              "key": "layer.energy",
+              "enabled": true,
+              "available": true,
+              "reason": null,
+              "matchedScope": null,
+              "revision": null
+            },
+            "requires": {
+              "auth": "none",
+              "organization": false,
+              "regions": null,
+              "allOf": [],
+              "anyOf": [],
+              "connection": null,
+              "hardware": null,
+              "clientCheck": null
+            }
+          },
+          {
+            "id": "layer.flights",
+            "name": {
+              "et": "Lennud",
+              "en": "Flights",
+              "ru": "Самолеты",
+              "lv": "Lidojumi",
+              "lt": "Skrydžiai",
+              "fi": "Lennot"
+            },
+            "localized": {
+              "name": "Lennud",
+              "reason": null
+            },
+            "available": true,
+            "reasons": [],
+            "flag": {
+              "key": "layer.flights",
+              "enabled": true,
+              "available": true,
+              "reason": null,
+              "matchedScope": null,
+              "revision": null
+            },
+            "requires": {
+              "auth": "none",
+              "organization": false,
+              "regions": null,
+              "allOf": ["integration.opensky"],
+              "anyOf": [],
+              "connection": null,
+              "hardware": null,
+              "clientCheck": null
+            }
+          },
+          {
+            "id": "layer.natural",
+            "name": {
+              "et": "Loodussündmused",
+              "en": "Natural events",
+              "ru": "Природные события",
+              "lv": "Dabas notikumi",
+              "lt": "Gamtos įvykiai",
+              "fi": "Luonnontapahtumat"
+            },
+            "localized": {
+              "name": "Loodussündmused",
+              "reason": null
+            },
+            "available": true,
+            "reasons": [],
+            "flag": {
+              "key": "layer.natural",
+              "enabled": true,
+              "available": true,
+              "reason": null,
+              "matchedScope": null,
+              "revision": null
+            },
+            "requires": {
+              "auth": "none",
+              "organization": false,
+              "regions": null,
+              "allOf": [],
+              "anyOf": [],
+              "connection": null,
+              "hardware": null,
+              "clientCheck": null
+            }
+          },
+          {
+            "id": "layer.news-events",
+            "name": {
+              "et": "Uudissündmused",
+              "en": "News events",
+              "ru": "Новостные события",
+              "lv": "Ziņu notikumi",
+              "lt": "Naujienų įvykiai",
+              "fi": "Uutistapahtumat"
+            },
+            "localized": {
+              "name": "Uudissündmused",
+              "reason": null
+            },
+            "available": true,
+            "reasons": [],
+            "flag": {
+              "key": "layer.news-events",
+              "enabled": true,
+              "available": true,
+              "reason": null,
+              "matchedScope": null,
+              "revision": null
+            },
+            "requires": {
+              "auth": "none",
+              "organization": false,
+              "regions": null,
+              "allOf": [],
+              "anyOf": [],
+              "connection": null,
+              "hardware": null,
+              "clientCheck": null
+            }
+          },
+          {
+            "id": "layer.ships",
+            "name": {
+              "et": "Laevad",
+              "en": "Ships",
+              "ru": "Суда",
+              "lv": "Kuģi",
+              "lt": "Laivai",
+              "fi": "Laivat"
+            },
+            "localized": {
+              "name": "Laevad",
+              "reason": null
+            },
+            "available": true,
+            "reasons": [],
+            "flag": {
+              "key": "layer.ships",
+              "enabled": true,
+              "available": true,
+              "reason": null,
+              "matchedScope": null,
+              "revision": null
+            },
+            "requires": {
+              "auth": "none",
+              "organization": false,
+              "regions": null,
+              "allOf": ["integration.ais"],
+              "anyOf": [],
+              "connection": null,
+              "hardware": null,
+              "clientCheck": null
+            }
+          },
+          {
+            "id": "layer.weather-alerts",
+            "name": {
+              "et": "Ilmahoiatused",
+              "en": "Weather warnings",
+              "ru": "Предупреждения о погоде",
+              "lv": "Laikapstākļu brīdinājumi",
+              "lt": "Orų perspėjimai",
+              "fi": "Säävaroitukset"
+            },
+            "localized": {
+              "name": "Ilmahoiatused",
+              "reason": null
+            },
+            "available": true,
+            "reasons": [],
+            "flag": {
+              "key": "layer.weather-alerts",
+              "enabled": true,
+              "available": true,
+              "reason": null,
+              "matchedScope": null,
+              "revision": null
+            },
+            "requires": {
+              "auth": "none",
+              "organization": false,
+              "regions": null,
+              "allOf": [],
+              "anyOf": [],
+              "connection": null,
+              "hardware": null,
+              "clientCheck": null
+            }
+          },
+          {
+            "id": "layer.wildfires",
+            "name": {
+              "et": "Metsatulekahjud",
+              "en": "Wildfires",
+              "ru": "Лесные пожары",
+              "lv": "Meža ugunsgrēki",
+              "lt": "Miškų gaisrai",
+              "fi": "Maastopalot"
+            },
+            "localized": {
+              "name": "Metsatulekahjud",
+              "reason": null
+            },
+            "available": true,
+            "reasons": [],
+            "flag": {
+              "key": "layer.wildfires",
+              "enabled": true,
+              "available": true,
+              "reason": null,
+              "matchedScope": null,
+              "revision": null
+            },
+            "requires": {
+              "auth": "none",
+              "organization": false,
+              "regions": null,
+              "allOf": ["integration.firms"],
+              "anyOf": [],
+              "connection": null,
+              "hardware": null,
+              "clientCheck": null
+            }
+          },
+          {
+            "id": "loan",
+            "name": {
+              "et": "Kodulaen",
+              "en": "Home loan",
+              "ru": "Ипотека",
+              "lv": "Mājokļa kredīts",
+              "lt": "Būsto paskola",
+              "fi": "Asuntolaina"
+            },
+            "localized": {
+              "name": "Kodulaen",
+              "reason": "Selle funktsiooni serveritugi pole veel valmis."
+            },
+            "available": false,
+            "reasons": [
+              {
+                "code": "NOT_IMPLEMENTED",
+                "message": {
+                  "et": "Selle funktsiooni serveritugi pole veel valmis.",
+                  "en": "Backend support for this feature is not implemented yet.",
+                  "ru": "Серверная поддержка этой функции ещё не реализована.",
+                  "lv": "Šīs funkcijas servera atbalsts vēl nav izstrādāts.",
+                  "lt": "Šios funkcijos serverio palaikymas dar neįgyvendintas.",
+                  "fi": "Tämän toiminnon palvelintukea ei ole vielä toteutettu."
+                },
+                "missing": []
+              },
+              {
+                "code": "SIGN_IN_REQUIRED",
+                "message": {
+                  "et": "Logi selle funktsiooni kasutamiseks sisse.",
+                  "en": "Sign in to use this feature.",
+                  "ru": "Войдите, чтобы использовать эту функцию.",
+                  "lv": "Piesakieties, lai izmantotu šo funkciju.",
+                  "lt": "Prisijunkite, kad naudotumėte šią funkciją.",
+                  "fi": "Kirjaudu sisään käyttääksesi tätä toimintoa."
+                },
+                "missing": []
+              }
+            ],
+            "flag": null,
+            "requires": {
+              "auth": "user",
+              "organization": false,
+              "regions": null,
+              "allOf": [],
+              "anyOf": [],
+              "connection": null,
+              "hardware": null,
+              "clientCheck": null
+            }
+          },
+          {
+            "id": "markets.global",
+            "name": {
+              "et": "Üleilmsed börsihinnad",
+              "en": "Global market quotes",
+              "ru": "Мировые биржевые котировки",
+              "lv": "Pasaules tirgus kotācijas",
+              "lt": "Pasaulio rinkų kotiruotės",
+              "fi": "Maailman markkinanoteeraukset"
+            },
+            "localized": {
+              "name": "Üleilmsed börsihinnad",
+              "reason": null
+            },
+            "available": true,
+            "reasons": [],
+            "flag": null,
+            "requires": {
+              "auth": "none",
+              "organization": false,
+              "regions": null,
+              "allOf": ["data.markets"],
+              "anyOf": ["integration.finnhub", "integration.alpha-vantage"],
+              "connection": null,
+              "hardware": null,
+              "clientCheck": null
+            }
+          },
+          {
+            "id": "narration.browser-fallback",
+            "name": {
+              "et": "Brauseri kõnesüntees",
+              "en": "Browser speech fallback",
+              "ru": "Резервная озвучка в браузере",
+              "lv": "Pārlūka runas sintēzes rezerve",
+              "lt": "Atsarginis naršyklės kalbos sintezavimas",
+              "fi": "Selaimen puhesynteesin varatoiminto"
+            },
+            "localized": {
+              "name": "Brauseri kõnesüntees",
+              "reason": null
+            },
+            "available": true,
+            "reasons": [],
+            "flag": {
+              "key": "narration.browser-fallback",
+              "enabled": true,
+              "available": true,
+              "reason": null,
+              "matchedScope": null,
+              "revision": null
+            },
+            "requires": {
+              "auth": "none",
+              "organization": false,
+              "regions": null,
+              "allOf": [],
+              "anyOf": [],
+              "connection": null,
+              "hardware": null,
+              "clientCheck": "speechSynthesis"
+            }
+          },
+          {
+            "id": "organization.management",
+            "name": {
+              "et": "Organisatsiooni haldus",
+              "en": "Organization management",
+              "ru": "Управление организацией",
+              "lv": "Organizācijas pārvaldība",
+              "lt": "Organizacijos valdymas",
+              "fi": "Organisaation hallinta"
+            },
+            "localized": {
+              "name": "Organisatsiooni haldus",
+              "reason": "Selle funktsiooni serveritugi pole veel valmis."
+            },
+            "available": false,
+            "reasons": [
+              {
+                "code": "NOT_IMPLEMENTED",
+                "message": {
+                  "et": "Selle funktsiooni serveritugi pole veel valmis.",
+                  "en": "Backend support for this feature is not implemented yet.",
+                  "ru": "Серверная поддержка этой функции ещё не реализована.",
+                  "lv": "Šīs funkcijas servera atbalsts vēl nav izstrādāts.",
+                  "lt": "Šios funkcijos serverio palaikymas dar neįgyvendintas.",
+                  "fi": "Tämän toiminnon palvelintukea ei ole vielä toteutettu."
+                },
+                "missing": []
+              },
+              {
+                "code": "SIGN_IN_REQUIRED",
+                "message": {
+                  "et": "Logi selle funktsiooni kasutamiseks sisse.",
+                  "en": "Sign in to use this feature.",
+                  "ru": "Войдите, чтобы использовать эту функцию.",
+                  "lv": "Piesakieties, lai izmantotu šo funkciju.",
+                  "lt": "Prisijunkite, kad naudotumėte šią funkciją.",
+                  "fi": "Kirjaudu sisään käyttääksesi tätä toimintoa."
+                },
+                "missing": []
+              },
+              {
+                "code": "ORGANIZATION_REQUIRED",
+                "message": {
+                  "et": "Vajalik on kinnitatud organisatsiooni liikmesus.",
+                  "en": "Verified organization membership is required.",
+                  "ru": "Требуется подтверждённое членство в организации.",
+                  "lv": "Nepieciešama apstiprināta dalība organizācijā.",
+                  "lt": "Reikalinga patvirtinta narystė organizacijoje.",
+                  "fi": "Tarvitaan vahvistettu organisaation jäsenyys."
+                },
+                "missing": []
+              }
+            ],
+            "flag": null,
+            "requires": {
+              "auth": "user",
+              "organization": true,
+              "regions": null,
+              "allOf": [],
+              "anyOf": [],
+              "connection": null,
+              "hardware": null,
+              "clientCheck": null
+            }
+          },
+          {
+            "id": "photos",
+            "name": {
+              "et": "Fotod",
+              "en": "Photos",
+              "ru": "Фотографии",
+              "lv": "Fotoattēli",
+              "lt": "Nuotraukos",
+              "fi": "Valokuvat"
+            },
+            "localized": {
+              "name": "Fotod",
+              "reason": "Selle funktsiooni serveritugi pole veel valmis."
+            },
+            "available": false,
+            "reasons": [
+              {
+                "code": "NOT_IMPLEMENTED",
+                "message": {
+                  "et": "Selle funktsiooni serveritugi pole veel valmis.",
+                  "en": "Backend support for this feature is not implemented yet.",
+                  "ru": "Серверная поддержка этой функции ещё не реализована.",
+                  "lv": "Šīs funkcijas servera atbalsts vēl nav izstrādāts.",
+                  "lt": "Šios funkcijos serverio palaikymas dar neįgyvendintas.",
+                  "fi": "Tämän toiminnon palvelintukea ei ole vielä toteutettu."
+                },
+                "missing": []
+              },
+              {
+                "code": "SIGN_IN_REQUIRED",
+                "message": {
+                  "et": "Logi selle funktsiooni kasutamiseks sisse.",
+                  "en": "Sign in to use this feature.",
+                  "ru": "Войдите, чтобы использовать эту функцию.",
+                  "lv": "Piesakieties, lai izmantotu šo funkciju.",
+                  "lt": "Prisijunkite, kad naudotumėte šią funkciją.",
+                  "fi": "Kirjaudu sisään käyttääksesi tätä toimintoa."
+                },
+                "missing": []
+              }
+            ],
+            "flag": null,
+            "requires": {
+              "auth": "user",
+              "organization": false,
+              "regions": null,
+              "allOf": [],
+              "anyOf": [],
+              "connection": null,
+              "hardware": null,
+              "clientCheck": null
+            }
+          },
+          {
+            "id": "referrals",
+            "name": {
+              "et": "Soovitused sõpradele",
+              "en": "Referrals",
+              "ru": "Приглашения друзей",
+              "lv": "Draugu ieteikumi",
+              "lt": "Draugų rekomendacijos",
+              "fi": "Kaverisuositukset"
+            },
+            "localized": {
+              "name": "Soovitused sõpradele",
+              "reason": "Selle funktsiooni serveritugi pole veel valmis."
+            },
+            "available": false,
+            "reasons": [
+              {
+                "code": "NOT_IMPLEMENTED",
+                "message": {
+                  "et": "Selle funktsiooni serveritugi pole veel valmis.",
+                  "en": "Backend support for this feature is not implemented yet.",
+                  "ru": "Серверная поддержка этой функции ещё не реализована.",
+                  "lv": "Šīs funkcijas servera atbalsts vēl nav izstrādāts.",
+                  "lt": "Šios funkcijos serverio palaikymas dar neįgyvendintas.",
+                  "fi": "Tämän toiminnon palvelintukea ei ole vielä toteutettu."
+                },
+                "missing": []
+              },
+              {
+                "code": "SIGN_IN_REQUIRED",
+                "message": {
+                  "et": "Logi selle funktsiooni kasutamiseks sisse.",
+                  "en": "Sign in to use this feature.",
+                  "ru": "Войдите, чтобы использовать эту функцию.",
+                  "lv": "Piesakieties, lai izmantotu šo funkciju.",
+                  "lt": "Prisijunkite, kad naudotumėte šią funkciją.",
+                  "fi": "Kirjaudu sisään käyttääksesi tätä toimintoa."
+                },
+                "missing": []
+              }
+            ],
+            "flag": null,
+            "requires": {
+              "auth": "user",
+              "organization": false,
+              "regions": null,
+              "allOf": [],
+              "anyOf": [],
+              "connection": null,
+              "hardware": null,
+              "clientCheck": null
+            }
+          },
+          {
+            "id": "solar.setup",
+            "name": {
+              "et": "Päikesejaama seadistus",
+              "en": "Solar installation setup",
+              "ru": "Настройка солнечной установки",
+              "lv": "Saules elektrostacijas iestatīšana",
+              "lt": "Saulės elektrinės nustatymas",
+              "fi": "Aurinkovoimalan asetukset"
+            },
+            "localized": {
+              "name": "Päikesejaama seadistus",
+              "reason": "Selle funktsiooni serveritugi pole veel valmis."
+            },
+            "available": false,
+            "reasons": [
+              {
+                "code": "NOT_IMPLEMENTED",
+                "message": {
+                  "et": "Selle funktsiooni serveritugi pole veel valmis.",
+                  "en": "Backend support for this feature is not implemented yet.",
+                  "ru": "Серверная поддержка этой функции ещё не реализована.",
+                  "lv": "Šīs funkcijas servera atbalsts vēl nav izstrādāts.",
+                  "lt": "Šios funkcijos serverio palaikymas dar neįgyvendintas.",
+                  "fi": "Tämän toiminnon palvelintukea ei ole vielä toteutettu."
+                },
+                "missing": []
+              },
+              {
+                "code": "SIGN_IN_REQUIRED",
+                "message": {
+                  "et": "Logi selle funktsiooni kasutamiseks sisse.",
+                  "en": "Sign in to use this feature.",
+                  "ru": "Войдите, чтобы использовать эту функцию.",
+                  "lv": "Piesakieties, lai izmantotu šo funkciju.",
+                  "lt": "Prisijunkite, kad naudotumėte šią funkciją.",
+                  "fi": "Kirjaudu sisään käyttääksesi tätä toimintoa."
+                },
+                "missing": []
+              }
+            ],
+            "flag": null,
+            "requires": {
+              "auth": "user",
+              "organization": false,
+              "regions": null,
+              "allOf": [],
+              "anyOf": [],
+              "connection": null,
+              "hardware": null,
+              "clientCheck": null
+            }
+          },
+          {
+            "id": "support.rma",
+            "name": {
+              "et": "Seadme tagastus",
+              "en": "Device returns",
+              "ru": "Возврат устройства",
+              "lv": "Ierīces atgriešana",
+              "lt": "Įrenginio grąžinimas",
+              "fi": "Laitteen palautus"
+            },
+            "localized": {
+              "name": "Seadme tagastus",
+              "reason": "Selle funktsiooni serveritugi pole veel valmis."
+            },
+            "available": false,
+            "reasons": [
+              {
+                "code": "NOT_IMPLEMENTED",
+                "message": {
+                  "et": "Selle funktsiooni serveritugi pole veel valmis.",
+                  "en": "Backend support for this feature is not implemented yet.",
+                  "ru": "Серверная поддержка этой функции ещё не реализована.",
+                  "lv": "Šīs funkcijas servera atbalsts vēl nav izstrādāts.",
+                  "lt": "Šios funkcijos serverio palaikymas dar neįgyvendintas.",
+                  "fi": "Tämän toiminnon palvelintukea ei ole vielä toteutettu."
+                },
+                "missing": []
+              },
+              {
+                "code": "SIGN_IN_REQUIRED",
+                "message": {
+                  "et": "Logi selle funktsiooni kasutamiseks sisse.",
+                  "en": "Sign in to use this feature.",
+                  "ru": "Войдите, чтобы использовать эту функцию.",
+                  "lv": "Piesakieties, lai izmantotu šo funkciju.",
+                  "lt": "Prisijunkite, kad naudotumėte šią funkciją.",
+                  "fi": "Kirjaudu sisään käyttääksesi tätä toimintoa."
+                },
+                "missing": []
+              }
+            ],
+            "flag": null,
+            "requires": {
+              "auth": "user",
+              "organization": false,
+              "regions": null,
+              "allOf": [],
+              "anyOf": [],
+              "connection": null,
+              "hardware": null,
+              "clientCheck": null
+            }
+          },
+          {
+            "id": "support.tickets",
+            "name": {
+              "et": "Kasutajatugi",
+              "en": "Support tickets",
+              "ru": "Обращения в поддержку",
+              "lv": "Atbalsta pieteikumi",
+              "lt": "Pagalbos užklausos",
+              "fi": "Tukipyynnöt"
+            },
+            "localized": {
+              "name": "Kasutajatugi",
+              "reason": "Selle funktsiooni serveritugi pole veel valmis."
+            },
+            "available": false,
+            "reasons": [
+              {
+                "code": "NOT_IMPLEMENTED",
+                "message": {
+                  "et": "Selle funktsiooni serveritugi pole veel valmis.",
+                  "en": "Backend support for this feature is not implemented yet.",
+                  "ru": "Серверная поддержка этой функции ещё не реализована.",
+                  "lv": "Šīs funkcijas servera atbalsts vēl nav izstrādāts.",
+                  "lt": "Šios funkcijos serverio palaikymas dar neįgyvendintas.",
+                  "fi": "Tämän toiminnon palvelintukea ei ole vielä toteutettu."
+                },
+                "missing": []
+              },
+              {
+                "code": "SIGN_IN_REQUIRED",
+                "message": {
+                  "et": "Logi selle funktsiooni kasutamiseks sisse.",
+                  "en": "Sign in to use this feature.",
+                  "ru": "Войдите, чтобы использовать эту функцию.",
+                  "lv": "Piesakieties, lai izmantotu šo funkciju.",
+                  "lt": "Prisijunkite, kad naudotumėte šią funkciją.",
+                  "fi": "Kirjaudu sisään käyttääksesi tätä toimintoa."
+                },
+                "missing": []
+              }
+            ],
+            "flag": null,
+            "requires": {
+              "auth": "user",
+              "organization": false,
+              "regions": null,
+              "allOf": [],
+              "anyOf": [],
+              "connection": null,
+              "hardware": null,
+              "clientCheck": null
+            }
+          }
+        ],
+        "nextCursor": null,
+        "limits": {
+          "maxDevices": {
+            "state": "unlimited",
+            "value": null,
+            "unit": "devices"
+          },
+          "photoStorage": {
+            "state": "unavailable",
+            "value": 0,
+            "unit": "bytes"
+          },
+          "apiRate": {
+            "maxRequests": 300,
+            "windowSeconds": 900,
+            "scope": "ip"
+          },
+          "writeRate": {
+            "maxRequests": 120,
+            "windowSeconds": 60,
+            "scope": "ip"
+          },
+          "requestBodyBytes": 65536
+        },
+        "updatedAt": "2026-12-04T07:30:00+02:00",
+        "stale": false,
+        "source": {
+          "id": "hommik:capabilities",
+          "type": "mock",
+          "observedAt": null
+        }
+      },
+      "updatedAt": "2026-12-04T07:30:00+02:00",
+      "stale": false,
+      "locale": "et",
+      "timezone": "Europe/Tallinn",
+      "source": {
+        "id": "hommik:capabilities",
+        "type": "derived",
+        "observedAt": null
       }
     }
   },

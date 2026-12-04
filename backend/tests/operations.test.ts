@@ -44,12 +44,19 @@ describe('operations, schema documentation and monitoring', () => {
   it('generates OpenAPI 3.1 for every API route from runtime Zod definitions', async () => {
     const result = await request(app).get('/api/openapi.json').expect(200);
     expect(result.body.openapi).toBe('3.1.0');
-    expect(
-      Object.values(result.body.paths as Record<string, object>).reduce(
-        (sum, value) => sum + Object.keys(value).length,
-        0,
+    const documented = Object.entries(result.body.paths as Record<string, object>).flatMap(
+      ([path, methods]) => Object.keys(methods).map((method) => method + ' ' + path),
+    );
+    const expected = [
+      ...endpoints.map(
+        (endpoint) =>
+          endpoint.method + ' /api/v1' + endpoint.path.replace(/:([A-Za-z][A-Za-z0-9_]*)/g, '{$1}'),
       ),
-    ).toBe(endpoints.length + 5);
+      ...['/health', '/live', '/ready', '/health/ready', '/metrics', '/api/openapi.json'].map(
+        (path) => 'get ' + path,
+      ),
+    ];
+    expect(documented.sort()).toEqual(expected.sort());
     await SwaggerParser.validate(result.body);
     expect(
       result.body.paths['/api/v1/electricity'].get.responses['200'].content['application/json']

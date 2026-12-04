@@ -2,6 +2,7 @@ import type { Request, Response } from 'express';
 import { z } from 'zod';
 import type { Endpoint } from '../schemas.js';
 import { monetaryModel } from './money.js';
+import { nativePageModel } from './pages.js';
 import { requestLanguage } from '../../lib/localization.js';
 import { config } from '../../config.js';
 import { calendarZone, timezoneSchema } from '../../lib/time.js';
@@ -68,10 +69,8 @@ function createModel(endpoint: Endpoint) {
     endpoint.method.toUpperCase() + ' ' + endpoint.path,
     endpoint.response,
   );
-  return {
-    schema: z.object({ data: monetary.schema, ...metadata }).strict(),
-    convert: monetary.convert,
-  };
+  const page = nativePageModel(endpoint.method.toUpperCase() + ' ' + endpoint.path, monetary);
+  return { schema: z.object({ data: page.schema, ...metadata }).strict(), convert: page.convert };
 }
 export function canonicalModel(endpoint: Endpoint) {
   let model = models.get(endpoint);

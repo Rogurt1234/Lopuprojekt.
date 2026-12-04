@@ -1,0 +1,32 @@
+{
+  "contract": 27,
+  "contractFirst": "a9b7ec0",
+  "nativePages": 18,
+  "backendTests": {
+    "passed": 585,
+    "files": 6,
+    "log": "frontend-ready-native-pages-tests.log"
+  },
+  "sdkTests": {
+    "passed": 42,
+    "files": 6,
+    "log": "frontend-ready-native-pages-sdk-tests.log"
+  },
+  "backendTypecheck": "passed",
+  "backendBuild": "passed",
+  "sdkTypecheck": "passed",
+  "sdkBuild": "passed",
+  "format": "passed",
+  "drift": "passed",
+  "routes": 322,
+  "sourceSchemaSha256": "00cc74ea2172d12ba7fb4eac8e38a44e7953a1149237a1dadfd0c6cdb42e936b",
+  "live": "frontend-ready-native-pages-live.json",
+  "remaining": [
+    "lists without cursors",
+    "typed aggregate sections and their monetary fields",
+    "six-language presentation",
+    "canonical monetary inputs",
+    "capabilities",
+    "full Phase1 suite/audit gate"
+  ]
+}

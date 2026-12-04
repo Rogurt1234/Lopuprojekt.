@@ -11,6 +11,8 @@ import {
   type GetApiV1ElectricityResponse,
   type GetApiV1NewsResponse,
   type GetApiV1ElectricityV2Response,
+  type GetApiV1AdminUsersV2Response,
+  type GetApiV1AdminUsersResponse,
 } from '../src/operations.generated.js';
 import type { HommikClient } from '../src/client.js';
 import type { HommikStream, StreamEvents } from '../src/stream.js';
@@ -20,6 +22,12 @@ expectTypeOf<
   GetApiV1ElectricityResponse['prices'][number]['finalCentsKwh']
 >().toEqualTypeOf<number>();
 expectTypeOf<PostApiV1AuthLogoutResponse>().toEqualTypeOf<undefined>();
+expectTypeOf<
+  GetApiV1AdminUsersV2Response['data']['items'][number]['email']
+>().toEqualTypeOf<string>();
+expectTypeOf<GetApiV1AdminUsersResponse['users'][number]['email']>().toEqualTypeOf<string>();
+// @ts-expect-error Canonical native pages do not retain their old collection alias.
+declare const oldUsers: GetApiV1AdminUsersV2Response['data']['users'];
 expectTypeOf<
   GetApiV1ElectricityV2Response['data']['prices'][number]['final']['amount']
 >().toEqualTypeOf<number>();

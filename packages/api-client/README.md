@@ -45,9 +45,11 @@ HommikApiError exposes code, message, status, retryAfter seconds, requestId and 
 
 The frontend owner can install this package from the workspace with `npm install ../packages/api-client --install-links`. React and TanStack Query are peers, so use the application's existing copies. If using a source/workspace symlink instead, configure the owner's bundler to deduplicate react, react-dom and @tanstack/react-query. The backend task does not edit the frontend package or bundler settings.
 
-## Server-sent events
-
 Canonical V2 request query types include tz, an optional named IANA timezone. It overrides the read calendar without saving preferences: getApiV1WeatherV2(api, {params:{query:{city:'tallinn',tz:'Asia/Tokyo'}}}). The canonical envelope reports the resolved timezone, otherwise inherited from the account/device owner/guest and then Europe/Tallinn. Default helpers reject tz at compile time. Network tariffs, transport agency timetables, model delivery calendars and persistent personalized plans retain their documented domain timezone. The SDK keeps query keys separate for different tz requests.
+
+All18 existing cursor routes use data.items and data.nextCursor in their V2 responses; for example, useGetApiV1AdminUsersV2 returns data.items, while the default useGetApiV1AdminUsers retains users. Pass the cursor unchanged to the same endpoint with the same filters and authentication scope. Other legacy lists are still being migrated; this naming increment does not change their pagination behavior.
+
+## Server-sent events
 
 ```ts
 import { createHommikStream } from '@hommik/api-client';

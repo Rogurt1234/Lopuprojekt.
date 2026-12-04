@@ -6581,16 +6581,16 @@ export interface operations {
            *         "observedAt": null
            *       },
            *       "data": {
-           *         "broadcasts": [],
            *         "nextCursor": null,
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
-           *         "stale": false
+           *         "stale": false,
+           *         "items": []
            *       }
            *     }
            */
           'application/vnd.hommik.v2+json': {
             data: {
-              broadcasts: {
+              items: {
                 cancelledAt: (string & (unknown & unknown)) | null;
                 createdAt: string & (unknown & unknown);
                 expiresAt: string & (unknown & unknown);
@@ -7761,16 +7761,16 @@ export interface operations {
            *         "observedAt": null
            *       },
            *       "data": {
-           *         "examples": [],
            *         "nextCursor": null,
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
-           *         "stale": false
+           *         "stale": false,
+           *         "items": []
            *       }
            *     }
            */
           'application/vnd.hommik.v2+json': {
             data: {
-              examples: {
+              items: {
                 articleId: string;
                 category:
                   | (
@@ -8220,7 +8220,6 @@ export interface operations {
            *         "observedAt": null
            *       },
            *       "data": {
-           *         "evaluations": [],
            *         "nextCursor": null,
            *         "notice": {
            *           "et": "example",
@@ -8228,13 +8227,14 @@ export interface operations {
            *           "ru": "example"
            *         },
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
-           *         "stale": false
+           *         "stale": false,
+           *         "items": []
            *       }
            *     }
            */
           'application/vnd.hommik.v2+json': {
             data: {
-              evaluations: {
+              items: {
                 baselineAccuracy: number | null;
                 candidateAccuracy: number | null;
                 changedPredictions: number;
@@ -11328,16 +11328,16 @@ export interface operations {
            *         "observedAt": null
            *       },
            *       "data": {
-           *         "alerts": [],
            *         "nextCursor": null,
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
-           *         "stale": false
+           *         "stale": false,
+           *         "items": []
            *       }
            *     }
            */
           'application/vnd.hommik.v2+json': {
             data: {
-              alerts: {
+              items: {
                 acknowledgedAt: (string & (unknown & unknown)) | null;
                 /** @enum {string} */
                 code: 'silent' | 'flood' | 'parse-errors' | 'duplicates' | 'implausible';
@@ -14243,16 +14243,16 @@ export interface operations {
            *         "observedAt": null
            *       },
            *       "data": {
-           *         "devices": [],
            *         "nextCursor": null,
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
-           *         "stale": false
+           *         "stale": false,
+           *         "items": []
            *       }
            *     }
            */
           'application/vnd.hommik.v2+json': {
             data: {
-              devices: {
+              items: {
                 createdAt: string & (unknown & unknown);
                 displaySettings: {
                   burnInProtection: boolean;
@@ -17760,16 +17760,16 @@ export interface operations {
            *         "observedAt": null
            *       },
            *       "data": {
-           *         "experiments": [],
            *         "nextCursor": null,
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
-           *         "stale": false
+           *         "stale": false,
+           *         "items": []
            *       }
            *     }
            */
           'application/vnd.hommik.v2+json': {
             data: {
-              experiments: {
+              items: {
                 active: boolean;
                 /** @enum {string} */
                 conversion: 'tap' | 'qr.scan' | 'feature.use';
@@ -25377,17 +25377,16 @@ export interface operations {
            *         "observedAt": null
            *       },
            *       "data": {
-           *         "requests": [],
            *         "nextCursor": null,
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
-           *         "stale": false
+           *         "stale": false,
+           *         "items": []
            *       }
            *     }
            */
           'application/vnd.hommik.v2+json': {
             data: {
-              nextCursor: string | null;
-              requests: {
+              items: {
                 createdAt: string & (unknown & unknown);
                 errorCode: string | null;
                 finishedAt: (string & (unknown & unknown)) | null;
@@ -25398,6 +25397,7 @@ export interface operations {
                 /** @enum {string} */
                 status: 'queued' | 'running' | 'success' | 'failed' | 'skipped';
               }[];
+              nextCursor: string | null;
               stale: boolean;
               updatedAt: string & (unknown & unknown);
             };
@@ -28611,19 +28611,16 @@ export interface operations {
            *         "observedAt": null
            *       },
            *       "data": {
-           *         "users": [],
            *         "nextCursor": null,
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
-           *         "stale": false
+           *         "stale": false,
+           *         "items": []
            *       }
            *     }
            */
           'application/vnd.hommik.v2+json': {
             data: {
-              nextCursor: string | null;
-              stale: boolean;
-              updatedAt: string & (unknown & unknown);
-              users: {
+              items: {
                 createdAt: string & (unknown & unknown);
                 deviceCount: number;
                 disabledAt: (string & (unknown & unknown)) | null;
@@ -28634,6 +28631,9 @@ export interface operations {
                 /** @enum {string} */
                 role: 'user' | 'admin';
               }[];
+              nextCursor: string | null;
+              stale: boolean;
+              updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
             locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
@@ -142790,17 +142790,16 @@ export interface operations {
            *         "observedAt": null
            *       },
            *       "data": {
-           *         "releases": [],
            *         "nextCursor": null,
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
-           *         "stale": false
+           *         "stale": false,
+           *         "items": []
            *       }
            *     }
            */
           'application/vnd.hommik.v2+json': {
             data: {
-              nextCursor: string | null;
-              releases: {
+              items: {
                 /** @enum {string} */
                 channel: 'stable' | 'beta';
                 id: string;
@@ -142817,6 +142816,7 @@ export interface operations {
                 };
                 version: string;
               }[];
+              nextCursor: string | null;
               stale: boolean;
               updatedAt: string & (unknown & unknown);
             };

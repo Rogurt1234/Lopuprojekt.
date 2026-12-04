@@ -1,0 +1,29 @@
+{
+  "checkedAt": "2026-12-04T14:28:47.407Z",
+  "records": [
+    {
+      "accept": "application/json",
+      "status": 200,
+      "keys": [
+        "releases",
+        "nextCursor",
+        "updatedAt",
+        "stale"
+      ],
+      "count": 0,
+      "nextCursor": null
+    },
+    {
+      "accept": "application/vnd.hommik.v2+json",
+      "status": 200,
+      "keys": [
+        "nextCursor",
+        "updatedAt",
+        "stale",
+        "items"
+      ],
+      "count": 0,
+      "nextCursor": null
+    }
+  ]
+}

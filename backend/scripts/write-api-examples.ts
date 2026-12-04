@@ -9,6 +9,8 @@ const { canonicalModel, supportsCanonical } = await import(
   '../src/api/conventions/representation.js'
 );
 const { canonicalExamples } = await import('../src/api/conventions/openapi.js');
+const { assertNativePageCoverage } = await import('../src/api/conventions/pages.js');
+assertNativePageCoverage(endpoints);
 for (const endpoint of endpoints.filter(supportsCanonical))
   canonicalModel(endpoint).schema.parse(
     canonicalExamples[endpoint.method.toUpperCase() + ' ' + endpoint.path],

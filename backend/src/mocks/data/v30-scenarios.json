@@ -759,12 +759,12 @@
       {
         "type": "price.tick",
         "payload": {
-          "symbol": "example",
-          "price": 1,
-          "currency": "EUR",
+          "symbol": "AAPL",
+          "price": 193.5,
+          "currency": "USD",
           "time": "2026-12-04T05:30:00.000Z",
           "live": false,
-          "provider": "example",
+          "provider": "mock",
           "updatedAt": "2026-12-04T05:30:00.000Z",
           "stale": true
         }

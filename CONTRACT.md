@@ -77,7 +77,10 @@ the shared enum. The SDK includes scenario and business-clock settings in its
 subscription/checkpoint scope; changing either requires a fresh scope.
 
 Supported stream states are declared in the same matrix. `empty` yields only
-connection/25-second heartbeat comments. `stale` can replay a typed stale AAPL
+connection/25-second heartbeat comments, except mandatory ownership controls.
+`device.paired`/`device.unpaired` retain their existing recipient/generation
+checks and may deliver or close/rescope any scenario stream. Session revocation
+always closes it. `stale` can replay a typed stale AAPL
 price fixture when that symbol is subscribed; `breaking-news` replays an
 eligible visible event; `negative-prices` signals the mock electricity snapshot.
 No matching fixture means heartbeat-only delivery. Other domain states use

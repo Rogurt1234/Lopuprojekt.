@@ -231,7 +231,7 @@ export async function refreshLayer(id: LayerId, bbox?: BBox) {
         old = await db.apiCache.findUnique({ where: { key } });
       if (
         result.data &&
-        !result.stale &&
+        (!result.stale || id === 'news-events') &&
         JSON.stringify(old?.payload) !== JSON.stringify({ updatedAt: result.updatedAt })
       ) {
         await saveObservations(id, result.data);

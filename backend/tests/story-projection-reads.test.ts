@@ -236,8 +236,8 @@ it.each([false, true])(
     try {
       const stories = await request(app).get('/api/v1/news/stories').expect(200),
         listed = await request(app).get('/api/v1/events').expect(200);
-      expect(stories.body.stories).toEqual([]);
-      expect(listed.body.events).toEqual([]);
+      expect(stories.body.stories.map((row: { id: string }) => row.id)).not.toContain(prefix);
+      expect(listed.body.events.map((row: { id: string }) => row.id)).not.toContain(prefix);
       await expect(events.eventById(prefix)).rejects.toMatchObject({
         status: 404,
         code: 'EVENT_NOT_FOUND',

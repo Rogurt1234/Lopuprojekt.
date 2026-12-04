@@ -22,6 +22,7 @@ import { predictions } from '../src/services/signals/predictions.js';
 import { macro } from '../src/services/signals/macro.js';
 import { interconnectors, grid } from '../src/services/maps/baltic.js';
 import { refreshLayer, layerCollection } from '../src/services/maps/layers.js';
+import * as projectionState from '../src/services/story-projection-state.js';
 import { z } from 'zod';
 const mode = config.MOCK_MODE,
   key = config.FIRMS_MAP_KEY,
@@ -459,6 +460,11 @@ it('records source failures and sanitises details in source health', async () =>
 });
 it('refreshes all map adapters without changing the uniform stored shape', async () => {
   config.FIRMS_MAP_KEY = 'unit-key';
+  const previousNewsHealth = await db.dataSourceState.findUnique({ where: { id: 'news-events' } });
+  vi.spyOn(projectionState, 'projectionFreshness').mockResolvedValue({
+    updatedAt: stamp,
+    stale: true,
+  });
   mock.mockImplementation(async (input) => {
     const url = String(input);
     if (url.includes('eonet')) return json({ events: [] });
@@ -517,7 +523,7 @@ it('refreshes all map adapters without changing the uniform stored shape', async
       signature: 'wire-map-news',
     },
   });
-  await db.article.create({
+  const secondArticle = await db.article.create({
     data: {
       sourceId: 'bbc',
       guid: 'v4-map-news-bbc',
@@ -531,6 +537,10 @@ it('refreshes all map adapters without changing the uniform stored shape', async
       geoVersion: 1,
     },
   });
+  await db.worldEvent.update({
+    where: { id: story.id },
+    data: { articleIds: [article.id, secondArticle.id], outletCount: 2 },
+  });
   for (const id of [
     'natural',
     'disasters',
@@ -540,10 +550,19 @@ it('refreshes all map adapters without changing the uniform stored shape', async
     'news-events',
   ] as const)
     await refreshLayer(id);
-  expect(
-    (await db.geoEvent.findFirstOrThrow({ where: { layer: 'news-events', externalId: story.id } }))
-      .sourceUrl,
-  ).toBe(article.url);
+  const storedNews = await db.geoEvent.findFirstOrThrow({
+    where: { layer: 'news-events', externalId: story.id },
+  });
+  expect(storedNews.sourceUrl).toBe(article.url);
+  const projectedNews = await db.worldEvent.findUniqueOrThrow({ where: { id: story.id } });
+  expect(storedNews.updatedAt).toEqual(projectedNews.updatedAt);
+  const currentNewsHealth = await db.dataSourceState.findUnique({ where: { id: 'news-events' } });
+  expect(currentNewsHealth?.lastSuccessAt ?? null).toEqual(
+    previousNewsHealth?.lastSuccessAt ?? null,
+  );
+  const cachedNews = await layerCollection('news-events', {});
+  expect(cachedNews.stale).toBe(true);
+  expect(cachedNews.features.map((feature) => feature.id)).toContain(storedNews.id);
   await refreshLayer('flights', [24, 59, 26, 61]);
   expect((await layerCollection('natural', {})).type).toBe('FeatureCollection');
 });

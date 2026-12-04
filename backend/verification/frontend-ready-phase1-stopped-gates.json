@@ -1,0 +1,8 @@
+{
+  "head": "2a2544f60d2ebe54538b21a646f83da8b8ef56fa",
+  "startedAt": "2026-12-04T19:46:43.069Z",
+  "finishedAt": "2026-12-04T19:53:29.510Z",
+  "status": "stopped-after-failures",
+  "reason": "Stale stored-news mapping and shared-database provenance assertions; both isolated wrappers terminated through verified Vitest trees and completed cleanup.",
+  "fullAcceptance": false
+}

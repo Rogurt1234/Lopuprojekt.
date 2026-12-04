@@ -9,6 +9,10 @@ const object = (value: unknown): value is Record<string, unknown> =>
   value !== null && typeof value === 'object' && !Array.isArray(value);
 type Sources = { weather: z.ZodType; quote: z.ZodType; money: Model };
 let sources: Sources | undefined;
+export function previewWeatherSchema() {
+  if (!sources) throw new Error('Preview sample schemas are not configured');
+  return sources.weather;
+}
 export function configurePreviewSchemas(endpoints: Endpoint[]) {
   const endpoint = (operation: string) => {
     const value = endpoints.find((row) => row.method.toUpperCase() + ' ' + row.path === operation);

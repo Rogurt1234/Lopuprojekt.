@@ -8,6 +8,7 @@ import { historyPageModel } from './histories.js';
 import { viewPageModel } from './views.js';
 import { typedSectionModel } from './sections.js';
 import { previewSampleModel } from './preview.js';
+import { catalogueSampleModel } from './catalogue-samples.js';
 export { CANONICAL_JSON, wantsCanonical } from './negotiation.js';
 import { serverErrorCodeSchema, apiErrorCatalog } from './error-catalog.js';
 import { requestLanguage } from '../../lib/localization.js';
@@ -59,7 +60,10 @@ function createModel(endpoint: Endpoint) {
       operation,
       cataloguePageModel(
         operation,
-        nativePageModel(operation, previewSampleModel(operation, monetary)),
+        nativePageModel(
+          operation,
+          catalogueSampleModel(operation, previewSampleModel(operation, monetary)),
+        ),
       ),
     ),
   );

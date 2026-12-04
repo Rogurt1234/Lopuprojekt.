@@ -1,0 +1,89 @@
+{
+  "checkedAt": "2026-12-04T16:09:43.561Z",
+  "results": [
+    {
+      "accept": "application/json",
+      "status": 200,
+      "ms": 66,
+      "items": 10,
+      "sections": {
+        "news": {
+          "status": "ok"
+        },
+        "weather": {
+          "status": "stale"
+        },
+        "electricity": {
+          "status": "ok"
+        },
+        "markets": {
+          "status": "ok"
+        },
+        "currency": {
+          "status": "ok"
+        },
+        "map": {
+          "status": "ok"
+        },
+        "baltic": {
+          "status": "ok"
+        },
+        "signals": {
+          "status": "ok"
+        },
+        "transport": {
+          "status": "stale"
+        },
+        "digest": {
+          "status": "error",
+          "code": "UPSTREAM_UNAVAILABLE"
+        }
+      }
+    },
+    {
+      "accept": "application/vnd.hommik.v2+json",
+      "status": 200,
+      "ms": 41,
+      "items": 10,
+      "sections": {
+        "news": {
+          "status": "ok"
+        },
+        "weather": {
+          "status": "stale"
+        },
+        "electricity": {
+          "status": "ok"
+        },
+        "markets": {
+          "status": "ok"
+        },
+        "currency": {
+          "status": "ok"
+        },
+        "map": {
+          "status": "ok"
+        },
+        "baltic": {
+          "status": "ok"
+        },
+        "signals": {
+          "status": "ok"
+        },
+        "transport": {
+          "status": "stale"
+        },
+        "digest": {
+          "status": "error",
+          "code": "UPSTREAM_UNAVAILABLE"
+        }
+      }
+    }
+  ],
+  "health": {
+    "status": 200,
+    "mode": "real",
+    "database": "ok"
+  },
+  "reloadRecovery": "A catalogue finite-record reconstruction mismatch interrupted the development reload; corrected and the existing watcher was refreshed by updating server.ts modification time only. File content and user data were preserved."
+}

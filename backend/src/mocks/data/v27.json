@@ -5739,44 +5739,74 @@
       "data": {
         "sections": {
           "news": {
-            "status": "ok",
-            "data": null
+            "status": "unavailable",
+            "error": {
+              "code": "UPSTREAM_UNAVAILABLE",
+              "message": "No observation is available for this section."
+            }
           },
           "weather": {
-            "status": "ok",
-            "data": null
+            "status": "unavailable",
+            "error": {
+              "code": "UPSTREAM_UNAVAILABLE",
+              "message": "No observation is available for this section."
+            }
           },
           "electricity": {
-            "status": "ok",
-            "data": null
+            "status": "unavailable",
+            "error": {
+              "code": "UPSTREAM_UNAVAILABLE",
+              "message": "No observation is available for this section."
+            }
           },
           "markets": {
-            "status": "ok",
-            "data": null
+            "status": "unavailable",
+            "error": {
+              "code": "UPSTREAM_UNAVAILABLE",
+              "message": "No observation is available for this section."
+            }
           },
           "currency": {
-            "status": "ok",
-            "data": null
+            "status": "unavailable",
+            "error": {
+              "code": "UPSTREAM_UNAVAILABLE",
+              "message": "No observation is available for this section."
+            }
           },
           "map": {
-            "status": "ok",
-            "data": null
+            "status": "unavailable",
+            "error": {
+              "code": "UPSTREAM_UNAVAILABLE",
+              "message": "No observation is available for this section."
+            }
           },
           "baltic": {
-            "status": "ok",
-            "data": null
+            "status": "unavailable",
+            "error": {
+              "code": "UPSTREAM_UNAVAILABLE",
+              "message": "No observation is available for this section."
+            }
           },
           "signals": {
-            "status": "ok",
-            "data": null
+            "status": "unavailable",
+            "error": {
+              "code": "UPSTREAM_UNAVAILABLE",
+              "message": "No observation is available for this section."
+            }
           },
           "transport": {
-            "status": "ok",
-            "data": null
+            "status": "unavailable",
+            "error": {
+              "code": "UPSTREAM_UNAVAILABLE",
+              "message": "No observation is available for this section."
+            }
           },
           "digest": {
-            "status": "ok",
-            "data": null
+            "status": "unavailable",
+            "error": {
+              "code": "UPSTREAM_UNAVAILABLE",
+              "message": "No observation is available for this section."
+            }
           }
         },
         "updatedAt": "2026-12-04T05:30:00.000Z",

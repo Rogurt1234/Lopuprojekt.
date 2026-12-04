@@ -15,6 +15,7 @@ import {
   type GetApiV1DashboardV2Response,
   type GetApiV1CountriesByIso2V2Response,
   type PostApiV1OnboardingPreviewV2Response,
+  type GetApiV1CatalogFeaturesV2Response,
   getApiV1AuthMe,
   getApiV1CountriesByIso2,
   postApiV1AuthLogin,
@@ -29,6 +30,19 @@ import {
 import type { HommikClient } from '../src/client.js';
 import type { HommikStream, StreamEvents } from '../src/stream.js';
 declare const client: HommikClient;
+declare const feature: GetApiV1CatalogFeaturesV2Response['data']['items'][number];
+if (feature.id === 'baltic' && feature.sample) {
+  expectTypeOf(feature.sample.productionMw).toEqualTypeOf<number | null>();
+  expectTypeOf(feature.sample.observedAt).toEqualTypeOf<string>();
+}
+if (feature.id === 'markets' && feature.sample) {
+  expectTypeOf(feature.sample.price.incVat).toEqualTypeOf<null>();
+}
+if (feature.id === 'news' && feature.sample) {
+  expectTypeOf(feature.sample.sourceName).toEqualTypeOf<string>();
+  // @ts-expect-error Samples expose the concrete field list, not arbitrary provider/private values.
+  feature.sample.password;
+}
 type PreviewWeather = NonNullable<PostApiV1OnboardingPreviewV2Response['data']['weather']>;
 type PreviewQuotes = NonNullable<PostApiV1OnboardingPreviewV2Response['data']['markets']>;
 expectTypeOf<PreviewWeather['current']['tempC']>().toEqualTypeOf<number>();

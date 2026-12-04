@@ -1,0 +1,36 @@
+{
+  "checkedAt": "2026-12-04T16:10:30.624Z",
+  "contract": 27,
+  "typedAggregateOperations": 5,
+  "typedSections": 35,
+  "catalogueSampleKinds": 10,
+  "backend": {
+    "passed": 716,
+    "files": 14,
+    "focused": {
+      "passed": 319,
+      "files": 4,
+      "overlapsBroad": true
+    },
+    "typecheck": "passed",
+    "build": "passed"
+  },
+  "sdk": {
+    "passed": 45,
+    "files": 7,
+    "typecheck": "passed",
+    "build": "passed",
+    "drift": "passed"
+  },
+  "routeCoverage": 322,
+  "fixtures": "Specified first ina06fc74; original source constraints and exact inherited monetary rules",
+  "live": "frontend-ready-catalogue-samples-live.json",
+  "developmentReload": "Finite-record schema reconstruction mismatch corrected; original watcher refreshed, real health restored200/ok; no file content/user data changed for recovery",
+  "remaining": [
+    "applicability/other aggregate-state distinctions",
+    "six-language presentation",
+    "canonical monetary inputs",
+    "capabilities",
+    "full Phase1 gate and later phases"
+  ]
+}

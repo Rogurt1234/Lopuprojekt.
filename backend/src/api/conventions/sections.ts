@@ -3,6 +3,8 @@ import type { Endpoint } from '../schemas.js';
 import type { Model } from './pages.js';
 import specification from './sections.json' with { type: 'json' };
 import preview from './preview-sections.json' with { type: 'json' };
+import catalogue from './catalogue-sections.json' with { type: 'json' };
+import { catalogueSample } from './catalogue-samples.js';
 import { serverErrorCodeSchema } from './error-catalog.js';
 import { logger } from '../../logger.js';
 
@@ -16,10 +18,15 @@ const binding = z.union([
     })
     .strict(),
   z.object({ rootPage: z.literal(true) }).strict(),
+  z.object({ sample: z.string() }).strict(),
 ]);
-const policies = z
-  .record(z.string(), z.record(z.string(), binding))
-  .parse({ ...specification.operations, [preview.operation]: preview.sections });
+const policies = z.record(z.string(), z.record(z.string(), binding)).parse({
+  ...specification.operations,
+  [preview.operation]: preview.sections,
+  [catalogue.operation]: Object.fromEntries(
+    Object.keys(catalogue.samples).map((id) => [id, { sample: id }]),
+  ),
+});
 const unavailable = new Set(z.array(serverErrorCodeSchema).parse(specification.unavailableCodes));
 const errorSchema = z.object({ code: z.string().min(1).max(100), message: z.string() }).strict();
 const nativeError = z.object({ code: serverErrorCodeSchema, message: z.string() }).strict();
@@ -27,12 +34,28 @@ const object = (value: unknown): value is Record<string, unknown> =>
   value !== null && typeof value === 'object' && !Array.isArray(value);
 let registered = new Map<string, Endpoint>();
 export function configureAggregateSchemas(endpoints: Endpoint[]) {
+  assertAggregatePolicies(endpoints);
   registered = new Map(
     endpoints.map((endpoint) => [endpoint.method.toUpperCase() + ' ' + endpoint.path, endpoint]),
   );
+}
+export function assertAggregatePolicies(endpoints: Endpoint[]) {
+  const operations = new Map(
+    endpoints.map((endpoint) => [endpoint.method.toUpperCase() + ' ' + endpoint.path, endpoint]),
+  );
   for (const operation of Object.keys(policies))
-    if (!registered.get(operation)?.response)
+    if (!operations.get(operation)?.response)
       throw new Error('Obsolete aggregate policy: ' + operation);
+  for (const [operation, endpoint] of operations) {
+    if (!endpoint.response) continue;
+    const schema = z.toJSONSchema(endpoint.response, { target: 'draft-2020-12' });
+    if (schema.properties?.sections && !policies[operation])
+      throw new Error('Unclassified aggregate operation: ' + operation);
+  }
+  return {
+    operations: Object.keys(policies).length,
+    sections: Object.values(policies).reduce((sum, fields) => sum + Object.keys(fields).length, 0),
+  };
 }
 function schemaAt(schema: z.ZodType, path: string): z.ZodType {
   let node = schema;
@@ -79,14 +102,37 @@ export function typedSectionModel(
 ): Model {
   const policy = policies[operation];
   if (!policy) return base;
-  if (!(base.schema instanceof z.ZodObject) || !(base.schema.shape.sections instanceof z.ZodObject))
+  if (!(base.schema instanceof z.ZodObject))
     throw new Error('Invalid aggregate object: ' + operation);
-  const originalFields = Object.keys(base.schema.shape.sections.shape).sort(),
+  const nativeResponse = registered.get(operation)?.response;
+  const sectionFields =
+    base.schema.shape.sections instanceof z.ZodObject
+      ? base.schema.shape.sections
+      : nativeResponse instanceof z.ZodObject
+        ? nativeResponse.shape.sections
+        : base.schema.shape.sections;
+  const originalFields = (
+      sectionFields instanceof z.ZodObject
+        ? Object.keys(sectionFields.shape)
+        : sectionFields instanceof z.ZodRecord && sectionFields.keyType instanceof z.ZodEnum
+          ? sectionFields.keyType.options.filter((key): key is string => typeof key === 'string')
+          : []
+    ).sort(),
     fields = Object.keys(policy).sort();
   if (JSON.stringify(originalFields) !== JSON.stringify(fields))
     throw new Error('Unclassified aggregate section: ' + operation);
   const models = Object.fromEntries(
     Object.entries(policy).map(([field, rule]) => {
+      if ('sample' in rule) {
+        const model = catalogueSample(rule.sample);
+        return [
+          field,
+          {
+            schema: nonnull(model.schema),
+            convert: (_converted: unknown, native: unknown) => native,
+          },
+        ];
+      }
       if ('operation' in rule) {
         const endpoint = registered.get(rule.operation);
         if (!endpoint?.response)

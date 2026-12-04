@@ -1,6 +1,7 @@
 import { createContractMiddleware } from './contract.js';
 import { configureAggregateSchemas } from './conventions/sections.js';
 import { configurePreviewSchemas } from './conventions/preview.js';
+import { configureCatalogueSamples } from './conventions/catalogue-samples.js';
 import { errorResponseSchema } from './error-types.js';
 export { errorResponseSchema } from './error-types.js';
 import { sectionSchema } from './availability.js';
@@ -909,6 +910,7 @@ configureSceneSchemas({
   }),
 });
 configurePreviewSchemas(endpoints);
+configureCatalogueSamples(endpoints);
 configureAggregateSchemas(endpoints);
 export const contractMiddleware = createContractMiddleware(endpoints);
 export const openApiDocument = () =>

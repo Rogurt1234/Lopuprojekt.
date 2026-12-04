@@ -1,0 +1,64 @@
+{
+  "capturedAt": "2026-12-04T16:29:49.033Z",
+  "results": [
+    {
+      "port": 3001,
+      "path": "/health",
+      "status": 200,
+      "ms": 208,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T16:29:46.162Z"
+      },
+      "jobsEnabled": true
+    },
+    {
+      "port": 3001,
+      "path": "/ready",
+      "status": 200,
+      "ms": 46,
+      "count": null
+    },
+    {
+      "port": 3001,
+      "path": "/api/v1/cities",
+      "status": 200,
+      "ms": 16,
+      "count": 15
+    },
+    {
+      "port": 3331,
+      "path": "/health",
+      "status": 200,
+      "ms": 24,
+      "mode": "real",
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T16:29:45.762Z"
+      },
+      "jobsEnabled": true
+    },
+    {
+      "port": 3331,
+      "path": "/ready",
+      "status": 200,
+      "ms": 39,
+      "count": null
+    },
+    {
+      "port": 3331,
+      "path": "/api/v1/cities",
+      "status": 200,
+      "ms": 6,
+      "count": 15
+    }
+  ],
+  "inspectorClosed": true
+}

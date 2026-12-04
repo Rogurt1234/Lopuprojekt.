@@ -1,6 +1,6 @@
 import { readdir, readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
-import { db } from '../db/client.js';
+import { db, reopenSqliteConnection } from '../db/client.js';
 import { config } from '../config.js';
 import { within } from '../lib/deadline.js';
 import { singleFlight } from './cache.js';
@@ -71,7 +71,7 @@ export async function checkDatabaseReadiness() {
         failures = 0;
         logger.warn('Reopening stalled SQLite connection after repeated failed readiness probes');
         recovery = Promise.resolve()
-          .then(() => db.$disconnect())
+          .then(() => reopenSqliteConnection())
           .then(() => {
             generation++;
             // Prisma reconnects lazily; readiness must validate the schema again.

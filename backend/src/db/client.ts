@@ -1,5 +1,6 @@
-import { PrismaClient } from '@prisma/client';
+import { Prisma, PrismaClient } from '@prisma/client';
 import { config } from '../config.js';
+import { logger } from '../logger.js';
 import { assertTestDatabase } from '../../scripts/test-environment.mjs';
 if (process.env.VITEST === 'true')
   assertTestDatabase({
@@ -17,4 +18,46 @@ const databaseUrl = config.DATABASE_URL.startsWith('file:')
         url.searchParams.set('pool_timeout', String(config.DB_POOL_TIMEOUT_SECONDS));
       return url.href;
     })();
-export const db = new PrismaClient({ datasourceUrl: databaseUrl });
+const createClient = () => new PrismaClient({ datasourceUrl: databaseUrl });
+export let db = createClient();
+let reconnect: Promise<void> | undefined;
+
+function disconnectedEngine(error: unknown) {
+  if (!(error instanceof Error)) return false;
+  if (error instanceof Prisma.PrismaClientUnknownRequestError)
+    return error.message.includes('Engine is not yet connected.');
+  try {
+    const native: unknown = JSON.parse(error.message);
+    return (
+      native !== null &&
+      typeof native === 'object' &&
+      'is_panic' in native &&
+      native.is_panic === false &&
+      'message' in native &&
+      native.message === 'Engine is not yet connected.'
+    );
+  } catch {
+    return false;
+  }
+}
+
+export function reopenSqliteConnection(): Promise<void> {
+  if (!databaseUrl.startsWith('file:'))
+    return Promise.reject(new Error('SQLite recovery cannot replace a PostgreSQL client'));
+  if (reconnect) return reconnect;
+  reconnect = (async () => {
+    const previous = db;
+    try {
+      await previous.$disconnect();
+    } catch (error) {
+      if (!disconnectedEngine(error)) throw error;
+      // Prisma stop() awaits the failed native query before resetting its connection flags.
+      // A new public client avoids changing engine internals or replaying application writes.
+      db = createClient();
+      logger.warn('Replaced disconnected SQLite client after public disconnect failed');
+    }
+  })().finally(() => {
+    reconnect = undefined;
+  });
+  return reconnect;
+}

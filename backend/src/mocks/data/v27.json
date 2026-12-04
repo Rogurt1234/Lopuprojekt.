@@ -6369,36 +6369,60 @@
       "data": {
         "sections": {
           "profile": {
-            "status": "ok",
-            "data": null
+            "status": "unavailable",
+            "error": {
+              "code": "UPSTREAM_UNAVAILABLE",
+              "message": "No observation is available for this section."
+            }
           },
           "indicators": {
-            "status": "ok",
-            "data": null
+            "status": "unavailable",
+            "error": {
+              "code": "UPSTREAM_UNAVAILABLE",
+              "message": "No observation is available for this section."
+            }
           },
           "exchangeRate": {
-            "status": "ok",
-            "data": null
+            "status": "unavailable",
+            "error": {
+              "code": "UPSTREAM_UNAVAILABLE",
+              "message": "No observation is available for this section."
+            }
           },
           "weather": {
-            "status": "ok",
-            "data": null
+            "status": "unavailable",
+            "error": {
+              "code": "UPSTREAM_UNAVAILABLE",
+              "message": "No observation is available for this section."
+            }
           },
           "events": {
-            "status": "ok",
-            "data": null
+            "status": "unavailable",
+            "error": {
+              "code": "UPSTREAM_UNAVAILABLE",
+              "message": "No observation is available for this section."
+            }
           },
           "layers": {
-            "status": "ok",
-            "data": null
+            "status": "unavailable",
+            "error": {
+              "code": "UPSTREAM_UNAVAILABLE",
+              "message": "No observation is available for this section."
+            }
           },
           "trade": {
-            "status": "ok",
-            "data": null
+            "status": "unavailable",
+            "error": {
+              "code": "UPSTREAM_UNAVAILABLE",
+              "message": "No observation is available for this section."
+            }
           },
           "travelAdvisory": {
-            "status": "ok",
-            "data": null
+            "status": "unavailable",
+            "error": {
+              "code": "UPSTREAM_UNAVAILABLE",
+              "message": "No observation is available for this section."
+            }
           }
         },
         "iso2": "EE",
@@ -7099,28 +7123,46 @@
         "watchlist": [],
         "sections": {
           "news": {
-            "status": "ok",
-            "data": null
+            "status": "unavailable",
+            "error": {
+              "code": "UPSTREAM_UNAVAILABLE",
+              "message": "No observation is available for this section."
+            }
           },
           "weather": {
-            "status": "ok",
-            "data": null
+            "status": "unavailable",
+            "error": {
+              "code": "UPSTREAM_UNAVAILABLE",
+              "message": "No observation is available for this section."
+            }
           },
           "electricity": {
-            "status": "ok",
-            "data": null
+            "status": "unavailable",
+            "error": {
+              "code": "UPSTREAM_UNAVAILABLE",
+              "message": "No observation is available for this section."
+            }
           },
           "markets": {
-            "status": "ok",
-            "data": null
+            "status": "unavailable",
+            "error": {
+              "code": "UPSTREAM_UNAVAILABLE",
+              "message": "No observation is available for this section."
+            }
           },
           "currency": {
-            "status": "ok",
-            "data": null
+            "status": "unavailable",
+            "error": {
+              "code": "UPSTREAM_UNAVAILABLE",
+              "message": "No observation is available for this section."
+            }
           },
           "nameday": {
-            "status": "ok",
-            "data": null
+            "status": "unavailable",
+            "error": {
+              "code": "UPSTREAM_UNAVAILABLE",
+              "message": "No observation is available for this section."
+            }
           }
         },
         "updatedAt": "2026-12-04T05:30:00.000Z",
@@ -8303,28 +8345,46 @@
       "data": {
         "sections": {
           "stories": {
-            "status": "ok",
-            "data": null
+            "status": "unavailable",
+            "error": {
+              "code": "UPSTREAM_UNAVAILABLE",
+              "message": "No observation is available for this section."
+            }
           },
           "weather": {
-            "status": "ok",
-            "data": null
+            "status": "unavailable",
+            "error": {
+              "code": "UPSTREAM_UNAVAILABLE",
+              "message": "No observation is available for this section."
+            }
           },
           "electricity": {
-            "status": "ok",
-            "data": null
+            "status": "unavailable",
+            "error": {
+              "code": "UPSTREAM_UNAVAILABLE",
+              "message": "No observation is available for this section."
+            }
           },
           "portfolio": {
-            "status": "ok",
-            "data": null
+            "status": "unavailable",
+            "error": {
+              "code": "UPSTREAM_UNAVAILABLE",
+              "message": "No observation is available for this section."
+            }
           },
           "forecast": {
-            "status": "ok",
-            "data": null
+            "status": "unavailable",
+            "error": {
+              "code": "UPSTREAM_UNAVAILABLE",
+              "message": "No observation is available for this section."
+            }
           },
           "agenda": {
-            "status": "ok",
-            "data": null
+            "status": "unavailable",
+            "error": {
+              "code": "UPSTREAM_UNAVAILABLE",
+              "message": "No observation is available for this section."
+            }
           }
         },
         "date": "2026-12-04",

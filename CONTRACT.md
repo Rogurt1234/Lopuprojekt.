@@ -1,5 +1,15 @@
 # Hommik API contract v27
 
+### Canonical aggregate applicability (specified before implementation)
+
+Canonical section states distinguish an inapplicable section or missing authentication from a failed source. These rules add no HTTP codes or endpoints and leave default JSON unchanged. Exact policies are [section-states.json](backend/src/api/conventions/section-states.json); complete native/canonical examples and their trusted caller context are [v27-applicability.json](backend/src/mocks/data/v27-applicability.json).
+
+- Country EE's trade-with-Estonia section is unavailable with NOT_FOUND and `Trade with Estonia is not applicable to Estonia.` It is not an upstream failure.
+- A country's capital-weather section is unavailable with NOT_FOUND and `This country has no capital-weather location.` when its profile has no capital and the section has no observation. A real valid observation, existing schema/configuration error or an unknown profile is not replaced.
+- A feature-catalogue digest sample is personal. A trusted HTTP context without a user id receives unavailable with UNAUTHORIZED and `Sign in to see your morning digest.`; its corresponding feature-item sample is null, including when a reusable native sample was supplied. Authenticated users retain normal observation/configuration/error semantics. No caller identity is inferred when converting standalone fixtures without an HTTP context.
+
+These are200 aggregate section states, not404/401 responses for the aggregate. Empty successful event/article collections remain valid observations. Localized messages follow the separate presentation contract; publisher/provider content is preserved.
+
 ## Route matching clarification (specified before implementation)
 
 Static path segments are case-sensitive, including `/api/v1`. Use the exact paths published in OpenAPI. Undocumented case aliases such as `/api/v1/CITIES` and `/API/V1/cities` return404 NOT_FOUND rather than reaching a handler without its contract/feature checks. Parameter values retain their documented normalization: for example country code `EE` is valid. Trailing-slash handling is unchanged. Exact request/error examples are in [v27-routing.json](backend/src/mocks/data/v27-routing.json). This closes a mismatch between Express's former default and the case-sensitive contract/feature matchers; it does not add a route.
@@ -16,18 +26,18 @@ That scene's data is exactly the canonical data payload of `/me/digest/today`, i
 
 Canonical `GET /catalog/features` gives concrete types to all ten `data.sections` and every returned feature item's sample. The existing current-view page and feature metadata remain. Each item is discriminated by id; sample is null or the exact type for that id. Bindings, projections and renaming are [catalogue-sections.json](backend/src/api/conventions/catalogue-sections.json), with exact native/canonical fixtures in [v27-catalogue.json](backend/src/mocks/data/v27-catalogue.json).
 
-| Feature id | Canonical sample / section data |
-| --- | --- |
-| news | `{title,summary,sourceName,url,publishedAt}`; sourceName is the cached sample's outlet display name, not a source id |
-| weather | The concrete cached weather shape specified for onboarding preview, without city/extras/freshness/current.description |
-| electricity | One canonical `/electricity` delivery slot, including final-price breakdown and Money/VAT units |
-| markets | One canonical `/markets` quote with Money price/change/sparkline, retaining its currency/subunits |
-| currency | `{base:"EUR",date,rates:{code,rate,changePct}[]}`, using the concrete `/currency` field schemas |
-| map | `{title,location,importance}`, using the concrete event field schemas |
-| baltic | `{observedAt:Timestamp,productionMw:number|null,consumptionMw:number|null,systemBalanceMw:number|null,renewableMw:number|null,solarMw:number|null}`; the latest retained Elering EE system row, without invented flow/mix values |
-| signals | `{rates:{id,name,ratePct,from:Date|null}[],nextMeeting:Date|null}`, using the concrete central-bank field schemas |
-| transport | A bounded attached cached departure array with the concrete `/transport/departures` item schema |
-| digest | The canonical digest content object, including normalized electricity, forecast and EUR portfolio values |
+| Feature id  | Canonical sample / section data                                                                                       |
+| ----------- | --------------------------------------------------------------------------------------------------------------------- | ------------------------- | ----------------------------------------------------- | ----------------------- | ------------------- | ----------------------------------------------------------------------------------- |
+| news        | `{title,summary,sourceName,url,publishedAt}`; sourceName is the cached sample's outlet display name, not a source id  |
+| weather     | The concrete cached weather shape specified for onboarding preview, without city/extras/freshness/current.description |
+| electricity | One canonical `/electricity` delivery slot, including final-price breakdown and Money/VAT units                       |
+| markets     | One canonical `/markets` quote with Money price/change/sparkline, retaining its currency/subunits                     |
+| currency    | `{base:"EUR",date,rates:{code,rate,changePct}[]}`, using the concrete `/currency` field schemas                       |
+| map         | `{title,location,importance}`, using the concrete event field schemas                                                 |
+| baltic      | `{observedAt:Timestamp,productionMw:number                                                                            | null,consumptionMw:number | null,systemBalanceMw:number                           | null,renewableMw:number | null,solarMw:number | null}`; the latest retained Elering EE system row, without invented flow/mix values |
+| signals     | `{rates:{id,name,ratePct,from:Date                                                                                    | null}[],nextMeeting:Date  | null}`, using the concrete central-bank field schemas |
+| transport   | A bounded attached cached departure array with the concrete `/transport/departures` item schema                       |
+| digest      | The canonical digest content object, including normalized electricity, forecast and EUR portfolio values              |
 
 Sections use the strict Section union already defined. Native source constraints validate before conversion; exact inherited monetary rules apply once. The item sample and successful/stale corresponding section data agree. Missing observations yield null item samples; a successful null observation is unavailable. Malformed samples yield null item samples and safe section-local RESPONSE_SCHEMA_ERROR, preserving other sections. Empty valid arrays remain valid observations. No additional upstream/database reads, fixture fallback, preference write or cache mutation is introduced; default JSON remains unchanged.
 

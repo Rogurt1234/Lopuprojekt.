@@ -1,0 +1,13 @@
+
+> client:check
+> npm run generate:check --workspace @hommik/api-client && npm run typecheck --workspace @hommik/api-client
+
+
+> @hommik/api-client@27.0.0 generate:check
+> node scripts/generate.mjs --check
+
+{"operations":324,"hooks":324,"streams":1,"schemaSha256":"cb2c222eae2014af0f4ef8c025923a5e2f627a99d1f3398d5dba4b2321442d16","check":true}
+
+> @hommik/api-client@27.0.0 typecheck
+> tsc --noEmit
+

@@ -11,6 +11,7 @@ export {
   createHommikStream,
   HommikStream,
   type StreamOptions,
+  type DevelopmentScenario,
   type StreamCheckpoint,
   type StreamSnapshot,
   type StreamMetadata,

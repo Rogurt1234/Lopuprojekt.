@@ -4,6 +4,8 @@ import type { DevelopmentScenario } from '../api/development-types.js';
 import { developmentPolicy } from '../api/development-policy.js';
 import { developmentClockEnabled } from '../lib/development-clock.js';
 import fixture from './data/v30-scenarios.json' with { type: 'json' };
+import { canonicalModel } from '../api/conventions/representation.js';
+import { ZONE } from '../lib/time.js';
 const object = (value: unknown): value is Record<string, unknown> =>
   value !== null && typeof value === 'object' && !Array.isArray(value);
 function walk(
@@ -16,18 +18,22 @@ function walk(
   if (object(value)) visit(value);
   for (const child of Object.values(value)) walk(child, visit, seen);
 }
-function emptyCollections(body: Record<string, unknown>, fields: string[]) {
+function emptyCollections(
+  body: Record<string, unknown>,
+  fields: string[],
+  reference = body,
+  canonical = false,
+) {
   if (
     fields.includes('slots') &&
-    Array.isArray(body.slots) &&
-    Array.isArray(body.missingDates) &&
-    typeof body.timezone === 'string'
+    Array.isArray(reference.slots) &&
+    Array.isArray(body.missingDates)
   ) {
-    const timezone = body.timezone;
+    const timezone = typeof reference.timezone === 'string' ? reference.timezone : ZONE;
     body.missingDates = [
       ...new Set([
-        ...body.missingDates,
-        ...body.slots.flatMap((slot) => {
+        ...(Array.isArray(reference.missingDates) ? reference.missingDates : body.missingDates),
+        ...reference.slots.flatMap((slot) => {
           if (!object(slot) || typeof slot.from !== 'string') return [];
           const date = DateTime.fromISO(slot.from, { zone: timezone }).toISODate();
           return date ? [date] : [];
@@ -37,7 +43,15 @@ function emptyCollections(body: Record<string, unknown>, fields: string[]) {
     if ('engine' in body) body.engine = 'unavailable';
     if ('resolutionMinutes' in body) body.resolutionMinutes = null;
   }
-  for (const field of fields) if (Array.isArray(body[field])) body[field] = [];
+  for (const field of fields) {
+    if (Array.isArray(body[field])) body[field] = [];
+    else if (object(body[field]) && Array.isArray(body[field].items)) {
+      body[field].items = [];
+      if ('nextCursor' in body[field]) body[field].nextCursor = null;
+      if ('total' in body[field]) body[field].total = 0;
+    }
+  }
+  if (canonical && Array.isArray(body.items)) body.items = [];
   if ('nextCursor' in body) body.nextCursor = null;
   for (const field of ['total', 'unreadCount', 'count', 'totalCount'])
     if (typeof body[field] === 'number') body[field] = 0;
@@ -51,34 +65,15 @@ function emptyCollections(body: Record<string, unknown>, fields: string[]) {
       if (object(group) && Array.isArray(group.items))
         Object.assign(group, { items: [], total: 0, totalExact: true, match: 'none' });
 }
-export function scenarioRead(
-  endpoint: Endpoint,
+function mutateView(
+  body: Record<string, unknown>,
   scenario: DevelopmentScenario,
-  original: unknown,
-  now = Date.now(),
-): { body: unknown; status?: 503 } {
-  const policy = developmentPolicy(endpoint.method, endpoint.path);
-  if (
-    !developmentClockEnabled() ||
-    endpoint.method !== 'get' ||
-    !policy?.scenarios.includes(scenario) ||
-    !endpoint.response
-  )
-    return { body: original };
-  if (scenario === 'error-upstream' || scenario === 'error-not-configured')
-    return {
-      status: 503,
-      body: {
-        error: {
-          code: scenario === 'error-upstream' ? 'UPSTREAM_UNAVAILABLE' : 'NOT_CONFIGURED',
-          message: 'The data provider is currently unavailable.',
-        },
-      },
-    };
-  if (!object(original) || ['slow', 'negative-prices', 'no-tomorrow-prices'].includes(scenario))
-    return { body: original };
-  const body = structuredClone(original);
-  if (scenario === 'empty') emptyCollections(body, policy.emptyFields);
+  fields: string[],
+  now: number,
+  reference = body,
+  canonical = false,
+) {
+  if (scenario === 'empty') emptyCollections(body, fields, reference, canonical);
   if (scenario === 'stale') {
     if (typeof body.stale === 'boolean') body.stale = true;
     if (object(body.sections))
@@ -130,6 +125,67 @@ export function scenarioRead(
     for (const item of body.items)
       if (object(item) && item.id === 'billing.subscription' && object(item.data))
         Object.assign(item.data, { status: 'lapsed', nextBillingAt: null });
-  endpoint.response.parse(body);
+}
+function policyFor(endpoint: Endpoint, scenario: DevelopmentScenario) {
+  const policy = developmentPolicy(endpoint.method, endpoint.path);
+  return developmentClockEnabled() &&
+    endpoint.method === 'get' &&
+    endpoint.response &&
+    policy?.scenarios.includes(scenario)
+    ? policy
+    : null;
+}
+function failure(scenario: DevelopmentScenario): { body: unknown; status: 503 } | null {
+  return scenario === 'error-upstream' || scenario === 'error-not-configured'
+    ? {
+        status: 503,
+        body: {
+          error: {
+            code: scenario === 'error-upstream' ? 'UPSTREAM_UNAVAILABLE' : 'NOT_CONFIGURED',
+            message: 'The data provider is currently unavailable.',
+          },
+        },
+      }
+    : null;
+}
+export function scenarioRead(
+  endpoint: Endpoint,
+  scenario: DevelopmentScenario,
+  original: unknown,
+  now = Date.now(),
+): { body: unknown; status?: 503 } {
+  const policy = policyFor(endpoint, scenario);
+  if (!policy) return { body: original };
+  const error = failure(scenario);
+  if (error) return error;
+  if (!object(original) || ['slow', 'negative-prices', 'no-tomorrow-prices'].includes(scenario))
+    return { body: original };
+  const body = structuredClone(original);
+  mutateView(body, scenario, policy.emptyFields, now);
+  endpoint.response!.parse(body);
+  return { body };
+}
+export function scenarioResourceRead(
+  endpoint: Endpoint,
+  scenario: DevelopmentScenario,
+  original: unknown,
+  native: unknown,
+  now = Date.now(),
+): { body: unknown; status?: 503 } {
+  const policy = policyFor(endpoint, scenario);
+  if (!policy) return { body: original };
+  const error = failure(scenario);
+  if (error) return error;
+  if (
+    !object(original) ||
+    !object(original.data) ||
+    ['slow', 'negative-prices', 'no-tomorrow-prices'].includes(scenario)
+  )
+    return { body: original };
+  const body = structuredClone(original);
+  const data = body.data as Record<string, unknown>;
+  mutateView(data, scenario, policy.emptyFields, now, object(native) ? native : data, true);
+  if (scenario === 'stale') body.stale = true;
+  canonicalModel(endpoint).schema.parse(body);
   return { body };
 }

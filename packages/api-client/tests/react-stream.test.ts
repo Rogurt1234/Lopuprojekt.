@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { readFile } from 'node:fs/promises';
 import { createHommikClient } from '../src/client.js';
 import { HommikProvider, useStream, useStreamEvent, useNews } from '../src/react.js';
+import type { DevelopmentScenario } from '../src/stream.js';
 const fixtures = JSON.parse(
   await readFile(new URL('../../../backend/src/api/examples.json', import.meta.url), 'utf8'),
 ) as { events: Record<string, unknown> };
@@ -27,6 +28,51 @@ async function until(predicate: () => boolean) {
 afterEach(() => {
   for (const root of roots.splice(0)) act(() => root.unmount());
   for (const cache of caches.splice(0)) cache.clear();
+});
+it('replaces its stream when the scenario or clock changes', async () => {
+  const requests: Request[] = [];
+  let cancelled = 0;
+  const client = createHommikClient({
+    baseUrl: 'https://hommik.example',
+    fetch: async (req) => {
+      requests.push(req);
+      return new Response(
+        new ReadableStream<Uint8Array>({
+          start(controller) {
+            controller.enqueue(encoder.encode(': connected\n\n'));
+          },
+          cancel() {
+            cancelled++;
+          },
+        }),
+        { headers: { 'Content-Type': 'text/event-stream' } },
+      );
+    },
+  });
+  const cache = new QueryClient();
+  caches.push(cache);
+  function Observer({ scenario, now }: { scenario: DevelopmentScenario; now: string }) {
+    useStream({ query: { symbols: 'AAPL', scenario }, now, retryBaseMs: 1, maxRetryMs: 2 });
+    return null;
+  }
+  const tree = (scenario: DevelopmentScenario, now: string) =>
+    createElement(
+      QueryClientProvider,
+      { client: cache },
+      createElement(HommikProvider, { client }, createElement(Observer, { scenario, now })),
+    );
+  let root!: ReactTestRenderer;
+  act(() => {
+    root = create(tree('stale', '2026-12-24T07:30:00+02:00'));
+  });
+  roots.push(root);
+  await until(() => requests.length === 1);
+  act(() => root.update(tree('empty', '2026-12-24T07:30:00+02:00')));
+  await until(() => requests.length === 2 && cancelled >= 1);
+  expect(new URL(requests[1]!.url).searchParams.get('scenario')).toBe('empty');
+  act(() => root.update(tree('empty', '2026-12-25T07:30:00+02:00')));
+  await until(() => requests.length === 3 && cancelled >= 2);
+  expect(requests[2]!.headers.get('x-hommik-now')).toBe('2026-12-25T07:30:00+02:00');
 });
 it('honours enabled:false, updates handler refs without reconnecting, and releases its reader on unmount', async () => {
   let calls = 0,

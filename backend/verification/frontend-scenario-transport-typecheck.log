@@ -1,0 +1,4 @@
+tests/development-scenario-stream.test.ts(105,80): error TS2322: Type 'JsonValue' is not assignable to type 'JsonNull | InputJsonValue'.
+  Type 'null' is not assignable to type 'JsonNull | InputJsonValue'.
+tests/development-scenario-stream.test.ts(171,67): error TS2322: Type 'JsonValue' is not assignable to type 'JsonNull | InputJsonValue'.
+  Type 'null' is not assignable to type 'JsonNull | InputJsonValue'.

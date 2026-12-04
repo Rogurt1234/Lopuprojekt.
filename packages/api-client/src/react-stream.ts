@@ -15,7 +15,10 @@ export function useStream(options: StreamOptions & { enabled?: boolean } = {}) {
     scope = client.getSnapshot(),
     latest = useRef(options);
   latest.current = options;
-  const queryIdentity = client.queryKey('stream', options.query ?? {})[3],
+  const queryIdentity = client.queryKey('stream', {
+      query: options.query ?? {},
+      now: options.now ?? null,
+    })[3],
     resume = options.resume,
     resumeIdentity = resume ? `${resume.scope}:${resume.subscription}:${resume.eventId}` : '',
     stream = useMemo(() => {

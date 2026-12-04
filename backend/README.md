@@ -253,6 +253,17 @@ or stored forecasts remain unavailable. Real mode, production and mutations
 ignore the header. See [DEMO.md](../DEMO.md) and Contract 29 for the fixture
 publication rule and generated-client usage.
 
+## Development scenarios
+
+Explicit mock/demo GET requests accept `X-Hommik-Scenario` with the eleven
+Contract 30 states. SSE also accepts `?scenario=`. Generated OpenAPI contains
+an exact per-operation `x-hommik-development` policy; unsupported combinations
+retain ordinary behavior. Both JSON representations are validated before the
+simulated view. Actual errors, ownership checks and signed cursors remain
+authoritative. Production, real mode and mutations ignore selectors. Scoped
+fixture SSE replay is isolated from normal clients and rejected at real-server
+startup. See [DEMO.md](../DEMO.md) for all states, examples and SDK usage.
+
 ## Audit and news health
 
 With the real server running against the same `.env`/database, run `npm run audit:api -- --label=after`. The script exercises every contract operation, including authenticated writes with its own temporary account, and validates responses against runtime Zod schemas. Reports go to `verification/audit-after.md` and `.json`. Outbound SMTP and Web Push must be disabled for the audit; their disabled behavior is explicitly reported. The script checks registry coverage and refuses mock mode. It deletes only its audit-owned account and related data.

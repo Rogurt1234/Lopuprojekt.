@@ -38,6 +38,7 @@ import { basemapRouter } from './routes/basemap.js';
 import { fastData } from './services/fast-data.js';
 import { readBudget } from './middleware/read-budget.js';
 import { developmentClock } from './middleware/development-clock.js';
+import { developmentScenarios } from './middleware/development-scenarios.js';
 import { requireAdmin } from './routes/v5.js';
 import { adminAudit } from './middleware/admin-audit.js';
 import { adminRouter } from './routes/admin.js';
@@ -148,11 +149,11 @@ export function createApp() {
     cors({
       origin: [new URL(config.VITE_ORIGIN).origin, new URL(config.PUBLIC_APP_URL).origin],
       credentials: true,
-      exposedHeaders: ['X-Request-ID', 'X-Hommik-Now'],
+      exposedHeaders: ['X-Request-ID', 'X-Hommik-Now', 'X-Hommik-Scenario'],
     }),
   );
+  app.use('/api/v1', developmentClock, developmentScenarios);
   app.use(readBudget);
-  app.use('/api/v1', developmentClock);
   app.use((req, res, next) => {
     if (lifecycle.draining && req.path.startsWith('/api/v1')) {
       res

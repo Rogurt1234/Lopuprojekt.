@@ -6,6 +6,7 @@ import { errorResponseSchema } from './error-types.js';
 import { CursorInputError } from '../lib/cursor-error.js';
 import { compileEndpointMatcher } from './endpoint-matcher.js';
 import { parseCanonicalInput } from './conventions/inputs.js';
+import { activeScenario } from '../lib/development-controls.js';
 import {
   canonicalErrorSchema,
   canonicalResponse,
@@ -30,40 +31,24 @@ export function createContractMiddleware(endpoints: Endpoint[]): RequestHandler 
     parseCanonicalInput(endpoint, req);
     if (endpoint.body) endpoint.body.parse(req.body);
     endpoint.headers?.parse(req.headers);
-    const json = res.json.bind(res);
-    res.json = (body: unknown) => {
-      const schema =
-        res.statusCode >= 400
-          ? wantsCanonical(req)
-            ? canonicalErrorSchema
-            : errorResponseSchema
-          : endpoint.response;
-      if (schema) {
-        const parsed = schema.safeParse(body);
-        if (!parsed.success) {
-          logger.error(
-            { path: req.path, issues: parsed.error.issues },
-            'Response contract violation',
-          );
-          res.status(500);
-          return json({
-            error: {
-              code: 'RESPONSE_SCHEMA_ERROR',
-              message: 'Unexpected response from the server.',
-            },
-          });
-        }
-        if (canonical && res.statusCode < 400) {
-          try {
-            const converted = canonicalResponse(endpoint, parsed.data, req, res);
-            res.type(CANONICAL_JSON);
-            return json(converted);
-          } catch (error) {
-            if (error instanceof CursorInputError) {
-              res.status(error.status).type(CANONICAL_JSON);
-              return json({ error: { code: error.code, message: error.message } });
-            }
-            logger.error({ path: req.path, err: error }, 'Canonical response contract violation');
+    const scenario = activeScenario();
+    const install = (scenarioModule?: typeof import('../mocks/scenarios.js')) => {
+      const json = res.json.bind(res);
+      res.json = (body: unknown) => {
+        if (res.writableEnded) return res;
+        const schema =
+          res.statusCode >= 400
+            ? wantsCanonical(req)
+              ? canonicalErrorSchema
+              : errorResponseSchema
+            : endpoint.response;
+        if (schema) {
+          const parsed = schema.safeParse(body);
+          if (!parsed.success) {
+            logger.error(
+              { path: req.path, issues: parsed.error.issues },
+              'Response contract violation',
+            );
             res.status(500);
             return json({
               error: {
@@ -72,11 +57,48 @@ export function createContractMiddleware(endpoints: Endpoint[]): RequestHandler 
               },
             });
           }
+          if (res.statusCode < 400) {
+            try {
+              let converted: unknown = parsed.data;
+              if (canonical) {
+                converted = canonicalResponse(endpoint, parsed.data, req, res);
+                res.type(CANONICAL_JSON);
+              }
+              if (scenario && scenarioModule) {
+                const controlled = canonical
+                  ? scenarioModule.scenarioResourceRead(endpoint, scenario, converted, parsed.data)
+                  : scenarioModule.scenarioRead(endpoint, scenario, parsed.data);
+                res.set('Cache-Control', 'private, no-store');
+                if (controlled.status) res.status(controlled.status);
+                converted = controlled.body;
+              }
+              return json(converted);
+            } catch (error) {
+              if (error instanceof CursorInputError) {
+                res.status(error.status).type(CANONICAL_JSON);
+                return json({ error: { code: error.code, message: error.message } });
+              }
+              logger.error(
+                { path: req.path, err: error },
+                'Response representation contract violation',
+              );
+              res.status(500);
+              return json({
+                error: {
+                  code: 'RESPONSE_SCHEMA_ERROR',
+                  message: 'Unexpected response from the server.',
+                },
+              });
+            }
+          }
+          return json(parsed.data);
         }
-        return json(parsed.data);
-      }
-      return json(body);
+        return json(body);
+      };
+      next();
     };
-    next();
+    if (scenario)
+      void import('../mocks/scenarios.js').then((module) => install(module)).catch(next);
+    else install();
   };
 }

@@ -57,3 +57,46 @@ export function assertDevelopmentPolicies(paths: Record<string, Record<string, u
       throw new Error('Invalid development policy: ' + policy.operation);
   }
 }
+export function annotateDevelopmentScenarios(paths: Record<string, Record<string, unknown>>) {
+  assertDevelopmentPolicies(paths);
+  for (const [path, methods] of Object.entries(paths))
+    for (const [method, value] of Object.entries(methods)) {
+      const policy = policies.get(method.toUpperCase() + ' ' + path);
+      if (!policy) continue;
+      const operation = value as {
+        parameters?: Record<string, unknown>[];
+        responses: Record<string, { headers?: Record<string, unknown> }>;
+        'x-hommik-development'?: unknown;
+      };
+      operation['x-hommik-development'] = structuredClone(policy);
+      if (method !== 'get' || !policy.scenarios.length) continue;
+      operation.parameters ??= [];
+      const schema = z.toJSONSchema(developmentScenarioSchema, { target: 'draft-2020-12' });
+      operation.parameters.push({
+        name: 'X-Hommik-Scenario',
+        in: 'header',
+        required: false,
+        schema,
+        description:
+          'Explicit non-production mock/demo read state. See x-hommik-development for applicability. Real mode, production and mutations ignore controls; authorization and input checks remain authoritative.',
+      });
+      if (path === '/api/v1/stream')
+        operation.parameters.push({
+          name: 'scenario',
+          in: 'query',
+          required: false,
+          schema,
+          description:
+            'Stream scenario; enabled header/query must agree. Ignored in real/production mode.',
+        });
+      for (const response of Object.values(operation.responses))
+        response.headers = {
+          ...response.headers,
+          'X-Hommik-Scenario': {
+            schema,
+            description:
+              'Accepted development selection; conditional applicability is declared by x-hommik-development.',
+          },
+        };
+    }
+}

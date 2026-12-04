@@ -119,3 +119,26 @@ backend enables the business clock only in explicit non-production mock/demo
 mode and echoes normalized UTC in `X-Hommik-Now`. Security clocks, freshness and
 device owner leases remain real. Production, real mode and mutations ignore
 the header. Missing tariff/history dates remain unavailable; see root `DEMO.md`.
+
+## Development scenarios
+
+```ts
+const emptyNews = await getApiV1NewsV2(api, {
+  params: { header: { 'X-Hommik-Scenario': 'empty' } },
+});
+const preview = createHommikStream(api, {
+  query: { scenario: 'stale', symbols: 'AAPL' },
+  now: '2026-12-24T07:30:00+02:00',
+  onResync: refreshYourSnapshots,
+});
+```
+
+GET hooks accept the same header and include it in their query keys. The eleven
+typed states and operation applicability are published in OpenAPI. Controls work
+only in explicit non-production mock/demo mode. Actual input/auth/service errors
+still apply; unsupported combinations keep ordinary data. `DevelopmentScenario`
+is exported for a development selector. `useStream` accepts the same `query` and
+`now` options. Changing either recreates the stream; checkpoints from another
+scenario or clock fail `STREAM_CHECKPOINT_MISMATCH`. Never persist a checkpoint
+across control changes or reuse it for normal/live data. See root `DEMO.md` for
+the exact fixture semantics and private billing-preview limitation.

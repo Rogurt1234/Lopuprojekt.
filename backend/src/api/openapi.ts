@@ -6,7 +6,8 @@ import { annotateCanonicalOpenApi } from './conventions/openapi.js';
 import { canonicalErrorSchema } from './conventions/representation.js';
 import { apiErrorCatalog } from './conventions/error-catalog.js';
 import { annotateCanonicalInputs } from './conventions/inputs-openapi.js';
-import { developmentNowSchema } from './development-types.js';
+import { developmentNowSchema, developmentScenarioSchema } from './development-types.js';
+import { annotateDevelopmentScenarios } from './development-policy.js';
 const jsonSchema = (schema: z.ZodType) => z.toJSONSchema(schema, { target: 'draft-2020-12' });
 export function createOpenApiDocument(
   endpoints: Endpoint[],
@@ -297,14 +298,16 @@ export function createOpenApiDocument(
   annotateOpenApiExamples(paths, endpoints);
   annotateCanonicalOpenApi(paths, endpoints);
   const inputComponents = annotateCanonicalInputs(paths, endpoints);
+  annotateDevelopmentScenarios(paths);
   return {
     openapi: '3.1.0',
-    info: { title: 'Hommik API', version: '29.0.0' },
+    info: { title: 'Hommik API', version: '30.0.0' },
     servers: [{ url: '/' }],
     components: {
       schemas: {
         ...inputComponents,
         Error: jsonSchema(errorResponseSchema),
+        DevelopmentScenario: jsonSchema(developmentScenarioSchema),
         CanonicalError: jsonSchema(canonicalErrorSchema),
         OpenApiDocument: jsonSchema(openApiResponseSchema),
         ...Object.fromEntries(

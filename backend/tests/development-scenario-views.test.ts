@@ -1,6 +1,12 @@
 import { afterEach, beforeEach, expect, it } from 'vitest';
 import { config } from '../src/config.js';
-import { scenarioRead } from '../src/mocks/scenarios.js';
+import { scenarioRead, scenarioResourceRead } from '../src/mocks/scenarios.js';
+import {
+  canonicalModel,
+  canonicalErrorSchema,
+  supportsCanonical,
+} from '../src/api/conventions/representation.js';
+import { canonicalExamples } from '../src/api/conventions/openapi.js';
 import { apiExamples, exampleKey } from '../src/api/examples.js';
 import { endpoints, errorResponseSchema, openApiDocument } from '../src/api/schemas.js';
 import { developmentScenarioIds, type DevelopmentScenario } from '../src/api/development-types.js';
@@ -11,6 +17,7 @@ import { streamSchemas } from '../src/api/v3-schemas.js';
 import { finalSlotSchema } from '../src/api/energy-types.js';
 import fixture from '../src/mocks/data/v30-scenarios.json' with { type: 'json' };
 import v7 from '../src/mocks/data/v7.json' with { type: 'json' };
+import resources from '../src/mocks/data/v30-scenario-resources.json' with { type: 'json' };
 const initial = { MOCK_MODE: config.MOCK_MODE, NODE_ENV: config.NODE_ENV };
 beforeEach(() => {
   config.MOCK_MODE = true;
@@ -55,6 +62,43 @@ it('validates all eleven exact native fixtures and four stream fixture states', 
   for (const frames of Object.values(fixture.streams))
     for (const frame of frames)
       streamSchemas[frame.type as keyof typeof streamSchemas].parse(frame.payload);
+});
+it.each(
+  endpoints
+    .filter(supportsCanonical)
+    .flatMap((row) =>
+      developmentScenarioIds.map((scenario) => ({ row, scenario, key: exampleKey(row) })),
+    ),
+)('$scenario keeps canonical $key within its published schema', ({ row, scenario, key }) => {
+  const body = canonicalExamples[key];
+  const before = JSON.stringify(body);
+  const response = scenarioResourceRead(
+    row,
+    scenario,
+    body,
+    apiExamples.responses[key],
+    Date.parse('2026-12-04T20:00:00Z'),
+  );
+  (response.status ? canonicalErrorSchema : canonicalModel(row).schema).parse(response.body);
+  expect(JSON.stringify(body)).toBe(before);
+});
+it.each(
+  resources.cases.filter(
+    (row) => !['slow', 'negative-prices', 'no-tomorrow-prices'].includes(row.scenario),
+  ),
+)('preserves the exact canonical $scenario example on reapplication', (entry) => {
+  const row = endpoint(entry.operation);
+  const native = fixture.cases.find(
+    (item) => item.operation === entry.operation && item.scenario === entry.scenario,
+  )!.response;
+  const response = scenarioResourceRead(
+    row,
+    entry.scenario as DevelopmentScenario,
+    entry.response,
+    native,
+    Date.parse('2026-12-04T20:00:00Z'),
+  );
+  expect(response.body).toEqual(entry.response);
 });
 it('empties a populated news page without retaining a cursor or mutating the source', () => {
   const article = articleSchema.parse({

@@ -18,6 +18,7 @@ export const developmentScenarioIds = [
 ] as const;
 export const developmentScenarioSchema = z.enum(developmentScenarioIds);
 export type DevelopmentScenario = z.infer<typeof developmentScenarioSchema>;
+export const SCENARIO_ORIGIN_PREFIX = 'fixture:scenario:';
 export const developmentPolicySchema = z.strictObject({
   operation: z.string().min(1),
   scenarios: z.array(developmentScenarioSchema),

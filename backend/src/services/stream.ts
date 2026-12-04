@@ -17,6 +17,10 @@ import { trafficRevision } from './maps/traffic.js';
 import { layerCollection } from './maps/layers.js';
 import { permittedPriceTick, marketSafeNotification } from './market-policy.js';
 import { upgradeCachedArticles } from '../lib/cached-articles.js';
+import { streamOrigin, brokerStreamOrigin, matchesStreamOrigin } from './stream-origin.js';
+import { activeScenario } from '../lib/development-controls.js';
+import { within } from '../lib/deadline.js';
+export { streamOrigin };
 const bus = new EventEmitter();
 bus.setMaxListeners(0);
 let clients = 0;
@@ -48,7 +52,7 @@ export async function startStreamBroker() {
         return;
       }
       const messages = await db.streamMessage.findMany({
-        where: { id: { gt: brokerCursor }, ...streamOrigin() },
+        where: { id: { gt: brokerCursor }, ...brokerStreamOrigin() },
         orderBy: { id: 'asc' },
         take: 500,
       });
@@ -121,8 +125,6 @@ export function closeUserStreams(userId: string) {
 export function closeStreams() {
   for (const response of responses) response.end();
 }
-export const streamOrigin = () =>
-  config.MOCK_MODE || config.NODE_ENV === 'test' ? {} : { origin: 'real' };
 export async function publishStream(
   type: StreamType,
   payload: unknown,
@@ -192,6 +194,36 @@ export async function serveStream(req: Request, res: Response, symbols: string[]
       : {};
   const viewport = queryBox(req.query.bbox ? String(req.query.bbox) : undefined),
     zoom = Number(req.query.zoom ?? 5);
+  const scenario = activeScenario();
+  const scenarioModule =
+    scenario && ['empty', 'stale', 'breaking-news', 'negative-prices'].includes(scenario)
+      ? await import('../mocks/scenario-stream.js')
+      : null;
+  const originScope = scenarioModule?.scenarioStreamOrigin(req, symbols, viewport, zoom) ?? null;
+  const originWhere = originScope ? { origin: originScope } : streamOrigin();
+  const device = req.device;
+  const deviceStillCurrent = async () => {
+    if (!originScope || !device) return true;
+    let current;
+    try {
+      current = await within(
+        db.device.findUnique({
+          where: { id: device.id },
+          select: { ownerId: true, generation: true },
+        }),
+        1500,
+      );
+    } catch {
+      throw new AppError(
+        503,
+        'UPSTREAM_UNAVAILABLE',
+        'Display ownership verification unavailable.',
+      );
+    }
+    return Boolean(
+      current && current.ownerId === device.ownerId && current.generation === device.generation,
+    );
+  };
   if (clients >= config.STREAM_MAX_CLIENTS)
     throw new AppError(503, 'STREAM_CAPACITY', 'Stream connection limit reached.');
   const raw = req.get('Last-Event-ID') ?? req.query.lastEventId;
@@ -203,7 +235,9 @@ export async function serveStream(req: Request, res: Response, symbols: string[]
   const expires = session ? +session.expiresAt : Infinity;
   const cursor =
     raw === undefined
-      ? undefined
+      ? originScope
+        ? 0
+        : undefined
       : Number(
           z
             .string()
@@ -216,6 +250,7 @@ export async function serveStream(req: Request, res: Response, symbols: string[]
     closed = false;
   let generation = req.device?.generation;
   const allowed = (message: StreamMessage) =>
+    matchesStreamOrigin(message.origin, originScope) &&
     (message.type !== 'price.tick' || permittedPriceTick(message.payload)) &&
     (message.recipientDeviceId === null ||
       (message.recipientDeviceId === req.device?.id &&
@@ -284,6 +319,11 @@ export async function serveStream(req: Request, res: Response, symbols: string[]
       return;
     }
     const payload = parsed.data;
+    if (!(await deviceStillCurrent())) {
+      res.end();
+      return;
+    }
+    if (closed || res.writableEnded || message.id <= lastSent) return;
     res.write(`id: ${message.id}\nevent: ${type}\ndata: ${JSON.stringify(payload)}\n\n`);
     lastSent = message.id;
     if (message.recipientDeviceId && message.deviceGeneration !== null)
@@ -293,6 +333,18 @@ export async function serveStream(req: Request, res: Response, symbols: string[]
   let liveQueue = Promise.resolve(),
     queuedFrames = 0;
   const listener = (message: StreamMessage) => {
+    if (
+      originScope &&
+      device &&
+      message.recipientDeviceId === device.id &&
+      message.deviceGeneration !== null &&
+      message.deviceGeneration >= device.generation &&
+      ['device.paired', 'device.unpaired'].includes(message.type) &&
+      matchesStreamOrigin(message.origin)
+    ) {
+      res.end();
+      return;
+    }
     if (!allowed(message)) return;
     if (replaying) {
       if (pending.length >= 1000) {
@@ -335,9 +387,12 @@ export async function serveStream(req: Request, res: Response, symbols: string[]
   };
   res.once('close', close);
   try {
+    if (originScope && scenarioModule)
+      await scenarioModule.prepareScenarioStream(originScope, req, symbols);
+    if (closed || res.writableEnded) return;
     const [first, last] = await Promise.all([
-      db.streamMessage.findFirst({ where: streamOrigin(), orderBy: { id: 'asc' } }),
-      db.streamMessage.findFirst({ where: streamOrigin(), orderBy: { id: 'desc' } }),
+      db.streamMessage.findFirst({ where: originWhere, orderBy: { id: 'asc' } }),
+      db.streamMessage.findFirst({ where: originWhere, orderBy: { id: 'desc' } }),
     ]);
     const high = last?.id ?? 0;
     const acknowledged =
@@ -345,7 +400,7 @@ export async function serveStream(req: Request, res: Response, symbols: string[]
         ? true
         : Boolean(
             await db.streamMessage.findFirst({
-              where: { id: cursor, ...streamOrigin() },
+              where: { id: cursor, ...originWhere },
               select: { id: true },
             }),
           );
@@ -359,6 +414,15 @@ export async function serveStream(req: Request, res: Response, symbols: string[]
         'STREAM_CURSOR_EXPIRED',
         'Stream history expired; refresh snapshots and reconnect.',
       );
+    if (scenario === 'error-upstream' || scenario === 'error-not-configured')
+      throw new AppError(
+        503,
+        scenario === 'error-upstream' ? 'UPSTREAM_UNAVAILABLE' : 'NOT_CONFIGURED',
+        'The data provider is currently unavailable.',
+      );
+    if (!(await deviceStillCurrent()))
+      throw new AppError(409, 'OWNERSHIP_CHANGED', 'Display ownership changed.');
+    if (closed || res.writableEnded) return;
     lastSent = cursor ?? high;
     res.status(200).set({
       'Content-Type': 'text/event-stream',
@@ -373,7 +437,14 @@ export async function serveStream(req: Request, res: Response, symbols: string[]
         res.end();
         return;
       }
-      if (!res.writableEnded) res.write(': heartbeat\n\n');
+      if (originScope && device) {
+        void deviceStillCurrent()
+          .then((current) => {
+            if (!current) res.end();
+            else if (!closed && !res.writableEnded) res.write(': heartbeat\n\n');
+          })
+          .catch(() => res.end());
+      } else if (!res.writableEnded) res.write(': heartbeat\n\n');
     }, 25000);
     heartbeat.unref();
     const resilientRead = async <T>(load: () => Promise<T>): Promise<T> => {
@@ -397,7 +468,7 @@ export async function serveStream(req: Request, res: Response, symbols: string[]
         const rows = await resilientRead(() =>
           db.streamMessage.findMany({
             where: {
-              ...streamOrigin(),
+              ...originWhere,
               id: { gt: scanned, lte: high },
               AND: [
                 {
@@ -436,7 +507,7 @@ export async function serveStream(req: Request, res: Response, symbols: string[]
       for (const row of batch) await send(row);
     }
     replaying = false;
-    if (req.user && !req.device && !closed) {
+    if (req.user && !req.device && !closed && !originScope) {
       const userId = req.user.id;
       const unreadCount = await resilientRead(() =>
         db.notification.count({
@@ -449,7 +520,7 @@ export async function serveStream(req: Request, res: Response, symbols: string[]
         );
     }
     if (closed || res.writableEnded) return;
-    if (viewport) {
+    if (viewport && !originScope) {
       let sending = false,
         revision = -1,
         reset = true;

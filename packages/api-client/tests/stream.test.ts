@@ -381,6 +381,51 @@ it('acknowledges unknown future event ids without exposing untyped payloads', as
   expect(received).toEqual(['4']);
   expect(requests[1]!.headers.get('last-event-id')).toBe('3');
 });
+it('sends a scenario/clock and refuses their checkpoints in another selection', async () => {
+  const requests: Request[] = [];
+  const now = '2026-12-24T07:30:00+02:00';
+  const { client, stream } = setup(
+    async (req) => {
+      requests.push(req);
+      return response(frame('8'));
+    },
+    { query: { symbols: 'AAPL', scenario: 'stale' }, now },
+  );
+  stream.subscribe('price.tick', () => {});
+  await until(() => Boolean(stream.getCheckpoint()));
+  expect(new URL(requests[0]!.url).searchParams.get('scenario')).toBe('stale');
+  expect(requests[0]!.headers.get('x-hommik-now')).toBe(now);
+  const resume = stream.getCheckpoint()!;
+  expect(() =>
+    createHommikStream(client, { query: { symbols: 'AAPL', scenario: 'empty' }, now, resume }),
+  ).toThrow('different authentication or subscription');
+  expect(() =>
+    createHommikStream(client, {
+      query: { symbols: 'AAPL', scenario: 'stale' },
+      now: '2026-12-25T07:30:00+02:00',
+      resume,
+    }),
+  ).toThrow('different authentication or subscription');
+  const resumed = createHommikStream(client, {
+    query: { scenario: 'stale', symbols: 'AAPL' },
+    now,
+    resume,
+  });
+  expect(resumed.getCheckpoint()).toEqual(resume);
+  resumed.close();
+});
+it('captures the clock rather than accepting later mutation of its options', async () => {
+  const requests: Request[] = [];
+  const options = { now: '2026-12-24T07:30:00+02:00' };
+  const { stream } = setup(async (req) => {
+    requests.push(req);
+    return response(frame('4'));
+  }, options);
+  options.now = '2026-12-25T07:30:00+02:00';
+  stream.subscribe('price.tick', () => {});
+  await until(() => requests.length > 0);
+  expect(requests[0]!.headers.get('x-hommik-now')).toBe('2026-12-24T07:30:00+02:00');
+});
 it('clears private replay state and stops dispatch immediately after device unpairing', async () => {
   let unpaired = 0,
     prices = 0;

@@ -130,5 +130,45 @@ prices are persisted or published. Real mode, production and writes ignore the
 header. The UI can use its selected development instant to preview the clock
 and the existing night-mode schedule; this does not change physical hardware.
 
-Scenario headers and the multi-device simulator upgrade remain subsequent
-Phase 2 increments.
+## Scenario switcher
+
+In explicit mock/demo mode, add `X-Hommik-Scenario` to a GET request:
+
+```powershell
+Invoke-RestMethod "$base/news" -Headers @{ 'X-Hommik-Scenario' = 'empty' }
+Invoke-RestMethod "$base/electricity" -Headers @{ 'X-Hommik-Scenario' = 'negative-prices'; 'X-Hommik-Now' = '2026-12-24T16:30:00+02:00' }
+```
+
+States: `empty`, `stale`, `error-upstream`, `error-not-configured`, `slow`,
+`breaking-news`, `negative-prices`, `no-tomorrow-prices`, `offline-device`,
+`subscription-lapsed`, `night-mode`. The accepted selector is echoed and exposed
+to the browser. Consult each OpenAPI operation's `x-hommik-development` for its
+applicable states and explicit exclusions. Unsupported combinations retain the
+ordinary result. JSON shapes are the same in native and canonical requests.
+Actual validation, authorization and service errors always take precedence.
+Operational health and every mutation keep their ordinary behavior. Real mode
+and production ignore even invalid selectors.
+
+`slow` adds three seconds before the read; `negative-prices` applies -50 EUR/MWh
+before dated fees/VAT and preserves fixed contracts. `no-tomorrow-prices`
+removes tomorrow's official observations while retaining model estimates.
+Device states change presentation without altering ownership/settings/heartbeats.
+`subscription-lapsed` changes only the private demo billing preview; actual
+billing remains unavailable. Night mode supplies 23:30 Tallinn unless an explicit
+clock was provided. Scenarios do not modify source history or publish ordinary
+stream messages.
+
+SSE accepts `/stream?scenario=stale&symbols=AAPL` (or the same header). `empty`
+sends connection/heartbeat comments; `stale` emits a typed AAPL mock tick;
+`breaking-news` uses an existing visible stored event; `negative-prices` emits a
+typed publication snapshot. Reconnect ids bind scenario, clock, account/device,
+generation, viewport and symbols. Reset snapshots/checkpoints on control changes.
+Normal subscribers never receive scoped fixture messages. Unpairing, ownership
+and session revocation remain authoritative in every state.
+
+Generated requests/hooks accept `params.header['X-Hommik-Scenario']`.
+`createHommikStream`/`useStream` accept `query.scenario` and `now`; include the
+controls in the request/options so caches and reconnect checkpoints remain
+separate. See [the client guide](packages/api-client/README.md).
+
+The multi-device simulator upgrade remains a subsequent Phase 2 increment.

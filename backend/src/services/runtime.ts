@@ -34,7 +34,10 @@ export async function assertDatabaseMode() {
     }),
     db.apiCache.findFirst({ where: { origin: 'fixture' }, select: { key: true } }),
     db.marketCandle.findFirst({ where: { origin: 'fixture' }, select: { symbol: true } }),
-    db.streamMessage.findFirst({ where: { origin: 'fixture' }, select: { id: true } }),
+    db.streamMessage.findFirst({
+      where: { origin: { startsWith: 'fixture' } },
+      select: { id: true },
+    }),
     db.geoEvent.findFirst({ where: { origin: 'fixture' }, select: { id: true } }),
     db.aisVessel.findFirst({ where: { origin: 'fixture' }, select: { mmsi: true } }),
     db.shipPresence.findFirst({ where: { origin: 'fixture' }, select: { mmsi: true } }),

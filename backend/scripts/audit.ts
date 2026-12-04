@@ -417,6 +417,16 @@ try {
     undefined,
     'Demo previews require their explicit isolated runtime; real and ordinary mock servers do not expose them.',
   );
+  for (const scenario of ['empty', 'error-upstream', 'invalid'])
+    await call(
+      'GET',
+      '/api/v1/cities',
+      undefined,
+      200,
+      responseFor('get', '/cities')!.and(z.object({ cities: z.array(z.unknown()).min(1) })),
+      `Real mode must ignore development scenario ${scenario}.`,
+      { 'X-Hommik-Scenario': scenario },
+    );
   for (const path of [
     '/capabilities?pageSize=200',
     '/news/sources',

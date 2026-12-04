@@ -4,6 +4,7 @@ import type { GetApiV1StreamRequest } from './operations.generated.js';
 import { SseParser, type SseFrame } from './sse-parser.js';
 
 type Query = NonNullable<NonNullable<GetApiV1StreamRequest['params']>['query']>;
+export type DevelopmentScenario = NonNullable<Query['scenario']>;
 export type StreamCheckpoint = { eventId: string; scope: string; subscription: string };
 export type StreamSnapshot = {
   status: 'idle' | 'connecting' | 'open' | 'reconnecting' | 'resyncing' | 'closed' | 'error';
@@ -14,6 +15,7 @@ export type StreamSnapshot = {
 export type StreamOptions = {
   autoConnect?: boolean;
   query?: Omit<Query, 'lastEventId'>;
+  now?: string;
   resume?: StreamCheckpoint;
   signal?: AbortSignal;
   onResync?: () => void | Promise<void>;
@@ -59,6 +61,7 @@ export class HommikStream {
   private readonly scope: string;
   private readonly subscription: string;
   private readonly query: StreamOptions['query'];
+  private readonly now: StreamOptions['now'];
   private readonly handlers = new Map<StreamEventName, Set<Handler>>();
   private readonly listeners = new Set<() => void>();
   private state: StreamSnapshot = {
@@ -82,7 +85,8 @@ export class HommikStream {
   ) {
     this.scope = client.getSnapshot();
     this.query = structuredClone(options.query ?? {});
-    this.subscription = client.queryKey('stream', this.query)[3];
+    this.now = options.now;
+    this.subscription = client.queryKey('stream', { query: this.query, now: this.now ?? null })[3];
     const resume = options.resume;
     if (
       resume &&
@@ -282,7 +286,10 @@ export class HommikStream {
         body = await this.client.execute(
           async (scopeSignal) => {
             const result = await this.client.raw.GET('/api/v1/stream', {
-              params: { query: this.query },
+              params: {
+                query: this.query,
+                ...(this.now === undefined ? {} : { header: { 'X-Hommik-Now': this.now } }),
+              },
               headers: this.cursor ? { 'Last-Event-ID': this.cursor } : {},
               signal: requestSignal(scopeSignal, connectionSignal),
               parseAs: 'stream',

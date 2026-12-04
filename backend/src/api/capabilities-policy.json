@@ -44,6 +44,9 @@
     },
     "narration.browser-fallback": {
       "clientCheck": "speechSynthesis"
+    },
+    "data.classifier-learning": {
+      "auth": "admin"
     }
   },
   "extras": [
@@ -314,6 +317,21 @@
         "organization": true
       },
       "implemented": false
+    },
+    {
+      "id": "admin.console",
+      "name": {
+        "et": "Haldus",
+        "en": "Administration",
+        "ru": "Администрирование",
+        "lv": "Administrēšana",
+        "lt": "Administravimas",
+        "fi": "Ylläpito"
+      },
+      "requires": {
+        "auth": "admin"
+      },
+      "implemented": true
     }
   ],
   "reasons": {

@@ -107,6 +107,47 @@
         }
       },
       {
+        "id": "admin.console",
+        "name": {
+          "et": "Haldus",
+          "en": "Administration",
+          "ru": "Администрирование",
+          "lv": "Administrēšana",
+          "lt": "Administravimas",
+          "fi": "Ylläpito"
+        },
+        "localized": {
+          "name": "Haldus",
+          "reason": "Vajalik on administraatori õigus."
+        },
+        "available": false,
+        "reasons": [
+          {
+            "code": "ADMIN_REQUIRED",
+            "message": {
+              "et": "Vajalik on administraatori õigus.",
+              "en": "Administrator access is required.",
+              "ru": "Требуются права администратора.",
+              "lv": "Nepieciešamas administratora tiesības.",
+              "lt": "Reikalingos administratoriaus teisės.",
+              "fi": "Tarvitaan ylläpitäjän oikeudet."
+            },
+            "missing": []
+          }
+        ],
+        "flag": null,
+        "requires": {
+          "auth": "admin",
+          "organization": false,
+          "regions": null,
+          "allOf": [],
+          "anyOf": [],
+          "connection": null,
+          "hardware": null,
+          "clientCheck": null
+        }
+      },
+      {
         "id": "billing.subscription",
         "name": {
           "et": "Tellimus",
@@ -247,10 +288,23 @@
         },
         "localized": {
           "name": "Uudiste liigitusreeglite õppimine",
-          "reason": null
+          "reason": "Vajalik on administraatori õigus."
         },
-        "available": true,
-        "reasons": [],
+        "available": false,
+        "reasons": [
+          {
+            "code": "ADMIN_REQUIRED",
+            "message": {
+              "et": "Vajalik on administraatori õigus.",
+              "en": "Administrator access is required.",
+              "ru": "Требуются права администратора.",
+              "lv": "Nepieciešamas administratora tiesības.",
+              "lt": "Reikalingos administratoriaus teisės.",
+              "fi": "Tarvitaan ylläpitäjän oikeudet."
+            },
+            "missing": []
+          }
+        ],
         "flag": {
           "key": "data.classifier-learning",
           "enabled": true,
@@ -260,7 +314,7 @@
           "revision": null
         },
         "requires": {
-          "auth": "none",
+          "auth": "admin",
           "organization": false,
           "regions": null,
           "allOf": [],

@@ -1,4 +1,51 @@
-# Hommik API contract v13
+# Hommik API contract v14
+
+## Phase1.4: feedback and reviewed classifier examples (specified before implementation)
+
+The existing v11 `Feedback` DTO/inbox/review endpoints are unchanged. `FeedbackContext` is exactly `{title:string|null,sourceId:string|null,expectedCategory:existingCategory|null,expectedCountry:ISO2|null,expectedPriceCentsKwh:number|null}`. Context/comment are explicitly user-supplied diagnostic text, never evidence for automatic model changes. Existing category aliases remain valid in reports; accepted classifier corrections use the canonical13 news categories. Exact request/response fixtures precede implementation in `backend/src/mocks/data/v14-feedback.json`.
+
+```ts
+FeedbackSubmission = {
+  requestId:UUID;
+  itemType:"article"|"event"|"electricity"|"source"|"weather"|"market"|"transport"|"other";
+  itemId:string; // 1..200 characters
+  issue:"category"|"location"|"price"|"source"|"other";
+  comment:string; // trimmed, 0..2000 characters
+  context:FeedbackContext;
+};
+ClassifierCorrection = {kind:"category",category:CanonicalCategory}
+  | {kind:"location",countryIso2:ISO2,location:{name:string,lat:number,lon:number}|null};
+ClassifierExampleCore = {
+  id:string; feedbackId:string; articleId:string;
+  kind:"category"|"location"; category:CanonicalCategory|null;
+  countryIso2:ISO2|null; location:{name:string,lat:number,lon:number}|null;
+  language:string; contentHash:string; // SHA256(language+NUL+title+NUL+RSS summary)
+  createdAt:ISO8601; updatedAt:ISO8601;
+};
+ClassifierExample = ClassifierExampleCore & {
+  title:string; summary:string; current:boolean;
+};
+```
+
+| Method/path                      | Input/authentication                                                               | Exact response                                  |
+| -------------------------------- | ---------------------------------------------------------------------------------- | ----------------------------------------------- | ------------------------------------------------ | -------------- |
+| POST `/me/feedback`              | user session; body FeedbackSubmission                                              | 201 `{feedback:Feedback,...Meta}`               |
+| GET `/me/feedback`               | user session; `cursor?:Id,limit?:integer[1,100]=50`                                | `{items:Feedback[],nextCursor:string            | null,...Meta}`                                   |
+| POST `/devices/:id/feedback`     | that paired device's bearer; body FeedbackSubmission                               | 201 `{feedback:Feedback,...Meta}`               |
+| PUT `/admin/feedback/:id/label`  | verified admin; `{articleId:Id,correction:ClassifierCorrection}` or `{clear:true}` | `{example:ClassifierExample                     | null,...Meta}`                                   |
+| GET `/admin/classifier-examples` | verified admin; `feedbackId?:Id,kind?:"category"                                   | "location",cursor?:Id,limit?:integer[1,100]=50` | `{examples:ClassifierExample[],nextCursor:string | null,...Meta}` |
+
+User history includes the user's own web and owned-device submissions; it never includes another account's reports. It orders by createdAt descending/id descending. Classifier examples order by updatedAt descending/id descending. Unknown cursors return400 `INVALID_CURSOR`; missing feedback returns404 `FEEDBACK_NOT_FOUND`. Device report creation repeats the current owner/generation check inside its write transaction; unpaired/changed-owner devices cannot submit. It records the current owner for export/erasure and does not expose a reporter's account/device identifiers in the response.
+
+`requestId` is namespaced to the authenticated user or current device generation. An identical retry returns the original201/report; reuse with another body returns409 `FEEDBACK_IDEMPOTENCY_CONFLICT`. Only an HMAC request key and normalized body hash are retained internally. Each user/device generation is limited to20 submissions/hour; excess returns429 `RATE_LIMITED`. Failed validation/authentication never creates a report.
+
+Known item types must resolve to an existing public database item: article, world-event id, electricity slot start ISO timestamp, source id, city id, market symbol or stop id. `other` permits a bounded diagnostic identifier for unsupported screen items. No URL is fetched. Unknown items return404 `FEEDBACK_ITEM_NOT_FOUND`; a supplied nonexistent context source/country returns400 `FEEDBACK_CONTEXT_INVALID`. Client context never causes the server to reveal article text to a disabled optional feature. An administrator sees context as untrusted text and may correct its interpretation independently.
+
+There is at most one reviewed example per report. Labels require a real article belonging to that article report, or one belonging to the reported world event's story. Unsupported report/item relationships return409 `FEEDBACK_LABEL_UNSUPPORTED`; nonexistent correction country returns400 `FEEDBACK_CONTEXT_INVALID`. A save captures only the article's actual RSS title/summary/language and a hash, never the submitted comment/title as training text. It marks the report reviewed and audit-logs the transaction. Clearing a label is idempotent and preserves the report's reviewed status. All classifier dataset reads/writes additionally obey `data.news`; no provider requests or automatic retraining occur in this item.
+
+`current` is true only while language/title/summary match the captured hash and the article is not globally hidden by curation. Historical snapshots remain visible to authorized reviewers with current:false; later training must exclude them. Every example retains its source article id. It is labelled test data for the later weekly improvement loop, never an automatic deployment. Real mode excludes fixture-origin examples/articles. The classifier list returns no reporter identities or free-text reports. Admin actions use the existing audit policy. No new external data source or permission is introduced.
+
+Privacy export becomes `additionalData.schemaVersion:14` and adds `classifierExamples` to the previous49 kinds, for50 groups present exactly once. Its items are `ClassifierExampleCore` only for reports authored by the requester, including their captured device submissions; RSS title/summary and the admin-only current field are omitted. Feedback/labels expire after13 calendar months. Account erasure deletes its reports/examples; article deletion cascades its examples. Device unpairing removes the physical device association while preserving the original owner's private report until erasure/retention. Digest content remains version10. The full portable fixture is updated before implementation in `backend/src/mocks/data/v10-privacy.json`.
 
 ## Phase1.3: source data quality (specified before implementation)
 

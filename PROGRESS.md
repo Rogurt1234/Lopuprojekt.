@@ -41,6 +41,8 @@ Phase1 item3 is complete: v13 contract/mocks first (86c01f9), migration32 on SQL
 
 ## Decisions and constraints
 
+Phase1 item3 is committed as ec19297. Item4 begins with CONTRACT.md v14 and exact fixtures before implementation: user/device reports, owner-scoped history, admin-approved article-snapshot classifier examples, generation-scoped idempotency and abuse limits. Submitted comments never become model training text. Actual classifier adjustment remains Phase2.7. The portable export extension is documented first as version14/50 groups; account/retention erasure must cascade examples.
+
 Phase1 item2 is committed as f7f25d4. In item3, ordinary RSS repeats between fetches are explicitly excluded from the within-response duplicate metric. Missing history stays unobserved, optional/configuration blocks are paused, and on-demand/static sources are exempt from absence incidents. No new external source is required.
 
 - Work in phase order. Contract and exact fixtures precede new endpoints; small commits per numbered item. Backend/device/integrations only; UI handoffs go to FRONTEND-TODO.md.

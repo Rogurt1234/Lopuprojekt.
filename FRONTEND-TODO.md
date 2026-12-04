@@ -1,4 +1,11 @@
-# Hommik v13 frontend work
+# Hommik v14 frontend work
+
+## Report a problem and review corrections — Phase1.4, P1
+
+- Article/event/price/weather/source/market/transport cards: add “See on vale” / “This is wrong” / “Это неверно”. Submit the selected issue, bounded comment and typed context through `POST /me/feedback`; a wall display uses `POST /devices/:id/feedback` through the agent. Generate one request UUID per intentional report and reuse it for retries. Explain20/hour limits and avoid asking for private calendar or credential content.
+- Account feedback page: paginate `GET /me/feedback`; show open/reviewed/dismissed state and original report. Device reports belong to the owner at submission time, and another owner cannot read them after pairing changes.
+- Admin feedback inbox: keep the v11 endpoints/DTOs. Review the real source article before accepting a category/location correction with `PUT /admin/feedback/:id/label`; clear with `{clear:true}`. Inspect examples via `/admin/classifier-examples?feedbackId=&kind=`. Show their source article and `current` flag; exclude changed/hidden examples from any claimed classifier quality. User comments/context are untrusted text. Approval creates reviewed examples, without automatically changing production classifiers.
+- Portable export is now schemaVersion14 with50 kinds; the new requester-only classifierExamples group omits admin-only RSS snapshots. Digest content remains version10.
 
 ## Source data quality — Phase1.3, P1
 

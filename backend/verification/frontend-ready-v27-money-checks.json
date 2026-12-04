@@ -1,0 +1,33 @@
+{
+  "contract": 27,
+  "step": "Phase1.4 freshness/money increment",
+  "backendTests": {
+    "passed": 562,
+    "files": 3,
+    "log": "frontend-ready-v27-backend-final2.log"
+  },
+  "sdkTests": {
+    "passed": 42,
+    "files": 6,
+    "log": "frontend-ready-v27-sdk-final.log"
+  },
+  "backendTypecheck": "passed",
+  "backendBuild": "passed",
+  "sdkTypecheck": "passed",
+  "sdkBuild": "passed",
+  "generatedDrift": "passed",
+  "format": "passed",
+  "registeredOperations": 322,
+  "canonicalOperations": 271,
+  "sourceSchemaSha256": "8b72ffabf7a992f53fc2d0c38f09135db0090ab183d42bc6acf7beb94b2ded56",
+  "live": "frontend-ready-v27-live.json",
+  "remaining": [
+    "cursor normalization",
+    "aggregate status",
+    "six-language presentation",
+    "request-local timezone",
+    "canonical request money",
+    "capabilities",
+    "full Phase1 gate and audit"
+  ]
+}

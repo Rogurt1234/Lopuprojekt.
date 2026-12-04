@@ -6,9 +6,19 @@ const { assertApiExamples } = await import('../src/api/examples.js');
 const { assertRouteCoverage } = await import('../src/api/route-inventory.js');
 const { streamSchemas } = await import('../src/api/v3-schemas.js');
 const { db } = await import('../src/db/client.js');
+const { canonicalModel, supportsCanonical } = await import(
+  '../src/api/conventions/representation.js'
+);
+const { assertMonetaryRules } = await import('../src/api/conventions/money.js');
+const { canonicalExamples } = await import('../src/api/conventions/openapi.js');
 try {
   const document = openApiDocument();
   assertApiExamples(endpoints, streamSchemas);
+  for (const endpoint of endpoints.filter(supportsCanonical)) {
+    const key = endpoint.method.toUpperCase() + ' ' + endpoint.path;
+    canonicalModel(endpoint).schema.parse(canonicalExamples[key]);
+    assertMonetaryRules(key, endpoint.response!);
+  }
   const routes = assertRouteCoverage(createApp().router, document);
   const operations = Object.values(document.paths).flatMap((methods) => Object.values(methods)),
     ids = operations.map((operation) => (operation as { operationId?: unknown }).operationId);

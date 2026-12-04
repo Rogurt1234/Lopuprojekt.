@@ -52,6 +52,11 @@ import { officialSourcesRouter } from './routes/official-sources.js';
 import { classifiersRouter } from './routes/classifiers.js';
 import { featureGates } from './middleware/features.js';
 import { openApiResponseSchema } from './api/documentation-types.js';
+import {
+  canonicalError,
+  CANONICAL_JSON,
+  wantsCanonical,
+} from './api/conventions/representation.js';
 
 function boundedAuthentication(handler: RequestHandler): RequestHandler {
   return (req, res, next) => {
@@ -79,7 +84,21 @@ export function createApp() {
   app.use(helmet());
   app.use((req, res, next) => {
     const json = res.json.bind(res);
-    res.json = (body: unknown) => json(localizeErrorBody(body, req, res));
+    res.json = (body: unknown) => {
+      const localized = localizeErrorBody(body, req, res);
+      const path = req.originalUrl.split('?')[0]!;
+      if (
+        res.statusCode >= 400 &&
+        wantsCanonical(req) &&
+        path.startsWith('/api/v1/') &&
+        path !== '/api/v1/health'
+      ) {
+        res.vary('Accept');
+        res.type(CANONICAL_JSON);
+        return json(canonicalError(localized, res));
+      }
+      return json(localized);
+    };
     next();
   });
   app.use((req, res, next) => {

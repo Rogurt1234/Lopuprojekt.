@@ -5,6 +5,14 @@ const { endpoints, openApiDocument } = await import('../src/api/schemas.js');
 const { assertApiExamples } = await import('../src/api/examples.js');
 const { streamSchemas } = await import('../src/api/v3-schemas.js');
 assertApiExamples(endpoints, streamSchemas);
+const { canonicalModel, supportsCanonical } = await import(
+  '../src/api/conventions/representation.js'
+);
+const { canonicalExamples } = await import('../src/api/conventions/openapi.js');
+for (const endpoint of endpoints.filter(supportsCanonical))
+  canonicalModel(endpoint).schema.parse(
+    canonicalExamples[endpoint.method.toUpperCase() + ' ' + endpoint.path],
+  );
 const queries: Record<string, string> = {
   '/admin/classifiers/accuracy': '?kind=category&limit=20',
   '/events/:id/briefing/audio': '?lang=et',

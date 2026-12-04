@@ -1,0 +1,14 @@
+
+ RUN  v4.1.12 C:/Users/radev/OneDrive/vsc projects/project/backend
+
+{"level":30,"time":1796392630214,"pid":19260,"hostname":"Robert","requestId":"b57413d6-0176-4f52-85ae-f6288156e123","method":"GET","path":"/api/openapi.json","statusCode":200,"durationMs":220,"msg":"HTTP request"}
+{"level":50,"time":1796392635123,"pid":9208,"hostname":"Robert","path":"/example","issues":[{"code":"custom","path":[],"message":"Invalid input"}],"msg":"Response contract violation"}
+{"level":30,"time":1796392635414,"pid":9208,"hostname":"Robert","requestId":"8216d9ac-0a18-4cfe-8879-d040cbe24b02","method":"GET","path":"/api/v1/auth/me","statusCode":503,"durationMs":3,"msg":"HTTP request"}
+{"level":50,"time":1796392636766,"pid":44600,"hostname":"Robert","path":"/countries/EE","issues":[{"expected":"string","code":"invalid_type","path":["iso2"],"message":"Invalid input: expected string, received undefined"},{"code":"unrecognized_keys","keys":["invalid"],"path":[],"message":"Unrecognized key: \"invalid\""}],"msg":"Response contract violation"}
+{"level":50,"time":1796392636793,"pid":44600,"hostname":"Robert","path":"/countries/EE","issues":[{"expected":"object","code":"invalid_type","path":["error"],"message":"Invalid input: expected object, received undefined"},{"code":"unrecognized_keys","keys":["stack"],"path":[],"message":"Unrecognized key: \"stack\""}],"msg":"Response contract violation"}
+
+ Test Files  3 passed (3)
+      Tests  562 passed (562)
+   Start at  15:56:59
+   Duration  17.21s (transform 4.10s, setup 1.07s, import 10.49s, tests 4.75s, environment 0ms)
+

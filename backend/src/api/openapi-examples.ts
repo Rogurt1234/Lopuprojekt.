@@ -80,7 +80,7 @@ export function annotateOpenApiExamples(
                 status === '200'
                   ? { status: 'ready' }
                   : { status: 'not-ready', reason: 'starting' };
-            else if (path === '/health' && status === '503') {
+            else if (['/health', '/api/v1/health'].includes(path) && status === '503') {
               const healthy = apiExamples.responses['GET /health'] as Record<string, unknown>;
               media.example = { ...healthy, status: 'degraded', database: 'error' };
             } else if (Object.hasOwn(apiExamples.responses, key))

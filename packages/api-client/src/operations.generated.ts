@@ -726,6 +726,29 @@ export function getApiV1AdminAnalytics(
 }
 export type GetApiV1AdminAnalyticsResponse = Awaited<ReturnType<typeof getApiV1AdminAnalytics>>;
 
+export type GetApiV1AdminAnalyticsV2Request = GetApiV1AdminAnalyticsRequest;
+export function getApiV1AdminAnalyticsV2(
+  client: HommikClient,
+  options: GetApiV1AdminAnalyticsV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/admin/analytics', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1AdminAnalyticsV2',
+      method: 'get',
+      path: '/api/v1/admin/analytics',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1AdminAnalyticsV2Response = Awaited<ReturnType<typeof getApiV1AdminAnalyticsV2>>;
+
 export type GetApiV1AdminAuditLogRequest = Omit<
   FetchOptions<operations['getApiV1AdminAuditLog']>,
   'parseAs'
@@ -743,6 +766,29 @@ export function getApiV1AdminAuditLog(client: HommikClient, options: GetApiV1Adm
   );
 }
 export type GetApiV1AdminAuditLogResponse = Awaited<ReturnType<typeof getApiV1AdminAuditLog>>;
+
+export type GetApiV1AdminAuditLogV2Request = GetApiV1AdminAuditLogRequest;
+export function getApiV1AdminAuditLogV2(
+  client: HommikClient,
+  options: GetApiV1AdminAuditLogV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/admin/audit-log', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1AdminAuditLogV2',
+      method: 'get',
+      path: '/api/v1/admin/audit-log',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1AdminAuditLogV2Response = Awaited<ReturnType<typeof getApiV1AdminAuditLogV2>>;
 
 export type GetApiV1AdminBroadcastsRequest = Omit<
   FetchOptions<operations['getApiV1AdminBroadcasts']>,
@@ -764,6 +810,31 @@ export function getApiV1AdminBroadcasts(
   );
 }
 export type GetApiV1AdminBroadcastsResponse = Awaited<ReturnType<typeof getApiV1AdminBroadcasts>>;
+
+export type GetApiV1AdminBroadcastsV2Request = GetApiV1AdminBroadcastsRequest;
+export function getApiV1AdminBroadcastsV2(
+  client: HommikClient,
+  options: GetApiV1AdminBroadcastsV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/admin/broadcasts', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1AdminBroadcastsV2',
+      method: 'get',
+      path: '/api/v1/admin/broadcasts',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1AdminBroadcastsV2Response = Awaited<
+  ReturnType<typeof getApiV1AdminBroadcastsV2>
+>;
 
 export type GetApiV1AdminClassifierExamplesRequest = Omit<
   FetchOptions<operations['getApiV1AdminClassifierExamples']>,
@@ -790,6 +861,31 @@ export function getApiV1AdminClassifierExamples(
 }
 export type GetApiV1AdminClassifierExamplesResponse = Awaited<
   ReturnType<typeof getApiV1AdminClassifierExamples>
+>;
+
+export type GetApiV1AdminClassifierExamplesV2Request = GetApiV1AdminClassifierExamplesRequest;
+export function getApiV1AdminClassifierExamplesV2(
+  client: HommikClient,
+  options: GetApiV1AdminClassifierExamplesV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/admin/classifier-examples', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1AdminClassifierExamplesV2',
+      method: 'get',
+      path: '/api/v1/admin/classifier-examples',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1AdminClassifierExamplesV2Response = Awaited<
+  ReturnType<typeof getApiV1AdminClassifierExamplesV2>
 >;
 
 export type GetApiV1AdminClassifiersAccuracyRequest = Omit<
@@ -819,6 +915,31 @@ export type GetApiV1AdminClassifiersAccuracyResponse = Awaited<
   ReturnType<typeof getApiV1AdminClassifiersAccuracy>
 >;
 
+export type GetApiV1AdminClassifiersAccuracyV2Request = GetApiV1AdminClassifiersAccuracyRequest;
+export function getApiV1AdminClassifiersAccuracyV2(
+  client: HommikClient,
+  options: GetApiV1AdminClassifiersAccuracyV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/admin/classifiers/accuracy', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1AdminClassifiersAccuracyV2',
+      method: 'get',
+      path: '/api/v1/admin/classifiers/accuracy',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1AdminClassifiersAccuracyV2Response = Awaited<
+  ReturnType<typeof getApiV1AdminClassifiersAccuracyV2>
+>;
+
 export type GetApiV1AdminClassifiersStatusRequest = Omit<
   FetchOptions<operations['getApiV1AdminClassifiersStatus']>,
   'parseAs'
@@ -846,6 +967,31 @@ export type GetApiV1AdminClassifiersStatusResponse = Awaited<
   ReturnType<typeof getApiV1AdminClassifiersStatus>
 >;
 
+export type GetApiV1AdminClassifiersStatusV2Request = GetApiV1AdminClassifiersStatusRequest;
+export function getApiV1AdminClassifiersStatusV2(
+  client: HommikClient,
+  options: GetApiV1AdminClassifiersStatusV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/admin/classifiers/status', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1AdminClassifiersStatusV2',
+      method: 'get',
+      path: '/api/v1/admin/classifiers/status',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1AdminClassifiersStatusV2Response = Awaited<
+  ReturnType<typeof getApiV1AdminClassifiersStatusV2>
+>;
+
 export type GetApiV1AdminCuratedStoriesRequest = Omit<
   FetchOptions<operations['getApiV1AdminCuratedStories']>,
   'parseAs'
@@ -869,6 +1015,31 @@ export type GetApiV1AdminCuratedStoriesResponse = Awaited<
   ReturnType<typeof getApiV1AdminCuratedStories>
 >;
 
+export type GetApiV1AdminCuratedStoriesV2Request = GetApiV1AdminCuratedStoriesRequest;
+export function getApiV1AdminCuratedStoriesV2(
+  client: HommikClient,
+  options: GetApiV1AdminCuratedStoriesV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/admin/curated-stories', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1AdminCuratedStoriesV2',
+      method: 'get',
+      path: '/api/v1/admin/curated-stories',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1AdminCuratedStoriesV2Response = Awaited<
+  ReturnType<typeof getApiV1AdminCuratedStoriesV2>
+>;
+
 export type GetApiV1AdminDataQualityRequest = Omit<
   FetchOptions<operations['getApiV1AdminDataQuality']>,
   'parseAs'
@@ -889,6 +1060,31 @@ export function getApiV1AdminDataQuality(
   );
 }
 export type GetApiV1AdminDataQualityResponse = Awaited<ReturnType<typeof getApiV1AdminDataQuality>>;
+
+export type GetApiV1AdminDataQualityV2Request = GetApiV1AdminDataQualityRequest;
+export function getApiV1AdminDataQualityV2(
+  client: HommikClient,
+  options: GetApiV1AdminDataQualityV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/admin/data-quality', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1AdminDataQualityV2',
+      method: 'get',
+      path: '/api/v1/admin/data-quality',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1AdminDataQualityV2Response = Awaited<
+  ReturnType<typeof getApiV1AdminDataQualityV2>
+>;
 
 export type GetApiV1AdminDataQualityAlertsRequest = Omit<
   FetchOptions<operations['getApiV1AdminDataQualityAlerts']>,
@@ -917,6 +1113,31 @@ export type GetApiV1AdminDataQualityAlertsResponse = Awaited<
   ReturnType<typeof getApiV1AdminDataQualityAlerts>
 >;
 
+export type GetApiV1AdminDataQualityAlertsV2Request = GetApiV1AdminDataQualityAlertsRequest;
+export function getApiV1AdminDataQualityAlertsV2(
+  client: HommikClient,
+  options: GetApiV1AdminDataQualityAlertsV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/admin/data-quality/alerts', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1AdminDataQualityAlertsV2',
+      method: 'get',
+      path: '/api/v1/admin/data-quality/alerts',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1AdminDataQualityAlertsV2Response = Awaited<
+  ReturnType<typeof getApiV1AdminDataQualityAlertsV2>
+>;
+
 export type GetApiV1AdminDataSourcesRequest = Omit<
   FetchOptions<operations['getApiV1AdminDataSources']>,
   'parseAs'
@@ -938,6 +1159,31 @@ export function getApiV1AdminDataSources(
 }
 export type GetApiV1AdminDataSourcesResponse = Awaited<ReturnType<typeof getApiV1AdminDataSources>>;
 
+export type GetApiV1AdminDataSourcesV2Request = GetApiV1AdminDataSourcesRequest;
+export function getApiV1AdminDataSourcesV2(
+  client: HommikClient,
+  options: GetApiV1AdminDataSourcesV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/admin/data-sources', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1AdminDataSourcesV2',
+      method: 'get',
+      path: '/api/v1/admin/data-sources',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1AdminDataSourcesV2Response = Awaited<
+  ReturnType<typeof getApiV1AdminDataSourcesV2>
+>;
+
 export type GetApiV1AdminDeadLettersRequest = Omit<
   FetchOptions<operations['getApiV1AdminDeadLetters']>,
   'parseAs'
@@ -958,6 +1204,31 @@ export function getApiV1AdminDeadLetters(
   );
 }
 export type GetApiV1AdminDeadLettersResponse = Awaited<ReturnType<typeof getApiV1AdminDeadLetters>>;
+
+export type GetApiV1AdminDeadLettersV2Request = GetApiV1AdminDeadLettersRequest;
+export function getApiV1AdminDeadLettersV2(
+  client: HommikClient,
+  options: GetApiV1AdminDeadLettersV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/admin/dead-letters', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1AdminDeadLettersV2',
+      method: 'get',
+      path: '/api/v1/admin/dead-letters',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1AdminDeadLettersV2Response = Awaited<
+  ReturnType<typeof getApiV1AdminDeadLettersV2>
+>;
 
 export type GetApiV1AdminDeviceReleasesRequest = Omit<
   FetchOptions<operations['getApiV1AdminDeviceReleases']>,
@@ -982,6 +1253,31 @@ export type GetApiV1AdminDeviceReleasesResponse = Awaited<
   ReturnType<typeof getApiV1AdminDeviceReleases>
 >;
 
+export type GetApiV1AdminDeviceReleasesV2Request = GetApiV1AdminDeviceReleasesRequest;
+export function getApiV1AdminDeviceReleasesV2(
+  client: HommikClient,
+  options: GetApiV1AdminDeviceReleasesV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/admin/device-releases', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1AdminDeviceReleasesV2',
+      method: 'get',
+      path: '/api/v1/admin/device-releases',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1AdminDeviceReleasesV2Response = Awaited<
+  ReturnType<typeof getApiV1AdminDeviceReleasesV2>
+>;
+
 export type GetApiV1AdminDevicesRequest = Omit<
   FetchOptions<operations['getApiV1AdminDevices']>,
   'parseAs'
@@ -1003,6 +1299,24 @@ export function getApiV1AdminDevices(
 }
 export type GetApiV1AdminDevicesResponse = Awaited<ReturnType<typeof getApiV1AdminDevices>>;
 
+export type GetApiV1AdminDevicesV2Request = GetApiV1AdminDevicesRequest;
+export function getApiV1AdminDevicesV2(
+  client: HommikClient,
+  options: GetApiV1AdminDevicesV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/admin/devices', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1AdminDevicesV2', method: 'get', path: '/api/v1/admin/devices', canonical: true },
+    options.signal,
+  );
+}
+export type GetApiV1AdminDevicesV2Response = Awaited<ReturnType<typeof getApiV1AdminDevicesV2>>;
+
 export type GetApiV1AdminDevicesByIdRequest = Omit<
   FetchOptions<operations['getApiV1AdminDevicesById']>,
   'parseAs'
@@ -1023,6 +1337,31 @@ export function getApiV1AdminDevicesById(
   );
 }
 export type GetApiV1AdminDevicesByIdResponse = Awaited<ReturnType<typeof getApiV1AdminDevicesById>>;
+
+export type GetApiV1AdminDevicesByIdV2Request = GetApiV1AdminDevicesByIdRequest;
+export function getApiV1AdminDevicesByIdV2(
+  client: HommikClient,
+  options: GetApiV1AdminDevicesByIdV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/admin/devices/{id}', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1AdminDevicesByIdV2',
+      method: 'get',
+      path: '/api/v1/admin/devices/{id}',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1AdminDevicesByIdV2Response = Awaited<
+  ReturnType<typeof getApiV1AdminDevicesByIdV2>
+>;
 
 export type GetApiV1AdminDevicesByIdLogRequestsRequest = Omit<
   FetchOptions<operations['getApiV1AdminDevicesByIdLogRequests']>,
@@ -1049,6 +1388,32 @@ export function getApiV1AdminDevicesByIdLogRequests(
 }
 export type GetApiV1AdminDevicesByIdLogRequestsResponse = Awaited<
   ReturnType<typeof getApiV1AdminDevicesByIdLogRequests>
+>;
+
+export type GetApiV1AdminDevicesByIdLogRequestsV2Request =
+  GetApiV1AdminDevicesByIdLogRequestsRequest;
+export function getApiV1AdminDevicesByIdLogRequestsV2(
+  client: HommikClient,
+  options: GetApiV1AdminDevicesByIdLogRequestsV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/admin/devices/{id}/log-requests', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1AdminDevicesByIdLogRequestsV2',
+      method: 'get',
+      path: '/api/v1/admin/devices/{id}/log-requests',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1AdminDevicesByIdLogRequestsV2Response = Awaited<
+  ReturnType<typeof getApiV1AdminDevicesByIdLogRequestsV2>
 >;
 
 export type GetApiV1AdminDevicesByIdLogRequestsByRequestIdRequest = Omit<
@@ -1078,6 +1443,32 @@ export type GetApiV1AdminDevicesByIdLogRequestsByRequestIdResponse = Awaited<
   ReturnType<typeof getApiV1AdminDevicesByIdLogRequestsByRequestId>
 >;
 
+export type GetApiV1AdminDevicesByIdLogRequestsByRequestIdV2Request =
+  GetApiV1AdminDevicesByIdLogRequestsByRequestIdRequest;
+export function getApiV1AdminDevicesByIdLogRequestsByRequestIdV2(
+  client: HommikClient,
+  options: GetApiV1AdminDevicesByIdLogRequestsByRequestIdV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/admin/devices/{id}/log-requests/{requestId}', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1AdminDevicesByIdLogRequestsByRequestIdV2',
+      method: 'get',
+      path: '/api/v1/admin/devices/{id}/log-requests/{requestId}',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1AdminDevicesByIdLogRequestsByRequestIdV2Response = Awaited<
+  ReturnType<typeof getApiV1AdminDevicesByIdLogRequestsByRequestIdV2>
+>;
+
 export type GetApiV1AdminEmailDeliveriesRequest = Omit<
   FetchOptions<operations['getApiV1AdminEmailDeliveries']>,
   'parseAs'
@@ -1099,6 +1490,31 @@ export function getApiV1AdminEmailDeliveries(
 }
 export type GetApiV1AdminEmailDeliveriesResponse = Awaited<
   ReturnType<typeof getApiV1AdminEmailDeliveries>
+>;
+
+export type GetApiV1AdminEmailDeliveriesV2Request = GetApiV1AdminEmailDeliveriesRequest;
+export function getApiV1AdminEmailDeliveriesV2(
+  client: HommikClient,
+  options: GetApiV1AdminEmailDeliveriesV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/admin/email/deliveries', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1AdminEmailDeliveriesV2',
+      method: 'get',
+      path: '/api/v1/admin/email/deliveries',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1AdminEmailDeliveriesV2Response = Awaited<
+  ReturnType<typeof getApiV1AdminEmailDeliveriesV2>
 >;
 
 export type GetApiV1AdminEmailSuppressionsRequest = Omit<
@@ -1128,6 +1544,31 @@ export type GetApiV1AdminEmailSuppressionsResponse = Awaited<
   ReturnType<typeof getApiV1AdminEmailSuppressions>
 >;
 
+export type GetApiV1AdminEmailSuppressionsV2Request = GetApiV1AdminEmailSuppressionsRequest;
+export function getApiV1AdminEmailSuppressionsV2(
+  client: HommikClient,
+  options: GetApiV1AdminEmailSuppressionsV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/admin/email/suppressions', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1AdminEmailSuppressionsV2',
+      method: 'get',
+      path: '/api/v1/admin/email/suppressions',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1AdminEmailSuppressionsV2Response = Awaited<
+  ReturnType<typeof getApiV1AdminEmailSuppressionsV2>
+>;
+
 export type GetApiV1AdminExperimentsRequest = Omit<
   FetchOptions<operations['getApiV1AdminExperiments']>,
   'parseAs'
@@ -1148,6 +1589,31 @@ export function getApiV1AdminExperiments(
   );
 }
 export type GetApiV1AdminExperimentsResponse = Awaited<ReturnType<typeof getApiV1AdminExperiments>>;
+
+export type GetApiV1AdminExperimentsV2Request = GetApiV1AdminExperimentsRequest;
+export function getApiV1AdminExperimentsV2(
+  client: HommikClient,
+  options: GetApiV1AdminExperimentsV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/admin/experiments', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1AdminExperimentsV2',
+      method: 'get',
+      path: '/api/v1/admin/experiments',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1AdminExperimentsV2Response = Awaited<
+  ReturnType<typeof getApiV1AdminExperimentsV2>
+>;
 
 export type GetApiV1AdminExperimentsByIdResultsRequest = Omit<
   FetchOptions<operations['getApiV1AdminExperimentsByIdResults']>,
@@ -1176,6 +1642,32 @@ export type GetApiV1AdminExperimentsByIdResultsResponse = Awaited<
   ReturnType<typeof getApiV1AdminExperimentsByIdResults>
 >;
 
+export type GetApiV1AdminExperimentsByIdResultsV2Request =
+  GetApiV1AdminExperimentsByIdResultsRequest;
+export function getApiV1AdminExperimentsByIdResultsV2(
+  client: HommikClient,
+  options: GetApiV1AdminExperimentsByIdResultsV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/admin/experiments/{id}/results', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1AdminExperimentsByIdResultsV2',
+      method: 'get',
+      path: '/api/v1/admin/experiments/{id}/results',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1AdminExperimentsByIdResultsV2Response = Awaited<
+  ReturnType<typeof getApiV1AdminExperimentsByIdResultsV2>
+>;
+
 export type GetApiV1AdminFeatureFlagsRequest = Omit<
   FetchOptions<operations['getApiV1AdminFeatureFlags']>,
   'parseAs'
@@ -1197,6 +1689,31 @@ export function getApiV1AdminFeatureFlags(
 }
 export type GetApiV1AdminFeatureFlagsResponse = Awaited<
   ReturnType<typeof getApiV1AdminFeatureFlags>
+>;
+
+export type GetApiV1AdminFeatureFlagsV2Request = GetApiV1AdminFeatureFlagsRequest;
+export function getApiV1AdminFeatureFlagsV2(
+  client: HommikClient,
+  options: GetApiV1AdminFeatureFlagsV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/admin/feature-flags', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1AdminFeatureFlagsV2',
+      method: 'get',
+      path: '/api/v1/admin/feature-flags',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1AdminFeatureFlagsV2Response = Awaited<
+  ReturnType<typeof getApiV1AdminFeatureFlagsV2>
 >;
 
 export type GetApiV1AdminFeatureFlagsCatalogRequest = Omit<
@@ -1226,6 +1743,31 @@ export type GetApiV1AdminFeatureFlagsCatalogResponse = Awaited<
   ReturnType<typeof getApiV1AdminFeatureFlagsCatalog>
 >;
 
+export type GetApiV1AdminFeatureFlagsCatalogV2Request = GetApiV1AdminFeatureFlagsCatalogRequest;
+export function getApiV1AdminFeatureFlagsCatalogV2(
+  client: HommikClient,
+  options: GetApiV1AdminFeatureFlagsCatalogV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/admin/feature-flags/catalog', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1AdminFeatureFlagsCatalogV2',
+      method: 'get',
+      path: '/api/v1/admin/feature-flags/catalog',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1AdminFeatureFlagsCatalogV2Response = Awaited<
+  ReturnType<typeof getApiV1AdminFeatureFlagsCatalogV2>
+>;
+
 export type GetApiV1AdminFeatureFlagsEvaluateRequest = Omit<
   FetchOptions<operations['getApiV1AdminFeatureFlagsEvaluate']>,
   'parseAs'
@@ -1253,6 +1795,31 @@ export type GetApiV1AdminFeatureFlagsEvaluateResponse = Awaited<
   ReturnType<typeof getApiV1AdminFeatureFlagsEvaluate>
 >;
 
+export type GetApiV1AdminFeatureFlagsEvaluateV2Request = GetApiV1AdminFeatureFlagsEvaluateRequest;
+export function getApiV1AdminFeatureFlagsEvaluateV2(
+  client: HommikClient,
+  options: GetApiV1AdminFeatureFlagsEvaluateV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/admin/feature-flags/evaluate', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1AdminFeatureFlagsEvaluateV2',
+      method: 'get',
+      path: '/api/v1/admin/feature-flags/evaluate',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1AdminFeatureFlagsEvaluateV2Response = Awaited<
+  ReturnType<typeof getApiV1AdminFeatureFlagsEvaluateV2>
+>;
+
 export type GetApiV1AdminFeedbackRequest = Omit<
   FetchOptions<operations['getApiV1AdminFeedback']>,
   'parseAs'
@@ -1271,6 +1838,29 @@ export function getApiV1AdminFeedback(client: HommikClient, options: GetApiV1Adm
 }
 export type GetApiV1AdminFeedbackResponse = Awaited<ReturnType<typeof getApiV1AdminFeedback>>;
 
+export type GetApiV1AdminFeedbackV2Request = GetApiV1AdminFeedbackRequest;
+export function getApiV1AdminFeedbackV2(
+  client: HommikClient,
+  options: GetApiV1AdminFeedbackV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/admin/feedback', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1AdminFeedbackV2',
+      method: 'get',
+      path: '/api/v1/admin/feedback',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1AdminFeedbackV2Response = Awaited<ReturnType<typeof getApiV1AdminFeedbackV2>>;
+
 export type GetApiV1AdminFeedsRequest = Omit<
   FetchOptions<operations['getApiV1AdminFeeds']>,
   'parseAs'
@@ -1288,6 +1878,24 @@ export function getApiV1AdminFeeds(client: HommikClient, options: GetApiV1AdminF
   );
 }
 export type GetApiV1AdminFeedsResponse = Awaited<ReturnType<typeof getApiV1AdminFeeds>>;
+
+export type GetApiV1AdminFeedsV2Request = GetApiV1AdminFeedsRequest;
+export function getApiV1AdminFeedsV2(
+  client: HommikClient,
+  options: GetApiV1AdminFeedsV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/admin/feeds', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1AdminFeedsV2', method: 'get', path: '/api/v1/admin/feeds', canonical: true },
+    options.signal,
+  );
+}
+export type GetApiV1AdminFeedsV2Response = Awaited<ReturnType<typeof getApiV1AdminFeedsV2>>;
 
 export type GetApiV1AdminForecastRequest = Omit<
   FetchOptions<operations['getApiV1AdminForecast']>,
@@ -1310,6 +1918,29 @@ export function getApiV1AdminForecast(
 }
 export type GetApiV1AdminForecastResponse = Awaited<ReturnType<typeof getApiV1AdminForecast>>;
 
+export type GetApiV1AdminForecastV2Request = GetApiV1AdminForecastRequest;
+export function getApiV1AdminForecastV2(
+  client: HommikClient,
+  options: GetApiV1AdminForecastV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/admin/forecast', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1AdminForecastV2',
+      method: 'get',
+      path: '/api/v1/admin/forecast',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1AdminForecastV2Response = Awaited<ReturnType<typeof getApiV1AdminForecastV2>>;
+
 export type GetApiV1AdminJobCatalogRequest = Omit<
   FetchOptions<operations['getApiV1AdminJobCatalog']>,
   'parseAs'
@@ -1330,6 +1961,31 @@ export function getApiV1AdminJobCatalog(
   );
 }
 export type GetApiV1AdminJobCatalogResponse = Awaited<ReturnType<typeof getApiV1AdminJobCatalog>>;
+
+export type GetApiV1AdminJobCatalogV2Request = GetApiV1AdminJobCatalogRequest;
+export function getApiV1AdminJobCatalogV2(
+  client: HommikClient,
+  options: GetApiV1AdminJobCatalogV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/admin/job-catalog', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1AdminJobCatalogV2',
+      method: 'get',
+      path: '/api/v1/admin/job-catalog',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1AdminJobCatalogV2Response = Awaited<
+  ReturnType<typeof getApiV1AdminJobCatalogV2>
+>;
 
 export type GetApiV1AdminJobRequestsRequest = Omit<
   FetchOptions<operations['getApiV1AdminJobRequests']>,
@@ -1352,6 +2008,31 @@ export function getApiV1AdminJobRequests(
 }
 export type GetApiV1AdminJobRequestsResponse = Awaited<ReturnType<typeof getApiV1AdminJobRequests>>;
 
+export type GetApiV1AdminJobRequestsV2Request = GetApiV1AdminJobRequestsRequest;
+export function getApiV1AdminJobRequestsV2(
+  client: HommikClient,
+  options: GetApiV1AdminJobRequestsV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/admin/job-requests', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1AdminJobRequestsV2',
+      method: 'get',
+      path: '/api/v1/admin/job-requests',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1AdminJobRequestsV2Response = Awaited<
+  ReturnType<typeof getApiV1AdminJobRequestsV2>
+>;
+
 export type GetApiV1AdminJobsRequest = Omit<
   FetchOptions<operations['getApiV1AdminJobs']>,
   'parseAs'
@@ -1369,6 +2050,24 @@ export function getApiV1AdminJobs(client: HommikClient, options: GetApiV1AdminJo
   );
 }
 export type GetApiV1AdminJobsResponse = Awaited<ReturnType<typeof getApiV1AdminJobs>>;
+
+export type GetApiV1AdminJobsV2Request = GetApiV1AdminJobsRequest;
+export function getApiV1AdminJobsV2(
+  client: HommikClient,
+  options: GetApiV1AdminJobsV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/admin/jobs', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1AdminJobsV2', method: 'get', path: '/api/v1/admin/jobs', canonical: true },
+    options.signal,
+  );
+}
+export type GetApiV1AdminJobsV2Response = Awaited<ReturnType<typeof getApiV1AdminJobsV2>>;
 
 export type GetApiV1AdminStatusRequest = Omit<
   FetchOptions<operations['getApiV1AdminStatus']>,
@@ -1391,6 +2090,24 @@ export function getApiV1AdminStatus(
 }
 export type GetApiV1AdminStatusResponse = Awaited<ReturnType<typeof getApiV1AdminStatus>>;
 
+export type GetApiV1AdminStatusV2Request = GetApiV1AdminStatusRequest;
+export function getApiV1AdminStatusV2(
+  client: HommikClient,
+  options: GetApiV1AdminStatusV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/admin/status', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1AdminStatusV2', method: 'get', path: '/api/v1/admin/status', canonical: true },
+    options.signal,
+  );
+}
+export type GetApiV1AdminStatusV2Response = Awaited<ReturnType<typeof getApiV1AdminStatusV2>>;
+
 export type GetApiV1AdminUsersRequest = Omit<
   FetchOptions<operations['getApiV1AdminUsers']>,
   'parseAs'
@@ -1409,6 +2126,21 @@ export function getApiV1AdminUsers(client: HommikClient, options: GetApiV1AdminU
 }
 export type GetApiV1AdminUsersResponse = Awaited<ReturnType<typeof getApiV1AdminUsers>>;
 
+export type GetApiV1AdminUsersV2Request = GetApiV1AdminUsersRequest;
+export function getApiV1AdminUsersV2(client: HommikClient, options: GetApiV1AdminUsersV2Request) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/admin/users', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1AdminUsersV2', method: 'get', path: '/api/v1/admin/users', canonical: true },
+    options.signal,
+  );
+}
+export type GetApiV1AdminUsersV2Response = Awaited<ReturnType<typeof getApiV1AdminUsersV2>>;
+
 export type GetApiV1AuthMeRequest = Omit<FetchOptions<operations['getApiV1AuthMe']>, 'parseAs'>;
 export function getApiV1AuthMe(client: HommikClient, options: GetApiV1AuthMeRequest = {}) {
   return client.execute(
@@ -1423,6 +2155,21 @@ export function getApiV1AuthMe(client: HommikClient, options: GetApiV1AuthMeRequ
   );
 }
 export type GetApiV1AuthMeResponse = Awaited<ReturnType<typeof getApiV1AuthMe>>;
+
+export type GetApiV1AuthMeV2Request = GetApiV1AuthMeRequest;
+export function getApiV1AuthMeV2(client: HommikClient, options: GetApiV1AuthMeV2Request = {}) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/auth/me', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1AuthMeV2', method: 'get', path: '/api/v1/auth/me', canonical: true },
+    options.signal,
+  );
+}
+export type GetApiV1AuthMeV2Response = Awaited<ReturnType<typeof getApiV1AuthMeV2>>;
 
 export type GetApiV1BalticGridRequest = Omit<
   FetchOptions<operations['getApiV1BalticGrid']>,
@@ -1441,6 +2188,24 @@ export function getApiV1BalticGrid(client: HommikClient, options: GetApiV1Baltic
   );
 }
 export type GetApiV1BalticGridResponse = Awaited<ReturnType<typeof getApiV1BalticGrid>>;
+
+export type GetApiV1BalticGridV2Request = GetApiV1BalticGridRequest;
+export function getApiV1BalticGridV2(
+  client: HommikClient,
+  options: GetApiV1BalticGridV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/baltic/grid', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1BalticGridV2', method: 'get', path: '/api/v1/baltic/grid', canonical: true },
+    options.signal,
+  );
+}
+export type GetApiV1BalticGridV2Response = Awaited<ReturnType<typeof getApiV1BalticGridV2>>;
 
 export type GetApiV1BalticIncidentsRequest = Omit<
   FetchOptions<operations['getApiV1BalticIncidents']>,
@@ -1462,6 +2227,31 @@ export function getApiV1BalticIncidents(
   );
 }
 export type GetApiV1BalticIncidentsResponse = Awaited<ReturnType<typeof getApiV1BalticIncidents>>;
+
+export type GetApiV1BalticIncidentsV2Request = GetApiV1BalticIncidentsRequest;
+export function getApiV1BalticIncidentsV2(
+  client: HommikClient,
+  options: GetApiV1BalticIncidentsV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/baltic/incidents', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1BalticIncidentsV2',
+      method: 'get',
+      path: '/api/v1/baltic/incidents',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1BalticIncidentsV2Response = Awaited<
+  ReturnType<typeof getApiV1BalticIncidentsV2>
+>;
 
 export type GetApiV1BalticInterconnectorsRequest = Omit<
   FetchOptions<operations['getApiV1BalticInterconnectors']>,
@@ -1486,6 +2276,31 @@ export type GetApiV1BalticInterconnectorsResponse = Awaited<
   ReturnType<typeof getApiV1BalticInterconnectors>
 >;
 
+export type GetApiV1BalticInterconnectorsV2Request = GetApiV1BalticInterconnectorsRequest;
+export function getApiV1BalticInterconnectorsV2(
+  client: HommikClient,
+  options: GetApiV1BalticInterconnectorsV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/baltic/interconnectors', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1BalticInterconnectorsV2',
+      method: 'get',
+      path: '/api/v1/baltic/interconnectors',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1BalticInterconnectorsV2Response = Awaited<
+  ReturnType<typeof getApiV1BalticInterconnectorsV2>
+>;
+
 export type GetApiV1BalticShipsRequest = Omit<
   FetchOptions<operations['getApiV1BalticShips']>,
   'parseAs'
@@ -1506,6 +2321,24 @@ export function getApiV1BalticShips(
   );
 }
 export type GetApiV1BalticShipsResponse = Awaited<ReturnType<typeof getApiV1BalticShips>>;
+
+export type GetApiV1BalticShipsV2Request = GetApiV1BalticShipsRequest;
+export function getApiV1BalticShipsV2(
+  client: HommikClient,
+  options: GetApiV1BalticShipsV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/baltic/ships', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1BalticShipsV2', method: 'get', path: '/api/v1/baltic/ships', canonical: true },
+    options.signal,
+  );
+}
+export type GetApiV1BalticShipsV2Response = Awaited<ReturnType<typeof getApiV1BalticShipsV2>>;
 
 export type GetApiV1CalendarHolidaysRequest = Omit<
   FetchOptions<operations['getApiV1CalendarHolidays']>,
@@ -1528,6 +2361,31 @@ export function getApiV1CalendarHolidays(
 }
 export type GetApiV1CalendarHolidaysResponse = Awaited<ReturnType<typeof getApiV1CalendarHolidays>>;
 
+export type GetApiV1CalendarHolidaysV2Request = GetApiV1CalendarHolidaysRequest;
+export function getApiV1CalendarHolidaysV2(
+  client: HommikClient,
+  options: GetApiV1CalendarHolidaysV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/calendar/holidays', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1CalendarHolidaysV2',
+      method: 'get',
+      path: '/api/v1/calendar/holidays',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1CalendarHolidaysV2Response = Awaited<
+  ReturnType<typeof getApiV1CalendarHolidaysV2>
+>;
+
 export type GetApiV1CalendarTodayRequest = Omit<
   FetchOptions<operations['getApiV1CalendarToday']>,
   'parseAs'
@@ -1548,6 +2406,29 @@ export function getApiV1CalendarToday(
   );
 }
 export type GetApiV1CalendarTodayResponse = Awaited<ReturnType<typeof getApiV1CalendarToday>>;
+
+export type GetApiV1CalendarTodayV2Request = GetApiV1CalendarTodayRequest;
+export function getApiV1CalendarTodayV2(
+  client: HommikClient,
+  options: GetApiV1CalendarTodayV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/calendar/today', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1CalendarTodayV2',
+      method: 'get',
+      path: '/api/v1/calendar/today',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1CalendarTodayV2Response = Awaited<ReturnType<typeof getApiV1CalendarTodayV2>>;
 
 export type GetApiV1CatalogEnergyRequest = Omit<
   FetchOptions<operations['getApiV1CatalogEnergy']>,
@@ -1570,6 +2451,29 @@ export function getApiV1CatalogEnergy(
 }
 export type GetApiV1CatalogEnergyResponse = Awaited<ReturnType<typeof getApiV1CatalogEnergy>>;
 
+export type GetApiV1CatalogEnergyV2Request = GetApiV1CatalogEnergyRequest;
+export function getApiV1CatalogEnergyV2(
+  client: HommikClient,
+  options: GetApiV1CatalogEnergyV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/catalog/energy', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1CatalogEnergyV2',
+      method: 'get',
+      path: '/api/v1/catalog/energy',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1CatalogEnergyV2Response = Awaited<ReturnType<typeof getApiV1CatalogEnergyV2>>;
+
 export type GetApiV1CatalogFeaturesRequest = Omit<
   FetchOptions<operations['getApiV1CatalogFeatures']>,
   'parseAs'
@@ -1590,6 +2494,31 @@ export function getApiV1CatalogFeatures(
   );
 }
 export type GetApiV1CatalogFeaturesResponse = Awaited<ReturnType<typeof getApiV1CatalogFeatures>>;
+
+export type GetApiV1CatalogFeaturesV2Request = GetApiV1CatalogFeaturesRequest;
+export function getApiV1CatalogFeaturesV2(
+  client: HommikClient,
+  options: GetApiV1CatalogFeaturesV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/catalog/features', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1CatalogFeaturesV2',
+      method: 'get',
+      path: '/api/v1/catalog/features',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1CatalogFeaturesV2Response = Awaited<
+  ReturnType<typeof getApiV1CatalogFeaturesV2>
+>;
 
 export type GetApiV1CatalogI18nRequest = Omit<
   FetchOptions<operations['getApiV1CatalogI18n']>,
@@ -1612,6 +2541,24 @@ export function getApiV1CatalogI18n(
 }
 export type GetApiV1CatalogI18nResponse = Awaited<ReturnType<typeof getApiV1CatalogI18n>>;
 
+export type GetApiV1CatalogI18nV2Request = GetApiV1CatalogI18nRequest;
+export function getApiV1CatalogI18nV2(
+  client: HommikClient,
+  options: GetApiV1CatalogI18nV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/catalog/i18n', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1CatalogI18nV2', method: 'get', path: '/api/v1/catalog/i18n', canonical: true },
+    options.signal,
+  );
+}
+export type GetApiV1CatalogI18nV2Response = Awaited<ReturnType<typeof getApiV1CatalogI18nV2>>;
+
 export type GetApiV1CatalogMapRequest = Omit<
   FetchOptions<operations['getApiV1CatalogMap']>,
   'parseAs'
@@ -1629,6 +2576,24 @@ export function getApiV1CatalogMap(client: HommikClient, options: GetApiV1Catalo
   );
 }
 export type GetApiV1CatalogMapResponse = Awaited<ReturnType<typeof getApiV1CatalogMap>>;
+
+export type GetApiV1CatalogMapV2Request = GetApiV1CatalogMapRequest;
+export function getApiV1CatalogMapV2(
+  client: HommikClient,
+  options: GetApiV1CatalogMapV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/catalog/map', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1CatalogMapV2', method: 'get', path: '/api/v1/catalog/map', canonical: true },
+    options.signal,
+  );
+}
+export type GetApiV1CatalogMapV2Response = Awaited<ReturnType<typeof getApiV1CatalogMapV2>>;
 
 export type GetApiV1CatalogMarketsPresetsRequest = Omit<
   FetchOptions<operations['getApiV1CatalogMarketsPresets']>,
@@ -1653,6 +2618,31 @@ export type GetApiV1CatalogMarketsPresetsResponse = Awaited<
   ReturnType<typeof getApiV1CatalogMarketsPresets>
 >;
 
+export type GetApiV1CatalogMarketsPresetsV2Request = GetApiV1CatalogMarketsPresetsRequest;
+export function getApiV1CatalogMarketsPresetsV2(
+  client: HommikClient,
+  options: GetApiV1CatalogMarketsPresetsV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/catalog/markets/presets', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1CatalogMarketsPresetsV2',
+      method: 'get',
+      path: '/api/v1/catalog/markets/presets',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1CatalogMarketsPresetsV2Response = Awaited<
+  ReturnType<typeof getApiV1CatalogMarketsPresetsV2>
+>;
+
 export type GetApiV1CatalogNewsRequest = Omit<
   FetchOptions<operations['getApiV1CatalogNews']>,
   'parseAs'
@@ -1673,6 +2663,24 @@ export function getApiV1CatalogNews(
   );
 }
 export type GetApiV1CatalogNewsResponse = Awaited<ReturnType<typeof getApiV1CatalogNews>>;
+
+export type GetApiV1CatalogNewsV2Request = GetApiV1CatalogNewsRequest;
+export function getApiV1CatalogNewsV2(
+  client: HommikClient,
+  options: GetApiV1CatalogNewsV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/catalog/news', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1CatalogNewsV2', method: 'get', path: '/api/v1/catalog/news', canonical: true },
+    options.signal,
+  );
+}
+export type GetApiV1CatalogNewsV2Response = Awaited<ReturnType<typeof getApiV1CatalogNewsV2>>;
 
 export type GetApiV1ChokepointsRequest = Omit<
   FetchOptions<operations['getApiV1Chokepoints']>,
@@ -1695,6 +2703,24 @@ export function getApiV1Chokepoints(
 }
 export type GetApiV1ChokepointsResponse = Awaited<ReturnType<typeof getApiV1Chokepoints>>;
 
+export type GetApiV1ChokepointsV2Request = GetApiV1ChokepointsRequest;
+export function getApiV1ChokepointsV2(
+  client: HommikClient,
+  options: GetApiV1ChokepointsV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/chokepoints', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1ChokepointsV2', method: 'get', path: '/api/v1/chokepoints', canonical: true },
+    options.signal,
+  );
+}
+export type GetApiV1ChokepointsV2Response = Awaited<ReturnType<typeof getApiV1ChokepointsV2>>;
+
 export type GetApiV1CitiesRequest = Omit<FetchOptions<operations['getApiV1Cities']>, 'parseAs'>;
 export function getApiV1Cities(client: HommikClient, options: GetApiV1CitiesRequest = {}) {
   return client.execute(
@@ -1709,6 +2735,21 @@ export function getApiV1Cities(client: HommikClient, options: GetApiV1CitiesRequ
   );
 }
 export type GetApiV1CitiesResponse = Awaited<ReturnType<typeof getApiV1Cities>>;
+
+export type GetApiV1CitiesV2Request = GetApiV1CitiesRequest;
+export function getApiV1CitiesV2(client: HommikClient, options: GetApiV1CitiesV2Request = {}) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/cities', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1CitiesV2', method: 'get', path: '/api/v1/cities', canonical: true },
+    options.signal,
+  );
+}
+export type GetApiV1CitiesV2Response = Awaited<ReturnType<typeof getApiV1CitiesV2>>;
 
 export type GetApiV1CitiesNearestRequest = Omit<
   FetchOptions<operations['getApiV1CitiesNearest']>,
@@ -1727,6 +2768,29 @@ export function getApiV1CitiesNearest(client: HommikClient, options: GetApiV1Cit
   );
 }
 export type GetApiV1CitiesNearestResponse = Awaited<ReturnType<typeof getApiV1CitiesNearest>>;
+
+export type GetApiV1CitiesNearestV2Request = GetApiV1CitiesNearestRequest;
+export function getApiV1CitiesNearestV2(
+  client: HommikClient,
+  options: GetApiV1CitiesNearestV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/cities/nearest', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1CitiesNearestV2',
+      method: 'get',
+      path: '/api/v1/cities/nearest',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1CitiesNearestV2Response = Awaited<ReturnType<typeof getApiV1CitiesNearestV2>>;
 
 export type GetApiV1CountriesByIso2Request = Omit<
   FetchOptions<operations['getApiV1CountriesByIso2']>,
@@ -1748,6 +2812,31 @@ export function getApiV1CountriesByIso2(
   );
 }
 export type GetApiV1CountriesByIso2Response = Awaited<ReturnType<typeof getApiV1CountriesByIso2>>;
+
+export type GetApiV1CountriesByIso2V2Request = GetApiV1CountriesByIso2Request;
+export function getApiV1CountriesByIso2V2(
+  client: HommikClient,
+  options: GetApiV1CountriesByIso2V2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/countries/{iso2}', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1CountriesByIso2V2',
+      method: 'get',
+      path: '/api/v1/countries/{iso2}',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1CountriesByIso2V2Response = Awaited<
+  ReturnType<typeof getApiV1CountriesByIso2V2>
+>;
 
 export type GetApiV1CountriesByIso2TimelineRequest = Omit<
   FetchOptions<operations['getApiV1CountriesByIso2Timeline']>,
@@ -1776,6 +2865,31 @@ export type GetApiV1CountriesByIso2TimelineResponse = Awaited<
   ReturnType<typeof getApiV1CountriesByIso2Timeline>
 >;
 
+export type GetApiV1CountriesByIso2TimelineV2Request = GetApiV1CountriesByIso2TimelineRequest;
+export function getApiV1CountriesByIso2TimelineV2(
+  client: HommikClient,
+  options: GetApiV1CountriesByIso2TimelineV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/countries/{iso2}/timeline', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1CountriesByIso2TimelineV2',
+      method: 'get',
+      path: '/api/v1/countries/{iso2}/timeline',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1CountriesByIso2TimelineV2Response = Awaited<
+  ReturnType<typeof getApiV1CountriesByIso2TimelineV2>
+>;
+
 export type GetApiV1CurrencyRequest = Omit<FetchOptions<operations['getApiV1Currency']>, 'parseAs'>;
 export function getApiV1Currency(client: HommikClient, options: GetApiV1CurrencyRequest = {}) {
   return client.execute(
@@ -1790,6 +2904,21 @@ export function getApiV1Currency(client: HommikClient, options: GetApiV1Currency
   );
 }
 export type GetApiV1CurrencyResponse = Awaited<ReturnType<typeof getApiV1Currency>>;
+
+export type GetApiV1CurrencyV2Request = GetApiV1CurrencyRequest;
+export function getApiV1CurrencyV2(client: HommikClient, options: GetApiV1CurrencyV2Request = {}) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/currency', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1CurrencyV2', method: 'get', path: '/api/v1/currency', canonical: true },
+    options.signal,
+  );
+}
+export type GetApiV1CurrencyV2Response = Awaited<ReturnType<typeof getApiV1CurrencyV2>>;
 
 export type GetApiV1CurrencyConvertRequest = Omit<
   FetchOptions<operations['getApiV1CurrencyConvert']>,
@@ -1812,6 +2941,31 @@ export function getApiV1CurrencyConvert(
 }
 export type GetApiV1CurrencyConvertResponse = Awaited<ReturnType<typeof getApiV1CurrencyConvert>>;
 
+export type GetApiV1CurrencyConvertV2Request = GetApiV1CurrencyConvertRequest;
+export function getApiV1CurrencyConvertV2(
+  client: HommikClient,
+  options: GetApiV1CurrencyConvertV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/currency/convert', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1CurrencyConvertV2',
+      method: 'get',
+      path: '/api/v1/currency/convert',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1CurrencyConvertV2Response = Awaited<
+  ReturnType<typeof getApiV1CurrencyConvertV2>
+>;
+
 export type GetApiV1CurrencyHistoryRequest = Omit<
   FetchOptions<operations['getApiV1CurrencyHistory']>,
   'parseAs'
@@ -1833,6 +2987,31 @@ export function getApiV1CurrencyHistory(
 }
 export type GetApiV1CurrencyHistoryResponse = Awaited<ReturnType<typeof getApiV1CurrencyHistory>>;
 
+export type GetApiV1CurrencyHistoryV2Request = GetApiV1CurrencyHistoryRequest;
+export function getApiV1CurrencyHistoryV2(
+  client: HommikClient,
+  options: GetApiV1CurrencyHistoryV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/currency/history', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1CurrencyHistoryV2',
+      method: 'get',
+      path: '/api/v1/currency/history',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1CurrencyHistoryV2Response = Awaited<
+  ReturnType<typeof getApiV1CurrencyHistoryV2>
+>;
+
 export type GetApiV1DashboardRequest = Omit<
   FetchOptions<operations['getApiV1Dashboard']>,
   'parseAs'
@@ -1850,6 +3029,24 @@ export function getApiV1Dashboard(client: HommikClient, options: GetApiV1Dashboa
   );
 }
 export type GetApiV1DashboardResponse = Awaited<ReturnType<typeof getApiV1Dashboard>>;
+
+export type GetApiV1DashboardV2Request = GetApiV1DashboardRequest;
+export function getApiV1DashboardV2(
+  client: HommikClient,
+  options: GetApiV1DashboardV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/dashboard', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1DashboardV2', method: 'get', path: '/api/v1/dashboard', canonical: true },
+    options.signal,
+  );
+}
+export type GetApiV1DashboardV2Response = Awaited<ReturnType<typeof getApiV1DashboardV2>>;
 
 export type GetApiV1DevicesByIdActionsRequest = Omit<
   FetchOptions<operations['getApiV1DevicesByIdActions']>,
@@ -1874,6 +3071,31 @@ export type GetApiV1DevicesByIdActionsResponse = Awaited<
   ReturnType<typeof getApiV1DevicesByIdActions>
 >;
 
+export type GetApiV1DevicesByIdActionsV2Request = GetApiV1DevicesByIdActionsRequest;
+export function getApiV1DevicesByIdActionsV2(
+  client: HommikClient,
+  options: GetApiV1DevicesByIdActionsV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/devices/{id}/actions', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1DevicesByIdActionsV2',
+      method: 'get',
+      path: '/api/v1/devices/{id}/actions',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1DevicesByIdActionsV2Response = Awaited<
+  ReturnType<typeof getApiV1DevicesByIdActionsV2>
+>;
+
 export type GetApiV1DevicesByIdAgendaRequest = Omit<
   FetchOptions<operations['getApiV1DevicesByIdAgenda']>,
   'parseAs'
@@ -1895,6 +3117,31 @@ export function getApiV1DevicesByIdAgenda(
 }
 export type GetApiV1DevicesByIdAgendaResponse = Awaited<
   ReturnType<typeof getApiV1DevicesByIdAgenda>
+>;
+
+export type GetApiV1DevicesByIdAgendaV2Request = GetApiV1DevicesByIdAgendaRequest;
+export function getApiV1DevicesByIdAgendaV2(
+  client: HommikClient,
+  options: GetApiV1DevicesByIdAgendaV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/devices/{id}/agenda', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1DevicesByIdAgendaV2',
+      method: 'get',
+      path: '/api/v1/devices/{id}/agenda',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1DevicesByIdAgendaV2Response = Awaited<
+  ReturnType<typeof getApiV1DevicesByIdAgendaV2>
 >;
 
 export type GetApiV1DevicesByIdAnalyticsSettingsRequest = Omit<
@@ -1924,6 +3171,32 @@ export type GetApiV1DevicesByIdAnalyticsSettingsResponse = Awaited<
   ReturnType<typeof getApiV1DevicesByIdAnalyticsSettings>
 >;
 
+export type GetApiV1DevicesByIdAnalyticsSettingsV2Request =
+  GetApiV1DevicesByIdAnalyticsSettingsRequest;
+export function getApiV1DevicesByIdAnalyticsSettingsV2(
+  client: HommikClient,
+  options: GetApiV1DevicesByIdAnalyticsSettingsV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/devices/{id}/analytics-settings', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1DevicesByIdAnalyticsSettingsV2',
+      method: 'get',
+      path: '/api/v1/devices/{id}/analytics-settings',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1DevicesByIdAnalyticsSettingsV2Response = Awaited<
+  ReturnType<typeof getApiV1DevicesByIdAnalyticsSettingsV2>
+>;
+
 export type GetApiV1DevicesByIdBroadcastsRequest = Omit<
   FetchOptions<operations['getApiV1DevicesByIdBroadcasts']>,
   'parseAs'
@@ -1945,6 +3218,31 @@ export function getApiV1DevicesByIdBroadcasts(
 }
 export type GetApiV1DevicesByIdBroadcastsResponse = Awaited<
   ReturnType<typeof getApiV1DevicesByIdBroadcasts>
+>;
+
+export type GetApiV1DevicesByIdBroadcastsV2Request = GetApiV1DevicesByIdBroadcastsRequest;
+export function getApiV1DevicesByIdBroadcastsV2(
+  client: HommikClient,
+  options: GetApiV1DevicesByIdBroadcastsV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/devices/{id}/broadcasts', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1DevicesByIdBroadcastsV2',
+      method: 'get',
+      path: '/api/v1/devices/{id}/broadcasts',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1DevicesByIdBroadcastsV2Response = Awaited<
+  ReturnType<typeof getApiV1DevicesByIdBroadcastsV2>
 >;
 
 export type GetApiV1DevicesByIdDisplaySettingsRequest = Omit<
@@ -1974,6 +3272,31 @@ export type GetApiV1DevicesByIdDisplaySettingsResponse = Awaited<
   ReturnType<typeof getApiV1DevicesByIdDisplaySettings>
 >;
 
+export type GetApiV1DevicesByIdDisplaySettingsV2Request = GetApiV1DevicesByIdDisplaySettingsRequest;
+export function getApiV1DevicesByIdDisplaySettingsV2(
+  client: HommikClient,
+  options: GetApiV1DevicesByIdDisplaySettingsV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/devices/{id}/display-settings', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1DevicesByIdDisplaySettingsV2',
+      method: 'get',
+      path: '/api/v1/devices/{id}/display-settings',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1DevicesByIdDisplaySettingsV2Response = Awaited<
+  ReturnType<typeof getApiV1DevicesByIdDisplaySettingsV2>
+>;
+
 export type GetApiV1DevicesByIdExperimentsRequest = Omit<
   FetchOptions<operations['getApiV1DevicesByIdExperiments']>,
   'parseAs'
@@ -1999,6 +3322,31 @@ export function getApiV1DevicesByIdExperiments(
 }
 export type GetApiV1DevicesByIdExperimentsResponse = Awaited<
   ReturnType<typeof getApiV1DevicesByIdExperiments>
+>;
+
+export type GetApiV1DevicesByIdExperimentsV2Request = GetApiV1DevicesByIdExperimentsRequest;
+export function getApiV1DevicesByIdExperimentsV2(
+  client: HommikClient,
+  options: GetApiV1DevicesByIdExperimentsV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/devices/{id}/experiments', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1DevicesByIdExperimentsV2',
+      method: 'get',
+      path: '/api/v1/devices/{id}/experiments',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1DevicesByIdExperimentsV2Response = Awaited<
+  ReturnType<typeof getApiV1DevicesByIdExperimentsV2>
 >;
 
 export type GetApiV1DevicesByIdFeatureFlagsRequest = Omit<
@@ -2028,6 +3376,31 @@ export type GetApiV1DevicesByIdFeatureFlagsResponse = Awaited<
   ReturnType<typeof getApiV1DevicesByIdFeatureFlags>
 >;
 
+export type GetApiV1DevicesByIdFeatureFlagsV2Request = GetApiV1DevicesByIdFeatureFlagsRequest;
+export function getApiV1DevicesByIdFeatureFlagsV2(
+  client: HommikClient,
+  options: GetApiV1DevicesByIdFeatureFlagsV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/devices/{id}/feature-flags', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1DevicesByIdFeatureFlagsV2',
+      method: 'get',
+      path: '/api/v1/devices/{id}/feature-flags',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1DevicesByIdFeatureFlagsV2Response = Awaited<
+  ReturnType<typeof getApiV1DevicesByIdFeatureFlagsV2>
+>;
+
 export type GetApiV1DevicesByIdFeedRequest = Omit<
   FetchOptions<operations['getApiV1DevicesByIdFeed']>,
   'parseAs'
@@ -2048,6 +3421,31 @@ export function getApiV1DevicesByIdFeed(
   );
 }
 export type GetApiV1DevicesByIdFeedResponse = Awaited<ReturnType<typeof getApiV1DevicesByIdFeed>>;
+
+export type GetApiV1DevicesByIdFeedV2Request = GetApiV1DevicesByIdFeedRequest;
+export function getApiV1DevicesByIdFeedV2(
+  client: HommikClient,
+  options: GetApiV1DevicesByIdFeedV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/devices/{id}/feed', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1DevicesByIdFeedV2',
+      method: 'get',
+      path: '/api/v1/devices/{id}/feed',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1DevicesByIdFeedV2Response = Awaited<
+  ReturnType<typeof getApiV1DevicesByIdFeedV2>
+>;
 
 export type GetApiV1DevicesByIdHomeRequest = Omit<
   FetchOptions<operations['getApiV1DevicesByIdHome']>,
@@ -2070,6 +3468,31 @@ export function getApiV1DevicesByIdHome(
 }
 export type GetApiV1DevicesByIdHomeResponse = Awaited<ReturnType<typeof getApiV1DevicesByIdHome>>;
 
+export type GetApiV1DevicesByIdHomeV2Request = GetApiV1DevicesByIdHomeRequest;
+export function getApiV1DevicesByIdHomeV2(
+  client: HommikClient,
+  options: GetApiV1DevicesByIdHomeV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/devices/{id}/home', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1DevicesByIdHomeV2',
+      method: 'get',
+      path: '/api/v1/devices/{id}/home',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1DevicesByIdHomeV2Response = Awaited<
+  ReturnType<typeof getApiV1DevicesByIdHomeV2>
+>;
+
 export type GetApiV1DevicesByIdHouseholdRequest = Omit<
   FetchOptions<operations['getApiV1DevicesByIdHousehold']>,
   'parseAs'
@@ -2091,6 +3514,31 @@ export function getApiV1DevicesByIdHousehold(
 }
 export type GetApiV1DevicesByIdHouseholdResponse = Awaited<
   ReturnType<typeof getApiV1DevicesByIdHousehold>
+>;
+
+export type GetApiV1DevicesByIdHouseholdV2Request = GetApiV1DevicesByIdHouseholdRequest;
+export function getApiV1DevicesByIdHouseholdV2(
+  client: HommikClient,
+  options: GetApiV1DevicesByIdHouseholdV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/devices/{id}/household', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1DevicesByIdHouseholdV2',
+      method: 'get',
+      path: '/api/v1/devices/{id}/household',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1DevicesByIdHouseholdV2Response = Awaited<
+  ReturnType<typeof getApiV1DevicesByIdHouseholdV2>
 >;
 
 export type GetApiV1DevicesByIdLogRequestsRequest = Omit<
@@ -2120,6 +3568,31 @@ export type GetApiV1DevicesByIdLogRequestsResponse = Awaited<
   ReturnType<typeof getApiV1DevicesByIdLogRequests>
 >;
 
+export type GetApiV1DevicesByIdLogRequestsV2Request = GetApiV1DevicesByIdLogRequestsRequest;
+export function getApiV1DevicesByIdLogRequestsV2(
+  client: HommikClient,
+  options: GetApiV1DevicesByIdLogRequestsV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/devices/{id}/log-requests', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1DevicesByIdLogRequestsV2',
+      method: 'get',
+      path: '/api/v1/devices/{id}/log-requests',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1DevicesByIdLogRequestsV2Response = Awaited<
+  ReturnType<typeof getApiV1DevicesByIdLogRequestsV2>
+>;
+
 export type GetApiV1DevicesByIdReleasesRequest = Omit<
   FetchOptions<operations['getApiV1DevicesByIdReleases']>,
   'parseAs'
@@ -2141,6 +3614,31 @@ export function getApiV1DevicesByIdReleases(
 }
 export type GetApiV1DevicesByIdReleasesResponse = Awaited<
   ReturnType<typeof getApiV1DevicesByIdReleases>
+>;
+
+export type GetApiV1DevicesByIdReleasesV2Request = GetApiV1DevicesByIdReleasesRequest;
+export function getApiV1DevicesByIdReleasesV2(
+  client: HommikClient,
+  options: GetApiV1DevicesByIdReleasesV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/devices/{id}/releases', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1DevicesByIdReleasesV2',
+      method: 'get',
+      path: '/api/v1/devices/{id}/releases',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1DevicesByIdReleasesV2Response = Awaited<
+  ReturnType<typeof getApiV1DevicesByIdReleasesV2>
 >;
 
 export type GetApiV1DevicesByIdStatusRequest = Omit<
@@ -2166,6 +3664,31 @@ export type GetApiV1DevicesByIdStatusResponse = Awaited<
   ReturnType<typeof getApiV1DevicesByIdStatus>
 >;
 
+export type GetApiV1DevicesByIdStatusV2Request = GetApiV1DevicesByIdStatusRequest;
+export function getApiV1DevicesByIdStatusV2(
+  client: HommikClient,
+  options: GetApiV1DevicesByIdStatusV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/devices/{id}/status', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1DevicesByIdStatusV2',
+      method: 'get',
+      path: '/api/v1/devices/{id}/status',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1DevicesByIdStatusV2Response = Awaited<
+  ReturnType<typeof getApiV1DevicesByIdStatusV2>
+>;
+
 export type GetApiV1DevicesByIdUpdateRequest = Omit<
   FetchOptions<operations['getApiV1DevicesByIdUpdate']>,
   'parseAs'
@@ -2189,6 +3712,31 @@ export type GetApiV1DevicesByIdUpdateResponse = Awaited<
   ReturnType<typeof getApiV1DevicesByIdUpdate>
 >;
 
+export type GetApiV1DevicesByIdUpdateV2Request = GetApiV1DevicesByIdUpdateRequest;
+export function getApiV1DevicesByIdUpdateV2(
+  client: HommikClient,
+  options: GetApiV1DevicesByIdUpdateV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/devices/{id}/update', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1DevicesByIdUpdateV2',
+      method: 'get',
+      path: '/api/v1/devices/{id}/update',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1DevicesByIdUpdateV2Response = Awaited<
+  ReturnType<typeof getApiV1DevicesByIdUpdateV2>
+>;
+
 export type GetApiV1ElectricityRequest = Omit<
   FetchOptions<operations['getApiV1Electricity']>,
   'parseAs'
@@ -2209,6 +3757,24 @@ export function getApiV1Electricity(
   );
 }
 export type GetApiV1ElectricityResponse = Awaited<ReturnType<typeof getApiV1Electricity>>;
+
+export type GetApiV1ElectricityV2Request = GetApiV1ElectricityRequest;
+export function getApiV1ElectricityV2(
+  client: HommikClient,
+  options: GetApiV1ElectricityV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/electricity', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1ElectricityV2', method: 'get', path: '/api/v1/electricity', canonical: true },
+    options.signal,
+  );
+}
+export type GetApiV1ElectricityV2Response = Awaited<ReturnType<typeof getApiV1ElectricityV2>>;
 
 export type GetApiV1ElectricityAppliancesRequest = Omit<
   FetchOptions<operations['getApiV1ElectricityAppliances']>,
@@ -2233,6 +3799,31 @@ export type GetApiV1ElectricityAppliancesResponse = Awaited<
   ReturnType<typeof getApiV1ElectricityAppliances>
 >;
 
+export type GetApiV1ElectricityAppliancesV2Request = GetApiV1ElectricityAppliancesRequest;
+export function getApiV1ElectricityAppliancesV2(
+  client: HommikClient,
+  options: GetApiV1ElectricityAppliancesV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/electricity/appliances', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1ElectricityAppliancesV2',
+      method: 'get',
+      path: '/api/v1/electricity/appliances',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1ElectricityAppliancesV2Response = Awaited<
+  ReturnType<typeof getApiV1ElectricityAppliancesV2>
+>;
+
 export type GetApiV1ElectricityCostRequest = Omit<
   FetchOptions<operations['getApiV1ElectricityCost']>,
   'parseAs'
@@ -2253,6 +3844,31 @@ export function getApiV1ElectricityCost(
   );
 }
 export type GetApiV1ElectricityCostResponse = Awaited<ReturnType<typeof getApiV1ElectricityCost>>;
+
+export type GetApiV1ElectricityCostV2Request = GetApiV1ElectricityCostRequest;
+export function getApiV1ElectricityCostV2(
+  client: HommikClient,
+  options: GetApiV1ElectricityCostV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/electricity/cost', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1ElectricityCostV2',
+      method: 'get',
+      path: '/api/v1/electricity/cost',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1ElectricityCostV2Response = Awaited<
+  ReturnType<typeof getApiV1ElectricityCostV2>
+>;
 
 export type GetApiV1ElectricityForecastRequest = Omit<
   FetchOptions<operations['getApiV1ElectricityForecast']>,
@@ -2275,6 +3891,31 @@ export function getApiV1ElectricityForecast(
 }
 export type GetApiV1ElectricityForecastResponse = Awaited<
   ReturnType<typeof getApiV1ElectricityForecast>
+>;
+
+export type GetApiV1ElectricityForecastV2Request = GetApiV1ElectricityForecastRequest;
+export function getApiV1ElectricityForecastV2(
+  client: HommikClient,
+  options: GetApiV1ElectricityForecastV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/electricity/forecast', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1ElectricityForecastV2',
+      method: 'get',
+      path: '/api/v1/electricity/forecast',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1ElectricityForecastV2Response = Awaited<
+  ReturnType<typeof getApiV1ElectricityForecastV2>
 >;
 
 export type GetApiV1ElectricityForecastAccuracyRequest = Omit<
@@ -2304,6 +3945,32 @@ export type GetApiV1ElectricityForecastAccuracyResponse = Awaited<
   ReturnType<typeof getApiV1ElectricityForecastAccuracy>
 >;
 
+export type GetApiV1ElectricityForecastAccuracyV2Request =
+  GetApiV1ElectricityForecastAccuracyRequest;
+export function getApiV1ElectricityForecastAccuracyV2(
+  client: HommikClient,
+  options: GetApiV1ElectricityForecastAccuracyV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/electricity/forecast/accuracy', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1ElectricityForecastAccuracyV2',
+      method: 'get',
+      path: '/api/v1/electricity/forecast/accuracy',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1ElectricityForecastAccuracyV2Response = Awaited<
+  ReturnType<typeof getApiV1ElectricityForecastAccuracyV2>
+>;
+
 export type GetApiV1ElectricityForecastBestDaysRequest = Omit<
   FetchOptions<operations['getApiV1ElectricityForecastBestDays']>,
   'parseAs'
@@ -2329,6 +3996,32 @@ export function getApiV1ElectricityForecastBestDays(
 }
 export type GetApiV1ElectricityForecastBestDaysResponse = Awaited<
   ReturnType<typeof getApiV1ElectricityForecastBestDays>
+>;
+
+export type GetApiV1ElectricityForecastBestDaysV2Request =
+  GetApiV1ElectricityForecastBestDaysRequest;
+export function getApiV1ElectricityForecastBestDaysV2(
+  client: HommikClient,
+  options: GetApiV1ElectricityForecastBestDaysV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/electricity/forecast/best-days', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1ElectricityForecastBestDaysV2',
+      method: 'get',
+      path: '/api/v1/electricity/forecast/best-days',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1ElectricityForecastBestDaysV2Response = Awaited<
+  ReturnType<typeof getApiV1ElectricityForecastBestDaysV2>
 >;
 
 export type GetApiV1ElectricityForecastSummaryRequest = Omit<
@@ -2358,6 +4051,31 @@ export type GetApiV1ElectricityForecastSummaryResponse = Awaited<
   ReturnType<typeof getApiV1ElectricityForecastSummary>
 >;
 
+export type GetApiV1ElectricityForecastSummaryV2Request = GetApiV1ElectricityForecastSummaryRequest;
+export function getApiV1ElectricityForecastSummaryV2(
+  client: HommikClient,
+  options: GetApiV1ElectricityForecastSummaryV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/electricity/forecast/summary', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1ElectricityForecastSummaryV2',
+      method: 'get',
+      path: '/api/v1/electricity/forecast/summary',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1ElectricityForecastSummaryV2Response = Awaited<
+  ReturnType<typeof getApiV1ElectricityForecastSummaryV2>
+>;
+
 export type GetApiV1ElectricityMonthlyEstimateRequest = Omit<
   FetchOptions<operations['getApiV1ElectricityMonthlyEstimate']>,
   'parseAs'
@@ -2385,6 +4103,31 @@ export type GetApiV1ElectricityMonthlyEstimateResponse = Awaited<
   ReturnType<typeof getApiV1ElectricityMonthlyEstimate>
 >;
 
+export type GetApiV1ElectricityMonthlyEstimateV2Request = GetApiV1ElectricityMonthlyEstimateRequest;
+export function getApiV1ElectricityMonthlyEstimateV2(
+  client: HommikClient,
+  options: GetApiV1ElectricityMonthlyEstimateV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/electricity/monthly-estimate', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1ElectricityMonthlyEstimateV2',
+      method: 'get',
+      path: '/api/v1/electricity/monthly-estimate',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1ElectricityMonthlyEstimateV2Response = Awaited<
+  ReturnType<typeof getApiV1ElectricityMonthlyEstimateV2>
+>;
+
 export type GetApiV1ElectricityStatsRequest = Omit<
   FetchOptions<operations['getApiV1ElectricityStats']>,
   'parseAs'
@@ -2405,6 +4148,31 @@ export function getApiV1ElectricityStats(
   );
 }
 export type GetApiV1ElectricityStatsResponse = Awaited<ReturnType<typeof getApiV1ElectricityStats>>;
+
+export type GetApiV1ElectricityStatsV2Request = GetApiV1ElectricityStatsRequest;
+export function getApiV1ElectricityStatsV2(
+  client: HommikClient,
+  options: GetApiV1ElectricityStatsV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/electricity/stats', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1ElectricityStatsV2',
+      method: 'get',
+      path: '/api/v1/electricity/stats',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1ElectricityStatsV2Response = Awaited<
+  ReturnType<typeof getApiV1ElectricityStatsV2>
+>;
 
 export type GetApiV1ElectricityTariffsRequest = Omit<
   FetchOptions<operations['getApiV1ElectricityTariffs']>,
@@ -2427,6 +4195,31 @@ export function getApiV1ElectricityTariffs(
 }
 export type GetApiV1ElectricityTariffsResponse = Awaited<
   ReturnType<typeof getApiV1ElectricityTariffs>
+>;
+
+export type GetApiV1ElectricityTariffsV2Request = GetApiV1ElectricityTariffsRequest;
+export function getApiV1ElectricityTariffsV2(
+  client: HommikClient,
+  options: GetApiV1ElectricityTariffsV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/electricity/tariffs', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1ElectricityTariffsV2',
+      method: 'get',
+      path: '/api/v1/electricity/tariffs',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1ElectricityTariffsV2Response = Awaited<
+  ReturnType<typeof getApiV1ElectricityTariffsV2>
 >;
 
 export type GetApiV1ElectricityWindowRequest = Omit<
@@ -2452,6 +4245,31 @@ export type GetApiV1ElectricityWindowResponse = Awaited<
   ReturnType<typeof getApiV1ElectricityWindow>
 >;
 
+export type GetApiV1ElectricityWindowV2Request = GetApiV1ElectricityWindowRequest;
+export function getApiV1ElectricityWindowV2(
+  client: HommikClient,
+  options: GetApiV1ElectricityWindowV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/electricity/window', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1ElectricityWindowV2',
+      method: 'get',
+      path: '/api/v1/electricity/window',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1ElectricityWindowV2Response = Awaited<
+  ReturnType<typeof getApiV1ElectricityWindowV2>
+>;
+
 export type GetApiV1EmailUnsubscribeRequest = Omit<
   FetchOptions<operations['getApiV1EmailUnsubscribe']>,
   'parseAs'
@@ -2473,6 +4291,31 @@ export function getApiV1EmailUnsubscribe(
 }
 export type GetApiV1EmailUnsubscribeResponse = Awaited<ReturnType<typeof getApiV1EmailUnsubscribe>>;
 
+export type GetApiV1EmailUnsubscribeV2Request = GetApiV1EmailUnsubscribeRequest;
+export function getApiV1EmailUnsubscribeV2(
+  client: HommikClient,
+  options: GetApiV1EmailUnsubscribeV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/email/unsubscribe', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1EmailUnsubscribeV2',
+      method: 'get',
+      path: '/api/v1/email/unsubscribe',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1EmailUnsubscribeV2Response = Awaited<
+  ReturnType<typeof getApiV1EmailUnsubscribeV2>
+>;
+
 export type GetApiV1EventsRequest = Omit<FetchOptions<operations['getApiV1Events']>, 'parseAs'>;
 export function getApiV1Events(client: HommikClient, options: GetApiV1EventsRequest = {}) {
   return client.execute(
@@ -2487,6 +4330,21 @@ export function getApiV1Events(client: HommikClient, options: GetApiV1EventsRequ
   );
 }
 export type GetApiV1EventsResponse = Awaited<ReturnType<typeof getApiV1Events>>;
+
+export type GetApiV1EventsV2Request = GetApiV1EventsRequest;
+export function getApiV1EventsV2(client: HommikClient, options: GetApiV1EventsV2Request = {}) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/events', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1EventsV2', method: 'get', path: '/api/v1/events', canonical: true },
+    options.signal,
+  );
+}
+export type GetApiV1EventsV2Response = Awaited<ReturnType<typeof getApiV1EventsV2>>;
 
 export type GetApiV1EventsByIdBriefingRequest = Omit<
   FetchOptions<operations['getApiV1EventsByIdBriefing']>,
@@ -2509,6 +4367,31 @@ export function getApiV1EventsByIdBriefing(
 }
 export type GetApiV1EventsByIdBriefingResponse = Awaited<
   ReturnType<typeof getApiV1EventsByIdBriefing>
+>;
+
+export type GetApiV1EventsByIdBriefingV2Request = GetApiV1EventsByIdBriefingRequest;
+export function getApiV1EventsByIdBriefingV2(
+  client: HommikClient,
+  options: GetApiV1EventsByIdBriefingV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/events/{id}/briefing', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1EventsByIdBriefingV2',
+      method: 'get',
+      path: '/api/v1/events/{id}/briefing',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1EventsByIdBriefingV2Response = Awaited<
+  ReturnType<typeof getApiV1EventsByIdBriefingV2>
 >;
 
 export type GetApiV1EventsByIdBriefingAudioRequest = Omit<
@@ -2536,6 +4419,31 @@ export function getApiV1EventsByIdBriefingAudio(
 }
 export type GetApiV1EventsByIdBriefingAudioResponse = Awaited<
   ReturnType<typeof getApiV1EventsByIdBriefingAudio>
+>;
+
+export type GetApiV1EventsByIdBriefingAudioV2Request = GetApiV1EventsByIdBriefingAudioRequest;
+export function getApiV1EventsByIdBriefingAudioV2(
+  client: HommikClient,
+  options: GetApiV1EventsByIdBriefingAudioV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/events/{id}/briefing/audio', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1EventsByIdBriefingAudioV2',
+      method: 'get',
+      path: '/api/v1/events/{id}/briefing/audio',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1EventsByIdBriefingAudioV2Response = Awaited<
+  ReturnType<typeof getApiV1EventsByIdBriefingAudioV2>
 >;
 
 export type GetApiV1HealthRequest = Omit<FetchOptions<operations['getApiV1Health']>, 'parseAs'>;
@@ -2574,6 +4482,29 @@ export function getApiV1HouseholdsById(
 }
 export type GetApiV1HouseholdsByIdResponse = Awaited<ReturnType<typeof getApiV1HouseholdsById>>;
 
+export type GetApiV1HouseholdsByIdV2Request = GetApiV1HouseholdsByIdRequest;
+export function getApiV1HouseholdsByIdV2(
+  client: HommikClient,
+  options: GetApiV1HouseholdsByIdV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/households/{id}', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1HouseholdsByIdV2',
+      method: 'get',
+      path: '/api/v1/households/{id}',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1HouseholdsByIdV2Response = Awaited<ReturnType<typeof getApiV1HouseholdsByIdV2>>;
+
 export type GetApiV1HouseholdsByIdInvitesRequest = Omit<
   FetchOptions<operations['getApiV1HouseholdsByIdInvites']>,
   'parseAs'
@@ -2595,6 +4526,31 @@ export function getApiV1HouseholdsByIdInvites(
 }
 export type GetApiV1HouseholdsByIdInvitesResponse = Awaited<
   ReturnType<typeof getApiV1HouseholdsByIdInvites>
+>;
+
+export type GetApiV1HouseholdsByIdInvitesV2Request = GetApiV1HouseholdsByIdInvitesRequest;
+export function getApiV1HouseholdsByIdInvitesV2(
+  client: HommikClient,
+  options: GetApiV1HouseholdsByIdInvitesV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/households/{id}/invites', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1HouseholdsByIdInvitesV2',
+      method: 'get',
+      path: '/api/v1/households/{id}/invites',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1HouseholdsByIdInvitesV2Response = Awaited<
+  ReturnType<typeof getApiV1HouseholdsByIdInvitesV2>
 >;
 
 export type GetApiV1HouseholdsByIdSpaceRequest = Omit<
@@ -2620,6 +4576,31 @@ export type GetApiV1HouseholdsByIdSpaceResponse = Awaited<
   ReturnType<typeof getApiV1HouseholdsByIdSpace>
 >;
 
+export type GetApiV1HouseholdsByIdSpaceV2Request = GetApiV1HouseholdsByIdSpaceRequest;
+export function getApiV1HouseholdsByIdSpaceV2(
+  client: HommikClient,
+  options: GetApiV1HouseholdsByIdSpaceV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/households/{id}/space', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1HouseholdsByIdSpaceV2',
+      method: 'get',
+      path: '/api/v1/households/{id}/space',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1HouseholdsByIdSpaceV2Response = Awaited<
+  ReturnType<typeof getApiV1HouseholdsByIdSpaceV2>
+>;
+
 export type GetApiV1LayersRequest = Omit<FetchOptions<operations['getApiV1Layers']>, 'parseAs'>;
 export function getApiV1Layers(client: HommikClient, options: GetApiV1LayersRequest = {}) {
   return client.execute(
@@ -2634,6 +4615,21 @@ export function getApiV1Layers(client: HommikClient, options: GetApiV1LayersRequ
   );
 }
 export type GetApiV1LayersResponse = Awaited<ReturnType<typeof getApiV1Layers>>;
+
+export type GetApiV1LayersV2Request = GetApiV1LayersRequest;
+export function getApiV1LayersV2(client: HommikClient, options: GetApiV1LayersV2Request = {}) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/layers', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1LayersV2', method: 'get', path: '/api/v1/layers', canonical: true },
+    options.signal,
+  );
+}
+export type GetApiV1LayersV2Response = Awaited<ReturnType<typeof getApiV1LayersV2>>;
 
 export type GetApiV1LayersByIdRequest = Omit<
   FetchOptions<operations['getApiV1LayersById']>,
@@ -2653,6 +4649,21 @@ export function getApiV1LayersById(client: HommikClient, options: GetApiV1Layers
 }
 export type GetApiV1LayersByIdResponse = Awaited<ReturnType<typeof getApiV1LayersById>>;
 
+export type GetApiV1LayersByIdV2Request = GetApiV1LayersByIdRequest;
+export function getApiV1LayersByIdV2(client: HommikClient, options: GetApiV1LayersByIdV2Request) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/layers/{id}', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1LayersByIdV2', method: 'get', path: '/api/v1/layers/{id}', canonical: true },
+    options.signal,
+  );
+}
+export type GetApiV1LayersByIdV2Response = Awaited<ReturnType<typeof getApiV1LayersByIdV2>>;
+
 export type GetApiV1MapBasemapRequest = Omit<
   FetchOptions<operations['getApiV1MapBasemap']>,
   'parseAs'
@@ -2670,6 +4681,24 @@ export function getApiV1MapBasemap(client: HommikClient, options: GetApiV1MapBas
   );
 }
 export type GetApiV1MapBasemapResponse = Awaited<ReturnType<typeof getApiV1MapBasemap>>;
+
+export type GetApiV1MapBasemapV2Request = GetApiV1MapBasemapRequest;
+export function getApiV1MapBasemapV2(
+  client: HommikClient,
+  options: GetApiV1MapBasemapV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/map/basemap', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1MapBasemapV2', method: 'get', path: '/api/v1/map/basemap', canonical: true },
+    options.signal,
+  );
+}
+export type GetApiV1MapBasemapV2Response = Awaited<ReturnType<typeof getApiV1MapBasemapV2>>;
 
 export type GetApiV1MapStyleJsonRequest = Omit<
   FetchOptions<operations['getApiV1MapStyleJson']>,
@@ -2691,6 +4720,29 @@ export function getApiV1MapStyleJson(
   );
 }
 export type GetApiV1MapStyleJsonResponse = Awaited<ReturnType<typeof getApiV1MapStyleJson>>;
+
+export type GetApiV1MapStyleJsonV2Request = GetApiV1MapStyleJsonRequest;
+export function getApiV1MapStyleJsonV2(
+  client: HommikClient,
+  options: GetApiV1MapStyleJsonV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/map/style.json', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1MapStyleJsonV2',
+      method: 'get',
+      path: '/api/v1/map/style.json',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1MapStyleJsonV2Response = Awaited<ReturnType<typeof getApiV1MapStyleJsonV2>>;
 
 export type GetApiV1MapTilesByZByXByYMvtRequest = Omit<
   FetchOptions<operations['getApiV1MapTilesByZByXByYMvt']>,
@@ -2755,6 +4807,21 @@ export function getApiV1Markets(client: HommikClient, options: GetApiV1MarketsRe
 }
 export type GetApiV1MarketsResponse = Awaited<ReturnType<typeof getApiV1Markets>>;
 
+export type GetApiV1MarketsV2Request = GetApiV1MarketsRequest;
+export function getApiV1MarketsV2(client: HommikClient, options: GetApiV1MarketsV2Request = {}) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/markets', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1MarketsV2', method: 'get', path: '/api/v1/markets', canonical: true },
+    options.signal,
+  );
+}
+export type GetApiV1MarketsV2Response = Awaited<ReturnType<typeof getApiV1MarketsV2>>;
+
 export type GetApiV1MarketsBySymbolRequest = Omit<
   FetchOptions<operations['getApiV1MarketsBySymbol']>,
   'parseAs'
@@ -2775,6 +4842,31 @@ export function getApiV1MarketsBySymbol(
   );
 }
 export type GetApiV1MarketsBySymbolResponse = Awaited<ReturnType<typeof getApiV1MarketsBySymbol>>;
+
+export type GetApiV1MarketsBySymbolV2Request = GetApiV1MarketsBySymbolRequest;
+export function getApiV1MarketsBySymbolV2(
+  client: HommikClient,
+  options: GetApiV1MarketsBySymbolV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/markets/{symbol}', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1MarketsBySymbolV2',
+      method: 'get',
+      path: '/api/v1/markets/{symbol}',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1MarketsBySymbolV2Response = Awaited<
+  ReturnType<typeof getApiV1MarketsBySymbolV2>
+>;
 
 export type GetApiV1MarketsBySymbolCandlesRequest = Omit<
   FetchOptions<operations['getApiV1MarketsBySymbolCandles']>,
@@ -2803,6 +4895,31 @@ export type GetApiV1MarketsBySymbolCandlesResponse = Awaited<
   ReturnType<typeof getApiV1MarketsBySymbolCandles>
 >;
 
+export type GetApiV1MarketsBySymbolCandlesV2Request = GetApiV1MarketsBySymbolCandlesRequest;
+export function getApiV1MarketsBySymbolCandlesV2(
+  client: HommikClient,
+  options: GetApiV1MarketsBySymbolCandlesV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/markets/{symbol}/candles', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1MarketsBySymbolCandlesV2',
+      method: 'get',
+      path: '/api/v1/markets/{symbol}/candles',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1MarketsBySymbolCandlesV2Response = Awaited<
+  ReturnType<typeof getApiV1MarketsBySymbolCandlesV2>
+>;
+
 export type GetApiV1MarketsBySymbolNewsRequest = Omit<
   FetchOptions<operations['getApiV1MarketsBySymbolNews']>,
   'parseAs'
@@ -2824,6 +4941,31 @@ export function getApiV1MarketsBySymbolNews(
 }
 export type GetApiV1MarketsBySymbolNewsResponse = Awaited<
   ReturnType<typeof getApiV1MarketsBySymbolNews>
+>;
+
+export type GetApiV1MarketsBySymbolNewsV2Request = GetApiV1MarketsBySymbolNewsRequest;
+export function getApiV1MarketsBySymbolNewsV2(
+  client: HommikClient,
+  options: GetApiV1MarketsBySymbolNewsV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/markets/{symbol}/news', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1MarketsBySymbolNewsV2',
+      method: 'get',
+      path: '/api/v1/markets/{symbol}/news',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1MarketsBySymbolNewsV2Response = Awaited<
+  ReturnType<typeof getApiV1MarketsBySymbolNewsV2>
 >;
 
 export type GetApiV1MarketsBySymbolProfileRequest = Omit<
@@ -2853,6 +4995,31 @@ export type GetApiV1MarketsBySymbolProfileResponse = Awaited<
   ReturnType<typeof getApiV1MarketsBySymbolProfile>
 >;
 
+export type GetApiV1MarketsBySymbolProfileV2Request = GetApiV1MarketsBySymbolProfileRequest;
+export function getApiV1MarketsBySymbolProfileV2(
+  client: HommikClient,
+  options: GetApiV1MarketsBySymbolProfileV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/markets/{symbol}/profile', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1MarketsBySymbolProfileV2',
+      method: 'get',
+      path: '/api/v1/markets/{symbol}/profile',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1MarketsBySymbolProfileV2Response = Awaited<
+  ReturnType<typeof getApiV1MarketsBySymbolProfileV2>
+>;
+
 export type GetApiV1MarketsCompareRequest = Omit<
   FetchOptions<operations['getApiV1MarketsCompare']>,
   'parseAs'
@@ -2873,6 +5040,29 @@ export function getApiV1MarketsCompare(
   );
 }
 export type GetApiV1MarketsCompareResponse = Awaited<ReturnType<typeof getApiV1MarketsCompare>>;
+
+export type GetApiV1MarketsCompareV2Request = GetApiV1MarketsCompareRequest;
+export function getApiV1MarketsCompareV2(
+  client: HommikClient,
+  options: GetApiV1MarketsCompareV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/markets/compare', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1MarketsCompareV2',
+      method: 'get',
+      path: '/api/v1/markets/compare',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1MarketsCompareV2Response = Awaited<ReturnType<typeof getApiV1MarketsCompareV2>>;
 
 export type GetApiV1MarketsHeatmapRequest = Omit<
   FetchOptions<operations['getApiV1MarketsHeatmap']>,
@@ -2895,6 +5085,29 @@ export function getApiV1MarketsHeatmap(
 }
 export type GetApiV1MarketsHeatmapResponse = Awaited<ReturnType<typeof getApiV1MarketsHeatmap>>;
 
+export type GetApiV1MarketsHeatmapV2Request = GetApiV1MarketsHeatmapRequest;
+export function getApiV1MarketsHeatmapV2(
+  client: HommikClient,
+  options: GetApiV1MarketsHeatmapV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/markets/heatmap', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1MarketsHeatmapV2',
+      method: 'get',
+      path: '/api/v1/markets/heatmap',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1MarketsHeatmapV2Response = Awaited<ReturnType<typeof getApiV1MarketsHeatmapV2>>;
+
 export type GetApiV1MarketsMoversRequest = Omit<
   FetchOptions<operations['getApiV1MarketsMovers']>,
   'parseAs'
@@ -2915,6 +5128,29 @@ export function getApiV1MarketsMovers(
   );
 }
 export type GetApiV1MarketsMoversResponse = Awaited<ReturnType<typeof getApiV1MarketsMovers>>;
+
+export type GetApiV1MarketsMoversV2Request = GetApiV1MarketsMoversRequest;
+export function getApiV1MarketsMoversV2(
+  client: HommikClient,
+  options: GetApiV1MarketsMoversV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/markets/movers', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1MarketsMoversV2',
+      method: 'get',
+      path: '/api/v1/markets/movers',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1MarketsMoversV2Response = Awaited<ReturnType<typeof getApiV1MarketsMoversV2>>;
 
 export type GetApiV1MarketsSearchRequest = Omit<
   FetchOptions<operations['getApiV1MarketsSearch']>,
@@ -2937,6 +5173,29 @@ export function getApiV1MarketsSearch(
 }
 export type GetApiV1MarketsSearchResponse = Awaited<ReturnType<typeof getApiV1MarketsSearch>>;
 
+export type GetApiV1MarketsSearchV2Request = GetApiV1MarketsSearchRequest;
+export function getApiV1MarketsSearchV2(
+  client: HommikClient,
+  options: GetApiV1MarketsSearchV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/markets/search', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1MarketsSearchV2',
+      method: 'get',
+      path: '/api/v1/markets/search',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1MarketsSearchV2Response = Awaited<ReturnType<typeof getApiV1MarketsSearchV2>>;
+
 export type GetApiV1MarketsWhatifRequest = Omit<
   FetchOptions<operations['getApiV1MarketsWhatif']>,
   'parseAs'
@@ -2954,6 +5213,29 @@ export function getApiV1MarketsWhatif(client: HommikClient, options: GetApiV1Mar
   );
 }
 export type GetApiV1MarketsWhatifResponse = Awaited<ReturnType<typeof getApiV1MarketsWhatif>>;
+
+export type GetApiV1MarketsWhatifV2Request = GetApiV1MarketsWhatifRequest;
+export function getApiV1MarketsWhatifV2(
+  client: HommikClient,
+  options: GetApiV1MarketsWhatifV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/markets/whatif', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1MarketsWhatifV2',
+      method: 'get',
+      path: '/api/v1/markets/whatif',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1MarketsWhatifV2Response = Awaited<ReturnType<typeof getApiV1MarketsWhatifV2>>;
 
 export type GetApiV1MeAdminAccessRequest = Omit<
   FetchOptions<operations['getApiV1MeAdminAccess']>,
@@ -2976,6 +5258,29 @@ export function getApiV1MeAdminAccess(
 }
 export type GetApiV1MeAdminAccessResponse = Awaited<ReturnType<typeof getApiV1MeAdminAccess>>;
 
+export type GetApiV1MeAdminAccessV2Request = GetApiV1MeAdminAccessRequest;
+export function getApiV1MeAdminAccessV2(
+  client: HommikClient,
+  options: GetApiV1MeAdminAccessV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/me/admin-access', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1MeAdminAccessV2',
+      method: 'get',
+      path: '/api/v1/me/admin-access',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1MeAdminAccessV2Response = Awaited<ReturnType<typeof getApiV1MeAdminAccessV2>>;
+
 export type GetApiV1MeAgendaRequest = Omit<FetchOptions<operations['getApiV1MeAgenda']>, 'parseAs'>;
 export function getApiV1MeAgenda(client: HommikClient, options: GetApiV1MeAgendaRequest) {
   return client.execute(
@@ -2990,6 +5295,21 @@ export function getApiV1MeAgenda(client: HommikClient, options: GetApiV1MeAgenda
   );
 }
 export type GetApiV1MeAgendaResponse = Awaited<ReturnType<typeof getApiV1MeAgenda>>;
+
+export type GetApiV1MeAgendaV2Request = GetApiV1MeAgendaRequest;
+export function getApiV1MeAgendaV2(client: HommikClient, options: GetApiV1MeAgendaV2Request) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/me/agenda', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1MeAgendaV2', method: 'get', path: '/api/v1/me/agenda', canonical: true },
+    options.signal,
+  );
+}
+export type GetApiV1MeAgendaV2Response = Awaited<ReturnType<typeof getApiV1MeAgendaV2>>;
 
 export type GetApiV1MeAlertRulesRequest = Omit<
   FetchOptions<operations['getApiV1MeAlertRules']>,
@@ -3012,6 +5332,29 @@ export function getApiV1MeAlertRules(
 }
 export type GetApiV1MeAlertRulesResponse = Awaited<ReturnType<typeof getApiV1MeAlertRules>>;
 
+export type GetApiV1MeAlertRulesV2Request = GetApiV1MeAlertRulesRequest;
+export function getApiV1MeAlertRulesV2(
+  client: HommikClient,
+  options: GetApiV1MeAlertRulesV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/me/alert-rules', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1MeAlertRulesV2',
+      method: 'get',
+      path: '/api/v1/me/alert-rules',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1MeAlertRulesV2Response = Awaited<ReturnType<typeof getApiV1MeAlertRulesV2>>;
+
 export type GetApiV1MeAlertsRequest = Omit<FetchOptions<operations['getApiV1MeAlerts']>, 'parseAs'>;
 export function getApiV1MeAlerts(client: HommikClient, options: GetApiV1MeAlertsRequest = {}) {
   return client.execute(
@@ -3026,6 +5369,21 @@ export function getApiV1MeAlerts(client: HommikClient, options: GetApiV1MeAlerts
   );
 }
 export type GetApiV1MeAlertsResponse = Awaited<ReturnType<typeof getApiV1MeAlerts>>;
+
+export type GetApiV1MeAlertsV2Request = GetApiV1MeAlertsRequest;
+export function getApiV1MeAlertsV2(client: HommikClient, options: GetApiV1MeAlertsV2Request = {}) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/me/alerts', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1MeAlertsV2', method: 'get', path: '/api/v1/me/alerts', canonical: true },
+    options.signal,
+  );
+}
+export type GetApiV1MeAlertsV2Response = Awaited<ReturnType<typeof getApiV1MeAlertsV2>>;
 
 export type GetApiV1MeAnalyticsSettingsRequest = Omit<
   FetchOptions<operations['getApiV1MeAnalyticsSettings']>,
@@ -3050,6 +5408,31 @@ export type GetApiV1MeAnalyticsSettingsResponse = Awaited<
   ReturnType<typeof getApiV1MeAnalyticsSettings>
 >;
 
+export type GetApiV1MeAnalyticsSettingsV2Request = GetApiV1MeAnalyticsSettingsRequest;
+export function getApiV1MeAnalyticsSettingsV2(
+  client: HommikClient,
+  options: GetApiV1MeAnalyticsSettingsV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/me/analytics-settings', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1MeAnalyticsSettingsV2',
+      method: 'get',
+      path: '/api/v1/me/analytics-settings',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1MeAnalyticsSettingsV2Response = Awaited<
+  ReturnType<typeof getApiV1MeAnalyticsSettingsV2>
+>;
+
 export type GetApiV1MeAutomationsRequest = Omit<
   FetchOptions<operations['getApiV1MeAutomations']>,
   'parseAs'
@@ -3070,6 +5453,29 @@ export function getApiV1MeAutomations(
   );
 }
 export type GetApiV1MeAutomationsResponse = Awaited<ReturnType<typeof getApiV1MeAutomations>>;
+
+export type GetApiV1MeAutomationsV2Request = GetApiV1MeAutomationsRequest;
+export function getApiV1MeAutomationsV2(
+  client: HommikClient,
+  options: GetApiV1MeAutomationsV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/me/automations', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1MeAutomationsV2',
+      method: 'get',
+      path: '/api/v1/me/automations',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1MeAutomationsV2Response = Awaited<ReturnType<typeof getApiV1MeAutomationsV2>>;
 
 export type GetApiV1MeAutomationsByIdRequest = Omit<
   FetchOptions<operations['getApiV1MeAutomationsById']>,
@@ -3092,6 +5498,31 @@ export function getApiV1MeAutomationsById(
 }
 export type GetApiV1MeAutomationsByIdResponse = Awaited<
   ReturnType<typeof getApiV1MeAutomationsById>
+>;
+
+export type GetApiV1MeAutomationsByIdV2Request = GetApiV1MeAutomationsByIdRequest;
+export function getApiV1MeAutomationsByIdV2(
+  client: HommikClient,
+  options: GetApiV1MeAutomationsByIdV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/me/automations/{id}', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1MeAutomationsByIdV2',
+      method: 'get',
+      path: '/api/v1/me/automations/{id}',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1MeAutomationsByIdV2Response = Awaited<
+  ReturnType<typeof getApiV1MeAutomationsByIdV2>
 >;
 
 export type GetApiV1MeAutomationsByIdActionsRequest = Omit<
@@ -3121,6 +5552,31 @@ export type GetApiV1MeAutomationsByIdActionsResponse = Awaited<
   ReturnType<typeof getApiV1MeAutomationsByIdActions>
 >;
 
+export type GetApiV1MeAutomationsByIdActionsV2Request = GetApiV1MeAutomationsByIdActionsRequest;
+export function getApiV1MeAutomationsByIdActionsV2(
+  client: HommikClient,
+  options: GetApiV1MeAutomationsByIdActionsV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/me/automations/{id}/actions', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1MeAutomationsByIdActionsV2',
+      method: 'get',
+      path: '/api/v1/me/automations/{id}/actions',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1MeAutomationsByIdActionsV2Response = Awaited<
+  ReturnType<typeof getApiV1MeAutomationsByIdActionsV2>
+>;
+
 export type GetApiV1MeAutomationsByIdScheduleRequest = Omit<
   FetchOptions<operations['getApiV1MeAutomationsByIdSchedule']>,
   'parseAs'
@@ -3148,6 +5604,31 @@ export type GetApiV1MeAutomationsByIdScheduleResponse = Awaited<
   ReturnType<typeof getApiV1MeAutomationsByIdSchedule>
 >;
 
+export type GetApiV1MeAutomationsByIdScheduleV2Request = GetApiV1MeAutomationsByIdScheduleRequest;
+export function getApiV1MeAutomationsByIdScheduleV2(
+  client: HommikClient,
+  options: GetApiV1MeAutomationsByIdScheduleV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/me/automations/{id}/schedule', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1MeAutomationsByIdScheduleV2',
+      method: 'get',
+      path: '/api/v1/me/automations/{id}/schedule',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1MeAutomationsByIdScheduleV2Response = Awaited<
+  ReturnType<typeof getApiV1MeAutomationsByIdScheduleV2>
+>;
+
 export type GetApiV1MeAutomationsSavingsRequest = Omit<
   FetchOptions<operations['getApiV1MeAutomationsSavings']>,
   'parseAs'
@@ -3169,6 +5650,31 @@ export function getApiV1MeAutomationsSavings(
 }
 export type GetApiV1MeAutomationsSavingsResponse = Awaited<
   ReturnType<typeof getApiV1MeAutomationsSavings>
+>;
+
+export type GetApiV1MeAutomationsSavingsV2Request = GetApiV1MeAutomationsSavingsRequest;
+export function getApiV1MeAutomationsSavingsV2(
+  client: HommikClient,
+  options: GetApiV1MeAutomationsSavingsV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/me/automations/savings', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1MeAutomationsSavingsV2',
+      method: 'get',
+      path: '/api/v1/me/automations/savings',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1MeAutomationsSavingsV2Response = Awaited<
+  ReturnType<typeof getApiV1MeAutomationsSavingsV2>
 >;
 
 export type GetApiV1MeCalendarsConnectionsRequest = Omit<
@@ -3198,6 +5704,31 @@ export type GetApiV1MeCalendarsConnectionsResponse = Awaited<
   ReturnType<typeof getApiV1MeCalendarsConnections>
 >;
 
+export type GetApiV1MeCalendarsConnectionsV2Request = GetApiV1MeCalendarsConnectionsRequest;
+export function getApiV1MeCalendarsConnectionsV2(
+  client: HommikClient,
+  options: GetApiV1MeCalendarsConnectionsV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/me/calendars/connections', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1MeCalendarsConnectionsV2',
+      method: 'get',
+      path: '/api/v1/me/calendars/connections',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1MeCalendarsConnectionsV2Response = Awaited<
+  ReturnType<typeof getApiV1MeCalendarsConnectionsV2>
+>;
+
 export type GetApiV1MeDevicesRequest = Omit<
   FetchOptions<operations['getApiV1MeDevices']>,
   'parseAs'
@@ -3215,6 +5746,24 @@ export function getApiV1MeDevices(client: HommikClient, options: GetApiV1MeDevic
   );
 }
 export type GetApiV1MeDevicesResponse = Awaited<ReturnType<typeof getApiV1MeDevices>>;
+
+export type GetApiV1MeDevicesV2Request = GetApiV1MeDevicesRequest;
+export function getApiV1MeDevicesV2(
+  client: HommikClient,
+  options: GetApiV1MeDevicesV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/me/devices', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1MeDevicesV2', method: 'get', path: '/api/v1/me/devices', canonical: true },
+    options.signal,
+  );
+}
+export type GetApiV1MeDevicesV2Response = Awaited<ReturnType<typeof getApiV1MeDevicesV2>>;
 
 export type GetApiV1MeDevicesByIdLogConsentsRequest = Omit<
   FetchOptions<operations['getApiV1MeDevicesByIdLogConsents']>,
@@ -3241,6 +5790,31 @@ export function getApiV1MeDevicesByIdLogConsents(
 }
 export type GetApiV1MeDevicesByIdLogConsentsResponse = Awaited<
   ReturnType<typeof getApiV1MeDevicesByIdLogConsents>
+>;
+
+export type GetApiV1MeDevicesByIdLogConsentsV2Request = GetApiV1MeDevicesByIdLogConsentsRequest;
+export function getApiV1MeDevicesByIdLogConsentsV2(
+  client: HommikClient,
+  options: GetApiV1MeDevicesByIdLogConsentsV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/me/devices/{id}/log-consents', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1MeDevicesByIdLogConsentsV2',
+      method: 'get',
+      path: '/api/v1/me/devices/{id}/log-consents',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1MeDevicesByIdLogConsentsV2Response = Awaited<
+  ReturnType<typeof getApiV1MeDevicesByIdLogConsentsV2>
 >;
 
 export type GetApiV1MediaByKeyWebpRequest = Omit<
@@ -3285,6 +5859,29 @@ export function getApiV1MeDigestToday(
 }
 export type GetApiV1MeDigestTodayResponse = Awaited<ReturnType<typeof getApiV1MeDigestToday>>;
 
+export type GetApiV1MeDigestTodayV2Request = GetApiV1MeDigestTodayRequest;
+export function getApiV1MeDigestTodayV2(
+  client: HommikClient,
+  options: GetApiV1MeDigestTodayV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/me/digest/today', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1MeDigestTodayV2',
+      method: 'get',
+      path: '/api/v1/me/digest/today',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1MeDigestTodayV2Response = Awaited<ReturnType<typeof getApiV1MeDigestTodayV2>>;
+
 export type GetApiV1MeDigestTodayAudioRequest = Omit<
   FetchOptions<operations['getApiV1MeDigestTodayAudio']>,
   'parseAs'
@@ -3308,6 +5905,31 @@ export type GetApiV1MeDigestTodayAudioResponse = Awaited<
   ReturnType<typeof getApiV1MeDigestTodayAudio>
 >;
 
+export type GetApiV1MeDigestTodayAudioV2Request = GetApiV1MeDigestTodayAudioRequest;
+export function getApiV1MeDigestTodayAudioV2(
+  client: HommikClient,
+  options: GetApiV1MeDigestTodayAudioV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/me/digest/today/audio', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1MeDigestTodayAudioV2',
+      method: 'get',
+      path: '/api/v1/me/digest/today/audio',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1MeDigestTodayAudioV2Response = Awaited<
+  ReturnType<typeof getApiV1MeDigestTodayAudioV2>
+>;
+
 export type GetApiV1MeEmailSettingsRequest = Omit<
   FetchOptions<operations['getApiV1MeEmailSettings']>,
   'parseAs'
@@ -3328,6 +5950,31 @@ export function getApiV1MeEmailSettings(
   );
 }
 export type GetApiV1MeEmailSettingsResponse = Awaited<ReturnType<typeof getApiV1MeEmailSettings>>;
+
+export type GetApiV1MeEmailSettingsV2Request = GetApiV1MeEmailSettingsRequest;
+export function getApiV1MeEmailSettingsV2(
+  client: HommikClient,
+  options: GetApiV1MeEmailSettingsV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/me/email-settings', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1MeEmailSettingsV2',
+      method: 'get',
+      path: '/api/v1/me/email-settings',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1MeEmailSettingsV2Response = Awaited<
+  ReturnType<typeof getApiV1MeEmailSettingsV2>
+>;
 
 export type GetApiV1MeEnergySettingsRequest = Omit<
   FetchOptions<operations['getApiV1MeEnergySettings']>,
@@ -3350,6 +5997,31 @@ export function getApiV1MeEnergySettings(
 }
 export type GetApiV1MeEnergySettingsResponse = Awaited<ReturnType<typeof getApiV1MeEnergySettings>>;
 
+export type GetApiV1MeEnergySettingsV2Request = GetApiV1MeEnergySettingsRequest;
+export function getApiV1MeEnergySettingsV2(
+  client: HommikClient,
+  options: GetApiV1MeEnergySettingsV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/me/energy-settings', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1MeEnergySettingsV2',
+      method: 'get',
+      path: '/api/v1/me/energy-settings',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1MeEnergySettingsV2Response = Awaited<
+  ReturnType<typeof getApiV1MeEnergySettingsV2>
+>;
+
 export type GetApiV1MeExperimentsRequest = Omit<
   FetchOptions<operations['getApiV1MeExperiments']>,
   'parseAs'
@@ -3370,6 +6042,29 @@ export function getApiV1MeExperiments(
   );
 }
 export type GetApiV1MeExperimentsResponse = Awaited<ReturnType<typeof getApiV1MeExperiments>>;
+
+export type GetApiV1MeExperimentsV2Request = GetApiV1MeExperimentsRequest;
+export function getApiV1MeExperimentsV2(
+  client: HommikClient,
+  options: GetApiV1MeExperimentsV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/me/experiments', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1MeExperimentsV2',
+      method: 'get',
+      path: '/api/v1/me/experiments',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1MeExperimentsV2Response = Awaited<ReturnType<typeof getApiV1MeExperimentsV2>>;
 
 export type GetApiV1MeExportRequest = Omit<FetchOptions<operations['getApiV1MeExport']>, 'parseAs'>;
 export function getApiV1MeExport(client: HommikClient, options: GetApiV1MeExportRequest = {}) {
@@ -3407,6 +6102,29 @@ export function getApiV1MeFeatureFlags(
 }
 export type GetApiV1MeFeatureFlagsResponse = Awaited<ReturnType<typeof getApiV1MeFeatureFlags>>;
 
+export type GetApiV1MeFeatureFlagsV2Request = GetApiV1MeFeatureFlagsRequest;
+export function getApiV1MeFeatureFlagsV2(
+  client: HommikClient,
+  options: GetApiV1MeFeatureFlagsV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/me/feature-flags', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1MeFeatureFlagsV2',
+      method: 'get',
+      path: '/api/v1/me/feature-flags',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1MeFeatureFlagsV2Response = Awaited<ReturnType<typeof getApiV1MeFeatureFlagsV2>>;
+
 export type GetApiV1MeFeedbackRequest = Omit<
   FetchOptions<operations['getApiV1MeFeedback']>,
   'parseAs'
@@ -3424,6 +6142,21 @@ export function getApiV1MeFeedback(client: HommikClient, options: GetApiV1MeFeed
   );
 }
 export type GetApiV1MeFeedbackResponse = Awaited<ReturnType<typeof getApiV1MeFeedback>>;
+
+export type GetApiV1MeFeedbackV2Request = GetApiV1MeFeedbackRequest;
+export function getApiV1MeFeedbackV2(client: HommikClient, options: GetApiV1MeFeedbackV2Request) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/me/feedback', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1MeFeedbackV2', method: 'get', path: '/api/v1/me/feedback', canonical: true },
+    options.signal,
+  );
+}
+export type GetApiV1MeFeedbackV2Response = Awaited<ReturnType<typeof getApiV1MeFeedbackV2>>;
 
 export type GetApiV1MeForecastSettingsRequest = Omit<
   FetchOptions<operations['getApiV1MeForecastSettings']>,
@@ -3448,6 +6181,31 @@ export type GetApiV1MeForecastSettingsResponse = Awaited<
   ReturnType<typeof getApiV1MeForecastSettings>
 >;
 
+export type GetApiV1MeForecastSettingsV2Request = GetApiV1MeForecastSettingsRequest;
+export function getApiV1MeForecastSettingsV2(
+  client: HommikClient,
+  options: GetApiV1MeForecastSettingsV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/me/forecast-settings', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1MeForecastSettingsV2',
+      method: 'get',
+      path: '/api/v1/me/forecast-settings',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1MeForecastSettingsV2Response = Awaited<
+  ReturnType<typeof getApiV1MeForecastSettingsV2>
+>;
+
 export type GetApiV1MeHistoryRequest = Omit<
   FetchOptions<operations['getApiV1MeHistory']>,
   'parseAs'
@@ -3465,6 +6223,24 @@ export function getApiV1MeHistory(client: HommikClient, options: GetApiV1MeHisto
   );
 }
 export type GetApiV1MeHistoryResponse = Awaited<ReturnType<typeof getApiV1MeHistory>>;
+
+export type GetApiV1MeHistoryV2Request = GetApiV1MeHistoryRequest;
+export function getApiV1MeHistoryV2(
+  client: HommikClient,
+  options: GetApiV1MeHistoryV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/me/history', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1MeHistoryV2', method: 'get', path: '/api/v1/me/history', canonical: true },
+    options.signal,
+  );
+}
+export type GetApiV1MeHistoryV2Response = Awaited<ReturnType<typeof getApiV1MeHistoryV2>>;
 
 export type GetApiV1MeHouseholdsRequest = Omit<
   FetchOptions<operations['getApiV1MeHouseholds']>,
@@ -3487,6 +6263,24 @@ export function getApiV1MeHouseholds(
 }
 export type GetApiV1MeHouseholdsResponse = Awaited<ReturnType<typeof getApiV1MeHouseholds>>;
 
+export type GetApiV1MeHouseholdsV2Request = GetApiV1MeHouseholdsRequest;
+export function getApiV1MeHouseholdsV2(
+  client: HommikClient,
+  options: GetApiV1MeHouseholdsV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/me/households', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1MeHouseholdsV2', method: 'get', path: '/api/v1/me/households', canonical: true },
+    options.signal,
+  );
+}
+export type GetApiV1MeHouseholdsV2Response = Awaited<ReturnType<typeof getApiV1MeHouseholdsV2>>;
+
 export type GetApiV1MeIntegrationsRequest = Omit<
   FetchOptions<operations['getApiV1MeIntegrations']>,
   'parseAs'
@@ -3507,6 +6301,29 @@ export function getApiV1MeIntegrations(
   );
 }
 export type GetApiV1MeIntegrationsResponse = Awaited<ReturnType<typeof getApiV1MeIntegrations>>;
+
+export type GetApiV1MeIntegrationsV2Request = GetApiV1MeIntegrationsRequest;
+export function getApiV1MeIntegrationsV2(
+  client: HommikClient,
+  options: GetApiV1MeIntegrationsV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/me/integrations', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1MeIntegrationsV2',
+      method: 'get',
+      path: '/api/v1/me/integrations',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1MeIntegrationsV2Response = Awaited<ReturnType<typeof getApiV1MeIntegrationsV2>>;
 
 export type GetApiV1MeIntegrationsActionsByIdRequest = Omit<
   FetchOptions<operations['getApiV1MeIntegrationsActionsById']>,
@@ -3533,6 +6350,31 @@ export function getApiV1MeIntegrationsActionsById(
 }
 export type GetApiV1MeIntegrationsActionsByIdResponse = Awaited<
   ReturnType<typeof getApiV1MeIntegrationsActionsById>
+>;
+
+export type GetApiV1MeIntegrationsActionsByIdV2Request = GetApiV1MeIntegrationsActionsByIdRequest;
+export function getApiV1MeIntegrationsActionsByIdV2(
+  client: HommikClient,
+  options: GetApiV1MeIntegrationsActionsByIdV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/me/integrations/actions/{id}', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1MeIntegrationsActionsByIdV2',
+      method: 'get',
+      path: '/api/v1/me/integrations/actions/{id}',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1MeIntegrationsActionsByIdV2Response = Awaited<
+  ReturnType<typeof getApiV1MeIntegrationsActionsByIdV2>
 >;
 
 export type GetApiV1MeIntegrationsHomeassistantRequest = Omit<
@@ -3562,6 +6404,32 @@ export type GetApiV1MeIntegrationsHomeassistantResponse = Awaited<
   ReturnType<typeof getApiV1MeIntegrationsHomeassistant>
 >;
 
+export type GetApiV1MeIntegrationsHomeassistantV2Request =
+  GetApiV1MeIntegrationsHomeassistantRequest;
+export function getApiV1MeIntegrationsHomeassistantV2(
+  client: HommikClient,
+  options: GetApiV1MeIntegrationsHomeassistantV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/me/integrations/homeassistant', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1MeIntegrationsHomeassistantV2',
+      method: 'get',
+      path: '/api/v1/me/integrations/homeassistant',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1MeIntegrationsHomeassistantV2Response = Awaited<
+  ReturnType<typeof getApiV1MeIntegrationsHomeassistantV2>
+>;
+
 export type GetApiV1MeIntegrationsHomeassistantEntitiesRequest = Omit<
   FetchOptions<operations['getApiV1MeIntegrationsHomeassistantEntities']>,
   'parseAs'
@@ -3589,6 +6457,32 @@ export type GetApiV1MeIntegrationsHomeassistantEntitiesResponse = Awaited<
   ReturnType<typeof getApiV1MeIntegrationsHomeassistantEntities>
 >;
 
+export type GetApiV1MeIntegrationsHomeassistantEntitiesV2Request =
+  GetApiV1MeIntegrationsHomeassistantEntitiesRequest;
+export function getApiV1MeIntegrationsHomeassistantEntitiesV2(
+  client: HommikClient,
+  options: GetApiV1MeIntegrationsHomeassistantEntitiesV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/me/integrations/homeassistant/entities', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1MeIntegrationsHomeassistantEntitiesV2',
+      method: 'get',
+      path: '/api/v1/me/integrations/homeassistant/entities',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1MeIntegrationsHomeassistantEntitiesV2Response = Awaited<
+  ReturnType<typeof getApiV1MeIntegrationsHomeassistantEntitiesV2>
+>;
+
 export type GetApiV1MeIntegrationsIndoorRequest = Omit<
   FetchOptions<operations['getApiV1MeIntegrationsIndoor']>,
   'parseAs'
@@ -3612,6 +6506,31 @@ export type GetApiV1MeIntegrationsIndoorResponse = Awaited<
   ReturnType<typeof getApiV1MeIntegrationsIndoor>
 >;
 
+export type GetApiV1MeIntegrationsIndoorV2Request = GetApiV1MeIntegrationsIndoorRequest;
+export function getApiV1MeIntegrationsIndoorV2(
+  client: HommikClient,
+  options: GetApiV1MeIntegrationsIndoorV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/me/integrations/indoor', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1MeIntegrationsIndoorV2',
+      method: 'get',
+      path: '/api/v1/me/integrations/indoor',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1MeIntegrationsIndoorV2Response = Awaited<
+  ReturnType<typeof getApiV1MeIntegrationsIndoorV2>
+>;
+
 export type GetApiV1MeIntegrationsShellyRequest = Omit<
   FetchOptions<operations['getApiV1MeIntegrationsShelly']>,
   'parseAs'
@@ -3633,6 +6552,31 @@ export function getApiV1MeIntegrationsShelly(
 }
 export type GetApiV1MeIntegrationsShellyResponse = Awaited<
   ReturnType<typeof getApiV1MeIntegrationsShelly>
+>;
+
+export type GetApiV1MeIntegrationsShellyV2Request = GetApiV1MeIntegrationsShellyRequest;
+export function getApiV1MeIntegrationsShellyV2(
+  client: HommikClient,
+  options: GetApiV1MeIntegrationsShellyV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/me/integrations/shelly', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1MeIntegrationsShellyV2',
+      method: 'get',
+      path: '/api/v1/me/integrations/shelly',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1MeIntegrationsShellyV2Response = Awaited<
+  ReturnType<typeof getApiV1MeIntegrationsShellyV2>
 >;
 
 export type GetApiV1MeIntegrationsShellyByIdRequest = Omit<
@@ -3662,6 +6606,31 @@ export type GetApiV1MeIntegrationsShellyByIdResponse = Awaited<
   ReturnType<typeof getApiV1MeIntegrationsShellyById>
 >;
 
+export type GetApiV1MeIntegrationsShellyByIdV2Request = GetApiV1MeIntegrationsShellyByIdRequest;
+export function getApiV1MeIntegrationsShellyByIdV2(
+  client: HommikClient,
+  options: GetApiV1MeIntegrationsShellyByIdV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/me/integrations/shelly/{id}', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1MeIntegrationsShellyByIdV2',
+      method: 'get',
+      path: '/api/v1/me/integrations/shelly/{id}',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1MeIntegrationsShellyByIdV2Response = Awaited<
+  ReturnType<typeof getApiV1MeIntegrationsShellyByIdV2>
+>;
+
 export type GetApiV1MeNewsFiltersRequest = Omit<
   FetchOptions<operations['getApiV1MeNewsFilters']>,
   'parseAs'
@@ -3682,6 +6651,29 @@ export function getApiV1MeNewsFilters(
   );
 }
 export type GetApiV1MeNewsFiltersResponse = Awaited<ReturnType<typeof getApiV1MeNewsFilters>>;
+
+export type GetApiV1MeNewsFiltersV2Request = GetApiV1MeNewsFiltersRequest;
+export function getApiV1MeNewsFiltersV2(
+  client: HommikClient,
+  options: GetApiV1MeNewsFiltersV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/me/news-filters', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1MeNewsFiltersV2',
+      method: 'get',
+      path: '/api/v1/me/news-filters',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1MeNewsFiltersV2Response = Awaited<ReturnType<typeof getApiV1MeNewsFiltersV2>>;
 
 export type GetApiV1MeNotificationsRequest = Omit<
   FetchOptions<operations['getApiV1MeNotifications']>,
@@ -3704,6 +6696,31 @@ export function getApiV1MeNotifications(
 }
 export type GetApiV1MeNotificationsResponse = Awaited<ReturnType<typeof getApiV1MeNotifications>>;
 
+export type GetApiV1MeNotificationsV2Request = GetApiV1MeNotificationsRequest;
+export function getApiV1MeNotificationsV2(
+  client: HommikClient,
+  options: GetApiV1MeNotificationsV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/me/notifications', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1MeNotificationsV2',
+      method: 'get',
+      path: '/api/v1/me/notifications',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1MeNotificationsV2Response = Awaited<
+  ReturnType<typeof getApiV1MeNotificationsV2>
+>;
+
 export type GetApiV1MeParcelsRequest = Omit<
   FetchOptions<operations['getApiV1MeParcels']>,
   'parseAs'
@@ -3721,6 +6738,24 @@ export function getApiV1MeParcels(client: HommikClient, options: GetApiV1MeParce
   );
 }
 export type GetApiV1MeParcelsResponse = Awaited<ReturnType<typeof getApiV1MeParcels>>;
+
+export type GetApiV1MeParcelsV2Request = GetApiV1MeParcelsRequest;
+export function getApiV1MeParcelsV2(
+  client: HommikClient,
+  options: GetApiV1MeParcelsV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/me/parcels', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1MeParcelsV2', method: 'get', path: '/api/v1/me/parcels', canonical: true },
+    options.signal,
+  );
+}
+export type GetApiV1MeParcelsV2Response = Awaited<ReturnType<typeof getApiV1MeParcelsV2>>;
 
 export type GetApiV1MePortfolioRequest = Omit<
   FetchOptions<operations['getApiV1MePortfolio']>,
@@ -3743,6 +6778,24 @@ export function getApiV1MePortfolio(
 }
 export type GetApiV1MePortfolioResponse = Awaited<ReturnType<typeof getApiV1MePortfolio>>;
 
+export type GetApiV1MePortfolioV2Request = GetApiV1MePortfolioRequest;
+export function getApiV1MePortfolioV2(
+  client: HommikClient,
+  options: GetApiV1MePortfolioV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/me/portfolio', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1MePortfolioV2', method: 'get', path: '/api/v1/me/portfolio', canonical: true },
+    options.signal,
+  );
+}
+export type GetApiV1MePortfolioV2Response = Awaited<ReturnType<typeof getApiV1MePortfolioV2>>;
+
 export type GetApiV1MePreferencesRequest = Omit<
   FetchOptions<operations['getApiV1MePreferences']>,
   'parseAs'
@@ -3763,6 +6816,29 @@ export function getApiV1MePreferences(
   );
 }
 export type GetApiV1MePreferencesResponse = Awaited<ReturnType<typeof getApiV1MePreferences>>;
+
+export type GetApiV1MePreferencesV2Request = GetApiV1MePreferencesRequest;
+export function getApiV1MePreferencesV2(
+  client: HommikClient,
+  options: GetApiV1MePreferencesV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/me/preferences', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1MePreferencesV2',
+      method: 'get',
+      path: '/api/v1/me/preferences',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1MePreferencesV2Response = Awaited<ReturnType<typeof getApiV1MePreferencesV2>>;
 
 export type GetApiV1MePushSettingsRequest = Omit<
   FetchOptions<operations['getApiV1MePushSettings']>,
@@ -3785,6 +6861,29 @@ export function getApiV1MePushSettings(
 }
 export type GetApiV1MePushSettingsResponse = Awaited<ReturnType<typeof getApiV1MePushSettings>>;
 
+export type GetApiV1MePushSettingsV2Request = GetApiV1MePushSettingsRequest;
+export function getApiV1MePushSettingsV2(
+  client: HommikClient,
+  options: GetApiV1MePushSettingsV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/me/push-settings', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1MePushSettingsV2',
+      method: 'get',
+      path: '/api/v1/me/push-settings',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1MePushSettingsV2Response = Awaited<ReturnType<typeof getApiV1MePushSettingsV2>>;
+
 export type GetApiV1MePushSubscriptionsRequest = Omit<
   FetchOptions<operations['getApiV1MePushSubscriptions']>,
   'parseAs'
@@ -3806,6 +6905,31 @@ export function getApiV1MePushSubscriptions(
 }
 export type GetApiV1MePushSubscriptionsResponse = Awaited<
   ReturnType<typeof getApiV1MePushSubscriptions>
+>;
+
+export type GetApiV1MePushSubscriptionsV2Request = GetApiV1MePushSubscriptionsRequest;
+export function getApiV1MePushSubscriptionsV2(
+  client: HommikClient,
+  options: GetApiV1MePushSubscriptionsV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/me/push-subscriptions', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1MePushSubscriptionsV2',
+      method: 'get',
+      path: '/api/v1/me/push-subscriptions',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1MePushSubscriptionsV2Response = Awaited<
+  ReturnType<typeof getApiV1MePushSubscriptionsV2>
 >;
 
 export type GetApiV1MeRecommendationsRequest = Omit<
@@ -3831,6 +6955,31 @@ export type GetApiV1MeRecommendationsResponse = Awaited<
   ReturnType<typeof getApiV1MeRecommendations>
 >;
 
+export type GetApiV1MeRecommendationsV2Request = GetApiV1MeRecommendationsRequest;
+export function getApiV1MeRecommendationsV2(
+  client: HommikClient,
+  options: GetApiV1MeRecommendationsV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/me/recommendations', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1MeRecommendationsV2',
+      method: 'get',
+      path: '/api/v1/me/recommendations',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1MeRecommendationsV2Response = Awaited<
+  ReturnType<typeof getApiV1MeRecommendationsV2>
+>;
+
 export type GetApiV1MeSavedRequest = Omit<FetchOptions<operations['getApiV1MeSaved']>, 'parseAs'>;
 export function getApiV1MeSaved(client: HommikClient, options: GetApiV1MeSavedRequest = {}) {
   return client.execute(
@@ -3845,6 +6994,21 @@ export function getApiV1MeSaved(client: HommikClient, options: GetApiV1MeSavedRe
   );
 }
 export type GetApiV1MeSavedResponse = Awaited<ReturnType<typeof getApiV1MeSaved>>;
+
+export type GetApiV1MeSavedV2Request = GetApiV1MeSavedRequest;
+export function getApiV1MeSavedV2(client: HommikClient, options: GetApiV1MeSavedV2Request = {}) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/me/saved', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1MeSavedV2', method: 'get', path: '/api/v1/me/saved', canonical: true },
+    options.signal,
+  );
+}
+export type GetApiV1MeSavedV2Response = Awaited<ReturnType<typeof getApiV1MeSavedV2>>;
 
 export type GetApiV1MeStopsRequest = Omit<FetchOptions<operations['getApiV1MeStops']>, 'parseAs'>;
 export function getApiV1MeStops(client: HommikClient, options: GetApiV1MeStopsRequest = {}) {
@@ -3861,6 +7025,21 @@ export function getApiV1MeStops(client: HommikClient, options: GetApiV1MeStopsRe
 }
 export type GetApiV1MeStopsResponse = Awaited<ReturnType<typeof getApiV1MeStops>>;
 
+export type GetApiV1MeStopsV2Request = GetApiV1MeStopsRequest;
+export function getApiV1MeStopsV2(client: HommikClient, options: GetApiV1MeStopsV2Request = {}) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/me/stops', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1MeStopsV2', method: 'get', path: '/api/v1/me/stops', canonical: true },
+    options.signal,
+  );
+}
+export type GetApiV1MeStopsV2Response = Awaited<ReturnType<typeof getApiV1MeStopsV2>>;
+
 export type GetApiV1NamedayRequest = Omit<FetchOptions<operations['getApiV1Nameday']>, 'parseAs'>;
 export function getApiV1Nameday(client: HommikClient, options: GetApiV1NamedayRequest = {}) {
   return client.execute(
@@ -3875,6 +7054,21 @@ export function getApiV1Nameday(client: HommikClient, options: GetApiV1NamedayRe
   );
 }
 export type GetApiV1NamedayResponse = Awaited<ReturnType<typeof getApiV1Nameday>>;
+
+export type GetApiV1NamedayV2Request = GetApiV1NamedayRequest;
+export function getApiV1NamedayV2(client: HommikClient, options: GetApiV1NamedayV2Request = {}) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/nameday', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1NamedayV2', method: 'get', path: '/api/v1/nameday', canonical: true },
+    options.signal,
+  );
+}
+export type GetApiV1NamedayV2Response = Awaited<ReturnType<typeof getApiV1NamedayV2>>;
 
 export type GetApiV1NarrationAudioByIdRequest = Omit<
   FetchOptions<operations['getApiV1NarrationAudioById']>,
@@ -3914,6 +7108,21 @@ export function getApiV1News(client: HommikClient, options: GetApiV1NewsRequest 
 }
 export type GetApiV1NewsResponse = Awaited<ReturnType<typeof getApiV1News>>;
 
+export type GetApiV1NewsV2Request = GetApiV1NewsRequest;
+export function getApiV1NewsV2(client: HommikClient, options: GetApiV1NewsV2Request = {}) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/news', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1NewsV2', method: 'get', path: '/api/v1/news', canonical: true },
+    options.signal,
+  );
+}
+export type GetApiV1NewsV2Response = Awaited<ReturnType<typeof getApiV1NewsV2>>;
+
 export type GetApiV1NewsByIdTranslationRequest = Omit<
   FetchOptions<operations['getApiV1NewsByIdTranslation']>,
   'parseAs'
@@ -3937,6 +7146,31 @@ export type GetApiV1NewsByIdTranslationResponse = Awaited<
   ReturnType<typeof getApiV1NewsByIdTranslation>
 >;
 
+export type GetApiV1NewsByIdTranslationV2Request = GetApiV1NewsByIdTranslationRequest;
+export function getApiV1NewsByIdTranslationV2(
+  client: HommikClient,
+  options: GetApiV1NewsByIdTranslationV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/news/{id}/translation', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1NewsByIdTranslationV2',
+      method: 'get',
+      path: '/api/v1/news/{id}/translation',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1NewsByIdTranslationV2Response = Awaited<
+  ReturnType<typeof getApiV1NewsByIdTranslationV2>
+>;
+
 export type GetApiV1NewsSourcesRequest = Omit<
   FetchOptions<operations['getApiV1NewsSources']>,
   'parseAs'
@@ -3958,6 +7192,24 @@ export function getApiV1NewsSources(
 }
 export type GetApiV1NewsSourcesResponse = Awaited<ReturnType<typeof getApiV1NewsSources>>;
 
+export type GetApiV1NewsSourcesV2Request = GetApiV1NewsSourcesRequest;
+export function getApiV1NewsSourcesV2(
+  client: HommikClient,
+  options: GetApiV1NewsSourcesV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/news/sources', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1NewsSourcesV2', method: 'get', path: '/api/v1/news/sources', canonical: true },
+    options.signal,
+  );
+}
+export type GetApiV1NewsSourcesV2Response = Awaited<ReturnType<typeof getApiV1NewsSourcesV2>>;
+
 export type GetApiV1NewsStoriesRequest = Omit<
   FetchOptions<operations['getApiV1NewsStories']>,
   'parseAs'
@@ -3978,6 +7230,24 @@ export function getApiV1NewsStories(
   );
 }
 export type GetApiV1NewsStoriesResponse = Awaited<ReturnType<typeof getApiV1NewsStories>>;
+
+export type GetApiV1NewsStoriesV2Request = GetApiV1NewsStoriesRequest;
+export function getApiV1NewsStoriesV2(
+  client: HommikClient,
+  options: GetApiV1NewsStoriesV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/news/stories', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1NewsStoriesV2', method: 'get', path: '/api/v1/news/stories', canonical: true },
+    options.signal,
+  );
+}
+export type GetApiV1NewsStoriesV2Response = Awaited<ReturnType<typeof getApiV1NewsStoriesV2>>;
 
 export type GetApiV1NewsStoriesByIdCoverageRequest = Omit<
   FetchOptions<operations['getApiV1NewsStoriesByIdCoverage']>,
@@ -4004,6 +7274,31 @@ export function getApiV1NewsStoriesByIdCoverage(
 }
 export type GetApiV1NewsStoriesByIdCoverageResponse = Awaited<
   ReturnType<typeof getApiV1NewsStoriesByIdCoverage>
+>;
+
+export type GetApiV1NewsStoriesByIdCoverageV2Request = GetApiV1NewsStoriesByIdCoverageRequest;
+export function getApiV1NewsStoriesByIdCoverageV2(
+  client: HommikClient,
+  options: GetApiV1NewsStoriesByIdCoverageV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/news/stories/{id}/coverage', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1NewsStoriesByIdCoverageV2',
+      method: 'get',
+      path: '/api/v1/news/stories/{id}/coverage',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1NewsStoriesByIdCoverageV2Response = Awaited<
+  ReturnType<typeof getApiV1NewsStoriesByIdCoverageV2>
 >;
 
 export type GetApiV1NewsStoriesByIdSummaryRequest = Omit<
@@ -4033,6 +7328,31 @@ export type GetApiV1NewsStoriesByIdSummaryResponse = Awaited<
   ReturnType<typeof getApiV1NewsStoriesByIdSummary>
 >;
 
+export type GetApiV1NewsStoriesByIdSummaryV2Request = GetApiV1NewsStoriesByIdSummaryRequest;
+export function getApiV1NewsStoriesByIdSummaryV2(
+  client: HommikClient,
+  options: GetApiV1NewsStoriesByIdSummaryV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/news/stories/{id}/summary', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1NewsStoriesByIdSummaryV2',
+      method: 'get',
+      path: '/api/v1/news/stories/{id}/summary',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1NewsStoriesByIdSummaryV2Response = Awaited<
+  ReturnType<typeof getApiV1NewsStoriesByIdSummaryV2>
+>;
+
 export type GetApiV1NewsTrendingRequest = Omit<
   FetchOptions<operations['getApiV1NewsTrending']>,
   'parseAs'
@@ -4054,6 +7374,24 @@ export function getApiV1NewsTrending(
 }
 export type GetApiV1NewsTrendingResponse = Awaited<ReturnType<typeof getApiV1NewsTrending>>;
 
+export type GetApiV1NewsTrendingV2Request = GetApiV1NewsTrendingRequest;
+export function getApiV1NewsTrendingV2(
+  client: HommikClient,
+  options: GetApiV1NewsTrendingV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/news/trending', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1NewsTrendingV2', method: 'get', path: '/api/v1/news/trending', canonical: true },
+    options.signal,
+  );
+}
+export type GetApiV1NewsTrendingV2Response = Awaited<ReturnType<typeof getApiV1NewsTrendingV2>>;
+
 export type GetApiV1OnboardingRequest = Omit<
   FetchOptions<operations['getApiV1Onboarding']>,
   'parseAs'
@@ -4071,6 +7409,24 @@ export function getApiV1Onboarding(client: HommikClient, options: GetApiV1Onboar
   );
 }
 export type GetApiV1OnboardingResponse = Awaited<ReturnType<typeof getApiV1Onboarding>>;
+
+export type GetApiV1OnboardingV2Request = GetApiV1OnboardingRequest;
+export function getApiV1OnboardingV2(
+  client: HommikClient,
+  options: GetApiV1OnboardingV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/onboarding', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1OnboardingV2', method: 'get', path: '/api/v1/onboarding', canonical: true },
+    options.signal,
+  );
+}
+export type GetApiV1OnboardingV2Response = Awaited<ReturnType<typeof getApiV1OnboardingV2>>;
 
 export type GetApiV1ParcelsCarriersRequest = Omit<
   FetchOptions<operations['getApiV1ParcelsCarriers']>,
@@ -4093,6 +7449,31 @@ export function getApiV1ParcelsCarriers(
 }
 export type GetApiV1ParcelsCarriersResponse = Awaited<ReturnType<typeof getApiV1ParcelsCarriers>>;
 
+export type GetApiV1ParcelsCarriersV2Request = GetApiV1ParcelsCarriersRequest;
+export function getApiV1ParcelsCarriersV2(
+  client: HommikClient,
+  options: GetApiV1ParcelsCarriersV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/parcels/carriers', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1ParcelsCarriersV2',
+      method: 'get',
+      path: '/api/v1/parcels/carriers',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1ParcelsCarriersV2Response = Awaited<
+  ReturnType<typeof getApiV1ParcelsCarriersV2>
+>;
+
 export type GetApiV1PresetsRequest = Omit<FetchOptions<operations['getApiV1Presets']>, 'parseAs'>;
 export function getApiV1Presets(client: HommikClient, options: GetApiV1PresetsRequest = {}) {
   return client.execute(
@@ -4108,6 +7489,21 @@ export function getApiV1Presets(client: HommikClient, options: GetApiV1PresetsRe
 }
 export type GetApiV1PresetsResponse = Awaited<ReturnType<typeof getApiV1Presets>>;
 
+export type GetApiV1PresetsV2Request = GetApiV1PresetsRequest;
+export function getApiV1PresetsV2(client: HommikClient, options: GetApiV1PresetsV2Request = {}) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/presets', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1PresetsV2', method: 'get', path: '/api/v1/presets', canonical: true },
+    options.signal,
+  );
+}
+export type GetApiV1PresetsV2Response = Awaited<ReturnType<typeof getApiV1PresetsV2>>;
+
 export type GetApiV1PushKeyRequest = Omit<FetchOptions<operations['getApiV1PushKey']>, 'parseAs'>;
 export function getApiV1PushKey(client: HommikClient, options: GetApiV1PushKeyRequest = {}) {
   return client.execute(
@@ -4122,6 +7518,21 @@ export function getApiV1PushKey(client: HommikClient, options: GetApiV1PushKeyRe
   );
 }
 export type GetApiV1PushKeyResponse = Awaited<ReturnType<typeof getApiV1PushKey>>;
+
+export type GetApiV1PushKeyV2Request = GetApiV1PushKeyRequest;
+export function getApiV1PushKeyV2(client: HommikClient, options: GetApiV1PushKeyV2Request = {}) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/push/key', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1PushKeyV2', method: 'get', path: '/api/v1/push/key', canonical: true },
+    options.signal,
+  );
+}
+export type GetApiV1PushKeyV2Response = Awaited<ReturnType<typeof getApiV1PushKeyV2>>;
 
 export type GetApiV1ReferenceCoverageRegionsRequest = Omit<
   FetchOptions<operations['getApiV1ReferenceCoverageRegions']>,
@@ -4148,6 +7559,31 @@ export function getApiV1ReferenceCoverageRegions(
 }
 export type GetApiV1ReferenceCoverageRegionsResponse = Awaited<
   ReturnType<typeof getApiV1ReferenceCoverageRegions>
+>;
+
+export type GetApiV1ReferenceCoverageRegionsV2Request = GetApiV1ReferenceCoverageRegionsRequest;
+export function getApiV1ReferenceCoverageRegionsV2(
+  client: HommikClient,
+  options: GetApiV1ReferenceCoverageRegionsV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/reference/coverage-regions', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1ReferenceCoverageRegionsV2',
+      method: 'get',
+      path: '/api/v1/reference/coverage-regions',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1ReferenceCoverageRegionsV2Response = Awaited<
+  ReturnType<typeof getApiV1ReferenceCoverageRegionsV2>
 >;
 
 export type GetApiV1ReferenceOfficialSourcesRequest = Omit<
@@ -4177,6 +7613,31 @@ export type GetApiV1ReferenceOfficialSourcesResponse = Awaited<
   ReturnType<typeof getApiV1ReferenceOfficialSources>
 >;
 
+export type GetApiV1ReferenceOfficialSourcesV2Request = GetApiV1ReferenceOfficialSourcesRequest;
+export function getApiV1ReferenceOfficialSourcesV2(
+  client: HommikClient,
+  options: GetApiV1ReferenceOfficialSourcesV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/reference/official-sources', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1ReferenceOfficialSourcesV2',
+      method: 'get',
+      path: '/api/v1/reference/official-sources',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1ReferenceOfficialSourcesV2Response = Awaited<
+  ReturnType<typeof getApiV1ReferenceOfficialSourcesV2>
+>;
+
 export type GetApiV1ReleasesRequest = Omit<FetchOptions<operations['getApiV1Releases']>, 'parseAs'>;
 export function getApiV1Releases(client: HommikClient, options: GetApiV1ReleasesRequest) {
   return client.execute(
@@ -4191,6 +7652,21 @@ export function getApiV1Releases(client: HommikClient, options: GetApiV1Releases
   );
 }
 export type GetApiV1ReleasesResponse = Awaited<ReturnType<typeof getApiV1Releases>>;
+
+export type GetApiV1ReleasesV2Request = GetApiV1ReleasesRequest;
+export function getApiV1ReleasesV2(client: HommikClient, options: GetApiV1ReleasesV2Request) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/releases', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1ReleasesV2', method: 'get', path: '/api/v1/releases', canonical: true },
+    options.signal,
+  );
+}
+export type GetApiV1ReleasesV2Response = Awaited<ReturnType<typeof getApiV1ReleasesV2>>;
 
 export type GetApiV1SByCodeRequest = Omit<FetchOptions<operations['getApiV1SByCode']>, 'parseAs'>;
 export function getApiV1SByCode(client: HommikClient, options: GetApiV1SByCodeRequest) {
@@ -4223,6 +7699,21 @@ export function getApiV1Search(client: HommikClient, options: GetApiV1SearchRequ
 }
 export type GetApiV1SearchResponse = Awaited<ReturnType<typeof getApiV1Search>>;
 
+export type GetApiV1SearchV2Request = GetApiV1SearchRequest;
+export function getApiV1SearchV2(client: HommikClient, options: GetApiV1SearchV2Request) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/search', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1SearchV2', method: 'get', path: '/api/v1/search', canonical: true },
+    options.signal,
+  );
+}
+export type GetApiV1SearchV2Response = Awaited<ReturnType<typeof getApiV1SearchV2>>;
+
 export type GetApiV1SignalsCentralBanksRequest = Omit<
   FetchOptions<operations['getApiV1SignalsCentralBanks']>,
   'parseAs'
@@ -4244,6 +7735,31 @@ export function getApiV1SignalsCentralBanks(
 }
 export type GetApiV1SignalsCentralBanksResponse = Awaited<
   ReturnType<typeof getApiV1SignalsCentralBanks>
+>;
+
+export type GetApiV1SignalsCentralBanksV2Request = GetApiV1SignalsCentralBanksRequest;
+export function getApiV1SignalsCentralBanksV2(
+  client: HommikClient,
+  options: GetApiV1SignalsCentralBanksV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/signals/central-banks', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1SignalsCentralBanksV2',
+      method: 'get',
+      path: '/api/v1/signals/central-banks',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1SignalsCentralBanksV2Response = Awaited<
+  ReturnType<typeof getApiV1SignalsCentralBanksV2>
 >;
 
 export type GetApiV1SignalsCommoditiesRequest = Omit<
@@ -4269,6 +7785,31 @@ export type GetApiV1SignalsCommoditiesResponse = Awaited<
   ReturnType<typeof getApiV1SignalsCommodities>
 >;
 
+export type GetApiV1SignalsCommoditiesV2Request = GetApiV1SignalsCommoditiesRequest;
+export function getApiV1SignalsCommoditiesV2(
+  client: HommikClient,
+  options: GetApiV1SignalsCommoditiesV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/signals/commodities', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1SignalsCommoditiesV2',
+      method: 'get',
+      path: '/api/v1/signals/commodities',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1SignalsCommoditiesV2Response = Awaited<
+  ReturnType<typeof getApiV1SignalsCommoditiesV2>
+>;
+
 export type GetApiV1SignalsMacroRequest = Omit<
   FetchOptions<operations['getApiV1SignalsMacro']>,
   'parseAs'
@@ -4289,6 +7830,24 @@ export function getApiV1SignalsMacro(
   );
 }
 export type GetApiV1SignalsMacroResponse = Awaited<ReturnType<typeof getApiV1SignalsMacro>>;
+
+export type GetApiV1SignalsMacroV2Request = GetApiV1SignalsMacroRequest;
+export function getApiV1SignalsMacroV2(
+  client: HommikClient,
+  options: GetApiV1SignalsMacroV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/signals/macro', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1SignalsMacroV2', method: 'get', path: '/api/v1/signals/macro', canonical: true },
+    options.signal,
+  );
+}
+export type GetApiV1SignalsMacroV2Response = Awaited<ReturnType<typeof getApiV1SignalsMacroV2>>;
 
 export type GetApiV1SignalsPredictionsRequest = Omit<
   FetchOptions<operations['getApiV1SignalsPredictions']>,
@@ -4311,6 +7870,31 @@ export function getApiV1SignalsPredictions(
 }
 export type GetApiV1SignalsPredictionsResponse = Awaited<
   ReturnType<typeof getApiV1SignalsPredictions>
+>;
+
+export type GetApiV1SignalsPredictionsV2Request = GetApiV1SignalsPredictionsRequest;
+export function getApiV1SignalsPredictionsV2(
+  client: HommikClient,
+  options: GetApiV1SignalsPredictionsV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/signals/predictions', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1SignalsPredictionsV2',
+      method: 'get',
+      path: '/api/v1/signals/predictions',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1SignalsPredictionsV2Response = Awaited<
+  ReturnType<typeof getApiV1SignalsPredictionsV2>
 >;
 
 export type GetApiV1StreamRequest = Omit<FetchOptions<operations['getApiV1Stream']>, 'parseAs'>;
@@ -4349,6 +7933,31 @@ export function getApiV1TimelineSummary(
 }
 export type GetApiV1TimelineSummaryResponse = Awaited<ReturnType<typeof getApiV1TimelineSummary>>;
 
+export type GetApiV1TimelineSummaryV2Request = GetApiV1TimelineSummaryRequest;
+export function getApiV1TimelineSummaryV2(
+  client: HommikClient,
+  options: GetApiV1TimelineSummaryV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/timeline/summary', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1TimelineSummaryV2',
+      method: 'get',
+      path: '/api/v1/timeline/summary',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1TimelineSummaryV2Response = Awaited<
+  ReturnType<typeof getApiV1TimelineSummaryV2>
+>;
+
 export type GetApiV1TransportAirportRequest = Omit<
   FetchOptions<operations['getApiV1TransportAirport']>,
   'parseAs'
@@ -4369,6 +7978,31 @@ export function getApiV1TransportAirport(
   );
 }
 export type GetApiV1TransportAirportResponse = Awaited<ReturnType<typeof getApiV1TransportAirport>>;
+
+export type GetApiV1TransportAirportV2Request = GetApiV1TransportAirportRequest;
+export function getApiV1TransportAirportV2(
+  client: HommikClient,
+  options: GetApiV1TransportAirportV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/transport/airport', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1TransportAirportV2',
+      method: 'get',
+      path: '/api/v1/transport/airport',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1TransportAirportV2Response = Awaited<
+  ReturnType<typeof getApiV1TransportAirportV2>
+>;
 
 export type GetApiV1TransportDeparturesRequest = Omit<
   FetchOptions<operations['getApiV1TransportDepartures']>,
@@ -4393,6 +8027,31 @@ export type GetApiV1TransportDeparturesResponse = Awaited<
   ReturnType<typeof getApiV1TransportDepartures>
 >;
 
+export type GetApiV1TransportDeparturesV2Request = GetApiV1TransportDeparturesRequest;
+export function getApiV1TransportDeparturesV2(
+  client: HommikClient,
+  options: GetApiV1TransportDeparturesV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/transport/departures', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1TransportDeparturesV2',
+      method: 'get',
+      path: '/api/v1/transport/departures',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1TransportDeparturesV2Response = Awaited<
+  ReturnType<typeof getApiV1TransportDeparturesV2>
+>;
+
 export type GetApiV1TransportFerriesRequest = Omit<
   FetchOptions<operations['getApiV1TransportFerries']>,
   'parseAs'
@@ -4413,6 +8072,31 @@ export function getApiV1TransportFerries(
   );
 }
 export type GetApiV1TransportFerriesResponse = Awaited<ReturnType<typeof getApiV1TransportFerries>>;
+
+export type GetApiV1TransportFerriesV2Request = GetApiV1TransportFerriesRequest;
+export function getApiV1TransportFerriesV2(
+  client: HommikClient,
+  options: GetApiV1TransportFerriesV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/transport/ferries', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1TransportFerriesV2',
+      method: 'get',
+      path: '/api/v1/transport/ferries',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1TransportFerriesV2Response = Awaited<
+  ReturnType<typeof getApiV1TransportFerriesV2>
+>;
 
 export type GetApiV1TransportRoadsRequest = Omit<
   FetchOptions<operations['getApiV1TransportRoads']>,
@@ -4435,6 +8119,29 @@ export function getApiV1TransportRoads(
 }
 export type GetApiV1TransportRoadsResponse = Awaited<ReturnType<typeof getApiV1TransportRoads>>;
 
+export type GetApiV1TransportRoadsV2Request = GetApiV1TransportRoadsRequest;
+export function getApiV1TransportRoadsV2(
+  client: HommikClient,
+  options: GetApiV1TransportRoadsV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/transport/roads', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1TransportRoadsV2',
+      method: 'get',
+      path: '/api/v1/transport/roads',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1TransportRoadsV2Response = Awaited<ReturnType<typeof getApiV1TransportRoadsV2>>;
+
 export type GetApiV1TransportStatusRequest = Omit<
   FetchOptions<operations['getApiV1TransportStatus']>,
   'parseAs'
@@ -4455,6 +8162,31 @@ export function getApiV1TransportStatus(
   );
 }
 export type GetApiV1TransportStatusResponse = Awaited<ReturnType<typeof getApiV1TransportStatus>>;
+
+export type GetApiV1TransportStatusV2Request = GetApiV1TransportStatusRequest;
+export function getApiV1TransportStatusV2(
+  client: HommikClient,
+  options: GetApiV1TransportStatusV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/transport/status', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1TransportStatusV2',
+      method: 'get',
+      path: '/api/v1/transport/status',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1TransportStatusV2Response = Awaited<
+  ReturnType<typeof getApiV1TransportStatusV2>
+>;
 
 export type GetApiV1TransportStopsRequest = Omit<
   FetchOptions<operations['getApiV1TransportStops']>,
@@ -4477,6 +8209,29 @@ export function getApiV1TransportStops(
 }
 export type GetApiV1TransportStopsResponse = Awaited<ReturnType<typeof getApiV1TransportStops>>;
 
+export type GetApiV1TransportStopsV2Request = GetApiV1TransportStopsRequest;
+export function getApiV1TransportStopsV2(
+  client: HommikClient,
+  options: GetApiV1TransportStopsV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/transport/stops', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1TransportStopsV2',
+      method: 'get',
+      path: '/api/v1/transport/stops',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1TransportStopsV2Response = Awaited<ReturnType<typeof getApiV1TransportStopsV2>>;
+
 export type GetApiV1WeatherRequest = Omit<FetchOptions<operations['getApiV1Weather']>, 'parseAs'>;
 export function getApiV1Weather(client: HommikClient, options: GetApiV1WeatherRequest = {}) {
   return client.execute(
@@ -4491,6 +8246,21 @@ export function getApiV1Weather(client: HommikClient, options: GetApiV1WeatherRe
   );
 }
 export type GetApiV1WeatherResponse = Awaited<ReturnType<typeof getApiV1Weather>>;
+
+export type GetApiV1WeatherV2Request = GetApiV1WeatherRequest;
+export function getApiV1WeatherV2(client: HommikClient, options: GetApiV1WeatherV2Request = {}) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/weather', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1WeatherV2', method: 'get', path: '/api/v1/weather', canonical: true },
+    options.signal,
+  );
+}
+export type GetApiV1WeatherV2Response = Awaited<ReturnType<typeof getApiV1WeatherV2>>;
 
 export type GetApiV1WeatherCompareRequest = Omit<
   FetchOptions<operations['getApiV1WeatherCompare']>,
@@ -4513,6 +8283,29 @@ export function getApiV1WeatherCompare(
 }
 export type GetApiV1WeatherCompareResponse = Awaited<ReturnType<typeof getApiV1WeatherCompare>>;
 
+export type GetApiV1WeatherCompareV2Request = GetApiV1WeatherCompareRequest;
+export function getApiV1WeatherCompareV2(
+  client: HommikClient,
+  options: GetApiV1WeatherCompareV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/weather/compare', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1WeatherCompareV2',
+      method: 'get',
+      path: '/api/v1/weather/compare',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1WeatherCompareV2Response = Awaited<ReturnType<typeof getApiV1WeatherCompareV2>>;
+
 export type GetApiV1WeatherNatureRequest = Omit<
   FetchOptions<operations['getApiV1WeatherNature']>,
   'parseAs'
@@ -4533,6 +8326,29 @@ export function getApiV1WeatherNature(
   );
 }
 export type GetApiV1WeatherNatureResponse = Awaited<ReturnType<typeof getApiV1WeatherNature>>;
+
+export type GetApiV1WeatherNatureV2Request = GetApiV1WeatherNatureRequest;
+export function getApiV1WeatherNatureV2(
+  client: HommikClient,
+  options: GetApiV1WeatherNatureV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/weather/nature', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1WeatherNatureV2',
+      method: 'get',
+      path: '/api/v1/weather/nature',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1WeatherNatureV2Response = Awaited<ReturnType<typeof getApiV1WeatherNatureV2>>;
 
 export type GetApiV1WeatherNowcastRequest = Omit<
   FetchOptions<operations['getApiV1WeatherNowcast']>,
@@ -4555,6 +8371,29 @@ export function getApiV1WeatherNowcast(
 }
 export type GetApiV1WeatherNowcastResponse = Awaited<ReturnType<typeof getApiV1WeatherNowcast>>;
 
+export type GetApiV1WeatherNowcastV2Request = GetApiV1WeatherNowcastRequest;
+export function getApiV1WeatherNowcastV2(
+  client: HommikClient,
+  options: GetApiV1WeatherNowcastV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/weather/nowcast', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1WeatherNowcastV2',
+      method: 'get',
+      path: '/api/v1/weather/nowcast',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1WeatherNowcastV2Response = Awaited<ReturnType<typeof getApiV1WeatherNowcastV2>>;
+
 export type GetApiV1WeatherRadarRequest = Omit<
   FetchOptions<operations['getApiV1WeatherRadar']>,
   'parseAs'
@@ -4575,6 +8414,24 @@ export function getApiV1WeatherRadar(
   );
 }
 export type GetApiV1WeatherRadarResponse = Awaited<ReturnType<typeof getApiV1WeatherRadar>>;
+
+export type GetApiV1WeatherRadarV2Request = GetApiV1WeatherRadarRequest;
+export function getApiV1WeatherRadarV2(
+  client: HommikClient,
+  options: GetApiV1WeatherRadarV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/weather/radar', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1WeatherRadarV2', method: 'get', path: '/api/v1/weather/radar', canonical: true },
+    options.signal,
+  );
+}
+export type GetApiV1WeatherRadarV2Response = Awaited<ReturnType<typeof getApiV1WeatherRadarV2>>;
 
 export type GetApiV1WeatherRadarTilesByTimeByZByXByYPngRequest = Omit<
   FetchOptions<operations['getApiV1WeatherRadarTilesByTimeByZByXByYPng']>,
@@ -4705,6 +8562,31 @@ export type PatchApiV1AdminDeviceReleasesByIdResponse = Awaited<
   ReturnType<typeof patchApiV1AdminDeviceReleasesById>
 >;
 
+export type PatchApiV1AdminDeviceReleasesByIdV2Request = PatchApiV1AdminDeviceReleasesByIdRequest;
+export function patchApiV1AdminDeviceReleasesByIdV2(
+  client: HommikClient,
+  options: PatchApiV1AdminDeviceReleasesByIdV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.PATCH('/api/v1/admin/device-releases/{id}', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'patchApiV1AdminDeviceReleasesByIdV2',
+      method: 'patch',
+      path: '/api/v1/admin/device-releases/{id}',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PatchApiV1AdminDeviceReleasesByIdV2Response = Awaited<
+  ReturnType<typeof patchApiV1AdminDeviceReleasesByIdV2>
+>;
+
 export type PatchApiV1AdminExperimentsByIdRequest = Omit<
   FetchOptions<operations['patchApiV1AdminExperimentsById']>,
   'parseAs'
@@ -4732,6 +8614,31 @@ export type PatchApiV1AdminExperimentsByIdResponse = Awaited<
   ReturnType<typeof patchApiV1AdminExperimentsById>
 >;
 
+export type PatchApiV1AdminExperimentsByIdV2Request = PatchApiV1AdminExperimentsByIdRequest;
+export function patchApiV1AdminExperimentsByIdV2(
+  client: HommikClient,
+  options: PatchApiV1AdminExperimentsByIdV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.PATCH('/api/v1/admin/experiments/{id}', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'patchApiV1AdminExperimentsByIdV2',
+      method: 'patch',
+      path: '/api/v1/admin/experiments/{id}',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PatchApiV1AdminExperimentsByIdV2Response = Awaited<
+  ReturnType<typeof patchApiV1AdminExperimentsByIdV2>
+>;
+
 export type PatchApiV1AdminFeedbackByIdRequest = Omit<
   FetchOptions<operations['patchApiV1AdminFeedbackById']>,
   'parseAs'
@@ -4755,6 +8662,31 @@ export type PatchApiV1AdminFeedbackByIdResponse = Awaited<
   ReturnType<typeof patchApiV1AdminFeedbackById>
 >;
 
+export type PatchApiV1AdminFeedbackByIdV2Request = PatchApiV1AdminFeedbackByIdRequest;
+export function patchApiV1AdminFeedbackByIdV2(
+  client: HommikClient,
+  options: PatchApiV1AdminFeedbackByIdV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.PATCH('/api/v1/admin/feedback/{id}', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'patchApiV1AdminFeedbackByIdV2',
+      method: 'patch',
+      path: '/api/v1/admin/feedback/{id}',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PatchApiV1AdminFeedbackByIdV2Response = Awaited<
+  ReturnType<typeof patchApiV1AdminFeedbackByIdV2>
+>;
+
 export type PatchApiV1AdminUsersByIdRequest = Omit<
   FetchOptions<operations['patchApiV1AdminUsersById']>,
   'parseAs'
@@ -4776,6 +8708,31 @@ export function patchApiV1AdminUsersById(
 }
 export type PatchApiV1AdminUsersByIdResponse = Awaited<ReturnType<typeof patchApiV1AdminUsersById>>;
 
+export type PatchApiV1AdminUsersByIdV2Request = PatchApiV1AdminUsersByIdRequest;
+export function patchApiV1AdminUsersByIdV2(
+  client: HommikClient,
+  options: PatchApiV1AdminUsersByIdV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.PATCH('/api/v1/admin/users/{id}', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'patchApiV1AdminUsersByIdV2',
+      method: 'patch',
+      path: '/api/v1/admin/users/{id}',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PatchApiV1AdminUsersByIdV2Response = Awaited<
+  ReturnType<typeof patchApiV1AdminUsersByIdV2>
+>;
+
 export type PatchApiV1HouseholdsByIdRequest = Omit<
   FetchOptions<operations['patchApiV1HouseholdsById']>,
   'parseAs'
@@ -4796,6 +8753,31 @@ export function patchApiV1HouseholdsById(
   );
 }
 export type PatchApiV1HouseholdsByIdResponse = Awaited<ReturnType<typeof patchApiV1HouseholdsById>>;
+
+export type PatchApiV1HouseholdsByIdV2Request = PatchApiV1HouseholdsByIdRequest;
+export function patchApiV1HouseholdsByIdV2(
+  client: HommikClient,
+  options: PatchApiV1HouseholdsByIdV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.PATCH('/api/v1/households/{id}', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'patchApiV1HouseholdsByIdV2',
+      method: 'patch',
+      path: '/api/v1/households/{id}',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PatchApiV1HouseholdsByIdV2Response = Awaited<
+  ReturnType<typeof patchApiV1HouseholdsByIdV2>
+>;
 
 export type PatchApiV1HouseholdsByIdListsByListIdRequest = Omit<
   FetchOptions<operations['patchApiV1HouseholdsByIdListsByListId']>,
@@ -4822,6 +8804,32 @@ export function patchApiV1HouseholdsByIdListsByListId(
 }
 export type PatchApiV1HouseholdsByIdListsByListIdResponse = Awaited<
   ReturnType<typeof patchApiV1HouseholdsByIdListsByListId>
+>;
+
+export type PatchApiV1HouseholdsByIdListsByListIdV2Request =
+  PatchApiV1HouseholdsByIdListsByListIdRequest;
+export function patchApiV1HouseholdsByIdListsByListIdV2(
+  client: HommikClient,
+  options: PatchApiV1HouseholdsByIdListsByListIdV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.PATCH('/api/v1/households/{id}/lists/{listId}', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'patchApiV1HouseholdsByIdListsByListIdV2',
+      method: 'patch',
+      path: '/api/v1/households/{id}/lists/{listId}',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PatchApiV1HouseholdsByIdListsByListIdV2Response = Awaited<
+  ReturnType<typeof patchApiV1HouseholdsByIdListsByListIdV2>
 >;
 
 export type PatchApiV1HouseholdsByIdListsByListIdItemsByItemIdRequest = Omit<
@@ -4851,6 +8859,32 @@ export type PatchApiV1HouseholdsByIdListsByListIdItemsByItemIdResponse = Awaited
   ReturnType<typeof patchApiV1HouseholdsByIdListsByListIdItemsByItemId>
 >;
 
+export type PatchApiV1HouseholdsByIdListsByListIdItemsByItemIdV2Request =
+  PatchApiV1HouseholdsByIdListsByListIdItemsByItemIdRequest;
+export function patchApiV1HouseholdsByIdListsByListIdItemsByItemIdV2(
+  client: HommikClient,
+  options: PatchApiV1HouseholdsByIdListsByListIdItemsByItemIdV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.PATCH('/api/v1/households/{id}/lists/{listId}/items/{itemId}', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'patchApiV1HouseholdsByIdListsByListIdItemsByItemIdV2',
+      method: 'patch',
+      path: '/api/v1/households/{id}/lists/{listId}/items/{itemId}',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PatchApiV1HouseholdsByIdListsByListIdItemsByItemIdV2Response = Awaited<
+  ReturnType<typeof patchApiV1HouseholdsByIdListsByListIdItemsByItemIdV2>
+>;
+
 export type PatchApiV1HouseholdsByIdNotesByNoteIdRequest = Omit<
   FetchOptions<operations['patchApiV1HouseholdsByIdNotesByNoteId']>,
   'parseAs'
@@ -4876,6 +8910,32 @@ export function patchApiV1HouseholdsByIdNotesByNoteId(
 }
 export type PatchApiV1HouseholdsByIdNotesByNoteIdResponse = Awaited<
   ReturnType<typeof patchApiV1HouseholdsByIdNotesByNoteId>
+>;
+
+export type PatchApiV1HouseholdsByIdNotesByNoteIdV2Request =
+  PatchApiV1HouseholdsByIdNotesByNoteIdRequest;
+export function patchApiV1HouseholdsByIdNotesByNoteIdV2(
+  client: HommikClient,
+  options: PatchApiV1HouseholdsByIdNotesByNoteIdV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.PATCH('/api/v1/households/{id}/notes/{noteId}', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'patchApiV1HouseholdsByIdNotesByNoteIdV2',
+      method: 'patch',
+      path: '/api/v1/households/{id}/notes/{noteId}',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PatchApiV1HouseholdsByIdNotesByNoteIdV2Response = Awaited<
+  ReturnType<typeof patchApiV1HouseholdsByIdNotesByNoteIdV2>
 >;
 
 export type PatchApiV1HouseholdsByIdRemindersByReminderIdRequest = Omit<
@@ -4905,6 +8965,32 @@ export type PatchApiV1HouseholdsByIdRemindersByReminderIdResponse = Awaited<
   ReturnType<typeof patchApiV1HouseholdsByIdRemindersByReminderId>
 >;
 
+export type PatchApiV1HouseholdsByIdRemindersByReminderIdV2Request =
+  PatchApiV1HouseholdsByIdRemindersByReminderIdRequest;
+export function patchApiV1HouseholdsByIdRemindersByReminderIdV2(
+  client: HommikClient,
+  options: PatchApiV1HouseholdsByIdRemindersByReminderIdV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.PATCH('/api/v1/households/{id}/reminders/{reminderId}', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'patchApiV1HouseholdsByIdRemindersByReminderIdV2',
+      method: 'patch',
+      path: '/api/v1/households/{id}/reminders/{reminderId}',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PatchApiV1HouseholdsByIdRemindersByReminderIdV2Response = Awaited<
+  ReturnType<typeof patchApiV1HouseholdsByIdRemindersByReminderIdV2>
+>;
+
 export type PatchApiV1MeAutomationsByIdRequest = Omit<
   FetchOptions<operations['patchApiV1MeAutomationsById']>,
   'parseAs'
@@ -4926,6 +9012,31 @@ export function patchApiV1MeAutomationsById(
 }
 export type PatchApiV1MeAutomationsByIdResponse = Awaited<
   ReturnType<typeof patchApiV1MeAutomationsById>
+>;
+
+export type PatchApiV1MeAutomationsByIdV2Request = PatchApiV1MeAutomationsByIdRequest;
+export function patchApiV1MeAutomationsByIdV2(
+  client: HommikClient,
+  options: PatchApiV1MeAutomationsByIdV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.PATCH('/api/v1/me/automations/{id}', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'patchApiV1MeAutomationsByIdV2',
+      method: 'patch',
+      path: '/api/v1/me/automations/{id}',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PatchApiV1MeAutomationsByIdV2Response = Awaited<
+  ReturnType<typeof patchApiV1MeAutomationsByIdV2>
 >;
 
 export type PatchApiV1MeCalendarsConnectionsByIdRequest = Omit<
@@ -4955,6 +9066,32 @@ export type PatchApiV1MeCalendarsConnectionsByIdResponse = Awaited<
   ReturnType<typeof patchApiV1MeCalendarsConnectionsById>
 >;
 
+export type PatchApiV1MeCalendarsConnectionsByIdV2Request =
+  PatchApiV1MeCalendarsConnectionsByIdRequest;
+export function patchApiV1MeCalendarsConnectionsByIdV2(
+  client: HommikClient,
+  options: PatchApiV1MeCalendarsConnectionsByIdV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.PATCH('/api/v1/me/calendars/connections/{id}', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'patchApiV1MeCalendarsConnectionsByIdV2',
+      method: 'patch',
+      path: '/api/v1/me/calendars/connections/{id}',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PatchApiV1MeCalendarsConnectionsByIdV2Response = Awaited<
+  ReturnType<typeof patchApiV1MeCalendarsConnectionsByIdV2>
+>;
+
 export type PatchApiV1MeDevicesByIdRequest = Omit<
   FetchOptions<operations['patchApiV1MeDevicesById']>,
   'parseAs'
@@ -4975,6 +9112,31 @@ export function patchApiV1MeDevicesById(
   );
 }
 export type PatchApiV1MeDevicesByIdResponse = Awaited<ReturnType<typeof patchApiV1MeDevicesById>>;
+
+export type PatchApiV1MeDevicesByIdV2Request = PatchApiV1MeDevicesByIdRequest;
+export function patchApiV1MeDevicesByIdV2(
+  client: HommikClient,
+  options: PatchApiV1MeDevicesByIdV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.PATCH('/api/v1/me/devices/{id}', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'patchApiV1MeDevicesByIdV2',
+      method: 'patch',
+      path: '/api/v1/me/devices/{id}',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PatchApiV1MeDevicesByIdV2Response = Awaited<
+  ReturnType<typeof patchApiV1MeDevicesByIdV2>
+>;
 
 export type PatchApiV1MeNotificationsByIdRequest = Omit<
   FetchOptions<operations['patchApiV1MeNotificationsById']>,
@@ -4999,6 +9161,31 @@ export type PatchApiV1MeNotificationsByIdResponse = Awaited<
   ReturnType<typeof patchApiV1MeNotificationsById>
 >;
 
+export type PatchApiV1MeNotificationsByIdV2Request = PatchApiV1MeNotificationsByIdRequest;
+export function patchApiV1MeNotificationsByIdV2(
+  client: HommikClient,
+  options: PatchApiV1MeNotificationsByIdV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.PATCH('/api/v1/me/notifications/{id}', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'patchApiV1MeNotificationsByIdV2',
+      method: 'patch',
+      path: '/api/v1/me/notifications/{id}',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PatchApiV1MeNotificationsByIdV2Response = Awaited<
+  ReturnType<typeof patchApiV1MeNotificationsByIdV2>
+>;
+
 export type PostApiV1AdminBroadcastsRequest = Omit<
   FetchOptions<operations['postApiV1AdminBroadcasts']>,
   'parseAs'
@@ -5019,6 +9206,31 @@ export function postApiV1AdminBroadcasts(
   );
 }
 export type PostApiV1AdminBroadcastsResponse = Awaited<ReturnType<typeof postApiV1AdminBroadcasts>>;
+
+export type PostApiV1AdminBroadcastsV2Request = PostApiV1AdminBroadcastsRequest;
+export function postApiV1AdminBroadcastsV2(
+  client: HommikClient,
+  options: PostApiV1AdminBroadcastsV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/admin/broadcasts', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1AdminBroadcastsV2',
+      method: 'post',
+      path: '/api/v1/admin/broadcasts',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1AdminBroadcastsV2Response = Awaited<
+  ReturnType<typeof postApiV1AdminBroadcastsV2>
+>;
 
 export type PostApiV1AdminClassifiersRetrainRequest = Omit<
   FetchOptions<operations['postApiV1AdminClassifiersRetrain']>,
@@ -5045,6 +9257,31 @@ export function postApiV1AdminClassifiersRetrain(
 }
 export type PostApiV1AdminClassifiersRetrainResponse = Awaited<
   ReturnType<typeof postApiV1AdminClassifiersRetrain>
+>;
+
+export type PostApiV1AdminClassifiersRetrainV2Request = PostApiV1AdminClassifiersRetrainRequest;
+export function postApiV1AdminClassifiersRetrainV2(
+  client: HommikClient,
+  options: PostApiV1AdminClassifiersRetrainV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/admin/classifiers/retrain', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1AdminClassifiersRetrainV2',
+      method: 'post',
+      path: '/api/v1/admin/classifiers/retrain',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1AdminClassifiersRetrainV2Response = Awaited<
+  ReturnType<typeof postApiV1AdminClassifiersRetrainV2>
 >;
 
 export type PostApiV1AdminDataQualityAlertsByIdAckRequest = Omit<
@@ -5074,6 +9311,32 @@ export type PostApiV1AdminDataQualityAlertsByIdAckResponse = Awaited<
   ReturnType<typeof postApiV1AdminDataQualityAlertsByIdAck>
 >;
 
+export type PostApiV1AdminDataQualityAlertsByIdAckV2Request =
+  PostApiV1AdminDataQualityAlertsByIdAckRequest;
+export function postApiV1AdminDataQualityAlertsByIdAckV2(
+  client: HommikClient,
+  options: PostApiV1AdminDataQualityAlertsByIdAckV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/admin/data-quality/alerts/{id}/ack', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1AdminDataQualityAlertsByIdAckV2',
+      method: 'post',
+      path: '/api/v1/admin/data-quality/alerts/{id}/ack',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1AdminDataQualityAlertsByIdAckV2Response = Awaited<
+  ReturnType<typeof postApiV1AdminDataQualityAlertsByIdAckV2>
+>;
+
 export type PostApiV1AdminDeviceReleasesRequest = Omit<
   FetchOptions<operations['postApiV1AdminDeviceReleases']>,
   'parseAs'
@@ -5095,6 +9358,31 @@ export function postApiV1AdminDeviceReleases(
 }
 export type PostApiV1AdminDeviceReleasesResponse = Awaited<
   ReturnType<typeof postApiV1AdminDeviceReleases>
+>;
+
+export type PostApiV1AdminDeviceReleasesV2Request = PostApiV1AdminDeviceReleasesRequest;
+export function postApiV1AdminDeviceReleasesV2(
+  client: HommikClient,
+  options: PostApiV1AdminDeviceReleasesV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/admin/device-releases', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1AdminDeviceReleasesV2',
+      method: 'post',
+      path: '/api/v1/admin/device-releases',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1AdminDeviceReleasesV2Response = Awaited<
+  ReturnType<typeof postApiV1AdminDeviceReleasesV2>
 >;
 
 export type PostApiV1AdminDevicesByIdLogRequestsRequest = Omit<
@@ -5124,6 +9412,32 @@ export type PostApiV1AdminDevicesByIdLogRequestsResponse = Awaited<
   ReturnType<typeof postApiV1AdminDevicesByIdLogRequests>
 >;
 
+export type PostApiV1AdminDevicesByIdLogRequestsV2Request =
+  PostApiV1AdminDevicesByIdLogRequestsRequest;
+export function postApiV1AdminDevicesByIdLogRequestsV2(
+  client: HommikClient,
+  options: PostApiV1AdminDevicesByIdLogRequestsV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/admin/devices/{id}/log-requests', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1AdminDevicesByIdLogRequestsV2',
+      method: 'post',
+      path: '/api/v1/admin/devices/{id}/log-requests',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1AdminDevicesByIdLogRequestsV2Response = Awaited<
+  ReturnType<typeof postApiV1AdminDevicesByIdLogRequestsV2>
+>;
+
 export type PostApiV1AdminExperimentsRequest = Omit<
   FetchOptions<operations['postApiV1AdminExperiments']>,
   'parseAs'
@@ -5145,6 +9459,31 @@ export function postApiV1AdminExperiments(
 }
 export type PostApiV1AdminExperimentsResponse = Awaited<
   ReturnType<typeof postApiV1AdminExperiments>
+>;
+
+export type PostApiV1AdminExperimentsV2Request = PostApiV1AdminExperimentsRequest;
+export function postApiV1AdminExperimentsV2(
+  client: HommikClient,
+  options: PostApiV1AdminExperimentsV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/admin/experiments', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1AdminExperimentsV2',
+      method: 'post',
+      path: '/api/v1/admin/experiments',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1AdminExperimentsV2Response = Awaited<
+  ReturnType<typeof postApiV1AdminExperimentsV2>
 >;
 
 export type PostApiV1AdminFeatureFlagsRequest = Omit<
@@ -5170,6 +9509,31 @@ export type PostApiV1AdminFeatureFlagsResponse = Awaited<
   ReturnType<typeof postApiV1AdminFeatureFlags>
 >;
 
+export type PostApiV1AdminFeatureFlagsV2Request = PostApiV1AdminFeatureFlagsRequest;
+export function postApiV1AdminFeatureFlagsV2(
+  client: HommikClient,
+  options: PostApiV1AdminFeatureFlagsV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/admin/feature-flags', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1AdminFeatureFlagsV2',
+      method: 'post',
+      path: '/api/v1/admin/feature-flags',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1AdminFeatureFlagsV2Response = Awaited<
+  ReturnType<typeof postApiV1AdminFeatureFlagsV2>
+>;
+
 export type PostApiV1AdminJobsByNameRunsRequest = Omit<
   FetchOptions<operations['postApiV1AdminJobsByNameRuns']>,
   'parseAs'
@@ -5193,6 +9557,31 @@ export type PostApiV1AdminJobsByNameRunsResponse = Awaited<
   ReturnType<typeof postApiV1AdminJobsByNameRuns>
 >;
 
+export type PostApiV1AdminJobsByNameRunsV2Request = PostApiV1AdminJobsByNameRunsRequest;
+export function postApiV1AdminJobsByNameRunsV2(
+  client: HommikClient,
+  options: PostApiV1AdminJobsByNameRunsV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/admin/jobs/{name}/runs', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1AdminJobsByNameRunsV2',
+      method: 'post',
+      path: '/api/v1/admin/jobs/{name}/runs',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1AdminJobsByNameRunsV2Response = Awaited<
+  ReturnType<typeof postApiV1AdminJobsByNameRunsV2>
+>;
+
 export type PostApiV1AdminReleasesRequest = Omit<
   FetchOptions<operations['postApiV1AdminReleases']>,
   'parseAs'
@@ -5213,6 +9602,29 @@ export function postApiV1AdminReleases(
   );
 }
 export type PostApiV1AdminReleasesResponse = Awaited<ReturnType<typeof postApiV1AdminReleases>>;
+
+export type PostApiV1AdminReleasesV2Request = PostApiV1AdminReleasesRequest;
+export function postApiV1AdminReleasesV2(
+  client: HommikClient,
+  options: PostApiV1AdminReleasesV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/admin/releases', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1AdminReleasesV2',
+      method: 'post',
+      path: '/api/v1/admin/releases',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1AdminReleasesV2Response = Awaited<ReturnType<typeof postApiV1AdminReleasesV2>>;
 
 export type PostApiV1AdminTariffsComponentsRequest = Omit<
   FetchOptions<operations['postApiV1AdminTariffsComponents']>,
@@ -5241,6 +9653,31 @@ export type PostApiV1AdminTariffsComponentsResponse = Awaited<
   ReturnType<typeof postApiV1AdminTariffsComponents>
 >;
 
+export type PostApiV1AdminTariffsComponentsV2Request = PostApiV1AdminTariffsComponentsRequest;
+export function postApiV1AdminTariffsComponentsV2(
+  client: HommikClient,
+  options: PostApiV1AdminTariffsComponentsV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/admin/tariffs/components', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1AdminTariffsComponentsV2',
+      method: 'post',
+      path: '/api/v1/admin/tariffs/components',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1AdminTariffsComponentsV2Response = Awaited<
+  ReturnType<typeof postApiV1AdminTariffsComponentsV2>
+>;
+
 export type PostApiV1AdminTariffsNetworkRequest = Omit<
   FetchOptions<operations['postApiV1AdminTariffsNetwork']>,
   'parseAs'
@@ -5264,6 +9701,31 @@ export type PostApiV1AdminTariffsNetworkResponse = Awaited<
   ReturnType<typeof postApiV1AdminTariffsNetwork>
 >;
 
+export type PostApiV1AdminTariffsNetworkV2Request = PostApiV1AdminTariffsNetworkRequest;
+export function postApiV1AdminTariffsNetworkV2(
+  client: HommikClient,
+  options: PostApiV1AdminTariffsNetworkV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/admin/tariffs/network', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1AdminTariffsNetworkV2',
+      method: 'post',
+      path: '/api/v1/admin/tariffs/network',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1AdminTariffsNetworkV2Response = Awaited<
+  ReturnType<typeof postApiV1AdminTariffsNetworkV2>
+>;
+
 export type PostApiV1AnalyticsEventsRequest = Omit<
   FetchOptions<operations['postApiV1AnalyticsEvents']>,
   'parseAs'
@@ -5285,6 +9747,31 @@ export function postApiV1AnalyticsEvents(
 }
 export type PostApiV1AnalyticsEventsResponse = Awaited<ReturnType<typeof postApiV1AnalyticsEvents>>;
 
+export type PostApiV1AnalyticsEventsV2Request = PostApiV1AnalyticsEventsRequest;
+export function postApiV1AnalyticsEventsV2(
+  client: HommikClient,
+  options: PostApiV1AnalyticsEventsV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/analytics/events', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1AnalyticsEventsV2',
+      method: 'post',
+      path: '/api/v1/analytics/events',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1AnalyticsEventsV2Response = Awaited<
+  ReturnType<typeof postApiV1AnalyticsEventsV2>
+>;
+
 export type PostApiV1AuthForgotRequest = Omit<
   FetchOptions<operations['postApiV1AuthForgot']>,
   'parseAs'
@@ -5303,6 +9790,21 @@ export function postApiV1AuthForgot(client: HommikClient, options: PostApiV1Auth
 }
 export type PostApiV1AuthForgotResponse = Awaited<ReturnType<typeof postApiV1AuthForgot>>;
 
+export type PostApiV1AuthForgotV2Request = PostApiV1AuthForgotRequest;
+export function postApiV1AuthForgotV2(client: HommikClient, options: PostApiV1AuthForgotV2Request) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/auth/forgot', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'postApiV1AuthForgotV2', method: 'post', path: '/api/v1/auth/forgot', canonical: true },
+    options.signal,
+  );
+}
+export type PostApiV1AuthForgotV2Response = Awaited<ReturnType<typeof postApiV1AuthForgotV2>>;
+
 export type PostApiV1AuthLoginRequest = Omit<
   FetchOptions<operations['postApiV1AuthLogin']>,
   'parseAs'
@@ -5320,6 +9822,21 @@ export function postApiV1AuthLogin(client: HommikClient, options: PostApiV1AuthL
   );
 }
 export type PostApiV1AuthLoginResponse = Awaited<ReturnType<typeof postApiV1AuthLogin>>;
+
+export type PostApiV1AuthLoginV2Request = PostApiV1AuthLoginRequest;
+export function postApiV1AuthLoginV2(client: HommikClient, options: PostApiV1AuthLoginV2Request) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/auth/login', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'postApiV1AuthLoginV2', method: 'post', path: '/api/v1/auth/login', canonical: true },
+    options.signal,
+  );
+}
+export type PostApiV1AuthLoginV2Response = Awaited<ReturnType<typeof postApiV1AuthLoginV2>>;
 
 export type PostApiV1AuthLogoutRequest = Omit<
   FetchOptions<operations['postApiV1AuthLogout']>,
@@ -5359,6 +9876,29 @@ export function postApiV1AuthRegister(client: HommikClient, options: PostApiV1Au
 }
 export type PostApiV1AuthRegisterResponse = Awaited<ReturnType<typeof postApiV1AuthRegister>>;
 
+export type PostApiV1AuthRegisterV2Request = PostApiV1AuthRegisterRequest;
+export function postApiV1AuthRegisterV2(
+  client: HommikClient,
+  options: PostApiV1AuthRegisterV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/auth/register', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1AuthRegisterV2',
+      method: 'post',
+      path: '/api/v1/auth/register',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1AuthRegisterV2Response = Awaited<ReturnType<typeof postApiV1AuthRegisterV2>>;
+
 export type PostApiV1AuthResendVerificationRequest = Omit<
   FetchOptions<operations['postApiV1AuthResendVerification']>,
   'parseAs'
@@ -5386,6 +9926,31 @@ export type PostApiV1AuthResendVerificationResponse = Awaited<
   ReturnType<typeof postApiV1AuthResendVerification>
 >;
 
+export type PostApiV1AuthResendVerificationV2Request = PostApiV1AuthResendVerificationRequest;
+export function postApiV1AuthResendVerificationV2(
+  client: HommikClient,
+  options: PostApiV1AuthResendVerificationV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/auth/resend-verification', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1AuthResendVerificationV2',
+      method: 'post',
+      path: '/api/v1/auth/resend-verification',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1AuthResendVerificationV2Response = Awaited<
+  ReturnType<typeof postApiV1AuthResendVerificationV2>
+>;
+
 export type PostApiV1AuthResetRequest = Omit<
   FetchOptions<operations['postApiV1AuthReset']>,
   'parseAs'
@@ -5403,6 +9968,21 @@ export function postApiV1AuthReset(client: HommikClient, options: PostApiV1AuthR
   );
 }
 export type PostApiV1AuthResetResponse = Awaited<ReturnType<typeof postApiV1AuthReset>>;
+
+export type PostApiV1AuthResetV2Request = PostApiV1AuthResetRequest;
+export function postApiV1AuthResetV2(client: HommikClient, options: PostApiV1AuthResetV2Request) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/auth/reset', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'postApiV1AuthResetV2', method: 'post', path: '/api/v1/auth/reset', canonical: true },
+    options.signal,
+  );
+}
+export type PostApiV1AuthResetV2Response = Awaited<ReturnType<typeof postApiV1AuthResetV2>>;
 
 export type PostApiV1AuthVerifyEmailRequest = Omit<
   FetchOptions<operations['postApiV1AuthVerifyEmail']>,
@@ -5425,6 +10005,31 @@ export function postApiV1AuthVerifyEmail(
 }
 export type PostApiV1AuthVerifyEmailResponse = Awaited<ReturnType<typeof postApiV1AuthVerifyEmail>>;
 
+export type PostApiV1AuthVerifyEmailV2Request = PostApiV1AuthVerifyEmailRequest;
+export function postApiV1AuthVerifyEmailV2(
+  client: HommikClient,
+  options: PostApiV1AuthVerifyEmailV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/auth/verify-email', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1AuthVerifyEmailV2',
+      method: 'post',
+      path: '/api/v1/auth/verify-email',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1AuthVerifyEmailV2Response = Awaited<
+  ReturnType<typeof postApiV1AuthVerifyEmailV2>
+>;
+
 export type PostApiV1DevicesByIdActionsRequest = Omit<
   FetchOptions<operations['postApiV1DevicesByIdActions']>,
   'parseAs'
@@ -5446,6 +10051,31 @@ export function postApiV1DevicesByIdActions(
 }
 export type PostApiV1DevicesByIdActionsResponse = Awaited<
   ReturnType<typeof postApiV1DevicesByIdActions>
+>;
+
+export type PostApiV1DevicesByIdActionsV2Request = PostApiV1DevicesByIdActionsRequest;
+export function postApiV1DevicesByIdActionsV2(
+  client: HommikClient,
+  options: PostApiV1DevicesByIdActionsV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/devices/{id}/actions', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1DevicesByIdActionsV2',
+      method: 'post',
+      path: '/api/v1/devices/{id}/actions',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1DevicesByIdActionsV2Response = Awaited<
+  ReturnType<typeof postApiV1DevicesByIdActionsV2>
 >;
 
 export type PostApiV1DevicesByIdActionsByActionIdAckRequest = Omit<
@@ -5475,6 +10105,32 @@ export type PostApiV1DevicesByIdActionsByActionIdAckResponse = Awaited<
   ReturnType<typeof postApiV1DevicesByIdActionsByActionIdAck>
 >;
 
+export type PostApiV1DevicesByIdActionsByActionIdAckV2Request =
+  PostApiV1DevicesByIdActionsByActionIdAckRequest;
+export function postApiV1DevicesByIdActionsByActionIdAckV2(
+  client: HommikClient,
+  options: PostApiV1DevicesByIdActionsByActionIdAckV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/devices/{id}/actions/{actionId}/ack', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1DevicesByIdActionsByActionIdAckV2',
+      method: 'post',
+      path: '/api/v1/devices/{id}/actions/{actionId}/ack',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1DevicesByIdActionsByActionIdAckV2Response = Awaited<
+  ReturnType<typeof postApiV1DevicesByIdActionsByActionIdAckV2>
+>;
+
 export type PostApiV1DevicesByIdAnalyticsEventsRequest = Omit<
   FetchOptions<operations['postApiV1DevicesByIdAnalyticsEvents']>,
   'parseAs'
@@ -5500,6 +10156,32 @@ export function postApiV1DevicesByIdAnalyticsEvents(
 }
 export type PostApiV1DevicesByIdAnalyticsEventsResponse = Awaited<
   ReturnType<typeof postApiV1DevicesByIdAnalyticsEvents>
+>;
+
+export type PostApiV1DevicesByIdAnalyticsEventsV2Request =
+  PostApiV1DevicesByIdAnalyticsEventsRequest;
+export function postApiV1DevicesByIdAnalyticsEventsV2(
+  client: HommikClient,
+  options: PostApiV1DevicesByIdAnalyticsEventsV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/devices/{id}/analytics/events', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1DevicesByIdAnalyticsEventsV2',
+      method: 'post',
+      path: '/api/v1/devices/{id}/analytics/events',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1DevicesByIdAnalyticsEventsV2Response = Awaited<
+  ReturnType<typeof postApiV1DevicesByIdAnalyticsEventsV2>
 >;
 
 export type PostApiV1DevicesByIdAutomationsByRuleIdOverrideRequest = Omit<
@@ -5529,6 +10211,32 @@ export type PostApiV1DevicesByIdAutomationsByRuleIdOverrideResponse = Awaited<
   ReturnType<typeof postApiV1DevicesByIdAutomationsByRuleIdOverride>
 >;
 
+export type PostApiV1DevicesByIdAutomationsByRuleIdOverrideV2Request =
+  PostApiV1DevicesByIdAutomationsByRuleIdOverrideRequest;
+export function postApiV1DevicesByIdAutomationsByRuleIdOverrideV2(
+  client: HommikClient,
+  options: PostApiV1DevicesByIdAutomationsByRuleIdOverrideV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/devices/{id}/automations/{ruleId}/override', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1DevicesByIdAutomationsByRuleIdOverrideV2',
+      method: 'post',
+      path: '/api/v1/devices/{id}/automations/{ruleId}/override',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1DevicesByIdAutomationsByRuleIdOverrideV2Response = Awaited<
+  ReturnType<typeof postApiV1DevicesByIdAutomationsByRuleIdOverrideV2>
+>;
+
 export type PostApiV1DevicesByIdCoverageRequest = Omit<
   FetchOptions<operations['postApiV1DevicesByIdCoverage']>,
   'parseAs'
@@ -5552,6 +10260,31 @@ export type PostApiV1DevicesByIdCoverageResponse = Awaited<
   ReturnType<typeof postApiV1DevicesByIdCoverage>
 >;
 
+export type PostApiV1DevicesByIdCoverageV2Request = PostApiV1DevicesByIdCoverageRequest;
+export function postApiV1DevicesByIdCoverageV2(
+  client: HommikClient,
+  options: PostApiV1DevicesByIdCoverageV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/devices/{id}/coverage', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1DevicesByIdCoverageV2',
+      method: 'post',
+      path: '/api/v1/devices/{id}/coverage',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1DevicesByIdCoverageV2Response = Awaited<
+  ReturnType<typeof postApiV1DevicesByIdCoverageV2>
+>;
+
 export type PostApiV1DevicesByIdEventsRequest = Omit<
   FetchOptions<operations['postApiV1DevicesByIdEvents']>,
   'parseAs'
@@ -5573,6 +10306,31 @@ export function postApiV1DevicesByIdEvents(
 }
 export type PostApiV1DevicesByIdEventsResponse = Awaited<
   ReturnType<typeof postApiV1DevicesByIdEvents>
+>;
+
+export type PostApiV1DevicesByIdEventsV2Request = PostApiV1DevicesByIdEventsRequest;
+export function postApiV1DevicesByIdEventsV2(
+  client: HommikClient,
+  options: PostApiV1DevicesByIdEventsV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/devices/{id}/events', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1DevicesByIdEventsV2',
+      method: 'post',
+      path: '/api/v1/devices/{id}/events',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1DevicesByIdEventsV2Response = Awaited<
+  ReturnType<typeof postApiV1DevicesByIdEventsV2>
 >;
 
 export type PostApiV1DevicesByIdExperimentsByExperimentIdEventsRequest = Omit<
@@ -5602,6 +10360,32 @@ export type PostApiV1DevicesByIdExperimentsByExperimentIdEventsResponse = Awaite
   ReturnType<typeof postApiV1DevicesByIdExperimentsByExperimentIdEvents>
 >;
 
+export type PostApiV1DevicesByIdExperimentsByExperimentIdEventsV2Request =
+  PostApiV1DevicesByIdExperimentsByExperimentIdEventsRequest;
+export function postApiV1DevicesByIdExperimentsByExperimentIdEventsV2(
+  client: HommikClient,
+  options: PostApiV1DevicesByIdExperimentsByExperimentIdEventsV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/devices/{id}/experiments/{experimentId}/events', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1DevicesByIdExperimentsByExperimentIdEventsV2',
+      method: 'post',
+      path: '/api/v1/devices/{id}/experiments/{experimentId}/events',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1DevicesByIdExperimentsByExperimentIdEventsV2Response = Awaited<
+  ReturnType<typeof postApiV1DevicesByIdExperimentsByExperimentIdEventsV2>
+>;
+
 export type PostApiV1DevicesByIdFeedbackRequest = Omit<
   FetchOptions<operations['postApiV1DevicesByIdFeedback']>,
   'parseAs'
@@ -5625,6 +10409,31 @@ export type PostApiV1DevicesByIdFeedbackResponse = Awaited<
   ReturnType<typeof postApiV1DevicesByIdFeedback>
 >;
 
+export type PostApiV1DevicesByIdFeedbackV2Request = PostApiV1DevicesByIdFeedbackRequest;
+export function postApiV1DevicesByIdFeedbackV2(
+  client: HommikClient,
+  options: PostApiV1DevicesByIdFeedbackV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/devices/{id}/feedback', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1DevicesByIdFeedbackV2',
+      method: 'post',
+      path: '/api/v1/devices/{id}/feedback',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1DevicesByIdFeedbackV2Response = Awaited<
+  ReturnType<typeof postApiV1DevicesByIdFeedbackV2>
+>;
+
 export type PostApiV1DevicesByIdHeartbeatRequest = Omit<
   FetchOptions<operations['postApiV1DevicesByIdHeartbeat']>,
   'parseAs'
@@ -5646,6 +10455,31 @@ export function postApiV1DevicesByIdHeartbeat(
 }
 export type PostApiV1DevicesByIdHeartbeatResponse = Awaited<
   ReturnType<typeof postApiV1DevicesByIdHeartbeat>
+>;
+
+export type PostApiV1DevicesByIdHeartbeatV2Request = PostApiV1DevicesByIdHeartbeatRequest;
+export function postApiV1DevicesByIdHeartbeatV2(
+  client: HommikClient,
+  options: PostApiV1DevicesByIdHeartbeatV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/devices/{id}/heartbeat', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1DevicesByIdHeartbeatV2',
+      method: 'post',
+      path: '/api/v1/devices/{id}/heartbeat',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1DevicesByIdHeartbeatV2Response = Awaited<
+  ReturnType<typeof postApiV1DevicesByIdHeartbeatV2>
 >;
 
 export type PostApiV1DevicesByIdHomeActionsRequest = Omit<
@@ -5673,6 +10507,31 @@ export function postApiV1DevicesByIdHomeActions(
 }
 export type PostApiV1DevicesByIdHomeActionsResponse = Awaited<
   ReturnType<typeof postApiV1DevicesByIdHomeActions>
+>;
+
+export type PostApiV1DevicesByIdHomeActionsV2Request = PostApiV1DevicesByIdHomeActionsRequest;
+export function postApiV1DevicesByIdHomeActionsV2(
+  client: HommikClient,
+  options: PostApiV1DevicesByIdHomeActionsV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/devices/{id}/home/actions', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1DevicesByIdHomeActionsV2',
+      method: 'post',
+      path: '/api/v1/devices/{id}/home/actions',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1DevicesByIdHomeActionsV2Response = Awaited<
+  ReturnType<typeof postApiV1DevicesByIdHomeActionsV2>
 >;
 
 export type PostApiV1DevicesByIdHomeCommandsByCommandIdResultRequest = Omit<
@@ -5728,6 +10587,32 @@ export type PostApiV1DevicesByIdHomeCommandsClaimResponse = Awaited<
   ReturnType<typeof postApiV1DevicesByIdHomeCommandsClaim>
 >;
 
+export type PostApiV1DevicesByIdHomeCommandsClaimV2Request =
+  PostApiV1DevicesByIdHomeCommandsClaimRequest;
+export function postApiV1DevicesByIdHomeCommandsClaimV2(
+  client: HommikClient,
+  options: PostApiV1DevicesByIdHomeCommandsClaimV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/devices/{id}/home-commands/claim', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1DevicesByIdHomeCommandsClaimV2',
+      method: 'post',
+      path: '/api/v1/devices/{id}/home-commands/claim',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1DevicesByIdHomeCommandsClaimV2Response = Awaited<
+  ReturnType<typeof postApiV1DevicesByIdHomeCommandsClaimV2>
+>;
+
 export type PostApiV1DevicesByIdHouseholdActionsRequest = Omit<
   FetchOptions<operations['postApiV1DevicesByIdHouseholdActions']>,
   'parseAs'
@@ -5753,6 +10638,32 @@ export function postApiV1DevicesByIdHouseholdActions(
 }
 export type PostApiV1DevicesByIdHouseholdActionsResponse = Awaited<
   ReturnType<typeof postApiV1DevicesByIdHouseholdActions>
+>;
+
+export type PostApiV1DevicesByIdHouseholdActionsV2Request =
+  PostApiV1DevicesByIdHouseholdActionsRequest;
+export function postApiV1DevicesByIdHouseholdActionsV2(
+  client: HommikClient,
+  options: PostApiV1DevicesByIdHouseholdActionsV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/devices/{id}/household/actions', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1DevicesByIdHouseholdActionsV2',
+      method: 'post',
+      path: '/api/v1/devices/{id}/household/actions',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1DevicesByIdHouseholdActionsV2Response = Awaited<
+  ReturnType<typeof postApiV1DevicesByIdHouseholdActionsV2>
 >;
 
 export type PostApiV1DevicesByIdLogRequestsByRequestIdResultRequest = Omit<
@@ -5782,6 +10693,32 @@ export type PostApiV1DevicesByIdLogRequestsByRequestIdResultResponse = Awaited<
   ReturnType<typeof postApiV1DevicesByIdLogRequestsByRequestIdResult>
 >;
 
+export type PostApiV1DevicesByIdLogRequestsByRequestIdResultV2Request =
+  PostApiV1DevicesByIdLogRequestsByRequestIdResultRequest;
+export function postApiV1DevicesByIdLogRequestsByRequestIdResultV2(
+  client: HommikClient,
+  options: PostApiV1DevicesByIdLogRequestsByRequestIdResultV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/devices/{id}/log-requests/{requestId}/result', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1DevicesByIdLogRequestsByRequestIdResultV2',
+      method: 'post',
+      path: '/api/v1/devices/{id}/log-requests/{requestId}/result',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1DevicesByIdLogRequestsByRequestIdResultV2Response = Awaited<
+  ReturnType<typeof postApiV1DevicesByIdLogRequestsByRequestIdResultV2>
+>;
+
 export type PostApiV1DevicesByIdNarrationRequest = Omit<
   FetchOptions<operations['postApiV1DevicesByIdNarration']>,
   'parseAs'
@@ -5803,6 +10740,31 @@ export function postApiV1DevicesByIdNarration(
 }
 export type PostApiV1DevicesByIdNarrationResponse = Awaited<
   ReturnType<typeof postApiV1DevicesByIdNarration>
+>;
+
+export type PostApiV1DevicesByIdNarrationV2Request = PostApiV1DevicesByIdNarrationRequest;
+export function postApiV1DevicesByIdNarrationV2(
+  client: HommikClient,
+  options: PostApiV1DevicesByIdNarrationV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/devices/{id}/narration', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1DevicesByIdNarrationV2',
+      method: 'post',
+      path: '/api/v1/devices/{id}/narration',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1DevicesByIdNarrationV2Response = Awaited<
+  ReturnType<typeof postApiV1DevicesByIdNarrationV2>
 >;
 
 export type PostApiV1DevicesByIdReleasesByReleaseIdSeenRequest = Omit<
@@ -5858,6 +10820,31 @@ export type PostApiV1DevicesByIdStorySummaryResponse = Awaited<
   ReturnType<typeof postApiV1DevicesByIdStorySummary>
 >;
 
+export type PostApiV1DevicesByIdStorySummaryV2Request = PostApiV1DevicesByIdStorySummaryRequest;
+export function postApiV1DevicesByIdStorySummaryV2(
+  client: HommikClient,
+  options: PostApiV1DevicesByIdStorySummaryV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/devices/{id}/story-summary', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1DevicesByIdStorySummaryV2',
+      method: 'post',
+      path: '/api/v1/devices/{id}/story-summary',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1DevicesByIdStorySummaryV2Response = Awaited<
+  ReturnType<typeof postApiV1DevicesByIdStorySummaryV2>
+>;
+
 export type PostApiV1DevicesByIdTranslationsRequest = Omit<
   FetchOptions<operations['postApiV1DevicesByIdTranslations']>,
   'parseAs'
@@ -5885,6 +10872,31 @@ export type PostApiV1DevicesByIdTranslationsResponse = Awaited<
   ReturnType<typeof postApiV1DevicesByIdTranslations>
 >;
 
+export type PostApiV1DevicesByIdTranslationsV2Request = PostApiV1DevicesByIdTranslationsRequest;
+export function postApiV1DevicesByIdTranslationsV2(
+  client: HommikClient,
+  options: PostApiV1DevicesByIdTranslationsV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/devices/{id}/translations', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1DevicesByIdTranslationsV2',
+      method: 'post',
+      path: '/api/v1/devices/{id}/translations',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1DevicesByIdTranslationsV2Response = Awaited<
+  ReturnType<typeof postApiV1DevicesByIdTranslationsV2>
+>;
+
 export type PostApiV1DevicesPairRequest = Omit<
   FetchOptions<operations['postApiV1DevicesPair']>,
   'parseAs'
@@ -5902,6 +10914,24 @@ export function postApiV1DevicesPair(client: HommikClient, options: PostApiV1Dev
   );
 }
 export type PostApiV1DevicesPairResponse = Awaited<ReturnType<typeof postApiV1DevicesPair>>;
+
+export type PostApiV1DevicesPairV2Request = PostApiV1DevicesPairRequest;
+export function postApiV1DevicesPairV2(
+  client: HommikClient,
+  options: PostApiV1DevicesPairV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/devices/pair', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'postApiV1DevicesPairV2', method: 'post', path: '/api/v1/devices/pair', canonical: true },
+    options.signal,
+  );
+}
+export type PostApiV1DevicesPairV2Response = Awaited<ReturnType<typeof postApiV1DevicesPairV2>>;
 
 export type PostApiV1DevicesPairingCodeRequest = Omit<
   FetchOptions<operations['postApiV1DevicesPairingCode']>,
@@ -5926,6 +10956,31 @@ export type PostApiV1DevicesPairingCodeResponse = Awaited<
   ReturnType<typeof postApiV1DevicesPairingCode>
 >;
 
+export type PostApiV1DevicesPairingCodeV2Request = PostApiV1DevicesPairingCodeRequest;
+export function postApiV1DevicesPairingCodeV2(
+  client: HommikClient,
+  options: PostApiV1DevicesPairingCodeV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/devices/pairing-code', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1DevicesPairingCodeV2',
+      method: 'post',
+      path: '/api/v1/devices/pairing-code',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1DevicesPairingCodeV2Response = Awaited<
+  ReturnType<typeof postApiV1DevicesPairingCodeV2>
+>;
+
 export type PostApiV1DevicesRegisterRequest = Omit<
   FetchOptions<operations['postApiV1DevicesRegister']>,
   'parseAs'
@@ -5947,6 +11002,31 @@ export function postApiV1DevicesRegister(
 }
 export type PostApiV1DevicesRegisterResponse = Awaited<ReturnType<typeof postApiV1DevicesRegister>>;
 
+export type PostApiV1DevicesRegisterV2Request = PostApiV1DevicesRegisterRequest;
+export function postApiV1DevicesRegisterV2(
+  client: HommikClient,
+  options: PostApiV1DevicesRegisterV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/devices/register', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1DevicesRegisterV2',
+      method: 'post',
+      path: '/api/v1/devices/register',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1DevicesRegisterV2Response = Awaited<
+  ReturnType<typeof postApiV1DevicesRegisterV2>
+>;
+
 export type PostApiV1EmailBouncesRequest = Omit<
   FetchOptions<operations['postApiV1EmailBounces']>,
   'parseAs'
@@ -5964,6 +11044,29 @@ export function postApiV1EmailBounces(client: HommikClient, options: PostApiV1Em
   );
 }
 export type PostApiV1EmailBouncesResponse = Awaited<ReturnType<typeof postApiV1EmailBounces>>;
+
+export type PostApiV1EmailBouncesV2Request = PostApiV1EmailBouncesRequest;
+export function postApiV1EmailBouncesV2(
+  client: HommikClient,
+  options: PostApiV1EmailBouncesV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/email/bounces', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1EmailBouncesV2',
+      method: 'post',
+      path: '/api/v1/email/bounces',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1EmailBouncesV2Response = Awaited<ReturnType<typeof postApiV1EmailBouncesV2>>;
 
 export type PostApiV1EmailUnsubscribeRequest = Omit<
   FetchOptions<operations['postApiV1EmailUnsubscribe']>,
@@ -5986,6 +11089,31 @@ export function postApiV1EmailUnsubscribe(
 }
 export type PostApiV1EmailUnsubscribeResponse = Awaited<
   ReturnType<typeof postApiV1EmailUnsubscribe>
+>;
+
+export type PostApiV1EmailUnsubscribeV2Request = PostApiV1EmailUnsubscribeRequest;
+export function postApiV1EmailUnsubscribeV2(
+  client: HommikClient,
+  options: PostApiV1EmailUnsubscribeV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/email/unsubscribe', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1EmailUnsubscribeV2',
+      method: 'post',
+      path: '/api/v1/email/unsubscribe',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1EmailUnsubscribeV2Response = Awaited<
+  ReturnType<typeof postApiV1EmailUnsubscribeV2>
 >;
 
 export type PostApiV1HouseholdsByIdInvitesRequest = Omit<
@@ -6015,6 +11143,31 @@ export type PostApiV1HouseholdsByIdInvitesResponse = Awaited<
   ReturnType<typeof postApiV1HouseholdsByIdInvites>
 >;
 
+export type PostApiV1HouseholdsByIdInvitesV2Request = PostApiV1HouseholdsByIdInvitesRequest;
+export function postApiV1HouseholdsByIdInvitesV2(
+  client: HommikClient,
+  options: PostApiV1HouseholdsByIdInvitesV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/households/{id}/invites', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1HouseholdsByIdInvitesV2',
+      method: 'post',
+      path: '/api/v1/households/{id}/invites',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1HouseholdsByIdInvitesV2Response = Awaited<
+  ReturnType<typeof postApiV1HouseholdsByIdInvitesV2>
+>;
+
 export type PostApiV1HouseholdsByIdListsRequest = Omit<
   FetchOptions<operations['postApiV1HouseholdsByIdLists']>,
   'parseAs'
@@ -6036,6 +11189,31 @@ export function postApiV1HouseholdsByIdLists(
 }
 export type PostApiV1HouseholdsByIdListsResponse = Awaited<
   ReturnType<typeof postApiV1HouseholdsByIdLists>
+>;
+
+export type PostApiV1HouseholdsByIdListsV2Request = PostApiV1HouseholdsByIdListsRequest;
+export function postApiV1HouseholdsByIdListsV2(
+  client: HommikClient,
+  options: PostApiV1HouseholdsByIdListsV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/households/{id}/lists', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1HouseholdsByIdListsV2',
+      method: 'post',
+      path: '/api/v1/households/{id}/lists',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1HouseholdsByIdListsV2Response = Awaited<
+  ReturnType<typeof postApiV1HouseholdsByIdListsV2>
 >;
 
 export type PostApiV1HouseholdsByIdListsByListIdItemsRequest = Omit<
@@ -6065,6 +11243,32 @@ export type PostApiV1HouseholdsByIdListsByListIdItemsResponse = Awaited<
   ReturnType<typeof postApiV1HouseholdsByIdListsByListIdItems>
 >;
 
+export type PostApiV1HouseholdsByIdListsByListIdItemsV2Request =
+  PostApiV1HouseholdsByIdListsByListIdItemsRequest;
+export function postApiV1HouseholdsByIdListsByListIdItemsV2(
+  client: HommikClient,
+  options: PostApiV1HouseholdsByIdListsByListIdItemsV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/households/{id}/lists/{listId}/items', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1HouseholdsByIdListsByListIdItemsV2',
+      method: 'post',
+      path: '/api/v1/households/{id}/lists/{listId}/items',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1HouseholdsByIdListsByListIdItemsV2Response = Awaited<
+  ReturnType<typeof postApiV1HouseholdsByIdListsByListIdItemsV2>
+>;
+
 export type PostApiV1HouseholdsByIdNotesRequest = Omit<
   FetchOptions<operations['postApiV1HouseholdsByIdNotes']>,
   'parseAs'
@@ -6086,6 +11290,31 @@ export function postApiV1HouseholdsByIdNotes(
 }
 export type PostApiV1HouseholdsByIdNotesResponse = Awaited<
   ReturnType<typeof postApiV1HouseholdsByIdNotes>
+>;
+
+export type PostApiV1HouseholdsByIdNotesV2Request = PostApiV1HouseholdsByIdNotesRequest;
+export function postApiV1HouseholdsByIdNotesV2(
+  client: HommikClient,
+  options: PostApiV1HouseholdsByIdNotesV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/households/{id}/notes', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1HouseholdsByIdNotesV2',
+      method: 'post',
+      path: '/api/v1/households/{id}/notes',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1HouseholdsByIdNotesV2Response = Awaited<
+  ReturnType<typeof postApiV1HouseholdsByIdNotesV2>
 >;
 
 export type PostApiV1HouseholdsByIdNoticesByNoticeIdReadRequest = Omit<
@@ -6141,6 +11370,31 @@ export type PostApiV1HouseholdsByIdRemindersResponse = Awaited<
   ReturnType<typeof postApiV1HouseholdsByIdReminders>
 >;
 
+export type PostApiV1HouseholdsByIdRemindersV2Request = PostApiV1HouseholdsByIdRemindersRequest;
+export function postApiV1HouseholdsByIdRemindersV2(
+  client: HommikClient,
+  options: PostApiV1HouseholdsByIdRemindersV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/households/{id}/reminders', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1HouseholdsByIdRemindersV2',
+      method: 'post',
+      path: '/api/v1/households/{id}/reminders',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1HouseholdsByIdRemindersV2Response = Awaited<
+  ReturnType<typeof postApiV1HouseholdsByIdRemindersV2>
+>;
+
 export type PostApiV1HouseholdsByIdTransferRequest = Omit<
   FetchOptions<operations['postApiV1HouseholdsByIdTransfer']>,
   'parseAs'
@@ -6168,6 +11422,31 @@ export type PostApiV1HouseholdsByIdTransferResponse = Awaited<
   ReturnType<typeof postApiV1HouseholdsByIdTransfer>
 >;
 
+export type PostApiV1HouseholdsByIdTransferV2Request = PostApiV1HouseholdsByIdTransferRequest;
+export function postApiV1HouseholdsByIdTransferV2(
+  client: HommikClient,
+  options: PostApiV1HouseholdsByIdTransferV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/households/{id}/transfer', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1HouseholdsByIdTransferV2',
+      method: 'post',
+      path: '/api/v1/households/{id}/transfer',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1HouseholdsByIdTransferV2Response = Awaited<
+  ReturnType<typeof postApiV1HouseholdsByIdTransferV2>
+>;
+
 export type PostApiV1MeAlertRulesRequest = Omit<
   FetchOptions<operations['postApiV1MeAlertRules']>,
   'parseAs'
@@ -6186,6 +11465,29 @@ export function postApiV1MeAlertRules(client: HommikClient, options: PostApiV1Me
 }
 export type PostApiV1MeAlertRulesResponse = Awaited<ReturnType<typeof postApiV1MeAlertRules>>;
 
+export type PostApiV1MeAlertRulesV2Request = PostApiV1MeAlertRulesRequest;
+export function postApiV1MeAlertRulesV2(
+  client: HommikClient,
+  options: PostApiV1MeAlertRulesV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/me/alert-rules', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1MeAlertRulesV2',
+      method: 'post',
+      path: '/api/v1/me/alert-rules',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1MeAlertRulesV2Response = Awaited<ReturnType<typeof postApiV1MeAlertRulesV2>>;
+
 export type PostApiV1MeAlertsRequest = Omit<
   FetchOptions<operations['postApiV1MeAlerts']>,
   'parseAs'
@@ -6203,6 +11505,21 @@ export function postApiV1MeAlerts(client: HommikClient, options: PostApiV1MeAler
   );
 }
 export type PostApiV1MeAlertsResponse = Awaited<ReturnType<typeof postApiV1MeAlerts>>;
+
+export type PostApiV1MeAlertsV2Request = PostApiV1MeAlertsRequest;
+export function postApiV1MeAlertsV2(client: HommikClient, options: PostApiV1MeAlertsV2Request) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/me/alerts', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'postApiV1MeAlertsV2', method: 'post', path: '/api/v1/me/alerts', canonical: true },
+    options.signal,
+  );
+}
+export type PostApiV1MeAlertsV2Response = Awaited<ReturnType<typeof postApiV1MeAlertsV2>>;
 
 export type PostApiV1MeAutomationsRequest = Omit<
   FetchOptions<operations['postApiV1MeAutomations']>,
@@ -6224,6 +11541,29 @@ export function postApiV1MeAutomations(
   );
 }
 export type PostApiV1MeAutomationsResponse = Awaited<ReturnType<typeof postApiV1MeAutomations>>;
+
+export type PostApiV1MeAutomationsV2Request = PostApiV1MeAutomationsRequest;
+export function postApiV1MeAutomationsV2(
+  client: HommikClient,
+  options: PostApiV1MeAutomationsV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/me/automations', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1MeAutomationsV2',
+      method: 'post',
+      path: '/api/v1/me/automations',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1MeAutomationsV2Response = Awaited<ReturnType<typeof postApiV1MeAutomationsV2>>;
 
 export type PostApiV1MeAutomationsByIdOverrideRequest = Omit<
   FetchOptions<operations['postApiV1MeAutomationsByIdOverride']>,
@@ -6250,6 +11590,31 @@ export function postApiV1MeAutomationsByIdOverride(
 }
 export type PostApiV1MeAutomationsByIdOverrideResponse = Awaited<
   ReturnType<typeof postApiV1MeAutomationsByIdOverride>
+>;
+
+export type PostApiV1MeAutomationsByIdOverrideV2Request = PostApiV1MeAutomationsByIdOverrideRequest;
+export function postApiV1MeAutomationsByIdOverrideV2(
+  client: HommikClient,
+  options: PostApiV1MeAutomationsByIdOverrideV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/me/automations/{id}/override', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1MeAutomationsByIdOverrideV2',
+      method: 'post',
+      path: '/api/v1/me/automations/{id}/override',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1MeAutomationsByIdOverrideV2Response = Awaited<
+  ReturnType<typeof postApiV1MeAutomationsByIdOverrideV2>
 >;
 
 export type PostApiV1MeCalendarsConnectionsByIdEventsRequest = Omit<
@@ -6279,6 +11644,32 @@ export type PostApiV1MeCalendarsConnectionsByIdEventsResponse = Awaited<
   ReturnType<typeof postApiV1MeCalendarsConnectionsByIdEvents>
 >;
 
+export type PostApiV1MeCalendarsConnectionsByIdEventsV2Request =
+  PostApiV1MeCalendarsConnectionsByIdEventsRequest;
+export function postApiV1MeCalendarsConnectionsByIdEventsV2(
+  client: HommikClient,
+  options: PostApiV1MeCalendarsConnectionsByIdEventsV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/me/calendars/connections/{id}/events', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1MeCalendarsConnectionsByIdEventsV2',
+      method: 'post',
+      path: '/api/v1/me/calendars/connections/{id}/events',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1MeCalendarsConnectionsByIdEventsV2Response = Awaited<
+  ReturnType<typeof postApiV1MeCalendarsConnectionsByIdEventsV2>
+>;
+
 export type PostApiV1MeCalendarsIcsRequest = Omit<
   FetchOptions<operations['postApiV1MeCalendarsIcs']>,
   'parseAs'
@@ -6299,6 +11690,31 @@ export function postApiV1MeCalendarsIcs(
   );
 }
 export type PostApiV1MeCalendarsIcsResponse = Awaited<ReturnType<typeof postApiV1MeCalendarsIcs>>;
+
+export type PostApiV1MeCalendarsIcsV2Request = PostApiV1MeCalendarsIcsRequest;
+export function postApiV1MeCalendarsIcsV2(
+  client: HommikClient,
+  options: PostApiV1MeCalendarsIcsV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/me/calendars/ics', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1MeCalendarsIcsV2',
+      method: 'post',
+      path: '/api/v1/me/calendars/ics',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1MeCalendarsIcsV2Response = Awaited<
+  ReturnType<typeof postApiV1MeCalendarsIcsV2>
+>;
 
 export type PostApiV1MeCalendarsOauthByProviderCompleteRequest = Omit<
   FetchOptions<operations['postApiV1MeCalendarsOauthByProviderComplete']>,
@@ -6325,6 +11741,32 @@ export function postApiV1MeCalendarsOauthByProviderComplete(
 }
 export type PostApiV1MeCalendarsOauthByProviderCompleteResponse = Awaited<
   ReturnType<typeof postApiV1MeCalendarsOauthByProviderComplete>
+>;
+
+export type PostApiV1MeCalendarsOauthByProviderCompleteV2Request =
+  PostApiV1MeCalendarsOauthByProviderCompleteRequest;
+export function postApiV1MeCalendarsOauthByProviderCompleteV2(
+  client: HommikClient,
+  options: PostApiV1MeCalendarsOauthByProviderCompleteV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/me/calendars/oauth/{provider}/complete', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1MeCalendarsOauthByProviderCompleteV2',
+      method: 'post',
+      path: '/api/v1/me/calendars/oauth/{provider}/complete',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1MeCalendarsOauthByProviderCompleteV2Response = Awaited<
+  ReturnType<typeof postApiV1MeCalendarsOauthByProviderCompleteV2>
 >;
 
 export type PostApiV1MeCalendarsOauthByProviderStartRequest = Omit<
@@ -6354,6 +11796,32 @@ export type PostApiV1MeCalendarsOauthByProviderStartResponse = Awaited<
   ReturnType<typeof postApiV1MeCalendarsOauthByProviderStart>
 >;
 
+export type PostApiV1MeCalendarsOauthByProviderStartV2Request =
+  PostApiV1MeCalendarsOauthByProviderStartRequest;
+export function postApiV1MeCalendarsOauthByProviderStartV2(
+  client: HommikClient,
+  options: PostApiV1MeCalendarsOauthByProviderStartV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/me/calendars/oauth/{provider}/start', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1MeCalendarsOauthByProviderStartV2',
+      method: 'post',
+      path: '/api/v1/me/calendars/oauth/{provider}/start',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1MeCalendarsOauthByProviderStartV2Response = Awaited<
+  ReturnType<typeof postApiV1MeCalendarsOauthByProviderStartV2>
+>;
+
 export type PostApiV1MeDevicesByIdLogConsentsRequest = Omit<
   FetchOptions<operations['postApiV1MeDevicesByIdLogConsents']>,
   'parseAs'
@@ -6379,6 +11847,31 @@ export function postApiV1MeDevicesByIdLogConsents(
 }
 export type PostApiV1MeDevicesByIdLogConsentsResponse = Awaited<
   ReturnType<typeof postApiV1MeDevicesByIdLogConsents>
+>;
+
+export type PostApiV1MeDevicesByIdLogConsentsV2Request = PostApiV1MeDevicesByIdLogConsentsRequest;
+export function postApiV1MeDevicesByIdLogConsentsV2(
+  client: HommikClient,
+  options: PostApiV1MeDevicesByIdLogConsentsV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/me/devices/{id}/log-consents', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1MeDevicesByIdLogConsentsV2',
+      method: 'post',
+      path: '/api/v1/me/devices/{id}/log-consents',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1MeDevicesByIdLogConsentsV2Response = Awaited<
+  ReturnType<typeof postApiV1MeDevicesByIdLogConsentsV2>
 >;
 
 export type PostApiV1MeExperimentsByIdEventsRequest = Omit<
@@ -6408,6 +11901,31 @@ export type PostApiV1MeExperimentsByIdEventsResponse = Awaited<
   ReturnType<typeof postApiV1MeExperimentsByIdEvents>
 >;
 
+export type PostApiV1MeExperimentsByIdEventsV2Request = PostApiV1MeExperimentsByIdEventsRequest;
+export function postApiV1MeExperimentsByIdEventsV2(
+  client: HommikClient,
+  options: PostApiV1MeExperimentsByIdEventsV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/me/experiments/{id}/events', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1MeExperimentsByIdEventsV2',
+      method: 'post',
+      path: '/api/v1/me/experiments/{id}/events',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1MeExperimentsByIdEventsV2Response = Awaited<
+  ReturnType<typeof postApiV1MeExperimentsByIdEventsV2>
+>;
+
 export type PostApiV1MeFeedbackRequest = Omit<
   FetchOptions<operations['postApiV1MeFeedback']>,
   'parseAs'
@@ -6425,6 +11943,21 @@ export function postApiV1MeFeedback(client: HommikClient, options: PostApiV1MeFe
   );
 }
 export type PostApiV1MeFeedbackResponse = Awaited<ReturnType<typeof postApiV1MeFeedback>>;
+
+export type PostApiV1MeFeedbackV2Request = PostApiV1MeFeedbackRequest;
+export function postApiV1MeFeedbackV2(client: HommikClient, options: PostApiV1MeFeedbackV2Request) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/me/feedback', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'postApiV1MeFeedbackV2', method: 'post', path: '/api/v1/me/feedback', canonical: true },
+    options.signal,
+  );
+}
+export type PostApiV1MeFeedbackV2Response = Awaited<ReturnType<typeof postApiV1MeFeedbackV2>>;
 
 export type PostApiV1MeHistoryRequest = Omit<
   FetchOptions<operations['postApiV1MeHistory']>,
@@ -6470,6 +12003,31 @@ export type PostApiV1MeHouseholdInvitesAcceptResponse = Awaited<
   ReturnType<typeof postApiV1MeHouseholdInvitesAccept>
 >;
 
+export type PostApiV1MeHouseholdInvitesAcceptV2Request = PostApiV1MeHouseholdInvitesAcceptRequest;
+export function postApiV1MeHouseholdInvitesAcceptV2(
+  client: HommikClient,
+  options: PostApiV1MeHouseholdInvitesAcceptV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/me/household-invites/accept', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1MeHouseholdInvitesAcceptV2',
+      method: 'post',
+      path: '/api/v1/me/household-invites/accept',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1MeHouseholdInvitesAcceptV2Response = Awaited<
+  ReturnType<typeof postApiV1MeHouseholdInvitesAcceptV2>
+>;
+
 export type PostApiV1MeHouseholdsRequest = Omit<
   FetchOptions<operations['postApiV1MeHouseholds']>,
   'parseAs'
@@ -6487,6 +12045,29 @@ export function postApiV1MeHouseholds(client: HommikClient, options: PostApiV1Me
   );
 }
 export type PostApiV1MeHouseholdsResponse = Awaited<ReturnType<typeof postApiV1MeHouseholds>>;
+
+export type PostApiV1MeHouseholdsV2Request = PostApiV1MeHouseholdsRequest;
+export function postApiV1MeHouseholdsV2(
+  client: HommikClient,
+  options: PostApiV1MeHouseholdsV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/me/households', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1MeHouseholdsV2',
+      method: 'post',
+      path: '/api/v1/me/households',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1MeHouseholdsV2Response = Awaited<ReturnType<typeof postApiV1MeHouseholdsV2>>;
 
 export type PostApiV1MeIntegrationsHomeassistantServicesRequest = Omit<
   FetchOptions<operations['postApiV1MeIntegrationsHomeassistantServices']>,
@@ -6515,6 +12096,32 @@ export type PostApiV1MeIntegrationsHomeassistantServicesResponse = Awaited<
   ReturnType<typeof postApiV1MeIntegrationsHomeassistantServices>
 >;
 
+export type PostApiV1MeIntegrationsHomeassistantServicesV2Request =
+  PostApiV1MeIntegrationsHomeassistantServicesRequest;
+export function postApiV1MeIntegrationsHomeassistantServicesV2(
+  client: HommikClient,
+  options: PostApiV1MeIntegrationsHomeassistantServicesV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/me/integrations/homeassistant/services', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1MeIntegrationsHomeassistantServicesV2',
+      method: 'post',
+      path: '/api/v1/me/integrations/homeassistant/services',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1MeIntegrationsHomeassistantServicesV2Response = Awaited<
+  ReturnType<typeof postApiV1MeIntegrationsHomeassistantServicesV2>
+>;
+
 export type PostApiV1MeIntegrationsShellyRequest = Omit<
   FetchOptions<operations['postApiV1MeIntegrationsShelly']>,
   'parseAs'
@@ -6536,6 +12143,31 @@ export function postApiV1MeIntegrationsShelly(
 }
 export type PostApiV1MeIntegrationsShellyResponse = Awaited<
   ReturnType<typeof postApiV1MeIntegrationsShelly>
+>;
+
+export type PostApiV1MeIntegrationsShellyV2Request = PostApiV1MeIntegrationsShellyRequest;
+export function postApiV1MeIntegrationsShellyV2(
+  client: HommikClient,
+  options: PostApiV1MeIntegrationsShellyV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/me/integrations/shelly', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1MeIntegrationsShellyV2',
+      method: 'post',
+      path: '/api/v1/me/integrations/shelly',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1MeIntegrationsShellyV2Response = Awaited<
+  ReturnType<typeof postApiV1MeIntegrationsShellyV2>
 >;
 
 export type PostApiV1MeIntegrationsShellyByIdSwitchRequest = Omit<
@@ -6565,6 +12197,32 @@ export type PostApiV1MeIntegrationsShellyByIdSwitchResponse = Awaited<
   ReturnType<typeof postApiV1MeIntegrationsShellyByIdSwitch>
 >;
 
+export type PostApiV1MeIntegrationsShellyByIdSwitchV2Request =
+  PostApiV1MeIntegrationsShellyByIdSwitchRequest;
+export function postApiV1MeIntegrationsShellyByIdSwitchV2(
+  client: HommikClient,
+  options: PostApiV1MeIntegrationsShellyByIdSwitchV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/me/integrations/shelly/{id}/switch', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1MeIntegrationsShellyByIdSwitchV2',
+      method: 'post',
+      path: '/api/v1/me/integrations/shelly/{id}/switch',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1MeIntegrationsShellyByIdSwitchV2Response = Awaited<
+  ReturnType<typeof postApiV1MeIntegrationsShellyByIdSwitchV2>
+>;
+
 export type PostApiV1MeIntegrationsShellyDiscoverRequest = Omit<
   FetchOptions<operations['postApiV1MeIntegrationsShellyDiscover']>,
   'parseAs'
@@ -6592,6 +12250,32 @@ export type PostApiV1MeIntegrationsShellyDiscoverResponse = Awaited<
   ReturnType<typeof postApiV1MeIntegrationsShellyDiscover>
 >;
 
+export type PostApiV1MeIntegrationsShellyDiscoverV2Request =
+  PostApiV1MeIntegrationsShellyDiscoverRequest;
+export function postApiV1MeIntegrationsShellyDiscoverV2(
+  client: HommikClient,
+  options: PostApiV1MeIntegrationsShellyDiscoverV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/me/integrations/shelly/discover', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1MeIntegrationsShellyDiscoverV2',
+      method: 'post',
+      path: '/api/v1/me/integrations/shelly/discover',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1MeIntegrationsShellyDiscoverV2Response = Awaited<
+  ReturnType<typeof postApiV1MeIntegrationsShellyDiscoverV2>
+>;
+
 export type PostApiV1MeNewsFiltersRequest = Omit<
   FetchOptions<operations['postApiV1MeNewsFilters']>,
   'parseAs'
@@ -6612,6 +12296,29 @@ export function postApiV1MeNewsFilters(
   );
 }
 export type PostApiV1MeNewsFiltersResponse = Awaited<ReturnType<typeof postApiV1MeNewsFilters>>;
+
+export type PostApiV1MeNewsFiltersV2Request = PostApiV1MeNewsFiltersRequest;
+export function postApiV1MeNewsFiltersV2(
+  client: HommikClient,
+  options: PostApiV1MeNewsFiltersV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/me/news-filters', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1MeNewsFiltersV2',
+      method: 'post',
+      path: '/api/v1/me/news-filters',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1MeNewsFiltersV2Response = Awaited<ReturnType<typeof postApiV1MeNewsFiltersV2>>;
 
 export type PostApiV1MeNotificationsByIdReadRequest = Omit<
   FetchOptions<operations['postApiV1MeNotificationsByIdRead']>,
@@ -6640,6 +12347,31 @@ export type PostApiV1MeNotificationsByIdReadResponse = Awaited<
   ReturnType<typeof postApiV1MeNotificationsByIdRead>
 >;
 
+export type PostApiV1MeNotificationsByIdReadV2Request = PostApiV1MeNotificationsByIdReadRequest;
+export function postApiV1MeNotificationsByIdReadV2(
+  client: HommikClient,
+  options: PostApiV1MeNotificationsByIdReadV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/me/notifications/{id}/read', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1MeNotificationsByIdReadV2',
+      method: 'post',
+      path: '/api/v1/me/notifications/{id}/read',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1MeNotificationsByIdReadV2Response = Awaited<
+  ReturnType<typeof postApiV1MeNotificationsByIdReadV2>
+>;
+
 export type PostApiV1MeParcelsRequest = Omit<
   FetchOptions<operations['postApiV1MeParcels']>,
   'parseAs'
@@ -6658,6 +12390,21 @@ export function postApiV1MeParcels(client: HommikClient, options: PostApiV1MePar
 }
 export type PostApiV1MeParcelsResponse = Awaited<ReturnType<typeof postApiV1MeParcels>>;
 
+export type PostApiV1MeParcelsV2Request = PostApiV1MeParcelsRequest;
+export function postApiV1MeParcelsV2(client: HommikClient, options: PostApiV1MeParcelsV2Request) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/me/parcels', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'postApiV1MeParcelsV2', method: 'post', path: '/api/v1/me/parcels', canonical: true },
+    options.signal,
+  );
+}
+export type PostApiV1MeParcelsV2Response = Awaited<ReturnType<typeof postApiV1MeParcelsV2>>;
+
 export type PostApiV1MePortfolioRequest = Omit<
   FetchOptions<operations['postApiV1MePortfolio']>,
   'parseAs'
@@ -6675,6 +12422,24 @@ export function postApiV1MePortfolio(client: HommikClient, options: PostApiV1MeP
   );
 }
 export type PostApiV1MePortfolioResponse = Awaited<ReturnType<typeof postApiV1MePortfolio>>;
+
+export type PostApiV1MePortfolioV2Request = PostApiV1MePortfolioRequest;
+export function postApiV1MePortfolioV2(
+  client: HommikClient,
+  options: PostApiV1MePortfolioV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/me/portfolio', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'postApiV1MePortfolioV2', method: 'post', path: '/api/v1/me/portfolio', canonical: true },
+    options.signal,
+  );
+}
+export type PostApiV1MePortfolioV2Response = Awaited<ReturnType<typeof postApiV1MePortfolioV2>>;
 
 export type PostApiV1MePushSubscriptionsRequest = Omit<
   FetchOptions<operations['postApiV1MePushSubscriptions']>,
@@ -6697,6 +12462,31 @@ export function postApiV1MePushSubscriptions(
 }
 export type PostApiV1MePushSubscriptionsResponse = Awaited<
   ReturnType<typeof postApiV1MePushSubscriptions>
+>;
+
+export type PostApiV1MePushSubscriptionsV2Request = PostApiV1MePushSubscriptionsRequest;
+export function postApiV1MePushSubscriptionsV2(
+  client: HommikClient,
+  options: PostApiV1MePushSubscriptionsV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/me/push-subscriptions', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1MePushSubscriptionsV2',
+      method: 'post',
+      path: '/api/v1/me/push-subscriptions',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1MePushSubscriptionsV2Response = Awaited<
+  ReturnType<typeof postApiV1MePushSubscriptionsV2>
 >;
 
 export type PostApiV1MeSavedRequest = Omit<FetchOptions<operations['postApiV1MeSaved']>, 'parseAs'>;
@@ -6750,6 +12540,31 @@ export type PostApiV1NewsTranslationsResponse = Awaited<
   ReturnType<typeof postApiV1NewsTranslations>
 >;
 
+export type PostApiV1NewsTranslationsV2Request = PostApiV1NewsTranslationsRequest;
+export function postApiV1NewsTranslationsV2(
+  client: HommikClient,
+  options: PostApiV1NewsTranslationsV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/news/translations', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1NewsTranslationsV2',
+      method: 'post',
+      path: '/api/v1/news/translations',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1NewsTranslationsV2Response = Awaited<
+  ReturnType<typeof postApiV1NewsTranslationsV2>
+>;
+
 export type PostApiV1OnboardingCompleteRequest = Omit<
   FetchOptions<operations['postApiV1OnboardingComplete']>,
   'parseAs'
@@ -6771,6 +12586,31 @@ export function postApiV1OnboardingComplete(
 }
 export type PostApiV1OnboardingCompleteResponse = Awaited<
   ReturnType<typeof postApiV1OnboardingComplete>
+>;
+
+export type PostApiV1OnboardingCompleteV2Request = PostApiV1OnboardingCompleteRequest;
+export function postApiV1OnboardingCompleteV2(
+  client: HommikClient,
+  options: PostApiV1OnboardingCompleteV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/onboarding/complete', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1OnboardingCompleteV2',
+      method: 'post',
+      path: '/api/v1/onboarding/complete',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1OnboardingCompleteV2Response = Awaited<
+  ReturnType<typeof postApiV1OnboardingCompleteV2>
 >;
 
 export type PostApiV1OnboardingPreviewRequest = Omit<
@@ -6796,6 +12636,31 @@ export type PostApiV1OnboardingPreviewResponse = Awaited<
   ReturnType<typeof postApiV1OnboardingPreview>
 >;
 
+export type PostApiV1OnboardingPreviewV2Request = PostApiV1OnboardingPreviewRequest;
+export function postApiV1OnboardingPreviewV2(
+  client: HommikClient,
+  options: PostApiV1OnboardingPreviewV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/onboarding/preview', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1OnboardingPreviewV2',
+      method: 'post',
+      path: '/api/v1/onboarding/preview',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1OnboardingPreviewV2Response = Awaited<
+  ReturnType<typeof postApiV1OnboardingPreviewV2>
+>;
+
 export type PostApiV1OnboardingSkipRequest = Omit<
   FetchOptions<operations['postApiV1OnboardingSkip']>,
   'parseAs'
@@ -6816,6 +12681,31 @@ export function postApiV1OnboardingSkip(
   );
 }
 export type PostApiV1OnboardingSkipResponse = Awaited<ReturnType<typeof postApiV1OnboardingSkip>>;
+
+export type PostApiV1OnboardingSkipV2Request = PostApiV1OnboardingSkipRequest;
+export function postApiV1OnboardingSkipV2(
+  client: HommikClient,
+  options: PostApiV1OnboardingSkipV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/onboarding/skip', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1OnboardingSkipV2',
+      method: 'post',
+      path: '/api/v1/onboarding/skip',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1OnboardingSkipV2Response = Awaited<
+  ReturnType<typeof postApiV1OnboardingSkipV2>
+>;
 
 export type PutApiV1AdminCuratedStoriesByStoryIdRequest = Omit<
   FetchOptions<operations['putApiV1AdminCuratedStoriesByStoryId']>,
@@ -6842,6 +12732,32 @@ export function putApiV1AdminCuratedStoriesByStoryId(
 }
 export type PutApiV1AdminCuratedStoriesByStoryIdResponse = Awaited<
   ReturnType<typeof putApiV1AdminCuratedStoriesByStoryId>
+>;
+
+export type PutApiV1AdminCuratedStoriesByStoryIdV2Request =
+  PutApiV1AdminCuratedStoriesByStoryIdRequest;
+export function putApiV1AdminCuratedStoriesByStoryIdV2(
+  client: HommikClient,
+  options: PutApiV1AdminCuratedStoriesByStoryIdV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.PUT('/api/v1/admin/curated-stories/{storyId}', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'putApiV1AdminCuratedStoriesByStoryIdV2',
+      method: 'put',
+      path: '/api/v1/admin/curated-stories/{storyId}',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PutApiV1AdminCuratedStoriesByStoryIdV2Response = Awaited<
+  ReturnType<typeof putApiV1AdminCuratedStoriesByStoryIdV2>
 >;
 
 export type PutApiV1AdminFeatureFlagsByIdRequest = Omit<
@@ -6871,6 +12787,31 @@ export type PutApiV1AdminFeatureFlagsByIdResponse = Awaited<
   ReturnType<typeof putApiV1AdminFeatureFlagsById>
 >;
 
+export type PutApiV1AdminFeatureFlagsByIdV2Request = PutApiV1AdminFeatureFlagsByIdRequest;
+export function putApiV1AdminFeatureFlagsByIdV2(
+  client: HommikClient,
+  options: PutApiV1AdminFeatureFlagsByIdV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.PUT('/api/v1/admin/feature-flags/{id}', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'putApiV1AdminFeatureFlagsByIdV2',
+      method: 'put',
+      path: '/api/v1/admin/feature-flags/{id}',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PutApiV1AdminFeatureFlagsByIdV2Response = Awaited<
+  ReturnType<typeof putApiV1AdminFeatureFlagsByIdV2>
+>;
+
 export type PutApiV1AdminFeedbackByIdLabelRequest = Omit<
   FetchOptions<operations['putApiV1AdminFeedbackByIdLabel']>,
   'parseAs'
@@ -6896,6 +12837,31 @@ export function putApiV1AdminFeedbackByIdLabel(
 }
 export type PutApiV1AdminFeedbackByIdLabelResponse = Awaited<
   ReturnType<typeof putApiV1AdminFeedbackByIdLabel>
+>;
+
+export type PutApiV1AdminFeedbackByIdLabelV2Request = PutApiV1AdminFeedbackByIdLabelRequest;
+export function putApiV1AdminFeedbackByIdLabelV2(
+  client: HommikClient,
+  options: PutApiV1AdminFeedbackByIdLabelV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.PUT('/api/v1/admin/feedback/{id}/label', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'putApiV1AdminFeedbackByIdLabelV2',
+      method: 'put',
+      path: '/api/v1/admin/feedback/{id}/label',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PutApiV1AdminFeedbackByIdLabelV2Response = Awaited<
+  ReturnType<typeof putApiV1AdminFeedbackByIdLabelV2>
 >;
 
 export type PutApiV1DevicesByIdDisplaySettingsRequest = Omit<
@@ -6925,6 +12891,31 @@ export type PutApiV1DevicesByIdDisplaySettingsResponse = Awaited<
   ReturnType<typeof putApiV1DevicesByIdDisplaySettings>
 >;
 
+export type PutApiV1DevicesByIdDisplaySettingsV2Request = PutApiV1DevicesByIdDisplaySettingsRequest;
+export function putApiV1DevicesByIdDisplaySettingsV2(
+  client: HommikClient,
+  options: PutApiV1DevicesByIdDisplaySettingsV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.PUT('/api/v1/devices/{id}/display-settings', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'putApiV1DevicesByIdDisplaySettingsV2',
+      method: 'put',
+      path: '/api/v1/devices/{id}/display-settings',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PutApiV1DevicesByIdDisplaySettingsV2Response = Awaited<
+  ReturnType<typeof putApiV1DevicesByIdDisplaySettingsV2>
+>;
+
 export type PutApiV1HouseholdsByIdDevicesByDeviceIdRequest = Omit<
   FetchOptions<operations['putApiV1HouseholdsByIdDevicesByDeviceId']>,
   'parseAs'
@@ -6952,6 +12943,32 @@ export type PutApiV1HouseholdsByIdDevicesByDeviceIdResponse = Awaited<
   ReturnType<typeof putApiV1HouseholdsByIdDevicesByDeviceId>
 >;
 
+export type PutApiV1HouseholdsByIdDevicesByDeviceIdV2Request =
+  PutApiV1HouseholdsByIdDevicesByDeviceIdRequest;
+export function putApiV1HouseholdsByIdDevicesByDeviceIdV2(
+  client: HommikClient,
+  options: PutApiV1HouseholdsByIdDevicesByDeviceIdV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.PUT('/api/v1/households/{id}/devices/{deviceId}', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'putApiV1HouseholdsByIdDevicesByDeviceIdV2',
+      method: 'put',
+      path: '/api/v1/households/{id}/devices/{deviceId}',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PutApiV1HouseholdsByIdDevicesByDeviceIdV2Response = Awaited<
+  ReturnType<typeof putApiV1HouseholdsByIdDevicesByDeviceIdV2>
+>;
+
 export type PutApiV1MeAlertRulesRequest = Omit<
   FetchOptions<operations['putApiV1MeAlertRules']>,
   'parseAs'
@@ -6969,6 +12986,29 @@ export function putApiV1MeAlertRules(client: HommikClient, options: PutApiV1MeAl
   );
 }
 export type PutApiV1MeAlertRulesResponse = Awaited<ReturnType<typeof putApiV1MeAlertRules>>;
+
+export type PutApiV1MeAlertRulesV2Request = PutApiV1MeAlertRulesRequest;
+export function putApiV1MeAlertRulesV2(
+  client: HommikClient,
+  options: PutApiV1MeAlertRulesV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.PUT('/api/v1/me/alert-rules', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'putApiV1MeAlertRulesV2',
+      method: 'put',
+      path: '/api/v1/me/alert-rules',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PutApiV1MeAlertRulesV2Response = Awaited<ReturnType<typeof putApiV1MeAlertRulesV2>>;
 
 export type PutApiV1MeAlertRulesByIdRequest = Omit<
   FetchOptions<operations['putApiV1MeAlertRulesById']>,
@@ -6990,6 +13030,31 @@ export function putApiV1MeAlertRulesById(
   );
 }
 export type PutApiV1MeAlertRulesByIdResponse = Awaited<ReturnType<typeof putApiV1MeAlertRulesById>>;
+
+export type PutApiV1MeAlertRulesByIdV2Request = PutApiV1MeAlertRulesByIdRequest;
+export function putApiV1MeAlertRulesByIdV2(
+  client: HommikClient,
+  options: PutApiV1MeAlertRulesByIdV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.PUT('/api/v1/me/alert-rules/{id}', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'putApiV1MeAlertRulesByIdV2',
+      method: 'put',
+      path: '/api/v1/me/alert-rules/{id}',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PutApiV1MeAlertRulesByIdV2Response = Awaited<
+  ReturnType<typeof putApiV1MeAlertRulesByIdV2>
+>;
 
 export type PutApiV1MeAnalyticsSettingsRequest = Omit<
   FetchOptions<operations['putApiV1MeAnalyticsSettings']>,
@@ -7014,6 +13079,31 @@ export type PutApiV1MeAnalyticsSettingsResponse = Awaited<
   ReturnType<typeof putApiV1MeAnalyticsSettings>
 >;
 
+export type PutApiV1MeAnalyticsSettingsV2Request = PutApiV1MeAnalyticsSettingsRequest;
+export function putApiV1MeAnalyticsSettingsV2(
+  client: HommikClient,
+  options: PutApiV1MeAnalyticsSettingsV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.PUT('/api/v1/me/analytics-settings', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'putApiV1MeAnalyticsSettingsV2',
+      method: 'put',
+      path: '/api/v1/me/analytics-settings',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PutApiV1MeAnalyticsSettingsV2Response = Awaited<
+  ReturnType<typeof putApiV1MeAnalyticsSettingsV2>
+>;
+
 export type PutApiV1MeEmailSettingsRequest = Omit<
   FetchOptions<operations['putApiV1MeEmailSettings']>,
   'parseAs'
@@ -7034,6 +13124,31 @@ export function putApiV1MeEmailSettings(
   );
 }
 export type PutApiV1MeEmailSettingsResponse = Awaited<ReturnType<typeof putApiV1MeEmailSettings>>;
+
+export type PutApiV1MeEmailSettingsV2Request = PutApiV1MeEmailSettingsRequest;
+export function putApiV1MeEmailSettingsV2(
+  client: HommikClient,
+  options: PutApiV1MeEmailSettingsV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.PUT('/api/v1/me/email-settings', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'putApiV1MeEmailSettingsV2',
+      method: 'put',
+      path: '/api/v1/me/email-settings',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PutApiV1MeEmailSettingsV2Response = Awaited<
+  ReturnType<typeof putApiV1MeEmailSettingsV2>
+>;
 
 export type PutApiV1MeEnergySettingsRequest = Omit<
   FetchOptions<operations['putApiV1MeEnergySettings']>,
@@ -7056,6 +13171,31 @@ export function putApiV1MeEnergySettings(
 }
 export type PutApiV1MeEnergySettingsResponse = Awaited<ReturnType<typeof putApiV1MeEnergySettings>>;
 
+export type PutApiV1MeEnergySettingsV2Request = PutApiV1MeEnergySettingsRequest;
+export function putApiV1MeEnergySettingsV2(
+  client: HommikClient,
+  options: PutApiV1MeEnergySettingsV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.PUT('/api/v1/me/energy-settings', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'putApiV1MeEnergySettingsV2',
+      method: 'put',
+      path: '/api/v1/me/energy-settings',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PutApiV1MeEnergySettingsV2Response = Awaited<
+  ReturnType<typeof putApiV1MeEnergySettingsV2>
+>;
+
 export type PutApiV1MeForecastSettingsRequest = Omit<
   FetchOptions<operations['putApiV1MeForecastSettings']>,
   'parseAs'
@@ -7077,6 +13217,31 @@ export function putApiV1MeForecastSettings(
 }
 export type PutApiV1MeForecastSettingsResponse = Awaited<
   ReturnType<typeof putApiV1MeForecastSettings>
+>;
+
+export type PutApiV1MeForecastSettingsV2Request = PutApiV1MeForecastSettingsRequest;
+export function putApiV1MeForecastSettingsV2(
+  client: HommikClient,
+  options: PutApiV1MeForecastSettingsV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.PUT('/api/v1/me/forecast-settings', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'putApiV1MeForecastSettingsV2',
+      method: 'put',
+      path: '/api/v1/me/forecast-settings',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PutApiV1MeForecastSettingsV2Response = Awaited<
+  ReturnType<typeof putApiV1MeForecastSettingsV2>
 >;
 
 export type PutApiV1MeIntegrationsHomeassistantRequest = Omit<
@@ -7106,6 +13271,32 @@ export type PutApiV1MeIntegrationsHomeassistantResponse = Awaited<
   ReturnType<typeof putApiV1MeIntegrationsHomeassistant>
 >;
 
+export type PutApiV1MeIntegrationsHomeassistantV2Request =
+  PutApiV1MeIntegrationsHomeassistantRequest;
+export function putApiV1MeIntegrationsHomeassistantV2(
+  client: HommikClient,
+  options: PutApiV1MeIntegrationsHomeassistantV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.PUT('/api/v1/me/integrations/homeassistant', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'putApiV1MeIntegrationsHomeassistantV2',
+      method: 'put',
+      path: '/api/v1/me/integrations/homeassistant',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PutApiV1MeIntegrationsHomeassistantV2Response = Awaited<
+  ReturnType<typeof putApiV1MeIntegrationsHomeassistantV2>
+>;
+
 export type PutApiV1MePortfolioByIdRequest = Omit<
   FetchOptions<operations['putApiV1MePortfolioById']>,
   'parseAs'
@@ -7127,6 +13318,31 @@ export function putApiV1MePortfolioById(
 }
 export type PutApiV1MePortfolioByIdResponse = Awaited<ReturnType<typeof putApiV1MePortfolioById>>;
 
+export type PutApiV1MePortfolioByIdV2Request = PutApiV1MePortfolioByIdRequest;
+export function putApiV1MePortfolioByIdV2(
+  client: HommikClient,
+  options: PutApiV1MePortfolioByIdV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.PUT('/api/v1/me/portfolio/{id}', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'putApiV1MePortfolioByIdV2',
+      method: 'put',
+      path: '/api/v1/me/portfolio/{id}',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PutApiV1MePortfolioByIdV2Response = Awaited<
+  ReturnType<typeof putApiV1MePortfolioByIdV2>
+>;
+
 export type PutApiV1MePreferencesRequest = Omit<
   FetchOptions<operations['putApiV1MePreferences']>,
   'parseAs'
@@ -7144,6 +13360,29 @@ export function putApiV1MePreferences(client: HommikClient, options: PutApiV1MeP
   );
 }
 export type PutApiV1MePreferencesResponse = Awaited<ReturnType<typeof putApiV1MePreferences>>;
+
+export type PutApiV1MePreferencesV2Request = PutApiV1MePreferencesRequest;
+export function putApiV1MePreferencesV2(
+  client: HommikClient,
+  options: PutApiV1MePreferencesV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.PUT('/api/v1/me/preferences', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'putApiV1MePreferencesV2',
+      method: 'put',
+      path: '/api/v1/me/preferences',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PutApiV1MePreferencesV2Response = Awaited<ReturnType<typeof putApiV1MePreferencesV2>>;
 
 export type PutApiV1MePushSettingsRequest = Omit<
   FetchOptions<operations['putApiV1MePushSettings']>,
@@ -7165,6 +13404,29 @@ export function putApiV1MePushSettings(
   );
 }
 export type PutApiV1MePushSettingsResponse = Awaited<ReturnType<typeof putApiV1MePushSettings>>;
+
+export type PutApiV1MePushSettingsV2Request = PutApiV1MePushSettingsRequest;
+export function putApiV1MePushSettingsV2(
+  client: HommikClient,
+  options: PutApiV1MePushSettingsV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.PUT('/api/v1/me/push-settings', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'putApiV1MePushSettingsV2',
+      method: 'put',
+      path: '/api/v1/me/push-settings',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PutApiV1MePushSettingsV2Response = Awaited<ReturnType<typeof putApiV1MePushSettingsV2>>;
 
 export type PutApiV1OnboardingStepsByStepIdRequest = Omit<
   FetchOptions<operations['putApiV1OnboardingStepsByStepId']>,
@@ -7191,4 +13453,29 @@ export function putApiV1OnboardingStepsByStepId(
 }
 export type PutApiV1OnboardingStepsByStepIdResponse = Awaited<
   ReturnType<typeof putApiV1OnboardingStepsByStepId>
+>;
+
+export type PutApiV1OnboardingStepsByStepIdV2Request = PutApiV1OnboardingStepsByStepIdRequest;
+export function putApiV1OnboardingStepsByStepIdV2(
+  client: HommikClient,
+  options: PutApiV1OnboardingStepsByStepIdV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.PUT('/api/v1/onboarding/steps/{stepId}', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'putApiV1OnboardingStepsByStepIdV2',
+      method: 'put',
+      path: '/api/v1/onboarding/steps/{stepId}',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PutApiV1OnboardingStepsByStepIdV2Response = Awaited<
+  ReturnType<typeof putApiV1OnboardingStepsByStepIdV2>
 >;

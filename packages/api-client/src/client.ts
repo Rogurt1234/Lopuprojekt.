@@ -1,5 +1,5 @@
 import createFetchClient, { type Client } from 'openapi-fetch';
-import type { paths } from './schema.generated.js';
+import type { paths, components } from './schema.generated.js';
 
 export class HommikApiError extends Error {
   constructor(
@@ -8,6 +8,7 @@ export class HommikApiError extends Error {
     public readonly status = 0,
     public readonly retryAfter?: number,
     public readonly requestId?: string,
+    public readonly details?: components['schemas']['CanonicalError']['error']['details'],
   ) {
     super(message);
     this.name = 'HommikApiError';
@@ -20,6 +21,7 @@ export type Operation = {
   method: string;
   path: string;
   stream?: boolean;
+  canonical?: boolean;
 };
 export type ClientOptions = {
   baseUrl?: string;
@@ -46,6 +48,13 @@ function failure(response: Response, body: unknown) {
       ? error.retryAfter
       : retryAfter(response),
     response.headers.get('x-request-id') ?? undefined,
+    Array.isArray(error?.details)
+      ? error.details.flatMap((item: unknown) =>
+          record(item) && typeof item.path === 'string' && typeof item.code === 'string'
+            ? [{ path: item.path, code: item.code }]
+            : [],
+        )
+      : undefined,
   );
 }
 function stable(value: unknown, references: WeakMap<object, string>): string {
@@ -85,21 +94,37 @@ export class HommikClient {
   private readonly references = new WeakMap<object, string>();
   private rejected = false;
   private principal: string | null | undefined;
-  private transport: Client<paths>;
+  private transport: Client<paths, 'application/json'>;
+  private canonicalTransport: Client<paths, 'application/vnd.hommik.v2+json'>;
   constructor(private readonly options: ClientOptions = {}) {
     this.baseUrl = (options.baseUrl ?? '').replace(/\/$/, '');
-    this.transport = this.makeTransport(options.headers);
+    this.transport = this.makeTransport('application/json', options.headers);
+    this.canonicalTransport = this.makeTransport('application/vnd.hommik.v2+json', options.headers);
   }
-  private makeTransport(headers?: HeadersInit) {
-    return createFetchClient<paths>({
+  private makeTransport<Media extends 'application/json' | 'application/vnd.hommik.v2+json'>(
+    media: Media,
+    headers?: HeadersInit,
+  ) {
+    const transport = createFetchClient<paths, Media>({
       baseUrl: this.baseUrl,
       credentials: 'include',
       headers: new Headers(headers),
       fetch: this.options.fetch,
     });
+    transport.use({
+      onRequest({ request }) {
+        if (new URL(request.url).pathname !== '/api/v1/stream')
+          request.headers.set('Accept', media);
+        return request;
+      },
+    });
+    return transport;
   }
   get raw() {
     return this.transport;
+  }
+  get rawCanonical() {
+    return this.canonicalTransport;
   }
   getSnapshot = () => this.id + ':' + this.revision;
   subscribe = (listener: () => void) => {
@@ -109,7 +134,8 @@ export class HommikClient {
     };
   };
   changeAuthentication(headers?: HeadersInit) {
-    this.transport = this.makeTransport(headers);
+    this.transport = this.makeTransport('application/json', headers);
+    this.canonicalTransport = this.makeTransport('application/vnd.hommik.v2+json', headers);
     this.rotateScope();
   }
   rotateScope(rejected = false) {
@@ -197,7 +223,8 @@ export class HommikClient {
       if (result.response.status === 401 && !boundary && !this.rejected) this.rotateScope(true);
       throw failure(result.response, result.error);
     }
-    const user = record(result.data) && record(result.data.user) ? result.data.user : undefined;
+    const payload = operation.canonical && record(result.data) ? result.data.data : result.data;
+    const user = record(payload) && record(payload.user) ? payload.user : undefined;
     const principal = typeof user?.id === 'string' ? user.id : undefined;
     if (boundary) {
       this.rotateScope();

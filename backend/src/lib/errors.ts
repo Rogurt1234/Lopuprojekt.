@@ -6,6 +6,7 @@ import { trackError } from '../services/error-tracking.js';
 import { requestContext } from './request-context.js';
 import { UpstreamError } from './http.js';
 import { CircuitOpen } from './circuit.js';
+import { wantsCanonical } from '../api/conventions/representation.js';
 
 export class AppError extends Error {
   constructor(
@@ -33,6 +34,14 @@ export const errorHandler: ErrorRequestHandler = (error: unknown, req, res, _nex
     res.status(400).json({
       error: {
         code: 'VALIDATION_ERROR',
+        ...(wantsCanonical(req)
+          ? {
+              details: error.issues.map((issue) => ({
+                path: issue.path.join('.') || 'input',
+                code: issue.code,
+              })),
+            }
+          : {}),
         message: error.issues
           .map((issue) => `${issue.path.join('.') || 'input'}: ${issue.message}`)
           .join('; '),

@@ -1,0 +1,40 @@
+import { z } from 'zod';
+import type { Endpoint } from '../schemas.js';
+import { CANONICAL_JSON, canonicalModel, supportsCanonical } from './representation.js';
+import fixture from '../../mocks/data/v27.json' with { type: 'json' };
+type Media = { schema: unknown; example?: unknown };
+type Operation = {
+  responses: Record<string, { content?: Record<string, Media>; headers?: Record<string, unknown> }>;
+};
+export const canonicalExamples: Record<string, unknown> = fixture.responses;
+export function annotateCanonicalOpenApi(
+  paths: Record<string, Record<string, unknown>>,
+  endpoints: Endpoint[],
+) {
+  for (const endpoint of endpoints) {
+    if (endpoint.path === '/health') continue;
+    const path = '/api/v1' + endpoint.path.replace(/:([A-Za-z][A-Za-z0-9_]*)/g, '{$1}'),
+      operation = paths[path]?.[endpoint.method] as Operation | undefined;
+    if (!operation) continue;
+    const response = operation.responses[String(endpoint.status ?? 200)];
+    if (supportsCanonical(endpoint) && response?.content?.['application/json']) {
+      response.content[CANONICAL_JSON] = {
+        schema: z.toJSONSchema(canonicalModel(endpoint).schema, { target: 'draft-2020-12' }),
+        example: canonicalExamples[endpoint.method.toUpperCase() + ' ' + endpoint.path],
+      };
+      response.headers = {
+        ...response.headers,
+        Vary: { schema: { type: 'string' }, example: 'Accept' },
+      };
+    }
+    for (const [status, error] of Object.entries(operation.responses)) {
+      if (Number(status) < 400 || (status !== 'default' && !/^\d{3}$/.test(status))) continue;
+      const legacy = error.content?.['application/json'];
+      if (legacy)
+        error.content![CANONICAL_JSON] = {
+          schema: { $ref: '#/components/schemas/CanonicalError' },
+          example: legacy.example,
+        };
+    }
+  }
+}

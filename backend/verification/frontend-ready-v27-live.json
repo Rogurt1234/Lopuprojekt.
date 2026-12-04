@@ -1,0 +1,47 @@
+{
+  "checkedAt": "2026-12-04T13:57:22.543Z",
+  "records": [
+    {
+      "path": "/health",
+      "accept": "application/json",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "durationMs": 226,
+      "mode": "real",
+      "jobsEnabled": true,
+      "database": "ok",
+      "ready": true
+    },
+    {
+      "path": "/api/v1/cities",
+      "accept": "application/json",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "durationMs": 19,
+      "count": 15,
+      "hasEnvelope": false
+    },
+    {
+      "path": "/api/v1/cities",
+      "accept": "application/vnd.hommik.v2+json",
+      "status": 200,
+      "contentType": "application/vnd.hommik.v2+json; charset=utf-8",
+      "durationMs": 15,
+      "count": 15,
+      "stale": false,
+      "sourceType": "derived",
+      "hasEnvelope": true
+    },
+    {
+      "path": "/api/v1/news?limit=2",
+      "accept": "application/vnd.hommik.v2+json",
+      "status": 200,
+      "contentType": "application/vnd.hommik.v2+json; charset=utf-8",
+      "durationMs": 27,
+      "count": 2,
+      "stale": true,
+      "sourceType": "derived",
+      "hasEnvelope": true
+    }
+  ]
+}

@@ -1,4 +1,6 @@
-# Hommik v26 frontend work
+# Hommik v27 frontend work
+
+Canonical API migration is in progress. Existing generated hooks retain their current response DTOs. New V2-suffixed functions/hooks opt into the Resource envelope and explicit money/currency/VAT units; use slot.final.amount for canonical all-in electricity. Request bodies still use the documented application/json inputs. Do not mix the two response shapes. Cursor normalization, aggregate statuses, six-language presentation and capabilities follow before the final frontend handoff. No owner UI files have been edited for this migration.
 
 ## API contract tooling — frontend readiness, P0
 

@@ -75,10 +75,14 @@ it('provides an example for every response media type and preserves operational 
     responses: Record<
       string,
       {
-        content: { 'application/json': { example: { database: string } } };
+        content: { 'application/json': { example: { database: string }; schema?: unknown } };
       }
     >;
   };
   expect(health.responses['200']!.content['application/json'].example.database).toBe('ok');
   expect(health.responses['503']!.content['application/json'].example.database).toBe('error');
+  const apiHealth = document.paths['/api/v1/health']!.get as typeof health;
+  expect(apiHealth.responses['503']!.content['application/json'].schema).toEqual(
+    health.responses['503']!.content['application/json'].schema,
+  );
 });

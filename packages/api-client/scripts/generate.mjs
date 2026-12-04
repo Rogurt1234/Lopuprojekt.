@@ -64,6 +64,18 @@ for (const { path, method, operation } of routes) {
   } else if (!stream) {
     hooks += `\nexport function use${name}(options?: Omit<UseMutationOptions<api.${name}Response, HommikApiError, api.${name}Request>, 'mutationFn' | 'mutationKey'>) {\nconst client = useHommikClient(), cache = useQueryClient();\nreturn useMutation({ retry: false, gcTime: 0, ...options, mutationKey: [client.id, client.getSnapshot(), ${JSON.stringify(id)}], mutationFn: request => api.${id}(client, request), onSuccess: (...args) => { void cache.invalidateQueries({ queryKey: [client.id] }); return options?.onSuccess?.(...args); } });\n}\n`;
   } else hooks += `\nexport { useStream as use${name} } from './react-stream.js';\n`;
+  const canonical = Boolean(content['application/vnd.hommik.v2+json']);
+  if (canonical) {
+    const canonicalName = name + 'V2',
+      canonicalId = id + 'V2',
+      canonicalDescriptor = JSON.stringify({ id: canonicalId, method, path, canonical: true });
+    functions += `\nexport type ${canonicalName}Request = ${name}Request;\nexport function ${canonicalId}(client: HommikClient, options: ${canonicalName}Request${required ? '' : ' = {}'}) {\nreturn client.execute(signal => client.rawCanonical.${method.toUpperCase()}(${JSON.stringify(path)}, { ...options, signal: requestSignal(signal, options.signal), parseAs: 'json' }), ${canonicalDescriptor}, options.signal);\n}\nexport type ${canonicalName}Response = Awaited<ReturnType<typeof ${canonicalId}>>;\n`;
+    if (method === 'get') {
+      hooks += `\nexport function use${canonicalName}<Selected = api.${canonicalName}Response>(request: api.${canonicalName}Request | typeof skipToken${required ? '' : ' = {}'}, options?: Omit<UseQueryOptions<api.${canonicalName}Response, HommikApiError, Selected>, 'queryFn' | 'queryKey'>) {\nconst client = useHommikClient();\nreturn useQuery({ ...queryPolicy(${JSON.stringify(path)}), retry: queryRetry, retryDelay: queryRetryDelay, refetchIntervalInBackground: false, ...options, queryKey: client.queryKey(${JSON.stringify(canonicalId)}, request === skipToken ? 'disabled' : request), queryFn: request === skipToken ? skipToken : ({ signal }) => api.${canonicalId}(client, { ...request, signal: requestSignal(signal, request.signal) }), meta: { hommik: true, path: ${JSON.stringify(path)}, operationId: ${JSON.stringify(canonicalId)} } });\n}\n`;
+    } else {
+      hooks += `\nexport function use${canonicalName}(options?: Omit<UseMutationOptions<api.${canonicalName}Response, HommikApiError, api.${canonicalName}Request>, 'mutationFn' | 'mutationKey'>) {\nconst client = useHommikClient(), cache = useQueryClient();\nreturn useMutation({ retry: false, gcTime: 0, ...options, mutationKey: [client.id, client.getSnapshot(), ${JSON.stringify(canonicalId)}], mutationFn: request => api.${canonicalId}(client, request), onSuccess: (...args) => { void cache.invalidateQueries({ queryKey: [client.id] }); return options?.onSuccess?.(...args); } });\n}\n`;
+    }
+  }
   manifest.operations.push({
     id,
     method,
@@ -77,6 +89,7 @@ for (const { path, method, operation } of routes) {
           ? 'redirect'
           : (type ?? 'empty'),
     hook: 'use' + name,
+    ...(canonical ? { canonicalHook: 'use' + name + 'V2' } : {}),
   });
 }
 const aliases = {
@@ -97,6 +110,8 @@ const aliases = {
 for (const [alias, id] of Object.entries(aliases)) {
   if (!seen.has(id)) throw Error('Unknown hook alias: ' + id);
   hooks += `\nexport const use${alias} = use${id[0].toUpperCase() + id.slice(1)};\n`;
+  if (manifest.operations.find((operation) => operation.id === id)?.canonicalHook)
+    hooks += `export const use${alias}V2 = use${id[0].toUpperCase() + id.slice(1)}V2;\n`;
 }
 // Download examples are HTTP resources, not schema dependencies. Keep generation offline.
 const typeDocument = structuredClone(document);

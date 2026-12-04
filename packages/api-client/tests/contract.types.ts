@@ -8,6 +8,7 @@ import {
   type PostApiV1AuthLogoutResponse,
   type GetApiV1ElectricityResponse,
   type GetApiV1NewsResponse,
+  type GetApiV1ElectricityV2Response,
 } from '../src/operations.generated.js';
 import type { HommikClient } from '../src/client.js';
 import type { HommikStream, StreamEvents } from '../src/stream.js';
@@ -17,6 +18,17 @@ expectTypeOf<
   GetApiV1ElectricityResponse['prices'][number]['finalCentsKwh']
 >().toEqualTypeOf<number>();
 expectTypeOf<PostApiV1AuthLogoutResponse>().toEqualTypeOf<undefined>();
+expectTypeOf<
+  GetApiV1ElectricityV2Response['data']['prices'][number]['final']['amount']
+>().toEqualTypeOf<number>();
+expectTypeOf<
+  GetApiV1ElectricityV2Response['data']['prices'][number]['final']['unit']
+>().toEqualTypeOf<'c/kWh'>();
+expectTypeOf<
+  GetApiV1ElectricityV2Response['data']['prices'][number]['final']['incVat']
+>().toEqualTypeOf<true>();
+// @ts-expect-error Canonical electricity aliases are removed rather than silently changing their unit.
+declare const oldSpot: GetApiV1ElectricityV2Response['data']['prices'][number]['priceEurMwh'];
 getApiV1News(client, { params: { query: { sort: 'top', limit: 20 } } });
 getApiV1Weather(client, { params: { query: { city: 'tallinn' } } });
 postApiV1AuthLogout(client);

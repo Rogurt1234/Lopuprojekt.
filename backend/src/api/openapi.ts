@@ -2,6 +2,8 @@ import { z } from 'zod';
 import type { Endpoint } from './schemas.js';
 import { openApiResponseSchema, streamComponentName } from './documentation-types.js';
 import { annotateOpenApiExamples, openApiStreamCatalog } from './openapi-examples.js';
+import { annotateCanonicalOpenApi } from './conventions/openapi.js';
+import { canonicalErrorSchema } from './conventions/representation.js';
 const jsonSchema = (schema: z.ZodType) => z.toJSONSchema(schema, { target: 'draft-2020-12' });
 export function createOpenApiDocument(
   endpoints: Endpoint[],
@@ -152,6 +154,13 @@ export function createOpenApiDocument(
       operation.responses['204'] = { description: 'Tracking disabled; nothing recorded' };
   }
   const healthContent = { 'application/json': { schema: jsonSchema(healthSchema) } };
+  if (paths['/api/v1/health']?.get) {
+    const operation = paths['/api/v1/health'].get as { responses: Record<string, unknown> };
+    operation.responses['503'] = {
+      description: 'Database unavailable',
+      content: structuredClone(healthContent),
+    };
+  }
   paths['/health'] = {
     get: {
       summary: 'Database, upstream and job health',
@@ -242,13 +251,15 @@ export function createOpenApiDocument(
     },
   };
   annotateOpenApiExamples(paths, endpoints);
+  annotateCanonicalOpenApi(paths, endpoints);
   return {
     openapi: '3.1.0',
-    info: { title: 'Hommik API', version: '26.0.0' },
+    info: { title: 'Hommik API', version: '27.0.0' },
     servers: [{ url: '/' }],
     components: {
       schemas: {
         Error: jsonSchema(errorResponseSchema),
+        CanonicalError: jsonSchema(canonicalErrorSchema),
         OpenApiDocument: jsonSchema(openApiResponseSchema),
         ...Object.fromEntries(
           Object.entries(streamSchemas).map(([name, schema]) => [

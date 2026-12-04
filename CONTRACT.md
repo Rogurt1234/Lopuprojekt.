@@ -6,6 +6,29 @@ This increment specifies the isolated demo seed and its read-only preview API.
 The seed and preview runtime implement this contract-first specification.
 Scenario/time controls remain preparation drafts and are not enabled.
 
+### Bounded device-feed reads (specified before implementation)
+
+`GET /devices/:id/feed` retains its existing native/canonical shapes and request
+deadline. Cold thumbnail preparation has one 150 ms wait budget for the selected
+news batch; existing media concurrency/timeout rules remain. A missing thumbnail
+stays null while its real-image cache may warm. Optional scene providers have
+an independent 2.5 s wait budget. A failed/timed-out scene is omitted and the feed
+is stale; other available real scenes still return. No fixture or invented scene
+replaces a failed provider. Late results cannot mutate the returned/saved plan.
+
+Partial or image-pending plans expire from the server cache after at most 60 s,
+so recovery can appear on a subsequent fetch. Owner/generation, preference,
+display-setting, curation, feed and feature revisions remain authoritative on
+both cached and newly built responses. In-flight work is scoped to the captured
+owner/generation. Short links are stored with the corresponding plan only after
+the ownership check. No upstream or HTTP deadline is increased.
+
+Exact stale native/canonical examples are
+[v28-device-feed-bounds.json](backend/src/mocks/data/v28-device-feed-bounds.json).
+The audit must continue after a failed/empty feed, retaining the failed row and
+using explicit negative probes for scene-dependent operations; it must not parse
+an error as a successful feed or accept an unexpected server status.
+
 ## Demo launcher and persistence
 
 `npm run seed:demo` creates or updates an isolated

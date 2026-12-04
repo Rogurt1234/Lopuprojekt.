@@ -1,0 +1,8 @@
+../package.json 29ms (unchanged)
+../README.md 36ms (unchanged)
+../PROGRESS.md 104ms (unchanged)
+../ops/setup.mjs 27ms
+../ops/dev-service.mjs 35ms
+../ops/dev-service.test.mjs 16ms
+scripts/setup-real.mjs 4ms (unchanged)
+scripts/doctor.ts 81ms

@@ -1,5 +1,11 @@
 # Autonomous night run
 
+## Active task — frontend readiness
+
+Branch: codex/frontend-ready. The new frontend-readiness request takes priority over the remaining night-run backlog. Historical “in progress” paragraphs below describe completed checkpoints; the latest Phase2 qualification is authoritative. Phase0 is in progress: investigate the earlier SQLite availability incident and qualify setup/dev:all/doctor/full tests/audit in a fresh checkout. Native Argos installation is already qualified; Docker, external credentials, commercial rights and physical hardware remain unavailable for the reasons in the owner list.
+
+The clean-checkout rehearsal uses a new isolated worktree with new dependencies/database, preserving the live database and the owner's untracked frontend. Confirmed fixes under qualification: setup no longer requires the absent frontend package, locked installs are used, root doctor/test/audit commands exist, the launcher rejects mock/real mismatches, and doctor handles an absent frontend/custom API port explicitly. No UI files or API shapes are changed by these launcher fixes. After Phase0: generated OpenAPI/client/SSE and versioned conventions/capabilities; demo/scenarios/scoped time/simulator/mock parity; settings/activity/search/images/i18n/client reports; final scenario/E2E handoff. No new endpoint is implemented before its exact contract and fixtures are committed.
+
 Latest accepted backend audit:382/382 across323 operations. All seven Phase2 backend content items, native Argos acceptance and the full phase gate are complete. A prior SQLite stall remains an explicitly unproven operational risk. Frontend files remain unchanged.
 
 Updated: 4 December 2026, Europe/Tallinn. Branch: codex/night-run.

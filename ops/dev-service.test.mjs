@@ -7,6 +7,38 @@ import path from "node:path";
 import { startDevService } from "./dev-service.mjs";
 
 const output = { log() {}, warn() {} };
+test("an absent frontend is explicitly optional for a backend-only checkout", async () => {
+  const root = path.resolve(
+    import.meta.dirname,
+    "../backend/.verification-tools/frontend-not-checked-out",
+  );
+  const result = await startDevService("frontend", {
+    root,
+    output,
+    environment: {},
+  });
+  assert.deepEqual(result, { exitCode: 0, reason: "FRONTEND_NOT_CHECKED_OUT" });
+});
+
+test("the real launcher refuses to reuse a mock backend", async () => {
+  await server(
+    { mode: "mock", database: "ok", upstreams: [] },
+    async (port) => {
+      await assert.rejects(
+        startDevService("backend", {
+          environment: { PORT: String(port), MOCK_MODE: "false" },
+          output,
+        }),
+        /incompatible service/,
+      );
+      const result = await startDevService("backend", {
+        environment: { PORT: String(port), MOCK_MODE: "true" },
+        output,
+      });
+      assert.equal(result.reused, true);
+    },
+  );
+});
 async function server(body, work, delayMs = 0) {
   const http = createServer((_req, res) => {
     setTimeout(() => res.end(JSON.stringify(body)), delayMs).unref();

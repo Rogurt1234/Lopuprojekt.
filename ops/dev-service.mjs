@@ -63,6 +63,18 @@ export async function startDevService(
     ),
     ...environment,
   };
+  if (
+    service === "frontend" &&
+    !(await access(path.join(root, "frontend/package.json")).then(
+      () => true,
+      () => false,
+    ))
+  ) {
+    output.warn(
+      "Frontend package is not checked out; the API remains available for frontend development.",
+    );
+    return { exitCode: 0, reason: "FRONTEND_NOT_CHECKED_OUT" };
+  }
   const optional = service === "forecast";
   let forecastUrl;
   if (optional) {
@@ -111,7 +123,10 @@ export async function startDevService(
     let matches = false;
     if (existing.response.ok || existing.response.status === 503) {
       if (service === "backend")
-        matches = backendHealth.safeParse(parseJson(existing.text)).success;
+        matches =
+          backendHealth.safeParse(parseJson(existing.text)).success &&
+          parseJson(existing.text).mode ===
+            (env.MOCK_MODE === "true" ? "mock" : "real");
       else if (service === "frontend")
         matches = /<title>\s*Hommik\b/i.test(existing.text);
       else {

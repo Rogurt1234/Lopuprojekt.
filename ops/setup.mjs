@@ -14,12 +14,25 @@ function run(command, args, directory = root) {
   if (result.error) throw result.error;
   if (result.status !== 0) process.exit(result.status ?? 1);
 }
-for (const directory of [
-  root,
-  path.join(root, "backend"),
-  path.join(root, "frontend"),
-])
-  run(process.execPath, [npm, "install", "--no-fund", "--no-audit"], directory);
+const exists = (file) =>
+  access(file).then(
+    () => true,
+    () => false,
+  );
+const directories = [root, path.join(root, "backend")];
+const frontend = path.join(root, "frontend");
+if (await exists(path.join(frontend, "package.json")))
+  directories.push(frontend);
+else
+  console.log(
+    "Frontend package is not checked out; preparing the backend and forecast only.",
+  );
+for (const directory of directories) {
+  const action = (await exists(path.join(directory, "package-lock.json")))
+    ? "ci"
+    : "install";
+  run(process.execPath, [npm, action, "--no-fund", "--no-audit"], directory);
+}
 run(process.execPath, ["scripts/setup-real.mjs"], path.join(root, "backend"));
 const forecast = path.join(root, "forecast");
 const python = path.join(

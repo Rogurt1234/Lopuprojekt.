@@ -29,10 +29,14 @@ if (!process.env.FORECAST_SERVICE_TOKEN && !parse(configured).FORECAST_SERVICE_T
 for (const action of ['generate', 'migrate']) {
   const result = spawnSync(process.execPath, ['scripts/database.mjs', action], {
     stdio: 'inherit',
+    windowsHide: true,
   });
-  if (result.status) process.exit(result.status);
+  if (result.error) throw result.error;
+  if (result.status !== 0) process.exit(result.status ?? 1);
 }
 const seed = spawnSync(process.execPath, ['node_modules/tsx/dist/cli.mjs', 'prisma/seed.ts'], {
   stdio: 'inherit',
+  windowsHide: true,
 });
+if (seed.error) throw seed.error;
 process.exit(seed.status ?? 1);

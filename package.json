@@ -7,6 +7,10 @@
   },
   "scripts": {
     "setup": "node ops/setup.mjs",
+    "doctor": "npm --prefix backend run doctor --",
+    "test": "npm --prefix backend test --",
+    "test:ops": "node --test ops/*.test.mjs",
+    "audit": "npm --prefix backend run audit:api --",
     "dev:all": "concurrently --names api,ui,forecast --prefix-colors blue,magenta,green --kill-others-on-fail \"node ops/dev-service.mjs backend\" \"node ops/dev-service.mjs frontend\" \"node ops/dev-service.mjs forecast\""
   },
   "devDependencies": {

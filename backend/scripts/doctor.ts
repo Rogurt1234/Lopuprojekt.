@@ -1,5 +1,5 @@
 import 'dotenv/config';
-import { readFile, readdir, mkdir, writeFile, statfs } from 'node:fs/promises';
+import { access, readFile, readdir, mkdir, writeFile, statfs } from 'node:fs/promises';
 import { createConnection } from 'node:net';
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
@@ -186,18 +186,43 @@ if (!parsed.success) {
         listening ? 'Listening' : 'No listener',
         'Run npm run dev:all from the repository root',
       );
-      const frontendEnv = await readFile('../frontend/.env', 'utf8').catch(() => '');
-      const target =
-        process.env.VITE_API_PROXY_TARGET ??
-        /^VITE_API_PROXY_TARGET=(.*)$/m.exec(frontendEnv)?.[1]?.trim() ??
-        'http://127.0.0.1:3001';
-      const proxyPort = Number(new URL(target).port || 80);
-      add(
-        'Frontend proxy',
-        proxyPort === config.PORT ? 'ok' : 'fail',
-        new URL(target).origin,
-        `Set VITE_API_PROXY_TARGET=http://127.0.0.1:${config.PORT} and restart Vite`,
+      const frontendPresent = await access('../frontend/package.json').then(
+        () => true,
+        () => false,
       );
+      if (!frontendPresent)
+        add(
+          'Frontend proxy',
+          'warn',
+          'Frontend package is not checked out; API-only development',
+          'Have its owner check out the frontend when needed',
+        );
+      else {
+        const frontendEnv = await readFile('../frontend/.env', 'utf8').catch(() => '');
+        const target =
+          process.env.VITE_API_PROXY_TARGET ??
+          /^VITE_API_PROXY_TARGET=(.*)$/m.exec(frontendEnv)?.[1]?.trim() ??
+          `http://127.0.0.1:${config.PORT}`;
+        try {
+          const parsed = new URL(target),
+            proxyPort = Number(parsed.port || (parsed.protocol === 'https:' ? 443 : 80));
+          add(
+            'Frontend proxy',
+            ['http:', 'https:'].includes(parsed.protocol) && proxyPort === config.PORT
+              ? 'ok'
+              : 'fail',
+            parsed.origin,
+            `Set VITE_API_PROXY_TARGET=http://127.0.0.1:${config.PORT} and restart Vite`,
+          );
+        } catch {
+          add(
+            'Frontend proxy',
+            'fail',
+            'Invalid VITE_API_PROXY_TARGET',
+            'Use an absolute HTTP(S) API origin',
+          );
+        }
+      }
       for (const feature of capabilities())
         add(
           'Feature ' + feature.id,

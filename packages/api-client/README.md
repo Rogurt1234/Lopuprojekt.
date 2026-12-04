@@ -51,6 +51,8 @@ All18 existing cursor routes use data.items and data.nextCursor in their V2 resp
 
 Eleven complete catalogues additionally support canonical-only pageSize (1..200, default50) and cursor: `getApiV1CitiesV2(api, {params:{query:{pageSize:2}}})`. Read `data.items` and pass `data.nextCursor` unchanged until null. Keep the same filters, locale, timezone and caller scope. Tokens expire after ten real-clock minutes or catalogue membership/order changes. INVALID_CURSOR/CURSOR_EXPIRED both require discarding continuation state and refreshing the first page. Nonidentity values can refresh between pages. Legacy catalogue helpers retain their original unpaged JSON.
 
+The canonical saved articles, reading history, notifications and admin jobs helpers also accept pageSize/cursor and return data.items/nextCursor. These four use live database keysets, allowing notification/history reads beyond the legacy100-row cap. Tied timestamps use descending IDs. A deleted or hidden row does not invalidate the entire history; new or moved items ahead of the boundary require a first-page refresh. Notification unreadCount is a current total. Default helpers retain their original format.
+
 ## Server-sent events
 
 ```ts

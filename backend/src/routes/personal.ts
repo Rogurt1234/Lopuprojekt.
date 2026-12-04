@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { db } from '../db/client.js';
 import { requireUser } from '../middleware/auth.js';
 import { AppError } from '../lib/errors.js';
+import { getHistoryPage, finishHistoryPage } from '../api/conventions/histories.js';
 import { portfolio, checkInstrument } from '../services/portfolio.js';
 import { currencyCodeSchema } from '../services/currency-history.js';
 import { symbolSchema, dateSchema } from '../validation.js';
@@ -125,17 +126,31 @@ personalRouter.delete('/alerts/:id', async (req, res) => {
   res.sendStatus(204);
 });
 personalRouter.get('/notifications', async (req, res) => {
+  const page = getHistoryPage('GET /me/notifications'),
+    after = page?.after;
+  const rows = await db.notification.findMany({
+    where: {
+      userId: req.user!.id,
+      ...(after
+        ? {
+            OR: [
+              { createdAt: { lt: after.time } },
+              { createdAt: after.time, id: { lt: after.id } },
+            ],
+          }
+        : {}),
+    },
+    orderBy: page ? [{ createdAt: 'desc' }, { id: 'desc' }] : { createdAt: 'desc' },
+    take: page ? page.pageSize + 1 : 100,
+  });
   res.json({
     unreadCount: await unreadCount(req.user!.id),
     updatedAt: new Date().toISOString(),
     stale: false,
-    notifications: (
-      await db.notification.findMany({
-        where: { userId: req.user!.id },
-        orderBy: { createdAt: 'desc' },
-        take: 100,
-      })
-    ).map(notificationPublic),
+    notifications: finishHistoryPage(page, rows, (row) => ({
+      time: row.createdAt,
+      id: row.id,
+    })).map(notificationPublic),
   });
 });
 personalRouter.patch('/notifications/:id', async (req, res) => {

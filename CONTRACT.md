@@ -6,8 +6,6 @@ Static path segments are case-sensitive, including `/api/v1`. Use the exact path
 
 ## Explicit v2 JSON representation: freshness and money (specified first)
 
-### Catalogue cursors (specified before implementation)
-
 ### Stored-history cursors (specified before implementation)
 
 Canonical `GET /me/saved`, `/me/history`, `/me/notifications` and `/admin/jobs` accept `cursor?:string` (1..512) and `pageSize?:integer` (1..200, default50). Each returns Resource.data `{items:T[],nextCursor:string|null,...context}` with its existing item fields and remaining context (`trackingEnabled` or `unreadCount/updatedAt/stale`). Legacy collection aliases are removed only in canonical JSON. The exact four field/time/identity policies are [histories.json](backend/src/api/conventions/histories.json); canonical fixtures are updated in [v27.json](backend/src/mocks/data/v27.json). Default JSON keeps its original shapes and limits.
@@ -15,6 +13,8 @@ Canonical `GET /me/saved`, `/me/history`, `/me/notifications` and `/admin/jobs` 
 These are real database keyset pages without the legacy100-row notification/reading-history cap. Descending order is savedAt/articleId, openedAt/articleId, createdAt/id or startedAt/id, respectively. All timestamp ties use descending string identity. Rows added or moved ahead of the continuation boundary require a first-page refresh; this is a live history, not a frozen snapshot. Deletion or curation can remove rows without invalidating the entire cursor. Reading-history tracking disabled returns an empty terminal page. Notification unreadCount is the current total, not a page subtotal.
 
 History cursors expire after ten real-clock minutes and bind the operation, filters, effective calendar/language and caller session/device scope. They do not expose credentials or private filter text. Invalid tokens return400 INVALID_CURSOR; expired or different-scope tokens return400 CURSOR_EXPIRED. Continue with the same filters; pageSize may change. `/admin/jobs` keeps its name/status filters; its legacy limit is a page-size alias only when pageSize is absent. Authorization and visibility checks run for every page, including cursor continuations. Business time travel cannot extend expiry. No source collection is read into an in-memory fixture/snapshot for pagination.
+
+### Catalogue cursors (specified before implementation)
 
 The11 complete catalogue routes listed in [catalogues.json](backend/src/api/conventions/catalogues.json) additionally accept canonical-only `cursor?:string` (1..512 characters) and `pageSize?:integer` (1..200, default50). Original query parameters retain their meaning. Their canonical Resource.data shape is `{items:T[],nextCursor:string|null,...context}`; the prior collection alias is removed and every other field is preserved. Default JSON stays unpaged with its existing field/query names. Exact terminal/empty response fixtures for all11 are updated in [v27.json](backend/src/mocks/data/v27.json).
 

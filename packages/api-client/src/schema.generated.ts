@@ -23667,9 +23667,9 @@ export interface operations {
   getApiV1AdminFeatureFlagsCatalog: {
     parameters: {
       query?: {
-        /** @description Live catalogue pagination. Canonical JSON representation only. */
+        /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
-        /** @description Live catalogue pagination. Canonical JSON representation only. */
+        /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
@@ -26869,9 +26869,9 @@ export interface operations {
   getApiV1AdminJobCatalog: {
     parameters: {
       query?: {
-        /** @description Live catalogue pagination. Canonical JSON representation only. */
+        /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
-        /** @description Live catalogue pagination. Canonical JSON representation only. */
+        /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
@@ -27670,8 +27670,12 @@ export interface operations {
   getApiV1AdminJobs: {
     parameters: {
       query?: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
         limit?: number;
         name?: string;
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         status?: 'running' | 'success' | 'failed' | 'skipped';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
@@ -27724,13 +27728,14 @@ export interface operations {
            *         "observedAt": null
            *       },
            *       "data": {
-           *         "jobs": []
+           *         "items": [],
+           *         "nextCursor": null
            *       }
            *     }
            */
           'application/vnd.hommik.v2+json': {
             data: {
-              jobs: {
+              items: {
                 error: string | null;
                 finishedAt: (string & (unknown & unknown)) | null;
                 id: string;
@@ -27741,6 +27746,7 @@ export interface operations {
                 /** @enum {string} */
                 trigger: 'manual' | 'startup' | 'cron' | 'audit';
               }[];
+              nextCursor: string | null;
             };
             /** @enum {string} */
             locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
@@ -39210,9 +39216,9 @@ export interface operations {
   getApiV1CatalogMarketsPresets: {
     parameters: {
       query?: {
-        /** @description Live catalogue pagination. Canonical JSON representation only. */
+        /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
-        /** @description Live catalogue pagination. Canonical JSON representation only. */
+        /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
@@ -40446,10 +40452,10 @@ export interface operations {
   getApiV1Cities: {
     parameters: {
       query?: {
-        /** @description Live catalogue pagination. Canonical JSON representation only. */
+        /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         language?: 'et' | 'en' | 'ru';
-        /** @description Live catalogue pagination. Canonical JSON representation only. */
+        /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
@@ -65734,9 +65740,9 @@ export interface operations {
   getApiV1ElectricityAppliances: {
     parameters: {
       query?: {
-        /** @description Live catalogue pagination. Canonical JSON representation only. */
+        /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
-        /** @description Live catalogue pagination. Canonical JSON representation only. */
+        /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
@@ -83289,9 +83295,9 @@ export interface operations {
   getApiV1Layers: {
     parameters: {
       query?: {
-        /** @description Live catalogue pagination. Canonical JSON representation only. */
+        /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
-        /** @description Live catalogue pagination. Canonical JSON representation only. */
+        /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
@@ -113080,6 +113086,10 @@ export interface operations {
   getApiV1MeHistory: {
     parameters: {
       query?: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -113175,7 +113185,8 @@ export interface operations {
            *       },
            *       "data": {
            *         "items": [],
-           *         "trackingEnabled": false
+           *         "trackingEnabled": false,
+           *         "nextCursor": null
            *       }
            *     }
            */
@@ -113232,6 +113243,7 @@ export interface operations {
                 };
                 openedAt: string & (unknown & unknown);
               }[];
+              nextCursor: string | null;
               trackingEnabled: boolean;
             };
             /** @enum {string} */
@@ -122985,6 +122997,10 @@ export interface operations {
   getApiV1MeNotifications: {
     parameters: {
       query?: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -123058,16 +123074,17 @@ export interface operations {
            *         "observedAt": null
            *       },
            *       "data": {
-           *         "notifications": [],
            *         "unreadCount": 0,
            *         "updatedAt": "2026-12-04T05:30:00.000Z",
-           *         "stale": false
+           *         "stale": false,
+           *         "items": [],
+           *         "nextCursor": null
            *       }
            *     }
            */
           'application/vnd.hommik.v2+json': {
             data: {
-              notifications: {
+              items: {
                 alertId: string | null;
                 body: string;
                 createdAt: string & (unknown & unknown);
@@ -123093,6 +123110,7 @@ export interface operations {
                   | 'reminder'
                   | 'forecast';
               }[];
+              nextCursor: string | null;
               stale: boolean;
               unreadCount: number;
               updatedAt: string & (unknown & unknown);
@@ -131238,6 +131256,10 @@ export interface operations {
   getApiV1MeSaved: {
     parameters: {
       query?: {
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        cursor?: string;
+        /** @description Cursor pagination. Canonical JSON representation only. */
+        pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -131326,7 +131348,8 @@ export interface operations {
            *         "observedAt": null
            *       },
            *       "data": {
-           *         "items": []
+           *         "items": [],
+           *         "nextCursor": null
            *       }
            *     }
            */
@@ -131380,6 +131403,7 @@ export interface operations {
                 /** Format: uri */
                 url: string;
               }[];
+              nextCursor: string | null;
             };
             /** @enum {string} */
             locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
@@ -135249,9 +135273,9 @@ export interface operations {
   getApiV1NewsSources: {
     parameters: {
       query?: {
-        /** @description Live catalogue pagination. Canonical JSON representation only. */
+        /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
-        /** @description Live catalogue pagination. Canonical JSON representation only. */
+        /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
@@ -142668,9 +142692,9 @@ export interface operations {
   getApiV1ParcelsCarriers: {
     parameters: {
       query?: {
-        /** @description Live catalogue pagination. Canonical JSON representation only. */
+        /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
-        /** @description Live catalogue pagination. Canonical JSON representation only. */
+        /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
@@ -143057,9 +143081,9 @@ export interface operations {
   getApiV1Presets: {
     parameters: {
       query?: {
-        /** @description Live catalogue pagination. Canonical JSON representation only. */
+        /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
-        /** @description Live catalogue pagination. Canonical JSON representation only. */
+        /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
@@ -143798,9 +143822,9 @@ export interface operations {
   getApiV1ReferenceCoverageRegions: {
     parameters: {
       query?: {
-        /** @description Live catalogue pagination. Canonical JSON representation only. */
+        /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
-        /** @description Live catalogue pagination. Canonical JSON representation only. */
+        /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
@@ -144225,9 +144249,9 @@ export interface operations {
   getApiV1ReferenceOfficialSources: {
     parameters: {
       query?: {
-        /** @description Live catalogue pagination. Canonical JSON representation only. */
+        /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
-        /** @description Live catalogue pagination. Canonical JSON representation only. */
+        /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.

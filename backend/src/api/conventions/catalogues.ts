@@ -1,14 +1,12 @@
-import type { Request, Response, RequestHandler } from 'express';
-import { createHmac, randomUUID, timingSafeEqual } from 'node:crypto';
+import type { RequestHandler } from 'express';
+import { randomUUID } from 'node:crypto';
 import { z } from 'zod';
 import type { Endpoint } from '../schemas.js';
 import type { Model } from './pages.js';
 import specification from './catalogues.json' with { type: 'json' };
-import { config } from '../../config.js';
 import { requestContext } from '../../lib/request-context.js';
-import { calendarZone } from '../../lib/time.js';
-import { requestLanguage } from '../../lib/localization.js';
 import { CursorInputError } from '../../lib/cursor-error.js';
+import { cursorCodec, cursorHashSchema, equalCursorPart } from './cursor-tokens.js';
 import { wantsCanonical } from './negotiation.js';
 
 const policies = z
@@ -22,28 +20,18 @@ export const cataloguePageQuery = z.object({
   pageSize: z.coerce.number().int().min(1).max(200).default(50),
 });
 const ttl = 10 * 60000,
-  hash = z.string().regex(/^[A-Za-z0-9_-]{43}$/),
   payloadSchema = z
     .object({
       field: z.string().min(1).max(100),
       offset: z.number().int().min(1).max(1000000),
       expires: z.number().int().positive(),
-      scope: hash,
-      view: hash,
+      scope: cursorHashSchema,
+      view: cursorHashSchema,
     })
     .strict();
-type Payload = z.infer<typeof payloadSchema>;
+const tokens = cursorCodec('catalogue', 'cv1', payloadSchema);
 const object = (value: unknown): value is Record<string, unknown> =>
   value !== null && typeof value === 'object' && !Array.isArray(value);
-const mac = (purpose: string, value: string) =>
-  createHmac('sha256', config.SESSION_SECRET)
-    .update('hommik:catalogue:v1:' + purpose + '\0' + value)
-    .digest('base64url');
-function equal(left: string, right: string) {
-  const a = Buffer.from(left),
-    b = Buffer.from(right);
-  return a.length === b.length && timingSafeEqual(a, b);
-}
 function invalid(): never {
   throw new CursorInputError(
     'INVALID_CURSOR',
@@ -56,64 +44,12 @@ function expired(): never {
     'The catalogue view changed or expired; refresh the first page.',
   );
 }
-function decode(cursor: string): Payload {
-  const parts = cursor.split('.');
-  if (
-    parts.length !== 3 ||
-    parts[0] !== 'cv1' ||
-    !parts[1] ||
-    parts[1].length > 450 ||
-    !hash.safeParse(parts[2]).success ||
-    !equal(mac('token', parts[1]), parts[2]!)
-  )
-    return invalid();
-  try {
-    const value = payloadSchema.safeParse(
-      JSON.parse(Buffer.from(parts[1], 'base64url').toString('utf8')),
-    );
-    return value.success ? value.data : invalid();
-  } catch {
-    return invalid();
-  }
-}
-function encode(payload: Payload) {
-  const value = Buffer.from(JSON.stringify(payload)).toString('base64url');
-  return 'cv1.' + value + '.' + mac('token', value);
-}
 function identity(row: unknown, paths: string[]) {
   return paths.map((path) => {
     let value = row;
     for (const key of path.split('.')) value = object(value) ? value[key] : undefined;
     return value ?? null;
   });
-}
-function binding(req: Request, res: Response, operation: string, field: string) {
-  const at = req.originalUrl.indexOf('?'),
-    path = at < 0 ? req.originalUrl : req.originalUrl.slice(0, at),
-    parameters = new URLSearchParams(at < 0 ? '' : req.originalUrl.slice(at + 1));
-  parameters.delete('cursor');
-  parameters.delete('pageSize');
-  parameters.sort();
-  const cookies: unknown = req.cookies,
-    guest =
-      object(cookies) && typeof cookies.hommik_guest === 'string' ? cookies.hommik_guest : null,
-    actor = req.device
-      ? ['device', req.device.id, req.device.generation, req.device.ownerId]
-      : req.user
-        ? ['user', req.user.id, req.sessionId, req.role]
-        : ['public', guest ? mac('guest', guest) : null];
-  return mac(
-    'scope',
-    JSON.stringify([
-      operation,
-      field,
-      path,
-      parameters.toString(),
-      actor,
-      calendarZone(),
-      requestLanguage(req, res),
-    ]),
-  );
 }
 export function cataloguePolicy(operation: string) {
   return policies[operation];
@@ -135,7 +71,7 @@ export function createCatalogueQueries(endpoints: Endpoint[]): RequestHandler {
         field: policy.field,
         cursor: query.cursor,
         pageSize: query.pageSize,
-        scope: binding(req, res, key, policy.field),
+        scope: tokens.scope(req, res, key, policy.field),
       },
       at = req.url.indexOf('?'),
       path = at < 0 ? req.url : req.url.slice(0, at),
@@ -177,14 +113,17 @@ export function cataloguePageModel(operation: string, base: Model): Model {
       const context = requestContext.getStore()?.catalogue,
         frame = context?.operation === operation ? context : undefined,
         pageSize = frame?.pageSize ?? 50,
-        view = mac('view', JSON.stringify(rows.map((row) => identity(row, policy.identity))));
+        view = tokens.hash(
+          'view',
+          JSON.stringify(rows.map((row) => identity(row, policy.identity))),
+        );
       let offset = 0;
       if (frame?.cursor) {
-        const payload = decode(frame.cursor);
+        const payload = tokens.decode(frame.cursor);
         if (
           payload.expires <= Date.now() ||
-          !equal(payload.scope, frame.scope) ||
-          !equal(payload.view, view)
+          !equalCursorPart(payload.scope, frame.scope) ||
+          !equalCursorPart(payload.view, view)
         )
           return expired();
         if (payload.field !== policy.field || payload.offset >= rows.length) return invalid();
@@ -199,7 +138,7 @@ export function cataloguePageModel(operation: string, base: Model): Model {
       if (policy.field !== 'items') delete output[policy.field];
       if (end < rows.length) {
         if (!frame) throw new Error('Catalogue cursor context is missing');
-        output.nextCursor = encode({
+        output.nextCursor = tokens.encode({
           field: policy.field,
           offset: end,
           expires: Date.now() + ttl,

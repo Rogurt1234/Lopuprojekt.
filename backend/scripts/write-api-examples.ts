@@ -11,8 +11,10 @@ const { canonicalModel, supportsCanonical } = await import(
 const { canonicalExamples } = await import('../src/api/conventions/openapi.js');
 const { assertNativePageCoverage } = await import('../src/api/conventions/pages.js');
 const { assertCataloguePolicies } = await import('../src/api/conventions/catalogues.js');
+const { assertHistoryPolicies } = await import('../src/api/conventions/histories.js');
 assertNativePageCoverage(endpoints);
 assertCataloguePolicies(endpoints);
+assertHistoryPolicies(endpoints);
 for (const endpoint of endpoints.filter(supportsCanonical))
   canonicalModel(endpoint).schema.parse(
     canonicalExamples[endpoint.method.toUpperCase() + ' ' + endpoint.path],

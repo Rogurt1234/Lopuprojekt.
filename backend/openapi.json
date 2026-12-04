@@ -28417,7 +28417,7 @@
               "minLength": 1,
               "maxLength": 512
             },
-            "description": "Live catalogue pagination. Canonical JSON representation only.",
+            "description": "Cursor pagination. Canonical JSON representation only.",
             "x-hommik-representation": "canonical"
           },
           {
@@ -28431,7 +28431,7 @@
               "minimum": 1,
               "maximum": 200
             },
-            "description": "Live catalogue pagination. Canonical JSON representation only.",
+            "description": "Cursor pagination. Canonical JSON representation only.",
             "x-hommik-representation": "canonical"
           }
         ],
@@ -30101,7 +30101,7 @@
               "minLength": 1,
               "maxLength": 512
             },
-            "description": "Live catalogue pagination. Canonical JSON representation only.",
+            "description": "Cursor pagination. Canonical JSON representation only.",
             "x-hommik-representation": "canonical"
           },
           {
@@ -30115,7 +30115,7 @@
               "minimum": 1,
               "maximum": 200
             },
-            "description": "Live catalogue pagination. Canonical JSON representation only.",
+            "description": "Cursor pagination. Canonical JSON representation only.",
             "x-hommik-representation": "canonical"
           }
         ],
@@ -35513,7 +35513,7 @@
               "minLength": 1,
               "maxLength": 512
             },
-            "description": "Live catalogue pagination. Canonical JSON representation only.",
+            "description": "Cursor pagination. Canonical JSON representation only.",
             "x-hommik-representation": "canonical"
           },
           {
@@ -35527,7 +35527,7 @@
               "minimum": 1,
               "maximum": 200
             },
-            "description": "Live catalogue pagination. Canonical JSON representation only.",
+            "description": "Cursor pagination. Canonical JSON representation only.",
             "x-hommik-representation": "canonical"
           }
         ],
@@ -37374,7 +37374,7 @@
               "minLength": 1,
               "maxLength": 512
             },
-            "description": "Live catalogue pagination. Canonical JSON representation only.",
+            "description": "Cursor pagination. Canonical JSON representation only.",
             "x-hommik-representation": "canonical"
           },
           {
@@ -37388,7 +37388,7 @@
               "minimum": 1,
               "maximum": 200
             },
-            "description": "Live catalogue pagination. Canonical JSON representation only.",
+            "description": "Cursor pagination. Canonical JSON representation only.",
             "x-hommik-representation": "canonical"
           }
         ],
@@ -86577,7 +86577,7 @@
               "minLength": 1,
               "maxLength": 512
             },
-            "description": "Live catalogue pagination. Canonical JSON representation only.",
+            "description": "Cursor pagination. Canonical JSON representation only.",
             "x-hommik-representation": "canonical"
           },
           {
@@ -86591,7 +86591,7 @@
               "minimum": 1,
               "maximum": 200
             },
-            "description": "Live catalogue pagination. Canonical JSON representation only.",
+            "description": "Cursor pagination. Canonical JSON representation only.",
             "x-hommik-representation": "canonical"
           }
         ],
@@ -118752,7 +118752,7 @@
               "minLength": 1,
               "maxLength": 512
             },
-            "description": "Live catalogue pagination. Canonical JSON representation only.",
+            "description": "Cursor pagination. Canonical JSON representation only.",
             "x-hommik-representation": "canonical"
           },
           {
@@ -118766,7 +118766,7 @@
               "minimum": 1,
               "maximum": 200
             },
-            "description": "Live catalogue pagination. Canonical JSON representation only.",
+            "description": "Cursor pagination. Canonical JSON representation only.",
             "x-hommik-representation": "canonical"
           }
         ],
@@ -122361,7 +122361,7 @@
               "minLength": 1,
               "maxLength": 512
             },
-            "description": "Live catalogue pagination. Canonical JSON representation only.",
+            "description": "Cursor pagination. Canonical JSON representation only.",
             "x-hommik-representation": "canonical"
           },
           {
@@ -122375,7 +122375,7 @@
               "minimum": 1,
               "maximum": 200
             },
-            "description": "Live catalogue pagination. Canonical JSON representation only.",
+            "description": "Cursor pagination. Canonical JSON representation only.",
             "x-hommik-representation": "canonical"
           }
         ],
@@ -127520,7 +127520,7 @@
               "minLength": 1,
               "maxLength": 512
             },
-            "description": "Live catalogue pagination. Canonical JSON representation only.",
+            "description": "Cursor pagination. Canonical JSON representation only.",
             "x-hommik-representation": "canonical"
           },
           {
@@ -127534,7 +127534,7 @@
               "minimum": 1,
               "maximum": 200
             },
-            "description": "Live catalogue pagination. Canonical JSON representation only.",
+            "description": "Cursor pagination. Canonical JSON representation only.",
             "x-hommik-representation": "canonical"
           }
         ],
@@ -148347,7 +148347,7 @@
               "minLength": 1,
               "maxLength": 512
             },
-            "description": "Live catalogue pagination. Canonical JSON representation only.",
+            "description": "Cursor pagination. Canonical JSON representation only.",
             "x-hommik-representation": "canonical"
           },
           {
@@ -148361,7 +148361,7 @@
               "minimum": 1,
               "maximum": 200
             },
-            "description": "Live catalogue pagination. Canonical JSON representation only.",
+            "description": "Cursor pagination. Canonical JSON representation only.",
             "x-hommik-representation": "canonical"
           }
         ],
@@ -152485,7 +152485,7 @@
               "minLength": 1,
               "maxLength": 512
             },
-            "description": "Live catalogue pagination. Canonical JSON representation only.",
+            "description": "Cursor pagination. Canonical JSON representation only.",
             "x-hommik-representation": "canonical"
           },
           {
@@ -152499,7 +152499,7 @@
               "minimum": 1,
               "maximum": 200
             },
-            "description": "Live catalogue pagination. Canonical JSON representation only.",
+            "description": "Cursor pagination. Canonical JSON representation only.",
             "x-hommik-representation": "canonical"
           }
         ],
@@ -154966,7 +154966,7 @@
               "minLength": 1,
               "maxLength": 512
             },
-            "description": "Live catalogue pagination. Canonical JSON representation only.",
+            "description": "Cursor pagination. Canonical JSON representation only.",
             "x-hommik-representation": "canonical"
           },
           {
@@ -154980,7 +154980,7 @@
               "minimum": 1,
               "maximum": 200
             },
-            "description": "Live catalogue pagination. Canonical JSON representation only.",
+            "description": "Cursor pagination. Canonical JSON representation only.",
             "x-hommik-representation": "canonical"
           }
         ],
@@ -164686,6 +164686,33 @@
             "example": "Europe/Tallinn",
             "description": "IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.",
             "x-hommik-representation": "canonical"
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "description": "Cursor pagination. Canonical JSON representation only.",
+            "x-hommik-representation": "canonical"
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "default": 50,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200
+            },
+            "description": "Cursor pagination. Canonical JSON representation only.",
+            "x-hommik-representation": "canonical"
           }
         ],
         "security": [{ "cookieSession": [] }],
@@ -164941,9 +164968,15 @@
                             ],
                             "additionalProperties": false
                           }
+                        },
+                        "nextCursor": {
+                          "anyOf": [
+                            { "type": "string", "minLength": 1, "maxLength": 512 },
+                            { "type": "null" }
+                          ]
                         }
                       },
-                      "required": ["items"],
+                      "required": ["items", "nextCursor"],
                       "additionalProperties": false
                     },
                     "updatedAt": {
@@ -164988,7 +165021,7 @@
                   "locale": "et",
                   "timezone": "Europe/Tallinn",
                   "source": { "id": "hommik:me", "type": "mock", "observedAt": null },
-                  "data": { "items": [] }
+                  "data": { "items": [], "nextCursor": null }
                 }
               }
             },
@@ -166461,6 +166494,33 @@
             "example": "Europe/Tallinn",
             "description": "IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.",
             "x-hommik-representation": "canonical"
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "description": "Cursor pagination. Canonical JSON representation only.",
+            "x-hommik-representation": "canonical"
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "default": 50,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200
+            },
+            "description": "Cursor pagination. Canonical JSON representation only.",
+            "x-hommik-representation": "canonical"
           }
         ],
         "security": [{ "cookieSession": [] }],
@@ -166572,7 +166632,24 @@
                     "data": {
                       "type": "object",
                       "properties": {
-                        "notifications": {
+                        "unreadCount": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "updatedAt": {
+                          "type": "string",
+                          "allOf": [
+                            {
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            },
+                            {
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            }
+                          ]
+                        },
+                        "stale": { "type": "boolean" },
+                        "items": {
                           "type": "array",
                           "items": {
                             "type": "object",
@@ -166658,25 +166735,14 @@
                             "additionalProperties": false
                           }
                         },
-                        "unreadCount": {
-                          "type": "integer",
-                          "minimum": 0,
-                          "maximum": 9007199254740991
-                        },
-                        "updatedAt": {
-                          "type": "string",
-                          "allOf": [
-                            {
-                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
-                            },
-                            {
-                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
-                            }
+                        "nextCursor": {
+                          "anyOf": [
+                            { "type": "string", "minLength": 1, "maxLength": 512 },
+                            { "type": "null" }
                           ]
-                        },
-                        "stale": { "type": "boolean" }
+                        }
                       },
-                      "required": ["notifications", "unreadCount", "updatedAt", "stale"],
+                      "required": ["unreadCount", "updatedAt", "stale", "items", "nextCursor"],
                       "additionalProperties": false
                     },
                     "updatedAt": {
@@ -166722,10 +166788,11 @@
                   "timezone": "Europe/Tallinn",
                   "source": { "id": "hommik:me", "type": "mock", "observedAt": null },
                   "data": {
-                    "notifications": [],
                     "unreadCount": 0,
                     "updatedAt": "2026-12-04T05:30:00.000Z",
-                    "stale": false
+                    "stale": false,
+                    "items": [],
+                    "nextCursor": null
                   }
                 }
               }
@@ -172821,6 +172888,33 @@
             "example": "Europe/Tallinn",
             "description": "IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.",
             "x-hommik-representation": "canonical"
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "description": "Cursor pagination. Canonical JSON representation only.",
+            "x-hommik-representation": "canonical"
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "default": 50,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200
+            },
+            "description": "Cursor pagination. Canonical JSON representation only.",
+            "x-hommik-representation": "canonical"
           }
         ],
         "security": [{ "cookieSession": [] }],
@@ -173127,9 +173221,15 @@
                             "additionalProperties": false
                           }
                         },
-                        "trackingEnabled": { "type": "boolean" }
+                        "trackingEnabled": { "type": "boolean" },
+                        "nextCursor": {
+                          "anyOf": [
+                            { "type": "string", "minLength": 1, "maxLength": 512 },
+                            { "type": "null" }
+                          ]
+                        }
                       },
-                      "required": ["items", "trackingEnabled"],
+                      "required": ["items", "trackingEnabled", "nextCursor"],
                       "additionalProperties": false
                     },
                     "updatedAt": {
@@ -173174,7 +173274,7 @@
                   "locale": "et",
                   "timezone": "Europe/Tallinn",
                   "source": { "id": "hommik:me", "type": "mock", "observedAt": null },
-                  "data": { "items": [], "trackingEnabled": false }
+                  "data": { "items": [], "trackingEnabled": false, "nextCursor": null }
                 }
               }
             },
@@ -174099,6 +174199,33 @@
             "example": "Europe/Tallinn",
             "description": "IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.",
             "x-hommik-representation": "canonical"
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "description": "Cursor pagination. Canonical JSON representation only.",
+            "x-hommik-representation": "canonical"
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "default": 50,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200
+            },
+            "description": "Cursor pagination. Canonical JSON representation only.",
+            "x-hommik-representation": "canonical"
           }
         ],
         "security": [{ "cookieSession": [] }],
@@ -174169,7 +174296,7 @@
                     "data": {
                       "type": "object",
                       "properties": {
-                        "jobs": {
+                        "items": {
                           "type": "array",
                           "items": {
                             "type": "object",
@@ -174224,9 +174351,15 @@
                             ],
                             "additionalProperties": false
                           }
+                        },
+                        "nextCursor": {
+                          "anyOf": [
+                            { "type": "string", "minLength": 1, "maxLength": 512 },
+                            { "type": "null" }
+                          ]
                         }
                       },
-                      "required": ["jobs"],
+                      "required": ["items", "nextCursor"],
                       "additionalProperties": false
                     },
                     "updatedAt": {
@@ -174271,7 +174404,7 @@
                   "locale": "et",
                   "timezone": "Europe/Tallinn",
                   "source": { "id": "hommik:admin", "type": "mock", "observedAt": null },
-                  "data": { "jobs": [] }
+                  "data": { "items": [], "nextCursor": null }
                 }
               }
             },

@@ -4,6 +4,7 @@ import { serializeArticle } from './news.js';
 import { AppError } from '../lib/errors.js';
 import { matchesSuppression } from './news-ranking.js';
 import { visibleArticleWhere } from './admin/curation.js';
+import { getHistoryPage, finishHistoryPage } from '../api/conventions/histories.js';
 export async function recordRead(userId: string, articleId: string) {
   if (!(await getPreferences(userId)).readingHistoryEnabled) return false;
   if (!(await db.article.findUnique({ where: { id: articleId } })))
@@ -17,11 +18,24 @@ export async function recordRead(userId: string, articleId: string) {
 }
 export async function readingHistory(userId: string) {
   const preferences = await getPreferences(userId);
+  const page = getHistoryPage('GET /me/history'),
+    after = page?.after;
   const rows = preferences.readingHistoryEnabled
     ? await db.readingHistory.findMany({
-        where: { userId, article: visibleArticleWhere() },
-        orderBy: { openedAt: 'desc' },
-        take: 100,
+        where: {
+          userId,
+          article: visibleArticleWhere(),
+          ...(after
+            ? {
+                OR: [
+                  { openedAt: { lt: after.time } },
+                  { openedAt: after.time, articleId: { lt: after.id } },
+                ],
+              }
+            : {}),
+        },
+        orderBy: page ? [{ openedAt: 'desc' }, { articleId: 'desc' }] : { openedAt: 'desc' },
+        take: page ? page.pageSize + 1 : 100,
         include: {
           article: {
             include: { source: true, saved: { where: { userId }, select: { userId: true } } },
@@ -30,10 +44,12 @@ export async function readingHistory(userId: string) {
       })
     : [];
   return {
-    items: rows.map((row) => ({
-      article: serializeArticle(row.article),
-      openedAt: row.openedAt.toISOString(),
-    })),
+    items: finishHistoryPage(page, rows, (row) => ({ time: row.openedAt, id: row.articleId })).map(
+      (row) => ({
+        article: serializeArticle(row.article),
+        openedAt: row.openedAt.toISOString(),
+      }),
+    ),
     trackingEnabled: preferences.readingHistoryEnabled,
   };
 }

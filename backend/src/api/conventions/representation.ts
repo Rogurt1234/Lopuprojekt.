@@ -4,6 +4,7 @@ import type { Endpoint } from '../schemas.js';
 import { monetaryModel } from './money.js';
 import { nativePageModel } from './pages.js';
 import { cataloguePageModel } from './catalogues.js';
+import { historyPageModel } from './histories.js';
 export { CANONICAL_JSON, wantsCanonical } from './negotiation.js';
 import { serverErrorCodeSchema, apiErrorCatalog } from './error-catalog.js';
 import { requestLanguage } from '../../lib/localization.js';
@@ -49,7 +50,10 @@ function createModel(endpoint: Endpoint) {
     endpoint.response,
   );
   const operation = endpoint.method.toUpperCase() + ' ' + endpoint.path;
-  const page = cataloguePageModel(operation, nativePageModel(operation, monetary));
+  const page = historyPageModel(
+    operation,
+    cataloguePageModel(operation, nativePageModel(operation, monetary)),
+  );
   return { schema: z.object({ data: page.schema, ...metadata }).strict(), convert: page.convert };
 }
 export function canonicalModel(endpoint: Endpoint) {

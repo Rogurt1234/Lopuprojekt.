@@ -12,4 +12,11 @@ export const requestContext = new AsyncLocalStorage<{
     pageSize: number;
     scope: string;
   };
+  history?: {
+    operation: string;
+    cursor?: string;
+    pageSize: number;
+    scope: string;
+    nextCursor?: string | null;
+  };
 }>();

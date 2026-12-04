@@ -2120,7 +2120,7 @@ export type GetApiV1AdminJobRequestsV2Response = Awaited<
 
 export type GetApiV1AdminJobsRequest = LegacyRequest<
   Omit<FetchOptions<operations['getApiV1AdminJobs']>, 'parseAs'>,
-  'tz'
+  'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1AdminJobs(client: HommikClient, options: GetApiV1AdminJobsRequest = {}) {
   return client.execute(
@@ -6581,7 +6581,7 @@ export type GetApiV1MeForecastSettingsV2Response = Awaited<
 
 export type GetApiV1MeHistoryRequest = LegacyRequest<
   Omit<FetchOptions<operations['getApiV1MeHistory']>, 'parseAs'>,
-  'tz'
+  'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1MeHistory(client: HommikClient, options: GetApiV1MeHistoryRequest = {}) {
   return client.execute(
@@ -7078,7 +7078,7 @@ export type GetApiV1MeNewsFiltersV2Response = Awaited<ReturnType<typeof getApiV1
 
 export type GetApiV1MeNotificationsRequest = LegacyRequest<
   Omit<FetchOptions<operations['getApiV1MeNotifications']>, 'parseAs'>,
-  'tz'
+  'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1MeNotifications(
   client: HommikClient,
@@ -7404,7 +7404,7 @@ export type GetApiV1MeRecommendationsV2Response = Awaited<
 
 export type GetApiV1MeSavedRequest = LegacyRequest<
   Omit<FetchOptions<operations['getApiV1MeSaved']>, 'parseAs'>,
-  'tz'
+  'tz' | 'cursor' | 'pageSize'
 >;
 export function getApiV1MeSaved(client: HommikClient, options: GetApiV1MeSavedRequest = {}) {
   return client.execute(

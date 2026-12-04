@@ -4,6 +4,7 @@ import { db } from '../db/client.js';
 import { requireUser } from '../middleware/auth.js';
 import { AppError } from '../lib/errors.js';
 import { feedHealth } from '../services/feed-health.js';
+import { getHistoryPage, finishHistoryPage } from '../api/conventions/histories.js';
 export const operationsRouter = Router({ caseSensitive: true });
 operationsRouter.get('/feeds', requireUser, async (req, res) => {
   if (req.role !== 'admin') throw new AppError(403, 'FORBIDDEN', 'Administrator role required.');
@@ -23,16 +24,31 @@ operationsRouter.get('/jobs', requireUser, async (req, res) => {
     })
     .strict()
     .parse(req.query);
+  const page = getHistoryPage('GET /admin/jobs'),
+    after = page?.after;
   const jobs = await db.jobRun.findMany({
-    where: { ...(name ? { name } : {}), ...(status ? { status } : {}) },
-    orderBy: { startedAt: 'desc' },
-    take: limit,
+    where: {
+      ...(name ? { name } : {}),
+      ...(status ? { status } : {}),
+      ...(after
+        ? {
+            OR: [
+              { startedAt: { lt: after.time } },
+              { startedAt: after.time, id: { lt: after.id } },
+            ],
+          }
+        : {}),
+    },
+    orderBy: page ? [{ startedAt: 'desc' }, { id: 'desc' }] : { startedAt: 'desc' },
+    take: page ? page.pageSize + 1 : limit,
   });
   res.json({
-    jobs: jobs.map((row) => ({
-      ...row,
-      startedAt: row.startedAt.toISOString(),
-      finishedAt: row.finishedAt?.toISOString() ?? null,
-    })),
+    jobs: finishHistoryPage(page, jobs, (row) => ({ time: row.startedAt, id: row.id })).map(
+      (row) => ({
+        ...row,
+        startedAt: row.startedAt.toISOString(),
+        finishedAt: row.finishedAt?.toISOString() ?? null,
+      }),
+    ),
   });
 });

@@ -1,0 +1,40 @@
+{
+  "checkedAt": "2026-12-04T15:25:17.736Z",
+  "contract": 27,
+  "operations": 4,
+  "backend": {
+    "sqlite": {
+      "passed": 668,
+      "files": 10
+    },
+    "postgresql": {
+      "passed": 34,
+      "files": 2
+    },
+    "focusedSqlite": {
+      "passed": 34,
+      "files": 2,
+      "overlapsBroad": true
+    },
+    "typecheck": "passed",
+    "build": "passed"
+  },
+  "sdk": {
+    "passed": 45,
+    "files": 7,
+    "typecheck": "passed",
+    "build": "passed",
+    "drift": "passed"
+  },
+  "routeCoverage": 322,
+  "fixtures": "specified before implementation in ec5862d",
+  "isolation": "All database tests use owned isolated databases; no production fixture path",
+  "pending": [
+    "remaining collection normalization",
+    "typed aggregate sections",
+    "six-language presentation",
+    "canonical monetary inputs",
+    "capabilities",
+    "full Phase1 gate and later phases"
+  ]
+}

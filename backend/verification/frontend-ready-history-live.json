@@ -1,0 +1,30 @@
+{
+  "checkedAt": "2026-12-04T15:25:17.656Z",
+  "checks": [
+    {
+      "path": "/me/saved",
+      "status": 401,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "path": "/me/history",
+      "status": 401,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "path": "/me/notifications",
+      "status": 401,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "path": "/admin/jobs",
+      "status": 401,
+      "code": "UNAUTHORIZED"
+    }
+  ],
+  "health": {
+    "status": 200,
+    "mode": "real",
+    "database": "ok"
+  }
+}

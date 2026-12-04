@@ -7,6 +7,7 @@ import { getPreferences, updatePreferences } from '../services/preferences.js';
 import { serializeArticle } from '../services/news.js';
 import { AppError } from '../lib/errors.js';
 import { visibleArticleWhere } from '../services/admin/curation.js';
+import { getHistoryPage, finishHistoryPage } from '../api/conventions/histories.js';
 
 export const meRouter = Router({ caseSensitive: true });
 meRouter.use(requireUser);
@@ -20,9 +21,23 @@ meRouter.put('/preferences', async (req, res) => {
 });
 meRouter.get('/saved', async (req, res) => {
   z.object({}).strict().parse(req.query);
+  const page = getHistoryPage('GET /me/saved'),
+    after = page?.after;
   const rows = await db.savedArticle.findMany({
-    where: { userId: req.user!.id, article: visibleArticleWhere() },
-    orderBy: { savedAt: 'desc' },
+    where: {
+      userId: req.user!.id,
+      article: visibleArticleWhere(),
+      ...(after
+        ? {
+            OR: [
+              { savedAt: { lt: after.time } },
+              { savedAt: after.time, articleId: { lt: after.id } },
+            ],
+          }
+        : {}),
+    },
+    orderBy: page ? [{ savedAt: 'desc' }, { articleId: 'desc' }] : { savedAt: 'desc' },
+    ...(page ? { take: page.pageSize + 1 } : {}),
     include: {
       article: {
         include: {
@@ -32,7 +47,11 @@ meRouter.get('/saved', async (req, res) => {
       },
     },
   });
-  res.json({ items: rows.map((row) => serializeArticle(row.article)) });
+  res.json({
+    items: finishHistoryPage(page, rows, (row) => ({ time: row.savedAt, id: row.articleId })).map(
+      (row) => serializeArticle(row.article),
+    ),
+  });
 });
 meRouter.post('/saved', async (req, res) => {
   const { articleId } = z

@@ -6,6 +6,9 @@ import {
   getApiV1Cities,
   getApiV1CitiesV2,
   type GetApiV1CitiesV2Response,
+  type GetApiV1MeNotificationsV2Response,
+  type GetApiV1MeHistoryV2Response,
+  type GetApiV1AdminJobsV2Response,
   getApiV1AuthMe,
   getApiV1CountriesByIso2,
   postApiV1AuthLogin,
@@ -22,6 +25,13 @@ import type { HommikStream, StreamEvents } from '../src/stream.js';
 declare const client: HommikClient;
 expectTypeOf<GetApiV1CitiesV2Response['data']['items'][number]['id']>().toEqualTypeOf<string>();
 expectTypeOf<GetApiV1CitiesV2Response['data']['nextCursor']>().toEqualTypeOf<string | null>();
+expectTypeOf<
+  GetApiV1MeNotificationsV2Response['data']['items'][number]['id']
+>().toEqualTypeOf<string>();
+expectTypeOf<
+  GetApiV1MeHistoryV2Response['data']['items'][number]['article']['id']
+>().toEqualTypeOf<string>();
+expectTypeOf<GetApiV1AdminJobsV2Response['data']['nextCursor']>().toEqualTypeOf<string | null>();
 getApiV1CitiesV2(client, { params: { query: { pageSize: 2, cursor: 'opaque', tz: 'UTC' } } });
 // @ts-expect-error Catalogue cursors are canonical-only query parameters.
 getApiV1Cities(client, { params: { query: { pageSize: 2 } } });

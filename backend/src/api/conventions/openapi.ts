@@ -4,6 +4,7 @@ import { CANONICAL_JSON, canonicalModel, supportsCanonical } from './representat
 import fixture from '../../mocks/data/v27.json' with { type: 'json' };
 import { timezoneSchema } from '../../lib/time.js';
 import { cataloguePolicy, cataloguePageQuery } from './catalogues.js';
+import { historyPolicy } from './histories.js';
 type Media = { schema: unknown; example?: unknown };
 type Operation = {
   parameters?: Record<string, unknown>[];
@@ -32,14 +33,17 @@ export function annotateCanonicalOpenApi(
           'IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.',
         'x-hommik-representation': 'canonical',
       });
-      if (cataloguePolicy(endpoint.method.toUpperCase() + ' ' + endpoint.path))
+      if (
+        cataloguePolicy(endpoint.method.toUpperCase() + ' ' + endpoint.path) ||
+        historyPolicy(endpoint.method.toUpperCase() + ' ' + endpoint.path)
+      )
         for (const [name, schema] of Object.entries(cataloguePageQuery.shape))
           operation.parameters.push({
             name,
             in: 'query',
             required: false,
             schema: z.toJSONSchema(schema, { target: 'draft-2020-12' }),
-            description: 'Live catalogue pagination. Canonical JSON representation only.',
+            description: 'Cursor pagination. Canonical JSON representation only.',
             'x-hommik-representation': 'canonical',
           });
       response.content[CANONICAL_JSON] = {

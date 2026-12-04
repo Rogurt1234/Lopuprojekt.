@@ -55,6 +55,7 @@ import { openApiResponseSchema } from './api/documentation-types.js';
 import { presentationContext } from './middleware/presentation.js';
 import { endpoints } from './api/schemas.js';
 import { createCatalogueQueries } from './api/conventions/catalogues.js';
+import { createHistoryQueries } from './api/conventions/histories.js';
 import {
   canonicalError,
   CANONICAL_JSON,
@@ -264,6 +265,7 @@ export function createApp() {
       message: { error: { code: 'RATE_LIMITED', message: 'Too many write requests.' } },
     }),
     createCatalogueQueries(endpoints),
+    createHistoryQueries(endpoints),
     contractMiddleware,
     featureGates,
   );

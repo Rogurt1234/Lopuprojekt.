@@ -7,6 +7,7 @@ import { requestContext } from './request-context.js';
 import { UpstreamError } from './http.js';
 import { CircuitOpen } from './circuit.js';
 import { wantsCanonical } from '../api/conventions/representation.js';
+import { CursorInputError } from './cursor-error.js';
 
 export class AppError extends Error {
   constructor(
@@ -30,6 +31,10 @@ export const errorHandler: ErrorRequestHandler = (error: unknown, req, res, _nex
     return;
   }
   res.set('Cache-Control', 'no-store');
+  if (error instanceof CursorInputError) {
+    res.status(error.status).json({ error: { code: error.code, message: error.message } });
+    return;
+  }
   if (error instanceof ZodError) {
     res.status(400).json({
       error: {

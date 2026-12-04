@@ -1,0 +1,11 @@
+{
+  "checkedAt": "2026-12-04T02:38:51.089Z",
+  "passed": true,
+  "networkRequests": 0,
+  "ephemeralKeysOnly": true,
+  "encoding": "aes128gcm",
+  "ciphertextBytes": 141,
+  "plaintextAbsent": true,
+  "vapidSignatureVerified": true,
+  "audienceAndExpiryVerified": true
+}

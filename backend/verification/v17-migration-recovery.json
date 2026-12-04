@@ -1,0 +1,42 @@
+{
+  "capturedAt": "2026-12-04T02:14:05.508Z",
+  "migration": "20261204070500_push_quiet_deferral",
+  "reason": "Second migration was accidentally diffed against HEAD instead of the prior uncommitted schema; first CREATE found an existing table",
+  "failed": [
+    {
+      "migration_name": "20261204070500_push_quiet_deferral",
+      "checksum": "1fca7c88ca04673461beb60d4d68f9460e7c293b1cc674344f4c4f64e88786a0",
+      "finished_at": null,
+      "rolled_back_at": null,
+      "applied_steps_count": 0
+    }
+  ],
+  "priorColumns": [
+    "id",
+    "notificationId",
+    "subscriptionId",
+    "revision",
+    "status",
+    "attempts",
+    "nextAttemptAt",
+    "expiresAt",
+    "completedAt",
+    "createdAt",
+    "leaseToken",
+    "leaseUntil"
+  ],
+  "priorPushDeliveryCount": 0,
+  "operation": "Official Prisma migrate resolve --rolled-back after verifying zero applied steps; corrected pending migration contains only ALTER ADD COLUMN; no database reset or data removal",
+  "artifacts": [
+    {
+      "provider": "sqlite",
+      "path": "verification/v17-original-sqlite-quiet-migration.sql.gz",
+      "originalSha256": "1fca7c88ca04673461beb60d4d68f9460e7c293b1cc674344f4c4f64e88786a0"
+    },
+    {
+      "provider": "postgresql",
+      "path": "verification/v17-original-postgresql-quiet-migration.sql.gz",
+      "originalSha256": "8158afaff129a4e9e8145f87f9319c8ff7b5b1db9fa72c104d37cfbac2a7e2f1"
+    }
+  ]
+}

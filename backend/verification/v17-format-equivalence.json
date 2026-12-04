@@ -1,0 +1,27 @@
+{
+  "capturedAt": "2026-12-04T02:30:28.384Z",
+  "method": "Compare complete parsed ASTs of TypeScript-emitted ES2022 JavaScript, ignoring whitespace/comments/positions",
+  "records": [
+    {
+      "path": "src/services/account-export.ts",
+      "beforeSha256": "a863fd33b952bf3c3b19342454efa424d83b9e055c1e5a9956614eff70b4f7b9",
+      "afterSha256": "bcfe831a9b8f0a3c37f2fac7d0571176efc55e2f485f45a73427099d0d221e1d",
+      "emittedJavaScriptAstSha256": "dd577f1722ae0857d5d93a14e75d24b95b4f2736ce9e46cee1e1f33272716899",
+      "equivalent": true
+    },
+    {
+      "path": "scripts/generate-vapid.mjs",
+      "beforeSha256": "58f64d2e6520a7152c6909f4aee739e2b4cf56843ab76895080d42a98e49815d",
+      "afterSha256": "1b9e21e89f6e421f6848005121a0c3584f819679642ee18d7ed2a56ef6820750",
+      "emittedJavaScriptAstSha256": "2b0b9e6e9f553040272d8c1f29c6d25976183c795d27e97faa7f0244f35ccbc5",
+      "equivalent": true
+    },
+    {
+      "path": "scripts/write-api-examples.ts",
+      "beforeSha256": "e8f3de90a920274eaf0b6d1f99e8172810d7c55c14be7432a76842e4935c8ed1",
+      "afterSha256": "73b2545642ff6b042abe8668669b612d1f03c9ff687caf7312d63093ff0ca839",
+      "emittedJavaScriptAstSha256": "1a5dd488d0c16e9efadac93bcaa7e8bdc0e15f9da32df65846293024149e202a",
+      "equivalent": true
+    }
+  ]
+}

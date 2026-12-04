@@ -1,0 +1,124 @@
+{
+  "date": "2026-12-04T02:40:35.397Z",
+  "accepted": {
+    "sqlite": {
+      "passed": 263,
+      "files": 20
+    },
+    "postgresql": {
+      "passed": 195,
+      "files": 17,
+      "overlapsSqlite": true
+    },
+    "offlineSdkCrypto": {
+      "passed": 1,
+      "networkRequests": 0
+    },
+    "audit": {
+      "passed": 354,
+      "rows": 354,
+      "operations": 295
+    },
+    "localization": 223
+  },
+  "logs": [
+    {
+      "path": "verification/v17-first-tests.log.gz",
+      "sha256": "e289893d36f4904a92fa8fd031ad45a40b221dfce6bb3b71ec845ad65000dae2"
+    },
+    {
+      "path": "verification/v17-api-tests.log.gz",
+      "sha256": "22955da171e1190a83e404d8d2d75188803f8e4fc71eea7d1961effa1054f7f9"
+    },
+    {
+      "path": "verification/v17-transport-tests.log.gz",
+      "sha256": "eed6140b42e4a19347790ebbd1e0234e3d5232e7c780f1115fbc3822bdafbdd9"
+    },
+    {
+      "path": "verification/v17-qualified-sqlite.log.gz",
+      "sha256": "dfe4b4fe27dd9ad373bf70b763f3d4a5a7d5a9d97a11b26e19c3e3273d73909a"
+    },
+    {
+      "path": "verification/v17-qualified-postgresql.log.gz",
+      "sha256": "5a519942f2e7bc63886836b914313872dfd6452c700e9162bcb0ca2a6fb658b1"
+    },
+    {
+      "path": "verification/v17-real-audit.log.gz",
+      "sha256": "2ae78041ef976fb79906fb45ce5ee0afbbe1d95005eb7c80ddf73005fe2fd1cb"
+    },
+    {
+      "path": "verification/v17-privacy-failure-tests.log.gz",
+      "sha256": "a16da4e3e749ed09b7e565fecab690546939e33eb265fa0c32ff1a85513541e5"
+    },
+    {
+      "path": "verification/v17-accepted-sqlite.log.gz",
+      "sha256": "cbb10d73296a008cf4db9b3bdf405e193f4b3c1a202f982860cca27fc55d9fef"
+    },
+    {
+      "path": "verification/v17-accepted-postgresql.log.gz",
+      "sha256": "42a03b2dd433d6be60f17b27e505d2c4e32aee6b991b837d8d95463c6df70a63"
+    },
+    {
+      "path": "verification/v17-accepted-audit.log.gz",
+      "sha256": "079314e42c15a9a5412f01124a97e35ea32328a1673040ec613bcc398e08525b"
+    }
+  ],
+  "files": [
+    {
+      "path": "src/services/account-export.ts",
+      "sha256": "04ebeef548560af1989c3e3ab1c730f76c3404ef6941451716d7b0ac3be62551"
+    },
+    {
+      "path": "src/services/push/provider.ts",
+      "sha256": "08469fd0aa4bcade5f82299593d9684770a5c26ab0262da0bcd2e155487d5a5f"
+    },
+    {
+      "path": "src/services/push/queue.ts",
+      "sha256": "af60877fda1faf2fc84faa4848cdac65137a210d7279e84a530e63d1ebaa85c9"
+    },
+    {
+      "path": "src/services/push/settings.ts",
+      "sha256": "0448534268977ac951a23aa92c41963921c9e21cac62f3d03d8f867afcccfb94"
+    },
+    {
+      "path": "src/services/preferences.ts",
+      "sha256": "6d5fc0feb5cdf6d97245b51eea882d84bc8cd018840b2ccc0dfeaca70002aa4c"
+    },
+    {
+      "path": "scripts/generate-vapid.mjs",
+      "sha256": "0a5720d0ba0638a5dc4ff197baafb355b3d47e8f730c34c6a118d412aa8fa579"
+    },
+    {
+      "path": "scripts/verify-push.mjs",
+      "sha256": "a3e4692ca1ef27137bb2bf1b80f1daa98747b3bef6e4e8584d5c1c139ad9e6df"
+    },
+    {
+      "path": "tests/v10-privacy.test.ts",
+      "sha256": "f712e7d92744a515a3823c6e2255bd9496c7fee319904d7a1e10246149656f87"
+    },
+    {
+      "path": "tests/v17-push-api.test.ts",
+      "sha256": "9f112e746ac5aa3aae0a7cd97c1df6b1f8d479c5c3b086b00cd578e14840b59d"
+    },
+    {
+      "path": "tests/v17-push-provider.test.ts",
+      "sha256": "580bf294fddda9adc3367009295e3fa71531e729ea6ac0c34e65a10e9dad6a78"
+    },
+    {
+      "path": "tests/v17-push-unit.test.ts",
+      "sha256": "29cb749751d3c400c8e1d05281a4aad172ac8f9d426fc4ef76cf7a8b65776664"
+    },
+    {
+      "path": "dist/src/services/account-export.js",
+      "sha256": "82865faab804ee6759bb7ad9b1abb46ae4c0f3b906db058243160901df5cde08"
+    },
+    {
+      "path": "dist/src/services/push/provider.js",
+      "sha256": "68dcf7f9bcfd42b65f515d1b32f89e43c02d128d2b389d438da5452179f6fc71"
+    },
+    {
+      "path": "dist/src/services/push/queue.js",
+      "sha256": "80e9421c4195767e2d728fa3e9db522eaa9934919b3270356b7b43e725f1fa7c"
+    }
+  ]
+}

@@ -7,6 +7,8 @@ import { db } from '../src/db/client.js';
 import { config } from '../src/config.js';
 import { updatePreferences } from '../src/services/preferences.js';
 import { sendEmail, deliverNotification } from '../src/services/delivery.js';
+import { deliverQueuedPush } from '../src/services/push/queue.js';
+import { testVapidConfig, testPushOptIn, storedTestNotice } from './support/push.js';
 
 vi.mock('web-push', () => ({ sendNotification: vi.fn() }));
 vi.mock('../src/lib/deadline.js', async (original) => {
@@ -50,9 +52,12 @@ beforeAll(async () => {
     notifications: { quietHours: { from: '00:00', to: '00:00' } },
   });
 });
-afterEach(() => {
+afterEach(async () => {
   Object.assign(config, original);
   vi.restoreAllMocks();
+  await db.pushSubscription.deleteMany({ where: { userId } });
+  await db.notification.deleteMany({ where: { userId } });
+  await db.pushPreference.deleteMany({ where: { userId } });
 });
 afterAll(async () => {
   await db.user.deleteMany({ where: { id: userId } });
@@ -134,11 +139,9 @@ it('aborts progressing SMTP attempts at the overall deadline and closes their so
 
 it('bounds a stalled push provider and retains its subscription for later delivery', async () => {
   Object.assign(config, {
-    MOCK_MODE: false,
-    VAPID_PUBLIC_KEY: 'test-key',
-    VAPID_PRIVATE_KEY: 'test-private',
-    VAPID_SUBJECT: 'mailto:owner@hommik.test',
+    ...testVapidConfig(),
   });
+  await testPushOptIn(userId);
   await db.pushSubscription.create({
     data: {
       userId,
@@ -150,21 +153,19 @@ it('bounds a stalled push provider and retains its subscription for later delive
   const send = vi
     .spyOn(webPush, 'sendNotification')
     .mockImplementation(() => new Promise(() => {}));
-  await deliverNotification({
-    userId,
-    title: 'Deadline',
-    body: 'Stored inbox data remains available.',
-  });
+  await deliverNotification(
+    await storedTestNotice(userId, 'Deadline', 'Stored inbox data remains available.'),
+  );
+  await deliverQueuedPush();
+  await deliverQueuedPush(new Date(Date.now() + 180000));
   expect(send).toHaveBeenCalledTimes(2);
   expect(await db.pushSubscription.count({ where: { userId } })).toBe(1);
 });
 it('includes an unresponsive DNS resolver in the push attempt deadline', async () => {
   Object.assign(config, {
-    MOCK_MODE: false,
-    VAPID_PUBLIC_KEY: 'test-key',
-    VAPID_PRIVATE_KEY: 'test-private',
-    VAPID_SUBJECT: 'mailto:owner@hommik.test',
+    ...testVapidConfig(),
   });
+  await testPushOptIn(userId);
   await db.pushSubscription.deleteMany({ where: { userId } });
   await db.pushSubscription.create({
     data: {
@@ -176,7 +177,8 @@ it('includes an unresponsive DNS resolver in the push attempt deadline', async (
   });
   vi.spyOn(dns, 'lookup').mockImplementation(() => new Promise(() => {}));
   const send = vi.mocked(webPush.sendNotification).mockClear();
-  await deliverNotification({ userId, title: 'DNS deadline', body: 'Stored notification.' });
+  await deliverNotification(await storedTestNotice(userId, 'DNS deadline', 'Stored notification.'));
+  await deliverQueuedPush();
   expect(send).not.toHaveBeenCalled();
   expect(await db.pushSubscription.count({ where: { userId } })).toBe(1);
 });

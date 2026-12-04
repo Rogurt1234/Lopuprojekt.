@@ -8,7 +8,10 @@ import { currencyCodeSchema } from '../services/currency-history.js';
 import { symbolSchema, dateSchema } from '../validation.js';
 import { dailyDigest } from '../services/digest.js';
 import { recordRead, readingHistory, recommendations } from '../services/reading.js';
-import { pushEnabled } from '../services/delivery.js';
+import {
+  registerPushSubscription,
+  deletePushSubscription,
+} from '../services/push/subscriptions.js';
 import { transportStops, stopIdSchema } from '../services/transport.js';
 import { normalizeTitle } from '../lib/news-normalization.js';
 import { categorySchema } from '../validation.js';
@@ -155,46 +158,10 @@ personalRouter.patch('/notifications/:id', async (req, res) => {
   });
 });
 personalRouter.post('/push-subscriptions', async (req, res) => {
-  const input = z
-    .object({
-      endpoint: z
-        .url()
-        .max(2000)
-        .refine((value) => {
-          const url = new URL(value);
-          return (
-            url.protocol === 'https:' &&
-            /^(?:fcm\.googleapis\.com|(?:[a-z0-9-]+\.)?push\.services\.mozilla\.com|web\.push\.apple\.com|[a-z0-9.-]+\.notify\.windows\.com)$/.test(
-              url.hostname,
-            )
-          );
-        }, 'Unsupported push service'),
-      keys: z
-        .object({
-          p256dh: z.string().regex(/^[\w-]{60,160}$/),
-          auth: z.string().regex(/^[\w-]{16,64}$/),
-        })
-        .strict(),
-    })
-    .strict()
-    .parse(req.body);
-  if (!pushEnabled()) throw new AppError(503, 'PUSH_DISABLED', 'Web Push is not configured.');
-  const existing = await db.pushSubscription.findUnique({ where: { endpoint: input.endpoint } });
-  if (existing && existing.userId !== req.user!.id)
-    throw new AppError(
-      409,
-      'SUBSCRIPTION_IN_USE',
-      'Subscription already belongs to another account.',
-    );
-  const row = await db.pushSubscription.upsert({
-    where: { endpoint: input.endpoint },
-    create: { userId: req.user!.id, endpoint: input.endpoint, ...input.keys },
-    update: input.keys,
-  });
-  res.status(201).json({ id: row.id });
+  res.status(201).json(await registerPushSubscription(req.user!.id, req.body));
 });
 personalRouter.delete('/push-subscriptions/:id', async (req, res) => {
-  await db.pushSubscription.deleteMany({ where: { id: id(req.params.id), userId: req.user!.id } });
+  await deletePushSubscription(req.user!.id, id(req.params.id));
   res.sendStatus(204);
 });
 const holdingSchema = z

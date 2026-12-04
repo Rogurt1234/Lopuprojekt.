@@ -1,5 +1,13 @@
 # Security review and operations
 
+## V17 Web Push
+
+Every category starts off independently of browser permission. Only persisted requester-owned notifications enqueue, and leased workers recheck account/read/consent/flag/subscription revision/expiry before provider work. Refresh/revoke/opt-out fences late acknowledgements. Quiet-hour deferrals are marked separately from retry backoff; changing any preference cannot bypass Retry-After. Shared provider cooldowns contain only timestamps and do not consume network attempts. Ordinary expired recipients/quota responses do not open the outage circuit, and circuit error fingerprints use a provider origin rather than a private subscription path.
+
+Enrollment validates actual P-256 points,16-byte authentication secrets, expiry and a supported HTTPS provider origin without credentials/fragments/custom ports. Another account cannot claim its endpoint. Provider destinations are DNS-resolved, public-only and pinned in an HTTPS agent, with abortable overall/DNS/socket deadlines. VAPID keys must match; mock mode and missing keys fail closed. Payload text comes from the current safe notification, is UTF-8 bounded and uses a fixed same-origin relative destination; no arbitrary asset URL or new tracking pixel is added. Locked-screen visibility requires explicit UI notice/consent. Provider acceptance does not prove display, and an ambiguous disconnect cannot guarantee exactly-once rendering.
+
+Lists/exports omit raw endpoints, authentication/public encryption keys, private leases and payload snapshots. Queue/consent/subscription relations cascade on erasure; failures preserve the inbox. Tests use SDK stubs and in-process deadline/DNS simulations. No real provider subscription was contacted and no physical/browser notification is claimed. The installed web-push4.0.0 dependency retains its MPL2.0 licence/source notice; see THIRD_PARTY_NOTICES.md before distributing binaries/images.
+
 ## V16 email delivery
 
 Email is unavailable without configured SMTP and the scoped integration.email gate; mock mode never opens an SMTP connection. All producers use bounded attempts with abort signals, connection/greeting/socket deadlines and TLS/STARTTLS in production. Provider file/URL access is disabled. Templates accept bounded known fields and same-origin action URLs, escape HTML, sanitize subject line breaks and add no tracking assets. SMTP acceptance is not evidence of inbox delivery. Only an in-process catcher/stubs were exercised; no real recipient or domain was contacted through SMTP.

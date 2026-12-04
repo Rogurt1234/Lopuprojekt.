@@ -1,5 +1,5 @@
 import 'dotenv/config';
-import { randomBytes } from 'node:crypto';
+import { randomBytes, createECDH } from 'node:crypto';
 import { writeFile, mkdir } from 'node:fs/promises';
 import { performance } from 'node:perf_hooks';
 import { endpoints, errorResponseSchema, healthSchema } from '../src/api/schemas.js';
@@ -57,6 +57,7 @@ function inspect(body: unknown) {
           'items',
           'examples',
           'days',
+          'subscriptions',
           'quotes',
           'instruments',
           'prices',
@@ -498,12 +499,17 @@ try {
       : '',
   );
   await call('DELETE', `/api/v1/me/alerts/${ids.alert ?? 'missing'}`, undefined, 204);
+  const auditPushCurve = createECDH('prime256v1');
+  auditPushCurve.generateKeys();
   await call(
     'POST',
     '/api/v1/me/push-subscriptions',
     {
       endpoint: 'https://fcm.googleapis.com/fcm/send/audit-disabled',
-      keys: { p256dh: 'a'.repeat(87), auth: 'b'.repeat(22) },
+      keys: {
+        p256dh: auditPushCurve.getPublicKey().toString('base64url'),
+        auth: randomBytes(16).toString('base64url'),
+      },
     },
     503,
     errorResponseSchema,

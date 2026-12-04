@@ -1,0 +1,47 @@
+{
+  "checkedAt": "2026-12-04T02:20:51.383Z",
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/web-push-libs/web-push/master/README.md",
+      "status": 200,
+      "bytes": 19070,
+      "contentType": "text/plain; charset=utf-8",
+      "sha256": "08b1efbf3273baa0b2955a58c8e304c47d3558e3616554452fd210fa22c27948"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/web-push-libs/web-push/master/LICENSE",
+      "status": 200,
+      "bytes": 228,
+      "contentType": "text/plain; charset=utf-8",
+      "sha256": "1fe5dbc03ffe518da23f1297de78ab5612532eddca93cca287a8dfaf4ad7ddce"
+    },
+    {
+      "url": "https://www.mozilla.org/en-US/MPL/2.0/",
+      "status": 200,
+      "bytes": 17329,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "79fefbb5ce750421056e8639e83b055fa97deb02407617d4c0f9d50cfa0cfd32"
+    },
+    {
+      "url": "https://www.mozilla.org/en-US/MPL/2.0/FAQ/",
+      "status": 200,
+      "bytes": 69430,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "afe61f2e40526f0221da23096cf5aacfe8cd4a6fc8e764c49243050d2e9c8667"
+    },
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc8030.html",
+      "status": 200,
+      "bytes": 85923,
+      "contentType": "text/html",
+      "sha256": "051feab33b5c562c627fd9598c48a4f6491c0b43d5ee38acbc000d609d604bfe"
+    },
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc8292.html",
+      "status": 200,
+      "bytes": 41324,
+      "contentType": "text/html",
+      "sha256": "07a8e0b084667ba612e8dc008de5cf8f1e3d87d3ec13fc2f77c67c5aa58cde75"
+    }
+  ]
+}

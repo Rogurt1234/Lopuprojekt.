@@ -14,7 +14,7 @@ import { getWeather } from '../services/weather.js';
 import { getPreferences } from '../services/preferences.js';
 import { transportStops, transportDepartures, stopIdSchema } from '../services/transport.js';
 import { calendarToday } from '../services/calendar.js';
-import { pushEnabled } from '../services/delivery.js';
+import { pushAvailability } from '../services/push/settings.js';
 import { config } from '../config.js';
 import { dateSchema, dayQuery, regionSchema } from '../validation.js';
 import { AppError } from '../lib/errors.js';
@@ -162,7 +162,7 @@ featureRouter.get('/calendar/today', async (req, res) => {
     .parse(req.query);
   res.json(await calendarToday(date, language ?? (await getPreferences(req.user?.id)).language));
 });
-featureRouter.get('/push/key', (_req, res) => {
-  const enabled = pushEnabled();
+featureRouter.get('/push/key', async (req, res) => {
+  const enabled = (await pushAvailability(req.user?.id)).available;
   res.json({ enabled, publicKey: enabled ? config.VAPID_PUBLIC_KEY : null });
 });

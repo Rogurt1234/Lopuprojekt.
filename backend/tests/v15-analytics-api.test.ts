@@ -314,8 +314,8 @@ it('exports only requester consent and erases that preference without linking ac
   await saveAnalyticsSettings({ userId }, true);
   await collectAnalytics(batch(), { userId });
   const exported = await additionalAccountData(userId);
-  expect(exported.schemaVersion).toBe(16);
-  expect(exported.records).toHaveLength(54);
+  expect(exported.schemaVersion).toBe(17);
+  expect(exported.records).toHaveLength(56);
   const own = exported.records.find((row) => row.kind === 'analyticsConsent')!.items;
   expect(own).toHaveLength(1);
   expect(Object.keys(own[0] as object).sort()).toEqual(['enabled', 'updatedAt']);

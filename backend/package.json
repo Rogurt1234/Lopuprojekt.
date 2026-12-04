@@ -1,6 +1,6 @@
 {
   "name": "hommik-backend",
-  "version": "16.0.0",
+  "version": "17.0.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -40,7 +40,9 @@
     "format:check": "prettier --check src tests scripts prisma/seed.ts prisma/demo.ts README.md PR_NOTES.md V7_NOTES.md V8_NOTES.md REVIEW.md SECURITY.md API_EXAMPLES.md openapi.json package.json tsconfig.json tsconfig.build.json vitest.config.ts ../CONTRACT.md ../docker-compose.yml ../.github/workflows/backend.yml ../FORECAST.md ../FRONTEND-TODO.md ../forecast/README.md V10_NOTES.md ../DATA-SOURCES.md ../PRIVACY.md",
     "test:e2e": "node scripts/e2e.mjs",
     "soak": "node scripts/frozen-soak.mjs",
-    "admin:grant": "node dist/scripts/grant-admin.js"
+    "admin:grant": "node dist/scripts/grant-admin.js",
+    "push:keys": "node scripts/generate-vapid.mjs",
+    "push:verify": "node scripts/verify-push.mjs"
   },
   "dependencies": {
     "@prisma/client": "6.19.0",

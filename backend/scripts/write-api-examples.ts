@@ -52,6 +52,10 @@ const queries: Record<string, string> = {
   '/transport/departures': '?stopId=1627',
 };
 const bodies: Record<string, object> = {
+  'put /me/push-settings': {
+    categories: { electricity: true, world: false },
+    quietHours: { from: '23:00', to: '07:00' },
+  },
   'put /me/email-settings': {
     categories: { digest: true, alerts: false, invites: true, weeklyRecap: false },
   },

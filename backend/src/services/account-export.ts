@@ -22,6 +22,10 @@ import { z } from 'zod';
 import { classifierExampleCore } from './feedback/examples.js';
 import { emailDeliveryDto, emailSuppressionDto } from './email/report.js';
 import { emailOrigin } from './email/policy.js';
+import { pushOrigin } from './push/configuration.js';
+import { pushCategoriesSchema } from '../api/push-types.js';
+import { pushSubscriptionDto } from './push/subscriptions.js';
+import { pushDeliveryDto } from './push/dto.js';
 
 const record = (kind: ExportKind, items: unknown[]) => ({ kind, items });
 async function digestRecord(row: Digest, timezone: string) {
@@ -43,6 +47,19 @@ async function digestRecord(row: Digest, timezone: string) {
     emailedAt: row.emailedAt,
     content,
   };
+}
+async function exportFeatureFlags(userId: string) {
+  const devices = await db.device.findMany({ where: { ownerId: userId }, select: { id: true } });
+  const rows = await db.featureFlag.findMany({
+    where: {
+      OR: [
+        { createdById: userId },
+        { scopeType: 'user', scopeId: userId },
+        { scopeType: 'device', scopeId: { in: devices.map((row) => row.id) } },
+      ],
+    },
+  });
+  return record('featureFlags', rows.map(flagDto));
 }
 /** Portable, owner-scoped records. Explicit DTO projections keep credentials out of exports. */
 export async function additionalAccountData(userId: string) {
@@ -87,16 +104,8 @@ export async function additionalAccountData(userId: string) {
       .findMany({ where: { notification: owner } })
       .then((rows) => record('notificationDeliveries', rows)),
     db.pushSubscription
-      .findMany({ where: owner, select: { id: true, endpoint: true, createdAt: true } })
-      .then((rows) =>
-        record(
-          'pushSubscriptions',
-          rows.map(({ endpoint, ...row }) => ({
-            ...row,
-            endpointHost: new URL(endpoint).hostname,
-          })),
-        ),
-      ),
+      .findMany({ where: { ...owner, origin: pushOrigin() } })
+      .then((rows) => record('pushSubscriptions', rows.map(pushSubscriptionDto))),
     db.digest
       .findMany({ where: owner })
       .then(async (rows) =>
@@ -197,24 +206,7 @@ export async function additionalAccountData(userId: string) {
     db.adminAudit
       .findMany({ where: { actorId: userId } })
       .then((rows) => record('adminActions', rows.map(auditDto))),
-    db.featureFlag
-      .findMany({
-        where: {
-          OR: [
-            { createdById: userId },
-            { scopeType: 'user', scopeId: userId },
-            {
-              scopeType: 'device',
-              scopeId: {
-                in: (
-                  await db.device.findMany({ where: { ownerId: userId }, select: { id: true } })
-                ).map((row) => row.id),
-              },
-            },
-          ],
-        },
-      })
-      .then((rows) => record('featureFlags', rows.map(flagDto))),
+    exportFeatureFlags(userId),
     db.adminBroadcast
       .findMany({ where: { authorId: userId } })
       .then((rows) => record('broadcasts', rows.map(broadcastDto))),
@@ -303,10 +295,28 @@ export async function additionalAccountData(userId: string) {
     db.emailSuppression
       .findMany({ where: { userId, origin: emailOrigin() } })
       .then((rows) => record('emailSuppressions', rows.map(emailSuppressionDto))),
+    db.pushPreference.findUnique({ where: { userId } }).then((row) =>
+      record(
+        'pushPreferences',
+        row
+          ? [
+              {
+                categories: pushCategoriesSchema.parse(row.categories),
+                updatedAt: row.updatedAt.toISOString(),
+              },
+            ]
+          : [],
+      ),
+    ),
+    db.pushDelivery
+      .findMany({
+        where: { notification: { userId }, subscription: { userId, origin: pushOrigin() } },
+      })
+      .then((rows) => record('pushDeliveries', rows.map(pushDeliveryDto))),
   ]);
   return additionalExportSchema.parse(
     JSON.parse(
-      JSON.stringify({ schemaVersion: 16, records, excluded: exportExclusions }),
+      JSON.stringify({ schemaVersion: 17, records, excluded: exportExclusions }),
     ) as Prisma.JsonValue,
   );
 }

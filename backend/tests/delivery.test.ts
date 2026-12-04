@@ -7,6 +7,13 @@ import { config } from '../src/config.js';
 import { seed } from '../src/db/seed.js';
 import { createApp } from '../src/app.js';
 import { pushEnabled, deliverNotification, sendEmail } from '../src/services/delivery.js';
+import { deliverQueuedPush } from '../src/services/push/queue.js';
+import {
+  testVapidConfig,
+  testSubscriptionKeys,
+  testPushOptIn,
+  storedTestNotice,
+} from './support/push.js';
 vi.mock('web-push', () => ({ sendNotification: vi.fn() }));
 const original = {
   VAPID_PUBLIC_KEY: config.VAPID_PUBLIC_KEY,
@@ -37,9 +44,12 @@ beforeAll(async () => {
     .send({ notifications: { quietHours: { from: '00:00', to: '00:00' } } })
     .expect(200);
 });
-afterEach(() => {
+afterEach(async () => {
   vi.restoreAllMocks();
   Object.assign(config, original);
+  await db.pushSubscription.deleteMany({ where: { userId } });
+  await db.notification.deleteMany({ where: { userId } });
+  await db.pushPreference.deleteMany({ where: { userId } });
 });
 afterAll(async () => {
   await db.$disconnect();
@@ -50,30 +60,32 @@ describe('optional outbound delivery', () => {
     config.SMTP_HOST = '';
     expect(pushEnabled()).toBe(false);
     expect(await sendEmail('user@example.com', 'Daily', 'Body')).toBe(false);
-    await deliverNotification({ userId, title: 'Test', body: 'Body' });
+    await deliverNotification(await storedTestNotice(userId, 'Test', 'Body'));
     config.SMTP_HOST = 'smtp.example.com';
     config.SMTP_FROM = 'hommik@example.com';
     config.MOCK_MODE = true;
     expect(await sendEmail('user@example.com', 'Daily', 'Body')).toBe(false);
   });
   it('accepts trusted opt-in subscriptions, retries delivery and removes expired subscriptions', async () => {
-    config.VAPID_PUBLIC_KEY = 'configured-public-key';
-    config.VAPID_PRIVATE_KEY = 'configured-private-key';
-    config.VAPID_SUBJECT = 'mailto:owner@example.com';
+    Object.assign(config, testVapidConfig());
+    await testPushOptIn(userId);
     const endpoint = 'https://fcm.googleapis.com/fcm/send/delivery-test';
     const created = await agent
       .post('/api/v1/me/push-subscriptions')
-      .send({ endpoint, keys: { p256dh: 'a'.repeat(87), auth: 'b'.repeat(22) } })
+      .send({ endpoint, keys: testSubscriptionKeys() })
       .expect(201);
     expect(created.body.id).toBeTypeOf('string');
     const send = vi
       .spyOn(webPush, 'sendNotification')
       .mockRejectedValueOnce(new Error('temporary'))
       .mockResolvedValueOnce({ statusCode: 201, body: '', headers: {} });
-    await deliverNotification({ userId, title: 'Price alert', body: 'Low price' });
+    await deliverNotification(await storedTestNotice(userId, 'Price alert', 'Low price'));
+    await deliverQueuedPush();
+    await deliverQueuedPush(new Date(Date.now() + 180000));
     expect(send).toHaveBeenCalledTimes(2);
     send.mockRejectedValueOnce({ statusCode: 410 });
-    await deliverNotification({ userId, title: 'Price alert', body: 'Low price' });
+    await deliverNotification(await storedTestNotice(userId, 'Price alert', 'Low price'));
+    await deliverQueuedPush();
     expect(await db.pushSubscription.count({ where: { userId } })).toBe(0);
     await agent
       .post('/api/v1/me/push-subscriptions')
@@ -84,9 +96,8 @@ describe('optional outbound delivery', () => {
       .expect(400);
   });
   it('retains inbox content when all push delivery attempts fail', async () => {
-    config.VAPID_PUBLIC_KEY = 'configured-public-key';
-    config.VAPID_PRIVATE_KEY = 'configured-private-key';
-    config.VAPID_SUBJECT = 'mailto:owner@example.com';
+    Object.assign(config, testVapidConfig());
+    await testPushOptIn(userId);
     await db.pushSubscription.create({
       data: {
         userId,
@@ -96,11 +107,10 @@ describe('optional outbound delivery', () => {
       },
     });
     vi.spyOn(webPush, 'sendNotification').mockRejectedValue(new Error('unavailable'));
-    await deliverNotification({
-      userId,
-      title: 'Retained',
-      body: 'Stored notification remains available',
-    });
+    await deliverNotification(
+      await storedTestNotice(userId, 'Retained', 'Stored notification remains available'),
+    );
+    await deliverQueuedPush();
     expect(await db.pushSubscription.count({ where: { userId } })).toBe(1);
   });
   it('retries SMTP transient failures and reports permanent delivery failure without losing a digest', async () => {

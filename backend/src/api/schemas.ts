@@ -7,6 +7,8 @@ import { qualityEndpoints } from './v13-quality.js';
 import { feedbackEndpoints } from './v14-feedback.js';
 import { analyticsEndpoints } from './v15-analytics.js';
 import { emailEndpoints } from './v16-email.js';
+import { pushEndpoints } from './v17-push.js';
+import { pushSubscriptionInputSchema } from './push-types.js';
 import { createOpenApiDocument } from './openapi.js';
 import { articleSchema } from './article.js';
 import { v3Endpoints, eventSchema } from './v3-schemas.js';
@@ -272,6 +274,7 @@ export const endpoints: Endpoint[] = [
   ...feedbackEndpoints,
   ...analyticsEndpoints,
   ...emailEndpoints,
+  ...pushEndpoints,
   ...adminEndpoints,
   ...basemapEndpoints,
   ...dailyEndpoints,
@@ -732,7 +735,7 @@ export const endpoints: Endpoint[] = [
     path: '/me/push-subscriptions',
     auth: true,
     status: 201,
-    body: object({ endpoint: z.url(), keys: object({ p256dh: text, auth: text }) }),
+    body: pushSubscriptionInputSchema,
     response: object({ id: text }),
   },
   { method: 'delete', path: '/me/push-subscriptions/:id', auth: true, status: 204 },

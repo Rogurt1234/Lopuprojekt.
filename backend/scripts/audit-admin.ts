@@ -104,6 +104,11 @@ export async function auditAdmin({
     );
     await invoke('GET', '/admin/analytics');
     await invoke('GET', '/me/email-settings');
+    await invoke('GET', '/me/push-settings');
+    await invoke('PUT', '/me/push-settings', '/me/push-settings', {
+      categories: { electricity: false },
+    });
+    await invoke('GET', '/me/push-subscriptions');
     await invoke('PUT', '/me/email-settings', '/me/email-settings', {
       categories: { alerts: false },
     });

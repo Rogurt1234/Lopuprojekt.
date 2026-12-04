@@ -198,8 +198,9 @@ beforeAll(async () => {
   });
   await db.pushSubscription.create({
     data: {
+      origin: 'fixture',
       userId,
-      endpoint: 'https://push.hommik.test/private-capability',
+      endpoint: 'https://fcm.googleapis.com/fcm/send/private-capability',
       p256dh: secret,
       auth: secret,
     },
@@ -366,6 +367,21 @@ it('requires account identity and keeps device bearer credentials scoped to thei
     .get('/api/v1/me/export')
     .set('Authorization', 'Bearer ' + deviceToken)
     .expect(403);
+});
+it('contains an early rejected export query while other groups are still loading', async () => {
+  const query = vi
+    .spyOn(db.session, 'findMany')
+    .mockRejectedValueOnce(
+      Object.assign(new Error('PRIVATE_DATABASE_DIAGNOSTIC'), { code: 'P2024' }),
+    );
+  try {
+    const response = await owner.get('/api/v1/me/export').expect(503);
+    expect(response.body.error.code).toBe('DATABASE_UNAVAILABLE');
+    expect(JSON.stringify(response.body)).not.toContain('PRIVATE_DATABASE_DIAGNOSTIC');
+  } finally {
+    query.mockRestore();
+  }
+  await owner.get('/api/v1/auth/me').expect(200);
 });
 it('enforces exact 90/14-day boundaries, delivery cascades, ephemeral cache expiry and active-transit preservation', async () => {
   await db.device.update({

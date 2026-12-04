@@ -1,4 +1,5 @@
 import { config } from '../config.js';
+import { pushConfigured } from './push/configuration.js';
 export function capabilities() {
   return [
     {
@@ -62,7 +63,7 @@ export function capabilities() {
     },
     {
       id: 'web-push',
-      enabled: Boolean(config.VAPID_PUBLIC_KEY && config.VAPID_PRIVATE_KEY && config.VAPID_SUBJECT),
+      enabled: pushConfigured(),
       missing: ['VAPID_PUBLIC_KEY', 'VAPID_PRIVATE_KEY', 'VAPID_SUBJECT'].filter(
         (key) => !config[key as 'VAPID_PUBLIC_KEY'],
       ),

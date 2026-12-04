@@ -64,6 +64,7 @@ model User {
   privateStreams StreamMessage[]
   holdings Holding[]
   pushSubscriptions PushSubscription[]
+  pushPreference PushPreference?
   favoriteStops FavoriteStop[]
   digests Digest[]
   readingHistory ReadingHistory[]
@@ -923,6 +924,7 @@ model PriceAlert {
 
 model Notification {
   deliveries NotificationDelivery[]
+  pushDeliveries PushDelivery[]
   id String @id @default(cuid())
   userId String
   alertId String?
@@ -960,8 +962,45 @@ model PushSubscription {
   endpoint String @unique
   p256dh String
   auth String
+  origin String @default("real")
+  revision Int @default(1)
+  expiresAt DateTime?
+  lastSeenAt DateTime @default(now())
+  lastSuccessAt DateTime?
+  lastErrorCode String?
+  deliveries PushDelivery[]
   createdAt DateTime @default(now())
   user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  @@index([userId])
+  @@index([expiresAt])
+  @@index([origin,lastSeenAt])
+}
+
+model PushPreference {
+  userId String @id
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  categories Json
+  updatedAt DateTime @updatedAt
+}
+model PushDelivery {
+  id String @id @default(uuid())
+  notificationId String
+  notification Notification @relation(fields:[notificationId],references:[id],onDelete:Cascade)
+  subscriptionId String
+  subscription PushSubscription @relation(fields:[subscriptionId],references:[id],onDelete:Cascade)
+  revision Int
+  status String @default("queued")
+  attempts Int @default(0)
+  nextAttemptAt DateTime @default(now())
+  deferredForQuiet Boolean @default(false)
+  expiresAt DateTime
+  completedAt DateTime?
+  createdAt DateTime @default(now())
+  leaseToken String?
+  leaseUntil DateTime?
+  @@unique([notificationId,subscriptionId])
+  @@index([status,nextAttemptAt])
+  @@index([expiresAt])
 }
 
 model Holding {

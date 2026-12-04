@@ -28,6 +28,8 @@ import { privacyRetention } from '../services/privacy-retention.js';
 import { checkDataQuality } from '../services/quality/report.js';
 import { analyticsRetention } from '../services/analytics/retention.js';
 import { emailRetention } from '../services/email/retention.js';
+import { deliverQueuedPush } from '../services/push/queue.js';
+import { cleanupPush } from '../services/push/cleanup.js';
 
 async function report(
   name: string,
@@ -105,6 +107,8 @@ export async function runJobs(trigger: 'manual' | 'startup' = 'manual') {
     report('data-quality', checkDataQuality, trigger),
     report('analytics-retention', analyticsRetention, trigger),
     report('email-retention', emailRetention, trigger),
+    report('push-delivery', deliverQueuedPush, trigger),
+    report('push-cleanup', cleanupPush, trigger),
     ...(trigger === 'manual' ? [report('national-transit', refreshNationalTransit, trigger)] : []),
   ]);
 }
@@ -121,6 +125,8 @@ export function startJobs() {
     schedule('*/15 * * * *', 'data-quality', checkDataQuality),
     schedule('*/15 * * * *', 'analytics-retention', analyticsRetention),
     schedule('*/15 * * * *', 'email-retention', emailRetention),
+    schedule('* * * * *', 'push-delivery', deliverQueuedPush),
+    schedule('17 * * * *', 'push-cleanup', cleanupPush),
     schedule('0 2 * * *', 'news-recluster', async () => {
       await clusterStories();
       await synchronizeEvents({ backfill: true, emit: true });

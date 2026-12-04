@@ -1,0 +1,297 @@
+{
+  "capturedAt": "2026-12-04T02:38:51.981Z",
+  "health": [
+    {
+      "port": 3001,
+      "status": 200,
+      "mode": "real",
+      "ready": true,
+      "jobsEnabled": true
+    },
+    {
+      "port": 3002,
+      "status": 200,
+      "mode": "real",
+      "ready": true,
+      "jobsEnabled": false
+    }
+  ],
+  "vapidConfigured": false,
+  "counts": {
+    "subscriptions": 0,
+    "preferences": 0,
+    "deliveries": 0,
+    "cooldowns": 0
+  },
+  "jobs": [
+    {
+      "name": "push-delivery",
+      "trigger": "cron",
+      "status": "success",
+      "startedAt": "2026-12-04T02:38:00.082Z",
+      "finishedAt": "2026-12-04T02:38:00.756Z",
+      "error": null
+    },
+    {
+      "name": "push-delivery",
+      "trigger": "cron",
+      "status": "success",
+      "startedAt": "2026-12-04T02:37:00.109Z",
+      "finishedAt": "2026-12-04T02:37:00.782Z",
+      "error": null
+    },
+    {
+      "name": "push-delivery",
+      "trigger": "cron",
+      "status": "success",
+      "startedAt": "2026-12-04T02:36:00.900Z",
+      "finishedAt": "2026-12-04T02:36:00.954Z",
+      "error": null
+    },
+    {
+      "name": "push-delivery",
+      "trigger": "cron",
+      "status": "success",
+      "startedAt": "2026-12-04T02:35:01.225Z",
+      "finishedAt": "2026-12-04T02:35:01.313Z",
+      "error": null
+    },
+    {
+      "name": "push-delivery",
+      "trigger": "cron",
+      "status": "success",
+      "startedAt": "2026-12-04T02:34:00.070Z",
+      "finishedAt": "2026-12-04T02:34:00.951Z",
+      "error": null
+    },
+    {
+      "name": "push-delivery",
+      "trigger": "cron",
+      "status": "success",
+      "startedAt": "2026-12-04T02:33:00.073Z",
+      "finishedAt": "2026-12-04T02:33:01.019Z",
+      "error": null
+    },
+    {
+      "name": "push-delivery",
+      "trigger": "cron",
+      "status": "skipped",
+      "startedAt": "2026-12-04T02:32:03.376Z",
+      "finishedAt": "2026-12-04T02:32:03.375Z",
+      "error": "LEASE_HELD"
+    },
+    {
+      "name": "push-cleanup",
+      "trigger": "startup",
+      "status": "success",
+      "startedAt": "2026-12-04T02:32:00.228Z",
+      "finishedAt": "2026-12-04T02:32:01.420Z",
+      "error": null
+    },
+    {
+      "name": "push-delivery",
+      "trigger": "startup",
+      "status": "success",
+      "startedAt": "2026-12-04T02:32:00.036Z",
+      "finishedAt": "2026-12-04T02:32:01.116Z",
+      "error": null
+    },
+    {
+      "name": "email-retention",
+      "trigger": "startup",
+      "status": "success",
+      "startedAt": "2026-12-04T02:31:59.913Z",
+      "finishedAt": "2026-12-04T02:32:01.404Z",
+      "error": null
+    },
+    {
+      "name": "news",
+      "trigger": "startup",
+      "status": "success",
+      "startedAt": "2026-12-04T02:31:59.785Z",
+      "finishedAt": "2026-12-04T02:32:13.707Z",
+      "error": null
+    },
+    {
+      "name": "push-delivery",
+      "trigger": "cron",
+      "status": "success",
+      "startedAt": "2026-12-04T02:31:00.121Z",
+      "finishedAt": "2026-12-04T02:31:00.931Z",
+      "error": null
+    },
+    {
+      "name": "push-cleanup",
+      "trigger": "startup",
+      "status": "success",
+      "startedAt": "2026-12-04T02:30:35.579Z",
+      "finishedAt": "2026-12-04T02:30:36.802Z",
+      "error": null
+    },
+    {
+      "name": "push-delivery",
+      "trigger": "startup",
+      "status": "success",
+      "startedAt": "2026-12-04T02:30:35.357Z",
+      "finishedAt": "2026-12-04T02:30:36.491Z",
+      "error": null
+    },
+    {
+      "name": "email-retention",
+      "trigger": "startup",
+      "status": "success",
+      "startedAt": "2026-12-04T02:30:35.254Z",
+      "finishedAt": "2026-12-04T02:30:36.786Z",
+      "error": null
+    },
+    {
+      "name": "news",
+      "trigger": "startup",
+      "status": "success",
+      "startedAt": "2026-12-04T02:30:35.140Z",
+      "finishedAt": "2026-12-04T02:30:45.795Z",
+      "error": null
+    },
+    {
+      "name": "push-delivery",
+      "trigger": "cron",
+      "status": "success",
+      "startedAt": "2026-12-04T02:30:00.426Z",
+      "finishedAt": "2026-12-04T02:30:01.226Z",
+      "error": null
+    },
+    {
+      "name": "email-retention",
+      "trigger": "cron",
+      "status": "success",
+      "startedAt": "2026-12-04T02:30:00.143Z",
+      "finishedAt": "2026-12-04T02:30:01.484Z",
+      "error": null
+    },
+    {
+      "name": "news",
+      "trigger": "cron",
+      "status": "success",
+      "startedAt": "2026-12-04T02:30:00.128Z",
+      "finishedAt": "2026-12-04T02:30:13.128Z",
+      "error": null
+    },
+    {
+      "name": "push-delivery",
+      "trigger": "cron",
+      "status": "success",
+      "startedAt": "2026-12-04T02:29:00.131Z",
+      "finishedAt": "2026-12-04T02:29:01.338Z",
+      "error": null
+    },
+    {
+      "name": "push-delivery",
+      "trigger": "cron",
+      "status": "success",
+      "startedAt": "2026-12-04T02:28:00.090Z",
+      "finishedAt": "2026-12-04T02:28:01.130Z",
+      "error": null
+    },
+    {
+      "name": "push-delivery",
+      "trigger": "cron",
+      "status": "success",
+      "startedAt": "2026-12-04T02:27:00.125Z",
+      "finishedAt": "2026-12-04T02:27:00.948Z",
+      "error": null
+    },
+    {
+      "name": "push-delivery",
+      "trigger": "cron",
+      "status": "success",
+      "startedAt": "2026-12-04T02:26:00.095Z",
+      "finishedAt": "2026-12-04T02:26:00.143Z",
+      "error": null
+    },
+    {
+      "name": "push-delivery",
+      "trigger": "cron",
+      "status": "success",
+      "startedAt": "2026-12-04T02:25:00.091Z",
+      "finishedAt": "2026-12-04T02:25:00.180Z",
+      "error": null
+    }
+  ],
+  "lastScheduled": [
+    {
+      "name": "push-delivery",
+      "trigger": "cron",
+      "status": "success",
+      "startedAt": "2026-12-04T02:38:00.082Z",
+      "finishedAt": "2026-12-04T02:38:00.756Z",
+      "error": null
+    },
+    {
+      "name": "push-cleanup",
+      "trigger": "cron",
+      "status": "success",
+      "startedAt": "2026-12-04T02:17:00.071Z",
+      "finishedAt": "2026-12-04T02:17:00.181Z",
+      "error": null
+    },
+    {
+      "name": "email-retention",
+      "trigger": "cron",
+      "status": "success",
+      "startedAt": "2026-12-04T02:30:00.143Z",
+      "finishedAt": "2026-12-04T02:30:01.484Z",
+      "error": null
+    },
+    {
+      "name": "news",
+      "trigger": "cron",
+      "status": "success",
+      "startedAt": "2026-12-04T02:30:00.128Z",
+      "finishedAt": "2026-12-04T02:30:13.128Z",
+      "error": null
+    }
+  ],
+  "migrations": [
+    {
+      "migration_name": "20261204070000_queued_push",
+      "checksum": "a31e9292c0097df852ff8521ee9b63e9615eef59a378203bbf1316c8fe12e4aa",
+      "finished_at": "2026-12-04T02:07:39.593Z",
+      "rolled_back_at": null,
+      "applied_steps_count": 1
+    },
+    {
+      "migration_name": "20261204070500_push_quiet_deferral",
+      "checksum": "1fca7c88ca04673461beb60d4d68f9460e7c293b1cc674344f4c4f64e88786a0",
+      "finished_at": null,
+      "rolled_back_at": "2026-12-04T02:14:05.480Z",
+      "applied_steps_count": 0
+    },
+    {
+      "migration_name": "20261204070500_push_quiet_deferral",
+      "checksum": "c015cb5328d4433db34b0630c0003f241f4813ce774dbf21c39af24437b427c0",
+      "finished_at": "2026-12-04T02:14:07.439Z",
+      "rolled_back_at": null,
+      "applied_steps_count": 1
+    }
+  ],
+  "guardProbeCreatedFiles": [
+    {
+      "provider": "sqlite",
+      "exists": false
+    },
+    {
+      "provider": "postgresql",
+      "exists": false
+    }
+  ],
+  "hashes": [
+    {
+      "root": "src/services/push",
+      "sha256": "73f36d534f4a9140718037a2a43a49247487b786224ffd810b7be034c78f9b80"
+    },
+    {
+      "root": "dist/src/services/push",
+      "sha256": "d59f9efc8696d4d126cc53edd44c8d8ace9cfaebc7bc8654089775f530c36ef6"
+    }
+  ]
+}

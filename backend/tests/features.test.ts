@@ -1,5 +1,6 @@
 import { beforeAll, afterAll, describe, it, expect, vi } from 'vitest';
 import request from 'supertest';
+import { testSubscriptionKeys } from './support/push.js';
 import { DateTime } from 'luxon';
 import { zipSync, strToU8 } from 'fflate';
 import { db } from '../src/db/client.js';
@@ -236,7 +237,7 @@ describe('new personal endpoints and isolation', () => {
       .post('/api/v1/me/push-subscriptions')
       .send({
         endpoint: 'https://fcm.googleapis.com/fcm/send/test',
-        keys: { p256dh: 'a'.repeat(87), auth: 'b'.repeat(22) },
+        keys: testSubscriptionKeys(),
       })
       .expect(503);
     await agent.delete('/api/v1/me/push-subscriptions/missing').expect(204);

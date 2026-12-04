@@ -6,6 +6,22 @@ import { config } from '../../config.js';
 
 const definitions = [
   [
+    'push-delivery',
+    'Tõuketeadete saatmine',
+    'Web Push delivery',
+    'Доставка push-уведомлений',
+    '* * * * *',
+    false,
+  ],
+  [
+    'push-cleanup',
+    'Tõuketeadete korrastus',
+    'Web Push cleanup',
+    'Очистка push-уведомлений',
+    '17 * * * *',
+    true,
+  ],
+  [
     'email-retention',
     'E-kirjade metaandmete säilitamine',
     'Email metadata retention',
@@ -290,6 +306,10 @@ export async function executeManualJob(name: string) {
   if (!manualJobAllowed(name))
     throw new AppError(403, 'JOB_MANUAL_FORBIDDEN', 'This job cannot be run manually.');
   switch (name) {
+    case 'push-delivery':
+      return (await import('../push/queue.js')).deliverQueuedPush();
+    case 'push-cleanup':
+      return (await import('../push/cleanup.js')).cleanupPush();
     case 'email-retention':
       return (await import('../email/retention.js')).emailRetention();
     case 'analytics-retention':

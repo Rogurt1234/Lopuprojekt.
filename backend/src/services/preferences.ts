@@ -228,6 +228,10 @@ export async function persistPreferencesTransaction(
     where: { userId },
     data: { alerts: document.notifications.emailEnabled, digest: document.digestEmailEnabled },
   });
+  await tx.pushDelivery.updateMany({
+    where: { notification: { userId }, status: 'queued', deferredForQuiet: true },
+    data: { nextAttemptAt: new Date() },
+  });
 }
 const preferenceWrites = new Map<string, Promise<unknown>>();
 export async function updatePreferences(userId: string, patch: Record<string, unknown>) {

@@ -1,4 +1,9 @@
 export const ADMIN_ERROR_TEXT: Record<string, readonly [string, string, string]> = {
+  PUSH_SUBSCRIPTION_LIMIT: [
+    'Kontol võib olla kuni kümme tõuketeadete tellimust.',
+    'An account supports at most ten push subscriptions.',
+    'Для аккаунта доступно не более десяти push-подписок.',
+  ],
   EMAIL_LINK_INVALID: [
     'E-kirja link on vigane või aegunud.',
     'This email link is invalid or expired.',

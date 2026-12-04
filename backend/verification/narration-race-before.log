@@ -1,0 +1,39 @@
+
+ RUN  v4.1.12 C:/Users/radev/OneDrive/vsc projects/project/backend/.verification-tools/narration-before-SIfFvk
+
+ × tests/narration-cleanup-race.test.ts > tolerates an atomic writer renaming a listed temporary file before inspection 15ms
+   → promise rejected "Error: ENOENT: no such file or directory,… { …(4) }" instead of resolving
+ × tests/narration-cleanup-race.test.ts > tolerates another cleaner deleting an expired file after inspection 5ms
+   → ENOENT: no such file or directory, unlink 'C:\Users\radev\OneDrive\vsc projects\project\backend\.verification-tools\narration-before-SIfFvk\.verification-tools\speech-cleanup-race-snCQ5L\real\aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.wav'
+ ✓ tests/narration-cleanup-race.test.ts > preserves real inspection failures instead of treating them as vanished files 858ms
+ ✓ tests/narration-cleanup-race.test.ts > preserves deletion permission failures and the original expired file 864ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/narration-cleanup-race.test.ts > tolerates an atomic writer renaming a listed temporary file before inspection
+AssertionError: promise rejected "Error: ENOENT: no such file or directory,… { …(4) }" instead of resolving
+ ❯ tests/narration-cleanup-race.test.ts:63:37
+     61|     }
+     62|   };
+     63|   await expect(cleanupSpeechFiles()).resolves.toMatchObject({ removed:…
+       |                                     ^
+     64|   expect(moved).toBe(true);
+     65|   expect(await fs.readFile(target)).toEqual(bytes);
+
+Caused by: Error: ENOENT: no such file or directory, lstat 'C:\Users\radev\OneDrive\vsc projects\project\backend\.verification-tools\narration-before-SIfFvk\.verification-tools\speech-cleanup-race-r0elsQ\real\aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.554d2bb4-e5b7-4818-b044-98fc394a9685.tmp'
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { errno: -4058, code: 'ENOENT', syscall: 'lstat', path: 'C:\Users\radev\OneDrive\vsc projects\project\backend\.verification-tools\narration-before-SIfFvk\.verification-tools\speech-cleanup-race-r0elsQ\real\aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.554d2bb4-e5b7-4818-b044-98fc394a9685.tmp' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/narration-cleanup-race.test.ts > tolerates another cleaner deleting an expired file after inspection
+Error: ENOENT: no such file or directory, unlink 'C:\Users\radev\OneDrive\vsc projects\project\backend\.verification-tools\narration-before-SIfFvk\.verification-tools\speech-cleanup-race-snCQ5L\real\aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.wav'
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { errno: -4058, code: 'ENOENT', syscall: 'unlink', path: 'C:\Users\radev\OneDrive\vsc projects\project\backend\.verification-tools\narration-before-SIfFvk\.verification-tools\speech-cleanup-race-snCQ5L\real\aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.wav' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 2 passed (4)
+   Start at  13:16:22
+   Duration  3.48s (transform 585ms, setup 472ms, import 864ms, tests 1.75s, environment 0ms)
+

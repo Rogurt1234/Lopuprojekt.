@@ -9,6 +9,8 @@ if (!path.resolve(folder).startsWith(path.join(root, '.test-')))
 const env = {
   ...process.env,
   DATABASE_URL: `file:${path.join(folder, 'test.db').replaceAll('\\', '/')}`,
+  MEDIA_DIR: path.join(folder, 'media'),
+  NARRATION_DIR: path.join(folder, 'narration'),
   SESSION_SECRET: 'test-session-secret-with-more-than-32-characters',
   NODE_ENV: 'test',
   MOCK_MODE: 'false',

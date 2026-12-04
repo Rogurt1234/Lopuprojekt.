@@ -1,0 +1,68 @@
+{
+  "capturedAt": "2026-12-04T11:06:09.199Z",
+  "scope": "isolated PostgreSQL integration-test database; no production data",
+  "observedOperation": "prisma.newsRanking.updateMany",
+  "sqlState": "40P01",
+  "before": {
+    "expectedArticles": 120,
+    "recordedArticles": 80,
+    "successfulFeeds": 4,
+    "failedFeeds": 2
+  },
+  "rows": [
+    {
+      "sourceId": "parallel-2",
+      "status": "success",
+      "startedAt": "2026-12-04T10:57:22.034Z",
+      "finishedAt": "2026-12-04T10:57:22.464Z",
+      "createdCount": 20,
+      "code": null
+    },
+    {
+      "sourceId": "parallel-4",
+      "status": "success",
+      "startedAt": "2026-12-04T10:57:22.034Z",
+      "finishedAt": "2026-12-04T10:57:22.470Z",
+      "createdCount": 20,
+      "code": null
+    },
+    {
+      "sourceId": "parallel-1",
+      "status": "failed",
+      "startedAt": "2026-12-04T10:57:22.034Z",
+      "finishedAt": "2026-12-04T10:57:23.479Z",
+      "createdCount": 0,
+      "code": "POSTGRES_DEADLOCK"
+    },
+    {
+      "sourceId": "parallel-0",
+      "status": "failed",
+      "startedAt": "2026-12-04T10:57:22.034Z",
+      "finishedAt": "2026-12-04T10:57:24.491Z",
+      "createdCount": 0,
+      "code": "POSTGRES_DEADLOCK"
+    },
+    {
+      "sourceId": "parallel-5",
+      "status": "success",
+      "startedAt": "2026-12-04T10:57:22.034Z",
+      "finishedAt": "2026-12-04T10:57:24.492Z",
+      "createdCount": 20,
+      "code": null
+    },
+    {
+      "sourceId": "parallel-3",
+      "status": "success",
+      "startedAt": "2026-12-04T10:57:22.034Z",
+      "finishedAt": "2026-12-04T10:57:24.500Z",
+      "createdCount": 20,
+      "code": null
+    }
+  ],
+  "rawPrivateEvidenceSha256": "e34fd2c8cbe49409e587b5622ad60068b0949b4fe9271548b0ac6836c1ea342e",
+  "fix": "Transactional matching-origin ranking revision replaces global bulk ranking expiry. Public cursor invalidation remains; no schema or endpoint change.",
+  "references": [
+    "https://www.postgresql.org/docs/17/explicit-locking.html",
+    "https://www.prisma.io/docs/orm/v6/prisma-client/queries/transactions"
+  ]
+}

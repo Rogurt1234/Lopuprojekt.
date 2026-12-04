@@ -1,0 +1,6 @@
+src/services/news-ranking-revision.ts 114ms
+src/services/news.ts 209ms (unchanged)
+src/services/story-clusters.ts 45ms (unchanged)
+src/services/admin/curation.ts 35ms (unchanged)
+tests/v10-news-performance.test.ts 18ms (unchanged)
+../CONTRACT.md 1088ms (unchanged)

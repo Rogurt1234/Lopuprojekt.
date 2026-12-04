@@ -40,6 +40,7 @@ import { activeCurations, visibleArticleWhere } from './admin/curation.js';
 import { assertFeatureRule, assertUserFeature } from './flags/index.js';
 import { recordQuality } from './quality/observe.js';
 import { featureEnabled, assertFeature } from './flags/index.js';
+import { newsRankingRevision, invalidateNewsRankings } from './news-ranking-revision.js';
 
 export const textOnly = (html: string) =>
   decodeHTML(sanitize(decodeHTML(html), { allowedTags: [], allowedAttributes: {} }))
@@ -353,8 +354,7 @@ export async function ingestFeed(source: NewsSource) {
                   createdCount++;
                 }
               }
-              if (createdCount)
-                await tx.newsRanking.updateMany({ data: { expiresAt: new Date(0) } });
+              if (createdCount) await invalidateNewsRankings(tx);
             },
             { timeout: 30000, maxWait: 30000 },
           ),
@@ -662,8 +662,10 @@ export async function getNews(
       : {}),
   };
   if (sort === 'top') {
+    const revision = await newsRankingRevision();
     const fingerprint = rankingFingerprint(
       {
+        revision,
         source: query.source ?? null,
         topic: query.topic ?? null,
         region: query.region ?? null,

@@ -10,6 +10,7 @@ import { randomUUID } from 'node:crypto';
 import { config } from '../../config.js';
 import { runBackgroundJob } from '../../lib/job-context.js';
 import { logger } from '../../logger.js';
+import { invalidateNewsRankings } from '../news-ranking-revision.js';
 
 export const visibleArticleWhere = (): Prisma.ArticleWhereInput => ({
   NOT: { story: { is: { curation: { is: { mode: 'hide', expiresAt: { gt: new Date() } } } } } },
@@ -66,7 +67,7 @@ async function invalidateCuration(tx: Prisma.TransactionClient) {
       expiresAt: new Date(+now + 30 * 86400000),
     };
   await tx.apiCache.upsert({ where: { key }, create: { key, ...data }, update: data });
-  await tx.newsRanking.updateMany({ data: { expiresAt: new Date(0) } });
+  await invalidateNewsRankings(tx);
   await tx.devicePlan.updateMany({
     where: { expiresAt: { gt: new Date() } },
     data: { expiresAt: new Date(0) },

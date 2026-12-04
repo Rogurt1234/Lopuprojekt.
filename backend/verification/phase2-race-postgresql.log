@@ -1,0 +1,224 @@
+Environment variables loaded from .env
+Prisma schema loaded from .verification-tools\pg-night-ocXRX1\schema.prisma
+
+✔ Generated Prisma Client (v6.19.0) to .\node_modules\.prisma\hommik-postgresql-2536f080e521b631 in 655ms
+
+Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+
+Tip: Want to turn off tips and other hints? https://pris.ly/tip-4-nohints
+
+Environment variables loaded from .env
+Prisma schema loaded from .verification-tools\pg-night-ocXRX1\schema.prisma
+Datasource "db": PostgreSQL database "hommik", schema "public" at "127.0.0.1:55433"
+
+41 migrations found in prisma/migrations
+
+Applying migration `20261129000000_init`
+Applying migration `20261129010000_phase0`
+Applying migration `20261129020000_phase1`
+Applying migration `20261129020001_search`
+Applying migration `20261129030000_operations`
+Applying migration `20261129030001_unicode_search`
+Applying migration `20261129040000_backend_audit`
+Applying migration `20261129040001_search_and_provenance`
+Applying migration `20261129050000_globe_and_markets`
+Applying migration `20261129050001_article_json_default`
+Applying migration `20261130000000_layers_countries_signals`
+Applying migration `20261130010000_baltic_incident_history`
+Applying migration `20261130100000_final_tariffs_global_traffic`
+Applying migration `20261130110000_onboarding_devices`
+Applying migration `20261201000000_hardening`
+Applying migration `20261201001000_verified_admins`
+Applying migration `20261201010000_smart_home`
+Applying migration `20261201020000_households_calendars`
+Applying migration `20261201151000_forecast_data`
+Applying migration `20261201154500_forecast_automations`
+Applying migration `20261201170500_story_merges`
+Applying migration `20261201173000_primary_countries`
+Applying migration `20261201174000_localized_gazetteer`
+Applying migration `20261201175000_publication_dates`
+Applying migration `20261201181000_news_rankings`
+Applying migration `20261201190000_market_policy`
+Applying migration `20261201193000_notification_delivery`
+Applying migration `20261201194000_national_transit`
+Applying migration `20261201200000_grouped_search`
+Applying migration `20261204010000_admin_operations`
+Applying migration `20261204020000_feature_context`
+Applying migration `20261204030000_source_quality`
+Applying migration `20261204040000_feedback_examples`
+Applying migration `20261204050000_aggregate_analytics`
+Applying migration `20261204060000_email_system`
+Applying migration `20261204070000_queued_push`
+Applying migration `20261204070500_push_quiet_deferral`
+Applying migration `20261204080000_experiments`
+Applying migration `20261204090000_release_notes`
+Applying migration `20261204110000_official_sources`
+Applying migration `20261204120000_classifier_loop`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261129000000_init/
+    └─ migration.sql
+  └─ 20261129010000_phase0/
+    └─ migration.sql
+  └─ 20261129020000_phase1/
+    └─ migration.sql
+  └─ 20261129020001_search/
+    └─ migration.sql
+  └─ 20261129030000_operations/
+    └─ migration.sql
+  └─ 20261129030001_unicode_search/
+    └─ migration.sql
+  └─ 20261129040000_backend_audit/
+    └─ migration.sql
+  └─ 20261129040001_search_and_provenance/
+    └─ migration.sql
+  └─ 20261129050000_globe_and_markets/
+    └─ migration.sql
+  └─ 20261129050001_article_json_default/
+    └─ migration.sql
+  └─ 20261130000000_layers_countries_signals/
+    └─ migration.sql
+  └─ 20261130010000_baltic_incident_history/
+    └─ migration.sql
+  └─ 20261130100000_final_tariffs_global_traffic/
+    └─ migration.sql
+  └─ 20261130110000_onboarding_devices/
+    └─ migration.sql
+  └─ 20261201000000_hardening/
+    └─ migration.sql
+  └─ 20261201001000_verified_admins/
+    └─ migration.sql
+  └─ 20261201010000_smart_home/
+    └─ migration.sql
+  └─ 20261201020000_households_calendars/
+    └─ migration.sql
+  └─ 20261201151000_forecast_data/
+    └─ migration.sql
+  └─ 20261201154500_forecast_automations/
+    └─ migration.sql
+  └─ 20261201170500_story_merges/
+    └─ migration.sql
+  └─ 20261201173000_primary_countries/
+    └─ migration.sql
+  └─ 20261201174000_localized_gazetteer/
+    └─ migration.sql
+  └─ 20261201175000_publication_dates/
+    └─ migration.sql
+  └─ 20261201181000_news_rankings/
+    └─ migration.sql
+  └─ 20261201190000_market_policy/
+    └─ migration.sql
+  └─ 20261201193000_notification_delivery/
+    └─ migration.sql
+  └─ 20261201194000_national_transit/
+    └─ migration.sql
+  └─ 20261201200000_grouped_search/
+    └─ migration.sql
+  └─ 20261204010000_admin_operations/
+    └─ migration.sql
+  └─ 20261204020000_feature_context/
+    └─ migration.sql
+  └─ 20261204030000_source_quality/
+    └─ migration.sql
+  └─ 20261204040000_feedback_examples/
+    └─ migration.sql
+  └─ 20261204050000_aggregate_analytics/
+    └─ migration.sql
+  └─ 20261204060000_email_system/
+    └─ migration.sql
+  └─ 20261204070000_queued_push/
+    └─ migration.sql
+  └─ 20261204070500_push_quiet_deferral/
+    └─ migration.sql
+  └─ 20261204080000_experiments/
+    └─ migration.sql
+  └─ 20261204090000_release_notes/
+    └─ migration.sql
+  └─ 20261204110000_official_sources/
+    └─ migration.sql
+  └─ 20261204120000_classifier_loop/
+    └─ migration.sql
+      
+All migrations have been successfully applied.
+
+ RUN  v4.1.12 C:/Users/radev/OneDrive/vsc projects/project/backend
+
+ ✓ tests/forecast-automation.test.ts > plans one remaining task across multiple forecast days and returns a date slice without duplicating its target 563ms
+ ✓ tests/forecast-automation.test.ts > keeps task progress on a name edit and resets it only for a new target/deadline 273ms
+ ✓ tests/forecast-automation.test.ts > checks every solver constraint again and rejects a spoofed or duplicate selection 1ms
+ ✓ tests/forecast-automation.test.ts > adds a valid weekly-electricity scene to the paired mock display 1292ms
+ ✓ tests/forecast-automation.test.ts > never authorizes forecast or stale/corrected prices to start a load 32ms
+ ✓ tests/forecast-automation.test.ts > does not present a forecast counterfactual as measured savings 20ms
+ ✓ tests/forecast-automation.test.ts > applies both opt-in thresholds, including negative and near-zero prices 1ms
+ ✓ tests/forecast-automation.test.ts > sends one private change notice per date/direction/day and never sends from stale data 504ms
+ ✓ tests/forecast-automation.test.ts > reserves an official daily minimum if the optimizer fails, without claiming the whole task is planned 203ms
+ ✓ tests/news-audit.test.ts > returns the same leading stories when ranking is bounded for a small preview 4ms
+ ✓ tests/news-audit.test.ts > ranked news fixture regressions > collapses paraphrased event headlines across fragmented clusters without hiding other events 2ms
+ ✓ tests/news-audit.test.ts > ranked news fixture regressions > prioritizes independent outlet coverage, collapses duplicates and stops a topic flood 3ms
+ ✓ tests/news-audit.test.ts > ranked news fixture regressions > uses six-hour decay and does not count multiple feeds of one outlet twice 1ms
+ ✓ tests/news-audit.test.ts > ranked news fixture regressions > collapses normalized titles, near copies and canonical URLs even without clusters 1ms
+ ✓ tests/news-audit.test.ts > ranked news fixture regressions > applies case-insensitive keyword, source and category hides and stable fingerprints 1ms
+ ✓ tests/news-audit.test.ts > real mode provenance and feed evidence > flags newly fetched articles that could not be stored 543ms
+ ✓ tests/news-audit.test.ts > real mode provenance and feed evidence > stores concurrent feed batches without losing rows to SQLite writer contention 472ms
+ ✓ tests/news-audit.test.ts > real mode provenance and feed evidence > allows mock serving only through the explicit launcher and rejects fixture databases 11ms
+ ✓ tests/news-audit.test.ts > real mode provenance and feed evidence > never returns fixture cache data in real mode, but retains real stale data on upstream failure 10ms
+ ✓ tests/news-audit.test.ts > real mode provenance and feed evidence > records successful and failed fetches, real insert counts and immutable publication dates 134ms
+ ✓ tests/news-audit.test.ts > ranking pagination and per-user show less API > continues latest pagination when a whole scan batch is hidden by a keyword 645ms
+ ✓ tests/news-audit.test.ts > ranking pagination and per-user show less API > keeps ranked pages stable, disjoint, filter-bound and user-bound 77ms
+ ✓ tests/news-audit.test.ts > ranking pagination and per-user show less API > persists and isolates source, category and keyword hides in both sorts 197ms
+ ✓ tests/v10-news-performance.test.ts > precomputes and reuses a snapshot without fetching RSS or clustering on reads 413ms
+ ✓ tests/v10-news-performance.test.ts > serves stored data as stale when feed metadata expires 7ms
+ ✓ tests/v10-news-performance.test.ts > invalidates old cursors as soon as ingestion stores a new article 365ms
+ ✓ tests/v21-narration.test.ts > validates every JSON/binary fixture, including genuine audio bytes 16ms
+ ✓ tests/v21-narration.test.ts > defaults to license-required plus usable browser fallback with no hosted call 365ms
+ ✓ tests/v21-narration.test.ts > validates queries/body, protects digest/device routes and rejects missing events 36ms
+ ✓ tests/v21-narration.test.ts > durably queues, records a successful job, caches and serves a validated WAV 244ms
+ ✓ tests/v21-narration.test.ts > digest narration excludes private context and does not synthesize without approval 111ms
+ ✓ tests/v21-narration.test.ts > uses stored digest article ids while discarding its private text and obsolete headline copies 136ms
+ ✓ tests/v21-narration.test.ts > does not resurrect cached audio after data.narration is disabled 241ms
+ ✓ tests/v21-narration.test.ts > does not resurrect cached audio after integration.tartunlp-tts is disabled 217ms
+ ✓ tests/v21-narration.test.ts > browser fallback can be disabled independently 66ms
+ ✓ tests/v21-narration.test.ts > blocks news text and all assets under the news kill switch 8ms
+ ✓ tests/v21-narration.test.ts > retains real stale audio after an upstream failure and reports stale on binary reads 335ms
+ ✓ tests/v21-narration.test.ts > reports a storage-full failure with browser fallback and bounded retry 129ms
+ ✓ tests/v21-narration.test.ts > invalidates changed/hidden source content before metadata or binary playback 162ms
+ ✓ tests/v21-narration.test.ts > regenerates a missing file instead of offering a dead fresh-cache URL 297ms
+ ✓ tests/v21-narration.test.ts > drops output if curation changes during synthesis 77ms
+ ✓ tests/v21-narration.test.ts > applies device generation fences to metadata 95ms
+ ✓ tests/v21-narration.test.ts > rejects a transfer during script building before returning either success or an old error 130ms
+ ✓ tests/v21-narration.test.ts > keeps fixture audio isolated from real mode and never synthesizes mock requests 829ms
+ ✓ tests/v21-narration.test.ts > omits earlier fixture-only context from a real narration script 84ms
+ ✓ tests/v21-narration.test.ts > provider posts only bounded speech text to its verified endpoint 32ms
+ ✓ tests/v21-narration.test.ts > respects Retry-After without another request 20ms
+ ✓ tests/v21-narration.test.ts > cleans only expired owned cache files and preserves unrelated files 6ms
+ ✓ tests/v11-admin.test.ts > requires a verified enabled administrator and exposes capability without private account data 36ms
+ ✓ tests/v11-admin.test.ts > filters devices and redacts non-owner scene/error content while allowing current-owner details 36ms
+ ✓ tests/v11-admin.test.ts > audits reads, validation failures and mutations without persisting input bodies or search terms 33ms
+ ✓ tests/v11-admin.test.ts > revokes disabled users’ sessions and denies their device access; re-enabling retains physical credentials 633ms
+ ✓ tests/v11-admin.test.ts > exposes genuine source observations and job runs, and records manual runs with durable linkage 320ms
+ ✓ tests/v11-admin.test.ts > validates feature keys, scopes, tuple uniqueness and revisions through all CRUD routes 87ms
+ ✓ tests/v11-admin.test.ts > targets broadcasts to current device generations and excludes cancelled/expired/unpaired messages 113ms
+ ✓ tests/v11-admin.test.ts > provides a feedback inbox with review status and no reporter identifiers 26ms
+ ✓ tests/v11-admin.test.ts > requires owner consent, current generation and capable agent, then accepts only an idempotent structured result 172ms
+ ✓ tests/v11-admin.test.ts > pins without bypassing diversity, keeps latest chronological, and hides historical projections and merged aliases 194ms
+ ✓ tests/v11-admin.test.ts > exports new private record families once, expires consent contents, and clears diagnostic authority on unpair 261ms
+ ✓ tests/v11-admin.test.ts > exercises every new v11 operation with a successful schema-validated response 0ms
+ ✓ tests/v11-admin.test.ts > serializes competing administrator disables and protects the final enabled verified administrator 39ms
+ ✓ tests/v11-admin.test.ts > erases an account’s broadcasts and diagnostic contents while retaining anonymized global policy 765ms
+ ✓ tests/story-projection-race.test.ts > does not delete a story while a materializer holds its earlier story snapshot 661ms
+ ✓ tests/story-projection-race.test.ts > releases the projection lease after a failed snapshot and permits the next synchronization 17ms
+ ✓ tests/narration-cleanup-race.test.ts > tolerates an atomic writer renaming a listed temporary file before inspection 839ms
+ ✓ tests/narration-cleanup-race.test.ts > tolerates another cleaner deleting an expired file after inspection 6ms
+ ✓ tests/narration-cleanup-race.test.ts > preserves real inspection failures instead of treating them as vanished files 897ms
+ ✓ tests/narration-cleanup-race.test.ts > preserves deletion permission failures and the original expired file 822ms
+ ✓ tests/news-ranking-revision.test.ts > publishes the revision only when its associated database work commits 17ms
+ ✓ tests/news-ranking-revision.test.ts > commits concurrent invalidations and all associated rows without bulk ranking updates 117ms
+ ✓ tests/news-ranking-revision.test.ts > keeps real and fixture revision state separate and validates both cache origins 10ms
+
+ Test Files  8 passed (8)
+      Tests  71 passed (71)
+   Start at  13:15:46
+   Duration  81.89s (transform 4.32s, setup 2.19s, import 17.63s, tests 59.91s, environment 1ms)
+

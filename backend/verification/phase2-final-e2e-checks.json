@@ -1,0 +1,12 @@
+{
+  "startedAt": "2026-12-04T11:21:17.841Z",
+  "finishedAt": "2026-12-04T11:22:02.088Z",
+  "exitCode": 0,
+  "frontend": {
+    "source": "current owner working tree, copied without edits",
+    "files": 162,
+    "sha256": "9b762b5e9a1fc0a1cef92b673d197fbb8f3365f65c28b551d11033a823f00b03"
+  },
+  "snapshot": "C:\\Users\\radev\\OneDrive\\vsc projects\\project\\backend\\.verification-tools\\phase2-final-e2e-3Kq9mT\\backend",
+  "log": "C:\\Users\\radev\\OneDrive\\vsc projects\\project\\backend\\.verification-tools\\phase2-final-e2e.log"
+}

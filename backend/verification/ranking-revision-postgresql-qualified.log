@@ -1,0 +1,164 @@
+Environment variables loaded from .env
+Prisma schema loaded from .verification-tools\pg-night-6LkaML\schema.prisma
+Datasource "db": PostgreSQL database "hommik", schema "public" at "127.0.0.1:55434"
+
+41 migrations found in prisma/migrations
+
+Applying migration `20261129000000_init`
+Applying migration `20261129010000_phase0`
+Applying migration `20261129020000_phase1`
+Applying migration `20261129020001_search`
+Applying migration `20261129030000_operations`
+Applying migration `20261129030001_unicode_search`
+Applying migration `20261129040000_backend_audit`
+Applying migration `20261129040001_search_and_provenance`
+Applying migration `20261129050000_globe_and_markets`
+Applying migration `20261129050001_article_json_default`
+Applying migration `20261130000000_layers_countries_signals`
+Applying migration `20261130010000_baltic_incident_history`
+Applying migration `20261130100000_final_tariffs_global_traffic`
+Applying migration `20261130110000_onboarding_devices`
+Applying migration `20261201000000_hardening`
+Applying migration `20261201001000_verified_admins`
+Applying migration `20261201010000_smart_home`
+Applying migration `20261201020000_households_calendars`
+Applying migration `20261201151000_forecast_data`
+Applying migration `20261201154500_forecast_automations`
+Applying migration `20261201170500_story_merges`
+Applying migration `20261201173000_primary_countries`
+Applying migration `20261201174000_localized_gazetteer`
+Applying migration `20261201175000_publication_dates`
+Applying migration `20261201181000_news_rankings`
+Applying migration `20261201190000_market_policy`
+Applying migration `20261201193000_notification_delivery`
+Applying migration `20261201194000_national_transit`
+Applying migration `20261201200000_grouped_search`
+Applying migration `20261204010000_admin_operations`
+Applying migration `20261204020000_feature_context`
+Applying migration `20261204030000_source_quality`
+Applying migration `20261204040000_feedback_examples`
+Applying migration `20261204050000_aggregate_analytics`
+Applying migration `20261204060000_email_system`
+Applying migration `20261204070000_queued_push`
+Applying migration `20261204070500_push_quiet_deferral`
+Applying migration `20261204080000_experiments`
+Applying migration `20261204090000_release_notes`
+Applying migration `20261204110000_official_sources`
+Applying migration `20261204120000_classifier_loop`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261129000000_init/
+    └─ migration.sql
+  └─ 20261129010000_phase0/
+    └─ migration.sql
+  └─ 20261129020000_phase1/
+    └─ migration.sql
+  └─ 20261129020001_search/
+    └─ migration.sql
+  └─ 20261129030000_operations/
+    └─ migration.sql
+  └─ 20261129030001_unicode_search/
+    └─ migration.sql
+  └─ 20261129040000_backend_audit/
+    └─ migration.sql
+  └─ 20261129040001_search_and_provenance/
+    └─ migration.sql
+  └─ 20261129050000_globe_and_markets/
+    └─ migration.sql
+  └─ 20261129050001_article_json_default/
+    └─ migration.sql
+  └─ 20261130000000_layers_countries_signals/
+    └─ migration.sql
+  └─ 20261130010000_baltic_incident_history/
+    └─ migration.sql
+  └─ 20261130100000_final_tariffs_global_traffic/
+    └─ migration.sql
+  └─ 20261130110000_onboarding_devices/
+    └─ migration.sql
+  └─ 20261201000000_hardening/
+    └─ migration.sql
+  └─ 20261201001000_verified_admins/
+    └─ migration.sql
+  └─ 20261201010000_smart_home/
+    └─ migration.sql
+  └─ 20261201020000_households_calendars/
+    └─ migration.sql
+  └─ 20261201151000_forecast_data/
+    └─ migration.sql
+  └─ 20261201154500_forecast_automations/
+    └─ migration.sql
+  └─ 20261201170500_story_merges/
+    └─ migration.sql
+  └─ 20261201173000_primary_countries/
+    └─ migration.sql
+  └─ 20261201174000_localized_gazetteer/
+    └─ migration.sql
+  └─ 20261201175000_publication_dates/
+    └─ migration.sql
+  └─ 20261201181000_news_rankings/
+    └─ migration.sql
+  └─ 20261201190000_market_policy/
+    └─ migration.sql
+  └─ 20261201193000_notification_delivery/
+    └─ migration.sql
+  └─ 20261201194000_national_transit/
+    └─ migration.sql
+  └─ 20261201200000_grouped_search/
+    └─ migration.sql
+  └─ 20261204010000_admin_operations/
+    └─ migration.sql
+  └─ 20261204020000_feature_context/
+    └─ migration.sql
+  └─ 20261204030000_source_quality/
+    └─ migration.sql
+  └─ 20261204040000_feedback_examples/
+    └─ migration.sql
+  └─ 20261204050000_aggregate_analytics/
+    └─ migration.sql
+  └─ 20261204060000_email_system/
+    └─ migration.sql
+  └─ 20261204070000_queued_push/
+    └─ migration.sql
+  └─ 20261204070500_push_quiet_deferral/
+    └─ migration.sql
+  └─ 20261204080000_experiments/
+    └─ migration.sql
+  └─ 20261204090000_release_notes/
+    └─ migration.sql
+  └─ 20261204110000_official_sources/
+    └─ migration.sql
+  └─ 20261204120000_classifier_loop/
+    └─ migration.sql
+      
+All migrations have been successfully applied.
+
+ RUN  v4.1.12 C:/Users/radev/OneDrive/vsc projects/project/backend
+
+ ✓ tests/news-audit.test.ts > returns the same leading stories when ranking is bounded for a small preview 4ms
+ ✓ tests/news-audit.test.ts > ranked news fixture regressions > collapses paraphrased event headlines across fragmented clusters without hiding other events 2ms
+ ✓ tests/news-audit.test.ts > ranked news fixture regressions > prioritizes independent outlet coverage, collapses duplicates and stops a topic flood 2ms
+ ✓ tests/news-audit.test.ts > ranked news fixture regressions > uses six-hour decay and does not count multiple feeds of one outlet twice 0ms
+ ✓ tests/news-audit.test.ts > ranked news fixture regressions > collapses normalized titles, near copies and canonical URLs even without clusters 1ms
+ ✓ tests/news-audit.test.ts > ranked news fixture regressions > applies case-insensitive keyword, source and category hides and stable fingerprints 1ms
+ ✓ tests/news-audit.test.ts > real mode provenance and feed evidence > flags newly fetched articles that could not be stored 502ms
+ ✓ tests/news-audit.test.ts > real mode provenance and feed evidence > stores concurrent feed batches without losing rows to SQLite writer contention 512ms
+ ✓ tests/news-audit.test.ts > real mode provenance and feed evidence > allows mock serving only through the explicit launcher and rejects fixture databases 11ms
+ ✓ tests/news-audit.test.ts > real mode provenance and feed evidence > never returns fixture cache data in real mode, but retains real stale data on upstream failure 8ms
+ ✓ tests/news-audit.test.ts > real mode provenance and feed evidence > records successful and failed fetches, real insert counts and immutable publication dates 119ms
+ ✓ tests/news-audit.test.ts > ranking pagination and per-user show less API > continues latest pagination when a whole scan batch is hidden by a keyword 637ms
+ ✓ tests/news-audit.test.ts > ranking pagination and per-user show less API > keeps ranked pages stable, disjoint, filter-bound and user-bound 71ms
+ ✓ tests/news-audit.test.ts > ranking pagination and per-user show less API > persists and isolates source, category and keyword hides in both sorts 204ms
+ ✓ tests/v10-news-performance.test.ts > precomputes and reuses a snapshot without fetching RSS or clustering on reads 479ms
+ ✓ tests/v10-news-performance.test.ts > serves stored data as stale when feed metadata expires 7ms
+ ✓ tests/v10-news-performance.test.ts > invalidates old cursors as soon as ingestion stores a new article 412ms
+ ✓ tests/news-ranking-revision.test.ts > publishes the revision only when its associated database work commits 19ms
+ ✓ tests/news-ranking-revision.test.ts > commits concurrent invalidations and all associated rows without bulk ranking updates 187ms
+ ✓ tests/news-ranking-revision.test.ts > keeps real and fixture revision state separate and validates both cache origins 9ms
+
+ Test Files  3 passed (3)
+      Tests  20 passed (20)
+   Start at  13:09:24
+   Duration  39.72s (transform 3.95s, setup 936ms, import 8.11s, tests 29.85s, environment 0ms)
+

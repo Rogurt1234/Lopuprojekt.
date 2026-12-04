@@ -1,12 +1,14 @@
 import { mkdir, lstat, open, rename, unlink, readdir, statfs } from 'node:fs/promises';
 import { randomUUID, createHash } from 'node:crypto';
-import { constants } from 'node:fs';
+import { constants, type Stats } from 'node:fs';
 import path from 'node:path';
 import { config } from '../../config.js';
 import { narrationId } from '../../api/narration-types.js';
 import { parseWav } from './wav.js';
 import { narrationOrigin } from './policy.js';
 const capacity = 64 * 1024 * 1024;
+const missing = (error: unknown) =>
+  !!error && typeof error === 'object' && 'code' in error && error.code === 'ENOENT';
 async function root() {
   const directory = path.resolve(config.NARRATION_DIR, narrationOrigin());
   for (const candidate of [path.dirname(directory), directory]) {
@@ -57,7 +59,13 @@ export async function cleanupSpeechFiles(now = new Date(), reserve = 0) {
     if (!temporary && !/^[a-f0-9]{64}\.wav$/.test(name)) continue;
     const target = path.resolve(directory, name);
     if (path.dirname(target) !== directory) throw new Error('NARRATION_PATH_REJECTED');
-    const info = await lstat(target);
+    let info: Stats;
+    try {
+      info = await lstat(target);
+    } catch (error) {
+      if (missing(error)) continue;
+      throw error;
+    }
     if (info.isSymbolicLink() || !info.isFile()) continue;
     files.push({ target, size: info.size, time: info.mtimeMs, temporary });
   }
@@ -70,9 +78,13 @@ export async function cleanupSpeechFiles(now = new Date(), reserve = 0) {
         ? row.time < +now - 3600000
         : row.time < +now - 14 * 86400000 || total + reserve > capacity
     ) {
-      await unlink(row.target);
+      try {
+        await unlink(row.target);
+        removed++;
+      } catch (error) {
+        if (!missing(error)) throw error;
+      }
       total -= row.size;
-      removed++;
     }
   if (total + reserve > capacity) throw new Error('CAPACITY_EXCEEDED');
   return { removed, bytes: total };

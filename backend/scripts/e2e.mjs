@@ -8,6 +8,7 @@ const env = {
   ...process.env,
   DATABASE_URL: 'file:' + path.join(folder, 'test.db').replaceAll('\\', '/'),
   MEDIA_DIR: path.join(folder, 'media'),
+  NARRATION_DIR: path.join(folder, 'narration'),
   SESSION_SECRET: 'isolated-browser-e2e-secret-over-32-characters',
   NODE_ENV: 'test',
   MOCK_MODE: 'true',

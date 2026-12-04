@@ -8,6 +8,7 @@ import { releaseJobLease } from './job-leases.js';
 import { acquireStoryProjectionLease } from './story-projection-lease.js';
 import { mergeDisplayStoryHistory } from './device-story-history.js';
 import { mergeCurations } from './admin/curation.js';
+import { invalidateNewsRankings } from './news-ranking-revision.js';
 export async function clusterStories(options: { now?: Date } = {}) {
   return singleFlight('story-clustering', async () => {
     const lease = await acquireStoryProjectionLease();
@@ -138,7 +139,7 @@ export async function clusterStories(options: { now?: Date } = {}) {
                 merged += discarded.length;
               }
             }
-            if (changed) await tx.newsRanking.updateMany({ data: { expiresAt: new Date(0) } });
+            if (changed) await invalidateNewsRankings(tx);
           },
           { timeout: 60000, maxWait: 30000 },
         ),

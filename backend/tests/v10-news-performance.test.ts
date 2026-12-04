@@ -55,9 +55,10 @@ it('invalidates old cursors as soon as ingestion stores a new article', async ()
     ),
   );
   await ingestFeed(source);
-  expect(await db.newsRanking.count({ where: { expiresAt: { gt: new Date() } } })).toBe(0);
   await expect(getNews({ limit: 2, cursor: first.nextCursor! })).rejects.toMatchObject({
     code: 'CURSOR_EXPIRED',
   });
+  const refreshed = await getNews({ limit: 2 });
+  expect(refreshed.nextCursor).not.toBe(first.nextCursor);
   config.MOCK_MODE = true;
 });

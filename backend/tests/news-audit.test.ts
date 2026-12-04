@@ -259,6 +259,47 @@ describe('real mode provenance and feed evidence', () => {
     }
   });
   it('stores concurrent feed batches without losing rows to SQLite writer contention', async () => {
+    const snapshotSource = 'parallel-snapshot';
+    await db.newsSource.create({
+      data: {
+        id: snapshotSource,
+        name: 'Snapshot fixture',
+        feedUrl: 'https://parallel.invalid/snapshot',
+        language: 'en',
+        category: 'science',
+      },
+    });
+    await db.article.createMany({
+      data: [
+        {
+          id: snapshotSource + '-a',
+          sourceId: snapshotSource,
+          guid: snapshotSource + '-a',
+          url: 'https://parallel.invalid/snapshot/a',
+          title: 'Health clinic opens new waiting room in Tallinn',
+          summary: '',
+          publishedAt: new Date(),
+          category: 'health',
+        },
+        {
+          id: snapshotSource + '-b',
+          sourceId: snapshotSource,
+          guid: snapshotSource + '-b',
+          url: 'https://parallel.invalid/snapshot/b',
+          title: 'Astronomers measure a distant planet using a telescope',
+          summary: '',
+          publishedAt: new Date(),
+          category: 'science',
+        },
+      ],
+    });
+    const query = { source: snapshotSource, limit: 1 },
+      page = await getNews(query);
+    expect(page.nextCursor).toBeTruthy();
+    const { snapshotId } = z
+        .object({ snapshotId: z.string() })
+        .parse(JSON.parse(Buffer.from(page.nextCursor!, 'base64url').toString('utf8'))),
+      snapshot = await db.newsRanking.findUniqueOrThrow({ where: { id: snapshotId } });
     const sources = await Promise.all(
       Array.from({ length: 6 }, (_, index) =>
         db.newsSource.create({
@@ -293,7 +334,15 @@ describe('real mode provenance and feed evidence', () => {
           where: { sourceId: { in: sources.map((source) => source.id) }, status: 'failed' },
         }),
       ).toBe(0);
+      expect(
+        (await db.newsRanking.findUniqueOrThrow({ where: { id: snapshotId } })).expiresAt,
+      ).toEqual(snapshot.expiresAt);
+      await expect(getNews({ ...query, cursor: page.nextCursor! })).rejects.toMatchObject({
+        code: 'CURSOR_EXPIRED',
+      });
     } finally {
+      await db.article.deleteMany({ where: { sourceId: snapshotSource } });
+      await db.newsSource.delete({ where: { id: snapshotSource } });
       await db.newsSource.updateMany({
         where: { id: { in: sources.map((source) => source.id) } },
         data: { active: false },

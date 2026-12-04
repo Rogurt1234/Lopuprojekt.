@@ -3,7 +3,7 @@ import { db } from '../db/client.js';
 import { config } from '../config.js';
 import { getElectricity, type PriceSlot } from './electricity.js';
 import { priceUnits } from './electricity-pricing.js';
-import { ZONE, localDate } from '../lib/time.js';
+import { ZONE, localDate, calendarNow } from '../lib/time.js';
 import { deliverNotification } from './delivery.js';
 import { Prisma } from '@prisma/client';
 import { getPreferences } from './preferences.js';
@@ -105,7 +105,7 @@ export async function electricityStats(period: 'day' | 'week' | 'month') {
   } catch {
     stale = true;
   }
-  const end = DateTime.now().setZone(ZONE),
+  const end = calendarNow(),
     start = end.startOf(period);
   const summary = async (from: Date, to: Date) =>
     summarizePrices(

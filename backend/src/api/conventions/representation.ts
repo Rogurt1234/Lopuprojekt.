@@ -4,6 +4,7 @@ import type { Endpoint } from '../schemas.js';
 import { monetaryModel } from './money.js';
 import { requestLanguage } from '../../lib/localization.js';
 import { config } from '../../config.js';
+import { calendarZone, timezoneSchema } from '../../lib/time.js';
 
 export const CANONICAL_JSON = 'application/vnd.hommik.v2+json';
 export const canonicalErrorSchema = z
@@ -23,7 +24,7 @@ const metadata = {
   updatedAt: instant,
   stale: z.boolean(),
   locale: z.enum(['et', 'en', 'ru', 'lv', 'lt', 'fi']),
-  timezone: z.string(),
+  timezone: timezoneSchema,
   source: z
     .object({ id: z.string(), type: z.enum(['derived', 'mock']), observedAt: instant.nullable() })
     .strict(),
@@ -97,7 +98,7 @@ export function canonicalResponse(
       : new Date().toISOString(),
     stale: native.stale === true,
     locale: requestLanguage(req, res),
-    timezone: 'Europe/Tallinn',
+    timezone: calendarZone(),
     source: {
       id: 'hommik:' + endpoint.path.split('/')[1],
       type: config.MOCK_MODE ? 'mock' : 'derived',

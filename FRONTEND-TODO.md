@@ -1,5 +1,7 @@
 # Hommik v27 frontend work
 
+Canonical V2 hooks now accept params.query.tz with a named IANA timezone. The server resolves saved user/device-owner/guest timezone when omitted and returns it in the envelope. Shared "today" reads use that calendar, including23/25-hour DST days; network tariff bands and persistent plans retain their own documented timezone. Default hooks preserve their existing query types. Test a Kiritimati midnight, Tallinn DST boundaries, an invalid offset and the inherited device-owner timezone. No browser clock spoofing is needed for timezone selection.
+
 Canonical API migration is in progress. Existing generated hooks retain their current response DTOs. New V2-suffixed functions/hooks opt into the Resource envelope and explicit money/currency/VAT units; use slot.final.amount for canonical all-in electricity. Request bodies still use the documented application/json inputs. Do not mix the two response shapes. Cursor normalization, aggregate statuses, six-language presentation and capabilities follow before the final frontend handoff. No owner UI files have been edited for this migration.
 
 ## API contract tooling — frontend readiness, P0

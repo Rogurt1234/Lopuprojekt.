@@ -1,0 +1,45 @@
+{
+  "checkedAt": "2026-12-04T14:20:47.654Z",
+  "records": [
+    {
+      "path": "/api/v1/nameday?tz=Pacific%2FKiritimati",
+      "status": 200,
+      "expected": 200,
+      "pass": true,
+      "timezone": "Pacific/Kiritimati",
+      "date": "2026-12-05"
+    },
+    {
+      "path": "/api/v1/nameday?tz=Pacific%2FKiritimati&date=2026-12-01",
+      "status": 200,
+      "expected": 200,
+      "pass": true,
+      "timezone": "Pacific/Kiritimati",
+      "date": "2026-12-01"
+    },
+    {
+      "path": "/api/v1/cities?tz=UTC",
+      "status": 400,
+      "expected": 400,
+      "pass": true,
+      "error": "VALIDATION_ERROR"
+    },
+    {
+      "path": "/api/v1/nameday?tz=%2B02%3A00",
+      "status": 400,
+      "expected": 400,
+      "pass": true,
+      "error": "VALIDATION_ERROR"
+    },
+    {
+      "path": "/health",
+      "status": 200,
+      "expected": 200,
+      "pass": true,
+      "mode": "real",
+      "jobsEnabled": true,
+      "database": "ok",
+      "ready": true
+    }
+  ]
+}

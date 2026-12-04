@@ -2,6 +2,8 @@ import { expectTypeOf } from 'vitest';
 import {
   getApiV1News,
   getApiV1Weather,
+  getApiV1WeatherV2,
+  getApiV1AuthMe,
   getApiV1CountriesByIso2,
   postApiV1AuthLogin,
   postApiV1AuthLogout,
@@ -31,6 +33,11 @@ expectTypeOf<
 declare const oldSpot: GetApiV1ElectricityV2Response['data']['prices'][number]['priceEurMwh'];
 getApiV1News(client, { params: { query: { sort: 'top', limit: 20 } } });
 getApiV1Weather(client, { params: { query: { city: 'tallinn' } } });
+getApiV1WeatherV2(client, { params: { query: { city: 'tallinn', tz: 'Asia/Tokyo' } } });
+// @ts-expect-error Canonical calendar options are unavailable on the default representation.
+getApiV1Weather(client, { params: { query: { tz: 'Asia/Tokyo' } } });
+// @ts-expect-error An otherwise empty legacy query does not accept canonical options either.
+getApiV1AuthMe(client, { params: { query: { tz: 'UTC' } } });
 postApiV1AuthLogout(client);
 // @ts-expect-error Country pages require the ISO path parameter.
 getApiV1CountriesByIso2(client);

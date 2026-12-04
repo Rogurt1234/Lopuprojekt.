@@ -25,8 +25,15 @@ it('publishes the correct iso2 path/parameter in OpenAPI', () => {
   const document = createOpenApiDocument([endpoint], z.object({}), z.object({}));
   const path = document.paths['/api/v1/countries/{iso2}']!;
   expect(path).toBeDefined();
-  expect(path).toMatchObject({
-    get: { parameters: [{ name: 'iso2', in: 'path', required: true, schema: { type: 'string' } }] },
+  const parameters = (
+    path.get as { parameters: { name: string; in: string; required: boolean; schema: unknown }[] }
+  ).parameters;
+  expect(parameters.filter((parameter) => parameter.in === 'path')).toMatchObject([
+    { name: 'iso2', in: 'path', required: true, schema: { type: 'string' } },
+  ]);
+  expect(parameters.find((parameter) => parameter.name === 'tz')).toMatchObject({
+    in: 'query',
+    required: false,
   });
   expect(document.paths['/api/v1/countries/{iso}2']).toBeUndefined();
 });

@@ -5589,6 +5589,11 @@ export interface operations {
           | 'onboarding';
         from?: string;
         to?: string;
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
       };
       header?: never;
       path?: never;
@@ -6119,6 +6124,11 @@ export interface operations {
         cursor?: string;
         /** @example 50 */
         limit: number;
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
       };
       header?: never;
       path?: never;
@@ -6509,6 +6519,11 @@ export interface operations {
         cursor?: string;
         /** @example 50 */
         limit: number;
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
       };
       header?: never;
       path?: never;
@@ -6898,7 +6913,13 @@ export interface operations {
   };
   postApiV1AdminBroadcasts: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -7655,6 +7676,11 @@ export interface operations {
         kind?: 'category' | 'location';
         /** @example 50 */
         limit: number;
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
       };
       header?: never;
       path?: never;
@@ -8097,6 +8123,11 @@ export interface operations {
         /** @example 20 */
         limit: number;
         to?: string;
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
       };
       header?: never;
       path?: never;
@@ -8557,7 +8588,13 @@ export interface operations {
   };
   postApiV1AdminClassifiersRetrain: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -8968,7 +9005,13 @@ export interface operations {
   };
   getApiV1AdminClassifiersStatus: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -9558,6 +9601,11 @@ export interface operations {
         cursor?: string;
         /** @example 50 */
         limit: number;
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
       };
       header?: never;
       path?: never;
@@ -9938,7 +9986,13 @@ export interface operations {
   };
   putApiV1AdminCuratedStoriesByStoryId: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path: {
         /** @example EXAMPLE_ID */
@@ -10659,6 +10713,11 @@ export interface operations {
         /** @example 24 */
         hours: number;
         sourceId?: string;
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
       };
       header?: never;
       path?: never;
@@ -11204,6 +11263,11 @@ export interface operations {
         limit: number;
         /** @example open */
         status: 'open' | 'resolved' | 'all';
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
       };
       header?: never;
       path?: never;
@@ -11599,7 +11663,13 @@ export interface operations {
   };
   postApiV1AdminDataQualityAlertsByIdAck: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path: {
         /** @example EXAMPLE_ID */
@@ -12026,7 +12096,13 @@ export interface operations {
   };
   getApiV1AdminDataSources: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -12419,6 +12495,11 @@ export interface operations {
         cursor?: string;
         /** @example 50 */
         limit: number;
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
       };
       header?: never;
       path?: never;
@@ -12800,7 +12881,13 @@ export interface operations {
   };
   getApiV1AdminDeviceReleases: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -13186,7 +13273,13 @@ export interface operations {
   };
   postApiV1AdminDeviceReleases: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -13609,7 +13702,13 @@ export interface operations {
   };
   patchApiV1AdminDeviceReleasesById: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path: {
         /** @example EXAMPLE_ID */
@@ -14024,6 +14123,11 @@ export interface operations {
         online?: 'true' | 'false';
         ownerId?: string;
         paired?: 'true' | 'false';
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
       };
       header?: never;
       path?: never;
@@ -14529,7 +14633,13 @@ export interface operations {
   };
   getApiV1AdminDevicesById: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path: {
         /** @example EXAMPLE_ID */
@@ -15158,7 +15268,13 @@ export interface operations {
   };
   getApiV1AdminDevicesByIdLogRequests: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path: {
         /** @example EXAMPLE_ID */
@@ -15542,7 +15658,13 @@ export interface operations {
   };
   postApiV1AdminDevicesByIdLogRequests: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path: {
         /** @example EXAMPLE_ID */
@@ -15957,7 +16079,13 @@ export interface operations {
   };
   getApiV1AdminDevicesByIdLogRequestsByRequestId: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path: {
         /** @example EXAMPLE_ID */
@@ -16414,6 +16542,11 @@ export interface operations {
         limit: number;
         status?: 'sending' | 'accepted' | 'failed' | 'suppressed' | 'bounced';
         template?: 'verification' | 'reset' | 'digest' | 'alert' | 'invite' | 'weekly-recap';
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
       };
       header?: never;
       path?: never;
@@ -16813,6 +16946,11 @@ export interface operations {
         /** @example 20 */
         limit: number;
         reason?: 'unsubscribe' | 'hard_bounce' | 'complaint';
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
       };
       header?: never;
       path?: never;
@@ -17505,6 +17643,11 @@ export interface operations {
         /** @example 20 */
         limit: number;
         status?: 'draft' | 'running' | 'paused' | 'completed';
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
       };
       header?: never;
       path?: never;
@@ -18002,7 +18145,13 @@ export interface operations {
   };
   postApiV1AdminExperiments: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -18677,7 +18826,13 @@ export interface operations {
   };
   patchApiV1AdminExperimentsById: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path: {
         /** @example EXAMPLE_ID */
@@ -19270,6 +19425,11 @@ export interface operations {
       query?: {
         from?: string;
         to?: string;
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
       };
       header?: never;
       path: {
@@ -19991,6 +20151,11 @@ export interface operations {
         environment?: string;
         scopeId?: string;
         scopeType?: 'global' | 'org' | 'user' | 'device';
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
       };
       header?: never;
       path?: never;
@@ -20374,7 +20539,13 @@ export interface operations {
   };
   postApiV1AdminFeatureFlags: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -20801,7 +20972,13 @@ export interface operations {
   };
   putApiV1AdminFeatureFlagsById: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path: {
         /** @example EXAMPLE_ID */
@@ -21538,7 +21715,13 @@ export interface operations {
   };
   getApiV1AdminFeatureFlagsCatalog: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -21916,6 +22099,11 @@ export interface operations {
         /** @example example */
         key: string;
         orgId?: string;
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
         userId?: string;
       };
       header?: never;
@@ -22331,6 +22519,11 @@ export interface operations {
         /** @example 50 */
         limit: number;
         status?: 'open' | 'reviewed' | 'dismissed';
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
       };
       header?: never;
       path?: never;
@@ -22808,7 +23001,13 @@ export interface operations {
   };
   patchApiV1AdminFeedbackById: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path: {
         /** @example EXAMPLE_ID */
@@ -23330,7 +23529,13 @@ export interface operations {
   };
   putApiV1AdminFeedbackByIdLabel: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path: {
         /** @example EXAMPLE_ID */
@@ -23814,7 +24019,13 @@ export interface operations {
   };
   getApiV1AdminFeeds: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -24259,7 +24470,13 @@ export interface operations {
   };
   getApiV1AdminForecast: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -24694,7 +24911,13 @@ export interface operations {
   };
   getApiV1AdminJobCatalog: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -25096,6 +25319,11 @@ export interface operations {
         cursor?: string;
         /** @example 50 */
         limit: number;
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
       };
       header?: never;
       path?: never;
@@ -25482,6 +25710,11 @@ export interface operations {
         limit?: number;
         name?: string;
         status?: 'running' | 'success' | 'failed' | 'skipped';
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
       };
       header?: never;
       path?: never;
@@ -25851,7 +26084,13 @@ export interface operations {
   };
   postApiV1AdminJobsByNameRuns: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path: {
         /** @example EXAMPLE_ID */
@@ -26255,7 +26494,13 @@ export interface operations {
   };
   postApiV1AdminReleases: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -26730,7 +26975,13 @@ export interface operations {
   };
   getApiV1AdminStatus: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -27169,7 +27420,13 @@ export interface operations {
   };
   postApiV1AdminTariffsComponents: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -27646,7 +27903,13 @@ export interface operations {
   };
   postApiV1AdminTariffsNetwork: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -28289,6 +28552,11 @@ export interface operations {
         /** @example 50 */
         limit: number;
         search?: string;
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
       };
       header?: never;
       path?: never;
@@ -28672,7 +28940,13 @@ export interface operations {
   };
   patchApiV1AdminUsersById: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path: {
         /** @example EXAMPLE_ID */
@@ -29086,7 +29360,13 @@ export interface operations {
   };
   postApiV1AnalyticsEvents: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -29525,7 +29805,13 @@ export interface operations {
   };
   postApiV1AuthForgot: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -29887,7 +30173,13 @@ export interface operations {
   };
   postApiV1AuthLogin: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -30600,7 +30892,13 @@ export interface operations {
   };
   getApiV1AuthMe: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -30989,7 +31287,13 @@ export interface operations {
   };
   postApiV1AuthRegister: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -31395,7 +31699,13 @@ export interface operations {
   };
   postApiV1AuthResendVerification: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -31757,7 +32067,13 @@ export interface operations {
   };
   postApiV1AuthReset: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -32120,7 +32436,13 @@ export interface operations {
   };
   postApiV1AuthVerifyEmail: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -32520,7 +32842,13 @@ export interface operations {
   };
   getApiV1BalticGrid: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -32931,7 +33259,13 @@ export interface operations {
   };
   getApiV1BalticIncidents: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -33327,7 +33661,13 @@ export interface operations {
   };
   getApiV1BalticInterconnectors: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -33728,7 +34068,13 @@ export interface operations {
   };
   getApiV1BalticShips: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -34129,6 +34475,11 @@ export interface operations {
     parameters: {
       query?: {
         language?: 'et' | 'en' | 'ru';
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
         year?: number;
       };
       header?: never;
@@ -34513,6 +34864,11 @@ export interface operations {
       query?: {
         date?: string;
         language?: 'et' | 'en' | 'ru';
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
       };
       header?: never;
       path?: never;
@@ -34913,7 +35269,13 @@ export interface operations {
   };
   getApiV1CatalogEnergy: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -35516,7 +35878,13 @@ export interface operations {
   };
   getApiV1CatalogFeatures: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -36049,6 +36417,11 @@ export interface operations {
     parameters: {
       query?: {
         language?: 'et' | 'en' | 'ru';
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
       };
       header?: never;
       path?: never;
@@ -36416,7 +36789,13 @@ export interface operations {
   };
   getApiV1CatalogMap: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -36867,7 +37246,13 @@ export interface operations {
   };
   getApiV1CatalogMarketsPresets: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -37236,7 +37621,13 @@ export interface operations {
   };
   getApiV1CatalogNews: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -37637,7 +38028,13 @@ export interface operations {
   };
   getApiV1Chokepoints: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -38081,6 +38478,11 @@ export interface operations {
     parameters: {
       query?: {
         language?: 'et' | 'en' | 'ru';
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
       };
       header?: never;
       path?: never;
@@ -38445,6 +38847,11 @@ export interface operations {
         lat: number;
         /** @example 0 */
         lon: number;
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
       };
       header?: never;
       path?: never;
@@ -38832,6 +39239,11 @@ export interface operations {
     parameters: {
       query?: {
         language?: 'et' | 'en' | 'ru';
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
       };
       header?: never;
       path: {
@@ -40406,6 +40818,11 @@ export interface operations {
         language?: 'et' | 'en' | 'ru';
         limit?: number;
         to?: string;
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
       };
       header?: never;
       path: {
@@ -41028,7 +41445,13 @@ export interface operations {
   };
   getApiV1Currency: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -41408,6 +41831,11 @@ export interface operations {
         amount?: number;
         from?: string;
         to?: string;
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
       };
       header?: never;
       path?: never;
@@ -41813,6 +42241,11 @@ export interface operations {
       query?: {
         code?: string;
         days?: number;
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
       };
       header?: never;
       path?: never;
@@ -42187,7 +42620,13 @@ export interface operations {
   };
   getApiV1Dashboard: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -42918,7 +43357,13 @@ export interface operations {
   };
   getApiV1DevicesByIdActions: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path: {
         /** @example EXAMPLE_ID */
@@ -43294,7 +43739,13 @@ export interface operations {
   };
   postApiV1DevicesByIdActions: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path: {
         /** @example EXAMPLE_ID */
@@ -43681,7 +44132,13 @@ export interface operations {
   };
   postApiV1DevicesByIdActionsByActionIdAck: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path: {
         /** @example EXAMPLE_ID */
@@ -44053,6 +44510,11 @@ export interface operations {
         date?: string;
         /** @example 1 */
         days: number;
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
       };
       header?: never;
       path: {
@@ -44477,7 +44939,13 @@ export interface operations {
   };
   getApiV1DevicesByIdAnalyticsSettings: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path: {
         /** @example EXAMPLE_ID */
@@ -44869,7 +45337,13 @@ export interface operations {
   };
   postApiV1DevicesByIdAnalyticsEvents: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header: {
         /** @example 1 */
         'x-hommik-generation': number;
@@ -45314,7 +45788,13 @@ export interface operations {
   };
   postApiV1DevicesByIdAutomationsByRuleIdOverride: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path: {
         /** @example EXAMPLE_ID */
@@ -45848,7 +46328,13 @@ export interface operations {
   };
   getApiV1DevicesByIdBroadcasts: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path: {
         /** @example EXAMPLE_ID */
@@ -46228,7 +46714,13 @@ export interface operations {
   };
   postApiV1DevicesByIdCoverage: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header: {
         /** @example 1 */
         'x-hommik-generation': number;
@@ -46880,7 +47372,13 @@ export interface operations {
   };
   getApiV1DevicesByIdDisplaySettings: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path: {
         /** @example EXAMPLE_ID */
@@ -47388,7 +47886,13 @@ export interface operations {
   };
   putApiV1DevicesByIdDisplaySettings: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path: {
         /** @example EXAMPLE_ID */
@@ -47903,7 +48407,13 @@ export interface operations {
   };
   postApiV1DevicesByIdEvents: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path: {
         /** @example EXAMPLE_ID */
@@ -48292,7 +48802,13 @@ export interface operations {
   };
   getApiV1DevicesByIdExperiments: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path: {
         /** @example EXAMPLE_ID */
@@ -48773,7 +49289,13 @@ export interface operations {
   };
   postApiV1DevicesByIdExperimentsByExperimentIdEvents: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header: {
         /** @example 1 */
         'x-hommik-generation': number;
@@ -49179,7 +49701,13 @@ export interface operations {
   };
   getApiV1DevicesByIdFeatureFlags: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path: {
         /** @example EXAMPLE_ID */
@@ -49577,7 +50105,13 @@ export interface operations {
   };
   getApiV1DevicesByIdFeed: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path: {
         /** @example EXAMPLE_ID */
@@ -52783,7 +53317,13 @@ export interface operations {
   };
   postApiV1DevicesByIdFeedback: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header: {
         /** @example 1 */
         'x-hommik-generation': number;
@@ -53368,7 +53908,13 @@ export interface operations {
   };
   postApiV1DevicesByIdHeartbeat: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path: {
         /** @example EXAMPLE_ID */
@@ -53776,7 +54322,13 @@ export interface operations {
   };
   getApiV1DevicesByIdHome: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path: {
         /** @example EXAMPLE_ID */
@@ -54724,7 +55276,13 @@ export interface operations {
   };
   postApiV1DevicesByIdHomeCommandsClaim: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path: {
         /** @example EXAMPLE_ID */
@@ -55128,7 +55686,13 @@ export interface operations {
   };
   postApiV1DevicesByIdHomeActions: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path: {
         /** @example EXAMPLE_ID */
@@ -55685,7 +56249,13 @@ export interface operations {
   };
   getApiV1DevicesByIdHousehold: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path: {
         /** @example EXAMPLE_ID */
@@ -56237,7 +56807,13 @@ export interface operations {
   };
   postApiV1DevicesByIdHouseholdActions: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path: {
         /** @example EXAMPLE_ID */
@@ -56666,7 +57242,13 @@ export interface operations {
   };
   getApiV1DevicesByIdLogRequests: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path: {
         /** @example EXAMPLE_ID */
@@ -57050,7 +57632,13 @@ export interface operations {
   };
   postApiV1DevicesByIdLogRequestsByRequestIdResult: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path: {
         /** @example EXAMPLE_ID */
@@ -57479,7 +58067,13 @@ export interface operations {
   };
   postApiV1DevicesByIdNarration: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header: {
         /** @example 1 */
         'x-hommik-generation': number;
@@ -57987,6 +58581,11 @@ export interface operations {
       query: {
         /** @example stable */
         channel: 'stable' | 'beta';
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
         /** @example 1.0.0 */
         version: string;
       };
@@ -58730,7 +59329,13 @@ export interface operations {
   };
   getApiV1DevicesByIdStatus: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path: {
         /** @example EXAMPLE_ID */
@@ -59323,7 +59928,13 @@ export interface operations {
   };
   postApiV1DevicesByIdStorySummary: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header: {
         /** @example 1 */
         'x-hommik-generation': number;
@@ -59868,7 +60479,13 @@ export interface operations {
   };
   postApiV1DevicesByIdTranslations: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header: {
         /** @example 1 */
         'x-hommik-generation': number;
@@ -60353,6 +60970,11 @@ export interface operations {
       query: {
         /** @example stable */
         channel: 'stable' | 'beta';
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
         /** @example 1.0.0 */
         version: string;
       };
@@ -60741,7 +61363,13 @@ export interface operations {
   };
   postApiV1DevicesPair: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -61330,7 +61958,13 @@ export interface operations {
   };
   postApiV1DevicesPairingCode: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -61694,7 +62328,13 @@ export interface operations {
   };
   postApiV1DevicesRegister: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -62067,6 +62707,11 @@ export interface operations {
     parameters: {
       query?: {
         day?: 'today' | 'tomorrow';
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
       };
       header?: never;
       path?: never;
@@ -63113,7 +63758,13 @@ export interface operations {
   };
   getApiV1ElectricityAppliances: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -63488,6 +64139,11 @@ export interface operations {
         durationMinutes: number;
         /** @example 1 */
         kwh: number;
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
       };
       header?: never;
       path?: never;
@@ -63988,6 +64644,11 @@ export interface operations {
       query?: {
         /** @example 7 */
         days?: number;
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
       };
       header?: never;
       path?: never;
@@ -64451,7 +65112,13 @@ export interface operations {
   };
   getApiV1ElectricityForecastAccuracy: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -65256,6 +65923,11 @@ export interface operations {
         /** @example 3 */
         hours?: number;
         kwh?: number;
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
       };
       header?: never;
       path?: never;
@@ -65696,6 +66368,11 @@ export interface operations {
         /** @example 7 */
         days?: number;
         language?: 'et' | 'en' | 'ru';
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
       };
       header?: never;
       path?: never;
@@ -66136,6 +66813,11 @@ export interface operations {
     parameters: {
       query?: {
         month?: string;
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
       };
       header?: never;
       path?: never;
@@ -66743,6 +67425,11 @@ export interface operations {
     parameters: {
       query?: {
         period?: 'day' | 'week' | 'month';
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
       };
       header?: never;
       path?: never;
@@ -67216,6 +67903,11 @@ export interface operations {
     parameters: {
       query?: {
         at?: string;
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
       };
       header?: never;
       path?: never;
@@ -67810,6 +68502,11 @@ export interface operations {
       query?: {
         day?: 'today' | 'tomorrow';
         hours?: number;
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
       };
       header?: never;
       path?: never;
@@ -68363,7 +69060,13 @@ export interface operations {
   };
   postApiV1EmailBounces: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header: {
         /** @example v1=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa */
         'x-hommik-signature': string;
@@ -68753,6 +69456,11 @@ export interface operations {
       query: {
         /** @example aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa */
         token: string;
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
       };
       header?: never;
       path?: never;
@@ -69141,6 +69849,11 @@ export interface operations {
       query: {
         /** @example aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa */
         token: string;
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
       };
       header?: never;
       path?: never;
@@ -69539,6 +70252,11 @@ export interface operations {
         minImportance?: number;
         since?: string;
         to?: string;
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
       };
       header?: never;
       path?: never;
@@ -70033,6 +70751,11 @@ export interface operations {
     parameters: {
       query?: {
         language?: 'et' | 'en' | 'ru';
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
       };
       header?: never;
       path: {
@@ -70440,6 +71163,11 @@ export interface operations {
       query: {
         /** @example et */
         lang: 'et';
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
       };
       header?: never;
       path: {
@@ -71264,7 +71992,13 @@ export interface operations {
   };
   getApiV1HouseholdsById: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path: {
         /** @example EXAMPLE_ID */
@@ -71994,7 +72728,13 @@ export interface operations {
   };
   patchApiV1HouseholdsById: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path: {
         /** @example EXAMPLE_ID */
@@ -72397,7 +73137,13 @@ export interface operations {
   };
   putApiV1HouseholdsByIdDevicesByDeviceId: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path: {
         /** @example EXAMPLE_ID */
@@ -73105,7 +73851,13 @@ export interface operations {
   };
   getApiV1HouseholdsByIdInvites: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path: {
         /** @example EXAMPLE_ID */
@@ -73488,7 +74240,13 @@ export interface operations {
   };
   postApiV1HouseholdsByIdInvites: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path: {
         /** @example EXAMPLE_ID */
@@ -74208,7 +74966,13 @@ export interface operations {
   };
   postApiV1HouseholdsByIdLists: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path: {
         /** @example EXAMPLE_ID */
@@ -74951,7 +75715,13 @@ export interface operations {
   };
   patchApiV1HouseholdsByIdListsByListId: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path: {
         /** @example EXAMPLE_ID */
@@ -75386,7 +76156,13 @@ export interface operations {
   };
   postApiV1HouseholdsByIdListsByListIdItems: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path: {
         /** @example EXAMPLE_ID */
@@ -76109,7 +76885,13 @@ export interface operations {
   };
   patchApiV1HouseholdsByIdListsByListIdItemsByItemId: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path: {
         /** @example EXAMPLE_ID */
@@ -76834,7 +77616,13 @@ export interface operations {
   };
   postApiV1HouseholdsByIdNotes: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path: {
         /** @example EXAMPLE_ID */
@@ -77551,7 +78339,13 @@ export interface operations {
   };
   patchApiV1HouseholdsByIdNotesByNoteId: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path: {
         /** @example EXAMPLE_ID */
@@ -78274,7 +79068,13 @@ export interface operations {
   };
   postApiV1HouseholdsByIdReminders: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path: {
         /** @example EXAMPLE_ID */
@@ -79062,7 +79862,13 @@ export interface operations {
   };
   patchApiV1HouseholdsByIdRemindersByReminderId: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path: {
         /** @example EXAMPLE_ID */
@@ -79534,7 +80340,13 @@ export interface operations {
   };
   getApiV1HouseholdsByIdSpace: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path: {
         /** @example EXAMPLE_ID */
@@ -80086,7 +80898,13 @@ export interface operations {
   };
   postApiV1HouseholdsByIdTransfer: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path: {
         /** @example EXAMPLE_ID */
@@ -80489,7 +81307,13 @@ export interface operations {
   };
   getApiV1Layers: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -80927,6 +81751,11 @@ export interface operations {
         from?: string;
         limit?: number;
         to?: string;
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
         zoom?: number;
       };
       header?: never;
@@ -81556,7 +82385,13 @@ export interface operations {
   };
   getApiV1MapBasemap: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -81973,7 +82808,13 @@ export interface operations {
   };
   getApiV1MapStyleJson: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -83138,6 +83979,11 @@ export interface operations {
     parameters: {
       query?: {
         symbols?: string;
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
       };
       header?: never;
       path?: never;
@@ -83536,6 +84382,11 @@ export interface operations {
     parameters: {
       query?: {
         range?: 'intraday' | '1M' | '6M' | '1Y' | '5Y';
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
       };
       header?: never;
       path: {
@@ -84027,6 +84878,11 @@ export interface operations {
       query?: {
         interval?: '1m' | '5m' | '15m' | '30m' | '1h' | '1d' | '1wk' | '1mo';
         range?: '1D' | '5D' | '1M' | '6M' | '1Y' | '5Y';
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
       };
       header?: never;
       path: {
@@ -84456,6 +85312,11 @@ export interface operations {
     parameters: {
       query?: {
         limit?: number;
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
       };
       header?: never;
       path: {
@@ -84917,6 +85778,11 @@ export interface operations {
     parameters: {
       query?: {
         language?: 'et' | 'en' | 'ru';
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
       };
       header?: never;
       path: {
@@ -85358,6 +86224,11 @@ export interface operations {
         range?: '1D' | '5D' | '1M' | '6M' | '1Y' | '5Y';
         /** @example example */
         symbols: string;
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
       };
       header?: never;
       path?: never;
@@ -85742,6 +86613,11 @@ export interface operations {
     parameters: {
       query?: {
         language?: 'et' | 'en' | 'ru';
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
         universe?: 'baltic' | 'us' | 'eu';
       };
       header?: never;
@@ -86154,6 +87030,11 @@ export interface operations {
     parameters: {
       query?: {
         limit?: number;
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
         universe?: 'baltic' | 'us' | 'eu';
       };
       header?: never;
@@ -86591,6 +87472,11 @@ export interface operations {
     parameters: {
       query?: {
         q?: string;
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
       };
       header?: never;
       path?: never;
@@ -86973,6 +87859,11 @@ export interface operations {
         date: string;
         /** @example example */
         symbol: string;
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
       };
       header?: never;
       path?: never;
@@ -87802,7 +88693,13 @@ export interface operations {
   };
   getApiV1MeAdminAccess: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -88163,6 +89060,11 @@ export interface operations {
         date?: string;
         /** @example 1 */
         days: number;
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
       };
       header?: never;
       path?: never;
@@ -88584,7 +89486,13 @@ export interface operations {
   };
   getApiV1MeAlertRules: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -88983,7 +89891,13 @@ export interface operations {
   };
   putApiV1MeAlertRules: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -89414,7 +90328,13 @@ export interface operations {
   };
   postApiV1MeAlertRules: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -90160,7 +91080,13 @@ export interface operations {
   };
   putApiV1MeAlertRulesById: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path: {
         /** @example EXAMPLE_ID */
@@ -90896,7 +91822,13 @@ export interface operations {
   };
   getApiV1MeAlerts: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -91263,7 +92195,13 @@ export interface operations {
   };
   postApiV1MeAlerts: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -91964,7 +92902,13 @@ export interface operations {
   };
   getApiV1MeAnalyticsSettings: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -92349,7 +93293,13 @@ export interface operations {
   };
   putApiV1MeAnalyticsSettings: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -92745,7 +93695,13 @@ export interface operations {
   };
   getApiV1MeAutomations: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -93204,7 +94160,13 @@ export interface operations {
   };
   postApiV1MeAutomations: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -93786,7 +94748,13 @@ export interface operations {
   };
   getApiV1MeAutomationsById: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path: {
         /** @example EXAMPLE_ID */
@@ -94611,7 +95579,13 @@ export interface operations {
   };
   patchApiV1MeAutomationsById: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path: {
         /** @example EXAMPLE_ID */
@@ -95161,6 +96135,11 @@ export interface operations {
         cursor?: string;
         /** @example 20 */
         limit: number;
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
       };
       header?: never;
       path: {
@@ -95549,7 +96528,13 @@ export interface operations {
   };
   postApiV1MeAutomationsByIdOverride: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path: {
         /** @example EXAMPLE_ID */
@@ -96083,6 +97068,11 @@ export interface operations {
     parameters: {
       query?: {
         date?: string;
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
       };
       header?: never;
       path: {
@@ -96572,6 +97562,11 @@ export interface operations {
     parameters: {
       query?: {
         month?: string;
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
       };
       header?: never;
       path?: never;
@@ -97035,7 +98030,13 @@ export interface operations {
   };
   getApiV1MeCalendarsConnections: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -97749,7 +98750,13 @@ export interface operations {
   };
   patchApiV1MeCalendarsConnectionsById: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path: {
         /** @example EXAMPLE_ID */
@@ -98187,7 +99194,13 @@ export interface operations {
   };
   postApiV1MeCalendarsConnectionsByIdEvents: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path: {
         /** @example EXAMPLE_ID */
@@ -98613,7 +99626,13 @@ export interface operations {
   };
   postApiV1MeCalendarsIcs: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -99060,7 +100079,13 @@ export interface operations {
   };
   postApiV1MeCalendarsOauthByProviderComplete: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path: {
         /** @example EXAMPLE_ID */
@@ -99501,7 +100526,13 @@ export interface operations {
   };
   postApiV1MeCalendarsOauthByProviderStart: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path: {
         /** @example EXAMPLE_ID */
@@ -99887,7 +100918,13 @@ export interface operations {
   };
   getApiV1MeDevices: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -100695,7 +101732,13 @@ export interface operations {
   };
   patchApiV1MeDevicesById: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path: {
         /** @example EXAMPLE_ID */
@@ -101284,7 +102327,13 @@ export interface operations {
   };
   getApiV1MeDevicesByIdLogConsents: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path: {
         /** @example EXAMPLE_ID */
@@ -101662,7 +102711,13 @@ export interface operations {
   };
   postApiV1MeDevicesByIdLogConsents: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path: {
         /** @example EXAMPLE_ID */
@@ -102376,7 +103431,13 @@ export interface operations {
   };
   getApiV1MeDigestToday: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -103721,6 +104782,11 @@ export interface operations {
       query: {
         /** @example et */
         lang: 'et';
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
       };
       header?: never;
       path?: never;
@@ -104197,7 +105263,13 @@ export interface operations {
   };
   getApiV1MeEmailSettings: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -104622,7 +105694,13 @@ export interface operations {
   };
   putApiV1MeEmailSettings: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -105065,7 +106143,13 @@ export interface operations {
   };
   getApiV1MeEnergySettings: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -105470,7 +106554,13 @@ export interface operations {
   };
   putApiV1MeEnergySettings: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -105892,7 +106982,13 @@ export interface operations {
   };
   getApiV1MeExperiments: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -106366,7 +107462,13 @@ export interface operations {
   };
   postApiV1MeExperimentsByIdEvents: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path: {
         /** @example EXAMPLE_ID */
@@ -107725,7 +108827,13 @@ export interface operations {
   };
   getApiV1MeFeatureFlags: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -108124,6 +109232,11 @@ export interface operations {
         cursor?: string;
         /** @example 50 */
         limit: number;
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
       };
       header?: never;
       path?: never;
@@ -108601,7 +109714,13 @@ export interface operations {
   };
   postApiV1MeFeedback: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -109180,7 +110299,13 @@ export interface operations {
   };
   getApiV1MeForecastSettings: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -109566,7 +110691,13 @@ export interface operations {
   };
   putApiV1MeForecastSettings: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -109961,7 +111092,13 @@ export interface operations {
   };
   getApiV1MeHistory: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -111041,7 +112178,13 @@ export interface operations {
   };
   postApiV1MeHouseholdInvitesAccept: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -111441,7 +112584,13 @@ export interface operations {
   };
   getApiV1MeHouseholds: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -111816,7 +112965,13 @@ export interface operations {
   };
   postApiV1MeHouseholds: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -112216,7 +113371,13 @@ export interface operations {
   };
   getApiV1MeIntegrations: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -112609,7 +113770,13 @@ export interface operations {
   };
   getApiV1MeIntegrationsActionsById: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path: {
         /** @example EXAMPLE_ID */
@@ -113146,7 +114313,13 @@ export interface operations {
   };
   getApiV1MeIntegrationsHomeassistant: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -113547,7 +114720,13 @@ export interface operations {
   };
   putApiV1MeIntegrationsHomeassistant: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -114478,7 +115657,13 @@ export interface operations {
   };
   getApiV1MeIntegrationsHomeassistantEntities: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -114882,7 +116067,13 @@ export interface operations {
   };
   postApiV1MeIntegrationsHomeassistantServices: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -115434,7 +116625,13 @@ export interface operations {
   };
   getApiV1MeIntegrationsIndoor: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -115815,7 +117012,13 @@ export interface operations {
   };
   getApiV1MeIntegrationsShelly: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -116208,7 +117411,13 @@ export interface operations {
   };
   postApiV1MeIntegrationsShelly: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -116829,7 +118038,13 @@ export interface operations {
   };
   getApiV1MeIntegrationsShellyById: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path: {
         /** @example EXAMPLE_ID */
@@ -117605,7 +118820,13 @@ export interface operations {
   };
   postApiV1MeIntegrationsShellyByIdSwitch: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path: {
         /** @example EXAMPLE_ID */
@@ -118160,7 +119381,13 @@ export interface operations {
   };
   postApiV1MeIntegrationsShellyDiscover: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -118705,7 +119932,13 @@ export interface operations {
   };
   getApiV1MeNewsFilters: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -119066,7 +120299,13 @@ export interface operations {
   };
   postApiV1MeNewsFilters: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -119758,7 +120997,13 @@ export interface operations {
   };
   getApiV1MeNotifications: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -120170,7 +121415,13 @@ export interface operations {
   };
   patchApiV1MeNotificationsById: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path: {
         /** @example EXAMPLE_ID */
@@ -120605,7 +121856,13 @@ export interface operations {
   };
   postApiV1MeNotificationsByIdRead: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path: {
         /** @example EXAMPLE_ID */
@@ -121029,7 +122286,13 @@ export interface operations {
   };
   getApiV1MeParcels: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -121413,7 +122676,13 @@ export interface operations {
   };
   postApiV1MeParcels: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -122141,7 +123410,13 @@ export interface operations {
   };
   getApiV1MePortfolio: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -122624,7 +123899,13 @@ export interface operations {
   };
   postApiV1MePortfolio: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -123036,7 +124317,13 @@ export interface operations {
   };
   putApiV1MePortfolioById: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path: {
         /** @example EXAMPLE_ID */
@@ -123750,7 +125037,13 @@ export interface operations {
   };
   getApiV1MePreferences: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -124617,7 +125910,13 @@ export interface operations {
   };
   putApiV1MePreferences: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -125491,7 +126790,13 @@ export interface operations {
   };
   getApiV1MePushSettings: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -125940,7 +127245,13 @@ export interface operations {
   };
   putApiV1MePushSettings: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -126416,7 +127727,13 @@ export interface operations {
   };
   getApiV1MePushSubscriptions: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -126792,7 +128109,13 @@ export interface operations {
   };
   postApiV1MePushSubscriptions: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -127469,7 +128792,13 @@ export interface operations {
   };
   getApiV1MeRecommendations: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -127921,7 +129250,13 @@ export interface operations {
   };
   getApiV1MeSaved: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -128986,7 +130321,13 @@ export interface operations {
   };
   getApiV1MeStops: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -130279,6 +131620,11 @@ export interface operations {
     parameters: {
       query?: {
         date?: string;
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
       };
       header?: never;
       path?: never;
@@ -130982,6 +132328,11 @@ export interface operations {
           | 'culture'
           | 'science'
           | 'health';
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
       };
       header?: never;
       path?: never;
@@ -131441,6 +132792,11 @@ export interface operations {
       query: {
         /** @example et */
         language: 'et' | 'ru';
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
       };
       header?: never;
       path: {
@@ -131905,7 +133261,13 @@ export interface operations {
   };
   getApiV1NewsSources: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -132328,6 +133690,11 @@ export interface operations {
       query?: {
         limit?: number;
         region?: 'ee' | 'world';
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
       };
       header?: never;
       path?: never;
@@ -132890,7 +134257,13 @@ export interface operations {
   };
   getApiV1NewsStoriesByIdCoverage: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path: {
         /** @example EXAMPLE_ID */
@@ -133524,7 +134897,13 @@ export interface operations {
   };
   getApiV1NewsStoriesByIdSummary: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path: {
         /** @example EXAMPLE_ID */
@@ -134051,7 +135430,13 @@ export interface operations {
   };
   postApiV1NewsTranslations: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -134523,7 +135908,13 @@ export interface operations {
   };
   getApiV1NewsTrending: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -134890,7 +136281,13 @@ export interface operations {
   };
   getApiV1Onboarding: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -135324,7 +136721,13 @@ export interface operations {
   };
   postApiV1OnboardingComplete: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -136308,7 +137711,13 @@ export interface operations {
   };
   postApiV1OnboardingPreview: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -137252,7 +138661,13 @@ export interface operations {
   };
   postApiV1OnboardingSkip: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -138236,7 +139651,13 @@ export interface operations {
   };
   putApiV1OnboardingStepsByStepId: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path: {
         /** @example location */
@@ -139253,7 +140674,13 @@ export interface operations {
   };
   getApiV1ParcelsCarriers: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -139630,7 +141057,13 @@ export interface operations {
   };
   getApiV1Presets: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -140001,7 +141434,13 @@ export interface operations {
   };
   getApiV1PushKey: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -140353,7 +141792,13 @@ export interface operations {
   };
   getApiV1ReferenceCoverageRegions: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -140768,7 +142213,13 @@ export interface operations {
   };
   getApiV1ReferenceOfficialSources: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -141274,6 +142725,11 @@ export interface operations {
         /** @example 20 */
         limit: number;
         since?: string;
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
         version?: string;
       };
       header?: never;
@@ -141989,6 +143445,11 @@ export interface operations {
         q: string;
         source?: string;
         to?: string;
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
       };
       header?: never;
       path?: never;
@@ -142706,6 +144167,11 @@ export interface operations {
     parameters: {
       query?: {
         language?: 'et' | 'en' | 'ru';
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
       };
       header?: never;
       path?: never;
@@ -143102,7 +144568,13 @@ export interface operations {
   };
   getApiV1SignalsCommodities: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -143509,6 +144981,11 @@ export interface operations {
     parameters: {
       query?: {
         region?: 'ee' | 'eu';
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
       };
       header?: never;
       path?: never;
@@ -143934,7 +145411,13 @@ export interface operations {
   };
   getApiV1SignalsPredictions: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -144647,6 +146130,11 @@ export interface operations {
         bucket?: 'hour' | 'day';
         from?: string;
         to?: string;
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
       };
       header?: never;
       path?: never;
@@ -145061,6 +146549,11 @@ export interface operations {
       query?: {
         date?: string;
         direction?: 'departures' | 'arrivals';
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
       };
       header?: never;
       path?: never;
@@ -145475,6 +146968,11 @@ export interface operations {
       query: {
         /** @example 0 */
         stopId: string;
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
       };
       header?: never;
       path?: never;
@@ -145881,6 +147379,11 @@ export interface operations {
       query?: {
         date?: string;
         q?: string;
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
       };
       header?: never;
       path?: never;
@@ -146304,7 +147807,13 @@ export interface operations {
   };
   getApiV1TransportRoads: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -146737,7 +148246,13 @@ export interface operations {
   };
   getApiV1TransportStatus: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -147146,6 +148661,11 @@ export interface operations {
     parameters: {
       query?: {
         q?: string;
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
       };
       header?: never;
       path?: never;
@@ -147518,6 +149038,11 @@ export interface operations {
       query?: {
         city?: string;
         language?: 'et' | 'en' | 'ru';
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
       };
       header?: never;
       path?: never;
@@ -148073,6 +149598,11 @@ export interface operations {
         /** @example example */
         cities: string;
         language?: 'et' | 'en' | 'ru';
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
       };
       header?: never;
       path?: never;
@@ -148524,6 +150054,11 @@ export interface operations {
     parameters: {
       query?: {
         city?: string;
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
       };
       header?: never;
       path?: never;
@@ -149028,6 +150563,11 @@ export interface operations {
       query?: {
         lat?: number;
         lon?: number;
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
       };
       header?: never;
       path?: never;
@@ -149448,7 +150988,13 @@ export interface operations {
   };
   getApiV1WeatherRadar: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;

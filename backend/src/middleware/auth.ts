@@ -38,13 +38,14 @@ export const authenticate: RequestHandler = async (req, res, next) => {
             role: true,
             emailVerified: true,
             disabledAt: true,
-            preferences: { select: { language: true } },
+            preferences: { select: { language: true, document: true } },
           },
         },
       },
     });
     if (session && session.expiresAt.getTime() > Date.now()) {
       res.locals.language = session.user.preferences?.language;
+      res.locals.formatDocument = session.user.preferences?.document;
       if (session.user.disabledAt)
         throw new AppError(403, 'ACCOUNT_DISABLED', 'This account has been disabled.');
       req.user = {

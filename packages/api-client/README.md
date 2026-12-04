@@ -47,6 +47,8 @@ The frontend owner can install this package from the workspace with `npm install
 
 ## Server-sent events
 
+Canonical V2 request query types include tz, an optional named IANA timezone. It overrides the read calendar without saving preferences: getApiV1WeatherV2(api, {params:{query:{city:'tallinn',tz:'Asia/Tokyo'}}}). The canonical envelope reports the resolved timezone, otherwise inherited from the account/device owner/guest and then Europe/Tallinn. Default helpers reject tz at compile time. Network tariffs, transport agency timetables, model delivery calendars and persistent personalized plans retain their documented domain timezone. The SDK keeps query keys separate for different tz requests.
+
 ```ts
 import { createHommikStream } from '@hommik/api-client';
 const stream = createHommikStream(api, {

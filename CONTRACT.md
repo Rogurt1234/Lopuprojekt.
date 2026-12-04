@@ -4,7 +4,7 @@
 
 ### Request-local calendar increment (specified before implementation)
 
-Canonical requests additionally accept `?tz=<IANA timezone>` on every registered operation. It is optional, case-sensitive, max100 characters, and validated using the installed IANA/Intl timezone database (UTC is allowed; raw offsets and unknown identifiers are rejected with400 VALIDATION_ERROR). It applies only with the explicit canonical Accept header. Default application/json query schemas stay unchanged.
+Canonical requests additionally accept `?tz=<IANA timezone>` on every eligible JSON operation. It is optional, case-sensitive, max100 characters, and validated using the installed IANA/Intl timezone database (UTC is allowed; raw offsets and unknown identifiers are rejected with400 VALIDATION_ERROR). It applies only with the explicit canonical Accept header. Default application/json query schemas stay unchanged.
 
 Timezone precedence: explicit tz; authenticated user's preferences.location.timezone; paired device owner's preferences.location.timezone (the device's inherited timezone); valid unconsumed guest preferences; Europe/Tallinn. An unpaired device uses Europe/Tallinn unless tz is explicit. No setting, cookie or device assignment is mutated by this override. The canonical envelope's timezone reports the resolved timezone.
 
@@ -16,7 +16,7 @@ Exact clock/boundary fixtures and a canonical name-day response are in [v27-time
 
 Request `Accept: application/vnd.hommik.v2+json` on an existing `/api/v1` operation to opt into the canonical representation. The URL, cookie path, authorization, side effects, request JSON and HTTP status remain those of that operation. Missing Accept, `*/*` and `application/json` select the existing representation. The server sends `Vary: Accept` and the selected Content-Type. There is no implicit upgrade. Existing frontend and Pi callers can continue using their current contract.
 
-This is the first conventions increment. Cursor normalization, aggregate statuses, six-language presentation and request-local timezone handling follow in separately specified increments; this increment does not claim those migrations are complete.
+This is the first conventions increment. Cursor normalization, aggregate statuses and six-language presentation follow in separately specified increments; this increment does not claim those migrations are complete.
 
 Every registered JSON success response other than operational `/health` and the versioned `/me/export` download has this exact envelope in the canonical representation:
 
@@ -26,7 +26,7 @@ type Resource<T> = {
   updatedAt: string; // ISO8601 with offset; native snapshot timestamp, otherwise representation time
   stale: boolean; // native cached-fallback indication; missing native flag means false
   locale: "et" | "en" | "ru" | "lv" | "lt" | "fi";
-  timezone: string; // IANA timezone; Europe/Tallinn until the timezone increment
+  timezone: string; // resolved IANA request calendar timezone
   source: {
     id: string; // hommik:<first path segment>, identifies this composed resource
     type: "derived" | "mock";

@@ -16,7 +16,14 @@ export const authenticateDevice: RequestHandler = async (req, res, next) => {
     throw new AppError(401, 'DEVICE_TOKEN_INVALID', 'Invalid device credential.');
   const row = await db.device.findUnique({
     where: { tokenHash: tokenHash(auth.slice(7)) },
-    select: { id: true, generation: true, ownerId: true, owner: { select: { disabledAt: true } } },
+    select: {
+      id: true,
+      generation: true,
+      ownerId: true,
+      owner: {
+        select: { disabledAt: true, preferences: { select: { document: true, language: true } } },
+      },
+    },
   });
   if (!row) throw new AppError(401, 'DEVICE_TOKEN_INVALID', 'Invalid device credential.');
   req.device = { id: row.id, generation: row.generation, ownerId: row.ownerId };
@@ -24,6 +31,8 @@ export const authenticateDevice: RequestHandler = async (req, res, next) => {
   req.role = undefined;
   req.sessionId = undefined;
   res.locals.language = undefined;
+  res.locals.formatDocument = row.owner?.preferences?.document;
+  res.locals.formatLanguage = row.owner?.preferences?.language;
   if (row.owner?.disabledAt)
     throw new AppError(403, 'ACCOUNT_DISABLED', 'The display owner account has been disabled.');
   const allowed =

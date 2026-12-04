@@ -1,12 +1,27 @@
-import { DateTime } from 'luxon';
+import { DateTime, IANAZone } from 'luxon';
+import { z } from 'zod';
+import { requestContext } from './request-context.js';
 export const ZONE = 'Europe/Tallinn';
-export function dayRange(day: 'today' | 'tomorrow', now: DateTime = DateTime.now()) {
+export const timezoneSchema = z
+  .string()
+  .min(1)
+  .max(100)
+  .regex(/^[A-Za-z][A-Za-z0-9_+./-]*$/, 'Use a named IANA timezone')
+  .refine(IANAZone.isValidZone, 'Use an IANA timezone');
+export function calendarZone() {
+  return requestContext.getStore()?.calendar?.timezone ?? ZONE;
+}
+export function calendarNow() {
+  const context = requestContext.getStore()?.calendar;
+  return DateTime.fromMillis(context?.now ?? Date.now(), { zone: calendarZone() });
+}
+export function dayRange(day: 'today' | 'tomorrow', now: DateTime = calendarNow()) {
   const start = now
-    .setZone(ZONE)
+    .setZone(calendarZone())
     .startOf('day')
     .plus({ days: day === 'tomorrow' ? 1 : 0 });
   return { start: start.toJSDate(), end: start.plus({ days: 1 }).toJSDate() };
 }
-export function localDate() {
-  return DateTime.now().setZone(ZONE).toISODate()!;
+export function localDate(now: DateTime = calendarNow()) {
+  return now.setZone(calendarZone()).toISODate()!;
 }

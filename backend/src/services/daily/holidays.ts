@@ -1,4 +1,4 @@
-import { DateTime } from 'luxon';
+import { calendarNow } from '../../lib/time.js';
 import { holidaysForYear } from '../calendar.js';
 export const russianHolidays: Record<string, string> = {
   Uusaasta: 'Новый год',
@@ -14,10 +14,7 @@ export const russianHolidays: Record<string, string> = {
   'Ülestõusmispühade 1. püha': 'Пасха',
   'Nelipühade 1. püha': 'Троица',
 };
-export function publicHolidays(
-  year = DateTime.now().setZone('Europe/Tallinn').year,
-  language: 'et' | 'en' | 'ru' = 'et',
-) {
+export function publicHolidays(year = calendarNow().year, language: 'et' | 'en' | 'ru' = 'et') {
   return {
     year,
     holidays: holidaysForYear(year).map((row) => {

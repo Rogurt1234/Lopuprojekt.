@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { z } from 'zod';
-import { DateTime } from 'luxon';
+import { localDate } from '../lib/time.js';
 import { db } from '../db/client.js';
 import { AppError } from '../lib/errors.js';
 import { getPreferences } from '../services/preferences.js';
@@ -12,7 +12,7 @@ import { nature, nowcast } from '../services/daily/nature.js';
 import { publicHolidays } from '../services/daily/holidays.js';
 import { fastData } from '../services/fast-data.js';
 export const dailyRouter = Router();
-const today = () => DateTime.now().setZone('Europe/Tallinn').toISODate()!;
+const today = () => localDate();
 dailyRouter.get('/transport/status', async (_req, res) => {
   res.json(await fastData(transitStatus));
 });

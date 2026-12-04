@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { DateTime } from 'luxon';
 import { db } from '../db/client.js';
 import { fetchJson } from '../lib/http.js';
-import { dayRange } from '../lib/time.js';
+import { dayRange, calendarZone, ZONE } from '../lib/time.js';
 import { cached } from './cache.js';
 import { hourlyAverages } from './electricity-pricing.js';
 import { publishStream } from './stream.js';
@@ -60,7 +60,7 @@ export async function getElectricity(
 ) {
   const { start, end } = dayRange(day);
   await (await import('./flags/index.js')).assertUserFeature('data.electricity', userId);
-  const key = `electricity:${start.toISOString()}`;
+  const key = `electricity:${start.toISOString()}${calendarZone() === ZONE ? '' : ':' + end.toISOString()}`;
   const refresh = await cached(
     key,
     day === 'tomorrow' ? 10 * 60_000 : 60 * 60_000,

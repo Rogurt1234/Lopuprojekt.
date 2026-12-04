@@ -19,8 +19,12 @@ it('pins the selected representation and keeps canonical query cache identity se
   });
   await getApiV1Electricity(client);
   expect(fetcher.mock.calls[0]![0].headers.get('accept')).toBe('application/json');
-  const result = await getApiV1ElectricityV2(client, { headers: { Accept: 'application/json' } });
+  const result = await getApiV1ElectricityV2(client, {
+    headers: { Accept: 'application/json' },
+    params: { query: { tz: 'Asia/Tokyo' } },
+  });
   expect(fetcher.mock.calls[1]![0].headers.get('accept')).toBe(media);
+  expect(new URL(fetcher.mock.calls[1]![0].url).searchParams.get('tz')).toBe('Asia/Tokyo');
   expect(result).toEqual(fixtures.responses['GET /electricity']);
   expect(client.queryKey('getApiV1Electricity', {})).not.toEqual(
     client.queryKey('getApiV1ElectricityV2', {}),

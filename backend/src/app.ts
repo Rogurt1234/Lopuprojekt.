@@ -52,6 +52,7 @@ import { officialSourcesRouter } from './routes/official-sources.js';
 import { classifiersRouter } from './routes/classifiers.js';
 import { featureGates } from './middleware/features.js';
 import { openApiResponseSchema } from './api/documentation-types.js';
+import { presentationContext } from './middleware/presentation.js';
 import {
   canonicalError,
   CANONICAL_JSON,
@@ -217,6 +218,7 @@ export function createApp() {
     },
     boundedAuthentication(authenticate),
     boundedAuthentication(authenticateDevice),
+    presentationContext,
     (req, _res, next) => {
       const context = requestContext.getStore();
       if (context)

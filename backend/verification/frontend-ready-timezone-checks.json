@@ -1,0 +1,37 @@
+{
+  "contract": 27,
+  "contractFirst": "f423237",
+  "step": "Phase1.4 request-local calendars",
+  "backendTests": {
+    "passed": 581,
+    "files": 5,
+    "log": "frontend-ready-timezone-accepted.log"
+  },
+  "earlierOverlappingBroaderRegression": {
+    "passed": 634,
+    "files": 6,
+    "log": "frontend-ready-isolation-regression.log"
+  },
+  "sdkTests": {
+    "passed": 42,
+    "files": 6,
+    "log": "frontend-ready-timezone-sdk-final.log"
+  },
+  "backendTypecheck": "passed",
+  "backendBuild": "passed",
+  "sdkTypecheck": "passed",
+  "sdkBuild": "passed",
+  "format": "passed",
+  "drift": "passed",
+  "routeCoverage": 322,
+  "sourceSchemaSha256": "f7d19168c87c257c4ac7ff002044889c204d01ad158d46bd2b69609d7487e228",
+  "live": "frontend-ready-timezone-live.json",
+  "remaining": [
+    "cursor normalization",
+    "typed aggregate sections and their monetary fields",
+    "six-language presentation",
+    "canonical monetary inputs",
+    "capabilities",
+    "full Phase1 suite/audit gate"
+  ]
+}

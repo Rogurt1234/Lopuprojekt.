@@ -1,7 +1,8 @@
 # Frontend-readiness Phase 1 qualification
 
 Runtime candidate: `531d7bd5e6fad3cb015370368487d63b7e665f51`.
-Status: complete database suites still running; this is not yet a completed gate.
+Status: complete. [Machine-readable evidence](verification/frontend-ready-phase1-complete.json)
+records both complete suites, strict real audits, browser results and artifact hashes.
 
 ## API foundation
 
@@ -49,7 +50,7 @@ real records retained by other tests.
 | Clean locked setup          | Passed                                         | `verification/frontend-ready-phase1-fresh-setup.log`                |
 | Clean real `dev:all`        | Running; readiness 200                         | `verification/frontend-ready-phase1-fresh-dev.log`                  |
 | Clean doctor                | Passed; optional configuration warnings remain | `verification/frontend-ready-phase1-fresh-doctor.md`                |
-| Complete clean SQLite tests | Running                                        | `verification/frontend-ready-phase1-fresh-test-stored-layer.log`    |
+| Complete clean SQLite tests | 2,272 passed; 2 expected skips                 | `verification/frontend-ready-phase1-fresh-test-stored-layer.log`    |
 | Complete PostgreSQL tests   | 2,270 passed; 4 expected skips                 | `verification/frontend-ready-phase1-full-postgres-stored-layer.log` |
 | Browser E2E                 | 5 passed                                       | `verification/frontend-ready-stored-layer-e2e.log`                  |
 | Main strict real audit      | 383/383 passed on retry                        | `verification/audit-frontend-ready-stored-layer-source-retry.md`    |
@@ -81,8 +82,11 @@ the former 30-second limit; HTTP request deadlines were not increased.
 
 ## Remaining work
 
-Finish both complete database gates before marking Phase 1 complete. Phase 2
-runtime implementation, Phase 3 UI-support APIs and Phase 4 handoff remain due.
-The preparation documents under `specifications/` are drafts, not shipped APIs.
+Both complete database gates passed. SQLite's skips are the PostgreSQL-only
+stream race and the opt-in live electricity check; PostgreSQL skips three
+SQLite-only checks and that live check. Phase 2 runtime implementation, Phase 3
+UI-support APIs and Phase 4 handoff remain due. Contract 28 specifies the next
+demo increment before implementation. The other preparation documents under
+`specifications/` remain drafts, not shipped APIs.
 No UI source, provider credentials, production delivery, OTA or hardware action
 was changed by this increment.

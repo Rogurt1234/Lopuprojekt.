@@ -153,56 +153,56 @@
             "status": "unavailable",
             "error": {
               "code": "UPSTREAM_UNAVAILABLE",
-              "message": "No observation is available for this section."
+              "message": "Selle jaotise kohta pole andmeid."
             }
           },
           "indicators": {
             "status": "unavailable",
             "error": {
               "code": "UPSTREAM_UNAVAILABLE",
-              "message": "No observation is available for this section."
+              "message": "Selle jaotise kohta pole andmeid."
             }
           },
           "exchangeRate": {
             "status": "unavailable",
             "error": {
               "code": "UPSTREAM_UNAVAILABLE",
-              "message": "No observation is available for this section."
+              "message": "Selle jaotise kohta pole andmeid."
             }
           },
           "weather": {
             "status": "unavailable",
             "error": {
               "code": "UPSTREAM_UNAVAILABLE",
-              "message": "No observation is available for this section."
+              "message": "Selle jaotise kohta pole andmeid."
             }
           },
           "events": {
             "status": "unavailable",
             "error": {
               "code": "UPSTREAM_UNAVAILABLE",
-              "message": "No observation is available for this section."
+              "message": "Selle jaotise kohta pole andmeid."
             }
           },
           "layers": {
             "status": "unavailable",
             "error": {
               "code": "UPSTREAM_UNAVAILABLE",
-              "message": "No observation is available for this section."
+              "message": "Selle jaotise kohta pole andmeid."
             }
           },
           "trade": {
             "status": "unavailable",
             "error": {
               "code": "NOT_FOUND",
-              "message": "Trade with Estonia is not applicable to Estonia."
+              "message": "Kaubavahetus Eestiga ei kohaldu Eesti enda kohta."
             }
           },
           "travelAdvisory": {
             "status": "unavailable",
             "error": {
               "code": "UPSTREAM_UNAVAILABLE",
-              "message": "No observation is available for this section."
+              "message": "Selle jaotise kohta pole andmeid."
             }
           }
         },
@@ -469,56 +469,56 @@
             "status": "unavailable",
             "error": {
               "code": "UPSTREAM_UNAVAILABLE",
-              "message": "No observation is available for this section."
+              "message": "Selle jaotise kohta pole andmeid."
             }
           },
           "indicators": {
             "status": "unavailable",
             "error": {
               "code": "UPSTREAM_UNAVAILABLE",
-              "message": "No observation is available for this section."
+              "message": "Selle jaotise kohta pole andmeid."
             }
           },
           "exchangeRate": {
             "status": "unavailable",
             "error": {
               "code": "UPSTREAM_UNAVAILABLE",
-              "message": "No observation is available for this section."
+              "message": "Selle jaotise kohta pole andmeid."
             }
           },
           "weather": {
             "status": "unavailable",
             "error": {
               "code": "NOT_FOUND",
-              "message": "This country has no capital-weather location."
+              "message": "Sellel riigil puudub pealinna ilma asukoht."
             }
           },
           "events": {
             "status": "unavailable",
             "error": {
               "code": "UPSTREAM_UNAVAILABLE",
-              "message": "No observation is available for this section."
+              "message": "Selle jaotise kohta pole andmeid."
             }
           },
           "layers": {
             "status": "unavailable",
             "error": {
               "code": "UPSTREAM_UNAVAILABLE",
-              "message": "No observation is available for this section."
+              "message": "Selle jaotise kohta pole andmeid."
             }
           },
           "trade": {
             "status": "unavailable",
             "error": {
               "code": "UPSTREAM_UNAVAILABLE",
-              "message": "No observation is available for this section."
+              "message": "Selle jaotise kohta pole andmeid."
             }
           },
           "travelAdvisory": {
             "status": "unavailable",
             "error": {
               "code": "UPSTREAM_UNAVAILABLE",
-              "message": "No observation is available for this section."
+              "message": "Selle jaotise kohta pole andmeid."
             }
           }
         },
@@ -1214,7 +1214,7 @@
             "status": "unavailable",
             "error": {
               "code": "UNAUTHORIZED",
-              "message": "Sign in to see your morning digest."
+              "message": "Hommikukokkuvõtte nägemiseks logi sisse."
             }
           }
         },

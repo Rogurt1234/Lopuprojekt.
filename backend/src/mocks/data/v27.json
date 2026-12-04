@@ -5230,7 +5230,310 @@
       },
       "data": {
         "language": "et",
-        "messages": {},
+        "messages": {
+          "status.online": "Võrgus",
+          "status.offline": "Võrguühendus puudub",
+          "status.stale": "Vananenud andmed",
+          "status.unavailable": "Pole saadaval",
+          "status.loading": "Laadimine",
+          "weather.unknown": "Teadmata",
+          "price.official": "Avaldatud hind",
+          "price.forecast": "Prognoos",
+          "price.final": "Lõpphind",
+          "price.uncertain": "Prognoos on ebakindel",
+          "price.day": "Päev",
+          "price.night": "Öö",
+          "energy.energy": "Energia",
+          "energy.sellerMargin": "Müüja marginaal",
+          "energy.network": "Võrgutasu",
+          "energy.renewable": "Taastuvenergia tasu",
+          "energy.supplySecurity": "Varustuskindluse tasu",
+          "energy.balancing": "Tasakaalustamisvõimsuse tasu",
+          "energy.excise": "Elektriaktsiis",
+          "energy.vat": "Käibemaks",
+          "energy.monthly": "Kuutasu",
+          "automation.AUTO": "Automaatne",
+          "automation.ON": "Sees",
+          "automation.OFF": "Väljas",
+          "automation.tentative": "Esialgne plaan",
+          "automation.manual": "Käsitsi juhtimine",
+          "transport.static": "Sõiduplaan",
+          "transport.realtime": "Reaalajas",
+          "transport.departures": "Väljumised",
+          "transport.arrivals": "Saabumised",
+          "transport.capacityUnavailable": "Kohtade saadavus teadmata",
+          "connector.normal": "Tavapärane",
+          "connector.reduced": "Piiratud",
+          "connector.outage": "Katkestus",
+          "alert.severity": "Tõsidus",
+          "alert.electricity": "Elektrihinna teavitus",
+          "alert.aurora": "Virmaliste Kp-teavitus",
+          "notification.read": "Loetud",
+          "notification.unread": "Lugemata",
+          "calendar.agenda": "Päevakava",
+          "calendar.allDay": "Kogu päev",
+          "data.noSample": "Näidis puudub",
+          "error.ACCOUNT_DISABLED": "Konto on peatatud.",
+          "error.ACTION_NOT_FOUND": "Andmeid ei leitud.",
+          "error.AGENT_UPDATE_REQUIRED": "Logide jagamiseks uuenda seadme tarkvara.",
+          "error.ALERT_LIMIT": "Andmed on muutunud; laadi need uuesti.",
+          "error.ANALYTICS_BATCH_CONFLICT": "Saadetise tunnust kasutati teise koondloenduse jaoks.",
+          "error.ANALYTICS_CAPACITY_BOUND": "Koondloendus ületab vastuse mahu piiri.",
+          "error.ANALYTICS_SCENE_INVALID": "Stseen ja funktsioon ei sobi kokku.",
+          "error.ANALYTICS_TIME_INVALID": "Kasutusloenduse sündmus peab olema hiljutine.",
+          "error.ARTICLE_NOT_FOUND": "Andmeid ei leitud.",
+          "error.AUTOMATION_BUSY": "Andmed on muutunud; laadi need uuesti.",
+          "error.AUTOMATION_DEADLINE_RANGE": "Kontrolli päringu andmeid.",
+          "error.AUTOMATION_ENTITY_IN_USE": "Andmed on muutunud; laadi need uuesti.",
+          "error.AUTOMATION_LIMIT": "Andmed on muutunud; laadi need uuesti.",
+          "error.AUTOMATION_NOT_FOUND": "Andmeid ei leitud.",
+          "error.AUTOMATION_OVERRIDE_EXPIRY": "Kontrolli päringu andmeid.",
+          "error.AUTOMATION_RUNTIME_LIMIT": "Kontrolli päringu andmeid.",
+          "error.AUTOMATION_SENSOR_INVALID": "Kontrolli päringu andmeid.",
+          "error.AUTOMATION_TARGET_IMMUTABLE": "Andmed on muutunud; laadi need uuesti.",
+          "error.BASEMAP_UNAVAILABLE": "Andmeallikas pole praegu saadaval.",
+          "error.BODY_TOO_LARGE": "Päringu sisu on liiga suur.",
+          "error.BRIEFING_SOURCES_CHANGED": "Andmeallikas pole praegu saadaval.",
+          "error.BROADCAST_NOT_FOUND": "Teadet ei leitud.",
+          "error.BROADCAST_TARGET_INVALID": "Vali olemasolevad seotud ekraanid.",
+          "error.CALENDAR_ALL_DAY_INVALID": "Kontrolli päringu andmeid.",
+          "error.CALENDAR_AUTH_RATE_LIMITED": "Liiga palju päringuid. Proovi hiljem uuesti.",
+          "error.CALENDAR_AUTH_REQUIRED": "Tekkis ootamatu viga.",
+          "error.CALENDAR_BUSY": "Andmed on muutunud; laadi need uuesti.",
+          "error.CALENDAR_CREATION_DISABLED": "Andmeallikas pole praegu saadaval.",
+          "error.CALENDAR_LIMIT": "Andmed on muutunud; laadi need uuesti.",
+          "error.CALENDAR_NOT_FOUND": "Andmeid ei leitud.",
+          "error.CALENDAR_OAUTH_STATE_INVALID": "Andmed on muutunud; laadi need uuesti.",
+          "error.CALENDAR_PROVIDER_INVALID": "Kontrolli päringu andmeid.",
+          "error.CALENDAR_PROVIDER_NOT_CONFIGURED": "Andmeallikas pole praegu saadaval.",
+          "error.CALENDAR_PROVIDER_UNAVAILABLE": "Tekkis ootamatu viga.",
+          "error.CALENDAR_READ_ONLY": "Selleks toiminguks puudub õigus.",
+          "error.CALENDAR_SOURCE_INVALID": "Tekkis ootamatu viga.",
+          "error.CALENDAR_TIMEZONE_UNSUPPORTED": "Tekkis ootamatu viga.",
+          "error.CALENDAR_TOO_COMPLEX": "Tekkis ootamatu viga.",
+          "error.CALENDAR_TOO_LARGE": "Tekkis ootamatu viga.",
+          "error.CITY_NOT_FOUND": "Tundmatu linn.",
+          "error.CLASSIFIER_BUSY": "Liigitusreeglite uuendamine on hõivatud.",
+          "error.CLASSIFIER_STATUS_UNAVAILABLE": "Liigitusreeglite andmed pole ajutiselt saadaval.",
+          "error.CONFLICT": "Andmed on muutunud; laadi need uuesti.",
+          "error.CONSENT_ALREADY_ACTIVE": "Selle seadme jaoks on kehtiv nõusolek juba olemas.",
+          "error.CONSUMPTION_REQUIRED": "Kontrolli päringu andmeid.",
+          "error.COUNTRY_NOT_FOUND": "Andmeid ei leitud.",
+          "error.COVERAGE_CAPACITY_BOUND": "Uudise kajastus ületab päringu mahu.",
+          "error.COVERAGE_NOT_FOUND": "Uudise kajastust ei leitud.",
+          "error.COVERAGE_SOURCES_CHANGED": "Uudise allikad muutusid. Proovi uuesti.",
+          "error.COVERAGE_UNAVAILABLE": "Uudise kajastus pole ajutiselt saadaval.",
+          "error.CURSOR_EXPIRED": "Kontrolli päringu andmeid.",
+          "error.DATA_QUALITY_REJECTED": "Allikas tagastas ebausutavad andmed.",
+          "error.DATABASE_UNAVAILABLE": "Andmeallikas pole praegu saadaval.",
+          "error.DEVICE_ALREADY_PAIRED": "Andmed on muutunud; laadi need uuesti.",
+          "error.DEVICE_AUTH_REQUIRED": "Palun logi sisse.",
+          "error.DEVICE_EXISTS": "Andmed on muutunud; laadi need uuesti.",
+          "error.DEVICE_HOUSEHOLD_REQUIRED": "Selleks toiminguks puudub õigus.",
+          "error.DEVICE_NOT_FOUND": "Andmeid ei leitud.",
+          "error.DEVICE_OFFLINE": "Seade pole praegu võrgus.",
+          "error.DEVICE_SCOPE_FORBIDDEN": "Selleks toiminguks puudub õigus.",
+          "error.DEVICE_TOKEN_INVALID": "Palun logi sisse.",
+          "error.DEVICE_UNPAIRED": "Seo ekraan esmalt oma kontoga.",
+          "error.DIAGNOSTIC_CONSENT_EXPIRED": "Logide jagamise nõusolek on aegunud või tühistatud.",
+          "error.DIAGNOSTIC_CONSENT_REQUIRED": "Logide jagamiseks on vaja seadme omaniku nõusolekut.",
+          "error.DIAGNOSTIC_CONSENT_USED": "Seda nõusolekut on juba kasutatud.",
+          "error.DISK_LOW": "Andmeallikas pole praegu saadaval.",
+          "error.DRAINING": "Andmeallikas pole praegu saadaval.",
+          "error.DUPLICATE_SYMBOL": "Kontrolli päringu andmeid.",
+          "error.EMAIL_BOUNCE_CONFLICT": "Veateate tunnust kasutati teise sündmuse jaoks.",
+          "error.EMAIL_BOUNCE_UNAUTHORIZED": "E-kirja veateate allkirja ei saanud kinnitada.",
+          "error.EMAIL_BOUNCES_NOT_CONFIGURED": "E-kirjade veateadete vastuvõtt pole seadistatud.",
+          "error.EMAIL_IN_USE": "Andmed on muutunud; laadi need uuesti.",
+          "error.EMAIL_LINK_INVALID": "E-kirja link on vigane või aegunud.",
+          "error.EMAIL_NOT_CONFIGURED": "Andmeallikas pole praegu saadaval.",
+          "error.EMAIL_VERIFICATION_REQUIRED": "Selleks toiminguks puudub õigus.",
+          "error.ENCRYPTION_NOT_CONFIGURED": "Ühenduste krüptimine pole seadistatud.",
+          "error.EVENT_ID_CONFLICT": "Kontrolli päringu andmeid.",
+          "error.EVENT_NOT_FOUND": "Andmeid ei leitud.",
+          "error.EVENT_TIME_INVALID": "Kontrolli päringu andmeid.",
+          "error.EXPERIMENT_CONFLICT": "Katse muutus või selle olek kattub teise katsega.",
+          "error.EXPERIMENT_NOT_FOUND": "Katset ei leitud.",
+          "error.EXPIRY_OUT_OF_RANGE": "Aegumisaeg peab jääma lubatud ajavahemikku.",
+          "error.EXPOSURE_REQUIRED": "Enne tegevuse loendamist peab katsevariant olema kuvatud.",
+          "error.FEATURE_DISABLED": "See funktsioon on praegu välja lülitatud.",
+          "error.FEATURE_FLAG_CONFLICT": "Selle sihtrühma ja keskkonna reegel on juba olemas.",
+          "error.FEATURE_FLAG_NOT_FOUND": "Funktsioonilülitit ei leitud.",
+          "error.FEATURE_FLAGS_UNAVAILABLE": "Funktsioonide seaded pole ajutiselt saadaval.",
+          "error.FEED_CHANGED": "Esitusloend muutus. Laadi uuesti.",
+          "error.FEED_REFRESH_FAILED": "Andmeallikas pole praegu saadaval.",
+          "error.FEEDBACK_CONTEXT_INVALID": "Tagasiside allikas või riik on tundmatu.",
+          "error.FEEDBACK_IDEMPOTENCY_CONFLICT": "Päringu tunnust on juba kasutatud teise teate jaoks.",
+          "error.FEEDBACK_ITEM_NOT_FOUND": "Teatatud kirjet ei leitud.",
+          "error.FEEDBACK_LABEL_UNSUPPORTED": "Parandus peab viitama teatatud loo artiklile.",
+          "error.FEEDBACK_NOT_FOUND": "Tagasisidet ei leitud.",
+          "error.FILTER_LIMIT": "Andmed on muutunud; laadi need uuesti.",
+          "error.FIXED_PRICE_REQUIRED": "Kontrolli päringu andmeid.",
+          "error.FLAG_CONTEXT_FORBIDDEN": "Organisatsiooni kontekst pole lubatud.",
+          "error.FLAG_CONTEXT_MISMATCH": "Seade ei kuulu valitud kontole.",
+          "error.FLAG_TARGET_NOT_FOUND": "Lüliti sihtkontot või seadet ei leitud.",
+          "error.FORBIDDEN": "Selleks toiminguks puudub õigus.",
+          "error.FORECAST_SERVICE_UNAVAILABLE": "Andmeallikas pole praegu saadaval.",
+          "error.FRAME_NOT_FOUND": "Andmeid ei leitud.",
+          "error.FX_UNAVAILABLE": "Tekkis ootamatu viga.",
+          "error.GUEST_SESSION_INVALID": "Kontrolli päringu andmeid.",
+          "error.HISTORY_UNAVAILABLE": "Tekkis ootamatu viga.",
+          "error.HOLDING_NOT_FOUND": "Andmeid ei leitud.",
+          "error.HOME_ACTION_EXPIRED": "Andmed on muutunud; laadi need uuesti.",
+          "error.HOME_ACTION_NOT_FOUND": "Andmeid ei leitud.",
+          "error.HOME_ACTION_PENDING": "Andmed on muutunud; laadi need uuesti.",
+          "error.HOME_AUTH_REJECTED": "Andmeallikas pole praegu saadaval.",
+          "error.HOME_CLAIM_EXPIRED": "Andmed on muutunud; laadi need uuesti.",
+          "error.HOME_CONNECT_BUSY": "Andmed on muutunud; laadi need uuesti.",
+          "error.HOME_CONTROL_BUSY": "Andmed on muutunud; laadi need uuesti.",
+          "error.HOME_CONTROL_UNSUPPORTED": "Kontrolli päringu andmeid.",
+          "error.HOME_DEVICE_REQUIRED": "Kontrolli päringu andmeid.",
+          "error.HOME_ENTITY_INVALID": "Kontrolli päringu andmeid.",
+          "error.HOME_FAILSAFE_REQUIRED": "Andmed on muutunud; laadi need uuesti.",
+          "error.HOME_HTTPS_REQUIRED": "Kontrolli päringu andmeid.",
+          "error.HOME_INTEGRATION_NOT_FOUND": "Andmeid ei leitud.",
+          "error.HOME_LAN_URL_REQUIRED": "Kontrolli päringu andmeid.",
+          "error.HOME_PROVIDER_UNAVAILABLE": "Andmeallikas pole praegu saadaval.",
+          "error.HOME_PUBLIC_URL_REQUIRED": "Kontrolli päringu andmeid.",
+          "error.HOME_RESULT_INVALID": "Kontrolli päringu andmeid.",
+          "error.HOME_STATE_UNAVAILABLE": "Andmed on muutunud; laadi need uuesti.",
+          "error.HOME_STATE_UNCONFIRMED": "Andmed on muutunud; laadi need uuesti.",
+          "error.HOME_TEMPERATURE_RANGE": "Kontrolli päringu andmeid.",
+          "error.HOME_TEMPERATURE_UNSUPPORTED": "Kontrolli päringu andmeid.",
+          "error.HOME_TOKEN_REQUIRED": "Kontrolli päringu andmeid.",
+          "error.HOME_TRANSPORT_INVALID": "Kontrolli päringu andmeid.",
+          "error.HOME_URL_INVALID": "Kontrolli päringu andmeid.",
+          "error.HOUSEHOLD_CONTENT_NOT_FOUND": "Andmeid ei leitud.",
+          "error.HOUSEHOLD_LIMIT": "Andmed on muutunud; laadi need uuesti.",
+          "error.HOUSEHOLD_MEMBER_NOT_FOUND": "Andmeid ei leitud.",
+          "error.HOUSEHOLD_MEMBER_REQUIRED": "Kontrolli päringu andmeid.",
+          "error.HOUSEHOLD_NOT_FOUND": "Andmeid ei leitud.",
+          "error.HOUSEHOLD_OWNER_REQUIRED": "Selleks toiminguks puudub õigus.",
+          "error.HOUSEHOLD_TRANSFER_REQUIRED": "Andmed on muutunud; laadi need uuesti.",
+          "error.IDEMPOTENCY_CONFLICT": "Andmed on muutunud; laadi need uuesti.",
+          "error.INSTRUMENT_NOT_FOUND": "Andmeid ei leitud.",
+          "error.INTEGRATION_SECRET_UNAVAILABLE": "Andmeallikas pole praegu saadaval.",
+          "error.INTERNAL_ERROR": "Tekkis ootamatu viga.",
+          "error.INVALID_CALENDAR_URL": "Kontrolli päringu andmeid.",
+          "error.INVALID_CITY": "Kontrolli päringu andmeid.",
+          "error.INVALID_CREDENTIALS": "E-post või parool on vale.",
+          "error.INVALID_CURSOR": "Kontrolli päringu andmeid.",
+          "error.INVALID_DATE": "Kontrolli päringu andmeid.",
+          "error.INVALID_FILTER": "Kontrolli päringu andmeid.",
+          "error.INVALID_INSTRUMENT": "Kontrolli päringu andmeid.",
+          "error.INVALID_INTERVAL": "Kontrolli päringu andmeid.",
+          "error.INVALID_JSON": "Päringu sisu peab olema korrektne JSON.",
+          "error.INVALID_NETWORK_FUSE": "Kontrolli päringu andmeid.",
+          "error.INVALID_NETWORK_PACKAGE": "Kontrolli päringu andmeid.",
+          "error.INVALID_PERIOD": "Kontrolli päringu andmeid.",
+          "error.INVALID_PREFERENCES": "Kontrolli päringu andmeid.",
+          "error.INVALID_RELEASE": "Kontrolli päringu andmeid.",
+          "error.INVALID_SOURCE": "Vali aktiivne uudisteallikas.",
+          "error.INVALID_TARIFF": "Kontrolli päringu andmeid.",
+          "error.INVALID_TILE": "Kontrolli päringu andmeid.",
+          "error.INVALID_TIME_RANGE": "Kontrolli päringu andmeid.",
+          "error.INVALID_UNIT": "Kontrolli päringu andmeid.",
+          "error.INVALID_VERSION": "Kontrolli päringu andmeid.",
+          "error.INVITE_EXPIRED": "Andmed on muutunud; laadi need uuesti.",
+          "error.INVITE_NOT_FOUND": "Andmeid ei leitud.",
+          "error.INVITE_PENDING": "Andmed on muutunud; laadi need uuesti.",
+          "error.INVITE_RATE_LIMITED": "Liiga palju päringuid. Proovi hiljem uuesti.",
+          "error.JOB_LEASE_LOST": "Andmeallikas pole praegu saadaval.",
+          "error.JOB_MANUAL_FORBIDDEN": "Seda tööd ei saa käsitsi käivitada.",
+          "error.LAST_ADMIN_REQUIRED": "Vähemalt üks kinnitatud administraator peab jääma aktiivseks.",
+          "error.LAYER_NOT_FOUND": "Andmeid ei leitud.",
+          "error.LINK_NOT_FOUND": "Andmeid ei leitud.",
+          "error.LOG_REQUEST_EXPIRED": "Logipäringu tähtaeg on möödunud.",
+          "error.LOG_REQUEST_NOT_FOUND": "Logipäringut ei leitud.",
+          "error.LOG_RESULT_CONFLICT": "Selle päringu tulemus on juba salvestatud.",
+          "error.MARKET_DEFERRED": "Liiga palju päringuid. Proovi hiljem uuesti.",
+          "error.MARKET_DISPLAY_LICENSE_REQUIRED": "Turuandmete kuvamiseks puudub litsents.",
+          "error.MARKET_KEY_REQUIRED": "Andmeallikas pole praegu saadaval.",
+          "error.MARKET_MAPPING_UNAVAILABLE": "Andmeallikas pole praegu saadaval.",
+          "error.MARKET_PROVIDER_DISABLED": "See turuandmete pakkuja pole lubatud.",
+          "error.MARKET_PROVIDER_UNAVAILABLE": "Andmeallikas pole praegu saadaval.",
+          "error.MARKET_SYMBOL_NOT_LICENSED": "Andmeallikas pole praegu saadaval.",
+          "error.MEDIA_NOT_FOUND": "Andmeid ei leitud.",
+          "error.METRICS_FORBIDDEN": "Selleks toiminguks puudub õigus.",
+          "error.NARRATION_NOT_FOUND": "Kõnefaili või selle allikaid ei leitud.",
+          "error.NARRATION_REFRESH_FAILED": "Mõne kõnefaili uuendamine ebaõnnestus.",
+          "error.NARRATION_UNAVAILABLE": "Ettelugemine pole saadaval.",
+          "error.NOT_CONFIGURED": "Andmeallikas pole praegu saadaval.",
+          "error.NOT_FOUND": "Andmeid ei leitud.",
+          "error.NOTIFICATION_NOT_FOUND": "Andmeid ei leitud.",
+          "error.OFFICIAL_SOURCES_UNAVAILABLE": "Ametlike väljaandjate olek pole ajutiselt saadaval.",
+          "error.ORIGIN_FORBIDDEN": "Selleks toiminguks puudub õigus.",
+          "error.ORIGIN_REQUIRED": "Selleks toiminguks puudub õigus.",
+          "error.OWNERSHIP_CHANGED": "Andmed on muutunud; laadi need uuesti.",
+          "error.PAIRING_CODE_INVALID": "Kontrolli päringu andmeid.",
+          "error.PARCEL_CARRIER_INVALID": "Tekkis ootamatu viga.",
+          "error.PARCEL_EXISTS": "Andmed on muutunud; laadi need uuesti.",
+          "error.PARCEL_LIMIT": "Andmed on muutunud; laadi need uuesti.",
+          "error.PARCEL_NOT_FOUND": "Andmeid ei leitud.",
+          "error.PASSWORD_INCORRECT": "Selleks toiminguks puudub õigus.",
+          "error.PRICE_HISTORY_UNAVAILABLE": "Andmeallikas pole praegu saadaval.",
+          "error.PUSH_DISABLED": "Andmeallikas pole praegu saadaval.",
+          "error.PUSH_SUBSCRIPTION_LIMIT": "Kontol võib olla kuni kümme tõuketeadete tellimust.",
+          "error.QUALITY_ALERT_NOT_FOUND": "Andmekvaliteedi hoiatust ei leitud.",
+          "error.QUALITY_CAPACITY_BOUND": "Andmekvaliteedi päring ületas mahu piiri.",
+          "error.RADAR_RATE_LIMIT": "Andmeallikas pole praegu saadaval.",
+          "error.RADAR_UNAVAILABLE": "Andmeallikas pole praegu saadaval.",
+          "error.RANGE_NOT_SATISFIABLE": "Tekkis ootamatu viga.",
+          "error.RATE_LIMITED": "Liiga palju päringuid. Proovi hiljem uuesti.",
+          "error.READ_ONLY_SETTINGS": "Kontrolli päringu andmeid.",
+          "error.RELEASE_CONFLICT": "Selle versiooni muudatusteated on juba avaldatud.",
+          "error.RELEASE_MISMATCH": "Muudatusteated on teise versiooni või kanali jaoks.",
+          "error.RELEASE_NOT_FOUND": "Muudatusteateid ei leitud.",
+          "error.RESPONSE_SCHEMA_ERROR": "Tekkis ootamatu viga.",
+          "error.RULE_LIMIT": "Andmed on muutunud; laadi need uuesti.",
+          "error.RULE_NOT_FOUND": "Andmeid ei leitud.",
+          "error.SCENE_INVALID": "Kontrolli päringu andmeid.",
+          "error.SELF_DISABLE_FORBIDDEN": "Enda administraatorikontot ei saa peatada.",
+          "error.SERIAL_MISMATCH": "Kontrolli päringu andmeid.",
+          "error.SERVICE_STARTING": "Andmeallikas pole praegu saadaval.",
+          "error.SESSION_EXPIRED": "Palun logi sisse.",
+          "error.STOP_NOT_FOUND": "Tundmatu peatus.",
+          "error.STORY_NOT_FOUND": "Uudislugu ei leitud.",
+          "error.STORY_PROJECTION_BUSY": "Uudiste uuendamine on hõivatud. Proovi peagi uuesti.",
+          "error.STREAM_CAPACITY": "Andmeallikas pole praegu saadaval.",
+          "error.STREAM_CURSOR_EXPIRED": "Andmed on muutunud; laadi need uuesti.",
+          "error.SUBSCRIPTION_IN_USE": "Andmed on muutunud; laadi need uuesti.",
+          "error.SUMMARY_CAPACITY_BOUND": "Uudis ületab lausevaliku päringu mahu.",
+          "error.SUMMARY_NOT_FOUND": "Uudise lausevalikut ei leitud.",
+          "error.SUMMARY_SOURCES_CHANGED": "Valitud lausete allikad muutusid. Proovi uuesti.",
+          "error.SUMMARY_UNAVAILABLE": "Uudise lausevalik pole ajutiselt saadaval.",
+          "error.TARIFF_OVERLAP": "Andmed on muutunud; laadi need uuesti.",
+          "error.TARIFF_UNAVAILABLE": "Andmeallikas pole praegu saadaval.",
+          "error.TOKEN_INVALID": "Kontrolli päringu andmeid.",
+          "error.TRANSIT_UNAVAILABLE": "Andmeallikas pole praegu saadaval.",
+          "error.TRANSLATION_ARTICLE_NOT_FOUND": "Artiklit ei leitud.",
+          "error.UNAUTHORIZED": "Palun logi sisse.",
+          "error.UNKNOWN_FEATURE_FLAG": "Tundmatu funktsioonilüliti.",
+          "error.UNSUPPORTED_CURRENCY": "Kontrolli päringu andmeid.",
+          "error.UPSTREAM_UNAVAILABLE": "Andmeallikas pole praegu saadaval.",
+          "error.VALIDATION_ERROR": "Kontrolli päringu andmeid.",
+          "error.VERSION_CONFLICT": "Andmed on muutunud; laadi need uuesti.",
+          "error.WINDOW_UNAVAILABLE": "Andmeid ei leitud.",
+          "category.economy": "Majandus",
+          "category.tech": "Tehnoloogia",
+          "category.science": "Teadus",
+          "category.health": "Tervis",
+          "category.crime": "Krimi",
+          "category.accident": "Õnnetus",
+          "category.climate": "Kliima",
+          "category.culture": "Kultuur",
+          "category.sport": "Sport",
+          "category.politics": "Poliitika",
+          "category.elections": "Valimised",
+          "category.conflict": "Konflikt",
+          "category.muu": "Muu",
+          "section.selfTrade": "Kaubavahetus Eestiga ei kohaldu Eesti enda kohta.",
+          "section.noCapital": "Sellel riigil puudub pealinna ilma asukoht.",
+          "section.signInDigest": "Hommikukokkuvõtte nägemiseks logi sisse.",
+          "section.noObservation": "Selle jaotise kohta pole andmeid.",
+          "section.schemaError": "Serveri vastus oli ootamatu.",
+          "section.disabled": "See funktsioon on välja lülitatud."
+        },
         "updatedAt": "2026-12-04T05:30:00.000Z",
         "stale": false
       }
@@ -5680,35 +5983,35 @@
             "status": "unavailable",
             "error": {
               "code": "FEATURE_DISABLED",
-              "message": "This feature is disabled."
+              "message": "See funktsioon on välja lülitatud."
             }
           },
           "weather": {
             "status": "unavailable",
             "error": {
               "code": "FEATURE_DISABLED",
-              "message": "This feature is disabled."
+              "message": "See funktsioon on välja lülitatud."
             }
           },
           "electricity": {
             "status": "unavailable",
             "error": {
               "code": "FEATURE_DISABLED",
-              "message": "This feature is disabled."
+              "message": "See funktsioon on välja lülitatud."
             }
           },
           "markets": {
             "status": "unavailable",
             "error": {
               "code": "FEATURE_DISABLED",
-              "message": "This feature is disabled."
+              "message": "See funktsioon on välja lülitatud."
             }
           },
           "currency": {
             "status": "unavailable",
             "error": {
               "code": "FEATURE_DISABLED",
-              "message": "This feature is disabled."
+              "message": "See funktsioon on välja lülitatud."
             }
           }
         },
@@ -5742,70 +6045,70 @@
             "status": "unavailable",
             "error": {
               "code": "UPSTREAM_UNAVAILABLE",
-              "message": "No observation is available for this section."
+              "message": "Selle jaotise kohta pole andmeid."
             }
           },
           "weather": {
             "status": "unavailable",
             "error": {
               "code": "UPSTREAM_UNAVAILABLE",
-              "message": "No observation is available for this section."
+              "message": "Selle jaotise kohta pole andmeid."
             }
           },
           "electricity": {
             "status": "unavailable",
             "error": {
               "code": "UPSTREAM_UNAVAILABLE",
-              "message": "No observation is available for this section."
+              "message": "Selle jaotise kohta pole andmeid."
             }
           },
           "markets": {
             "status": "unavailable",
             "error": {
               "code": "UPSTREAM_UNAVAILABLE",
-              "message": "No observation is available for this section."
+              "message": "Selle jaotise kohta pole andmeid."
             }
           },
           "currency": {
             "status": "unavailable",
             "error": {
               "code": "UPSTREAM_UNAVAILABLE",
-              "message": "No observation is available for this section."
+              "message": "Selle jaotise kohta pole andmeid."
             }
           },
           "map": {
             "status": "unavailable",
             "error": {
               "code": "UPSTREAM_UNAVAILABLE",
-              "message": "No observation is available for this section."
+              "message": "Selle jaotise kohta pole andmeid."
             }
           },
           "baltic": {
             "status": "unavailable",
             "error": {
               "code": "UPSTREAM_UNAVAILABLE",
-              "message": "No observation is available for this section."
+              "message": "Selle jaotise kohta pole andmeid."
             }
           },
           "signals": {
             "status": "unavailable",
             "error": {
               "code": "UPSTREAM_UNAVAILABLE",
-              "message": "No observation is available for this section."
+              "message": "Selle jaotise kohta pole andmeid."
             }
           },
           "transport": {
             "status": "unavailable",
             "error": {
               "code": "UPSTREAM_UNAVAILABLE",
-              "message": "No observation is available for this section."
+              "message": "Selle jaotise kohta pole andmeid."
             }
           },
           "digest": {
             "status": "unavailable",
             "error": {
               "code": "UPSTREAM_UNAVAILABLE",
-              "message": "No observation is available for this section."
+              "message": "Selle jaotise kohta pole andmeid."
             }
           }
         },
@@ -6417,56 +6720,56 @@
             "status": "unavailable",
             "error": {
               "code": "UPSTREAM_UNAVAILABLE",
-              "message": "No observation is available for this section."
+              "message": "Selle jaotise kohta pole andmeid."
             }
           },
           "indicators": {
             "status": "unavailable",
             "error": {
               "code": "UPSTREAM_UNAVAILABLE",
-              "message": "No observation is available for this section."
+              "message": "Selle jaotise kohta pole andmeid."
             }
           },
           "exchangeRate": {
             "status": "unavailable",
             "error": {
               "code": "UPSTREAM_UNAVAILABLE",
-              "message": "No observation is available for this section."
+              "message": "Selle jaotise kohta pole andmeid."
             }
           },
           "weather": {
             "status": "unavailable",
             "error": {
               "code": "UPSTREAM_UNAVAILABLE",
-              "message": "No observation is available for this section."
+              "message": "Selle jaotise kohta pole andmeid."
             }
           },
           "events": {
             "status": "unavailable",
             "error": {
               "code": "UPSTREAM_UNAVAILABLE",
-              "message": "No observation is available for this section."
+              "message": "Selle jaotise kohta pole andmeid."
             }
           },
           "layers": {
             "status": "unavailable",
             "error": {
               "code": "UPSTREAM_UNAVAILABLE",
-              "message": "No observation is available for this section."
+              "message": "Selle jaotise kohta pole andmeid."
             }
           },
           "trade": {
             "status": "unavailable",
             "error": {
               "code": "NOT_FOUND",
-              "message": "Trade with Estonia is not applicable to Estonia."
+              "message": "Kaubavahetus Eestiga ei kohaldu Eesti enda kohta."
             }
           },
           "travelAdvisory": {
             "status": "unavailable",
             "error": {
               "code": "UPSTREAM_UNAVAILABLE",
-              "message": "No observation is available for this section."
+              "message": "Selle jaotise kohta pole andmeid."
             }
           }
         },
@@ -7171,42 +7474,42 @@
             "status": "unavailable",
             "error": {
               "code": "UPSTREAM_UNAVAILABLE",
-              "message": "No observation is available for this section."
+              "message": "Selle jaotise kohta pole andmeid."
             }
           },
           "weather": {
             "status": "unavailable",
             "error": {
               "code": "UPSTREAM_UNAVAILABLE",
-              "message": "No observation is available for this section."
+              "message": "Selle jaotise kohta pole andmeid."
             }
           },
           "electricity": {
             "status": "unavailable",
             "error": {
               "code": "UPSTREAM_UNAVAILABLE",
-              "message": "No observation is available for this section."
+              "message": "Selle jaotise kohta pole andmeid."
             }
           },
           "markets": {
             "status": "unavailable",
             "error": {
               "code": "UPSTREAM_UNAVAILABLE",
-              "message": "No observation is available for this section."
+              "message": "Selle jaotise kohta pole andmeid."
             }
           },
           "currency": {
             "status": "unavailable",
             "error": {
               "code": "UPSTREAM_UNAVAILABLE",
-              "message": "No observation is available for this section."
+              "message": "Selle jaotise kohta pole andmeid."
             }
           },
           "nameday": {
             "status": "unavailable",
             "error": {
               "code": "UPSTREAM_UNAVAILABLE",
-              "message": "No observation is available for this section."
+              "message": "Selle jaotise kohta pole andmeid."
             }
           }
         },
@@ -8393,42 +8696,42 @@
             "status": "unavailable",
             "error": {
               "code": "UPSTREAM_UNAVAILABLE",
-              "message": "No observation is available for this section."
+              "message": "Selle jaotise kohta pole andmeid."
             }
           },
           "weather": {
             "status": "unavailable",
             "error": {
               "code": "UPSTREAM_UNAVAILABLE",
-              "message": "No observation is available for this section."
+              "message": "Selle jaotise kohta pole andmeid."
             }
           },
           "electricity": {
             "status": "unavailable",
             "error": {
               "code": "UPSTREAM_UNAVAILABLE",
-              "message": "No observation is available for this section."
+              "message": "Selle jaotise kohta pole andmeid."
             }
           },
           "portfolio": {
             "status": "unavailable",
             "error": {
               "code": "UPSTREAM_UNAVAILABLE",
-              "message": "No observation is available for this section."
+              "message": "Selle jaotise kohta pole andmeid."
             }
           },
           "forecast": {
             "status": "unavailable",
             "error": {
               "code": "UPSTREAM_UNAVAILABLE",
-              "message": "No observation is available for this section."
+              "message": "Selle jaotise kohta pole andmeid."
             }
           },
           "agenda": {
             "status": "unavailable",
             "error": {
               "code": "UPSTREAM_UNAVAILABLE",
-              "message": "No observation is available for this section."
+              "message": "Selle jaotise kohta pole andmeid."
             }
           }
         },

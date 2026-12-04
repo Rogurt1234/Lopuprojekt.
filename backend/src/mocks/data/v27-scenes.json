@@ -146,14 +146,14 @@
                 "status": "unavailable",
                 "error": {
                   "code": "UPSTREAM_UNAVAILABLE",
-                  "message": "No observation is available for this section."
+                  "message": "Selle jaotise kohta pole andmeid."
                 }
               },
               "weather": {
                 "status": "unavailable",
                 "error": {
                   "code": "UPSTREAM_UNAVAILABLE",
-                  "message": "No observation is available for this section."
+                  "message": "Selle jaotise kohta pole andmeid."
                 }
               },
               "electricity": {
@@ -195,14 +195,14 @@
                 "status": "unavailable",
                 "error": {
                   "code": "UPSTREAM_UNAVAILABLE",
-                  "message": "No observation is available for this section."
+                  "message": "Selle jaotise kohta pole andmeid."
                 }
               },
               "agenda": {
                 "status": "unavailable",
                 "error": {
                   "code": "UPSTREAM_UNAVAILABLE",
-                  "message": "No observation is available for this section."
+                  "message": "Selle jaotise kohta pole andmeid."
                 }
               }
             },

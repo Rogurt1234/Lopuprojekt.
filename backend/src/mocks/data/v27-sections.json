@@ -588,14 +588,14 @@
     "status": "unavailable",
     "error": {
       "code": "FEATURE_DISABLED",
-      "message": "This feature is disabled."
+      "message": "See funktsioon on välja lülitatud."
     }
   },
   "invalid": {
     "status": "error",
     "error": {
       "code": "RESPONSE_SCHEMA_ERROR",
-      "message": "Unexpected response from the server."
+      "message": "Serveri vastus oli ootamatu."
     }
   }
 }

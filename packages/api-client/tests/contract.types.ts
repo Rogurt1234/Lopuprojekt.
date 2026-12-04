@@ -1,0 +1,29 @@
+import { expectTypeOf } from 'vitest';
+import {
+  getApiV1News,
+  getApiV1Weather,
+  getApiV1CountriesByIso2,
+  postApiV1AuthLogin,
+  postApiV1AuthLogout,
+  type PostApiV1AuthLogoutResponse,
+  type GetApiV1ElectricityResponse,
+  type GetApiV1NewsResponse,
+} from '../src/operations.generated.js';
+import type { HommikClient } from '../src/client.js';
+declare const client: HommikClient;
+expectTypeOf<GetApiV1NewsResponse['items'][number]['title']>().toEqualTypeOf<string>();
+expectTypeOf<
+  GetApiV1ElectricityResponse['prices'][number]['finalCentsKwh']
+>().toEqualTypeOf<number>();
+expectTypeOf<PostApiV1AuthLogoutResponse>().toEqualTypeOf<undefined>();
+getApiV1News(client, { params: { query: { sort: 'top', limit: 20 } } });
+getApiV1Weather(client, { params: { query: { city: 'tallinn' } } });
+postApiV1AuthLogout(client);
+// @ts-expect-error Country pages require the ISO path parameter.
+getApiV1CountriesByIso2(client);
+// @ts-expect-error The API only accepts top/latest for news ordering.
+getApiV1News(client, { params: { query: { sort: 'random' } } });
+// @ts-expect-error Login bodies are generated and require a password.
+postApiV1AuthLogin(client, { body: { email: 'demo@hommik.example' } });
+// @ts-expect-error A binary parser cannot be substituted for a JSON DTO.
+getApiV1Weather(client, { parseAs: 'arrayBuffer' });

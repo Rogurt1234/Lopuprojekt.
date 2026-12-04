@@ -12,6 +12,8 @@ on:
         ".github/workflows/backend.yml",
         "docker-compose.yml",
         "ops/**",
+        "packages/**",
+        "package*.json",
         "frontend/**",
       ]
   pull_request:
@@ -26,6 +28,8 @@ on:
         ".github/workflows/backend.yml",
         "docker-compose.yml",
         "ops/**",
+        "packages/**",
+        "package*.json",
         "frontend/**",
       ]
 jobs:
@@ -113,12 +117,22 @@ jobs:
         with:
           node-version: 24
           cache: npm
-          cache-dependency-path: backend/package-lock.json
+          cache-dependency-path: |
+            package-lock.json
+            backend/package-lock.json
+      - run: npm ci
+        working-directory: .
       - run: npm ci
       - run: npm run db:generate
       - run: npm run docs:generate
       - run: npm run contract:check
       - run: git diff --exit-code -- openapi.json API_EXAMPLES.md
+      - run: npm run client:check
+        working-directory: .
+      - run: npm run client:test
+        working-directory: .
+      - run: npm run client:build
+        working-directory: .
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run test:devices

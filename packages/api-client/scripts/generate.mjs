@@ -1,0 +1,137 @@
+import { readFile, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import openapiTS, { astToString } from 'openapi-typescript';
+import { format } from 'prettier';
+const schemaUrl = new URL('../../../backend/openapi.json', import.meta.url),
+  raw = await readFile(schemaUrl, 'utf8'),
+  document = JSON.parse(raw),
+  hash = createHash('sha256').update(raw).digest('hex'),
+  check = process.argv.includes('--check'),
+  banner = '// Generated from backend/openapi.json; run npm run client:generate.\n';
+const routes = Object.entries(document.paths)
+  .flatMap(([path, methods]) =>
+    Object.entries(methods)
+      .filter(([method]) =>
+        ['get', 'post', 'put', 'patch', 'delete', 'head', 'options'].includes(method),
+      )
+      .map(([method, operation]) => ({ path, method, operation })),
+  )
+  .sort((a, b) => a.operation.operationId.localeCompare(b.operation.operationId, 'en'));
+const seen = new Set();
+let functions =
+  banner +
+  "import type { FetchOptions } from 'openapi-fetch';\nimport type { operations } from './schema.generated.js';\nimport { requestSignal, type HommikClient } from './client.js';\n";
+let hooks =
+  banner +
+  "import { skipToken, useQuery, useMutation, useQueryClient, type UseQueryOptions, type UseMutationOptions } from '@tanstack/react-query';\nimport { useHommikClient } from './react-context.js';\nimport { queryPolicy, queryRetry, queryRetryDelay } from './policies.js';\nimport { requestSignal, type HommikApiError } from './client.js';\nimport * as api from './operations.generated.js';\n";
+const manifest = {
+  version: document.info.version,
+  schemaSha256: hash,
+  operations: [],
+};
+for (const { path, method, operation } of routes) {
+  const id = operation.operationId;
+  if (!id || seen.has(id)) throw Error('Missing/duplicate operationId: ' + method + ' ' + path);
+  seen.add(id);
+  const name = id[0].toUpperCase() + id.slice(1),
+    success = Object.entries(operation.responses).find(([status]) => /^2\d\d$/.test(status)),
+    content = success?.[1].content ?? {},
+    type = Object.keys(content)[0],
+    stream = type === 'text/event-stream',
+    binary = type && !['application/json', 'text/plain', 'text/event-stream'].includes(type),
+    parseAs = stream
+      ? 'stream'
+      : binary
+        ? 'arrayBuffer'
+        : type === 'text/plain' || !success
+          ? 'text'
+          : type
+            ? 'json'
+            : undefined,
+    required = Boolean(
+      operation.requestBody?.required || operation.parameters?.some((p) => p.required),
+    ),
+    descriptor = JSON.stringify({
+      id,
+      method,
+      path,
+      ...(stream ? { stream: true } : {}),
+    }),
+    option = `${name}Request${required ? '' : ' = {}'}`;
+  functions += `\nexport type ${name}Request = Omit<FetchOptions<operations[${JSON.stringify(id)}]>, 'parseAs'>;\nexport function ${id}(client: HommikClient, options: ${option}) {\nreturn client.execute(signal => client.raw.${method.toUpperCase()}(${JSON.stringify(path)}, { ...options, signal: requestSignal(signal, options.signal), ${parseAs ? "parseAs: '" + parseAs + "'," : ''}${!success ? " redirect: 'manual'," : ''} }), ${descriptor}, options.signal);\n}\nexport type ${name}Response = Awaited<ReturnType<typeof ${id}>>;\n`;
+  if (!stream && method === 'get') {
+    hooks += `\nexport function use${name}<Selected = api.${name}Response>(request: api.${name}Request | typeof skipToken${required ? '' : ' = {}'}, options?: Omit<UseQueryOptions<api.${name}Response, HommikApiError, Selected>, 'queryFn' | 'queryKey'>) {\nconst client = useHommikClient();\nreturn useQuery({ ...queryPolicy(${JSON.stringify(path)}), retry: queryRetry, retryDelay: queryRetryDelay, refetchIntervalInBackground: false, ...options, queryKey: client.queryKey(${JSON.stringify(id)}, request === skipToken ? 'disabled' : request), queryFn: request === skipToken ? skipToken : ({ signal }) => api.${id}(client, { ...request, signal: requestSignal(signal, request.signal) }), meta: { hommik: true, path: ${JSON.stringify(path)}, operationId: ${JSON.stringify(id)} } });\n}\n`;
+  } else if (!stream) {
+    hooks += `\nexport function use${name}(options?: Omit<UseMutationOptions<api.${name}Response, HommikApiError, api.${name}Request>, 'mutationFn' | 'mutationKey'>) {\nconst client = useHommikClient(), cache = useQueryClient();\nreturn useMutation({ retry: false, gcTime: 0, ...options, mutationKey: [client.id, client.getSnapshot(), ${JSON.stringify(id)}], mutationFn: request => api.${id}(client, request), onSuccess: (...args) => { void cache.invalidateQueries({ queryKey: [client.id] }); return options?.onSuccess?.(...args); } });\n}\n`;
+  }
+  manifest.operations.push({
+    id,
+    method,
+    path,
+    required,
+    representation: stream
+      ? 'stream'
+      : binary
+        ? 'binary'
+        : !success
+          ? 'redirect'
+          : (type ?? 'empty'),
+    hook: stream ? null : 'use' + name,
+  });
+}
+const aliases = {
+  News: 'getApiV1News',
+  Electricity: 'getApiV1Electricity',
+  Weather: 'getApiV1Weather',
+  Markets: 'getApiV1Markets',
+  Currency: 'getApiV1Currency',
+  Dashboard: 'getApiV1Dashboard',
+  Events: 'getApiV1Events',
+  AuthMe: 'getApiV1AuthMe',
+  Preferences: 'getApiV1MePreferences',
+  Notifications: 'getApiV1MeNotifications',
+  Login: 'postApiV1AuthLogin',
+  Logout: 'postApiV1AuthLogout',
+  Register: 'postApiV1AuthRegister',
+};
+for (const [alias, id] of Object.entries(aliases)) {
+  if (!seen.has(id)) throw Error('Unknown hook alias: ' + id);
+  hooks += `\nexport const use${alias} = use${id[0].toUpperCase() + id.slice(1)};\n`;
+}
+// Download examples are HTTP resources, not schema dependencies. Keep generation offline.
+const typeDocument = structuredClone(document);
+for (const methods of Object.values(typeDocument.paths))
+  for (const operation of Object.values(methods))
+    for (const response of Object.values(operation.responses ?? {}))
+      for (const media of Object.values(response.content ?? {}))
+        for (const example of Object.values(media.examples ?? {}))
+          if (typeof example.externalValue === 'string') delete example.externalValue;
+const ast = await openapiTS(typeDocument, { alphabetize: true });
+const files = {
+  'schema.generated.ts': banner + astToString(ast),
+  'operations.generated.ts': functions,
+  'hooks.generated.ts': hooks,
+  'manifest.generated.json': JSON.stringify(manifest),
+};
+for (const [name, text] of Object.entries(files)) {
+  const output = await format(text, {
+      parser: name.endsWith('.json') ? 'json' : 'typescript',
+      singleQuote: true,
+      printWidth: 100,
+      trailingComma: 'all',
+    }),
+    url = new URL('../src/' + name, import.meta.url);
+  if (check) {
+    const stored = await readFile(url, 'utf8').catch(() => null);
+    if (stored !== output) throw Error(name + ' is out of date; run npm run client:generate');
+  } else await writeFile(url, output);
+}
+console.log(
+  JSON.stringify({
+    operations: routes.length,
+    hooks: manifest.operations.filter((op) => op.hook).length,
+    streams: manifest.operations.filter((op) => op.representation === 'stream').length,
+    schemaSha256: hash,
+    check,
+  }),
+);

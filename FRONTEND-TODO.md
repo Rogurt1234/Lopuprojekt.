@@ -2,6 +2,8 @@
 
 ## API contract tooling — frontend readiness, P0
 
+Shared client, P0: install/build @hommik/api-client from packages/api-client, use its typed operation functions and @hommik/api-client/react hooks, and wrap the existing TanStack provider's children in HommikProvider. useNews/useElectricity/useWeather and full generated per-operation hooks infer DTOs and request parameters. Use skipToken while required ids are unavailable. Keep one stable client per authentication context and call changeAuthentication/rotateScope for external cookie/device-token changes. The provider clears scoped queries/mutations; do not persist private query data. See packages/api-client/README.md for installation, peer deduplication, polling and typed error handling. The stream transport is typed; its reconnecting subscription API follows next. No frontend files were edited.
+
 Use GET /api/openapi.json or backend/openapi.json as the machine-readable contract. All322 owned operations have stable operationIds and validated examples; x-hommik-sse lists all21 event types with component payload schemas, audience and replay behavior. Examples contain development values and fixed timestamps; obtain current ids/tokens and fresh event times for real writes. Handle typed cold-upstream errors while real caches populate. The generated shared client/hooks and scenario support follow in this readiness task. No UI source was edited for this tooling step.
 
 ## Classifier review and accuracy — Phase2.7, P1

@@ -34,6 +34,7 @@ for (const directory of directories) {
     : "install";
   run(process.execPath, [npm, action, "--no-fund", "--no-audit"], directory);
 }
+run(process.execPath, [npm, "run", "client:build"]);
 run(process.execPath, ["scripts/setup-real.mjs"], path.join(root, "backend"));
 const forecast = path.join(root, "forecast");
 const python = path.join(

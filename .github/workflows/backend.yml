@@ -6,6 +6,7 @@ on:
         "backend/**",
         "device/**",
         "forecast/**",
+        "translation/**",
         "FORECAST.md",
         "CONTRACT.md",
         ".github/workflows/backend.yml",
@@ -19,6 +20,7 @@ on:
         "backend/**",
         "device/**",
         "forecast/**",
+        "translation/**",
         "FORECAST.md",
         "CONTRACT.md",
         ".github/workflows/backend.yml",
@@ -27,6 +29,22 @@ on:
         "frontend/**",
       ]
 jobs:
+  translation:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: translation
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: translation/requirements*.txt
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m pytest -q
+      - run: python -m ruff check src tests
+      - run: python -m ruff format --check src tests
   resilience:
     runs-on: ubuntu-latest
     defaults:

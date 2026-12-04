@@ -21,6 +21,7 @@ import { loadEmailFixtures } from './v16-email.js';
 import { loadPushFixtures } from './v17-push.js';
 import { loadExperimentFixtures } from './v18-experiments.js';
 import { loadReleaseFixtures } from './v19-releases.js';
+import { loadTranslationFixtures } from './v20-translations.js';
 import {
   normalizeArticleUrl,
   normalizeTitle,
@@ -240,5 +241,6 @@ export async function loadFixtures() {
   if ((await import('../config.js')).config.MOCK_MODE) await loadPushFixtures();
   if ((await import('../config.js')).config.MOCK_MODE) await loadExperimentFixtures();
   if ((await import('../config.js')).config.MOCK_MODE) await loadReleaseFixtures();
+  if ((await import('../config.js')).config.MOCK_MODE) await loadTranslationFixtures();
   await precomputeNewsRankings();
 }

@@ -1,11 +1,17 @@
 {
   "input": {
-    "texts": ["The train arrives in Tallinn.", "The sea is calm."],
+    "texts": [
+      "The train arrives in Tallinn.",
+      "The sea is calm."
+    ],
     "source": "en",
     "target": "et"
   },
   "response": {
-    "translations": ["Rong saabub Tallinnasse.", "Meri on rahulik."],
+    "translations": [
+      "Rong saabub Tallinnasse.",
+      "Meri on rahulik."
+    ],
     "provider": "argos"
   },
   "health": {

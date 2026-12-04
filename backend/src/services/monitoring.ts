@@ -6,6 +6,8 @@ import { acquireJobLease, renewJobLease, releaseJobLease } from './job-leases.js
 import { startTimer } from './metrics.js';
 import { runBackgroundJob } from '../lib/job-context.js';
 export const DEFAULT_UPSTREAMS = [
+  'api.tartunlp.ai',
+  'translation.local',
   'calendar.google',
   'calendar.outlook',
   'calendar.ics',

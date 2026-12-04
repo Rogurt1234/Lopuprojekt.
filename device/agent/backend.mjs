@@ -51,7 +51,7 @@ export class Backend extends EventEmitter {
     const epoch = this.cache.epoch,
       requestGeneration =
         method === "POST" &&
-        /^\/api\/v1\/devices\/[^/]+\/(?:feedback|analytics\/events|experiments\/[^/]+\/events|releases\/[^/]+\/seen)(?:\?|$)/.test(
+        /^\/api\/v1\/devices\/[^/]+\/(?:feedback|translations|analytics\/events|experiments\/[^/]+\/events|releases\/[^/]+\/seen)(?:\?|$)/.test(
           route,
         )
           ? this.state.value.generation

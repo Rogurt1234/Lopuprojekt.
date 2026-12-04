@@ -9,6 +9,18 @@ import type { FeatureSubject } from '../../api/feature-types.js';
 export const definitions = [
   ...dailyDefinitions,
   [
+    'api.tartunlp.ai',
+    'TartuNLP translation',
+    'TartuNLP, University of Tartu; machine translation; original RSS publisher rights apply',
+    'https://tartunlp.ai/data-protection-policy',
+  ],
+  [
+    'translation.local',
+    'Local Argos translation',
+    'Argos Translate; installed model notices apply; original RSS publisher rights apply',
+    'https://github.com/argosopentech/argos-translate',
+  ],
+  [
     'market-data',
     'Market data',
     'Data provided by Twelve Data (approved external-display agreement); legacy sources for personal development only',
@@ -169,19 +181,23 @@ export type SourceId = (typeof definitions)[number][0];
 export function sourceConfigured(id: string) {
   return (
     config.MOCK_MODE ||
-    (id === 'market-data'
-      ? !marketEntitlementError()
-      : id === 'commodities' && config.MARKET_DATA_COMMERCIAL
-        ? false
-        : id === 'polymarket'
-          ? config.PREDICTIONS_PROVIDER === 'polymarket'
-          : id === 'firms'
-            ? Boolean(config.FIRMS_MAP_KEY)
-            : id === 'opensky'
-              ? config.OPENSKY_LICENSED
-              : id === 'aisstream'
-                ? Boolean(config.AISSTREAM_KEY)
-                : true)
+    (id === 'api.tartunlp.ai'
+      ? config.TARTUNLP_ENABLED
+      : id === 'translation.local'
+        ? Boolean(config.TRANSLATION_LOCAL_URL && config.TRANSLATION_SERVICE_TOKEN)
+        : id === 'market-data'
+          ? !marketEntitlementError()
+          : id === 'commodities' && config.MARKET_DATA_COMMERCIAL
+            ? false
+            : id === 'polymarket'
+              ? config.PREDICTIONS_PROVIDER === 'polymarket'
+              : id === 'firms'
+                ? Boolean(config.FIRMS_MAP_KEY)
+                : id === 'opensky'
+                  ? config.OPENSKY_LICENSED
+                  : id === 'aisstream'
+                    ? Boolean(config.AISSTREAM_KEY)
+                    : true)
   );
 }
 export async function seedSources() {

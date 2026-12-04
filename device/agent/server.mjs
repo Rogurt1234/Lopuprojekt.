@@ -199,6 +199,8 @@ export async function createAgent(
         const pathIn = route.slice("/api/v1".length),
           permitted =
             (pathIn === "/devices/pairing-code" && req.method === "POST") ||
+            (pathIn === "/devices/" + id + "/translations" &&
+              req.method === "POST") ||
             (pathIn.startsWith("/devices/" + id + "/") &&
               /\/(?:status|feed|display-settings|heartbeat|events|broadcasts|feature-flags|feedback|analytics-settings|analytics\/events|experiments(?:\/[^/]+\/events)?|actions(?:\/[^/]+\/ack)?|update|home|home\/actions|household|household\/actions|agenda|automations\/[^/]+\/override)$/.test(
                 pathIn,
@@ -273,6 +275,7 @@ export async function createAgent(
         if (
           req.method === "POST" &&
           (pathIn.endsWith("/feedback") ||
+            pathIn.endsWith("/translations") ||
             pathIn.endsWith("/analytics/events") ||
             /\/experiments\/[^/]+\/events$/.test(pathIn))
         ) {

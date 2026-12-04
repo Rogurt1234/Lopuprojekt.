@@ -146,6 +146,7 @@ export async function publicFetch(
           if ([301, 302, 303, 307, 308].includes(response.status)) {
             const location = response.headers.get('location');
             await response.body?.cancel();
+            if (options.redirect === 'error') throw new Error('Redirect rejected');
             if (!location || redirects === 3) throw new Error('Redirect rejected');
             const next = new URL(location, url);
             if (url.protocol === 'https:' && next.protocol !== 'https:')

@@ -321,6 +321,30 @@
           "reason": null,
           "matchedScope": null,
           "revision": null
+        },
+        {
+          "key": "data.translations",
+          "enabled": true,
+          "available": true,
+          "reason": null,
+          "matchedScope": null,
+          "revision": null
+        },
+        {
+          "key": "integration.tartunlp-translation",
+          "enabled": true,
+          "available": true,
+          "reason": null,
+          "matchedScope": null,
+          "revision": null
+        },
+        {
+          "key": "integration.argos-translation",
+          "enabled": true,
+          "available": true,
+          "reason": null,
+          "matchedScope": null,
+          "revision": null
         }
       ],
       "environment": "development",
@@ -635,6 +659,30 @@
         },
         {
           "key": "device.release-notes",
+          "enabled": true,
+          "available": true,
+          "reason": null,
+          "matchedScope": null,
+          "revision": null
+        },
+        {
+          "key": "data.translations",
+          "enabled": true,
+          "available": true,
+          "reason": null,
+          "matchedScope": null,
+          "revision": null
+        },
+        {
+          "key": "integration.tartunlp-translation",
+          "enabled": true,
+          "available": true,
+          "reason": null,
+          "matchedScope": null,
+          "revision": null
+        },
+        {
+          "key": "integration.argos-translation",
           "enabled": true,
           "available": true,
           "reason": null,

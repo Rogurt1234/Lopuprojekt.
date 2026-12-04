@@ -1,6 +1,39 @@
 import { z } from 'zod';
 const boolean = z.enum(['true', 'false']).transform((value) => value === 'true');
 export const environmentSchema = z.object({
+  TARTUNLP_ENABLED: boolean.default(true),
+  TARTUNLP_API_KEY: z
+    .string()
+    .max(2048)
+    .refine((v) => !/[\r\n]/.test(v))
+    .default(''),
+  TRANSLATION_LOCAL_URL: z
+    .union([
+      z.literal(''),
+      z.url().refine((value) => {
+        const url = new URL(value);
+        return (
+          ['http:', 'https:'].includes(url.protocol) &&
+          !url.username &&
+          !url.password &&
+          !url.search &&
+          !url.hash &&
+          url.pathname === '/'
+        );
+      }),
+    ])
+    .default(''),
+  TRANSLATION_SERVICE_TOKEN: z
+    .union([
+      z.literal(''),
+      z
+        .string()
+        .min(32)
+        .max(2048)
+        .refine((v) => !/[\r\n]/.test(v)),
+    ])
+    .default(''),
+  TRANSLATION_TIMEOUT_MS: z.coerce.number().int().min(200).max(8000).default(7000),
   HOMMIK_ENVIRONMENT: z
     .string()
     .trim()
@@ -152,7 +185,7 @@ export function readEnvironment(input: NodeJS.ProcessEnv) {
     for (const issue of initial.error.issues) {
       const key = String(issue.path[0] ?? '');
       if (
-        !/^(HOMMIK_|FORECAST_|FINNHUB_|ALPHAVANTAGE_|TWELVE_DATA_|FIRMS_|AISSTREAM_|OPENSKY_|SMTP_|VAPID_|GOOGLE_CALENDAR_|OUTLOOK_|CALENDAR_WRITES_|MAP_)/.test(
+        !/^(HOMMIK_|TARTUNLP_|TRANSLATION_|FORECAST_|FINNHUB_|ALPHAVANTAGE_|TWELVE_DATA_|FIRMS_|AISSTREAM_|OPENSKY_|SMTP_|VAPID_|GOOGLE_CALENDAR_|OUTLOOK_|CALENDAR_WRITES_|MAP_)/.test(
           key,
         )
       )
@@ -163,6 +196,14 @@ export function readEnvironment(input: NodeJS.ProcessEnv) {
       if (key.startsWith('FORECAST_')) {
         values.FORECAST_ENABLED = 'false';
         values.FORECAST_SERVICE_TOKEN = '';
+      }
+      if (key.startsWith('TARTUNLP_')) {
+        values.TARTUNLP_ENABLED = 'false';
+        values.TARTUNLP_API_KEY = '';
+      }
+      if (key === 'TRANSLATION_LOCAL_URL' || key === 'TRANSLATION_SERVICE_TOKEN') {
+        values.TRANSLATION_LOCAL_URL = '';
+        values.TRANSLATION_SERVICE_TOKEN = '';
       }
       if (key.startsWith('FINNHUB_')) {
         values.FINNHUB_KEY = '';

@@ -2,6 +2,27 @@ import { config } from '../../config.js';
 
 const definitions: readonly (readonly [string, string, string, string, readonly string[]])[] = [
   [
+    'data.translations',
+    'Uudiste masintõlge',
+    'News machine translation',
+    'Машинный перевод новостей',
+    [],
+  ],
+  [
+    'integration.tartunlp-translation',
+    'TartuNLP tõlge',
+    'TartuNLP translation',
+    'Перевод TartuNLP',
+    ['TARTUNLP_ENABLED'],
+  ],
+  [
+    'integration.argos-translation',
+    'Kohalik Argose tõlge',
+    'Local Argos translation',
+    'Локальный перевод Argos',
+    ['TRANSLATION_LOCAL_URL', 'TRANSLATION_SERVICE_TOKEN'],
+  ],
+  [
     'device.release-notes',
     'Muudatusteated seadmes',
     'Device release notes',

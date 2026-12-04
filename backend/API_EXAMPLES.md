@@ -95,13 +95,13 @@ curl -i -H "Authorization: Bearer $DEVICE_TOKEN" -X GET 'http://localhost:3001/a
 ## POST /api/v1/analytics/events
 
 ```sh
-curl -i -X POST -H 'Content-Type: application/json' --data '{"batchId":"ed928ab5-0439-41b8-8ee8-e4ee9a763b60","consented":true,"events":[{"kind":"feature.use","feature":"weather","scene":null,"occurredAt":"2026-12-04T03:17:06.106Z","count":1}]}' 'http://localhost:3001/api/v1/analytics/events'
+curl -i -X POST -H 'Content-Type: application/json' --data '{"batchId":"ed928ab5-0439-41b8-8ee8-e4ee9a763b60","consented":true,"events":[{"kind":"feature.use","feature":"weather","scene":null,"occurredAt":"2026-12-04T04:05:00.294Z","count":1}]}' 'http://localhost:3001/api/v1/analytics/events'
 ```
 
 ## POST /api/v1/devices/:id/analytics/events
 
 ```sh
-curl -i -H "Authorization: Bearer $DEVICE_TOKEN" -H "X-Hommik-Generation: $DEVICE_GENERATION" -X POST -H 'Content-Type: application/json' --data '{"batchId":"fb63df14-a839-4a2d-b547-86a3f245be5d","consented":true,"events":[{"kind":"scene.view","feature":"weather","scene":"weather","occurredAt":"2026-12-04T03:17:06.106Z","count":1}]}' 'http://localhost:3001/api/v1/devices/ID/analytics/events'
+curl -i -H "Authorization: Bearer $DEVICE_TOKEN" -H "X-Hommik-Generation: $DEVICE_GENERATION" -X POST -H 'Content-Type: application/json' --data '{"batchId":"fb63df14-a839-4a2d-b547-86a3f245be5d","consented":true,"events":[{"kind":"scene.view","feature":"weather","scene":"weather","occurredAt":"2026-12-04T04:05:00.294Z","count":1}]}' 'http://localhost:3001/api/v1/devices/ID/analytics/events'
 ```
 
 ## GET /api/v1/admin/analytics
@@ -246,6 +246,24 @@ curl -i -H "Authorization: Bearer $DEVICE_TOKEN" -X GET 'http://localhost:3001/a
 
 ```sh
 curl -i -H "Authorization: Bearer $DEVICE_TOKEN" -H "X-Hommik-Generation: $DEVICE_GENERATION" -X POST -H 'Content-Type: application/json' --data '{"version":"7.2.5","channel":"stable"}' 'http://localhost:3001/api/v1/devices/ID/releases/RELEASE_ID/seen'
+```
+
+## GET /api/v1/news/:id/translation
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/news/ID/translation?language=et'
+```
+
+## POST /api/v1/news/translations
+
+```sh
+curl -i -X POST -H 'Content-Type: application/json' --data '{"articleIds":["fixture-translation-en","missing-article"],"language":"et"}' 'http://localhost:3001/api/v1/news/translations'
+```
+
+## POST /api/v1/devices/:id/translations
+
+```sh
+curl -i -H "Authorization: Bearer $DEVICE_TOKEN" -H "X-Hommik-Generation: $DEVICE_GENERATION" -X POST -H 'Content-Type: application/json' --data '{"articleIds":["fixture-translation-en","missing-article"],"language":"et"}' 'http://localhost:3001/api/v1/devices/ID/translations'
 ```
 
 ## GET /api/v1/me/admin-access

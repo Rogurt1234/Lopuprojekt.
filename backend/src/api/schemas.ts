@@ -10,6 +10,7 @@ import { emailEndpoints } from './v16-email.js';
 import { pushEndpoints } from './v17-push.js';
 import { experimentEndpoints } from './v18-experiments.js';
 import { releaseEndpoints } from './v19-releases.js';
+import { translationEndpoints } from './v20-translations.js';
 import { pushSubscriptionInputSchema } from './push-types.js';
 import { createOpenApiDocument } from './openapi.js';
 import { articleSchema } from './article.js';
@@ -279,6 +280,7 @@ export const endpoints: Endpoint[] = [
   ...pushEndpoints,
   ...experimentEndpoints,
   ...releaseEndpoints,
+  ...translationEndpoints,
   ...adminEndpoints,
   ...basemapEndpoints,
   ...dailyEndpoints,

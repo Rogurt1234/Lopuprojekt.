@@ -1,0 +1,60 @@
+{
+  "capturedAt": "2026-12-04T04:11:05.453Z",
+  "contract": 20,
+  "export": {
+    "version": 19,
+    "groups": 57
+  },
+  "digest": 10,
+  "agent": "7.2.6",
+  "sqlite": {
+    "passed": 99,
+    "files": 7,
+    "log": "v20-sqlite-final.log"
+  },
+  "postgresql": {
+    "passed": 99,
+    "files": 7,
+    "log": "v20-postgres-final.log",
+    "overlapsSqlite": true
+  },
+  "worker": {
+    "passed": 20,
+    "lint": true,
+    "format": true,
+    "nativeModelsInstalled": false,
+    "nativeInferenceAccepted": false
+  },
+  "device": {
+    "passed": 60,
+    "checkedFiles": 63,
+    "hardwareCommands": false
+  },
+  "typecheck": true,
+  "build": true,
+  "format": true,
+  "localizedErrors": 229,
+  "flags": 42,
+  "curl": {
+    "operations": 310,
+    "syntax": true,
+    "argv": true,
+    "networkRequests": 0
+  },
+  "audit": {
+    "passed": 369,
+    "failed": 0,
+    "operations": 310,
+    "http500": 0
+  },
+  "frontend": {
+    "files": 162,
+    "sha256": "9b762b5e9a1fc0a1cef92b673d197fbb8f3365f65c28b551d11033a823f00b03",
+    "unchanged": true
+  },
+  "blocked": [
+    "Native Argos weight/dependency installation and Docker acceptance: storage; four weights alone approximately634MiB compressed",
+    "Hosted commercial permission, publisher derivative rights and installed-package notices need owner review before launch"
+  ],
+  "notes": "Focused Phase2.1 checks; the complete Phase2 gate follows all seven items. Existing Phase1 full-suite/E2E qualification remains recorded separately."
+}

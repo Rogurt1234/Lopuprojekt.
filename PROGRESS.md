@@ -2,6 +2,12 @@
 
 Updated: 4 December 2026, Europe/Tallinn. Branch: codex/night-run.
 
+## Current checkpoint — Phase2.1 backend complete
+
+Contract20/exact fixtures first (96ad23c/8040e11), then three cached translation routes, origin/content/provider-policy isolation, curation/flag checks, bounded hosted/local adapters and the generation-fenced agent7.2.6 proxy. Focused SQLite99/7 files and PostgreSQL99/7 overlapping files, worker20 + Ruff, device60/63 checked files, build/typecheck/format passed. Real compiled audit369/369 across310 operations passed with0 HTTP500/schema failures. All310 curl examples passed syntax/argv checks;229 localized error codes and42 flags. One real English RSS snippet was translated through the actual API; originals stayed unchanged. Frontend source matches the accepted162-file snapshot. [Item report](backend/V20_TRANSLATION_NOTES.md), [complete audit table](backend/verification/audit-phase2-translation.md), [checks](backend/verification/v20-checks.json).
+
+Local model installation/native inference and Docker acceptance are blocked by storage: four weights alone need about634MiB compressed, plus dependencies/unpacking. The implemented worker reports missing models honestly. Source review avoided an unsupported SDK sentence mode by using installed tokenizers/CTranslate2 with a local splitter. Hosted commercial rights, publisher derivative rights and weight notices remain owner launch checks. No email/push/OTA/physical relay or fleet delivery occurred. Main real jobs stayed enabled; the audit process had jobs/outbound delivery disabled. Next is Phase2.2 TartuNLP narration, contract/fixtures before implementation. Full Phase2 gate and the six-hour Phase11 soak remain pending in order.
+
 ## Latest checkpoint — Phase 1 complete
 
 All nine foundation items passed the full phase gate: SQLite1187 passed +2 expected skips, PostgreSQL1188 +1 expected skip, browser E2E4 using the unchanged current frontend, device58/62 checked files, forecast19 + Ruff, launcher9, and real audit366/366 across307 operations with no500/schema failures. Build/typecheck/format passed;228 error codes are localized,39 flags are catalogued and all307 curl examples pass syntax/argv checks without network calls. Contract19 / export19 with57 groups / digest10 / agent7.2.5 are current. [Full phase report](backend/PHASE1_FOUNDATIONS.md), [complete audit table](backend/verification/audit-phase1-foundations.md), [checks/hashes](backend/verification/phase1-checks.json), [real state](backend/verification/phase1-real-state.json).
@@ -85,7 +91,7 @@ Phase1 item2 is committed as f7f25d4. In item3, ordinary RSS repeats between fet
 
 ## Owner needs to do
 
-- Free at least 3 GB outside the project or provide another drive for larger imports, builds and the eventual soak. Keep the application database.
+- Free at least3GB outside the project or provide another drive for imports, builds and the eventual soak. Keep the application database. Argos fallback needs about634MiB compressed weights plus dependencies/unpacking; install only reviewed packages in the private worker, then run real native-model and container acceptance. Until then its missing-model state is intentional.
 - Have the frontend owner commit the current frontend and lockfile for remote CI. Local E2E uses the existing working tree as requested.
 - Configure optional provider access when wanted: FINNHUB_KEY / ALPHAVANTAGE_KEY, or TWELVE_DATA_KEY with the required external-display entitlement and approved symbols; FIRMS_MAP_KEY; AISSTREAM_KEY; permitted OpenSky access; ENTSOE_TOKEN; FINGRID_API_KEY. Keys alone do not grant redistribution rights.
 - Before commercial launch, resolve publisher summary/image rights, hosted weather access and every source marked unclear in DATA-SOURCES.md. OpenSky terms/access and Polymarket connectivity remain warnings, not API failures. No paid plan/account was opened.
@@ -94,14 +100,15 @@ Phase1 item2 is committed as f7f25d4. In item3, ordinary RSS repeats between fet
 - Email delivery additionally needs relay TLS/STARTTLS, sender-domain authorization and a provider adapter that authenticates vendor events before signing the normalized bounce protocol with SMTP_BOUNCE_SECRET. Set SMTP_DKIM_SIGNED only after both unsubscribe headers are DKIM-covered. Optional local Mailpit configuration is provided, without launching Docker. Preserve SESSION_SECRET/backups and plan privacy-key rotation before replacing it. The weekly-recap template is ready; its real producer still belongs to Phase4.7.
 - Physical acceptance still needs a Raspberry Pi, display/touch, any optional sensors, and real Home Assistant/Shelly loads. Simulations do not qualify hardware or authorize a real load.
 - Coordinate the frontend P0/P1 changes listed in FRONTEND-TODO.md: independent section states, typed errors/502 recovery, offline basemap, pairing without an account on the display, and image fallback.
-- Deploy an agent7.2.5 bundle together with the frontend owner's UI work before offering diagnostic sessions, feedback or analytics on physical displays. Add the composed-view generation header to screen submissions. The operational protocol is tested without hardware; no remote screenshots or shell access were added. Review the v11-v15 admin, consent, broadcast, flag, source-quality, feedback, analytics and privacy UI handoffs. Analytics stays off until explicit consent and the frontend event hooks are implemented.
+- Deploy an agent7.2.6 bundle together with the frontend owner's UI work before offering diagnostic sessions, feedback or analytics on physical displays. Add the composed-view generation header to screen submissions. The operational protocol is tested without hardware; no remote screenshots or shell access were added. Review the v11-v15 admin, consent, broadcast, flag, source-quality, feedback, analytics and privacy UI handoffs. Analytics stays off until explicit consent and the frontend event hooks are implemented.
 - Review the six observed source-silence warnings against expected overnight publication patterns; they are operational threshold warnings, not evidence that these otherwise reachable feeds must be removed.
 
 ## Phase status
 
 - Incident completion: done, fully qualified at b3771c2; report/evidence committed as559bbc2.
 - Phase1 foundations: all nine items done; interrupted-job follow-up complete; full SQLite/PostgreSQL/E2E/real-audit phase gate passed.
-- Phases 2-10: pending in the requested order.
+- Phase2: item1 backend complete; actual local-model acceptance storage-blocked. Items2-7 and its full phase gate are next.
+- Phases3-10: pending in the requested order.
 - Phase 11: pending after features, including the actual six-hour soak, broader performance/security/restore checks and documentation.
 - Backlog: pending after all phases. No speculative completion claims or placeholder implementations.
 

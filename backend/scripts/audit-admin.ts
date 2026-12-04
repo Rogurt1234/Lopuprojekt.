@@ -8,6 +8,7 @@ import { bounceSignature } from '../src/services/email/bounces.js';
 import { config } from '../src/config.js';
 import { auditExperiments } from './audit-experiments.js';
 import { auditReleases } from './audit-releases.js';
+import { auditTranslations } from './audit-translations.js';
 
 type Call = (
   method: string,
@@ -235,6 +236,7 @@ export async function auditAdmin({
     await invoke('POST', '/devices/pair', '/devices/pair', { code });
     await auditExperiments(invoke, deviceId, headers);
     await auditReleases(invoke, deviceId, headers);
+    await auditTranslations(invoke, deviceId, headers);
     await invoke(
       'GET',
       `/devices/${deviceId}/analytics-settings`,

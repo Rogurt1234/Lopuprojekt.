@@ -1,0 +1,38 @@
+{
+  "capturedAt": "2026-12-04T04:09:24.601Z",
+  "liveTranslation": {
+    "articleId": "cmx8gos9b002nigwcfpf9615j",
+    "status": 200,
+    "provider": "tartunlp",
+    "language": "et",
+    "machineTranslated": true,
+    "originalUnchanged": true,
+    "stale": false,
+    "milliseconds": 1742,
+    "titleCharacters": 89,
+    "summaryCharacters": 157,
+    "privateTextSent": false
+  },
+  "health": [
+    {
+      "port": 3001,
+      "status": 200,
+      "mode": "real",
+      "ready": true,
+      "jobsEnabled": true
+    },
+    {
+      "port": 3002,
+      "status": 200,
+      "mode": "real",
+      "ready": true,
+      "jobsEnabled": false
+    }
+  ],
+  "counts": {
+    "realExperiments": 0,
+    "realReleases": 0,
+    "realPushSubscriptions": 0
+  },
+  "note": "One existing visible public English RSS title/summary translated through the actual compiled API. Text is not copied into evidence; real cache retained. No private text, email, push, physical audio/relay/OTA or fleet message."
+}

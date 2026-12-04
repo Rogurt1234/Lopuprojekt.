@@ -1,4 +1,9 @@
 export const ADMIN_ERROR_TEXT: Record<string, readonly [string, string, string]> = {
+  TRANSLATION_ARTICLE_NOT_FOUND: [
+    'Artiklit ei leitud.',
+    'Article not found.',
+    'Статья не найдена.',
+  ],
   RELEASE_NOT_FOUND: [
     'Muudatusteateid ei leitud.',
     'Release notes not found.',

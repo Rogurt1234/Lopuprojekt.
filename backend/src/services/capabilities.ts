@@ -3,6 +3,19 @@ import { pushConfigured } from './push/configuration.js';
 export function capabilities() {
   return [
     {
+      id: 'tartunlp-translation',
+      enabled: config.TARTUNLP_ENABLED,
+      missing: config.TARTUNLP_ENABLED ? [] : ['TARTUNLP_ENABLED'],
+    },
+    {
+      id: 'argos-translation',
+      enabled: Boolean(config.TRANSLATION_LOCAL_URL && config.TRANSLATION_SERVICE_TOKEN),
+      missing: [
+        ...(!config.TRANSLATION_LOCAL_URL ? ['TRANSLATION_LOCAL_URL'] : []),
+        ...(!config.TRANSLATION_SERVICE_TOKEN ? ['TRANSLATION_SERVICE_TOKEN'] : []),
+      ],
+    },
+    {
       id: 'forecast',
       enabled: config.FORECAST_ENABLED,
       missing:

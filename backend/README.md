@@ -264,6 +264,18 @@ authoritative. Production, real mode and mutations ignore selectors. Scoped
 fixture SSE replay is isolated from normal clients and rejected at real-server
 startup. See [DEMO.md](../DEMO.md) for all states, examples and SDK usage.
 
+## Device fleet simulation
+
+`npm run device:simulate -- --base=http://127.0.0.1:3102 --count=3
+--pair=mari@hommik.example --once` registers/pairs three persistent mock displays,
+sends real API heartbeats, reads feeds and records returned scenes. Omit `--once`
+for a cancellable loop, with `--interval=30` seconds. Auto-pair requires a verified
+loopback demo profile; real/production targets are refused. Credentials remain
+in ignored private `var/device-simulators/` files. The old single-device file is
+preserved. Manual pairing works without `--pair`. Hardware measurements are null,
+server actions are never executed, and ownership/rate limits remain authoritative.
+See [DEMO.md](../DEMO.md) for limits, cleanup and repeated-run behavior.
+
 ## Audit and news health
 
 With the real server running against the same `.env`/database, run `npm run audit:api -- --label=after`. The script exercises every contract operation, including authenticated writes with its own temporary account, and validates responses against runtime Zod schemas. Reports go to `verification/audit-after.md` and `.json`. Outbound SMTP and Web Push must be disabled for the audit; their disabled behavior is explicitly reported. The script checks registry coverage and refuses mock mode. It deletes only its audit-owned account and related data.

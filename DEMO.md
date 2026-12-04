@@ -171,4 +171,37 @@ Generated requests/hooks accept `params.header['X-Hommik-Scenario']`.
 controls in the request/options so caches and reconnect checkpoints remain
 separate. See [the client guide](packages/api-client/README.md).
 
-The multi-device simulator upgrade remains a subsequent Phase 2 increment.
+## Simulated display fleet
+
+With the demo server running, use another terminal:
+
+```powershell
+npm.cmd --prefix backend run device:simulate -- --base=http://127.0.0.1:3102 --count=3 --pair=mari@hommik.example --once
+npm.cmd --prefix backend run device:simulate -- --base=http://127.0.0.1:3102 --count=3 --pair=mari@hommik.example --interval=30
+```
+
+The first command completes one cycle; the second keeps running until Ctrl+C.
+Each display registers once, pairs to the chosen demo persona, sends a heartbeat,
+receives its authorized feed and records one returned scene without a claimed
+viewing duration. Newly paired displays alternate portrait/landscape. Unknown
+hardware measurements stay null. Server actions are not executed/acknowledged.
+
+Count is 1–100, default 1; interval is 5–3600 seconds, default 30. Work is bounded
+to four simultaneous displays. Actual API rate limits still apply, especially
+while registering a large fleet; Retry-After is respected. Real/production or
+non-demo auto-pair targets are rejected. `--pair` accepts only the five demo
+persona emails above, on a loopback mock/demo server. The CLI logs out its own
+session on exit and does not print passwords, session cookies or device tokens.
+
+Credentials are private local files in ignored `backend/var/device-simulators/`,
+scoped by server/persona. Restarting reuses displays and preserves later fleet
+edits; reducing count preserves extras. Unpair simulator displays through the
+normal account/fleet API when desired. A transferred display cannot be claimed
+by its previous demo persona. No physical display or household relay is used.
+
+Omit `--pair` for manual pairing: the CLI prints the existing expiring code/link,
+sends unpaired heartbeats and starts feed/engagement after pairing. A single
+manual simulator may adopt the older `backend/var/device-simulator.json` without
+changing that file. Do not copy credential files to the frontend or commit them.
+Empty/error/stale-generation feeds never generate invented engagement. A cycle
+with an API/schema failure reports it and `--once` exits unsuccessfully.

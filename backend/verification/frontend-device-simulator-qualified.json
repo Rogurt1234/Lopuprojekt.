@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-04T22:55:30.780Z",
+  "contractFirst": "aae07aa",
+  "sqlite": {
+    "passed": 75,
+    "files": 6
+  },
+  "postgresql": {
+    "passed": 75,
+    "files": 6
+  },
+  "actualDemoCli": {
+    "devices": 3,
+    "heartbeats": 3,
+    "feeds": 3,
+    "engagement": 3,
+    "errors": 0,
+    "restartReused": true
+  },
+  "servingApiUnchanged": true,
+  "artifacts": {
+    "frontend-device-simulator-qualified-sqlite.log": {
+      "bytes": 6044,
+      "sha256": "6d6018e5ef836d59e44efa51414a94455eb344b2699f22e7c93aad96bfa5e3b3"
+    },
+    "frontend-device-simulator-qualified-postgres.log": {
+      "bytes": 5576,
+      "sha256": "be19249f1ba3f3854ddd287561ad980f8ffd48975b0ed4d1e21c33e6f3a68f46"
+    },
+    "frontend-device-simulator-final-typecheck.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "frontend-device-simulator-final-build.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "frontend-device-simulator-format.log": {
+      "bytes": 520,
+      "sha256": "7a9f1211e98e73d62bf1e973b6b506ce1a96b72f70852e4d7e862feae7e33554"
+    },
+    "frontend-device-simulator-cli-demo-first.log": {
+      "bytes": 278,
+      "sha256": "7f8c4da4f2e4766b6ba0d43cb9f0a2c11d8ce945e86b4b5acf8987bebf13c0d8"
+    },
+    "frontend-device-simulator-cli-demo-restart.log": {
+      "bytes": 230,
+      "sha256": "ce486e9c3d44c60f735ba6894c2f373b500e45507f7a9f8786e3228d5b67f055"
+    }
+  }
+}

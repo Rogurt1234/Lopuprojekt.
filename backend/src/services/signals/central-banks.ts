@@ -160,6 +160,7 @@ const rateLabels: Record<string, readonly [string, string, string]> = {
   'bank-rate': ['Põhiintressimäär', 'Bank Rate', 'Ключевая ставка'],
 };
 export async function centralBanks(language: Language = 'et') {
+  await (await import('../flags/index.js')).assertFeatureRule('data.signals');
   const index = language === 'et' ? 0 : language === 'en' ? 1 : 2;
   const banks = await Promise.all(
     definitions.map(async (definition) => {

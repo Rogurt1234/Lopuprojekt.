@@ -136,6 +136,23 @@ export class Backend extends EventEmitter {
             offline: false,
           };
         }
+        if (
+          response.status === 503 &&
+          ["FEATURE_DISABLED", "FEATURE_FLAGS_UNAVAILABLE"].includes(
+            payload?.error?.code,
+          )
+        ) {
+          this.online = true;
+          this.failures = 0;
+          this.retryAt = 0;
+          this.lastSuccessAt = new Date(this.clock()).toISOString();
+          return {
+            status: response.status,
+            body: payload,
+            headers: {},
+            offline: false,
+          };
+        }
         if (response.status >= 500) throw new Error("Backend is unavailable");
         if (
           method === "GET" &&

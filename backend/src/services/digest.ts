@@ -44,6 +44,12 @@ export async function upgradeDigestArticles(value: Prisma.JsonValue): Promise<Pr
   return upgradeCachedArticles(await hydrateDigestLocations(value));
 }
 export async function dailyDigest(userId: string, device?: Device) {
+  return (await import('./flags/index.js')).withFeatureSubject(
+    device ? { userId, deviceId: device.id } : { userId },
+    () => scopedDailyDigest(userId, device),
+  );
+}
+async function scopedDailyDigest(userId: string, device?: Device) {
   if (device && device.ownerId !== userId) throw new Error('Digest device ownership mismatch');
   const preferences = await getPreferences(userId),
     date = DateTime.now().setZone(preferences.location.timezone).toISODate()!;

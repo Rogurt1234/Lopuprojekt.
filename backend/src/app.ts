@@ -38,6 +38,7 @@ import { readBudget } from './middleware/read-budget.js';
 import { requireAdmin } from './routes/v5.js';
 import { adminAudit } from './middleware/admin-audit.js';
 import { adminRouter } from './routes/admin.js';
+import { featureGates } from './middleware/features.js';
 
 function boundedAuthentication(handler: RequestHandler): RequestHandler {
   return (req, res, next) => {
@@ -177,6 +178,16 @@ export function createApp() {
     },
     boundedAuthentication(authenticate),
     boundedAuthentication(authenticateDevice),
+    (req, _res, next) => {
+      const context = requestContext.getStore();
+      if (context)
+        context.featureSubject = req.device
+          ? { deviceId: req.device.id }
+          : req.user
+            ? { userId: req.user.id }
+            : {};
+      next();
+    },
   );
   app.use('/api/v1/admin', requireAdmin, adminAudit);
   app.use(
@@ -209,6 +220,7 @@ export function createApp() {
       message: { error: { code: 'RATE_LIMITED', message: 'Too many write requests.' } },
     }),
     contractMiddleware,
+    featureGates,
   );
   app.use('/api/v1', adminRouter);
   app.use('/api/v1/admin', adminStatusRouter);

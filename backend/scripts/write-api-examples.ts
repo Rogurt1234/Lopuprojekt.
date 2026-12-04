@@ -3,6 +3,7 @@ import { format, resolveConfig } from 'prettier';
 process.env.SESSION_SECRET ??= 'documentation-generator-secret-over-32-characters';
 const { endpoints, openApiDocument } = await import('../src/api/schemas.js');
 const queries: Record<string, string> = {
+  '/admin/feature-flags/evaluate': '?key=device.broadcasts&deviceId=DEVICE_ID',
   '/admin/users': '?search=USER_EMAIL',
   '/admin/devices': '?paired=true&online=true',
   '/admin/jobs': '?name=news&status=failed',

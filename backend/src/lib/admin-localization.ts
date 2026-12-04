@@ -1,4 +1,29 @@
 export const ADMIN_ERROR_TEXT: Record<string, readonly [string, string, string]> = {
+  HOME_FEATURE_DISABLED: [
+    'Targa kodu käsk peatati funktsiooni seade tõttu.',
+    'The smart-home command was blocked by a feature setting.',
+    'Команда умного дома заблокирована настройкой функции.',
+  ],
+  FEATURE_DISABLED: [
+    'See funktsioon on praegu välja lülitatud.',
+    'This feature is currently disabled.',
+    'Эта функция сейчас отключена.',
+  ],
+  FEATURE_FLAGS_UNAVAILABLE: [
+    'Funktsioonide seaded pole ajutiselt saadaval.',
+    'Feature settings are temporarily unavailable.',
+    'Настройки функций временно недоступны.',
+  ],
+  FLAG_CONTEXT_MISMATCH: [
+    'Seade ei kuulu valitud kontole.',
+    'The display does not belong to the selected account.',
+    'Экран не принадлежит выбранной учётной записи.',
+  ],
+  FLAG_CONTEXT_FORBIDDEN: [
+    'Organisatsiooni kontekst pole lubatud.',
+    'This organisation context is not permitted.',
+    'Этот контекст организации недоступен.',
+  ],
   ACCOUNT_DISABLED: [
     'Konto on peatatud.',
     'This account is disabled.',

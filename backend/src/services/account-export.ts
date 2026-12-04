@@ -254,10 +254,38 @@ export async function additionalAccountData(userId: string) {
     db.adminJobRequest
       .findMany({ where: { requestedById: userId } })
       .then((rows) => record('adminJobRequests', rows.map(jobRequestDto))),
+    db.organizationMember
+      .findMany({ where: { userId }, include: { organization: { select: { name: true } } } })
+      .then((rows) =>
+        record(
+          'organizationMemberships',
+          rows.map((row) => ({
+            organizationId: row.organizationId,
+            name: row.organization.name,
+            role: z.enum(['owner', 'admin', 'editor']).parse(row.role),
+            active: row.active,
+            verifiedAt: row.verifiedAt,
+            createdAt: row.createdAt,
+          })),
+        ),
+      ),
+    db.organizationDevice
+      .findMany({
+        where: { device: { ownerId: userId } },
+        include: { device: { select: { generation: true } } },
+      })
+      .then((rows) =>
+        record(
+          'organizationDevices',
+          rows
+            .filter((row) => row.generation === row.device.generation)
+            .map(({ device: _device, ...row }) => row),
+        ),
+      ),
   ]);
   return additionalExportSchema.parse(
     JSON.parse(
-      JSON.stringify({ schemaVersion: 11, records, excluded: exportExclusions }),
+      JSON.stringify({ schemaVersion: 12, records, excluded: exportExclusions }),
     ) as Prisma.JsonValue,
   );
 }

@@ -213,6 +213,7 @@ export async function importNationalGtfs(bytes: Buffer, now = new Date()) {
   }
 }
 export async function refreshNationalTransit(force = false) {
+  await (await import('../flags/index.js')).assertFeatureRule('data.transport', {});
   if (config.MOCK_MODE) return;
   return singleFlight('national-gtfs-import', async () => {
     const row = await db.transitFeed.findUnique({ where: { id: 'national-gtfs' } });

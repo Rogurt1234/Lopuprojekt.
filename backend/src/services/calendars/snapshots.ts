@@ -19,6 +19,14 @@ export async function calendarSnapshot(
   to: Date,
   timezone: string,
 ) {
+  await (
+    await import('../flags/index.js')
+  ).assertFeatureRule('integration.' + (row.kind === 'ics' ? 'ics' : row.kind + '-calendar'));
+  await (
+    await import('../flags/index.js')
+  ).assertFeatureRule('integration.' + (row.kind === 'ics' ? 'ics' : row.kind + '-calendar'), {
+    userId: row.userId,
+  });
   return singleFlight(
     'calendar:' + row.id + ':' + from.toISOString() + ':' + to.toISOString(),
     async () => {

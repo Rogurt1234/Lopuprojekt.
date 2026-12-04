@@ -1,4 +1,8 @@
-# Hommik backend v11
+# Hommik backend v12
+
+CONTRACT.md v12 adds server-side feature decisions. Apply migration31 with `npm run db:migrate`; it preserves existing data and adds internal verified organisation membership and generation-scoped device assignments. Administrative flag CRUD is unchanged. Read effective decisions with `GET /api/v1/me/feature-flags` or a device's bearer-authenticated `GET /api/v1/devices/:id/feature-flags`; administrators can inspect a verified subject with `GET /api/v1/admin/feature-flags/evaluate?key=device.broadcasts&deviceId=DEVICE_ID`. Full examples are in API_EXAMPLES.md.
+
+An applicable global OFF is a kill switch. Otherwise device, user, verified organisation and global rules apply in that order, with deterministic SHA-256 rollout. Rules cache for20s and live provider connections check every5s. Failed refreshes never extend a cached enable. Provider credentials and licence approval are still required; an ON rule cannot supply them. Optional network calls, cached reads, jobs and per-viewer streams enforce the rules. Disabled smart-home integrations still permit bounded safety OFF commands. Device agent7.2.1 treats an explicit feature503 as an online policy decision and does not substitute cached private content. This version has not been installed on physical screens.
 
 Administrator operations are specified in CONTRACT.md v11, with a curl example for every operation in API_EXAMPLES.md. Migration 30 adds account disable state, audit attempts/results, scoped flag records, queued job requests, broadcasts, story curation, feedback and consented diagnostics. Run `npm run db:migrate` before starting updated code; the PostgreSQL migration preserves the same application contract. Existing administrator provisioning remains explicit through `npm run admin:grant`; no production administrator is created automatically.
 

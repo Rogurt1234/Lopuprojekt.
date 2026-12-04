@@ -7,6 +7,8 @@ import { fetchJson, fetchText } from '../lib/http.js';
 import { AppError } from '../lib/errors.js';
 import { cached } from './cache.js';
 import { textOnly } from './news.js';
+import { evaluateFeature, assertFeatureRule } from './flags/index.js';
+import { legacyMarketCacheKey } from './flags/market-cache.js';
 
 export const quoteSchema = z.object({
   symbol: z.string(),
@@ -97,7 +99,7 @@ export function parseBalticShares(html: string): Quote[] {
   return quotes;
 }
 async function globalQuote(symbol: string): Promise<Quote> {
-  if (config.FINNHUB_KEY) {
+  if (config.FINNHUB_KEY && (await evaluateFeature('integration.finnhub')).decision.enabled) {
     const { data, profile } = await paced(async () => {
       const data = finnhub.parse(
         await fetchJson(`https://finnhub.io/api/v1/quote?symbol=${encodeURIComponent(symbol)}`, {
@@ -131,7 +133,10 @@ async function globalQuote(symbol: string): Promise<Quote> {
       sparkline: [],
     };
   }
-  if (config.ALPHAVANTAGE_KEY) {
+  if (
+    config.ALPHAVANTAGE_KEY &&
+    (await evaluateFeature('integration.alpha-vantage')).decision.enabled
+  ) {
     const data = await paced(async () => {
       const payload = await fetchJson(
         `https://www.alphavantage.co/query?function=GLOBAL_QUOTE&symbol=${encodeURIComponent(symbol)}&apikey=${encodeURIComponent(config.ALPHAVANTAGE_KEY)}`,
@@ -165,7 +170,11 @@ async function globalQuote(symbol: string): Promise<Quote> {
   throw new Error('Configure FINNHUB_KEY or ALPHAVANTAGE_KEY for global quotes');
 }
 async function getQuote(symbol: string) {
-  return cached(`quote:${symbol}`, 5 * 60_000, quoteSchema.parse, async () => {
+  await assertFeatureRule('data.markets');
+  const key = /\d[TLR]$/.test(symbol)
+    ? `quote:${symbol}`
+    : await legacyMarketCacheKey(`quote:${symbol}`);
+  return cached(key, 5 * 60_000, quoteSchema.parse, async () => {
     let quote: Quote;
     if (/\d[TLR]$/.test(symbol)) {
       const table = await cached(

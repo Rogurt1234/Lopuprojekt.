@@ -4,6 +4,7 @@ import { dataOrigin } from '../../lib/data.js';
 import { geoOrigin } from '../maps/store.js';
 import { sourceHealth } from '../maps/sources.js';
 import { metadata } from './common.js';
+import { evaluateFeature } from '../flags/index.js';
 
 export async function adminSources() {
   const since = new Date(Date.now() - 86400000);
@@ -25,7 +26,7 @@ export async function adminSources() {
         where: { ...dataOrigin(), firstSeenAt: { gte: since } },
         _count: true,
       }),
-      sourceHealth(),
+      sourceHealth({}),
       db.geoEvent.groupBy({ by: ['source'], where: geoOrigin(), _count: true }),
       db.geoEvent.groupBy({
         by: ['source'],
@@ -46,6 +47,8 @@ export async function adminSources() {
         select: { sourceId: true, error: true },
       })
     : [];
+  const news = (await evaluateFeature('data.news', {})).decision;
+  const newsBlocked = !news.enabled || news.reason === 'ACCOUNT_DISABLED';
   const rss = feeds.map((feed) => {
     const observed = samples.filter((row) => row.sourceId === feed.id);
     const count = observed.reduce((sum, row) => sum + row._count, 0);
@@ -63,10 +66,18 @@ export async function adminSources() {
       name: feed.name,
       kind: 'rss',
       configured: feed.active,
-      available: feed.active && Boolean(success) && (!latestFailure || +success! >= +latestFailure),
+      available:
+        !newsBlocked &&
+        feed.active &&
+        Boolean(success) &&
+        (!latestFailure || +success! >= +latestFailure),
       lastAttemptAt: lastAttempt?.toISOString() ?? null,
       lastSuccessAt: success?.toISOString() ?? null,
-      lastError: errors.find((row) => row.sourceId === feed.id)?.error ?? null,
+      lastError: newsBlocked
+        ? news.reason === 'FLAGS_UNAVAILABLE'
+          ? 'FEATURE_FLAGS_UNAVAILABLE'
+          : 'FEATURE_DISABLED'
+        : (errors.find((row) => row.sourceId === feed.id)?.error ?? null),
       errorRate24h: count ? failed / count : null,
       errorSamples24h: count,
       storedItems: totals.find((row) => row.sourceId === feed.id)?._count ?? 0,

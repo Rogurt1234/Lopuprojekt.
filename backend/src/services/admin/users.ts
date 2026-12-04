@@ -7,6 +7,7 @@ import { adminUserSchema, pageQuery } from '../../api/admin-types.js';
 import { AppError } from '../../lib/errors.js';
 import { closeUserStreams, closeDeviceStreams } from '../stream.js';
 import { finishAdminAudit } from './audit.js';
+import { invalidateFeatureRules } from '../flags/index.js';
 import { metadata, pageRows, requireCurrentAdmin } from './common.js';
 
 export const adminUserSelect = {
@@ -100,8 +101,10 @@ export async function setUserDisabled(
     }),
   );
   if (disabled) {
+    invalidateFeatureRules();
     closeUserStreams(targetId);
     for (const device of result.devices) closeDeviceStreams(device.id);
   }
+  if (!disabled) invalidateFeatureRules();
   return { user: result.user, ...metadata() };
 }

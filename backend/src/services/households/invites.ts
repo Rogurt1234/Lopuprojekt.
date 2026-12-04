@@ -180,6 +180,7 @@ export async function deliverHouseholdInvites() {
           'Hommik: kutse ühisesse koju',
           row.household.name + '\n' + link.href,
           '<household-invite-' + row.id + '@hommik>',
+          row.inviterId,
         ));
     } catch {
       sent = false;

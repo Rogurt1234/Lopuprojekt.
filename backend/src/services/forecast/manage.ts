@@ -5,6 +5,7 @@ import { forecastSettingsSchema } from '../../api/forecast-types.js';
 import { dataMeta } from '../../lib/data.js';
 import { forecastSourceDefinitions, forecastSourceConfigured } from './sources.js';
 import { forecastDatasets } from './observations.js';
+import { effectiveFeatures } from '../flags/index.js';
 export async function forecastSettings(userId: string) {
   const row = await db.forecastSettings.findUnique({ where: { userId } });
   return {
@@ -40,17 +41,33 @@ export async function saveForecastSettings(
 }
 export async function forecastHealth() {
   const stored = new Map((await db.forecastSource.findMany()).map((row) => [row.id, row]));
+  const decisions = new Map((await effectiveFeatures()).flags.map((row) => [row.key, row]));
   return forecastSourceDefinitions.map((source) => {
     const row = stored.get(source.id);
+    const required = [
+      'integration.forecast',
+      ...(source.id === 'entsoe'
+        ? ['integration.entsoe']
+        : source.id === 'fingrid'
+          ? ['integration.fingrid']
+          : []),
+    ];
+    const blocked = required
+      .map((key) => decisions.get(key))
+      .find((decision) => decision && !decision.enabled);
     return {
       id: 'forecast.' + source.id,
       name: source.name,
       configured: forecastSourceConfigured(source.id),
-      available: forecastSourceConfigured(source.id) && Boolean(row?.available),
+      available: !blocked && forecastSourceConfigured(source.id) && Boolean(row?.available),
       lastAttemptAt: row?.lastAttemptAt?.toISOString() ?? null,
       lastSuccessAt: row?.lastSuccessAt?.toISOString() ?? null,
       lastError:
-        row?.lastError ??
+        (blocked
+          ? blocked.reason === 'FLAGS_UNAVAILABLE'
+            ? 'FEATURE_FLAGS_UNAVAILABLE'
+            : 'FEATURE_DISABLED'
+          : row?.lastError) ??
         (forecastSourceConfigured(source.id) ? null : 'NOT_CONFIGURED_OR_UNAVAILABLE'),
       attribution: source.attribution,
       licenseUrl: source.licenseUrl,

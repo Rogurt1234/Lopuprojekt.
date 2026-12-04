@@ -77,6 +77,7 @@ export function parseCommodity(value: unknown) {
   };
 }
 export async function commodities() {
+  await (await import('../flags/index.js')).assertFeatureRule('data.signals');
   const items = await Promise.all(
     definitions.map(async (definition) => {
       const result = await provider(

@@ -6,6 +6,24 @@ Start the real server with `npm run dev`, register using the example request, th
 
 For a display, save `deviceToken` from registration as `DEVICE_TOKEN` in your shell and replace `ID` in device paths with its `deviceId`. The phone uses account cookies to pair and edit settings. Replace code/token/action/scene IDs and the engagement timestamp with fresh values. Tariff creation examples intentionally overlap seeded current rows and return 409; use newly verified values and validity periods to publish a change. The release example needs a real approved HTTPS host, archive size and checksum before it can be accepted. Media is binary WebP, radar tiles are PNG and short links return a 302 Location. For radar, use an advertised tileUrl from /weather/radar and substitute z/x/y within zoom 0–7.
 
+## GET /api/v1/me/feature-flags
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/me/feature-flags'
+```
+
+## GET /api/v1/devices/:id/feature-flags
+
+```sh
+curl -i -H "Authorization: Bearer $DEVICE_TOKEN" -X GET 'http://localhost:3001/api/v1/devices/ID/feature-flags'
+```
+
+## GET /api/v1/admin/feature-flags/evaluate
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/admin/feature-flags/evaluate?key=device.broadcasts&deviceId=DEVICE_ID'
+```
+
 ## GET /api/v1/me/admin-access
 
 ```sh

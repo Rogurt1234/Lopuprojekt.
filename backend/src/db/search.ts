@@ -70,6 +70,7 @@ class PostgresSearch implements ArticleSearchRepository {
   }
 }
 export async function searchArticles(input: SearchInput, userId?: string) {
+  await (await import('../services/flags/index.js')).assertUserFeature('data.news', userId);
   const repository: ArticleSearchRepository = config.DATABASE_URL.startsWith('file:')
     ? new SqliteSearch()
     : new PostgresSearch();

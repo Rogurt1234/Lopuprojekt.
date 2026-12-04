@@ -3,6 +3,7 @@ import { searchArticles, type SearchInput } from '../db/search.js';
 import { matchCatalog } from '../lib/fuzzy-search.js';
 import { getPreferences } from './preferences.js';
 import { singleFlight } from './cache.js';
+import { AppError } from '../lib/errors.js';
 type Language = 'et' | 'en' | 'ru';
 let cached: Awaited<ReturnType<typeof load>> | undefined,
   cachedAt = 0;
@@ -32,7 +33,24 @@ async function catalog() {
 }
 export async function groupedSearch(input: SearchInput & { language?: Language }, userId?: string) {
   const language = input.language ?? (userId ? (await getPreferences(userId)).language : 'et'),
-    [articles, data] = await Promise.all([searchArticles(input, userId), catalog()]);
+    [articles, data] = await Promise.all([
+      searchArticles(input, userId).catch((error: unknown) => {
+        if (
+          error instanceof AppError &&
+          ['FEATURE_DISABLED', 'FEATURE_FLAGS_UNAVAILABLE'].includes(error.code)
+        )
+          return {
+            items: [],
+            total: 0,
+            totalExact: true,
+            match: 'none' as const,
+            updatedAt: new Date().toISOString(),
+            stale: error.code === 'FEATURE_FLAGS_UNAVAILABLE',
+          };
+        throw error;
+      }),
+      catalog(),
+    ]);
   const countries = data.countries.map((country) => {
     const capital = data.cities.find(
       (city) =>

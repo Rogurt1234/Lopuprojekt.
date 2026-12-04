@@ -84,6 +84,8 @@ export async function provider<T>(
   parse: (value: unknown) => T,
   load: () => Promise<T>,
 ): Promise<SourceResult<T>> {
+  for (const key of (await import('../flags/sources.js')).sourceRuleKeys(id))
+    await (await import('../flags/index.js')).assertFeatureRule(key);
   if (!sourceConfigured(id)) {
     await recordSource(
       id,

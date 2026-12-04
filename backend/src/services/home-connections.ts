@@ -189,6 +189,11 @@ export async function queueHomeAction(
   deviceId?: string,
   inputHash?: string,
 ) {
+  await assertHomeRequestAllowed(
+    request,
+    userId,
+    deviceId ?? (row?.transport === 'agent' ? row.deviceId : null),
+  );
   const id = randomUUID(),
     key = userId + ':' + requestKey,
     hash = inputHash ?? createHash('sha256').update(JSON.stringify(request)).digest('hex'),
@@ -238,6 +243,7 @@ export async function queueHomeAction(
   );
 }
 async function connectHaUnlocked(userId: string, input: z.input<typeof haInputSchema>) {
+  await (await import('./flags/index.js')).assertUserFeature('integration.smart-home', userId);
   const body = haInputSchema.parse(input),
     existing = await ownHa(userId),
     url = await homeUrl(body.url, body.transport, 'homeassistant');
@@ -308,6 +314,7 @@ async function connectHaUnlocked(userId: string, input: z.input<typeof haInputSc
   return { integration: integrationDto(row), action: homeActionDto(action), ...homeMeta() };
 }
 async function connectShellyUnlocked(userId: string, input: z.input<typeof shellyInputSchema>) {
+  await (await import('./flags/index.js')).assertUserFeature('integration.smart-home', userId);
   const body = shellyInputSchema.parse(input);
   await bridge(userId, body.deviceId);
   const url = await homeUrl(body.url, 'agent', 'shelly'),
@@ -358,6 +365,10 @@ async function connectShellyUnlocked(userId: string, input: z.input<typeof shell
   return { integration: integrationDto(row), action: homeActionDto(action), ...homeMeta() };
 }
 export async function integrationEntities(row: HomeIntegration) {
+  await (await import('./flags/index.js')).assertFeatureRule('integration.smart-home');
+  await (
+    await import('./flags/index.js')
+  ).assertFeatureRule('integration.smart-home', { userId: row.userId });
   const fresh = integrationDto(row).connected,
     items = (
       await db.homeEntity.findMany({
@@ -374,6 +385,16 @@ export async function integrationEntities(row: HomeIntegration) {
     updatedAt: row.lastSuccessAt?.toISOString() ?? row.createdAt.toISOString(),
     stale: !fresh && items.length > 0,
   };
+}
+export async function assertHomeRequestAllowed(
+  request: HomeRequest,
+  userId: string,
+  deviceId?: string | null,
+) {
+  if (request.operation === 'switch' && request.on === false) return;
+  await (
+    await import('./flags/index.js')
+  ).assertFeatureRule('integration.smart-home', { userId, ...(deviceId ? { deviceId } : {}) });
 }
 
 async function connectLocked<T>(userId: string, work: () => Promise<T>) {

@@ -24,6 +24,7 @@ import { getPreferences } from './preferences.js';
 import type { PreferencesDocument } from '../api/preferences-types.js';
 import { publicationDate, mergePublication, SOURCE_TIMEZONES } from '../lib/publication-date.js';
 import { activeCurations, visibleArticleWhere } from './admin/curation.js';
+import { assertFeatureRule, assertUserFeature } from './flags/index.js';
 
 export const textOnly = (html: string) =>
   decodeHTML(sanitize(decodeHTML(html), { allowedTags: [], allowedAttributes: {} }))
@@ -317,6 +318,7 @@ export async function ingestFeed(source: NewsSource) {
   );
 }
 export async function refreshNews(sourceIds?: string[], force = false) {
+  await assertFeatureRule('data.news', {});
   const sources = await db.newsSource.findMany({
     where: { active: true, ...(sourceIds ? { id: { in: sourceIds } } : {}) },
   });
@@ -470,6 +472,7 @@ export async function getNews(
   } = {},
 ) {
   const sort = query.sort ?? 'top';
+  await assertUserFeature('data.news', userId);
   const curations = await activeCurations();
   if (query.category) query = { ...query, category: canonicalCategory(query.category) };
   const cursor = sort === 'latest' && query.cursor ? decodeCursor(query.cursor) : null;

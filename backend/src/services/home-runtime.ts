@@ -9,7 +9,13 @@ import { logger } from '../logger.js';
 import { homeCommandSchema, homeCommandResultSchema, homeResultSchema } from '../api/home-types.js';
 import { openIntegration } from './integration-crypto.js';
 import { homeRequestSchema, executePublicHome } from './home-provider.js';
-import { homeOrigin, homeMeta, integrationRequest, queueHomeAction } from './home-connections.js';
+import {
+  homeOrigin,
+  homeMeta,
+  integrationRequest,
+  queueHomeAction,
+  assertHomeRequestAllowed,
+} from './home-connections.js';
 import { haEntities, shellyEntities } from './home-entities.js';
 import { publishStream, publishDeviceStream } from './stream.js';
 import { recordOperationFailure } from '../lib/circuit.js';
@@ -19,9 +25,11 @@ const pending = ['queued', 'running'];
 export const decryptHomeAction = (row: HomeAction) =>
   homeRequestSchema.parse(openIntegration(row.request, `home-action:${row.userId}:${row.id}`));
 const safeCode = (error: unknown) =>
-  error instanceof AppError && /^HOME_[A-Z_]{1,55}$/.test(error.code)
-    ? error.code
-    : 'HOME_PROVIDER_UNAVAILABLE';
+  error instanceof AppError && error.code === 'FEATURE_DISABLED'
+    ? 'HOME_FEATURE_DISABLED'
+    : error instanceof AppError && /^HOME_[A-Z_]{1,55}$/.test(error.code)
+      ? error.code
+      : 'HOME_PROVIDER_UNAVAILABLE';
 
 async function claim(where: Prisma.HomeActionWhereInput, device?: Device) {
   const now = new Date(),
@@ -94,6 +102,7 @@ export async function claimHomeCommands(device: Device) {
       expiresAt: row.expiresAt.toISOString(),
       serverTime: new Date().toISOString(),
     });
+    await assertHomeRequestAllowed(command, device.ownerId, device.id);
     return { commands: [command], ...homeMeta() };
   } catch (error) {
     await finishHomeAction(row.id, row.claimToken!, null, safeCode(error));
@@ -374,20 +383,14 @@ export async function runHomeActions() {
     });
     if (!row) break;
     try {
+      const command = decryptHomeAction(row);
+      await assertHomeRequestAllowed(command, row.userId, row.deviceId);
       await finishHomeAction(
         row.id,
         row.claimToken!,
         config.MOCK_MODE
-          ? (await import('../mocks/v8-home.js')).executeMockHome(
-              decryptHomeAction(row),
-              row.integrationId ?? '',
-            )
-          : await executePublicHome(
-              decryptHomeAction(row),
-              row.integrationId!,
-              row.id,
-              row.expiresAt,
-            ),
+          ? (await import('../mocks/v8-home.js')).executeMockHome(command, row.integrationId ?? '')
+          : await executePublicHome(command, row.integrationId!, row.id, row.expiresAt),
       );
     } catch (error) {
       await finishHomeAction(row.id, row.claimToken!, null, safeCode(error)).catch((e) =>

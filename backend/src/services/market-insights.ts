@@ -164,6 +164,7 @@ async function nasdaqSummary(symbol: string) {
   });
 }
 async function finnhubFacts(symbol: string) {
+  await (await import('./flags/index.js')).assertFeatureRule('integration.finnhub');
   return cached(
     `v3:fundamentals:finnhub:${symbol}`,
     6 * 3600_000,
@@ -214,7 +215,10 @@ export async function legacyMarketProfile(symbol: string) {
   if (licensedMarketMode())
     throw new AppError(503, 'MARKET_PROVIDER_DISABLED', 'The legacy market adapter is disabled.');
   const instrument = await requireInstrument(symbol);
-  const result = await cached(`v3:profile:${symbol}`, 6 * 3600_000, profileData.parse, async () => {
+  const key = await (
+    await import('./flags/market-cache.js')
+  ).legacyMarketCacheKey(`v3:profile:${symbol}`);
+  const result = await cached(key, 6 * 3600_000, profileData.parse, async () => {
     const us = ['NASDAQ', 'NYSE'].includes(instrument.exchange) && instrument.kind === 'stock',
       secondary = secondarySymbols[symbol],
       listed = us || Boolean(secondary),

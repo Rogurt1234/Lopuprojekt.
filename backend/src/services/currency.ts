@@ -22,6 +22,7 @@ export const currencyDataSchema = z.object({
   rates: z.array(z.object({ code: z.string(), rate: z.number(), changePct: z.number() })),
 });
 export async function getCurrency() {
+  await (await import('./flags/index.js')).assertFeatureRule('data.currency');
   const result = await cached(
     'currency:EUR',
     6 * 60 * 60_000,

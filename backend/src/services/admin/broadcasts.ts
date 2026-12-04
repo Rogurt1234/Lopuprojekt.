@@ -106,6 +106,7 @@ export async function cancelBroadcast(actorId: string, id: string, auditId?: str
   );
 }
 export async function deviceBroadcasts(deviceId: string, generation: number) {
+  await (await import('../flags/index.js')).assertFeatureRule('device.broadcasts', { deviceId });
   const device = await db.device.findFirst({
     where: { id: deviceId, generation, ownerId: { not: null }, owner: { disabledAt: null } },
     select: { id: true },
@@ -126,6 +127,11 @@ export async function broadcastStillVisible(
   deviceId: string,
   generation: number,
 ) {
+  if (
+    !(await (await import('../flags/index.js')).evaluateFeature('device.broadcasts', { deviceId }))
+      .decision.enabled
+  )
+    return false;
   return Boolean(
     await db.adminBroadcastRecipient.findFirst({
       where: {
@@ -158,7 +164,12 @@ export function deliverBroadcasts() {
       if (
         row.device.ownerId &&
         !row.device.owner?.disabledAt &&
-        row.device.generation === row.generation
+        row.device.generation === row.generation &&
+        (
+          await (
+            await import('../flags/index.js')
+          ).evaluateFeature('device.broadcasts', { deviceId: row.deviceId })
+        ).decision.available
       ) {
         await publishDeviceStream(
           'device.broadcast',

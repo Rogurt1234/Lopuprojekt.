@@ -43,6 +43,7 @@ model User {
   logConsents DeviceLogConsent[]
   requestedLogs DeviceLogRequest[]
   adminJobRequests AdminJobRequest[]
+  organizationMemberships OrganizationMember[]
   onboardingStatus String @default("pending")
   onboardingCompletedAt DateTime?
   onboardingSkippedAt DateTime?
@@ -753,6 +754,7 @@ model Device {
   feedbackReports FeedbackReport[]
   logConsents DeviceLogConsent[]
   logRequests DeviceLogRequest[]
+  organizationAssignment OrganizationDevice?
   @@index([ownerId])
   @@index([lastSeenAt,id])
 }
@@ -1009,6 +1011,39 @@ model JobRun {
   @@index([startedAt])
   @@index([status,finishedAt])
   @@index([name,startedAt])
+}
+
+model Organization {
+  id String @id @default(cuid())
+  name String
+  active Boolean @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  members OrganizationMember[]
+  devices OrganizationDevice[]
+}
+
+model OrganizationMember {
+  organizationId String
+  userId String
+  role String @default("editor")
+  active Boolean @default(true)
+  verifiedAt DateTime?
+  createdAt DateTime @default(now())
+  organization Organization @relation(fields:[organizationId],references:[id],onDelete:Cascade)
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  @@id([organizationId,userId])
+  @@index([userId,active])
+}
+
+model OrganizationDevice {
+  deviceId String @id
+  organizationId String
+  generation Int
+  assignedAt DateTime @default(now())
+  device Device @relation(fields:[deviceId],references:[id],onDelete:Cascade)
+  organization Organization @relation(fields:[organizationId],references:[id],onDelete:Cascade)
+  @@index([organizationId])
 }
 
 model AdministrationLock {

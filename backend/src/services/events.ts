@@ -88,6 +88,7 @@ export function breakingWinners(
   );
 }
 export async function eventById(id: string, userId?: string, language: PlaceLanguage = 'en') {
+  await (await import('./flags/index.js')).assertUserFeature('data.news', userId);
   const alias = await db.storyMerge.findUnique({ where: { id } });
   const event = await db.worldEvent.findFirst({
     where: { id: alias?.canonicalId ?? id, ...visibleEventWhere() },
@@ -128,6 +129,7 @@ export async function eventById(id: string, userId?: string, language: PlaceLang
   });
 }
 export async function synchronizeEvents(options: { emit?: boolean; backfill?: boolean } = {}) {
+  await (await import('./flags/index.js')).assertFeatureRule('data.news', {});
   return singleFlight('events:synchronize', async () => {
     const now = Date.now(),
       cutoff = new Date(now - 48 * 3600_000);

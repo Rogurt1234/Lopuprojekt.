@@ -1,6 +1,6 @@
 {
   "openapi": "3.1.0",
-  "info": { "title": "Hommik API", "version": "11.0.0" },
+  "info": { "title": "Hommik API", "version": "12.0.0" },
   "servers": [{ "url": "/" }],
   "components": {
     "schemas": {
@@ -26,6 +26,436 @@
     }
   },
   "paths": {
+    "/api/v1/me/feature-flags": {
+      "get": {
+        "summary": "GET /me/feature-flags",
+        "tags": ["me"],
+        "parameters": [],
+        "security": [{ "cookieSession": [] }],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "flags": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "key": { "type": "string", "pattern": "^[a-z][a-z0-9.-]{0,80}$" },
+                          "enabled": { "type": "boolean" },
+                          "available": { "type": "boolean" },
+                          "reason": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "enum": [
+                                  "FEATURE_DISABLED",
+                                  "ROLLOUT_EXCLUDED",
+                                  "CONFIGURATION_REQUIRED",
+                                  "LICENSE_REQUIRED",
+                                  "UNKNOWN_FEATURE",
+                                  "FLAGS_UNAVAILABLE",
+                                  "ACCOUNT_DISABLED"
+                                ]
+                              },
+                              { "type": "null" }
+                            ]
+                          },
+                          "matchedScope": {
+                            "anyOf": [
+                              { "type": "string", "enum": ["global", "org", "user", "device"] },
+                              { "type": "null" }
+                            ]
+                          },
+                          "revision": {
+                            "anyOf": [
+                              { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+                              { "type": "null" }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "key",
+                          "enabled",
+                          "available",
+                          "reason",
+                          "matchedScope",
+                          "revision"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "environment": { "type": "string" },
+                    "updatedAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                    },
+                    "stale": { "type": "boolean" }
+                  },
+                  "required": ["flags", "environment", "updatedAt", "stale"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation error",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "413": {
+            "description": "Request body too large",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "500": {
+            "description": "Internal error",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "503": {
+            "description": "Upstream unavailable",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/devices/{id}/feature-flags": {
+      "get": {
+        "summary": "GET /devices/:id/feature-flags",
+        "tags": ["devices"],
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "security": [{ "deviceToken": [] }],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "flags": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "key": { "type": "string", "pattern": "^[a-z][a-z0-9.-]{0,80}$" },
+                          "enabled": { "type": "boolean" },
+                          "available": { "type": "boolean" },
+                          "reason": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "enum": [
+                                  "FEATURE_DISABLED",
+                                  "ROLLOUT_EXCLUDED",
+                                  "CONFIGURATION_REQUIRED",
+                                  "LICENSE_REQUIRED",
+                                  "UNKNOWN_FEATURE",
+                                  "FLAGS_UNAVAILABLE",
+                                  "ACCOUNT_DISABLED"
+                                ]
+                              },
+                              { "type": "null" }
+                            ]
+                          },
+                          "matchedScope": {
+                            "anyOf": [
+                              { "type": "string", "enum": ["global", "org", "user", "device"] },
+                              { "type": "null" }
+                            ]
+                          },
+                          "revision": {
+                            "anyOf": [
+                              { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+                              { "type": "null" }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "key",
+                          "enabled",
+                          "available",
+                          "reason",
+                          "matchedScope",
+                          "revision"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "environment": { "type": "string" },
+                    "updatedAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                    },
+                    "stale": { "type": "boolean" }
+                  },
+                  "required": ["flags", "environment", "updatedAt", "stale"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation error",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "413": {
+            "description": "Request body too large",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "500": {
+            "description": "Internal error",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "503": {
+            "description": "Upstream unavailable",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/feature-flags/evaluate": {
+      "get": {
+        "summary": "GET /admin/feature-flags/evaluate",
+        "tags": ["admin"],
+        "parameters": [
+          {
+            "name": "key",
+            "in": "query",
+            "required": true,
+            "schema": { "type": "string", "pattern": "^[a-z][a-z0-9.-]{0,80}$" }
+          },
+          {
+            "name": "userId",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,100}$" }
+          },
+          {
+            "name": "deviceId",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,100}$" }
+          },
+          {
+            "name": "orgId",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,100}$" }
+          }
+        ],
+        "security": [{ "cookieSession": [] }],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "decision": {
+                      "type": "object",
+                      "properties": {
+                        "key": { "type": "string", "pattern": "^[a-z][a-z0-9.-]{0,80}$" },
+                        "enabled": { "type": "boolean" },
+                        "available": { "type": "boolean" },
+                        "reason": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "enum": [
+                                "FEATURE_DISABLED",
+                                "ROLLOUT_EXCLUDED",
+                                "CONFIGURATION_REQUIRED",
+                                "LICENSE_REQUIRED",
+                                "UNKNOWN_FEATURE",
+                                "FLAGS_UNAVAILABLE",
+                                "ACCOUNT_DISABLED"
+                              ]
+                            },
+                            { "type": "null" }
+                          ]
+                        },
+                        "matchedScope": {
+                          "anyOf": [
+                            { "type": "string", "enum": ["global", "org", "user", "device"] },
+                            { "type": "null" }
+                          ]
+                        },
+                        "revision": {
+                          "anyOf": [
+                            { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+                            { "type": "null" }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "key",
+                        "enabled",
+                        "available",
+                        "reason",
+                        "matchedScope",
+                        "revision"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "environment": { "type": "string" },
+                    "updatedAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                    },
+                    "stale": { "type": "boolean" }
+                  },
+                  "required": ["decision", "environment", "updatedAt", "stale"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation error",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "413": {
+            "description": "Request body too large",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "500": {
+            "description": "Internal error",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "503": {
+            "description": "Upstream unavailable",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          }
+        },
+        "description": "Requires an administrator session."
+      }
+    },
     "/api/v1/me/admin-access": {
       "get": {
         "summary": "GET /me/admin-access",
@@ -31059,7 +31489,9 @@
                                     "LICENSE_REQUIRED",
                                     "NOT_FETCHED",
                                     "UPSTREAM_FAILED",
-                                    "SOURCE_NOT_SELECTED"
+                                    "SOURCE_NOT_SELECTED",
+                                    "FEATURE_DISABLED",
+                                    "FEATURE_FLAGS_UNAVAILABLE"
                                   ]
                                 },
                                 "message_et": { "type": "string" },
@@ -31329,10 +31761,10 @@
                     "additionalData": {
                       "type": "object",
                       "properties": {
-                        "schemaVersion": { "type": "number", "const": 11 },
+                        "schemaVersion": { "type": "number", "const": 12 },
                         "records": {
-                          "minItems": 47,
-                          "maxItems": 47,
+                          "minItems": 49,
+                          "maxItems": 49,
                           "type": "array",
                           "items": {
                             "type": "object",
@@ -31386,7 +31818,9 @@
                                   "feedback",
                                   "diagnosticConsents",
                                   "diagnosticRequests",
-                                  "adminJobRequests"
+                                  "adminJobRequests",
+                                  "organizationMemberships",
+                                  "organizationDevices"
                                 ]
                               },
                               "items": { "type": "array", "items": {} }
@@ -33944,7 +34378,9 @@
                                     "LICENSE_REQUIRED",
                                     "NOT_FETCHED",
                                     "UPSTREAM_FAILED",
-                                    "SOURCE_NOT_SELECTED"
+                                    "SOURCE_NOT_SELECTED",
+                                    "FEATURE_DISABLED",
+                                    "FEATURE_FLAGS_UNAVAILABLE"
                                   ]
                                 },
                                 "message_et": { "type": "string" },
@@ -34451,7 +34887,9 @@
                               "LICENSE_REQUIRED",
                               "NOT_FETCHED",
                               "UPSTREAM_FAILED",
-                              "SOURCE_NOT_SELECTED"
+                              "SOURCE_NOT_SELECTED",
+                              "FEATURE_DISABLED",
+                              "FEATURE_FLAGS_UNAVAILABLE"
                             ]
                           },
                           "message_et": { "type": "string" },
@@ -36202,7 +36640,9 @@
                                   "LICENSE_REQUIRED",
                                   "NOT_FETCHED",
                                   "UPSTREAM_FAILED",
-                                  "SOURCE_NOT_SELECTED"
+                                  "SOURCE_NOT_SELECTED",
+                                  "FEATURE_DISABLED",
+                                  "FEATURE_FLAGS_UNAVAILABLE"
                                 ]
                               },
                               "message_et": { "type": "string" },

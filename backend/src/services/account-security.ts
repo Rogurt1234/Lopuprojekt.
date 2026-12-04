@@ -60,10 +60,14 @@ export async function issueAccountToken(userId: string, kind: 'verify' | 'reset'
     link = new URL(kind === 'verify' ? '/kinnita-email' : '/taasta-parool', config.PUBLIC_APP_URL);
   link.searchParams.set('token', token);
   if (config.SMTP_HOST)
-    await sendEmail(
-      user.email,
-      kind === 'verify' ? 'Hommik: kinnita e-post' : 'Hommik: parooli taastamine',
-      link.href,
+    await (
+      await import('./flags/index.js')
+    ).withFeatureSubject({ userId }, () =>
+      sendEmail(
+        user.email,
+        kind === 'verify' ? 'Hommik: kinnita e-post' : 'Hommik: parooli taastamine',
+        link.href,
+      ),
     );
   return token;
 }

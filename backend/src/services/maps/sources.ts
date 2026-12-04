@@ -3,6 +3,9 @@ import { databaseWrite } from '../../db/write.js';
 import { config } from '../../config.js';
 import { marketEntitlementError } from '../market-policy.js';
 import { dailyDefinitions } from '../daily/definitions.js';
+import { effectiveFeatures } from '../flags/index.js';
+import { sourceFlagBlock } from '../flags/sources.js';
+import type { FeatureSubject } from '../../api/feature-types.js';
 export const definitions = [
   ...dailyDefinitions,
   [
@@ -242,27 +245,31 @@ export async function recordSource(id: SourceId, success: boolean, error: string
     }),
   );
 }
-export async function sourceHealth() {
+export async function sourceHealth(subject?: FeatureSubject) {
+  const decisions = new Map((await effectiveFeatures(subject)).flags.map((row) => [row.key, row]));
   const states = await db.dataSourceState.findMany(),
     byId = new Map(states.map((row) => [row.id, row]));
   return definitions.map(([id, name, attribution, licenseUrl]) => {
     const row = byId.get(id);
+    const blocked = sourceFlagBlock(id, decisions);
     return {
       id,
       name,
       attribution,
       licenseUrl,
       configured: sourceConfigured(id),
-      available: sourceConfigured(id) && Boolean(row?.available),
+      available: !blocked && sourceConfigured(id) && Boolean(row?.available),
       lastAttemptAt: row?.lastAttemptAt?.toISOString() ?? null,
       lastSuccessAt: row?.lastSuccessAt?.toISOString() ?? null,
-      lastError: sourceConfigured(id)
-        ? (row?.lastError ?? null)
-        : id === 'opensky'
-          ? 'LICENSE_REQUIRED'
-          : id === 'polymarket'
-            ? 'SOURCE_NOT_SELECTED'
-            : 'KEY_NOT_CONFIGURED',
+      lastError:
+        blocked ??
+        (sourceConfigured(id)
+          ? (row?.lastError ?? null)
+          : id === 'opensky'
+            ? 'LICENSE_REQUIRED'
+            : id === 'polymarket'
+              ? 'SOURCE_NOT_SELECTED'
+              : 'KEY_NOT_CONFIGURED'),
     };
   });
 }

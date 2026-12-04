@@ -244,3 +244,39 @@ test("local replay checks broadcasts online and filters cancellation, expiry and
     await temp.cleanup();
   }
 });
+test("an intentional feature disable stays online and cannot fall back to a cached private response", async () => {
+  const temp = await temporary();
+  try {
+    const state = await StateStore.open(path.join(temp.dir, "state.json"));
+    await state.update({
+      deviceId: "display",
+      deviceToken: "b".repeat(64),
+      paired: true,
+      generation: 1,
+      ownerLeaseExpiresAt: new Date(Date.now() + 60000).toISOString(),
+    });
+    const backend = new Backend(config(temp.dir), state, {
+      fetcher: async () =>
+        new Response(
+          JSON.stringify({
+            error: { code: "FEATURE_DISABLED", message: "Disabled" },
+          }),
+          { status: 503, headers: { "Content-Type": "application/json" } },
+        ),
+    });
+    await backend.cache.put(
+      "/api/v1/devices/display/feed",
+      { private: "old scenes" },
+      {},
+      new Date().toISOString(),
+    );
+    const result = await backend.request("/api/v1/devices/display/feed");
+    assert.equal(result.status, 503);
+    assert.equal(result.offline, false);
+    assert.equal(backend.online, true);
+    assert.equal(state.value.paired, true);
+    assert.equal(result.body.error.code, "FEATURE_DISABLED");
+  } finally {
+    await temp.cleanup();
+  }
+});

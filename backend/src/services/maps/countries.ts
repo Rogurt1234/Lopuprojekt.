@@ -199,6 +199,7 @@ export function countryFx() {
   );
 }
 export async function countryPage(iso: string, userId?: string, requestedLanguage?: PlaceLanguage) {
+  await (await import('../flags/index.js')).assertUserFeature('data.countries', userId);
   const country = await requireCountry(iso),
     extra = extras.find((item) => item.iso2 === country.iso2)!,
     now = new Date().toISOString(),

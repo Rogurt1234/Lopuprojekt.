@@ -33,6 +33,7 @@ const datasets = [
   },
 ];
 export async function macro(region: 'ee' | 'eu') {
+  await (await import('../flags/index.js')).assertFeatureRule('data.signals');
   const geo = region === 'ee' ? ('EE' as const) : ('EU27_2020' as const);
   const indicators = await Promise.all(
     datasets.map(async (definition) => {

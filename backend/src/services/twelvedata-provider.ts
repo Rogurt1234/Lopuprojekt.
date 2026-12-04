@@ -175,6 +175,7 @@ async function boundedCache<T>(
   schema: z.ZodType<T>,
   load: () => Promise<T>,
 ) {
+  await (await import('./flags/index.js')).assertFeatureRule('integration.twelve-data');
   const key = licensedCacheKey(kind, suffix),
     cutoff = new Date(Date.now() - config.TWELVE_DATA_RETENTION_DAYS * 86400000);
   await databaseWrite(() => db.apiCache.deleteMany({ where: { key, fetchedAt: { lt: cutoff } } }));

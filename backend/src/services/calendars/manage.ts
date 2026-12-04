@@ -94,6 +94,7 @@ export async function calendarChanged(row: CalendarConnection, previous?: Calend
     );
 }
 export async function connectIcs(userId: string, input: z.input<typeof calendarIcsInput>) {
+  await (await import('../flags/index.js')).assertFeatureRule('integration.ics', { userId });
   const { url: raw, ...settings } = calendarIcsInput.parse(input);
   if (!calendarProviderAvailable('ics'))
     throw new AppError(503, 'ENCRYPTION_NOT_CONFIGURED', 'Configure integration encryption first.');

@@ -7,6 +7,7 @@ import { marketObservation } from './market-candles.js';
 import { publishPriceTick, trimStream } from './stream.js';
 import { withCircuit, circuitStatus } from '../lib/circuit.js';
 import { licensedMarketMode } from './market-policy.js';
+import { evaluateFeature } from './flags/index.js';
 const tradeMessage = z.object({
   type: z.literal('trade'),
   data: z
@@ -28,6 +29,8 @@ export class LiveMarketService {
   private reconnect: ReturnType<typeof setTimeout> | undefined;
   private poller: ReturnType<typeof setInterval> | undefined;
   private heartbeat: ReturnType<typeof setInterval> | undefined;
+  private flagTimer: ReturnType<typeof setInterval> | undefined;
+  private socketAllowed = false;
   private backoff = 1000;
   private alive = true;
   private polling = false;
@@ -63,7 +66,18 @@ export class LiveMarketService {
     }
   }
   private connect() {
-    if (this.stopped || licensedMarketMode() || !config.FINNHUB_KEY || !config.FINNHUB_WS_ENABLED)
+    if (
+      this.stopped ||
+      !this.socketAllowed ||
+      licensedMarketMode() ||
+      !config.FINNHUB_KEY ||
+      !config.FINNHUB_WS_ENABLED
+    )
+      return;
+    if (
+      this.socket &&
+      (this.socket.readyState === WebSocket.CONNECTING || this.socket.readyState === WebSocket.OPEN)
+    )
       return;
     const circuit = circuitStatus().find((s) => s.provider === 'ws.finnhub.io');
     if (circuit?.retryAt && Date.parse(circuit.retryAt) > Date.now()) {
@@ -85,6 +99,7 @@ export class LiveMarketService {
       this.alive = true;
     });
     socket.on('message', (raw) => {
+      if (!this.socketAllowed || socket !== this.socket) return;
       const bytes = Array.isArray(raw)
         ? Buffer.concat(raw)
         : Buffer.isBuffer(raw)
@@ -125,6 +140,10 @@ export class LiveMarketService {
       }
     });
     socket.on('error', () => {
+      if (!this.socketAllowed || this.stopped) {
+        socket.terminate();
+        return;
+      }
       void withCircuit('https://ws.finnhub.io', async () => {
         throw new Error('WEBSOCKET_UNAVAILABLE');
       }).catch(() => undefined);
@@ -141,6 +160,7 @@ export class LiveMarketService {
   }
   async poll() {
     if (this.polling || this.stopped || !this.started) return;
+    if (!(await evaluateFeature('data.markets', {})).decision.enabled) return;
     this.polling = true;
     try {
       const rows = [...this.symbols.values()].filter(
@@ -163,7 +183,7 @@ export class LiveMarketService {
     }
   }
   async start(options: { poll?: boolean } = {}) {
-    if (config.MOCK_MODE) return;
+    if (config.MOCK_MODE || this.started) return;
     this.stopped = false;
     this.started = true;
     const instruments = await db.instrument.findMany({
@@ -171,7 +191,11 @@ export class LiveMarketService {
       take: config.FINNHUB_WS_MAX_SYMBOLS,
     });
     await this.addSymbols(instruments.map((row) => row.symbol));
-    this.connect();
+    await this.refreshFeatureRules();
+    this.flagTimer = setInterval(() => {
+      void this.refreshFeatureRules().catch(() => this.socket?.terminate());
+    }, 5000);
+    this.flagTimer.unref();
     if (options.poll !== false) {
       this.poller = setInterval(() => {
         void this.poll();
@@ -199,8 +223,21 @@ export class LiveMarketService {
     if (this.reconnect) clearTimeout(this.reconnect);
     if (this.poller) clearInterval(this.poller);
     if (this.heartbeat) clearInterval(this.heartbeat);
+    if (this.flagTimer) clearInterval(this.flagTimer);
+    this.socketAllowed = false;
     this.socket?.terminate();
     this.subscribed.clear();
+  }
+  private async refreshFeatureRules() {
+    if (this.stopped || !this.started) return;
+    const decisions = await Promise.all(
+      ['data.markets', 'integration.finnhub'].map((key) => evaluateFeature(key, {})),
+    );
+    this.socketAllowed = decisions.every((row) => row.decision.enabled);
+    if (!this.socketAllowed) {
+      if (this.reconnect) clearTimeout(this.reconnect);
+      this.socket?.terminate();
+    } else this.connect();
   }
 }
 export const liveMarkets = new LiveMarketService();

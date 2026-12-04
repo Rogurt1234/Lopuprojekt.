@@ -1,5 +1,9 @@
 # Security review and operations
 
+## V12 feature decisions
+
+Feature rules use only authenticated user/device identities and verified active organisation membership with a current-generation assignment. Caller-supplied org/device IDs grant no access. Global OFF overrides narrower ON rules; flag reads never disclose credentials. The20s decision cache has a bounded database refresh and fails closed after expiry. Direct provider, job and cached service paths check rules before returning data. SSE filters each viewer independently of the publisher's asynchronous context. Existing authentication, entitlement and commercial-display licensing checks remain required. Bounded safety OFF and command acknowledgements remain possible when the smart-home flag is disabled.
+
 ## V11 administration
 
 All `/admin/*` paths enforce an enabled verified administrator before contract validation and persist a sanitized audit attempt. Successful local mutations record their audit result in the same transaction. Reads are audited too. Finalization records the actual HTTP result; an interrupted request can remain unfinished. Administrative responses have no shared-cache fallback for permissions. Account disable is serialized with session creation and competing disables on SQLite and PostgreSQL; it revokes sessions and closes private streams. Password-based account erasure remains available and does not silently remove other accounts' global configuration.

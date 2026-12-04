@@ -106,6 +106,7 @@ export async function collectForecastData(
   options: { from?: Date; to?: Date; kinds?: CollectionKind[]; force?: boolean } = {},
 ) {
   if (config.MOCK_MODE) throw new Error('Backfill cannot ingest external data in mock mode.');
+  await (await import('../flags/index.js')).assertFeatureRule('integration.forecast', {});
   await initializeForecastSources();
   const from = options.from ?? new Date(config.FORECAST_BACKFILL_START + 'T00:00:00Z'),
     to = options.to ?? DateTime.utc().startOf('day').toJSDate();
@@ -133,6 +134,15 @@ export async function collectForecastData(
     skipped = 0;
   try {
     for (const kind of options.kinds ?? collectionKinds) {
+      if (
+        (kind === 'entsoe' || kind === 'fingrid') &&
+        !(await (await import('../flags/index.js')).evaluateFeature('integration.' + kind, {}))
+          .decision.enabled
+      ) {
+        await recordForecastSource(kind, false, 'FEATURE_DISABLED');
+        skipped++;
+        continue;
+      }
       if ((kind === 'entsoe' || kind === 'fingrid') && !forecastSourceConfigured(kind)) {
         skipped++;
         continue;

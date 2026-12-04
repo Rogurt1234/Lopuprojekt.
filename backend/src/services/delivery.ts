@@ -29,6 +29,12 @@ export async function deliverNotification(notification: {
       await (await import('./notification-email.js')).queueNotificationEmail(notification.id);
   }
   if (!pushEnabled()) return;
+  if (
+    !(await (
+      await import('./flags/index.js')
+    ).featureEnabled('integration.web-push', { userId: notification.userId }))
+  )
+    return;
   const preferences = await (await import('./preferences.js')).getPreferences(notification.userId),
     time = DateTime.now().setZone(preferences.location.timezone).toFormat('HH:mm'),
     quiet = preferences.notifications.quietHours;
@@ -101,8 +107,20 @@ export async function deliverNotification(notification: {
       }
     }
 }
-export async function sendEmail(to: string, subject: string, text: string, messageId?: string) {
+export async function sendEmail(
+  to: string,
+  subject: string,
+  text: string,
+  messageId?: string,
+  userId?: string,
+) {
   if (!config.SMTP_HOST || !config.SMTP_FROM || config.MOCK_MODE) return false;
+  if (
+    !(await (
+      await import('./flags/index.js')
+    ).featureEnabled('integration.email', userId ? { userId } : undefined))
+  )
+    return false;
   const transport = nodemailer.createTransport({
     host: config.SMTP_HOST,
     port: config.SMTP_PORT,

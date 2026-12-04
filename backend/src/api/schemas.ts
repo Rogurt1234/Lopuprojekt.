@@ -2,6 +2,7 @@ import { createContractMiddleware } from './contract.js';
 import { sectionSchema } from './availability.js';
 import { basemapEndpoints } from './basemap.js';
 import { adminEndpoints } from './v11-admin.js';
+import { effectiveFlagEndpoints } from './v12-flags.js';
 import { createOpenApiDocument } from './openapi.js';
 import { articleSchema } from './article.js';
 import { v3Endpoints, eventSchema } from './v3-schemas.js';
@@ -261,6 +262,7 @@ const empty = object({}),
   limit = z.coerce.number().int().min(1).max(100).optional(),
   day = z.enum(['today', 'tomorrow']).optional();
 export const endpoints: Endpoint[] = [
+  ...effectiveFlagEndpoints,
   ...adminEndpoints,
   ...basemapEndpoints,
   ...dailyEndpoints,

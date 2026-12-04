@@ -15,6 +15,7 @@ import {
 import { deepMerge } from './preferences.js';
 import { publishDeviceStream, closeDeviceStreams } from './stream.js';
 import { invalidateDeviceFeeds } from './device-feed-updates.js';
+import { invalidateFeatureRules } from './flags/index.js';
 export function deviceDto(row: Device) {
   return deviceSchema.parse({
     id: row.id,
@@ -102,6 +103,7 @@ export async function pairDevice(code: string, userId: string) {
       return tx.device.findUniqueOrThrow({ where: { id: c.deviceId } });
     }),
   );
+  invalidateFeatureRules();
   await publishDeviceStream(
     'device.paired',
     {
@@ -148,9 +150,11 @@ export async function unpairDevice(id: string, ownerId?: string) {
         data: { reporterDeviceId: null },
       });
       await tx.featureFlag.deleteMany({ where: { scopeType: 'device', scopeId: id } });
+      await tx.organizationDevice.deleteMany({ where: { deviceId: id } });
       return row;
     }),
   );
+  invalidateFeatureRules();
   await publishDeviceStream(
     'device.unpaired',
     { deviceId: id, generation: d.generation, paired: false, updatedAt: new Date().toISOString() },

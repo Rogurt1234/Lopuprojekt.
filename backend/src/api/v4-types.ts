@@ -71,6 +71,8 @@ export const layerUnavailableReasonSchema = strict({
     'NOT_FETCHED',
     'UPSTREAM_FAILED',
     'SOURCE_NOT_SELECTED',
+    'FEATURE_DISABLED',
+    'FEATURE_FLAGS_UNAVAILABLE',
   ]),
   message_et: z.string(),
   message_en: z.string(),

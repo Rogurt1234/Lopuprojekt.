@@ -115,7 +115,8 @@ async function runMonitoredJob<T>(
         db.jobRun.update({
           where: { id: row!.id },
           data: {
-            status: 'failed',
+            status:
+              error instanceof AppError && error.code === 'FEATURE_DISABLED' ? 'skipped' : 'failed',
             finishedAt: new Date(),
             error: error instanceof AppError ? error.code : 'JOB_FAILED',
           },

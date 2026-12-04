@@ -33,8 +33,29 @@ import {
   submitDeviceLogs,
 } from '../services/admin/diagnostics.js';
 import { metadata } from '../services/admin/common.js';
+import { evaluateFeature, effectiveFeatures } from '../services/flags/index.js';
+import { featureKeySchema } from '../api/feature-types.js';
 
 export const adminRouter = Router();
+adminRouter.get('/me/feature-flags', requireUser, async (req, res) => {
+  res.json(await effectiveFeatures({ userId: req.user!.id }));
+});
+adminRouter.get('/devices/:id/feature-flags', requireDevice, async (req, res) => {
+  await ownedDevice(req, String(req.params.id));
+  res.json(await effectiveFeatures({ deviceId: req.device!.id }));
+});
+adminRouter.get('/admin/feature-flags/evaluate', async (req, res) => {
+  const { key, ...subject } = z
+    .object({
+      key: featureKeySchema,
+      userId: resourceId.optional(),
+      deviceId: resourceId.optional(),
+      orgId: resourceId.optional(),
+    })
+    .strict()
+    .parse(req.query);
+  res.json(await evaluateFeature(key, subject));
+});
 for (const name of ['id', 'storyId', 'consentId', 'requestId', 'name'])
   adminRouter.param(name, (_req, _res, next, value: string) => {
     resourceId.parse(value);

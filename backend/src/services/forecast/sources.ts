@@ -142,6 +142,9 @@ export async function forecastFetch(
   headers: Record<string, string> = {},
 ) {
   if (config.MOCK_MODE) throw new Error('Forecast upstream requests are forbidden in mock mode.');
+  await (await import('../flags/index.js')).assertFeatureRule('integration.forecast');
+  if (id === 'entsoe' || id === 'fingrid')
+    await (await import('../flags/index.js')).assertFeatureRule('integration.' + id);
   if (!forecastSourceConfigured(id)) throw new Error('FORECAST_SOURCE_NOT_CONFIGURED');
   for (let attempt = 0; attempt < 2; attempt++) {
     try {

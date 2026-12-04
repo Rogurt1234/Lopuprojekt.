@@ -47,6 +47,7 @@ export function flows() {
   );
 }
 export async function interconnectors() {
+  await (await import('../flags/index.js')).assertFeatureRule('data.electricity');
   const query = recentQuery(),
     [flow, fi, lv] = await Promise.all([
       flows(),
@@ -136,6 +137,7 @@ export async function interconnectors() {
   };
 }
 export async function grid() {
+  await (await import('../flags/index.js')).assertFeatureRule('data.electricity');
   const query = recentQuery(),
     [system, flow] = await Promise.all([
       provider('elering', 'baltic:system', 300_000, systemSchema.parse, () =>

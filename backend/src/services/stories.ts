@@ -19,6 +19,7 @@ export { tfidfVectors, cosineSimilarity } from '../lib/story-matching.js';
 import { clusterStories } from './story-clusters.js';
 export { clusterStories };
 export async function getStories(limit = 20, region?: string, userId?: string) {
+  await (await import('./flags/index.js')).assertUserFeature('data.news', userId);
   await clusterStories();
   const audience = userId ? await newsAudience(userId) : null;
   const rows = await db.story.findMany({

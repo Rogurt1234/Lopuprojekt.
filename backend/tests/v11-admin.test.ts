@@ -514,7 +514,7 @@ it('pins without bypassing diversity, keeps latest chronological, and hides hist
 });
 it('exports new private record families once, expires consent contents, and clears diagnostic authority on unpair', async () => {
   const data = await additionalAccountData(ownerId);
-  expect(data.schemaVersion).toBe(11);
+  expect(data.schemaVersion).toBe(12);
   expect(new Set(data.records.map((row) => row.kind)).size).toBe(data.records.length);
   expect(data.records.find((row) => row.kind === 'feedback')?.items).toHaveLength(1);
   await privacyRetention(new Date(Date.now() + 86400000));

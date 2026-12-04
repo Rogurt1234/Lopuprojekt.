@@ -12,6 +12,7 @@ export async function forecastService<T>(
   parse: (value: unknown) => T,
   body?: object,
 ): Promise<T> {
+  await (await import('../flags/index.js')).assertFeatureRule('integration.forecast');
   if (config.MOCK_MODE || !forecastServiceConfigured())
     throw new AppError(
       503,

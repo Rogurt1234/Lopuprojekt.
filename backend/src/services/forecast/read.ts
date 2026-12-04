@@ -26,6 +26,7 @@ export async function getElectricityForecast(
   guest?: EnergySettings,
 ) {
   const { start, end } = forecastRange(days);
+  await (await import('../flags/index.js')).assertUserFeature('integration.forecast', userId);
   let officialStale = false;
   if (refreshOfficial)
     try {

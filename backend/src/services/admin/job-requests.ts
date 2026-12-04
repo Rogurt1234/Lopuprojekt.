@@ -149,7 +149,10 @@ export function drainAdminJobRequests() {
         );
         await finish(ran ? 'success' : 'skipped', ran ? null : 'LEASE_HELD');
       } catch (error) {
-        await finish('failed', error instanceof AppError ? error.code : 'JOB_FAILED');
+        await finish(
+          error instanceof AppError && error.code === 'FEATURE_DISABLED' ? 'skipped' : 'failed',
+          error instanceof AppError ? error.code : 'JOB_FAILED',
+        );
         logger.error(
           { err: error, requestId: row.id, job: row.name },
           'Manually requested ingestion failed',

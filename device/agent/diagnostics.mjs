@@ -62,9 +62,18 @@ export class Diagnostics {
   }
   poll() {
     if (this.running) return this.running;
-    this.running = this.collect().finally(() => {
-      this.running = null;
-    });
+    this.running = this.collect()
+      .catch((error) => {
+        if (
+          !["FEATURE_DISABLED", "FEATURE_FLAGS_UNAVAILABLE"].includes(
+            error.code,
+          )
+        )
+          throw error;
+      })
+      .finally(() => {
+        this.running = null;
+      });
     return this.running;
   }
   async collect() {

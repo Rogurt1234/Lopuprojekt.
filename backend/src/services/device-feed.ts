@@ -1,4 +1,4 @@
-import { randomUUID, randomBytes } from 'node:crypto';
+import { randomUUID, randomBytes, createHash } from 'node:crypto';
 import { setTimeout as delay } from 'node:timers/promises';
 import type { Device, Prisma } from '@prisma/client';
 import { DateTime } from 'luxon';
@@ -28,9 +28,23 @@ import { marketPolicyId } from './market-policy.js';
 import { deviceFeedRevision } from './device-feed-updates.js';
 import { displayStoryHistory } from './device-story-history.js';
 import { activeCurations } from './admin/curation.js';
+import { effectiveFeatures } from './flags/index.js';
+const featureFingerprint = async (deviceId: string) => {
+  const { flags } = await effectiveFeatures({ deviceId });
+  return {
+    flags,
+    revision: createHash('sha256')
+      .update(
+        JSON.stringify(flags.map((row) => [row.key, row.enabled, row.available, row.revision])),
+      )
+      .digest('hex')
+      .slice(0, 20),
+  };
+};
 export async function deviceFeed(device: Device) {
   if (!device.ownerId) throw new AppError(403, 'DEVICE_UNPAIRED', 'Pair this display first.');
   return singleFlight('device-feed:' + device.id, async () => {
+    const { flags: features, revision: flagsRevision } = await featureFingerprint(device.id);
     const ownerId = device.ownerId!,
       preferences = await getPreferences(ownerId),
       settings = displaySettingsSchema.parse(device.settings),
@@ -47,7 +61,7 @@ export async function deviceFeed(device: Device) {
           +row.updatedAt,
         ]),
       ),
-      cacheKey = `v11-curation:${device.generation}:${settings.revision}:${revision.revision}:${marketPolicyId()}:${feedRevision}:${curationRevision}`,
+      cacheKey = `v12-flags:${device.generation}:${settings.revision}:${revision.revision}:${marketPolicyId()}:${feedRevision}:${createHash('sha256').update(curationRevision).digest('hex')}:${flagsRevision}`,
       old = await db.devicePlan.findFirst({
         where: {
           deviceId: device.id,
@@ -57,7 +71,14 @@ export async function deviceFeed(device: Device) {
         },
         orderBy: { expiresAt: 'desc' },
       });
-    if (old) return deviceFeedSchema.parse(old.payload);
+    const assertCurrentFlags = async () => {
+      if ((await featureFingerprint(device.id)).revision !== flagsRevision)
+        throw new AppError(409, 'FEED_CHANGED', 'Display features changed; reload it.');
+    };
+    if (old) {
+      await assertCurrentFlags();
+      return deviceFeedSchema.parse(old.payload);
+    }
     const now = new Date(),
       hour = DateTime.now().setZone(preferences.location.timezone).hour,
       morning = hour >= 5 && hour < 11,
@@ -93,7 +114,7 @@ export async function deviceFeed(device: Device) {
               panel as (typeof preferences.features.enabled)[number],
             )),
       );
-    if (enabled('news', 'news')) {
+    if (enabled('news', 'news') && features.find((row) => row.key === 'data.news')?.enabled) {
       const news = await getNews({ limit: 40, sort: 'top' }, ownerId, {
           cacheOnly: true,
           preferences,
@@ -355,6 +376,7 @@ export async function deviceFeed(device: Device) {
       ) !== curationRevision
     )
       throw new AppError(409, 'FEED_CHANGED', 'Display curation changed; reload it.');
+    await assertCurrentFlags();
     return feed;
   });
 }

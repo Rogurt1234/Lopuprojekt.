@@ -13,6 +13,7 @@ import {
 import { flagKeys } from './flag-catalog.js';
 import { metadata, requireCurrentAdmin } from './common.js';
 import { finishAdminAudit } from './audit.js';
+import { invalidateFeatureRules } from '../flags/index.js';
 
 export const flagDto = (row: FeatureFlag) =>
   featureFlagSchema.parse({
@@ -52,13 +53,13 @@ async function validateFlagTarget(
 ) {
   if (!flagKeys.has(input.key))
     throw new AppError(400, 'UNKNOWN_FEATURE_FLAG', 'Unknown feature flag.');
-  if (input.scopeType === 'org')
-    throw new AppError(503, 'ORG_SCOPE_UNAVAILABLE', 'Organisation membership is not configured.');
   const exists =
     input.scopeType === 'global' ||
-    (input.scopeType === 'user'
-      ? await tx.user.findUnique({ where: { id: input.scopeId! }, select: { id: true } })
-      : await tx.device.findUnique({ where: { id: input.scopeId! }, select: { id: true } }));
+    (input.scopeType === 'org'
+      ? await tx.organization.findUnique({ where: { id: input.scopeId! }, select: { id: true } })
+      : input.scopeType === 'user'
+        ? await tx.user.findUnique({ where: { id: input.scopeId! }, select: { id: true } })
+        : await tx.device.findUnique({ where: { id: input.scopeId! }, select: { id: true } }));
   if (!exists) throw new AppError(404, 'FLAG_TARGET_NOT_FOUND', 'Flag target not found.');
 }
 export async function saveFeatureFlag(
@@ -91,6 +92,7 @@ export async function saveFeatureFlag(
         return flag;
       }),
     );
+    invalidateFeatureRules();
     return { flag: flagDto(row), ...metadata() };
   } catch (error) {
     if (error && typeof error === 'object' && 'code' in error && error.code === 'P2002')
@@ -108,4 +110,5 @@ export async function removeFeatureFlag(actorId: string, id: string, auditId?: s
       await finishAdminAudit(tx, auditId, 204, 'flags.delete.' + row.key);
     }),
   );
+  invalidateFeatureRules();
 }

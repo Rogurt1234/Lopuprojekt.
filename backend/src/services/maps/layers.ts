@@ -20,6 +20,7 @@ import { countryTagsSchema, locationSchema } from '../../api/article.js';
 import { trafficPositions, renderViewport } from './traffic.js';
 import { unavailableLayerReasons } from './availability.js';
 import { within } from '../../lib/deadline.js';
+import { assertFeatureRule, effectiveFeatures } from '../flags/index.js';
 const russianNames: Record<LayerId, string> = {
   earthquakes: 'Землетрясения',
   natural: 'Природные события',
@@ -59,6 +60,25 @@ const names: Record<LayerId, [string, string, string, number, SourceId[]]> = {
   energy: ['Energiataristu', 'Energy infrastructure', 'infrastructure', 0, ['infrastructure']],
 };
 export async function listLayers() {
+  const decisions = new Map((await effectiveFeatures()).flags.map((row) => [row.key, row]));
+  const blocked = (id: LayerId) => {
+    const flag = decisions.get('layer.' + id);
+    return flag && !flag.enabled
+      ? flag.reason === 'FLAGS_UNAVAILABLE'
+        ? ('FEATURE_FLAGS_UNAVAILABLE' as const)
+        : ('FEATURE_DISABLED' as const)
+      : null;
+  };
+  const policyReason = (id: LayerId) =>
+    unavailableLayerReasons([
+      {
+        id: 'feature-flags',
+        configured: true,
+        available: false,
+        lastAttemptAt: null,
+        lastError: blocked(id),
+      },
+    ]);
   const health = await within(sourceHealth(), 800).catch(() =>
       definitions.map(([id, name, attribution, licenseUrl]) => ({
         id,
@@ -90,16 +110,19 @@ export async function listLayers() {
       attribution: names[id][4]
         .map((source) => definitions.find((d) => d[0] === source)?.[2] ?? source)
         .join('; '),
-      available: names[id][4].some((source) => byId.get(source)?.available),
-      reason: names[id][4].some((source) => byId.get(source)?.available)
-        ? null
-        : names[id][4].some((source) => byId.get(source)?.lastError === 'DATABASE_UNAVAILABLE')
-          ? 'DATABASE_UNAVAILABLE'
-          : (unavailableLayerReasons(health.filter((source) => names[id][4].includes(source.id)))[0]
-              ?.code ?? 'NOT_FETCHED'),
-      unavailableReasons: unavailableLayerReasons(
-        health.filter((source) => names[id][4].includes(source.id)),
-      ),
+      available: !blocked(id) && names[id][4].some((source) => byId.get(source)?.available),
+      reason:
+        blocked(id) ??
+        (names[id][4].some((source) => byId.get(source)?.available)
+          ? null
+          : names[id][4].some((source) => byId.get(source)?.lastError === 'DATABASE_UNAVAILABLE')
+            ? 'DATABASE_UNAVAILABLE'
+            : (unavailableLayerReasons(
+                health.filter((source) => names[id][4].includes(source.id)),
+              )[0]?.code ?? 'NOT_FETCHED')),
+      unavailableReasons: blocked(id)
+        ? policyReason(id)
+        : unavailableLayerReasons(health.filter((source) => names[id][4].includes(source.id))),
     })),
     updatedAt: new Date().toISOString(),
     stale: health.some(
@@ -107,7 +130,8 @@ export async function listLayers() {
         mapSources.has(row.id) &&
         row.configured &&
         row.lastError !== null &&
-        row.lastError !== 'KEY_NOT_CONFIGURED',
+        row.lastError !== 'KEY_NOT_CONFIGURED' &&
+        row.lastError !== 'FEATURE_DISABLED',
     ),
   };
 }
@@ -163,6 +187,10 @@ async function newsObservations() {
   return { data: observations, available: true, updatedAt: new Date().toISOString(), stale: false };
 }
 export async function refreshLayer(id: LayerId, bbox?: BBox) {
+  await assertFeatureRule('layer.' + id);
+  if (id === 'wildfires') await assertFeatureRule('integration.firms');
+  if (id === 'flights') await assertFeatureRule('integration.opensky');
+  if (id === 'ships') await assertFeatureRule('integration.ais');
   if (id === 'flights') flightBox(bbox);
   if (config.MOCK_MODE || ['ships', 'cables', 'energy'].includes(id)) return;
   return singleFlight(
@@ -212,6 +240,11 @@ export async function layerCollection(
   id: LayerId,
   input: { bbox?: BBox; from?: string; to?: string; limit?: number; zoom?: number },
 ) {
+  await assertFeatureRule('layer.' + id);
+  if (id === 'wildfires') await assertFeatureRule('integration.firms');
+  if (id === 'flights') await assertFeatureRule('integration.opensky');
+  if (id === 'ships') await assertFeatureRule('integration.ais');
+  if (id === 'news-events') await assertFeatureRule('data.news');
   const range = timeRange(input);
   if (id === 'flights') flightBox(input.bbox);
   if (!input.to || +range.to > Date.now() - 300_000) await refreshLayer(id, input.bbox);

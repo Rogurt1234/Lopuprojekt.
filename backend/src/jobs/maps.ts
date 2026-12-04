@@ -8,6 +8,7 @@ import { refreshLayer, listLayers } from '../services/maps/layers.js';
 import { sourceConfigured } from '../services/maps/sources.js';
 import { purgeAis } from '../services/maps/ais.js';
 import { interconnectors, grid } from '../services/maps/baltic.js';
+import { AppError } from '../lib/errors.js';
 export async function ingestMapLayers() {
   const layers = [
     'earthquakes',
@@ -19,7 +20,22 @@ export async function ingestMapLayers() {
     'news-events',
   ] as const;
   const results = await Promise.allSettled(layers.map((id) => refreshLayer(id)));
-  if (results.some((result) => result.status === 'rejected'))
+  if (
+    results.every(
+      (result) =>
+        result.status === 'rejected' &&
+        result.reason instanceof AppError &&
+        result.reason.code === 'FEATURE_DISABLED',
+    )
+  )
+    throw new AppError(503, 'FEATURE_DISABLED', 'Map ingestion is disabled.');
+  if (
+    results.some(
+      (result) =>
+        result.status === 'rejected' &&
+        !(result.reason instanceof AppError && result.reason.code === 'FEATURE_DISABLED'),
+    )
+  )
     throw new Error('MAP_INGESTION_FAILED');
   const metadata = await listLayers();
   if (
@@ -27,6 +43,7 @@ export async function ingestMapLayers() {
       (layer) =>
         layers.some((id) => id === layer.id) &&
         layer.sourceIds.some(sourceConfigured) &&
+        layer.reason !== 'FEATURE_DISABLED' &&
         !layer.available,
     )
   )

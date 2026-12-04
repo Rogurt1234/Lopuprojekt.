@@ -44,7 +44,7 @@ export const authenticateDevice: RequestHandler = async (req, res, next) => {
   if (
     !row.ownerId &&
     !['/devices/register', '/devices/pairing-code', '/stream'].includes(req.path) &&
-    !/^\/devices\/[^/]+\/(status|heartbeat|update|broadcasts|log-requests|actions(?:\/[^/]+\/ack)?)$/.test(
+    !/^\/devices\/[^/]+\/(status|heartbeat|update|broadcasts|log-requests|feature-flags|actions(?:\/[^/]+\/ack)?)$/.test(
       req.path,
     )
   )

@@ -158,6 +158,7 @@ export async function requestDeviceLogs(
   consentId: string,
   auditId?: string,
 ) {
+  await (await import('../flags/index.js')).assertFeatureRule('device.diagnostics', { deviceId });
   const created = await databaseWrite(() =>
     db.$transaction(async (tx) => {
       await requireCurrentAdmin(tx, actorId);
@@ -194,6 +195,8 @@ export async function requestDeviceLogs(
   return { request: logRequestDto(created.row, created.consent), ...metadata() };
 }
 export async function listLogRequests(deviceId: string, pendingOnly = false) {
+  if (pendingOnly)
+    await (await import('../flags/index.js')).assertFeatureRule('device.diagnostics', { deviceId });
   const device = await db.device.findUnique({
     where: { id: deviceId },
     select: { ownerId: true, generation: true },
@@ -218,6 +221,7 @@ export async function listLogRequests(deviceId: string, pendingOnly = false) {
   return { requests: rows.map((row) => logRequestDto(row, row.consent)), ...metadata() };
 }
 export async function readDeviceLogs(deviceId: string, requestId: string) {
+  await (await import('../flags/index.js')).assertFeatureRule('device.diagnostics', { deviceId });
   const device = await db.device.findUnique({
     where: { id: deviceId },
     include: { owner: { select: { disabledAt: true } } },
@@ -248,6 +252,7 @@ export async function submitDeviceLogs(
   requestId: string,
   body: unknown,
 ) {
+  await (await import('../flags/index.js')).assertFeatureRule('device.diagnostics', { deviceId });
   const input = logResultInput.parse(body),
     hash = createHash('sha256').update(JSON.stringify(input)).digest('hex');
   await databaseWrite(() =>

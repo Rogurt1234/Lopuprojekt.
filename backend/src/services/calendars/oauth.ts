@@ -29,6 +29,9 @@ export async function startCalendarOAuth(
       'Configure the calendar OAuth application first.',
     );
   const settings = calendarSettingsSchema.parse(input);
+  await (
+    await import('../flags/index.js')
+  ).assertFeatureRule('integration.' + kind + '-calendar', { userId });
   await sharingTarget(userId, settings.householdId);
   if ((await db.calendarConnection.count({ where: { userId } })) >= 10)
     throw new AppError(409, 'CALENDAR_LIMIT', 'An account supports ten calendars.');
@@ -100,6 +103,9 @@ export async function completeCalendarOAuth(
       'The authorization session expired or was already used.',
     );
   const settings = calendarSettingsSchema.parse(row.settings);
+  await (
+    await import('../flags/index.js')
+  ).assertFeatureRule('integration.' + kind + '-calendar', { userId });
   await sharingTarget(userId, settings.householdId);
   const { verifier, requestedScopes } = z
     .object({ verifier: z.string(), requestedScopes: z.array(z.string()) })

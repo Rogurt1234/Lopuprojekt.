@@ -10,6 +10,7 @@ import { saveObservations, type Observation } from './store.js';
 import { recordSource } from './sources.js';
 import { putTraffic, purgeTraffic, trafficPositions } from './traffic.js';
 import mids from '../../../prisma/data/maritime-mids.json' with { type: 'json' };
+import { evaluateFeature } from '../flags/index.js';
 type AisUpdate = {
   mmsi: string;
   name: string | null;
@@ -169,6 +170,8 @@ export class AisService {
   private retry: ReturnType<typeof setTimeout> | undefined;
   private timer: ReturnType<typeof setInterval> | undefined;
   private pulse: ReturnType<typeof setInterval> | undefined;
+  private flagTimer: ReturnType<typeof setInterval> | undefined;
+  private socketAllowed = false;
   private backoff = 1000;
   private alive = true;
   private flushing = false;
@@ -296,7 +299,12 @@ export class AisService {
     );
   }
   private connect() {
-    if (this.stopped) return;
+    if (this.stopped || !this.socketAllowed) return;
+    if (
+      this.socket &&
+      (this.socket.readyState === WebSocket.CONNECTING || this.socket.readyState === WebSocket.OPEN)
+    )
+      return;
     const circuit = circuitStatus().find((s) => s.provider === 'stream.aisstream.io');
     if (circuit?.retryAt && Date.parse(circuit.retryAt) > Date.now()) {
       this.retry = setTimeout(
@@ -334,6 +342,7 @@ export class AisService {
       );
     });
     socket.on('message', (raw) => {
+      if (!this.socketAllowed || socket !== this.socket) return;
       try {
         const value = JSON.parse(raw.toString()) as unknown;
         if (value && typeof value === 'object' && ('error' in value || 'Error' in value)) {
@@ -351,6 +360,10 @@ export class AisService {
       this.alive = true;
     });
     socket.on('error', () => {
+      if (!this.socketAllowed || this.stopped) {
+        socket.terminate();
+        return;
+      }
       void withCircuit('https://stream.aisstream.io', async () => {
         throw new Error('WEBSOCKET_UNAVAILABLE');
       }).catch(() => undefined);
@@ -393,7 +406,11 @@ export class AisService {
       return;
     }
     this.stopped = false;
-    this.connect();
+    await this.refreshFeatureRules();
+    this.flagTimer = setInterval(() => {
+      void this.refreshFeatureRules().catch(() => this.socket?.terminate());
+    }, 5000);
+    this.flagTimer.unref();
     this.timer = setInterval(() => {
       void this.flush()
         .then(() => purgeAis())
@@ -417,9 +434,22 @@ export class AisService {
     if (this.retry) clearTimeout(this.retry);
     if (this.timer) clearInterval(this.timer);
     if (this.pulse) clearInterval(this.pulse);
+    if (this.flagTimer) clearInterval(this.flagTimer);
+    this.socketAllowed = false;
     this.socket?.terminate();
     this.latest.clear();
     this.dirty.clear();
+  }
+  private async refreshFeatureRules() {
+    if (this.stopped) return;
+    const decisions = await Promise.all(
+      ['layer.ships', 'integration.ais'].map((key) => evaluateFeature(key, {})),
+    );
+    this.socketAllowed = decisions.every((row) => row.decision.enabled);
+    if (!this.socketAllowed) {
+      if (this.retry) clearTimeout(this.retry);
+      this.socket?.terminate();
+    } else this.connect();
   }
 }
 const randomJitter = () => Math.floor(Math.random() * 250);

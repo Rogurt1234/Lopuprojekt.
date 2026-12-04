@@ -149,6 +149,7 @@ const departureSchema = z.object({
   realtime: z.boolean(),
 });
 export async function transportDepartures(stopId: string) {
+  await (await import('./flags/index.js')).assertFeatureRule('data.transport');
   if (stopId.startsWith('gtfs:')) return nationalDepartures(stopId);
   if (!(await db.transportStop.findUnique({ where: { id: stopId } }))) await tallinnStops('');
   const stop = await db.transportStop.findUnique({ where: { id: stopId } });

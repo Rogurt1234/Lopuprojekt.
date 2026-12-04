@@ -99,6 +99,7 @@ export async function publicFetch(
   options: RequestInit & { maxBytes?: number; timeoutMs?: number } = {},
 ): Promise<Response> {
   if (config.MOCK_MODE) throw new Error('External requests are disabled in mock mode.');
+  await (await import('../services/flags/providers.js')).assertProviderAllowed(value);
   const signal = AbortSignal.any([
     AbortSignal.timeout(
       Math.max(
@@ -120,6 +121,7 @@ export async function publicFetch(
         body = options.body;
       const headers = new Headers(options.headers);
       for (let redirects = 0; redirects <= 3; redirects++) {
+        await (await import('../services/flags/providers.js')).assertProviderAllowed(target);
         const { url, address } = await publicDestination(target, signal),
           dispatcher = new Agent({
             connections: 1,

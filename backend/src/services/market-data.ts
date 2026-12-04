@@ -8,6 +8,7 @@ import { AppError } from '../lib/errors.js';
 import { config } from '../config.js';
 import { marketProvider } from './market-provider.js';
 import { licensedMarketMode } from './market-policy.js';
+import { legacyMarketCacheKey } from './flags/market-cache.js';
 
 const candleSchema = z.object({
   time: z.string(),
@@ -106,7 +107,8 @@ export async function instrumentSearch(q: string) {
 export async function legacyQuoteFor(symbol: string) {
   if (licensedMarketMode())
     throw new AppError(503, 'MARKET_PROVIDER_DISABLED', 'The legacy market adapter is disabled.');
-  const result = await cached(`market:v2:${symbol}`, 5 * 60_000, quoteSchema.parse, async () => {
+  const key = await legacyMarketCacheKey(`market:v2:${symbol}`);
+  const result = await cached(key, 5 * 60_000, quoteSchema.parse, async () => {
     const instrument = await db.instrument.findUnique({ where: { symbol } });
     if (!instrument || !instrument.active) throw new Error('Instrument unavailable');
     if (instrument.kind === 'crypto') {
@@ -192,6 +194,7 @@ async function quoteFor(symbol: string) {
   return marketProvider().quote(instrument);
 }
 export async function marketQuotes(symbols: string[]) {
+  await (await import('./flags/index.js')).assertFeatureRule('data.markets');
   const results: Awaited<ReturnType<typeof quoteFor>>[] = [];
   let failed = false;
   for (let offset = 0; offset < symbols.length; offset += 4) {

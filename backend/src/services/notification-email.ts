@@ -36,6 +36,12 @@ export async function queueNotificationEmail(notificationId: string) {
     include: { user: true },
   });
   if (!row || row.readAt || !row.user.emailVerified) return;
+  if (
+    !(await (
+      await import('./flags/index.js')
+    ).featureEnabled('integration.email', { userId: row.userId }))
+  )
+    return;
   const preferences = await getPreferences(row.userId);
   if (!emailAllowed(row.type, preferences)) return;
   await databaseWrite(() =>
@@ -71,7 +77,13 @@ export async function deliverQueuedNotifications(now = new Date()) {
           now,
         );
       const cancelled = Boolean(
-        notice.readAt || !notice.user.emailVerified || !emailAllowed(notice.type, preferences),
+        notice.readAt ||
+          notice.user.disabledAt ||
+          !notice.user.emailVerified ||
+          !emailAllowed(notice.type, preferences) ||
+          !(await (
+            await import('./flags/index.js')
+          ).featureEnabled('integration.email', { userId: notice.userId })),
       );
       const claimed = await databaseWrite(() =>
         db.notificationDelivery.updateMany({
@@ -103,6 +115,7 @@ export async function deliverQueuedNotifications(now = new Date()) {
           safe.title,
           safe.body,
           `<notification-${createHash('sha256').update(notice.id).digest('hex')}@hommik.invalid>`,
+          notice.userId,
         );
       } catch {
         logger.warn({ notificationId: notice.id }, 'Notification email preparation failed');

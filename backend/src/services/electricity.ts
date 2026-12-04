@@ -57,6 +57,7 @@ export async function getElectricity(
   guest?: EnergySettings,
 ) {
   const { start, end } = dayRange(day);
+  await (await import('./flags/index.js')).assertUserFeature('data.electricity', userId);
   const key = `electricity:${start.toISOString()}`;
   const refresh = await cached(
     key,

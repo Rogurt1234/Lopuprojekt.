@@ -98,6 +98,11 @@ export async function tokenExchange(
   });
 }
 export async function calendarAccessToken(row: CalendarConnection) {
+  await (
+    await import('../flags/index.js')
+  ).assertFeatureRule('integration.' + (row.kind === 'ics' ? 'ics' : row.kind + '-calendar'), {
+    userId: row.userId,
+  });
   const current = oauthCredentialsSchema.parse(openIntegration(row.secret, credentialScope(row)));
   if (Date.parse(current.expiresAt) > Date.now() + 60000) return current.accessToken;
   if (!current.refreshToken)

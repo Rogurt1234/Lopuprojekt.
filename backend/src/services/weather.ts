@@ -124,6 +124,7 @@ export function describeWeather(code: number, language: 'et' | 'en' | 'ru') {
   return (descriptions[code] ?? ['Teadmata', 'Unknown'])[language === 'et' ? 0 : 1];
 }
 export async function getWeather(city: City, language: 'et' | 'en' | 'ru') {
+  await (await import('./flags/index.js')).assertFeatureRule('data.weather');
   const result = await cached(
     `weather:${city.id}`,
     15 * 60_000,

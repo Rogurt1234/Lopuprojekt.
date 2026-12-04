@@ -1,0 +1,13 @@
+{
+  "checkedAt": "2026-12-04T00:30:20.105Z",
+  "logs": [
+    {
+      "path": "verification/v12-final-sqlite.log.gz",
+      "sha256": "0f023d70c84f262697b01e3376aa27a64a488bb925d3b177b1e28255da839a88"
+    },
+    {
+      "path": "verification/v12-final-postgresql.log.gz",
+      "sha256": "27791336dbae7b24413e3374ea0e9899086ab41d1aa7d674f6ad08b6937052c7"
+    }
+  ]
+}

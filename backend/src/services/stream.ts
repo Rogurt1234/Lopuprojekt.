@@ -185,6 +185,11 @@ export async function trimStream() {
   );
 }
 export async function serveStream(req: Request, res: Response, symbols: string[]) {
+  const featureSubject = req.device
+    ? { deviceId: req.device.id }
+    : req.user
+      ? { userId: req.user.id }
+      : {};
   const viewport = queryBox(req.query.bbox ? String(req.query.bbox) : undefined),
     zoom = Number(req.query.zoom ?? 5);
   if (clients >= config.STREAM_MAX_CLIENTS)
@@ -222,6 +227,13 @@ export async function serveStream(req: Request, res: Response, symbols: string[]
     (message.symbol === null || symbols.includes(message.symbol));
   const send = async (message: StreamMessage) => {
     if (closed || res.writableEnded || message.id <= lastSent || !allowed(message)) return;
+    if (
+      !(await (
+        await import('./flags/stream.js')
+      ).streamFeatureAllowed(message.type, message.payload, featureSubject))
+    )
+      return;
+    if (closed || res.writableEnded || message.id <= lastSent) return;
     if (message.type === 'device.broadcast') {
       const payload = streamSchemas['device.broadcast'].safeParse(message.payload);
       if (

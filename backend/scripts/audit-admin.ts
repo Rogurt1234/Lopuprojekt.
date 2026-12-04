@@ -74,6 +74,12 @@ export async function auditAdmin({
   let deviceId: string | undefined, flagId: string | undefined, broadcastId: string | undefined;
   try {
     await invoke('GET', '/me/admin-access');
+    await invoke('GET', '/me/feature-flags');
+    await invoke(
+      'GET',
+      '/admin/feature-flags/evaluate?key=device.broadcasts&userId=' + userId,
+      '/admin/feature-flags/evaluate',
+    );
     await invoke('GET', '/admin/users?search=admin-audit-target-' + suffix, '/admin/users');
     for (const disabled of [true, false])
       await invoke('PATCH', '/admin/users/' + target.id, '/admin/users/:id', {
@@ -115,6 +121,14 @@ export async function auditAdmin({
         await invoke('POST', '/devices/pairing-code', '/devices/pairing-code', {}, 200, headers),
       ).code;
     await invoke('POST', '/devices/pair', '/devices/pair', { code });
+    await invoke(
+      'GET',
+      `/devices/${deviceId}/feature-flags`,
+      '/devices/:id/feature-flags',
+      undefined,
+      200,
+      headers,
+    );
     await invoke(
       'POST',
       `/devices/${deviceId}/heartbeat`,

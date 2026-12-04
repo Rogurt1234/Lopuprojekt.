@@ -45,6 +45,14 @@ and actual error responses normally. JSON transformations run only on a valid
 successful read and must themselves validate against the published schema.
 They never change a completed write into a simulated failure or success.
 
+Both JSON representations retain their ordinary validation, including signed
+cursor checks, before simulation. Canonical views keep the published resource,
+Money, locale/timezone and source shapes. Empty canonical pages clear their
+declared collections and next cursors after validation; missing forecast dates
+come from the complete native snapshot, not only its visible page. Changing a
+scenario/clock should reset frontend pagination. Exact canonical state examples
+are in [v30-scenario-resources.json](backend/src/mocks/data/v30-scenario-resources.json).
+
 | State                  | Exact read behavior                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `empty`                | Clear the matrix's root collection fields, reset `nextCursor` to null and collection counts to zero. Price collections also clear `current`/`cheapestWindow` and become unavailable. Forecast slots also report their missing delivery dates. Search groups keep their identities with empty items, zero totals and `match:"none"`. Other mandatory resource fields remain.                                                                                                                   |

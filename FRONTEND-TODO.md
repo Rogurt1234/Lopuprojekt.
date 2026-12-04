@@ -1,4 +1,10 @@
-# Hommik v19 frontend work
+# Hommik v20 frontend work
+
+## Machine-translated headlines and RSS summaries — Phase2.1, P1
+
+- World/news/event article cards: batch visible ids (max20) through POST `/news/translations` with selected et/ru language, or GET `/news/:id/translation?language=`. Article/feed shapes stay unchanged. Display translated text only when present and machineTranslated:true; keep a clear original-text toggle and provider attribution/link. Never imply that a machine translation was written by its publisher.
+- Preserve original text during loading, unsupported language, unavailable or missing results; don't block a whole panel. Same-language available:true with translation:null means show the original. Render the localized notice and stale timestamp; missing/hidden ids reveal no text. Don't submit free text, URLs, feedback, calendars or household data. No full article body is translated.
+- Integration availability/health: honor data.translations and provider flags; hosted TartuNLP stores public input excerpts for service improvement, documented in PRIVACY.md. Argos fallback needs operator-installed models/storage and reports unavailable while absent. No user-facing model installation, service token or private internal URL belongs in the UI.
 
 Current compatibility: contract19, portable export19/57 groups, digest10 and agent7.2.5. Older sections below record earlier feature iterations. Backend Phase1 passed its full tests, E2E and real audit; the UI work listed here remains with the frontend owner.
 

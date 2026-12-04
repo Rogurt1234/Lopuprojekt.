@@ -1,4 +1,70 @@
-# Hommik API contract v19
+# Hommik API contract v20
+
+## Phase2.1: cached headline/RSS-summary translation (specified first)
+
+Existing Article, news/event/feed, export19/57-group, digest10 and device7.2.5 shapes remain unchanged. Translation is an explicit separate lookup; original Article rows are never overwritten. Only existing public, visible, matching-origin news articles can be requested. No arbitrary text/URL, article body, feedback comment, calendar or household content is accepted. Global curation is checked before returning either original or cached translated text; missing/hidden/wrong-origin ids are indistinguishable.
+
+```ts
+TranslationLanguage = "et" | "ru";
+TranslationReason =
+  null |
+  "FEATURE_DISABLED" |
+  "FLAGS_UNAVAILABLE" |
+  "NOT_CONFIGURED" |
+  "UPSTREAM_UNAVAILABLE" |
+  "MODEL_NOT_INSTALLED" |
+  "UNSUPPORTED_LANGUAGE";
+TranslationItem = {
+  articleId: string,
+  original: { title: string, summary: string, language: string | null }, //source ISO language, lowercase
+  targetLanguage: TranslationLanguage,
+  translation:
+    {
+      title: string,
+      summary: string,
+      language: TranslationLanguage,
+      machineTranslated: true,
+      provider: "tartunlp" | "argos",
+      attribution: { name: string, url: string },
+    } | null,
+  available: boolean,
+  reason: TranslationReason,
+  updatedAt: ISO8601,
+  stale: boolean,
+};
+```
+
+| Method/path                 | Strict input/auth                           | Exact response          |
+| --------------------------- | ------------------------------------------- | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| GET `/news/:id/translation` | public; `?language=et                       | ru` (required)          | TranslationItem plus `{notice:Text3}`; unknown/hidden id404 TRANSLATION_ARTICLE_NOT_FOUND                                                     |
+| POST `/news/translations`   | public; `{articleIds:string[],language:"et" | "ru"}`;1..20 unique ids | `{items:TranslationItem[],notFound:string[],notice:Text3,updatedAt,stale}`; found items and missing ids preserve their respective input order |
+
+Title/summary are the existing bounded RSS fields (at most500/1500characters); no full article is fetched. Source languages et/en/ru are supported; others return available:false/UNSUPPORTED_LANGUAGE with originals intact. When original language already equals the target, available:true, reason:null and translation:null indicate that no machine translation was needed or counted. Successful output always carries machineTranslated:true and its provider credit. The localized notice explains that translation can contain mistakes and originals remain available. No reliability score or political assessment is generated.
+
+Failed upstreams use only matching real cached translations with stale:true. A cold unavailable result is available:false with translation:null and an explicit reason, never an English-copy/fake translation. UpdatedAt is the cache fetch time for translated data or the original article's fetchedAt otherwise. Bulk stale is true when any item is stale. No unavailable result is cached as successful translation. ApiCache keys include content hash, target, real/fixture origin and permitted-provider policy; changed/hidden content and a disabled provider cannot be resurrected through a cache hit. Translation cache TTL is30days. Expired cache entries can be purged through the existing retention job. No personal export group/migration is added.
+
+New flags (42 total) are `data.translations`, `integration.tartunlp-translation` and `integration.argos-translation`; data.news still gates all news text. Hosted translation is enabled by TARTUNLP_ENABLED (default true); optional TARTUNLP_API_KEY is sent only as an upstream header. Local fallback requires TRANSLATION_LOCAL_URL and TRANSLATION_SERVICE_TOKEN. Invalid optional configuration disables its provider with a warning instead of preventing the core API from starting. TRANSLATION_TIMEOUT_MS defaults7000 and is bounded200..8000. Calls retry with bounded backoff, respect provider Retry-After/cooldowns and use real cached fallback; total work is bounded. Hosted requests are conservatively limited to one/second across replicas. Batch texts are grouped by source language. Input bodies never enter logs; health/quality entries contain only outcomes/counts. Public translation requests are limited60/minute per account/network (device credentials retain their existing account API restrictions).
+
+The new separate first-party Python service lives at `/translation`, with no public proxy. Its internal endpoints require a constant-time bearer check against TRANSLATION_SERVICE_TOKEN (>=32characters), including health. It uses installed Argos/OpenNMT packages only, forces the local model provider/sentence-splitting configuration, and never downloads packages/models or contacts an LLM on a request. Missing library/models are truthful unavailable503s. At most one inference is in progress; a client timeout does not free the inference slot until the worker actually finishes. Text/model results are bounded and temporary; the Node backend owns persistent caching. Worker env additionally documents ARGOS_PACKAGES_DIR and CPU thread limits.
+
+```ts
+GET /health //internal translation service
+  -> {available:boolean,reason:null|"NOT_CONFIGURED"|"MODEL_NOT_INSTALLED",
+      provider:"argos",engineVersion:string|null,
+      pairs:{source:"et"|"en"|"ru",target:"et"|"ru"}[]};
+POST /translate //internal, strict JSON
+  {texts:string[],source:"et"|"en"|"ru",target:"et"|"ru"}
+  //1..40 texts, each1..2000chars; combined<=40000chars, request body<=256KiB
+  -> {translations:string[],provider:"argos"}; //same order/count, each<=8000chars
+//errors: {error:{code:string,message:string}};400 validation,401 auth,
+//429 inference busy,503 not configured/model absent/inference failure/timeout
+```
+
+Exact frontend/API and internal-service fixtures are `backend/src/mocks/data/v20-translations.json` and `/translation/tests/fixtures/protocol.json`. Only the explicit non-production dev:mock loader seeds mock articles/cache rows; real paths never import fixtures. The Python production worker has no fixture fallback.
+
+Source verification: live OpenAPI/config and scalar/batch en->et/en->ru POSTs returned200 at `https://api.tartunlp.ai/translation/v2`, using domain `general`. The README's `auto` domain returned422 and is not used. API software is MIT (University of Tartu); public hosted service commercial permission/SLA is **unclear**, not inferred from that code licence. Credit: **TartuNLP, University of Tartu** linked to `https://tartunlp.ai`. Its current [data policy](https://tartunlp.ai/data-protection-policy) says inputs are retained for service improvement; the old terms URL only serves the SPA shell. Only public RSS excerpts are sent. Publisher summary/derivative rights and commercial hosted use remain owner pre-launch checks; no private fields are shared.
+
+Argos1.11.0, its MIT/CC0 software/model-index notices and en<->et/en<->ru1.9 package URLs were reachable; all four package HEADs returned200. Credit **Argos Translate** with its project link; retain dependency/package notices. Package-level model redistribution notices must be checked when installing; weights were not downloaded here. The four compressed packages alone total about634MiB, exceeding current safe free space, before dependencies/unpacking. The fallback is built with missing-model status and tests; actual model installation/inference acceptance and Docker build await storage. No account, payment or publisher-body fetch is involved. Evidence and precise attribution/licence gaps are maintained in DATA-SOURCES.md.
 
 ## Phase1.9: localized release notes after OTA (specified first)
 

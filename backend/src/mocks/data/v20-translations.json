@@ -1,0 +1,196 @@
+{
+  "single": {
+    "articleId": "fixture-translation-en",
+    "original": {
+      "title": "The train arrives in Tallinn.",
+      "summary": "The sea is calm.",
+      "language": "en"
+    },
+    "targetLanguage": "et",
+    "translation": {
+      "title": "Rong saabub Tallinnasse.",
+      "summary": "Meri on rahulik.",
+      "language": "et",
+      "machineTranslated": true,
+      "provider": "tartunlp",
+      "attribution": {
+        "name": "TartuNLP, University of Tartu",
+        "url": "https://tartunlp.ai/"
+      }
+    },
+    "available": true,
+    "reason": null,
+    "updatedAt": "2026-12-04T03:00:00.000Z",
+    "stale": false,
+    "notice": {
+      "et": "Masintõlge võib eksida. Algtekst on alati alles.",
+      "en": "Machine translation can contain mistakes. The original text is always retained.",
+      "ru": "Машинный перевод может содержать ошибки. Исходный текст всегда сохранён."
+    }
+  },
+  "russian": {
+    "articleId": "fixture-translation-en",
+    "original": {
+      "title": "The train arrives in Tallinn.",
+      "summary": "The sea is calm.",
+      "language": "en"
+    },
+    "targetLanguage": "ru",
+    "translation": {
+      "title": "Поезд прибывает в Таллин.",
+      "summary": "Море спокойное.",
+      "language": "ru",
+      "machineTranslated": true,
+      "provider": "tartunlp",
+      "attribution": {
+        "name": "TartuNLP, University of Tartu",
+        "url": "https://tartunlp.ai/"
+      }
+    },
+    "available": true,
+    "reason": null,
+    "updatedAt": "2026-12-04T03:00:00.000Z",
+    "stale": false,
+    "notice": {
+      "et": "Masintõlge võib eksida. Algtekst on alati alles.",
+      "en": "Machine translation can contain mistakes. The original text is always retained.",
+      "ru": "Машинный перевод может содержать ошибки. Исходный текст всегда сохранён."
+    }
+  },
+  "batch": {
+    "items": [
+      {
+        "articleId": "fixture-translation-en",
+        "original": {
+          "title": "The train arrives in Tallinn.",
+          "summary": "The sea is calm.",
+          "language": "en"
+        },
+        "targetLanguage": "et",
+        "translation": {
+          "title": "Rong saabub Tallinnasse.",
+          "summary": "Meri on rahulik.",
+          "language": "et",
+          "machineTranslated": true,
+          "provider": "tartunlp",
+          "attribution": {
+            "name": "TartuNLP, University of Tartu",
+            "url": "https://tartunlp.ai/"
+          }
+        },
+        "available": true,
+        "reason": null,
+        "updatedAt": "2026-12-04T03:00:00.000Z",
+        "stale": false
+      }
+    ],
+    "notFound": ["missing-article"],
+    "notice": {
+      "et": "Masintõlge võib eksida. Algtekst on alati alles.",
+      "en": "Machine translation can contain mistakes. The original text is always retained.",
+      "ru": "Машинный перевод может содержать ошибки. Исходный текст всегда сохранён."
+    },
+    "updatedAt": "2026-12-04T03:00:00.000Z",
+    "stale": false
+  },
+  "input": {
+    "articleIds": ["fixture-translation-en", "missing-article"],
+    "language": "et"
+  },
+  "unavailable": {
+    "articleId": "fixture-translation-en",
+    "original": {
+      "title": "The train arrives in Tallinn.",
+      "summary": "The sea is calm.",
+      "language": "en"
+    },
+    "targetLanguage": "et",
+    "translation": null,
+    "available": false,
+    "reason": "NOT_CONFIGURED",
+    "updatedAt": "2026-12-04T03:00:00.000Z",
+    "stale": false,
+    "notice": {
+      "et": "Masintõlge võib eksida. Algtekst on alati alles.",
+      "en": "Machine translation can contain mistakes. The original text is always retained.",
+      "ru": "Машинный перевод может содержать ошибки. Исходный текст всегда сохранён."
+    }
+  },
+  "sameLanguage": {
+    "articleId": "fixture-translation-en",
+    "original": {
+      "title": "Meri on rahulik.",
+      "summary": "",
+      "language": "et"
+    },
+    "targetLanguage": "et",
+    "translation": null,
+    "available": true,
+    "reason": null,
+    "updatedAt": "2026-12-04T03:00:00.000Z",
+    "stale": false,
+    "notice": {
+      "et": "Masintõlge võib eksida. Algtekst on alati alles.",
+      "en": "Machine translation can contain mistakes. The original text is always retained.",
+      "ru": "Машинный перевод может содержать ошибки. Исходный текст всегда сохранён."
+    }
+  },
+  "stale": {
+    "articleId": "fixture-translation-en",
+    "original": {
+      "title": "The train arrives in Tallinn.",
+      "summary": "The sea is calm.",
+      "language": "en"
+    },
+    "targetLanguage": "et",
+    "translation": {
+      "title": "Rong saabub Tallinnasse.",
+      "summary": "Meri on rahulik.",
+      "language": "et",
+      "machineTranslated": true,
+      "provider": "tartunlp",
+      "attribution": {
+        "name": "TartuNLP, University of Tartu",
+        "url": "https://tartunlp.ai/"
+      }
+    },
+    "available": true,
+    "reason": null,
+    "updatedAt": "2026-12-04T03:00:00.000Z",
+    "stale": true,
+    "notice": {
+      "et": "Masintõlge võib eksida. Algtekst on alati alles.",
+      "en": "Machine translation can contain mistakes. The original text is always retained.",
+      "ru": "Машинный перевод может содержать ошибки. Исходный текст всегда сохранён."
+    }
+  },
+  "argos": {
+    "articleId": "fixture-translation-en",
+    "original": {
+      "title": "The train arrives in Tallinn.",
+      "summary": "The sea is calm.",
+      "language": "en"
+    },
+    "targetLanguage": "et",
+    "translation": {
+      "title": "Rong saabub Tallinnasse.",
+      "summary": "Meri on rahulik.",
+      "language": "et",
+      "machineTranslated": true,
+      "provider": "argos",
+      "attribution": {
+        "name": "Argos Translate",
+        "url": "https://www.argosopentech.com/argos-translate/"
+      }
+    },
+    "available": true,
+    "reason": null,
+    "updatedAt": "2026-12-04T03:00:00.000Z",
+    "stale": false,
+    "notice": {
+      "et": "Masintõlge võib eksida. Algtekst on alati alles.",
+      "en": "Machine translation can contain mistakes. The original text is always retained.",
+      "ru": "Машинный перевод может содержать ошибки. Исходный текст всегда сохранён."
+    }
+  }
+}

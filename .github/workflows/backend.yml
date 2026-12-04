@@ -33,6 +33,64 @@ on:
         "frontend/**",
       ]
 jobs:
+  mock-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        scenario:
+          [
+            empty,
+            stale,
+            error-upstream,
+            error-not-configured,
+            slow,
+            breaking-news,
+            negative-prices,
+            no-tomorrow-prices,
+            offline-device,
+            subscription-lapsed,
+            night-mode,
+          ]
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: npm ci
+      - name: Validate actual mock HTTP responses and selected-state coverage
+        run: npm run audit:scenarios -- --scenario=${{ matrix.scenario }}
+      - name: Select only this run's evidence
+        id: evidence
+        if: always()
+        env:
+          EXPECTED_SCENARIO: ${{ matrix.scenario }}
+        run: |
+          node --input-type=module <<'NODE'
+          import {execFileSync} from 'node:child_process';
+          import {appendFileSync,readFileSync} from 'node:fs';
+          const files=execFileSync('git',['ls-files','--others','--exclude-standard','-z','--','verification/'],{encoding:'utf8'}).split('\0');
+          const manifests=files.filter(file=>/^verification\/mock-scenarios-\d+\.json$/.test(file));
+          if(manifests.length!==1)throw new Error('Expected exactly one newly generated audit manifest.');
+          const manifest=manifests[0],result=JSON.parse(readFileSync(manifest,'utf8'));
+          if(result.expected.length!==1||result.expected[0]!==process.env.EXPECTED_SCENARIO)throw new Error('Audit scenario evidence mismatch.');
+          const prefix=manifest.slice('verification/'.length,-'.json'.length);
+          appendFileSync(process.env.GITHUB_OUTPUT,'report_prefix='+prefix+'\n');
+          NODE
+      - uses: actions/upload-artifact@v7
+        if: always() && steps.evidence.outputs.report_prefix != ''
+        with:
+          name: mock-contract-${{ matrix.scenario }}
+          if-no-files-found: error
+          path: |
+            backend/verification/${{ steps.evidence.outputs.report_prefix }}.json
+            backend/verification/audit-${{ steps.evidence.outputs.report_prefix }}-*
   translation:
     runs-on: ubuntu-latest
     defaults:

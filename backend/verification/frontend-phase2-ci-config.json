@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-04T23:38:06.836Z",
+  "hostedCiRun": false,
+  "checks": [
+    {
+      "check": "select fresh failed run while excluding tracked history",
+      "pass": true
+    },
+    {
+      "check": "reject mismatched scenario",
+      "pass": true
+    },
+    {
+      "check": "reject multiple new manifests",
+      "pass": true
+    },
+    {
+      "check": "exact eleven-state CI matrix and parsed YAML",
+      "pass": true
+    }
+  ]
+}

@@ -293,6 +293,12 @@ one state. This test harness does not run live ingestion, physical devices or
 outbound mail/push. The default real audit keeps refusing fixtures; direct
 `--mode=mock` is accepted only inside the hash-bound test environment.
 
+Backend CI runs the eleven scenarios as independent jobs, including the deliberate
+slow case. Each job requires all published operations to have passing selected
+HTTP probes and uploads only its newly generated report/manifest, including
+failure evidence. This job does not require the frontend checkout. Local matrix
+results and hosted CI execution are separate acceptance evidence.
+
 `npm run audit:evidence` records feed health, provenance counts and actual cron-triggered JobRun rows. Admins can inspect `GET /api/v1/admin/feeds` and `/api/v1/admin/jobs`; verify their email, list it in `ADMIN_EMAILS`, then grant the role with `npm run admin:grant -- ADDRESS`. Each RSS attempt records its last success, last historical error, upstream newest date and number of first insertions in 24 hours. An old publication date alone does not mean ingestion is broken: compare upstream freshness and `lagging`. Cron news refresh forces a real fetch every ten minutes even when the on-demand cache is warm.
 
 `GET /api/v1/news` defaults to `sort=top`: independent outlet coverage squared, six-hour recency half-life, duplicate collapse, promotional/old re-emission penalties, at most two per category/topic in the top ten, three per source in the top twenty and two consecutive items per source. ERR language feeds and BBC feeds each count as one outlet for importance. Ranking considers the newest 2,000 candidates; similarity clustering examines 36 hours. Explicit category/topic filters waive their broad topic cap. Ranked pagination uses persisted 30-minute snapshots bound to filters and user; an expired/changed cursor returns 400 `CURSOR_EXPIRED`. Refresh from page one then. `sort=latest` retains strict publication/id pagination and chronological outlet coverage. Both modes apply stored source/category/keyword exclusions through `/me/news-filters` (GET/POST/DELETE). An existing article's publication date never advances when a feed re-emits it.

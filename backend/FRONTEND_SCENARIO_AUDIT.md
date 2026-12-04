@@ -80,3 +80,10 @@ The technical account and its automation retain their original enabled/owner
 state. The initial corrected-setup attempt collided with an already seeded
 persona; that failed evidence is retained. Complete suites will restart after
 this test-only correction is committed. Serving modules still match9ed7e7b.
+
+Backend CI now has eleven independent mock-contract jobs. Artifact selection
+accepts exactly one newly generated manifest with the expected scenario; tracked
+historical reports cannot masquerade as that run. Four local checks validate
+YAML/matrix coverage, selection of fresh failure evidence, wrong-scenario rejection
+and ambiguity rejection. Hosted CI has not run. The job needs no frontend files;
+the separate frontend checkout requirement remains with its owner.

@@ -27,15 +27,17 @@ ClassifierExample = ClassifierExampleCore & {
 };
 ```
 
-| Method/path                      | Input/authentication                                                               | Exact response                                  |
-| -------------------------------- | ---------------------------------------------------------------------------------- | ----------------------------------------------- | ------------------------------------------------ | -------------- |
-| POST `/me/feedback`              | user session; body FeedbackSubmission                                              | 201 `{feedback:Feedback,...Meta}`               |
-| GET `/me/feedback`               | user session; `cursor?:Id,limit?:integer[1,100]=50`                                | `{items:Feedback[],nextCursor:string            | null,...Meta}`                                   |
-| POST `/devices/:id/feedback`     | that paired device's bearer; body FeedbackSubmission                               | 201 `{feedback:Feedback,...Meta}`               |
-| PUT `/admin/feedback/:id/label`  | verified admin; `{articleId:Id,correction:ClassifierCorrection}` or `{clear:true}` | `{example:ClassifierExample                     | null,...Meta}`                                   |
-| GET `/admin/classifier-examples` | verified admin; `feedbackId?:Id,kind?:"category"                                   | "location",cursor?:Id,limit?:integer[1,100]=50` | `{examples:ClassifierExample[],nextCursor:string | null,...Meta}` |
+| Method/path                      | Input/authentication                                                                                         | Exact response                                  |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------ | ----------------------------------------------- | ------------------------------------------------ | -------------- |
+| POST `/me/feedback`              | user session; body FeedbackSubmission                                                                        | 201 `{feedback:Feedback,...Meta}`               |
+| GET `/me/feedback`               | user session; `cursor?:Id,limit?:integer[1,100]=50`                                                          | `{items:Feedback[],nextCursor:string            | null,...Meta}`                                   |
+| POST `/devices/:id/feedback`     | that paired device's bearer; required positive integer `X-Hommik-Generation` header; body FeedbackSubmission | 201 `{feedback:Feedback,...Meta}`               |
+| PUT `/admin/feedback/:id/label`  | verified admin; `{articleId:Id,correction:ClassifierCorrection}` or `{clear:true}`                           | `{example:ClassifierExample                     | null,...Meta}`                                   |
+| GET `/admin/classifier-examples` | verified admin; `feedbackId?:Id,kind?:"category"                                                             | "location",cursor?:Id,limit?:integer[1,100]=50` | `{examples:ClassifierExample[],nextCursor:string | null,...Meta}` |
 
 User history includes the user's own web and owned-device submissions; it never includes another account's reports. It orders by createdAt descending/id descending. Classifier examples order by updatedAt descending/id descending. Unknown cursors return400 `INVALID_CURSOR`; missing feedback returns404 `FEEDBACK_NOT_FOUND`. Device report creation repeats the current owner/generation check inside its write transaction; unpaired/changed-owner devices cannot submit. It records the current owner for export/erasure and does not expose a reporter's account/device identifiers in the response.
+
+For device submissions the agent adds `X-Hommik-Generation` from its request's captured paired state. Missing/malformed headers return400 `VALIDATION_ERROR`; a header that differs from the credential's current generation returns409 `OWNERSHIP_CHANGED` before storing content. The transaction also fences that captured generation. This prevents a delayed request from a former owner's screen being attributed to a newly paired owner. Direct device API clients/curl must send the current generation from device status. This guard changes no body/response shape and is specified before its implementation.
 
 `requestId` is namespaced to the authenticated user or current device generation. An identical retry returns the original201/report; reuse with another body returns409 `FEEDBACK_IDEMPOTENCY_CONFLICT`. Only an HMAC request key and normalized body hash are retained internally. Each user/device generation is limited to20 submissions/hour; excess returns429 `RATE_LIMITED`. Failed validation/authentication never creates a report.
 

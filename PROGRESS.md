@@ -39,6 +39,8 @@ Item2 verification: SQLite143 passed across15 files; PostgreSQL63 passed across6
 
 ## Decisions and constraints
 
+Phase1 item2 is committed as f7f25d4. Item3 is in progress: v13 specifies a durable administrative quality inbox, source-level samples/baselines and conservative rejection of impossible weather/prices before cache or persistence. Contract and three exact response fixtures precede implementation. Ordinary RSS repeats between fetches are explicitly excluded from the within-response duplicate metric. Missing history stays unobserved; no quality email/push is sent. No new external source is required.
+
 - Work in phase order. Contract and exact fixtures precede new endpoints; small commits per numbered item. Backend/device/integrations only; UI handoffs go to FRONTEND-TODO.md.
 - No questions while the owner is asleep. Missing keys/accounts/hardware become explicit unavailable states behind flags; no external accounts, payments, real email/push or relay actions were created during acceptance.
 - Keep the owner's untracked frontend intact. E2E copied and hashed its 162 source/config files; the current frontend still matches that copy.

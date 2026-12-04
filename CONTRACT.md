@@ -1,4 +1,57 @@
-# Hommik API contract v12
+# Hommik API contract v13
+
+## Phase1.3: source data quality (specified before implementation)
+
+Existing response shapes remain unchanged. The following administrative endpoints require an enabled verified administrator and use the existing audited administration middleware. Source quality is operational evidence, never a credibility score. Exact mock responses precede implementation in `backend/src/mocks/data/v13-quality.json`.
+
+```ts
+QualityCode = "silent" | "flood" | "parse-errors" | "duplicates" | "implausible";
+QualityMetrics = {
+  itemsLastHour:number; itemsLast3Hours:number;
+  baselineItemsPerHour:number|null; baselineHours:number;
+  parseErrorRate:number|null; duplicateRate:number|null;
+  invalidItemRate:number|null; sampleCount:number;
+  lastSuccessAt:ISO8601|null; latestItemAt:ISO8601|null;
+  latestItemAgeSeconds:number|null;
+};
+QualitySource = {
+  id:string; name:string; kind:"rss"|"api"|"map";
+  unit:"articles"|"observations";
+  available:boolean; paused:boolean;
+  state:"ok"|"warning"|"critical"|"unobserved"|"paused";
+  issues:QualityCode[]; metrics:QualityMetrics;
+};
+QualityAlert = {
+  id:string; sourceId:string; code:QualityCode;
+  severity:"warning"|"critical"; text:Text3;
+  openedAt:ISO8601; lastSeenAt:ISO8601;
+  acknowledgedAt:ISO8601|null; resolvedAt:ISO8601|null;
+};
+QualityPolicy = {
+  baselineDays:7; minimumBaselineHours:24; minimumBaselineSamples:12;
+  silentHours:3; floodMultiplier:5; floodMinimumItems:20;
+  parseErrorThreshold:0.2; duplicateThreshold:0.8;
+  sampleRetentionDays:14; alertRetentionDays:90;
+  spotEurMwh:{min:-1000,max:10000};
+  temperatureC:{min:-100,max:65}; windMs:{min:0,max:150};
+};
+```
+
+| Method/path                               | Input                                       | Exact response                                                              |
+| ----------------------------------------- | ------------------------------------------- | --------------------------------------------------------------------------- | ------------------------------------------------- | ----------------------------------------- | -------------- |
+| GET `/admin/data-quality`                 | `sourceId?:string,hours?:integer[1,168]=24` | `{sources:QualitySource[],windowHours:number,policy:QualityPolicy,...Meta}` |
+| GET `/admin/data-quality/alerts`          | `status?:"open"                             | "resolved"                                                                  | "all"="open",cursor?:Id,limit?:integer[1,100]=50` | `{alerts:QualityAlert[],nextCursor:string | null,...Meta}` |
+| POST `/admin/data-quality/alerts/:id/ack` | empty object                                | `{alert:QualityAlert,...Meta}`                                              |
+
+Unknown source filters return an empty list; unknown alert ids return404 `QUALITY_ALERT_NOT_FOUND`. Cursor pagination orders alerts by openedAt descending, id descending; an unknown cursor returns400 `INVALID_CURSOR`. Acknowledgement is idempotent and audit-logged; it does not resolve an ongoing condition. Admin UI polls the durable inbox; this item sends no email, push or external messages. A later healthy check resolves an incident. A recurring condition reopens its source/code incident and clears the old acknowledgement.
+
+RSS items/hour counts genuinely new stored articles. API/map items/hour counts parsed observations, which can include successive snapshots; it is not a count of unique real-world events. Cache hits do not create samples. Parse error rate is the fraction of observed responses with a parse/schema problem, including invalid RSS items; network failures have an unknown parse outcome. Duplicate rate counts duplicates within one RSS response, excluding ordinary repeated items across scheduled fetches. Invalid-item rate divides rejected RSS entries by raw entries. Unknown denominators are null. The metrics' sampleCount/rates use the requested window; the last-hour/three-hour counts and seven-day baseline retain their stated windows. No payload, private cache key, email, credential or user identifier is retained in quality samples.
+
+The baseline is the hourly mean over up to seven days before the last hour, including zero hours after observation began. It requires at least24h of span and12 observed responses. Historical RSS ingestion counts can be reconstructed idempotently from real FeedFetch records; old unknown parse/duplicate outcomes remain null. Flood is a warning at ≥5× the baseline and ≥20 new items/hour; RSS sources with no new article for3h after at least3h of observation receive a silent warning. Dynamic API silence uses the greater of3h and three advertised update intervals; static references and business-day currency are exempt. Intentional feature/configuration blocks are paused, never source incidents. A parse-error warning needs ≥5 known responses and a rate≥0.2; a duplicate warning needs ≥20 known entries and a rate≥0.8.
+
+Implausible prices or weather are quarantined before persistence/cache replacement. Bounds above are conservative operational heuristics, not exchange price-cap claims or forecasts. Negative prices and large spikes inside the bounds remain valid. Weather additionally requires a direction within0–360, nonnegative precipitation, probabilities0–100, matching array lengths and daily min≤max. Rejected observations create a critical incident; existing real cache is served stale or the existing upstream503 is returned, never fixtures. Successful later plausible observations resolve it. Malformed prices/weather never overwrite previously valid data.
+
+The quality job runs every15min and can be requested through the existing safe manual-job API as `data-quality`; it also prunes samples after14days and resolved alerts after90days. Summary reads cache for30s with the existing real-cache stale fallback; background checks do not inherit an administrator's scoped feature rules. Uninstrumented sources remain explicit `unobserved` until a real observation exists. All built-in RSS feeds, core weather/currency/market/transport cache refreshes and map provider calls are instrumented; optional source adapters retain their existing health/configuration entries. No new external source or licence is introduced here. Quality samples and incidents are source-level operational records; account export remains version12/49 groups.
 
 ## Phase 1.2: server-side feature evaluation (specified before implementation)
 

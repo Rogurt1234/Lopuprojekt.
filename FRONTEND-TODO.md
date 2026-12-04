@@ -1,4 +1,9 @@
-# Hommik v12 frontend work
+# Hommik v13 frontend work
+
+## Source data quality — Phase1.3, P1
+
+- Admin sources: add `/admin/data-quality?hours=24&sourceId=` with observed item counts/hour, seven-day baseline, parse/invalid/duplicate denominators and latest item age. Show unknown metrics explicitly; distinguish new articles from repeated API observations. Paused sources reflect policy/configuration, not an upstream failure or a judgment about an outlet.
+- Admin incident inbox: poll `/admin/data-quality/alerts?status=open` every60s, paginate using nextCursor, show localized `text`, and acknowledge via `POST /admin/data-quality/alerts/:id/ack` with `{}`. Acknowledgement does not fix a condition. Offer resolved/all filters and safe manual `data-quality` runs through the existing job API. There is no email/push delivery from this item.
 
 ## Effective feature availability — Phase 1.2, P1
 

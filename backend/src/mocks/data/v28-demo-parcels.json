@@ -1,0 +1,68 @@
+{
+  "id": "parcels.tracking",
+  "preview": true,
+  "actionable": false,
+  "unavailableReason": "NOT_IMPLEMENTED",
+  "data": {
+    "automaticTracking": false,
+    "reason": "NO_VERIFIED_FREE_API",
+    "items": [
+      {
+        "id": "demo-parcel-created",
+        "label": "Raamatud",
+        "carrier": "omniva",
+        "status": "created",
+        "updatedAt": "2026-12-04T06:00:00Z"
+      },
+      {
+        "id": "demo-parcel-transit",
+        "label": "Talvekindad",
+        "carrier": "dpd",
+        "status": "in_transit",
+        "updatedAt": "2026-12-04T06:00:00Z"
+      },
+      {
+        "id": "demo-parcel-delivery",
+        "label": "Kontoritarbed",
+        "carrier": "smartposti",
+        "status": "out_for_delivery",
+        "updatedAt": "2026-12-04T06:00:00Z"
+      },
+      {
+        "id": "demo-parcel-pickup",
+        "label": "Köögikaal",
+        "carrier": "omniva",
+        "status": "ready_for_pickup",
+        "updatedAt": "2026-12-04T06:00:00Z"
+      },
+      {
+        "id": "demo-parcel-delivered",
+        "label": "Kohv",
+        "carrier": "dpd",
+        "status": "delivered",
+        "updatedAt": "2026-12-04T06:00:00Z"
+      },
+      {
+        "id": "demo-parcel-returned",
+        "label": "Tagastatud jakk",
+        "carrier": "smartposti",
+        "status": "returned",
+        "updatedAt": "2026-12-04T06:00:00Z"
+      },
+      {
+        "id": "demo-parcel-exception",
+        "label": "Habras saadetis",
+        "carrier": "omniva",
+        "status": "exception",
+        "updatedAt": "2026-12-04T06:00:00Z"
+      },
+      {
+        "id": "demo-parcel-unknown",
+        "label": "Värske jälgimiskood",
+        "carrier": "dpd",
+        "status": "unknown",
+        "updatedAt": "2026-12-04T06:00:00Z"
+      }
+    ]
+  }
+}

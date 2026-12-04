@@ -187,7 +187,7 @@ type DemoCatalogue = {
 };
 ```
 
-The catalogue is a bounded eight-module selection, not an unbounded activity
+The catalogue is a bounded nine-module selection, not an unbounded activity
 history. Canonical representation uses the standard Contract 27 resource
 envelope and explicit Money objects without converting their values again.
 Generated abstract WebP `dataUrl` values contain no people, uploads, credentials
@@ -195,6 +195,31 @@ or remote URLs. They are demonstration assets, not an implementation of private
 photo storage. The existing real capabilities continue to report each missing
 domain as unavailable. All previews are read-only and have no corresponding
 simulated write/side effect.
+
+The ninth module is an explicit parcel-status preview. The real parcel API stays
+a manual tracking-code bookmark, with `automaticTracking:false` and
+`NO_VERIFIED_FREE_API` provider metadata. No status is fabricated for a real
+parcel. Add this branch to `DemoModule`:
+
+```ts
+type DemoParcelPreview = DemoPreview<'parcels.tracking', {
+  automaticTracking: false;
+  reason: 'NO_VERIFIED_FREE_API';
+  items: {
+    id: string;
+    label: string;
+    carrier: 'omniva' | 'dpd' | 'smartposti';
+    status: 'created' | 'in_transit' | 'out_for_delivery' | 'ready_for_pickup' |
+      'delivered' | 'returned' | 'exception' | 'unknown';
+    updatedAt: string;
+  }[];
+}>;
+```
+
+Exact module fixture: [v28-demo-parcels.json](backend/src/mocks/data/v28-demo-parcels.json).
+The final catalogue contains the eight modules above plus this ninth module.
+It is a development preview id, not a claim that automatic parcel tracking is
+implemented or available. Every defined status is represented in the fixture.
 
 Exact mock response: [v28-demo-catalog.json](backend/src/mocks/data/v28-demo-catalog.json).
 Its 640×360 abstract WebP is generated locally and checked for format, size and

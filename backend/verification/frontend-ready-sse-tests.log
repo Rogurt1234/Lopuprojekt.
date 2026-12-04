@@ -1,0 +1,9 @@
+
+ RUN  v4.1.12 C:/Users/radev/OneDrive/vsc projects/project
+
+
+ Test Files  5 passed (5)
+      Tests  39 passed (39)
+   Start at  15:07:43
+   Duration  786ms (transform 573ms, setup 0ms, import 1.43s, tests 721ms, environment 1ms)
+

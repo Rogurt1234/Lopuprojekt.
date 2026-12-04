@@ -10,6 +10,7 @@ import {
   type GetApiV1NewsResponse,
 } from '../src/operations.generated.js';
 import type { HommikClient } from '../src/client.js';
+import type { HommikStream, StreamEvents } from '../src/stream.js';
 declare const client: HommikClient;
 expectTypeOf<GetApiV1NewsResponse['items'][number]['title']>().toEqualTypeOf<string>();
 expectTypeOf<
@@ -27,3 +28,10 @@ getApiV1News(client, { params: { query: { sort: 'random' } } });
 postApiV1AuthLogin(client, { body: { email: 'demo@hommik.example' } });
 // @ts-expect-error A binary parser cannot be substituted for a JSON DTO.
 getApiV1Weather(client, { parseAs: 'arrayBuffer' });
+declare const stream: HommikStream;
+stream.subscribe('price.tick', (payload) => {
+  expectTypeOf(payload.price).toEqualTypeOf<number>();
+});
+expectTypeOf<StreamEvents['electricity.published']['area']>().toEqualTypeOf<'ee'>();
+// @ts-expect-error Unknown event names must not silently become untyped messages.
+stream.subscribe('invented.event', () => {});

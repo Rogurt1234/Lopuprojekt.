@@ -6093,6 +6093,8 @@ export function useGetApiV1SignalsPredictions<Selected = api.GetApiV1SignalsPred
   });
 }
 
+export { useStream as useGetApiV1Stream } from './react-stream.js';
+
 export function useGetApiV1TimelineSummary<Selected = api.GetApiV1TimelineSummaryResponse>(
   request: api.GetApiV1TimelineSummaryRequest | typeof skipToken = {},
   options?: Omit<

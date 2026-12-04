@@ -1576,7 +1576,7 @@
       "path": "/api/v1/stream",
       "required": false,
       "representation": "stream",
-      "hook": null
+      "hook": "useGetApiV1Stream"
     },
     {
       "id": "getApiV1TimelineSummary",

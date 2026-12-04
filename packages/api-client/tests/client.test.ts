@@ -189,3 +189,37 @@ it('uses bounded provider-aware retries and documented polling defaults', () => 
   expect(queryPolicy('/api/v1/news').refetchInterval).toBe(60000);
   expect(queryPolicy('/api/v1/cities').refetchInterval).toBe(false);
 });
+it('does not merge requests that use different custom serializers', () => {
+  const api = client(async () => json(news));
+  const first = () => 'source=one',
+    second = () => 'source=two';
+  expect(api.queryKey('news', { querySerializer: first })).toEqual(
+    api.queryKey('news', { querySerializer: first }),
+  );
+  expect(api.queryKey('news', { querySerializer: first })).not.toEqual(
+    api.queryKey('news', { querySerializer: second }),
+  );
+});
+it('detects an identity change observed through auth/me and rejects pending previous-user data', async () => {
+  let user = 'first-user',
+    release!: () => void;
+  const gate = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  const api = client(async (request) => {
+    if (new URL(request.url).pathname.endsWith('/news')) {
+      await gate;
+      return json(news);
+    }
+    return json({ user: { id: user } });
+  });
+  await getApiV1AuthMe(api);
+  const before = api.getSnapshot(),
+    previous = getApiV1News(api),
+    rejection = expect(previous).rejects.toMatchObject({ code: 'CONTEXT_CHANGED' });
+  user = 'second-user';
+  await getApiV1AuthMe(api);
+  expect(api.getSnapshot()).not.toBe(before);
+  release();
+  await rejection;
+});

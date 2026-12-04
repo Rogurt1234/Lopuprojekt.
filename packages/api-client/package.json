@@ -16,6 +16,10 @@
       "types": "./dist/react.d.ts",
       "import": "./dist/react.js"
     },
+    "./stream": {
+      "types": "./dist/stream.d.ts",
+      "import": "./dist/stream.js"
+    },
     "./schema": {
       "types": "./dist/schema.generated.d.ts"
     }

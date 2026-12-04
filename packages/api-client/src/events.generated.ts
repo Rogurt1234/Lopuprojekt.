@@ -1,0 +1,49 @@
+// Generated from backend/openapi.json; run npm run client:generate.
+import type { components } from './schema.generated.js';
+export interface StreamEvents {
+  'alert.triggered': components['schemas']['StreamEvent_alert_triggered'];
+  'automation.updated': components['schemas']['StreamEvent_automation_updated'];
+  'calendar.updated': components['schemas']['StreamEvent_calendar_updated'];
+  'device.action': components['schemas']['StreamEvent_device_action'];
+  'device.agenda.updated': components['schemas']['StreamEvent_device_agenda_updated'];
+  'device.broadcast': components['schemas']['StreamEvent_device_broadcast'];
+  'device.feed.updated': components['schemas']['StreamEvent_device_feed_updated'];
+  'device.home.updated': components['schemas']['StreamEvent_device_home_updated'];
+  'device.household.updated': components['schemas']['StreamEvent_device_household_updated'];
+  'device.paired': components['schemas']['StreamEvent_device_paired'];
+  'device.settings': components['schemas']['StreamEvent_device_settings'];
+  'device.unpaired': components['schemas']['StreamEvent_device_unpaired'];
+  'electricity.forecast.updated': components['schemas']['StreamEvent_electricity_forecast_updated'];
+  'electricity.published': components['schemas']['StreamEvent_electricity_published'];
+  'event.breaking': components['schemas']['StreamEvent_event_breaking'];
+  'event.updated': components['schemas']['StreamEvent_event_updated'];
+  'home.updated': components['schemas']['StreamEvent_home_updated'];
+  'household.updated': components['schemas']['StreamEvent_household_updated'];
+  'notification.unread': components['schemas']['StreamEvent_notification_unread'];
+  'positions.updated': components['schemas']['StreamEvent_positions_updated'];
+  'price.tick': components['schemas']['StreamEvent_price_tick'];
+}
+export type StreamEventName = keyof StreamEvents;
+export const streamEventNames = [
+  'alert.triggered',
+  'automation.updated',
+  'calendar.updated',
+  'device.action',
+  'device.agenda.updated',
+  'device.broadcast',
+  'device.feed.updated',
+  'device.home.updated',
+  'device.household.updated',
+  'device.paired',
+  'device.settings',
+  'device.unpaired',
+  'electricity.forecast.updated',
+  'electricity.published',
+  'event.breaking',
+  'event.updated',
+  'home.updated',
+  'household.updated',
+  'notification.unread',
+  'positions.updated',
+  'price.tick',
+] as const;

@@ -48,16 +48,25 @@ function failure(response: Response, body: unknown) {
     response.headers.get('x-request-id') ?? undefined,
   );
 }
-function stable(value: unknown): string {
-  if (value instanceof Headers) return stable(Object.fromEntries(value));
-  if (Array.isArray(value)) return '[' + value.map(stable).join(',') + ']';
+function stable(value: unknown, references: WeakMap<object, string>): string {
+  if (typeof value === 'function') {
+    let identity = references.get(value);
+    if (!identity) {
+      identity = crypto.randomUUID();
+      references.set(value, identity);
+    }
+    return JSON.stringify(identity);
+  }
+  if (value instanceof Headers) return stable(Object.fromEntries(value), references);
+  if (Array.isArray(value))
+    return '[' + value.map((item) => stable(item, references)).join(',') + ']';
   if (record(value))
     return (
       '{' +
       Object.keys(value)
         .sort()
         .filter((key) => key !== 'signal' && value[key] !== undefined)
-        .map((key) => JSON.stringify(key) + ':' + stable(value[key]))
+        .map((key) => JSON.stringify(key) + ':' + stable(value[key], references))
         .join(',') +
       '}'
     );
@@ -73,7 +82,9 @@ export class HommikClient {
   private controller = new AbortController();
   private readonly listeners = new Set<() => void>();
   private readonly identities = new Map<string, string>();
+  private readonly references = new WeakMap<object, string>();
   private rejected = false;
+  private principal: string | null | undefined;
   private transport: Client<paths>;
   constructor(private readonly options: ClientOptions = {}) {
     this.baseUrl = (options.baseUrl ?? '').replace(/\/$/, '');
@@ -104,6 +115,7 @@ export class HommikClient {
   rotateScope(rejected = false) {
     this.revision++;
     this.rejected = rejected;
+    this.principal = rejected ? null : undefined;
     const previous = this.controller;
     this.controller = new AbortController();
     this.identities.clear();
@@ -111,7 +123,7 @@ export class HommikClient {
     for (const listener of this.listeners) listener();
   }
   queryKey(operationId: string, request: unknown) {
-    const key = stable(request ?? {});
+    const key = stable(request ?? {}, this.references);
     let identity = this.identities.get(key);
     if (!identity) {
       if (this.identities.size >= 1000)
@@ -135,8 +147,26 @@ export class HommikClient {
             ...(callerSignal ? [callerSignal] : []),
           ]);
     let result: T;
+    let onAbort: (() => void) | undefined;
     try {
-      result = await call(signal);
+      signal.throwIfAborted();
+      const pending = call(signal);
+      void pending.then(
+        (late) => {
+          if (signal.aborted || revision !== this.revision)
+            void late.response.body?.cancel().catch(() => undefined);
+        },
+        () => undefined,
+      );
+      result = await Promise.race([
+        pending,
+        new Promise<never>((_resolve, reject) => {
+          onAbort = () =>
+            reject(new HommikApiError('REQUEST_ABORTED', 'Request was cancelled or timed out.'));
+          signal.addEventListener('abort', onAbort, { once: true });
+          if (signal.aborted) onAbort();
+        }),
+      ]);
     } catch (error) {
       if (revision !== this.revision)
         throw new HommikApiError('CONTEXT_CHANGED', 'Authentication context changed.');
@@ -147,25 +177,36 @@ export class HommikClient {
         signal.aborted ? 'REQUEST_ABORTED' : 'NETWORK_ERROR',
         signal.aborted ? 'Request was cancelled or timed out.' : 'The API could not be reached.',
       );
+    } finally {
+      if (onAbort) signal.removeEventListener('abort', onAbort);
     }
-    if (revision !== this.revision)
+    if (revision !== this.revision) {
+      void result.response.body?.cancel().catch(() => undefined);
       throw new HommikApiError('CONTEXT_CHANGED', 'Authentication context changed.');
-    if (signal.aborted)
+    }
+    if (signal.aborted) {
+      void result.response.body?.cancel().catch(() => undefined);
       throw new HommikApiError('REQUEST_ABORTED', 'Request was cancelled or timed out.');
+    }
+    const apiPath = operation.path.replace(/^\/api\/v\d+/, '');
     const boundary =
       (operation.method === 'post' &&
-        [
-          '/api/v1/auth/login',
-          '/api/v1/auth/register',
-          '/api/v1/auth/logout',
-          '/api/v1/auth/reset',
-        ].includes(operation.path)) ||
-      (operation.method === 'delete' && operation.path === '/api/v1/me');
+        ['/auth/login', '/auth/register', '/auth/logout', '/auth/reset'].includes(apiPath)) ||
+      (operation.method === 'delete' && apiPath === '/me');
     if (!result.response.ok) {
       if (result.response.status === 401 && !boundary && !this.rejected) this.rotateScope(true);
       throw failure(result.response, result.error);
     }
-    if (boundary) this.rotateScope();
+    const user = record(result.data) && record(result.data.user) ? result.data.user : undefined;
+    const principal = typeof user?.id === 'string' ? user.id : undefined;
+    if (boundary) {
+      this.rotateScope();
+      this.principal = principal ?? null;
+    } else if (operation.method === 'get' && apiPath === '/auth/me' && principal) {
+      if (this.principal !== undefined && this.principal !== principal) this.rotateScope();
+      this.principal = principal;
+      this.rejected = false;
+    }
     return result.data as Success<T>;
   }
 }

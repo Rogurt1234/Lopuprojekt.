@@ -63,7 +63,7 @@ for (const { path, method, operation } of routes) {
     hooks += `\nexport function use${name}<Selected = api.${name}Response>(request: api.${name}Request | typeof skipToken${required ? '' : ' = {}'}, options?: Omit<UseQueryOptions<api.${name}Response, HommikApiError, Selected>, 'queryFn' | 'queryKey'>) {\nconst client = useHommikClient();\nreturn useQuery({ ...queryPolicy(${JSON.stringify(path)}), retry: queryRetry, retryDelay: queryRetryDelay, refetchIntervalInBackground: false, ...options, queryKey: client.queryKey(${JSON.stringify(id)}, request === skipToken ? 'disabled' : request), queryFn: request === skipToken ? skipToken : ({ signal }) => api.${id}(client, { ...request, signal: requestSignal(signal, request.signal) }), meta: { hommik: true, path: ${JSON.stringify(path)}, operationId: ${JSON.stringify(id)} } });\n}\n`;
   } else if (!stream) {
     hooks += `\nexport function use${name}(options?: Omit<UseMutationOptions<api.${name}Response, HommikApiError, api.${name}Request>, 'mutationFn' | 'mutationKey'>) {\nconst client = useHommikClient(), cache = useQueryClient();\nreturn useMutation({ retry: false, gcTime: 0, ...options, mutationKey: [client.id, client.getSnapshot(), ${JSON.stringify(id)}], mutationFn: request => api.${id}(client, request), onSuccess: (...args) => { void cache.invalidateQueries({ queryKey: [client.id] }); return options?.onSuccess?.(...args); } });\n}\n`;
-  }
+  } else hooks += `\nexport { useStream as use${name} } from './react-stream.js';\n`;
   manifest.operations.push({
     id,
     method,
@@ -76,7 +76,7 @@ for (const { path, method, operation } of routes) {
         : !success
           ? 'redirect'
           : (type ?? 'empty'),
-    hook: stream ? null : 'use' + name,
+    hook: 'use' + name,
   });
 }
 const aliases = {
@@ -107,10 +107,27 @@ for (const methods of Object.values(typeDocument.paths))
         for (const example of Object.values(media.examples ?? {}))
           if (typeof example.externalValue === 'string') delete example.externalValue;
 const ast = await openapiTS(typeDocument, { alphabetize: true });
+const eventEntries = Object.entries(document['x-hommik-sse'].events).sort(([a], [b]) =>
+  a.localeCompare(b, 'en'),
+);
+let events =
+  banner +
+  "import type { components } from './schema.generated.js';\nexport interface StreamEvents {\n";
+for (const [name, event] of eventEntries) {
+  const component = event.payload.$ref.replace('#/components/schemas/', '');
+  if (!Object.hasOwn(document.components.schemas, component))
+    throw Error('Missing stream component: ' + name);
+  events += `${JSON.stringify(name)}: components['schemas'][${JSON.stringify(component)}];\n`;
+}
+events +=
+  '}\nexport type StreamEventName = keyof StreamEvents;\nexport const streamEventNames = ' +
+  JSON.stringify(eventEntries.map(([name]) => name)) +
+  ' as const;\n';
 const files = {
   'schema.generated.ts': banner + astToString(ast),
   'operations.generated.ts': functions,
   'hooks.generated.ts': hooks,
+  'events.generated.ts': events,
   'manifest.generated.json': JSON.stringify(manifest),
 };
 for (const [name, text] of Object.entries(files)) {

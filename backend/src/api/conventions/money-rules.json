@@ -2018,7 +2018,7 @@
       "unit": "month",
       "factor": 1,
       "currency": "EUR",
-      "incVat": null
+      "incVat": false
     },
     {
       "operation": "POST /admin/tariffs/network",
@@ -2029,7 +2029,7 @@
       "unit": "A·month",
       "factor": 1,
       "currency": "EUR",
-      "incVat": null
+      "incVat": false
     },
     {
       "operation": "POST /admin/tariffs/network",
@@ -2084,7 +2084,7 @@
       "unit": "month",
       "factor": 1,
       "currency": "EUR",
-      "incVat": null
+      "incVat": false
     },
     {
       "operation": "POST /admin/tariffs/network",
@@ -2095,7 +2095,7 @@
       "unit": "A·month",
       "factor": 1,
       "currency": "EUR",
-      "incVat": null
+      "incVat": false
     },
     {
       "operation": "GET /electricity/monthly-estimate",
@@ -4066,6 +4066,83 @@
       "field": "portfolioChangeEur",
       "name": "portfolioChange",
       "unit": "currency",
+      "factor": 1,
+      "currency": "EUR",
+      "incVat": null
+    },
+    {
+      "operation": "POST /me/feedback",
+      "direction": "body",
+      "pointer": "/properties/context/properties/expectedPriceCentsKwh",
+      "field": "expectedPriceCentsKwh",
+      "name": "expectedPrice",
+      "unit": "c/kWh",
+      "factor": 1,
+      "currency": "EUR",
+      "incVat": null
+    },
+    {
+      "operation": "POST /devices/:id/feedback",
+      "direction": "body",
+      "pointer": "/properties/context/properties/expectedPriceCentsKwh",
+      "field": "expectedPriceCentsKwh",
+      "name": "expectedPrice",
+      "unit": "c/kWh",
+      "factor": 1,
+      "currency": "EUR",
+      "incVat": null
+    },
+    {
+      "operation": "POST /me/feedback",
+      "direction": "response",
+      "pointer": "/properties/feedback/properties/context/properties/expectedPriceCentsKwh",
+      "field": "expectedPriceCentsKwh",
+      "name": "expectedPrice",
+      "unit": "c/kWh",
+      "factor": 1,
+      "currency": "EUR",
+      "incVat": null
+    },
+    {
+      "operation": "GET /me/feedback",
+      "direction": "response",
+      "pointer": "/properties/items/items/properties/context/properties/expectedPriceCentsKwh",
+      "field": "expectedPriceCentsKwh",
+      "name": "expectedPrice",
+      "unit": "c/kWh",
+      "factor": 1,
+      "currency": "EUR",
+      "incVat": null
+    },
+    {
+      "operation": "POST /devices/:id/feedback",
+      "direction": "response",
+      "pointer": "/properties/feedback/properties/context/properties/expectedPriceCentsKwh",
+      "field": "expectedPriceCentsKwh",
+      "name": "expectedPrice",
+      "unit": "c/kWh",
+      "factor": 1,
+      "currency": "EUR",
+      "incVat": null
+    },
+    {
+      "operation": "GET /admin/feedback",
+      "direction": "response",
+      "pointer": "/properties/items/items/properties/context/properties/expectedPriceCentsKwh",
+      "field": "expectedPriceCentsKwh",
+      "name": "expectedPrice",
+      "unit": "c/kWh",
+      "factor": 1,
+      "currency": "EUR",
+      "incVat": null
+    },
+    {
+      "operation": "PATCH /admin/feedback/:id",
+      "direction": "response",
+      "pointer": "/properties/feedback/properties/context/properties/expectedPriceCentsKwh",
+      "field": "expectedPriceCentsKwh",
+      "name": "expectedPrice",
+      "unit": "c/kWh",
       "factor": 1,
       "currency": "EUR",
       "incVat": null

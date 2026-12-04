@@ -501,7 +501,8 @@
             "dataLabel.sailing-pleasure": "Väikelaev",
             "dataLabel.tanker": "Tanker",
             "dataLabel.tug": "Puksiir",
-            "dataLabel.unknown": "Teadmata"
+            "dataLabel.unknown": "Teadmata",
+            "error.UNSUPPORTED_MEDIA_TYPE": "Selle päringu sisutüüp pole toetatud."
           },
           "updatedAt": "2026-12-04T05:30:00.000Z",
           "stale": false
@@ -1009,7 +1010,8 @@
             "dataLabel.sailing-pleasure": "Sailing/pleasure",
             "dataLabel.tanker": "Tanker",
             "dataLabel.tug": "Tug",
-            "dataLabel.unknown": "Unknown"
+            "dataLabel.unknown": "Unknown",
+            "error.UNSUPPORTED_MEDIA_TYPE": "The request body media type is not supported."
           },
           "updatedAt": "2026-12-04T05:30:00.000Z",
           "stale": false
@@ -1517,7 +1519,8 @@
             "dataLabel.sailing-pleasure": "Парусное или прогулочное судно",
             "dataLabel.tanker": "Танкер",
             "dataLabel.tug": "Буксир",
-            "dataLabel.unknown": "Неизвестно"
+            "dataLabel.unknown": "Неизвестно",
+            "error.UNSUPPORTED_MEDIA_TYPE": "Этот тип содержимого запроса не поддерживается."
           },
           "updatedAt": "2026-12-04T05:30:00.000Z",
           "stale": false
@@ -2025,7 +2028,8 @@
             "dataLabel.sailing-pleasure": "Buru vai atpūtas kuģis",
             "dataLabel.tanker": "Tankkuģis",
             "dataLabel.tug": "Velkonis",
-            "dataLabel.unknown": "Nav zināms"
+            "dataLabel.unknown": "Nav zināms",
+            "error.UNSUPPORTED_MEDIA_TYPE": "Šis pieprasījuma satura tips nav atbalstīts."
           },
           "updatedAt": "2026-12-04T05:30:00.000Z",
           "stale": false
@@ -2533,7 +2537,8 @@
             "dataLabel.sailing-pleasure": "Burinis ar pramoginis laivas",
             "dataLabel.tanker": "Tanklaivis",
             "dataLabel.tug": "Vilkikas",
-            "dataLabel.unknown": "Nežinoma"
+            "dataLabel.unknown": "Nežinoma",
+            "error.UNSUPPORTED_MEDIA_TYPE": "Šis užklausos turinio tipas nepalaikomas."
           },
           "updatedAt": "2026-12-04T05:30:00.000Z",
           "stale": false
@@ -3041,7 +3046,8 @@
             "dataLabel.sailing-pleasure": "Purje- tai huvialus",
             "dataLabel.tanker": "Säiliöalus",
             "dataLabel.tug": "Hinaaja",
-            "dataLabel.unknown": "Ei tiedossa"
+            "dataLabel.unknown": "Ei tiedossa",
+            "error.UNSUPPORTED_MEDIA_TYPE": "Tämän pyynnön sisältötyyppiä ei tueta."
           },
           "updatedAt": "2026-12-04T05:30:00.000Z",
           "stale": false

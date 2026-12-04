@@ -14,6 +14,7 @@ import { loadV7Fixtures } from './v7.js';
 import { loadV8Fixtures } from './v8.js';
 import { loadForecastFixtures } from './v9-forecast.js';
 import { precomputeNewsRankings } from '../services/news.js';
+import { beginProjection, completeProjection } from '../services/story-projection-state.js';
 import { loadDailyFixtures } from './v10-daily.js';
 import { loadAdminFixtures } from './v11-admin.js';
 import { loadQualityFixtures } from './v13-quality.js';
@@ -256,9 +257,12 @@ export async function loadFixtures() {
   if ((await import('../config.js')).config.MOCK_MODE) await loadReleaseFixtures();
   if ((await import('../config.js')).config.MOCK_MODE) await loadTranslationFixtures();
   if ((await import('../config.js')).config.MOCK_MODE) await loadNarrationFixtures();
-  await precomputeNewsRankings();
   if ((await import('../config.js')).config.MOCK_MODE) await loadCoverageFixtures();
   if ((await import('../config.js')).config.MOCK_MODE) await loadStorySummaryFixtures();
   if ((await import('../config.js')).config.MOCK_MODE) await loadOfficialSourceFixtures();
   if ((await import('../config.js')).config.MOCK_MODE) await loadClassifierFixtures();
+  if (config.MOCK_MODE)
+    for (const kind of ['stories', 'events'] as const)
+      await completeProjection(kind, await beginProjection(kind, new Date()));
+  await precomputeNewsRankings();
 }

@@ -780,9 +780,11 @@ try {
     200,
     responseFor('get', '/events'),
   );
-  const located = z
+  const parsedEvents = z
     .object({ events: z.array(z.object({ id: z.string() })) })
-    .parse(eventResult).events;
+    .safeParse(eventResult);
+  // The failed list row remains a failure; exercise later operations as well.
+  const located = parsedEvents.success ? parsedEvents.data.events : [];
   for (const language of ['et', 'en'])
     await call(
       'GET',

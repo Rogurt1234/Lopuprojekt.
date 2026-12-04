@@ -1,6 +1,36 @@
 import { db } from '../db/client.js';
 import { logger } from '../logger.js';
 import { officialFeedDecision } from './official-sources/policy.js';
+export async function newsFeedsStale() {
+  const official = await officialFeedDecision();
+  const sources = await db.newsSource.findMany({
+    where: { active: true, ...(official.available ? {} : { official: false }) },
+    select: { id: true },
+  });
+  const sourceIds = sources.map((source) => source.id);
+  if (!sourceIds.length) return false;
+  const [latest, successful] = await Promise.all([
+    db.feedFetch.groupBy({
+      by: ['sourceId'],
+      where: { sourceId: { in: sourceIds } },
+      _max: { startedAt: true },
+    }),
+    db.feedFetch.groupBy({
+      by: ['sourceId'],
+      where: { sourceId: { in: sourceIds }, status: 'success' },
+    }),
+  ]);
+  if (successful.length !== sourceIds.length) return true;
+  const mostRecent = latest.flatMap((row) =>
+    row._max.startedAt ? [{ sourceId: row.sourceId, startedAt: row._max.startedAt }] : [],
+  );
+  return (
+    mostRecent.length > 0 &&
+    (await db.feedFetch.count({
+      where: { status: 'failed', OR: mostRecent },
+    })) > 0
+  );
+}
 export async function feedHealth() {
   const official = await officialFeedDecision();
   const sources = await db.newsSource.findMany({ orderBy: { id: 'asc' } }),

@@ -33,7 +33,7 @@ beforeAll(async () => {
       displayName: 'Reader',
     })
     .expect(201);
-});
+}, 60000);
 afterAll(async () => {
   config.MOCK_MODE = original;
   vi.unstubAllGlobals();

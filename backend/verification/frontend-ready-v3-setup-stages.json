@@ -1,0 +1,246 @@
+{
+  "rows": [
+    {
+      "operation": "seed",
+      "phase": "started",
+      "at": "2026-12-04T19:34:16.020Z"
+    },
+    {
+      "operation": "seed",
+      "phase": "finished",
+      "at": "2026-12-04T19:34:19.352Z",
+      "milliseconds": 3332
+    },
+    {
+      "operation": "loadFixtures",
+      "phase": "started",
+      "at": "2026-12-04T19:34:19.352Z"
+    },
+    {
+      "operation": "loadV3Fixtures",
+      "phase": "started",
+      "at": "2026-12-04T19:34:23.334Z"
+    },
+    {
+      "operation": "loadV3Fixtures",
+      "phase": "finished",
+      "at": "2026-12-04T19:34:34.122Z",
+      "milliseconds": 10788
+    },
+    {
+      "operation": "loadV4Fixtures",
+      "phase": "started",
+      "at": "2026-12-04T19:34:34.123Z"
+    },
+    {
+      "operation": "loadV4Fixtures",
+      "phase": "finished",
+      "at": "2026-12-04T19:34:34.830Z",
+      "milliseconds": 707
+    },
+    {
+      "operation": "loadV7Fixtures",
+      "phase": "started",
+      "at": "2026-12-04T19:34:34.831Z"
+    },
+    {
+      "operation": "loadV7Fixtures",
+      "phase": "finished",
+      "at": "2026-12-04T19:34:34.913Z",
+      "milliseconds": 82
+    },
+    {
+      "operation": "loadV8Fixtures",
+      "phase": "started",
+      "at": "2026-12-04T19:34:34.913Z"
+    },
+    {
+      "operation": "loadV8Fixtures",
+      "phase": "finished",
+      "at": "2026-12-04T19:34:35.053Z",
+      "milliseconds": 140
+    },
+    {
+      "operation": "loadForecastFixtures",
+      "phase": "started",
+      "at": "2026-12-04T19:34:35.054Z"
+    },
+    {
+      "operation": "loadForecastFixtures",
+      "phase": "finished",
+      "at": "2026-12-04T19:34:35.099Z",
+      "milliseconds": 45
+    },
+    {
+      "operation": "loadDailyFixtures",
+      "phase": "started",
+      "at": "2026-12-04T19:34:35.100Z"
+    },
+    {
+      "operation": "loadDailyFixtures",
+      "phase": "finished",
+      "at": "2026-12-04T19:34:35.398Z",
+      "milliseconds": 298
+    },
+    {
+      "operation": "loadAdminFixtures",
+      "phase": "started",
+      "at": "2026-12-04T19:34:35.399Z"
+    },
+    {
+      "operation": "loadAdminFixtures",
+      "phase": "finished",
+      "at": "2026-12-04T19:34:35.456Z",
+      "milliseconds": 56
+    },
+    {
+      "operation": "loadQualityFixtures",
+      "phase": "started",
+      "at": "2026-12-04T19:34:35.456Z"
+    },
+    {
+      "operation": "loadQualityFixtures",
+      "phase": "finished",
+      "at": "2026-12-04T19:34:36.934Z",
+      "milliseconds": 1478
+    },
+    {
+      "operation": "loadFeedbackFixtures",
+      "phase": "started",
+      "at": "2026-12-04T19:34:36.935Z"
+    },
+    {
+      "operation": "loadFeedbackFixtures",
+      "phase": "finished",
+      "at": "2026-12-04T19:34:37.359Z",
+      "milliseconds": 423
+    },
+    {
+      "operation": "loadAnalyticsFixtures",
+      "phase": "started",
+      "at": "2026-12-04T19:34:37.360Z"
+    },
+    {
+      "operation": "loadAnalyticsFixtures",
+      "phase": "finished",
+      "at": "2026-12-04T19:34:37.368Z",
+      "milliseconds": 9
+    },
+    {
+      "operation": "loadEmailFixtures",
+      "phase": "started",
+      "at": "2026-12-04T19:34:37.369Z"
+    },
+    {
+      "operation": "loadEmailFixtures",
+      "phase": "finished",
+      "at": "2026-12-04T19:34:37.386Z",
+      "milliseconds": 16
+    },
+    {
+      "operation": "loadPushFixtures",
+      "phase": "started",
+      "at": "2026-12-04T19:34:37.387Z"
+    },
+    {
+      "operation": "loadPushFixtures",
+      "phase": "finished",
+      "at": "2026-12-04T19:34:37.401Z",
+      "milliseconds": 15
+    },
+    {
+      "operation": "loadExperimentFixtures",
+      "phase": "started",
+      "at": "2026-12-04T19:34:37.402Z"
+    },
+    {
+      "operation": "loadExperimentFixtures",
+      "phase": "finished",
+      "at": "2026-12-04T19:34:37.411Z",
+      "milliseconds": 8
+    },
+    {
+      "operation": "loadReleaseFixtures",
+      "phase": "started",
+      "at": "2026-12-04T19:34:37.412Z"
+    },
+    {
+      "operation": "loadReleaseFixtures",
+      "phase": "finished",
+      "at": "2026-12-04T19:34:37.421Z",
+      "milliseconds": 9
+    },
+    {
+      "operation": "loadTranslationFixtures",
+      "phase": "started",
+      "at": "2026-12-04T19:34:37.422Z"
+    },
+    {
+      "operation": "loadTranslationFixtures",
+      "phase": "finished",
+      "at": "2026-12-04T19:34:37.454Z",
+      "milliseconds": 32
+    },
+    {
+      "operation": "loadNarrationFixtures",
+      "phase": "started",
+      "at": "2026-12-04T19:34:37.455Z"
+    },
+    {
+      "operation": "loadNarrationFixtures",
+      "phase": "finished",
+      "at": "2026-12-04T19:34:37.508Z",
+      "milliseconds": 52
+    },
+    {
+      "operation": "loadCoverageFixtures",
+      "phase": "started",
+      "at": "2026-12-04T19:34:37.508Z"
+    },
+    {
+      "operation": "loadCoverageFixtures",
+      "phase": "finished",
+      "at": "2026-12-04T19:34:37.551Z",
+      "milliseconds": 42
+    },
+    {
+      "operation": "loadStorySummaryFixtures",
+      "phase": "started",
+      "at": "2026-12-04T19:34:37.552Z"
+    },
+    {
+      "operation": "loadStorySummaryFixtures",
+      "phase": "finished",
+      "at": "2026-12-04T19:34:37.600Z",
+      "milliseconds": 48
+    },
+    {
+      "operation": "loadOfficialSourceFixtures",
+      "phase": "started",
+      "at": "2026-12-04T19:34:37.602Z"
+    },
+    {
+      "operation": "loadOfficialSourceFixtures",
+      "phase": "finished",
+      "at": "2026-12-04T19:34:37.624Z",
+      "milliseconds": 22
+    },
+    {
+      "operation": "loadClassifierFixtures",
+      "phase": "started",
+      "at": "2026-12-04T19:34:37.627Z"
+    },
+    {
+      "operation": "loadClassifierFixtures",
+      "phase": "finished",
+      "at": "2026-12-04T19:34:37.650Z",
+      "milliseconds": 23
+    },
+    {
+      "operation": "loadFixtures",
+      "phase": "finished",
+      "at": "2026-12-04T19:34:38.267Z",
+      "milliseconds": 18914
+    }
+  ]
+}

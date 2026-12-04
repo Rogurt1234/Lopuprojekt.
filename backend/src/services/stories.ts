@@ -5,6 +5,8 @@ import { outletId } from './news-ranking.js';
 import { audienceAccepts, newsAudience } from './news-audience.js';
 import { articleSchema } from '../api/article.js';
 import { visibleArticleWhere, visibleStoryWhere } from './admin/curation.js';
+import { projectionFreshness, projectionStoryOrigin } from './story-projection-state.js';
+import { dataOrigin } from '../lib/data.js';
 export const STOPWORDS = new Set(
   'the and that this with from have has are was were for into over after before will said says their they its our your about news eesti ning kui see on et ka aga või kes mis üks oma üle alla seda selle olnud aasta täna uus uue tõttu eest seda veel kui siis läbi'.split(
     ' ',
@@ -20,13 +22,14 @@ import { clusterStories } from './story-clusters.js';
 export { clusterStories };
 export async function getStories(limit = 20, region?: string, userId?: string) {
   await (await import('./flags/index.js')).assertUserFeature('data.news', userId);
-  await clusterStories();
   const audience = userId ? await newsAudience(userId) : null;
   const rows = await db.story.findMany({
     where: {
       ...visibleStoryWhere(),
+      AND: [projectionStoryOrigin()],
       articles: {
         some: {
+          ...dataOrigin(),
           publishedAt: { gte: new Date(Date.now() - 36 * 3600_000) },
           ...(region ? { region } : {}),
         },
@@ -35,6 +38,7 @@ export async function getStories(limit = 20, region?: string, userId?: string) {
     include: {
       articles: {
         where: {
+          ...dataOrigin(),
           source: { active: true },
           publishedAt: { gte: new Date(Date.now() - 36 * 3600_000) },
           ...(region ? { region } : {}),
@@ -70,7 +74,11 @@ export async function getStories(limit = 20, region?: string, userId?: string) {
         b.outletCount - a.outletCount || b.lead.publishedAt.localeCompare(a.lead.publishedAt),
     )
     .slice(0, limit);
-  return { stories, updatedAt: new Date().toISOString(), stale: false };
+  const freshness = await projectionFreshness(
+    'stories',
+    rows.length ? new Date(Math.max(...rows.map((row) => +row.updatedAt))) : null,
+  );
+  return { stories, ...freshness };
 }
 export async function trendingTopics() {
   const now = Date.now(),

@@ -720,6 +720,8 @@ model Article {
   @@index([sourceId,category,publishedAt,id])
   @@index([sourceId, normalizedTitle])
   @@index([region, category, publishedAt])
+  @@index([storyId, origin, publishedAt, id])
+  @@index([origin, fetchedAt])
 }
 
 model Story {

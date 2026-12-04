@@ -9,15 +9,19 @@ import { acquireStoryProjectionLease } from './story-projection-lease.js';
 import { mergeDisplayStoryHistory } from './device-story-history.js';
 import { mergeCurations } from './admin/curation.js';
 import { invalidateNewsRankings } from './news-ranking-revision.js';
+import { beginProjection, completeProjection } from './story-projection-state.js';
+import { dataOrigin } from '../lib/data.js';
 export async function clusterStories(options: { now?: Date } = {}) {
   return singleFlight('story-clustering', async () => {
     const lease = await acquireStoryProjectionLease();
     if (!lease) return { articles: 0, groups: 0, merged: 0, changed: false, skipped: true };
     try {
       const now = options.now ?? new Date(),
-        cutoff = new Date(+now - 48 * 3600000);
+        cutoff = new Date(+now - 48 * 3600000),
+        attempt = await beginProjection('stories', now);
       const rows = await db.article.findMany({
         where: {
+          ...dataOrigin(),
           publishedAt: { gte: cutoff, lte: new Date(+now + 300000) },
           source: { active: true },
         },
@@ -144,6 +148,7 @@ export async function clusterStories(options: { now?: Date } = {}) {
           { timeout: 60000, maxWait: 30000 },
         ),
       );
+      await completeProjection('stories', attempt);
       return { articles: rows.length, groups: groups.length, merged, changed, skipped: false };
     } finally {
       await releaseJobLease(lease);

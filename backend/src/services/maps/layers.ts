@@ -15,7 +15,7 @@ import { conflict } from './conflict.js';
 import { europeanWarnings, estonianWarnings } from './warnings.js';
 import { flights } from './flights.js';
 import { saveObservations, storedFeatures, type Observation } from './store.js';
-import { synchronizeEvents } from '../events.js';
+import { projectionFreshness, projectionStoryOrigin } from '../story-projection-state.js';
 import { countryTagsSchema, locationSchema } from '../../api/article.js';
 import { trafficPositions, renderViewport } from './traffic.js';
 import { unavailableLayerReasons } from './availability.js';
@@ -136,10 +136,10 @@ export async function listLayers() {
   };
 }
 async function newsObservations() {
-  await synchronizeEvents();
   const rows = await db.worldEvent.findMany({
     where: {
       ...(await import('../admin/curation.js')).visibleEventWhere(),
+      story: projectionStoryOrigin(),
       startedAt: { gte: new Date(Date.now() - 36 * 3600_000) },
     },
   });
@@ -183,8 +183,12 @@ async function newsObservations() {
       },
     };
   });
-  await recordSource('news-events', true);
-  return { data: observations, available: true, updatedAt: new Date().toISOString(), stale: false };
+  const freshness = await projectionFreshness(
+    'events',
+    rows.length ? new Date(Math.max(...rows.map((row) => +row.updatedAt))) : null,
+  );
+  if (!freshness.stale) await recordSource('news-events', true);
+  return { data: observations, available: true, ...freshness };
 }
 export async function refreshLayer(id: LayerId, bbox?: BBox) {
   await assertFeatureRule('layer.' + id);
@@ -276,7 +280,8 @@ export async function layerCollection(
       coverage: stored?.coverage ?? { earliest: null, latest: null },
     };
   const health = await sourceHealth(),
-    states = health.filter((row) => metadata.sourceIds.includes(row.id));
+    states = health.filter((row) => metadata.sourceIds.includes(row.id)),
+    projection = id === 'news-events' ? await projectionFreshness('events', null) : null;
   return {
     type: 'FeatureCollection' as const,
     ...data,
@@ -286,9 +291,11 @@ export async function layerCollection(
     attribution: metadata.attribution,
     unavailableReasons: metadata.unavailableReasons,
     updatedAt:
+      projection?.updatedAt ??
       states.map((s) => s.lastSuccessAt ?? s.lastAttemptAt ?? new Date().toISOString()).sort()[0] ??
       new Date().toISOString(),
     stale:
+      projection?.stale === true ||
       (data.features.length > 0 && !metadata.available) ||
       states.some(
         (s) => s.configured && s.lastError !== null && s.lastError !== 'KEY_NOT_CONFIGURED',

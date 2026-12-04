@@ -1,4 +1,5 @@
 import { databaseWrite } from '../db/write.js';
+import type { WorldEvent } from '@prisma/client';
 import { createHash } from 'node:crypto';
 import { z } from 'zod';
 import { db } from '../db/client.js';
@@ -10,7 +11,6 @@ import { countryTagsSchema, locationSchema } from '../api/article.js';
 import { eventSchema, briefingStepSchema } from '../api/v3-schemas.js';
 import { publishStream } from './stream.js';
 import { singleFlight } from './cache.js';
-import { feedHealth } from './feed-health.js';
 import { timeRange } from './maps/geo.js';
 import { classifyEditorial, canonicalCategory } from '../lib/news-categories.js';
 import { localizedPlace, type PlaceLanguage } from './place-names.js';
@@ -18,6 +18,13 @@ import { getPreferences } from './preferences.js';
 import { visibleEventWhere } from './admin/curation.js';
 import { acquireStoryProjectionLease } from './story-projection-lease.js';
 import { releaseJobLease } from './job-leases.js';
+import {
+  beginProjection,
+  completeProjection,
+  projectionFreshness,
+  projectionStoryOrigin,
+} from './story-projection-state.js';
+import { dataOrigin } from '../lib/data.js';
 export function eventCategory(text: string, fallback: string) {
   return classifyEditorial({ title: text, sourceCategory: fallback }).category;
 }
@@ -93,18 +100,31 @@ export async function eventById(id: string, userId?: string, language: PlaceLang
   await (await import('./flags/index.js')).assertUserFeature('data.news', userId);
   const alias = await db.storyMerge.findUnique({ where: { id } });
   const event = await db.worldEvent.findFirst({
-    where: { id: alias?.canonicalId ?? id, ...visibleEventWhere() },
+    where: { id: alias?.canonicalId ?? id, ...visibleEventWhere(), story: projectionStoryOrigin() },
   });
   if (!event) throw new AppError(404, 'EVENT_NOT_FOUND', 'Event not found.');
-  const ids = z.array(z.string()).parse(event.articleIds),
-    articles = await db.article.findMany({
-      where: { id: { in: ids } },
-      include: {
-        source: true,
-        saved: { where: { userId: userId ?? '' }, select: { userId: true } },
-      },
-      orderBy: [{ publishedAt: 'desc' }, { id: 'desc' }],
-    });
+  return storedEvent(
+    event,
+    await eventArticles(z.array(z.string()).parse(event.articleIds), userId),
+    language,
+  );
+}
+async function eventArticles(ids: string[], userId?: string) {
+  if (!ids.length) return [];
+  return db.article.findMany({
+    where: { ...dataOrigin(), id: { in: ids } },
+    include: {
+      source: true,
+      saved: { where: { userId: userId ?? '' }, select: { userId: true } },
+    },
+    orderBy: [{ publishedAt: 'desc' }, { id: 'desc' }],
+  });
+}
+async function storedEvent(
+  event: WorldEvent,
+  articles: Awaited<ReturnType<typeof eventArticles>>,
+  language: PlaceLanguage,
+) {
   return eventSchema.parse({
     id: event.id,
     title: event.title,
@@ -138,12 +158,18 @@ export async function synchronizeEvents(options: { emit?: boolean; backfill?: bo
       throw new AppError(503, 'STORY_PROJECTION_BUSY', 'Story updates are busy; retry shortly.');
     try {
       const now = Date.now(),
-        cutoff = new Date(now - 48 * 3600_000);
+        cutoff = new Date(now - 48 * 3600_000),
+        attempt = await beginProjection('events', new Date(now));
       const stories = await db.story.findMany({
-        where: { articles: { some: { publishedAt: { gte: cutoff }, source: { active: true } } } },
+        where: {
+          AND: [projectionStoryOrigin()],
+          articles: {
+            some: { ...dataOrigin(), publishedAt: { gte: cutoff }, source: { active: true } },
+          },
+        },
         include: {
           articles: {
-            where: { source: { active: true }, publishedAt: { gte: cutoff } },
+            where: { ...dataOrigin(), source: { active: true }, publishedAt: { gte: cutoff } },
             include: { source: true },
             orderBy: [{ publishedAt: 'desc' }, { id: 'desc' }],
           },
@@ -288,6 +314,7 @@ export async function synchronizeEvents(options: { emit?: boolean; backfill?: bo
             { event: dto, updatedAt: dto.updatedAt, stale: false },
           );
         }
+      await completeProjection('events', attempt);
       return valid.length;
     } finally {
       await releaseJobLease(lease);
@@ -305,10 +332,12 @@ export async function getEvents(
   },
   userId?: string,
 ) {
+  await (await import('./flags/index.js')).assertUserFeature('data.news', userId);
   const range = input.from || input.to ? timeRange(input) : null;
   const rows = await db.worldEvent.findMany({
     where: {
       ...visibleEventWhere(),
+      story: projectionStoryOrigin(),
       ...(input.since || !range
         ? { updatedAt: { gte: new Date(input.since ?? Date.now() - 86400_000) } }
         : {}),
@@ -319,14 +348,49 @@ export async function getEvents(
     take: input.limit ?? 100,
   });
   const language = input.language ?? (userId ? (await getPreferences(userId)).language : 'et');
+  const articleIds = new Map(
+      rows.map((row) => [row.id, z.array(z.string()).parse(row.articleIds)]),
+    ),
+    articles = await eventArticles([...new Set([...articleIds.values()].flat())], userId),
+    byArticle = new Map(articles.map((row) => [row.id, row])),
+    current = rows.length
+      ? await db.worldEvent.findMany({
+          where: {
+            id: { in: rows.map((row) => row.id) },
+            ...visibleEventWhere(),
+            story: projectionStoryOrigin(),
+          },
+          select: { id: true },
+        })
+      : [],
+    visible = new Set(current.map((row) => row.id));
+  const freshness = await projectionFreshness(
+    'events',
+    rows.length ? new Date(Math.max(...rows.map((row) => +row.updatedAt))) : null,
+  );
   return {
-    events: await Promise.all(rows.map((row) => eventById(row.id, userId, language))),
-    updatedAt: new Date().toISOString(),
-    stale: await newsIsStale(),
+    events: await Promise.all(
+      rows
+        .filter((row) => visible.has(row.id))
+        .map((row) =>
+          storedEvent(
+            row,
+            [...new Set(articleIds.get(row.id))]
+              .flatMap((id) => {
+                const article = byArticle.get(id);
+                return article ? [article] : [];
+              })
+              .sort(
+                (a, b) =>
+                  +b.publishedAt - +a.publishedAt || (a.id === b.id ? 0 : a.id < b.id ? 1 : -1),
+              ),
+            language,
+          ),
+        ),
+    ),
+    updatedAt: freshness.updatedAt,
+    stale: freshness.stale || visible.size !== rows.length,
   };
-}
-async function newsIsStale() {
-  return config.MOCK_MODE ? false : (await feedHealth()).stale;
 }
 type Step = z.infer<typeof briefingStepSchema>;
 export function makeStep(
@@ -455,6 +519,6 @@ export async function eventBriefing(id: string, language: PlaceLanguage, userId?
     mode: 'extractive' as const,
     steps,
     updatedAt: event.updatedAt,
-    stale: await newsIsStale(),
+    stale: (await projectionFreshness('events', new Date(event.updatedAt))).stale,
   };
 }

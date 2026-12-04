@@ -1,0 +1,203 @@
+{
+  "at": "2026-12-04T19:37:28.061Z",
+  "mode": "real",
+  "method": "Ten sequential anonymous reads per endpoint; warm local microbenchmark, not a concurrent load qualification",
+  "summary": [
+    {
+      "path": "/news/stories",
+      "samples": 10,
+      "success": true,
+      "median": 144.77,
+      "p95": 215.38
+    },
+    {
+      "path": "/events",
+      "samples": 10,
+      "success": true,
+      "median": 183.35,
+      "p95": 213.48
+    }
+  ],
+  "rows": [
+    {
+      "run": 0,
+      "path": "/news/stories",
+      "status": 200,
+      "milliseconds": 215.38,
+      "stale": true,
+      "count": 20,
+      "code": null
+    },
+    {
+      "run": 0,
+      "path": "/events",
+      "status": 200,
+      "milliseconds": 213.48,
+      "stale": true,
+      "count": 100,
+      "code": null
+    },
+    {
+      "run": 1,
+      "path": "/news/stories",
+      "status": 200,
+      "milliseconds": 178.09,
+      "stale": true,
+      "count": 20,
+      "code": null
+    },
+    {
+      "run": 1,
+      "path": "/events",
+      "status": 200,
+      "milliseconds": 185.99,
+      "stale": true,
+      "count": 100,
+      "code": null
+    },
+    {
+      "run": 2,
+      "path": "/news/stories",
+      "status": 200,
+      "milliseconds": 137.63,
+      "stale": true,
+      "count": 20,
+      "code": null
+    },
+    {
+      "run": 2,
+      "path": "/events",
+      "status": 200,
+      "milliseconds": 181.31,
+      "stale": true,
+      "count": 100,
+      "code": null
+    },
+    {
+      "run": 3,
+      "path": "/news/stories",
+      "status": 200,
+      "milliseconds": 148.25,
+      "stale": true,
+      "count": 20,
+      "code": null
+    },
+    {
+      "run": 3,
+      "path": "/events",
+      "status": 200,
+      "milliseconds": 176.84,
+      "stale": true,
+      "count": 100,
+      "code": null
+    },
+    {
+      "run": 4,
+      "path": "/news/stories",
+      "status": 200,
+      "milliseconds": 156.18,
+      "stale": true,
+      "count": 20,
+      "code": null
+    },
+    {
+      "run": 4,
+      "path": "/events",
+      "status": 200,
+      "milliseconds": 183.35,
+      "stale": true,
+      "count": 100,
+      "code": null
+    },
+    {
+      "run": 5,
+      "path": "/news/stories",
+      "status": 200,
+      "milliseconds": 139.91,
+      "stale": true,
+      "count": 20,
+      "code": null
+    },
+    {
+      "run": 5,
+      "path": "/events",
+      "status": 200,
+      "milliseconds": 199.85,
+      "stale": true,
+      "count": 100,
+      "code": null
+    },
+    {
+      "run": 6,
+      "path": "/news/stories",
+      "status": 200,
+      "milliseconds": 143.47,
+      "stale": true,
+      "count": 20,
+      "code": null
+    },
+    {
+      "run": 6,
+      "path": "/events",
+      "status": 200,
+      "milliseconds": 199.46,
+      "stale": true,
+      "count": 100,
+      "code": null
+    },
+    {
+      "run": 7,
+      "path": "/news/stories",
+      "status": 200,
+      "milliseconds": 138.08,
+      "stale": true,
+      "count": 20,
+      "code": null
+    },
+    {
+      "run": 7,
+      "path": "/events",
+      "status": 200,
+      "milliseconds": 160.03,
+      "stale": true,
+      "count": 100,
+      "code": null
+    },
+    {
+      "run": 8,
+      "path": "/news/stories",
+      "status": 200,
+      "milliseconds": 144.23,
+      "stale": true,
+      "count": 20,
+      "code": null
+    },
+    {
+      "run": 8,
+      "path": "/events",
+      "status": 200,
+      "milliseconds": 174.74,
+      "stale": true,
+      "count": 100,
+      "code": null
+    },
+    {
+      "run": 9,
+      "path": "/news/stories",
+      "status": 200,
+      "milliseconds": 144.77,
+      "stale": true,
+      "count": 20,
+      "code": null
+    },
+    {
+      "run": 9,
+      "path": "/events",
+      "status": 200,
+      "milliseconds": 174.39,
+      "stale": true,
+      "count": 100,
+      "code": null
+    }
+  ]
+}

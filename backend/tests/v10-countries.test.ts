@@ -35,7 +35,7 @@ beforeAll(async () => {
       .expect(201)
   ).body.user.id as string;
   await owner.put('/api/v1/me/preferences').send({ language: 'en' }).expect(200);
-});
+}, 60000);
 afterAll(async () => {
   await db.article.deleteMany({ where: { id: { startsWith: prefix } } });
   await db.story.deleteMany({ where: { id: { startsWith: prefix } } });

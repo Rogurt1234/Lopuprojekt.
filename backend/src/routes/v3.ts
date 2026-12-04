@@ -2,9 +2,7 @@ import { Router } from 'express';
 import { z } from 'zod';
 import { AppError } from '../lib/errors.js';
 import { getPreferences } from '../services/preferences.js';
-import { getEvents, synchronizeEvents, eventBriefing } from '../services/events.js';
-import { clusterStories } from '../services/stories.js';
-import { backfillGeotags } from '../services/geotagging.js';
+import { getEvents, eventBriefing } from '../services/events.js';
 import { marketCandles, requireInstrument } from '../services/market-candles.js';
 import {
   marketHeatmap,
@@ -46,9 +44,6 @@ v3Router.get('/events', async (req, res) => {
     .strict()
     .parse(req.query);
   if (input.from || input.to) timeRange(input);
-  await backfillGeotags();
-  await clusterStories();
-  await synchronizeEvents({ emit: true });
   res.json(await getEvents(input, req.user?.id));
 });
 v3Router.get('/events/:id/briefing', async (req, res) => {

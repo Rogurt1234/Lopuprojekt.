@@ -1,0 +1,226 @@
+{
+  "rows": [
+    {
+      "route": "/health/ready",
+      "before": {
+        "at": "2026-12-04T19:30:40.361Z",
+        "leases": [],
+        "jobs": [
+          {
+            "name": "news",
+            "status": "skipped",
+            "startedAt": 1796412267092,
+            "finishedAt": 1796412267092,
+            "error": "LEASE_HELD"
+          },
+          {
+            "name": "news",
+            "status": "skipped",
+            "startedAt": 1796412133900,
+            "finishedAt": 1796412133900,
+            "error": "LEASE_HELD"
+          },
+          {
+            "name": "news",
+            "status": "skipped",
+            "startedAt": 1796412002370,
+            "finishedAt": 1796412002370,
+            "error": "LEASE_HELD"
+          }
+        ],
+        "counts": {
+          "Article": 4989,
+          "Story": 346,
+          "WorldEvent": 271
+        }
+      },
+      "milliseconds": 644,
+      "result": {
+        "status": 200,
+        "stale": null,
+        "code": null,
+        "count": null
+      },
+      "after": {
+        "at": "2026-12-04T19:30:41.043Z",
+        "leases": [],
+        "jobs": [
+          {
+            "name": "news",
+            "status": "skipped",
+            "startedAt": 1796412267092,
+            "finishedAt": 1796412267092,
+            "error": "LEASE_HELD"
+          },
+          {
+            "name": "news",
+            "status": "skipped",
+            "startedAt": 1796412133900,
+            "finishedAt": 1796412133900,
+            "error": "LEASE_HELD"
+          },
+          {
+            "name": "news",
+            "status": "skipped",
+            "startedAt": 1796412002370,
+            "finishedAt": 1796412002370,
+            "error": "LEASE_HELD"
+          }
+        ],
+        "counts": {
+          "Article": 4989,
+          "Story": 346,
+          "WorldEvent": 271
+        }
+      }
+    },
+    {
+      "route": "/api/v1/news/stories",
+      "before": {
+        "at": "2026-12-04T19:30:41.095Z",
+        "leases": [],
+        "jobs": [
+          {
+            "name": "news",
+            "status": "running",
+            "startedAt": 1796412641065,
+            "finishedAt": null,
+            "error": null
+          },
+          {
+            "name": "news",
+            "status": "skipped",
+            "startedAt": 1796412267092,
+            "finishedAt": 1796412267092,
+            "error": "LEASE_HELD"
+          },
+          {
+            "name": "news",
+            "status": "skipped",
+            "startedAt": 1796412133900,
+            "finishedAt": 1796412133900,
+            "error": "LEASE_HELD"
+          }
+        ],
+        "counts": {
+          "Article": 4989,
+          "Story": 346,
+          "WorldEvent": 271
+        }
+      },
+      "milliseconds": 190,
+      "result": {
+        "status": 200,
+        "stale": false,
+        "code": null,
+        "count": 20
+      },
+      "after": {
+        "at": "2026-12-04T19:30:41.317Z",
+        "leases": [],
+        "jobs": [
+          {
+            "name": "news",
+            "status": "running",
+            "startedAt": 1796412641065,
+            "finishedAt": null,
+            "error": null
+          },
+          {
+            "name": "news",
+            "status": "skipped",
+            "startedAt": 1796412267092,
+            "finishedAt": 1796412267092,
+            "error": "LEASE_HELD"
+          },
+          {
+            "name": "news",
+            "status": "skipped",
+            "startedAt": 1796412133900,
+            "finishedAt": 1796412133900,
+            "error": "LEASE_HELD"
+          }
+        ],
+        "counts": {
+          "Article": 4989,
+          "Story": 346,
+          "WorldEvent": 271
+        }
+      }
+    },
+    {
+      "route": "/api/v1/events",
+      "before": {
+        "at": "2026-12-04T19:30:41.375Z",
+        "leases": [],
+        "jobs": [
+          {
+            "name": "news",
+            "status": "running",
+            "startedAt": 1796412641065,
+            "finishedAt": null,
+            "error": null
+          },
+          {
+            "name": "news",
+            "status": "skipped",
+            "startedAt": 1796412267092,
+            "finishedAt": 1796412267092,
+            "error": "LEASE_HELD"
+          },
+          {
+            "name": "news",
+            "status": "skipped",
+            "startedAt": 1796412133900,
+            "finishedAt": 1796412133900,
+            "error": "LEASE_HELD"
+          }
+        ],
+        "counts": {
+          "Article": 4989,
+          "Story": 346,
+          "WorldEvent": 271
+        }
+      },
+      "milliseconds": 845,
+      "result": {
+        "status": 200,
+        "stale": false,
+        "code": null,
+        "count": 100
+      },
+      "after": {
+        "at": "2026-12-04T19:30:42.328Z",
+        "leases": [],
+        "jobs": [
+          {
+            "name": "news",
+            "status": "running",
+            "startedAt": 1796412641065,
+            "finishedAt": null,
+            "error": null
+          },
+          {
+            "name": "news",
+            "status": "skipped",
+            "startedAt": 1796412267092,
+            "finishedAt": 1796412267092,
+            "error": "LEASE_HELD"
+          },
+          {
+            "name": "news",
+            "status": "skipped",
+            "startedAt": 1796412133900,
+            "finishedAt": 1796412133900,
+            "error": "LEASE_HELD"
+          }
+        ],
+        "counts": {
+          "Article": 4989,
+          "Story": 346,
+          "WorldEvent": 271
+        }
+      }
+    }
+  ]
+}

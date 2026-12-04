@@ -11,6 +11,7 @@ import { config } from '../../config.js';
 import { runBackgroundJob } from '../../lib/job-context.js';
 import { logger } from '../../logger.js';
 import { invalidateNewsRankings } from '../news-ranking-revision.js';
+import { projectionStoryOrigin } from '../../lib/data.js';
 
 export const visibleArticleWhere = (): Prisma.ArticleWhereInput => ({
   NOT: { story: { is: { curation: { is: { mode: 'hide', expiresAt: { gt: new Date() } } } } } },
@@ -160,9 +161,17 @@ export async function visibleNewsFeatureIds() {
     where: { mode: 'hide', expiresAt: { gt: new Date() } },
     select: { storyId: true, story: { select: { aliases: { select: { id: true } } } } },
   });
-  return new Set(
-    hidden.flatMap((row) => [row.storyId, ...row.story.aliases.map((alias) => alias.id)]),
-  );
+  const invalidOrigins =
+    !config.MOCK_MODE && config.NODE_ENV !== 'test'
+      ? await db.story.findMany({
+          where: { NOT: projectionStoryOrigin() },
+          select: { id: true, aliases: { select: { id: true } } },
+        })
+      : [];
+  return new Set([
+    ...hidden.flatMap((row) => [row.storyId, ...row.story.aliases.map((alias) => alias.id)]),
+    ...invalidOrigins.flatMap((row) => [row.id, ...row.aliases.map((alias) => alias.id)]),
+  ]);
 }
 export async function filterCuratedDigest<T extends { id: string }>(stories: T[]) {
   if (!stories.length) return stories;

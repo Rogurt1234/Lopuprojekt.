@@ -1,6 +1,6 @@
 {
   "openapi": "3.1.0",
-  "info": { "title": "Hommik API", "version": "13.0.0" },
+  "info": { "title": "Hommik API", "version": "14.0.0" },
   "servers": [{ "url": "/" }],
   "components": {
     "schemas": {
@@ -1011,6 +1011,1279 @@
                     "stale": { "type": "boolean" }
                   },
                   "required": ["alert", "updatedAt", "stale"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation error",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "413": {
+            "description": "Request body too large",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "500": {
+            "description": "Internal error",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "503": {
+            "description": "Upstream unavailable",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          }
+        },
+        "description": "Requires an administrator session."
+      }
+    },
+    "/api/v1/me/feedback": {
+      "post": {
+        "summary": "POST /me/feedback",
+        "tags": ["me"],
+        "parameters": [],
+        "security": [{ "cookieSession": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                  "itemType": {
+                    "type": "string",
+                    "enum": [
+                      "article",
+                      "event",
+                      "electricity",
+                      "source",
+                      "weather",
+                      "market",
+                      "transport",
+                      "other"
+                    ]
+                  },
+                  "itemId": { "type": "string", "minLength": 1, "maxLength": 200 },
+                  "issue": {
+                    "type": "string",
+                    "enum": ["category", "location", "price", "source", "other"]
+                  },
+                  "comment": { "type": "string", "maxLength": 2000 },
+                  "context": {
+                    "type": "object",
+                    "properties": {
+                      "title": {
+                        "anyOf": [{ "type": "string", "maxLength": 500 }, { "type": "null" }]
+                      },
+                      "sourceId": {
+                        "anyOf": [{ "type": "string", "maxLength": 100 }, { "type": "null" }]
+                      },
+                      "expectedCategory": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "enum": [
+                              "economy",
+                              "tech",
+                              "science",
+                              "health",
+                              "crime",
+                              "accident",
+                              "climate",
+                              "culture",
+                              "sport",
+                              "politics",
+                              "elections",
+                              "conflict",
+                              "muu",
+                              "world",
+                              "majandus",
+                              "tehnoloogia",
+                              "teadus",
+                              "tervis",
+                              "krimi",
+                              "õnnetus",
+                              "kliima",
+                              "kultuur",
+                              "poliitika",
+                              "valimised",
+                              "konflikt"
+                            ]
+                          },
+                          { "type": "null" }
+                        ]
+                      },
+                      "expectedCountry": {
+                        "anyOf": [{ "type": "string", "pattern": "^[A-Z]{2}$" }, { "type": "null" }]
+                      },
+                      "expectedPriceCentsKwh": { "type": ["number", "null"] }
+                    },
+                    "required": [
+                      "title",
+                      "sourceId",
+                      "expectedCategory",
+                      "expectedCountry",
+                      "expectedPriceCentsKwh"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "requestId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  }
+                },
+                "required": ["itemType", "itemId", "issue", "comment", "context", "requestId"],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "feedback": {
+                      "type": "object",
+                      "properties": {
+                        "id": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,100}$" },
+                        "reporterKind": { "type": "string", "enum": ["user", "device"] },
+                        "itemType": {
+                          "type": "string",
+                          "enum": [
+                            "article",
+                            "event",
+                            "electricity",
+                            "source",
+                            "weather",
+                            "market",
+                            "transport",
+                            "other"
+                          ]
+                        },
+                        "itemId": { "type": "string", "minLength": 1, "maxLength": 200 },
+                        "issue": {
+                          "type": "string",
+                          "enum": ["category", "location", "price", "source", "other"]
+                        },
+                        "comment": { "type": "string", "maxLength": 2000 },
+                        "context": {
+                          "type": "object",
+                          "properties": {
+                            "title": {
+                              "anyOf": [{ "type": "string", "maxLength": 500 }, { "type": "null" }]
+                            },
+                            "sourceId": {
+                              "anyOf": [{ "type": "string", "maxLength": 100 }, { "type": "null" }]
+                            },
+                            "expectedCategory": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "enum": [
+                                    "economy",
+                                    "tech",
+                                    "science",
+                                    "health",
+                                    "crime",
+                                    "accident",
+                                    "climate",
+                                    "culture",
+                                    "sport",
+                                    "politics",
+                                    "elections",
+                                    "conflict",
+                                    "muu",
+                                    "world",
+                                    "majandus",
+                                    "tehnoloogia",
+                                    "teadus",
+                                    "tervis",
+                                    "krimi",
+                                    "õnnetus",
+                                    "kliima",
+                                    "kultuur",
+                                    "poliitika",
+                                    "valimised",
+                                    "konflikt"
+                                  ]
+                                },
+                                { "type": "null" }
+                              ]
+                            },
+                            "expectedCountry": {
+                              "anyOf": [
+                                { "type": "string", "pattern": "^[A-Z]{2}$" },
+                                { "type": "null" }
+                              ]
+                            },
+                            "expectedPriceCentsKwh": { "type": ["number", "null"] }
+                          },
+                          "required": [
+                            "title",
+                            "sourceId",
+                            "expectedCategory",
+                            "expectedCountry",
+                            "expectedPriceCentsKwh"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "status": { "type": "string", "enum": ["open", "reviewed", "dismissed"] },
+                        "createdAt": {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                        },
+                        "updatedAt": {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "reporterKind",
+                        "itemType",
+                        "itemId",
+                        "issue",
+                        "comment",
+                        "context",
+                        "status",
+                        "createdAt",
+                        "updatedAt"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "updatedAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                    },
+                    "stale": { "type": "boolean" }
+                  },
+                  "required": ["feedback", "updatedAt", "stale"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation error",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "413": {
+            "description": "Request body too large",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "500": {
+            "description": "Internal error",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "503": {
+            "description": "Upstream unavailable",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          }
+        }
+      },
+      "get": {
+        "summary": "GET /me/feedback",
+        "tags": ["me"],
+        "parameters": [
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string", "minLength": 1, "maxLength": 200 }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": true,
+            "schema": { "default": 50, "type": "integer", "minimum": 1, "maximum": 100 }
+          }
+        ],
+        "security": [{ "cookieSession": [] }],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,100}$" },
+                          "reporterKind": { "type": "string", "enum": ["user", "device"] },
+                          "itemType": {
+                            "type": "string",
+                            "enum": [
+                              "article",
+                              "event",
+                              "electricity",
+                              "source",
+                              "weather",
+                              "market",
+                              "transport",
+                              "other"
+                            ]
+                          },
+                          "itemId": { "type": "string", "minLength": 1, "maxLength": 200 },
+                          "issue": {
+                            "type": "string",
+                            "enum": ["category", "location", "price", "source", "other"]
+                          },
+                          "comment": { "type": "string", "maxLength": 2000 },
+                          "context": {
+                            "type": "object",
+                            "properties": {
+                              "title": {
+                                "anyOf": [
+                                  { "type": "string", "maxLength": 500 },
+                                  { "type": "null" }
+                                ]
+                              },
+                              "sourceId": {
+                                "anyOf": [
+                                  { "type": "string", "maxLength": 100 },
+                                  { "type": "null" }
+                                ]
+                              },
+                              "expectedCategory": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "enum": [
+                                      "economy",
+                                      "tech",
+                                      "science",
+                                      "health",
+                                      "crime",
+                                      "accident",
+                                      "climate",
+                                      "culture",
+                                      "sport",
+                                      "politics",
+                                      "elections",
+                                      "conflict",
+                                      "muu",
+                                      "world",
+                                      "majandus",
+                                      "tehnoloogia",
+                                      "teadus",
+                                      "tervis",
+                                      "krimi",
+                                      "õnnetus",
+                                      "kliima",
+                                      "kultuur",
+                                      "poliitika",
+                                      "valimised",
+                                      "konflikt"
+                                    ]
+                                  },
+                                  { "type": "null" }
+                                ]
+                              },
+                              "expectedCountry": {
+                                "anyOf": [
+                                  { "type": "string", "pattern": "^[A-Z]{2}$" },
+                                  { "type": "null" }
+                                ]
+                              },
+                              "expectedPriceCentsKwh": { "type": ["number", "null"] }
+                            },
+                            "required": [
+                              "title",
+                              "sourceId",
+                              "expectedCategory",
+                              "expectedCountry",
+                              "expectedPriceCentsKwh"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "status": { "type": "string", "enum": ["open", "reviewed", "dismissed"] },
+                          "createdAt": {
+                            "type": "string",
+                            "format": "date-time",
+                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                          },
+                          "updatedAt": {
+                            "type": "string",
+                            "format": "date-time",
+                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "reporterKind",
+                          "itemType",
+                          "itemId",
+                          "issue",
+                          "comment",
+                          "context",
+                          "status",
+                          "createdAt",
+                          "updatedAt"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "nextCursor": { "type": ["string", "null"] },
+                    "updatedAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                    },
+                    "stale": { "type": "boolean" }
+                  },
+                  "required": ["items", "nextCursor", "updatedAt", "stale"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation error",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "413": {
+            "description": "Request body too large",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "500": {
+            "description": "Internal error",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "503": {
+            "description": "Upstream unavailable",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/devices/{id}/feedback": {
+      "post": {
+        "summary": "POST /devices/:id/feedback",
+        "tags": ["devices"],
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } },
+          {
+            "name": "x-hommik-generation",
+            "in": "header",
+            "required": true,
+            "schema": { "type": "integer", "exclusiveMinimum": 0, "maximum": 9007199254740991 }
+          }
+        ],
+        "security": [{ "deviceToken": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                  "itemType": {
+                    "type": "string",
+                    "enum": [
+                      "article",
+                      "event",
+                      "electricity",
+                      "source",
+                      "weather",
+                      "market",
+                      "transport",
+                      "other"
+                    ]
+                  },
+                  "itemId": { "type": "string", "minLength": 1, "maxLength": 200 },
+                  "issue": {
+                    "type": "string",
+                    "enum": ["category", "location", "price", "source", "other"]
+                  },
+                  "comment": { "type": "string", "maxLength": 2000 },
+                  "context": {
+                    "type": "object",
+                    "properties": {
+                      "title": {
+                        "anyOf": [{ "type": "string", "maxLength": 500 }, { "type": "null" }]
+                      },
+                      "sourceId": {
+                        "anyOf": [{ "type": "string", "maxLength": 100 }, { "type": "null" }]
+                      },
+                      "expectedCategory": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "enum": [
+                              "economy",
+                              "tech",
+                              "science",
+                              "health",
+                              "crime",
+                              "accident",
+                              "climate",
+                              "culture",
+                              "sport",
+                              "politics",
+                              "elections",
+                              "conflict",
+                              "muu",
+                              "world",
+                              "majandus",
+                              "tehnoloogia",
+                              "teadus",
+                              "tervis",
+                              "krimi",
+                              "õnnetus",
+                              "kliima",
+                              "kultuur",
+                              "poliitika",
+                              "valimised",
+                              "konflikt"
+                            ]
+                          },
+                          { "type": "null" }
+                        ]
+                      },
+                      "expectedCountry": {
+                        "anyOf": [{ "type": "string", "pattern": "^[A-Z]{2}$" }, { "type": "null" }]
+                      },
+                      "expectedPriceCentsKwh": { "type": ["number", "null"] }
+                    },
+                    "required": [
+                      "title",
+                      "sourceId",
+                      "expectedCategory",
+                      "expectedCountry",
+                      "expectedPriceCentsKwh"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "requestId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  }
+                },
+                "required": ["itemType", "itemId", "issue", "comment", "context", "requestId"],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "feedback": {
+                      "type": "object",
+                      "properties": {
+                        "id": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,100}$" },
+                        "reporterKind": { "type": "string", "enum": ["user", "device"] },
+                        "itemType": {
+                          "type": "string",
+                          "enum": [
+                            "article",
+                            "event",
+                            "electricity",
+                            "source",
+                            "weather",
+                            "market",
+                            "transport",
+                            "other"
+                          ]
+                        },
+                        "itemId": { "type": "string", "minLength": 1, "maxLength": 200 },
+                        "issue": {
+                          "type": "string",
+                          "enum": ["category", "location", "price", "source", "other"]
+                        },
+                        "comment": { "type": "string", "maxLength": 2000 },
+                        "context": {
+                          "type": "object",
+                          "properties": {
+                            "title": {
+                              "anyOf": [{ "type": "string", "maxLength": 500 }, { "type": "null" }]
+                            },
+                            "sourceId": {
+                              "anyOf": [{ "type": "string", "maxLength": 100 }, { "type": "null" }]
+                            },
+                            "expectedCategory": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "enum": [
+                                    "economy",
+                                    "tech",
+                                    "science",
+                                    "health",
+                                    "crime",
+                                    "accident",
+                                    "climate",
+                                    "culture",
+                                    "sport",
+                                    "politics",
+                                    "elections",
+                                    "conflict",
+                                    "muu",
+                                    "world",
+                                    "majandus",
+                                    "tehnoloogia",
+                                    "teadus",
+                                    "tervis",
+                                    "krimi",
+                                    "õnnetus",
+                                    "kliima",
+                                    "kultuur",
+                                    "poliitika",
+                                    "valimised",
+                                    "konflikt"
+                                  ]
+                                },
+                                { "type": "null" }
+                              ]
+                            },
+                            "expectedCountry": {
+                              "anyOf": [
+                                { "type": "string", "pattern": "^[A-Z]{2}$" },
+                                { "type": "null" }
+                              ]
+                            },
+                            "expectedPriceCentsKwh": { "type": ["number", "null"] }
+                          },
+                          "required": [
+                            "title",
+                            "sourceId",
+                            "expectedCategory",
+                            "expectedCountry",
+                            "expectedPriceCentsKwh"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "status": { "type": "string", "enum": ["open", "reviewed", "dismissed"] },
+                        "createdAt": {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                        },
+                        "updatedAt": {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "reporterKind",
+                        "itemType",
+                        "itemId",
+                        "issue",
+                        "comment",
+                        "context",
+                        "status",
+                        "createdAt",
+                        "updatedAt"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "updatedAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                    },
+                    "stale": { "type": "boolean" }
+                  },
+                  "required": ["feedback", "updatedAt", "stale"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation error",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "413": {
+            "description": "Request body too large",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "500": {
+            "description": "Internal error",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "503": {
+            "description": "Upstream unavailable",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/feedback/{id}/label": {
+      "put": {
+        "summary": "PUT /admin/feedback/:id/label",
+        "tags": ["admin"],
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "security": [{ "cookieSession": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "articleId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,100}$" },
+                      "correction": {
+                        "oneOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "kind": { "type": "string", "const": "category" },
+                              "category": {
+                                "type": "string",
+                                "enum": [
+                                  "economy",
+                                  "tech",
+                                  "science",
+                                  "health",
+                                  "crime",
+                                  "accident",
+                                  "climate",
+                                  "culture",
+                                  "sport",
+                                  "politics",
+                                  "elections",
+                                  "conflict",
+                                  "muu"
+                                ]
+                              }
+                            },
+                            "required": ["kind", "category"],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "kind": { "type": "string", "const": "location" },
+                              "countryIso2": { "type": "string", "pattern": "^[A-Z]{2}$" },
+                              "location": {
+                                "anyOf": [
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "name": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 200
+                                      },
+                                      "lat": { "type": "number", "minimum": -90, "maximum": 90 },
+                                      "lon": { "type": "number", "minimum": -180, "maximum": 180 }
+                                    },
+                                    "required": ["name", "lat", "lon"],
+                                    "additionalProperties": false
+                                  },
+                                  { "type": "null" }
+                                ]
+                              }
+                            },
+                            "required": ["kind", "countryIso2", "location"],
+                            "additionalProperties": false
+                          }
+                        ]
+                      }
+                    },
+                    "required": ["articleId", "correction"],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": { "clear": { "type": "boolean", "const": true } },
+                    "required": ["clear"],
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "example": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "id": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,100}$" },
+                            "feedbackId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,100}$" },
+                            "articleId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,100}$" },
+                            "kind": { "type": "string", "enum": ["category", "location"] },
+                            "category": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "enum": [
+                                    "economy",
+                                    "tech",
+                                    "science",
+                                    "health",
+                                    "crime",
+                                    "accident",
+                                    "climate",
+                                    "culture",
+                                    "sport",
+                                    "politics",
+                                    "elections",
+                                    "conflict",
+                                    "muu"
+                                  ]
+                                },
+                                { "type": "null" }
+                              ]
+                            },
+                            "countryIso2": {
+                              "anyOf": [
+                                { "type": "string", "pattern": "^[A-Z]{2}$" },
+                                { "type": "null" }
+                              ]
+                            },
+                            "location": {
+                              "anyOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+                                    "lat": { "type": "number", "minimum": -90, "maximum": 90 },
+                                    "lon": { "type": "number", "minimum": -180, "maximum": 180 }
+                                  },
+                                  "required": ["name", "lat", "lon"],
+                                  "additionalProperties": false
+                                },
+                                { "type": "null" }
+                              ]
+                            },
+                            "language": { "type": "string", "minLength": 2, "maxLength": 20 },
+                            "contentHash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+                            "createdAt": {
+                              "type": "string",
+                              "format": "date-time",
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            },
+                            "updatedAt": {
+                              "type": "string",
+                              "format": "date-time",
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            },
+                            "title": { "type": "string" },
+                            "summary": { "type": "string" },
+                            "current": { "type": "boolean" }
+                          },
+                          "required": [
+                            "id",
+                            "feedbackId",
+                            "articleId",
+                            "kind",
+                            "category",
+                            "countryIso2",
+                            "location",
+                            "language",
+                            "contentHash",
+                            "createdAt",
+                            "updatedAt",
+                            "title",
+                            "summary",
+                            "current"
+                          ],
+                          "additionalProperties": false
+                        },
+                        { "type": "null" }
+                      ]
+                    },
+                    "updatedAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                    },
+                    "stale": { "type": "boolean" }
+                  },
+                  "required": ["example", "updatedAt", "stale"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation error",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "413": {
+            "description": "Request body too large",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "500": {
+            "description": "Internal error",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "503": {
+            "description": "Upstream unavailable",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          }
+        },
+        "description": "Requires an administrator session."
+      }
+    },
+    "/api/v1/admin/classifier-examples": {
+      "get": {
+        "summary": "GET /admin/classifier-examples",
+        "tags": ["admin"],
+        "parameters": [
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string", "minLength": 1, "maxLength": 200 }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": true,
+            "schema": { "default": 50, "type": "integer", "minimum": 1, "maximum": 100 }
+          },
+          {
+            "name": "feedbackId",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,100}$" }
+          },
+          {
+            "name": "kind",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string", "enum": ["category", "location"] }
+          }
+        ],
+        "security": [{ "cookieSession": [] }],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "examples": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,100}$" },
+                          "feedbackId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,100}$" },
+                          "articleId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,100}$" },
+                          "kind": { "type": "string", "enum": ["category", "location"] },
+                          "category": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "enum": [
+                                  "economy",
+                                  "tech",
+                                  "science",
+                                  "health",
+                                  "crime",
+                                  "accident",
+                                  "climate",
+                                  "culture",
+                                  "sport",
+                                  "politics",
+                                  "elections",
+                                  "conflict",
+                                  "muu"
+                                ]
+                              },
+                              { "type": "null" }
+                            ]
+                          },
+                          "countryIso2": {
+                            "anyOf": [
+                              { "type": "string", "pattern": "^[A-Z]{2}$" },
+                              { "type": "null" }
+                            ]
+                          },
+                          "location": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+                                  "lat": { "type": "number", "minimum": -90, "maximum": 90 },
+                                  "lon": { "type": "number", "minimum": -180, "maximum": 180 }
+                                },
+                                "required": ["name", "lat", "lon"],
+                                "additionalProperties": false
+                              },
+                              { "type": "null" }
+                            ]
+                          },
+                          "language": { "type": "string", "minLength": 2, "maxLength": 20 },
+                          "contentHash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+                          "createdAt": {
+                            "type": "string",
+                            "format": "date-time",
+                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                          },
+                          "updatedAt": {
+                            "type": "string",
+                            "format": "date-time",
+                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                          },
+                          "title": { "type": "string" },
+                          "summary": { "type": "string" },
+                          "current": { "type": "boolean" }
+                        },
+                        "required": [
+                          "id",
+                          "feedbackId",
+                          "articleId",
+                          "kind",
+                          "category",
+                          "countryIso2",
+                          "location",
+                          "language",
+                          "contentHash",
+                          "createdAt",
+                          "updatedAt",
+                          "title",
+                          "summary",
+                          "current"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "nextCursor": { "type": ["string", "null"] },
+                    "updatedAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                    },
+                    "stale": { "type": "boolean" }
+                  },
+                  "required": ["examples", "nextCursor", "updatedAt", "stale"],
                   "additionalProperties": false
                 }
               }
@@ -32379,10 +33652,10 @@
                     "additionalData": {
                       "type": "object",
                       "properties": {
-                        "schemaVersion": { "type": "number", "const": 12 },
+                        "schemaVersion": { "type": "number", "const": 14 },
                         "records": {
-                          "minItems": 49,
-                          "maxItems": 49,
+                          "minItems": 50,
+                          "maxItems": 50,
                           "type": "array",
                           "items": {
                             "type": "object",
@@ -32438,7 +33711,8 @@
                                   "diagnosticRequests",
                                   "adminJobRequests",
                                   "organizationMemberships",
-                                  "organizationDevices"
+                                  "organizationDevices",
+                                  "classifierExamples"
                                 ]
                               },
                               "items": { "type": "array", "items": {} }

@@ -22,6 +22,16 @@ export function createOpenApiDocument(
           schema: value,
         });
     }
+    if (endpoint.headers) {
+      const schema = jsonSchema(endpoint.headers);
+      for (const [name, value] of Object.entries(schema.properties ?? {}))
+        parameters.push({
+          name,
+          in: 'header',
+          required: (schema.required ?? []).includes(name),
+          schema: value,
+        });
+    }
     paths[path] ??= {};
     paths[path]![endpoint.method] = {
       summary: `${endpoint.method.toUpperCase()} ${endpoint.path}`,
@@ -187,7 +197,7 @@ export function createOpenApiDocument(
   };
   return {
     openapi: '3.1.0',
-    info: { title: 'Hommik API', version: '13.0.0' },
+    info: { title: 'Hommik API', version: '14.0.0' },
     servers: [{ url: '/' }],
     components: {
       schemas: { Error: jsonSchema(errorResponseSchema) },

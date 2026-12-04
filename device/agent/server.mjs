@@ -172,7 +172,7 @@ export async function createAgent(
           permitted =
             (pathIn === "/devices/pairing-code" && req.method === "POST") ||
             (pathIn.startsWith("/devices/" + id + "/") &&
-              /\/(?:status|feed|display-settings|heartbeat|events|broadcasts|feature-flags|actions(?:\/[^/]+\/ack)?|update|home|home\/actions|household|household\/actions|agenda|automations\/[^/]+\/override)$/.test(
+              /\/(?:status|feed|display-settings|heartbeat|events|broadcasts|feature-flags|feedback|actions(?:\/[^/]+\/ack)?|update|home|home\/actions|household|household\/actions|agenda|automations\/[^/]+\/override)$/.test(
                 pathIn,
               )) ||
             (req.method === "GET" &&
@@ -242,6 +242,28 @@ export async function createAgent(
         const requestBody = ["GET", "HEAD"].includes(req.method)
           ? undefined
           : await body(req);
+        if (req.method === "POST" && pathIn.endsWith("/feedback")) {
+          const value = req.headers["x-hommik-generation"],
+            generation = Number(value);
+          if (
+            Array.isArray(value) ||
+            !Number.isSafeInteger(generation) ||
+            generation < 1
+          )
+            return json(res, 400, {
+              error: {
+                code: "VALIDATION_ERROR",
+                message: "A valid display generation is required.",
+              },
+            });
+          if (generation !== state.value.generation)
+            return json(res, 409, {
+              error: {
+                code: "OWNERSHIP_CHANGED",
+                message: "Display ownership changed; discard this report.",
+              },
+            });
+        }
         const response = await backend.request(route + url.search, {
           method: req.method,
           body: requestBody,

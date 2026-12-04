@@ -19,6 +19,7 @@ export function createContractMiddleware(endpoints: Endpoint[]): RequestHandler 
     res.locals.routeName = endpoint.method.toUpperCase() + ' ' + endpoint.path;
     (endpoint.query ?? empty).parse(req.query);
     if (endpoint.body) endpoint.body.parse(req.body);
+    endpoint.headers?.parse(req.headers);
     const json = res.json.bind(res);
     res.json = (body: unknown) => {
       if (res.statusCode < 400 && endpoint.response) {

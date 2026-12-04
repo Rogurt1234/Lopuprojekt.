@@ -19,6 +19,7 @@ import { consentDto, logRequestDto } from './admin/diagnostics.js';
 import { logRecordSchema } from '../api/admin-types.js';
 import { jobRequestDto } from './admin/job-requests.js';
 import { z } from 'zod';
+import { classifierExampleCore } from './feedback/examples.js';
 
 const record = (kind: ExportKind, items: unknown[]) => ({ kind, items });
 async function digestRecord(row: Digest, timezone: string) {
@@ -282,10 +283,13 @@ export async function additionalAccountData(userId: string) {
             .map(({ device: _device, ...row }) => row),
         ),
       ),
+    db.classifierExample
+      .findMany({ where: { feedback: { reporterUserId: userId } } })
+      .then((rows) => record('classifierExamples', rows.map(classifierExampleCore))),
   ]);
   return additionalExportSchema.parse(
     JSON.parse(
-      JSON.stringify({ schemaVersion: 12, records, excluded: exportExclusions }),
+      JSON.stringify({ schemaVersion: 14, records, excluded: exportExclusions }),
     ) as Prisma.JsonValue,
   );
 }

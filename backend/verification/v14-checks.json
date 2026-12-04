@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-04T01:08:34.546Z",
+  "logs": [
+    {
+      "path": "verification/v14-accepted-sqlite.log.gz",
+      "sha256": "a8e4458579d7059f9fd4193bb72fb8a490c6646b2a6e5490ba1f58780b6c7c9c"
+    },
+    {
+      "path": "verification/v14-accepted-postgresql.log.gz",
+      "sha256": "a64315b3b113a1d2e7faee8d9e4fa28890af4abe62e8eba4e2c9573ef580c012"
+    },
+    {
+      "path": "verification/v14-qualified-sqlite.log.gz",
+      "sha256": "cd6493d1e207a180a5857ac02b51b90d8b599aa99222516585cfaf609d4e13a5"
+    },
+    {
+      "path": "verification/v14-qualified-postgresql.log.gz",
+      "sha256": "19a4a3dd6dc00ff6c4f53c79180741defc2a7a68ca09ffb7fa06f15b255fc202"
+    },
+    {
+      "path": "verification/v14-generation-sqlite.log.gz",
+      "sha256": "42d04c2cc957d936f1a087d4e3b9c153f72313082d5190637f4e9253b8c96693"
+    }
+  ]
+}

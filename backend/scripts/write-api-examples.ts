@@ -3,6 +3,8 @@ import { format, resolveConfig } from 'prettier';
 process.env.SESSION_SECRET ??= 'documentation-generator-secret-over-32-characters';
 const { endpoints, openApiDocument } = await import('../src/api/schemas.js');
 const queries: Record<string, string> = {
+  '/admin/classifier-examples': '?kind=category&limit=50',
+  '/me/feedback': '?limit=50',
   '/admin/data-quality': '?hours=24&sourceId=err-et',
   '/admin/data-quality/alerts': '?status=open&limit=50',
   '/admin/feature-flags/evaluate': '?key=device.broadcasts&deviceId=DEVICE_ID',
@@ -46,6 +48,38 @@ const queries: Record<string, string> = {
   '/transport/departures': '?stopId=1627',
 };
 const bodies: Record<string, object> = {
+  'post /me/feedback': {
+    requestId: 'f7da7a90-2035-491f-a89a-a32bd3f76695',
+    itemType: 'article',
+    itemId: 'ARTICLE_ID',
+    issue: 'category',
+    comment: 'Please review the category.',
+    context: {
+      title: null,
+      sourceId: null,
+      expectedCategory: 'science',
+      expectedCountry: null,
+      expectedPriceCentsKwh: null,
+    },
+  },
+  'post /devices/:id/feedback': {
+    requestId: 'd53414b6-86f1-4984-88fb-f2eeb8bd7c83',
+    itemType: 'weather',
+    itemId: 'tallinn',
+    issue: 'other',
+    comment: 'Please review these readings.',
+    context: {
+      title: null,
+      sourceId: null,
+      expectedCategory: null,
+      expectedCountry: null,
+      expectedPriceCentsKwh: null,
+    },
+  },
+  'put /admin/feedback/:id/label': {
+    articleId: 'ARTICLE_ID',
+    correction: { kind: 'category', category: 'science' },
+  },
   'post /admin/data-quality/alerts/:id/ack': {},
   'patch /admin/users/:id': { disabled: true, reason: 'security' },
   'post /admin/jobs/:name/runs': {},
@@ -316,6 +350,8 @@ let markdown =
   '# Every Hommik endpoint: curl examples\n\nGenerated from the runtime Zod route registry. Commands use Bash quoting; use `curl.exe` on Windows and JSON files with `--data-binary @body.json` if native quoting interferes.\n\nStart the real server with `npm run dev`, register using the example request, then log in with that account. Replace the example password before real use. `cookies.txt` stores the session. Replace `ARTICLE_ID` / `ID` with actual IDs from preceding GET/POST responses. Admin routes require verified email and an operator-granted role using admin:grant; eligibility is listed in `ADMIN_EMAILS`. Web Push needs a real browser subscription and configured VAPID; it returns 503 while disabled. SMTP email is off by default. Use `dev:mock` only when fixtures are wanted.\n\n';
 markdown +=
   'For a display, save `deviceToken` from registration as `DEVICE_TOKEN` in your shell and replace `ID` in device paths with its `deviceId`. The phone uses account cookies to pair and edit settings. Replace code/token/action/scene IDs and the engagement timestamp with fresh values. Tariff creation examples intentionally overlap seeded current rows and return 409; use newly verified values and validity periods to publish a change. The release example needs a real approved HTTPS host, archive size and checksum before it can be accepted. Media is binary WebP, radar tiles are PNG and short links return a 302 Location. For radar, use an advertised tileUrl from /weather/radar and substitute z/x/y within zoom 0–7.\n\n';
+markdown +=
+  'For a fresh screen feedback form, capture DEVICE_GENERATION from the generation in device status and send X-Hommik-Generation with the report. Preserve that generation on retries and discard the form on OWNERSHIP_CHANGED or PRIVATE_CONTEXT_CHANGED; never relabel an old comment under a new owner.\n\n';
 for (const endpoint of endpoints) {
   const path =
     endpoint.path
@@ -343,7 +379,10 @@ for (const endpoint of endpoints) {
     !endpoint.auth &&
     endpoint.path !== '/devices/register';
   const auth = deviceAuth
-    ? ' -H "Authorization: Bearer $DEVICE_TOKEN"'
+    ? ' -H "Authorization: Bearer $DEVICE_TOKEN"' +
+      (endpoint.path === '/devices/:id/feedback'
+        ? ' -H "X-Hommik-Generation: $DEVICE_GENERATION"'
+        : '')
     : endpoint.auth || endpoint.path.startsWith('/auth/') || endpoint.path.startsWith('/onboarding')
       ? ' -b cookies.txt -c cookies.txt -H \"Origin: http://localhost:5173\"'
       : '';

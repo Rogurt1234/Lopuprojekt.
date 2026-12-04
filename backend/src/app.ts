@@ -38,6 +38,7 @@ import { readBudget } from './middleware/read-budget.js';
 import { requireAdmin } from './routes/v5.js';
 import { adminAudit } from './middleware/admin-audit.js';
 import { adminRouter } from './routes/admin.js';
+import { feedbackRouter } from './routes/feedback.js';
 import { featureGates } from './middleware/features.js';
 
 function boundedAuthentication(handler: RequestHandler): RequestHandler {
@@ -223,6 +224,7 @@ export function createApp() {
     featureGates,
   );
   app.use('/api/v1', adminRouter);
+  app.use('/api/v1', feedbackRouter);
   app.use('/api/v1/admin', adminStatusRouter);
   app.use('/api/v1', forecastRouter);
   app.use('/api/v1', basemapRouter);

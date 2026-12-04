@@ -49,6 +49,11 @@ export class Backend extends EventEmitter {
         route,
       );
     const epoch = this.cache.epoch,
+      feedbackGeneration =
+        method === "POST" &&
+        /^\/api\/v1\/devices\/[^/]+\/feedback(?:\?|$)/.test(route)
+          ? this.state.value.generation
+          : null,
       feedEpoch = this.feedEpoch,
       householdEpoch = this.cache.householdEpoch,
       privateChanged = () =>
@@ -80,6 +85,9 @@ export class Backend extends EventEmitter {
             redirect: "error",
             headers: {
               Accept: "application/json",
+              ...(feedbackGeneration === null
+                ? {}
+                : { "X-Hommik-Generation": String(feedbackGeneration) }),
               ...(this.state.value.deviceToken
                 ? { Authorization: "Bearer " + this.state.value.deviceToken }
                 : {}),
@@ -96,6 +104,11 @@ export class Backend extends EventEmitter {
         } catch {
           throw new Error("Invalid backend response");
         }
+        if (
+          feedbackGeneration !== null &&
+          feedbackGeneration !== this.state.value.generation
+        )
+          return contextChanged();
         if (
           response.status === 403 &&
           payload?.error?.code === "ACCOUNT_DISABLED"

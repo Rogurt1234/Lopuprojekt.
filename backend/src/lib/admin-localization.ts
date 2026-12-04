@@ -1,4 +1,24 @@
 export const ADMIN_ERROR_TEXT: Record<string, readonly [string, string, string]> = {
+  FEEDBACK_ITEM_NOT_FOUND: [
+    'Teatatud kirjet ei leitud.',
+    'The reported item was not found.',
+    'Запись, указанная в сообщении, не найдена.',
+  ],
+  FEEDBACK_CONTEXT_INVALID: [
+    'Tagasiside allikas või riik on tundmatu.',
+    'Feedback source or country is unknown.',
+    'Источник или страна в сообщении неизвестны.',
+  ],
+  FEEDBACK_IDEMPOTENCY_CONFLICT: [
+    'Päringu tunnust on juba kasutatud teise teate jaoks.',
+    'The request id was used for a different report.',
+    'Этот идентификатор запроса уже использован для другого сообщения.',
+  ],
+  FEEDBACK_LABEL_UNSUPPORTED: [
+    'Parandus peab viitama teatatud loo artiklile.',
+    'The correction must refer to an article in the reported item.',
+    'Исправление должно относиться к статье из указанного события.',
+  ],
   DATA_QUALITY_REJECTED: [
     'Allikas tagastas ebausutavad andmed.',
     'The provider returned implausible data.',

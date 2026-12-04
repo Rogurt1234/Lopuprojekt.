@@ -41,9 +41,9 @@ Phase1 item3 is complete: v13 contract/mocks first (86c01f9), migration32 on SQL
 
 ## Decisions and constraints
 
-Phase1 item3 is committed as ec19297. Item4 begins with CONTRACT.md v14 and exact fixtures before implementation: user/device reports, owner-scoped history, admin-approved article-snapshot classifier examples, generation-scoped idempotency and abuse limits. Submitted comments never become model training text. Actual classifier adjustment remains Phase2.7. The portable export extension is documented first as version14/50 groups; account/retention erasure must cascade examples.
+Phase1 item3 is committed as ec19297. Item4 is complete: CONTRACT.md v14, exact fixtures and version14/50-group export first (d886bfe), then user/device reports, scoped history, admin-approved actual-article snapshots, idempotency, abuse limits and erasure/retention cascades. Migration33 works on both providers; real SQLite was upgraded without reset. Submitted comments never become training text; no model was retrained or deployed.
 
-Item4 review found a transfer race: a delayed physical-device request could be authenticated under a new owner while carrying an old comment. The v14 contract/mock header now requires a captured `X-Hommik-Generation` on device submissions, with an explicit mismatch409 before persistence. Its implementation and acceptance rerun follow this documented correction. The initial SQLite50-test batch and45-device batch passed; the first device-only test used a wrong local port and passed after its harness was corrected, with the origin guard retained. Item4 is not yet complete.
+Item4 review found and fixed a transfer race: a delayed physical-device request could be authenticated under a new owner while carrying an old comment. The required captured `X-Hommik-Generation` is checked at the local view, agent request and transaction boundaries; late errors cannot erase new pairing state. Contract clarifications1b01db5/74b2619 preceded the guards. Accepted checks: SQLite130 passed/8 files, PostgreSQL64 passed/5 overlapping files, device46 passed/58 checked, typecheck/build/format passed,214 localized error codes. The accepted real audit passed337/337 across278 operations, with no HTTP500/schema failures. The two earlier complete audits and harness failures (test port, OpenAPI assertion/helper typing) remain preserved and clearly superseded. The audit added no production classifier example, acknowledged no real quality alert and sent no physical commands or delivery. [Item4 report](backend/V14_FEEDBACK_NOTES.md), [complete337-row table](backend/verification/audit-phase1-feedback-accepted.md). Next is item5, aggregate-only analytics.
 
 Phase1 item2 is committed as f7f25d4. In item3, ordinary RSS repeats between fetches are explicitly excluded from the within-response duplicate metric. Missing history stays unobserved, optional/configuration blocks are paused, and on-demand/static sources are exempt from absence incidents. No new external source is required.
 
@@ -64,13 +64,13 @@ Phase1 item2 is committed as f7f25d4. In item3, ordinary RSS repeats between fet
 - To enable delivery, configure SMTP_HOST/SMTP_FROM and any required credentials, VAPID public/private keys and subject, plus separate Google/Outlook calendar OAuth credentials/redirects. No real mail, push or calendar write was sent during qualification.
 - Physical acceptance still needs a Raspberry Pi, display/touch, any optional sensors, and real Home Assistant/Shelly loads. Simulations do not qualify hardware or authorize a real load.
 - Coordinate the frontend P0/P1 changes listed in FRONTEND-TODO.md: independent section states, typed errors/502 recovery, offline basemap, pairing without an account on the display, and image fallback.
-- Deploy an agent7.2.1 bundle together with the frontend owner's UI work before offering diagnostic sessions on physical displays. The operational protocol is tested without hardware; no remote screenshots or shell access were added. Review the v11-v13 admin, consent, broadcast, flag, source-quality and privacy UI handoffs.
+- Deploy an agent7.2.2 bundle together with the frontend owner's UI work before offering diagnostic sessions or feedback on physical displays. Add the composed-view generation header to screen reports. The operational protocol is tested without hardware; no remote screenshots or shell access were added. Review the v11-v14 admin, consent, broadcast, flag, source-quality, feedback and privacy UI handoffs.
 - Review the six observed source-silence warnings against expected overnight publication patterns; they are operational threshold warnings, not evidence that these otherwise reachable feeds must be removed.
 
 ## Phase status
 
 - Incident completion: done, fully qualified at b3771c2; report/evidence committed as559bbc2.
-- Phase1 foundations: items1–3 done; items4–9 pending. Remaining order: feedback; aggregate analytics; templated email; full push preferences; experiments; release notes. The full-suite phase gate has not yet been reached.
+- Phase1 foundations: items1–4 done; items5–9 pending. Remaining order: aggregate analytics; templated email; full push preferences; experiments; release notes. The full-suite phase gate has not yet been reached.
 - Phases 2-10: pending in the requested order.
 - Phase 11: pending after features, including the actual six-hour soak, broader performance/security/restore checks and documentation.
 - Backlog: pending after all phases. No speculative completion claims or placeholder implementations.

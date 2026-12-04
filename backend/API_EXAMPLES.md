@@ -6,6 +6,8 @@ Start the real server with `npm run dev`, register using the example request, th
 
 For a display, save `deviceToken` from registration as `DEVICE_TOKEN` in your shell and replace `ID` in device paths with its `deviceId`. The phone uses account cookies to pair and edit settings. Replace code/token/action/scene IDs and the engagement timestamp with fresh values. Tariff creation examples intentionally overlap seeded current rows and return 409; use newly verified values and validity periods to publish a change. The release example needs a real approved HTTPS host, archive size and checksum before it can be accepted. Media is binary WebP, radar tiles are PNG and short links return a 302 Location. For radar, use an advertised tileUrl from /weather/radar and substitute z/x/y within zoom 0–7.
 
+For a fresh screen feedback form, capture DEVICE_GENERATION from the generation in device status and send X-Hommik-Generation with the report. Preserve that generation on retries and discard the form on OWNERSHIP_CHANGED or PRIVATE_CONTEXT_CHANGED; never relabel an old comment under a new owner.
+
 ## GET /api/v1/me/feature-flags
 
 ```sh
@@ -40,6 +42,36 @@ curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 
 
 ```sh
 curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST -H 'Content-Type: application/json' --data '{}' 'http://localhost:3001/api/v1/admin/data-quality/alerts/ID/ack'
+```
+
+## POST /api/v1/me/feedback
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST -H 'Content-Type: application/json' --data '{"requestId":"f7da7a90-2035-491f-a89a-a32bd3f76695","itemType":"article","itemId":"ARTICLE_ID","issue":"category","comment":"Please review the category.","context":{"title":null,"sourceId":null,"expectedCategory":"science","expectedCountry":null,"expectedPriceCentsKwh":null}}' 'http://localhost:3001/api/v1/me/feedback?limit=50'
+```
+
+## GET /api/v1/me/feedback
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/me/feedback?limit=50'
+```
+
+## POST /api/v1/devices/:id/feedback
+
+```sh
+curl -i -H "Authorization: Bearer $DEVICE_TOKEN" -H "X-Hommik-Generation: $DEVICE_GENERATION" -X POST -H 'Content-Type: application/json' --data '{"requestId":"d53414b6-86f1-4984-88fb-f2eeb8bd7c83","itemType":"weather","itemId":"tallinn","issue":"other","comment":"Please review these readings.","context":{"title":null,"sourceId":null,"expectedCategory":null,"expectedCountry":null,"expectedPriceCentsKwh":null}}' 'http://localhost:3001/api/v1/devices/ID/feedback'
+```
+
+## PUT /api/v1/admin/feedback/:id/label
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X PUT -H 'Content-Type: application/json' --data '{"articleId":"ARTICLE_ID","correction":{"kind":"category","category":"science"}}' 'http://localhost:3001/api/v1/admin/feedback/ID/label'
+```
+
+## GET /api/v1/admin/classifier-examples
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/admin/classifier-examples?kind=category&limit=50'
 ```
 
 ## GET /api/v1/me/admin-access

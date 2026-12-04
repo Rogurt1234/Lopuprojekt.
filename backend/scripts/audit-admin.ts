@@ -1,4 +1,4 @@
-import { randomBytes } from 'node:crypto';
+import { randomBytes, randomUUID } from 'node:crypto';
 import { z } from 'zod';
 import { db } from '../src/db/client.js';
 import { errorResponseSchema } from '../src/api/schemas.js';
@@ -75,6 +75,32 @@ export async function auditAdmin({
   try {
     await invoke('GET', '/me/admin-access');
     await invoke('GET', '/me/feature-flags');
+    const submission = {
+      requestId: randomUUID(),
+      itemType: 'other',
+      itemId: 'audit-feedback-' + suffix,
+      issue: 'other',
+      comment: 'Temporary API protocol audit; not classifier training data.',
+      context: {
+        title: null,
+        sourceId: null,
+        expectedCategory: null,
+        expectedCountry: null,
+        expectedPriceCentsKwh: null,
+      },
+    };
+    const submitted = await invoke('POST', '/me/feedback', '/me/feedback', submission, 201);
+    await invoke('GET', '/me/feedback');
+    await invoke(
+      'PUT',
+      '/admin/feedback/' + idFrom(submitted, 'feedback') + '/label',
+      '/admin/feedback/:id/label',
+      { clear: true },
+      200,
+      undefined,
+      'Idempotent clear only; no production classifier example is created.',
+    );
+    await invoke('GET', '/admin/classifier-examples');
     await invoke(
       'GET',
       '/admin/feature-flags/evaluate?key=device.broadcasts&userId=' + userId,
@@ -132,6 +158,20 @@ export async function auditAdmin({
         await invoke('POST', '/devices/pairing-code', '/devices/pairing-code', {}, 200, headers),
       ).code;
     await invoke('POST', '/devices/pair', '/devices/pair', { code });
+    await invoke(
+      'POST',
+      `/devices/${deviceId}/feedback`,
+      '/devices/:id/feedback',
+      { ...submission, requestId: randomUUID() },
+      201,
+      {
+        ...headers,
+        'X-Hommik-Generation': String(
+          (await db.device.findUniqueOrThrow({ where: { id: deviceId } })).generation,
+        ),
+      },
+      'Virtual device report; removed with its temporary audit owner.',
+    );
     await invoke(
       'GET',
       `/devices/${deviceId}/feature-flags`,

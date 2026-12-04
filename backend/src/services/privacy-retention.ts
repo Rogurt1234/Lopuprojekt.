@@ -7,6 +7,13 @@ export async function privacyRetention(now = new Date()) {
   const ago = (days: number) => new Date(+now - days * 86400000);
   await databaseWrite(() =>
     db.$transaction(async (tx) => {
+      await tx.feedbackReport.deleteMany({
+        where: {
+          createdAt: {
+            lt: DateTime.fromJSDate(now, { zone: 'utc' }).minus({ months: 13 }).toJSDate(),
+          },
+        },
+      });
       await tx.adminAudit.deleteMany({
         where: {
           createdAt: {

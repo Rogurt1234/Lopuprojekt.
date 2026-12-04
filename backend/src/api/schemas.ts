@@ -4,6 +4,7 @@ import { basemapEndpoints } from './basemap.js';
 import { adminEndpoints } from './v11-admin.js';
 import { effectiveFlagEndpoints } from './v12-flags.js';
 import { qualityEndpoints } from './v13-quality.js';
+import { feedbackEndpoints } from './v14-feedback.js';
 import { createOpenApiDocument } from './openapi.js';
 import { articleSchema } from './article.js';
 import { v3Endpoints, eventSchema } from './v3-schemas.js';
@@ -253,6 +254,7 @@ export type Endpoint = {
   response?: z.ZodType;
   body?: z.ZodType;
   query?: z.ZodType;
+  headers?: z.ZodType;
   status?: number;
   auth?: boolean;
   admin?: boolean;
@@ -265,6 +267,7 @@ const empty = object({}),
 export const endpoints: Endpoint[] = [
   ...effectiveFlagEndpoints,
   ...qualityEndpoints,
+  ...feedbackEndpoints,
   ...adminEndpoints,
   ...basemapEndpoints,
   ...dailyEndpoints,

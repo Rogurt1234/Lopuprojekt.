@@ -6,6 +6,24 @@ Static path segments are case-sensitive, including `/api/v1`. Use the exact path
 
 ## Explicit v2 JSON representation: freshness and money (specified first)
 
+### Typed aggregate sections, first increment (specified before implementation)
+
+Canonical `/dashboard`, `/me/digest/today` and `/countries/:iso2` replace their opaque section-data schemas with concrete schemas. Exact bindings are [sections.json](backend/src/api/conventions/sections.json). Each field is this strict discriminated union:
+
+```ts
+type Section<T> =
+  | { status: "ok"; data: T }
+  | { status: "stale"; data: T }
+  | { status: "error"; error: { code: string; message: string } }
+  | { status: "unavailable"; error: { code: string; message: string } };
+```
+
+Dashboard data uses the concrete canonical data schema of its named read operation, including money units and collection pages. Native child responses are validated before conversion. Digest sections reference their already normalized content fields; portfolio is EUR Money. Country sections reference their already normalized corresponding fields; events is its complete `{items,nextCursor,selection}` current-view page. The remaining aggregate context is preserved. These section bindings do not trigger extra upstream/database reads or invent missing observations.
+
+Existing successful/stale section state is preserved with validated data. A configured-disable/key/rights error in the exact unavailableCodes list becomes unavailable and retains its code/message. Other existing errors stay error. A null successful observation becomes unavailable with UPSTREAM_UNAVAILABLE. Invalid child data becomes a section-local error with RESPONSE_SCHEMA_ERROR and the safe message `Unexpected response from the server.`; other sections remain usable and private/provider data is not echoed. Section error codes must come from the HTTP error catalogue; this does not imply an HTTP status for a section inside a200 aggregate. Default JSON retains its existing section schema/state semantics.
+
+Exact real-shape development examples for successful/stale nested electricity and the two error states are in [v27-sections.json](backend/src/mocks/data/v27-sections.json). Six-language error presentation, the two remaining opaque onboarding/catalogue sample aggregates and other composed resources follow in later separately specified increments; this step does not claim their migration is complete.
+
 ### Remaining collection views (specified before implementation)
 
 The exact73 operation/102 collection-field policies and41 explicit vector/protocol exclusions are [views.json](backend/src/api/conventions/views.json). All73 canonical reads accept `cursor?:string` (1..512) and `pageSize?:integer` (1..200, default50). A one-collection operation replaces its old collection alias with `items`, adds `nextCursor` and `selection`, and retains all other context. An operation with several collections retains each collection's name, replacing its array with the following concrete page shape:

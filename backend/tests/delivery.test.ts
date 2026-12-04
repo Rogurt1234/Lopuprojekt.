@@ -111,7 +111,7 @@ describe('optional outbound delivery', () => {
     const sendMail = vi
         .fn()
         .mockRejectedValueOnce(new Error('temporary'))
-        .mockResolvedValueOnce({}),
+        .mockResolvedValueOnce({ accepted: ['reader@example.com'] }),
       close = vi.fn();
     vi.spyOn(nodemailer, 'createTransport').mockReturnValue({
       sendMail,
@@ -119,9 +119,9 @@ describe('optional outbound delivery', () => {
     } as unknown as ReturnType<typeof nodemailer.createTransport>);
     expect(await sendEmail('reader@example.com', 'Hommik', 'Stored digest')).toBe(true);
     expect(sendMail).toHaveBeenCalledTimes(2);
-    expect(close).toHaveBeenCalledTimes(1);
+    expect(close).toHaveBeenCalledTimes(2);
     sendMail.mockRejectedValue(new Error('permanent'));
     expect(await sendEmail('reader@example.com', 'Hommik', 'Stored digest')).toBe(false);
-    expect(close).toHaveBeenCalledTimes(2);
+    expect(close).toHaveBeenCalledTimes(4);
   });
 });

@@ -116,6 +116,9 @@ export async function deliverQueuedNotifications(now = new Date()) {
           safe.body,
           `<notification-${createHash('sha256').update(notice.id).digest('hex')}@hommik.invalid>`,
           notice.userId,
+          digestDate
+            ? { kind: 'digest', date: digestDate, body: safe.body }
+            : { kind: 'alert', title: safe.title, body: safe.body },
         );
       } catch {
         logger.warn({ notificationId: notice.id }, 'Notification email preparation failed');

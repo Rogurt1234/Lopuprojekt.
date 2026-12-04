@@ -1,0 +1,92 @@
+{
+  "date": "2026-12-04T02:02:27.547Z",
+  "accepted": {
+    "sqlite": {
+      "passed": 201,
+      "files": 16
+    },
+    "postgresql": {
+      "passed": 133,
+      "files": 13,
+      "overlapsSqlite": true
+    },
+    "audit": {
+      "passed": 351,
+      "rows": 351,
+      "operations": 292
+    },
+    "localization": 222
+  },
+  "logs": [
+    {
+      "path": "verification/v16-first-tests.log.gz",
+      "sha256": "7e51d0c4360db058daaf4a419c9c851f827b26fd274179c609c68ad6bbfa764a"
+    },
+    {
+      "path": "verification/v16-second-tests.log.gz",
+      "sha256": "fd42f2e906c5eee42f30c67807e2cbac5a523a9d877f2edc306ff6b5931e139b"
+    },
+    {
+      "path": "verification/v16-accepted-sqlite.log.gz",
+      "sha256": "942ac757f0683f4899219cc33f069a2e502fd28fe0c054d939bc2f639c0f0ead"
+    },
+    {
+      "path": "verification/v16-accepted-postgresql.log.gz",
+      "sha256": "37ca6d8a2d73a3b9d82dd6919288d7d92c52a1fe054236ddc451768985543a50"
+    },
+    {
+      "path": "verification/v16-qualified-sqlite.log.gz",
+      "sha256": "559bea7b73aef8bc9cd1c611968c5f64e9f2793c32cdbfae3f73d855e417f962"
+    },
+    {
+      "path": "verification/v16-qualified-postgresql.log.gz",
+      "sha256": "da2e1ba84167d0aa3ce601f5c86edf0432afb939e34702500551b581aae706a4"
+    },
+    {
+      "path": "verification/v16-real-audit.log.gz",
+      "sha256": "2fc2e6e45b9579af496d2b0fefa23b1003398335cdefdaf490da702f2a703fc7"
+    }
+  ],
+  "files": [
+    {
+      "path": "src/services/email/send.ts",
+      "sha256": "6e28a1eaaebf970f76582a8aa1d42f213cf1d51dc3ff67ea42bfc4388c5a7ab4"
+    },
+    {
+      "path": "src/services/email/settings.ts",
+      "sha256": "9d62e3ff6df02ff0dc84b3be832c7fa276dc11913cafbf2e50c6ff78ea5b78a0"
+    },
+    {
+      "path": "src/services/email/templates.ts",
+      "sha256": "5561eaf4f633e3dabb1a1b6653728bdb7c70ee701bb273c5e801fd61637071ab"
+    },
+    {
+      "path": "src/services/preferences.ts",
+      "sha256": "e00cc91cdeb0dcdac5e785634669db5bee547b477b50f7145af5f566570599c8"
+    },
+    {
+      "path": "src/api/v16-email.ts",
+      "sha256": "63870213c731e2fa36cb1c74ac536fb3f98a2db5bfb4237e321784df9dfdd753"
+    },
+    {
+      "path": "tests/v16-email-unit.test.ts",
+      "sha256": "6af0bdf5fe2d8c521a514da187310de1692fc08d1899065f6541b4c4c93666a5"
+    },
+    {
+      "path": "tests/v16-email-api.test.ts",
+      "sha256": "f009db9a3ae2d4753fdea7ac6dcf759029251866f8e23ecd769d9f5cce58c7f8"
+    },
+    {
+      "path": "dist/src/services/email/send.js",
+      "sha256": "4d113b9a7e7d262cb92d5c4cfe2178376d1910815db6939dfa31989a8de7e330"
+    },
+    {
+      "path": "dist/src/services/email/settings.js",
+      "sha256": "847b472b51d479c2c57fdeacc5d785cd102acd49eeb396079babbc172ff13a5d"
+    },
+    {
+      "path": "dist/src/services/email/templates.js",
+      "sha256": "88f3c9256ae64f4e7cdd2d9a021fd008cfdde73ca292b291f566947914303ab2"
+    }
+  ]
+}

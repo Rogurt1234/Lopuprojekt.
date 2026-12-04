@@ -95,19 +95,67 @@ curl -i -H "Authorization: Bearer $DEVICE_TOKEN" -X GET 'http://localhost:3001/a
 ## POST /api/v1/analytics/events
 
 ```sh
-curl -i -X POST -H 'Content-Type: application/json' --data '{"batchId":"ed928ab5-0439-41b8-8ee8-e4ee9a763b60","consented":true,"events":[{"kind":"feature.use","feature":"weather","scene":null,"occurredAt":"2026-12-04T01:23:19.996Z","count":1}]}' 'http://localhost:3001/api/v1/analytics/events'
+curl -i -X POST -H 'Content-Type: application/json' --data '{"batchId":"ed928ab5-0439-41b8-8ee8-e4ee9a763b60","consented":true,"events":[{"kind":"feature.use","feature":"weather","scene":null,"occurredAt":"2026-12-04T01:54:57.030Z","count":1}]}' 'http://localhost:3001/api/v1/analytics/events'
 ```
 
 ## POST /api/v1/devices/:id/analytics/events
 
 ```sh
-curl -i -H "Authorization: Bearer $DEVICE_TOKEN" -H "X-Hommik-Generation: $DEVICE_GENERATION" -X POST -H 'Content-Type: application/json' --data '{"batchId":"fb63df14-a839-4a2d-b547-86a3f245be5d","consented":true,"events":[{"kind":"scene.view","feature":"weather","scene":"weather","occurredAt":"2026-12-04T01:23:19.997Z","count":1}]}' 'http://localhost:3001/api/v1/devices/ID/analytics/events'
+curl -i -H "Authorization: Bearer $DEVICE_TOKEN" -H "X-Hommik-Generation: $DEVICE_GENERATION" -X POST -H 'Content-Type: application/json' --data '{"batchId":"fb63df14-a839-4a2d-b547-86a3f245be5d","consented":true,"events":[{"kind":"scene.view","feature":"weather","scene":"weather","occurredAt":"2026-12-04T01:54:57.030Z","count":1}]}' 'http://localhost:3001/api/v1/devices/ID/analytics/events'
 ```
 
 ## GET /api/v1/admin/analytics
 
 ```sh
 curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/admin/analytics?from=2026-12-01&to=2026-12-04'
+```
+
+## GET /api/v1/me/email-settings
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/me/email-settings'
+```
+
+## PUT /api/v1/me/email-settings
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X PUT -H 'Content-Type: application/json' --data '{"categories":{"digest":true,"alerts":false,"invites":true,"weeklyRecap":false}}' 'http://localhost:3001/api/v1/me/email-settings'
+```
+
+## GET /api/v1/email/unsubscribe
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/email/unsubscribe?token=TOKEN_FROM_EMAIL'
+```
+
+## POST /api/v1/email/unsubscribe
+
+```sh
+curl -i -X POST -H 'Content-Type: application/json' --data '{"confirm":true}' 'http://localhost:3001/api/v1/email/unsubscribe?token=TOKEN_FROM_EMAIL'
+```
+
+## POST /api/v1/email/bounces
+
+```sh
+curl -i -H "X-Hommik-Timestamp: $BOUNCE_TIMESTAMP" -H "X-Hommik-Signature: $BOUNCE_SIGNATURE" -X POST -H 'Content-Type: application/json' --data '{"eventId":"33333333-2222-4333-8444-555555555555","deliveryId":"11111111-2222-4333-8444-555555555555","type":"hard","occurredAt":"2026-12-03T08:00:00.000Z"}' 'http://localhost:3001/api/v1/email/bounces'
+```
+
+## GET /api/v1/admin/email/deliveries
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/admin/email/deliveries?status=failed&limit=20'
+```
+
+## GET /api/v1/admin/email/suppressions
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/admin/email/suppressions?reason=hard_bounce&limit=20'
+```
+
+## DELETE /api/v1/admin/email/suppressions/:id
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X DELETE 'http://localhost:3001/api/v1/admin/email/suppressions/ID'
 ```
 
 ## GET /api/v1/me/admin-access

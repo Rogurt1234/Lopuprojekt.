@@ -6,6 +6,14 @@ import { config } from '../../config.js';
 
 const definitions = [
   [
+    'email-retention',
+    'E-kirjade metaandmete säilitamine',
+    'Email metadata retention',
+    'Срок хранения метаданных писем',
+    '*/15 * * * *',
+    true,
+  ],
+  [
     'analytics-retention',
     'Koondloenduste säilitamine',
     'Aggregate analytics retention',
@@ -282,6 +290,8 @@ export async function executeManualJob(name: string) {
   if (!manualJobAllowed(name))
     throw new AppError(403, 'JOB_MANUAL_FORBIDDEN', 'This job cannot be run manually.');
   switch (name) {
+    case 'email-retention':
+      return (await import('../email/retention.js')).emailRetention();
     case 'analytics-retention':
       return (await import('../analytics/retention.js')).analyticsRetention();
     case 'data-quality':

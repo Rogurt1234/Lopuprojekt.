@@ -1,0 +1,54 @@
+{
+  "checkedAt": "2026-12-04T01:52:55.565Z",
+  "sources": [
+    {
+      "url": "https://mailpit.axllent.org/docs/install/docker/",
+      "status": 200,
+      "bytes": 16452,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "89daf42afd1cd7d8f1beabedf9f68b5bf570c58762e61c49c44d7c5f60c3e46d"
+    },
+    {
+      "url": "https://mailpit.axllent.org/docs/usage/sending-messages/",
+      "status": 200,
+      "bytes": 12569,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "455727dd7a0e676328902d8eb7fd788d9f5f84248c6f884cfc2fcdc7f2e1d1ce"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/axllent/mailpit/develop/LICENSE",
+      "status": 200,
+      "bytes": 1085,
+      "contentType": "text/plain; charset=utf-8",
+      "sha256": "9dade1b3ace5dd6c36ca58eef466ae7dd9afe52bfb978deffa44645f6f0a2aa9"
+    },
+    {
+      "url": "https://api.github.com/repos/axllent/mailpit/releases/tags/v1.27.4",
+      "status": 200,
+      "bytes": 15317,
+      "contentType": "application/json; charset=utf-8",
+      "sha256": "86a2915f42676c4acf638eda14f6637f285dbaf2ab1e835514944d1c6778be6a"
+    },
+    {
+      "url": "https://nodemailer.com/smtp",
+      "status": 200,
+      "bytes": 86615,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "35c6a658da70bd43e1abfc82f56183a6d35dcc1c1c71729173da32a7dda689f2"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/nodemailer/nodemailer/master/LICENSE",
+      "status": 200,
+      "bytes": 935,
+      "contentType": "text/plain; charset=utf-8",
+      "sha256": "4f814dcacd2da618d62829ea1f6238701cf421f18a6b36c91c5d8212245e2c78"
+    },
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc8058.html",
+      "status": 200,
+      "bytes": 23358,
+      "contentType": "text/html",
+      "sha256": "de517e720b7676689b34181572fa192b1e9d6b33220f0d9242a1c45409793a5f"
+    }
+  ]
+}

@@ -40,10 +40,12 @@ import { adminAudit } from './middleware/admin-audit.js';
 import { adminRouter } from './routes/admin.js';
 import { feedbackRouter } from './routes/feedback.js';
 import { analyticsRouter } from './routes/analytics.js';
+import { emailRouter } from './routes/email.js';
 import { featureGates } from './middleware/features.js';
 
 function boundedAuthentication(handler: RequestHandler): RequestHandler {
   return (req, res, next) => {
+    if (req.path === '/email/unsubscribe' || req.path === '/email/bounces') return next();
     if (req.path === '/layers' || req.path.startsWith('/map/')) return next();
     if (!requestContext.getStore()?.deadlineAt) return handler(req, res, next);
     return fastData(() =>
@@ -146,6 +148,10 @@ export function createApp() {
       }),
     );
   app.use(express.json({ limit: '64kb' }));
+  app.use(
+    '/api/v1/email/unsubscribe',
+    express.urlencoded({ extended: false, limit: '4kb', parameterLimit: 2 }),
+  );
   app.use(cookieParser());
   app.use(observabilityRouter);
   app.get(['/health', '/api/v1/health'], async (_req, res) => {
@@ -227,6 +233,7 @@ export function createApp() {
   app.use('/api/v1', adminRouter);
   app.use('/api/v1', feedbackRouter);
   app.use('/api/v1', analyticsRouter);
+  app.use('/api/v1', emailRouter);
   app.use('/api/v1/admin', adminStatusRouter);
   app.use('/api/v1', forecastRouter);
   app.use('/api/v1', basemapRouter);

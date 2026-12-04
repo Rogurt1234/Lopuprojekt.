@@ -37,6 +37,7 @@ export function createOpenApiDocument(
       summary: `${endpoint.method.toUpperCase()} ${endpoint.path}`,
       tags: [endpoint.path.split('/')[1]],
       parameters,
+      ...(endpoint.path === '/email/bounces' ? { security: [{ emailBounce: [] }] } : {}),
       ...(endpoint.auth
         ? { security: [{ cookieSession: [] }] }
         : endpoint.path.startsWith('/devices/') && endpoint.path !== '/devices/register'
@@ -51,7 +52,21 @@ export function createOpenApiDocument(
         ? {
             requestBody: {
               required: !endpoint.body.isOptional(),
-              content: { 'application/json': { schema: jsonSchema(endpoint.body) } },
+              content: {
+                'application/json': { schema: jsonSchema(endpoint.body) },
+                ...(endpoint.path === '/email/unsubscribe'
+                  ? {
+                      'application/x-www-form-urlencoded': {
+                        schema: {
+                          type: 'object',
+                          properties: { 'List-Unsubscribe': { const: 'One-Click' } },
+                          required: ['List-Unsubscribe'],
+                          additionalProperties: false,
+                        },
+                      },
+                    }
+                  : {}),
+              },
             },
           }
         : {}),
@@ -197,7 +212,7 @@ export function createOpenApiDocument(
   };
   return {
     openapi: '3.1.0',
-    info: { title: 'Hommik API', version: '15.0.0' },
+    info: { title: 'Hommik API', version: '16.0.0' },
     servers: [{ url: '/' }],
     components: {
       schemas: { Error: jsonSchema(errorResponseSchema) },
@@ -205,6 +220,13 @@ export function createOpenApiDocument(
         cookieSession: { type: 'apiKey', in: 'cookie', name: 'hommik_session' },
         deviceToken: { type: 'http', scheme: 'bearer', bearerFormat: 'Hommik device token' },
         metricsToken: { type: 'http', scheme: 'bearer', bearerFormat: 'METRICS_TOKEN' },
+        emailBounce: {
+          type: 'apiKey',
+          in: 'header',
+          name: 'X-Hommik-Signature',
+          description:
+            'v1 HMAC over timestamp and canonical validated body; see CONTRACT.md v16. Requires X-Hommik-Timestamp.',
+        },
       },
     },
     paths,

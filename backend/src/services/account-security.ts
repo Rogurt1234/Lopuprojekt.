@@ -67,6 +67,9 @@ export async function issueAccountToken(userId: string, kind: 'verify' | 'reset'
         user.email,
         kind === 'verify' ? 'Hommik: kinnita e-post' : 'Hommik: parooli taastamine',
         link.href,
+        undefined,
+        userId,
+        { kind: kind === 'verify' ? 'verification' : 'reset', link: link.href },
       ),
     );
   return token;

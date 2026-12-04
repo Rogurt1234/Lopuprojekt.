@@ -145,7 +145,10 @@ export async function deliverHouseholdInvites() {
       nextAttemptAt: { lte: new Date() },
       household: dataOrigin(),
     },
-    include: { household: { select: { name: true } } },
+    include: {
+      household: { select: { name: true } },
+      inviter: { select: { preferences: { select: { language: true } } } },
+    },
     take: 20,
     orderBy: { createdAt: 'asc' },
   });
@@ -181,6 +184,10 @@ export async function deliverHouseholdInvites() {
           row.household.name + '\n' + link.href,
           '<household-invite-' + row.id + '@hommik>',
           row.inviterId,
+          { kind: 'invite', householdName: row.household.name, link: link.href },
+          (await import('../../api/email-types.js')).emailLanguageSchema
+            .catch('et')
+            .parse(row.inviter.preferences?.language),
         ));
     } catch {
       sent = false;

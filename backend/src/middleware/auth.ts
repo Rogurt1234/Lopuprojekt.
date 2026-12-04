@@ -98,6 +98,8 @@ export function clearSessionCookie(res: Response) {
   res.clearCookie(COOKIE, cookieOptions);
 }
 export const protectOrigin: RequestHandler = (req, _res, next) => {
+  if (req.method === 'POST' && (req.path === '/email/unsubscribe' || req.path === '/email/bounces'))
+    return next();
   if (!['GET', 'HEAD', 'OPTIONS'].includes(req.method)) {
     const origin = req.get('origin');
     const cookieMutation = Boolean(

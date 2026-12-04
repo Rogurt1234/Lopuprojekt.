@@ -27,6 +27,7 @@ import { refreshNationalTransit } from '../services/daily/national-transit.js';
 import { privacyRetention } from '../services/privacy-retention.js';
 import { checkDataQuality } from '../services/quality/report.js';
 import { analyticsRetention } from '../services/analytics/retention.js';
+import { emailRetention } from '../services/email/retention.js';
 
 async function report(
   name: string,
@@ -103,6 +104,7 @@ export async function runJobs(trigger: 'manual' | 'startup' = 'manual') {
     report('notification-email', deliverQueuedNotifications, trigger),
     report('data-quality', checkDataQuality, trigger),
     report('analytics-retention', analyticsRetention, trigger),
+    report('email-retention', emailRetention, trigger),
     ...(trigger === 'manual' ? [report('national-transit', refreshNationalTransit, trigger)] : []),
   ]);
 }
@@ -118,6 +120,7 @@ export function startJobs() {
     schedule('*/10 * * * *', 'news', ingestNewsJob),
     schedule('*/15 * * * *', 'data-quality', checkDataQuality),
     schedule('*/15 * * * *', 'analytics-retention', analyticsRetention),
+    schedule('*/15 * * * *', 'email-retention', emailRetention),
     schedule('0 2 * * *', 'news-recluster', async () => {
       await clusterStories();
       await synchronizeEvents({ backfill: true, emit: true });

@@ -51,6 +51,9 @@ export const exportKinds = [
   'organizationDevices',
   'classifierExamples',
   'analyticsConsent',
+  'emailPreferences',
+  'emailDeliveries',
+  'emailSuppressions',
 ] as const;
 export type ExportKind = (typeof exportKinds)[number];
 export const exportExclusions = [
@@ -63,7 +66,7 @@ export const exportExclusions = [
 ] as const;
 export const additionalExportSchema = z
   .object({
-    schemaVersion: z.literal(15),
+    schemaVersion: z.literal(16),
     records: z
       .array(z.object({ kind: z.enum(exportKinds), items: z.array(z.unknown()) }).strict())
       .length(exportKinds.length)

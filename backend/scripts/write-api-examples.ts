@@ -3,6 +3,9 @@ import { format, resolveConfig } from 'prettier';
 process.env.SESSION_SECRET ??= 'documentation-generator-secret-over-32-characters';
 const { endpoints, openApiDocument } = await import('../src/api/schemas.js');
 const queries: Record<string, string> = {
+  '/email/unsubscribe': '?token=TOKEN_FROM_EMAIL',
+  '/admin/email/deliveries': '?status=failed&limit=20',
+  '/admin/email/suppressions': '?reason=hard_bounce&limit=20',
   '/admin/analytics': '?from=2026-12-01&to=2026-12-04',
   '/admin/classifier-examples': '?kind=category&limit=50',
   '/me/feedback': '?limit=50',
@@ -49,6 +52,16 @@ const queries: Record<string, string> = {
   '/transport/departures': '?stopId=1627',
 };
 const bodies: Record<string, object> = {
+  'put /me/email-settings': {
+    categories: { digest: true, alerts: false, invites: true, weeklyRecap: false },
+  },
+  'post /email/unsubscribe': { confirm: true },
+  'post /email/bounces': {
+    eventId: '33333333-2222-4333-8444-555555555555',
+    deliveryId: '11111111-2222-4333-8444-555555555555',
+    type: 'hard',
+    occurredAt: '2026-12-03T08:00:00.000Z',
+  },
   'put /me/analytics-settings': { enabled: true },
   'post /analytics/events': {
     batchId: 'ed928ab5-0439-41b8-8ee8-e4ee9a763b60',
@@ -406,12 +419,17 @@ for (const endpoint of endpoints) {
     endpoint.path.startsWith('/devices/') &&
     !endpoint.auth &&
     endpoint.path !== '/devices/register';
-  const auth = deviceAuth
-    ? ' -H "Authorization: Bearer $DEVICE_TOKEN"' +
-      (endpoint.headers ? ' -H "X-Hommik-Generation: $DEVICE_GENERATION"' : '')
-    : endpoint.auth || endpoint.path.startsWith('/auth/') || endpoint.path.startsWith('/onboarding')
-      ? ' -b cookies.txt -c cookies.txt -H \"Origin: http://localhost:5173\"'
-      : '';
+  const auth =
+    endpoint.path === '/email/bounces'
+      ? ' -H "X-Hommik-Timestamp: $BOUNCE_TIMESTAMP" -H "X-Hommik-Signature: $BOUNCE_SIGNATURE"'
+      : deviceAuth
+        ? ' -H "Authorization: Bearer $DEVICE_TOKEN"' +
+          (endpoint.headers ? ' -H "X-Hommik-Generation: $DEVICE_GENERATION"' : '')
+        : endpoint.auth ||
+            endpoint.path.startsWith('/auth/') ||
+            endpoint.path.startsWith('/onboarding')
+          ? ' -b cookies.txt -c cookies.txt -H \"Origin: http://localhost:5173\"'
+          : '';
   const body = bodies[`${endpoint.method} ${endpoint.path}`];
   markdown += `## ${endpoint.method.toUpperCase()} /api/v1${endpoint.path}\n\n\`\`\`sh\ncurl -i${endpoint.stream ? ' -N' : ''}${auth} -X ${endpoint.method.toUpperCase()}${body ? ` -H 'Content-Type: application/json' --data '${JSON.stringify(body)}'` : ''} 'http://localhost:3001/api/v1${path}'\n\`\`\`\n\n`;
 }

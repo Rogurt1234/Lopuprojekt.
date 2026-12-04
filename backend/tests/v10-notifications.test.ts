@@ -181,6 +181,8 @@ it('queues verified opt-in mail once and rechecks quiet hours before sending wit
     row.title,
     row.body,
     expect.stringMatching(/^<notification-[a-f0-9]{64}@hommik\.invalid>$/),
+    userId,
+    { kind: 'alert', title: row.title, body: row.body },
   );
   await deliverQueuedNotifications(new Date('2026-12-03T13:00:00Z'));
   expect(send).toHaveBeenCalledTimes(1);

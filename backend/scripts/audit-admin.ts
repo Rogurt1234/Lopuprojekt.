@@ -3,6 +3,9 @@ import { z } from 'zod';
 import { db } from '../src/db/client.js';
 import { errorResponseSchema } from '../src/api/schemas.js';
 import { unpairDevice } from '../src/services/devices.js';
+import { unsubscribeToken } from '../src/services/email/policy.js';
+import { bounceSignature } from '../src/services/email/bounces.js';
+import { config } from '../src/config.js';
 
 type Call = (
   method: string,
@@ -100,6 +103,46 @@ export async function auditAdmin({
       'Authenticated consent-off probe; no production analytics counters or batch ledger are written.',
     );
     await invoke('GET', '/admin/analytics');
+    await invoke('GET', '/me/email-settings');
+    await invoke('PUT', '/me/email-settings', '/me/email-settings', {
+      categories: { alerts: false },
+    });
+    const auditRecipient = await db.user.findUniqueOrThrow({
+      where: { id: userId },
+      select: { email: true },
+    });
+    const emailLink =
+      '/email/unsubscribe?token=' + unsubscribeToken(auditRecipient.email, 'alerts');
+    await invoke('GET', emailLink, '/email/unsubscribe');
+    await invoke('POST', emailLink, '/email/unsubscribe', { confirm: true });
+    const bounceProbe = {
+        eventId: randomUUID(),
+        deliveryId: randomUUID(),
+        type: 'hard',
+        occurredAt: new Date().toISOString(),
+      },
+      bounceStamp = String(Math.floor(Date.now() / 1000));
+    await invoke(
+      'POST',
+      '/email/bounces',
+      '/email/bounces',
+      bounceProbe,
+      config.SMTP_BOUNCE_SECRET.length >= 32 ? 202 : 503,
+      {
+        'X-Hommik-Timestamp': bounceStamp,
+        'X-Hommik-Signature': bounceSignature(bounceStamp, bounceProbe),
+      },
+      'Unknown-delivery bounce probe; no real recipient is suppressed or contacted.',
+    );
+    await invoke('GET', '/admin/email/deliveries');
+    await invoke('GET', '/admin/email/suppressions');
+    await invoke(
+      'DELETE',
+      '/admin/email/suppressions/' + randomUUID(),
+      '/admin/email/suppressions/:id',
+      undefined,
+      204,
+    );
     const submission = {
       requestId: randomUUID(),
       itemType: 'other',

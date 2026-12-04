@@ -1,0 +1,139 @@
+{
+  "capturedAt": "2026-12-04T02:01:14.528Z",
+  "health": [
+    {
+      "port": 3001,
+      "status": 200,
+      "mode": "real",
+      "ready": true,
+      "jobsEnabled": true
+    },
+    {
+      "port": 3002,
+      "status": 200,
+      "mode": "real",
+      "ready": true,
+      "jobsEnabled": false
+    }
+  ],
+  "smtpConfigured": false,
+  "bounceConfigured": false,
+  "counts": {
+    "deliveries": 0,
+    "suppressions": 0,
+    "preferences": 0,
+    "receipts": 0
+  },
+  "jobs": [
+    {
+      "name": "email-retention",
+      "trigger": "cron",
+      "status": "skipped",
+      "startedAt": "2026-12-04T02:00:00.315Z",
+      "finishedAt": "2026-12-04T02:00:00.314Z",
+      "error": "LEASE_HELD"
+    },
+    {
+      "name": "email-retention",
+      "trigger": "startup",
+      "status": "skipped",
+      "startedAt": "2026-12-04T01:56:47.490Z",
+      "finishedAt": "2026-12-04T01:56:47.489Z",
+      "error": "LEASE_HELD"
+    },
+    {
+      "name": "email-retention",
+      "trigger": "startup",
+      "status": "skipped",
+      "startedAt": "2026-12-04T01:54:59.271Z",
+      "finishedAt": "2026-12-04T01:54:59.270Z",
+      "error": "LEASE_HELD"
+    },
+    {
+      "name": "email-retention",
+      "trigger": "startup",
+      "status": "skipped",
+      "startedAt": "2026-12-04T01:54:39.771Z",
+      "finishedAt": "2026-12-04T01:54:39.770Z",
+      "error": "LEASE_HELD"
+    },
+    {
+      "name": "email-retention",
+      "trigger": "startup",
+      "status": "skipped",
+      "startedAt": "2026-12-04T01:52:12.161Z",
+      "finishedAt": "2026-12-04T01:52:12.160Z",
+      "error": "LEASE_HELD"
+    },
+    {
+      "name": "email-retention",
+      "trigger": "startup",
+      "status": "running",
+      "startedAt": "2026-12-04T01:52:06.172Z",
+      "finishedAt": null,
+      "error": null
+    },
+    {
+      "name": "email-retention",
+      "trigger": "startup",
+      "status": "success",
+      "startedAt": "2026-12-04T01:50:56.481Z",
+      "finishedAt": "2026-12-04T01:50:57.741Z",
+      "error": null
+    },
+    {
+      "name": "email-retention",
+      "trigger": "startup",
+      "status": "success",
+      "startedAt": "2026-12-04T01:50:26.416Z",
+      "finishedAt": "2026-12-04T01:50:27.794Z",
+      "error": null
+    },
+    {
+      "name": "email-retention",
+      "trigger": "startup",
+      "status": "success",
+      "startedAt": "2026-12-04T01:49:02.090Z",
+      "finishedAt": "2026-12-04T01:49:03.308Z",
+      "error": null
+    },
+    {
+      "name": "email-retention",
+      "trigger": "startup",
+      "status": "success",
+      "startedAt": "2026-12-04T01:47:55.492Z",
+      "finishedAt": "2026-12-04T01:47:56.876Z",
+      "error": null
+    },
+    {
+      "name": "email-retention",
+      "trigger": "startup",
+      "status": "success",
+      "startedAt": "2026-12-04T01:47:30.561Z",
+      "finishedAt": "2026-12-04T01:47:31.798Z",
+      "error": null
+    },
+    {
+      "name": "email-retention",
+      "trigger": "startup",
+      "status": "success",
+      "startedAt": "2026-12-04T01:47:03.817Z",
+      "finishedAt": "2026-12-04T01:47:05.262Z",
+      "error": null
+    }
+  ],
+  "lease": {
+    "name": "email-retention",
+    "expiresAt": "2026-12-04T02:07:05.956Z"
+  },
+  "hashes": [
+    {
+      "root": "src/services/email",
+      "sha256": "e1a55247d7a381ca714846ad986e511790f87ecc44cb497433c743e7a4cf6b0f"
+    },
+    {
+      "root": "dist/src/services/email",
+      "sha256": "7d976d5076038ddc7aa63c1a4962dcde10bc65dda36463f51fc7331fc61065f3"
+    }
+  ]
+}

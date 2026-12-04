@@ -20,6 +20,8 @@ import { logRecordSchema } from '../api/admin-types.js';
 import { jobRequestDto } from './admin/job-requests.js';
 import { z } from 'zod';
 import { classifierExampleCore } from './feedback/examples.js';
+import { emailDeliveryDto, emailSuppressionDto } from './email/report.js';
+import { emailOrigin } from './email/policy.js';
 
 const record = (kind: ExportKind, items: unknown[]) => ({ kind, items });
 async function digestRecord(row: Digest, timezone: string) {
@@ -289,10 +291,22 @@ export async function additionalAccountData(userId: string) {
     db.analyticsConsent
       .findUnique({ where: { userId }, select: { enabled: true, updatedAt: true } })
       .then((row) => record('analyticsConsent', row ? [row] : [])),
+    db.emailPreference
+      .findUnique({
+        where: { userId },
+        select: { digest: true, alerts: true, invites: true, weeklyRecap: true, updatedAt: true },
+      })
+      .then((row) => record('emailPreferences', row ? [row] : [])),
+    db.emailDelivery
+      .findMany({ where: { userId, origin: emailOrigin() } })
+      .then((rows) => record('emailDeliveries', rows.map(emailDeliveryDto))),
+    db.emailSuppression
+      .findMany({ where: { userId, origin: emailOrigin() } })
+      .then((rows) => record('emailSuppressions', rows.map(emailSuppressionDto))),
   ]);
   return additionalExportSchema.parse(
     JSON.parse(
-      JSON.stringify({ schemaVersion: 15, records, excluded: exportExclusions }),
+      JSON.stringify({ schemaVersion: 16, records, excluded: exportExclusions }),
     ) as Prisma.JsonValue,
   );
 }

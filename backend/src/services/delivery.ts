@@ -1,5 +1,6 @@
 import * as webPush from 'web-push';
-import nodemailer from 'nodemailer';
+import type { EmailContent } from './email/templates.js';
+import type { EmailLanguage } from '../api/email-types.js';
 import { setTimeout as delay } from 'node:timers/promises';
 import { config } from '../config.js';
 import { db } from '../db/client.js';
@@ -113,47 +114,14 @@ export async function sendEmail(
   text: string,
   messageId?: string,
   userId?: string,
+  content?: EmailContent,
+  language?: EmailLanguage,
 ) {
-  if (!config.SMTP_HOST || !config.SMTP_FROM || config.MOCK_MODE) return false;
-  if (
-    !(await (
-      await import('./flags/index.js')
-    ).featureEnabled('integration.email', userId ? { userId } : undefined))
-  )
-    return false;
-  const transport = nodemailer.createTransport({
-    host: config.SMTP_HOST,
-    port: config.SMTP_PORT,
-    secure: config.SMTP_SECURE,
-    auth: config.SMTP_USER ? { user: config.SMTP_USER, pass: config.SMTP_PASS } : undefined,
-    connectionTimeout: 5000,
-    greetingTimeout: 5000,
-    socketTimeout: 8000,
+  return (await import('./email/send.js')).sendTemplateEmail({
+    to,
+    userId,
+    messageId,
+    language,
+    content: content ?? { kind: 'alert', title: subject, body: text },
   });
-  for (let attempt = 0; attempt < 2; attempt++) {
-    try {
-      await withCircuit('https://' + config.SMTP_HOST, () =>
-        withOutboundDeadline((signal) =>
-          transport.sendMail({
-            from: config.SMTP_FROM,
-            to,
-            subject,
-            text,
-            signal,
-            ...(messageId ? { messageId } : {}),
-          }),
-        ),
-      );
-      transport.close();
-      return true;
-    } catch {
-      if (attempt === 1) {
-        transport.close();
-        logger.warn('SMTP email delivery failed');
-        return false;
-      }
-      await delay(300);
-    }
-  }
-  return false;
 }

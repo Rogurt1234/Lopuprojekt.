@@ -161,10 +161,14 @@ export async function normalizePreferences(
   merged.city = localizedCity(city, merged.language);
   return preferencesDocumentSchema.parse(merged);
 }
-export async function getPreferences(userId?: string): Promise<PreferencesDocument> {
-  const base = await defaultPreferences(),
+export async function getPreferences(
+  userId?: string,
+  client: Pick<Prisma.TransactionClient, 'preferences'> = db,
+  prepared?: PreferencesDocument,
+): Promise<PreferencesDocument> {
+  const base = prepared ? structuredClone(prepared) : await defaultPreferences(),
     row = userId
-      ? await db.preferences.findUnique({ where: { userId }, include: { city: true } })
+      ? await client.preferences.findUnique({ where: { userId }, include: { city: true } })
       : null;
   if (!row) return base;
   const legacy = preferencesSchema.parse({
@@ -179,7 +183,9 @@ export async function getPreferences(userId?: string): Promise<PreferencesDocume
   });
   const merged = row.document
     ? preferencesDocumentSchema.parse(deepMerge(base, row.document))
-    : await normalizePreferences(base, legacy);
+    : prepared
+      ? base
+      : await normalizePreferences(base, legacy);
   merged.energy = {
     ...energySettingsSchema.parse(row.energy ?? defaultEnergy),
     paysForElectricity: merged.energy.paysForElectricity,
@@ -188,6 +194,17 @@ export async function getPreferences(userId?: string): Promise<PreferencesDocume
   return merged;
 }
 export async function persistPreferences(userId: string, document: PreferencesDocument) {
+  await databaseWrite(() =>
+    db.$transaction((tx) => persistPreferencesTransaction(tx, userId, document)),
+  );
+  await invalidateDeviceFeeds('preferences', userId);
+  return document;
+}
+export async function persistPreferencesTransaction(
+  tx: Prisma.TransactionClient,
+  userId: string,
+  document: PreferencesDocument,
+) {
   const { paysForElectricity: _, ...energy } = document.energy;
   const data = {
     cityId: document.city.id,
@@ -201,18 +218,16 @@ export async function persistPreferences(userId: string, document: PreferencesDo
     energy,
     document: document as Prisma.InputJsonValue,
   };
-  await databaseWrite(() =>
-    db.$transaction(async (tx) => {
-      await tx.preferences.upsert({
-        where: { userId },
-        create: { userId, ...data },
-        update: { ...data, revision: { increment: 1 } },
-      });
-      await applyPreferenceEffects(tx, userId, document);
-    }),
-  );
-  await invalidateDeviceFeeds('preferences', userId);
-  return document;
+  await tx.preferences.upsert({
+    where: { userId },
+    create: { userId, ...data },
+    update: { ...data, revision: { increment: 1 } },
+  });
+  await applyPreferenceEffects(tx, userId, document);
+  await tx.emailPreference.updateMany({
+    where: { userId },
+    data: { alerts: document.notifications.emailEnabled, digest: document.digestEmailEnabled },
+  });
 }
 const preferenceWrites = new Map<string, Promise<unknown>>();
 export async function updatePreferences(userId: string, patch: Record<string, unknown>) {

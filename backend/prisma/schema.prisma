@@ -41,6 +41,9 @@ model User {
   storyCurations StoryCuration[]
   feedbackReports FeedbackReport[]
   analyticsConsent AnalyticsConsent?
+  emailPreference EmailPreference?
+  emailDeliveries EmailDelivery[]
+  emailSuppressions EmailSuppression[]
   logConsents DeviceLogConsent[]
   requestedLogs DeviceLogRequest[]
   adminJobRequests AdminJobRequest[]
@@ -81,6 +84,61 @@ model User {
   parcelBookmarks ParcelBookmark[]
   forecastSettings ForecastSettings?
   forecastNotices ForecastNoticeState[]
+}
+
+model EmailPreference {
+  userId String @id
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  digest Boolean @default(false)
+  alerts Boolean @default(false)
+  invites Boolean @default(true)
+  weeklyRecap Boolean @default(false)
+  updatedAt DateTime @updatedAt
+}
+model EmailDelivery {
+  id String @id @default(uuid())
+  key String @unique
+  origin String @default("real")
+  userId String?
+  user User? @relation(fields:[userId],references:[id],onDelete:Cascade)
+  recipientHash String
+  template String
+  language String
+  status String
+  attempts Int @default(0)
+  leaseUntil DateTime?
+  acceptedAt DateTime?
+  lastError String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  expiresAt DateTime
+  receipts EmailBounceReceipt[]
+  @@index([origin,createdAt,id])
+  @@index([userId])
+  @@index([expiresAt])
+}
+model EmailSuppression {
+  id String @id @default(uuid())
+  origin String @default("real")
+  recipientHash String
+  userId String?
+  user User? @relation(fields:[userId],references:[id],onDelete:Cascade)
+  category String
+  reason String
+  createdAt DateTime @default(now())
+  expiresAt DateTime
+  @@unique([origin,recipientHash,category])
+  @@index([origin,createdAt,id])
+  @@index([userId])
+  @@index([expiresAt])
+}
+model EmailBounceReceipt {
+  id String @id
+  hash String
+  deliveryId String
+  delivery EmailDelivery @relation(fields:[deliveryId],references:[id],onDelete:Cascade)
+  expiresAt DateTime
+  @@index([expiresAt])
 }
 
 model ForecastObservation {

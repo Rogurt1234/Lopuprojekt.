@@ -1,4 +1,24 @@
 export const ADMIN_ERROR_TEXT: Record<string, readonly [string, string, string]> = {
+  EMAIL_LINK_INVALID: [
+    'E-kirja link on vigane või aegunud.',
+    'This email link is invalid or expired.',
+    'Ссылка из письма недействительна или устарела.',
+  ],
+  EMAIL_BOUNCE_UNAUTHORIZED: [
+    'E-kirja veateate allkirja ei saanud kinnitada.',
+    'The email bounce signature could not be verified.',
+    'Не удалось проверить подпись уведомления о недоставке.',
+  ],
+  EMAIL_BOUNCES_NOT_CONFIGURED: [
+    'E-kirjade veateadete vastuvõtt pole seadistatud.',
+    'Email bounce processing is not configured.',
+    'Обработка уведомлений о недоставке не настроена.',
+  ],
+  EMAIL_BOUNCE_CONFLICT: [
+    'Veateate tunnust kasutati teise sündmuse jaoks.',
+    'The bounce id was used for another event.',
+    'Идентификатор уведомления использован для другого события.',
+  ],
   ANALYTICS_TIME_INVALID: [
     'Kasutusloenduse sündmus peab olema hiljutine.',
     'Analytics observations must be recent.',

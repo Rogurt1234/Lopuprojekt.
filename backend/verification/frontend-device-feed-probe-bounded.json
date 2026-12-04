@@ -1,0 +1,471 @@
+{
+  "checkedAt": "2026-12-04T21:24:49.907Z",
+  "compiledSourceSha256": "91b2ecece138a3515782f199228ac64a26cfc0ea2926ff800d718f559928b521",
+  "cases": [
+    {
+      "label": "cold-media-new-plan",
+      "milliseconds": 3545,
+      "scenes": 80,
+      "stale": true,
+      "result": "success"
+    },
+    {
+      "label": "second-new-plan",
+      "milliseconds": 1404,
+      "scenes": 80,
+      "stale": true,
+      "result": "success"
+    }
+  ],
+  "traces": [
+    {
+      "label": "cold-media-new-plan",
+      "stage": "build:start",
+      "milliseconds": 1
+    },
+    {
+      "label": "cold-media-new-plan",
+      "stage": "flags:ready",
+      "milliseconds": 7
+    },
+    {
+      "label": "cold-media-new-plan",
+      "stage": "metadata:ready",
+      "milliseconds": 18
+    },
+    {
+      "label": "cold-media-new-plan",
+      "stage": "news:data-ready",
+      "milliseconds": 515,
+      "count": 40
+    },
+    {
+      "label": "cold-media-new-plan",
+      "stage": "news:media-done",
+      "milliseconds": 674,
+      "count": 0
+    },
+    {
+      "label": "cold-media-new-plan",
+      "stage": "news:media-done",
+      "milliseconds": 674,
+      "count": 1
+    },
+    {
+      "label": "cold-media-new-plan",
+      "stage": "news:media-done",
+      "milliseconds": 675,
+      "count": 2
+    },
+    {
+      "label": "cold-media-new-plan",
+      "stage": "news:media-done",
+      "milliseconds": 675,
+      "count": 3
+    },
+    {
+      "label": "cold-media-new-plan",
+      "stage": "news:media-done",
+      "milliseconds": 675,
+      "count": 4
+    },
+    {
+      "label": "cold-media-new-plan",
+      "stage": "news:media-done",
+      "milliseconds": 675,
+      "count": 5
+    },
+    {
+      "label": "cold-media-new-plan",
+      "stage": "news:media-done",
+      "milliseconds": 675,
+      "count": 6
+    },
+    {
+      "label": "cold-media-new-plan",
+      "stage": "news:media-done",
+      "milliseconds": 675,
+      "count": 7
+    },
+    {
+      "label": "cold-media-new-plan",
+      "stage": "news:media-done",
+      "milliseconds": 675,
+      "count": 8
+    },
+    {
+      "label": "cold-media-new-plan",
+      "stage": "news:media-done",
+      "milliseconds": 675,
+      "count": 9
+    },
+    {
+      "label": "cold-media-new-plan",
+      "stage": "news:media-done",
+      "milliseconds": 676,
+      "count": 10
+    },
+    {
+      "label": "cold-media-new-plan",
+      "stage": "news:media-done",
+      "milliseconds": 676,
+      "count": 11
+    },
+    {
+      "label": "cold-media-new-plan",
+      "stage": "news:media-done",
+      "milliseconds": 676,
+      "count": 12
+    },
+    {
+      "label": "cold-media-new-plan",
+      "stage": "news:media-done",
+      "milliseconds": 676,
+      "count": 13
+    },
+    {
+      "label": "cold-media-new-plan",
+      "stage": "news:media-done",
+      "milliseconds": 676,
+      "count": 14
+    },
+    {
+      "label": "cold-media-new-plan",
+      "stage": "news:media-done",
+      "milliseconds": 676,
+      "count": 15
+    },
+    {
+      "label": "cold-media-new-plan",
+      "stage": "news:media-done",
+      "milliseconds": 676,
+      "count": 16
+    },
+    {
+      "label": "cold-media-new-plan",
+      "stage": "news:media-done",
+      "milliseconds": 676,
+      "count": 17
+    },
+    {
+      "label": "cold-media-new-plan",
+      "stage": "news:media-done",
+      "milliseconds": 676,
+      "count": 18
+    },
+    {
+      "label": "cold-media-new-plan",
+      "stage": "news:media-done",
+      "milliseconds": 676,
+      "count": 19
+    },
+    {
+      "label": "cold-media-new-plan",
+      "stage": "news:scenes-ready",
+      "milliseconds": 676,
+      "count": 20
+    },
+    {
+      "label": "cold-media-new-plan",
+      "stage": "scene:start",
+      "milliseconds": 676,
+      "type": "weather"
+    },
+    {
+      "label": "cold-media-new-plan",
+      "stage": "scene:start",
+      "milliseconds": 677,
+      "type": "electricity"
+    },
+    {
+      "label": "cold-media-new-plan",
+      "stage": "scene:start",
+      "milliseconds": 680,
+      "type": "electricity-week"
+    },
+    {
+      "label": "cold-media-new-plan",
+      "stage": "scene:start",
+      "milliseconds": 681,
+      "type": "markets"
+    },
+    {
+      "label": "cold-media-new-plan",
+      "stage": "scene:start",
+      "milliseconds": 682,
+      "type": "calendar"
+    },
+    {
+      "label": "cold-media-new-plan",
+      "stage": "scene:done",
+      "milliseconds": 805,
+      "type": "electricity",
+      "sceneMs": 128
+    },
+    {
+      "label": "cold-media-new-plan",
+      "stage": "scene:done",
+      "milliseconds": 892,
+      "type": "electricity-week",
+      "sceneMs": 211
+    },
+    {
+      "label": "cold-media-new-plan",
+      "stage": "scene:done",
+      "milliseconds": 1051,
+      "type": "calendar",
+      "sceneMs": 369
+    },
+    {
+      "label": "cold-media-new-plan",
+      "stage": "scene:done",
+      "milliseconds": 1867,
+      "type": "weather",
+      "sceneMs": 1190
+    },
+    {
+      "label": "cold-media-new-plan",
+      "stage": "scene:failed",
+      "milliseconds": 3187,
+      "type": "markets",
+      "sceneMs": 2506,
+      "code": "ERROR"
+    },
+    {
+      "label": "cold-media-new-plan",
+      "stage": "scenes:ready",
+      "milliseconds": 3188,
+      "count": 80
+    },
+    {
+      "label": "cold-media-new-plan",
+      "stage": "build:done",
+      "milliseconds": 3545
+    },
+    {
+      "label": "second-new-plan",
+      "stage": "build:start",
+      "milliseconds": 0
+    },
+    {
+      "label": "second-new-plan",
+      "stage": "flags:ready",
+      "milliseconds": 3
+    },
+    {
+      "label": "second-new-plan",
+      "stage": "metadata:ready",
+      "milliseconds": 9
+    },
+    {
+      "label": "second-new-plan",
+      "stage": "news:data-ready",
+      "milliseconds": 399,
+      "count": 40
+    },
+    {
+      "label": "second-new-plan",
+      "stage": "news:media-done",
+      "milliseconds": 552,
+      "count": 0
+    },
+    {
+      "label": "second-new-plan",
+      "stage": "news:media-done",
+      "milliseconds": 552,
+      "count": 1
+    },
+    {
+      "label": "second-new-plan",
+      "stage": "news:media-done",
+      "milliseconds": 552,
+      "count": 2
+    },
+    {
+      "label": "second-new-plan",
+      "stage": "news:media-done",
+      "milliseconds": 552,
+      "count": 3
+    },
+    {
+      "label": "second-new-plan",
+      "stage": "news:media-done",
+      "milliseconds": 552,
+      "count": 4
+    },
+    {
+      "label": "second-new-plan",
+      "stage": "news:media-done",
+      "milliseconds": 552,
+      "count": 5
+    },
+    {
+      "label": "second-new-plan",
+      "stage": "news:media-done",
+      "milliseconds": 553,
+      "count": 6
+    },
+    {
+      "label": "second-new-plan",
+      "stage": "news:media-done",
+      "milliseconds": 553,
+      "count": 7
+    },
+    {
+      "label": "second-new-plan",
+      "stage": "news:media-done",
+      "milliseconds": 553,
+      "count": 8
+    },
+    {
+      "label": "second-new-plan",
+      "stage": "news:media-done",
+      "milliseconds": 553,
+      "count": 9
+    },
+    {
+      "label": "second-new-plan",
+      "stage": "news:media-done",
+      "milliseconds": 553,
+      "count": 10
+    },
+    {
+      "label": "second-new-plan",
+      "stage": "news:media-done",
+      "milliseconds": 553,
+      "count": 11
+    },
+    {
+      "label": "second-new-plan",
+      "stage": "news:media-done",
+      "milliseconds": 553,
+      "count": 12
+    },
+    {
+      "label": "second-new-plan",
+      "stage": "news:media-done",
+      "milliseconds": 553,
+      "count": 13
+    },
+    {
+      "label": "second-new-plan",
+      "stage": "news:media-done",
+      "milliseconds": 553,
+      "count": 14
+    },
+    {
+      "label": "second-new-plan",
+      "stage": "news:media-done",
+      "milliseconds": 553,
+      "count": 15
+    },
+    {
+      "label": "second-new-plan",
+      "stage": "news:media-done",
+      "milliseconds": 553,
+      "count": 16
+    },
+    {
+      "label": "second-new-plan",
+      "stage": "news:media-done",
+      "milliseconds": 553,
+      "count": 17
+    },
+    {
+      "label": "second-new-plan",
+      "stage": "news:media-done",
+      "milliseconds": 553,
+      "count": 18
+    },
+    {
+      "label": "second-new-plan",
+      "stage": "news:media-done",
+      "milliseconds": 553,
+      "count": 19
+    },
+    {
+      "label": "second-new-plan",
+      "stage": "news:scenes-ready",
+      "milliseconds": 553,
+      "count": 20
+    },
+    {
+      "label": "second-new-plan",
+      "stage": "scene:start",
+      "milliseconds": 554,
+      "type": "weather"
+    },
+    {
+      "label": "second-new-plan",
+      "stage": "scene:start",
+      "milliseconds": 554,
+      "type": "electricity"
+    },
+    {
+      "label": "second-new-plan",
+      "stage": "scene:start",
+      "milliseconds": 554,
+      "type": "electricity-week"
+    },
+    {
+      "label": "second-new-plan",
+      "stage": "scene:start",
+      "milliseconds": 554,
+      "type": "markets"
+    },
+    {
+      "label": "second-new-plan",
+      "stage": "scene:start",
+      "milliseconds": 555,
+      "type": "calendar"
+    },
+    {
+      "label": "second-new-plan",
+      "stage": "scene:done",
+      "milliseconds": 583,
+      "type": "weather",
+      "sceneMs": 30
+    },
+    {
+      "label": "second-new-plan",
+      "stage": "scene:done",
+      "milliseconds": 617,
+      "type": "electricity",
+      "sceneMs": 63
+    },
+    {
+      "label": "second-new-plan",
+      "stage": "scene:done",
+      "milliseconds": 710,
+      "type": "electricity-week",
+      "sceneMs": 156
+    },
+    {
+      "label": "second-new-plan",
+      "stage": "scene:done",
+      "milliseconds": 828,
+      "type": "calendar",
+      "sceneMs": 273
+    },
+    {
+      "label": "second-new-plan",
+      "stage": "scene:done",
+      "milliseconds": 1024,
+      "type": "markets",
+      "sceneMs": 469
+    },
+    {
+      "label": "second-new-plan",
+      "stage": "scenes:ready",
+      "milliseconds": 1024,
+      "count": 80
+    },
+    {
+      "label": "second-new-plan",
+      "stage": "build:done",
+      "milliseconds": 1403
+    }
+  ],
+  "mode": "real cached observations with a private empty media directory; owned temporary user/devices; no fixture imports",
+  "note": "Direct function timings, not an HTTP SLA or proof of the exact earlier request timing."
+}

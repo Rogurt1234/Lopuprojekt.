@@ -1,0 +1,22 @@
+| Endpoint | HTTP | Items | Newest item timestamp | Stale | ms | Zod | Result |
+|---|---:|---:|---|---|---:|---|---|
+| GET /health | 0 | — | — | — | 17 | FAIL | FAIL · Real server; provenance checked in local database fetch failed |
+| AUDIT completion | 0 | — | — | — | 0 | FAIL | FAIL · Audit stopped before every contract operation was exercised. |
+Passed 0/2
+C:\Users\radev\OneDrive\vsc projects\project\backend\scripts\audit.ts:287
+const record = (value: unknown) => z.record(z.string(), z.unknown()).parse(value);
+                                                                     ^
+
+ZodError: [
+  {
+    "expected": "record",
+    "code": "invalid_type",
+    "path": [],
+    "message": "Invalid input: expected record, received null"
+  }
+]
+    at record (C:\Users\radev\OneDrive\vsc projects\project\backend\scripts\audit.ts:287:70)
+    at <anonymous> (C:\Users\radev\OneDrive\vsc projects\project\backend\scripts\audit.ts:374:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+Node.js v24.21.0

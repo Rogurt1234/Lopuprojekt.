@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-04T21:25:07.020Z",
+  "base": "http://127.0.0.1:3001",
+  "mode": "real",
+  "complete": false,
+  "contractOperations": 324,
+  "rows": [
+    {
+      "endpoint": "GET /health",
+      "status": 0,
+      "count": null,
+      "newest": null,
+      "stale": null,
+      "milliseconds": 17,
+      "shape": false,
+      "pass": false,
+      "note": "Real server; provenance checked in local database fetch failed"
+    },
+    {
+      "endpoint": "AUDIT completion",
+      "status": 0,
+      "count": null,
+      "newest": null,
+      "stale": null,
+      "milliseconds": 0,
+      "shape": false,
+      "pass": false,
+      "note": "Audit stopped before every contract operation was exercised."
+    }
+  ],
+  "passed": 0,
+  "failed": 2
+}

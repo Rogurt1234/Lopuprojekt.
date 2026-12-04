@@ -150,47 +150,67 @@ export async function auditV7({
     await invoke('PUT', `/devices/${id}/display-settings`, '/devices/:id/display-settings', {
       dayBrightness: 79,
     });
-    const feed = z
-        .object({
-          scenes: z.array(
+    const feedShape = z.object({
+        scenes: z
+          .array(
             z.object({
               id: z.string(),
               type: z.string(),
               articleIds: z.array(z.string()),
               data: z.unknown(),
             }),
-          ),
-        })
-        .parse(
-          await invoke('GET', `/devices/${id}/feed`, '/devices/:id/feed', undefined, 200, headers),
+          )
+          .min(1),
+      }),
+      feedResult = feedShape.safeParse(
+        await call(
+          'GET',
+          `/api/v1/devices/${id}/feed`,
+          undefined,
+          200,
+          (responseFor('get', '/devices/:id/feed') ?? z.unknown()).and(feedShape),
+          'A qualifying display feed must contain at least one validated real-data scene.',
+          headers,
         ),
-      scene = feed.scenes[0];
-    if (!scene) throw new Error('Audit display has no real-data scenes.');
-    await invoke(
-      'POST',
-      `/devices/${id}/events`,
-      '/devices/:id/events',
-      {
-        events: [
-          {
-            id: randomBytes(16).toString('hex'),
-            type: 'scene.shown',
-            sceneId: scene.id,
-            ...(scene.articleIds[0] ? { articleId: scene.articleIds[0] } : {}),
-            occurredAt: new Date().toISOString(),
-          },
-          ...(['show-more', 'qr.shown'] as const).map((type) => ({
-            id: randomBytes(16).toString('hex'),
-            type,
-            sceneId: scene.id,
-            ...(scene.articleIds[0] ? { articleId: scene.articleIds[0] } : {}),
-            occurredAt: new Date().toISOString(),
-          })),
-        ],
-      },
-      202,
-      headers,
-    );
+      ),
+      feed = feedResult.success ? feedResult.data : null,
+      scene = feed?.scenes[0];
+    if (scene)
+      await invoke(
+        'POST',
+        `/devices/${id}/events`,
+        '/devices/:id/events',
+        {
+          events: [
+            {
+              id: randomBytes(16).toString('hex'),
+              type: 'scene.shown',
+              sceneId: scene.id,
+              ...(scene.articleIds[0] ? { articleId: scene.articleIds[0] } : {}),
+              occurredAt: new Date().toISOString(),
+            },
+            ...(['show-more', 'qr.shown'] as const).map((type) => ({
+              id: randomBytes(16).toString('hex'),
+              type,
+              sceneId: scene.id,
+              ...(scene.articleIds[0] ? { articleId: scene.articleIds[0] } : {}),
+              occurredAt: new Date().toISOString(),
+            })),
+          ],
+        },
+        202,
+        headers,
+      );
+    else
+      await invoke(
+        'POST',
+        `/devices/${id}/events`,
+        '/devices/:id/events',
+        { events: [] },
+        400,
+        headers,
+        'No validated feed scene; only empty-batch rejection is exercised. The failed feed row remains failed.',
+      );
     await invoke(
       'POST',
       `/devices/${id}/heartbeat`,
@@ -202,7 +222,7 @@ export async function auditV7({
         cpuTempC: null,
         freeDiskBytes: null,
         wifiSignalDbm: null,
-        currentScene: scene.id,
+        currentScene: scene?.id ?? null,
         lastError: null,
       },
       200,
@@ -268,7 +288,7 @@ export async function auditV7({
         ? 'Unchanged active state.'
         : 'Expected missing release; no real release artifact is configured.',
     );
-    const news = feed.scenes.find((s) => s.type === 'news');
+    const news = feed?.scenes.find((s) => s.type === 'news');
     if (news) {
       const short = z.object({ shortUrl: z.url() }).parse(news.data).shortUrl;
       await invoke(
@@ -286,7 +306,7 @@ export async function auditV7({
         undefined,
         404,
         undefined,
-        'Expected missing article link: real news is unavailable.',
+        'Expected missing article link: no validated news scene was returned.',
       );
     const images = await readdir(config.MEDIA_DIR).catch(() => []),
       image = images.find((n) => /^[a-f0-9]{64}\.webp$/.test(n));

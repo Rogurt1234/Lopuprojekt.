@@ -1,5 +1,4 @@
 import { randomUUID, randomBytes, createHash } from 'node:crypto';
-import { setTimeout as delay } from 'node:timers/promises';
 import type { Device, Prisma } from '@prisma/client';
 import { DateTime } from 'luxon';
 import { db } from '../db/client.js';
@@ -29,6 +28,14 @@ import { deviceFeedRevision } from './device-feed-updates.js';
 import { displayStoryHistory } from './device-story-history.js';
 import { activeCurations } from './admin/curation.js';
 import { effectiveFeatures } from './flags/index.js';
+import { within } from '../lib/deadline.js';
+import { logger } from '../logger.js';
+const MEDIA_BATCH_WAIT_MS = 150;
+const SCENE_WAIT_MS = 2500;
+const curationFingerprint = async () =>
+  JSON.stringify(
+    (await activeCurations()).map((row) => [row.storyId, row.mode, row.priority, +row.updatedAt]),
+  );
 const featureFingerprint = async (deviceId: string) => {
   const { flags } = await effectiveFeatures({ deviceId });
   return {
@@ -43,340 +50,369 @@ const featureFingerprint = async (deviceId: string) => {
 };
 export async function deviceFeed(device: Device) {
   if (!device.ownerId) throw new AppError(403, 'DEVICE_UNPAIRED', 'Pair this display first.');
-  return singleFlight('device-feed:' + device.id, async () => {
-    const { flags: features, revision: flagsRevision } = await featureFingerprint(device.id);
-    const ownerId = device.ownerId!,
-      preferences = await getPreferences(ownerId),
-      settings = displaySettingsSchema.parse(device.settings),
-      revision = await db.preferences.findUniqueOrThrow({
-        where: { userId: ownerId },
-        select: { revision: true },
-      }),
-      feedRevision = await deviceFeedRevision(ownerId),
-      curationRevision = JSON.stringify(
-        (await activeCurations()).map((row) => [
-          row.storyId,
-          row.mode,
-          row.priority,
-          +row.updatedAt,
-        ]),
-      ),
-      cacheKey = `v12-flags:${device.generation}:${settings.revision}:${revision.revision}:${marketPolicyId()}:${feedRevision}:${createHash('sha256').update(curationRevision).digest('hex')}:${flagsRevision}`,
-      old = await db.devicePlan.findFirst({
-        where: {
-          deviceId: device.id,
-          generation: device.generation,
-          cacheKey,
-          expiresAt: { gt: new Date() },
-        },
-        orderBy: { expiresAt: 'desc' },
-      });
-    const assertCurrentFlags = async () => {
-      if ((await featureFingerprint(device.id)).revision !== flagsRevision)
-        throw new AppError(409, 'FEED_CHANGED', 'Display features changed; reload it.');
-    };
-    if (old) {
-      await assertCurrentFlags();
-      return deviceFeedSchema.parse(old.payload);
-    }
-    const now = new Date(),
-      hour = DateTime.now().setZone(preferences.location.timezone).hour,
-      morning = hour >= 5 && hour < 11,
-      evening = hour >= 17 && hour < 23,
-      validUntil = new Date(+now + 1800000).toISOString(),
-      scenes: DisplayScene[] = [];
-    let stale = false,
-      imagesPending = false;
-    const add = (
-      type: DisplayScene['type'],
-      data: unknown,
-      articleIds: string[] = [],
-      majorUpdate = false,
-    ) => {
-      const option = settings.scenes.find((s) => s.type === type);
-      if (option?.enabled)
-        scenes.push({
-          id: randomUUID(),
-          type,
-          data,
-          articleIds,
-          majorUpdate,
-          durationSec: option.durationSec,
-          createdAt: now.toISOString(),
-          expiresAt: validUntil,
-        });
-    };
-    const enabled = (type: DisplayScene['type'], panel: string | null) =>
-      Boolean(
-        settings.scenes.find((s) => s.type === type)?.enabled &&
-          (panel === null ||
-            preferences.features.enabled.includes(
-              panel as (typeof preferences.features.enabled)[number],
-            )),
-      );
-    if (enabled('news', 'news') && features.find((row) => row.key === 'data.news')?.enabled) {
-      const news = await getNews({ limit: 40, sort: 'top' }, ownerId, {
-          cacheOnly: true,
-          preferences,
-          boost: await learnedBoost(ownerId),
+  return singleFlight(
+    `device-feed:${device.id}:${device.ownerId}:${device.generation}`,
+    async () => {
+      const { flags: features, revision: flagsRevision } = await featureFingerprint(device.id);
+      const ownerId = device.ownerId!,
+        preferences = await getPreferences(ownerId),
+        settings = displaySettingsSchema.parse(device.settings),
+        revision = await db.preferences.findUniqueOrThrow({
+          where: { userId: ownerId },
+          select: { revision: true },
         }),
-        history = await db.deviceShown.findMany({
+        feedRevision = await deviceFeedRevision(ownerId),
+        curationRevision = await curationFingerprint(),
+        cacheKey = `v12-flags:${device.generation}:${settings.revision}:${revision.revision}:${marketPolicyId()}:${feedRevision}:${createHash('sha256').update(curationRevision).digest('hex')}:${flagsRevision}`,
+        old = await db.devicePlan.findFirst({
           where: {
             deviceId: device.id,
             generation: device.generation,
-            shownAt: { gt: new Date(+now - 6 * 3600000) },
+            cacheKey,
+            expiresAt: { gt: new Date() },
           },
-        }),
-        worlds = await db.worldEvent.findMany({
-          where: { storyId: { in: news.items.flatMap((a) => (a.storyId ? [a.storyId] : [])) } },
-        }),
-        shown = await displayStoryHistory(history),
-        world = new Map(worlds.map((w) => [w.storyId, w]));
-      for (const article of news.items) {
-        const event = article.storyId ? world.get(article.storyId) : null,
-          state = {
-            outletCount: event?.outletCount ?? 1,
-            importance: event?.importance ?? 0,
-            isBreaking: event?.isBreaking ?? false,
-          };
-        const prior = shown.get(article.storyId ?? article.id) ?? null;
-        if (!mayRepeat(prior, state)) continue;
-        const code = randomBytes(9).toString('base64url');
-        await databaseWrite(() =>
-          db.shortLink.create({
-            data: {
-              code,
+          orderBy: { expiresAt: 'desc' },
+        });
+      const assertCurrentContext = async () => {
+        const [currentPreferences, currentFeed, currentCuration, currentFlags] = await Promise.all([
+          db.preferences.findUnique({ where: { userId: ownerId }, select: { revision: true } }),
+          deviceFeedRevision(ownerId),
+          curationFingerprint(),
+          featureFingerprint(device.id),
+        ]);
+        const current = await db.device.findUnique({
+          where: { id: device.id },
+          select: { ownerId: true, generation: true, settings: true },
+        });
+        if (
+          !current ||
+          current.ownerId !== ownerId ||
+          current.generation !== device.generation ||
+          !currentPreferences
+        )
+          throw new AppError(409, 'OWNERSHIP_CHANGED', 'Display ownership changed.');
+        const currentSettings = displaySettingsSchema.safeParse(current.settings);
+        if (
+          !currentSettings.success ||
+          currentSettings.data.revision !== settings.revision ||
+          currentPreferences.revision !== revision.revision ||
+          currentFeed !== feedRevision ||
+          currentCuration !== curationRevision ||
+          currentFlags.revision !== flagsRevision
+        )
+          throw new AppError(409, 'FEED_CHANGED', 'Display content changed; reload it.');
+      };
+      if (old) {
+        const cached = deviceFeedSchema.safeParse(old.payload);
+        if (
+          cached.success &&
+          cached.data.deviceId === device.id &&
+          cached.data.generation === device.generation &&
+          cached.data.displaySettings.revision === settings.revision
+        ) {
+          await assertCurrentContext();
+          return cached.data;
+        }
+        logger.warn({ deviceId: device.id, planId: old.id }, 'Invalid cached display plan ignored');
+      }
+      const now = new Date(),
+        hour = DateTime.now().setZone(preferences.location.timezone).hour,
+        morning = hour >= 5 && hour < 11,
+        evening = hour >= 17 && hour < 23,
+        validUntil = new Date(+now + 1800000).toISOString(),
+        scenes: DisplayScene[] = [],
+        shortLinks: Prisma.ShortLinkCreateManyInput[] = [];
+      let stale = false,
+        imagesPending = false;
+      const add = (
+        type: DisplayScene['type'],
+        data: unknown,
+        articleIds: string[] = [],
+        majorUpdate = false,
+      ) => {
+        const option = settings.scenes.find((s) => s.type === type);
+        if (option?.enabled)
+          scenes.push({
+            id: randomUUID(),
+            type,
+            data,
+            articleIds,
+            majorUpdate,
+            durationSec: option.durationSec,
+            createdAt: now.toISOString(),
+            expiresAt: validUntil,
+          });
+      };
+      const enabled = (type: DisplayScene['type'], panel: string | null) =>
+        Boolean(
+          settings.scenes.find((s) => s.type === type)?.enabled &&
+            (panel === null ||
+              preferences.features.enabled.includes(
+                panel as (typeof preferences.features.enabled)[number],
+              )),
+        );
+      if (enabled('news', 'news') && features.find((row) => row.key === 'data.news')?.enabled) {
+        const news = await getNews({ limit: 40, sort: 'top' }, ownerId, {
+            cacheOnly: true,
+            preferences,
+            boost: await learnedBoost(ownerId),
+          }),
+          history = await db.deviceShown.findMany({
+            where: {
               deviceId: device.id,
               generation: device.generation,
-              articleId: article.id,
+              shownAt: { gt: new Date(+now - 6 * 3600000) },
             },
           }),
+          worlds = await db.worldEvent.findMany({
+            where: { storyId: { in: news.items.flatMap((a) => (a.storyId ? [a.storyId] : [])) } },
+          }),
+          shown = await displayStoryHistory(history),
+          world = new Map(worlds.map((w) => [w.storyId, w]));
+        const selected = news.items
+          .flatMap((article) => {
+            const event = article.storyId ? world.get(article.storyId) : null,
+              state = {
+                outletCount: event?.outletCount ?? 1,
+                importance: event?.importance ?? 0,
+                isBreaking: event?.isBreaking ?? false,
+              };
+            const prior = shown.get(article.storyId ?? article.id) ?? null;
+            return mayRepeat(prior, state) ? [{ article, prior, state }] : [];
+          })
+          .slice(0, 20);
+        const thumbnails = new Map<string, string | null>();
+        const warming = Promise.allSettled(
+          selected.map(async ({ article }) => {
+            thumbnails.set(
+              article.id,
+              await prefetchMedia(
+                article.imageUrl,
+                settings.screenSize.widthPx,
+                settings.screenSize.heightPx,
+              ),
+            );
+          }),
         );
-        const summarySentences = (article.summary || article.title)
-          .split(/(?<=[.!?])\s+/u)
-          .filter(Boolean)
-          .slice(0, 3)
-          .map((text) => ({ text, articleId: article.id }));
-        const imageUrl = await Promise.race([
-          prefetchMedia(
-            article.imageUrl,
-            settings.screenSize.widthPx,
-            settings.screenSize.heightPx,
-          ),
-          delay(150).then(() => null),
-        ]);
-        imagesPending ||= Boolean(article.imageUrl && !imageUrl);
-        add(
-          'news',
-          {
-            articleId: article.id,
-            storyId: article.storyId,
-            headline: article.title,
-            summary: summarySentences.map((s) => s.text).join(' '),
-            summarySentences,
-            source: article.source,
-            sourceName: article.sourceName,
-            time: article.publishedAt,
-            imageUrl,
-            shortUrl: new URL('/api/v1/s/' + code, config.PUBLIC_APP_URL).href,
-            importance: state.importance,
-          },
-          [article.id],
-          Boolean(prior),
-        );
-        if (scenes.length >= 20) break;
-      }
-      stale ||= news.stale;
-    }
-    const tasks: {
-      type: DisplayScene['type'];
-      panel: string | null;
-      load: () => Promise<unknown>;
-      applicable?: boolean;
-    }[] = [
-      {
-        type: 'weather',
-        panel: 'weather',
-        load: () => getWeather(preferences.city, preferences.language),
-      },
-      {
-        type: 'electricity',
-        panel: 'electricity',
-        load: async () => {
-          if (evening) {
-            const tomorrow = await getElectricity('tomorrow', ownerId);
-            if (tomorrow.available) return tomorrow;
-          }
-          return getElectricity('today', ownerId);
-        },
-      },
-      {
-        type: 'electricity-week',
-        panel: 'electricity',
-        load: async () => {
-          const summary = await forecastSummary(7, ownerId, preferences.language);
-          if (!summary.available) throw new Error('No complete forecast day');
-          return summary;
-        },
-      },
-      {
-        type: 'markets',
-        panel: 'markets',
-        applicable: preferences.watchlist.length > 0,
-        load: () => marketQuotes(preferences.watchlist),
-      },
-      {
-        type: 'world-event',
-        panel: 'map',
-        load: async () => {
-          const r = await getEvents({ limit: 1 }, ownerId);
-          if (!r.events.length) throw new Error('No current event');
-          return r.events[0];
-        },
-      },
-      {
-        type: 'baltic',
-        panel: 'baltic',
-        load: async () => {
-          const results = await Promise.allSettled([grid(), interconnectors(), incidents()]);
-          return {
-            grid: results[0]!.status === 'fulfilled' ? results[0]!.value : null,
-            interconnectors: results[1]!.status === 'fulfilled' ? results[1]!.value : null,
-            incidents: results[2]!.status === 'fulfilled' ? results[2]!.value : null,
-          };
-        },
-      },
-      {
-        type: 'transport',
-        panel: 'transport',
-        applicable: preferences.transport.favouriteStops.length > 0,
-        load: async () => ({
-          stops: await Promise.all(
-            preferences.transport.favouriteStops.map(async (id) => {
-              const departures = await transportDepartures(id);
-              return { id, name: departures.stop.name, departures };
-            }),
-          ),
-        }),
-      },
-      { type: 'calendar', panel: null, load: () => calendarToday(undefined, preferences.language) },
-      {
-        type: 'digest',
-        panel: 'digest',
-        applicable: morning,
-        load: () => dailyDigest(ownerId, device),
-      },
-      {
-        type: 'signals',
-        panel: 'signals',
-        load: async () => {
-          const r = await Promise.allSettled([
-            centralBanks(preferences.language),
-            commodities(),
-            macro('ee'),
-          ]);
-          return {
-            centralBanks: r[0].status === 'fulfilled' ? r[0].value : null,
-            commodities: r[1].status === 'fulfilled' ? r[1].value : null,
-            macro: r[2].status === 'fulfilled' ? r[2].value : null,
-          };
-        },
-      },
-    ];
-    const results = await Promise.allSettled(
-      tasks.map(async (task) => {
-        if (task.applicable === false || !enabled(task.type, task.panel)) return null;
-        return { type: task.type, data: await task.load() };
-      }),
-    );
-    for (const result of results) {
-      if (result.status === 'rejected') {
-        stale = true;
-        continue;
-      }
-      if (result.value) {
-        add(result.value.type, result.value.data);
-        if (
-          result.value.data &&
-          typeof result.value.data === 'object' &&
-          'stale' in result.value.data
-        )
-          stale ||= Boolean(result.value.data.stale);
-      }
-    }
-    const priority = (scene: DisplayScene) =>
-      morning
-        ? ((
-            { weather: 0, transport: 1, digest: 2, electricity: 3, news: 4 } as Partial<
-              Record<DisplayScene['type'], number>
-            >
-          )[scene.type] ?? 5)
-        : evening
-          ? (({ news: 0, electricity: 1 } as Partial<Record<DisplayScene['type'], number>>)[
-              scene.type
-            ] ?? 2)
-          : scene.type === 'news'
-            ? 1
-            : 0;
-    if (settings.sceneOrder === 'fixed')
-      scenes.sort(
-        (a, b) =>
-          settings.scenes.findIndex((s) => s.type === a.type) -
-          settings.scenes.findIndex((s) => s.type === b.type),
-      );
-    else scenes.sort((a, b) => priority(a) - priority(b));
-    const base = scenes.filter((s) => s.type !== 'news'),
-      total = () => scenes.reduce((s, c) => s + c.durationSec, 0);
-    let index = 0;
-    while (base.length && total() < 1800) {
-      const scene = base[index++ % base.length]!;
-      scenes.push({ ...scene, id: randomUUID() });
-      if (index > 1000) break;
-    }
-    const feed = deviceFeedSchema.parse({
-      deviceId: device.id,
-      generation: device.generation,
-      planId: randomUUID(),
-      scenes,
-      displaySettings: settings,
-      generatedAt: now.toISOString(),
-      validUntil,
-      ownerLeaseExpiresAt: new Date(+now + 86400000).toISOString(),
-      available: scenes.length > 0,
-      updatedAt: now.toISOString(),
-      stale,
-    });
-    await databaseWrite(() =>
-      db.$transaction(async (tx) => {
-        const current = await tx.device.findUniqueOrThrow({ where: { id: device.id } });
-        if (current.ownerId !== ownerId || current.generation !== device.generation)
-          throw new AppError(409, 'OWNERSHIP_CHANGED', 'Display ownership changed.');
-        await tx.devicePlan.create({
-          data: {
-            id: feed.planId,
+        await within(warming, MEDIA_BATCH_WAIT_MS).catch(() => undefined);
+        for (const { article, prior, state } of selected) {
+          const code = randomBytes(9).toString('base64url');
+          shortLinks.push({
+            code,
             deviceId: device.id,
             generation: device.generation,
-            cacheKey,
-            payload: feed as Prisma.InputJsonValue,
-            expiresAt: imagesPending ? new Date(+now + 60000) : new Date(validUntil),
+            articleId: article.id,
+          });
+          const summarySentences = (article.summary || article.title)
+            .split(/(?<=[.!?])\s+/u)
+            .filter(Boolean)
+            .slice(0, 3)
+            .map((text) => ({ text, articleId: article.id }));
+          const imageUrl = thumbnails.get(article.id) ?? null;
+          imagesPending ||= Boolean(article.imageUrl && !imageUrl);
+          add(
+            'news',
+            {
+              articleId: article.id,
+              storyId: article.storyId,
+              headline: article.title,
+              summary: summarySentences.map((s) => s.text).join(' '),
+              summarySentences,
+              source: article.source,
+              sourceName: article.sourceName,
+              time: article.publishedAt,
+              imageUrl,
+              shortUrl: new URL('/api/v1/s/' + code, config.PUBLIC_APP_URL).href,
+              importance: state.importance,
+            },
+            [article.id],
+            Boolean(prior),
+          );
+        }
+        stale ||= news.stale;
+      }
+      const tasks: {
+        type: DisplayScene['type'];
+        panel: string | null;
+        load: () => Promise<unknown>;
+        applicable?: boolean;
+      }[] = [
+        {
+          type: 'weather',
+          panel: 'weather',
+          load: () => getWeather(preferences.city, preferences.language),
+        },
+        {
+          type: 'electricity',
+          panel: 'electricity',
+          load: async () => {
+            if (evening) {
+              const tomorrow = await getElectricity('tomorrow', ownerId);
+              if (tomorrow.available) return tomorrow;
+            }
+            return getElectricity('today', ownerId);
           },
-        });
-      }),
-    );
-    if ((await deviceFeedRevision(ownerId)) !== feedRevision)
-      throw new AppError(409, 'FEED_CHANGED', 'Display content changed; reload it.');
-    if (
-      JSON.stringify(
-        (await activeCurations()).map((row) => [
-          row.storyId,
-          row.mode,
-          row.priority,
-          +row.updatedAt,
-        ]),
-      ) !== curationRevision
-    )
-      throw new AppError(409, 'FEED_CHANGED', 'Display curation changed; reload it.');
-    await assertCurrentFlags();
-    return feed;
-  });
+        },
+        {
+          type: 'electricity-week',
+          panel: 'electricity',
+          load: async () => {
+            const summary = await forecastSummary(7, ownerId, preferences.language);
+            if (!summary.available) throw new Error('No complete forecast day');
+            return summary;
+          },
+        },
+        {
+          type: 'markets',
+          panel: 'markets',
+          applicable: preferences.watchlist.length > 0,
+          load: () => marketQuotes(preferences.watchlist),
+        },
+        {
+          type: 'world-event',
+          panel: 'map',
+          load: async () => {
+            const r = await getEvents({ limit: 1 }, ownerId);
+            if (!r.events.length) throw new Error('No current event');
+            return r.events[0];
+          },
+        },
+        {
+          type: 'baltic',
+          panel: 'baltic',
+          load: async () => {
+            const results = await Promise.allSettled([grid(), interconnectors(), incidents()]);
+            return {
+              grid: results[0]!.status === 'fulfilled' ? results[0]!.value : null,
+              interconnectors: results[1]!.status === 'fulfilled' ? results[1]!.value : null,
+              incidents: results[2]!.status === 'fulfilled' ? results[2]!.value : null,
+            };
+          },
+        },
+        {
+          type: 'transport',
+          panel: 'transport',
+          applicable: preferences.transport.favouriteStops.length > 0,
+          load: async () => ({
+            stops: await Promise.all(
+              preferences.transport.favouriteStops.map(async (id) => {
+                const departures = await transportDepartures(id);
+                return { id, name: departures.stop.name, departures };
+              }),
+            ),
+          }),
+        },
+        {
+          type: 'calendar',
+          panel: null,
+          load: () => calendarToday(undefined, preferences.language),
+        },
+        {
+          type: 'digest',
+          panel: 'digest',
+          applicable: morning,
+          load: () => dailyDigest(ownerId, device),
+        },
+        {
+          type: 'signals',
+          panel: 'signals',
+          load: async () => {
+            const r = await Promise.allSettled([
+              centralBanks(preferences.language),
+              commodities(),
+              macro('ee'),
+            ]);
+            return {
+              centralBanks: r[0].status === 'fulfilled' ? r[0].value : null,
+              commodities: r[1].status === 'fulfilled' ? r[1].value : null,
+              macro: r[2].status === 'fulfilled' ? r[2].value : null,
+            };
+          },
+        },
+      ];
+      const results = await Promise.allSettled(
+        tasks.map(async (task) => {
+          if (task.applicable === false || !enabled(task.type, task.panel)) return null;
+          return { type: task.type, data: await within(task.load(), SCENE_WAIT_MS) };
+        }),
+      );
+      for (const result of results) {
+        if (result.status === 'rejected') {
+          stale = true;
+          continue;
+        }
+        if (result.value) {
+          add(result.value.type, result.value.data);
+          if (
+            result.value.data &&
+            typeof result.value.data === 'object' &&
+            'stale' in result.value.data
+          )
+            stale ||= Boolean(result.value.data.stale);
+        }
+      }
+      const priority = (scene: DisplayScene) =>
+        morning
+          ? ((
+              { weather: 0, transport: 1, digest: 2, electricity: 3, news: 4 } as Partial<
+                Record<DisplayScene['type'], number>
+              >
+            )[scene.type] ?? 5)
+          : evening
+            ? (({ news: 0, electricity: 1 } as Partial<Record<DisplayScene['type'], number>>)[
+                scene.type
+              ] ?? 2)
+            : scene.type === 'news'
+              ? 1
+              : 0;
+      if (settings.sceneOrder === 'fixed')
+        scenes.sort(
+          (a, b) =>
+            settings.scenes.findIndex((s) => s.type === a.type) -
+            settings.scenes.findIndex((s) => s.type === b.type),
+        );
+      else scenes.sort((a, b) => priority(a) - priority(b));
+      const base = scenes.filter((s) => s.type !== 'news'),
+        total = () => scenes.reduce((s, c) => s + c.durationSec, 0);
+      let index = 0;
+      while (base.length && total() < 1800) {
+        const scene = base[index++ % base.length]!;
+        scenes.push({ ...scene, id: randomUUID() });
+        if (index > 1000) break;
+      }
+      const feed = deviceFeedSchema.parse({
+        deviceId: device.id,
+        generation: device.generation,
+        planId: randomUUID(),
+        scenes,
+        displaySettings: settings,
+        generatedAt: now.toISOString(),
+        validUntil,
+        ownerLeaseExpiresAt: new Date(+now + 86400000).toISOString(),
+        available: scenes.length > 0,
+        updatedAt: now.toISOString(),
+        stale,
+      });
+      await databaseWrite(() =>
+        db.$transaction(async (tx) => {
+          const current = await tx.device.findUniqueOrThrow({ where: { id: device.id } });
+          if (current.ownerId !== ownerId || current.generation !== device.generation)
+            throw new AppError(409, 'OWNERSHIP_CHANGED', 'Display ownership changed.');
+          if (shortLinks.length) await tx.shortLink.createMany({ data: shortLinks });
+          await tx.devicePlan.create({
+            data: {
+              id: feed.planId,
+              deviceId: device.id,
+              generation: device.generation,
+              cacheKey,
+              payload: feed as Prisma.InputJsonValue,
+              expiresAt: imagesPending || stale ? new Date(+now + 60000) : new Date(validUntil),
+            },
+          });
+        }),
+      );
+      await assertCurrentContext();
+      return feed;
+    },
+  );
 }

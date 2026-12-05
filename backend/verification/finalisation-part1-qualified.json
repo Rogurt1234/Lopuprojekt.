@@ -1,0 +1,11 @@
+{
+  "commit": "b424dd15a0474cc8bc4a1cd0666f2d3aa4b350c4",
+  "scope": "Finalisation Part 1, independently frozen source and immutable Prisma clients",
+  "sqlite": { "passed": 10188, "skipped": 2, "failed": 0, "filesPassed": 188, "filesSkipped": 1, "durationSeconds": 1224.81 },
+  "postgresql": { "passed": 10184, "skipped": 6, "failed": 0, "filesPassed": 186, "filesSkipped": 3, "durationSeconds": 1302.17 },
+  "realAudit": { "passed": 422, "failed": 0, "report": "audit-finalisation-part1-fifth.md" },
+  "mockAudit": { "passed": 421, "failed": 0, "report": "audit-mock-scenarios-1796451881142-baseline.md" },
+  "otherSuites": { "sdk": 65, "deviceAgent": 86, "forecast": 19, "developmentTooling": 14 },
+  "logs": ["finalisation-part1-full-sqlite-frozen.log", "finalisation-part1-full-postgresql-frozen.log"],
+  "notes": ["Provider-specific tests explicitly skip on the other provider; no failed tests are excluded.", "The frozen snapshot predates Part 2 API38 contract changes."]
+}

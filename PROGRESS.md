@@ -2,6 +2,11 @@
 
 ## Active task: finalisation, Parts 1–3
 
+Part1 qualification is complete at frozen commit `b424dd1`: SQLite10188 passed/
+2 skipped; PostgreSQL10184 passed/6 skipped; zero failures. Real audit422/422,
+mock audit421/421. Full counts and provenance are recorded in
+`backend/verification/finalisation-part1-qualified.json`. Part2 remains active.
+
 API38's first Part2 increment is contract-first: four new transport/favourite
 operations, batched departures with the singular compatibility branch, two SSE
 payloads, and four documented410 tombstones. Exact native/canonical fixtures,

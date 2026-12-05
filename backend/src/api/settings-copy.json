@@ -994,12 +994,12 @@
         "fi": "Näytön lävistäjä"
       },
       "help": {
-        "et": "Käsitsi määratud diagonaal tollides; null tähendab teadmata.",
-        "en": "Manually configured diagonal in inches; null means unknown.",
-        "ru": "Диагональ в дюймах задаётся вручную; null означает неизвестно.",
-        "lv": "Manuāli iestatīta diagonāle collās; null nozīmē nezināmu.",
-        "lt": "Rankiniu būdu nustatyta įstrižainė coliais; null reiškia nežinomą.",
-        "fi": "Käsin asetettu lävistäjä tuumina; null tarkoittaa tuntematonta."
+        "et": "Käsitsi määratud diagonaal tollides; tühi tähendab teadmata.",
+        "en": "Manually configured diagonal in inches; empty means unknown.",
+        "ru": "Диагональ в дюймах задаётся вручную; пустое значение — неизвестно.",
+        "lv": "Manuāli iestatīta diagonāle collās; tukša vērtība nozīmē nezināmu.",
+        "lt": "Rankiniu būdu nustatyta įstrižainė coliais; tuščia reiškia nežinomą.",
+        "fi": "Käsin asetettu lävistäjä tuumina; tyhjä tarkoittaa tuntematonta."
       }
     },
     "device.scenes": {
@@ -1984,12 +1984,12 @@
         "fi": "Viron ja maailman tasapaino"
       },
       "help": {
-        "et": "0 näitab ainult Eestit, 100 ainult maailma uudiseid.",
-        "en": "0 selects Estonia only; 100 selects world news only.",
-        "ru": "0 — только Эстония, 100 — только мировые новости.",
-        "lv": "0 rāda tikai Igauniju; 100 — tikai pasaules ziņas.",
-        "lt": "0 rodo tik Estiją, 100 — tik pasaulio naujienas.",
-        "fi": "0 näyttää vain Viron, 100 vain maailman uutiset."
+        "et": "0 valib Eesti allikad, 100 maailma allikad.",
+        "en": "0 selects Estonian sources; 100 selects world sources.",
+        "ru": "0 выбирает эстонские источники, 100 — мировые.",
+        "lv": "0 izvēlas Igaunijas avotus; 100 — pasaules avotus.",
+        "lt": "0 parenka Estijos šaltinius, 100 — pasaulio šaltinius.",
+        "fi": "0 valitsee Viron lähteet, 100 maailman lähteet."
       }
     },
     "news.categories": {

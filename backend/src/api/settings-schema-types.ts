@@ -31,7 +31,17 @@ export const settingFieldSchema = object({
   capability: text.nullable(),
   sensitive: z.boolean(),
   dependsOn: z.array(object({ path: text, equals: settingValueSchema })),
-  options: object({ path: text, operationId: text, valueField: text, labelField: text }).nullable(),
+  options: object({
+    path: text,
+    operationId: text,
+    valueField: text,
+    labelField: text,
+    mediaType: z.enum(['application/json', 'application/vnd.hommik.v2+json']),
+    itemsPath: z.string(),
+    searchParam: text.nullable(),
+    filters: z.array(object({ field: text, valueFrom: text })),
+    unique: z.literal(true),
+  }).nullable(),
   inputSchema: z.record(z.string(), z.unknown()),
 });
 export const settingSectionSchema = object({
@@ -40,8 +50,19 @@ export const settingSectionSchema = object({
   title: uiTextSchema,
   help: uiTextSchema,
   capability: text.nullable(),
-  read: object({ method: z.literal('GET'), path: text, operationId: text }),
-  write: object({ method: z.enum(['PUT', 'PATCH', 'POST']), path: text, operationId: text }),
+  read: object({
+    method: z.literal('GET'),
+    path: text,
+    operationId: text,
+    mediaType: z.literal('application/json'),
+    valuePath: z.string(),
+  }),
+  write: object({
+    method: z.enum(['PUT', 'PATCH', 'POST']),
+    path: text,
+    operationId: text,
+    mediaType: z.literal('application/json'),
+  }),
   fields: z.array(settingFieldSchema),
 });
 export const settingsCatalogueSchema = object({

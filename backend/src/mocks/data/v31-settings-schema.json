@@ -38,12 +38,15 @@
         "read": {
           "method": "GET",
           "path": "/api/v1/me/preferences",
-          "operationId": "getApiV1MePreferences"
+          "operationId": "getApiV1MePreferences",
+          "mediaType": "application/json",
+          "valuePath": ""
         },
         "write": {
           "method": "PUT",
           "path": "/api/v1/me/preferences",
-          "operationId": "putApiV1MePreferences"
+          "operationId": "putApiV1MePreferences",
+          "mediaType": "application/json"
         },
         "fields": [
           {
@@ -62,7 +65,12 @@
               "path": "/api/v1/cities",
               "operationId": "getApiV1Cities",
               "valueField": "id",
-              "labelField": "name"
+              "labelField": "name",
+              "mediaType": "application/json",
+              "itemsPath": "/cities",
+              "searchParam": null,
+              "filters": [],
+              "unique": true
             },
             "path": "location.cityId",
             "label": {
@@ -150,12 +158,15 @@
         "read": {
           "method": "GET",
           "path": "/api/v1/me/preferences",
-          "operationId": "getApiV1MePreferences"
+          "operationId": "getApiV1MePreferences",
+          "mediaType": "application/json",
+          "valuePath": ""
         },
         "write": {
           "method": "PUT",
           "path": "/api/v1/me/preferences",
-          "operationId": "putApiV1MePreferences"
+          "operationId": "putApiV1MePreferences",
+          "mediaType": "application/json"
         },
         "fields": [
           {
@@ -166,7 +177,7 @@
             "maxLength": null,
             "maxItems": null,
             "pattern": null,
-            "unit": "c/kWh (ex VAT)",
+            "unit": "c/kWh",
             "capability": "data.electricity",
             "sensitive": false,
             "dependsOn": [],
@@ -222,12 +233,15 @@
         "read": {
           "method": "GET",
           "path": "/api/v1/me/preferences",
-          "operationId": "getApiV1MePreferences"
+          "operationId": "getApiV1MePreferences",
+          "mediaType": "application/json",
+          "valuePath": ""
         },
         "write": {
           "method": "PUT",
           "path": "/api/v1/me/preferences",
-          "operationId": "putApiV1MePreferences"
+          "operationId": "putApiV1MePreferences",
+          "mediaType": "application/json"
         },
         "fields": [
           {

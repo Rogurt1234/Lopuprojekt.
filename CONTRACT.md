@@ -23,11 +23,18 @@ type SettingsCatalogue = {
     title: Text6;
     help: Text6;
     capability: string | null;
-    read: { method: "GET"; path: string; operationId: string };
+    read: {
+      method: "GET";
+      path: string;
+      operationId: string;
+      mediaType: "application/json";
+      valuePath: string;
+    };
     write: {
       method: "PUT" | "PATCH" | "POST";
       path: string;
       operationId: string;
+      mediaType: "application/json";
     };
     fields: {
       path: string;
@@ -52,6 +59,11 @@ type SettingsCatalogue = {
         operationId: string;
         valueField: string;
         labelField: string;
+        mediaType: "application/json" | "application/vnd.hommik.v2+json";
+        itemsPath: string;
+        searchParam: string | null;
+        filters: { field: string; valueFrom: string }[];
+        unique: true;
       } | null;
       inputSchema: JsonObject;
     }[];
@@ -68,9 +80,14 @@ type SettingsCatalogue = {
 ```
 
 Paths in read/write/options are `/api/v1/...` templates with `{id}` for an owned
-device. A field path is relative to that write body, using dots for nested
+device. read.valuePath and options.itemsPath are JSON Pointers, with an empty
+pointer meaning the response root. This identifies wrappers such as `/settings`
+without guessing. A field path is relative to that write body, using dots for nested
 objects. `valueLabels` supplies human-readable labels for enumerated choices;
-machine identifiers remain unchanged. Arrays/objects carry their complete input
+machine identifiers remain unchanged. Options identify their response media type,
+collection pointer and optional search parameter. Filters compare an option field
+with the current form value at valueFrom; unique deduplicates by valueField (for
+example operators shared by multiple tariff rows). Arrays/objects carry their complete input
 JSON Schema in `inputSchema`; nested editable properties may also carry
 `x-hommik-label` and `x-hommik-help`, both Text6, for their child controls, plus
 `x-hommik-value-labels` with the same shape as valueLabels for nested choices.

@@ -1,5 +1,9 @@
 # Hommik backend v38
 
+The [finalisation report](FINALISATION.md) records the verified account reset,
+data changes, complete test/audit results and performance limits. All active
+operations have [curl examples](API_EXAMPLES.md).
+
 Finite GET responses negotiate Brotli/gzip, expose representation ETags and
 support authenticated304 revalidation. Account data stays private; sensitive
 routes keep no-store. Fifteen-second serialized snapshots retain owner/device,

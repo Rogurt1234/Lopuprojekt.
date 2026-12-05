@@ -1,0 +1,60 @@
+{
+  "checkedAt": "2026-12-05T10:15:07.780Z",
+  "backendCommit": "3336bc9aa66765bf03fd70fb45b7c43bc82f3ab4",
+  "scope": "Complete finalisation backend, frozen source and immutable provider clients",
+  "sqlite": {
+    "passed": 10459,
+    "skipped": 2,
+    "failed": 0,
+    "files": "Test Files  206 passed | 1 skipped (207)",
+    "durationSeconds": 1363.78,
+    "log": "verification/finalisation-part3-full-sqlite-frozen.log.gz"
+  },
+  "postgresql": {
+    "passed": 10454,
+    "skipped": 7,
+    "failed": 0,
+    "files": "Test Files  204 passed | 3 skipped (207)",
+    "durationSeconds": 1459.1,
+    "log": "verification/finalisation-part3-full-postgresql-frozen.log.gz"
+  },
+  "realAudit": {
+    "passed": 438,
+    "failed": 0,
+    "operations": 357,
+    "report": "audit-finalisation-part3-final.md",
+    "unavailable503": 7
+  },
+  "mockAudit": {
+    "passed": 437,
+    "failed": 0,
+    "report": "verification/audit-mock-scenarios-1796462428665-baseline.md"
+  },
+  "companionSuites": {
+    "sdk": 65,
+    "device": 86,
+    "forecast": 19,
+    "tooling": 14,
+    "liveUpstream": 1,
+    "allChecks": 11,
+    "report": "finalisation-part3-ancillary.json"
+  },
+  "performance": {
+    "profile": "finalisation-performance-final.json",
+    "screenP95Ms": 86,
+    "allProfiledTargetsMet": true,
+    "load": "finalisation-screen-load.json",
+    "users": 500,
+    "steadyP95Ms": 62,
+    "burstP95Ms": 1797,
+    "errors": 0,
+    "unexpectedSseDisconnects": 0
+  },
+  "runtime": "finalisation-runtime-final.json",
+  "limitations": [
+    "500 simultaneous requests exceed the200ms target; staggered500-user polling meets it.",
+    "EURO STOXX50 issuer cap coverage is partial; no invented caps or ADR proxies.",
+    "Optional email/push/calendar/narration and commercial data redistribution require documented configuration/rights.",
+    "One interrupted1.63GB load-test copy remains ignored because automatic approval review blocked deletion."
+  ]
+}

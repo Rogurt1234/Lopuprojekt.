@@ -1,6 +1,29 @@
 # Autonomous night run
 
-## Active task: finalisation, Parts 1–3
+## Finalisation completed: Parts 1–3
+
+Final frozen source `3336bc9` passes the complete suites: SQLite10459 passed/
+2 skipped/0 failed (207 files,1363.78s), PostgreSQL10454 passed/7 skipped/
+0 failed (207 files,1459.10s). Provider-specific cases and an opt-in live test
+account for skips; the separate live Elering comparison passes1/1 against the
+actual historical API. Final real audit438/438 and mock437/437 pass, as do
+SDK65/device86/forecast19/tooling14 plus types/build/drift, localization and
+format checks. Source/mocks/OpenAPI/SDK are synced; no frontend source changed.
+
+The closing check confirms real3001, explicit demo3102 and frontend proxy5173
+ready in the expected modes, zero remaining audit users/sessions/pairings,
+three retained unpaired physical devices and successful scheduled jobs. The
+persistent demo launcher was restarted after the long test run stopped it.
+The load test has500 connected users/streams,62ms steady p95 and zero errors/
+disconnects; its1797ms simultaneous-burst p95 misses200ms. EURO STOXX cap
+coverage and optional configuration/licence gates remain explicit limitations.
+One interrupted1.63GB test copy remains ignored because automatic approval
+review blocked deleting it; no policy bypass was attempted.
+
+See [the final report](backend/FINALISATION.md),
+[machine-readable qualification](backend/verification/finalisation-part3-qualified.json),
+the complete audit tables linked there, and the ordered
+[frontend handoff](FRONTEND-TODO.md). Earlier entries below are historical.
 
 The completed frozen pass has10454 SQLite passes/5 legacy assertion failures/
 2 provider skips, and10448 PostgreSQL passes/6 failures/7 skips. Five failures

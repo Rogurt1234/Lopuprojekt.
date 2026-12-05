@@ -1,0 +1,81 @@
+{
+  "checkedAt": "2026-12-05T10:17:00.621Z",
+  "services": [
+    {
+      "name": "real",
+      "status": 200,
+      "mode": "real",
+      "database": "ok",
+      "ready": true,
+      "health": "degraded"
+    },
+    {
+      "name": "demo",
+      "status": 200,
+      "mode": "mock",
+      "database": "ok",
+      "ready": true,
+      "health": "degraded"
+    },
+    {
+      "name": "frontendProxy",
+      "status": 200,
+      "mode": "real",
+      "database": "ok",
+      "ready": true,
+      "health": "degraded"
+    }
+  ],
+  "unauthenticatedWeather": {
+    "status": 401,
+    "code": "AUTH_REQUIRED"
+  },
+  "publicIntroStatus": 200,
+  "counts": {
+    "users": 0,
+    "sessions": 0,
+    "preferences": 0,
+    "pairedDevices": 0,
+    "physicalDevices": 3,
+    "articles": 5361,
+    "departures": 931216
+  },
+  "jobs": [
+    {
+      "name": "news",
+      "status": "success",
+      "startedAt": "2026-12-05T10:10:00.298Z",
+      "finishedAt": "2026-12-05T10:10:14.881Z"
+    },
+    {
+      "name": "index-heatmaps",
+      "status": "success",
+      "startedAt": "2026-12-05T10:16:00.186Z",
+      "finishedAt": "2026-12-05T10:16:00.484Z"
+    },
+    {
+      "name": "electricity-summary",
+      "status": "success",
+      "startedAt": "2026-12-05T10:16:00.170Z",
+      "finishedAt": "2026-12-05T10:16:00.192Z"
+    },
+    {
+      "name": "screen-snapshots",
+      "status": "success",
+      "startedAt": "2026-12-05T10:16:45.061Z",
+      "finishedAt": "2026-12-05T10:16:45.065Z"
+    },
+    {
+      "name": "transport-stop-search",
+      "status": "success",
+      "startedAt": "2026-12-05T10:15:00.577Z",
+      "finishedAt": "2026-12-05T10:15:00.909Z"
+    },
+    {
+      "name": "national-transit",
+      "status": "success",
+      "startedAt": "2026-12-05T09:20:06.643Z",
+      "finishedAt": "2026-12-05T09:20:06.970Z"
+    }
+  ]
+}

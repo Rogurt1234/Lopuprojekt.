@@ -111,6 +111,45 @@ No individual reading or search history is exposed by any statistics endpoint.
 
 ## Earlier contract history (superseded where noted)
 
+### Part1 address lookup and owner export
+
+Before implementation: `POST /onboarding/address` (session required), strict body
+`{address:string(4..200),storeAddress?:boolean=false,revision:integer>=0}`.
+It resolves an Estonian street address within the chosen city and saves the
+nearest three known stop IDs as the `nearby-stops` answer using the same revision
+guard. Ambiguous results return409 `ADDRESS_AMBIGUOUS`, no result returns404
+`ADDRESS_NOT_FOUND`; a provider failure returns cached real in-memory results with
+`stale:true`, or503. Mock mode uses the explicit fixture only.
+Response200 is exactly
+`{stops:{id:string,name:string,lat:number,lon:number,distanceMeters:integer>=0,walkingMinutes:integer>=0}[],storedAddress:string|null,addressStorageConsent:boolean,questionnaire:Questionnaire,attribution:string,updatedAt:instant,stale:boolean}`.
+Stops are ordered by distance, at most5, within5km. If none are known, return503
+`TRANSIT_UNAVAILABLE` rather than claiming the address has no public transport.
+The home coordinate is transient and never copied to city/GPS preferences.
+
+`Preferences.location` adds defaulted `homeAddress:string|null=null` and
+`addressStorageConsent:boolean=false`. Only explicit `storeAddress:true` retains
+the normalized street address; otherwise both address and consent are cleared and
+only stop IDs are persisted. Setting addressStorageConsent=false through ordinary
+preferences also clears the address. A non-null address without consent is
+invalid. Public source metadata/health contains no address or geocoder result.
+
+Verified2026-12-05 with a public office address:
+[In-AKS production Gazetteer](https://aks.geoportaal.ee/inaks/inaadress/gazetteer),
+[official April2026 manual](https://aks.geoportaal.ee/inaks/inaadress/js/pdf/et/in_aadress_developer_manual.pdf),
+[current terms](https://geoportaal.maaruum.ee/docs/aadress/In-AKS_kasutustingimused.pdf).
+Free open address data; attribution `Maa- ja Ruumiamet, In-AKS` is returned.
+Terms cap one IP at5000requests/10min in Estonia or2500 abroad; Hommik reserves
+a shared DB request budget conservatively below1200attempts/10min including
+retries. The terms distinguish open data from copyrighted service software and
+non-commercial free use; no permission to copy the service is inferred. This
+school deployment uses only the JSON data. Private lookups are held only in a
+bounded per-owner memory cache for10min; no address/coordinates in shared caches,
+request URLs, analytics or logs. Only provider host health is durable.
+
+Owner export `additionalData.schemaVersion` becomes22 and includes61 groups,
+adding `questionnaire` (own answers/progress) and `loanSettings` (own saved loan).
+Aggregate activity sketches have no per-user records and are not an export group.
+
 ## Frontend error reports
 
 New endpoints, all under /api/v1. Exact strict schemas and complete

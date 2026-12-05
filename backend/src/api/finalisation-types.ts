@@ -87,6 +87,30 @@ export const questionnaireSchema = o({
   ...finalisationMeta,
 });
 export const adminModeSchema = o({ adminModeEnabled: z.boolean(), ...finalisationMeta });
+export const addressInputSchema = o({
+  address: z.string().trim().min(4).max(200),
+  storeAddress: z.boolean().default(false),
+  revision: count,
+});
+export const addressResponseSchema = o({
+  stops: z
+    .array(
+      o({
+        id: z.string(),
+        name: z.string(),
+        lat: z.number().min(-90).max(90),
+        lon: z.number().min(-180).max(180),
+        distanceMeters: count,
+        walkingMinutes: count,
+      }),
+    )
+    .max(5),
+  storedAddress: z.string().nullable(),
+  addressStorageConsent: z.boolean(),
+  questionnaire: questionnaireSchema,
+  attribution: z.literal('Maa- ja Ruumiamet, In-AKS'),
+  ...finalisationMeta,
+});
 export const adminModeInputSchema = o({ adminModeEnabled: z.boolean() });
 export const loanResponseSchema = o({ loan: loanSettingsSchema, ...finalisationMeta });
 export const introQuerySchema = o({ lang: z.enum(['et', 'en']).optional() });

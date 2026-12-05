@@ -2,6 +2,20 @@
 
 ## Active task: finalisation, Parts 1–3
 
+Address/export increment qualified: 24 tests/four files pass on SQLite and the
+same24 on PostgreSQL. This includes consent opt-in/revocation, no persistent home
+coordinate/cache leakage, cached-real fallback, exact-vs-partial source matching,
+owner-only export22/61, skip-before-any-answer and answer/complete concurrency.
+The actual In-AKS query returned200 with one exact and four partial matches;
+`backend/verification/finalisation-address-source.json` records the public-office
+probe and current terms. OpenAPI/fixtures preceded the handler; generated SDK now
+has352 JSON operations/hooks plus SSE (schema SHA
+`26ed1e49ad57c825a00193bf9dd3ce3fb42bfb7f4847f5e18c511b412edf6db3`).
+FRONTEND-TODO now begins with the finalisation login/questionnaire/admin/loan UI
+changes. Part1 still requires et/en-only cleanup and full suites/audit; Parts2–3
+are pending. No UI source changed. Protected untracked fixture bytes were checked
+against two identical preserved copies and remain intact.
+
 Account increment qualification: identical 15 focused tests/three files pass on
 SQLite and PostgreSQL. Safe PG generation leaves SQLite client aliases unchanged;
 both migration sets apply. Final TypeScript and regenerated OpenAPI/SDK pass

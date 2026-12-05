@@ -32,6 +32,8 @@ export const preferencesDocumentSchema = o({
     lon: z.number().min(-180).max(180),
     timezone: z.string().refine((v) => DateTime.now().setZone(v).isValid, 'Invalid timezone'),
     useGeolocation: z.boolean(),
+    homeAddress: z.string().trim().min(4).max(200).nullable().default(null),
+    addressStorageConsent: z.boolean().default(false),
   }),
   features: o({ enabled: uniqueStrings(panelSchema, 10), hidden: uniqueStrings(panelSchema, 10) }),
   news: o({
@@ -74,10 +76,15 @@ export const preferencesDocumentSchema = o({
   }),
   ...preferencesSchema.shape,
   city: citySchema,
-}).refine(
-  (v) => !v.features.enabled.some((p) => v.features.hidden.includes(p)),
-  'Enabled and hidden panels overlap',
-);
+})
+  .refine(
+    (value) => value.location.homeAddress === null || value.location.addressStorageConsent,
+    'Saving a home address requires explicit consent',
+  )
+  .refine(
+    (v) => !v.features.enabled.some((p) => v.features.hidden.includes(p)),
+    'Enabled and hidden panels overlap',
+  );
 export type PreferencesDocument = z.infer<typeof preferencesDocumentSchema>;
 export const preferencesPatchSchema = z.record(z.string(), z.unknown());
 export const userSchema = o({

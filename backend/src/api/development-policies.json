@@ -2112,6 +2112,12 @@
       "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
     },
     {
+      "operation": "POST /api/v1/onboarding/address",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Address storage requires explicit owner consent; saving retains revision checks."
+    },
+    {
       "operation": "POST /api/v1/onboarding/complete",
       "scenarios": [],
       "emptyFields": [],

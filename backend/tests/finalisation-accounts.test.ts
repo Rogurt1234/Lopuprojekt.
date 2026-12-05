@@ -34,6 +34,7 @@ const admin = request.agent(app).set('Origin', origin),
 const password = randomBytes(32).toString('base64url'),
   email = randomUUID() + '@admin-finalisation.test';
 const originalEmails = config.ADMIN_EMAILS;
+const extraUsers: string[] = [];
 let adminId = '',
   userId = '',
   deviceId = '';
@@ -70,7 +71,7 @@ afterAll(async () => {
   config.ADMIN_EMAILS = originalEmails;
   vi.unstubAllGlobals();
   if (deviceId) await db.device.deleteMany({ where: { id: deviceId } });
-  await db.user.deleteMany({ where: { id: { in: [adminId, userId] } } });
+  await db.user.deleteMany({ where: { id: { in: [adminId, userId, ...extraUsers] } } });
   await db.$disconnect();
 });
 
@@ -333,4 +334,35 @@ it('estimates aggregate unique activity and unions repeated identities without s
   expect(estimateSketch(merged)).toBeLessThan(11000);
   expect(mergeSketches([merged, merged])).toEqual(merged);
   expect(estimateSketch(new Uint8Array(sketchSize))).toBe(0);
+});
+it('can skip without any answers and keeps an accepted racing answer in saved preferences', async () => {
+  for (const action of ['skip', 'complete']) {
+    const fresh = request.agent(app).set('Origin', origin);
+    const registered = await fresh
+      .post('/api/v1/auth/register')
+      .send({ email: randomUUID() + '@finish-race.test', password, displayName: 'Finish test' })
+      .expect(201);
+    extraUsers.push(registered.body.user.id);
+    if (action === 'skip') {
+      await fresh.post('/api/v1/onboarding/skip').send({}).expect(200);
+      const state = (await fresh.get('/api/v1/onboarding/questions').expect(200)).body;
+      expect(state.status).toBe('skipped');
+      expect(state.startedAt).not.toBeNull();
+      expect(state.completedAt).not.toBeNull();
+      continue;
+    }
+    const [answer, finished] = await Promise.all([
+      fresh.put('/api/v1/onboarding/answers/news-balance').send({ answer: 100, revision: 0 }),
+      fresh.post('/api/v1/onboarding/complete').send({}),
+    ]);
+    expect(finished.status).toBe(200);
+    expect([200, 409]).toContain(answer.status);
+    const state = (await fresh.get('/api/v1/onboarding/questions').expect(200)).body;
+    const preferences = (await fresh.get('/api/v1/me/preferences').expect(200)).body;
+    expect(state.status).toBe('completed');
+    if (answer.status === 200) {
+      expect(state.answers['news-balance'].answer).toBe(100);
+      expect(preferences.news.regionBalance).toBe(100);
+    } else expect(preferences.news.regionBalance).toBe(50);
+  }
 });

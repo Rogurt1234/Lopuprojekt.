@@ -186,7 +186,7 @@
     "fi": "Asiakasvirheiden raportointi"
   },
   "exportExample": {
-    "schemaVersion": 21,
+    "schemaVersion": 22,
     "records": [
       {
         "kind": "account",
@@ -456,6 +456,14 @@
             "createdAt": "2026-12-04T08:00:00.000Z"
           }
         ]
+      },
+      {
+        "kind": "questionnaire",
+        "items": []
+      },
+      {
+        "kind": "loanSettings",
+        "items": []
       }
     ],
     "excluded": [

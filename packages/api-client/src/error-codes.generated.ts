@@ -1074,7 +1074,7 @@ export const httpErrors = {
   },
   TRANSIT_UNAVAILABLE: {
     httpStatuses: [503],
-    meaning: 'National schedule unavailable.',
+    meaning: 'No current nearby stop catalogue is available.',
     recovery: 'wait',
   },
   TRANSLATION_ARTICLE_NOT_FOUND: {
@@ -1147,6 +1147,16 @@ export const httpErrors = {
     httpStatuses: [503],
     meaning: 'Provide the fixed contract energy price before final pricing.',
     recovery: 'configure',
+  },
+  ADDRESS_NOT_FOUND: {
+    httpStatuses: [404],
+    meaning: 'No matching street address in the selected city.',
+    recovery: 'correct',
+  },
+  ADDRESS_AMBIGUOUS: {
+    httpStatuses: [409],
+    meaning: 'Enter a more specific street address.',
+    recovery: 'correct',
   },
 } as const satisfies Record<ServerErrorCode, ServerErrorInfo>;
 export function isServerErrorCode(code: string): code is ServerErrorCode {

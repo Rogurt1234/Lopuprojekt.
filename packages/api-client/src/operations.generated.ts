@@ -14804,6 +14804,57 @@ export type PostApiV1NewsTranslationsV2Response = Awaited<
   ReturnType<typeof postApiV1NewsTranslationsV2>
 >;
 
+export type PostApiV1OnboardingAddressRequest = LegacyRequest<
+  Omit<FetchOptions<WireOperation<operations['postApiV1OnboardingAddress']>>, 'parseAs'>,
+  'lang' | 'tz'
+>;
+export function postApiV1OnboardingAddress(
+  client: HommikClient,
+  options: PostApiV1OnboardingAddressRequest,
+) {
+  return client.execute(
+    (signal) =>
+      client.raw.POST('/api/v1/onboarding/address', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'postApiV1OnboardingAddress', method: 'post', path: '/api/v1/onboarding/address' },
+    options.signal,
+  );
+}
+export type PostApiV1OnboardingAddressResponse = Awaited<
+  ReturnType<typeof postApiV1OnboardingAddress>
+>;
+
+export type PostApiV1OnboardingAddressV2Request = Omit<
+  FetchOptions<WireOperation<operations['postApiV1OnboardingAddress']>>,
+  'parseAs'
+>;
+export function postApiV1OnboardingAddressV2(
+  client: HommikClient,
+  options: PostApiV1OnboardingAddressV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/onboarding/address', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1OnboardingAddressV2',
+      method: 'post',
+      path: '/api/v1/onboarding/address',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1OnboardingAddressV2Response = Awaited<
+  ReturnType<typeof postApiV1OnboardingAddressV2>
+>;
+
 export type PostApiV1OnboardingCompleteRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['postApiV1OnboardingComplete']>>, 'parseAs'>,
   'lang' | 'tz'

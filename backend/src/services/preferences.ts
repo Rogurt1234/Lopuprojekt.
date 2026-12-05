@@ -96,6 +96,14 @@ export async function normalizePreferences(
   allowIncompleteEnergy = false,
 ): Promise<PreferencesDocument> {
   const converted = { ...patch };
+  if (
+    patch.location &&
+    typeof patch.location === 'object' &&
+    !Array.isArray(patch.location) &&
+    'addressStorageConsent' in patch.location &&
+    patch.location.addressStorageConsent === false
+  )
+    converted.location = { ...patch.location, homeAddress: null };
   if (typeof patch.digestEmailEnabled === 'boolean')
     converted.notifications = deepMerge(
       converted.notifications ?? {},
@@ -109,6 +117,11 @@ export async function normalizePreferences(
     const c = preferencesSchema.shape.city.parse(patch.city);
     converted.location = {
       ...base.location,
+      ...(converted.location &&
+      typeof converted.location === 'object' &&
+      !Array.isArray(converted.location)
+        ? converted.location
+        : {}),
       cityId: c.id,
       lat: c.lat,
       lon: c.lon,

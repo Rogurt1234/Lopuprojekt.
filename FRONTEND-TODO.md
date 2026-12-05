@@ -1,4 +1,42 @@
-# Frontend build plan — API36
+# Frontend build plan — API37 finalisation in progress
+
+The finalisation brief supersedes the older guest-first flow below. Backend
+Part1 account APIs are implemented; language cleanup and the end-of-part full
+test/audit gates are still running. No frontend source has been edited.
+
+1. Add the login gate before data queries: 401 `AUTH_REQUIRED` leads to login or
+   the static intro. `GET /public/intro?lang=et` needs no session and returns only
+   three feature lines. Remove guest cookies/session merge inputs everywhere.
+2. Replace first-registration forms with `GET /onboarding/questions` and
+   `PUT /onboarding/answers/:questionId`. Render the returned bilingual title,
+   help, options/default and `visible` branch. Send the latest revision; on409
+   `ONBOARDING_CONFLICT`, reload before retrying. Save each answer immediately.
+   Keep “Ei tea / jäta vahele”; use the existing complete/skip endpoints.
+3. Refresh `POST /onboarding/preview {preferences:{}}` after saves. It uses saved
+   answers and cached real sections. Fixed contracts with no entered rate keep
+   final pricing unavailable; show the configuration help rather than a price.
+4. Offer optional `POST /onboarding/address` after city selection. Do not place
+   the address in a URL, analytics or error reports. Default `storeAddress:false`;
+   label the explicit consent checkbox. Display returned nearest stops/walking
+   estimates and `Maa- ja Ruumiamet, In-AKS` attribution. Saving without consent
+   retains only stop IDs. Turning consent off in preferences clears the address.
+   Allow direct stop selection if geocoding is unavailable or ambiguous.
+5. Add the admin-mode toggle via GET/PUT `/me/admin-mode`, accessible to a verified
+   stored admin even while mode is off. Ordinary accounts receive403 here. Hide
+   admin navigation when `/me/admin-access` is false; `ADMIN_MODE_OFF` prompts the
+   admin to use settings. No admin password is seeded. Local development without
+   SMTP prints the email verification URL in the API console.
+6. Add five admin stats pages using `/admin/stats/users|onboarding|usage|devices|system`
+   and the filtered `/admin/audit-log` before/after view. Activity estimates label
+   their HLL method/error; system percentiles cover process lifetime. Send only
+   enum module actions to `/me/usage`; never article IDs, search terms or URLs.
+7. Expose optional loan settings through GET/PUT `/me/loan`. The later Euribor
+   card will use these saved values. Regenerate/use the current API client; owner
+   export now includes questionnaire and loan records (schema22/61 groups).
+
+Remaining Part2/3 UI items will be added with their contract/implementation:
+one `/screen` layout, stops/vehicles, electricity summary/month/planner, Euribor
+and signal histories, three index heatmaps, point aggregation and feature removal.
 
 Implement this plan in order. Claude owns UI; Codex owns backend/device/SDK.
 [FRONTEND-HANDOFF.md](FRONTEND-HANDOFF.md) covers setup, logins, contracts,

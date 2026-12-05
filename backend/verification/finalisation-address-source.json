@@ -1,0 +1,19 @@
+{
+  "verifiedOn": "2026-12-05",
+  "source": "Maa- ja Ruumiamet, In-AKS",
+  "url": "https://aks.geoportaal.ee/inaks/inaadress/gazetteer?address=Vesilennuki+12%2C+Tallinn&results=5&ihist=0&appartment=0",
+  "httpStatus": 200,
+  "testInput": "Public office street address; no user's address was submitted",
+  "returnedAddresses": 5,
+  "exactHouseNumberMatches": 1,
+  "partialMatches": 4,
+  "exactPoint": { "lat": 59.451718, "lon": 24.73634 },
+  "manual": "https://aks.geoportaal.ee/inaks/inaadress/js/pdf/et/in_aadress_developer_manual.pdf",
+  "terms": "https://geoportaal.maaruum.ee/docs/aadress/In-AKS_kasutustingimused.pdf",
+  "termsVersion": "1.2, 2026-04-24",
+  "dataReuse": "Free open address data; service copyright remains with its provider. School deployment uses the JSON data, not a copy of the service.",
+  "requestLimitsPerIpPerTenMinutes": { "estonia": 5000, "elsewhere": 2500 },
+  "implementationAttemptLimitPerTenMinutes": 1200,
+  "attribution": "Maa- ja Ruumiamet, In-AKS",
+  "finding": "Exact tapne_nr results must take precedence over osaline partial matches; otherwise a valid address is falsely rejected as ambiguous."
+}

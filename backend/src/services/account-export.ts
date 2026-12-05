@@ -89,6 +89,15 @@ export async function additionalAccountData(userId: string) {
     calendar = { connection: { userId } };
   const preferences = await getPreferences(userId);
   const records = await Promise.all([
+    db.questionnaire
+      .findUnique({
+        where: { userId },
+        select: { revision: true, answers: true, startedAt: true, completedAt: true },
+      })
+      .then((row) => record('questionnaire', row ? [row] : [])),
+    db.loanSettings
+      .findUnique({ where: { userId }, select: { value: true } })
+      .then((row) => record('loanSettings', row ? [row.value] : [])),
     db.user
       .findMany({
         where: { id: userId },
@@ -361,7 +370,7 @@ export async function additionalAccountData(userId: string) {
   ]);
   return additionalExportSchema.parse(
     JSON.parse(
-      JSON.stringify({ schemaVersion: 21, records, excluded: exportExclusions }),
+      JSON.stringify({ schemaVersion: 22, records, excluded: exportExclusions }),
     ) as Prisma.JsonValue,
   );
 }

@@ -4617,6 +4617,23 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/v1/onboarding/address': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** POST /onboarding/address */
+    post: operations['postApiV1OnboardingAddress'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/v1/onboarding/answers/{questionId}': {
     parameters: {
       query?: never;
@@ -5539,7 +5556,9 @@ export interface components {
           | 'ONBOARDING_CONFLICT'
           | 'ONBOARDING_FINISHED'
           | 'PREFERENCES_REQUIRED'
-          | 'ENERGY_SETTINGS_INCOMPLETE';
+          | 'ENERGY_SETTINGS_INCOMPLETE'
+          | 'ADDRESS_NOT_FOUND'
+          | 'ADDRESS_AMBIGUOUS';
         details?: {
           code: string;
           path: string;
@@ -5623,7 +5642,9 @@ export interface components {
     };
     CanonicalOnboardingLocationInput: {
       data: {
+        addressStorageConsent?: boolean;
         cityId?: string;
+        homeAddress?: string | null;
         lat?: number;
         lon?: number;
         timezone?: string;
@@ -98511,10 +98532,12 @@ export interface operations {
                   | 'pushDeliveries'
                   | 'releaseAcknowledgements'
                   | 'imageAssets'
-                  | 'clientErrors';
+                  | 'clientErrors'
+                  | 'questionnaire'
+                  | 'loanSettings';
               }[];
               /** @constant */
-              schemaVersion: 21;
+              schemaVersion: 22;
             };
             alerts: unknown[];
             devices: unknown[];
@@ -98599,7 +98622,11 @@ export interface operations {
                 | 'digest'
               )[];
               location: {
+                /** @default false */
+                addressStorageConsent: boolean;
                 cityId: string;
+                /** @default null */
+                homeAddress: string | null;
                 lat: number;
                 lon: number;
                 timezone: string;
@@ -112585,7 +112612,11 @@ export interface operations {
               | 'digest'
             )[];
             location: {
+              /** @default false */
+              addressStorageConsent: boolean;
               cityId: string;
+              /** @default null */
+              homeAddress: string | null;
               lat: number;
               lon: number;
               timezone: string;
@@ -112756,7 +112787,11 @@ export interface operations {
                 | 'digest'
               )[];
               location: {
+                /** @default false */
+                addressStorageConsent: boolean;
                 cityId: string;
+                /** @default null */
+                homeAddress: string | null;
                 lat: number;
                 lon: number;
                 timezone: string;
@@ -113233,7 +113268,9 @@ export interface operations {
             )[];
           };
           location?: {
+            addressStorageConsent?: boolean;
             cityId?: string;
+            homeAddress?: string | null;
             lat?: number;
             lon?: number;
             timezone?: string;
@@ -113398,7 +113435,11 @@ export interface operations {
               | 'digest'
             )[];
             location: {
+              /** @default false */
+              addressStorageConsent: boolean;
               cityId: string;
+              /** @default null */
+              homeAddress: string | null;
               lat: number;
               lon: number;
               timezone: string;
@@ -113569,7 +113610,11 @@ export interface operations {
                 | 'digest'
               )[];
               location: {
+                /** @default false */
+                addressStorageConsent: boolean;
                 cityId: string;
+                /** @default null */
+                homeAddress: string | null;
                 lat: number;
                 lon: number;
                 timezone: string;
@@ -122289,6 +122334,433 @@ export interface operations {
       };
     };
   };
+  postApiV1OnboardingAddress: {
+    parameters: {
+      query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': {
+          address: string;
+          revision: number;
+          /** @default false */
+          storeAddress: boolean;
+        };
+      };
+    };
+    responses: {
+      /** @description Success */
+      200: {
+        headers: {
+          /** @example Accept, Accept-Language */
+          Vary?: string;
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            addressStorageConsent: boolean;
+            /** @constant */
+            attribution: 'Maa- ja Ruumiamet, In-AKS';
+            questionnaire: {
+              answers: {
+                [key: string]: {
+                  answer:
+                    | string
+                    | number
+                    | boolean
+                    | string[]
+                    | {
+                        balanceEur: number;
+                        enabled: boolean;
+                        marginPct: number;
+                        nextResetDate: string | null;
+                        previousRatePct: number | null;
+                        remainingMonths: number;
+                        tenorMonths: 3 | 6 | 12;
+                      }
+                    | null;
+                  /** Format: date-time */
+                  answeredAt: string;
+                  skipped: boolean;
+                };
+              };
+              completedAt: string | null;
+              currentQuestionId:
+                | (
+                    | 'name'
+                    | 'city'
+                    | 'nearby-stops'
+                    | 'interests'
+                    | 'news-balance'
+                    | 'electricity'
+                    | 'network-operator'
+                    | 'network-package'
+                    | 'energy-contract'
+                    | 'fixed-price'
+                    | 'consumption'
+                    | 'stocks'
+                    | 'markets'
+                    | 'watchlist'
+                    | 'loan'
+                    | 'transport'
+                    | 'favourite-stops'
+                    | 'screen'
+                    | 'orientation'
+                  )
+                | null;
+              questions: {
+                defaultAnswer:
+                  | string
+                  | number
+                  | boolean
+                  | string[]
+                  | {
+                      balanceEur: number;
+                      enabled: boolean;
+                      marginPct: number;
+                      nextResetDate: string | null;
+                      previousRatePct: number | null;
+                      remainingMonths: number;
+                      tenorMonths: 3 | 6 | 12;
+                    }
+                  | null;
+                help: {
+                  en: string;
+                  et: string;
+                } | null;
+                /** @enum {string} */
+                id:
+                  | 'name'
+                  | 'city'
+                  | 'nearby-stops'
+                  | 'interests'
+                  | 'news-balance'
+                  | 'electricity'
+                  | 'network-operator'
+                  | 'network-package'
+                  | 'energy-contract'
+                  | 'fixed-price'
+                  | 'consumption'
+                  | 'stocks'
+                  | 'markets'
+                  | 'watchlist'
+                  | 'loan'
+                  | 'transport'
+                  | 'favourite-stops'
+                  | 'screen'
+                  | 'orientation';
+                /** @enum {string} */
+                kind: 'text' | 'number' | 'boolean' | 'choice' | 'multi' | 'loan';
+                optional: boolean;
+                options: {
+                  label: {
+                    en: string;
+                    et: string;
+                  };
+                  value: string | number | boolean;
+                }[];
+                title: {
+                  en: string;
+                  et: string;
+                };
+                visible: boolean;
+              }[];
+              revision: number;
+              stale: boolean;
+              startedAt: string | null;
+              /** @enum {string} */
+              status: 'pending' | 'in_progress' | 'completed' | 'skipped';
+              /** Format: date-time */
+              updatedAt: string;
+            };
+            stale: boolean;
+            stops: {
+              distanceMeters: number;
+              id: string;
+              lat: number;
+              lon: number;
+              name: string;
+              walkingMinutes: number;
+            }[];
+            storedAddress: string | null;
+            /** Format: date-time */
+            updatedAt: string;
+          };
+          'application/vnd.hommik.v2+json': {
+            data: {
+              addressStorageConsent: boolean;
+              /** @constant */
+              attribution: 'Maa- ja Ruumiamet, In-AKS';
+              questionnaire: {
+                answers: {
+                  [key: string]: {
+                    answer:
+                      | string
+                      | number
+                      | boolean
+                      | string[]
+                      | {
+                          balanceEur: number;
+                          enabled: boolean;
+                          marginPct: number;
+                          nextResetDate: (string & (unknown & unknown)) | null;
+                          previousRatePct: number | null;
+                          remainingMonths: number;
+                          tenorMonths: 3 | 6 | 12;
+                        }
+                      | null;
+                    answeredAt: string & (unknown & unknown);
+                    skipped: boolean;
+                  };
+                };
+                completedAt: (string & (unknown & unknown)) | null;
+                currentQuestionId:
+                  | (
+                      | 'name'
+                      | 'city'
+                      | 'nearby-stops'
+                      | 'interests'
+                      | 'news-balance'
+                      | 'electricity'
+                      | 'network-operator'
+                      | 'network-package'
+                      | 'energy-contract'
+                      | 'fixed-price'
+                      | 'consumption'
+                      | 'stocks'
+                      | 'markets'
+                      | 'watchlist'
+                      | 'loan'
+                      | 'transport'
+                      | 'favourite-stops'
+                      | 'screen'
+                      | 'orientation'
+                    )
+                  | null;
+                questions: {
+                  defaultAnswer:
+                    | string
+                    | number
+                    | boolean
+                    | string[]
+                    | {
+                        balanceEur: number;
+                        enabled: boolean;
+                        marginPct: number;
+                        nextResetDate: (string & (unknown & unknown)) | null;
+                        previousRatePct: number | null;
+                        remainingMonths: number;
+                        tenorMonths: 3 | 6 | 12;
+                      }
+                    | null;
+                  help: {
+                    en: string;
+                    et: string;
+                  } | null;
+                  /** @enum {string} */
+                  id:
+                    | 'name'
+                    | 'city'
+                    | 'nearby-stops'
+                    | 'interests'
+                    | 'news-balance'
+                    | 'electricity'
+                    | 'network-operator'
+                    | 'network-package'
+                    | 'energy-contract'
+                    | 'fixed-price'
+                    | 'consumption'
+                    | 'stocks'
+                    | 'markets'
+                    | 'watchlist'
+                    | 'loan'
+                    | 'transport'
+                    | 'favourite-stops'
+                    | 'screen'
+                    | 'orientation';
+                  /** @enum {string} */
+                  kind: 'text' | 'number' | 'boolean' | 'choice' | 'multi' | 'loan';
+                  optional: boolean;
+                  options: {
+                    label: {
+                      en: string;
+                      et: string;
+                    };
+                    value: string | number | boolean;
+                  }[];
+                  title: {
+                    en: string;
+                    et: string;
+                  };
+                  visible: boolean;
+                }[];
+                revision: number;
+                stale: boolean;
+                startedAt: (string & (unknown & unknown)) | null;
+                /** @enum {string} */
+                status: 'pending' | 'in_progress' | 'completed' | 'skipped';
+                updatedAt: string & (unknown & unknown);
+              };
+              stale: boolean;
+              stops: {
+                distanceMeters: number;
+                id: string;
+                lat: number;
+                lon: number;
+                name: string;
+                walkingMinutes: number;
+              }[];
+              storedAddress: string | null;
+              updatedAt: string & (unknown & unknown);
+            };
+            /** @enum {string} */
+            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            source: {
+              id: string;
+              observedAt: string | null;
+              /** @enum {string} */
+              type: 'derived' | 'mock';
+            };
+            stale: boolean;
+            timezone: string;
+            /** Format: date-time */
+            updatedAt: string;
+          };
+        };
+      };
+      /** @description Validation error */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Authentication required */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Forbidden */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Not found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Conflict */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body too large */
+      413: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Rate limited */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Internal error */
+      500: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Upstream request failed */
+      502: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Upstream unavailable */
+      503: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Error; inspect the documented error code before retrying */
+      default: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+    };
+  };
   putApiV1OnboardingAnswersByQuestionId: {
     parameters: {
       query?: {
@@ -122864,7 +123336,11 @@ export interface operations {
                 | 'digest'
               )[];
               location: {
+                /** @default false */
+                addressStorageConsent: boolean;
                 cityId: string;
+                /** @default null */
+                homeAddress: string | null;
                 lat: number;
                 lon: number;
                 timezone: string;
@@ -123079,7 +123555,11 @@ export interface operations {
                   | 'digest'
                 )[];
                 location: {
+                  /** @default false */
+                  addressStorageConsent: boolean;
                   cityId: string;
+                  /** @default null */
+                  homeAddress: string | null;
                   lat: number;
                   lon: number;
                   timezone: string;
@@ -123406,7 +123886,9 @@ export interface operations {
               )[];
             };
             location?: {
+              addressStorageConsent?: boolean;
               cityId?: string;
+              homeAddress?: string | null;
               lat?: number;
               lon?: number;
               timezone?: string;
@@ -125246,7 +125728,11 @@ export interface operations {
                 | 'digest'
               )[];
               location: {
+                /** @default false */
+                addressStorageConsent: boolean;
                 cityId: string;
+                /** @default null */
+                homeAddress: string | null;
                 lat: number;
                 lon: number;
                 timezone: string;
@@ -125461,7 +125947,11 @@ export interface operations {
                   | 'digest'
                 )[];
                 location: {
+                  /** @default false */
+                  addressStorageConsent: boolean;
                   cityId: string;
+                  /** @default null */
+                  homeAddress: string | null;
                   lat: number;
                   lon: number;
                   timezone: string;
@@ -125880,7 +126370,11 @@ export interface operations {
                 | 'digest'
               )[];
               location: {
+                /** @default false */
+                addressStorageConsent: boolean;
                 cityId: string;
+                /** @default null */
+                homeAddress: string | null;
                 lat: number;
                 lon: number;
                 timezone: string;
@@ -126106,7 +126600,11 @@ export interface operations {
                   | 'digest'
                 )[];
                 location: {
+                  /** @default false */
+                  addressStorageConsent: boolean;
                   cityId: string;
+                  /** @default null */
+                  homeAddress: string | null;
                   lat: number;
                   lon: number;
                   timezone: string;

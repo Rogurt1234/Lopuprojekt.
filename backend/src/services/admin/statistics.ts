@@ -107,7 +107,9 @@ export async function onboardingStatistics(raw: unknown) {
         questionnaire: true,
       },
     });
-  const started = rows.filter((u) => u.questionnaire?.startedAt),
+  const started = rows.filter(
+      (u) => u.questionnaire?.startedAt || u.onboardingStatus !== 'pending',
+    ),
     completed = rows.filter((u) => u.onboardingStatus === 'completed'),
     skipped = rows.filter((u) => u.onboardingStatus === 'skipped');
   const times = completed.flatMap((u) =>
@@ -117,7 +119,7 @@ export async function onboardingStatistics(raw: unknown) {
   );
   const questions = questionIds.map((id) => ({ id, answered: 0, skipped: 0, dropoffs: 0 }));
   for (const user of started) {
-    const answers = answersSchema.parse(user.questionnaire!.answers);
+    const answers = answersSchema.parse(user.questionnaire?.answers ?? {});
     for (const question of questions) {
       if (answers[question.id]) question.answered++;
       if (answers[question.id]?.skipped) question.skipped++;

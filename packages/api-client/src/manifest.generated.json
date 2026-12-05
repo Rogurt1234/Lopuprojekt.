@@ -1,6 +1,6 @@
 {
   "version": "37.0.0",
-  "schemaSha256": "4a13faf75f61b8f94ffa8dc0b58349b1116e224407cfc0f9f8d318d090f7238c",
+  "schemaSha256": "26ed1e49ad57c825a00193bf9dd3ce3fb42bfb7f4847f5e18c511b412edf6db3",
   "operations": [
     {
       "id": "deleteApiV1AdminBroadcastsById",
@@ -2917,6 +2917,15 @@
       "representation": "application/json",
       "hook": "usePostApiV1NewsTranslations",
       "canonicalHook": "usePostApiV1NewsTranslationsV2"
+    },
+    {
+      "id": "postApiV1OnboardingAddress",
+      "method": "post",
+      "path": "/api/v1/onboarding/address",
+      "required": true,
+      "representation": "application/json",
+      "hook": "usePostApiV1OnboardingAddress",
+      "canonicalHook": "usePostApiV1OnboardingAddressV2"
     },
     {
       "id": "postApiV1OnboardingComplete",

@@ -77,10 +77,13 @@ export async function saveOnboarding(
   let status: z.infer<typeof statusSchema> = terminal(subject.status)
     ? subject.status
     : (finish ?? 'in_progress');
-  subject.preferences = await updatePreferences(subject.userId, step ? { [step]: data ?? {} } : {});
+  if (step) subject.preferences = await updatePreferences(subject.userId, { [step]: data ?? {} });
   await databaseWrite(() =>
     db.$transaction(async (tx) => {
-      const current = await tx.user.findUniqueOrThrow({ where: { id: subject.userId } });
+      const current = await tx.user.update({
+        where: { id: subject.userId },
+        data: { id: subject.userId },
+      });
       const wasTerminal = terminal(current.onboardingStatus),
         prior = progressSchema.safeParse(current.onboardingProgress);
       if (prior.success) p.completed = [...new Set([...prior.data.completed, ...p.completed])];
@@ -95,13 +98,15 @@ export async function saveOnboarding(
         },
       });
       if (finish && !wasTerminal)
-        await tx.questionnaire.updateMany({
+        await tx.questionnaire.upsert({
           where: { userId: subject.userId },
-          data: { completedAt: new Date() },
+          create: { userId: subject.userId, startedAt: new Date(), completedAt: new Date() },
+          update: { completedAt: new Date() },
         });
     }),
   );
   subject.status = status;
+  if (!step) subject.preferences = await getPreferences(subject.userId);
   subject.progress = p;
   const state = await onboardingState(subject, req);
   return { preferences: subject.preferences, onboarding: state, nextStep: state.currentStep };

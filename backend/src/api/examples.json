@@ -3356,7 +3356,7 @@
     "GET /me/export": {
       "exportedAt": "2026-12-04T05:30:00.000Z",
       "additionalData": {
-        "schemaVersion": 21,
+        "schemaVersion": 22,
         "records": [
           {
             "kind": "account",
@@ -3592,6 +3592,14 @@
           },
           {
             "kind": "clientErrors",
+            "items": []
+          },
+          {
+            "kind": "questionnaire",
+            "items": []
+          },
+          {
+            "kind": "loanSettings",
             "items": []
           }
         ],

@@ -2,6 +2,8 @@ import { z } from 'zod';
 import type { Endpoint } from './schemas.js';
 import {
   introQuerySchema,
+  addressInputSchema,
+  addressResponseSchema,
   introSchema,
   adminModeInputSchema,
   adminModeSchema,
@@ -20,6 +22,13 @@ import {
 } from './finalisation-types.js';
 
 export const finalisationEndpoints: Endpoint[] = [
+  {
+    method: 'post',
+    path: '/onboarding/address',
+    auth: true,
+    body: addressInputSchema,
+    response: addressResponseSchema,
+  },
   { method: 'get', path: '/public/intro', query: introQuerySchema, response: introSchema },
   { method: 'get', path: '/me/admin-mode', auth: true, response: adminModeSchema },
   {

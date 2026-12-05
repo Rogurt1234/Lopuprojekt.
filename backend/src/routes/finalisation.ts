@@ -18,8 +18,12 @@ import {
   recordUsage,
 } from '../services/admin/statistics.js';
 import { metadata } from '../services/admin/common.js';
+import { addressStops } from '../services/address-lookup.js';
 
 export const finalisationRouter = Router({ caseSensitive: true });
+finalisationRouter.post('/onboarding/address', requireUser, async (req, res) =>
+  res.json(await addressStops(req.user!.id, req.body)),
+);
 finalisationRouter.get('/public/intro', (req, res) => {
   const input = introQuerySchema.parse(req.query),
     language = input.lang ?? requestUiLocale(req, res);

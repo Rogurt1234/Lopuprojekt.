@@ -18157,6 +18157,56 @@ export function usePostApiV1NewsTranslationsV2(
   });
 }
 
+export function usePostApiV1OnboardingAddress(
+  options?: Omit<
+    UseMutationOptions<
+      api.PostApiV1OnboardingAddressResponse,
+      HommikApiError,
+      api.PostApiV1OnboardingAddressRequest
+    >,
+    'mutationFn' | 'mutationKey'
+  >,
+) {
+  const client = useHommikClient(),
+    cache = useQueryClient();
+  return useMutation({
+    retry: false,
+    gcTime: 0,
+    ...options,
+    mutationKey: [client.id, client.getSnapshot(), 'postApiV1OnboardingAddress'],
+    mutationFn: (request) => api.postApiV1OnboardingAddress(client, request),
+    onSuccess: (...args) => {
+      void cache.invalidateQueries({ queryKey: [client.id] });
+      return options?.onSuccess?.(...args);
+    },
+  });
+}
+
+export function usePostApiV1OnboardingAddressV2(
+  options?: Omit<
+    UseMutationOptions<
+      api.PostApiV1OnboardingAddressV2Response,
+      HommikApiError,
+      api.PostApiV1OnboardingAddressV2Request
+    >,
+    'mutationFn' | 'mutationKey'
+  >,
+) {
+  const client = useHommikClient(),
+    cache = useQueryClient();
+  return useMutation({
+    retry: false,
+    gcTime: 0,
+    ...options,
+    mutationKey: [client.id, client.getSnapshot(), 'postApiV1OnboardingAddressV2'],
+    mutationFn: (request) => api.postApiV1OnboardingAddressV2(client, request),
+    onSuccess: (...args) => {
+      void cache.invalidateQueries({ queryKey: [client.id] });
+      return options?.onSuccess?.(...args);
+    },
+  });
+}
+
 export function usePostApiV1OnboardingComplete(
   options?: Omit<
     UseMutationOptions<

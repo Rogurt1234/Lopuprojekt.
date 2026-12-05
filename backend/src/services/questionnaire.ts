@@ -22,6 +22,7 @@ import {
 import { getLoan } from './loans.js';
 import { invalidateDeviceFeeds } from './device-feed-updates.js';
 import { stopIdSchema } from './transport.js';
+import type { PreferencesDocument } from '../api/preferences-types.js';
 
 const text = (et: string, en: string) => ({ et, en });
 const definitions: Record<
@@ -236,7 +237,12 @@ export async function questionnaire(userId: string) {
     stale: false,
   });
 }
-export async function answerQuestion(userId: string, id: QuestionId, raw: unknown) {
+export async function answerQuestion(
+  userId: string,
+  id: QuestionId,
+  raw: unknown,
+  addressLocation?: Pick<PreferencesDocument['location'], 'homeAddress' | 'addressStorageConsent'>,
+) {
   const input = answerInputSchema.parse(raw),
     current = await state(userId),
     question = current.questions.find((q) => q.id === id)!;
@@ -345,6 +351,7 @@ export async function answerQuestion(userId: string, id: QuestionId, raw: unknow
       answer = z.enum(['portrait', 'landscape']).parse(answer);
       break;
   }
+  if (addressLocation) patch.location = addressLocation;
   const preferences = await normalizePreferences(current.prefs, patch, true),
     now = new Date();
   const answers = {

@@ -30,4 +30,9 @@ Validation:
 Evidence logs use the frontend-settings prefix under verification/. Earlier
 failed attempts remain available and are not counted as passes. Full Phase3
 database suites and the extended all-state matrix remain final phase gates.
-The frozen compiled real-mode audit is running; its result is not yet accepted.
+The frozen compiled real-mode audit passes390/390 rows across325 operations
+(audit-frontend-settings-qualified-real.json/.md). It ran with mock/demo disabled
+and jobs disabled only on the separate audit instance, using existing real data.
+Actual real3001/demo3102/frozen3340 settings probes each returned200 with16
+sections/87 fields and the expected derived/mock source. The frozen audit
+instance has been stopped; normal real/demo servers remain available.

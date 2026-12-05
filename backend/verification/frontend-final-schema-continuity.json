@@ -1,0 +1,15 @@
+{
+  "before": {
+    "schemaSha256": "a9061ee4a414a07fbebd735d836a4a168ae6ef4eb33cf3aed65760f72987b917",
+    "withoutExamplesSha256": "fbb2570e808abd1d821b741c07cd6eaf0f5f7a10d31de0c3af484407728da8d0",
+    "version": "36.0.0",
+    "at": "2026-12-05T03:35:17.905Z"
+  },
+  "after": {
+    "schemaSha256": "204ec32a1e2fa6adf143db11908eb99e87c5e6ad3cb50b55972bb93231fd334d",
+    "withoutExamplesSha256": "fbb2570e808abd1d821b741c07cd6eaf0f5f7a10d31de0c3af484407728da8d0",
+    "version": "36.0.0",
+    "at": "2026-12-05T03:35:46.554Z"
+  },
+  "onlyExamplesChanged": true
+}

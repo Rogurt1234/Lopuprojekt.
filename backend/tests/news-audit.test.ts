@@ -63,7 +63,7 @@ beforeAll(async () => {
       .post('/api/v1/auth/register')
       .send({ email, password: 'a-private-test-password', displayName: 'Reader' })
       .expect(201);
-});
+}, 60000);
 afterEach(() => {
   vi.unstubAllGlobals();
   vi.restoreAllMocks();

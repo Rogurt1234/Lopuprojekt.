@@ -39,7 +39,7 @@ beforeAll(async () => {
     })
     .expect(201);
   userId = r.body.user.id as string;
-});
+}, 60000);
 afterEach(() => {
   vi.restoreAllMocks();
   vi.unstubAllGlobals();

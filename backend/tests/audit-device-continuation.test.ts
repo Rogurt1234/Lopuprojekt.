@@ -7,6 +7,7 @@ import { endpoints } from '../src/api/schemas.js';
 import { apiExamples, exampleKey } from '../src/api/examples.js';
 import { compileEndpointMatcher } from '../src/api/endpoint-matcher.js';
 import tariffs from '../src/mocks/data/v5.json' with { type: 'json' };
+import { defaultDisplaySettings } from '../src/api/device-types.js';
 const id = 'audit-continuation-' + randomUUID();
 const match = compileEndpointMatcher(endpoints);
 beforeAll(async () => {
@@ -20,6 +21,7 @@ beforeAll(async () => {
   });
 });
 afterAll(async () => {
+  await db.device.deleteMany({ where: { id: id + '-device' } });
   await db.user.deleteMany({ where: { id } });
   await db.$disconnect();
 });
@@ -36,6 +38,20 @@ it.each(['error', 'empty'] as const)(
         const endpoint = match(method, pathname);
         const key = endpoint ? exampleKey(endpoint) : '';
         const failedFeed = method === 'GET' && pathname.endsWith('/feed');
+        if (key === 'POST /devices/register')
+          await db.device.upsert({
+            where: { id: id + '-device' },
+            create: {
+              id: id + '-device',
+              serialHash: id,
+              serialSuffix: 'TEST',
+              tokenHash: id,
+              ownerId: id,
+              generation: 1,
+              settings: defaultDisplaySettings(),
+            },
+            update: {},
+          });
         const status = failedFeed && state === 'error' ? 503 : expected;
         const response = failedFeed
           ? state === 'error'

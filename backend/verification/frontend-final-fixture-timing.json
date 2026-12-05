@@ -1,0 +1,17 @@
+[
+  {
+    "checkpoint": "start",
+    "mock": false,
+    "elapsed": 0
+  },
+  {
+    "checkpoint": "seed",
+    "mock": false,
+    "elapsed": 3582
+  },
+  {
+    "checkpoint": "fixtures",
+    "mock": false,
+    "elapsed": 19984
+  }
+]

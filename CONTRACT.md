@@ -1,4 +1,144 @@
-# Hommik API contract v35
+# Hommik API contract v36
+
+## Frontend error reports (specified before implementation)
+
+New endpoints, all under /api/v1. API35 remains active until this increment is
+implemented. Exact strict schemas and complete native/canonical/empty examples
+are prepared in client-error-types.ts and mocks/data/v36-client-errors.json first.
+
+| Method/path              | Input                                                             | Success                 |
+| ------------------------ | ----------------------------------------------------------------- | ----------------------- |
+| POST /client-errors      | ClientErrorInput                                                  | 202 ClientErrorAccepted |
+| GET /admin/client-errors | cursor?, limit=20 (1–100), from?, to?, kind?, version?, deviceId? | 200 ClientErrorPage     |
+
+```ts
+type ClientErrorKind = "render" | "unhandled-rejection" | "network" | "unknown";
+type ClientErrorInput = {
+  route: string; //1–2048; actual path or URL, sanitized to a declared template
+  version: string; //max80; semver, 7–40 hex revision, "dev" or "unknown"
+  kind?: ClientErrorKind; //default unknown
+  errorName?: string; //max80; known names retained, other names become UnknownError
+  deviceId?: string; //max150; never trusted without current authority
+  message?: string; //max2000; accepted then discarded
+  stack?: string; //max8192; accepted then discarded
+  frames?: { file: string; line: number; column: number }[]; //max10
+};
+type ClientErrorFrame = {
+  assetHash: string; //exact8-character Vite asset suffix, no filename/path/query
+  line: number; //integer1–10,000,000
+  column: number; //integer0–1,000,000
+};
+type ClientError = {
+  id: string;
+  routeTemplate: ClientErrorRoute;
+  version: string;
+  kind: ClientErrorKind;
+  errorName:
+    | "Error"
+    | "TypeError"
+    | "RangeError"
+    | "ReferenceError"
+    | "SyntaxError"
+    | "ChunkLoadError"
+    | "AbortError"
+    | "UnknownError";
+  frames: ClientErrorFrame[];
+  userId: string | null;
+  deviceId: string | null;
+  deviceGeneration: number | null;
+  createdAt: string;
+};
+type ClientErrorMeta = {
+  updatedAt: string;
+  stale: boolean;
+  source: {
+    id: "hommik:client-errors";
+    type: "derived" | "mock";
+    observedAt: string;
+  };
+};
+type ClientErrorAccepted = ClientErrorMeta & {
+  reportId: string;
+  accepted: true;
+};
+type ClientErrorPage = ClientErrorMeta & {
+  items: ClientError[];
+  nextCursor: string | null;
+  retention: { days: number; maxRecords: number };
+};
+type ClientErrorRoute =
+  | "/"
+  | "/ekraan"
+  | "/uudised"
+  | "/maailm"
+  | "/turud"
+  | "/turud/:symbol"
+  | "/elekter"
+  | "/salvestatud"
+  | "/alusta"
+  | "/seaded"
+  | "/seaded/seadmed"
+  | "/seo"
+  | "/hommik"
+  | "/signaalid"
+  | "/kaart"
+  | "/laanemeri"
+  | "/riik/:iso2"
+  | "/liikumine"
+  | "/kodu"
+  | "/automaatika"
+  | "/households/invite"
+  | "/connect/calendar/callback"
+  | "/teavitused"
+  | "/login"
+  | "/registreeru"
+  | "/mis-on-uut"
+  | "/unustasin-parooli"
+  | "/taasta-parool"
+  | "/kinnita-email"
+  | "/dev/motion"
+  | "/admin"
+  | "/admin/:section"
+  | "/other";
+```
+
+The POST accepts anonymous reports. Cookie authority supplies userId; an optional
+deviceId must currently belong to that user. Device bearer reports are scoped to
+that exact display and its captured generation, including an unpaired generation0.
+They require X-Hommik-Generation, which must equal the captured generation; a
+foreign device claim returns403, a changed generation409. The7.2.12 local device
+proxy forwards only its own reports with that generation header. Recheck authority
+inside the insertion transaction. A report never grants account/device access.
+
+Route query/hash, full URLs, dynamic ids, raw messages/stacks, function names,
+arbitrary filenames, IP addresses, user agents, cookies and tokens are not stored
+or sent to an external error provider. Frames retain only a bounded build-asset
+hash and positions; unrecognised development filenames are omitted. Raw authored
+error names are reduced to the enumeration above. Unknown routes become /other.
+The optional frame file is1–512 characters. Explicit version syntax is
+`major.minor.patch[-prerelease][+7–40hex]`, a7–40hex revision, dev or unknown;
+numeric semver components are1–4 digits, prerelease1–24 letters/digits/dot/hyphen.
+
+Intake is limited to10 requests/minute per IP and20/minute per authenticated
+account/display, in addition to ordinary API limits. CLIENT_ERRORS_ENABLED defaults
+true; disabling returns503 FEATURE_DISABLED. The diagnostics.client-errors
+capability reports availability. CLIENT_ERROR_RETENTION_DAYS defaults14 (1–30);
+CLIENT_ERROR_MAX_RECORDS defaults10000 (100–100000). Oldest records may be trimmed
+earlier at that global per-origin bound. The existing privacy job purges expired
+records. The real clock controls retention, timestamps, cursors and generations.
+
+The GET requires a site administrator session. It excludes expired and foreign-mode
+records, orders createdAt/id descending, and uses signed10min actor/filter/snapshot
+cursors. Changing limit is allowed; filters/actor changes require a fresh page.
+from/to are offset ISO instants, from≤to; kind/version/deviceId use the same bounds
+as intake. Responses use private,no-store. Empty/stale/upstream/not-configured/slow
+mock states apply to the GET; writes retain actual validation/outcomes.
+
+ClientError stores only the projection above plus real/fixture provenance. Account
+deletion cascades attributed reports; device deletion removes its pointer. Portable
+export advances to21/59 groups with owner-only clientErrors. Anonymous reports are
+not attached by a later login. No email, push, physical action or external telemetry
+is triggered. Examples remain synthetic and are served only in explicit mock mode.
 
 ## Unified images and private assets
 

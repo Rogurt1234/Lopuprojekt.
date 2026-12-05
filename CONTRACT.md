@@ -119,7 +119,9 @@ Keep INTEGRATIONS_KEY/INTEGRATIONS_PREVIOUS_KEYS with database backups.
 
 Default owner limits are100MiB normalized bytes and500 assets, configured by
 IMAGE_STORAGE_BYTES and IMAGE_MAX_ASSETS. IMAGE_MAX_UPLOAD_BYTES defaults3MiB;
-only this authenticated upload route accepts its bounded base64 JSON body above
+IMAGE_UPLOADS_ENABLED defaults true; disabling it prevents new uploads while
+retaining authorized reads/deletes/exports of stored assets.
+Only this authenticated upload route accepts its bounded base64 JSON body above
 the ordinary64KiB API limit. Authentication and upload rate limiting precede that
 parser. Quota check/insertion serialize per owner. The server exposes actual
 capacity/usage; no paid plan is inferred. Lists use descending createdAt/id

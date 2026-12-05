@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-05T02:11:31.512Z",
+  "results": [
+    {
+      "kind": "real",
+      "backup": ".verification-tools\\frontend-images-before-migration-real-1796436669767.db",
+      "bytes": 1283764224,
+      "sha256": "80bb3e0f3d1e6fc9d6aa2842068543b97095f93f9276e500383d78e11f37a1bc",
+      "integrity": "ok"
+    },
+    {
+      "kind": "demo",
+      "backup": ".verification-tools\\frontend-images-before-migration-demo-1796436691234.db",
+      "bytes": 30015488,
+      "sha256": "050ad4bde551273fe183302b012520cc156b2a53d5567424cf81609dfb04a7e2",
+      "integrity": "ok"
+    }
+  ]
+}

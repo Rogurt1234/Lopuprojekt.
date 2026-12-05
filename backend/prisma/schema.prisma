@@ -126,6 +126,7 @@ model User {
   onboardingSkippedAt DateTime?
   onboardingProgress Json?
   tokens AccountToken[]
+  imageAssets ImageAsset[]
   devices Device[]
   interests InterestWeight[]
   sessions     Session[]
@@ -653,6 +654,26 @@ model AutomationRuntimeDay {
   minutes Float @default(0)
   rule AutomationRule @relation(fields:[ruleId],references:[id],onDelete:Cascade)
   @@id([ruleId,date])
+}
+
+model ImageAsset {
+  id String @id @default(cuid())
+  ownerId String
+  owner User @relation(fields:[ownerId],references:[id],onDelete:Cascade)
+  origin String @default("real")
+  label String @default("")
+  sharedWithDevices Boolean @default(false)
+  width Int
+  height Int
+  bytes Int
+  contentType String @default("image/webp")
+  blurhash String
+  sha256 String
+  encryptedBytes Bytes
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([ownerId,createdAt,id])
+  @@index([ownerId,sharedWithDevices,createdAt,id])
 }
 
 model Session {

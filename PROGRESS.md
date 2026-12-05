@@ -1,5 +1,7 @@
 # Autonomous night run
 
+Image storage preparation: ImageAsset migrations are applied to real and demo databases after verified, protected SQLite backups; both generated clients are ready without switching the running SQLite client. Encryption/key rotation/account cascade/config bounds and the committed image fixtures pass14/2 files on SQLite and14/2 on PostgreSQL. Image routes remain inactive/API34. Next implement bounded rendering, private access/quotas and the nine Contract35 operations, then client-errors and final Phase4 gates. Owner frontend remains untouched.
+
 ## Active task — frontend readiness
 
 Contract35 fixture/dependency checkpoint: all9 image operations now have exact JSON/binary examples, future capability limits and a58-group export example. Ten isolated contract tests pass, including native/canonical parsing, actual PNG/WebP/AVIF hashes/dimensions, valid blurhashes, source exclusivity and bounded canonical base64. Installed pinned blurhash2.0.5 (MIT); its npm archive omits a license file, so the verified upstream notice is retained under backend/THIRD_PARTY_LICENSES. No ImageAsset model/migration or image route is active; API/OpenAPI remain34. Save this preparation, then implement storage/rendering/access with both-provider checks. Image service/client-errors/final gates/Phase4 remain open.

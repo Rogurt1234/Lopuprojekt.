@@ -1,0 +1,10 @@
+Environment variables loaded from .env
+Prisma schema loaded from .verification-tools\frontend-images-pg-generate-NgSgqh\schema.prisma
+
+✔ Generated Prisma Client (v6.19.0) to .\node_modules\.prisma\hommik-postgresql-0de3039447943126 in 717ms
+
+Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+
+Tip: Interested in query caching in just a few lines of code? Try Accelerate today! https://pris.ly/tip-3-accelerate
+
+{"client":"hommik-postgresql-0de3039447943126","sqliteAliasesUnchanged":true}

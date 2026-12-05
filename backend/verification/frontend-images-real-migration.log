@@ -1,0 +1,15 @@
+Environment variables loaded from .env
+Prisma schema loaded from prisma\.generated\schema.prisma
+Datasource "db": SQLite database "dev.db" at "file:C:/Users/radev/OneDrive/vsc projects/project/backend/dev.db"
+
+43 migrations found in prisma/migrations
+
+Applying migration `20261205010000_image_assets`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261205010000_image_assets/
+    └─ migration.sql
+      
+All migrations have been successfully applied.

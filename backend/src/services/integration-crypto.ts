@@ -73,3 +73,39 @@ export function openIntegration(value: string, scope: string): unknown {
     );
   }
 }
+export function sealIntegrationBytes(value: Uint8Array, scope: string): Uint8Array<ArrayBuffer> {
+  const key = keyring()[0]!,
+    iv = randomBytes(12),
+    cipher = createCipheriv('aes-256-gcm', key, iv);
+  cipher.setAAD(Buffer.from('binary:' + scope));
+  const data = Buffer.concat([cipher.update(value), cipher.final()]);
+  return Uint8Array.from(
+    Buffer.concat([
+      Buffer.from('HB1'),
+      Buffer.from(identify(key), 'hex'),
+      iv,
+      cipher.getAuthTag(),
+      data,
+    ]),
+  );
+}
+export function openIntegrationBytes(value: Uint8Array, scope: string): Buffer {
+  try {
+    const bytes = Buffer.from(value);
+    if (bytes.length <= 37 || bytes.subarray(0, 3).toString() !== 'HB1')
+      throw new Error('Invalid envelope');
+    const id = bytes.subarray(3, 9).toString('hex'),
+      key = keyring().find((candidate) => identify(candidate) === id);
+    if (!key) throw new Error('Unknown key');
+    const decipher = createDecipheriv('aes-256-gcm', key, bytes.subarray(9, 21));
+    decipher.setAAD(Buffer.from('binary:' + scope));
+    decipher.setAuthTag(bytes.subarray(21, 37));
+    return Buffer.concat([decipher.update(bytes.subarray(37)), decipher.final()]);
+  } catch {
+    throw new AppError(
+      503,
+      'INTEGRATION_SECRET_UNAVAILABLE',
+      'The integration credential could not be decrypted.',
+    );
+  }
+}

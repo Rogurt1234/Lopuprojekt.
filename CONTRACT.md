@@ -1,4 +1,93 @@
-# Hommik API contract v33
+# Hommik API contract v34
+
+## Complete interface bundle (specified before implementation)
+
+`GET /api/v1/i18n/:lang` is public; lang is et/en/ru/lv/lt/fi. No native query
+parameters are accepted. The path language controls both payload and canonical
+envelope; a supplied canonical lang must match it (400 otherwise). Canonical tz
+retains its usual envelope semantics. Unsupported path languages return400.
+
+Exact strict schemas: backend/src/api/i18n-types.ts. Exact complete fixtures for
+all six languages, the primary canonical response and CI coverage report:
+backend/src/mocks/data/v34-i18n.json. Every key below is required.
+
+```ts
+type InterfaceBundle = {
+  language: "et" | "en" | "ru" | "lv" | "lt" | "fi";
+  messages: Record<string, string>;
+  bundleVersion: string; // lowercase SHA256 of all six sorted catalogues
+  bundles: {
+    core: { keys: number; hash: string };
+    settings: { keys: number; hash: string };
+    activity: { keys: number; hash: string };
+    search: { keys: number; hash: string };
+  };
+  coverage: {
+    complete: true;
+    totalKeys: number;
+    locales: {
+      et: {
+        translatedKeys: number;
+        missingKeys: string[];
+        invalidKeys: string[];
+      };
+      en: {
+        translatedKeys: number;
+        missingKeys: string[];
+        invalidKeys: string[];
+      };
+      ru: {
+        translatedKeys: number;
+        missingKeys: string[];
+        invalidKeys: string[];
+      };
+      lv: {
+        translatedKeys: number;
+        missingKeys: string[];
+        invalidKeys: string[];
+      };
+      lt: {
+        translatedKeys: number;
+        missingKeys: string[];
+        invalidKeys: string[];
+      };
+      fi: {
+        translatedKeys: number;
+        missingKeys: string[];
+        invalidKeys: string[];
+      };
+    };
+  };
+  updatedAt: string;
+  stale: boolean;
+  source: { id: "hommik:i18n"; type: "derived" | "mock"; observedAt: string };
+};
+```
+
+Messages retain existing core keys and add literal keys prefixed settings.,
+activity. and search. Nested static copy uses dot-joined property paths; arrays
+use their stable id instead of an index, e.g. search.pages.electricity.title.
+Setting field ids retain their native dots, e.g.
+settings.fields.energy.package.label. Treat these as literal dictionary keys.
+Duplicate flattened keys fail validation. The existing /catalog/i18n also gains
+the same complete key set; its legacy three-language query remains unchanged.
+
+Bundles contain server interface strings, HTTP error/recovery labels, capability
+text, fixed weather/data/outlook labels and setting/activity/search copy. Publisher
+and user-authored text, proper names and content-language narration remain on
+their resource DTOs. Metadata messages never include saved preferences or private
+content. Adding/removing strings changes bundleVersion consistently for every
+locale. updatedAt is the in-process catalogue observation time. The static server
+cache and HTTP public,max-age=3600 cache are independent of account state.
+
+CI emits verification/i18n-coverage.json with identical-key checks, missing/invalid
+keys per language and counts/hashes per bundle. Missing/blank text, replacement
+characters, repeated question-mark encoding damage and key collisions fail CI;
+no silent language substitution is used. Responses have empty missingKeys and
+invalidKeys. Mock stale/upstream-error/not-configured/slow states are supported;
+empty has no collection to remove and retains the bundle.
+
+API34 is specified first; runtime/OpenAPI remain33 until activation.
 
 ## Unified search results (specified before implementation)
 

@@ -2,6 +2,12 @@
 
 ## Active task: finalisation, Parts 1–3
 
+The `/screen` contract is now written before implementation: ten typed sections,
+four layout choices, compact complete index references, per-owner cache scope
+and a private `screen.updated` invalidation event. Native/canonical fixtures,
+OpenAPI and generated SDK are synced;33 contract/aggregate checks pass. The
+read handler, snapshot jobs and streaming invalidation are the next increment.
+
 Index heatmap/map contract increment was committed before handlers (`e7fc0cf`): complete
 S&P503/EURO STOXX50/Tallinn18 references, partial quote/cap coverage, honest
 top100/sector-others semantics and Point aggregates at world zoom. Exact mock

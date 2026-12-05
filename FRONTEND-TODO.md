@@ -1,5 +1,14 @@
 # Frontend build plan — API38 finalisation in progress
 
+The new `/screen?layout=desktop|portrait|landscape|mobile` contract is committed
+before its handler. Use its ten typed sections for the initial view, including
+news lead/headlines/events; remove the duplicate news request. Render section
+errors individually. On a cold snapshot, show the supplied header and loading
+states, then refetch on private `screen.updated`. Keep one stream with
+`topics=screen,prices,news,electricity,notifications,departures,vehicles` and
+the selected line/stop filters. Heatmap snapshots are compact; open the index
+endpoint for all constituents. Watch the implementation qualification below.
+
 Heatmap/map handlers are implemented (live activation pending): select `index=sp500`,
 `eurostoxx50` and `omxt`. Render missing prices/caps as unavailable; S&P
 `isTop100:null` means the backend cannot yet determine a complete ranking.

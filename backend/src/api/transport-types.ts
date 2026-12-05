@@ -208,6 +208,7 @@ export const transportStreamSchemas = {
   'transport.departures': transportDeparturesSchema,
 };
 export const streamTopicIds = [
+  'screen',
   'prices',
   'news',
   'electricity',

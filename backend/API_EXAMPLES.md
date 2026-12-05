@@ -32,6 +32,12 @@ curl -i -X GET 'http://localhost:3001/api/v1/electricity/plan'
 curl -i -X GET 'http://localhost:3001/api/v1/signals/euribor'
 ```
 
+## GET /api/v1/screen
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/screen'
+```
+
 ## GET /api/v1/transport/stops/nearby
 
 ```sh

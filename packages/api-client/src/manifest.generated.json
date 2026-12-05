@@ -1,6 +1,6 @@
 {
   "version": "38.0.0",
-  "schemaSha256": "477a454e495044487233dafa89218cfcc2a979d8dc6687ce2cb8f36b68b21768",
+  "schemaSha256": "16d721f292b8a70849f716e466ede579016eea6fa13eec8f9421deb8eaa1e588",
   "operations": [
     {
       "id": "deleteApiV1AdminBroadcastsById",
@@ -1870,6 +1870,15 @@
       "required": true,
       "representation": "redirect",
       "hook": "useGetApiV1SByCode"
+    },
+    {
+      "id": "getApiV1Screen",
+      "method": "get",
+      "path": "/api/v1/screen",
+      "required": true,
+      "representation": "application/json",
+      "hook": "useGetApiV1Screen",
+      "canonicalHook": "useGetApiV1ScreenV2"
     },
     {
       "id": "getApiV1Search",

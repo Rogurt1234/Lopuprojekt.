@@ -10,6 +10,7 @@ import { logger } from '../../logger.js';
 import { applySectionStates, assertSectionStates } from './section-states.js';
 
 const binding = z.union([
+  z.object({ inline: z.literal(true) }).strict(),
   z.object({ operation: z.string() }).strict(),
   z
     .object({
@@ -123,6 +124,9 @@ export function typedSectionModel(
     fields = Object.keys(policy).sort();
   if (JSON.stringify(originalFields) !== JSON.stringify(fields))
     throw new Error('Unclassified aggregate section: ' + operation);
+  if (Object.values(policy).every((rule) => 'inline' in rule)) return base;
+  if (Object.values(policy).some((rule) => 'inline' in rule))
+    throw new Error('Mixed inline aggregate policy: ' + operation);
   const models = Object.fromEntries(
     Object.entries(policy).map(([field, rule]) => {
       if ('sample' in rule) {

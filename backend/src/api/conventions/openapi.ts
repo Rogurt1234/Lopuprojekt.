@@ -13,6 +13,7 @@ import finalisationFixture from '../../mocks/data/v37-finalisation.json' with { 
 import transportFixture from '../../mocks/data/v38-transport.json' with { type: 'json' };
 import dataFixture from '../../mocks/data/v38-data.json' with { type: 'json' };
 import indexFixture from '../../mocks/data/v38-index-heatmaps.json' with { type: 'json' };
+import screenFixture from '../../mocks/data/v38-screen.json' with { type: 'json' };
 import { timezoneSchema } from '../../lib/time.js';
 import { cataloguePolicy, cataloguePageQuery } from './catalogues.js';
 import { historyPolicy } from './histories.js';
@@ -25,6 +26,7 @@ type Operation = {
 };
 export const canonicalExamples: Record<string, unknown> = {
   ...fixture.responses,
+  'GET /screen': screenFixture.canonicalResponse,
   'GET /markets/heatmap': indexFixture.canonicalResponse,
   ...Object.fromEntries(
     Object.entries(dataFixture.operations).map(([key, row]) => [key, row.canonicalResponse]),

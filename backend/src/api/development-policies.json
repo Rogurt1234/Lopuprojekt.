@@ -2272,6 +2272,12 @@
       "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
       "emptyFields": [],
       "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/screen",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
     }
   ]
 }

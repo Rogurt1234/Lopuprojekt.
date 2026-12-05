@@ -12228,6 +12228,60 @@ export function useGetApiV1SByCode<Selected = api.GetApiV1SByCodeResponse>(
   });
 }
 
+export function useGetApiV1Screen<Selected = api.GetApiV1ScreenResponse>(
+  request: api.GetApiV1ScreenRequest | typeof skipToken,
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1ScreenResponse, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/screen'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey('getApiV1Screen', request === skipToken ? 'disabled' : request),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1Screen(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: { hommik: true, path: '/api/v1/screen', operationId: 'getApiV1Screen' },
+  });
+}
+
+export function useGetApiV1ScreenV2<Selected = api.GetApiV1ScreenV2Response>(
+  request: api.GetApiV1ScreenV2Request | typeof skipToken,
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1ScreenV2Response, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/screen'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey('getApiV1ScreenV2', request === skipToken ? 'disabled' : request),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1ScreenV2(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: { hommik: true, path: '/api/v1/screen', operationId: 'getApiV1ScreenV2' },
+  });
+}
+
 export function useGetApiV1Search<Selected = api.GetApiV1SearchResponse>(
   request: api.GetApiV1SearchRequest | typeof skipToken,
   options?: Omit<

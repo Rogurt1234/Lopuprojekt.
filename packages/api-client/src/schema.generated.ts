@@ -4907,6 +4907,23 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/v1/screen': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** GET /screen */
+    get: operations['getApiV1Screen'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/v1/search': {
     parameters: {
       query?: never;
@@ -6463,6 +6480,23 @@ export interface components {
       symbol: string;
       /** Format: date-time */
       time: string;
+      /** Format: date-time */
+      updatedAt: string;
+    };
+    StreamEvent_screen_updated: {
+      sectionIds: (
+        | 'header'
+        | 'news'
+        | 'weather'
+        | 'electricity'
+        | 'heatmaps'
+        | 'watchlist'
+        | 'signals'
+        | 'departures'
+        | 'map'
+        | 'notifications'
+      )[];
+      stale: boolean;
       /** Format: date-time */
       updatedAt: string;
     };
@@ -131239,6 +131273,7143 @@ export interface operations {
           [name: string]: unknown;
         };
         content?: never;
+      };
+      /** @description Validation error */
+      400: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Authentication required */
+      401: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Forbidden */
+      403: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Not found */
+      404: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Conflict */
+      409: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body too large */
+      413: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Rate limited */
+      429: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Internal error */
+      500: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Upstream request failed */
+      502: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Upstream unavailable */
+      503: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Error; inspect the documented error code before retrying */
+      default: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+    };
+  };
+  getApiV1Screen: {
+    parameters: {
+      query: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en';
+        /** @example desktop */
+        layout: 'desktop' | 'portrait' | 'landscape' | 'mobile';
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+        /** @description Explicit non-production mock/demo read state. See x-hommik-development for applicability. Real mode, production and mutations ignore controls; authorization and input checks remain authoritative. */
+        'X-Hommik-Scenario'?:
+          | 'empty'
+          | 'stale'
+          | 'error-upstream'
+          | 'error-not-configured'
+          | 'slow'
+          | 'breaking-news'
+          | 'negative-prices'
+          | 'no-tomorrow-prices'
+          | 'offline-device'
+          | 'subscription-lapsed'
+          | 'night-mode';
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Success */
+      200: {
+        headers: {
+          /** @example Accept, Accept-Language */
+          Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            /** Format: date-time */
+            generatedAt: string;
+            /** @enum {string} */
+            layout: 'desktop' | 'portrait' | 'landscape' | 'mobile';
+            refreshAfterSeconds: number;
+            sections: {
+              departures:
+                | {
+                    data: {
+                      attribution: string;
+                      available: boolean;
+                      reason: string | null;
+                      source: string;
+                      sourceUrl: string;
+                      stale: boolean;
+                      stops: {
+                        available: boolean;
+                        departures: {
+                          color: string | null;
+                          delaySeconds: number | null;
+                          directionId: string | null;
+                          headsign: string;
+                          isRealtime: boolean;
+                          leaveIn: number | null;
+                          lineId: string;
+                          minutesUntil: number;
+                          realtimeAt: string | null;
+                          route: string;
+                          /** Format: date-time */
+                          scheduledAt: string;
+                          /** @enum {string} */
+                          type: 'bus' | 'tram' | 'trolley' | 'train';
+                          vehicleId: string | null;
+                        }[];
+                        reason: string | null;
+                        stale: boolean;
+                        stop: {
+                          code: string | null;
+                          id: string;
+                          lat: number;
+                          lon: number;
+                          name: string;
+                        };
+                        /** Format: date-time */
+                        updatedAt: string;
+                        walking: {
+                          distanceMeters: number | null;
+                          minutes: number | null;
+                          origin: ('request' | 'consented-address') | null;
+                          reason: ('ORIGIN_REQUIRED' | 'WEATHER_UNAVAILABLE') | null;
+                          weatherExtraMinutes: number;
+                        };
+                      }[];
+                      /** Format: date-time */
+                      updatedAt: string;
+                    };
+                    /** @enum {string} */
+                    status: 'ok' | 'stale';
+                  }
+                | {
+                    error: {
+                      /** @enum {string} */
+                      code:
+                        | 'ACCOUNT_DISABLED'
+                        | 'ACTION_NOT_FOUND'
+                        | 'AGENT_UPDATE_REQUIRED'
+                        | 'ALERT_LIMIT'
+                        | 'ANALYTICS_BATCH_CONFLICT'
+                        | 'ANALYTICS_CAPACITY_BOUND'
+                        | 'ANALYTICS_SCENE_INVALID'
+                        | 'ANALYTICS_TIME_INVALID'
+                        | 'ARTICLE_NOT_FOUND'
+                        | 'AUTOMATION_BUSY'
+                        | 'AUTOMATION_DEADLINE_RANGE'
+                        | 'AUTOMATION_ENTITY_IN_USE'
+                        | 'AUTOMATION_LIMIT'
+                        | 'AUTOMATION_NOT_FOUND'
+                        | 'AUTOMATION_OVERRIDE_EXPIRY'
+                        | 'AUTOMATION_RUNTIME_LIMIT'
+                        | 'AUTOMATION_SENSOR_INVALID'
+                        | 'AUTOMATION_TARGET_IMMUTABLE'
+                        | 'BASEMAP_UNAVAILABLE'
+                        | 'BODY_TOO_LARGE'
+                        | 'BRIEFING_SOURCES_CHANGED'
+                        | 'BROADCAST_NOT_FOUND'
+                        | 'BROADCAST_TARGET_INVALID'
+                        | 'CALENDAR_ALL_DAY_INVALID'
+                        | 'CALENDAR_AUTH_RATE_LIMITED'
+                        | 'CALENDAR_AUTH_REQUIRED'
+                        | 'CALENDAR_BUSY'
+                        | 'CALENDAR_CREATION_DISABLED'
+                        | 'CALENDAR_LIMIT'
+                        | 'CALENDAR_NOT_FOUND'
+                        | 'CALENDAR_OAUTH_STATE_INVALID'
+                        | 'CALENDAR_PROVIDER_INVALID'
+                        | 'CALENDAR_PROVIDER_NOT_CONFIGURED'
+                        | 'CALENDAR_PROVIDER_UNAVAILABLE'
+                        | 'CALENDAR_READ_ONLY'
+                        | 'CALENDAR_SOURCE_INVALID'
+                        | 'CALENDAR_TIMEZONE_UNSUPPORTED'
+                        | 'CALENDAR_TOO_COMPLEX'
+                        | 'CALENDAR_TOO_LARGE'
+                        | 'CITY_NOT_FOUND'
+                        | 'CLASSIFIER_BUSY'
+                        | 'CLASSIFIER_STATUS_UNAVAILABLE'
+                        | 'CONFLICT'
+                        | 'CONSENT_ALREADY_ACTIVE'
+                        | 'CONSUMPTION_REQUIRED'
+                        | 'COUNTRY_NOT_FOUND'
+                        | 'COVERAGE_CAPACITY_BOUND'
+                        | 'COVERAGE_NOT_FOUND'
+                        | 'COVERAGE_SOURCES_CHANGED'
+                        | 'COVERAGE_UNAVAILABLE'
+                        | 'CURSOR_EXPIRED'
+                        | 'DATA_QUALITY_REJECTED'
+                        | 'DATABASE_UNAVAILABLE'
+                        | 'DEVICE_ALREADY_PAIRED'
+                        | 'DEVICE_AUTH_REQUIRED'
+                        | 'DEVICE_EXISTS'
+                        | 'DEVICE_HOUSEHOLD_REQUIRED'
+                        | 'DEVICE_NOT_FOUND'
+                        | 'DEVICE_OFFLINE'
+                        | 'DEVICE_SCOPE_FORBIDDEN'
+                        | 'DEVICE_TOKEN_INVALID'
+                        | 'DEVICE_UNPAIRED'
+                        | 'DIAGNOSTIC_CONSENT_EXPIRED'
+                        | 'DIAGNOSTIC_CONSENT_REQUIRED'
+                        | 'DIAGNOSTIC_CONSENT_USED'
+                        | 'DISK_LOW'
+                        | 'DRAINING'
+                        | 'DUPLICATE_SYMBOL'
+                        | 'EMAIL_BOUNCE_CONFLICT'
+                        | 'EMAIL_BOUNCE_UNAUTHORIZED'
+                        | 'EMAIL_BOUNCES_NOT_CONFIGURED'
+                        | 'EMAIL_IN_USE'
+                        | 'EMAIL_LINK_INVALID'
+                        | 'EMAIL_NOT_CONFIGURED'
+                        | 'EMAIL_VERIFICATION_REQUIRED'
+                        | 'ENCRYPTION_NOT_CONFIGURED'
+                        | 'EVENT_ID_CONFLICT'
+                        | 'EVENT_NOT_FOUND'
+                        | 'EVENT_TIME_INVALID'
+                        | 'EXPERIMENT_CONFLICT'
+                        | 'EXPERIMENT_NOT_FOUND'
+                        | 'EXPIRY_OUT_OF_RANGE'
+                        | 'EXPOSURE_REQUIRED'
+                        | 'FEATURE_DISABLED'
+                        | 'FEATURE_REMOVED'
+                        | 'FEATURE_FLAG_CONFLICT'
+                        | 'FEATURE_FLAG_NOT_FOUND'
+                        | 'FEATURE_FLAGS_UNAVAILABLE'
+                        | 'FEED_CHANGED'
+                        | 'FEED_REFRESH_FAILED'
+                        | 'FEEDBACK_CONTEXT_INVALID'
+                        | 'FEEDBACK_IDEMPOTENCY_CONFLICT'
+                        | 'FEEDBACK_ITEM_NOT_FOUND'
+                        | 'FEEDBACK_LABEL_UNSUPPORTED'
+                        | 'FEEDBACK_NOT_FOUND'
+                        | 'FILTER_LIMIT'
+                        | 'FIXED_PRICE_REQUIRED'
+                        | 'FLAG_CONTEXT_FORBIDDEN'
+                        | 'FLAG_CONTEXT_MISMATCH'
+                        | 'FLAG_TARGET_NOT_FOUND'
+                        | 'FORBIDDEN'
+                        | 'FORECAST_SERVICE_UNAVAILABLE'
+                        | 'FRAME_NOT_FOUND'
+                        | 'FX_UNAVAILABLE'
+                        | 'HISTORY_UNAVAILABLE'
+                        | 'HOLDING_NOT_FOUND'
+                        | 'HOME_ACTION_EXPIRED'
+                        | 'HOME_ACTION_NOT_FOUND'
+                        | 'HOME_ACTION_PENDING'
+                        | 'HOME_AUTH_REJECTED'
+                        | 'HOME_CLAIM_EXPIRED'
+                        | 'HOME_CONNECT_BUSY'
+                        | 'HOME_CONTROL_BUSY'
+                        | 'HOME_CONTROL_UNSUPPORTED'
+                        | 'HOME_DEVICE_REQUIRED'
+                        | 'HOME_ENTITY_INVALID'
+                        | 'HOME_FAILSAFE_REQUIRED'
+                        | 'HOME_HTTPS_REQUIRED'
+                        | 'HOME_INTEGRATION_NOT_FOUND'
+                        | 'HOME_LAN_URL_REQUIRED'
+                        | 'HOME_PROVIDER_UNAVAILABLE'
+                        | 'HOME_PUBLIC_URL_REQUIRED'
+                        | 'HOME_RESULT_INVALID'
+                        | 'HOME_STATE_UNAVAILABLE'
+                        | 'HOME_STATE_UNCONFIRMED'
+                        | 'HOME_TEMPERATURE_RANGE'
+                        | 'HOME_TEMPERATURE_UNSUPPORTED'
+                        | 'HOME_TOKEN_REQUIRED'
+                        | 'HOME_TRANSPORT_INVALID'
+                        | 'HOME_URL_INVALID'
+                        | 'HOUSEHOLD_CONTENT_NOT_FOUND'
+                        | 'HOUSEHOLD_LIMIT'
+                        | 'HOUSEHOLD_MEMBER_NOT_FOUND'
+                        | 'HOUSEHOLD_MEMBER_REQUIRED'
+                        | 'HOUSEHOLD_NOT_FOUND'
+                        | 'HOUSEHOLD_OWNER_REQUIRED'
+                        | 'HOUSEHOLD_TRANSFER_REQUIRED'
+                        | 'IDEMPOTENCY_CONFLICT'
+                        | 'IMAGE_INVALID'
+                        | 'IMAGE_LINK_INVALID'
+                        | 'IMAGE_NOT_SHARED'
+                        | 'IMAGE_STORAGE_LIMIT'
+                        | 'INSTRUMENT_NOT_FOUND'
+                        | 'INTEGRATION_SECRET_UNAVAILABLE'
+                        | 'INTERNAL_ERROR'
+                        | 'INVALID_CALENDAR_URL'
+                        | 'INVALID_CITY'
+                        | 'INVALID_CREDENTIALS'
+                        | 'INVALID_CURSOR'
+                        | 'INVALID_DATE'
+                        | 'INVALID_FILTER'
+                        | 'INVALID_INSTRUMENT'
+                        | 'INVALID_INTERVAL'
+                        | 'INVALID_JSON'
+                        | 'INVALID_NETWORK_FUSE'
+                        | 'INVALID_NETWORK_PACKAGE'
+                        | 'INVALID_PERIOD'
+                        | 'INVALID_PREFERENCES'
+                        | 'INVALID_RELEASE'
+                        | 'INVALID_SOURCE'
+                        | 'INVALID_TARIFF'
+                        | 'INVALID_TILE'
+                        | 'INVALID_TIME_RANGE'
+                        | 'INVALID_UNIT'
+                        | 'INVALID_VERSION'
+                        | 'INVITE_EXPIRED'
+                        | 'INVITE_NOT_FOUND'
+                        | 'INVITE_PENDING'
+                        | 'INVITE_RATE_LIMITED'
+                        | 'JOB_LEASE_LOST'
+                        | 'JOB_MANUAL_FORBIDDEN'
+                        | 'LAST_ADMIN_REQUIRED'
+                        | 'LAYER_NOT_FOUND'
+                        | 'LINK_NOT_FOUND'
+                        | 'LOG_REQUEST_EXPIRED'
+                        | 'LOG_REQUEST_NOT_FOUND'
+                        | 'LOG_RESULT_CONFLICT'
+                        | 'MARKET_DEFERRED'
+                        | 'MARKET_DISPLAY_LICENSE_REQUIRED'
+                        | 'MARKET_KEY_REQUIRED'
+                        | 'MARKET_MAPPING_UNAVAILABLE'
+                        | 'MARKET_PROVIDER_DISABLED'
+                        | 'MARKET_PROVIDER_UNAVAILABLE'
+                        | 'MARKET_SYMBOL_NOT_LICENSED'
+                        | 'MEDIA_NOT_FOUND'
+                        | 'METRICS_FORBIDDEN'
+                        | 'NARRATION_NOT_FOUND'
+                        | 'NARRATION_REFRESH_FAILED'
+                        | 'NARRATION_UNAVAILABLE'
+                        | 'NOT_CONFIGURED'
+                        | 'NOT_FOUND'
+                        | 'NOTIFICATION_NOT_FOUND'
+                        | 'OFFICIAL_SOURCES_UNAVAILABLE'
+                        | 'ORIGIN_FORBIDDEN'
+                        | 'ORIGIN_REQUIRED'
+                        | 'OWNERSHIP_CHANGED'
+                        | 'PAIRING_CODE_INVALID'
+                        | 'PARCEL_CARRIER_INVALID'
+                        | 'PARCEL_EXISTS'
+                        | 'PARCEL_LIMIT'
+                        | 'PARCEL_NOT_FOUND'
+                        | 'PASSWORD_INCORRECT'
+                        | 'PRICE_HISTORY_UNAVAILABLE'
+                        | 'PUSH_DISABLED'
+                        | 'PUSH_SUBSCRIPTION_LIMIT'
+                        | 'QUALITY_ALERT_NOT_FOUND'
+                        | 'QUALITY_CAPACITY_BOUND'
+                        | 'RADAR_RATE_LIMIT'
+                        | 'RADAR_UNAVAILABLE'
+                        | 'RANGE_NOT_SATISFIABLE'
+                        | 'RATE_LIMITED'
+                        | 'READ_ONLY_SETTINGS'
+                        | 'RELEASE_CONFLICT'
+                        | 'RELEASE_MISMATCH'
+                        | 'RELEASE_NOT_FOUND'
+                        | 'RESPONSE_SCHEMA_ERROR'
+                        | 'RULE_LIMIT'
+                        | 'RULE_NOT_FOUND'
+                        | 'SCENE_INVALID'
+                        | 'SELF_DISABLE_FORBIDDEN'
+                        | 'SERIAL_MISMATCH'
+                        | 'SERVICE_STARTING'
+                        | 'SESSION_EXPIRED'
+                        | 'STOP_NOT_FOUND'
+                        | 'STORY_NOT_FOUND'
+                        | 'STORY_PROJECTION_BUSY'
+                        | 'STREAM_CAPACITY'
+                        | 'STREAM_CURSOR_EXPIRED'
+                        | 'SUBSCRIPTION_IN_USE'
+                        | 'SUMMARY_CAPACITY_BOUND'
+                        | 'SUMMARY_NOT_FOUND'
+                        | 'SUMMARY_SOURCES_CHANGED'
+                        | 'SUMMARY_UNAVAILABLE'
+                        | 'TARIFF_OVERLAP'
+                        | 'TARIFF_UNAVAILABLE'
+                        | 'TOKEN_INVALID'
+                        | 'TRANSIT_UNAVAILABLE'
+                        | 'TRANSLATION_ARTICLE_NOT_FOUND'
+                        | 'UNKNOWN_FEATURE_FLAG'
+                        | 'UNSUPPORTED_CURRENCY'
+                        | 'UNSUPPORTED_MEDIA_TYPE'
+                        | 'UPSTREAM_UNAVAILABLE'
+                        | 'VALIDATION_ERROR'
+                        | 'VERSION_CONFLICT'
+                        | 'WINDOW_UNAVAILABLE'
+                        | 'AUTH_REQUIRED'
+                        | 'ADMIN_MODE_OFF'
+                        | 'ONBOARDING_CONFLICT'
+                        | 'ONBOARDING_FINISHED'
+                        | 'PREFERENCES_REQUIRED'
+                        | 'ENERGY_SETTINGS_INCOMPLETE'
+                        | 'ADDRESS_NOT_FOUND'
+                        | 'ADDRESS_AMBIGUOUS';
+                      message: string;
+                    };
+                    /** @enum {string} */
+                    status: 'error' | 'unavailable';
+                  };
+              electricity:
+                | {
+                    data: {
+                      prices: {
+                        breakdown: {
+                          balancing: number;
+                          energy: number;
+                          excise: number;
+                          network: number;
+                          renewable: number;
+                          sellerMargin: number;
+                          supplySecurity: number;
+                          vat: number;
+                        };
+                        finalCentsKwh: number;
+                        /** Format: date-time */
+                        from: string;
+                        /** @enum {string} */
+                        networkBand: 'day' | 'night' | 'peak' | 'weekend-peak';
+                        /** @enum {string} */
+                        networkPeriod: 'day' | 'night';
+                        price: number;
+                        priceCentsKwh: number;
+                        priceCentsKwhWithVat: number;
+                        priceEurMwh: number;
+                        spotCentsKwh: number;
+                        /** Format: date-time */
+                        to: string;
+                      }[];
+                      stale: boolean;
+                      summary: {
+                        available: boolean;
+                        cheapestWindow: {
+                          avgBreakdown: {
+                            balancing: number;
+                            energy: number;
+                            excise: number;
+                            network: number;
+                            renewable: number;
+                            sellerMargin: number;
+                            supplySecurity: number;
+                            vat: number;
+                          };
+                          avgFinalCentsKwh: number;
+                          avgPrice: number;
+                          avgPriceCentsKwh: number;
+                          avgPriceCentsKwhWithVat: number;
+                          avgPriceEurMwh: number;
+                          /** Format: date-time */
+                          from: string;
+                          hours: number;
+                          /** Format: date-time */
+                          to: string;
+                        } | null;
+                        comparison: {
+                          last30Days: {
+                            averageFinalCentsKwh: number | null;
+                            coveredHours: number;
+                            differencePct: number | null;
+                            expectedHours: number;
+                            level: ('cheap' | 'normal' | 'expensive') | null;
+                          };
+                          today: {
+                            averageFinalCentsKwh: number | null;
+                            coveredHours: number;
+                            differencePct: number | null;
+                            expectedHours: number;
+                            level: ('cheap' | 'normal' | 'expensive') | null;
+                          };
+                        };
+                        current: {
+                          breakdown: {
+                            balancing: number;
+                            energy: number;
+                            excise: number;
+                            network: number;
+                            renewable: number;
+                            sellerMargin: number;
+                            supplySecurity: number;
+                            vat: number;
+                          };
+                          finalCentsKwh: number;
+                          /** Format: date-time */
+                          from: string;
+                          /** @enum {string} */
+                          networkBand: 'day' | 'night' | 'peak' | 'weekend-peak';
+                          /** @enum {string} */
+                          networkPeriod: 'day' | 'night';
+                          price: number;
+                          priceCentsKwh: number;
+                          priceCentsKwhWithVat: number;
+                          priceEurMwh: number;
+                          spotCentsKwh: number;
+                          /** Format: date-time */
+                          to: string;
+                        } | null;
+                        level: ('cheap' | 'normal' | 'expensive') | null;
+                        nextCheaper: {
+                          finalCentsKwh: number;
+                          /** Format: date-time */
+                          from: string;
+                          minutesUntil: number;
+                          /** Format: date-time */
+                          to: string;
+                        } | null;
+                        /** Format: date-time */
+                        now: string;
+                        package: {
+                          displayName: string;
+                          operator: string;
+                          operatorName: string;
+                          package: string;
+                          packageName: string;
+                        };
+                        reason: string | null;
+                        stale: boolean;
+                        tomorrow: {
+                          averageFinalCentsKwh: number | null;
+                          changePct: number | null;
+                          /** Format: date-time */
+                          expectedAt: string;
+                          minutesUntilExpected: number;
+                          published: boolean;
+                          text: {
+                            en: string;
+                            et: string;
+                          };
+                        };
+                        /** Format: date-time */
+                        updatedAt: string;
+                        warnings: string[];
+                      };
+                      /** Format: date-time */
+                      updatedAt: string;
+                    };
+                    /** @enum {string} */
+                    status: 'ok' | 'stale';
+                  }
+                | {
+                    error: {
+                      /** @enum {string} */
+                      code:
+                        | 'ACCOUNT_DISABLED'
+                        | 'ACTION_NOT_FOUND'
+                        | 'AGENT_UPDATE_REQUIRED'
+                        | 'ALERT_LIMIT'
+                        | 'ANALYTICS_BATCH_CONFLICT'
+                        | 'ANALYTICS_CAPACITY_BOUND'
+                        | 'ANALYTICS_SCENE_INVALID'
+                        | 'ANALYTICS_TIME_INVALID'
+                        | 'ARTICLE_NOT_FOUND'
+                        | 'AUTOMATION_BUSY'
+                        | 'AUTOMATION_DEADLINE_RANGE'
+                        | 'AUTOMATION_ENTITY_IN_USE'
+                        | 'AUTOMATION_LIMIT'
+                        | 'AUTOMATION_NOT_FOUND'
+                        | 'AUTOMATION_OVERRIDE_EXPIRY'
+                        | 'AUTOMATION_RUNTIME_LIMIT'
+                        | 'AUTOMATION_SENSOR_INVALID'
+                        | 'AUTOMATION_TARGET_IMMUTABLE'
+                        | 'BASEMAP_UNAVAILABLE'
+                        | 'BODY_TOO_LARGE'
+                        | 'BRIEFING_SOURCES_CHANGED'
+                        | 'BROADCAST_NOT_FOUND'
+                        | 'BROADCAST_TARGET_INVALID'
+                        | 'CALENDAR_ALL_DAY_INVALID'
+                        | 'CALENDAR_AUTH_RATE_LIMITED'
+                        | 'CALENDAR_AUTH_REQUIRED'
+                        | 'CALENDAR_BUSY'
+                        | 'CALENDAR_CREATION_DISABLED'
+                        | 'CALENDAR_LIMIT'
+                        | 'CALENDAR_NOT_FOUND'
+                        | 'CALENDAR_OAUTH_STATE_INVALID'
+                        | 'CALENDAR_PROVIDER_INVALID'
+                        | 'CALENDAR_PROVIDER_NOT_CONFIGURED'
+                        | 'CALENDAR_PROVIDER_UNAVAILABLE'
+                        | 'CALENDAR_READ_ONLY'
+                        | 'CALENDAR_SOURCE_INVALID'
+                        | 'CALENDAR_TIMEZONE_UNSUPPORTED'
+                        | 'CALENDAR_TOO_COMPLEX'
+                        | 'CALENDAR_TOO_LARGE'
+                        | 'CITY_NOT_FOUND'
+                        | 'CLASSIFIER_BUSY'
+                        | 'CLASSIFIER_STATUS_UNAVAILABLE'
+                        | 'CONFLICT'
+                        | 'CONSENT_ALREADY_ACTIVE'
+                        | 'CONSUMPTION_REQUIRED'
+                        | 'COUNTRY_NOT_FOUND'
+                        | 'COVERAGE_CAPACITY_BOUND'
+                        | 'COVERAGE_NOT_FOUND'
+                        | 'COVERAGE_SOURCES_CHANGED'
+                        | 'COVERAGE_UNAVAILABLE'
+                        | 'CURSOR_EXPIRED'
+                        | 'DATA_QUALITY_REJECTED'
+                        | 'DATABASE_UNAVAILABLE'
+                        | 'DEVICE_ALREADY_PAIRED'
+                        | 'DEVICE_AUTH_REQUIRED'
+                        | 'DEVICE_EXISTS'
+                        | 'DEVICE_HOUSEHOLD_REQUIRED'
+                        | 'DEVICE_NOT_FOUND'
+                        | 'DEVICE_OFFLINE'
+                        | 'DEVICE_SCOPE_FORBIDDEN'
+                        | 'DEVICE_TOKEN_INVALID'
+                        | 'DEVICE_UNPAIRED'
+                        | 'DIAGNOSTIC_CONSENT_EXPIRED'
+                        | 'DIAGNOSTIC_CONSENT_REQUIRED'
+                        | 'DIAGNOSTIC_CONSENT_USED'
+                        | 'DISK_LOW'
+                        | 'DRAINING'
+                        | 'DUPLICATE_SYMBOL'
+                        | 'EMAIL_BOUNCE_CONFLICT'
+                        | 'EMAIL_BOUNCE_UNAUTHORIZED'
+                        | 'EMAIL_BOUNCES_NOT_CONFIGURED'
+                        | 'EMAIL_IN_USE'
+                        | 'EMAIL_LINK_INVALID'
+                        | 'EMAIL_NOT_CONFIGURED'
+                        | 'EMAIL_VERIFICATION_REQUIRED'
+                        | 'ENCRYPTION_NOT_CONFIGURED'
+                        | 'EVENT_ID_CONFLICT'
+                        | 'EVENT_NOT_FOUND'
+                        | 'EVENT_TIME_INVALID'
+                        | 'EXPERIMENT_CONFLICT'
+                        | 'EXPERIMENT_NOT_FOUND'
+                        | 'EXPIRY_OUT_OF_RANGE'
+                        | 'EXPOSURE_REQUIRED'
+                        | 'FEATURE_DISABLED'
+                        | 'FEATURE_REMOVED'
+                        | 'FEATURE_FLAG_CONFLICT'
+                        | 'FEATURE_FLAG_NOT_FOUND'
+                        | 'FEATURE_FLAGS_UNAVAILABLE'
+                        | 'FEED_CHANGED'
+                        | 'FEED_REFRESH_FAILED'
+                        | 'FEEDBACK_CONTEXT_INVALID'
+                        | 'FEEDBACK_IDEMPOTENCY_CONFLICT'
+                        | 'FEEDBACK_ITEM_NOT_FOUND'
+                        | 'FEEDBACK_LABEL_UNSUPPORTED'
+                        | 'FEEDBACK_NOT_FOUND'
+                        | 'FILTER_LIMIT'
+                        | 'FIXED_PRICE_REQUIRED'
+                        | 'FLAG_CONTEXT_FORBIDDEN'
+                        | 'FLAG_CONTEXT_MISMATCH'
+                        | 'FLAG_TARGET_NOT_FOUND'
+                        | 'FORBIDDEN'
+                        | 'FORECAST_SERVICE_UNAVAILABLE'
+                        | 'FRAME_NOT_FOUND'
+                        | 'FX_UNAVAILABLE'
+                        | 'HISTORY_UNAVAILABLE'
+                        | 'HOLDING_NOT_FOUND'
+                        | 'HOME_ACTION_EXPIRED'
+                        | 'HOME_ACTION_NOT_FOUND'
+                        | 'HOME_ACTION_PENDING'
+                        | 'HOME_AUTH_REJECTED'
+                        | 'HOME_CLAIM_EXPIRED'
+                        | 'HOME_CONNECT_BUSY'
+                        | 'HOME_CONTROL_BUSY'
+                        | 'HOME_CONTROL_UNSUPPORTED'
+                        | 'HOME_DEVICE_REQUIRED'
+                        | 'HOME_ENTITY_INVALID'
+                        | 'HOME_FAILSAFE_REQUIRED'
+                        | 'HOME_HTTPS_REQUIRED'
+                        | 'HOME_INTEGRATION_NOT_FOUND'
+                        | 'HOME_LAN_URL_REQUIRED'
+                        | 'HOME_PROVIDER_UNAVAILABLE'
+                        | 'HOME_PUBLIC_URL_REQUIRED'
+                        | 'HOME_RESULT_INVALID'
+                        | 'HOME_STATE_UNAVAILABLE'
+                        | 'HOME_STATE_UNCONFIRMED'
+                        | 'HOME_TEMPERATURE_RANGE'
+                        | 'HOME_TEMPERATURE_UNSUPPORTED'
+                        | 'HOME_TOKEN_REQUIRED'
+                        | 'HOME_TRANSPORT_INVALID'
+                        | 'HOME_URL_INVALID'
+                        | 'HOUSEHOLD_CONTENT_NOT_FOUND'
+                        | 'HOUSEHOLD_LIMIT'
+                        | 'HOUSEHOLD_MEMBER_NOT_FOUND'
+                        | 'HOUSEHOLD_MEMBER_REQUIRED'
+                        | 'HOUSEHOLD_NOT_FOUND'
+                        | 'HOUSEHOLD_OWNER_REQUIRED'
+                        | 'HOUSEHOLD_TRANSFER_REQUIRED'
+                        | 'IDEMPOTENCY_CONFLICT'
+                        | 'IMAGE_INVALID'
+                        | 'IMAGE_LINK_INVALID'
+                        | 'IMAGE_NOT_SHARED'
+                        | 'IMAGE_STORAGE_LIMIT'
+                        | 'INSTRUMENT_NOT_FOUND'
+                        | 'INTEGRATION_SECRET_UNAVAILABLE'
+                        | 'INTERNAL_ERROR'
+                        | 'INVALID_CALENDAR_URL'
+                        | 'INVALID_CITY'
+                        | 'INVALID_CREDENTIALS'
+                        | 'INVALID_CURSOR'
+                        | 'INVALID_DATE'
+                        | 'INVALID_FILTER'
+                        | 'INVALID_INSTRUMENT'
+                        | 'INVALID_INTERVAL'
+                        | 'INVALID_JSON'
+                        | 'INVALID_NETWORK_FUSE'
+                        | 'INVALID_NETWORK_PACKAGE'
+                        | 'INVALID_PERIOD'
+                        | 'INVALID_PREFERENCES'
+                        | 'INVALID_RELEASE'
+                        | 'INVALID_SOURCE'
+                        | 'INVALID_TARIFF'
+                        | 'INVALID_TILE'
+                        | 'INVALID_TIME_RANGE'
+                        | 'INVALID_UNIT'
+                        | 'INVALID_VERSION'
+                        | 'INVITE_EXPIRED'
+                        | 'INVITE_NOT_FOUND'
+                        | 'INVITE_PENDING'
+                        | 'INVITE_RATE_LIMITED'
+                        | 'JOB_LEASE_LOST'
+                        | 'JOB_MANUAL_FORBIDDEN'
+                        | 'LAST_ADMIN_REQUIRED'
+                        | 'LAYER_NOT_FOUND'
+                        | 'LINK_NOT_FOUND'
+                        | 'LOG_REQUEST_EXPIRED'
+                        | 'LOG_REQUEST_NOT_FOUND'
+                        | 'LOG_RESULT_CONFLICT'
+                        | 'MARKET_DEFERRED'
+                        | 'MARKET_DISPLAY_LICENSE_REQUIRED'
+                        | 'MARKET_KEY_REQUIRED'
+                        | 'MARKET_MAPPING_UNAVAILABLE'
+                        | 'MARKET_PROVIDER_DISABLED'
+                        | 'MARKET_PROVIDER_UNAVAILABLE'
+                        | 'MARKET_SYMBOL_NOT_LICENSED'
+                        | 'MEDIA_NOT_FOUND'
+                        | 'METRICS_FORBIDDEN'
+                        | 'NARRATION_NOT_FOUND'
+                        | 'NARRATION_REFRESH_FAILED'
+                        | 'NARRATION_UNAVAILABLE'
+                        | 'NOT_CONFIGURED'
+                        | 'NOT_FOUND'
+                        | 'NOTIFICATION_NOT_FOUND'
+                        | 'OFFICIAL_SOURCES_UNAVAILABLE'
+                        | 'ORIGIN_FORBIDDEN'
+                        | 'ORIGIN_REQUIRED'
+                        | 'OWNERSHIP_CHANGED'
+                        | 'PAIRING_CODE_INVALID'
+                        | 'PARCEL_CARRIER_INVALID'
+                        | 'PARCEL_EXISTS'
+                        | 'PARCEL_LIMIT'
+                        | 'PARCEL_NOT_FOUND'
+                        | 'PASSWORD_INCORRECT'
+                        | 'PRICE_HISTORY_UNAVAILABLE'
+                        | 'PUSH_DISABLED'
+                        | 'PUSH_SUBSCRIPTION_LIMIT'
+                        | 'QUALITY_ALERT_NOT_FOUND'
+                        | 'QUALITY_CAPACITY_BOUND'
+                        | 'RADAR_RATE_LIMIT'
+                        | 'RADAR_UNAVAILABLE'
+                        | 'RANGE_NOT_SATISFIABLE'
+                        | 'RATE_LIMITED'
+                        | 'READ_ONLY_SETTINGS'
+                        | 'RELEASE_CONFLICT'
+                        | 'RELEASE_MISMATCH'
+                        | 'RELEASE_NOT_FOUND'
+                        | 'RESPONSE_SCHEMA_ERROR'
+                        | 'RULE_LIMIT'
+                        | 'RULE_NOT_FOUND'
+                        | 'SCENE_INVALID'
+                        | 'SELF_DISABLE_FORBIDDEN'
+                        | 'SERIAL_MISMATCH'
+                        | 'SERVICE_STARTING'
+                        | 'SESSION_EXPIRED'
+                        | 'STOP_NOT_FOUND'
+                        | 'STORY_NOT_FOUND'
+                        | 'STORY_PROJECTION_BUSY'
+                        | 'STREAM_CAPACITY'
+                        | 'STREAM_CURSOR_EXPIRED'
+                        | 'SUBSCRIPTION_IN_USE'
+                        | 'SUMMARY_CAPACITY_BOUND'
+                        | 'SUMMARY_NOT_FOUND'
+                        | 'SUMMARY_SOURCES_CHANGED'
+                        | 'SUMMARY_UNAVAILABLE'
+                        | 'TARIFF_OVERLAP'
+                        | 'TARIFF_UNAVAILABLE'
+                        | 'TOKEN_INVALID'
+                        | 'TRANSIT_UNAVAILABLE'
+                        | 'TRANSLATION_ARTICLE_NOT_FOUND'
+                        | 'UNKNOWN_FEATURE_FLAG'
+                        | 'UNSUPPORTED_CURRENCY'
+                        | 'UNSUPPORTED_MEDIA_TYPE'
+                        | 'UPSTREAM_UNAVAILABLE'
+                        | 'VALIDATION_ERROR'
+                        | 'VERSION_CONFLICT'
+                        | 'WINDOW_UNAVAILABLE'
+                        | 'AUTH_REQUIRED'
+                        | 'ADMIN_MODE_OFF'
+                        | 'ONBOARDING_CONFLICT'
+                        | 'ONBOARDING_FINISHED'
+                        | 'PREFERENCES_REQUIRED'
+                        | 'ENERGY_SETTINGS_INCOMPLETE'
+                        | 'ADDRESS_NOT_FOUND'
+                        | 'ADDRESS_AMBIGUOUS';
+                      message: string;
+                    };
+                    /** @enum {string} */
+                    status: 'error' | 'unavailable';
+                  };
+              header:
+                | {
+                    data: {
+                      city: {
+                        id: string;
+                        lat: number;
+                        lon: number;
+                        name: string;
+                      };
+                      /** Format: date */
+                      date: string;
+                      displayName: string;
+                      /** @enum {string} */
+                      language: 'et' | 'en';
+                      namedays: string[];
+                    };
+                    /** @enum {string} */
+                    status: 'ok' | 'stale';
+                  }
+                | {
+                    error: {
+                      /** @enum {string} */
+                      code:
+                        | 'ACCOUNT_DISABLED'
+                        | 'ACTION_NOT_FOUND'
+                        | 'AGENT_UPDATE_REQUIRED'
+                        | 'ALERT_LIMIT'
+                        | 'ANALYTICS_BATCH_CONFLICT'
+                        | 'ANALYTICS_CAPACITY_BOUND'
+                        | 'ANALYTICS_SCENE_INVALID'
+                        | 'ANALYTICS_TIME_INVALID'
+                        | 'ARTICLE_NOT_FOUND'
+                        | 'AUTOMATION_BUSY'
+                        | 'AUTOMATION_DEADLINE_RANGE'
+                        | 'AUTOMATION_ENTITY_IN_USE'
+                        | 'AUTOMATION_LIMIT'
+                        | 'AUTOMATION_NOT_FOUND'
+                        | 'AUTOMATION_OVERRIDE_EXPIRY'
+                        | 'AUTOMATION_RUNTIME_LIMIT'
+                        | 'AUTOMATION_SENSOR_INVALID'
+                        | 'AUTOMATION_TARGET_IMMUTABLE'
+                        | 'BASEMAP_UNAVAILABLE'
+                        | 'BODY_TOO_LARGE'
+                        | 'BRIEFING_SOURCES_CHANGED'
+                        | 'BROADCAST_NOT_FOUND'
+                        | 'BROADCAST_TARGET_INVALID'
+                        | 'CALENDAR_ALL_DAY_INVALID'
+                        | 'CALENDAR_AUTH_RATE_LIMITED'
+                        | 'CALENDAR_AUTH_REQUIRED'
+                        | 'CALENDAR_BUSY'
+                        | 'CALENDAR_CREATION_DISABLED'
+                        | 'CALENDAR_LIMIT'
+                        | 'CALENDAR_NOT_FOUND'
+                        | 'CALENDAR_OAUTH_STATE_INVALID'
+                        | 'CALENDAR_PROVIDER_INVALID'
+                        | 'CALENDAR_PROVIDER_NOT_CONFIGURED'
+                        | 'CALENDAR_PROVIDER_UNAVAILABLE'
+                        | 'CALENDAR_READ_ONLY'
+                        | 'CALENDAR_SOURCE_INVALID'
+                        | 'CALENDAR_TIMEZONE_UNSUPPORTED'
+                        | 'CALENDAR_TOO_COMPLEX'
+                        | 'CALENDAR_TOO_LARGE'
+                        | 'CITY_NOT_FOUND'
+                        | 'CLASSIFIER_BUSY'
+                        | 'CLASSIFIER_STATUS_UNAVAILABLE'
+                        | 'CONFLICT'
+                        | 'CONSENT_ALREADY_ACTIVE'
+                        | 'CONSUMPTION_REQUIRED'
+                        | 'COUNTRY_NOT_FOUND'
+                        | 'COVERAGE_CAPACITY_BOUND'
+                        | 'COVERAGE_NOT_FOUND'
+                        | 'COVERAGE_SOURCES_CHANGED'
+                        | 'COVERAGE_UNAVAILABLE'
+                        | 'CURSOR_EXPIRED'
+                        | 'DATA_QUALITY_REJECTED'
+                        | 'DATABASE_UNAVAILABLE'
+                        | 'DEVICE_ALREADY_PAIRED'
+                        | 'DEVICE_AUTH_REQUIRED'
+                        | 'DEVICE_EXISTS'
+                        | 'DEVICE_HOUSEHOLD_REQUIRED'
+                        | 'DEVICE_NOT_FOUND'
+                        | 'DEVICE_OFFLINE'
+                        | 'DEVICE_SCOPE_FORBIDDEN'
+                        | 'DEVICE_TOKEN_INVALID'
+                        | 'DEVICE_UNPAIRED'
+                        | 'DIAGNOSTIC_CONSENT_EXPIRED'
+                        | 'DIAGNOSTIC_CONSENT_REQUIRED'
+                        | 'DIAGNOSTIC_CONSENT_USED'
+                        | 'DISK_LOW'
+                        | 'DRAINING'
+                        | 'DUPLICATE_SYMBOL'
+                        | 'EMAIL_BOUNCE_CONFLICT'
+                        | 'EMAIL_BOUNCE_UNAUTHORIZED'
+                        | 'EMAIL_BOUNCES_NOT_CONFIGURED'
+                        | 'EMAIL_IN_USE'
+                        | 'EMAIL_LINK_INVALID'
+                        | 'EMAIL_NOT_CONFIGURED'
+                        | 'EMAIL_VERIFICATION_REQUIRED'
+                        | 'ENCRYPTION_NOT_CONFIGURED'
+                        | 'EVENT_ID_CONFLICT'
+                        | 'EVENT_NOT_FOUND'
+                        | 'EVENT_TIME_INVALID'
+                        | 'EXPERIMENT_CONFLICT'
+                        | 'EXPERIMENT_NOT_FOUND'
+                        | 'EXPIRY_OUT_OF_RANGE'
+                        | 'EXPOSURE_REQUIRED'
+                        | 'FEATURE_DISABLED'
+                        | 'FEATURE_REMOVED'
+                        | 'FEATURE_FLAG_CONFLICT'
+                        | 'FEATURE_FLAG_NOT_FOUND'
+                        | 'FEATURE_FLAGS_UNAVAILABLE'
+                        | 'FEED_CHANGED'
+                        | 'FEED_REFRESH_FAILED'
+                        | 'FEEDBACK_CONTEXT_INVALID'
+                        | 'FEEDBACK_IDEMPOTENCY_CONFLICT'
+                        | 'FEEDBACK_ITEM_NOT_FOUND'
+                        | 'FEEDBACK_LABEL_UNSUPPORTED'
+                        | 'FEEDBACK_NOT_FOUND'
+                        | 'FILTER_LIMIT'
+                        | 'FIXED_PRICE_REQUIRED'
+                        | 'FLAG_CONTEXT_FORBIDDEN'
+                        | 'FLAG_CONTEXT_MISMATCH'
+                        | 'FLAG_TARGET_NOT_FOUND'
+                        | 'FORBIDDEN'
+                        | 'FORECAST_SERVICE_UNAVAILABLE'
+                        | 'FRAME_NOT_FOUND'
+                        | 'FX_UNAVAILABLE'
+                        | 'HISTORY_UNAVAILABLE'
+                        | 'HOLDING_NOT_FOUND'
+                        | 'HOME_ACTION_EXPIRED'
+                        | 'HOME_ACTION_NOT_FOUND'
+                        | 'HOME_ACTION_PENDING'
+                        | 'HOME_AUTH_REJECTED'
+                        | 'HOME_CLAIM_EXPIRED'
+                        | 'HOME_CONNECT_BUSY'
+                        | 'HOME_CONTROL_BUSY'
+                        | 'HOME_CONTROL_UNSUPPORTED'
+                        | 'HOME_DEVICE_REQUIRED'
+                        | 'HOME_ENTITY_INVALID'
+                        | 'HOME_FAILSAFE_REQUIRED'
+                        | 'HOME_HTTPS_REQUIRED'
+                        | 'HOME_INTEGRATION_NOT_FOUND'
+                        | 'HOME_LAN_URL_REQUIRED'
+                        | 'HOME_PROVIDER_UNAVAILABLE'
+                        | 'HOME_PUBLIC_URL_REQUIRED'
+                        | 'HOME_RESULT_INVALID'
+                        | 'HOME_STATE_UNAVAILABLE'
+                        | 'HOME_STATE_UNCONFIRMED'
+                        | 'HOME_TEMPERATURE_RANGE'
+                        | 'HOME_TEMPERATURE_UNSUPPORTED'
+                        | 'HOME_TOKEN_REQUIRED'
+                        | 'HOME_TRANSPORT_INVALID'
+                        | 'HOME_URL_INVALID'
+                        | 'HOUSEHOLD_CONTENT_NOT_FOUND'
+                        | 'HOUSEHOLD_LIMIT'
+                        | 'HOUSEHOLD_MEMBER_NOT_FOUND'
+                        | 'HOUSEHOLD_MEMBER_REQUIRED'
+                        | 'HOUSEHOLD_NOT_FOUND'
+                        | 'HOUSEHOLD_OWNER_REQUIRED'
+                        | 'HOUSEHOLD_TRANSFER_REQUIRED'
+                        | 'IDEMPOTENCY_CONFLICT'
+                        | 'IMAGE_INVALID'
+                        | 'IMAGE_LINK_INVALID'
+                        | 'IMAGE_NOT_SHARED'
+                        | 'IMAGE_STORAGE_LIMIT'
+                        | 'INSTRUMENT_NOT_FOUND'
+                        | 'INTEGRATION_SECRET_UNAVAILABLE'
+                        | 'INTERNAL_ERROR'
+                        | 'INVALID_CALENDAR_URL'
+                        | 'INVALID_CITY'
+                        | 'INVALID_CREDENTIALS'
+                        | 'INVALID_CURSOR'
+                        | 'INVALID_DATE'
+                        | 'INVALID_FILTER'
+                        | 'INVALID_INSTRUMENT'
+                        | 'INVALID_INTERVAL'
+                        | 'INVALID_JSON'
+                        | 'INVALID_NETWORK_FUSE'
+                        | 'INVALID_NETWORK_PACKAGE'
+                        | 'INVALID_PERIOD'
+                        | 'INVALID_PREFERENCES'
+                        | 'INVALID_RELEASE'
+                        | 'INVALID_SOURCE'
+                        | 'INVALID_TARIFF'
+                        | 'INVALID_TILE'
+                        | 'INVALID_TIME_RANGE'
+                        | 'INVALID_UNIT'
+                        | 'INVALID_VERSION'
+                        | 'INVITE_EXPIRED'
+                        | 'INVITE_NOT_FOUND'
+                        | 'INVITE_PENDING'
+                        | 'INVITE_RATE_LIMITED'
+                        | 'JOB_LEASE_LOST'
+                        | 'JOB_MANUAL_FORBIDDEN'
+                        | 'LAST_ADMIN_REQUIRED'
+                        | 'LAYER_NOT_FOUND'
+                        | 'LINK_NOT_FOUND'
+                        | 'LOG_REQUEST_EXPIRED'
+                        | 'LOG_REQUEST_NOT_FOUND'
+                        | 'LOG_RESULT_CONFLICT'
+                        | 'MARKET_DEFERRED'
+                        | 'MARKET_DISPLAY_LICENSE_REQUIRED'
+                        | 'MARKET_KEY_REQUIRED'
+                        | 'MARKET_MAPPING_UNAVAILABLE'
+                        | 'MARKET_PROVIDER_DISABLED'
+                        | 'MARKET_PROVIDER_UNAVAILABLE'
+                        | 'MARKET_SYMBOL_NOT_LICENSED'
+                        | 'MEDIA_NOT_FOUND'
+                        | 'METRICS_FORBIDDEN'
+                        | 'NARRATION_NOT_FOUND'
+                        | 'NARRATION_REFRESH_FAILED'
+                        | 'NARRATION_UNAVAILABLE'
+                        | 'NOT_CONFIGURED'
+                        | 'NOT_FOUND'
+                        | 'NOTIFICATION_NOT_FOUND'
+                        | 'OFFICIAL_SOURCES_UNAVAILABLE'
+                        | 'ORIGIN_FORBIDDEN'
+                        | 'ORIGIN_REQUIRED'
+                        | 'OWNERSHIP_CHANGED'
+                        | 'PAIRING_CODE_INVALID'
+                        | 'PARCEL_CARRIER_INVALID'
+                        | 'PARCEL_EXISTS'
+                        | 'PARCEL_LIMIT'
+                        | 'PARCEL_NOT_FOUND'
+                        | 'PASSWORD_INCORRECT'
+                        | 'PRICE_HISTORY_UNAVAILABLE'
+                        | 'PUSH_DISABLED'
+                        | 'PUSH_SUBSCRIPTION_LIMIT'
+                        | 'QUALITY_ALERT_NOT_FOUND'
+                        | 'QUALITY_CAPACITY_BOUND'
+                        | 'RADAR_RATE_LIMIT'
+                        | 'RADAR_UNAVAILABLE'
+                        | 'RANGE_NOT_SATISFIABLE'
+                        | 'RATE_LIMITED'
+                        | 'READ_ONLY_SETTINGS'
+                        | 'RELEASE_CONFLICT'
+                        | 'RELEASE_MISMATCH'
+                        | 'RELEASE_NOT_FOUND'
+                        | 'RESPONSE_SCHEMA_ERROR'
+                        | 'RULE_LIMIT'
+                        | 'RULE_NOT_FOUND'
+                        | 'SCENE_INVALID'
+                        | 'SELF_DISABLE_FORBIDDEN'
+                        | 'SERIAL_MISMATCH'
+                        | 'SERVICE_STARTING'
+                        | 'SESSION_EXPIRED'
+                        | 'STOP_NOT_FOUND'
+                        | 'STORY_NOT_FOUND'
+                        | 'STORY_PROJECTION_BUSY'
+                        | 'STREAM_CAPACITY'
+                        | 'STREAM_CURSOR_EXPIRED'
+                        | 'SUBSCRIPTION_IN_USE'
+                        | 'SUMMARY_CAPACITY_BOUND'
+                        | 'SUMMARY_NOT_FOUND'
+                        | 'SUMMARY_SOURCES_CHANGED'
+                        | 'SUMMARY_UNAVAILABLE'
+                        | 'TARIFF_OVERLAP'
+                        | 'TARIFF_UNAVAILABLE'
+                        | 'TOKEN_INVALID'
+                        | 'TRANSIT_UNAVAILABLE'
+                        | 'TRANSLATION_ARTICLE_NOT_FOUND'
+                        | 'UNKNOWN_FEATURE_FLAG'
+                        | 'UNSUPPORTED_CURRENCY'
+                        | 'UNSUPPORTED_MEDIA_TYPE'
+                        | 'UPSTREAM_UNAVAILABLE'
+                        | 'VALIDATION_ERROR'
+                        | 'VERSION_CONFLICT'
+                        | 'WINDOW_UNAVAILABLE'
+                        | 'AUTH_REQUIRED'
+                        | 'ADMIN_MODE_OFF'
+                        | 'ONBOARDING_CONFLICT'
+                        | 'ONBOARDING_FINISHED'
+                        | 'PREFERENCES_REQUIRED'
+                        | 'ENERGY_SETTINGS_INCOMPLETE'
+                        | 'ADDRESS_NOT_FOUND'
+                        | 'ADDRESS_AMBIGUOUS';
+                      message: string;
+                    };
+                    /** @enum {string} */
+                    status: 'error' | 'unavailable';
+                  };
+              heatmaps:
+                | {
+                    data: {
+                      items: {
+                        attribution: {
+                          license: string;
+                          name: string;
+                          url: string;
+                        }[];
+                        available: boolean;
+                        constituentCount: number;
+                        /** Format: date */
+                        constituentsAsOf: string;
+                        constituentsStale: boolean;
+                        /** Format: date-time */
+                        constituentsUpdatedAt: string;
+                        /** @enum {string} */
+                        currency: 'EUR' | 'USD';
+                        /** @enum {string} */
+                        index: 'sp500' | 'eurostoxx50' | 'omxt';
+                        /** @constant */
+                        marketCapBasis: 'provider-reported-symbol';
+                        marketCapCount: number;
+                        name: string;
+                        pricedCount: number;
+                        reason: string | null;
+                        sectors: {
+                          others: {
+                            changePct: number | null;
+                            count: number;
+                            marketCap: number | null;
+                            pricedCount: number;
+                          } | null;
+                          sector: string;
+                          sectorId: string;
+                          sectorNames: {
+                            en: string;
+                            et: string;
+                          };
+                          symbols: {
+                            changePct: number | null;
+                            currency: string;
+                            delayed: boolean;
+                            isTop100: boolean | null;
+                            live: boolean;
+                            marketCap: number | null;
+                            name: string;
+                            observedAt: string | null;
+                            price: number | null;
+                            symbol: string;
+                          }[];
+                        }[];
+                        /** @enum {string} */
+                        selection: 'all' | 'top100' | 'largest-known-caps';
+                        stale: boolean;
+                        top100Complete: boolean;
+                        /** Format: date-time */
+                        updatedAt: string;
+                      }[];
+                      stale: boolean;
+                      /** Format: date-time */
+                      updatedAt: string;
+                    };
+                    /** @enum {string} */
+                    status: 'ok' | 'stale';
+                  }
+                | {
+                    error: {
+                      /** @enum {string} */
+                      code:
+                        | 'ACCOUNT_DISABLED'
+                        | 'ACTION_NOT_FOUND'
+                        | 'AGENT_UPDATE_REQUIRED'
+                        | 'ALERT_LIMIT'
+                        | 'ANALYTICS_BATCH_CONFLICT'
+                        | 'ANALYTICS_CAPACITY_BOUND'
+                        | 'ANALYTICS_SCENE_INVALID'
+                        | 'ANALYTICS_TIME_INVALID'
+                        | 'ARTICLE_NOT_FOUND'
+                        | 'AUTOMATION_BUSY'
+                        | 'AUTOMATION_DEADLINE_RANGE'
+                        | 'AUTOMATION_ENTITY_IN_USE'
+                        | 'AUTOMATION_LIMIT'
+                        | 'AUTOMATION_NOT_FOUND'
+                        | 'AUTOMATION_OVERRIDE_EXPIRY'
+                        | 'AUTOMATION_RUNTIME_LIMIT'
+                        | 'AUTOMATION_SENSOR_INVALID'
+                        | 'AUTOMATION_TARGET_IMMUTABLE'
+                        | 'BASEMAP_UNAVAILABLE'
+                        | 'BODY_TOO_LARGE'
+                        | 'BRIEFING_SOURCES_CHANGED'
+                        | 'BROADCAST_NOT_FOUND'
+                        | 'BROADCAST_TARGET_INVALID'
+                        | 'CALENDAR_ALL_DAY_INVALID'
+                        | 'CALENDAR_AUTH_RATE_LIMITED'
+                        | 'CALENDAR_AUTH_REQUIRED'
+                        | 'CALENDAR_BUSY'
+                        | 'CALENDAR_CREATION_DISABLED'
+                        | 'CALENDAR_LIMIT'
+                        | 'CALENDAR_NOT_FOUND'
+                        | 'CALENDAR_OAUTH_STATE_INVALID'
+                        | 'CALENDAR_PROVIDER_INVALID'
+                        | 'CALENDAR_PROVIDER_NOT_CONFIGURED'
+                        | 'CALENDAR_PROVIDER_UNAVAILABLE'
+                        | 'CALENDAR_READ_ONLY'
+                        | 'CALENDAR_SOURCE_INVALID'
+                        | 'CALENDAR_TIMEZONE_UNSUPPORTED'
+                        | 'CALENDAR_TOO_COMPLEX'
+                        | 'CALENDAR_TOO_LARGE'
+                        | 'CITY_NOT_FOUND'
+                        | 'CLASSIFIER_BUSY'
+                        | 'CLASSIFIER_STATUS_UNAVAILABLE'
+                        | 'CONFLICT'
+                        | 'CONSENT_ALREADY_ACTIVE'
+                        | 'CONSUMPTION_REQUIRED'
+                        | 'COUNTRY_NOT_FOUND'
+                        | 'COVERAGE_CAPACITY_BOUND'
+                        | 'COVERAGE_NOT_FOUND'
+                        | 'COVERAGE_SOURCES_CHANGED'
+                        | 'COVERAGE_UNAVAILABLE'
+                        | 'CURSOR_EXPIRED'
+                        | 'DATA_QUALITY_REJECTED'
+                        | 'DATABASE_UNAVAILABLE'
+                        | 'DEVICE_ALREADY_PAIRED'
+                        | 'DEVICE_AUTH_REQUIRED'
+                        | 'DEVICE_EXISTS'
+                        | 'DEVICE_HOUSEHOLD_REQUIRED'
+                        | 'DEVICE_NOT_FOUND'
+                        | 'DEVICE_OFFLINE'
+                        | 'DEVICE_SCOPE_FORBIDDEN'
+                        | 'DEVICE_TOKEN_INVALID'
+                        | 'DEVICE_UNPAIRED'
+                        | 'DIAGNOSTIC_CONSENT_EXPIRED'
+                        | 'DIAGNOSTIC_CONSENT_REQUIRED'
+                        | 'DIAGNOSTIC_CONSENT_USED'
+                        | 'DISK_LOW'
+                        | 'DRAINING'
+                        | 'DUPLICATE_SYMBOL'
+                        | 'EMAIL_BOUNCE_CONFLICT'
+                        | 'EMAIL_BOUNCE_UNAUTHORIZED'
+                        | 'EMAIL_BOUNCES_NOT_CONFIGURED'
+                        | 'EMAIL_IN_USE'
+                        | 'EMAIL_LINK_INVALID'
+                        | 'EMAIL_NOT_CONFIGURED'
+                        | 'EMAIL_VERIFICATION_REQUIRED'
+                        | 'ENCRYPTION_NOT_CONFIGURED'
+                        | 'EVENT_ID_CONFLICT'
+                        | 'EVENT_NOT_FOUND'
+                        | 'EVENT_TIME_INVALID'
+                        | 'EXPERIMENT_CONFLICT'
+                        | 'EXPERIMENT_NOT_FOUND'
+                        | 'EXPIRY_OUT_OF_RANGE'
+                        | 'EXPOSURE_REQUIRED'
+                        | 'FEATURE_DISABLED'
+                        | 'FEATURE_REMOVED'
+                        | 'FEATURE_FLAG_CONFLICT'
+                        | 'FEATURE_FLAG_NOT_FOUND'
+                        | 'FEATURE_FLAGS_UNAVAILABLE'
+                        | 'FEED_CHANGED'
+                        | 'FEED_REFRESH_FAILED'
+                        | 'FEEDBACK_CONTEXT_INVALID'
+                        | 'FEEDBACK_IDEMPOTENCY_CONFLICT'
+                        | 'FEEDBACK_ITEM_NOT_FOUND'
+                        | 'FEEDBACK_LABEL_UNSUPPORTED'
+                        | 'FEEDBACK_NOT_FOUND'
+                        | 'FILTER_LIMIT'
+                        | 'FIXED_PRICE_REQUIRED'
+                        | 'FLAG_CONTEXT_FORBIDDEN'
+                        | 'FLAG_CONTEXT_MISMATCH'
+                        | 'FLAG_TARGET_NOT_FOUND'
+                        | 'FORBIDDEN'
+                        | 'FORECAST_SERVICE_UNAVAILABLE'
+                        | 'FRAME_NOT_FOUND'
+                        | 'FX_UNAVAILABLE'
+                        | 'HISTORY_UNAVAILABLE'
+                        | 'HOLDING_NOT_FOUND'
+                        | 'HOME_ACTION_EXPIRED'
+                        | 'HOME_ACTION_NOT_FOUND'
+                        | 'HOME_ACTION_PENDING'
+                        | 'HOME_AUTH_REJECTED'
+                        | 'HOME_CLAIM_EXPIRED'
+                        | 'HOME_CONNECT_BUSY'
+                        | 'HOME_CONTROL_BUSY'
+                        | 'HOME_CONTROL_UNSUPPORTED'
+                        | 'HOME_DEVICE_REQUIRED'
+                        | 'HOME_ENTITY_INVALID'
+                        | 'HOME_FAILSAFE_REQUIRED'
+                        | 'HOME_HTTPS_REQUIRED'
+                        | 'HOME_INTEGRATION_NOT_FOUND'
+                        | 'HOME_LAN_URL_REQUIRED'
+                        | 'HOME_PROVIDER_UNAVAILABLE'
+                        | 'HOME_PUBLIC_URL_REQUIRED'
+                        | 'HOME_RESULT_INVALID'
+                        | 'HOME_STATE_UNAVAILABLE'
+                        | 'HOME_STATE_UNCONFIRMED'
+                        | 'HOME_TEMPERATURE_RANGE'
+                        | 'HOME_TEMPERATURE_UNSUPPORTED'
+                        | 'HOME_TOKEN_REQUIRED'
+                        | 'HOME_TRANSPORT_INVALID'
+                        | 'HOME_URL_INVALID'
+                        | 'HOUSEHOLD_CONTENT_NOT_FOUND'
+                        | 'HOUSEHOLD_LIMIT'
+                        | 'HOUSEHOLD_MEMBER_NOT_FOUND'
+                        | 'HOUSEHOLD_MEMBER_REQUIRED'
+                        | 'HOUSEHOLD_NOT_FOUND'
+                        | 'HOUSEHOLD_OWNER_REQUIRED'
+                        | 'HOUSEHOLD_TRANSFER_REQUIRED'
+                        | 'IDEMPOTENCY_CONFLICT'
+                        | 'IMAGE_INVALID'
+                        | 'IMAGE_LINK_INVALID'
+                        | 'IMAGE_NOT_SHARED'
+                        | 'IMAGE_STORAGE_LIMIT'
+                        | 'INSTRUMENT_NOT_FOUND'
+                        | 'INTEGRATION_SECRET_UNAVAILABLE'
+                        | 'INTERNAL_ERROR'
+                        | 'INVALID_CALENDAR_URL'
+                        | 'INVALID_CITY'
+                        | 'INVALID_CREDENTIALS'
+                        | 'INVALID_CURSOR'
+                        | 'INVALID_DATE'
+                        | 'INVALID_FILTER'
+                        | 'INVALID_INSTRUMENT'
+                        | 'INVALID_INTERVAL'
+                        | 'INVALID_JSON'
+                        | 'INVALID_NETWORK_FUSE'
+                        | 'INVALID_NETWORK_PACKAGE'
+                        | 'INVALID_PERIOD'
+                        | 'INVALID_PREFERENCES'
+                        | 'INVALID_RELEASE'
+                        | 'INVALID_SOURCE'
+                        | 'INVALID_TARIFF'
+                        | 'INVALID_TILE'
+                        | 'INVALID_TIME_RANGE'
+                        | 'INVALID_UNIT'
+                        | 'INVALID_VERSION'
+                        | 'INVITE_EXPIRED'
+                        | 'INVITE_NOT_FOUND'
+                        | 'INVITE_PENDING'
+                        | 'INVITE_RATE_LIMITED'
+                        | 'JOB_LEASE_LOST'
+                        | 'JOB_MANUAL_FORBIDDEN'
+                        | 'LAST_ADMIN_REQUIRED'
+                        | 'LAYER_NOT_FOUND'
+                        | 'LINK_NOT_FOUND'
+                        | 'LOG_REQUEST_EXPIRED'
+                        | 'LOG_REQUEST_NOT_FOUND'
+                        | 'LOG_RESULT_CONFLICT'
+                        | 'MARKET_DEFERRED'
+                        | 'MARKET_DISPLAY_LICENSE_REQUIRED'
+                        | 'MARKET_KEY_REQUIRED'
+                        | 'MARKET_MAPPING_UNAVAILABLE'
+                        | 'MARKET_PROVIDER_DISABLED'
+                        | 'MARKET_PROVIDER_UNAVAILABLE'
+                        | 'MARKET_SYMBOL_NOT_LICENSED'
+                        | 'MEDIA_NOT_FOUND'
+                        | 'METRICS_FORBIDDEN'
+                        | 'NARRATION_NOT_FOUND'
+                        | 'NARRATION_REFRESH_FAILED'
+                        | 'NARRATION_UNAVAILABLE'
+                        | 'NOT_CONFIGURED'
+                        | 'NOT_FOUND'
+                        | 'NOTIFICATION_NOT_FOUND'
+                        | 'OFFICIAL_SOURCES_UNAVAILABLE'
+                        | 'ORIGIN_FORBIDDEN'
+                        | 'ORIGIN_REQUIRED'
+                        | 'OWNERSHIP_CHANGED'
+                        | 'PAIRING_CODE_INVALID'
+                        | 'PARCEL_CARRIER_INVALID'
+                        | 'PARCEL_EXISTS'
+                        | 'PARCEL_LIMIT'
+                        | 'PARCEL_NOT_FOUND'
+                        | 'PASSWORD_INCORRECT'
+                        | 'PRICE_HISTORY_UNAVAILABLE'
+                        | 'PUSH_DISABLED'
+                        | 'PUSH_SUBSCRIPTION_LIMIT'
+                        | 'QUALITY_ALERT_NOT_FOUND'
+                        | 'QUALITY_CAPACITY_BOUND'
+                        | 'RADAR_RATE_LIMIT'
+                        | 'RADAR_UNAVAILABLE'
+                        | 'RANGE_NOT_SATISFIABLE'
+                        | 'RATE_LIMITED'
+                        | 'READ_ONLY_SETTINGS'
+                        | 'RELEASE_CONFLICT'
+                        | 'RELEASE_MISMATCH'
+                        | 'RELEASE_NOT_FOUND'
+                        | 'RESPONSE_SCHEMA_ERROR'
+                        | 'RULE_LIMIT'
+                        | 'RULE_NOT_FOUND'
+                        | 'SCENE_INVALID'
+                        | 'SELF_DISABLE_FORBIDDEN'
+                        | 'SERIAL_MISMATCH'
+                        | 'SERVICE_STARTING'
+                        | 'SESSION_EXPIRED'
+                        | 'STOP_NOT_FOUND'
+                        | 'STORY_NOT_FOUND'
+                        | 'STORY_PROJECTION_BUSY'
+                        | 'STREAM_CAPACITY'
+                        | 'STREAM_CURSOR_EXPIRED'
+                        | 'SUBSCRIPTION_IN_USE'
+                        | 'SUMMARY_CAPACITY_BOUND'
+                        | 'SUMMARY_NOT_FOUND'
+                        | 'SUMMARY_SOURCES_CHANGED'
+                        | 'SUMMARY_UNAVAILABLE'
+                        | 'TARIFF_OVERLAP'
+                        | 'TARIFF_UNAVAILABLE'
+                        | 'TOKEN_INVALID'
+                        | 'TRANSIT_UNAVAILABLE'
+                        | 'TRANSLATION_ARTICLE_NOT_FOUND'
+                        | 'UNKNOWN_FEATURE_FLAG'
+                        | 'UNSUPPORTED_CURRENCY'
+                        | 'UNSUPPORTED_MEDIA_TYPE'
+                        | 'UPSTREAM_UNAVAILABLE'
+                        | 'VALIDATION_ERROR'
+                        | 'VERSION_CONFLICT'
+                        | 'WINDOW_UNAVAILABLE'
+                        | 'AUTH_REQUIRED'
+                        | 'ADMIN_MODE_OFF'
+                        | 'ONBOARDING_CONFLICT'
+                        | 'ONBOARDING_FINISHED'
+                        | 'PREFERENCES_REQUIRED'
+                        | 'ENERGY_SETTINGS_INCOMPLETE'
+                        | 'ADDRESS_NOT_FOUND'
+                        | 'ADDRESS_AMBIGUOUS';
+                      message: string;
+                    };
+                    /** @enum {string} */
+                    status: 'error' | 'unavailable';
+                  };
+              map:
+                | {
+                    data: {
+                      events: {
+                        category: string;
+                        countries: {
+                          confidence: number;
+                          iso2: string;
+                        }[];
+                        id: string;
+                        importance: number;
+                        isBreaking: boolean;
+                        location: {
+                          lat: number;
+                          lon: number;
+                          name: string;
+                        };
+                        outletCount: number;
+                        /** Format: date-time */
+                        startedAt: string;
+                        title: string;
+                        /** Format: date-time */
+                        updatedAt: string;
+                      }[];
+                      stale: boolean;
+                      /** Format: date-time */
+                      updatedAt: string;
+                    };
+                    /** @enum {string} */
+                    status: 'ok' | 'stale';
+                  }
+                | {
+                    error: {
+                      /** @enum {string} */
+                      code:
+                        | 'ACCOUNT_DISABLED'
+                        | 'ACTION_NOT_FOUND'
+                        | 'AGENT_UPDATE_REQUIRED'
+                        | 'ALERT_LIMIT'
+                        | 'ANALYTICS_BATCH_CONFLICT'
+                        | 'ANALYTICS_CAPACITY_BOUND'
+                        | 'ANALYTICS_SCENE_INVALID'
+                        | 'ANALYTICS_TIME_INVALID'
+                        | 'ARTICLE_NOT_FOUND'
+                        | 'AUTOMATION_BUSY'
+                        | 'AUTOMATION_DEADLINE_RANGE'
+                        | 'AUTOMATION_ENTITY_IN_USE'
+                        | 'AUTOMATION_LIMIT'
+                        | 'AUTOMATION_NOT_FOUND'
+                        | 'AUTOMATION_OVERRIDE_EXPIRY'
+                        | 'AUTOMATION_RUNTIME_LIMIT'
+                        | 'AUTOMATION_SENSOR_INVALID'
+                        | 'AUTOMATION_TARGET_IMMUTABLE'
+                        | 'BASEMAP_UNAVAILABLE'
+                        | 'BODY_TOO_LARGE'
+                        | 'BRIEFING_SOURCES_CHANGED'
+                        | 'BROADCAST_NOT_FOUND'
+                        | 'BROADCAST_TARGET_INVALID'
+                        | 'CALENDAR_ALL_DAY_INVALID'
+                        | 'CALENDAR_AUTH_RATE_LIMITED'
+                        | 'CALENDAR_AUTH_REQUIRED'
+                        | 'CALENDAR_BUSY'
+                        | 'CALENDAR_CREATION_DISABLED'
+                        | 'CALENDAR_LIMIT'
+                        | 'CALENDAR_NOT_FOUND'
+                        | 'CALENDAR_OAUTH_STATE_INVALID'
+                        | 'CALENDAR_PROVIDER_INVALID'
+                        | 'CALENDAR_PROVIDER_NOT_CONFIGURED'
+                        | 'CALENDAR_PROVIDER_UNAVAILABLE'
+                        | 'CALENDAR_READ_ONLY'
+                        | 'CALENDAR_SOURCE_INVALID'
+                        | 'CALENDAR_TIMEZONE_UNSUPPORTED'
+                        | 'CALENDAR_TOO_COMPLEX'
+                        | 'CALENDAR_TOO_LARGE'
+                        | 'CITY_NOT_FOUND'
+                        | 'CLASSIFIER_BUSY'
+                        | 'CLASSIFIER_STATUS_UNAVAILABLE'
+                        | 'CONFLICT'
+                        | 'CONSENT_ALREADY_ACTIVE'
+                        | 'CONSUMPTION_REQUIRED'
+                        | 'COUNTRY_NOT_FOUND'
+                        | 'COVERAGE_CAPACITY_BOUND'
+                        | 'COVERAGE_NOT_FOUND'
+                        | 'COVERAGE_SOURCES_CHANGED'
+                        | 'COVERAGE_UNAVAILABLE'
+                        | 'CURSOR_EXPIRED'
+                        | 'DATA_QUALITY_REJECTED'
+                        | 'DATABASE_UNAVAILABLE'
+                        | 'DEVICE_ALREADY_PAIRED'
+                        | 'DEVICE_AUTH_REQUIRED'
+                        | 'DEVICE_EXISTS'
+                        | 'DEVICE_HOUSEHOLD_REQUIRED'
+                        | 'DEVICE_NOT_FOUND'
+                        | 'DEVICE_OFFLINE'
+                        | 'DEVICE_SCOPE_FORBIDDEN'
+                        | 'DEVICE_TOKEN_INVALID'
+                        | 'DEVICE_UNPAIRED'
+                        | 'DIAGNOSTIC_CONSENT_EXPIRED'
+                        | 'DIAGNOSTIC_CONSENT_REQUIRED'
+                        | 'DIAGNOSTIC_CONSENT_USED'
+                        | 'DISK_LOW'
+                        | 'DRAINING'
+                        | 'DUPLICATE_SYMBOL'
+                        | 'EMAIL_BOUNCE_CONFLICT'
+                        | 'EMAIL_BOUNCE_UNAUTHORIZED'
+                        | 'EMAIL_BOUNCES_NOT_CONFIGURED'
+                        | 'EMAIL_IN_USE'
+                        | 'EMAIL_LINK_INVALID'
+                        | 'EMAIL_NOT_CONFIGURED'
+                        | 'EMAIL_VERIFICATION_REQUIRED'
+                        | 'ENCRYPTION_NOT_CONFIGURED'
+                        | 'EVENT_ID_CONFLICT'
+                        | 'EVENT_NOT_FOUND'
+                        | 'EVENT_TIME_INVALID'
+                        | 'EXPERIMENT_CONFLICT'
+                        | 'EXPERIMENT_NOT_FOUND'
+                        | 'EXPIRY_OUT_OF_RANGE'
+                        | 'EXPOSURE_REQUIRED'
+                        | 'FEATURE_DISABLED'
+                        | 'FEATURE_REMOVED'
+                        | 'FEATURE_FLAG_CONFLICT'
+                        | 'FEATURE_FLAG_NOT_FOUND'
+                        | 'FEATURE_FLAGS_UNAVAILABLE'
+                        | 'FEED_CHANGED'
+                        | 'FEED_REFRESH_FAILED'
+                        | 'FEEDBACK_CONTEXT_INVALID'
+                        | 'FEEDBACK_IDEMPOTENCY_CONFLICT'
+                        | 'FEEDBACK_ITEM_NOT_FOUND'
+                        | 'FEEDBACK_LABEL_UNSUPPORTED'
+                        | 'FEEDBACK_NOT_FOUND'
+                        | 'FILTER_LIMIT'
+                        | 'FIXED_PRICE_REQUIRED'
+                        | 'FLAG_CONTEXT_FORBIDDEN'
+                        | 'FLAG_CONTEXT_MISMATCH'
+                        | 'FLAG_TARGET_NOT_FOUND'
+                        | 'FORBIDDEN'
+                        | 'FORECAST_SERVICE_UNAVAILABLE'
+                        | 'FRAME_NOT_FOUND'
+                        | 'FX_UNAVAILABLE'
+                        | 'HISTORY_UNAVAILABLE'
+                        | 'HOLDING_NOT_FOUND'
+                        | 'HOME_ACTION_EXPIRED'
+                        | 'HOME_ACTION_NOT_FOUND'
+                        | 'HOME_ACTION_PENDING'
+                        | 'HOME_AUTH_REJECTED'
+                        | 'HOME_CLAIM_EXPIRED'
+                        | 'HOME_CONNECT_BUSY'
+                        | 'HOME_CONTROL_BUSY'
+                        | 'HOME_CONTROL_UNSUPPORTED'
+                        | 'HOME_DEVICE_REQUIRED'
+                        | 'HOME_ENTITY_INVALID'
+                        | 'HOME_FAILSAFE_REQUIRED'
+                        | 'HOME_HTTPS_REQUIRED'
+                        | 'HOME_INTEGRATION_NOT_FOUND'
+                        | 'HOME_LAN_URL_REQUIRED'
+                        | 'HOME_PROVIDER_UNAVAILABLE'
+                        | 'HOME_PUBLIC_URL_REQUIRED'
+                        | 'HOME_RESULT_INVALID'
+                        | 'HOME_STATE_UNAVAILABLE'
+                        | 'HOME_STATE_UNCONFIRMED'
+                        | 'HOME_TEMPERATURE_RANGE'
+                        | 'HOME_TEMPERATURE_UNSUPPORTED'
+                        | 'HOME_TOKEN_REQUIRED'
+                        | 'HOME_TRANSPORT_INVALID'
+                        | 'HOME_URL_INVALID'
+                        | 'HOUSEHOLD_CONTENT_NOT_FOUND'
+                        | 'HOUSEHOLD_LIMIT'
+                        | 'HOUSEHOLD_MEMBER_NOT_FOUND'
+                        | 'HOUSEHOLD_MEMBER_REQUIRED'
+                        | 'HOUSEHOLD_NOT_FOUND'
+                        | 'HOUSEHOLD_OWNER_REQUIRED'
+                        | 'HOUSEHOLD_TRANSFER_REQUIRED'
+                        | 'IDEMPOTENCY_CONFLICT'
+                        | 'IMAGE_INVALID'
+                        | 'IMAGE_LINK_INVALID'
+                        | 'IMAGE_NOT_SHARED'
+                        | 'IMAGE_STORAGE_LIMIT'
+                        | 'INSTRUMENT_NOT_FOUND'
+                        | 'INTEGRATION_SECRET_UNAVAILABLE'
+                        | 'INTERNAL_ERROR'
+                        | 'INVALID_CALENDAR_URL'
+                        | 'INVALID_CITY'
+                        | 'INVALID_CREDENTIALS'
+                        | 'INVALID_CURSOR'
+                        | 'INVALID_DATE'
+                        | 'INVALID_FILTER'
+                        | 'INVALID_INSTRUMENT'
+                        | 'INVALID_INTERVAL'
+                        | 'INVALID_JSON'
+                        | 'INVALID_NETWORK_FUSE'
+                        | 'INVALID_NETWORK_PACKAGE'
+                        | 'INVALID_PERIOD'
+                        | 'INVALID_PREFERENCES'
+                        | 'INVALID_RELEASE'
+                        | 'INVALID_SOURCE'
+                        | 'INVALID_TARIFF'
+                        | 'INVALID_TILE'
+                        | 'INVALID_TIME_RANGE'
+                        | 'INVALID_UNIT'
+                        | 'INVALID_VERSION'
+                        | 'INVITE_EXPIRED'
+                        | 'INVITE_NOT_FOUND'
+                        | 'INVITE_PENDING'
+                        | 'INVITE_RATE_LIMITED'
+                        | 'JOB_LEASE_LOST'
+                        | 'JOB_MANUAL_FORBIDDEN'
+                        | 'LAST_ADMIN_REQUIRED'
+                        | 'LAYER_NOT_FOUND'
+                        | 'LINK_NOT_FOUND'
+                        | 'LOG_REQUEST_EXPIRED'
+                        | 'LOG_REQUEST_NOT_FOUND'
+                        | 'LOG_RESULT_CONFLICT'
+                        | 'MARKET_DEFERRED'
+                        | 'MARKET_DISPLAY_LICENSE_REQUIRED'
+                        | 'MARKET_KEY_REQUIRED'
+                        | 'MARKET_MAPPING_UNAVAILABLE'
+                        | 'MARKET_PROVIDER_DISABLED'
+                        | 'MARKET_PROVIDER_UNAVAILABLE'
+                        | 'MARKET_SYMBOL_NOT_LICENSED'
+                        | 'MEDIA_NOT_FOUND'
+                        | 'METRICS_FORBIDDEN'
+                        | 'NARRATION_NOT_FOUND'
+                        | 'NARRATION_REFRESH_FAILED'
+                        | 'NARRATION_UNAVAILABLE'
+                        | 'NOT_CONFIGURED'
+                        | 'NOT_FOUND'
+                        | 'NOTIFICATION_NOT_FOUND'
+                        | 'OFFICIAL_SOURCES_UNAVAILABLE'
+                        | 'ORIGIN_FORBIDDEN'
+                        | 'ORIGIN_REQUIRED'
+                        | 'OWNERSHIP_CHANGED'
+                        | 'PAIRING_CODE_INVALID'
+                        | 'PARCEL_CARRIER_INVALID'
+                        | 'PARCEL_EXISTS'
+                        | 'PARCEL_LIMIT'
+                        | 'PARCEL_NOT_FOUND'
+                        | 'PASSWORD_INCORRECT'
+                        | 'PRICE_HISTORY_UNAVAILABLE'
+                        | 'PUSH_DISABLED'
+                        | 'PUSH_SUBSCRIPTION_LIMIT'
+                        | 'QUALITY_ALERT_NOT_FOUND'
+                        | 'QUALITY_CAPACITY_BOUND'
+                        | 'RADAR_RATE_LIMIT'
+                        | 'RADAR_UNAVAILABLE'
+                        | 'RANGE_NOT_SATISFIABLE'
+                        | 'RATE_LIMITED'
+                        | 'READ_ONLY_SETTINGS'
+                        | 'RELEASE_CONFLICT'
+                        | 'RELEASE_MISMATCH'
+                        | 'RELEASE_NOT_FOUND'
+                        | 'RESPONSE_SCHEMA_ERROR'
+                        | 'RULE_LIMIT'
+                        | 'RULE_NOT_FOUND'
+                        | 'SCENE_INVALID'
+                        | 'SELF_DISABLE_FORBIDDEN'
+                        | 'SERIAL_MISMATCH'
+                        | 'SERVICE_STARTING'
+                        | 'SESSION_EXPIRED'
+                        | 'STOP_NOT_FOUND'
+                        | 'STORY_NOT_FOUND'
+                        | 'STORY_PROJECTION_BUSY'
+                        | 'STREAM_CAPACITY'
+                        | 'STREAM_CURSOR_EXPIRED'
+                        | 'SUBSCRIPTION_IN_USE'
+                        | 'SUMMARY_CAPACITY_BOUND'
+                        | 'SUMMARY_NOT_FOUND'
+                        | 'SUMMARY_SOURCES_CHANGED'
+                        | 'SUMMARY_UNAVAILABLE'
+                        | 'TARIFF_OVERLAP'
+                        | 'TARIFF_UNAVAILABLE'
+                        | 'TOKEN_INVALID'
+                        | 'TRANSIT_UNAVAILABLE'
+                        | 'TRANSLATION_ARTICLE_NOT_FOUND'
+                        | 'UNKNOWN_FEATURE_FLAG'
+                        | 'UNSUPPORTED_CURRENCY'
+                        | 'UNSUPPORTED_MEDIA_TYPE'
+                        | 'UPSTREAM_UNAVAILABLE'
+                        | 'VALIDATION_ERROR'
+                        | 'VERSION_CONFLICT'
+                        | 'WINDOW_UNAVAILABLE'
+                        | 'AUTH_REQUIRED'
+                        | 'ADMIN_MODE_OFF'
+                        | 'ONBOARDING_CONFLICT'
+                        | 'ONBOARDING_FINISHED'
+                        | 'PREFERENCES_REQUIRED'
+                        | 'ENERGY_SETTINGS_INCOMPLETE'
+                        | 'ADDRESS_NOT_FOUND'
+                        | 'ADDRESS_AMBIGUOUS';
+                      message: string;
+                    };
+                    /** @enum {string} */
+                    status: 'error' | 'unavailable';
+                  };
+              news:
+                | {
+                    data: {
+                      events: {
+                        category: string;
+                        countries: {
+                          confidence: number;
+                          iso2: string;
+                        }[];
+                        id: string;
+                        importance: number;
+                        isBreaking: boolean;
+                        location: {
+                          lat: number;
+                          lon: number;
+                          name: string;
+                        };
+                        outletCount: number;
+                        /** Format: date-time */
+                        startedAt: string;
+                        title: string;
+                        /** Format: date-time */
+                        updatedAt: string;
+                      }[];
+                      headlines: {
+                        /** @enum {string} */
+                        category:
+                          | 'economy'
+                          | 'tech'
+                          | 'science'
+                          | 'health'
+                          | 'crime'
+                          | 'accident'
+                          | 'climate'
+                          | 'culture'
+                          | 'sport'
+                          | 'politics'
+                          | 'elections'
+                          | 'conflict'
+                          | 'muu';
+                        countries: {
+                          confidence: number;
+                          iso2: string;
+                        }[];
+                        id: string;
+                        imageUrl: string | null;
+                        location: {
+                          lat: number;
+                          lon: number;
+                          name: string;
+                        } | null;
+                        mentionedCountries: {
+                          confidence: number;
+                          iso2: string;
+                        }[];
+                        /** @constant */
+                        official?: true;
+                        primaryCountry: string | null;
+                        /** Format: date-time */
+                        publishedAt: string;
+                        publishedAtEstimated: boolean;
+                        /** @enum {string} */
+                        region: 'ee' | 'world';
+                        saved: boolean;
+                        source: string;
+                        sourceName: string;
+                        storyId: string | null;
+                        summary: string;
+                        title: string;
+                        topic: string | null;
+                        /** Format: uri */
+                        url: string;
+                      }[];
+                      lead: {
+                        /** @enum {string} */
+                        category:
+                          | 'economy'
+                          | 'tech'
+                          | 'science'
+                          | 'health'
+                          | 'crime'
+                          | 'accident'
+                          | 'climate'
+                          | 'culture'
+                          | 'sport'
+                          | 'politics'
+                          | 'elections'
+                          | 'conflict'
+                          | 'muu';
+                        countries: {
+                          confidence: number;
+                          iso2: string;
+                        }[];
+                        id: string;
+                        imageUrl: string | null;
+                        location: {
+                          lat: number;
+                          lon: number;
+                          name: string;
+                        } | null;
+                        mentionedCountries: {
+                          confidence: number;
+                          iso2: string;
+                        }[];
+                        /** @constant */
+                        official?: true;
+                        primaryCountry: string | null;
+                        /** Format: date-time */
+                        publishedAt: string;
+                        publishedAtEstimated: boolean;
+                        /** @enum {string} */
+                        region: 'ee' | 'world';
+                        saved: boolean;
+                        source: string;
+                        sourceName: string;
+                        storyId: string | null;
+                        summary: string;
+                        title: string;
+                        topic: string | null;
+                        /** Format: uri */
+                        url: string;
+                      } | null;
+                      stale: boolean;
+                      /** Format: date-time */
+                      updatedAt: string;
+                    };
+                    /** @enum {string} */
+                    status: 'ok' | 'stale';
+                  }
+                | {
+                    error: {
+                      /** @enum {string} */
+                      code:
+                        | 'ACCOUNT_DISABLED'
+                        | 'ACTION_NOT_FOUND'
+                        | 'AGENT_UPDATE_REQUIRED'
+                        | 'ALERT_LIMIT'
+                        | 'ANALYTICS_BATCH_CONFLICT'
+                        | 'ANALYTICS_CAPACITY_BOUND'
+                        | 'ANALYTICS_SCENE_INVALID'
+                        | 'ANALYTICS_TIME_INVALID'
+                        | 'ARTICLE_NOT_FOUND'
+                        | 'AUTOMATION_BUSY'
+                        | 'AUTOMATION_DEADLINE_RANGE'
+                        | 'AUTOMATION_ENTITY_IN_USE'
+                        | 'AUTOMATION_LIMIT'
+                        | 'AUTOMATION_NOT_FOUND'
+                        | 'AUTOMATION_OVERRIDE_EXPIRY'
+                        | 'AUTOMATION_RUNTIME_LIMIT'
+                        | 'AUTOMATION_SENSOR_INVALID'
+                        | 'AUTOMATION_TARGET_IMMUTABLE'
+                        | 'BASEMAP_UNAVAILABLE'
+                        | 'BODY_TOO_LARGE'
+                        | 'BRIEFING_SOURCES_CHANGED'
+                        | 'BROADCAST_NOT_FOUND'
+                        | 'BROADCAST_TARGET_INVALID'
+                        | 'CALENDAR_ALL_DAY_INVALID'
+                        | 'CALENDAR_AUTH_RATE_LIMITED'
+                        | 'CALENDAR_AUTH_REQUIRED'
+                        | 'CALENDAR_BUSY'
+                        | 'CALENDAR_CREATION_DISABLED'
+                        | 'CALENDAR_LIMIT'
+                        | 'CALENDAR_NOT_FOUND'
+                        | 'CALENDAR_OAUTH_STATE_INVALID'
+                        | 'CALENDAR_PROVIDER_INVALID'
+                        | 'CALENDAR_PROVIDER_NOT_CONFIGURED'
+                        | 'CALENDAR_PROVIDER_UNAVAILABLE'
+                        | 'CALENDAR_READ_ONLY'
+                        | 'CALENDAR_SOURCE_INVALID'
+                        | 'CALENDAR_TIMEZONE_UNSUPPORTED'
+                        | 'CALENDAR_TOO_COMPLEX'
+                        | 'CALENDAR_TOO_LARGE'
+                        | 'CITY_NOT_FOUND'
+                        | 'CLASSIFIER_BUSY'
+                        | 'CLASSIFIER_STATUS_UNAVAILABLE'
+                        | 'CONFLICT'
+                        | 'CONSENT_ALREADY_ACTIVE'
+                        | 'CONSUMPTION_REQUIRED'
+                        | 'COUNTRY_NOT_FOUND'
+                        | 'COVERAGE_CAPACITY_BOUND'
+                        | 'COVERAGE_NOT_FOUND'
+                        | 'COVERAGE_SOURCES_CHANGED'
+                        | 'COVERAGE_UNAVAILABLE'
+                        | 'CURSOR_EXPIRED'
+                        | 'DATA_QUALITY_REJECTED'
+                        | 'DATABASE_UNAVAILABLE'
+                        | 'DEVICE_ALREADY_PAIRED'
+                        | 'DEVICE_AUTH_REQUIRED'
+                        | 'DEVICE_EXISTS'
+                        | 'DEVICE_HOUSEHOLD_REQUIRED'
+                        | 'DEVICE_NOT_FOUND'
+                        | 'DEVICE_OFFLINE'
+                        | 'DEVICE_SCOPE_FORBIDDEN'
+                        | 'DEVICE_TOKEN_INVALID'
+                        | 'DEVICE_UNPAIRED'
+                        | 'DIAGNOSTIC_CONSENT_EXPIRED'
+                        | 'DIAGNOSTIC_CONSENT_REQUIRED'
+                        | 'DIAGNOSTIC_CONSENT_USED'
+                        | 'DISK_LOW'
+                        | 'DRAINING'
+                        | 'DUPLICATE_SYMBOL'
+                        | 'EMAIL_BOUNCE_CONFLICT'
+                        | 'EMAIL_BOUNCE_UNAUTHORIZED'
+                        | 'EMAIL_BOUNCES_NOT_CONFIGURED'
+                        | 'EMAIL_IN_USE'
+                        | 'EMAIL_LINK_INVALID'
+                        | 'EMAIL_NOT_CONFIGURED'
+                        | 'EMAIL_VERIFICATION_REQUIRED'
+                        | 'ENCRYPTION_NOT_CONFIGURED'
+                        | 'EVENT_ID_CONFLICT'
+                        | 'EVENT_NOT_FOUND'
+                        | 'EVENT_TIME_INVALID'
+                        | 'EXPERIMENT_CONFLICT'
+                        | 'EXPERIMENT_NOT_FOUND'
+                        | 'EXPIRY_OUT_OF_RANGE'
+                        | 'EXPOSURE_REQUIRED'
+                        | 'FEATURE_DISABLED'
+                        | 'FEATURE_REMOVED'
+                        | 'FEATURE_FLAG_CONFLICT'
+                        | 'FEATURE_FLAG_NOT_FOUND'
+                        | 'FEATURE_FLAGS_UNAVAILABLE'
+                        | 'FEED_CHANGED'
+                        | 'FEED_REFRESH_FAILED'
+                        | 'FEEDBACK_CONTEXT_INVALID'
+                        | 'FEEDBACK_IDEMPOTENCY_CONFLICT'
+                        | 'FEEDBACK_ITEM_NOT_FOUND'
+                        | 'FEEDBACK_LABEL_UNSUPPORTED'
+                        | 'FEEDBACK_NOT_FOUND'
+                        | 'FILTER_LIMIT'
+                        | 'FIXED_PRICE_REQUIRED'
+                        | 'FLAG_CONTEXT_FORBIDDEN'
+                        | 'FLAG_CONTEXT_MISMATCH'
+                        | 'FLAG_TARGET_NOT_FOUND'
+                        | 'FORBIDDEN'
+                        | 'FORECAST_SERVICE_UNAVAILABLE'
+                        | 'FRAME_NOT_FOUND'
+                        | 'FX_UNAVAILABLE'
+                        | 'HISTORY_UNAVAILABLE'
+                        | 'HOLDING_NOT_FOUND'
+                        | 'HOME_ACTION_EXPIRED'
+                        | 'HOME_ACTION_NOT_FOUND'
+                        | 'HOME_ACTION_PENDING'
+                        | 'HOME_AUTH_REJECTED'
+                        | 'HOME_CLAIM_EXPIRED'
+                        | 'HOME_CONNECT_BUSY'
+                        | 'HOME_CONTROL_BUSY'
+                        | 'HOME_CONTROL_UNSUPPORTED'
+                        | 'HOME_DEVICE_REQUIRED'
+                        | 'HOME_ENTITY_INVALID'
+                        | 'HOME_FAILSAFE_REQUIRED'
+                        | 'HOME_HTTPS_REQUIRED'
+                        | 'HOME_INTEGRATION_NOT_FOUND'
+                        | 'HOME_LAN_URL_REQUIRED'
+                        | 'HOME_PROVIDER_UNAVAILABLE'
+                        | 'HOME_PUBLIC_URL_REQUIRED'
+                        | 'HOME_RESULT_INVALID'
+                        | 'HOME_STATE_UNAVAILABLE'
+                        | 'HOME_STATE_UNCONFIRMED'
+                        | 'HOME_TEMPERATURE_RANGE'
+                        | 'HOME_TEMPERATURE_UNSUPPORTED'
+                        | 'HOME_TOKEN_REQUIRED'
+                        | 'HOME_TRANSPORT_INVALID'
+                        | 'HOME_URL_INVALID'
+                        | 'HOUSEHOLD_CONTENT_NOT_FOUND'
+                        | 'HOUSEHOLD_LIMIT'
+                        | 'HOUSEHOLD_MEMBER_NOT_FOUND'
+                        | 'HOUSEHOLD_MEMBER_REQUIRED'
+                        | 'HOUSEHOLD_NOT_FOUND'
+                        | 'HOUSEHOLD_OWNER_REQUIRED'
+                        | 'HOUSEHOLD_TRANSFER_REQUIRED'
+                        | 'IDEMPOTENCY_CONFLICT'
+                        | 'IMAGE_INVALID'
+                        | 'IMAGE_LINK_INVALID'
+                        | 'IMAGE_NOT_SHARED'
+                        | 'IMAGE_STORAGE_LIMIT'
+                        | 'INSTRUMENT_NOT_FOUND'
+                        | 'INTEGRATION_SECRET_UNAVAILABLE'
+                        | 'INTERNAL_ERROR'
+                        | 'INVALID_CALENDAR_URL'
+                        | 'INVALID_CITY'
+                        | 'INVALID_CREDENTIALS'
+                        | 'INVALID_CURSOR'
+                        | 'INVALID_DATE'
+                        | 'INVALID_FILTER'
+                        | 'INVALID_INSTRUMENT'
+                        | 'INVALID_INTERVAL'
+                        | 'INVALID_JSON'
+                        | 'INVALID_NETWORK_FUSE'
+                        | 'INVALID_NETWORK_PACKAGE'
+                        | 'INVALID_PERIOD'
+                        | 'INVALID_PREFERENCES'
+                        | 'INVALID_RELEASE'
+                        | 'INVALID_SOURCE'
+                        | 'INVALID_TARIFF'
+                        | 'INVALID_TILE'
+                        | 'INVALID_TIME_RANGE'
+                        | 'INVALID_UNIT'
+                        | 'INVALID_VERSION'
+                        | 'INVITE_EXPIRED'
+                        | 'INVITE_NOT_FOUND'
+                        | 'INVITE_PENDING'
+                        | 'INVITE_RATE_LIMITED'
+                        | 'JOB_LEASE_LOST'
+                        | 'JOB_MANUAL_FORBIDDEN'
+                        | 'LAST_ADMIN_REQUIRED'
+                        | 'LAYER_NOT_FOUND'
+                        | 'LINK_NOT_FOUND'
+                        | 'LOG_REQUEST_EXPIRED'
+                        | 'LOG_REQUEST_NOT_FOUND'
+                        | 'LOG_RESULT_CONFLICT'
+                        | 'MARKET_DEFERRED'
+                        | 'MARKET_DISPLAY_LICENSE_REQUIRED'
+                        | 'MARKET_KEY_REQUIRED'
+                        | 'MARKET_MAPPING_UNAVAILABLE'
+                        | 'MARKET_PROVIDER_DISABLED'
+                        | 'MARKET_PROVIDER_UNAVAILABLE'
+                        | 'MARKET_SYMBOL_NOT_LICENSED'
+                        | 'MEDIA_NOT_FOUND'
+                        | 'METRICS_FORBIDDEN'
+                        | 'NARRATION_NOT_FOUND'
+                        | 'NARRATION_REFRESH_FAILED'
+                        | 'NARRATION_UNAVAILABLE'
+                        | 'NOT_CONFIGURED'
+                        | 'NOT_FOUND'
+                        | 'NOTIFICATION_NOT_FOUND'
+                        | 'OFFICIAL_SOURCES_UNAVAILABLE'
+                        | 'ORIGIN_FORBIDDEN'
+                        | 'ORIGIN_REQUIRED'
+                        | 'OWNERSHIP_CHANGED'
+                        | 'PAIRING_CODE_INVALID'
+                        | 'PARCEL_CARRIER_INVALID'
+                        | 'PARCEL_EXISTS'
+                        | 'PARCEL_LIMIT'
+                        | 'PARCEL_NOT_FOUND'
+                        | 'PASSWORD_INCORRECT'
+                        | 'PRICE_HISTORY_UNAVAILABLE'
+                        | 'PUSH_DISABLED'
+                        | 'PUSH_SUBSCRIPTION_LIMIT'
+                        | 'QUALITY_ALERT_NOT_FOUND'
+                        | 'QUALITY_CAPACITY_BOUND'
+                        | 'RADAR_RATE_LIMIT'
+                        | 'RADAR_UNAVAILABLE'
+                        | 'RANGE_NOT_SATISFIABLE'
+                        | 'RATE_LIMITED'
+                        | 'READ_ONLY_SETTINGS'
+                        | 'RELEASE_CONFLICT'
+                        | 'RELEASE_MISMATCH'
+                        | 'RELEASE_NOT_FOUND'
+                        | 'RESPONSE_SCHEMA_ERROR'
+                        | 'RULE_LIMIT'
+                        | 'RULE_NOT_FOUND'
+                        | 'SCENE_INVALID'
+                        | 'SELF_DISABLE_FORBIDDEN'
+                        | 'SERIAL_MISMATCH'
+                        | 'SERVICE_STARTING'
+                        | 'SESSION_EXPIRED'
+                        | 'STOP_NOT_FOUND'
+                        | 'STORY_NOT_FOUND'
+                        | 'STORY_PROJECTION_BUSY'
+                        | 'STREAM_CAPACITY'
+                        | 'STREAM_CURSOR_EXPIRED'
+                        | 'SUBSCRIPTION_IN_USE'
+                        | 'SUMMARY_CAPACITY_BOUND'
+                        | 'SUMMARY_NOT_FOUND'
+                        | 'SUMMARY_SOURCES_CHANGED'
+                        | 'SUMMARY_UNAVAILABLE'
+                        | 'TARIFF_OVERLAP'
+                        | 'TARIFF_UNAVAILABLE'
+                        | 'TOKEN_INVALID'
+                        | 'TRANSIT_UNAVAILABLE'
+                        | 'TRANSLATION_ARTICLE_NOT_FOUND'
+                        | 'UNKNOWN_FEATURE_FLAG'
+                        | 'UNSUPPORTED_CURRENCY'
+                        | 'UNSUPPORTED_MEDIA_TYPE'
+                        | 'UPSTREAM_UNAVAILABLE'
+                        | 'VALIDATION_ERROR'
+                        | 'VERSION_CONFLICT'
+                        | 'WINDOW_UNAVAILABLE'
+                        | 'AUTH_REQUIRED'
+                        | 'ADMIN_MODE_OFF'
+                        | 'ONBOARDING_CONFLICT'
+                        | 'ONBOARDING_FINISHED'
+                        | 'PREFERENCES_REQUIRED'
+                        | 'ENERGY_SETTINGS_INCOMPLETE'
+                        | 'ADDRESS_NOT_FOUND'
+                        | 'ADDRESS_AMBIGUOUS';
+                      message: string;
+                    };
+                    /** @enum {string} */
+                    status: 'error' | 'unavailable';
+                  };
+              notifications:
+                | {
+                    data: {
+                      unreadCount: number;
+                    };
+                    /** @enum {string} */
+                    status: 'ok' | 'stale';
+                  }
+                | {
+                    error: {
+                      /** @enum {string} */
+                      code:
+                        | 'ACCOUNT_DISABLED'
+                        | 'ACTION_NOT_FOUND'
+                        | 'AGENT_UPDATE_REQUIRED'
+                        | 'ALERT_LIMIT'
+                        | 'ANALYTICS_BATCH_CONFLICT'
+                        | 'ANALYTICS_CAPACITY_BOUND'
+                        | 'ANALYTICS_SCENE_INVALID'
+                        | 'ANALYTICS_TIME_INVALID'
+                        | 'ARTICLE_NOT_FOUND'
+                        | 'AUTOMATION_BUSY'
+                        | 'AUTOMATION_DEADLINE_RANGE'
+                        | 'AUTOMATION_ENTITY_IN_USE'
+                        | 'AUTOMATION_LIMIT'
+                        | 'AUTOMATION_NOT_FOUND'
+                        | 'AUTOMATION_OVERRIDE_EXPIRY'
+                        | 'AUTOMATION_RUNTIME_LIMIT'
+                        | 'AUTOMATION_SENSOR_INVALID'
+                        | 'AUTOMATION_TARGET_IMMUTABLE'
+                        | 'BASEMAP_UNAVAILABLE'
+                        | 'BODY_TOO_LARGE'
+                        | 'BRIEFING_SOURCES_CHANGED'
+                        | 'BROADCAST_NOT_FOUND'
+                        | 'BROADCAST_TARGET_INVALID'
+                        | 'CALENDAR_ALL_DAY_INVALID'
+                        | 'CALENDAR_AUTH_RATE_LIMITED'
+                        | 'CALENDAR_AUTH_REQUIRED'
+                        | 'CALENDAR_BUSY'
+                        | 'CALENDAR_CREATION_DISABLED'
+                        | 'CALENDAR_LIMIT'
+                        | 'CALENDAR_NOT_FOUND'
+                        | 'CALENDAR_OAUTH_STATE_INVALID'
+                        | 'CALENDAR_PROVIDER_INVALID'
+                        | 'CALENDAR_PROVIDER_NOT_CONFIGURED'
+                        | 'CALENDAR_PROVIDER_UNAVAILABLE'
+                        | 'CALENDAR_READ_ONLY'
+                        | 'CALENDAR_SOURCE_INVALID'
+                        | 'CALENDAR_TIMEZONE_UNSUPPORTED'
+                        | 'CALENDAR_TOO_COMPLEX'
+                        | 'CALENDAR_TOO_LARGE'
+                        | 'CITY_NOT_FOUND'
+                        | 'CLASSIFIER_BUSY'
+                        | 'CLASSIFIER_STATUS_UNAVAILABLE'
+                        | 'CONFLICT'
+                        | 'CONSENT_ALREADY_ACTIVE'
+                        | 'CONSUMPTION_REQUIRED'
+                        | 'COUNTRY_NOT_FOUND'
+                        | 'COVERAGE_CAPACITY_BOUND'
+                        | 'COVERAGE_NOT_FOUND'
+                        | 'COVERAGE_SOURCES_CHANGED'
+                        | 'COVERAGE_UNAVAILABLE'
+                        | 'CURSOR_EXPIRED'
+                        | 'DATA_QUALITY_REJECTED'
+                        | 'DATABASE_UNAVAILABLE'
+                        | 'DEVICE_ALREADY_PAIRED'
+                        | 'DEVICE_AUTH_REQUIRED'
+                        | 'DEVICE_EXISTS'
+                        | 'DEVICE_HOUSEHOLD_REQUIRED'
+                        | 'DEVICE_NOT_FOUND'
+                        | 'DEVICE_OFFLINE'
+                        | 'DEVICE_SCOPE_FORBIDDEN'
+                        | 'DEVICE_TOKEN_INVALID'
+                        | 'DEVICE_UNPAIRED'
+                        | 'DIAGNOSTIC_CONSENT_EXPIRED'
+                        | 'DIAGNOSTIC_CONSENT_REQUIRED'
+                        | 'DIAGNOSTIC_CONSENT_USED'
+                        | 'DISK_LOW'
+                        | 'DRAINING'
+                        | 'DUPLICATE_SYMBOL'
+                        | 'EMAIL_BOUNCE_CONFLICT'
+                        | 'EMAIL_BOUNCE_UNAUTHORIZED'
+                        | 'EMAIL_BOUNCES_NOT_CONFIGURED'
+                        | 'EMAIL_IN_USE'
+                        | 'EMAIL_LINK_INVALID'
+                        | 'EMAIL_NOT_CONFIGURED'
+                        | 'EMAIL_VERIFICATION_REQUIRED'
+                        | 'ENCRYPTION_NOT_CONFIGURED'
+                        | 'EVENT_ID_CONFLICT'
+                        | 'EVENT_NOT_FOUND'
+                        | 'EVENT_TIME_INVALID'
+                        | 'EXPERIMENT_CONFLICT'
+                        | 'EXPERIMENT_NOT_FOUND'
+                        | 'EXPIRY_OUT_OF_RANGE'
+                        | 'EXPOSURE_REQUIRED'
+                        | 'FEATURE_DISABLED'
+                        | 'FEATURE_REMOVED'
+                        | 'FEATURE_FLAG_CONFLICT'
+                        | 'FEATURE_FLAG_NOT_FOUND'
+                        | 'FEATURE_FLAGS_UNAVAILABLE'
+                        | 'FEED_CHANGED'
+                        | 'FEED_REFRESH_FAILED'
+                        | 'FEEDBACK_CONTEXT_INVALID'
+                        | 'FEEDBACK_IDEMPOTENCY_CONFLICT'
+                        | 'FEEDBACK_ITEM_NOT_FOUND'
+                        | 'FEEDBACK_LABEL_UNSUPPORTED'
+                        | 'FEEDBACK_NOT_FOUND'
+                        | 'FILTER_LIMIT'
+                        | 'FIXED_PRICE_REQUIRED'
+                        | 'FLAG_CONTEXT_FORBIDDEN'
+                        | 'FLAG_CONTEXT_MISMATCH'
+                        | 'FLAG_TARGET_NOT_FOUND'
+                        | 'FORBIDDEN'
+                        | 'FORECAST_SERVICE_UNAVAILABLE'
+                        | 'FRAME_NOT_FOUND'
+                        | 'FX_UNAVAILABLE'
+                        | 'HISTORY_UNAVAILABLE'
+                        | 'HOLDING_NOT_FOUND'
+                        | 'HOME_ACTION_EXPIRED'
+                        | 'HOME_ACTION_NOT_FOUND'
+                        | 'HOME_ACTION_PENDING'
+                        | 'HOME_AUTH_REJECTED'
+                        | 'HOME_CLAIM_EXPIRED'
+                        | 'HOME_CONNECT_BUSY'
+                        | 'HOME_CONTROL_BUSY'
+                        | 'HOME_CONTROL_UNSUPPORTED'
+                        | 'HOME_DEVICE_REQUIRED'
+                        | 'HOME_ENTITY_INVALID'
+                        | 'HOME_FAILSAFE_REQUIRED'
+                        | 'HOME_HTTPS_REQUIRED'
+                        | 'HOME_INTEGRATION_NOT_FOUND'
+                        | 'HOME_LAN_URL_REQUIRED'
+                        | 'HOME_PROVIDER_UNAVAILABLE'
+                        | 'HOME_PUBLIC_URL_REQUIRED'
+                        | 'HOME_RESULT_INVALID'
+                        | 'HOME_STATE_UNAVAILABLE'
+                        | 'HOME_STATE_UNCONFIRMED'
+                        | 'HOME_TEMPERATURE_RANGE'
+                        | 'HOME_TEMPERATURE_UNSUPPORTED'
+                        | 'HOME_TOKEN_REQUIRED'
+                        | 'HOME_TRANSPORT_INVALID'
+                        | 'HOME_URL_INVALID'
+                        | 'HOUSEHOLD_CONTENT_NOT_FOUND'
+                        | 'HOUSEHOLD_LIMIT'
+                        | 'HOUSEHOLD_MEMBER_NOT_FOUND'
+                        | 'HOUSEHOLD_MEMBER_REQUIRED'
+                        | 'HOUSEHOLD_NOT_FOUND'
+                        | 'HOUSEHOLD_OWNER_REQUIRED'
+                        | 'HOUSEHOLD_TRANSFER_REQUIRED'
+                        | 'IDEMPOTENCY_CONFLICT'
+                        | 'IMAGE_INVALID'
+                        | 'IMAGE_LINK_INVALID'
+                        | 'IMAGE_NOT_SHARED'
+                        | 'IMAGE_STORAGE_LIMIT'
+                        | 'INSTRUMENT_NOT_FOUND'
+                        | 'INTEGRATION_SECRET_UNAVAILABLE'
+                        | 'INTERNAL_ERROR'
+                        | 'INVALID_CALENDAR_URL'
+                        | 'INVALID_CITY'
+                        | 'INVALID_CREDENTIALS'
+                        | 'INVALID_CURSOR'
+                        | 'INVALID_DATE'
+                        | 'INVALID_FILTER'
+                        | 'INVALID_INSTRUMENT'
+                        | 'INVALID_INTERVAL'
+                        | 'INVALID_JSON'
+                        | 'INVALID_NETWORK_FUSE'
+                        | 'INVALID_NETWORK_PACKAGE'
+                        | 'INVALID_PERIOD'
+                        | 'INVALID_PREFERENCES'
+                        | 'INVALID_RELEASE'
+                        | 'INVALID_SOURCE'
+                        | 'INVALID_TARIFF'
+                        | 'INVALID_TILE'
+                        | 'INVALID_TIME_RANGE'
+                        | 'INVALID_UNIT'
+                        | 'INVALID_VERSION'
+                        | 'INVITE_EXPIRED'
+                        | 'INVITE_NOT_FOUND'
+                        | 'INVITE_PENDING'
+                        | 'INVITE_RATE_LIMITED'
+                        | 'JOB_LEASE_LOST'
+                        | 'JOB_MANUAL_FORBIDDEN'
+                        | 'LAST_ADMIN_REQUIRED'
+                        | 'LAYER_NOT_FOUND'
+                        | 'LINK_NOT_FOUND'
+                        | 'LOG_REQUEST_EXPIRED'
+                        | 'LOG_REQUEST_NOT_FOUND'
+                        | 'LOG_RESULT_CONFLICT'
+                        | 'MARKET_DEFERRED'
+                        | 'MARKET_DISPLAY_LICENSE_REQUIRED'
+                        | 'MARKET_KEY_REQUIRED'
+                        | 'MARKET_MAPPING_UNAVAILABLE'
+                        | 'MARKET_PROVIDER_DISABLED'
+                        | 'MARKET_PROVIDER_UNAVAILABLE'
+                        | 'MARKET_SYMBOL_NOT_LICENSED'
+                        | 'MEDIA_NOT_FOUND'
+                        | 'METRICS_FORBIDDEN'
+                        | 'NARRATION_NOT_FOUND'
+                        | 'NARRATION_REFRESH_FAILED'
+                        | 'NARRATION_UNAVAILABLE'
+                        | 'NOT_CONFIGURED'
+                        | 'NOT_FOUND'
+                        | 'NOTIFICATION_NOT_FOUND'
+                        | 'OFFICIAL_SOURCES_UNAVAILABLE'
+                        | 'ORIGIN_FORBIDDEN'
+                        | 'ORIGIN_REQUIRED'
+                        | 'OWNERSHIP_CHANGED'
+                        | 'PAIRING_CODE_INVALID'
+                        | 'PARCEL_CARRIER_INVALID'
+                        | 'PARCEL_EXISTS'
+                        | 'PARCEL_LIMIT'
+                        | 'PARCEL_NOT_FOUND'
+                        | 'PASSWORD_INCORRECT'
+                        | 'PRICE_HISTORY_UNAVAILABLE'
+                        | 'PUSH_DISABLED'
+                        | 'PUSH_SUBSCRIPTION_LIMIT'
+                        | 'QUALITY_ALERT_NOT_FOUND'
+                        | 'QUALITY_CAPACITY_BOUND'
+                        | 'RADAR_RATE_LIMIT'
+                        | 'RADAR_UNAVAILABLE'
+                        | 'RANGE_NOT_SATISFIABLE'
+                        | 'RATE_LIMITED'
+                        | 'READ_ONLY_SETTINGS'
+                        | 'RELEASE_CONFLICT'
+                        | 'RELEASE_MISMATCH'
+                        | 'RELEASE_NOT_FOUND'
+                        | 'RESPONSE_SCHEMA_ERROR'
+                        | 'RULE_LIMIT'
+                        | 'RULE_NOT_FOUND'
+                        | 'SCENE_INVALID'
+                        | 'SELF_DISABLE_FORBIDDEN'
+                        | 'SERIAL_MISMATCH'
+                        | 'SERVICE_STARTING'
+                        | 'SESSION_EXPIRED'
+                        | 'STOP_NOT_FOUND'
+                        | 'STORY_NOT_FOUND'
+                        | 'STORY_PROJECTION_BUSY'
+                        | 'STREAM_CAPACITY'
+                        | 'STREAM_CURSOR_EXPIRED'
+                        | 'SUBSCRIPTION_IN_USE'
+                        | 'SUMMARY_CAPACITY_BOUND'
+                        | 'SUMMARY_NOT_FOUND'
+                        | 'SUMMARY_SOURCES_CHANGED'
+                        | 'SUMMARY_UNAVAILABLE'
+                        | 'TARIFF_OVERLAP'
+                        | 'TARIFF_UNAVAILABLE'
+                        | 'TOKEN_INVALID'
+                        | 'TRANSIT_UNAVAILABLE'
+                        | 'TRANSLATION_ARTICLE_NOT_FOUND'
+                        | 'UNKNOWN_FEATURE_FLAG'
+                        | 'UNSUPPORTED_CURRENCY'
+                        | 'UNSUPPORTED_MEDIA_TYPE'
+                        | 'UPSTREAM_UNAVAILABLE'
+                        | 'VALIDATION_ERROR'
+                        | 'VERSION_CONFLICT'
+                        | 'WINDOW_UNAVAILABLE'
+                        | 'AUTH_REQUIRED'
+                        | 'ADMIN_MODE_OFF'
+                        | 'ONBOARDING_CONFLICT'
+                        | 'ONBOARDING_FINISHED'
+                        | 'PREFERENCES_REQUIRED'
+                        | 'ENERGY_SETTINGS_INCOMPLETE'
+                        | 'ADDRESS_NOT_FOUND'
+                        | 'ADDRESS_AMBIGUOUS';
+                      message: string;
+                    };
+                    /** @enum {string} */
+                    status: 'error' | 'unavailable';
+                  };
+              signals:
+                | {
+                    data: {
+                      commodities: {
+                        changePct: number | null;
+                        eurUnit: string;
+                        id: string;
+                        name_en: string;
+                        name_et: string;
+                        observedAt: string | null;
+                        priceEur: number | null;
+                        whyItMatters: {
+                          en: string;
+                          et: string;
+                        };
+                      }[];
+                      euribor: {
+                        attribution: string;
+                        available: boolean;
+                        /** @constant */
+                        delayHours: 24;
+                        loan: {
+                          assumptions: string[];
+                          balanceEur: number;
+                          /** @constant */
+                          estimateNotFutureFixing: true;
+                          latestRatePct: number | null;
+                          marginPct: number;
+                          monthlyChangeEur: number | null;
+                          nextResetDate: string | null;
+                          paymentAtResetEstimateEur: number | null;
+                          paymentNowEur: number | null;
+                          previousRatePct: number | null;
+                          remainingMonths: number;
+                          tenorMonths: 3 | 6 | 12;
+                          text: {
+                            en: string;
+                            et: string;
+                          };
+                        } | null;
+                        rates: {
+                          available: boolean;
+                          change1mPp: number | null;
+                          change1yPp: number | null;
+                          date: string | null;
+                          ratePct: number | null;
+                          reason: string | null;
+                          stale: boolean;
+                          tenorMonths: 3 | 6 | 12;
+                          /** Format: date-time */
+                          updatedAt: string;
+                        }[];
+                        reason: string | null;
+                        /** @constant */
+                        source: 'Bank of Finland / EMMI';
+                        /** Format: uri */
+                        sourceUrl: string;
+                        stale: boolean;
+                        /** Format: date-time */
+                        updatedAt: string;
+                      } | null;
+                      macro: {
+                        id: string;
+                        latest: {
+                          differencePp: number;
+                          ee: number;
+                          eu: number;
+                          period: string;
+                        } | null;
+                        name_en: string;
+                        name_et: string;
+                      }[];
+                      stale: boolean;
+                      /** Format: date-time */
+                      updatedAt: string;
+                    };
+                    /** @enum {string} */
+                    status: 'ok' | 'stale';
+                  }
+                | {
+                    error: {
+                      /** @enum {string} */
+                      code:
+                        | 'ACCOUNT_DISABLED'
+                        | 'ACTION_NOT_FOUND'
+                        | 'AGENT_UPDATE_REQUIRED'
+                        | 'ALERT_LIMIT'
+                        | 'ANALYTICS_BATCH_CONFLICT'
+                        | 'ANALYTICS_CAPACITY_BOUND'
+                        | 'ANALYTICS_SCENE_INVALID'
+                        | 'ANALYTICS_TIME_INVALID'
+                        | 'ARTICLE_NOT_FOUND'
+                        | 'AUTOMATION_BUSY'
+                        | 'AUTOMATION_DEADLINE_RANGE'
+                        | 'AUTOMATION_ENTITY_IN_USE'
+                        | 'AUTOMATION_LIMIT'
+                        | 'AUTOMATION_NOT_FOUND'
+                        | 'AUTOMATION_OVERRIDE_EXPIRY'
+                        | 'AUTOMATION_RUNTIME_LIMIT'
+                        | 'AUTOMATION_SENSOR_INVALID'
+                        | 'AUTOMATION_TARGET_IMMUTABLE'
+                        | 'BASEMAP_UNAVAILABLE'
+                        | 'BODY_TOO_LARGE'
+                        | 'BRIEFING_SOURCES_CHANGED'
+                        | 'BROADCAST_NOT_FOUND'
+                        | 'BROADCAST_TARGET_INVALID'
+                        | 'CALENDAR_ALL_DAY_INVALID'
+                        | 'CALENDAR_AUTH_RATE_LIMITED'
+                        | 'CALENDAR_AUTH_REQUIRED'
+                        | 'CALENDAR_BUSY'
+                        | 'CALENDAR_CREATION_DISABLED'
+                        | 'CALENDAR_LIMIT'
+                        | 'CALENDAR_NOT_FOUND'
+                        | 'CALENDAR_OAUTH_STATE_INVALID'
+                        | 'CALENDAR_PROVIDER_INVALID'
+                        | 'CALENDAR_PROVIDER_NOT_CONFIGURED'
+                        | 'CALENDAR_PROVIDER_UNAVAILABLE'
+                        | 'CALENDAR_READ_ONLY'
+                        | 'CALENDAR_SOURCE_INVALID'
+                        | 'CALENDAR_TIMEZONE_UNSUPPORTED'
+                        | 'CALENDAR_TOO_COMPLEX'
+                        | 'CALENDAR_TOO_LARGE'
+                        | 'CITY_NOT_FOUND'
+                        | 'CLASSIFIER_BUSY'
+                        | 'CLASSIFIER_STATUS_UNAVAILABLE'
+                        | 'CONFLICT'
+                        | 'CONSENT_ALREADY_ACTIVE'
+                        | 'CONSUMPTION_REQUIRED'
+                        | 'COUNTRY_NOT_FOUND'
+                        | 'COVERAGE_CAPACITY_BOUND'
+                        | 'COVERAGE_NOT_FOUND'
+                        | 'COVERAGE_SOURCES_CHANGED'
+                        | 'COVERAGE_UNAVAILABLE'
+                        | 'CURSOR_EXPIRED'
+                        | 'DATA_QUALITY_REJECTED'
+                        | 'DATABASE_UNAVAILABLE'
+                        | 'DEVICE_ALREADY_PAIRED'
+                        | 'DEVICE_AUTH_REQUIRED'
+                        | 'DEVICE_EXISTS'
+                        | 'DEVICE_HOUSEHOLD_REQUIRED'
+                        | 'DEVICE_NOT_FOUND'
+                        | 'DEVICE_OFFLINE'
+                        | 'DEVICE_SCOPE_FORBIDDEN'
+                        | 'DEVICE_TOKEN_INVALID'
+                        | 'DEVICE_UNPAIRED'
+                        | 'DIAGNOSTIC_CONSENT_EXPIRED'
+                        | 'DIAGNOSTIC_CONSENT_REQUIRED'
+                        | 'DIAGNOSTIC_CONSENT_USED'
+                        | 'DISK_LOW'
+                        | 'DRAINING'
+                        | 'DUPLICATE_SYMBOL'
+                        | 'EMAIL_BOUNCE_CONFLICT'
+                        | 'EMAIL_BOUNCE_UNAUTHORIZED'
+                        | 'EMAIL_BOUNCES_NOT_CONFIGURED'
+                        | 'EMAIL_IN_USE'
+                        | 'EMAIL_LINK_INVALID'
+                        | 'EMAIL_NOT_CONFIGURED'
+                        | 'EMAIL_VERIFICATION_REQUIRED'
+                        | 'ENCRYPTION_NOT_CONFIGURED'
+                        | 'EVENT_ID_CONFLICT'
+                        | 'EVENT_NOT_FOUND'
+                        | 'EVENT_TIME_INVALID'
+                        | 'EXPERIMENT_CONFLICT'
+                        | 'EXPERIMENT_NOT_FOUND'
+                        | 'EXPIRY_OUT_OF_RANGE'
+                        | 'EXPOSURE_REQUIRED'
+                        | 'FEATURE_DISABLED'
+                        | 'FEATURE_REMOVED'
+                        | 'FEATURE_FLAG_CONFLICT'
+                        | 'FEATURE_FLAG_NOT_FOUND'
+                        | 'FEATURE_FLAGS_UNAVAILABLE'
+                        | 'FEED_CHANGED'
+                        | 'FEED_REFRESH_FAILED'
+                        | 'FEEDBACK_CONTEXT_INVALID'
+                        | 'FEEDBACK_IDEMPOTENCY_CONFLICT'
+                        | 'FEEDBACK_ITEM_NOT_FOUND'
+                        | 'FEEDBACK_LABEL_UNSUPPORTED'
+                        | 'FEEDBACK_NOT_FOUND'
+                        | 'FILTER_LIMIT'
+                        | 'FIXED_PRICE_REQUIRED'
+                        | 'FLAG_CONTEXT_FORBIDDEN'
+                        | 'FLAG_CONTEXT_MISMATCH'
+                        | 'FLAG_TARGET_NOT_FOUND'
+                        | 'FORBIDDEN'
+                        | 'FORECAST_SERVICE_UNAVAILABLE'
+                        | 'FRAME_NOT_FOUND'
+                        | 'FX_UNAVAILABLE'
+                        | 'HISTORY_UNAVAILABLE'
+                        | 'HOLDING_NOT_FOUND'
+                        | 'HOME_ACTION_EXPIRED'
+                        | 'HOME_ACTION_NOT_FOUND'
+                        | 'HOME_ACTION_PENDING'
+                        | 'HOME_AUTH_REJECTED'
+                        | 'HOME_CLAIM_EXPIRED'
+                        | 'HOME_CONNECT_BUSY'
+                        | 'HOME_CONTROL_BUSY'
+                        | 'HOME_CONTROL_UNSUPPORTED'
+                        | 'HOME_DEVICE_REQUIRED'
+                        | 'HOME_ENTITY_INVALID'
+                        | 'HOME_FAILSAFE_REQUIRED'
+                        | 'HOME_HTTPS_REQUIRED'
+                        | 'HOME_INTEGRATION_NOT_FOUND'
+                        | 'HOME_LAN_URL_REQUIRED'
+                        | 'HOME_PROVIDER_UNAVAILABLE'
+                        | 'HOME_PUBLIC_URL_REQUIRED'
+                        | 'HOME_RESULT_INVALID'
+                        | 'HOME_STATE_UNAVAILABLE'
+                        | 'HOME_STATE_UNCONFIRMED'
+                        | 'HOME_TEMPERATURE_RANGE'
+                        | 'HOME_TEMPERATURE_UNSUPPORTED'
+                        | 'HOME_TOKEN_REQUIRED'
+                        | 'HOME_TRANSPORT_INVALID'
+                        | 'HOME_URL_INVALID'
+                        | 'HOUSEHOLD_CONTENT_NOT_FOUND'
+                        | 'HOUSEHOLD_LIMIT'
+                        | 'HOUSEHOLD_MEMBER_NOT_FOUND'
+                        | 'HOUSEHOLD_MEMBER_REQUIRED'
+                        | 'HOUSEHOLD_NOT_FOUND'
+                        | 'HOUSEHOLD_OWNER_REQUIRED'
+                        | 'HOUSEHOLD_TRANSFER_REQUIRED'
+                        | 'IDEMPOTENCY_CONFLICT'
+                        | 'IMAGE_INVALID'
+                        | 'IMAGE_LINK_INVALID'
+                        | 'IMAGE_NOT_SHARED'
+                        | 'IMAGE_STORAGE_LIMIT'
+                        | 'INSTRUMENT_NOT_FOUND'
+                        | 'INTEGRATION_SECRET_UNAVAILABLE'
+                        | 'INTERNAL_ERROR'
+                        | 'INVALID_CALENDAR_URL'
+                        | 'INVALID_CITY'
+                        | 'INVALID_CREDENTIALS'
+                        | 'INVALID_CURSOR'
+                        | 'INVALID_DATE'
+                        | 'INVALID_FILTER'
+                        | 'INVALID_INSTRUMENT'
+                        | 'INVALID_INTERVAL'
+                        | 'INVALID_JSON'
+                        | 'INVALID_NETWORK_FUSE'
+                        | 'INVALID_NETWORK_PACKAGE'
+                        | 'INVALID_PERIOD'
+                        | 'INVALID_PREFERENCES'
+                        | 'INVALID_RELEASE'
+                        | 'INVALID_SOURCE'
+                        | 'INVALID_TARIFF'
+                        | 'INVALID_TILE'
+                        | 'INVALID_TIME_RANGE'
+                        | 'INVALID_UNIT'
+                        | 'INVALID_VERSION'
+                        | 'INVITE_EXPIRED'
+                        | 'INVITE_NOT_FOUND'
+                        | 'INVITE_PENDING'
+                        | 'INVITE_RATE_LIMITED'
+                        | 'JOB_LEASE_LOST'
+                        | 'JOB_MANUAL_FORBIDDEN'
+                        | 'LAST_ADMIN_REQUIRED'
+                        | 'LAYER_NOT_FOUND'
+                        | 'LINK_NOT_FOUND'
+                        | 'LOG_REQUEST_EXPIRED'
+                        | 'LOG_REQUEST_NOT_FOUND'
+                        | 'LOG_RESULT_CONFLICT'
+                        | 'MARKET_DEFERRED'
+                        | 'MARKET_DISPLAY_LICENSE_REQUIRED'
+                        | 'MARKET_KEY_REQUIRED'
+                        | 'MARKET_MAPPING_UNAVAILABLE'
+                        | 'MARKET_PROVIDER_DISABLED'
+                        | 'MARKET_PROVIDER_UNAVAILABLE'
+                        | 'MARKET_SYMBOL_NOT_LICENSED'
+                        | 'MEDIA_NOT_FOUND'
+                        | 'METRICS_FORBIDDEN'
+                        | 'NARRATION_NOT_FOUND'
+                        | 'NARRATION_REFRESH_FAILED'
+                        | 'NARRATION_UNAVAILABLE'
+                        | 'NOT_CONFIGURED'
+                        | 'NOT_FOUND'
+                        | 'NOTIFICATION_NOT_FOUND'
+                        | 'OFFICIAL_SOURCES_UNAVAILABLE'
+                        | 'ORIGIN_FORBIDDEN'
+                        | 'ORIGIN_REQUIRED'
+                        | 'OWNERSHIP_CHANGED'
+                        | 'PAIRING_CODE_INVALID'
+                        | 'PARCEL_CARRIER_INVALID'
+                        | 'PARCEL_EXISTS'
+                        | 'PARCEL_LIMIT'
+                        | 'PARCEL_NOT_FOUND'
+                        | 'PASSWORD_INCORRECT'
+                        | 'PRICE_HISTORY_UNAVAILABLE'
+                        | 'PUSH_DISABLED'
+                        | 'PUSH_SUBSCRIPTION_LIMIT'
+                        | 'QUALITY_ALERT_NOT_FOUND'
+                        | 'QUALITY_CAPACITY_BOUND'
+                        | 'RADAR_RATE_LIMIT'
+                        | 'RADAR_UNAVAILABLE'
+                        | 'RANGE_NOT_SATISFIABLE'
+                        | 'RATE_LIMITED'
+                        | 'READ_ONLY_SETTINGS'
+                        | 'RELEASE_CONFLICT'
+                        | 'RELEASE_MISMATCH'
+                        | 'RELEASE_NOT_FOUND'
+                        | 'RESPONSE_SCHEMA_ERROR'
+                        | 'RULE_LIMIT'
+                        | 'RULE_NOT_FOUND'
+                        | 'SCENE_INVALID'
+                        | 'SELF_DISABLE_FORBIDDEN'
+                        | 'SERIAL_MISMATCH'
+                        | 'SERVICE_STARTING'
+                        | 'SESSION_EXPIRED'
+                        | 'STOP_NOT_FOUND'
+                        | 'STORY_NOT_FOUND'
+                        | 'STORY_PROJECTION_BUSY'
+                        | 'STREAM_CAPACITY'
+                        | 'STREAM_CURSOR_EXPIRED'
+                        | 'SUBSCRIPTION_IN_USE'
+                        | 'SUMMARY_CAPACITY_BOUND'
+                        | 'SUMMARY_NOT_FOUND'
+                        | 'SUMMARY_SOURCES_CHANGED'
+                        | 'SUMMARY_UNAVAILABLE'
+                        | 'TARIFF_OVERLAP'
+                        | 'TARIFF_UNAVAILABLE'
+                        | 'TOKEN_INVALID'
+                        | 'TRANSIT_UNAVAILABLE'
+                        | 'TRANSLATION_ARTICLE_NOT_FOUND'
+                        | 'UNKNOWN_FEATURE_FLAG'
+                        | 'UNSUPPORTED_CURRENCY'
+                        | 'UNSUPPORTED_MEDIA_TYPE'
+                        | 'UPSTREAM_UNAVAILABLE'
+                        | 'VALIDATION_ERROR'
+                        | 'VERSION_CONFLICT'
+                        | 'WINDOW_UNAVAILABLE'
+                        | 'AUTH_REQUIRED'
+                        | 'ADMIN_MODE_OFF'
+                        | 'ONBOARDING_CONFLICT'
+                        | 'ONBOARDING_FINISHED'
+                        | 'PREFERENCES_REQUIRED'
+                        | 'ENERGY_SETTINGS_INCOMPLETE'
+                        | 'ADDRESS_NOT_FOUND'
+                        | 'ADDRESS_AMBIGUOUS';
+                      message: string;
+                    };
+                    /** @enum {string} */
+                    status: 'error' | 'unavailable';
+                  };
+              watchlist:
+                | {
+                    data: {
+                      missingSymbols: string[];
+                      quotes: {
+                        change: number;
+                        changePct: number;
+                        currency: string;
+                        exchange: string;
+                        name: string;
+                        price: number;
+                        sparkline: number[];
+                        symbol: string;
+                      }[];
+                      stale: boolean;
+                      /** Format: date-time */
+                      updatedAt: string;
+                    };
+                    /** @enum {string} */
+                    status: 'ok' | 'stale';
+                  }
+                | {
+                    error: {
+                      /** @enum {string} */
+                      code:
+                        | 'ACCOUNT_DISABLED'
+                        | 'ACTION_NOT_FOUND'
+                        | 'AGENT_UPDATE_REQUIRED'
+                        | 'ALERT_LIMIT'
+                        | 'ANALYTICS_BATCH_CONFLICT'
+                        | 'ANALYTICS_CAPACITY_BOUND'
+                        | 'ANALYTICS_SCENE_INVALID'
+                        | 'ANALYTICS_TIME_INVALID'
+                        | 'ARTICLE_NOT_FOUND'
+                        | 'AUTOMATION_BUSY'
+                        | 'AUTOMATION_DEADLINE_RANGE'
+                        | 'AUTOMATION_ENTITY_IN_USE'
+                        | 'AUTOMATION_LIMIT'
+                        | 'AUTOMATION_NOT_FOUND'
+                        | 'AUTOMATION_OVERRIDE_EXPIRY'
+                        | 'AUTOMATION_RUNTIME_LIMIT'
+                        | 'AUTOMATION_SENSOR_INVALID'
+                        | 'AUTOMATION_TARGET_IMMUTABLE'
+                        | 'BASEMAP_UNAVAILABLE'
+                        | 'BODY_TOO_LARGE'
+                        | 'BRIEFING_SOURCES_CHANGED'
+                        | 'BROADCAST_NOT_FOUND'
+                        | 'BROADCAST_TARGET_INVALID'
+                        | 'CALENDAR_ALL_DAY_INVALID'
+                        | 'CALENDAR_AUTH_RATE_LIMITED'
+                        | 'CALENDAR_AUTH_REQUIRED'
+                        | 'CALENDAR_BUSY'
+                        | 'CALENDAR_CREATION_DISABLED'
+                        | 'CALENDAR_LIMIT'
+                        | 'CALENDAR_NOT_FOUND'
+                        | 'CALENDAR_OAUTH_STATE_INVALID'
+                        | 'CALENDAR_PROVIDER_INVALID'
+                        | 'CALENDAR_PROVIDER_NOT_CONFIGURED'
+                        | 'CALENDAR_PROVIDER_UNAVAILABLE'
+                        | 'CALENDAR_READ_ONLY'
+                        | 'CALENDAR_SOURCE_INVALID'
+                        | 'CALENDAR_TIMEZONE_UNSUPPORTED'
+                        | 'CALENDAR_TOO_COMPLEX'
+                        | 'CALENDAR_TOO_LARGE'
+                        | 'CITY_NOT_FOUND'
+                        | 'CLASSIFIER_BUSY'
+                        | 'CLASSIFIER_STATUS_UNAVAILABLE'
+                        | 'CONFLICT'
+                        | 'CONSENT_ALREADY_ACTIVE'
+                        | 'CONSUMPTION_REQUIRED'
+                        | 'COUNTRY_NOT_FOUND'
+                        | 'COVERAGE_CAPACITY_BOUND'
+                        | 'COVERAGE_NOT_FOUND'
+                        | 'COVERAGE_SOURCES_CHANGED'
+                        | 'COVERAGE_UNAVAILABLE'
+                        | 'CURSOR_EXPIRED'
+                        | 'DATA_QUALITY_REJECTED'
+                        | 'DATABASE_UNAVAILABLE'
+                        | 'DEVICE_ALREADY_PAIRED'
+                        | 'DEVICE_AUTH_REQUIRED'
+                        | 'DEVICE_EXISTS'
+                        | 'DEVICE_HOUSEHOLD_REQUIRED'
+                        | 'DEVICE_NOT_FOUND'
+                        | 'DEVICE_OFFLINE'
+                        | 'DEVICE_SCOPE_FORBIDDEN'
+                        | 'DEVICE_TOKEN_INVALID'
+                        | 'DEVICE_UNPAIRED'
+                        | 'DIAGNOSTIC_CONSENT_EXPIRED'
+                        | 'DIAGNOSTIC_CONSENT_REQUIRED'
+                        | 'DIAGNOSTIC_CONSENT_USED'
+                        | 'DISK_LOW'
+                        | 'DRAINING'
+                        | 'DUPLICATE_SYMBOL'
+                        | 'EMAIL_BOUNCE_CONFLICT'
+                        | 'EMAIL_BOUNCE_UNAUTHORIZED'
+                        | 'EMAIL_BOUNCES_NOT_CONFIGURED'
+                        | 'EMAIL_IN_USE'
+                        | 'EMAIL_LINK_INVALID'
+                        | 'EMAIL_NOT_CONFIGURED'
+                        | 'EMAIL_VERIFICATION_REQUIRED'
+                        | 'ENCRYPTION_NOT_CONFIGURED'
+                        | 'EVENT_ID_CONFLICT'
+                        | 'EVENT_NOT_FOUND'
+                        | 'EVENT_TIME_INVALID'
+                        | 'EXPERIMENT_CONFLICT'
+                        | 'EXPERIMENT_NOT_FOUND'
+                        | 'EXPIRY_OUT_OF_RANGE'
+                        | 'EXPOSURE_REQUIRED'
+                        | 'FEATURE_DISABLED'
+                        | 'FEATURE_REMOVED'
+                        | 'FEATURE_FLAG_CONFLICT'
+                        | 'FEATURE_FLAG_NOT_FOUND'
+                        | 'FEATURE_FLAGS_UNAVAILABLE'
+                        | 'FEED_CHANGED'
+                        | 'FEED_REFRESH_FAILED'
+                        | 'FEEDBACK_CONTEXT_INVALID'
+                        | 'FEEDBACK_IDEMPOTENCY_CONFLICT'
+                        | 'FEEDBACK_ITEM_NOT_FOUND'
+                        | 'FEEDBACK_LABEL_UNSUPPORTED'
+                        | 'FEEDBACK_NOT_FOUND'
+                        | 'FILTER_LIMIT'
+                        | 'FIXED_PRICE_REQUIRED'
+                        | 'FLAG_CONTEXT_FORBIDDEN'
+                        | 'FLAG_CONTEXT_MISMATCH'
+                        | 'FLAG_TARGET_NOT_FOUND'
+                        | 'FORBIDDEN'
+                        | 'FORECAST_SERVICE_UNAVAILABLE'
+                        | 'FRAME_NOT_FOUND'
+                        | 'FX_UNAVAILABLE'
+                        | 'HISTORY_UNAVAILABLE'
+                        | 'HOLDING_NOT_FOUND'
+                        | 'HOME_ACTION_EXPIRED'
+                        | 'HOME_ACTION_NOT_FOUND'
+                        | 'HOME_ACTION_PENDING'
+                        | 'HOME_AUTH_REJECTED'
+                        | 'HOME_CLAIM_EXPIRED'
+                        | 'HOME_CONNECT_BUSY'
+                        | 'HOME_CONTROL_BUSY'
+                        | 'HOME_CONTROL_UNSUPPORTED'
+                        | 'HOME_DEVICE_REQUIRED'
+                        | 'HOME_ENTITY_INVALID'
+                        | 'HOME_FAILSAFE_REQUIRED'
+                        | 'HOME_HTTPS_REQUIRED'
+                        | 'HOME_INTEGRATION_NOT_FOUND'
+                        | 'HOME_LAN_URL_REQUIRED'
+                        | 'HOME_PROVIDER_UNAVAILABLE'
+                        | 'HOME_PUBLIC_URL_REQUIRED'
+                        | 'HOME_RESULT_INVALID'
+                        | 'HOME_STATE_UNAVAILABLE'
+                        | 'HOME_STATE_UNCONFIRMED'
+                        | 'HOME_TEMPERATURE_RANGE'
+                        | 'HOME_TEMPERATURE_UNSUPPORTED'
+                        | 'HOME_TOKEN_REQUIRED'
+                        | 'HOME_TRANSPORT_INVALID'
+                        | 'HOME_URL_INVALID'
+                        | 'HOUSEHOLD_CONTENT_NOT_FOUND'
+                        | 'HOUSEHOLD_LIMIT'
+                        | 'HOUSEHOLD_MEMBER_NOT_FOUND'
+                        | 'HOUSEHOLD_MEMBER_REQUIRED'
+                        | 'HOUSEHOLD_NOT_FOUND'
+                        | 'HOUSEHOLD_OWNER_REQUIRED'
+                        | 'HOUSEHOLD_TRANSFER_REQUIRED'
+                        | 'IDEMPOTENCY_CONFLICT'
+                        | 'IMAGE_INVALID'
+                        | 'IMAGE_LINK_INVALID'
+                        | 'IMAGE_NOT_SHARED'
+                        | 'IMAGE_STORAGE_LIMIT'
+                        | 'INSTRUMENT_NOT_FOUND'
+                        | 'INTEGRATION_SECRET_UNAVAILABLE'
+                        | 'INTERNAL_ERROR'
+                        | 'INVALID_CALENDAR_URL'
+                        | 'INVALID_CITY'
+                        | 'INVALID_CREDENTIALS'
+                        | 'INVALID_CURSOR'
+                        | 'INVALID_DATE'
+                        | 'INVALID_FILTER'
+                        | 'INVALID_INSTRUMENT'
+                        | 'INVALID_INTERVAL'
+                        | 'INVALID_JSON'
+                        | 'INVALID_NETWORK_FUSE'
+                        | 'INVALID_NETWORK_PACKAGE'
+                        | 'INVALID_PERIOD'
+                        | 'INVALID_PREFERENCES'
+                        | 'INVALID_RELEASE'
+                        | 'INVALID_SOURCE'
+                        | 'INVALID_TARIFF'
+                        | 'INVALID_TILE'
+                        | 'INVALID_TIME_RANGE'
+                        | 'INVALID_UNIT'
+                        | 'INVALID_VERSION'
+                        | 'INVITE_EXPIRED'
+                        | 'INVITE_NOT_FOUND'
+                        | 'INVITE_PENDING'
+                        | 'INVITE_RATE_LIMITED'
+                        | 'JOB_LEASE_LOST'
+                        | 'JOB_MANUAL_FORBIDDEN'
+                        | 'LAST_ADMIN_REQUIRED'
+                        | 'LAYER_NOT_FOUND'
+                        | 'LINK_NOT_FOUND'
+                        | 'LOG_REQUEST_EXPIRED'
+                        | 'LOG_REQUEST_NOT_FOUND'
+                        | 'LOG_RESULT_CONFLICT'
+                        | 'MARKET_DEFERRED'
+                        | 'MARKET_DISPLAY_LICENSE_REQUIRED'
+                        | 'MARKET_KEY_REQUIRED'
+                        | 'MARKET_MAPPING_UNAVAILABLE'
+                        | 'MARKET_PROVIDER_DISABLED'
+                        | 'MARKET_PROVIDER_UNAVAILABLE'
+                        | 'MARKET_SYMBOL_NOT_LICENSED'
+                        | 'MEDIA_NOT_FOUND'
+                        | 'METRICS_FORBIDDEN'
+                        | 'NARRATION_NOT_FOUND'
+                        | 'NARRATION_REFRESH_FAILED'
+                        | 'NARRATION_UNAVAILABLE'
+                        | 'NOT_CONFIGURED'
+                        | 'NOT_FOUND'
+                        | 'NOTIFICATION_NOT_FOUND'
+                        | 'OFFICIAL_SOURCES_UNAVAILABLE'
+                        | 'ORIGIN_FORBIDDEN'
+                        | 'ORIGIN_REQUIRED'
+                        | 'OWNERSHIP_CHANGED'
+                        | 'PAIRING_CODE_INVALID'
+                        | 'PARCEL_CARRIER_INVALID'
+                        | 'PARCEL_EXISTS'
+                        | 'PARCEL_LIMIT'
+                        | 'PARCEL_NOT_FOUND'
+                        | 'PASSWORD_INCORRECT'
+                        | 'PRICE_HISTORY_UNAVAILABLE'
+                        | 'PUSH_DISABLED'
+                        | 'PUSH_SUBSCRIPTION_LIMIT'
+                        | 'QUALITY_ALERT_NOT_FOUND'
+                        | 'QUALITY_CAPACITY_BOUND'
+                        | 'RADAR_RATE_LIMIT'
+                        | 'RADAR_UNAVAILABLE'
+                        | 'RANGE_NOT_SATISFIABLE'
+                        | 'RATE_LIMITED'
+                        | 'READ_ONLY_SETTINGS'
+                        | 'RELEASE_CONFLICT'
+                        | 'RELEASE_MISMATCH'
+                        | 'RELEASE_NOT_FOUND'
+                        | 'RESPONSE_SCHEMA_ERROR'
+                        | 'RULE_LIMIT'
+                        | 'RULE_NOT_FOUND'
+                        | 'SCENE_INVALID'
+                        | 'SELF_DISABLE_FORBIDDEN'
+                        | 'SERIAL_MISMATCH'
+                        | 'SERVICE_STARTING'
+                        | 'SESSION_EXPIRED'
+                        | 'STOP_NOT_FOUND'
+                        | 'STORY_NOT_FOUND'
+                        | 'STORY_PROJECTION_BUSY'
+                        | 'STREAM_CAPACITY'
+                        | 'STREAM_CURSOR_EXPIRED'
+                        | 'SUBSCRIPTION_IN_USE'
+                        | 'SUMMARY_CAPACITY_BOUND'
+                        | 'SUMMARY_NOT_FOUND'
+                        | 'SUMMARY_SOURCES_CHANGED'
+                        | 'SUMMARY_UNAVAILABLE'
+                        | 'TARIFF_OVERLAP'
+                        | 'TARIFF_UNAVAILABLE'
+                        | 'TOKEN_INVALID'
+                        | 'TRANSIT_UNAVAILABLE'
+                        | 'TRANSLATION_ARTICLE_NOT_FOUND'
+                        | 'UNKNOWN_FEATURE_FLAG'
+                        | 'UNSUPPORTED_CURRENCY'
+                        | 'UNSUPPORTED_MEDIA_TYPE'
+                        | 'UPSTREAM_UNAVAILABLE'
+                        | 'VALIDATION_ERROR'
+                        | 'VERSION_CONFLICT'
+                        | 'WINDOW_UNAVAILABLE'
+                        | 'AUTH_REQUIRED'
+                        | 'ADMIN_MODE_OFF'
+                        | 'ONBOARDING_CONFLICT'
+                        | 'ONBOARDING_FINISHED'
+                        | 'PREFERENCES_REQUIRED'
+                        | 'ENERGY_SETTINGS_INCOMPLETE'
+                        | 'ADDRESS_NOT_FOUND'
+                        | 'ADDRESS_AMBIGUOUS';
+                      message: string;
+                    };
+                    /** @enum {string} */
+                    status: 'error' | 'unavailable';
+                  };
+              weather:
+                | {
+                    data: {
+                      city: {
+                        id: string;
+                        lat: number;
+                        lon: number;
+                        name: string;
+                      };
+                      current: {
+                        code: number;
+                        description: string;
+                        feelsLikeC: number;
+                        precipMm: number;
+                        tempC: number;
+                        windDir: number;
+                        windMs: number;
+                      };
+                      daily: {
+                        code: number;
+                        date: string;
+                        maxC: number;
+                        minC: number;
+                        precipMm: number;
+                        sunrise: string;
+                        sunset: string;
+                      }[];
+                      hourly: {
+                        code: number;
+                        precipProb: number;
+                        tempC: number;
+                        time: string;
+                      }[];
+                      stale: boolean;
+                      /** Format: date-time */
+                      updatedAt: string;
+                    };
+                    /** @enum {string} */
+                    status: 'ok' | 'stale';
+                  }
+                | {
+                    error: {
+                      /** @enum {string} */
+                      code:
+                        | 'ACCOUNT_DISABLED'
+                        | 'ACTION_NOT_FOUND'
+                        | 'AGENT_UPDATE_REQUIRED'
+                        | 'ALERT_LIMIT'
+                        | 'ANALYTICS_BATCH_CONFLICT'
+                        | 'ANALYTICS_CAPACITY_BOUND'
+                        | 'ANALYTICS_SCENE_INVALID'
+                        | 'ANALYTICS_TIME_INVALID'
+                        | 'ARTICLE_NOT_FOUND'
+                        | 'AUTOMATION_BUSY'
+                        | 'AUTOMATION_DEADLINE_RANGE'
+                        | 'AUTOMATION_ENTITY_IN_USE'
+                        | 'AUTOMATION_LIMIT'
+                        | 'AUTOMATION_NOT_FOUND'
+                        | 'AUTOMATION_OVERRIDE_EXPIRY'
+                        | 'AUTOMATION_RUNTIME_LIMIT'
+                        | 'AUTOMATION_SENSOR_INVALID'
+                        | 'AUTOMATION_TARGET_IMMUTABLE'
+                        | 'BASEMAP_UNAVAILABLE'
+                        | 'BODY_TOO_LARGE'
+                        | 'BRIEFING_SOURCES_CHANGED'
+                        | 'BROADCAST_NOT_FOUND'
+                        | 'BROADCAST_TARGET_INVALID'
+                        | 'CALENDAR_ALL_DAY_INVALID'
+                        | 'CALENDAR_AUTH_RATE_LIMITED'
+                        | 'CALENDAR_AUTH_REQUIRED'
+                        | 'CALENDAR_BUSY'
+                        | 'CALENDAR_CREATION_DISABLED'
+                        | 'CALENDAR_LIMIT'
+                        | 'CALENDAR_NOT_FOUND'
+                        | 'CALENDAR_OAUTH_STATE_INVALID'
+                        | 'CALENDAR_PROVIDER_INVALID'
+                        | 'CALENDAR_PROVIDER_NOT_CONFIGURED'
+                        | 'CALENDAR_PROVIDER_UNAVAILABLE'
+                        | 'CALENDAR_READ_ONLY'
+                        | 'CALENDAR_SOURCE_INVALID'
+                        | 'CALENDAR_TIMEZONE_UNSUPPORTED'
+                        | 'CALENDAR_TOO_COMPLEX'
+                        | 'CALENDAR_TOO_LARGE'
+                        | 'CITY_NOT_FOUND'
+                        | 'CLASSIFIER_BUSY'
+                        | 'CLASSIFIER_STATUS_UNAVAILABLE'
+                        | 'CONFLICT'
+                        | 'CONSENT_ALREADY_ACTIVE'
+                        | 'CONSUMPTION_REQUIRED'
+                        | 'COUNTRY_NOT_FOUND'
+                        | 'COVERAGE_CAPACITY_BOUND'
+                        | 'COVERAGE_NOT_FOUND'
+                        | 'COVERAGE_SOURCES_CHANGED'
+                        | 'COVERAGE_UNAVAILABLE'
+                        | 'CURSOR_EXPIRED'
+                        | 'DATA_QUALITY_REJECTED'
+                        | 'DATABASE_UNAVAILABLE'
+                        | 'DEVICE_ALREADY_PAIRED'
+                        | 'DEVICE_AUTH_REQUIRED'
+                        | 'DEVICE_EXISTS'
+                        | 'DEVICE_HOUSEHOLD_REQUIRED'
+                        | 'DEVICE_NOT_FOUND'
+                        | 'DEVICE_OFFLINE'
+                        | 'DEVICE_SCOPE_FORBIDDEN'
+                        | 'DEVICE_TOKEN_INVALID'
+                        | 'DEVICE_UNPAIRED'
+                        | 'DIAGNOSTIC_CONSENT_EXPIRED'
+                        | 'DIAGNOSTIC_CONSENT_REQUIRED'
+                        | 'DIAGNOSTIC_CONSENT_USED'
+                        | 'DISK_LOW'
+                        | 'DRAINING'
+                        | 'DUPLICATE_SYMBOL'
+                        | 'EMAIL_BOUNCE_CONFLICT'
+                        | 'EMAIL_BOUNCE_UNAUTHORIZED'
+                        | 'EMAIL_BOUNCES_NOT_CONFIGURED'
+                        | 'EMAIL_IN_USE'
+                        | 'EMAIL_LINK_INVALID'
+                        | 'EMAIL_NOT_CONFIGURED'
+                        | 'EMAIL_VERIFICATION_REQUIRED'
+                        | 'ENCRYPTION_NOT_CONFIGURED'
+                        | 'EVENT_ID_CONFLICT'
+                        | 'EVENT_NOT_FOUND'
+                        | 'EVENT_TIME_INVALID'
+                        | 'EXPERIMENT_CONFLICT'
+                        | 'EXPERIMENT_NOT_FOUND'
+                        | 'EXPIRY_OUT_OF_RANGE'
+                        | 'EXPOSURE_REQUIRED'
+                        | 'FEATURE_DISABLED'
+                        | 'FEATURE_REMOVED'
+                        | 'FEATURE_FLAG_CONFLICT'
+                        | 'FEATURE_FLAG_NOT_FOUND'
+                        | 'FEATURE_FLAGS_UNAVAILABLE'
+                        | 'FEED_CHANGED'
+                        | 'FEED_REFRESH_FAILED'
+                        | 'FEEDBACK_CONTEXT_INVALID'
+                        | 'FEEDBACK_IDEMPOTENCY_CONFLICT'
+                        | 'FEEDBACK_ITEM_NOT_FOUND'
+                        | 'FEEDBACK_LABEL_UNSUPPORTED'
+                        | 'FEEDBACK_NOT_FOUND'
+                        | 'FILTER_LIMIT'
+                        | 'FIXED_PRICE_REQUIRED'
+                        | 'FLAG_CONTEXT_FORBIDDEN'
+                        | 'FLAG_CONTEXT_MISMATCH'
+                        | 'FLAG_TARGET_NOT_FOUND'
+                        | 'FORBIDDEN'
+                        | 'FORECAST_SERVICE_UNAVAILABLE'
+                        | 'FRAME_NOT_FOUND'
+                        | 'FX_UNAVAILABLE'
+                        | 'HISTORY_UNAVAILABLE'
+                        | 'HOLDING_NOT_FOUND'
+                        | 'HOME_ACTION_EXPIRED'
+                        | 'HOME_ACTION_NOT_FOUND'
+                        | 'HOME_ACTION_PENDING'
+                        | 'HOME_AUTH_REJECTED'
+                        | 'HOME_CLAIM_EXPIRED'
+                        | 'HOME_CONNECT_BUSY'
+                        | 'HOME_CONTROL_BUSY'
+                        | 'HOME_CONTROL_UNSUPPORTED'
+                        | 'HOME_DEVICE_REQUIRED'
+                        | 'HOME_ENTITY_INVALID'
+                        | 'HOME_FAILSAFE_REQUIRED'
+                        | 'HOME_HTTPS_REQUIRED'
+                        | 'HOME_INTEGRATION_NOT_FOUND'
+                        | 'HOME_LAN_URL_REQUIRED'
+                        | 'HOME_PROVIDER_UNAVAILABLE'
+                        | 'HOME_PUBLIC_URL_REQUIRED'
+                        | 'HOME_RESULT_INVALID'
+                        | 'HOME_STATE_UNAVAILABLE'
+                        | 'HOME_STATE_UNCONFIRMED'
+                        | 'HOME_TEMPERATURE_RANGE'
+                        | 'HOME_TEMPERATURE_UNSUPPORTED'
+                        | 'HOME_TOKEN_REQUIRED'
+                        | 'HOME_TRANSPORT_INVALID'
+                        | 'HOME_URL_INVALID'
+                        | 'HOUSEHOLD_CONTENT_NOT_FOUND'
+                        | 'HOUSEHOLD_LIMIT'
+                        | 'HOUSEHOLD_MEMBER_NOT_FOUND'
+                        | 'HOUSEHOLD_MEMBER_REQUIRED'
+                        | 'HOUSEHOLD_NOT_FOUND'
+                        | 'HOUSEHOLD_OWNER_REQUIRED'
+                        | 'HOUSEHOLD_TRANSFER_REQUIRED'
+                        | 'IDEMPOTENCY_CONFLICT'
+                        | 'IMAGE_INVALID'
+                        | 'IMAGE_LINK_INVALID'
+                        | 'IMAGE_NOT_SHARED'
+                        | 'IMAGE_STORAGE_LIMIT'
+                        | 'INSTRUMENT_NOT_FOUND'
+                        | 'INTEGRATION_SECRET_UNAVAILABLE'
+                        | 'INTERNAL_ERROR'
+                        | 'INVALID_CALENDAR_URL'
+                        | 'INVALID_CITY'
+                        | 'INVALID_CREDENTIALS'
+                        | 'INVALID_CURSOR'
+                        | 'INVALID_DATE'
+                        | 'INVALID_FILTER'
+                        | 'INVALID_INSTRUMENT'
+                        | 'INVALID_INTERVAL'
+                        | 'INVALID_JSON'
+                        | 'INVALID_NETWORK_FUSE'
+                        | 'INVALID_NETWORK_PACKAGE'
+                        | 'INVALID_PERIOD'
+                        | 'INVALID_PREFERENCES'
+                        | 'INVALID_RELEASE'
+                        | 'INVALID_SOURCE'
+                        | 'INVALID_TARIFF'
+                        | 'INVALID_TILE'
+                        | 'INVALID_TIME_RANGE'
+                        | 'INVALID_UNIT'
+                        | 'INVALID_VERSION'
+                        | 'INVITE_EXPIRED'
+                        | 'INVITE_NOT_FOUND'
+                        | 'INVITE_PENDING'
+                        | 'INVITE_RATE_LIMITED'
+                        | 'JOB_LEASE_LOST'
+                        | 'JOB_MANUAL_FORBIDDEN'
+                        | 'LAST_ADMIN_REQUIRED'
+                        | 'LAYER_NOT_FOUND'
+                        | 'LINK_NOT_FOUND'
+                        | 'LOG_REQUEST_EXPIRED'
+                        | 'LOG_REQUEST_NOT_FOUND'
+                        | 'LOG_RESULT_CONFLICT'
+                        | 'MARKET_DEFERRED'
+                        | 'MARKET_DISPLAY_LICENSE_REQUIRED'
+                        | 'MARKET_KEY_REQUIRED'
+                        | 'MARKET_MAPPING_UNAVAILABLE'
+                        | 'MARKET_PROVIDER_DISABLED'
+                        | 'MARKET_PROVIDER_UNAVAILABLE'
+                        | 'MARKET_SYMBOL_NOT_LICENSED'
+                        | 'MEDIA_NOT_FOUND'
+                        | 'METRICS_FORBIDDEN'
+                        | 'NARRATION_NOT_FOUND'
+                        | 'NARRATION_REFRESH_FAILED'
+                        | 'NARRATION_UNAVAILABLE'
+                        | 'NOT_CONFIGURED'
+                        | 'NOT_FOUND'
+                        | 'NOTIFICATION_NOT_FOUND'
+                        | 'OFFICIAL_SOURCES_UNAVAILABLE'
+                        | 'ORIGIN_FORBIDDEN'
+                        | 'ORIGIN_REQUIRED'
+                        | 'OWNERSHIP_CHANGED'
+                        | 'PAIRING_CODE_INVALID'
+                        | 'PARCEL_CARRIER_INVALID'
+                        | 'PARCEL_EXISTS'
+                        | 'PARCEL_LIMIT'
+                        | 'PARCEL_NOT_FOUND'
+                        | 'PASSWORD_INCORRECT'
+                        | 'PRICE_HISTORY_UNAVAILABLE'
+                        | 'PUSH_DISABLED'
+                        | 'PUSH_SUBSCRIPTION_LIMIT'
+                        | 'QUALITY_ALERT_NOT_FOUND'
+                        | 'QUALITY_CAPACITY_BOUND'
+                        | 'RADAR_RATE_LIMIT'
+                        | 'RADAR_UNAVAILABLE'
+                        | 'RANGE_NOT_SATISFIABLE'
+                        | 'RATE_LIMITED'
+                        | 'READ_ONLY_SETTINGS'
+                        | 'RELEASE_CONFLICT'
+                        | 'RELEASE_MISMATCH'
+                        | 'RELEASE_NOT_FOUND'
+                        | 'RESPONSE_SCHEMA_ERROR'
+                        | 'RULE_LIMIT'
+                        | 'RULE_NOT_FOUND'
+                        | 'SCENE_INVALID'
+                        | 'SELF_DISABLE_FORBIDDEN'
+                        | 'SERIAL_MISMATCH'
+                        | 'SERVICE_STARTING'
+                        | 'SESSION_EXPIRED'
+                        | 'STOP_NOT_FOUND'
+                        | 'STORY_NOT_FOUND'
+                        | 'STORY_PROJECTION_BUSY'
+                        | 'STREAM_CAPACITY'
+                        | 'STREAM_CURSOR_EXPIRED'
+                        | 'SUBSCRIPTION_IN_USE'
+                        | 'SUMMARY_CAPACITY_BOUND'
+                        | 'SUMMARY_NOT_FOUND'
+                        | 'SUMMARY_SOURCES_CHANGED'
+                        | 'SUMMARY_UNAVAILABLE'
+                        | 'TARIFF_OVERLAP'
+                        | 'TARIFF_UNAVAILABLE'
+                        | 'TOKEN_INVALID'
+                        | 'TRANSIT_UNAVAILABLE'
+                        | 'TRANSLATION_ARTICLE_NOT_FOUND'
+                        | 'UNKNOWN_FEATURE_FLAG'
+                        | 'UNSUPPORTED_CURRENCY'
+                        | 'UNSUPPORTED_MEDIA_TYPE'
+                        | 'UPSTREAM_UNAVAILABLE'
+                        | 'VALIDATION_ERROR'
+                        | 'VERSION_CONFLICT'
+                        | 'WINDOW_UNAVAILABLE'
+                        | 'AUTH_REQUIRED'
+                        | 'ADMIN_MODE_OFF'
+                        | 'ONBOARDING_CONFLICT'
+                        | 'ONBOARDING_FINISHED'
+                        | 'PREFERENCES_REQUIRED'
+                        | 'ENERGY_SETTINGS_INCOMPLETE'
+                        | 'ADDRESS_NOT_FOUND'
+                        | 'ADDRESS_AMBIGUOUS';
+                      message: string;
+                    };
+                    /** @enum {string} */
+                    status: 'error' | 'unavailable';
+                  };
+            };
+            stale: boolean;
+            /** Format: date-time */
+            updatedAt: string;
+          };
+          'application/vnd.hommik.v2+json': {
+            data: {
+              generatedAt: string;
+              /** @enum {string} */
+              layout: 'desktop' | 'portrait' | 'landscape' | 'mobile';
+              refreshAfterSeconds: number;
+              sections: {
+                departures:
+                  | {
+                      data: {
+                        attribution: string;
+                        available: boolean;
+                        reason: string | null;
+                        source: string;
+                        sourceUrl: string;
+                        stale: boolean;
+                        stops: {
+                          available: boolean;
+                          departures: {
+                            color: string | null;
+                            delaySeconds: number | null;
+                            directionId: string | null;
+                            headsign: string;
+                            isRealtime: boolean;
+                            leaveIn: number | null;
+                            lineId: string;
+                            minutesUntil: number;
+                            realtimeAt: string | null;
+                            route: string;
+                            scheduledAt: string;
+                            /** @enum {string} */
+                            type: 'bus' | 'tram' | 'trolley' | 'train';
+                            vehicleId: string | null;
+                          }[];
+                          reason: string | null;
+                          stale: boolean;
+                          stop: {
+                            code: string | null;
+                            id: string;
+                            lat: number;
+                            lon: number;
+                            name: string;
+                          };
+                          updatedAt: string;
+                          walking: {
+                            distanceMeters: number | null;
+                            minutes: number | null;
+                            origin: ('request' | 'consented-address') | null;
+                            reason: ('ORIGIN_REQUIRED' | 'WEATHER_UNAVAILABLE') | null;
+                            weatherExtraMinutes: number;
+                          };
+                        }[];
+                        updatedAt: string;
+                      };
+                      /** @enum {string} */
+                      status: 'ok' | 'stale';
+                    }
+                  | {
+                      error: {
+                        /** @enum {string} */
+                        code:
+                          | 'ACCOUNT_DISABLED'
+                          | 'ACTION_NOT_FOUND'
+                          | 'AGENT_UPDATE_REQUIRED'
+                          | 'ALERT_LIMIT'
+                          | 'ANALYTICS_BATCH_CONFLICT'
+                          | 'ANALYTICS_CAPACITY_BOUND'
+                          | 'ANALYTICS_SCENE_INVALID'
+                          | 'ANALYTICS_TIME_INVALID'
+                          | 'ARTICLE_NOT_FOUND'
+                          | 'AUTOMATION_BUSY'
+                          | 'AUTOMATION_DEADLINE_RANGE'
+                          | 'AUTOMATION_ENTITY_IN_USE'
+                          | 'AUTOMATION_LIMIT'
+                          | 'AUTOMATION_NOT_FOUND'
+                          | 'AUTOMATION_OVERRIDE_EXPIRY'
+                          | 'AUTOMATION_RUNTIME_LIMIT'
+                          | 'AUTOMATION_SENSOR_INVALID'
+                          | 'AUTOMATION_TARGET_IMMUTABLE'
+                          | 'BASEMAP_UNAVAILABLE'
+                          | 'BODY_TOO_LARGE'
+                          | 'BRIEFING_SOURCES_CHANGED'
+                          | 'BROADCAST_NOT_FOUND'
+                          | 'BROADCAST_TARGET_INVALID'
+                          | 'CALENDAR_ALL_DAY_INVALID'
+                          | 'CALENDAR_AUTH_RATE_LIMITED'
+                          | 'CALENDAR_AUTH_REQUIRED'
+                          | 'CALENDAR_BUSY'
+                          | 'CALENDAR_CREATION_DISABLED'
+                          | 'CALENDAR_LIMIT'
+                          | 'CALENDAR_NOT_FOUND'
+                          | 'CALENDAR_OAUTH_STATE_INVALID'
+                          | 'CALENDAR_PROVIDER_INVALID'
+                          | 'CALENDAR_PROVIDER_NOT_CONFIGURED'
+                          | 'CALENDAR_PROVIDER_UNAVAILABLE'
+                          | 'CALENDAR_READ_ONLY'
+                          | 'CALENDAR_SOURCE_INVALID'
+                          | 'CALENDAR_TIMEZONE_UNSUPPORTED'
+                          | 'CALENDAR_TOO_COMPLEX'
+                          | 'CALENDAR_TOO_LARGE'
+                          | 'CITY_NOT_FOUND'
+                          | 'CLASSIFIER_BUSY'
+                          | 'CLASSIFIER_STATUS_UNAVAILABLE'
+                          | 'CONFLICT'
+                          | 'CONSENT_ALREADY_ACTIVE'
+                          | 'CONSUMPTION_REQUIRED'
+                          | 'COUNTRY_NOT_FOUND'
+                          | 'COVERAGE_CAPACITY_BOUND'
+                          | 'COVERAGE_NOT_FOUND'
+                          | 'COVERAGE_SOURCES_CHANGED'
+                          | 'COVERAGE_UNAVAILABLE'
+                          | 'CURSOR_EXPIRED'
+                          | 'DATA_QUALITY_REJECTED'
+                          | 'DATABASE_UNAVAILABLE'
+                          | 'DEVICE_ALREADY_PAIRED'
+                          | 'DEVICE_AUTH_REQUIRED'
+                          | 'DEVICE_EXISTS'
+                          | 'DEVICE_HOUSEHOLD_REQUIRED'
+                          | 'DEVICE_NOT_FOUND'
+                          | 'DEVICE_OFFLINE'
+                          | 'DEVICE_SCOPE_FORBIDDEN'
+                          | 'DEVICE_TOKEN_INVALID'
+                          | 'DEVICE_UNPAIRED'
+                          | 'DIAGNOSTIC_CONSENT_EXPIRED'
+                          | 'DIAGNOSTIC_CONSENT_REQUIRED'
+                          | 'DIAGNOSTIC_CONSENT_USED'
+                          | 'DISK_LOW'
+                          | 'DRAINING'
+                          | 'DUPLICATE_SYMBOL'
+                          | 'EMAIL_BOUNCE_CONFLICT'
+                          | 'EMAIL_BOUNCE_UNAUTHORIZED'
+                          | 'EMAIL_BOUNCES_NOT_CONFIGURED'
+                          | 'EMAIL_IN_USE'
+                          | 'EMAIL_LINK_INVALID'
+                          | 'EMAIL_NOT_CONFIGURED'
+                          | 'EMAIL_VERIFICATION_REQUIRED'
+                          | 'ENCRYPTION_NOT_CONFIGURED'
+                          | 'EVENT_ID_CONFLICT'
+                          | 'EVENT_NOT_FOUND'
+                          | 'EVENT_TIME_INVALID'
+                          | 'EXPERIMENT_CONFLICT'
+                          | 'EXPERIMENT_NOT_FOUND'
+                          | 'EXPIRY_OUT_OF_RANGE'
+                          | 'EXPOSURE_REQUIRED'
+                          | 'FEATURE_DISABLED'
+                          | 'FEATURE_REMOVED'
+                          | 'FEATURE_FLAG_CONFLICT'
+                          | 'FEATURE_FLAG_NOT_FOUND'
+                          | 'FEATURE_FLAGS_UNAVAILABLE'
+                          | 'FEED_CHANGED'
+                          | 'FEED_REFRESH_FAILED'
+                          | 'FEEDBACK_CONTEXT_INVALID'
+                          | 'FEEDBACK_IDEMPOTENCY_CONFLICT'
+                          | 'FEEDBACK_ITEM_NOT_FOUND'
+                          | 'FEEDBACK_LABEL_UNSUPPORTED'
+                          | 'FEEDBACK_NOT_FOUND'
+                          | 'FILTER_LIMIT'
+                          | 'FIXED_PRICE_REQUIRED'
+                          | 'FLAG_CONTEXT_FORBIDDEN'
+                          | 'FLAG_CONTEXT_MISMATCH'
+                          | 'FLAG_TARGET_NOT_FOUND'
+                          | 'FORBIDDEN'
+                          | 'FORECAST_SERVICE_UNAVAILABLE'
+                          | 'FRAME_NOT_FOUND'
+                          | 'FX_UNAVAILABLE'
+                          | 'HISTORY_UNAVAILABLE'
+                          | 'HOLDING_NOT_FOUND'
+                          | 'HOME_ACTION_EXPIRED'
+                          | 'HOME_ACTION_NOT_FOUND'
+                          | 'HOME_ACTION_PENDING'
+                          | 'HOME_AUTH_REJECTED'
+                          | 'HOME_CLAIM_EXPIRED'
+                          | 'HOME_CONNECT_BUSY'
+                          | 'HOME_CONTROL_BUSY'
+                          | 'HOME_CONTROL_UNSUPPORTED'
+                          | 'HOME_DEVICE_REQUIRED'
+                          | 'HOME_ENTITY_INVALID'
+                          | 'HOME_FAILSAFE_REQUIRED'
+                          | 'HOME_HTTPS_REQUIRED'
+                          | 'HOME_INTEGRATION_NOT_FOUND'
+                          | 'HOME_LAN_URL_REQUIRED'
+                          | 'HOME_PROVIDER_UNAVAILABLE'
+                          | 'HOME_PUBLIC_URL_REQUIRED'
+                          | 'HOME_RESULT_INVALID'
+                          | 'HOME_STATE_UNAVAILABLE'
+                          | 'HOME_STATE_UNCONFIRMED'
+                          | 'HOME_TEMPERATURE_RANGE'
+                          | 'HOME_TEMPERATURE_UNSUPPORTED'
+                          | 'HOME_TOKEN_REQUIRED'
+                          | 'HOME_TRANSPORT_INVALID'
+                          | 'HOME_URL_INVALID'
+                          | 'HOUSEHOLD_CONTENT_NOT_FOUND'
+                          | 'HOUSEHOLD_LIMIT'
+                          | 'HOUSEHOLD_MEMBER_NOT_FOUND'
+                          | 'HOUSEHOLD_MEMBER_REQUIRED'
+                          | 'HOUSEHOLD_NOT_FOUND'
+                          | 'HOUSEHOLD_OWNER_REQUIRED'
+                          | 'HOUSEHOLD_TRANSFER_REQUIRED'
+                          | 'IDEMPOTENCY_CONFLICT'
+                          | 'IMAGE_INVALID'
+                          | 'IMAGE_LINK_INVALID'
+                          | 'IMAGE_NOT_SHARED'
+                          | 'IMAGE_STORAGE_LIMIT'
+                          | 'INSTRUMENT_NOT_FOUND'
+                          | 'INTEGRATION_SECRET_UNAVAILABLE'
+                          | 'INTERNAL_ERROR'
+                          | 'INVALID_CALENDAR_URL'
+                          | 'INVALID_CITY'
+                          | 'INVALID_CREDENTIALS'
+                          | 'INVALID_CURSOR'
+                          | 'INVALID_DATE'
+                          | 'INVALID_FILTER'
+                          | 'INVALID_INSTRUMENT'
+                          | 'INVALID_INTERVAL'
+                          | 'INVALID_JSON'
+                          | 'INVALID_NETWORK_FUSE'
+                          | 'INVALID_NETWORK_PACKAGE'
+                          | 'INVALID_PERIOD'
+                          | 'INVALID_PREFERENCES'
+                          | 'INVALID_RELEASE'
+                          | 'INVALID_SOURCE'
+                          | 'INVALID_TARIFF'
+                          | 'INVALID_TILE'
+                          | 'INVALID_TIME_RANGE'
+                          | 'INVALID_UNIT'
+                          | 'INVALID_VERSION'
+                          | 'INVITE_EXPIRED'
+                          | 'INVITE_NOT_FOUND'
+                          | 'INVITE_PENDING'
+                          | 'INVITE_RATE_LIMITED'
+                          | 'JOB_LEASE_LOST'
+                          | 'JOB_MANUAL_FORBIDDEN'
+                          | 'LAST_ADMIN_REQUIRED'
+                          | 'LAYER_NOT_FOUND'
+                          | 'LINK_NOT_FOUND'
+                          | 'LOG_REQUEST_EXPIRED'
+                          | 'LOG_REQUEST_NOT_FOUND'
+                          | 'LOG_RESULT_CONFLICT'
+                          | 'MARKET_DEFERRED'
+                          | 'MARKET_DISPLAY_LICENSE_REQUIRED'
+                          | 'MARKET_KEY_REQUIRED'
+                          | 'MARKET_MAPPING_UNAVAILABLE'
+                          | 'MARKET_PROVIDER_DISABLED'
+                          | 'MARKET_PROVIDER_UNAVAILABLE'
+                          | 'MARKET_SYMBOL_NOT_LICENSED'
+                          | 'MEDIA_NOT_FOUND'
+                          | 'METRICS_FORBIDDEN'
+                          | 'NARRATION_NOT_FOUND'
+                          | 'NARRATION_REFRESH_FAILED'
+                          | 'NARRATION_UNAVAILABLE'
+                          | 'NOT_CONFIGURED'
+                          | 'NOT_FOUND'
+                          | 'NOTIFICATION_NOT_FOUND'
+                          | 'OFFICIAL_SOURCES_UNAVAILABLE'
+                          | 'ORIGIN_FORBIDDEN'
+                          | 'ORIGIN_REQUIRED'
+                          | 'OWNERSHIP_CHANGED'
+                          | 'PAIRING_CODE_INVALID'
+                          | 'PARCEL_CARRIER_INVALID'
+                          | 'PARCEL_EXISTS'
+                          | 'PARCEL_LIMIT'
+                          | 'PARCEL_NOT_FOUND'
+                          | 'PASSWORD_INCORRECT'
+                          | 'PRICE_HISTORY_UNAVAILABLE'
+                          | 'PUSH_DISABLED'
+                          | 'PUSH_SUBSCRIPTION_LIMIT'
+                          | 'QUALITY_ALERT_NOT_FOUND'
+                          | 'QUALITY_CAPACITY_BOUND'
+                          | 'RADAR_RATE_LIMIT'
+                          | 'RADAR_UNAVAILABLE'
+                          | 'RANGE_NOT_SATISFIABLE'
+                          | 'RATE_LIMITED'
+                          | 'READ_ONLY_SETTINGS'
+                          | 'RELEASE_CONFLICT'
+                          | 'RELEASE_MISMATCH'
+                          | 'RELEASE_NOT_FOUND'
+                          | 'RESPONSE_SCHEMA_ERROR'
+                          | 'RULE_LIMIT'
+                          | 'RULE_NOT_FOUND'
+                          | 'SCENE_INVALID'
+                          | 'SELF_DISABLE_FORBIDDEN'
+                          | 'SERIAL_MISMATCH'
+                          | 'SERVICE_STARTING'
+                          | 'SESSION_EXPIRED'
+                          | 'STOP_NOT_FOUND'
+                          | 'STORY_NOT_FOUND'
+                          | 'STORY_PROJECTION_BUSY'
+                          | 'STREAM_CAPACITY'
+                          | 'STREAM_CURSOR_EXPIRED'
+                          | 'SUBSCRIPTION_IN_USE'
+                          | 'SUMMARY_CAPACITY_BOUND'
+                          | 'SUMMARY_NOT_FOUND'
+                          | 'SUMMARY_SOURCES_CHANGED'
+                          | 'SUMMARY_UNAVAILABLE'
+                          | 'TARIFF_OVERLAP'
+                          | 'TARIFF_UNAVAILABLE'
+                          | 'TOKEN_INVALID'
+                          | 'TRANSIT_UNAVAILABLE'
+                          | 'TRANSLATION_ARTICLE_NOT_FOUND'
+                          | 'UNKNOWN_FEATURE_FLAG'
+                          | 'UNSUPPORTED_CURRENCY'
+                          | 'UNSUPPORTED_MEDIA_TYPE'
+                          | 'UPSTREAM_UNAVAILABLE'
+                          | 'VALIDATION_ERROR'
+                          | 'VERSION_CONFLICT'
+                          | 'WINDOW_UNAVAILABLE'
+                          | 'AUTH_REQUIRED'
+                          | 'ADMIN_MODE_OFF'
+                          | 'ONBOARDING_CONFLICT'
+                          | 'ONBOARDING_FINISHED'
+                          | 'PREFERENCES_REQUIRED'
+                          | 'ENERGY_SETTINGS_INCOMPLETE'
+                          | 'ADDRESS_NOT_FOUND'
+                          | 'ADDRESS_AMBIGUOUS';
+                        message: string;
+                      };
+                      /** @enum {string} */
+                      status: 'error' | 'unavailable';
+                    };
+                electricity:
+                  | {
+                      data: {
+                        prices: {
+                          breakdown: {
+                            balancing: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: false;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                            energy: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: false;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                            excise: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: false;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                            network: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: false;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                            renewable: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: false;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                            sellerMargin: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: false;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                            supplySecurity: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: false;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                            vat: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: true;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                          };
+                          final: {
+                            amount: number;
+                            /** @constant */
+                            currency: 'EUR';
+                            /** @constant */
+                            incVat: true;
+                            /** @constant */
+                            unit: 'c/kWh';
+                          };
+                          from: string;
+                          /** @enum {string} */
+                          networkBand: 'day' | 'night' | 'peak' | 'weekend-peak';
+                          /** @enum {string} */
+                          networkPeriod: 'day' | 'night';
+                          spot: {
+                            amount: number;
+                            /** @constant */
+                            currency: 'EUR';
+                            /** @constant */
+                            incVat: false;
+                            /** @constant */
+                            unit: 'c/kWh';
+                          };
+                          spotWithVat: {
+                            amount: number;
+                            /** @constant */
+                            currency: 'EUR';
+                            /** @constant */
+                            incVat: true;
+                            /** @constant */
+                            unit: 'c/kWh';
+                          };
+                          to: string;
+                        }[];
+                        stale: boolean;
+                        summary: {
+                          available: boolean;
+                          cheapestWindow: {
+                            averageFinal: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: true;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                            averageSpot: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: false;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                            averageSpotWithVat: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: true;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                            avgBreakdown: {
+                              balancing: {
+                                amount: number;
+                                /** @constant */
+                                currency: 'EUR';
+                                /** @constant */
+                                incVat: false;
+                                /** @constant */
+                                unit: 'c/kWh';
+                              };
+                              energy: {
+                                amount: number;
+                                /** @constant */
+                                currency: 'EUR';
+                                /** @constant */
+                                incVat: false;
+                                /** @constant */
+                                unit: 'c/kWh';
+                              };
+                              excise: {
+                                amount: number;
+                                /** @constant */
+                                currency: 'EUR';
+                                /** @constant */
+                                incVat: false;
+                                /** @constant */
+                                unit: 'c/kWh';
+                              };
+                              network: {
+                                amount: number;
+                                /** @constant */
+                                currency: 'EUR';
+                                /** @constant */
+                                incVat: false;
+                                /** @constant */
+                                unit: 'c/kWh';
+                              };
+                              renewable: {
+                                amount: number;
+                                /** @constant */
+                                currency: 'EUR';
+                                /** @constant */
+                                incVat: false;
+                                /** @constant */
+                                unit: 'c/kWh';
+                              };
+                              sellerMargin: {
+                                amount: number;
+                                /** @constant */
+                                currency: 'EUR';
+                                /** @constant */
+                                incVat: false;
+                                /** @constant */
+                                unit: 'c/kWh';
+                              };
+                              supplySecurity: {
+                                amount: number;
+                                /** @constant */
+                                currency: 'EUR';
+                                /** @constant */
+                                incVat: false;
+                                /** @constant */
+                                unit: 'c/kWh';
+                              };
+                              vat: {
+                                amount: number;
+                                /** @constant */
+                                currency: 'EUR';
+                                /** @constant */
+                                incVat: true;
+                                /** @constant */
+                                unit: 'c/kWh';
+                              };
+                            };
+                            from: string;
+                            hours: number;
+                            to: string;
+                          } | null;
+                          comparison: {
+                            last30Days: {
+                              averageFinal: {
+                                amount: number;
+                                /** @constant */
+                                currency: 'EUR';
+                                /** @constant */
+                                incVat: true;
+                                /** @constant */
+                                unit: 'c/kWh';
+                              } | null;
+                              coveredHours: number;
+                              differencePct: number | null;
+                              expectedHours: number;
+                              level: ('cheap' | 'normal' | 'expensive') | null;
+                            };
+                            today: {
+                              averageFinal: {
+                                amount: number;
+                                /** @constant */
+                                currency: 'EUR';
+                                /** @constant */
+                                incVat: true;
+                                /** @constant */
+                                unit: 'c/kWh';
+                              } | null;
+                              coveredHours: number;
+                              differencePct: number | null;
+                              expectedHours: number;
+                              level: ('cheap' | 'normal' | 'expensive') | null;
+                            };
+                          };
+                          current: {
+                            breakdown: {
+                              balancing: {
+                                amount: number;
+                                /** @constant */
+                                currency: 'EUR';
+                                /** @constant */
+                                incVat: false;
+                                /** @constant */
+                                unit: 'c/kWh';
+                              };
+                              energy: {
+                                amount: number;
+                                /** @constant */
+                                currency: 'EUR';
+                                /** @constant */
+                                incVat: false;
+                                /** @constant */
+                                unit: 'c/kWh';
+                              };
+                              excise: {
+                                amount: number;
+                                /** @constant */
+                                currency: 'EUR';
+                                /** @constant */
+                                incVat: false;
+                                /** @constant */
+                                unit: 'c/kWh';
+                              };
+                              network: {
+                                amount: number;
+                                /** @constant */
+                                currency: 'EUR';
+                                /** @constant */
+                                incVat: false;
+                                /** @constant */
+                                unit: 'c/kWh';
+                              };
+                              renewable: {
+                                amount: number;
+                                /** @constant */
+                                currency: 'EUR';
+                                /** @constant */
+                                incVat: false;
+                                /** @constant */
+                                unit: 'c/kWh';
+                              };
+                              sellerMargin: {
+                                amount: number;
+                                /** @constant */
+                                currency: 'EUR';
+                                /** @constant */
+                                incVat: false;
+                                /** @constant */
+                                unit: 'c/kWh';
+                              };
+                              supplySecurity: {
+                                amount: number;
+                                /** @constant */
+                                currency: 'EUR';
+                                /** @constant */
+                                incVat: false;
+                                /** @constant */
+                                unit: 'c/kWh';
+                              };
+                              vat: {
+                                amount: number;
+                                /** @constant */
+                                currency: 'EUR';
+                                /** @constant */
+                                incVat: true;
+                                /** @constant */
+                                unit: 'c/kWh';
+                              };
+                            };
+                            final: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: true;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                            from: string;
+                            /** @enum {string} */
+                            networkBand: 'day' | 'night' | 'peak' | 'weekend-peak';
+                            /** @enum {string} */
+                            networkPeriod: 'day' | 'night';
+                            spot: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: false;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                            spotWithVat: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: true;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                            to: string;
+                          } | null;
+                          level: ('cheap' | 'normal' | 'expensive') | null;
+                          nextCheaper: {
+                            final: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: true;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            };
+                            from: string;
+                            minutesUntil: number;
+                            to: string;
+                          } | null;
+                          now: string;
+                          package: {
+                            displayName: string;
+                            operator: string;
+                            operatorName: string;
+                            package: string;
+                            packageName: string;
+                          };
+                          reason: string | null;
+                          stale: boolean;
+                          tomorrow: {
+                            averageFinal: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: true;
+                              /** @constant */
+                              unit: 'c/kWh';
+                            } | null;
+                            changePct: number | null;
+                            expectedAt: string;
+                            minutesUntilExpected: number;
+                            published: boolean;
+                            text: {
+                              en: string;
+                              et: string;
+                            };
+                          };
+                          updatedAt: string;
+                          warnings: string[];
+                        };
+                        updatedAt: string;
+                      };
+                      /** @enum {string} */
+                      status: 'ok' | 'stale';
+                    }
+                  | {
+                      error: {
+                        /** @enum {string} */
+                        code:
+                          | 'ACCOUNT_DISABLED'
+                          | 'ACTION_NOT_FOUND'
+                          | 'AGENT_UPDATE_REQUIRED'
+                          | 'ALERT_LIMIT'
+                          | 'ANALYTICS_BATCH_CONFLICT'
+                          | 'ANALYTICS_CAPACITY_BOUND'
+                          | 'ANALYTICS_SCENE_INVALID'
+                          | 'ANALYTICS_TIME_INVALID'
+                          | 'ARTICLE_NOT_FOUND'
+                          | 'AUTOMATION_BUSY'
+                          | 'AUTOMATION_DEADLINE_RANGE'
+                          | 'AUTOMATION_ENTITY_IN_USE'
+                          | 'AUTOMATION_LIMIT'
+                          | 'AUTOMATION_NOT_FOUND'
+                          | 'AUTOMATION_OVERRIDE_EXPIRY'
+                          | 'AUTOMATION_RUNTIME_LIMIT'
+                          | 'AUTOMATION_SENSOR_INVALID'
+                          | 'AUTOMATION_TARGET_IMMUTABLE'
+                          | 'BASEMAP_UNAVAILABLE'
+                          | 'BODY_TOO_LARGE'
+                          | 'BRIEFING_SOURCES_CHANGED'
+                          | 'BROADCAST_NOT_FOUND'
+                          | 'BROADCAST_TARGET_INVALID'
+                          | 'CALENDAR_ALL_DAY_INVALID'
+                          | 'CALENDAR_AUTH_RATE_LIMITED'
+                          | 'CALENDAR_AUTH_REQUIRED'
+                          | 'CALENDAR_BUSY'
+                          | 'CALENDAR_CREATION_DISABLED'
+                          | 'CALENDAR_LIMIT'
+                          | 'CALENDAR_NOT_FOUND'
+                          | 'CALENDAR_OAUTH_STATE_INVALID'
+                          | 'CALENDAR_PROVIDER_INVALID'
+                          | 'CALENDAR_PROVIDER_NOT_CONFIGURED'
+                          | 'CALENDAR_PROVIDER_UNAVAILABLE'
+                          | 'CALENDAR_READ_ONLY'
+                          | 'CALENDAR_SOURCE_INVALID'
+                          | 'CALENDAR_TIMEZONE_UNSUPPORTED'
+                          | 'CALENDAR_TOO_COMPLEX'
+                          | 'CALENDAR_TOO_LARGE'
+                          | 'CITY_NOT_FOUND'
+                          | 'CLASSIFIER_BUSY'
+                          | 'CLASSIFIER_STATUS_UNAVAILABLE'
+                          | 'CONFLICT'
+                          | 'CONSENT_ALREADY_ACTIVE'
+                          | 'CONSUMPTION_REQUIRED'
+                          | 'COUNTRY_NOT_FOUND'
+                          | 'COVERAGE_CAPACITY_BOUND'
+                          | 'COVERAGE_NOT_FOUND'
+                          | 'COVERAGE_SOURCES_CHANGED'
+                          | 'COVERAGE_UNAVAILABLE'
+                          | 'CURSOR_EXPIRED'
+                          | 'DATA_QUALITY_REJECTED'
+                          | 'DATABASE_UNAVAILABLE'
+                          | 'DEVICE_ALREADY_PAIRED'
+                          | 'DEVICE_AUTH_REQUIRED'
+                          | 'DEVICE_EXISTS'
+                          | 'DEVICE_HOUSEHOLD_REQUIRED'
+                          | 'DEVICE_NOT_FOUND'
+                          | 'DEVICE_OFFLINE'
+                          | 'DEVICE_SCOPE_FORBIDDEN'
+                          | 'DEVICE_TOKEN_INVALID'
+                          | 'DEVICE_UNPAIRED'
+                          | 'DIAGNOSTIC_CONSENT_EXPIRED'
+                          | 'DIAGNOSTIC_CONSENT_REQUIRED'
+                          | 'DIAGNOSTIC_CONSENT_USED'
+                          | 'DISK_LOW'
+                          | 'DRAINING'
+                          | 'DUPLICATE_SYMBOL'
+                          | 'EMAIL_BOUNCE_CONFLICT'
+                          | 'EMAIL_BOUNCE_UNAUTHORIZED'
+                          | 'EMAIL_BOUNCES_NOT_CONFIGURED'
+                          | 'EMAIL_IN_USE'
+                          | 'EMAIL_LINK_INVALID'
+                          | 'EMAIL_NOT_CONFIGURED'
+                          | 'EMAIL_VERIFICATION_REQUIRED'
+                          | 'ENCRYPTION_NOT_CONFIGURED'
+                          | 'EVENT_ID_CONFLICT'
+                          | 'EVENT_NOT_FOUND'
+                          | 'EVENT_TIME_INVALID'
+                          | 'EXPERIMENT_CONFLICT'
+                          | 'EXPERIMENT_NOT_FOUND'
+                          | 'EXPIRY_OUT_OF_RANGE'
+                          | 'EXPOSURE_REQUIRED'
+                          | 'FEATURE_DISABLED'
+                          | 'FEATURE_REMOVED'
+                          | 'FEATURE_FLAG_CONFLICT'
+                          | 'FEATURE_FLAG_NOT_FOUND'
+                          | 'FEATURE_FLAGS_UNAVAILABLE'
+                          | 'FEED_CHANGED'
+                          | 'FEED_REFRESH_FAILED'
+                          | 'FEEDBACK_CONTEXT_INVALID'
+                          | 'FEEDBACK_IDEMPOTENCY_CONFLICT'
+                          | 'FEEDBACK_ITEM_NOT_FOUND'
+                          | 'FEEDBACK_LABEL_UNSUPPORTED'
+                          | 'FEEDBACK_NOT_FOUND'
+                          | 'FILTER_LIMIT'
+                          | 'FIXED_PRICE_REQUIRED'
+                          | 'FLAG_CONTEXT_FORBIDDEN'
+                          | 'FLAG_CONTEXT_MISMATCH'
+                          | 'FLAG_TARGET_NOT_FOUND'
+                          | 'FORBIDDEN'
+                          | 'FORECAST_SERVICE_UNAVAILABLE'
+                          | 'FRAME_NOT_FOUND'
+                          | 'FX_UNAVAILABLE'
+                          | 'HISTORY_UNAVAILABLE'
+                          | 'HOLDING_NOT_FOUND'
+                          | 'HOME_ACTION_EXPIRED'
+                          | 'HOME_ACTION_NOT_FOUND'
+                          | 'HOME_ACTION_PENDING'
+                          | 'HOME_AUTH_REJECTED'
+                          | 'HOME_CLAIM_EXPIRED'
+                          | 'HOME_CONNECT_BUSY'
+                          | 'HOME_CONTROL_BUSY'
+                          | 'HOME_CONTROL_UNSUPPORTED'
+                          | 'HOME_DEVICE_REQUIRED'
+                          | 'HOME_ENTITY_INVALID'
+                          | 'HOME_FAILSAFE_REQUIRED'
+                          | 'HOME_HTTPS_REQUIRED'
+                          | 'HOME_INTEGRATION_NOT_FOUND'
+                          | 'HOME_LAN_URL_REQUIRED'
+                          | 'HOME_PROVIDER_UNAVAILABLE'
+                          | 'HOME_PUBLIC_URL_REQUIRED'
+                          | 'HOME_RESULT_INVALID'
+                          | 'HOME_STATE_UNAVAILABLE'
+                          | 'HOME_STATE_UNCONFIRMED'
+                          | 'HOME_TEMPERATURE_RANGE'
+                          | 'HOME_TEMPERATURE_UNSUPPORTED'
+                          | 'HOME_TOKEN_REQUIRED'
+                          | 'HOME_TRANSPORT_INVALID'
+                          | 'HOME_URL_INVALID'
+                          | 'HOUSEHOLD_CONTENT_NOT_FOUND'
+                          | 'HOUSEHOLD_LIMIT'
+                          | 'HOUSEHOLD_MEMBER_NOT_FOUND'
+                          | 'HOUSEHOLD_MEMBER_REQUIRED'
+                          | 'HOUSEHOLD_NOT_FOUND'
+                          | 'HOUSEHOLD_OWNER_REQUIRED'
+                          | 'HOUSEHOLD_TRANSFER_REQUIRED'
+                          | 'IDEMPOTENCY_CONFLICT'
+                          | 'IMAGE_INVALID'
+                          | 'IMAGE_LINK_INVALID'
+                          | 'IMAGE_NOT_SHARED'
+                          | 'IMAGE_STORAGE_LIMIT'
+                          | 'INSTRUMENT_NOT_FOUND'
+                          | 'INTEGRATION_SECRET_UNAVAILABLE'
+                          | 'INTERNAL_ERROR'
+                          | 'INVALID_CALENDAR_URL'
+                          | 'INVALID_CITY'
+                          | 'INVALID_CREDENTIALS'
+                          | 'INVALID_CURSOR'
+                          | 'INVALID_DATE'
+                          | 'INVALID_FILTER'
+                          | 'INVALID_INSTRUMENT'
+                          | 'INVALID_INTERVAL'
+                          | 'INVALID_JSON'
+                          | 'INVALID_NETWORK_FUSE'
+                          | 'INVALID_NETWORK_PACKAGE'
+                          | 'INVALID_PERIOD'
+                          | 'INVALID_PREFERENCES'
+                          | 'INVALID_RELEASE'
+                          | 'INVALID_SOURCE'
+                          | 'INVALID_TARIFF'
+                          | 'INVALID_TILE'
+                          | 'INVALID_TIME_RANGE'
+                          | 'INVALID_UNIT'
+                          | 'INVALID_VERSION'
+                          | 'INVITE_EXPIRED'
+                          | 'INVITE_NOT_FOUND'
+                          | 'INVITE_PENDING'
+                          | 'INVITE_RATE_LIMITED'
+                          | 'JOB_LEASE_LOST'
+                          | 'JOB_MANUAL_FORBIDDEN'
+                          | 'LAST_ADMIN_REQUIRED'
+                          | 'LAYER_NOT_FOUND'
+                          | 'LINK_NOT_FOUND'
+                          | 'LOG_REQUEST_EXPIRED'
+                          | 'LOG_REQUEST_NOT_FOUND'
+                          | 'LOG_RESULT_CONFLICT'
+                          | 'MARKET_DEFERRED'
+                          | 'MARKET_DISPLAY_LICENSE_REQUIRED'
+                          | 'MARKET_KEY_REQUIRED'
+                          | 'MARKET_MAPPING_UNAVAILABLE'
+                          | 'MARKET_PROVIDER_DISABLED'
+                          | 'MARKET_PROVIDER_UNAVAILABLE'
+                          | 'MARKET_SYMBOL_NOT_LICENSED'
+                          | 'MEDIA_NOT_FOUND'
+                          | 'METRICS_FORBIDDEN'
+                          | 'NARRATION_NOT_FOUND'
+                          | 'NARRATION_REFRESH_FAILED'
+                          | 'NARRATION_UNAVAILABLE'
+                          | 'NOT_CONFIGURED'
+                          | 'NOT_FOUND'
+                          | 'NOTIFICATION_NOT_FOUND'
+                          | 'OFFICIAL_SOURCES_UNAVAILABLE'
+                          | 'ORIGIN_FORBIDDEN'
+                          | 'ORIGIN_REQUIRED'
+                          | 'OWNERSHIP_CHANGED'
+                          | 'PAIRING_CODE_INVALID'
+                          | 'PARCEL_CARRIER_INVALID'
+                          | 'PARCEL_EXISTS'
+                          | 'PARCEL_LIMIT'
+                          | 'PARCEL_NOT_FOUND'
+                          | 'PASSWORD_INCORRECT'
+                          | 'PRICE_HISTORY_UNAVAILABLE'
+                          | 'PUSH_DISABLED'
+                          | 'PUSH_SUBSCRIPTION_LIMIT'
+                          | 'QUALITY_ALERT_NOT_FOUND'
+                          | 'QUALITY_CAPACITY_BOUND'
+                          | 'RADAR_RATE_LIMIT'
+                          | 'RADAR_UNAVAILABLE'
+                          | 'RANGE_NOT_SATISFIABLE'
+                          | 'RATE_LIMITED'
+                          | 'READ_ONLY_SETTINGS'
+                          | 'RELEASE_CONFLICT'
+                          | 'RELEASE_MISMATCH'
+                          | 'RELEASE_NOT_FOUND'
+                          | 'RESPONSE_SCHEMA_ERROR'
+                          | 'RULE_LIMIT'
+                          | 'RULE_NOT_FOUND'
+                          | 'SCENE_INVALID'
+                          | 'SELF_DISABLE_FORBIDDEN'
+                          | 'SERIAL_MISMATCH'
+                          | 'SERVICE_STARTING'
+                          | 'SESSION_EXPIRED'
+                          | 'STOP_NOT_FOUND'
+                          | 'STORY_NOT_FOUND'
+                          | 'STORY_PROJECTION_BUSY'
+                          | 'STREAM_CAPACITY'
+                          | 'STREAM_CURSOR_EXPIRED'
+                          | 'SUBSCRIPTION_IN_USE'
+                          | 'SUMMARY_CAPACITY_BOUND'
+                          | 'SUMMARY_NOT_FOUND'
+                          | 'SUMMARY_SOURCES_CHANGED'
+                          | 'SUMMARY_UNAVAILABLE'
+                          | 'TARIFF_OVERLAP'
+                          | 'TARIFF_UNAVAILABLE'
+                          | 'TOKEN_INVALID'
+                          | 'TRANSIT_UNAVAILABLE'
+                          | 'TRANSLATION_ARTICLE_NOT_FOUND'
+                          | 'UNKNOWN_FEATURE_FLAG'
+                          | 'UNSUPPORTED_CURRENCY'
+                          | 'UNSUPPORTED_MEDIA_TYPE'
+                          | 'UPSTREAM_UNAVAILABLE'
+                          | 'VALIDATION_ERROR'
+                          | 'VERSION_CONFLICT'
+                          | 'WINDOW_UNAVAILABLE'
+                          | 'AUTH_REQUIRED'
+                          | 'ADMIN_MODE_OFF'
+                          | 'ONBOARDING_CONFLICT'
+                          | 'ONBOARDING_FINISHED'
+                          | 'PREFERENCES_REQUIRED'
+                          | 'ENERGY_SETTINGS_INCOMPLETE'
+                          | 'ADDRESS_NOT_FOUND'
+                          | 'ADDRESS_AMBIGUOUS';
+                        message: string;
+                      };
+                      /** @enum {string} */
+                      status: 'error' | 'unavailable';
+                    };
+                header:
+                  | {
+                      data: {
+                        city: {
+                          id: string;
+                          lat: number;
+                          lon: number;
+                          name: string;
+                        };
+                        date: string;
+                        displayName: string;
+                        /** @enum {string} */
+                        language: 'et' | 'en';
+                        namedays: string[];
+                      };
+                      /** @enum {string} */
+                      status: 'ok' | 'stale';
+                    }
+                  | {
+                      error: {
+                        /** @enum {string} */
+                        code:
+                          | 'ACCOUNT_DISABLED'
+                          | 'ACTION_NOT_FOUND'
+                          | 'AGENT_UPDATE_REQUIRED'
+                          | 'ALERT_LIMIT'
+                          | 'ANALYTICS_BATCH_CONFLICT'
+                          | 'ANALYTICS_CAPACITY_BOUND'
+                          | 'ANALYTICS_SCENE_INVALID'
+                          | 'ANALYTICS_TIME_INVALID'
+                          | 'ARTICLE_NOT_FOUND'
+                          | 'AUTOMATION_BUSY'
+                          | 'AUTOMATION_DEADLINE_RANGE'
+                          | 'AUTOMATION_ENTITY_IN_USE'
+                          | 'AUTOMATION_LIMIT'
+                          | 'AUTOMATION_NOT_FOUND'
+                          | 'AUTOMATION_OVERRIDE_EXPIRY'
+                          | 'AUTOMATION_RUNTIME_LIMIT'
+                          | 'AUTOMATION_SENSOR_INVALID'
+                          | 'AUTOMATION_TARGET_IMMUTABLE'
+                          | 'BASEMAP_UNAVAILABLE'
+                          | 'BODY_TOO_LARGE'
+                          | 'BRIEFING_SOURCES_CHANGED'
+                          | 'BROADCAST_NOT_FOUND'
+                          | 'BROADCAST_TARGET_INVALID'
+                          | 'CALENDAR_ALL_DAY_INVALID'
+                          | 'CALENDAR_AUTH_RATE_LIMITED'
+                          | 'CALENDAR_AUTH_REQUIRED'
+                          | 'CALENDAR_BUSY'
+                          | 'CALENDAR_CREATION_DISABLED'
+                          | 'CALENDAR_LIMIT'
+                          | 'CALENDAR_NOT_FOUND'
+                          | 'CALENDAR_OAUTH_STATE_INVALID'
+                          | 'CALENDAR_PROVIDER_INVALID'
+                          | 'CALENDAR_PROVIDER_NOT_CONFIGURED'
+                          | 'CALENDAR_PROVIDER_UNAVAILABLE'
+                          | 'CALENDAR_READ_ONLY'
+                          | 'CALENDAR_SOURCE_INVALID'
+                          | 'CALENDAR_TIMEZONE_UNSUPPORTED'
+                          | 'CALENDAR_TOO_COMPLEX'
+                          | 'CALENDAR_TOO_LARGE'
+                          | 'CITY_NOT_FOUND'
+                          | 'CLASSIFIER_BUSY'
+                          | 'CLASSIFIER_STATUS_UNAVAILABLE'
+                          | 'CONFLICT'
+                          | 'CONSENT_ALREADY_ACTIVE'
+                          | 'CONSUMPTION_REQUIRED'
+                          | 'COUNTRY_NOT_FOUND'
+                          | 'COVERAGE_CAPACITY_BOUND'
+                          | 'COVERAGE_NOT_FOUND'
+                          | 'COVERAGE_SOURCES_CHANGED'
+                          | 'COVERAGE_UNAVAILABLE'
+                          | 'CURSOR_EXPIRED'
+                          | 'DATA_QUALITY_REJECTED'
+                          | 'DATABASE_UNAVAILABLE'
+                          | 'DEVICE_ALREADY_PAIRED'
+                          | 'DEVICE_AUTH_REQUIRED'
+                          | 'DEVICE_EXISTS'
+                          | 'DEVICE_HOUSEHOLD_REQUIRED'
+                          | 'DEVICE_NOT_FOUND'
+                          | 'DEVICE_OFFLINE'
+                          | 'DEVICE_SCOPE_FORBIDDEN'
+                          | 'DEVICE_TOKEN_INVALID'
+                          | 'DEVICE_UNPAIRED'
+                          | 'DIAGNOSTIC_CONSENT_EXPIRED'
+                          | 'DIAGNOSTIC_CONSENT_REQUIRED'
+                          | 'DIAGNOSTIC_CONSENT_USED'
+                          | 'DISK_LOW'
+                          | 'DRAINING'
+                          | 'DUPLICATE_SYMBOL'
+                          | 'EMAIL_BOUNCE_CONFLICT'
+                          | 'EMAIL_BOUNCE_UNAUTHORIZED'
+                          | 'EMAIL_BOUNCES_NOT_CONFIGURED'
+                          | 'EMAIL_IN_USE'
+                          | 'EMAIL_LINK_INVALID'
+                          | 'EMAIL_NOT_CONFIGURED'
+                          | 'EMAIL_VERIFICATION_REQUIRED'
+                          | 'ENCRYPTION_NOT_CONFIGURED'
+                          | 'EVENT_ID_CONFLICT'
+                          | 'EVENT_NOT_FOUND'
+                          | 'EVENT_TIME_INVALID'
+                          | 'EXPERIMENT_CONFLICT'
+                          | 'EXPERIMENT_NOT_FOUND'
+                          | 'EXPIRY_OUT_OF_RANGE'
+                          | 'EXPOSURE_REQUIRED'
+                          | 'FEATURE_DISABLED'
+                          | 'FEATURE_REMOVED'
+                          | 'FEATURE_FLAG_CONFLICT'
+                          | 'FEATURE_FLAG_NOT_FOUND'
+                          | 'FEATURE_FLAGS_UNAVAILABLE'
+                          | 'FEED_CHANGED'
+                          | 'FEED_REFRESH_FAILED'
+                          | 'FEEDBACK_CONTEXT_INVALID'
+                          | 'FEEDBACK_IDEMPOTENCY_CONFLICT'
+                          | 'FEEDBACK_ITEM_NOT_FOUND'
+                          | 'FEEDBACK_LABEL_UNSUPPORTED'
+                          | 'FEEDBACK_NOT_FOUND'
+                          | 'FILTER_LIMIT'
+                          | 'FIXED_PRICE_REQUIRED'
+                          | 'FLAG_CONTEXT_FORBIDDEN'
+                          | 'FLAG_CONTEXT_MISMATCH'
+                          | 'FLAG_TARGET_NOT_FOUND'
+                          | 'FORBIDDEN'
+                          | 'FORECAST_SERVICE_UNAVAILABLE'
+                          | 'FRAME_NOT_FOUND'
+                          | 'FX_UNAVAILABLE'
+                          | 'HISTORY_UNAVAILABLE'
+                          | 'HOLDING_NOT_FOUND'
+                          | 'HOME_ACTION_EXPIRED'
+                          | 'HOME_ACTION_NOT_FOUND'
+                          | 'HOME_ACTION_PENDING'
+                          | 'HOME_AUTH_REJECTED'
+                          | 'HOME_CLAIM_EXPIRED'
+                          | 'HOME_CONNECT_BUSY'
+                          | 'HOME_CONTROL_BUSY'
+                          | 'HOME_CONTROL_UNSUPPORTED'
+                          | 'HOME_DEVICE_REQUIRED'
+                          | 'HOME_ENTITY_INVALID'
+                          | 'HOME_FAILSAFE_REQUIRED'
+                          | 'HOME_HTTPS_REQUIRED'
+                          | 'HOME_INTEGRATION_NOT_FOUND'
+                          | 'HOME_LAN_URL_REQUIRED'
+                          | 'HOME_PROVIDER_UNAVAILABLE'
+                          | 'HOME_PUBLIC_URL_REQUIRED'
+                          | 'HOME_RESULT_INVALID'
+                          | 'HOME_STATE_UNAVAILABLE'
+                          | 'HOME_STATE_UNCONFIRMED'
+                          | 'HOME_TEMPERATURE_RANGE'
+                          | 'HOME_TEMPERATURE_UNSUPPORTED'
+                          | 'HOME_TOKEN_REQUIRED'
+                          | 'HOME_TRANSPORT_INVALID'
+                          | 'HOME_URL_INVALID'
+                          | 'HOUSEHOLD_CONTENT_NOT_FOUND'
+                          | 'HOUSEHOLD_LIMIT'
+                          | 'HOUSEHOLD_MEMBER_NOT_FOUND'
+                          | 'HOUSEHOLD_MEMBER_REQUIRED'
+                          | 'HOUSEHOLD_NOT_FOUND'
+                          | 'HOUSEHOLD_OWNER_REQUIRED'
+                          | 'HOUSEHOLD_TRANSFER_REQUIRED'
+                          | 'IDEMPOTENCY_CONFLICT'
+                          | 'IMAGE_INVALID'
+                          | 'IMAGE_LINK_INVALID'
+                          | 'IMAGE_NOT_SHARED'
+                          | 'IMAGE_STORAGE_LIMIT'
+                          | 'INSTRUMENT_NOT_FOUND'
+                          | 'INTEGRATION_SECRET_UNAVAILABLE'
+                          | 'INTERNAL_ERROR'
+                          | 'INVALID_CALENDAR_URL'
+                          | 'INVALID_CITY'
+                          | 'INVALID_CREDENTIALS'
+                          | 'INVALID_CURSOR'
+                          | 'INVALID_DATE'
+                          | 'INVALID_FILTER'
+                          | 'INVALID_INSTRUMENT'
+                          | 'INVALID_INTERVAL'
+                          | 'INVALID_JSON'
+                          | 'INVALID_NETWORK_FUSE'
+                          | 'INVALID_NETWORK_PACKAGE'
+                          | 'INVALID_PERIOD'
+                          | 'INVALID_PREFERENCES'
+                          | 'INVALID_RELEASE'
+                          | 'INVALID_SOURCE'
+                          | 'INVALID_TARIFF'
+                          | 'INVALID_TILE'
+                          | 'INVALID_TIME_RANGE'
+                          | 'INVALID_UNIT'
+                          | 'INVALID_VERSION'
+                          | 'INVITE_EXPIRED'
+                          | 'INVITE_NOT_FOUND'
+                          | 'INVITE_PENDING'
+                          | 'INVITE_RATE_LIMITED'
+                          | 'JOB_LEASE_LOST'
+                          | 'JOB_MANUAL_FORBIDDEN'
+                          | 'LAST_ADMIN_REQUIRED'
+                          | 'LAYER_NOT_FOUND'
+                          | 'LINK_NOT_FOUND'
+                          | 'LOG_REQUEST_EXPIRED'
+                          | 'LOG_REQUEST_NOT_FOUND'
+                          | 'LOG_RESULT_CONFLICT'
+                          | 'MARKET_DEFERRED'
+                          | 'MARKET_DISPLAY_LICENSE_REQUIRED'
+                          | 'MARKET_KEY_REQUIRED'
+                          | 'MARKET_MAPPING_UNAVAILABLE'
+                          | 'MARKET_PROVIDER_DISABLED'
+                          | 'MARKET_PROVIDER_UNAVAILABLE'
+                          | 'MARKET_SYMBOL_NOT_LICENSED'
+                          | 'MEDIA_NOT_FOUND'
+                          | 'METRICS_FORBIDDEN'
+                          | 'NARRATION_NOT_FOUND'
+                          | 'NARRATION_REFRESH_FAILED'
+                          | 'NARRATION_UNAVAILABLE'
+                          | 'NOT_CONFIGURED'
+                          | 'NOT_FOUND'
+                          | 'NOTIFICATION_NOT_FOUND'
+                          | 'OFFICIAL_SOURCES_UNAVAILABLE'
+                          | 'ORIGIN_FORBIDDEN'
+                          | 'ORIGIN_REQUIRED'
+                          | 'OWNERSHIP_CHANGED'
+                          | 'PAIRING_CODE_INVALID'
+                          | 'PARCEL_CARRIER_INVALID'
+                          | 'PARCEL_EXISTS'
+                          | 'PARCEL_LIMIT'
+                          | 'PARCEL_NOT_FOUND'
+                          | 'PASSWORD_INCORRECT'
+                          | 'PRICE_HISTORY_UNAVAILABLE'
+                          | 'PUSH_DISABLED'
+                          | 'PUSH_SUBSCRIPTION_LIMIT'
+                          | 'QUALITY_ALERT_NOT_FOUND'
+                          | 'QUALITY_CAPACITY_BOUND'
+                          | 'RADAR_RATE_LIMIT'
+                          | 'RADAR_UNAVAILABLE'
+                          | 'RANGE_NOT_SATISFIABLE'
+                          | 'RATE_LIMITED'
+                          | 'READ_ONLY_SETTINGS'
+                          | 'RELEASE_CONFLICT'
+                          | 'RELEASE_MISMATCH'
+                          | 'RELEASE_NOT_FOUND'
+                          | 'RESPONSE_SCHEMA_ERROR'
+                          | 'RULE_LIMIT'
+                          | 'RULE_NOT_FOUND'
+                          | 'SCENE_INVALID'
+                          | 'SELF_DISABLE_FORBIDDEN'
+                          | 'SERIAL_MISMATCH'
+                          | 'SERVICE_STARTING'
+                          | 'SESSION_EXPIRED'
+                          | 'STOP_NOT_FOUND'
+                          | 'STORY_NOT_FOUND'
+                          | 'STORY_PROJECTION_BUSY'
+                          | 'STREAM_CAPACITY'
+                          | 'STREAM_CURSOR_EXPIRED'
+                          | 'SUBSCRIPTION_IN_USE'
+                          | 'SUMMARY_CAPACITY_BOUND'
+                          | 'SUMMARY_NOT_FOUND'
+                          | 'SUMMARY_SOURCES_CHANGED'
+                          | 'SUMMARY_UNAVAILABLE'
+                          | 'TARIFF_OVERLAP'
+                          | 'TARIFF_UNAVAILABLE'
+                          | 'TOKEN_INVALID'
+                          | 'TRANSIT_UNAVAILABLE'
+                          | 'TRANSLATION_ARTICLE_NOT_FOUND'
+                          | 'UNKNOWN_FEATURE_FLAG'
+                          | 'UNSUPPORTED_CURRENCY'
+                          | 'UNSUPPORTED_MEDIA_TYPE'
+                          | 'UPSTREAM_UNAVAILABLE'
+                          | 'VALIDATION_ERROR'
+                          | 'VERSION_CONFLICT'
+                          | 'WINDOW_UNAVAILABLE'
+                          | 'AUTH_REQUIRED'
+                          | 'ADMIN_MODE_OFF'
+                          | 'ONBOARDING_CONFLICT'
+                          | 'ONBOARDING_FINISHED'
+                          | 'PREFERENCES_REQUIRED'
+                          | 'ENERGY_SETTINGS_INCOMPLETE'
+                          | 'ADDRESS_NOT_FOUND'
+                          | 'ADDRESS_AMBIGUOUS';
+                        message: string;
+                      };
+                      /** @enum {string} */
+                      status: 'error' | 'unavailable';
+                    };
+                heatmaps:
+                  | {
+                      data: {
+                        items: {
+                          attribution: {
+                            license: string;
+                            name: string;
+                            url: string;
+                          }[];
+                          available: boolean;
+                          constituentCount: number;
+                          constituentsAsOf: string;
+                          constituentsStale: boolean;
+                          constituentsUpdatedAt: string;
+                          /** @enum {string} */
+                          currency: 'EUR' | 'USD';
+                          /** @enum {string} */
+                          index: 'sp500' | 'eurostoxx50' | 'omxt';
+                          /** @constant */
+                          marketCapBasis: 'provider-reported-symbol';
+                          marketCapCount: number;
+                          name: string;
+                          pricedCount: number;
+                          reason: string | null;
+                          sectors: {
+                            others: {
+                              changePct: number | null;
+                              count: number;
+                              marketCap: {
+                                amount: number;
+                                currency: string | null;
+                                /** @constant */
+                                incVat: null;
+                                /** @constant */
+                                unit: 'currency';
+                              } | null;
+                              pricedCount: number;
+                            } | null;
+                            sector: string;
+                            sectorId: string;
+                            sectorNames: {
+                              en: string;
+                              et: string;
+                            };
+                            symbols: {
+                              changePct: number | null;
+                              currency: string;
+                              delayed: boolean;
+                              isTop100: boolean | null;
+                              live: boolean;
+                              marketCap: {
+                                amount: number;
+                                currency: string | null;
+                                /** @constant */
+                                incVat: null;
+                                /** @constant */
+                                unit: 'currency';
+                              } | null;
+                              name: string;
+                              observedAt: string | null;
+                              price: {
+                                amount: number;
+                                currency: string | null;
+                                /** @constant */
+                                incVat: null;
+                                /** @constant */
+                                unit: 'quote';
+                              } | null;
+                              symbol: string;
+                            }[];
+                          }[];
+                          /** @enum {string} */
+                          selection: 'all' | 'top100' | 'largest-known-caps';
+                          stale: boolean;
+                          top100Complete: boolean;
+                          updatedAt: string;
+                        }[];
+                        stale: boolean;
+                        updatedAt: string;
+                      };
+                      /** @enum {string} */
+                      status: 'ok' | 'stale';
+                    }
+                  | {
+                      error: {
+                        /** @enum {string} */
+                        code:
+                          | 'ACCOUNT_DISABLED'
+                          | 'ACTION_NOT_FOUND'
+                          | 'AGENT_UPDATE_REQUIRED'
+                          | 'ALERT_LIMIT'
+                          | 'ANALYTICS_BATCH_CONFLICT'
+                          | 'ANALYTICS_CAPACITY_BOUND'
+                          | 'ANALYTICS_SCENE_INVALID'
+                          | 'ANALYTICS_TIME_INVALID'
+                          | 'ARTICLE_NOT_FOUND'
+                          | 'AUTOMATION_BUSY'
+                          | 'AUTOMATION_DEADLINE_RANGE'
+                          | 'AUTOMATION_ENTITY_IN_USE'
+                          | 'AUTOMATION_LIMIT'
+                          | 'AUTOMATION_NOT_FOUND'
+                          | 'AUTOMATION_OVERRIDE_EXPIRY'
+                          | 'AUTOMATION_RUNTIME_LIMIT'
+                          | 'AUTOMATION_SENSOR_INVALID'
+                          | 'AUTOMATION_TARGET_IMMUTABLE'
+                          | 'BASEMAP_UNAVAILABLE'
+                          | 'BODY_TOO_LARGE'
+                          | 'BRIEFING_SOURCES_CHANGED'
+                          | 'BROADCAST_NOT_FOUND'
+                          | 'BROADCAST_TARGET_INVALID'
+                          | 'CALENDAR_ALL_DAY_INVALID'
+                          | 'CALENDAR_AUTH_RATE_LIMITED'
+                          | 'CALENDAR_AUTH_REQUIRED'
+                          | 'CALENDAR_BUSY'
+                          | 'CALENDAR_CREATION_DISABLED'
+                          | 'CALENDAR_LIMIT'
+                          | 'CALENDAR_NOT_FOUND'
+                          | 'CALENDAR_OAUTH_STATE_INVALID'
+                          | 'CALENDAR_PROVIDER_INVALID'
+                          | 'CALENDAR_PROVIDER_NOT_CONFIGURED'
+                          | 'CALENDAR_PROVIDER_UNAVAILABLE'
+                          | 'CALENDAR_READ_ONLY'
+                          | 'CALENDAR_SOURCE_INVALID'
+                          | 'CALENDAR_TIMEZONE_UNSUPPORTED'
+                          | 'CALENDAR_TOO_COMPLEX'
+                          | 'CALENDAR_TOO_LARGE'
+                          | 'CITY_NOT_FOUND'
+                          | 'CLASSIFIER_BUSY'
+                          | 'CLASSIFIER_STATUS_UNAVAILABLE'
+                          | 'CONFLICT'
+                          | 'CONSENT_ALREADY_ACTIVE'
+                          | 'CONSUMPTION_REQUIRED'
+                          | 'COUNTRY_NOT_FOUND'
+                          | 'COVERAGE_CAPACITY_BOUND'
+                          | 'COVERAGE_NOT_FOUND'
+                          | 'COVERAGE_SOURCES_CHANGED'
+                          | 'COVERAGE_UNAVAILABLE'
+                          | 'CURSOR_EXPIRED'
+                          | 'DATA_QUALITY_REJECTED'
+                          | 'DATABASE_UNAVAILABLE'
+                          | 'DEVICE_ALREADY_PAIRED'
+                          | 'DEVICE_AUTH_REQUIRED'
+                          | 'DEVICE_EXISTS'
+                          | 'DEVICE_HOUSEHOLD_REQUIRED'
+                          | 'DEVICE_NOT_FOUND'
+                          | 'DEVICE_OFFLINE'
+                          | 'DEVICE_SCOPE_FORBIDDEN'
+                          | 'DEVICE_TOKEN_INVALID'
+                          | 'DEVICE_UNPAIRED'
+                          | 'DIAGNOSTIC_CONSENT_EXPIRED'
+                          | 'DIAGNOSTIC_CONSENT_REQUIRED'
+                          | 'DIAGNOSTIC_CONSENT_USED'
+                          | 'DISK_LOW'
+                          | 'DRAINING'
+                          | 'DUPLICATE_SYMBOL'
+                          | 'EMAIL_BOUNCE_CONFLICT'
+                          | 'EMAIL_BOUNCE_UNAUTHORIZED'
+                          | 'EMAIL_BOUNCES_NOT_CONFIGURED'
+                          | 'EMAIL_IN_USE'
+                          | 'EMAIL_LINK_INVALID'
+                          | 'EMAIL_NOT_CONFIGURED'
+                          | 'EMAIL_VERIFICATION_REQUIRED'
+                          | 'ENCRYPTION_NOT_CONFIGURED'
+                          | 'EVENT_ID_CONFLICT'
+                          | 'EVENT_NOT_FOUND'
+                          | 'EVENT_TIME_INVALID'
+                          | 'EXPERIMENT_CONFLICT'
+                          | 'EXPERIMENT_NOT_FOUND'
+                          | 'EXPIRY_OUT_OF_RANGE'
+                          | 'EXPOSURE_REQUIRED'
+                          | 'FEATURE_DISABLED'
+                          | 'FEATURE_REMOVED'
+                          | 'FEATURE_FLAG_CONFLICT'
+                          | 'FEATURE_FLAG_NOT_FOUND'
+                          | 'FEATURE_FLAGS_UNAVAILABLE'
+                          | 'FEED_CHANGED'
+                          | 'FEED_REFRESH_FAILED'
+                          | 'FEEDBACK_CONTEXT_INVALID'
+                          | 'FEEDBACK_IDEMPOTENCY_CONFLICT'
+                          | 'FEEDBACK_ITEM_NOT_FOUND'
+                          | 'FEEDBACK_LABEL_UNSUPPORTED'
+                          | 'FEEDBACK_NOT_FOUND'
+                          | 'FILTER_LIMIT'
+                          | 'FIXED_PRICE_REQUIRED'
+                          | 'FLAG_CONTEXT_FORBIDDEN'
+                          | 'FLAG_CONTEXT_MISMATCH'
+                          | 'FLAG_TARGET_NOT_FOUND'
+                          | 'FORBIDDEN'
+                          | 'FORECAST_SERVICE_UNAVAILABLE'
+                          | 'FRAME_NOT_FOUND'
+                          | 'FX_UNAVAILABLE'
+                          | 'HISTORY_UNAVAILABLE'
+                          | 'HOLDING_NOT_FOUND'
+                          | 'HOME_ACTION_EXPIRED'
+                          | 'HOME_ACTION_NOT_FOUND'
+                          | 'HOME_ACTION_PENDING'
+                          | 'HOME_AUTH_REJECTED'
+                          | 'HOME_CLAIM_EXPIRED'
+                          | 'HOME_CONNECT_BUSY'
+                          | 'HOME_CONTROL_BUSY'
+                          | 'HOME_CONTROL_UNSUPPORTED'
+                          | 'HOME_DEVICE_REQUIRED'
+                          | 'HOME_ENTITY_INVALID'
+                          | 'HOME_FAILSAFE_REQUIRED'
+                          | 'HOME_HTTPS_REQUIRED'
+                          | 'HOME_INTEGRATION_NOT_FOUND'
+                          | 'HOME_LAN_URL_REQUIRED'
+                          | 'HOME_PROVIDER_UNAVAILABLE'
+                          | 'HOME_PUBLIC_URL_REQUIRED'
+                          | 'HOME_RESULT_INVALID'
+                          | 'HOME_STATE_UNAVAILABLE'
+                          | 'HOME_STATE_UNCONFIRMED'
+                          | 'HOME_TEMPERATURE_RANGE'
+                          | 'HOME_TEMPERATURE_UNSUPPORTED'
+                          | 'HOME_TOKEN_REQUIRED'
+                          | 'HOME_TRANSPORT_INVALID'
+                          | 'HOME_URL_INVALID'
+                          | 'HOUSEHOLD_CONTENT_NOT_FOUND'
+                          | 'HOUSEHOLD_LIMIT'
+                          | 'HOUSEHOLD_MEMBER_NOT_FOUND'
+                          | 'HOUSEHOLD_MEMBER_REQUIRED'
+                          | 'HOUSEHOLD_NOT_FOUND'
+                          | 'HOUSEHOLD_OWNER_REQUIRED'
+                          | 'HOUSEHOLD_TRANSFER_REQUIRED'
+                          | 'IDEMPOTENCY_CONFLICT'
+                          | 'IMAGE_INVALID'
+                          | 'IMAGE_LINK_INVALID'
+                          | 'IMAGE_NOT_SHARED'
+                          | 'IMAGE_STORAGE_LIMIT'
+                          | 'INSTRUMENT_NOT_FOUND'
+                          | 'INTEGRATION_SECRET_UNAVAILABLE'
+                          | 'INTERNAL_ERROR'
+                          | 'INVALID_CALENDAR_URL'
+                          | 'INVALID_CITY'
+                          | 'INVALID_CREDENTIALS'
+                          | 'INVALID_CURSOR'
+                          | 'INVALID_DATE'
+                          | 'INVALID_FILTER'
+                          | 'INVALID_INSTRUMENT'
+                          | 'INVALID_INTERVAL'
+                          | 'INVALID_JSON'
+                          | 'INVALID_NETWORK_FUSE'
+                          | 'INVALID_NETWORK_PACKAGE'
+                          | 'INVALID_PERIOD'
+                          | 'INVALID_PREFERENCES'
+                          | 'INVALID_RELEASE'
+                          | 'INVALID_SOURCE'
+                          | 'INVALID_TARIFF'
+                          | 'INVALID_TILE'
+                          | 'INVALID_TIME_RANGE'
+                          | 'INVALID_UNIT'
+                          | 'INVALID_VERSION'
+                          | 'INVITE_EXPIRED'
+                          | 'INVITE_NOT_FOUND'
+                          | 'INVITE_PENDING'
+                          | 'INVITE_RATE_LIMITED'
+                          | 'JOB_LEASE_LOST'
+                          | 'JOB_MANUAL_FORBIDDEN'
+                          | 'LAST_ADMIN_REQUIRED'
+                          | 'LAYER_NOT_FOUND'
+                          | 'LINK_NOT_FOUND'
+                          | 'LOG_REQUEST_EXPIRED'
+                          | 'LOG_REQUEST_NOT_FOUND'
+                          | 'LOG_RESULT_CONFLICT'
+                          | 'MARKET_DEFERRED'
+                          | 'MARKET_DISPLAY_LICENSE_REQUIRED'
+                          | 'MARKET_KEY_REQUIRED'
+                          | 'MARKET_MAPPING_UNAVAILABLE'
+                          | 'MARKET_PROVIDER_DISABLED'
+                          | 'MARKET_PROVIDER_UNAVAILABLE'
+                          | 'MARKET_SYMBOL_NOT_LICENSED'
+                          | 'MEDIA_NOT_FOUND'
+                          | 'METRICS_FORBIDDEN'
+                          | 'NARRATION_NOT_FOUND'
+                          | 'NARRATION_REFRESH_FAILED'
+                          | 'NARRATION_UNAVAILABLE'
+                          | 'NOT_CONFIGURED'
+                          | 'NOT_FOUND'
+                          | 'NOTIFICATION_NOT_FOUND'
+                          | 'OFFICIAL_SOURCES_UNAVAILABLE'
+                          | 'ORIGIN_FORBIDDEN'
+                          | 'ORIGIN_REQUIRED'
+                          | 'OWNERSHIP_CHANGED'
+                          | 'PAIRING_CODE_INVALID'
+                          | 'PARCEL_CARRIER_INVALID'
+                          | 'PARCEL_EXISTS'
+                          | 'PARCEL_LIMIT'
+                          | 'PARCEL_NOT_FOUND'
+                          | 'PASSWORD_INCORRECT'
+                          | 'PRICE_HISTORY_UNAVAILABLE'
+                          | 'PUSH_DISABLED'
+                          | 'PUSH_SUBSCRIPTION_LIMIT'
+                          | 'QUALITY_ALERT_NOT_FOUND'
+                          | 'QUALITY_CAPACITY_BOUND'
+                          | 'RADAR_RATE_LIMIT'
+                          | 'RADAR_UNAVAILABLE'
+                          | 'RANGE_NOT_SATISFIABLE'
+                          | 'RATE_LIMITED'
+                          | 'READ_ONLY_SETTINGS'
+                          | 'RELEASE_CONFLICT'
+                          | 'RELEASE_MISMATCH'
+                          | 'RELEASE_NOT_FOUND'
+                          | 'RESPONSE_SCHEMA_ERROR'
+                          | 'RULE_LIMIT'
+                          | 'RULE_NOT_FOUND'
+                          | 'SCENE_INVALID'
+                          | 'SELF_DISABLE_FORBIDDEN'
+                          | 'SERIAL_MISMATCH'
+                          | 'SERVICE_STARTING'
+                          | 'SESSION_EXPIRED'
+                          | 'STOP_NOT_FOUND'
+                          | 'STORY_NOT_FOUND'
+                          | 'STORY_PROJECTION_BUSY'
+                          | 'STREAM_CAPACITY'
+                          | 'STREAM_CURSOR_EXPIRED'
+                          | 'SUBSCRIPTION_IN_USE'
+                          | 'SUMMARY_CAPACITY_BOUND'
+                          | 'SUMMARY_NOT_FOUND'
+                          | 'SUMMARY_SOURCES_CHANGED'
+                          | 'SUMMARY_UNAVAILABLE'
+                          | 'TARIFF_OVERLAP'
+                          | 'TARIFF_UNAVAILABLE'
+                          | 'TOKEN_INVALID'
+                          | 'TRANSIT_UNAVAILABLE'
+                          | 'TRANSLATION_ARTICLE_NOT_FOUND'
+                          | 'UNKNOWN_FEATURE_FLAG'
+                          | 'UNSUPPORTED_CURRENCY'
+                          | 'UNSUPPORTED_MEDIA_TYPE'
+                          | 'UPSTREAM_UNAVAILABLE'
+                          | 'VALIDATION_ERROR'
+                          | 'VERSION_CONFLICT'
+                          | 'WINDOW_UNAVAILABLE'
+                          | 'AUTH_REQUIRED'
+                          | 'ADMIN_MODE_OFF'
+                          | 'ONBOARDING_CONFLICT'
+                          | 'ONBOARDING_FINISHED'
+                          | 'PREFERENCES_REQUIRED'
+                          | 'ENERGY_SETTINGS_INCOMPLETE'
+                          | 'ADDRESS_NOT_FOUND'
+                          | 'ADDRESS_AMBIGUOUS';
+                        message: string;
+                      };
+                      /** @enum {string} */
+                      status: 'error' | 'unavailable';
+                    };
+                map:
+                  | {
+                      data: {
+                        events: {
+                          category: string;
+                          countries: {
+                            confidence: number;
+                            iso2: string;
+                          }[];
+                          id: string;
+                          importance: number;
+                          isBreaking: boolean;
+                          location: {
+                            lat: number;
+                            lon: number;
+                            name: string;
+                          };
+                          outletCount: number;
+                          startedAt: string;
+                          title: string;
+                          updatedAt: string;
+                        }[];
+                        stale: boolean;
+                        updatedAt: string;
+                      };
+                      /** @enum {string} */
+                      status: 'ok' | 'stale';
+                    }
+                  | {
+                      error: {
+                        /** @enum {string} */
+                        code:
+                          | 'ACCOUNT_DISABLED'
+                          | 'ACTION_NOT_FOUND'
+                          | 'AGENT_UPDATE_REQUIRED'
+                          | 'ALERT_LIMIT'
+                          | 'ANALYTICS_BATCH_CONFLICT'
+                          | 'ANALYTICS_CAPACITY_BOUND'
+                          | 'ANALYTICS_SCENE_INVALID'
+                          | 'ANALYTICS_TIME_INVALID'
+                          | 'ARTICLE_NOT_FOUND'
+                          | 'AUTOMATION_BUSY'
+                          | 'AUTOMATION_DEADLINE_RANGE'
+                          | 'AUTOMATION_ENTITY_IN_USE'
+                          | 'AUTOMATION_LIMIT'
+                          | 'AUTOMATION_NOT_FOUND'
+                          | 'AUTOMATION_OVERRIDE_EXPIRY'
+                          | 'AUTOMATION_RUNTIME_LIMIT'
+                          | 'AUTOMATION_SENSOR_INVALID'
+                          | 'AUTOMATION_TARGET_IMMUTABLE'
+                          | 'BASEMAP_UNAVAILABLE'
+                          | 'BODY_TOO_LARGE'
+                          | 'BRIEFING_SOURCES_CHANGED'
+                          | 'BROADCAST_NOT_FOUND'
+                          | 'BROADCAST_TARGET_INVALID'
+                          | 'CALENDAR_ALL_DAY_INVALID'
+                          | 'CALENDAR_AUTH_RATE_LIMITED'
+                          | 'CALENDAR_AUTH_REQUIRED'
+                          | 'CALENDAR_BUSY'
+                          | 'CALENDAR_CREATION_DISABLED'
+                          | 'CALENDAR_LIMIT'
+                          | 'CALENDAR_NOT_FOUND'
+                          | 'CALENDAR_OAUTH_STATE_INVALID'
+                          | 'CALENDAR_PROVIDER_INVALID'
+                          | 'CALENDAR_PROVIDER_NOT_CONFIGURED'
+                          | 'CALENDAR_PROVIDER_UNAVAILABLE'
+                          | 'CALENDAR_READ_ONLY'
+                          | 'CALENDAR_SOURCE_INVALID'
+                          | 'CALENDAR_TIMEZONE_UNSUPPORTED'
+                          | 'CALENDAR_TOO_COMPLEX'
+                          | 'CALENDAR_TOO_LARGE'
+                          | 'CITY_NOT_FOUND'
+                          | 'CLASSIFIER_BUSY'
+                          | 'CLASSIFIER_STATUS_UNAVAILABLE'
+                          | 'CONFLICT'
+                          | 'CONSENT_ALREADY_ACTIVE'
+                          | 'CONSUMPTION_REQUIRED'
+                          | 'COUNTRY_NOT_FOUND'
+                          | 'COVERAGE_CAPACITY_BOUND'
+                          | 'COVERAGE_NOT_FOUND'
+                          | 'COVERAGE_SOURCES_CHANGED'
+                          | 'COVERAGE_UNAVAILABLE'
+                          | 'CURSOR_EXPIRED'
+                          | 'DATA_QUALITY_REJECTED'
+                          | 'DATABASE_UNAVAILABLE'
+                          | 'DEVICE_ALREADY_PAIRED'
+                          | 'DEVICE_AUTH_REQUIRED'
+                          | 'DEVICE_EXISTS'
+                          | 'DEVICE_HOUSEHOLD_REQUIRED'
+                          | 'DEVICE_NOT_FOUND'
+                          | 'DEVICE_OFFLINE'
+                          | 'DEVICE_SCOPE_FORBIDDEN'
+                          | 'DEVICE_TOKEN_INVALID'
+                          | 'DEVICE_UNPAIRED'
+                          | 'DIAGNOSTIC_CONSENT_EXPIRED'
+                          | 'DIAGNOSTIC_CONSENT_REQUIRED'
+                          | 'DIAGNOSTIC_CONSENT_USED'
+                          | 'DISK_LOW'
+                          | 'DRAINING'
+                          | 'DUPLICATE_SYMBOL'
+                          | 'EMAIL_BOUNCE_CONFLICT'
+                          | 'EMAIL_BOUNCE_UNAUTHORIZED'
+                          | 'EMAIL_BOUNCES_NOT_CONFIGURED'
+                          | 'EMAIL_IN_USE'
+                          | 'EMAIL_LINK_INVALID'
+                          | 'EMAIL_NOT_CONFIGURED'
+                          | 'EMAIL_VERIFICATION_REQUIRED'
+                          | 'ENCRYPTION_NOT_CONFIGURED'
+                          | 'EVENT_ID_CONFLICT'
+                          | 'EVENT_NOT_FOUND'
+                          | 'EVENT_TIME_INVALID'
+                          | 'EXPERIMENT_CONFLICT'
+                          | 'EXPERIMENT_NOT_FOUND'
+                          | 'EXPIRY_OUT_OF_RANGE'
+                          | 'EXPOSURE_REQUIRED'
+                          | 'FEATURE_DISABLED'
+                          | 'FEATURE_REMOVED'
+                          | 'FEATURE_FLAG_CONFLICT'
+                          | 'FEATURE_FLAG_NOT_FOUND'
+                          | 'FEATURE_FLAGS_UNAVAILABLE'
+                          | 'FEED_CHANGED'
+                          | 'FEED_REFRESH_FAILED'
+                          | 'FEEDBACK_CONTEXT_INVALID'
+                          | 'FEEDBACK_IDEMPOTENCY_CONFLICT'
+                          | 'FEEDBACK_ITEM_NOT_FOUND'
+                          | 'FEEDBACK_LABEL_UNSUPPORTED'
+                          | 'FEEDBACK_NOT_FOUND'
+                          | 'FILTER_LIMIT'
+                          | 'FIXED_PRICE_REQUIRED'
+                          | 'FLAG_CONTEXT_FORBIDDEN'
+                          | 'FLAG_CONTEXT_MISMATCH'
+                          | 'FLAG_TARGET_NOT_FOUND'
+                          | 'FORBIDDEN'
+                          | 'FORECAST_SERVICE_UNAVAILABLE'
+                          | 'FRAME_NOT_FOUND'
+                          | 'FX_UNAVAILABLE'
+                          | 'HISTORY_UNAVAILABLE'
+                          | 'HOLDING_NOT_FOUND'
+                          | 'HOME_ACTION_EXPIRED'
+                          | 'HOME_ACTION_NOT_FOUND'
+                          | 'HOME_ACTION_PENDING'
+                          | 'HOME_AUTH_REJECTED'
+                          | 'HOME_CLAIM_EXPIRED'
+                          | 'HOME_CONNECT_BUSY'
+                          | 'HOME_CONTROL_BUSY'
+                          | 'HOME_CONTROL_UNSUPPORTED'
+                          | 'HOME_DEVICE_REQUIRED'
+                          | 'HOME_ENTITY_INVALID'
+                          | 'HOME_FAILSAFE_REQUIRED'
+                          | 'HOME_HTTPS_REQUIRED'
+                          | 'HOME_INTEGRATION_NOT_FOUND'
+                          | 'HOME_LAN_URL_REQUIRED'
+                          | 'HOME_PROVIDER_UNAVAILABLE'
+                          | 'HOME_PUBLIC_URL_REQUIRED'
+                          | 'HOME_RESULT_INVALID'
+                          | 'HOME_STATE_UNAVAILABLE'
+                          | 'HOME_STATE_UNCONFIRMED'
+                          | 'HOME_TEMPERATURE_RANGE'
+                          | 'HOME_TEMPERATURE_UNSUPPORTED'
+                          | 'HOME_TOKEN_REQUIRED'
+                          | 'HOME_TRANSPORT_INVALID'
+                          | 'HOME_URL_INVALID'
+                          | 'HOUSEHOLD_CONTENT_NOT_FOUND'
+                          | 'HOUSEHOLD_LIMIT'
+                          | 'HOUSEHOLD_MEMBER_NOT_FOUND'
+                          | 'HOUSEHOLD_MEMBER_REQUIRED'
+                          | 'HOUSEHOLD_NOT_FOUND'
+                          | 'HOUSEHOLD_OWNER_REQUIRED'
+                          | 'HOUSEHOLD_TRANSFER_REQUIRED'
+                          | 'IDEMPOTENCY_CONFLICT'
+                          | 'IMAGE_INVALID'
+                          | 'IMAGE_LINK_INVALID'
+                          | 'IMAGE_NOT_SHARED'
+                          | 'IMAGE_STORAGE_LIMIT'
+                          | 'INSTRUMENT_NOT_FOUND'
+                          | 'INTEGRATION_SECRET_UNAVAILABLE'
+                          | 'INTERNAL_ERROR'
+                          | 'INVALID_CALENDAR_URL'
+                          | 'INVALID_CITY'
+                          | 'INVALID_CREDENTIALS'
+                          | 'INVALID_CURSOR'
+                          | 'INVALID_DATE'
+                          | 'INVALID_FILTER'
+                          | 'INVALID_INSTRUMENT'
+                          | 'INVALID_INTERVAL'
+                          | 'INVALID_JSON'
+                          | 'INVALID_NETWORK_FUSE'
+                          | 'INVALID_NETWORK_PACKAGE'
+                          | 'INVALID_PERIOD'
+                          | 'INVALID_PREFERENCES'
+                          | 'INVALID_RELEASE'
+                          | 'INVALID_SOURCE'
+                          | 'INVALID_TARIFF'
+                          | 'INVALID_TILE'
+                          | 'INVALID_TIME_RANGE'
+                          | 'INVALID_UNIT'
+                          | 'INVALID_VERSION'
+                          | 'INVITE_EXPIRED'
+                          | 'INVITE_NOT_FOUND'
+                          | 'INVITE_PENDING'
+                          | 'INVITE_RATE_LIMITED'
+                          | 'JOB_LEASE_LOST'
+                          | 'JOB_MANUAL_FORBIDDEN'
+                          | 'LAST_ADMIN_REQUIRED'
+                          | 'LAYER_NOT_FOUND'
+                          | 'LINK_NOT_FOUND'
+                          | 'LOG_REQUEST_EXPIRED'
+                          | 'LOG_REQUEST_NOT_FOUND'
+                          | 'LOG_RESULT_CONFLICT'
+                          | 'MARKET_DEFERRED'
+                          | 'MARKET_DISPLAY_LICENSE_REQUIRED'
+                          | 'MARKET_KEY_REQUIRED'
+                          | 'MARKET_MAPPING_UNAVAILABLE'
+                          | 'MARKET_PROVIDER_DISABLED'
+                          | 'MARKET_PROVIDER_UNAVAILABLE'
+                          | 'MARKET_SYMBOL_NOT_LICENSED'
+                          | 'MEDIA_NOT_FOUND'
+                          | 'METRICS_FORBIDDEN'
+                          | 'NARRATION_NOT_FOUND'
+                          | 'NARRATION_REFRESH_FAILED'
+                          | 'NARRATION_UNAVAILABLE'
+                          | 'NOT_CONFIGURED'
+                          | 'NOT_FOUND'
+                          | 'NOTIFICATION_NOT_FOUND'
+                          | 'OFFICIAL_SOURCES_UNAVAILABLE'
+                          | 'ORIGIN_FORBIDDEN'
+                          | 'ORIGIN_REQUIRED'
+                          | 'OWNERSHIP_CHANGED'
+                          | 'PAIRING_CODE_INVALID'
+                          | 'PARCEL_CARRIER_INVALID'
+                          | 'PARCEL_EXISTS'
+                          | 'PARCEL_LIMIT'
+                          | 'PARCEL_NOT_FOUND'
+                          | 'PASSWORD_INCORRECT'
+                          | 'PRICE_HISTORY_UNAVAILABLE'
+                          | 'PUSH_DISABLED'
+                          | 'PUSH_SUBSCRIPTION_LIMIT'
+                          | 'QUALITY_ALERT_NOT_FOUND'
+                          | 'QUALITY_CAPACITY_BOUND'
+                          | 'RADAR_RATE_LIMIT'
+                          | 'RADAR_UNAVAILABLE'
+                          | 'RANGE_NOT_SATISFIABLE'
+                          | 'RATE_LIMITED'
+                          | 'READ_ONLY_SETTINGS'
+                          | 'RELEASE_CONFLICT'
+                          | 'RELEASE_MISMATCH'
+                          | 'RELEASE_NOT_FOUND'
+                          | 'RESPONSE_SCHEMA_ERROR'
+                          | 'RULE_LIMIT'
+                          | 'RULE_NOT_FOUND'
+                          | 'SCENE_INVALID'
+                          | 'SELF_DISABLE_FORBIDDEN'
+                          | 'SERIAL_MISMATCH'
+                          | 'SERVICE_STARTING'
+                          | 'SESSION_EXPIRED'
+                          | 'STOP_NOT_FOUND'
+                          | 'STORY_NOT_FOUND'
+                          | 'STORY_PROJECTION_BUSY'
+                          | 'STREAM_CAPACITY'
+                          | 'STREAM_CURSOR_EXPIRED'
+                          | 'SUBSCRIPTION_IN_USE'
+                          | 'SUMMARY_CAPACITY_BOUND'
+                          | 'SUMMARY_NOT_FOUND'
+                          | 'SUMMARY_SOURCES_CHANGED'
+                          | 'SUMMARY_UNAVAILABLE'
+                          | 'TARIFF_OVERLAP'
+                          | 'TARIFF_UNAVAILABLE'
+                          | 'TOKEN_INVALID'
+                          | 'TRANSIT_UNAVAILABLE'
+                          | 'TRANSLATION_ARTICLE_NOT_FOUND'
+                          | 'UNKNOWN_FEATURE_FLAG'
+                          | 'UNSUPPORTED_CURRENCY'
+                          | 'UNSUPPORTED_MEDIA_TYPE'
+                          | 'UPSTREAM_UNAVAILABLE'
+                          | 'VALIDATION_ERROR'
+                          | 'VERSION_CONFLICT'
+                          | 'WINDOW_UNAVAILABLE'
+                          | 'AUTH_REQUIRED'
+                          | 'ADMIN_MODE_OFF'
+                          | 'ONBOARDING_CONFLICT'
+                          | 'ONBOARDING_FINISHED'
+                          | 'PREFERENCES_REQUIRED'
+                          | 'ENERGY_SETTINGS_INCOMPLETE'
+                          | 'ADDRESS_NOT_FOUND'
+                          | 'ADDRESS_AMBIGUOUS';
+                        message: string;
+                      };
+                      /** @enum {string} */
+                      status: 'error' | 'unavailable';
+                    };
+                news:
+                  | {
+                      data: {
+                        events: {
+                          category: string;
+                          countries: {
+                            confidence: number;
+                            iso2: string;
+                          }[];
+                          id: string;
+                          importance: number;
+                          isBreaking: boolean;
+                          location: {
+                            lat: number;
+                            lon: number;
+                            name: string;
+                          };
+                          outletCount: number;
+                          startedAt: string;
+                          title: string;
+                          updatedAt: string;
+                        }[];
+                        headlines: {
+                          /** @enum {string} */
+                          category:
+                            | 'economy'
+                            | 'tech'
+                            | 'science'
+                            | 'health'
+                            | 'crime'
+                            | 'accident'
+                            | 'climate'
+                            | 'culture'
+                            | 'sport'
+                            | 'politics'
+                            | 'elections'
+                            | 'conflict'
+                            | 'muu';
+                          countries: {
+                            confidence: number;
+                            iso2: string;
+                          }[];
+                          id: string;
+                          imageUrl: string | null;
+                          location: {
+                            lat: number;
+                            lon: number;
+                            name: string;
+                          } | null;
+                          mentionedCountries: {
+                            confidence: number;
+                            iso2: string;
+                          }[];
+                          /** @constant */
+                          official?: true;
+                          primaryCountry: string | null;
+                          publishedAt: string;
+                          publishedAtEstimated: boolean;
+                          /** @enum {string} */
+                          region: 'ee' | 'world';
+                          saved: boolean;
+                          source: string;
+                          sourceName: string;
+                          storyId: string | null;
+                          summary: string;
+                          title: string;
+                          topic: string | null;
+                          /** Format: uri */
+                          url: string;
+                        }[];
+                        lead: {
+                          /** @enum {string} */
+                          category:
+                            | 'economy'
+                            | 'tech'
+                            | 'science'
+                            | 'health'
+                            | 'crime'
+                            | 'accident'
+                            | 'climate'
+                            | 'culture'
+                            | 'sport'
+                            | 'politics'
+                            | 'elections'
+                            | 'conflict'
+                            | 'muu';
+                          countries: {
+                            confidence: number;
+                            iso2: string;
+                          }[];
+                          id: string;
+                          imageUrl: string | null;
+                          location: {
+                            lat: number;
+                            lon: number;
+                            name: string;
+                          } | null;
+                          mentionedCountries: {
+                            confidence: number;
+                            iso2: string;
+                          }[];
+                          /** @constant */
+                          official?: true;
+                          primaryCountry: string | null;
+                          publishedAt: string;
+                          publishedAtEstimated: boolean;
+                          /** @enum {string} */
+                          region: 'ee' | 'world';
+                          saved: boolean;
+                          source: string;
+                          sourceName: string;
+                          storyId: string | null;
+                          summary: string;
+                          title: string;
+                          topic: string | null;
+                          /** Format: uri */
+                          url: string;
+                        } | null;
+                        stale: boolean;
+                        updatedAt: string;
+                      };
+                      /** @enum {string} */
+                      status: 'ok' | 'stale';
+                    }
+                  | {
+                      error: {
+                        /** @enum {string} */
+                        code:
+                          | 'ACCOUNT_DISABLED'
+                          | 'ACTION_NOT_FOUND'
+                          | 'AGENT_UPDATE_REQUIRED'
+                          | 'ALERT_LIMIT'
+                          | 'ANALYTICS_BATCH_CONFLICT'
+                          | 'ANALYTICS_CAPACITY_BOUND'
+                          | 'ANALYTICS_SCENE_INVALID'
+                          | 'ANALYTICS_TIME_INVALID'
+                          | 'ARTICLE_NOT_FOUND'
+                          | 'AUTOMATION_BUSY'
+                          | 'AUTOMATION_DEADLINE_RANGE'
+                          | 'AUTOMATION_ENTITY_IN_USE'
+                          | 'AUTOMATION_LIMIT'
+                          | 'AUTOMATION_NOT_FOUND'
+                          | 'AUTOMATION_OVERRIDE_EXPIRY'
+                          | 'AUTOMATION_RUNTIME_LIMIT'
+                          | 'AUTOMATION_SENSOR_INVALID'
+                          | 'AUTOMATION_TARGET_IMMUTABLE'
+                          | 'BASEMAP_UNAVAILABLE'
+                          | 'BODY_TOO_LARGE'
+                          | 'BRIEFING_SOURCES_CHANGED'
+                          | 'BROADCAST_NOT_FOUND'
+                          | 'BROADCAST_TARGET_INVALID'
+                          | 'CALENDAR_ALL_DAY_INVALID'
+                          | 'CALENDAR_AUTH_RATE_LIMITED'
+                          | 'CALENDAR_AUTH_REQUIRED'
+                          | 'CALENDAR_BUSY'
+                          | 'CALENDAR_CREATION_DISABLED'
+                          | 'CALENDAR_LIMIT'
+                          | 'CALENDAR_NOT_FOUND'
+                          | 'CALENDAR_OAUTH_STATE_INVALID'
+                          | 'CALENDAR_PROVIDER_INVALID'
+                          | 'CALENDAR_PROVIDER_NOT_CONFIGURED'
+                          | 'CALENDAR_PROVIDER_UNAVAILABLE'
+                          | 'CALENDAR_READ_ONLY'
+                          | 'CALENDAR_SOURCE_INVALID'
+                          | 'CALENDAR_TIMEZONE_UNSUPPORTED'
+                          | 'CALENDAR_TOO_COMPLEX'
+                          | 'CALENDAR_TOO_LARGE'
+                          | 'CITY_NOT_FOUND'
+                          | 'CLASSIFIER_BUSY'
+                          | 'CLASSIFIER_STATUS_UNAVAILABLE'
+                          | 'CONFLICT'
+                          | 'CONSENT_ALREADY_ACTIVE'
+                          | 'CONSUMPTION_REQUIRED'
+                          | 'COUNTRY_NOT_FOUND'
+                          | 'COVERAGE_CAPACITY_BOUND'
+                          | 'COVERAGE_NOT_FOUND'
+                          | 'COVERAGE_SOURCES_CHANGED'
+                          | 'COVERAGE_UNAVAILABLE'
+                          | 'CURSOR_EXPIRED'
+                          | 'DATA_QUALITY_REJECTED'
+                          | 'DATABASE_UNAVAILABLE'
+                          | 'DEVICE_ALREADY_PAIRED'
+                          | 'DEVICE_AUTH_REQUIRED'
+                          | 'DEVICE_EXISTS'
+                          | 'DEVICE_HOUSEHOLD_REQUIRED'
+                          | 'DEVICE_NOT_FOUND'
+                          | 'DEVICE_OFFLINE'
+                          | 'DEVICE_SCOPE_FORBIDDEN'
+                          | 'DEVICE_TOKEN_INVALID'
+                          | 'DEVICE_UNPAIRED'
+                          | 'DIAGNOSTIC_CONSENT_EXPIRED'
+                          | 'DIAGNOSTIC_CONSENT_REQUIRED'
+                          | 'DIAGNOSTIC_CONSENT_USED'
+                          | 'DISK_LOW'
+                          | 'DRAINING'
+                          | 'DUPLICATE_SYMBOL'
+                          | 'EMAIL_BOUNCE_CONFLICT'
+                          | 'EMAIL_BOUNCE_UNAUTHORIZED'
+                          | 'EMAIL_BOUNCES_NOT_CONFIGURED'
+                          | 'EMAIL_IN_USE'
+                          | 'EMAIL_LINK_INVALID'
+                          | 'EMAIL_NOT_CONFIGURED'
+                          | 'EMAIL_VERIFICATION_REQUIRED'
+                          | 'ENCRYPTION_NOT_CONFIGURED'
+                          | 'EVENT_ID_CONFLICT'
+                          | 'EVENT_NOT_FOUND'
+                          | 'EVENT_TIME_INVALID'
+                          | 'EXPERIMENT_CONFLICT'
+                          | 'EXPERIMENT_NOT_FOUND'
+                          | 'EXPIRY_OUT_OF_RANGE'
+                          | 'EXPOSURE_REQUIRED'
+                          | 'FEATURE_DISABLED'
+                          | 'FEATURE_REMOVED'
+                          | 'FEATURE_FLAG_CONFLICT'
+                          | 'FEATURE_FLAG_NOT_FOUND'
+                          | 'FEATURE_FLAGS_UNAVAILABLE'
+                          | 'FEED_CHANGED'
+                          | 'FEED_REFRESH_FAILED'
+                          | 'FEEDBACK_CONTEXT_INVALID'
+                          | 'FEEDBACK_IDEMPOTENCY_CONFLICT'
+                          | 'FEEDBACK_ITEM_NOT_FOUND'
+                          | 'FEEDBACK_LABEL_UNSUPPORTED'
+                          | 'FEEDBACK_NOT_FOUND'
+                          | 'FILTER_LIMIT'
+                          | 'FIXED_PRICE_REQUIRED'
+                          | 'FLAG_CONTEXT_FORBIDDEN'
+                          | 'FLAG_CONTEXT_MISMATCH'
+                          | 'FLAG_TARGET_NOT_FOUND'
+                          | 'FORBIDDEN'
+                          | 'FORECAST_SERVICE_UNAVAILABLE'
+                          | 'FRAME_NOT_FOUND'
+                          | 'FX_UNAVAILABLE'
+                          | 'HISTORY_UNAVAILABLE'
+                          | 'HOLDING_NOT_FOUND'
+                          | 'HOME_ACTION_EXPIRED'
+                          | 'HOME_ACTION_NOT_FOUND'
+                          | 'HOME_ACTION_PENDING'
+                          | 'HOME_AUTH_REJECTED'
+                          | 'HOME_CLAIM_EXPIRED'
+                          | 'HOME_CONNECT_BUSY'
+                          | 'HOME_CONTROL_BUSY'
+                          | 'HOME_CONTROL_UNSUPPORTED'
+                          | 'HOME_DEVICE_REQUIRED'
+                          | 'HOME_ENTITY_INVALID'
+                          | 'HOME_FAILSAFE_REQUIRED'
+                          | 'HOME_HTTPS_REQUIRED'
+                          | 'HOME_INTEGRATION_NOT_FOUND'
+                          | 'HOME_LAN_URL_REQUIRED'
+                          | 'HOME_PROVIDER_UNAVAILABLE'
+                          | 'HOME_PUBLIC_URL_REQUIRED'
+                          | 'HOME_RESULT_INVALID'
+                          | 'HOME_STATE_UNAVAILABLE'
+                          | 'HOME_STATE_UNCONFIRMED'
+                          | 'HOME_TEMPERATURE_RANGE'
+                          | 'HOME_TEMPERATURE_UNSUPPORTED'
+                          | 'HOME_TOKEN_REQUIRED'
+                          | 'HOME_TRANSPORT_INVALID'
+                          | 'HOME_URL_INVALID'
+                          | 'HOUSEHOLD_CONTENT_NOT_FOUND'
+                          | 'HOUSEHOLD_LIMIT'
+                          | 'HOUSEHOLD_MEMBER_NOT_FOUND'
+                          | 'HOUSEHOLD_MEMBER_REQUIRED'
+                          | 'HOUSEHOLD_NOT_FOUND'
+                          | 'HOUSEHOLD_OWNER_REQUIRED'
+                          | 'HOUSEHOLD_TRANSFER_REQUIRED'
+                          | 'IDEMPOTENCY_CONFLICT'
+                          | 'IMAGE_INVALID'
+                          | 'IMAGE_LINK_INVALID'
+                          | 'IMAGE_NOT_SHARED'
+                          | 'IMAGE_STORAGE_LIMIT'
+                          | 'INSTRUMENT_NOT_FOUND'
+                          | 'INTEGRATION_SECRET_UNAVAILABLE'
+                          | 'INTERNAL_ERROR'
+                          | 'INVALID_CALENDAR_URL'
+                          | 'INVALID_CITY'
+                          | 'INVALID_CREDENTIALS'
+                          | 'INVALID_CURSOR'
+                          | 'INVALID_DATE'
+                          | 'INVALID_FILTER'
+                          | 'INVALID_INSTRUMENT'
+                          | 'INVALID_INTERVAL'
+                          | 'INVALID_JSON'
+                          | 'INVALID_NETWORK_FUSE'
+                          | 'INVALID_NETWORK_PACKAGE'
+                          | 'INVALID_PERIOD'
+                          | 'INVALID_PREFERENCES'
+                          | 'INVALID_RELEASE'
+                          | 'INVALID_SOURCE'
+                          | 'INVALID_TARIFF'
+                          | 'INVALID_TILE'
+                          | 'INVALID_TIME_RANGE'
+                          | 'INVALID_UNIT'
+                          | 'INVALID_VERSION'
+                          | 'INVITE_EXPIRED'
+                          | 'INVITE_NOT_FOUND'
+                          | 'INVITE_PENDING'
+                          | 'INVITE_RATE_LIMITED'
+                          | 'JOB_LEASE_LOST'
+                          | 'JOB_MANUAL_FORBIDDEN'
+                          | 'LAST_ADMIN_REQUIRED'
+                          | 'LAYER_NOT_FOUND'
+                          | 'LINK_NOT_FOUND'
+                          | 'LOG_REQUEST_EXPIRED'
+                          | 'LOG_REQUEST_NOT_FOUND'
+                          | 'LOG_RESULT_CONFLICT'
+                          | 'MARKET_DEFERRED'
+                          | 'MARKET_DISPLAY_LICENSE_REQUIRED'
+                          | 'MARKET_KEY_REQUIRED'
+                          | 'MARKET_MAPPING_UNAVAILABLE'
+                          | 'MARKET_PROVIDER_DISABLED'
+                          | 'MARKET_PROVIDER_UNAVAILABLE'
+                          | 'MARKET_SYMBOL_NOT_LICENSED'
+                          | 'MEDIA_NOT_FOUND'
+                          | 'METRICS_FORBIDDEN'
+                          | 'NARRATION_NOT_FOUND'
+                          | 'NARRATION_REFRESH_FAILED'
+                          | 'NARRATION_UNAVAILABLE'
+                          | 'NOT_CONFIGURED'
+                          | 'NOT_FOUND'
+                          | 'NOTIFICATION_NOT_FOUND'
+                          | 'OFFICIAL_SOURCES_UNAVAILABLE'
+                          | 'ORIGIN_FORBIDDEN'
+                          | 'ORIGIN_REQUIRED'
+                          | 'OWNERSHIP_CHANGED'
+                          | 'PAIRING_CODE_INVALID'
+                          | 'PARCEL_CARRIER_INVALID'
+                          | 'PARCEL_EXISTS'
+                          | 'PARCEL_LIMIT'
+                          | 'PARCEL_NOT_FOUND'
+                          | 'PASSWORD_INCORRECT'
+                          | 'PRICE_HISTORY_UNAVAILABLE'
+                          | 'PUSH_DISABLED'
+                          | 'PUSH_SUBSCRIPTION_LIMIT'
+                          | 'QUALITY_ALERT_NOT_FOUND'
+                          | 'QUALITY_CAPACITY_BOUND'
+                          | 'RADAR_RATE_LIMIT'
+                          | 'RADAR_UNAVAILABLE'
+                          | 'RANGE_NOT_SATISFIABLE'
+                          | 'RATE_LIMITED'
+                          | 'READ_ONLY_SETTINGS'
+                          | 'RELEASE_CONFLICT'
+                          | 'RELEASE_MISMATCH'
+                          | 'RELEASE_NOT_FOUND'
+                          | 'RESPONSE_SCHEMA_ERROR'
+                          | 'RULE_LIMIT'
+                          | 'RULE_NOT_FOUND'
+                          | 'SCENE_INVALID'
+                          | 'SELF_DISABLE_FORBIDDEN'
+                          | 'SERIAL_MISMATCH'
+                          | 'SERVICE_STARTING'
+                          | 'SESSION_EXPIRED'
+                          | 'STOP_NOT_FOUND'
+                          | 'STORY_NOT_FOUND'
+                          | 'STORY_PROJECTION_BUSY'
+                          | 'STREAM_CAPACITY'
+                          | 'STREAM_CURSOR_EXPIRED'
+                          | 'SUBSCRIPTION_IN_USE'
+                          | 'SUMMARY_CAPACITY_BOUND'
+                          | 'SUMMARY_NOT_FOUND'
+                          | 'SUMMARY_SOURCES_CHANGED'
+                          | 'SUMMARY_UNAVAILABLE'
+                          | 'TARIFF_OVERLAP'
+                          | 'TARIFF_UNAVAILABLE'
+                          | 'TOKEN_INVALID'
+                          | 'TRANSIT_UNAVAILABLE'
+                          | 'TRANSLATION_ARTICLE_NOT_FOUND'
+                          | 'UNKNOWN_FEATURE_FLAG'
+                          | 'UNSUPPORTED_CURRENCY'
+                          | 'UNSUPPORTED_MEDIA_TYPE'
+                          | 'UPSTREAM_UNAVAILABLE'
+                          | 'VALIDATION_ERROR'
+                          | 'VERSION_CONFLICT'
+                          | 'WINDOW_UNAVAILABLE'
+                          | 'AUTH_REQUIRED'
+                          | 'ADMIN_MODE_OFF'
+                          | 'ONBOARDING_CONFLICT'
+                          | 'ONBOARDING_FINISHED'
+                          | 'PREFERENCES_REQUIRED'
+                          | 'ENERGY_SETTINGS_INCOMPLETE'
+                          | 'ADDRESS_NOT_FOUND'
+                          | 'ADDRESS_AMBIGUOUS';
+                        message: string;
+                      };
+                      /** @enum {string} */
+                      status: 'error' | 'unavailable';
+                    };
+                notifications:
+                  | {
+                      data: {
+                        unreadCount: number;
+                      };
+                      /** @enum {string} */
+                      status: 'ok' | 'stale';
+                    }
+                  | {
+                      error: {
+                        /** @enum {string} */
+                        code:
+                          | 'ACCOUNT_DISABLED'
+                          | 'ACTION_NOT_FOUND'
+                          | 'AGENT_UPDATE_REQUIRED'
+                          | 'ALERT_LIMIT'
+                          | 'ANALYTICS_BATCH_CONFLICT'
+                          | 'ANALYTICS_CAPACITY_BOUND'
+                          | 'ANALYTICS_SCENE_INVALID'
+                          | 'ANALYTICS_TIME_INVALID'
+                          | 'ARTICLE_NOT_FOUND'
+                          | 'AUTOMATION_BUSY'
+                          | 'AUTOMATION_DEADLINE_RANGE'
+                          | 'AUTOMATION_ENTITY_IN_USE'
+                          | 'AUTOMATION_LIMIT'
+                          | 'AUTOMATION_NOT_FOUND'
+                          | 'AUTOMATION_OVERRIDE_EXPIRY'
+                          | 'AUTOMATION_RUNTIME_LIMIT'
+                          | 'AUTOMATION_SENSOR_INVALID'
+                          | 'AUTOMATION_TARGET_IMMUTABLE'
+                          | 'BASEMAP_UNAVAILABLE'
+                          | 'BODY_TOO_LARGE'
+                          | 'BRIEFING_SOURCES_CHANGED'
+                          | 'BROADCAST_NOT_FOUND'
+                          | 'BROADCAST_TARGET_INVALID'
+                          | 'CALENDAR_ALL_DAY_INVALID'
+                          | 'CALENDAR_AUTH_RATE_LIMITED'
+                          | 'CALENDAR_AUTH_REQUIRED'
+                          | 'CALENDAR_BUSY'
+                          | 'CALENDAR_CREATION_DISABLED'
+                          | 'CALENDAR_LIMIT'
+                          | 'CALENDAR_NOT_FOUND'
+                          | 'CALENDAR_OAUTH_STATE_INVALID'
+                          | 'CALENDAR_PROVIDER_INVALID'
+                          | 'CALENDAR_PROVIDER_NOT_CONFIGURED'
+                          | 'CALENDAR_PROVIDER_UNAVAILABLE'
+                          | 'CALENDAR_READ_ONLY'
+                          | 'CALENDAR_SOURCE_INVALID'
+                          | 'CALENDAR_TIMEZONE_UNSUPPORTED'
+                          | 'CALENDAR_TOO_COMPLEX'
+                          | 'CALENDAR_TOO_LARGE'
+                          | 'CITY_NOT_FOUND'
+                          | 'CLASSIFIER_BUSY'
+                          | 'CLASSIFIER_STATUS_UNAVAILABLE'
+                          | 'CONFLICT'
+                          | 'CONSENT_ALREADY_ACTIVE'
+                          | 'CONSUMPTION_REQUIRED'
+                          | 'COUNTRY_NOT_FOUND'
+                          | 'COVERAGE_CAPACITY_BOUND'
+                          | 'COVERAGE_NOT_FOUND'
+                          | 'COVERAGE_SOURCES_CHANGED'
+                          | 'COVERAGE_UNAVAILABLE'
+                          | 'CURSOR_EXPIRED'
+                          | 'DATA_QUALITY_REJECTED'
+                          | 'DATABASE_UNAVAILABLE'
+                          | 'DEVICE_ALREADY_PAIRED'
+                          | 'DEVICE_AUTH_REQUIRED'
+                          | 'DEVICE_EXISTS'
+                          | 'DEVICE_HOUSEHOLD_REQUIRED'
+                          | 'DEVICE_NOT_FOUND'
+                          | 'DEVICE_OFFLINE'
+                          | 'DEVICE_SCOPE_FORBIDDEN'
+                          | 'DEVICE_TOKEN_INVALID'
+                          | 'DEVICE_UNPAIRED'
+                          | 'DIAGNOSTIC_CONSENT_EXPIRED'
+                          | 'DIAGNOSTIC_CONSENT_REQUIRED'
+                          | 'DIAGNOSTIC_CONSENT_USED'
+                          | 'DISK_LOW'
+                          | 'DRAINING'
+                          | 'DUPLICATE_SYMBOL'
+                          | 'EMAIL_BOUNCE_CONFLICT'
+                          | 'EMAIL_BOUNCE_UNAUTHORIZED'
+                          | 'EMAIL_BOUNCES_NOT_CONFIGURED'
+                          | 'EMAIL_IN_USE'
+                          | 'EMAIL_LINK_INVALID'
+                          | 'EMAIL_NOT_CONFIGURED'
+                          | 'EMAIL_VERIFICATION_REQUIRED'
+                          | 'ENCRYPTION_NOT_CONFIGURED'
+                          | 'EVENT_ID_CONFLICT'
+                          | 'EVENT_NOT_FOUND'
+                          | 'EVENT_TIME_INVALID'
+                          | 'EXPERIMENT_CONFLICT'
+                          | 'EXPERIMENT_NOT_FOUND'
+                          | 'EXPIRY_OUT_OF_RANGE'
+                          | 'EXPOSURE_REQUIRED'
+                          | 'FEATURE_DISABLED'
+                          | 'FEATURE_REMOVED'
+                          | 'FEATURE_FLAG_CONFLICT'
+                          | 'FEATURE_FLAG_NOT_FOUND'
+                          | 'FEATURE_FLAGS_UNAVAILABLE'
+                          | 'FEED_CHANGED'
+                          | 'FEED_REFRESH_FAILED'
+                          | 'FEEDBACK_CONTEXT_INVALID'
+                          | 'FEEDBACK_IDEMPOTENCY_CONFLICT'
+                          | 'FEEDBACK_ITEM_NOT_FOUND'
+                          | 'FEEDBACK_LABEL_UNSUPPORTED'
+                          | 'FEEDBACK_NOT_FOUND'
+                          | 'FILTER_LIMIT'
+                          | 'FIXED_PRICE_REQUIRED'
+                          | 'FLAG_CONTEXT_FORBIDDEN'
+                          | 'FLAG_CONTEXT_MISMATCH'
+                          | 'FLAG_TARGET_NOT_FOUND'
+                          | 'FORBIDDEN'
+                          | 'FORECAST_SERVICE_UNAVAILABLE'
+                          | 'FRAME_NOT_FOUND'
+                          | 'FX_UNAVAILABLE'
+                          | 'HISTORY_UNAVAILABLE'
+                          | 'HOLDING_NOT_FOUND'
+                          | 'HOME_ACTION_EXPIRED'
+                          | 'HOME_ACTION_NOT_FOUND'
+                          | 'HOME_ACTION_PENDING'
+                          | 'HOME_AUTH_REJECTED'
+                          | 'HOME_CLAIM_EXPIRED'
+                          | 'HOME_CONNECT_BUSY'
+                          | 'HOME_CONTROL_BUSY'
+                          | 'HOME_CONTROL_UNSUPPORTED'
+                          | 'HOME_DEVICE_REQUIRED'
+                          | 'HOME_ENTITY_INVALID'
+                          | 'HOME_FAILSAFE_REQUIRED'
+                          | 'HOME_HTTPS_REQUIRED'
+                          | 'HOME_INTEGRATION_NOT_FOUND'
+                          | 'HOME_LAN_URL_REQUIRED'
+                          | 'HOME_PROVIDER_UNAVAILABLE'
+                          | 'HOME_PUBLIC_URL_REQUIRED'
+                          | 'HOME_RESULT_INVALID'
+                          | 'HOME_STATE_UNAVAILABLE'
+                          | 'HOME_STATE_UNCONFIRMED'
+                          | 'HOME_TEMPERATURE_RANGE'
+                          | 'HOME_TEMPERATURE_UNSUPPORTED'
+                          | 'HOME_TOKEN_REQUIRED'
+                          | 'HOME_TRANSPORT_INVALID'
+                          | 'HOME_URL_INVALID'
+                          | 'HOUSEHOLD_CONTENT_NOT_FOUND'
+                          | 'HOUSEHOLD_LIMIT'
+                          | 'HOUSEHOLD_MEMBER_NOT_FOUND'
+                          | 'HOUSEHOLD_MEMBER_REQUIRED'
+                          | 'HOUSEHOLD_NOT_FOUND'
+                          | 'HOUSEHOLD_OWNER_REQUIRED'
+                          | 'HOUSEHOLD_TRANSFER_REQUIRED'
+                          | 'IDEMPOTENCY_CONFLICT'
+                          | 'IMAGE_INVALID'
+                          | 'IMAGE_LINK_INVALID'
+                          | 'IMAGE_NOT_SHARED'
+                          | 'IMAGE_STORAGE_LIMIT'
+                          | 'INSTRUMENT_NOT_FOUND'
+                          | 'INTEGRATION_SECRET_UNAVAILABLE'
+                          | 'INTERNAL_ERROR'
+                          | 'INVALID_CALENDAR_URL'
+                          | 'INVALID_CITY'
+                          | 'INVALID_CREDENTIALS'
+                          | 'INVALID_CURSOR'
+                          | 'INVALID_DATE'
+                          | 'INVALID_FILTER'
+                          | 'INVALID_INSTRUMENT'
+                          | 'INVALID_INTERVAL'
+                          | 'INVALID_JSON'
+                          | 'INVALID_NETWORK_FUSE'
+                          | 'INVALID_NETWORK_PACKAGE'
+                          | 'INVALID_PERIOD'
+                          | 'INVALID_PREFERENCES'
+                          | 'INVALID_RELEASE'
+                          | 'INVALID_SOURCE'
+                          | 'INVALID_TARIFF'
+                          | 'INVALID_TILE'
+                          | 'INVALID_TIME_RANGE'
+                          | 'INVALID_UNIT'
+                          | 'INVALID_VERSION'
+                          | 'INVITE_EXPIRED'
+                          | 'INVITE_NOT_FOUND'
+                          | 'INVITE_PENDING'
+                          | 'INVITE_RATE_LIMITED'
+                          | 'JOB_LEASE_LOST'
+                          | 'JOB_MANUAL_FORBIDDEN'
+                          | 'LAST_ADMIN_REQUIRED'
+                          | 'LAYER_NOT_FOUND'
+                          | 'LINK_NOT_FOUND'
+                          | 'LOG_REQUEST_EXPIRED'
+                          | 'LOG_REQUEST_NOT_FOUND'
+                          | 'LOG_RESULT_CONFLICT'
+                          | 'MARKET_DEFERRED'
+                          | 'MARKET_DISPLAY_LICENSE_REQUIRED'
+                          | 'MARKET_KEY_REQUIRED'
+                          | 'MARKET_MAPPING_UNAVAILABLE'
+                          | 'MARKET_PROVIDER_DISABLED'
+                          | 'MARKET_PROVIDER_UNAVAILABLE'
+                          | 'MARKET_SYMBOL_NOT_LICENSED'
+                          | 'MEDIA_NOT_FOUND'
+                          | 'METRICS_FORBIDDEN'
+                          | 'NARRATION_NOT_FOUND'
+                          | 'NARRATION_REFRESH_FAILED'
+                          | 'NARRATION_UNAVAILABLE'
+                          | 'NOT_CONFIGURED'
+                          | 'NOT_FOUND'
+                          | 'NOTIFICATION_NOT_FOUND'
+                          | 'OFFICIAL_SOURCES_UNAVAILABLE'
+                          | 'ORIGIN_FORBIDDEN'
+                          | 'ORIGIN_REQUIRED'
+                          | 'OWNERSHIP_CHANGED'
+                          | 'PAIRING_CODE_INVALID'
+                          | 'PARCEL_CARRIER_INVALID'
+                          | 'PARCEL_EXISTS'
+                          | 'PARCEL_LIMIT'
+                          | 'PARCEL_NOT_FOUND'
+                          | 'PASSWORD_INCORRECT'
+                          | 'PRICE_HISTORY_UNAVAILABLE'
+                          | 'PUSH_DISABLED'
+                          | 'PUSH_SUBSCRIPTION_LIMIT'
+                          | 'QUALITY_ALERT_NOT_FOUND'
+                          | 'QUALITY_CAPACITY_BOUND'
+                          | 'RADAR_RATE_LIMIT'
+                          | 'RADAR_UNAVAILABLE'
+                          | 'RANGE_NOT_SATISFIABLE'
+                          | 'RATE_LIMITED'
+                          | 'READ_ONLY_SETTINGS'
+                          | 'RELEASE_CONFLICT'
+                          | 'RELEASE_MISMATCH'
+                          | 'RELEASE_NOT_FOUND'
+                          | 'RESPONSE_SCHEMA_ERROR'
+                          | 'RULE_LIMIT'
+                          | 'RULE_NOT_FOUND'
+                          | 'SCENE_INVALID'
+                          | 'SELF_DISABLE_FORBIDDEN'
+                          | 'SERIAL_MISMATCH'
+                          | 'SERVICE_STARTING'
+                          | 'SESSION_EXPIRED'
+                          | 'STOP_NOT_FOUND'
+                          | 'STORY_NOT_FOUND'
+                          | 'STORY_PROJECTION_BUSY'
+                          | 'STREAM_CAPACITY'
+                          | 'STREAM_CURSOR_EXPIRED'
+                          | 'SUBSCRIPTION_IN_USE'
+                          | 'SUMMARY_CAPACITY_BOUND'
+                          | 'SUMMARY_NOT_FOUND'
+                          | 'SUMMARY_SOURCES_CHANGED'
+                          | 'SUMMARY_UNAVAILABLE'
+                          | 'TARIFF_OVERLAP'
+                          | 'TARIFF_UNAVAILABLE'
+                          | 'TOKEN_INVALID'
+                          | 'TRANSIT_UNAVAILABLE'
+                          | 'TRANSLATION_ARTICLE_NOT_FOUND'
+                          | 'UNKNOWN_FEATURE_FLAG'
+                          | 'UNSUPPORTED_CURRENCY'
+                          | 'UNSUPPORTED_MEDIA_TYPE'
+                          | 'UPSTREAM_UNAVAILABLE'
+                          | 'VALIDATION_ERROR'
+                          | 'VERSION_CONFLICT'
+                          | 'WINDOW_UNAVAILABLE'
+                          | 'AUTH_REQUIRED'
+                          | 'ADMIN_MODE_OFF'
+                          | 'ONBOARDING_CONFLICT'
+                          | 'ONBOARDING_FINISHED'
+                          | 'PREFERENCES_REQUIRED'
+                          | 'ENERGY_SETTINGS_INCOMPLETE'
+                          | 'ADDRESS_NOT_FOUND'
+                          | 'ADDRESS_AMBIGUOUS';
+                        message: string;
+                      };
+                      /** @enum {string} */
+                      status: 'error' | 'unavailable';
+                    };
+                signals:
+                  | {
+                      data: {
+                        commodities: {
+                          changePct: number | null;
+                          eurUnit: string;
+                          id: string;
+                          localized: {
+                            name: string | null;
+                          };
+                          name_en: string;
+                          name_et: string;
+                          observedAt: string | null;
+                          priceEur: {
+                            amount: number;
+                            /** @constant */
+                            currency: 'EUR';
+                            /** @constant */
+                            incVat: null;
+                            /** @constant */
+                            unit: 'quote';
+                          } | null;
+                          whyItMatters: {
+                            en: string;
+                            et: string;
+                          };
+                        }[];
+                        euribor: {
+                          attribution: string;
+                          available: boolean;
+                          /** @constant */
+                          delayHours: 24;
+                          loan: {
+                            assumptions: string[];
+                            balance: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: null;
+                              /** @constant */
+                              unit: 'currency';
+                            };
+                            /** @constant */
+                            estimateNotFutureFixing: true;
+                            latestRatePct: number | null;
+                            marginPct: number;
+                            monthlyChange: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: null;
+                              /** @constant */
+                              unit: 'currency';
+                            } | null;
+                            nextResetDate: string | null;
+                            paymentAtResetEstimate: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: null;
+                              /** @constant */
+                              unit: 'currency';
+                            } | null;
+                            paymentNow: {
+                              amount: number;
+                              /** @constant */
+                              currency: 'EUR';
+                              /** @constant */
+                              incVat: null;
+                              /** @constant */
+                              unit: 'currency';
+                            } | null;
+                            previousRatePct: number | null;
+                            remainingMonths: number;
+                            tenorMonths: 3 | 6 | 12;
+                            text: {
+                              en: string;
+                              et: string;
+                            };
+                          } | null;
+                          rates: {
+                            available: boolean;
+                            change1mPp: number | null;
+                            change1yPp: number | null;
+                            date: string | null;
+                            ratePct: number | null;
+                            reason: string | null;
+                            stale: boolean;
+                            tenorMonths: 3 | 6 | 12;
+                            updatedAt: string;
+                          }[];
+                          reason: string | null;
+                          /** @constant */
+                          source: 'Bank of Finland / EMMI';
+                          /** Format: uri */
+                          sourceUrl: string;
+                          stale: boolean;
+                          updatedAt: string;
+                        } | null;
+                        macro: {
+                          id: string;
+                          latest: {
+                            differencePp: number;
+                            ee: number;
+                            eu: number;
+                            period: string;
+                          } | null;
+                          localized: {
+                            name: string | null;
+                          };
+                          name_en: string;
+                          name_et: string;
+                        }[];
+                        stale: boolean;
+                        updatedAt: string;
+                      };
+                      /** @enum {string} */
+                      status: 'ok' | 'stale';
+                    }
+                  | {
+                      error: {
+                        /** @enum {string} */
+                        code:
+                          | 'ACCOUNT_DISABLED'
+                          | 'ACTION_NOT_FOUND'
+                          | 'AGENT_UPDATE_REQUIRED'
+                          | 'ALERT_LIMIT'
+                          | 'ANALYTICS_BATCH_CONFLICT'
+                          | 'ANALYTICS_CAPACITY_BOUND'
+                          | 'ANALYTICS_SCENE_INVALID'
+                          | 'ANALYTICS_TIME_INVALID'
+                          | 'ARTICLE_NOT_FOUND'
+                          | 'AUTOMATION_BUSY'
+                          | 'AUTOMATION_DEADLINE_RANGE'
+                          | 'AUTOMATION_ENTITY_IN_USE'
+                          | 'AUTOMATION_LIMIT'
+                          | 'AUTOMATION_NOT_FOUND'
+                          | 'AUTOMATION_OVERRIDE_EXPIRY'
+                          | 'AUTOMATION_RUNTIME_LIMIT'
+                          | 'AUTOMATION_SENSOR_INVALID'
+                          | 'AUTOMATION_TARGET_IMMUTABLE'
+                          | 'BASEMAP_UNAVAILABLE'
+                          | 'BODY_TOO_LARGE'
+                          | 'BRIEFING_SOURCES_CHANGED'
+                          | 'BROADCAST_NOT_FOUND'
+                          | 'BROADCAST_TARGET_INVALID'
+                          | 'CALENDAR_ALL_DAY_INVALID'
+                          | 'CALENDAR_AUTH_RATE_LIMITED'
+                          | 'CALENDAR_AUTH_REQUIRED'
+                          | 'CALENDAR_BUSY'
+                          | 'CALENDAR_CREATION_DISABLED'
+                          | 'CALENDAR_LIMIT'
+                          | 'CALENDAR_NOT_FOUND'
+                          | 'CALENDAR_OAUTH_STATE_INVALID'
+                          | 'CALENDAR_PROVIDER_INVALID'
+                          | 'CALENDAR_PROVIDER_NOT_CONFIGURED'
+                          | 'CALENDAR_PROVIDER_UNAVAILABLE'
+                          | 'CALENDAR_READ_ONLY'
+                          | 'CALENDAR_SOURCE_INVALID'
+                          | 'CALENDAR_TIMEZONE_UNSUPPORTED'
+                          | 'CALENDAR_TOO_COMPLEX'
+                          | 'CALENDAR_TOO_LARGE'
+                          | 'CITY_NOT_FOUND'
+                          | 'CLASSIFIER_BUSY'
+                          | 'CLASSIFIER_STATUS_UNAVAILABLE'
+                          | 'CONFLICT'
+                          | 'CONSENT_ALREADY_ACTIVE'
+                          | 'CONSUMPTION_REQUIRED'
+                          | 'COUNTRY_NOT_FOUND'
+                          | 'COVERAGE_CAPACITY_BOUND'
+                          | 'COVERAGE_NOT_FOUND'
+                          | 'COVERAGE_SOURCES_CHANGED'
+                          | 'COVERAGE_UNAVAILABLE'
+                          | 'CURSOR_EXPIRED'
+                          | 'DATA_QUALITY_REJECTED'
+                          | 'DATABASE_UNAVAILABLE'
+                          | 'DEVICE_ALREADY_PAIRED'
+                          | 'DEVICE_AUTH_REQUIRED'
+                          | 'DEVICE_EXISTS'
+                          | 'DEVICE_HOUSEHOLD_REQUIRED'
+                          | 'DEVICE_NOT_FOUND'
+                          | 'DEVICE_OFFLINE'
+                          | 'DEVICE_SCOPE_FORBIDDEN'
+                          | 'DEVICE_TOKEN_INVALID'
+                          | 'DEVICE_UNPAIRED'
+                          | 'DIAGNOSTIC_CONSENT_EXPIRED'
+                          | 'DIAGNOSTIC_CONSENT_REQUIRED'
+                          | 'DIAGNOSTIC_CONSENT_USED'
+                          | 'DISK_LOW'
+                          | 'DRAINING'
+                          | 'DUPLICATE_SYMBOL'
+                          | 'EMAIL_BOUNCE_CONFLICT'
+                          | 'EMAIL_BOUNCE_UNAUTHORIZED'
+                          | 'EMAIL_BOUNCES_NOT_CONFIGURED'
+                          | 'EMAIL_IN_USE'
+                          | 'EMAIL_LINK_INVALID'
+                          | 'EMAIL_NOT_CONFIGURED'
+                          | 'EMAIL_VERIFICATION_REQUIRED'
+                          | 'ENCRYPTION_NOT_CONFIGURED'
+                          | 'EVENT_ID_CONFLICT'
+                          | 'EVENT_NOT_FOUND'
+                          | 'EVENT_TIME_INVALID'
+                          | 'EXPERIMENT_CONFLICT'
+                          | 'EXPERIMENT_NOT_FOUND'
+                          | 'EXPIRY_OUT_OF_RANGE'
+                          | 'EXPOSURE_REQUIRED'
+                          | 'FEATURE_DISABLED'
+                          | 'FEATURE_REMOVED'
+                          | 'FEATURE_FLAG_CONFLICT'
+                          | 'FEATURE_FLAG_NOT_FOUND'
+                          | 'FEATURE_FLAGS_UNAVAILABLE'
+                          | 'FEED_CHANGED'
+                          | 'FEED_REFRESH_FAILED'
+                          | 'FEEDBACK_CONTEXT_INVALID'
+                          | 'FEEDBACK_IDEMPOTENCY_CONFLICT'
+                          | 'FEEDBACK_ITEM_NOT_FOUND'
+                          | 'FEEDBACK_LABEL_UNSUPPORTED'
+                          | 'FEEDBACK_NOT_FOUND'
+                          | 'FILTER_LIMIT'
+                          | 'FIXED_PRICE_REQUIRED'
+                          | 'FLAG_CONTEXT_FORBIDDEN'
+                          | 'FLAG_CONTEXT_MISMATCH'
+                          | 'FLAG_TARGET_NOT_FOUND'
+                          | 'FORBIDDEN'
+                          | 'FORECAST_SERVICE_UNAVAILABLE'
+                          | 'FRAME_NOT_FOUND'
+                          | 'FX_UNAVAILABLE'
+                          | 'HISTORY_UNAVAILABLE'
+                          | 'HOLDING_NOT_FOUND'
+                          | 'HOME_ACTION_EXPIRED'
+                          | 'HOME_ACTION_NOT_FOUND'
+                          | 'HOME_ACTION_PENDING'
+                          | 'HOME_AUTH_REJECTED'
+                          | 'HOME_CLAIM_EXPIRED'
+                          | 'HOME_CONNECT_BUSY'
+                          | 'HOME_CONTROL_BUSY'
+                          | 'HOME_CONTROL_UNSUPPORTED'
+                          | 'HOME_DEVICE_REQUIRED'
+                          | 'HOME_ENTITY_INVALID'
+                          | 'HOME_FAILSAFE_REQUIRED'
+                          | 'HOME_HTTPS_REQUIRED'
+                          | 'HOME_INTEGRATION_NOT_FOUND'
+                          | 'HOME_LAN_URL_REQUIRED'
+                          | 'HOME_PROVIDER_UNAVAILABLE'
+                          | 'HOME_PUBLIC_URL_REQUIRED'
+                          | 'HOME_RESULT_INVALID'
+                          | 'HOME_STATE_UNAVAILABLE'
+                          | 'HOME_STATE_UNCONFIRMED'
+                          | 'HOME_TEMPERATURE_RANGE'
+                          | 'HOME_TEMPERATURE_UNSUPPORTED'
+                          | 'HOME_TOKEN_REQUIRED'
+                          | 'HOME_TRANSPORT_INVALID'
+                          | 'HOME_URL_INVALID'
+                          | 'HOUSEHOLD_CONTENT_NOT_FOUND'
+                          | 'HOUSEHOLD_LIMIT'
+                          | 'HOUSEHOLD_MEMBER_NOT_FOUND'
+                          | 'HOUSEHOLD_MEMBER_REQUIRED'
+                          | 'HOUSEHOLD_NOT_FOUND'
+                          | 'HOUSEHOLD_OWNER_REQUIRED'
+                          | 'HOUSEHOLD_TRANSFER_REQUIRED'
+                          | 'IDEMPOTENCY_CONFLICT'
+                          | 'IMAGE_INVALID'
+                          | 'IMAGE_LINK_INVALID'
+                          | 'IMAGE_NOT_SHARED'
+                          | 'IMAGE_STORAGE_LIMIT'
+                          | 'INSTRUMENT_NOT_FOUND'
+                          | 'INTEGRATION_SECRET_UNAVAILABLE'
+                          | 'INTERNAL_ERROR'
+                          | 'INVALID_CALENDAR_URL'
+                          | 'INVALID_CITY'
+                          | 'INVALID_CREDENTIALS'
+                          | 'INVALID_CURSOR'
+                          | 'INVALID_DATE'
+                          | 'INVALID_FILTER'
+                          | 'INVALID_INSTRUMENT'
+                          | 'INVALID_INTERVAL'
+                          | 'INVALID_JSON'
+                          | 'INVALID_NETWORK_FUSE'
+                          | 'INVALID_NETWORK_PACKAGE'
+                          | 'INVALID_PERIOD'
+                          | 'INVALID_PREFERENCES'
+                          | 'INVALID_RELEASE'
+                          | 'INVALID_SOURCE'
+                          | 'INVALID_TARIFF'
+                          | 'INVALID_TILE'
+                          | 'INVALID_TIME_RANGE'
+                          | 'INVALID_UNIT'
+                          | 'INVALID_VERSION'
+                          | 'INVITE_EXPIRED'
+                          | 'INVITE_NOT_FOUND'
+                          | 'INVITE_PENDING'
+                          | 'INVITE_RATE_LIMITED'
+                          | 'JOB_LEASE_LOST'
+                          | 'JOB_MANUAL_FORBIDDEN'
+                          | 'LAST_ADMIN_REQUIRED'
+                          | 'LAYER_NOT_FOUND'
+                          | 'LINK_NOT_FOUND'
+                          | 'LOG_REQUEST_EXPIRED'
+                          | 'LOG_REQUEST_NOT_FOUND'
+                          | 'LOG_RESULT_CONFLICT'
+                          | 'MARKET_DEFERRED'
+                          | 'MARKET_DISPLAY_LICENSE_REQUIRED'
+                          | 'MARKET_KEY_REQUIRED'
+                          | 'MARKET_MAPPING_UNAVAILABLE'
+                          | 'MARKET_PROVIDER_DISABLED'
+                          | 'MARKET_PROVIDER_UNAVAILABLE'
+                          | 'MARKET_SYMBOL_NOT_LICENSED'
+                          | 'MEDIA_NOT_FOUND'
+                          | 'METRICS_FORBIDDEN'
+                          | 'NARRATION_NOT_FOUND'
+                          | 'NARRATION_REFRESH_FAILED'
+                          | 'NARRATION_UNAVAILABLE'
+                          | 'NOT_CONFIGURED'
+                          | 'NOT_FOUND'
+                          | 'NOTIFICATION_NOT_FOUND'
+                          | 'OFFICIAL_SOURCES_UNAVAILABLE'
+                          | 'ORIGIN_FORBIDDEN'
+                          | 'ORIGIN_REQUIRED'
+                          | 'OWNERSHIP_CHANGED'
+                          | 'PAIRING_CODE_INVALID'
+                          | 'PARCEL_CARRIER_INVALID'
+                          | 'PARCEL_EXISTS'
+                          | 'PARCEL_LIMIT'
+                          | 'PARCEL_NOT_FOUND'
+                          | 'PASSWORD_INCORRECT'
+                          | 'PRICE_HISTORY_UNAVAILABLE'
+                          | 'PUSH_DISABLED'
+                          | 'PUSH_SUBSCRIPTION_LIMIT'
+                          | 'QUALITY_ALERT_NOT_FOUND'
+                          | 'QUALITY_CAPACITY_BOUND'
+                          | 'RADAR_RATE_LIMIT'
+                          | 'RADAR_UNAVAILABLE'
+                          | 'RANGE_NOT_SATISFIABLE'
+                          | 'RATE_LIMITED'
+                          | 'READ_ONLY_SETTINGS'
+                          | 'RELEASE_CONFLICT'
+                          | 'RELEASE_MISMATCH'
+                          | 'RELEASE_NOT_FOUND'
+                          | 'RESPONSE_SCHEMA_ERROR'
+                          | 'RULE_LIMIT'
+                          | 'RULE_NOT_FOUND'
+                          | 'SCENE_INVALID'
+                          | 'SELF_DISABLE_FORBIDDEN'
+                          | 'SERIAL_MISMATCH'
+                          | 'SERVICE_STARTING'
+                          | 'SESSION_EXPIRED'
+                          | 'STOP_NOT_FOUND'
+                          | 'STORY_NOT_FOUND'
+                          | 'STORY_PROJECTION_BUSY'
+                          | 'STREAM_CAPACITY'
+                          | 'STREAM_CURSOR_EXPIRED'
+                          | 'SUBSCRIPTION_IN_USE'
+                          | 'SUMMARY_CAPACITY_BOUND'
+                          | 'SUMMARY_NOT_FOUND'
+                          | 'SUMMARY_SOURCES_CHANGED'
+                          | 'SUMMARY_UNAVAILABLE'
+                          | 'TARIFF_OVERLAP'
+                          | 'TARIFF_UNAVAILABLE'
+                          | 'TOKEN_INVALID'
+                          | 'TRANSIT_UNAVAILABLE'
+                          | 'TRANSLATION_ARTICLE_NOT_FOUND'
+                          | 'UNKNOWN_FEATURE_FLAG'
+                          | 'UNSUPPORTED_CURRENCY'
+                          | 'UNSUPPORTED_MEDIA_TYPE'
+                          | 'UPSTREAM_UNAVAILABLE'
+                          | 'VALIDATION_ERROR'
+                          | 'VERSION_CONFLICT'
+                          | 'WINDOW_UNAVAILABLE'
+                          | 'AUTH_REQUIRED'
+                          | 'ADMIN_MODE_OFF'
+                          | 'ONBOARDING_CONFLICT'
+                          | 'ONBOARDING_FINISHED'
+                          | 'PREFERENCES_REQUIRED'
+                          | 'ENERGY_SETTINGS_INCOMPLETE'
+                          | 'ADDRESS_NOT_FOUND'
+                          | 'ADDRESS_AMBIGUOUS';
+                        message: string;
+                      };
+                      /** @enum {string} */
+                      status: 'error' | 'unavailable';
+                    };
+                watchlist:
+                  | {
+                      data: {
+                        missingSymbols: string[];
+                        quotes: {
+                          change: {
+                            amount: number;
+                            currency: string | null;
+                            /** @constant */
+                            incVat: null;
+                            /** @constant */
+                            unit: 'quote';
+                          };
+                          changePct: number;
+                          currency: string;
+                          exchange: string;
+                          name: string;
+                          price: {
+                            amount: number;
+                            currency: string | null;
+                            /** @constant */
+                            incVat: null;
+                            /** @constant */
+                            unit: 'quote';
+                          };
+                          sparkline: {
+                            amount: number;
+                            currency: string | null;
+                            /** @constant */
+                            incVat: null;
+                            /** @constant */
+                            unit: 'quote';
+                          }[];
+                          symbol: string;
+                        }[];
+                        stale: boolean;
+                        updatedAt: string;
+                      };
+                      /** @enum {string} */
+                      status: 'ok' | 'stale';
+                    }
+                  | {
+                      error: {
+                        /** @enum {string} */
+                        code:
+                          | 'ACCOUNT_DISABLED'
+                          | 'ACTION_NOT_FOUND'
+                          | 'AGENT_UPDATE_REQUIRED'
+                          | 'ALERT_LIMIT'
+                          | 'ANALYTICS_BATCH_CONFLICT'
+                          | 'ANALYTICS_CAPACITY_BOUND'
+                          | 'ANALYTICS_SCENE_INVALID'
+                          | 'ANALYTICS_TIME_INVALID'
+                          | 'ARTICLE_NOT_FOUND'
+                          | 'AUTOMATION_BUSY'
+                          | 'AUTOMATION_DEADLINE_RANGE'
+                          | 'AUTOMATION_ENTITY_IN_USE'
+                          | 'AUTOMATION_LIMIT'
+                          | 'AUTOMATION_NOT_FOUND'
+                          | 'AUTOMATION_OVERRIDE_EXPIRY'
+                          | 'AUTOMATION_RUNTIME_LIMIT'
+                          | 'AUTOMATION_SENSOR_INVALID'
+                          | 'AUTOMATION_TARGET_IMMUTABLE'
+                          | 'BASEMAP_UNAVAILABLE'
+                          | 'BODY_TOO_LARGE'
+                          | 'BRIEFING_SOURCES_CHANGED'
+                          | 'BROADCAST_NOT_FOUND'
+                          | 'BROADCAST_TARGET_INVALID'
+                          | 'CALENDAR_ALL_DAY_INVALID'
+                          | 'CALENDAR_AUTH_RATE_LIMITED'
+                          | 'CALENDAR_AUTH_REQUIRED'
+                          | 'CALENDAR_BUSY'
+                          | 'CALENDAR_CREATION_DISABLED'
+                          | 'CALENDAR_LIMIT'
+                          | 'CALENDAR_NOT_FOUND'
+                          | 'CALENDAR_OAUTH_STATE_INVALID'
+                          | 'CALENDAR_PROVIDER_INVALID'
+                          | 'CALENDAR_PROVIDER_NOT_CONFIGURED'
+                          | 'CALENDAR_PROVIDER_UNAVAILABLE'
+                          | 'CALENDAR_READ_ONLY'
+                          | 'CALENDAR_SOURCE_INVALID'
+                          | 'CALENDAR_TIMEZONE_UNSUPPORTED'
+                          | 'CALENDAR_TOO_COMPLEX'
+                          | 'CALENDAR_TOO_LARGE'
+                          | 'CITY_NOT_FOUND'
+                          | 'CLASSIFIER_BUSY'
+                          | 'CLASSIFIER_STATUS_UNAVAILABLE'
+                          | 'CONFLICT'
+                          | 'CONSENT_ALREADY_ACTIVE'
+                          | 'CONSUMPTION_REQUIRED'
+                          | 'COUNTRY_NOT_FOUND'
+                          | 'COVERAGE_CAPACITY_BOUND'
+                          | 'COVERAGE_NOT_FOUND'
+                          | 'COVERAGE_SOURCES_CHANGED'
+                          | 'COVERAGE_UNAVAILABLE'
+                          | 'CURSOR_EXPIRED'
+                          | 'DATA_QUALITY_REJECTED'
+                          | 'DATABASE_UNAVAILABLE'
+                          | 'DEVICE_ALREADY_PAIRED'
+                          | 'DEVICE_AUTH_REQUIRED'
+                          | 'DEVICE_EXISTS'
+                          | 'DEVICE_HOUSEHOLD_REQUIRED'
+                          | 'DEVICE_NOT_FOUND'
+                          | 'DEVICE_OFFLINE'
+                          | 'DEVICE_SCOPE_FORBIDDEN'
+                          | 'DEVICE_TOKEN_INVALID'
+                          | 'DEVICE_UNPAIRED'
+                          | 'DIAGNOSTIC_CONSENT_EXPIRED'
+                          | 'DIAGNOSTIC_CONSENT_REQUIRED'
+                          | 'DIAGNOSTIC_CONSENT_USED'
+                          | 'DISK_LOW'
+                          | 'DRAINING'
+                          | 'DUPLICATE_SYMBOL'
+                          | 'EMAIL_BOUNCE_CONFLICT'
+                          | 'EMAIL_BOUNCE_UNAUTHORIZED'
+                          | 'EMAIL_BOUNCES_NOT_CONFIGURED'
+                          | 'EMAIL_IN_USE'
+                          | 'EMAIL_LINK_INVALID'
+                          | 'EMAIL_NOT_CONFIGURED'
+                          | 'EMAIL_VERIFICATION_REQUIRED'
+                          | 'ENCRYPTION_NOT_CONFIGURED'
+                          | 'EVENT_ID_CONFLICT'
+                          | 'EVENT_NOT_FOUND'
+                          | 'EVENT_TIME_INVALID'
+                          | 'EXPERIMENT_CONFLICT'
+                          | 'EXPERIMENT_NOT_FOUND'
+                          | 'EXPIRY_OUT_OF_RANGE'
+                          | 'EXPOSURE_REQUIRED'
+                          | 'FEATURE_DISABLED'
+                          | 'FEATURE_REMOVED'
+                          | 'FEATURE_FLAG_CONFLICT'
+                          | 'FEATURE_FLAG_NOT_FOUND'
+                          | 'FEATURE_FLAGS_UNAVAILABLE'
+                          | 'FEED_CHANGED'
+                          | 'FEED_REFRESH_FAILED'
+                          | 'FEEDBACK_CONTEXT_INVALID'
+                          | 'FEEDBACK_IDEMPOTENCY_CONFLICT'
+                          | 'FEEDBACK_ITEM_NOT_FOUND'
+                          | 'FEEDBACK_LABEL_UNSUPPORTED'
+                          | 'FEEDBACK_NOT_FOUND'
+                          | 'FILTER_LIMIT'
+                          | 'FIXED_PRICE_REQUIRED'
+                          | 'FLAG_CONTEXT_FORBIDDEN'
+                          | 'FLAG_CONTEXT_MISMATCH'
+                          | 'FLAG_TARGET_NOT_FOUND'
+                          | 'FORBIDDEN'
+                          | 'FORECAST_SERVICE_UNAVAILABLE'
+                          | 'FRAME_NOT_FOUND'
+                          | 'FX_UNAVAILABLE'
+                          | 'HISTORY_UNAVAILABLE'
+                          | 'HOLDING_NOT_FOUND'
+                          | 'HOME_ACTION_EXPIRED'
+                          | 'HOME_ACTION_NOT_FOUND'
+                          | 'HOME_ACTION_PENDING'
+                          | 'HOME_AUTH_REJECTED'
+                          | 'HOME_CLAIM_EXPIRED'
+                          | 'HOME_CONNECT_BUSY'
+                          | 'HOME_CONTROL_BUSY'
+                          | 'HOME_CONTROL_UNSUPPORTED'
+                          | 'HOME_DEVICE_REQUIRED'
+                          | 'HOME_ENTITY_INVALID'
+                          | 'HOME_FAILSAFE_REQUIRED'
+                          | 'HOME_HTTPS_REQUIRED'
+                          | 'HOME_INTEGRATION_NOT_FOUND'
+                          | 'HOME_LAN_URL_REQUIRED'
+                          | 'HOME_PROVIDER_UNAVAILABLE'
+                          | 'HOME_PUBLIC_URL_REQUIRED'
+                          | 'HOME_RESULT_INVALID'
+                          | 'HOME_STATE_UNAVAILABLE'
+                          | 'HOME_STATE_UNCONFIRMED'
+                          | 'HOME_TEMPERATURE_RANGE'
+                          | 'HOME_TEMPERATURE_UNSUPPORTED'
+                          | 'HOME_TOKEN_REQUIRED'
+                          | 'HOME_TRANSPORT_INVALID'
+                          | 'HOME_URL_INVALID'
+                          | 'HOUSEHOLD_CONTENT_NOT_FOUND'
+                          | 'HOUSEHOLD_LIMIT'
+                          | 'HOUSEHOLD_MEMBER_NOT_FOUND'
+                          | 'HOUSEHOLD_MEMBER_REQUIRED'
+                          | 'HOUSEHOLD_NOT_FOUND'
+                          | 'HOUSEHOLD_OWNER_REQUIRED'
+                          | 'HOUSEHOLD_TRANSFER_REQUIRED'
+                          | 'IDEMPOTENCY_CONFLICT'
+                          | 'IMAGE_INVALID'
+                          | 'IMAGE_LINK_INVALID'
+                          | 'IMAGE_NOT_SHARED'
+                          | 'IMAGE_STORAGE_LIMIT'
+                          | 'INSTRUMENT_NOT_FOUND'
+                          | 'INTEGRATION_SECRET_UNAVAILABLE'
+                          | 'INTERNAL_ERROR'
+                          | 'INVALID_CALENDAR_URL'
+                          | 'INVALID_CITY'
+                          | 'INVALID_CREDENTIALS'
+                          | 'INVALID_CURSOR'
+                          | 'INVALID_DATE'
+                          | 'INVALID_FILTER'
+                          | 'INVALID_INSTRUMENT'
+                          | 'INVALID_INTERVAL'
+                          | 'INVALID_JSON'
+                          | 'INVALID_NETWORK_FUSE'
+                          | 'INVALID_NETWORK_PACKAGE'
+                          | 'INVALID_PERIOD'
+                          | 'INVALID_PREFERENCES'
+                          | 'INVALID_RELEASE'
+                          | 'INVALID_SOURCE'
+                          | 'INVALID_TARIFF'
+                          | 'INVALID_TILE'
+                          | 'INVALID_TIME_RANGE'
+                          | 'INVALID_UNIT'
+                          | 'INVALID_VERSION'
+                          | 'INVITE_EXPIRED'
+                          | 'INVITE_NOT_FOUND'
+                          | 'INVITE_PENDING'
+                          | 'INVITE_RATE_LIMITED'
+                          | 'JOB_LEASE_LOST'
+                          | 'JOB_MANUAL_FORBIDDEN'
+                          | 'LAST_ADMIN_REQUIRED'
+                          | 'LAYER_NOT_FOUND'
+                          | 'LINK_NOT_FOUND'
+                          | 'LOG_REQUEST_EXPIRED'
+                          | 'LOG_REQUEST_NOT_FOUND'
+                          | 'LOG_RESULT_CONFLICT'
+                          | 'MARKET_DEFERRED'
+                          | 'MARKET_DISPLAY_LICENSE_REQUIRED'
+                          | 'MARKET_KEY_REQUIRED'
+                          | 'MARKET_MAPPING_UNAVAILABLE'
+                          | 'MARKET_PROVIDER_DISABLED'
+                          | 'MARKET_PROVIDER_UNAVAILABLE'
+                          | 'MARKET_SYMBOL_NOT_LICENSED'
+                          | 'MEDIA_NOT_FOUND'
+                          | 'METRICS_FORBIDDEN'
+                          | 'NARRATION_NOT_FOUND'
+                          | 'NARRATION_REFRESH_FAILED'
+                          | 'NARRATION_UNAVAILABLE'
+                          | 'NOT_CONFIGURED'
+                          | 'NOT_FOUND'
+                          | 'NOTIFICATION_NOT_FOUND'
+                          | 'OFFICIAL_SOURCES_UNAVAILABLE'
+                          | 'ORIGIN_FORBIDDEN'
+                          | 'ORIGIN_REQUIRED'
+                          | 'OWNERSHIP_CHANGED'
+                          | 'PAIRING_CODE_INVALID'
+                          | 'PARCEL_CARRIER_INVALID'
+                          | 'PARCEL_EXISTS'
+                          | 'PARCEL_LIMIT'
+                          | 'PARCEL_NOT_FOUND'
+                          | 'PASSWORD_INCORRECT'
+                          | 'PRICE_HISTORY_UNAVAILABLE'
+                          | 'PUSH_DISABLED'
+                          | 'PUSH_SUBSCRIPTION_LIMIT'
+                          | 'QUALITY_ALERT_NOT_FOUND'
+                          | 'QUALITY_CAPACITY_BOUND'
+                          | 'RADAR_RATE_LIMIT'
+                          | 'RADAR_UNAVAILABLE'
+                          | 'RANGE_NOT_SATISFIABLE'
+                          | 'RATE_LIMITED'
+                          | 'READ_ONLY_SETTINGS'
+                          | 'RELEASE_CONFLICT'
+                          | 'RELEASE_MISMATCH'
+                          | 'RELEASE_NOT_FOUND'
+                          | 'RESPONSE_SCHEMA_ERROR'
+                          | 'RULE_LIMIT'
+                          | 'RULE_NOT_FOUND'
+                          | 'SCENE_INVALID'
+                          | 'SELF_DISABLE_FORBIDDEN'
+                          | 'SERIAL_MISMATCH'
+                          | 'SERVICE_STARTING'
+                          | 'SESSION_EXPIRED'
+                          | 'STOP_NOT_FOUND'
+                          | 'STORY_NOT_FOUND'
+                          | 'STORY_PROJECTION_BUSY'
+                          | 'STREAM_CAPACITY'
+                          | 'STREAM_CURSOR_EXPIRED'
+                          | 'SUBSCRIPTION_IN_USE'
+                          | 'SUMMARY_CAPACITY_BOUND'
+                          | 'SUMMARY_NOT_FOUND'
+                          | 'SUMMARY_SOURCES_CHANGED'
+                          | 'SUMMARY_UNAVAILABLE'
+                          | 'TARIFF_OVERLAP'
+                          | 'TARIFF_UNAVAILABLE'
+                          | 'TOKEN_INVALID'
+                          | 'TRANSIT_UNAVAILABLE'
+                          | 'TRANSLATION_ARTICLE_NOT_FOUND'
+                          | 'UNKNOWN_FEATURE_FLAG'
+                          | 'UNSUPPORTED_CURRENCY'
+                          | 'UNSUPPORTED_MEDIA_TYPE'
+                          | 'UPSTREAM_UNAVAILABLE'
+                          | 'VALIDATION_ERROR'
+                          | 'VERSION_CONFLICT'
+                          | 'WINDOW_UNAVAILABLE'
+                          | 'AUTH_REQUIRED'
+                          | 'ADMIN_MODE_OFF'
+                          | 'ONBOARDING_CONFLICT'
+                          | 'ONBOARDING_FINISHED'
+                          | 'PREFERENCES_REQUIRED'
+                          | 'ENERGY_SETTINGS_INCOMPLETE'
+                          | 'ADDRESS_NOT_FOUND'
+                          | 'ADDRESS_AMBIGUOUS';
+                        message: string;
+                      };
+                      /** @enum {string} */
+                      status: 'error' | 'unavailable';
+                    };
+                weather:
+                  | {
+                      data: {
+                        city: {
+                          id: string;
+                          lat: number;
+                          lon: number;
+                          name: string;
+                        };
+                        current: {
+                          code: number;
+                          description: string;
+                          feelsLikeC: number;
+                          localized: {
+                            description: string | null;
+                          };
+                          precipMm: number;
+                          tempC: number;
+                          windDir: number;
+                          windMs: number;
+                        };
+                        daily: {
+                          code: number;
+                          date: string;
+                          localized: {
+                            description: string | null;
+                          };
+                          maxC: number;
+                          minC: number;
+                          precipMm: number;
+                          sunrise: string;
+                          sunset: string;
+                        }[];
+                        hourly: {
+                          code: number;
+                          localized: {
+                            description: string | null;
+                          };
+                          precipProb: number;
+                          tempC: number;
+                          time: string;
+                        }[];
+                        stale: boolean;
+                        updatedAt: string;
+                      };
+                      /** @enum {string} */
+                      status: 'ok' | 'stale';
+                    }
+                  | {
+                      error: {
+                        /** @enum {string} */
+                        code:
+                          | 'ACCOUNT_DISABLED'
+                          | 'ACTION_NOT_FOUND'
+                          | 'AGENT_UPDATE_REQUIRED'
+                          | 'ALERT_LIMIT'
+                          | 'ANALYTICS_BATCH_CONFLICT'
+                          | 'ANALYTICS_CAPACITY_BOUND'
+                          | 'ANALYTICS_SCENE_INVALID'
+                          | 'ANALYTICS_TIME_INVALID'
+                          | 'ARTICLE_NOT_FOUND'
+                          | 'AUTOMATION_BUSY'
+                          | 'AUTOMATION_DEADLINE_RANGE'
+                          | 'AUTOMATION_ENTITY_IN_USE'
+                          | 'AUTOMATION_LIMIT'
+                          | 'AUTOMATION_NOT_FOUND'
+                          | 'AUTOMATION_OVERRIDE_EXPIRY'
+                          | 'AUTOMATION_RUNTIME_LIMIT'
+                          | 'AUTOMATION_SENSOR_INVALID'
+                          | 'AUTOMATION_TARGET_IMMUTABLE'
+                          | 'BASEMAP_UNAVAILABLE'
+                          | 'BODY_TOO_LARGE'
+                          | 'BRIEFING_SOURCES_CHANGED'
+                          | 'BROADCAST_NOT_FOUND'
+                          | 'BROADCAST_TARGET_INVALID'
+                          | 'CALENDAR_ALL_DAY_INVALID'
+                          | 'CALENDAR_AUTH_RATE_LIMITED'
+                          | 'CALENDAR_AUTH_REQUIRED'
+                          | 'CALENDAR_BUSY'
+                          | 'CALENDAR_CREATION_DISABLED'
+                          | 'CALENDAR_LIMIT'
+                          | 'CALENDAR_NOT_FOUND'
+                          | 'CALENDAR_OAUTH_STATE_INVALID'
+                          | 'CALENDAR_PROVIDER_INVALID'
+                          | 'CALENDAR_PROVIDER_NOT_CONFIGURED'
+                          | 'CALENDAR_PROVIDER_UNAVAILABLE'
+                          | 'CALENDAR_READ_ONLY'
+                          | 'CALENDAR_SOURCE_INVALID'
+                          | 'CALENDAR_TIMEZONE_UNSUPPORTED'
+                          | 'CALENDAR_TOO_COMPLEX'
+                          | 'CALENDAR_TOO_LARGE'
+                          | 'CITY_NOT_FOUND'
+                          | 'CLASSIFIER_BUSY'
+                          | 'CLASSIFIER_STATUS_UNAVAILABLE'
+                          | 'CONFLICT'
+                          | 'CONSENT_ALREADY_ACTIVE'
+                          | 'CONSUMPTION_REQUIRED'
+                          | 'COUNTRY_NOT_FOUND'
+                          | 'COVERAGE_CAPACITY_BOUND'
+                          | 'COVERAGE_NOT_FOUND'
+                          | 'COVERAGE_SOURCES_CHANGED'
+                          | 'COVERAGE_UNAVAILABLE'
+                          | 'CURSOR_EXPIRED'
+                          | 'DATA_QUALITY_REJECTED'
+                          | 'DATABASE_UNAVAILABLE'
+                          | 'DEVICE_ALREADY_PAIRED'
+                          | 'DEVICE_AUTH_REQUIRED'
+                          | 'DEVICE_EXISTS'
+                          | 'DEVICE_HOUSEHOLD_REQUIRED'
+                          | 'DEVICE_NOT_FOUND'
+                          | 'DEVICE_OFFLINE'
+                          | 'DEVICE_SCOPE_FORBIDDEN'
+                          | 'DEVICE_TOKEN_INVALID'
+                          | 'DEVICE_UNPAIRED'
+                          | 'DIAGNOSTIC_CONSENT_EXPIRED'
+                          | 'DIAGNOSTIC_CONSENT_REQUIRED'
+                          | 'DIAGNOSTIC_CONSENT_USED'
+                          | 'DISK_LOW'
+                          | 'DRAINING'
+                          | 'DUPLICATE_SYMBOL'
+                          | 'EMAIL_BOUNCE_CONFLICT'
+                          | 'EMAIL_BOUNCE_UNAUTHORIZED'
+                          | 'EMAIL_BOUNCES_NOT_CONFIGURED'
+                          | 'EMAIL_IN_USE'
+                          | 'EMAIL_LINK_INVALID'
+                          | 'EMAIL_NOT_CONFIGURED'
+                          | 'EMAIL_VERIFICATION_REQUIRED'
+                          | 'ENCRYPTION_NOT_CONFIGURED'
+                          | 'EVENT_ID_CONFLICT'
+                          | 'EVENT_NOT_FOUND'
+                          | 'EVENT_TIME_INVALID'
+                          | 'EXPERIMENT_CONFLICT'
+                          | 'EXPERIMENT_NOT_FOUND'
+                          | 'EXPIRY_OUT_OF_RANGE'
+                          | 'EXPOSURE_REQUIRED'
+                          | 'FEATURE_DISABLED'
+                          | 'FEATURE_REMOVED'
+                          | 'FEATURE_FLAG_CONFLICT'
+                          | 'FEATURE_FLAG_NOT_FOUND'
+                          | 'FEATURE_FLAGS_UNAVAILABLE'
+                          | 'FEED_CHANGED'
+                          | 'FEED_REFRESH_FAILED'
+                          | 'FEEDBACK_CONTEXT_INVALID'
+                          | 'FEEDBACK_IDEMPOTENCY_CONFLICT'
+                          | 'FEEDBACK_ITEM_NOT_FOUND'
+                          | 'FEEDBACK_LABEL_UNSUPPORTED'
+                          | 'FEEDBACK_NOT_FOUND'
+                          | 'FILTER_LIMIT'
+                          | 'FIXED_PRICE_REQUIRED'
+                          | 'FLAG_CONTEXT_FORBIDDEN'
+                          | 'FLAG_CONTEXT_MISMATCH'
+                          | 'FLAG_TARGET_NOT_FOUND'
+                          | 'FORBIDDEN'
+                          | 'FORECAST_SERVICE_UNAVAILABLE'
+                          | 'FRAME_NOT_FOUND'
+                          | 'FX_UNAVAILABLE'
+                          | 'HISTORY_UNAVAILABLE'
+                          | 'HOLDING_NOT_FOUND'
+                          | 'HOME_ACTION_EXPIRED'
+                          | 'HOME_ACTION_NOT_FOUND'
+                          | 'HOME_ACTION_PENDING'
+                          | 'HOME_AUTH_REJECTED'
+                          | 'HOME_CLAIM_EXPIRED'
+                          | 'HOME_CONNECT_BUSY'
+                          | 'HOME_CONTROL_BUSY'
+                          | 'HOME_CONTROL_UNSUPPORTED'
+                          | 'HOME_DEVICE_REQUIRED'
+                          | 'HOME_ENTITY_INVALID'
+                          | 'HOME_FAILSAFE_REQUIRED'
+                          | 'HOME_HTTPS_REQUIRED'
+                          | 'HOME_INTEGRATION_NOT_FOUND'
+                          | 'HOME_LAN_URL_REQUIRED'
+                          | 'HOME_PROVIDER_UNAVAILABLE'
+                          | 'HOME_PUBLIC_URL_REQUIRED'
+                          | 'HOME_RESULT_INVALID'
+                          | 'HOME_STATE_UNAVAILABLE'
+                          | 'HOME_STATE_UNCONFIRMED'
+                          | 'HOME_TEMPERATURE_RANGE'
+                          | 'HOME_TEMPERATURE_UNSUPPORTED'
+                          | 'HOME_TOKEN_REQUIRED'
+                          | 'HOME_TRANSPORT_INVALID'
+                          | 'HOME_URL_INVALID'
+                          | 'HOUSEHOLD_CONTENT_NOT_FOUND'
+                          | 'HOUSEHOLD_LIMIT'
+                          | 'HOUSEHOLD_MEMBER_NOT_FOUND'
+                          | 'HOUSEHOLD_MEMBER_REQUIRED'
+                          | 'HOUSEHOLD_NOT_FOUND'
+                          | 'HOUSEHOLD_OWNER_REQUIRED'
+                          | 'HOUSEHOLD_TRANSFER_REQUIRED'
+                          | 'IDEMPOTENCY_CONFLICT'
+                          | 'IMAGE_INVALID'
+                          | 'IMAGE_LINK_INVALID'
+                          | 'IMAGE_NOT_SHARED'
+                          | 'IMAGE_STORAGE_LIMIT'
+                          | 'INSTRUMENT_NOT_FOUND'
+                          | 'INTEGRATION_SECRET_UNAVAILABLE'
+                          | 'INTERNAL_ERROR'
+                          | 'INVALID_CALENDAR_URL'
+                          | 'INVALID_CITY'
+                          | 'INVALID_CREDENTIALS'
+                          | 'INVALID_CURSOR'
+                          | 'INVALID_DATE'
+                          | 'INVALID_FILTER'
+                          | 'INVALID_INSTRUMENT'
+                          | 'INVALID_INTERVAL'
+                          | 'INVALID_JSON'
+                          | 'INVALID_NETWORK_FUSE'
+                          | 'INVALID_NETWORK_PACKAGE'
+                          | 'INVALID_PERIOD'
+                          | 'INVALID_PREFERENCES'
+                          | 'INVALID_RELEASE'
+                          | 'INVALID_SOURCE'
+                          | 'INVALID_TARIFF'
+                          | 'INVALID_TILE'
+                          | 'INVALID_TIME_RANGE'
+                          | 'INVALID_UNIT'
+                          | 'INVALID_VERSION'
+                          | 'INVITE_EXPIRED'
+                          | 'INVITE_NOT_FOUND'
+                          | 'INVITE_PENDING'
+                          | 'INVITE_RATE_LIMITED'
+                          | 'JOB_LEASE_LOST'
+                          | 'JOB_MANUAL_FORBIDDEN'
+                          | 'LAST_ADMIN_REQUIRED'
+                          | 'LAYER_NOT_FOUND'
+                          | 'LINK_NOT_FOUND'
+                          | 'LOG_REQUEST_EXPIRED'
+                          | 'LOG_REQUEST_NOT_FOUND'
+                          | 'LOG_RESULT_CONFLICT'
+                          | 'MARKET_DEFERRED'
+                          | 'MARKET_DISPLAY_LICENSE_REQUIRED'
+                          | 'MARKET_KEY_REQUIRED'
+                          | 'MARKET_MAPPING_UNAVAILABLE'
+                          | 'MARKET_PROVIDER_DISABLED'
+                          | 'MARKET_PROVIDER_UNAVAILABLE'
+                          | 'MARKET_SYMBOL_NOT_LICENSED'
+                          | 'MEDIA_NOT_FOUND'
+                          | 'METRICS_FORBIDDEN'
+                          | 'NARRATION_NOT_FOUND'
+                          | 'NARRATION_REFRESH_FAILED'
+                          | 'NARRATION_UNAVAILABLE'
+                          | 'NOT_CONFIGURED'
+                          | 'NOT_FOUND'
+                          | 'NOTIFICATION_NOT_FOUND'
+                          | 'OFFICIAL_SOURCES_UNAVAILABLE'
+                          | 'ORIGIN_FORBIDDEN'
+                          | 'ORIGIN_REQUIRED'
+                          | 'OWNERSHIP_CHANGED'
+                          | 'PAIRING_CODE_INVALID'
+                          | 'PARCEL_CARRIER_INVALID'
+                          | 'PARCEL_EXISTS'
+                          | 'PARCEL_LIMIT'
+                          | 'PARCEL_NOT_FOUND'
+                          | 'PASSWORD_INCORRECT'
+                          | 'PRICE_HISTORY_UNAVAILABLE'
+                          | 'PUSH_DISABLED'
+                          | 'PUSH_SUBSCRIPTION_LIMIT'
+                          | 'QUALITY_ALERT_NOT_FOUND'
+                          | 'QUALITY_CAPACITY_BOUND'
+                          | 'RADAR_RATE_LIMIT'
+                          | 'RADAR_UNAVAILABLE'
+                          | 'RANGE_NOT_SATISFIABLE'
+                          | 'RATE_LIMITED'
+                          | 'READ_ONLY_SETTINGS'
+                          | 'RELEASE_CONFLICT'
+                          | 'RELEASE_MISMATCH'
+                          | 'RELEASE_NOT_FOUND'
+                          | 'RESPONSE_SCHEMA_ERROR'
+                          | 'RULE_LIMIT'
+                          | 'RULE_NOT_FOUND'
+                          | 'SCENE_INVALID'
+                          | 'SELF_DISABLE_FORBIDDEN'
+                          | 'SERIAL_MISMATCH'
+                          | 'SERVICE_STARTING'
+                          | 'SESSION_EXPIRED'
+                          | 'STOP_NOT_FOUND'
+                          | 'STORY_NOT_FOUND'
+                          | 'STORY_PROJECTION_BUSY'
+                          | 'STREAM_CAPACITY'
+                          | 'STREAM_CURSOR_EXPIRED'
+                          | 'SUBSCRIPTION_IN_USE'
+                          | 'SUMMARY_CAPACITY_BOUND'
+                          | 'SUMMARY_NOT_FOUND'
+                          | 'SUMMARY_SOURCES_CHANGED'
+                          | 'SUMMARY_UNAVAILABLE'
+                          | 'TARIFF_OVERLAP'
+                          | 'TARIFF_UNAVAILABLE'
+                          | 'TOKEN_INVALID'
+                          | 'TRANSIT_UNAVAILABLE'
+                          | 'TRANSLATION_ARTICLE_NOT_FOUND'
+                          | 'UNKNOWN_FEATURE_FLAG'
+                          | 'UNSUPPORTED_CURRENCY'
+                          | 'UNSUPPORTED_MEDIA_TYPE'
+                          | 'UPSTREAM_UNAVAILABLE'
+                          | 'VALIDATION_ERROR'
+                          | 'VERSION_CONFLICT'
+                          | 'WINDOW_UNAVAILABLE'
+                          | 'AUTH_REQUIRED'
+                          | 'ADMIN_MODE_OFF'
+                          | 'ONBOARDING_CONFLICT'
+                          | 'ONBOARDING_FINISHED'
+                          | 'PREFERENCES_REQUIRED'
+                          | 'ENERGY_SETTINGS_INCOMPLETE'
+                          | 'ADDRESS_NOT_FOUND'
+                          | 'ADDRESS_AMBIGUOUS';
+                        message: string;
+                      };
+                      /** @enum {string} */
+                      status: 'error' | 'unavailable';
+                    };
+              };
+              stale: boolean;
+              updatedAt: string;
+            };
+            /** @enum {string} */
+            locale: 'et' | 'en';
+            source: {
+              id: string;
+              observedAt: string | null;
+              /** @enum {string} */
+              type: 'derived' | 'mock';
+            };
+            stale: boolean;
+            timezone: string;
+            /** Format: date-time */
+            updatedAt: string;
+          };
+        };
       };
       /** @description Validation error */
       400: {

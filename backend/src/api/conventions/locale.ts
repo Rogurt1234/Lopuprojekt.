@@ -5,6 +5,7 @@ import { uiLocaleSchema } from '../../lib/ui-locale.js';
 import { uiCatalogueMessages, uiErrorText } from '../../lib/localization.js';
 
 const aggregates = new Set([
+  'GET /screen',
   'GET /dashboard',
   'GET /me/digest/today',
   'GET /countries/:iso2',

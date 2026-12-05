@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import type { Endpoint } from './schemas.js';
 import { indexHeatmapQuerySchema, indexHeatmapSchema } from './index-heatmap-types.js';
+import { screenUpdatedSchema } from './screen-stream-types.js';
 import { articleSchema, countryTagsSchema, locationSchema } from './article.js';
 import { alertTriggeredSchema, collectionSchema } from './v4-types.js';
 import { deviceStreamSchemas } from './device-types.js';
@@ -70,6 +71,7 @@ export const electricityPublishedSchema = object({
   stale: z.literal(false),
 });
 export const streamSchemas = {
+  'screen.updated': screenUpdatedSchema,
   ...transportStreamSchemas,
   'device.broadcast': object({
     deviceId: text,

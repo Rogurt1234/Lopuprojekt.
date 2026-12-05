@@ -418,6 +418,30 @@
         "pointer": "/properties/sections/properties/weather/properties/data/properties/hourly/items",
         "kind": "weather"
       }
+    ],
+    "GET /screen": [
+      {
+        "pointer": "/properties/sections/properties/weather/properties/data/properties/current",
+        "kind": "weather"
+      },
+      {
+        "pointer": "/properties/sections/properties/weather/properties/data/properties/hourly/items",
+        "kind": "weather"
+      },
+      {
+        "pointer": "/properties/sections/properties/weather/properties/data/properties/daily/items",
+        "kind": "weather"
+      },
+      {
+        "pointer": "/properties/sections/properties/signals/properties/data/properties/macro/items",
+        "kind": "labels",
+        "fields": ["name"]
+      },
+      {
+        "pointer": "/properties/sections/properties/signals/properties/data/properties/commodities/items",
+        "kind": "labels",
+        "fields": ["name"]
+      }
     ]
   }
 }

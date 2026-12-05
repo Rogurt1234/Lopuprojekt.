@@ -22,6 +22,7 @@ export interface StreamEvents {
   'notification.unread': components['schemas']['StreamEvent_notification_unread'];
   'positions.updated': components['schemas']['StreamEvent_positions_updated'];
   'price.tick': components['schemas']['StreamEvent_price_tick'];
+  'screen.updated': components['schemas']['StreamEvent_screen_updated'];
   'transport.departures': components['schemas']['StreamEvent_transport_departures'];
   'transport.vehicles': components['schemas']['StreamEvent_transport_vehicles'];
 }
@@ -48,6 +49,7 @@ export const streamEventNames = [
   'notification.unread',
   'positions.updated',
   'price.tick',
+  'screen.updated',
   'transport.departures',
   'transport.vehicles',
 ] as const;

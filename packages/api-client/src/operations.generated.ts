@@ -9129,6 +9129,42 @@ export function getApiV1SByCode(client: HommikClient, options: GetApiV1SByCodeRe
 }
 export type GetApiV1SByCodeResponse = Awaited<ReturnType<typeof getApiV1SByCode>>;
 
+export type GetApiV1ScreenRequest = LegacyRequest<
+  Omit<FetchOptions<WireOperation<operations['getApiV1Screen']>>, 'parseAs'>,
+  'lang' | 'tz'
+>;
+export function getApiV1Screen(client: HommikClient, options: GetApiV1ScreenRequest) {
+  return client.execute(
+    (signal) =>
+      client.raw.GET('/api/v1/screen', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1Screen', method: 'get', path: '/api/v1/screen' },
+    options.signal,
+  );
+}
+export type GetApiV1ScreenResponse = Awaited<ReturnType<typeof getApiV1Screen>>;
+
+export type GetApiV1ScreenV2Request = Omit<
+  FetchOptions<WireOperation<operations['getApiV1Screen']>>,
+  'parseAs'
+>;
+export function getApiV1ScreenV2(client: HommikClient, options: GetApiV1ScreenV2Request) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/screen', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1ScreenV2', method: 'get', path: '/api/v1/screen', canonical: true },
+    options.signal,
+  );
+}
+export type GetApiV1ScreenV2Response = Awaited<ReturnType<typeof getApiV1ScreenV2>>;
+
 export type GetApiV1SearchRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1Search']>>, 'parseAs'>,
   'lang' | 'tz' | 'cursor' | 'pageSize'

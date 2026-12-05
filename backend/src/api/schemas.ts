@@ -19,6 +19,7 @@ import { clientErrorEndpoints } from './client-error-endpoints.js';
 import { finalisationEndpoints } from './finalisation-endpoints.js';
 import { transportEndpoints } from './transport-endpoints.js';
 import { dataFinalisationEndpoints } from './data-finalisation-endpoints.js';
+import { screenEndpoints } from './screen-endpoints.js';
 import {
   departuresQuerySchema,
   transportDeparturesSchema,
@@ -314,6 +315,7 @@ const empty = object({}),
   day = z.enum(['today', 'tomorrow']).optional();
 export const endpoints: Endpoint[] = [
   ...dataFinalisationEndpoints,
+  ...screenEndpoints,
   ...transportEndpoints,
   ...finalisationEndpoints,
   ...clientErrorEndpoints,

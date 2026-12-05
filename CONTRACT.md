@@ -1,5 +1,137 @@
 # Hommik API contract v38
 
+## Finalisation Part 2: one-screen snapshot
+
+Specified before implementation. `GET /screen?layout=desktop|portrait|landscape|mobile`
+(default desktop) requires a session or paired-device token and resolves only
+that account/device owner's context. No email, stored address or admin data is
+included. It replaces the initial dashboard/news fan-out; do not make a second
+`/news?limit=40` call. Exact strict schemas are in `backend/src/api/screen-types.ts`.
+
+```ts
+type ScreenSection<T> =
+  | { status: "ok" | "stale"; data: T }
+  | {
+      status: "unavailable" | "error";
+      error: { code: ServerErrorCode; message: string };
+    };
+type ScreenEvent = Omit<Event, "articles">;
+type ScreenIndex = IndexHeatmap & {
+  selection: "all" | "top100" | "largest-known-caps";
+};
+type Screen = {
+  layout: "desktop" | "portrait" | "landscape" | "mobile";
+  generatedAt: ISO8601;
+  refreshAfterSeconds: number;
+  updatedAt: ISO8601;
+  stale: boolean;
+  sections: {
+    header: ScreenSection<{
+      date: "YYYY-MM-DD";
+      displayName: string;
+      city: City;
+      language: "et" | "en";
+      namedays: string[];
+    }>;
+    news: ScreenSection<{
+      lead: Article | null;
+      headlines: Article[];
+      events: ScreenEvent[];
+      updatedAt: ISO8601;
+      stale: boolean;
+    }>;
+    weather: ScreenSection<{
+      city: City;
+      current: Weather["current"];
+      hourly: Weather["hourly"];
+      daily: Weather["daily"];
+      updatedAt: ISO8601;
+      stale: boolean;
+    }>;
+    electricity: ScreenSection<{
+      summary: ElectricityNowSummary;
+      prices: FinalSlot[];
+      updatedAt: ISO8601;
+      stale: boolean;
+    }>;
+    heatmaps: ScreenSection<{
+      items: ScreenIndex[];
+      updatedAt: ISO8601;
+      stale: boolean;
+    }>;
+    watchlist: ScreenSection<{
+      quotes: Quote[];
+      missingSymbols: string[];
+      updatedAt: ISO8601;
+      stale: boolean;
+    }>;
+    signals: ScreenSection<{
+      euribor:
+        | (Omit<Euribor, "rates"> & { rates: Omit<EuriborRate, "history">[] })
+        | null;
+      macro: {
+        id: string;
+        name_et: string;
+        name_en: string;
+        latest: MacroLatest | null;
+      }[];
+      commodities: {
+        id: string;
+        name_et: string;
+        name_en: string;
+        priceEur: number | null;
+        eurUnit: string;
+        changePct: number | null;
+        observedAt: ISO8601 | null;
+        whyItMatters: { et: string; en: string };
+      }[];
+      updatedAt: ISO8601;
+      stale: boolean;
+    }>;
+    departures: ScreenSection<BatchDepartures>;
+    map: ScreenSection<{
+      events: ScreenEvent[];
+      updatedAt: ISO8601;
+      stale: boolean;
+    }>;
+    notifications: ScreenSection<{ unreadCount: number }>;
+  };
+};
+```
+
+`Event`, `Weather`, `FinalSlot`, `ElectricityNowSummary`, `IndexHeatmap`,
+`Quote`, `Euribor` and `BatchDepartures` retain the exact endpoint schemas
+specified here/OpenAPI. `MacroLatest` is exactly
+`{period:string,ee:number,eu:number,differencePp:number}`. All ten sections are
+always present. News has one lead, at most10 other headlines and5 events;
+weather has at most24 hourly/7 daily samples; today's final-price chart has
+at most100 slots (DST supported). Heatmaps contain exactly three indices:
+S&P at most100 individual symbols plus sector-others, all50 EURO STOXX and
+all Tallinn constituents. Incomplete S&P cap coverage uses
+`selection:'largest-known-caps'`, without claiming a complete top100. Stops
+are capped at five favourites with three departures each; map events at10.
+Layouts select presentation density, without changing these field shapes.
+
+Reads use a bounded per-owner memory snapshot. Personal preference revision,
+feature/licence context, device generation and development clock/scenario
+separate caches. Successful account/settings mutations invalidate the owner's
+snapshot. A cold read returns the available header and explicit unavailable
+sections, then builds the snapshot in the background; no invented observations
+or blocking external fan-out. `generatedAt` is the assembly time, individual
+timestamps retain source freshness, and an expired snapshot is marked stale.
+An unavailable section does not turn the whole screen into HTTP500. The cache
+targets warmed p95 under200ms; provider outages stay visible per section.
+
+`/stream?topics=screen,prices,news,electricity,notifications,departures,vehicles`
+continues to use one connection (add `lines`/`stopIds` for transport). New private,
+reconnect-safe `screen.updated` payload is exactly
+`{sectionIds:('header'|'news'|'weather'|'electricity'|'heatmaps'|'watchlist'|'signals'|'departures'|'map'|'notifications')[],updatedAt:ISO8601,stale:boolean}`.
+It invalidates the named sections; refetch the already-built `/screen` snapshot.
+It never contains another account's data. Price/news/transport events continue
+to support immediate local updates. Heartbeat/replay/auth rules are unchanged.
+
+Example: `curl -b cookies.txt 'http://localhost:3001/api/v1/screen?layout=portrait'`.
+
 ## Finalisation Part 2: index heatmaps and map aggregates
 
 Specified before implementation. `GET /markets/heatmap?index=sp500|eurostoxx50|omxt&language=et|en`

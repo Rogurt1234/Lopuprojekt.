@@ -78,7 +78,8 @@ and user-authored text, proper names and content-language narration remain on
 their resource DTOs. Metadata messages never include saved preferences or private
 content. Adding/removing strings changes bundleVersion consistently for every
 locale. updatedAt is the in-process catalogue observation time. The static server
-cache and HTTP public,max-age=3600 cache are independent of account state.
+cache contains public strings only. HTTP responses use private,max-age=3600,
+because the canonical envelope retains the caller's resolved timezone.
 
 CI emits verification/i18n-coverage.json with identical-key checks, missing/invalid
 keys per language and counts/hashes per bundle. Missing/blank text, replacement

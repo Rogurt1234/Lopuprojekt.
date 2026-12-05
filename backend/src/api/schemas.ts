@@ -12,6 +12,7 @@ import { adminEndpoints } from './v11-admin.js';
 import { effectiveFlagEndpoints } from './v12-flags.js';
 import { capabilityEndpoints } from './capability-endpoints.js';
 import { settingsCatalogueSchema, settingsCatalogueQuerySchema } from './settings-schema-types.js';
+import { activityPageSchema, activityQuerySchema } from './activity-types.js';
 import { demoCatalogueSchema } from './demo-types.js';
 import { qualityEndpoints } from './v13-quality.js';
 import { feedbackEndpoints } from './v14-feedback.js';
@@ -293,6 +294,13 @@ const empty = object({}),
 export const endpoints: Endpoint[] = [
   { method: 'get', path: '/demo/catalog', auth: true, response: demoCatalogueSchema },
   ...capabilityEndpoints,
+  {
+    method: 'get',
+    path: '/me/activity',
+    auth: true,
+    query: activityQuerySchema,
+    response: activityPageSchema,
+  },
   {
     method: 'get',
     path: '/settings/schema',

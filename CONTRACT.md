@@ -97,7 +97,8 @@ Real mode reads real-origin domain records only and never falls back to fixtures
 Mock/scenario mode uses the same service with isolated seeded records; empty,
 stale, error-upstream, error-not-configured and slow states are supported.
 
-API32 is specified here first; serving/OpenAPI remain31 until activation.
+API32 is active after the contract/fixture commit. The generated OpenAPI and client
+include this route; exact responses continue to use the schemas above.
 
 ## Settings metadata (specified before implementation)
 

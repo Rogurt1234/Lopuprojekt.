@@ -1,0 +1,8 @@
+
+> client:build
+> npm run build --workspace @hommik/api-client
+
+
+> @hommik/api-client@27.0.0 build
+> tsc -p tsconfig.build.json
+

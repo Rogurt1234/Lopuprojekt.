@@ -4,6 +4,7 @@ import { CANONICAL_JSON, canonicalModel, supportsCanonical } from './representat
 import fixture from '../../mocks/data/v27.json' with { type: 'json' };
 import demoFixture from '../../mocks/data/v28-demo-catalog.json' with { type: 'json' };
 import settingsFixture from '../../mocks/data/v31-settings-schema.json' with { type: 'json' };
+import activityFixture from '../../mocks/data/v32-activity.json' with { type: 'json' };
 import { timezoneSchema } from '../../lib/time.js';
 import { cataloguePolicy, cataloguePageQuery } from './catalogues.js';
 import { historyPolicy } from './histories.js';
@@ -18,6 +19,7 @@ export const canonicalExamples: Record<string, unknown> = {
   ...fixture.responses,
   'GET /demo/catalog': demoFixture.canonicalResponse,
   'GET /settings/schema': settingsFixture.canonicalResponse,
+  'GET /me/activity': activityFixture.canonicalResponse,
 };
 export function annotateCanonicalOpenApi(
   paths: Record<string, Record<string, unknown>>,

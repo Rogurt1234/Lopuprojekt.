@@ -169,6 +169,7 @@ function inspect(body: unknown, canonical = false): Pick<Row, 'count' | 'newest'
             'time',
             'date',
             'createdAt',
+            'occurredAt',
             'openedAt',
             'startedAt',
             'newestArticleAt',
@@ -621,6 +622,13 @@ try {
     responseFor('post', '/auth/login'),
   );
   await call('GET', '/api/v1/auth/me', undefined, 200, responseFor('get', '/auth/me'));
+  await call(
+    'GET',
+    '/api/v1/me/activity?limit=20',
+    undefined,
+    200,
+    responseFor('get', '/me/activity'),
+  );
   await call(
     'GET',
     '/api/v1/me/preferences',

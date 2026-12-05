@@ -2,6 +2,10 @@
 
 ## Active task — frontend readiness
 
+Phase3.2 qualification complete: client build and corrected full formatting now pass too; the first format failure is retained. Save the API32 activity increment next, then contract33 search. Final combined all-state/real/full-suite and clean handoff gates remain pending.
+
+Phase3.2 activity is implemented as API32 after af7e009 contract/fixtures: seven recorded histories, private signed keysets, pre/post access/generation fences, no secret blobs or invented payment/parcel/update history. SQLite124/4 and PostgreSQL124/4 (including113 settings), SDK58/12, complete326-operation/21-event coverage, generated drift/types and backend build pass. Client build/full formatting are finishing. Report backend/FRONTEND_ACTIVITY.md. No full API32 real audit or all-state gate is claimed; run the expanded final gates after the remaining Phase3 support APIs. Next global search contract33; image/i18n/client-errors and Phase4 remain pending.
+
 Contract32 activity timeline is specified before implementation, with strict Zod types and exact native/canonical/empty fixtures validated directly. It exposes seven recorded event types, private keyset pagination/current access fences and explicit unavailable payment/parcel-movement/device-installation history. Runtime/OpenAPI remain31 until activation. Implement/test next; remaining Phase3 and Phase4 pending.
 
 Settings Phase3.1 is committed5163c54 and qualified: frozen real audit390/390 across325 operations, SQLite113/3, PostgreSQL112/3 plus the later pure owner-reader assertion on SQLite, SDK56/11 and all documented type/build/drift/format gates pass. Exact audit tables are backend/verification/audit-frontend-settings-qualified-real.{json,md}; report backend/FRONTEND_SETTINGS.md. Remaining Phase3 items and Phase4 remain pending. Next contract32 activity timeline, fixtures before implementation; no payment/parcel-movement/device-update success history may be invented from absent records.

@@ -7490,6 +7490,60 @@ export function useGetApiV1MarketsWhatifV2<Selected = api.GetApiV1MarketsWhatifV
   });
 }
 
+export function useGetApiV1MeActivity<Selected = api.GetApiV1MeActivityResponse>(
+  request: api.GetApiV1MeActivityRequest | typeof skipToken = {},
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1MeActivityResponse, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/me/activity'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey('getApiV1MeActivity', request === skipToken ? 'disabled' : request),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1MeActivity(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: { hommik: true, path: '/api/v1/me/activity', operationId: 'getApiV1MeActivity' },
+  });
+}
+
+export function useGetApiV1MeActivityV2<Selected = api.GetApiV1MeActivityV2Response>(
+  request: api.GetApiV1MeActivityV2Request | typeof skipToken = {},
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1MeActivityV2Response, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/me/activity'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey('getApiV1MeActivityV2', request === skipToken ? 'disabled' : request),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1MeActivityV2(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: { hommik: true, path: '/api/v1/me/activity', operationId: 'getApiV1MeActivityV2' },
+  });
+}
+
 export function useGetApiV1MeAdminAccess<Selected = api.GetApiV1MeAdminAccessResponse>(
   request: api.GetApiV1MeAdminAccessRequest | typeof skipToken = {},
   options?: Omit<

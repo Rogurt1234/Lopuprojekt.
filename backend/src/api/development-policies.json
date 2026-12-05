@@ -15,12 +15,6 @@
   ],
   "operations": [
     {
-      "operation": "GET /api/v1/settings/schema",
-      "scenarios": ["empty", "stale", "error-upstream", "error-not-configured", "slow"],
-      "emptyFields": ["items"],
-      "unchangedReason": null
-    },
-    {
       "operation": "DELETE /api/v1/admin/broadcasts/{id}",
       "scenarios": [],
       "emptyFields": [],
@@ -926,6 +920,12 @@
       "unchangedReason": null
     },
     {
+      "operation": "GET /api/v1/me/activity",
+      "scenarios": ["empty", "stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": ["items"],
+      "unchangedReason": null
+    },
+    {
       "operation": "GET /api/v1/me/admin-access",
       "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
       "emptyFields": [],
@@ -1295,6 +1295,12 @@
     },
     {
       "operation": "GET /api/v1/search",
+      "scenarios": ["empty", "stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": ["items"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/settings/schema",
       "scenarios": ["empty", "stale", "error-upstream", "error-not-configured", "slow"],
       "emptyFields": ["items"],
       "unchangedReason": null

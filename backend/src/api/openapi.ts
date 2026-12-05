@@ -301,7 +301,7 @@ export function createOpenApiDocument(
   annotateDevelopmentScenarios(paths);
   return {
     openapi: '3.1.0',
-    info: { title: 'Hommik API', version: '31.0.0' },
+    info: { title: 'Hommik API', version: '32.0.0' },
     servers: [{ url: '/' }],
     components: {
       schemas: {

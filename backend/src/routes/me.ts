@@ -8,9 +8,16 @@ import { serializeArticle } from '../services/news.js';
 import { AppError } from '../lib/errors.js';
 import { visibleArticleWhere } from '../services/admin/curation.js';
 import { getHistoryPage, finishHistoryPage } from '../api/conventions/histories.js';
+import { activityQuerySchema } from '../api/activity-types.js';
+import { accountActivity } from '../services/activity.js';
 
 export const meRouter = Router({ caseSensitive: true });
 meRouter.use(requireUser);
+meRouter.get('/activity', async (req, res) => {
+  const query = activityQuerySchema.parse(req.query);
+  res.set('Cache-Control', 'private, no-store');
+  res.json(await accountActivity(req, res, query));
+});
 meRouter.get('/preferences', async (req, res) => {
   z.object({}).strict().parse(req.query);
   res.json(await getPreferences(req.user!.id));

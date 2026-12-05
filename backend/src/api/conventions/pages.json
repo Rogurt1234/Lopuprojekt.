@@ -21,6 +21,7 @@
     "GET /me/automations/:id/actions": "items",
     "GET /admin/dead-letters": "items",
     "GET /admin/devices": "devices",
-    "GET /news": "items"
+    "GET /news": "items",
+    "GET /me/activity": "items"
   }
 }

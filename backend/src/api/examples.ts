@@ -2,6 +2,7 @@ import type { z } from 'zod';
 import fixture from './examples.json' with { type: 'json' };
 import demoFixture from '../mocks/data/v28-demo-catalog.json' with { type: 'json' };
 import settingsFixture from '../mocks/data/v31-settings-schema.json' with { type: 'json' };
+import activityFixture from '../mocks/data/v32-activity.json' with { type: 'json' };
 import type { Endpoint } from './schemas.js';
 
 type RequestExample = { body?: unknown; query?: unknown; headers?: unknown };
@@ -15,8 +16,13 @@ export const apiExamples: {
     ...fixture.responses,
     'GET /demo/catalog': demoFixture.response,
     'GET /settings/schema': settingsFixture.response,
+    'GET /me/activity': activityFixture.response,
   },
-  requests: { ...fixture.requests, 'GET /settings/schema': { query: settingsFixture.request } },
+  requests: {
+    ...fixture.requests,
+    'GET /settings/schema': { query: settingsFixture.request },
+    'GET /me/activity': { query: activityFixture.request },
+  },
 };
 
 export const exampleKey = (endpoint: Pick<Endpoint, 'method' | 'path'>) =>

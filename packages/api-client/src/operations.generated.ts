@@ -5672,6 +5672,45 @@ export function getApiV1MarketsWhatifV2(
 }
 export type GetApiV1MarketsWhatifV2Response = Awaited<ReturnType<typeof getApiV1MarketsWhatifV2>>;
 
+export type GetApiV1MeActivityRequest = LegacyRequest<
+  Omit<FetchOptions<WireOperation<operations['getApiV1MeActivity']>>, 'parseAs'>,
+  'lang' | 'tz'
+>;
+export function getApiV1MeActivity(client: HommikClient, options: GetApiV1MeActivityRequest = {}) {
+  return client.execute(
+    (signal) =>
+      client.raw.GET('/api/v1/me/activity', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1MeActivity', method: 'get', path: '/api/v1/me/activity' },
+    options.signal,
+  );
+}
+export type GetApiV1MeActivityResponse = Awaited<ReturnType<typeof getApiV1MeActivity>>;
+
+export type GetApiV1MeActivityV2Request = Omit<
+  FetchOptions<WireOperation<operations['getApiV1MeActivity']>>,
+  'parseAs'
+>;
+export function getApiV1MeActivityV2(
+  client: HommikClient,
+  options: GetApiV1MeActivityV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/me/activity', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1MeActivityV2', method: 'get', path: '/api/v1/me/activity', canonical: true },
+    options.signal,
+  );
+}
+export type GetApiV1MeActivityV2Response = Awaited<ReturnType<typeof getApiV1MeActivityV2>>;
+
 export type GetApiV1MeAdminAccessRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1MeAdminAccess']>>, 'parseAs'>,
   'lang' | 'tz'

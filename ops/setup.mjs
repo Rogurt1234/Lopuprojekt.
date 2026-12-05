@@ -22,19 +22,20 @@ const exists = (file) =>
   );
 const directories = [root, path.join(root, "backend")];
 const frontend = path.join(root, "frontend");
-if (await exists(path.join(frontend, "package.json")))
-  directories.push(frontend);
-else
+const hasFrontend = await exists(path.join(frontend, "package.json"));
+if (!hasFrontend)
   console.log(
     "Frontend package is not checked out; preparing the backend and forecast only.",
   );
-for (const directory of directories) {
+async function install(directory) {
   const action = (await exists(path.join(directory, "package-lock.json")))
     ? "ci"
     : "install";
   run(process.execPath, [npm, action, "--no-fund", "--no-audit"], directory);
 }
+for (const directory of directories) await install(directory);
 run(process.execPath, [npm, "run", "client:build"]);
+if (hasFrontend) await install(frontend);
 run(process.execPath, ["scripts/setup-real.mjs"], path.join(root, "backend"));
 const forecast = path.join(root, "forecast");
 const python = path.join(

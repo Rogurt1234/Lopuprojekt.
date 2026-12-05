@@ -1,0 +1,918 @@
+{
+  "createdAt": "2026-12-05T03:11:23.665Z",
+  "target": "C:\\Users\\radev\\OneDrive\\vsc projects\\project\\backend\\.verification-tools\\frontend-final-clean-zXlz84",
+  "revision": "2c0987232c7475812d569f05478433327d81ed9c",
+  "frontend": {
+    "purpose": "Unchanged owner working-tree copy for local verification only; not a frontend commit or completeness claim",
+    "files": 180,
+    "sha256": "c85f07d37cbaee9538a1bede380f73549c3c73622ed9db7ccf7b8306db11f14e",
+    "manifest": [
+      {
+        "path": ".env.example",
+        "bytes": 365,
+        "sha256": "7512c668642fefb796784a2dcae20f9a79c66d3e4f3ed3d3af7f85f793269c0d"
+      },
+      {
+        "path": ".gitignore",
+        "bytes": 37,
+        "sha256": "72ad5121d8026f5080c0eac844ec00509a7e4e1c911df440694086d69b43d184"
+      },
+      {
+        "path": ".npmrc",
+        "bytes": 124,
+        "sha256": "d97a8a139aae40781a4035a59f185fda3a28ef1f81c6c5b45af0d77737762022"
+      },
+      {
+        "path": "eslint.config.js",
+        "bytes": 641,
+        "sha256": "85793587e850170e67621d0aecf8b9c30f75c168717a3081591f3e1325f972d6"
+      },
+      {
+        "path": "index.html",
+        "bytes": 1183,
+        "sha256": "3d5ad2a57ac054a980945449c09567b1837573bf2e81c372cb4d9000710de9a7"
+      },
+      {
+        "path": "package-lock.json",
+        "bytes": 175227,
+        "sha256": "648a7290bd0909783ef5a910aa3c0cfebf7c1fb4b1d0789da3eaf64bf66e31d3"
+      },
+      {
+        "path": "package.json",
+        "bytes": 1628,
+        "sha256": "87cb19b5bedd2d641f0fb4999041e069a2744997f29089843d404b3c33470452"
+      },
+      {
+        "path": "postcss.config.js",
+        "bytes": 70,
+        "sha256": "f13fcd62daab31b54fe65a6d42368509ff4bd8c7d6319d38e69967fff955db8f"
+      },
+      {
+        "path": "public/favicon.svg",
+        "bytes": 330,
+        "sha256": "14c8c52be32d5d950e11ae96578f9d895112b4c8f791379f5fdacd613de485ad"
+      },
+      {
+        "path": "README.md",
+        "bytes": 13475,
+        "sha256": "51ed67160c4634d3b4014c1382959ec846c4e5e81b4319e6070a616ea6366241"
+      },
+      {
+        "path": "scripts/check-i18n.mjs",
+        "bytes": 4418,
+        "sha256": "fa6d3769576965ae8d3e90194c58c95d7a76d0c2cc754c64d0e1c00d32a114a8"
+      },
+      {
+        "path": "src/api/client.ts",
+        "bytes": 1085,
+        "sha256": "6853f846aab87ffdbc75c78b687da71c01f3b04d3fe7d8cc26cc7b511385a939"
+      },
+      {
+        "path": "src/api/deviceTypes.ts",
+        "bytes": 2680,
+        "sha256": "6278fd31d5cba37660e0bef36f20a03b5cad813e35bac030dd4a0a0fe2ff42eb"
+      },
+      {
+        "path": "src/api/endpoints.ts",
+        "bytes": 7691,
+        "sha256": "e3662c888e452738d73638bab0fb9b714d86a7b2132cda93284acb9de2ba8b33"
+      },
+      {
+        "path": "src/api/household.ts",
+        "bytes": 6199,
+        "sha256": "133443b317c2731fe2bb801bb012da7b42515039402bf4c88f14df67bbc24d7f"
+      },
+      {
+        "path": "src/api/queries.ts",
+        "bytes": 12310,
+        "sha256": "59c5fd28eab569ccce6f0772148e18be2b03a0e582751b28f3bba1fecb63276d"
+      },
+      {
+        "path": "src/api/smarthome.ts",
+        "bytes": 3230,
+        "sha256": "da6ac6373b3a45037629948295d9fda4957387c350e6fcc7667b4f8902287cde"
+      },
+      {
+        "path": "src/api/types.ts",
+        "bytes": 9092,
+        "sha256": "699116aa49fa06588e9af536bf08c970202f73382e4a549ae8c7ba7b348494ac"
+      },
+      {
+        "path": "src/api/v10.ts",
+        "bytes": 5221,
+        "sha256": "2b9429a07f25b5a9b8bbc7a7f7e926e5e1db6e5884264179c06cba5875e9c91e"
+      },
+      {
+        "path": "src/App.tsx",
+        "bytes": 8535,
+        "sha256": "8ac6b0b11e057efa2e761f75777425f4bec96a2fc795f96fa1b50c48460f126c"
+      },
+      {
+        "path": "src/auth/AuthProvider.tsx",
+        "bytes": 3857,
+        "sha256": "4da31642bf7f46766d4c4a2a92a1473e1ed47c5c424c65e1357f462a30b36ee4"
+      },
+      {
+        "path": "src/auth/fields.tsx",
+        "bytes": 3062,
+        "sha256": "c01d4d989bc9953de11f171c5d32e0fec97f92fad93740ce0e6fe2fa7668de49"
+      },
+      {
+        "path": "src/auth/RequireAuth.tsx",
+        "bytes": 502,
+        "sha256": "e541e138f99a5df3a3844b1a98e2cc9f6129ba7a548b2e9366e443cb5fb4eefd"
+      },
+      {
+        "path": "src/automation/Connections.tsx",
+        "bytes": 18625,
+        "sha256": "8ee2f974f4853afb4498a72361f6750071a40821bef16b3492b03340799e5c57"
+      },
+      {
+        "path": "src/automation/Rules.tsx",
+        "bytes": 15484,
+        "sha256": "28fa9e3551289f70dfee286e324229a30213e4d0c13c325b67406b9ed57ecb28"
+      },
+      {
+        "path": "src/components/ConnectionBanner.tsx",
+        "bytes": 1589,
+        "sha256": "1a31c15435620c62826291b72c156e79dba50a7fe0c1c66e9be52dcaa99bf4fa"
+      },
+      {
+        "path": "src/components/DateField.tsx",
+        "bytes": 9108,
+        "sha256": "c0fe91125b2a1ccbc0ae88c81c2e41fd9cb1a14ff5d76bf6aa464c4b016c210f"
+      },
+      {
+        "path": "src/components/ErrorBoundary.tsx",
+        "bytes": 1939,
+        "sha256": "a80d7234374a05b22f857f1427bfcf1da0a8d4adbb36d5c1868d4fe4a7ba47bd"
+      },
+      {
+        "path": "src/components/Header.tsx",
+        "bytes": 11671,
+        "sha256": "9f97b5f70e90c60406edbbf14664da631d73e8e510abc89882d14c8d7c6364f7"
+      },
+      {
+        "path": "src/components/MobileNav.tsx",
+        "bytes": 4838,
+        "sha256": "3e1b958ea71bbf4613cb741c1228b3898ba1a21393c980b671c1786e1b7c4d09"
+      },
+      {
+        "path": "src/components/nav.ts",
+        "bytes": 3101,
+        "sha256": "d374a6553c6661d5b51afc2bca340ea17b13fe5cfa824e35d5e8e9db79073dd9"
+      },
+      {
+        "path": "src/components/PageHeader.tsx",
+        "bytes": 520,
+        "sha256": "24f7673d3a2e4f7a260d66860e700c0951d17b242755644db321f2ba096e29d5"
+      },
+      {
+        "path": "src/components/PanelFrame.tsx",
+        "bytes": 1557,
+        "sha256": "1cca7191c2c0733f9acfbc33a20b2284c91852ac31e3189dda4745acfa68bdc1"
+      },
+      {
+        "path": "src/components/QueryView.tsx",
+        "bytes": 3309,
+        "sha256": "12131994f7fa679dcd9bd291fa81036bd79729ec5e5f92c5e7cb04ec5d955d64"
+      },
+      {
+        "path": "src/components/SearchDialog.tsx",
+        "bytes": 13356,
+        "sha256": "da67c838e89939be78984328ec3f0b3a5624498546172767e0d42ebde92596d1"
+      },
+      {
+        "path": "src/components/Skeleton.tsx",
+        "bytes": 748,
+        "sha256": "9bc4b2473d9a6a9f96c7b71b686b056d5a7f4a1cbae407bc9541172c824e1114"
+      },
+      {
+        "path": "src/components/StaleNote.tsx",
+        "bytes": 497,
+        "sha256": "005acf6ee75b9b072cc24f64ed215ebb423911c400934c0cee1e03bc1869eeee"
+      },
+      {
+        "path": "src/devices/DeviceEditor.tsx",
+        "bytes": 16710,
+        "sha256": "2862c8423629779fc6afa796a98c6a1830e28bacb92c5fc0dcae0383b7043352"
+      },
+      {
+        "path": "src/devices/paths.ts",
+        "bytes": 159,
+        "sha256": "1fafe9f68b23a3623d58fec3bbfc8ad78b0109c295e7a9f4ba0b901fde0a12d5"
+      },
+      {
+        "path": "src/display/agent.ts",
+        "bytes": 2914,
+        "sha256": "7931644d9a3ee36b697daeb3ffefd2c5209432de92e654d5fcefdfe3cb20a6c4"
+      },
+      {
+        "path": "src/display/DeviceMenu.tsx",
+        "bytes": 4629,
+        "sha256": "cfaf1d82478764e1c3e2dcd0c7728bed26c2b4103cc20ea8dd8dc484fe03aceb"
+      },
+      {
+        "path": "src/display/layout.ts",
+        "bytes": 1382,
+        "sha256": "e4e685d2114eec1f98c6168175d69a889a2770746a595b5b7efb7ba0ccb0af9c"
+      },
+      {
+        "path": "src/display/MaskLines.tsx",
+        "bytes": 3758,
+        "sha256": "1243ef936c33fd97ff2f2082b5c701e94d549d5db6912b7a4086717c0b340578"
+      },
+      {
+        "path": "src/display/Qr.tsx",
+        "bytes": 924,
+        "sha256": "0c4e982ea7b0200fa60e49b5a99e55a52288c97241e6c67deae4e6077c0b3b04"
+      },
+      {
+        "path": "src/display/scenes.tsx",
+        "bytes": 40950,
+        "sha256": "791f23bc19087bf2e7b6ef359057e65cc3a6cac9d95325e0d02ff1843d49055f"
+      },
+      {
+        "path": "src/display/setup/Keyboard.tsx",
+        "bytes": 2778,
+        "sha256": "008816776a93c69134204da9116320e4bb9f97284eb8082c15bef8f2f72659a2"
+      },
+      {
+        "path": "src/display/setup/Pairing.tsx",
+        "bytes": 3199,
+        "sha256": "fd42c26b8e67e2047743ce6109c8a8752a0f556493eaa7333a7973adf0f2ba64"
+      },
+      {
+        "path": "src/display/setup/WifiSetup.tsx",
+        "bytes": 4590,
+        "sha256": "56272fd72d6b66dbc3faf9328838472a3fd9001942a1b4c7eac5908e62b9ca23"
+      },
+      {
+        "path": "src/display/source.ts",
+        "bytes": 6071,
+        "sha256": "50359702919c4f999bf76900aa9ed9a9198c37648c33a47f4c27877b59fd9f9e"
+      },
+      {
+        "path": "src/display/Stage.tsx",
+        "bytes": 19509,
+        "sha256": "0211b90ef5ab7bb947551fe7dd8045071c7180d44257dda0ec1d1c6a81e859c3"
+      },
+      {
+        "path": "src/household/Board.tsx",
+        "bytes": 14461,
+        "sha256": "c716732e21ecb879fbd3d21038f5d79bd07f08676b7ebd7f547c78d0ef6fa05a"
+      },
+      {
+        "path": "src/household/common.ts",
+        "bytes": 3346,
+        "sha256": "92461dc4ccb0979eab12060d763c526357ca96983ebbc06d21d94ed0b82dc2a3"
+      },
+      {
+        "path": "src/household/Lists.tsx",
+        "bytes": 7460,
+        "sha256": "9960c9e0c8f424efa6a69e9391a14738324218a049d61dd110552dba440edcdf"
+      },
+      {
+        "path": "src/household/People.tsx",
+        "bytes": 12869,
+        "sha256": "2eb9e5bf08a35672b6b35e3324b6819892e298465437da3ae2e4e5dc94747373"
+      },
+      {
+        "path": "src/i18n/en.ts",
+        "bytes": 58803,
+        "sha256": "2a0c1c95854f29794cf2bb7a3750aaadb40fa0ad1d1b3b17b91cef24b3263d0f"
+      },
+      {
+        "path": "src/i18n/et.ts",
+        "bytes": 61093,
+        "sha256": "e7d020e0c591172aba46c3178491c9796af7b47233caf7c4b83403d5393b699e"
+      },
+      {
+        "path": "src/i18n/format.ts",
+        "bytes": 2997,
+        "sha256": "af2b5a842b6c84c118900a4f25938da50825a0a84231bf8de13bfe8a605ae3fb"
+      },
+      {
+        "path": "src/i18n/I18nProvider.tsx",
+        "bytes": 1799,
+        "sha256": "06b10569bf3ff65296c28500ef3b3af6838e9c12f04edf3084057ee0f13c186a"
+      },
+      {
+        "path": "src/i18n/localise.ts",
+        "bytes": 406,
+        "sha256": "04dae00bc30a9e36563676bd9227e7d0c552dd43653fadbe6b28e1832c11964e"
+      },
+      {
+        "path": "src/i18n/ru.ts",
+        "bytes": 85337,
+        "sha256": "f8a6d91203675010d1fe2cc0356f81e1141eb98704ad84b1a1b21d4e2cd0254e"
+      },
+      {
+        "path": "src/index.css",
+        "bytes": 9344,
+        "sha256": "478dad5db5f3977b8f903ebd907beabf69e863f476995fca8f9bc07d969fd583"
+      },
+      {
+        "path": "src/lib/electricity.ts",
+        "bytes": 3108,
+        "sha256": "4933a25b8793f6cb380ba31954479ff4314d6f6fbb9c20606b801c34476fe5c8"
+      },
+      {
+        "path": "src/lib/inert.ts",
+        "bytes": 282,
+        "sha256": "bb9a92ca391d3be8a25f75e8242cc15496bf93201313bf451a0f321272a07125"
+      },
+      {
+        "path": "src/lib/motion.ts",
+        "bytes": 2344,
+        "sha256": "a221845bb8790d76d08d7c8f6e2c8f841bd35ca5a2192a00f1f47164c2950610"
+      },
+      {
+        "path": "src/lib/passwordStrength.ts",
+        "bytes": 1104,
+        "sha256": "91aa5a58b97f9f25c21b6bcdf0414b6fd3e0b40c401ba1a959fc0c704202363a"
+      },
+      {
+        "path": "src/lib/persist.ts",
+        "bytes": 2913,
+        "sha256": "6afa4fe7a1f8af2823133a1f81546e02828d529943ecec72921307411c387aa5"
+      },
+      {
+        "path": "src/lib/storage.ts",
+        "bytes": 674,
+        "sha256": "dbda3ad326e28dcdd34283afbb3557ed99a4fcb37973c25c4b94dba8f0ac12a1"
+      },
+      {
+        "path": "src/lib/stories.ts",
+        "bytes": 715,
+        "sha256": "b2c6050d6659daec4fb279a03a415c69115ed66fb36ae70d29be97587745c4b2"
+      },
+      {
+        "path": "src/lib/theme.ts",
+        "bytes": 2102,
+        "sha256": "f1fff2afc3ca9b4ca9d8d2c9b8090e65fd3b3ec84cac30c4603bc3c735e41ae4"
+      },
+      {
+        "path": "src/lib/treemap.ts",
+        "bytes": 2373,
+        "sha256": "9c200a529fac494663997c9c9e822339fd8dcd551151be52b3a44d31dee255cc"
+      },
+      {
+        "path": "src/lib/useMediaQuery.ts",
+        "bytes": 433,
+        "sha256": "a20a7d946323d75f5b93d9f686384205ff274bf24c0b10bdec28e9f7f6a1cf95"
+      },
+      {
+        "path": "src/lib/weatherCodes.ts",
+        "bytes": 1635,
+        "sha256": "7746ae18337452cecee7ab225eb0e0b774cc1f1ae2a6c4884970c08a9385ff22"
+      },
+      {
+        "path": "src/main.tsx",
+        "bytes": 2920,
+        "sha256": "37ff4f216f20c09d375a361e9d3f3cdf3cd7791fdf0145f70cb7c543e8ab4808"
+      },
+      {
+        "path": "src/markets/chartTheme.ts",
+        "bytes": 1504,
+        "sha256": "5401934f673af75eb536186144c26ac42a0d2aa689ef2d4d70c3ca9d4c97834d"
+      },
+      {
+        "path": "src/markets/CompareChart.tsx",
+        "bytes": 7826,
+        "sha256": "e7482c2a6cd5708e91509fa1e344e284d9a58eeabf2d4fba9fa3ff1f2f8daef8"
+      },
+      {
+        "path": "src/markets/Heatmap.tsx",
+        "bytes": 7718,
+        "sha256": "3493888a8bcb35ce20f16dc31c69586ba3dbe65ff3e98d421b2e215c272eeba9"
+      },
+      {
+        "path": "src/markets/LivePrice.tsx",
+        "bytes": 2097,
+        "sha256": "b898056f5ca6b8df0c3a3bf48ea0c9ee14a1527a9e22b11821b51c54eeb92723"
+      },
+      {
+        "path": "src/markets/MoversTicker.tsx",
+        "bytes": 4586,
+        "sha256": "156c27d212c0c2e4e33e63f8b9c1097a3d84de1292f05c4a23e572b9a6951c2d"
+      },
+      {
+        "path": "src/markets/paths.ts",
+        "bytes": 133,
+        "sha256": "4d98fb4cf64f579b8b799429bbf2045ffc38890a4a738443c440f25b019a3033"
+      },
+      {
+        "path": "src/markets/StockChart.tsx",
+        "bytes": 9347,
+        "sha256": "8e7a4237cc513778c9a33fc781524d4809459794a0c3e1311bae81a27db5e245"
+      },
+      {
+        "path": "src/markets/StockSearch.tsx",
+        "bytes": 5227,
+        "sha256": "4d98f756df5aeecaf85d318a0d4916695b9e8f8e31e3f8433c2ef058b9b7060c"
+      },
+      {
+        "path": "src/markets/WhatIf.tsx",
+        "bytes": 7444,
+        "sha256": "9eca1b5b8e5ffb911e9831e8ea86513648894156cc038281b9011f203e5853f9"
+      },
+      {
+        "path": "src/motion/animate.ts",
+        "bytes": 1876,
+        "sha256": "95dd86ab18fb67660cbea2f0c98938ddea61d5ca8a5c3aa71cff1d5581cd96d8"
+      },
+      {
+        "path": "src/motion/budget.ts",
+        "bytes": 588,
+        "sha256": "150dff75551e21e56068c2537e4203fd94d96c79ed6434a772a8ff13c975748a"
+      },
+      {
+        "path": "src/motion/frames.ts",
+        "bytes": 1955,
+        "sha256": "57f3e6ebc645335af30517082735a60c396a1995c564c4f1d41fc9952e1ee64a"
+      },
+      {
+        "path": "src/motion/RollingNumber.tsx",
+        "bytes": 3030,
+        "sha256": "7ab6d6417073235120a9690fe0ee088957230a00bcf7a02409292782ef17e0d7"
+      },
+      {
+        "path": "src/motion/SplitFlap.tsx",
+        "bytes": 3149,
+        "sha256": "644f4f01a2b10bbdb63a42009e30028b5fd9371725e3b5e6732e58258dd66e71"
+      },
+      {
+        "path": "src/motion/tokens.ts",
+        "bytes": 2140,
+        "sha256": "ed8d26f5da3cfc5f2169e637d06cbb6f3d05595b38ed96ca04ff804aa6408262"
+      },
+      {
+        "path": "src/motion/useNow.ts",
+        "bytes": 548,
+        "sha256": "5bd586eb89199b31163f591826a776b26d1646844310b61086ec342c78d757b9"
+      },
+      {
+        "path": "src/news/filters.ts",
+        "bytes": 4870,
+        "sha256": "be57153d512597624c28ef73edfc13366a1d7675f272c2bcbb71215535cc0fdc"
+      },
+      {
+        "path": "src/news/ReportButton.tsx",
+        "bytes": 6561,
+        "sha256": "6be9ef1a95e316a2443f4bd2fe4e3e235a21b49d2b41ba11e00b7e931932f114"
+      },
+      {
+        "path": "src/news/ShowLessMenu.tsx",
+        "bytes": 4626,
+        "sha256": "f647e397f27eee20b2ad27f156b49b960a66c94ebed08dfd3e52bb4b68ba16b4"
+      },
+      {
+        "path": "src/news/SourcePicker.tsx",
+        "bytes": 3567,
+        "sha256": "3ce3744df19a60fd00235a072280a70410a185573d1e208f143d691feb87a22e"
+      },
+      {
+        "path": "src/news/StoryDetail.tsx",
+        "bytes": 6469,
+        "sha256": "aef83dea460001603db2185a5c55b1f5e6b6cb90f1412d82ff35d5b8e79a2038"
+      },
+      {
+        "path": "src/news/StoryItem.tsx",
+        "bytes": 6745,
+        "sha256": "a1fcec1f6c1a84484a98ab18a7b98d439e2b0abf65c95aaa30014b1bdf584bbc"
+      },
+      {
+        "path": "src/news/translation.tsx",
+        "bytes": 3756,
+        "sha256": "2defd279cb7c72bc114488ae3e77dc52c8311cf6797ec41f08a0b66c1a18948b"
+      },
+      {
+        "path": "src/notifications/Bell.tsx",
+        "bytes": 3920,
+        "sha256": "b1cd64a1e6ab4ce1f027f7a929b55a1a295a288703cf5ab870b8ec7d0747f0f3"
+      },
+      {
+        "path": "src/notifications/Notifications.tsx",
+        "bytes": 3737,
+        "sha256": "c5e87f37cd2346bee428c157166ca8aecb2c4ed236c3d72ecbbcc8fcba04aaf6"
+      },
+      {
+        "path": "src/onboarding/fields.tsx",
+        "bytes": 4356,
+        "sha256": "58160d2ad1a54c10120ae7634eda70f264d0bcd8ddaa051f376745a263a215fb"
+      },
+      {
+        "path": "src/onboarding/geo.ts",
+        "bytes": 2758,
+        "sha256": "426f62e37aa19c971df8d7d1cb3cbc3fb43c76b9979d6f831a1d7b283fe57270"
+      },
+      {
+        "path": "src/onboarding/model.ts",
+        "bytes": 4538,
+        "sha256": "4fa7380f0cc47857e5c105bbfb67a2109f53c287d0258813ce0e3240e42035f8"
+      },
+      {
+        "path": "src/onboarding/PreferencesEditor.tsx",
+        "bytes": 8352,
+        "sha256": "3dc889761012788e2f975a0d3d6b33a88cf31796ba244b924f8e8cb8006176ba"
+      },
+      {
+        "path": "src/onboarding/Preview.tsx",
+        "bytes": 5861,
+        "sha256": "8e7ff1806b34f439bc318422840567cd3716b577318f046b111d2ef123a52454"
+      },
+      {
+        "path": "src/onboarding/PreviewProvider.tsx",
+        "bytes": 1691,
+        "sha256": "8e23f7522574b1d999a54c17b6562aeffe3ccc2e6613f93849099e3ac5e436b1"
+      },
+      {
+        "path": "src/onboarding/steps/DisplayStep.tsx",
+        "bytes": 1947,
+        "sha256": "554f51ccb05e3d6946ebe627eec9537948a462e92773321f45b29cb8af4502f6"
+      },
+      {
+        "path": "src/onboarding/steps/EnergyStep.tsx",
+        "bytes": 10873,
+        "sha256": "97f54c446504b8a2c6ab6866d5846b51a20d75b2b38d1ba70a63905acfb1632d"
+      },
+      {
+        "path": "src/onboarding/steps/FeaturesStep.tsx",
+        "bytes": 8477,
+        "sha256": "203772ee0e95b4335c833e90eea7c785f79ad9fc7d7b7fa5e91569f79f1837ff"
+      },
+      {
+        "path": "src/onboarding/steps/LocationStep.tsx",
+        "bytes": 5795,
+        "sha256": "977a88e859b2dafcb9d54a7054d3cbde87db5762f6003cd27d5f06747d0e6282"
+      },
+      {
+        "path": "src/onboarding/steps/MapStep.tsx",
+        "bytes": 5801,
+        "sha256": "444b013e41d3f16de004b6c400bf8363f2df1dff2c48cc50b4df7cb581a2f3f4"
+      },
+      {
+        "path": "src/onboarding/steps/MarketsStep.tsx",
+        "bytes": 7419,
+        "sha256": "170e23139a5b9cf5d41f463cea0f01286701f68902411314f18e603421b2d1d7"
+      },
+      {
+        "path": "src/onboarding/steps/NewsStep.tsx",
+        "bytes": 6538,
+        "sha256": "b829e62320a5647fcbb9e5d96dff74f7eb9199e23cc3919000c671748384103f"
+      },
+      {
+        "path": "src/onboarding/steps/NotificationsStep.tsx",
+        "bytes": 5877,
+        "sha256": "890837924b38e95216d98f344641126569d6964150288627f4baccddbe4fe953"
+      },
+      {
+        "path": "src/onboarding/Summary.tsx",
+        "bytes": 5124,
+        "sha256": "c8810e7ad514cc305daf10124ad59bb858c2c6ebe63b077b988728793fc2502c"
+      },
+      {
+        "path": "src/onboarding/useGuestFirstVisit.ts",
+        "bytes": 1600,
+        "sha256": "0d5bb4675172f2da44411bd1e9b42a59d22705878407abe552d549ba9e2f941e"
+      },
+      {
+        "path": "src/pages/AccountRecoveryPage.tsx",
+        "bytes": 8567,
+        "sha256": "9d32962c729bde80c86338812e0fffc9774c95373920eac2f90e658d1350a031"
+      },
+      {
+        "path": "src/pages/AuthPage.tsx",
+        "bytes": 5760,
+        "sha256": "76aaeb9a6e6d457cadc250d1836649ec42dbe32c9cef1943b649568d1127e9dd"
+      },
+      {
+        "path": "src/pages/AutomationPage.tsx",
+        "bytes": 1196,
+        "sha256": "e9eba633161a1e725f8340d97cf6eea9ec37a124e4bc3efcd9bb5145f92ffc21"
+      },
+      {
+        "path": "src/pages/BalticPage.tsx",
+        "bytes": 13457,
+        "sha256": "08528fa2a3d2115b9826822bef466b96c1d8f0f18f8b799d9257a2bb589b77c9"
+      },
+      {
+        "path": "src/pages/CountryPage.tsx",
+        "bytes": 13007,
+        "sha256": "51bf90bf0e2be826395c444cf9b3ae42be63fecca4fa6568f47ac1581bb78d38"
+      },
+      {
+        "path": "src/pages/DashboardPage.tsx",
+        "bytes": 7032,
+        "sha256": "fb941e69ea0b493d5874923cf6273b7251a998caaa18936eb63d95b54e2db71f"
+      },
+      {
+        "path": "src/pages/DevicesPage.tsx",
+        "bytes": 4763,
+        "sha256": "a1d16704eed384af9f43555f1f4beb803538f23a6b421264e626fe9a17e67da8"
+      },
+      {
+        "path": "src/pages/DevMotionPage.tsx",
+        "bytes": 15233,
+        "sha256": "d60fc078c7e9be8d01f08e1087b008459ca9ac596e9f7f6b0062560dae844e8d"
+      },
+      {
+        "path": "src/pages/DigestPage.tsx",
+        "bytes": 8780,
+        "sha256": "e5fc082a0da0b098a791dc1abd7c7600c5e6356dd1fb94de89948384513e94c5"
+      },
+      {
+        "path": "src/pages/DisplayPage.tsx",
+        "bytes": 15601,
+        "sha256": "2e9e0073fd5fb1bec9d65b40e86601a99ab50a71567af10fcf1279dad59db40b"
+      },
+      {
+        "path": "src/pages/ElectricityPage.tsx",
+        "bytes": 8530,
+        "sha256": "77147875768447bf8fb289e5ba859455ea52319e1697f75f19e5b5a3b32cc62a"
+      },
+      {
+        "path": "src/pages/HomePage.tsx",
+        "bytes": 11077,
+        "sha256": "d77d9918103bd16b540ea616231f85a569afc36b1fcd226934647dbf48ecac12"
+      },
+      {
+        "path": "src/pages/MapPage.tsx",
+        "bytes": 20385,
+        "sha256": "bad3b5e1e6bc7194ac2c6e1a7b7213ed6b620b92bea4b56286ccfdbce0442c5b"
+      },
+      {
+        "path": "src/pages/MarketsPage.tsx",
+        "bytes": 2754,
+        "sha256": "1de7ed7042bf7c81d26f7bd103a4efe7bfd652067b883f1d8ae86a0692cf2559"
+      },
+      {
+        "path": "src/pages/NewsPage.tsx",
+        "bytes": 9304,
+        "sha256": "48123923a01b95b179f98398b3c2fa1eb07fcb6f03965a5e512d48df48dcce7c"
+      },
+      {
+        "path": "src/pages/NotFoundPage.tsx",
+        "bytes": 399,
+        "sha256": "b6879f58fc731f21d261e3f80daf21adecfcce0f1b21b66abfe630ba6db5e0b3"
+      },
+      {
+        "path": "src/pages/OnboardingPage.tsx",
+        "bytes": 14037,
+        "sha256": "043f8eca776e48f9002dbe2ae7f8b8a1dd7b43336fd7ce3ea27bcf5f7c1f0f7d"
+      },
+      {
+        "path": "src/pages/PairPage.tsx",
+        "bytes": 4634,
+        "sha256": "79895e8696016bd1549edad25f7c8697357e13715bd5373b338c965775a20186"
+      },
+      {
+        "path": "src/pages/ReleasesPage.tsx",
+        "bytes": 2438,
+        "sha256": "ae142d6577ce10025727faf4947bd5342d51b853edb716ed920d458f2fd484d0"
+      },
+      {
+        "path": "src/pages/SavedPage.tsx",
+        "bytes": 1085,
+        "sha256": "bc484618bfe5faa86d82466c7ea95ab98ab2704264767c11decaf5d1c256ab51"
+      },
+      {
+        "path": "src/pages/SettingsPage.tsx",
+        "bytes": 6912,
+        "sha256": "3961078db7e19e1b58a750339c7207d241f5cf5452692008e18c48063d5afea2"
+      },
+      {
+        "path": "src/pages/SignalsPage.tsx",
+        "bytes": 12946,
+        "sha256": "f23df13c51064508ac30677e908a67825bce3d497a610920dd84ddee3557e564"
+      },
+      {
+        "path": "src/pages/StockPage.tsx",
+        "bytes": 9782,
+        "sha256": "66b51323eafd539d5863e47c17cbb35edd04f17312963b5d3634f00d79ab142d"
+      },
+      {
+        "path": "src/pages/TransportPage.tsx",
+        "bytes": 14945,
+        "sha256": "33e58b7a33f2194b03fdcd2d7496d852d24f05baa5debc99bd35a7c42b58d095"
+      },
+      {
+        "path": "src/pages/WorldPage.tsx",
+        "bytes": 6060,
+        "sha256": "9754db72fb6cb9eecfbbf445a1d1d95c62981f2d5003d66d5faa6ca0d3458772"
+      },
+      {
+        "path": "src/panels/currency/CurrencyPanel.tsx",
+        "bytes": 2344,
+        "sha256": "7dafd79f79bd7c0fb79a57161d4221cbb0241803febef022942f92051e2f5d7f"
+      },
+      {
+        "path": "src/panels/electricity/CheapestWindowCallout.tsx",
+        "bytes": 1015,
+        "sha256": "42291ec2760fa0a610c3579cf4b9577c14b99addad820ce2581b078e6bdcab3d"
+      },
+      {
+        "path": "src/panels/electricity/CurrentPrice.tsx",
+        "bytes": 3305,
+        "sha256": "665e2ce71346cb341de39acaec43f13de2ec980bfca24c01675ee2ff8ecc589f"
+      },
+      {
+        "path": "src/panels/electricity/DayToggle.tsx",
+        "bytes": 1417,
+        "sha256": "afc9dcaf634ff154b64d71892ca147d1c7c542db7a98ec98e387a706a34a3cd1"
+      },
+      {
+        "path": "src/panels/electricity/ElectricityChart.tsx",
+        "bytes": 12799,
+        "sha256": "61aab3601529d0b9a6620cc463782e267edef786359a3193aea0b3a59ecd991b"
+      },
+      {
+        "path": "src/panels/electricity/ElectricityExtras.tsx",
+        "bytes": 16527,
+        "sha256": "216d08d318d966d0201607f5ece94085549a6e9331cb71ad59ac3b985ce38d81"
+      },
+      {
+        "path": "src/panels/electricity/ElectricityPanel.tsx",
+        "bytes": 2831,
+        "sha256": "5662d3a48b0840745b439d85cb58ba2ddea2da68b9b607186e3f04d2e1202568"
+      },
+      {
+        "path": "src/panels/electricity/LazyElectricityChart.tsx",
+        "bytes": 1351,
+        "sha256": "a5d290a91d276479a8b2101aa46bcb82f959a5dea391bedcb2b339ab9881f093"
+      },
+      {
+        "path": "src/panels/extra/ExtraPanels.tsx",
+        "bytes": 6221,
+        "sha256": "367d8402c1bc774e1077814f5a0d8ef650ad0a899828ef6be146a7a37ccdc730"
+      },
+      {
+        "path": "src/panels/markets/ChangeCell.tsx",
+        "bytes": 752,
+        "sha256": "0e7e1a7c2eaaa9f53db55590a655d75c7db934d03af02fe7f0d2f8a145db78b3"
+      },
+      {
+        "path": "src/panels/markets/MarketsPanel.tsx",
+        "bytes": 5162,
+        "sha256": "f27b58b7a03aceab904c2012452013fcd6063c7ce4d8768b9cd9811416a69f0a"
+      },
+      {
+        "path": "src/panels/markets/Sparkline.tsx",
+        "bytes": 1481,
+        "sha256": "9a51ebdf14bbb5c9917cddc12abe7613c09ebedd13a55ccbb2fb54be51b990d8"
+      },
+      {
+        "path": "src/panels/news/FilterChips.tsx",
+        "bytes": 1008,
+        "sha256": "4b43c14a9522c6db2f4254bba44f715c1ea7289c35bd6563a6b022f4ffefcb5f"
+      },
+      {
+        "path": "src/panels/news/LeadStory.tsx",
+        "bytes": 2035,
+        "sha256": "e185c8c3ef96bf7c0029fa4cb7ffae2371c690a977cb155fcb6398b93067d4bb"
+      },
+      {
+        "path": "src/panels/news/NewsPanel.tsx",
+        "bytes": 5539,
+        "sha256": "ebb55a15e66e6b84fc6045e5d79f0fe5f077180abbc10b85056b41efaa69abe9"
+      },
+      {
+        "path": "src/panels/news/NewsRow.tsx",
+        "bytes": 1510,
+        "sha256": "c7ba1d4c1d17653f585b92a69bd4be39bc1f3e1e8947ca5db2f2dd15b8e64c47"
+      },
+      {
+        "path": "src/panels/news/RegionTabs.tsx",
+        "bytes": 1108,
+        "sha256": "f8483f88d24ba55a12057406b2323ef227efc83abfc2cfcfa5bd1e5d97e50d88"
+      },
+      {
+        "path": "src/panels/news/SaveButton.tsx",
+        "bytes": 1376,
+        "sha256": "ee783f2119e25c4f192b39ce651231e4c92176107070ba522db1b9381f2fb707"
+      },
+      {
+        "path": "src/panels/weather/DailyList.tsx",
+        "bytes": 1790,
+        "sha256": "1b29800cbeb60db86447ad0136c975e56a960c748ecee25e82c4efd0060e8728"
+      },
+      {
+        "path": "src/panels/weather/HourlyStrip.tsx",
+        "bytes": 2446,
+        "sha256": "569c387b4ad095817a422bece54042792fd2d125e6c19362184a85f93b8c3560"
+      },
+      {
+        "path": "src/panels/weather/WeatherExtras.tsx",
+        "bytes": 1947,
+        "sha256": "ee91f94eaf0623d73d8194190da9537ff2f4b18728e112fb44eb99424e6f6da1"
+      },
+      {
+        "path": "src/panels/weather/WeatherPanel.tsx",
+        "bytes": 2951,
+        "sha256": "03dbd7ce2ba82535c88c5c3194150fa8e029544d03fda15e369481acc5a5dde1"
+      },
+      {
+        "path": "src/prefs/PrefsProvider.tsx",
+        "bytes": 6003,
+        "sha256": "f39764094499739d131ee95d461e75f80a4cd2f4879ebe8ad92f7563297f5108"
+      },
+      {
+        "path": "src/settings/AccountData.tsx",
+        "bytes": 5358,
+        "sha256": "9823fecf76a30a890ffc71b51155f5773350acb25a425aacc8f325deb80cf5a7"
+      },
+      {
+        "path": "src/stream/StreamProvider.tsx",
+        "bytes": 6752,
+        "sha256": "a8736648e31dbf7dc28a72e3b649d3eeef32f83bdcfd58c598b8e3692bff9df7"
+      },
+      {
+        "path": "src/vite-env.d.ts",
+        "bytes": 389,
+        "sha256": "4670ae9e31e3cd590c701816fad9281dfb3912468267c3ec748e9754c18e7a79"
+      },
+      {
+        "path": "src/world/Briefing.tsx",
+        "bytes": 12914,
+        "sha256": "77f095a93fb9f9d27cc3ed0e6bfef00a203f7a61c8b9d90763e3def407e3a1b0"
+      },
+      {
+        "path": "src/world/category.ts",
+        "bytes": 1391,
+        "sha256": "793b1dd301fa143fe88a6e5f320e43d8a02e57370375ed7cc864e082bd34ddbd"
+      },
+      {
+        "path": "src/world/countries.ts",
+        "bytes": 1295,
+        "sha256": "619da856f61204c44b15c6733f6cb56666aa11aa7cfe6f50b3a44c8d4576e054"
+      },
+      {
+        "path": "src/world/EventList.tsx",
+        "bytes": 3458,
+        "sha256": "20901105c20724e6d9ee20630b4fc53a27e431e9612fc4db47ad35c91edb3246"
+      },
+      {
+        "path": "src/world/Globe.tsx",
+        "bytes": 14814,
+        "sha256": "d193da615c21e54906ed910a4c86a93277d79017a74ae33d4bfd8d77b1f180ef"
+      },
+      {
+        "path": "src/world/HostedAudio.tsx",
+        "bytes": 1799,
+        "sha256": "6860cffd864ce6100b55d99201dc71dffac9327815e7b1359612fa3708554a8f"
+      },
+      {
+        "path": "src/world/JustIn.tsx",
+        "bytes": 3192,
+        "sha256": "7bc3352db1aea1283f9241bc3a95e17877f54e6657d2a34375954ade36352522"
+      },
+      {
+        "path": "src/world/regions.ts",
+        "bytes": 802,
+        "sha256": "b29f59c74da41c1988b4729b15da0cee09ee2548ce9677651b80f4f52c60ae38"
+      },
+      {
+        "path": "src/world/useNarrator.ts",
+        "bytes": 2984,
+        "sha256": "214a7e0acd9e09d4901636ce37686e1d88b0c82924bc6b29cd1a269faaf9dccb"
+      },
+      {
+        "path": "src/world/WorldPanel.tsx",
+        "bytes": 2343,
+        "sha256": "1941942ca0845bdc3c626a2ec8fbc782e489e11128a22462d2b5925a790a7aff"
+      },
+      {
+        "path": "tailwind.config.ts",
+        "bytes": 1976,
+        "sha256": "370083cc8af1abef0a0d15869d21b8f42fcfa434fdfe15ba3163666a4c468b4e"
+      },
+      {
+        "path": "tsconfig.app.json",
+        "bytes": 602,
+        "sha256": "fa053585a435cf2d61158378d1bfb70dc39f3a6da01cf50c7e7c7ad277927990"
+      },
+      {
+        "path": "tsconfig.json",
+        "bytes": 107,
+        "sha256": "e8d6f7b50828db3953e21c7e92584f9206b3cd2551b4012507372afbb7fe9ce3"
+      },
+      {
+        "path": "tsconfig.node.json",
+        "bytes": 409,
+        "sha256": "a8f1f41cbb274e60337b518a1cde43570c06978fc1e43c2f16d9acb42f1b1d75"
+      },
+      {
+        "path": "vite.config.ts",
+        "bytes": 1889,
+        "sha256": "fa8edd314dd1f1f44e5b98afb7ae7964e39b4c7aacdb0788d4074d7bce2fb8f3"
+      }
+    ]
+  },
+  "initial": {
+    "nodeModules": false,
+    "developmentDatabase": false,
+    "environmentFile": false,
+    "pythonEnvironment": false
+  }
+}

@@ -33,6 +33,7 @@
     "ranking:evaluate": "tsx scripts/ranking-evaluate.ts",
     "test:devices": "npm --prefix ../device test",
     "load:devices": "node scripts/load-devices.mjs",
+    "load:screen": "node scripts/load-screen.mjs",
     "setup:real": "node scripts/setup-real.mjs",
     "verify:upstreams": "node scripts/verify-upstreams.mjs",
     "test": "node scripts/test.mjs",

@@ -62,7 +62,8 @@ export async function startStreamBroker() {
         brokerCursor = message.id;
       }
       if (++brokerCycles % 4 === 0 && sessionRecipients.size) {
-        const ids = [...new Set(sessionRecipients.values())],
+        const cohort = [...sessionRecipients.entries()],
+          ids = [...new Set(cohort.map(([, id]) => id))],
           valid = new Set(
             (
               await db.session.findMany({
@@ -71,7 +72,8 @@ export async function startStreamBroker() {
               })
             ).map((s) => s.id),
           );
-        for (const [response, id] of sessionRecipients) if (!valid.has(id)) response.end();
+        for (const [response, id] of cohort)
+          if (sessionRecipients.get(response) === id && !valid.has(id)) response.end();
       }
       if (brokerCycles % 4 === 0 && deviceRecipients.size) {
         const disabled = new Set(

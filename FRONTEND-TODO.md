@@ -1,112 +1,87 @@
-# Frontend build plan — API38 finalisation in progress
+# Frontend build plan — API38 finalisation
 
-The new `/screen?layout=desktop|portrait|landscape|mobile` handler and fixtures
-are implemented after the contract commit. Use its ten typed sections for the initial view, including
-news lead/headlines/events; remove the duplicate news request. Render section
-errors individually. On a cold snapshot, show the supplied header and loading
-states, then refetch on private `screen.updated`. Keep one stream with
-`topics=screen,prices,news,electricity,notifications,departures,vehicles` and
-the selected line/stop filters. Mount the stream once at the application root
-and distribute that connection; child modules subscribe to it. Heatmap snapshots
-are compact; open the index endpoint for all constituents. Focused screen,
-transport, replay and feed checks pass63 tests with one provider-specific skip;
-the complete Part2 qualification is pending.
+Backend contracts, exact real/mock shapes, OpenAPI and the generated client are
+synced. Use the generated manifest for operation names. The ordered finalisation
+handoff below supersedes older guest, language and retired-feature instructions
+in the historical page inventory. Codex has made no frontend source changes.
 
-Heatmap/map handlers are implemented (live activation pending): select `index=sp500`,
-`eurostoxx50` and `omxt`. Render missing prices/caps as unavailable; S&P
-`isTop100:null` means the backend cannot yet determine a complete ranking.
-Once complete, show100 named tiles plus each sector's `others`; the full
-constituent list remains available. Keep reference and quote attribution.
-Low-zoom map aggregates are count **points**; `data.cell` is metadata and must
-not be drawn as a rectangle. Keep unavailable layers visible with their reason.
+1. **Login gate and intro.** Start data queries only after a session or paired
+   device token exists. Handle401 `AUTH_REQUIRED` by clearing private query
+   caches and opening login. The public `/public/intro?lang=et|en` contains the
+   product name and three static feature lines. Remove guest cookies/merge
+   inputs. Credentialed image/audio requests still need ownership and signatures.
+2. **Questionnaire.** Use `GET /onboarding/questions` and
+   `PUT /onboarding/answers/:questionId`; save every answer with its revision,
+   reload on409 `ONBOARDING_CONFLICT`, preserve skip/default/visible branches,
+   and refresh `POST /onboarding/preview {preferences:{}}`. Ask city/news/
+   energy/three markets/optional loan/transport/screen/orientation conversationally.
+   Completion runs once; later logins resume only incomplete onboarding.
+3. **Optional address and stops.** `POST /onboarding/address` uses
+   `storeAddress:false` by default. Keep the address out of URLs, analytics and
+   error reports. Require explicit storage consent, retain the supplied geocoder
+   attribution, and allow direct stop selection. Without consent only stop IDs
+   persist; withdrawing consent clears a previously stored address.
+4. **Admin controls and statistics.** Verified bootstrap email gains the role;
+   no password is seeded. Use `/me/admin-access` for navigation and
+   `GET/PUT /me/admin-mode` for the settings switch, which remains usable while
+   off. Handle403 `ADMIN_MODE_OFF`. Build users/onboarding/usage/devices/system
+   pages from `/admin/stats/*` and a filterable `/admin/audit-log` with before/
+   after. Label HLL estimates and process-lifetime system metrics. Usage events
+   accept enum module actions; send no article IDs, search terms or URLs.
+5. **One-screen view.** Fetch `/screen?layout=desktop|portrait|landscape|mobile`
+   once for ten typed sections. It includes news lead/headlines/events, weather,
+   electricity chart/summary, three compact heatmaps, watchlist, signals,
+   favourite departures, map events and unread count. Remove the duplicate news
+   request. Render section errors/staleness independently. Cold responses may
+   contain only the header initially; refetch on private `screen.updated`.
+6. **Single live connection.** Mount one stream at the application root and
+   distribute it to modules. Subscribe with
+   `topics=screen,prices,news,electricity,notifications,departures,vehicles` and
+   selected `lines`/`stopIds`/viewport. Apply transport reset batches, keep
+   durable replay IDs, and refetch after resync. Clear owner/device-scoped data
+   on logout or generation changes. Reuse normal browser conditional GET/cache
+   handling; manually issuing If-None-Match requires retaining the prior body.
+7. **Interactive transport.** Nearby stops expose metres, approximate walking
+   minutes and lines/directions. Batch `/transport/departures?stopIds=...`;
+   display scheduled/realtime times, delay/type/colour and nullable `leaveIn`.
+   A negative leave time has passed. Use `/transport/vehicles?lines=...` and
+   `/transport/lines/:id/shape`, including Elron national GTFS. Save line/
+   direction filters via `PUT /me/stops/:stopId`. Unknown next stop/delay stays
+   unknown. Airport statuses are supplied in et/en.
+8. **Electricity.** Use `/electricity/now-summary`, `/electricity/month` and
+   the unified `/electricity/plan?hours=&kwh=&days=1..7`. Display final c/kWh,
+   proper package names, fixed charges separately, missing coverage, current
+   verdict/next cheaper time, published tomorrow comparison and publication
+   countdown. `forecastAvailable:false` still permits official prices. Fixed
+   contracts without a rate need configuration help. Publication notices reuse
+   explicit electricity alert/forecast-change opt-in; add no automatic consent.
+9. **Signals and loan.** Save optional loan data through `GET/PUT /me/loan`.
+   `/signals/euribor` exposes delayed3/6/12-month fixings, dates, history and
+   an estimate holding the latest rate at reset, not a predicted fixing. Render
+   stable assumption IDs in et/en. Macro latest/history pairs EE/EU in the same
+   period (24 monthly points; GDP quarterly). Prefer commodity priceEur/eurUnit,
+   historical FX dates and whyItMatters; retain attribution and missing states.
+10. **Three index heatmaps.** Request `index=sp500|eurostoxx50|omxt`. The full
+    endpoint keeps every constituent; /screen is compact. When top100Complete
+    is true, use100 S&P named tiles plus sector others. Null isTop100 means
+    ranking is unknown. Real coverage verified503/503 S&P prices/caps and18/18
+    Tallinn; EURO STOXX has50 prices but partial caps. Never invent tile sizes
+    or drop unknown-cap members. Keep reference date/source and quote delay.
+11. **Map.** Low-zoom cells are aggregate Points with counts. Do not draw the
+    data.cell metadata as a rectangle. Keep genuine lines/polygons as supplied.
+    Unconfigured layers remain listed with available:false and a short reason.
+    Use UTF-8 labels “Läänemeri” and “Lähis-Ida” without secondary conversion.
+12. **Remove retired UI.** Support et (default) and en only; remove Russian,
+    Latvian, Lithuanian and Finnish interface/catalogue/narration/place choices,
+    while preserving factual publisher text/languages. Remove ferry/ice-road/
+    road-weather/road-warning, stock compare and prediction-market entry points.
+    Their authenticated tombstones return410 FEATURE_REMOVED. Russian source
+    rows are disabled, retained for possible administrative re-enabling.
 
-The corrected real S&P snapshot now has503 prices/caps and complete top100
-tiles; Tallinn has18 prices/caps. EURO STOXX has50 prices but partial cap
-coverage. Show unknown-cap securities explicitly; do not invent their sizes or
-silently omit them. Retain the source publication date and holdings cross-check
-attribution for the S&P reference.
-
-Electricity/signal contract increment: `/electricity/now-summary`, `/electricity/month`,
-`/electricity/plan` and `/signals/euribor`, plus aligned macro history and EUR
-commodity history, now have handlers with136 passing focused checks. Live
-activation and the full Part2 audit are pending. Forecast reads
-gain `forecastAvailable`; false still permits official day-ahead prices.
-
-- Electricity: use the planner for both today and the week; display coverage,
-  missing dates, final prices and separate monthly fixed charges. Package labels
-  are supplied by the backend. Publication notices reuse explicit electricity
-  alert or forecast-change subscriptions.
-- Euribor is a delayed fixing, with its fixing date. Loan reset amounts apply
-  that latest known rate as an estimate; they are not a prediction of the future
-  fixing. Translate the stable assumption IDs in et/en.
-- Macro cards use `latest` for the shared EE/EU period and `history` for paired
-  sparklines. Prefer commodity `priceEur`/`eurUnit`; retain `fxDate` and source
-  attribution and show missing FX/history honestly.
-
-Part2 transport handlers and fixtures are implemented, and the real server runs
-API38. The focused real-source probe passes13/13, including GPS, route geometry,
-favourite filters and a vehicle stream. The remaining Part2 electricity,
-signals, heatmaps and one-screen work is still in progress.
-
-- Replace ferry/road/prediction-market/stock-comparison entry points; their
-  authenticated tombstones return410 `FEATURE_REMOVED`.
-- Nearby stops: `/transport/stops/nearby` returns distance, an explicitly
-  approximate walk and lines/directions. Batch requests use
-  `/transport/departures?stopIds=...`; render nullable walking/`leaveIn` values
-  honestly and show a negative leave time as already passed. The old singular
-  `stopId` query remains a compatibility branch, without cursor pagination.
-- Use `/transport/vehicles?lines=...` and `/transport/lines/:id/shape` for the
-  stops map. Do not invent a next-stop or delay label when those fields are null.
-  Save per-stop line/direction filters with `PUT /me/stops/:stopId`.
-- Reuse one `/stream` connection. Opt into `topics=vehicles,departures` with
-  `lines`/`stopIds`; apply reset batches when reconnecting.
-
-The finalisation brief supersedes the older guest-first flow below. Backend
-Part1 account and language changes passed both complete database suites and the
-real/mock audits. No frontend source has been edited.
-
-1. Add the login gate before data queries: 401 `AUTH_REQUIRED` leads to login or
-   the static intro. `GET /public/intro?lang=et` needs no session and returns only
-   three feature lines. Remove guest cookies/session merge inputs everywhere.
-   Image/audio URLs also require the session cookie or a paired-device bearer
-   token, in addition to any URL signature. Use credentialed requests (or a
-   credentialed fetch followed by a blob URL) for binary assets.
-2. Replace first-registration forms with `GET /onboarding/questions` and
-   `PUT /onboarding/answers/:questionId`. Render the returned bilingual title,
-   help, options/default and `visible` branch. Send the latest revision; on409
-   `ONBOARDING_CONFLICT`, reload before retrying. Save each answer immediately.
-   Keep “Ei tea / jäta vahele”; use the existing complete/skip endpoints.
-3. Refresh `POST /onboarding/preview {preferences:{}}` after saves. It uses saved
-   answers and cached real sections. Fixed contracts with no entered rate keep
-   final pricing unavailable; show the configuration help rather than a price.
-4. Offer optional `POST /onboarding/address` after city selection. Do not place
-   the address in a URL, analytics or error reports. Default `storeAddress:false`;
-   label the explicit consent checkbox. Display returned nearest stops/walking
-   estimates and `Maa- ja Ruumiamet, In-AKS` attribution. Saving without consent
-   retains only stop IDs. Turning consent off in preferences clears the address.
-   Allow direct stop selection if geocoding is unavailable or ambiguous.
-5. Add the admin-mode toggle via GET/PUT `/me/admin-mode`, accessible to a verified
-   stored admin even while mode is off. Ordinary accounts receive403 here. Hide
-   admin navigation when `/me/admin-access` is false; `ADMIN_MODE_OFF` prompts the
-   admin to use settings. No admin password is seeded. Local development without
-   SMTP prints the email verification URL in the API console.
-6. Add five admin stats pages using `/admin/stats/users|onboarding|usage|devices|system`
-   and the filtered `/admin/audit-log` before/after view. Activity estimates label
-   their HLL method/error; system percentiles cover process lifetime. Send only
-   enum module actions to `/me/usage`; never article IDs, search terms or URLs.
-7. Expose optional loan settings through GET/PUT `/me/loan`. The later Euribor
-   card will use these saved values. Regenerate/use the current API client; owner
-   export now includes questionnaire and loan records (schema22/61 groups).
-
-8. Use **et/en only**, with Estonian as default. Remove Russian, Latvian,
-   Lithuanian and Finnish interface selectors, dictionaries, narration voices and
-   place labels. `/i18n/:lang` supplies829 complete keys in each supported
-   language. Preserve article quotations and publisher language metadata. Russian
-   source rows remain disabled and can be re-enabled administratively.
-
-Remaining Part2/3 UI items will be added with their contract/implementation:
-one `/screen` layout, stops/vehicles, electricity summary/month/planner, Euribor
-and signal histories, three index heatmaps, point aggregation and feature removal.
+Every panel needs loading/empty/stale/upstream/config/auth/locale acceptance.
+Use the current830-key et/en catalogues and generated DTOs instead of rebuilding
+shapes. Backend qualification reports distinguish real cache data, explicit
+mock fixtures, missing credentials and redistribution/licence restrictions.
 
 Implement this plan in order. Claude owns UI; Codex owns backend/device/SDK.
 [FRONTEND-HANDOFF.md](FRONTEND-HANDOFF.md) covers setup, logins, contracts,
@@ -125,7 +100,7 @@ branch before hosted CI can check it out.
 | -------------------- | ------------------------------------------------------------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Scoped client        | `api/client.ts` uses generated fetch; custom query wrappers exist   | `@hommik/api-client`; `HommikProvider` and hooks from `/react` | Cookies, cancellation and private-cache clearing on account/401/device-generation changes; avoid duplicate unsynchronised auth caches                                           |
 | Capabilities         | Review adoption per page                                            | `useGetApiV1Capabilities` or `useCapabilitiesV2`               | Follow cursor pages; use exact ids, localized unavailable reasons and limits; backend authorization stays authoritative; unknown hardware stays unknown                         |
-| Two-language copy    | Existing local UI dictionaries require migration                    | `useGetApiV1I18nByLang`                                        | Adopt829 server keys in et/en; match path/query locale; preserve publisher/user originals. Follow current content preference options.                                           |
+| Two-language copy    | Existing local UI dictionaries require migration                    | `useGetApiV1I18nByLang`                                        | Adopt830 server keys in et/en; match path/query locale; preserve publisher/user originals. Follow current content preference options.                                           |
 | Canonical data       | Existing wrappers retain native DTOs                                | V2-suffixed generated hooks                                    | Render Resource freshness, section statuses, explicit Money currency/unit/incVat and signed pagination; never reinterpret an error as empty data                                |
 | SSE                  | `stream/StreamProvider.tsx` exists                                  | `useStream`, `useStreamEvent`;21 generated payload types       | Refresh snapshots on connect/resync; connection state, scoped replay, viewport subscription; discard private data on account/ownership change                                   |
 | Search               | `SearchDialog.tsx` has local pages/commands and older remote groups | `useGetApiV1Search`                                            | Adopt discriminated `results.items` targets, independent `resultCursor`, settings and private household results. Commands suggest existing mutations and require confirmation   |

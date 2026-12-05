@@ -1,5 +1,25 @@
 # Hommik backend v38
 
+Finite GET responses negotiate Brotli/gzip, expose representation ETags and
+support authenticated304 revalidation. Account data stays private; sensitive
+routes keep no-store. Fifteen-second serialized snapshots retain owner/device,
+preferences, feature/policy and locale context. Successful mutations invalidate
+them; authentication and current authorization still run on cache hits.
+Keep-alive is60seconds. Heatmap, news-ranking and electricity-summary jobs warm
+shared calculations; screen snapshots refresh in the background.
+
+`npm run load:screen` needs Node22.16+ for the SQLite online backup API (the
+normal server still supports Node20.19+). It clones the configured **real**
+SQLite database, validates that no fixture data exists, creates500 temporary
+users/sessions only inside the clone, and warms populated screens. It measures
+500 SSE connections, a500-request burst and60seconds of staggered30-second
+screen polling. External sockets/fetches and delivery credentials are disabled
+in the worker. Only screen-refresh/SSE jobs run. Isolated request limits are
+raised because the generator shares one IP; the running API is unchanged.
+The JSON report separates warmup, burst/steady latency, errors, cache hits,
+heartbeats, CPU/memory and source conditions. Allow space for a full DB clone.
+It never adds load identities or fabricated data to the real database.
+
 `GET /screen?layout=desktop|portrait|landscape|mobile` returns the one-screen
 snapshot for a session owner or paired display. All ten sections have explicit
 statuses; cold real reads return the available header while snapshots build

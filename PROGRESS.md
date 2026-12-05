@@ -2,6 +2,15 @@
 
 ## Active task: finalisation, Parts 1–3
 
+The500-client ramp exposed a real SSE concurrency bug: a revocation query
+checked one cohort, then closed newly added sessions absent from that earlier
+query. The contract clarification preceded the fix. Validation now applies
+only to the captured response/session pairs. Eight stream tests pass with one
+provider-specific skip, including a paused-query race and actual revocation.
+The load run is being repeated after this correction. The persistent demo DB
+also needed five migrations; those are now applied and the mock launcher is
+running through the required dev:mock entry point.
+
 Part2 full frozen qualification exposed12 outdated fixture/assertion failures on
 each provider (10416 SQLite and10411 PostgreSQL tests passed). The affected
 four files are corrected without removing coverage: API38,830 translated keys,

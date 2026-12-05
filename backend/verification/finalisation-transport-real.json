@@ -1,0 +1,158 @@
+{
+  "checkedAt": "2026-12-05T07:17:05.261Z",
+  "mode": "real",
+  "fixturesServed": false,
+  "rows": [
+    {
+      "endpoint": "GET /transport/ferries",
+      "status": 410,
+      "shape": true,
+      "pass": true,
+      "milliseconds": 10,
+      "count": null,
+      "available": null,
+      "stale": null
+    },
+    {
+      "endpoint": "GET /transport/roads",
+      "status": 410,
+      "shape": true,
+      "pass": true,
+      "milliseconds": 7,
+      "count": null,
+      "available": null,
+      "stale": null
+    },
+    {
+      "endpoint": "GET /signals/predictions",
+      "status": 410,
+      "shape": true,
+      "pass": true,
+      "milliseconds": 5,
+      "count": null,
+      "available": null,
+      "stale": null
+    },
+    {
+      "endpoint": "GET /markets/compare",
+      "status": 410,
+      "shape": true,
+      "pass": true,
+      "milliseconds": 5,
+      "count": null,
+      "available": null,
+      "stale": null
+    },
+    {
+      "endpoint": "GET /transport/stops/nearby?lat=59.437&lon=24.7536&radius=1000",
+      "status": 200,
+      "shape": true,
+      "pass": true,
+      "milliseconds": 33,
+      "count": 10,
+      "available": true,
+      "stale": true
+    },
+    {
+      "endpoint": "GET /transport/vehicles",
+      "status": 200,
+      "shape": true,
+      "pass": true,
+      "milliseconds": 113,
+      "count": 259,
+      "available": true,
+      "stale": false
+    },
+    {
+      "endpoint": "GET /transport/departures?stopIds=1627",
+      "status": 200,
+      "shape": true,
+      "pass": true,
+      "milliseconds": 149,
+      "count": 1,
+      "available": true,
+      "stale": false
+    },
+    {
+      "endpoint": "GET /transport/lines/tal%3Atram%3AT1/shape",
+      "status": 200,
+      "shape": true,
+      "pass": true,
+      "milliseconds": 19,
+      "count": 4,
+      "available": true,
+      "stale": true
+    },
+    {
+      "endpoint": "POST /me/stops",
+      "status": 201,
+      "shape": true,
+      "pass": true,
+      "milliseconds": 35,
+      "count": null,
+      "available": null,
+      "stale": null
+    },
+    {
+      "endpoint": "PUT /me/stops/1627",
+      "status": 200,
+      "shape": true,
+      "pass": true,
+      "milliseconds": 34,
+      "count": null,
+      "available": null,
+      "stale": false
+    },
+    {
+      "endpoint": "GET /me/stops",
+      "status": 200,
+      "shape": true,
+      "pass": true,
+      "milliseconds": 9,
+      "count": 1,
+      "available": null,
+      "stale": null
+    },
+    {
+      "endpoint": "DELETE /me/stops/1627",
+      "status": 204,
+      "shape": true,
+      "pass": true,
+      "milliseconds": 29,
+      "count": null,
+      "available": null,
+      "stale": null
+    },
+    {
+      "endpoint": "GET /stream?topics=vehicles",
+      "status": 200,
+      "shape": true,
+      "pass": true,
+      "milliseconds": 20
+    }
+  ],
+  "feeds": [
+    {
+      "id": "national-gtfs",
+      "generation": "f2f38459-8083-4da9-9798-0c0999f48e0d",
+      "importedAt": "2026-12-01T20:18:27.527Z",
+      "stopCount": 18299,
+      "departureCount": 1222873
+    },
+    {
+      "id": "tallinn-gtfs",
+      "generation": "3af0c986-05f6-4fa0-a1f6-7d227b1ed929",
+      "importedAt": "2026-12-05T07:16:17.868Z",
+      "stopCount": 1122,
+      "departureCount": 0
+    }
+  ],
+  "catalog": [
+    {
+      "_count": {
+        "id": 80
+      },
+      "feedId": "tallinn-gtfs"
+    }
+  ]
+}

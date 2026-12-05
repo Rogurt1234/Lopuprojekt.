@@ -394,12 +394,6 @@ export async function answerQuestion(
           create: { userId, value: answer as Prisma.InputJsonValue },
           update: { value: answer as Prisma.InputJsonValue },
         });
-      if (id === 'nearby-stops' || id === 'favourite-stops') {
-        const ids = z.array(z.string()).parse(answer);
-        await tx.favoriteStop.deleteMany({ where: { userId } });
-        if (ids.length)
-          await tx.favoriteStop.createMany({ data: ids.map((stopId) => ({ userId, stopId })) });
-      }
     }),
   );
   await invalidateDeviceFeeds('preferences', userId);

@@ -163,7 +163,14 @@ export function scenarioRead(
   if (!object(original) || ['slow', 'negative-prices', 'no-tomorrow-prices'].includes(scenario))
     return { body: original };
   const body = structuredClone(original);
-  mutateView(body, scenario, policy.emptyFields, now);
+  mutateView(
+    body,
+    scenario,
+    endpoint.path === '/transport/departures' && Array.isArray(body.stops)
+      ? ['stops']
+      : policy.emptyFields,
+    now,
+  );
   endpoint.response!.parse(body);
   return { body };
 }
@@ -186,7 +193,16 @@ export function scenarioResourceRead(
     return { body: original };
   const body = structuredClone(original);
   const data = body.data as Record<string, unknown>;
-  mutateView(data, scenario, policy.emptyFields, now, object(native) ? native : data, true);
+  mutateView(
+    data,
+    scenario,
+    endpoint.path === '/transport/departures' && object(native) && Array.isArray(native.stops)
+      ? ['stops']
+      : policy.emptyFields,
+    now,
+    object(native) ? native : data,
+    true,
+  );
   if (scenario === 'stale') body.stale = true;
   canonicalModel(endpoint).schema.parse(body);
   return { body };

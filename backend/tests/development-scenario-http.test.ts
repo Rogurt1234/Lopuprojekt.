@@ -244,7 +244,6 @@ it('delays an actual HTTP read for three seconds within its extended budget', as
 it.each([
   ['/markets/heatmap?universe=us', 'sectors'],
   ['/markets/movers?universe=us', 'gainers'],
-  ['/markets/compare?symbols=AAPL,MSFT&range=1M', 'series'],
 ])('empties the populated static collection %s in both representations', async (path, field) => {
   const size = (body: Record<string, unknown>) => {
     const value = body[field!] ?? body.items;

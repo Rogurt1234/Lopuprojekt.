@@ -146,6 +146,15 @@ export function distanceMeters(a: { lat: number; lon: number }, b: { lat: number
       ),
   );
 }
+export async function consentedHomePoint(userId: string) {
+  const prefs = await getPreferences(userId);
+  if (!prefs.location.addressStorageConsent || !prefs.location.homeAddress) return null;
+  try {
+    return (await lookup(userId, prefs.location.homeAddress, prefs.city.name)).point;
+  } catch {
+    return null;
+  }
+}
 export async function nearestKnownStops(point: { lat: number; lon: number }, radius = 5000) {
   const latDelta = radius / 111000,
     lonDelta = latDelta / Math.max(0.01, Math.cos((point.lat * Math.PI) / 180));

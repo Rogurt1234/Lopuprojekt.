@@ -16,6 +16,7 @@ export async function loadDailyFixtures() {
   const generation = 'fixture-national';
   for (const [i, stop] of fixture.stops.entries())
     for (let day = 0; day < 3; day++) {
+      if (i === 2 && !config.LEGACY_TRAVEL_DATA_ENABLED) continue;
       const id = `fixture-national-${i}-${day}`,
         data = {
           generation,
@@ -29,13 +30,15 @@ export async function loadDailyFixtures() {
         };
       await db.transitDeparture.upsert({ where: { id }, create: { id, ...data }, update: data });
     }
+  if (!config.LEGACY_TRAVEL_DATA_ENABLED)
+    await db.transitDeparture.deleteMany({ where: { generation, mode: 'ferry' } });
   const feed = {
     generation,
     importedAt: now.toJSDate(),
     coverageFrom: now.startOf('day').toJSDate(),
     coverageTo: now.startOf('day').plus({ days: 4 }).toJSDate(),
-    stopCount: fixture.stops.length,
-    departureCount: 9,
+    stopCount: config.LEGACY_TRAVEL_DATA_ENABLED ? fixture.stops.length : fixture.stops.length - 1,
+    departureCount: await db.transitDeparture.count({ where: { generation } }),
     lastError: null,
     origin: 'fixture',
   };
@@ -56,7 +59,9 @@ export async function loadDailyFixtures() {
       })),
     ),
   });
-  for (const kind of ['weather', 'warnings', 'iceRoads'] as const)
+  for (const kind of config.LEGACY_TRAVEL_DATA_ENABLED
+    ? (['weather', 'warnings', 'iceRoads'] as const)
+    : [])
     await cache(`v4:daily:roads:${kind}`, {
       weather: [],
       warnings: [],

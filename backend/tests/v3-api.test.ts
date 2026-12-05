@@ -248,13 +248,7 @@ describe('all rich market routes in mock mode', () => {
     await viewerRequest(app).get('/api/v1/markets/UNKNOWN/profile').expect(404);
     await viewerRequest(app).get('/api/v1/markets/UNKNOWN/news').expect(404);
   });
-  it('normalizes comparison series and computes a cash-dividend/FX-aware euro what-if', async () => {
-    const result = await viewerRequest(app)
-      .get('/api/v1/markets/compare?symbols=AAPL,MSFT&range=1Y')
-      .expect(200);
-    expect(result.body.series).toHaveLength(2);
-    for (const row of result.body.series as { points: { changePct: number }[] }[])
-      expect(row.points[0]!.changePct).toBeCloseTo(0);
+  it('retires comparison and computes a cash-dividend/FX-aware euro what-if', async () => {
     const date = DateTime.utc().minus({ days: 45 }).toISODate()!,
       investment = await viewerRequest(app)
         .get(`/api/v1/markets/whatif?symbol=AAPL&amount=1000&date=${date}`)
@@ -265,8 +259,8 @@ describe('all rich market routes in mock mode', () => {
     expect(investment.body.gainEur).toBeCloseTo(investment.body.finalValueEur - 1000);
     expect(investment.body.initialFxRate).toBeGreaterThan(0);
     expect(investment.body.dividendsIncluded).toBe(true);
-    await viewerRequest(app).get('/api/v1/markets/compare?symbols=AAPL,AAPL').expect(400);
-    await viewerRequest(app).get('/api/v1/markets/compare?symbols=AAPL').expect(400);
+    await viewerRequest(app).get('/api/v1/markets/compare?symbols=AAPL,AAPL').expect(410);
+    await viewerRequest(app).get('/api/v1/markets/compare?symbols=AAPL').expect(410);
     await viewerRequest(app)
       .get('/api/v1/markets/whatif?symbol=AAPL&amount=-1&date=2025-01-02')
       .expect(400);

@@ -1,12 +1,20 @@
-# Hommik backend v37
+# Hommik backend v38
+
+Transport now exposes nearby stops, batched departures, favourite line/direction
+filters, route shapes and opt-in live vehicle/departure SSE topics. The real
+Tallinn GPS/GTFS sources are verified; unknown delay/next-stop data stays null.
+Ferries, road conditions, prediction markets and market comparison return410
+FEATURE_REMOVED after authentication. `LEGACY_TRAVEL_DATA_ENABLED=false` keeps
+retained internal ferry/road parsers disabled. The new migrations persist route
+metadata and index departure/favourite foreign keys for large real databases.
 
 Account finalisation requires a cookie session or paired device for every data
 route. Public intro/auth/health and device pairing bootstrap remain available.
 Guest sessions have been removed. The interface supports Estonian (default) and
-English, with829 complete catalogue keys per language. Verified ADMIN_EMAILS
+English, with830 complete catalogue keys per language. Verified ADMIN_EMAILS
 accounts gain the audited admin role; admin-mode off retains the role and denies
 admin operations with ADMIN_MODE_OFF. The current portable export is22/61 groups.
-See Contract37 and FRONTEND-TODO for the questionnaire, address consent and stats.
+See Contract38 and FRONTEND-TODO for the questionnaire, address consent and stats.
 
 SQLite starts in WAL mode with four pooled connections, so reads can use the
 last committed snapshot while ingestion writes. The shared writer queue still

@@ -16,7 +16,7 @@ import { forecastSummary } from './forecast/outlook.js';
 import { marketQuotes } from './market-data.js';
 import { getEvents } from './events.js';
 import { grid, interconnectors, incidents } from './maps/baltic.js';
-import { transportDepartures } from './transport.js';
+import { batchDepartures } from './transport-live.js';
 import { calendarToday } from './calendar.js';
 import { dailyDigest } from './digest.js';
 import { centralBanks } from './signals/central-banks.js';
@@ -298,14 +298,29 @@ export async function deviceFeed(device: Device) {
             type: 'transport',
             panel: 'transport',
             applicable: preferences.transport.favouriteStops.length > 0,
-            load: async () => ({
-              stops: await Promise.all(
-                preferences.transport.favouriteStops.map(async (id) => {
-                  const departures = await transportDepartures(id);
-                  return { id, name: departures.stop.name, departures };
-                }),
-              ),
-            }),
+            load: async () => {
+              const batch = await batchDepartures(preferences.transport.favouriteStops, ownerId);
+              return {
+                stops: batch.stops.map((row) => ({
+                  id: row.stop.id,
+                  name: row.stop.name,
+                  departures: {
+                    stop: row.stop,
+                    departures: row.departures.map((item) => ({
+                      route: item.route,
+                      mode: item.type === 'trolley' ? 'trol' : item.type,
+                      destination: item.headsign,
+                      scheduledAt: item.scheduledAt,
+                      expectedAt: item.realtimeAt ?? item.scheduledAt,
+                      delaySeconds: item.delaySeconds ?? 0,
+                      realtime: item.isRealtime,
+                    })),
+                    updatedAt: row.updatedAt,
+                    stale: row.stale,
+                  },
+                })),
+              };
+            },
           },
           {
             type: 'calendar',

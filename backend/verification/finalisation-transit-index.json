@@ -1,0 +1,13 @@
+{
+  "checkedAt": "2026-12-05T07:18:18.724Z",
+  "beforePlan": [
+    "SCAN TransitDeparture"
+  ],
+  "afterPlan": [
+    "SEARCH TransitDeparture USING INDEX TransitDeparture_stopId_idx (stopId=?)"
+  ],
+  "departureRows": 1222873,
+  "unchangedIdentifierUpdates": 100,
+  "milliseconds": 282,
+  "conclusion": "A leading child-key index removes the full departure-table scan during parent stop updates. Importers also avoid assigning unchanged primary keys, and old departures are pruned in bounded batches."
+}

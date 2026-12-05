@@ -1142,6 +1142,7 @@ model TransportStop {
   lon Float
   code String?
   favorites FavoriteStop[]
+  @@index([lat,lon])
 }
 
 model TransitFeed {
@@ -1167,8 +1168,10 @@ model TransitDeparture {
   mode String
   destination String
   scheduledAt DateTime
+  directionId String?
   stop TransportStop @relation(fields:[stopId],references:[id],onDelete:Cascade)
   @@index([generation,stopId,scheduledAt])
+  @@index([stopId])
   @@index([generation,mode,scheduledAt])
   @@index([createdAt])
 }
@@ -1176,9 +1179,43 @@ model TransitDeparture {
 model FavoriteStop {
   userId String
   stopId String
+  lineIds Json @default("[]")
+  directionIds Json @default("[]")
   user User @relation(fields:[userId],references:[id],onDelete:Cascade)
   stop TransportStop @relation(fields:[stopId],references:[id],onDelete:Cascade)
   @@id([userId,stopId])
+  @@index([stopId])
+}
+
+model TransitLine {
+  generation String
+  id String
+  feedId String
+  shortName String
+  type String
+  color String?
+  directions Json
+  @@id([generation,id])
+  @@index([feedId,generation])
+}
+
+model TransitLineStop {
+  generation String
+  lineId String
+  stopId String
+  directionId String
+  @@id([generation,lineId,stopId,directionId])
+  @@index([generation,stopId])
+}
+
+model TransitShape {
+  generation String
+  lineId String
+  shapeId String
+  directionId String
+  headsign String
+  coordinates Json
+  @@id([generation,lineId,shapeId,directionId])
 }
 
 model Holiday {

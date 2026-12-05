@@ -14,6 +14,8 @@ import {
   deletePushSubscription,
 } from '../services/push/subscriptions.js';
 import { transportStops, stopIdSchema } from '../services/transport.js';
+import { stopFiltersSchema, favouriteStopUpdateSchema } from '../api/transport-types.js';
+import { saveFavouriteStop } from '../services/favourite-stops.js';
 import { normalizeTitle } from '../lib/news-normalization.js';
 import { categorySchema } from '../validation.js';
 import { canonicalCategory } from '../lib/news-categories.js';
@@ -231,25 +233,37 @@ personalRouter.get('/stops', async (req, res) => {
     where: { userId: req.user!.id },
     include: { stop: true },
   });
-  res.json({ stops: rows.map((row) => row.stop) });
+  res.json({
+    stops: rows.map((row) => ({
+      ...row.stop,
+      ...stopFiltersSchema.parse({ lineIds: row.lineIds, directionIds: row.directionIds }),
+    })),
+  });
 });
 personalRouter.post('/stops', async (req, res) => {
-  const { stopId } = z.object({ stopId: stopIdSchema }).strict().parse(req.body);
+  const { stopId, ...filters } = z
+    .object({ stopId: stopIdSchema, ...stopFiltersSchema.partial().shape })
+    .strict()
+    .parse(req.body);
   if (!(await db.transportStop.findUnique({ where: { id: stopId } }))) await transportStops('');
   if (!(await db.transportStop.findUnique({ where: { id: stopId } })))
     throw new AppError(404, 'STOP_NOT_FOUND', 'Unknown stop.');
   const userId = req.user!.id;
-  await db.favoriteStop.upsert({
-    where: { userId_stopId: { userId, stopId } },
-    create: { userId, stopId },
-    update: {},
-  });
+  await saveFavouriteStop(userId, stopId, filters);
   res.status(201).end();
 });
-personalRouter.delete('/stops/:stopId', async (req, res) => {
-  await db.favoriteStop.deleteMany({
-    where: { userId: req.user!.id, stopId: id(req.params.stopId) },
+personalRouter.put('/stops/:stopId', async (req, res) => {
+  const stopId = stopIdSchema.parse(req.params.stopId),
+    userId = req.user!.id;
+  const data = favouriteStopUpdateSchema.parse(req.body);
+  res.json({
+    stop: await saveFavouriteStop(userId, stopId, data, true),
+    updatedAt: new Date().toISOString(),
+    stale: false,
   });
+});
+personalRouter.delete('/stops/:stopId', async (req, res) => {
+  await saveFavouriteStop(req.user!.id, stopIdSchema.parse(req.params.stopId), null);
   res.sendStatus(204);
 });
 personalRouter.get('/digest/today', async (req, res) => {

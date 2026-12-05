@@ -10,12 +10,17 @@ import {
   marketNews,
   marketProfile,
 } from '../services/market-insights.js';
-import { compareMarkets, whatIf } from '../services/investments.js';
+import { whatIf } from '../services/investments.js';
 import { marketRangeSchema, candleIntervalSchema } from '../api/v3-schemas.js';
 import { serveStream } from '../services/stream.js';
 import { liveMarkets } from '../services/market-live.js';
 import { config } from '../config.js';
 import { timeRange } from '../services/maps/geo.js';
+import {
+  streamTopicsSchema,
+  transportLineCsvSchema,
+  transportStopCsvSchema,
+} from '../api/transport-types.js';
 const symbol = z
   .string()
   .trim()
@@ -59,6 +64,9 @@ v3Router.get('/stream', async (req, res) => {
   const input = z
     .object({
       symbols: z.string().optional(),
+      topics: streamTopicsSchema.optional(),
+      lines: transportLineCsvSchema.optional(),
+      stopIds: transportStopCsvSchema.optional(),
       bbox: z.string().optional(),
       zoom: z.coerce.number().int().min(0).max(22).optional(),
       lastEventId: z
@@ -68,11 +76,19 @@ v3Router.get('/stream', async (req, res) => {
     })
     .strict()
     .parse(req.query);
-  const symbols = input.symbols
-    ? await parseSymbols(input.symbols)
-    : req.device
-      ? []
-      : (await getPreferences(req.user?.id)).watchlist.slice(0, 20);
+  const wantsPrices =
+    !input.topics ||
+    input.topics
+      .split(',')
+      .map((value) => value.trim())
+      .includes('prices');
+  const symbols = !wantsPrices
+    ? []
+    : input.symbols
+      ? await parseSymbols(input.symbols)
+      : req.device
+        ? []
+        : (await getPreferences(req.user?.id)).watchlist.slice(0, 20);
   if (!config.MOCK_MODE && symbols.length) {
     await liveMarkets.addSymbols(symbols);
     void liveMarkets.poll();
@@ -100,13 +116,6 @@ v3Router.get('/markets/movers', async (req, res) => {
     .strict()
     .parse(req.query);
   res.json(await marketMovers(universe, limit));
-});
-v3Router.get('/markets/compare', async (req, res) => {
-  const input = z
-    .object({ symbols: z.string(), range: marketRangeSchema.default('1M') })
-    .strict()
-    .parse(req.query);
-  res.json(await compareMarkets(await parseSymbols(input.symbols, 2, 10), input.range));
 });
 v3Router.get('/markets/whatif', async (req, res) => {
   const input = z

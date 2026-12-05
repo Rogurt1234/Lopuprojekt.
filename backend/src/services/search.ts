@@ -4,6 +4,7 @@ import { matchCatalog } from '../lib/fuzzy-search.js';
 import { getPreferences } from './preferences.js';
 import { singleFlight } from './cache.js';
 import { AppError } from '../lib/errors.js';
+import { activePassengerStops } from './daily/national-transit.js';
 type Language = 'et' | 'en';
 let cached: Awaited<ReturnType<typeof load>> | undefined,
   cachedAt = 0;
@@ -18,7 +19,13 @@ async function load() {
     db.gazetteerCity.findMany(),
     db.transportStop.findMany({ orderBy: { id: 'asc' } }),
   ]);
-  return { instruments, countries, cities, stops };
+  const passengerStops = await activePassengerStops();
+  return {
+    instruments,
+    countries,
+    cities,
+    stops: stops.filter((stop) => !stop.id.startsWith('gtfs:') || passengerStops.has(stop.id)),
+  };
 }
 export function resetSearchCatalog() {
   cached = undefined;

@@ -1,5 +1,11 @@
 export const dailyDefinitions = [
   [
+    'tallinn-transport',
+    'Tallinna ühistransport',
+    'Tallinna ühistransport / originating transport operators; redistribution terms unconfirmed',
+    'https://transport.tallinn.ee/',
+  ],
+  [
     'national-gtfs',
     'Estonian national public transport',
     'Regionaal- ja Põllumajandusministeerium / Peatus; originating transport agencies',

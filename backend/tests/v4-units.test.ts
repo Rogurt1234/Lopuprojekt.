@@ -25,7 +25,6 @@ import { priceMatches, shouldNotify, type RuleCandidate } from '../src/services/
 import { jsonStatRows } from '../src/services/signals/json-stat.js';
 import { parseBoeRate, parseFedRates, nextMeeting } from '../src/services/signals/central-banks.js';
 import { parseCommodity } from '../src/services/signals/commodities.js';
-import { parseManifold, parsePolymarket } from '../src/services/signals/predictions.js';
 import { incidentAssets } from '../src/services/maps/baltic.js';
 it.each([
   [0, 0],
@@ -319,31 +318,6 @@ it('computes futures change with explicit quoted currency', () => {
     }).changePct,
   ).toBeCloseTo(10);
   expect(() => parseCommodity({ chart: { result: null } })).toThrow();
-});
-it('keeps prediction probabilities as fractions and never emits betting URLs', () => {
-  const rows = parseManifold([
-    {
-      id: 'a',
-      question: 'Will Ukraine reach a ceasefire?',
-      probability: 0.6,
-      probChanges: { week: 0.05 },
-    },
-    { id: 'b', question: 'Will Ukraine win?', probability: 0.8, isResolved: true },
-  ]);
-  expect(rows).toHaveLength(1);
-  expect(rows[0]!.change7d).toBe(0.05);
-  expect(rows[0]).not.toHaveProperty('url');
-  expect(
-    parsePolymarket([
-      {
-        id: 'p',
-        question: 'Will the election happen?',
-        outcomes: '["No","Yes"]',
-        outcomePrices: '["0.4","0.6"]',
-        oneWeekPriceChange: 0.1,
-      },
-    ])[0]!.probability,
-  ).toBe(0.6);
 });
 it('requires incident vocabulary as well as an asset name', () => {
   expect(incidentAssets('Estlink 2 cable fault')).toEqual(['estlink-2']);

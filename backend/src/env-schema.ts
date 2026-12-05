@@ -132,7 +132,7 @@ export const environmentSchema = z.object({
     .transform((value) => Math.min(value, 8000)),
   FORECAST_WEATHER_INTERVAL_MS: z.coerce.number().int().min(1500).max(60000).default(2500),
   FIRMS_MAP_KEY: z.string().default(''),
-  PREDICTIONS_PROVIDER: z.enum(['manifold', 'polymarket']).default('manifold'),
+  LEGACY_TRAVEL_DATA_ENABLED: boolean.default(false),
   AISSTREAM_KEY: z.string().default(''),
   MAP_JOBS_ENABLED: boolean.default(true),
   MAP_HTTP_TIMEOUT_MS: z.coerce

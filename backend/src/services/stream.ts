@@ -20,6 +20,7 @@ import { upgradeCachedArticles } from '../lib/cached-articles.js';
 import { streamOrigin, brokerStreamOrigin, matchesStreamOrigin } from './stream-origin.js';
 import { activeScenario } from '../lib/development-controls.js';
 import { within } from '../lib/deadline.js';
+import { subscribedTo } from './stream-topics.js';
 export { streamOrigin };
 const bus = new EventEmitter();
 bus.setMaxListeners(0);
@@ -187,6 +188,13 @@ export async function trimStream() {
   );
 }
 export async function serveStream(req: Request, res: Response, symbols: string[]) {
+  const topics = req.query.topics
+    ? new Set(
+        String(req.query.topics)
+          .split(',')
+          .map((value) => value.trim()),
+      )
+    : null;
   const featureSubject = req.device
     ? { deviceId: req.device.id }
     : req.user
@@ -203,7 +211,7 @@ export async function serveStream(req: Request, res: Response, symbols: string[]
   const originWhere = originScope ? { origin: originScope } : streamOrigin();
   const device = req.device;
   const deviceStillCurrent = async () => {
-    if (!originScope || !device) return true;
+    if (!device) return true;
     let current;
     try {
       current = await within(
@@ -250,6 +258,7 @@ export async function serveStream(req: Request, res: Response, symbols: string[]
     closed = false;
   let generation = req.device?.generation;
   const allowed = (message: StreamMessage) =>
+    subscribedTo(message.type, topics) &&
     matchesStreamOrigin(message.origin, originScope) &&
     (message.type !== 'price.tick' || permittedPriceTick(message.payload)) &&
     (message.recipientDeviceId === null ||
@@ -319,7 +328,11 @@ export async function serveStream(req: Request, res: Response, symbols: string[]
       return;
     }
     const payload = parsed.data;
-    if (!(await deviceStillCurrent())) {
+    const lifecycle =
+      !originScope &&
+      message.recipientDeviceId === device?.id &&
+      (type === 'device.paired' || type === 'device.unpaired');
+    if (!lifecycle && !(await deviceStillCurrent())) {
       res.end();
       return;
     }
@@ -333,6 +346,18 @@ export async function serveStream(req: Request, res: Response, symbols: string[]
   let liveQueue = Promise.resolve(),
     queuedFrames = 0;
   const listener = (message: StreamMessage) => {
+    if (
+      device &&
+      message.recipientDeviceId === device.id &&
+      message.deviceGeneration !== null &&
+      message.deviceGeneration >= device.generation &&
+      ['device.paired', 'device.unpaired'].includes(message.type) &&
+      !subscribedTo(message.type, topics) &&
+      matchesStreamOrigin(message.origin, originScope)
+    ) {
+      res.end();
+      return;
+    }
     if (
       originScope &&
       device &&
@@ -374,9 +399,11 @@ export async function serveStream(req: Request, res: Response, symbols: string[]
   if (req.sessionId) sessionRecipients.set(res, req.sessionId);
   let heartbeat: ReturnType<typeof setInterval> | undefined;
   let positionTimer: ReturnType<typeof setInterval> | undefined;
+  let transportTimer: ReturnType<typeof setInterval> | undefined;
   const close = () => {
     if (heartbeat) clearInterval(heartbeat);
     if (positionTimer) clearInterval(positionTimer);
+    if (transportTimer) clearInterval(transportTimer);
     sessionRecipients.delete(res);
     closed = true;
     bus.off('message', listener);
@@ -507,7 +534,13 @@ export async function serveStream(req: Request, res: Response, symbols: string[]
       for (const row of batch) await send(row);
     }
     replaying = false;
-    if (req.user && !req.device && !closed && !originScope) {
+    if (
+      req.user &&
+      !req.device &&
+      !closed &&
+      !originScope &&
+      subscribedTo('notification.unread', topics)
+    ) {
       const userId = req.user.id;
       const unreadCount = await resilientRead(() =>
         db.notification.count({
@@ -520,6 +553,75 @@ export async function serveStream(req: Request, res: Response, symbols: string[]
         );
     }
     if (closed || res.writableEnded) return;
+    if (topics && (topics.has('vehicles') || topics.has('departures'))) {
+      const { transportVehicles, batchDepartures } = await import('./transport-live.js');
+      const lines = req.query.lines
+        ? String(req.query.lines)
+            .split(',')
+            .map((value) => value.trim())
+        : [];
+      const stopIds = req.query.stopIds
+        ? String(req.query.stopIds)
+            .split(',')
+            .map((value) => value.trim())
+        : [];
+      let sending = false,
+        reset = true;
+      const transport = async () => {
+        if (sending || closed || res.writableEnded) return;
+        sending = true;
+        try {
+          if (!(await deviceStillCurrent())) {
+            res.end();
+            return;
+          }
+          if (Date.now() >= expires || res.writableLength > 262144) {
+            res.end();
+            return;
+          }
+          if (
+            !(await (
+              await import('./flags/stream.js')
+            ).streamFeatureAllowed('transport.vehicles', {}, featureSubject))
+          )
+            return;
+          if (topics.has('vehicles')) {
+            const result = await transportVehicles(lines);
+            const vehicles = result.vehicles.filter(
+              (row) =>
+                !viewport ||
+                (row.lon >= viewport[0] &&
+                  row.lon <= viewport[2] &&
+                  row.lat >= viewport[1] &&
+                  row.lat <= viewport[3]),
+            );
+            const payload = streamSchemas['transport.vehicles'].parse({
+              vehicles,
+              reset,
+              updatedAt: result.updatedAt,
+              stale: result.stale,
+            });
+            if (!closed && !res.writableEnded)
+              res.write(`event: transport.vehicles\ndata: ${JSON.stringify(payload)}\n\n`);
+          }
+          if (topics.has('departures') && stopIds.length) {
+            const payload = streamSchemas['transport.departures'].parse(
+              await batchDepartures(stopIds, req.user?.id ?? req.device?.ownerId ?? undefined),
+            );
+            if (!closed && !res.writableEnded)
+              res.write(`event: transport.departures\ndata: ${JSON.stringify(payload)}\n\n`);
+          }
+          reset = false;
+        } catch {
+          if (!closed && !res.writableEnded) res.write(': transport temporarily unavailable\n\n');
+        } finally {
+          sending = false;
+        }
+      };
+      void transport();
+      transportTimer = setInterval(() => void transport(), 5000);
+      transportTimer.unref();
+    }
     if (viewport && !originScope) {
       let sending = false,
         revision = -1,

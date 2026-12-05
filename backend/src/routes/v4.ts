@@ -12,7 +12,6 @@ import { shipStats } from '../services/maps/ais.js';
 import { countryPage, countryTimeline } from '../services/maps/countries.js';
 import { centralBanks } from '../services/signals/central-banks.js';
 import { commodities } from '../services/signals/commodities.js';
-import { predictions } from '../services/signals/predictions.js';
 import { macro } from '../services/signals/macro.js';
 import { listRules, createRule, updateRule, deleteRule } from '../services/alert-rules.js';
 import { readNotification } from '../services/notifications.js';
@@ -72,9 +71,6 @@ v4Router.get('/signals/central-banks', async (req, res) => {
 });
 v4Router.get('/signals/commodities', async (_req, res) => {
   res.json(await commodities());
-});
-v4Router.get('/signals/predictions', async (_req, res) => {
-  res.json(await predictions());
 });
 v4Router.get('/signals/macro', async (req, res) => {
   const { region } = z

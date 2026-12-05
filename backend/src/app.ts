@@ -1,6 +1,8 @@
 import express, { type RequestHandler } from 'express';
 import { localizeErrorBody } from './lib/localization.js';
 import { dailyRouter } from './routes/daily.js';
+import { retiredRouter } from './routes/retired.js';
+import { transportRouter } from './routes/transport.js';
 import cors from 'cors';
 import helmet from 'helmet';
 import cookieParser from 'cookie-parser';
@@ -328,6 +330,7 @@ export function createApp() {
       legacyHeaders: false,
       message: { error: { code: 'RATE_LIMITED', message: 'Too many write requests.' } },
     }),
+    retiredRouter,
     createCatalogueQueries(endpoints),
     createHistoryQueries(endpoints),
     createViewQueries(endpoints),
@@ -365,6 +368,7 @@ export function createApp() {
   app.use('/api/v1', v4Router);
   app.use('/api/v1', v3Router);
   app.use('/api/v1', featureRouter);
+  app.use('/api/v1', transportRouter);
   app.use('/api/v1', capabilityRouter);
   app.use('/api/v1', demoRouter);
   app.use('/api/v1', dailyRouter);

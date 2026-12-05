@@ -1,0 +1,14 @@
+{
+  "scope": "Finalisation Part2 transport increment; remaining Part2 and performance work still pending",
+  "contractFirstCommit": "2a08b49",
+  "tests": [
+    { "report": "finalisation-transport-qualified-tests.log", "files": 11, "passed": 441, "failed": 0 },
+    { "report": "finalisation-transport-final-checks.log", "files": 8, "passed": 70, "failed": 0 },
+    { "report": "finalisation-transport-post-index-checks.log", "files": 8, "passed": 374, "failed": 0 }
+  ],
+  "testNote": "These focused runs overlap and must not be summed. Full Part2 SQLite/PostgreSQL and endpoint audits follow the remaining Part2 implementation.",
+  "realProbe": { "passed": 13, "failed": 0, "report": "finalisation-transport-real.json" },
+  "realDatabaseRegression": "finalisation-transit-index.json",
+  "sources": "finalisation-data-sources.json",
+  "migrations": ["20261205040000_transport_catalog", "20261205041000_transit_foreign_key_indexes"]
+}

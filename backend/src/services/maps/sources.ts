@@ -153,18 +153,6 @@ export const definitions = [
     'https://legal.yahoo.com/us/en/yahoo/terms/otos/index.html',
   ],
   [
-    'polymarket',
-    'Polymarket',
-    'Polymarket — public read-only market data; provider terms',
-    'https://docs.polymarket.com/',
-  ],
-  [
-    'manifold',
-    'Manifold',
-    'Manifold — informational API data; personal/noncommercial provider terms',
-    'https://docs.manifold.markets/api',
-  ],
-  [
     'eurostat',
     'Eurostat',
     'Source: Eurostat / European Commission — CC BY 4.0; retain dataset and period',
@@ -185,6 +173,7 @@ export const definitions = [
 ] as const;
 export type SourceId = (typeof definitions)[number][0];
 export function sourceConfigured(id: string) {
+  if (id === 'roads-ee') return config.LEGACY_TRAVEL_DATA_ENABLED;
   return (
     config.MOCK_MODE ||
     (id === 'tartunlp-tts'
@@ -197,15 +186,13 @@ export function sourceConfigured(id: string) {
             ? !marketEntitlementError()
             : id === 'commodities' && config.MARKET_DATA_COMMERCIAL
               ? false
-              : id === 'polymarket'
-                ? config.PREDICTIONS_PROVIDER === 'polymarket'
-                : id === 'firms'
-                  ? Boolean(config.FIRMS_MAP_KEY)
-                  : id === 'opensky'
-                    ? config.OPENSKY_LICENSED
-                    : id === 'aisstream'
-                      ? Boolean(config.AISSTREAM_KEY)
-                      : true)
+              : id === 'firms'
+                ? Boolean(config.FIRMS_MAP_KEY)
+                : id === 'opensky'
+                  ? config.OPENSKY_LICENSED
+                  : id === 'aisstream'
+                    ? Boolean(config.AISSTREAM_KEY)
+                    : true)
   );
 }
 export async function seedSources() {
@@ -239,9 +226,7 @@ export async function seedSources() {
                         : 'NOT_CONFIGURED'
                       : id === 'opensky'
                         ? 'LICENSE_REQUIRED'
-                        : id === 'polymarket'
-                          ? 'SOURCE_NOT_SELECTED'
-                          : 'KEY_NOT_CONFIGURED',
+                        : 'KEY_NOT_CONFIGURED',
               }
             : {}),
         },
@@ -299,9 +284,7 @@ export async function sourceHealth(subject?: FeatureSubject) {
               : 'NOT_CONFIGURED'
             : id === 'opensky'
               ? 'LICENSE_REQUIRED'
-              : id === 'polymarket'
-                ? 'SOURCE_NOT_SELECTED'
-                : 'KEY_NOT_CONFIGURED'),
+              : 'KEY_NOT_CONFIGURED'),
     };
   });
 }

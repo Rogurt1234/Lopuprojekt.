@@ -1,3 +1,4 @@
+import { retiredOperation } from './retired-operations.js';
 export type HttpRoute = { method: string; path: string };
 // Express does not export its router layer type. Read only the metadata tested below.
 type Layer = {
@@ -74,10 +75,16 @@ export function assertRouteCoverage(router: unknown, document: Document) {
         )
         .map((method) => method + ' ' + path),
     ),
-    missing = implemented.filter((route) => !documented.includes(route)),
+    missing = result.routes
+      .filter(
+        (route) =>
+          !retiredOperation(route.method, route.path) &&
+          !documented.includes(route.method + ' ' + route.path),
+      )
+      .map((route) => route.method + ' ' + route.path),
     absent = documented.filter((route) => !implemented.includes(route)),
     duplicates = implemented.filter((route, index) => implemented.indexOf(route) !== index);
   if (result.unresolved.length || missing.length || absent.length || duplicates.length)
     throw new Error(JSON.stringify({ unresolved: result.unresolved, missing, absent, duplicates }));
-  return result.routes;
+  return result.routes.filter((route) => !retiredOperation(route.method, route.path));
 }

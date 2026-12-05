@@ -15,6 +15,7 @@ import { z } from 'zod';
 import { streamSchemas } from '../src/api/v3-schemas.js';
 import { evaluateAlertRules } from '../src/services/alert-rules.js';
 import { auditFinalisation } from './audit-finalisation.js';
+import { retiredOperations } from '../src/api/retired-operations.js';
 import { auditV7 } from './audit-v7.js';
 import { auditHome } from './audit-v8-home.js';
 import { auditHouseholds } from './audit-v8-household.js';
@@ -623,6 +624,9 @@ try {
     '/weather/compare?cities=tallinn,tartu',
     '/transport/stops?q=Estonia',
     '/transport/departures?stopId=1627',
+    '/transport/departures?stopIds=1627',
+    '/transport/stops/nearby?lat=59.437&lon=24.7536&radius=1000',
+    '/transport/vehicles',
     '/calendar/today',
     '/push/key',
   ]) {
@@ -640,6 +644,22 @@ try {
       articleId = parsed.success ? (parsed.data.items[0]?.id ?? 'missing') : 'missing';
     }
   }
+  for (const path of retiredOperations)
+    await call('GET', '/api/v1' + path, undefined, 410, errorResponseSchema);
+  const feeds = await db.transitFeed.findMany({
+    where: config.MOCK_MODE ? {} : { origin: 'real' },
+  });
+  const line = await db.transitLine.findFirst({
+    where: { generation: { in: feeds.map((row) => row.generation) } },
+  });
+  const lineId = config.MOCK_MODE ? 'tal:bus:18' : line?.id;
+  await call(
+    'GET',
+    '/api/v1/transport/lines/' + encodeURIComponent(lineId ?? 'missing') + '/shape',
+    undefined,
+    lineId ? 200 : 404,
+    lineId ? responseFor('get', '/transport/lines/:id/shape') : errorResponseSchema,
+  );
   await call('GET', '/api/v1/auth/me', undefined, 200, responseFor('get', '/auth/me'));
   await call(
     'POST',
@@ -757,6 +777,13 @@ try {
   );
   await call('DELETE', `/api/v1/me/portfolio/${ids.holding}`, undefined, 204);
   await call('POST', '/api/v1/me/stops', { stopId: '1627' }, 201);
+  await call(
+    'PUT',
+    '/api/v1/me/stops/1627',
+    { lineIds: [], directionIds: [] },
+    200,
+    responseFor('put', '/me/stops/:stopId'),
+  );
   await call('GET', '/api/v1/me/stops', undefined, 200, responseFor('get', '/me/stops'));
   await call('DELETE', '/api/v1/me/stops/1627', undefined, 204);
   await call(
@@ -847,16 +874,13 @@ try {
     ['/countries/UA/timeline', '/countries/:iso2/timeline'],
     ['/signals/central-banks', '/signals/central-banks'],
     ['/transport/status', '/transport/status'],
-    ['/transport/ferries', '/transport/ferries'],
     ['/transport/airport?direction=departures', '/transport/airport'],
     ['/transport/airport?direction=arrivals', '/transport/airport'],
-    ['/transport/roads', '/transport/roads'],
     ['/weather/radar', '/weather/radar'],
     ['/weather/nowcast', '/weather/nowcast'],
     ['/weather/nature', '/weather/nature'],
     ['/calendar/holidays?language=en', '/calendar/holidays'],
     ['/signals/commodities', '/signals/commodities'],
-    ['/signals/predictions', '/signals/predictions'],
     ['/signals/macro?region=ee', '/signals/macro'],
     ['/signals/macro?region=eu', '/signals/macro'],
     ['/timeline/summary?bucket=hour', '/timeline/summary'],
@@ -1008,7 +1032,6 @@ try {
     ['/markets/movers?universe=us', '/markets/movers'],
     ['/markets/AAPL/news', '/markets/:symbol/news'],
     ['/markets/AAPL/profile', '/markets/:symbol/profile'],
-    ['/markets/compare?symbols=AAPL,MSFT&range=1M', '/markets/compare'],
     ['/markets/whatif?symbol=AAPL&amount=1000&date=2025-01-02', '/markets/whatif'],
   ])
     await call('GET', '/api/v1' + path, undefined, 200, responseFor('get', contract!));

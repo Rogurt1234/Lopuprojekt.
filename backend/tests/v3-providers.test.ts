@@ -6,7 +6,7 @@ import { config } from '../src/config.js';
 import { seed } from '../src/db/seed.js';
 import { loadChart, marketCandles, marketObservation } from '../src/services/market-candles.js';
 import { marketProfile, marketHeatmap, marketMovers } from '../src/services/market-insights.js';
-import { compareMarkets, historicalFx, whatIf } from '../src/services/investments.js';
+import { historicalFx, whatIf } from '../src/services/investments.js';
 import { backfillGeotags } from '../src/services/geotagging.js';
 import { clusterStories } from '../src/services/stories.js';
 import { synchronizeEvents, getEvents } from '../src/services/events.js';
@@ -359,16 +359,6 @@ describe('verified real-provider adapters with deterministic wire responses', ()
     expect(movers.gainers).toHaveLength(2);
     expect(movers.losers).toEqual([]);
     expect(movers.mostActive).toHaveLength(2);
-  });
-  it('returns partial normalized comparisons and a 503 when every symbol is unavailable', async () => {
-    mock.mockImplementation(async (input) =>
-      String(input).includes('/NVDA?') ? json(chart()) : new Response('{}', { status: 404 }),
-    );
-    const result = await compareMarkets(['NVDA', 'V'], '6M');
-    expect(result.stale).toBe(true);
-    expect(result.series[0]!.points[0]!.changePct).toBe(0);
-    expect(result.series[1]!.error).toBe('HISTORY_UNAVAILABLE');
-    await expect(compareMarkets(['V', 'META'], '6M')).rejects.toMatchObject({ status: 503 });
   });
   it('uses date-specific historical FX, rejects nonexistent historic data, and caches reference dates', async () => {
     const date = DateTime.utc().minus({ days: 10 }).toISODate()!;

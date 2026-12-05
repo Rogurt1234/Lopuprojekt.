@@ -7,7 +7,11 @@ import { cached } from './cache.js';
 import { fetchBytes, fetchText } from '../lib/http.js';
 import { ZONE } from '../lib/time.js';
 import { AppError } from '../lib/errors.js';
-import { nationalDepartures, transitStatus } from './daily/national-transit.js';
+import {
+  nationalDepartures,
+  transitStatus,
+  activePassengerStops,
+} from './daily/national-transit.js';
 export { stopIdSchema } from '../validation.js';
 const stopSchema = z.object({
   id: z.string(),
@@ -52,11 +56,13 @@ export async function tallinnStops(q: string) {
       if (!rows.length) throw new Error('GTFS stop list empty');
       for (let offset = 0; offset < rows.length; offset += 100)
         await db.$transaction(
-          rows
-            .slice(offset, offset + 100)
-            .map((row) =>
-              db.transportStop.upsert({ where: { id: row.id }, create: row, update: row }),
-            ),
+          rows.slice(offset, offset + 100).map((row) =>
+            db.transportStop.upsert({
+              where: { id: row.id },
+              create: row,
+              update: { name: row.name, lat: row.lat, lon: row.lon, code: row.code },
+            }),
+          ),
         );
       return { count: rows.length };
     },
@@ -76,8 +82,10 @@ export async function transportStops(q: string) {
   if (!status.feed.importedAt) return tallinnStops(q);
   const rows = await db.transportStop.findMany({ orderBy: { name: 'asc' } }),
     query = q.toLocaleLowerCase('et');
+  const passengerStops = await activePassengerStops();
   return {
     stops: rows
+      .filter((row) => !row.id.startsWith('gtfs:') || passengerStops.has(row.id))
       .filter((row) => `${row.name} ${row.code ?? ''}`.toLocaleLowerCase('et').includes(query))
       .slice(0, 50),
     updatedAt: status.updatedAt,
@@ -137,7 +145,7 @@ export function parseDepartures(text: string, now = DateTime.now().setZone(ZONE)
       ];
     })
     .sort((a, b) => a.expectedAt.localeCompare(b.expectedAt))
-    .slice(0, 30);
+    .slice(0, 300);
 }
 const departureSchema = z.object({
   route: z.string(),

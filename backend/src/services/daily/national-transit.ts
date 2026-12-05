@@ -10,6 +10,12 @@ import { AppError } from '../../lib/errors.js';
 import { singleFlight } from '../cache.js';
 import { recordSource } from '../maps/sources.js';
 import { gtfsArchive, type GtfsRow } from './gtfs-archive.js';
+import {
+  importRouteCatalog,
+  deleteRouteGeneration,
+  gtfsTransportType,
+  ensureTallinnRoutes,
+} from './route-catalog.js';
 export const transitSource = {
   source: 'national-gtfs',
   sourceUrl: 'https://eu-gtfs.remix.com/estonia_unified_gtfs.zip',
@@ -53,6 +59,7 @@ export async function importNationalGtfs(bytes: Buffer, now = new Date()) {
     today = DateTime.fromJSDate(now).setZone('Europe/Tallinn').startOf('day'),
     end = today.plus({ days: 3 });
   let departureCount = 0;
+  let published = false;
   try {
     const zones = new Map<string, string>();
     for await (const r of archive.rows('agency.txt')) {
@@ -69,7 +76,11 @@ export async function importNationalGtfs(bytes: Buffer, now = new Date()) {
       await databaseWrite(() =>
         db.$transaction(
           batch.map((row) =>
-            db.transportStop.upsert({ where: { id: row.id }, create: row, update: row }),
+            db.transportStop.upsert({
+              where: { id: row.id },
+              create: row,
+              update: { name: row.name, lat: row.lat, lon: row.lon, code: row.code },
+            }),
           ),
         ),
       );
@@ -100,11 +111,12 @@ export async function importNationalGtfs(bytes: Buffer, now = new Date()) {
     if (!stops.size) throw new Error('Empty national stops');
     const routes = new Map<string, { name: string; mode: string; zone: string }>();
     for await (const r of archive.rows('routes.txt'))
-      routes.set(r.route_id!, {
-        name: r.route_short_name || r.route_long_name || r.route_id!,
-        mode: mode(r.route_type!),
-        zone: zones.get(r.agency_id ?? '') ?? 'Europe/Tallinn',
-      });
+      if (gtfsTransportType(r.route_type!) || config.LEGACY_TRAVEL_DATA_ENABLED)
+        routes.set(r.route_id!, {
+          name: r.route_short_name || r.route_long_name || r.route_id!,
+          mode: gtfsTransportType(r.route_type!) ?? mode(r.route_type!),
+          zone: zones.get(r.agency_id ?? '') ?? 'Europe/Tallinn',
+        });
     const exceptions = new Map<string, boolean>();
     for await (const r of archive.rows('calendar_dates.txt'))
       exceptions.set(`${r.service_id}:${r.date}`, r.exception_type === '1');
@@ -118,7 +130,10 @@ export async function importNationalGtfs(bytes: Buffer, now = new Date()) {
         )
         .map((date) => date.toISODate()!);
     const serviceDates = new Map<string, string[]>(),
-      trips = new Map<string, { routeId: string; destination: string; dates: string[] }>();
+      trips = new Map<
+        string,
+        { routeId: string; destination: string; dates: string[]; directionId: string }
+      >();
     for await (const r of archive.rows('trips.txt')) {
       const id = r.service_id!;
       let dates = serviceDates.get(id);
@@ -131,6 +146,7 @@ export async function importNationalGtfs(bytes: Buffer, now = new Date()) {
           routeId: r.route_id!,
           destination: r.trip_headsign || routes.get(r.route_id!)!.name,
           dates,
+          directionId: r.direction_id || r.trip_headsign || routes.get(r.route_id!)!.name,
         });
     }
     const bases = new Map<string, number>();
@@ -174,12 +190,14 @@ export async function importNationalGtfs(bytes: Buffer, now = new Date()) {
           mode: route.mode,
           destination: trip.destination,
           scheduledAt,
+          directionId: trip.directionId,
         });
         if (batch.length >= 500) await flush();
       }
     }
     await flush();
     if (!departureCount) throw new Error('No current national departures');
+    await importRouteCatalog(archive, generation, 'national-gtfs');
     const data = {
       generation,
       importedAt: now,
@@ -197,30 +215,47 @@ export async function importNationalGtfs(bytes: Buffer, now = new Date()) {
         update: data,
       }),
     );
+    published = true;
     await recordSource('national-gtfs', true);
     (await import('../search.js')).resetSearchCatalog();
-    await databaseWrite(() =>
-      db.transitDeparture.deleteMany({
-        where: { generation: { not: generation }, createdAt: { lt: new Date(+now - 86400000) } },
-      }),
-    );
+    await pruneNationalDepartures(generation, new Date(+now - 86400000));
     return data;
   } catch (error) {
-    await databaseWrite(() => db.transitDeparture.deleteMany({ where: { generation } }));
+    if (!published) {
+      await databaseWrite(() => db.transitDeparture.deleteMany({ where: { generation } }));
+      await deleteRouteGeneration(generation);
+    }
     throw error;
   } finally {
     archive.close();
   }
 }
+async function pruneNationalDepartures(generation: string, before: Date) {
+  for (;;) {
+    const rows = await db.transitDeparture.findMany({
+      where: { generation: { not: generation }, createdAt: { lt: before } },
+      select: { id: true },
+      take: 2000,
+    });
+    if (!rows.length) return;
+    await databaseWrite(() =>
+      db.transitDeparture.deleteMany({ where: { id: { in: rows.map((row) => row.id) } } }),
+    );
+    if (rows.length < 2000) return;
+    await delay(0);
+  }
+}
 export async function refreshNationalTransit(force = false) {
   await (await import('../flags/index.js')).assertFeatureRule('data.transport', {});
   if (config.MOCK_MODE) return;
+  await ensureTallinnRoutes();
   return singleFlight('national-gtfs-import', async () => {
     const row = await db.transitFeed.findUnique({ where: { id: 'national-gtfs' } });
     if (
       !force &&
       row &&
       row.origin === 'real' &&
+      (await db.transitLine.count({ where: { generation: row.generation } })) > 0 &&
       Date.now() - +row.importedAt < 6 * 3600000 &&
       +row.coverageTo > Date.now() + 86400000
     )
@@ -288,7 +323,12 @@ export async function nationalDepartures(stopId: string) {
     stop = await db.transportStop.findUnique({ where: { id: stopId } });
   if (!stop) throw new AppError(404, 'STOP_NOT_FOUND', 'Unknown stop.');
   const rows = await db.transitDeparture.findMany({
-    where: { generation: feed.generation, stopId, scheduledAt: { gte: new Date() } },
+    where: {
+      generation: feed.generation,
+      stopId,
+      mode: { in: ['bus', 'train', 'tram', 'trol', 'trolley'] },
+      scheduledAt: { gte: new Date() },
+    },
     orderBy: { scheduledAt: 'asc' },
     take: 30,
   });
@@ -307,7 +347,25 @@ export async function nationalDepartures(stopId: string) {
     stale: status.stale,
   };
 }
+export async function activePassengerStops() {
+  const feed = await db.transitFeed.findUnique({ where: { id: 'national-gtfs' } });
+  if (!feed || (!config.MOCK_MODE && feed.origin !== 'real')) return new Set<string>();
+  return new Set(
+    (
+      await db.transitDeparture.findMany({
+        where: {
+          generation: feed.generation,
+          mode: { in: ['bus', 'train', 'tram', 'trol', 'trolley'] },
+        },
+        distinct: ['stopId'],
+        select: { stopId: true },
+      })
+    ).map((row) => row.stopId),
+  );
+}
 export async function ferries(date: string, q = '') {
+  if (!config.LEGACY_TRAVEL_DATA_ENABLED)
+    throw new AppError(410, 'FEATURE_REMOVED', 'Ferry schedules have been removed.');
   const status = await transitStatus(),
     feed = await db.transitFeed.findUnique({ where: { id: 'national-gtfs' } }),
     start = DateTime.fromISO(date, { zone: 'Europe/Tallinn' }).startOf('day'),

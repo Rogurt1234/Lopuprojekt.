@@ -7,24 +7,34 @@ Part1 qualification is complete at frozen commit `b424dd1`: SQLite10188 passed/
 mock audit421/421. Full counts and provenance are recorded in
 `backend/verification/finalisation-part1-qualified.json`. Part2 remains active.
 
+Part2 transport handlers are implemented. The focused suites pass441 checks/
+11 files and70 checks/8 files (overlapping suites, not summed). The live source
+probe passes13/13:259 real GPS vehicles,80 published Tallinn lines, working
+geometry/favourite filters/SSE and four authenticated410 tombstones. A real-size
+bottleneck was found and fixed: updating a stop scanned1,222,873 departures;
+the new leading foreign-key index changes it to an indexed lookup.100 unchanged
+identifier updates complete in282ms. Importers avoid updating IDs and prune old
+departures in bounded batches. The post-index regression run passes374 checks/
+8 files; backend TypeScript/build passes. No fixture observations were served
+by the real transport probe. Remaining Part2 work is electricity, signals,
+index heatmaps, map changes and the one-screen endpoint, followed by full gates.
+
 API38's first Part2 increment is contract-first: four new transport/favourite
 operations, batched departures with the singular compatibility branch, two SSE
 payloads, and four documented410 tombstones. Exact native/canonical fixtures,
 OpenAPI and generated SDK are synced before handlers. The contract-only checks
-pass24 tests, backend/SDK TypeScript and65 SDK tests; implementation and route/audit qualification
-are pending. The error catalogue now includes253 codes and et/en830-key bundles.
-The compiled real server remains API37 until the new handlers are ready.
+pass24 tests, backend/SDK TypeScript and65 SDK tests. Handlers and route coverage
+now pass the focused suites above; the full end-of-Part2 audit is pending.
+The error catalogue includes253 codes and et/en830-key bundles. The real server
+now runs API38.
 
 The isolated mock baseline now passes421/421 HTTP probes, complementing the real
 audit422/422. The SDK passes65 tests/16 files, device agent86, forecast19 and
-development tooling14. SQLite's full run completed10187 passing tests with one
-canonical-example mismatch and two explicit skips. That mismatch was the stale
-empty `/admin/feeds` example; the corrected complete canonical suite passes309.
-PostgreSQL's full run is still finishing and found the same example mismatch.
-Part1 will be rechecked from a frozen copy so later Part2 work cannot affect its
-source/schema while qualification runs.
+development tooling14. Part1's two final frozen full runs have zero failures;
+their exact counts and commits are recorded above. The earlier stale
+`/admin/feeds` canonical example has been corrected.
 
-Part2 source verification has no active handlers yet:11 source endpoints return
+Part2 source verification:11 source endpoints return
 200, including503 S&P constituents,50 EURO STOXX50 entries and the current
 national/Tallinn transport feeds. Full Eurostat `prc_hicp_minr` supplies the
 history absent from the12-month shortcut; shared-period alignment is pending.

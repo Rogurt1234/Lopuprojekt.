@@ -24,7 +24,6 @@ const keys: Record<string, string[]> = {
   fed: ['data.signals'],
   boe: ['data.signals'],
   commodities: ['data.signals'],
-  polymarket: ['data.signals'],
   eurostat: ['data.signals'],
   'capital-weather': ['data.weather'],
   'ecb-fx': ['data.currency'],

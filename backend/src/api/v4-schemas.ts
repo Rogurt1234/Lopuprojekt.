@@ -186,21 +186,6 @@ export const commoditiesSchema = o({
   ),
   ...m,
 });
-export const predictionsSchema = o({
-  markets: z.array(
-    o({
-      id: s,
-      provider: z.enum(['polymarket', 'manifold']),
-      title: s,
-      probability: n.min(0).max(1),
-      change7d: nil,
-      observedAt: t,
-    }),
-  ),
-  informationalOnly: z.literal(true),
-  attribution: s,
-  ...m,
-});
 export const macroSchema = o({
   region: z.enum(['ee', 'eu']),
   geo: z.enum(['EE', 'EU27_2020']),

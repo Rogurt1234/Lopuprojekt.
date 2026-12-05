@@ -31,6 +31,7 @@ export async function gtfsArchive(bytes: Buffer) {
     throw error;
   }
   return {
+    has: (name: string) => entries.has(name),
     async *rows(name: string): AsyncGenerator<GtfsRow> {
       const entry = entries.get(name);
       if (!entry || entry.uncompressedSize > 250_000_000)

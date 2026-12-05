@@ -92,11 +92,9 @@ it('rejects invalid coordinates, stop IDs, dates and nonadvertised radar frames'
     await owner.get('/api/v1' + path).expect(400);
   await owner.get('/api/v1/weather/radar/tiles/1/0/0/0.png').expect(404);
   await owner.get('/api/v1/weather/nature?city=unknown').expect(404);
-  const ferry = await owner.get('/api/v1/transport/ferries?date=2000-01-01').expect(200);
+  const ferry = await owner.get('/api/v1/transport/ferries?date=2000-01-01').expect(410);
   expect(ferry.body).toMatchObject({
-    available: false,
-    reason: 'OUTSIDE_COVERAGE',
-    departures: [],
+    error: { code: 'FEATURE_REMOVED' },
   });
 });
 it('uses GTFS noon-minus-twelve service time across DST and supports >24:00', () => {

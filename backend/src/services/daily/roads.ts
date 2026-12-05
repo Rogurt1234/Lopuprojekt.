@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { AppError } from '../../lib/errors.js';
 import proj4 from 'proj4';
 import { roadsDataSchema } from '../../api/daily-types.js';
 import { provider, sourceJson } from '../maps/provider.js';
@@ -88,6 +89,8 @@ export function parseRoadSection(value: unknown, kind: 'weather' | 'warnings' | 
   return roadsDataSchema.parse(result);
 }
 export async function roads() {
+  if (!(await import('../../config.js')).config.LEGACY_TRAVEL_DATA_ENABLED)
+    throw new AppError(410, 'FEATURE_REMOVED', 'Road conditions have been removed.');
   const sections = [
     ['weather', 'road_weather_stations'],
     ['warnings', 'emergency_events'],

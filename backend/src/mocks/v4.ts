@@ -118,16 +118,6 @@ export async function loadV4Fixtures() {
       rates: [{ id: 'policy', name: 'Policy rate', ratePct: rate, from: date }],
       nextMeeting: new Date(+now + 14 * 86400_000).toISOString().slice(0, 10),
     });
-  await cache('predictions:manifold', [
-    {
-      id: 'fixture-world-market',
-      provider: 'manifold',
-      title: 'Demo: Will a ceasefire be announced this year?',
-      probability: 0.61,
-      change7d: 0.03,
-      observedAt: stamp,
-    },
-  ]);
   await cache('country:fx', {
     base: 'EUR',
     date,

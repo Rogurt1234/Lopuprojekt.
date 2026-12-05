@@ -73,7 +73,35 @@ export function parseAirport(value: unknown) {
     flights: [...new Map(flights.map((row) => [row.id, row])).values()],
   });
 }
-export async function airport(direction: 'departures' | 'arrivals', date: string) {
+export function airportStatus(status: string | null, language: 'et' | 'en' = 'et') {
+  if (!status || language === 'en') return status;
+  const terms: [RegExp, string][] = [
+    [/^departed\b/i, 'Väljunud'],
+    [/^estimated\b/i, 'Eeldatav'],
+    [/^expected\b/i, 'Eeldatav'],
+    [/^delayed\b/i, 'Hilineb'],
+    [/^cancelled\b/i, 'Tühistatud'],
+    [/^boarding\b/i, 'Pardaleminek'],
+    [/^landed\b/i, 'Maandunud'],
+    [/^arrived\b/i, 'Saabunud'],
+    [/^on time\b/i, 'Õigeaegne'],
+    [/^check[- ]?in open\b/i, 'Registreerimine avatud'],
+    [/^check[- ]?in closed\b/i, 'Registreerimine lõppenud'],
+    [/^gate closed\b/i, 'Värav suletud'],
+    [/^gate open\b/i, 'Värav avatud'],
+    [/^final call\b/i, 'Viimane kutse'],
+    [/^diverted\b/i, 'Ümber suunatud'],
+    [/^scheduled\b/i, 'Plaanijärgne'],
+  ];
+  for (const [pattern, label] of terms)
+    if (pattern.test(status)) return status.replace(pattern, label).replace(/\bat\s+(?=\d)/i, '');
+  return status;
+}
+export async function airport(
+  direction: 'departures' | 'arrivals',
+  date: string,
+  language: 'et' | 'en' = 'et',
+) {
   const result = await provider('airport-tll', 'daily:airport', 60000, boardSchema.parse, () =>
     sourceJson(boardUrl).then(parseAirport),
   );
@@ -84,7 +112,10 @@ export async function airport(direction: 'departures' | 'arrivals', date: string
     date,
     flights: (result.data?.flights ?? [])
       .filter((row) => row.date === date && row.direction === direction)
-      .map(({ date: _date, direction: _direction, ...row }) => row)
+      .map(({ date: _date, direction: _direction, ...row }) => ({
+        ...row,
+        status: airportStatus(row.status, language),
+      }))
       .sort((a, b) => a.scheduledAt.localeCompare(b.scheduledAt)),
     ...dailyMeta(
       'airport-tll',

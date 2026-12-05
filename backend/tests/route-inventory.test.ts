@@ -31,6 +31,13 @@ it('fails for an undocumented route and an unknown router mount', () => {
   const nested = owned().use('/hidden-prefix', Router().get('/forgotten', handler));
   expect(() => assertRouteCoverage(nested.router, document)).toThrow('unresolved router');
 });
+it('allows exactly the retired GET tombstones without adding them to active operations', () => {
+  const app = owned().get('/api/v1/transport/ferries', handler);
+  expect(assertRouteCoverage(app.router, document)).toHaveLength(1);
+  expect(() =>
+    assertRouteCoverage(app.post('/api/v1/transport/ferries', handler).router, document),
+  ).toThrow('post /api/v1/transport/ferries');
+});
 it('rejects duplicate handlers, unsupported paths and documentation for missing routes', () => {
   expect(() =>
     assertRouteCoverage(owned().router, {

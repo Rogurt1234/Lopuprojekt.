@@ -153,6 +153,12 @@ export async function normalizePreferences(
   });
   if (count !== merged.news.sources.length)
     throw new AppError(400, 'INVALID_SOURCE', 'Choose active news sources.');
+  if (
+    patch.transport &&
+    (await db.transportStop.count({ where: { id: { in: merged.transport.favouriteStops } } })) !==
+      merged.transport.favouriteStops.length
+  )
+    throw new AppError(404, 'STOP_NOT_FOUND', 'Choose known transport stops.');
   if (converted.energy)
     await validateEnergy(
       energySettingsSchema.parse((({ paysForElectricity: _, ...e }) => e)(merged.energy)),
@@ -265,6 +271,15 @@ export async function applyPreferenceEffects(
   userId: string,
   document: PreferencesDocument,
 ) {
+  await tx.favoriteStop.deleteMany({
+    where: { userId, stopId: { notIn: document.transport.favouriteStops } },
+  });
+  for (const stopId of document.transport.favouriteStops)
+    await tx.favoriteStop.upsert({
+      where: { userId_stopId: { userId, stopId } },
+      create: { userId, stopId },
+      update: {},
+    });
   if (!document.readingHistoryEnabled) await tx.readingHistory.deleteMany({ where: { userId } });
   await tx.newsRanking.deleteMany({ where: { userId } });
   const managed = [

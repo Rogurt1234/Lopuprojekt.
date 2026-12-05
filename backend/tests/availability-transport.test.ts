@@ -3,7 +3,6 @@ import { afterEach, expect, it, vi } from 'vitest';
 import request from 'supertest';
 import { createApp } from '../src/app.js';
 import * as airport from '../src/services/daily/airport.js';
-import * as roads from '../src/services/daily/roads.js';
 import * as transit from '../src/services/daily/national-transit.js';
 import { db } from '../src/db/client.js';
 const viewerRequest = authenticatedRequests();
@@ -21,13 +20,11 @@ it('includes a hanging cookie lookup in the same transport request budget', asyn
     .expect(503);
   expect(performance.now() - started).toBeLessThan(3000);
 });
-it.each(['airport', 'roads', 'status'] as const)(
+it.each(['airport', 'status'] as const)(
   'bounds a hung %s dependency below three seconds',
   async (kind) => {
     if (kind === 'airport')
       vi.spyOn(airport, 'airport').mockImplementation(() => new Promise<never>(() => {}));
-    if (kind === 'roads')
-      vi.spyOn(roads, 'roads').mockImplementation(() => new Promise<never>(() => {}));
     if (kind === 'status')
       vi.spyOn(transit, 'transitStatus').mockImplementation(() => new Promise<never>(() => {}));
     const started = performance.now();

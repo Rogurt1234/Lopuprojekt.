@@ -262,8 +262,6 @@ if (!parsed.success) {
           'Eurostat',
           'https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_manr?geo=EE&coicop=CP00&unit=RCH_A&lastTimePeriod=1',
         ],
-        ['Manifold', 'https://api.manifold.markets/v0/markets?limit=1'],
-        ['Polymarket', 'https://gamma-api.polymarket.com/markets?limit=1&active=true&closed=false'],
         ['National GTFS (range)', 'https://eu-gtfs.remix.com/estonia_unified_gtfs.zip'],
         ['Tallinn transit', 'https://transport.tallinn.ee/data/stops.txt'],
         ['Airport', 'https://airport.ee/wp-json/airport/v1/flights?id=18&type=&filter=&lang=en'],

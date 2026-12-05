@@ -7,8 +7,9 @@ export async function streamFeatureAllowed(
   payload: Prisma.JsonValue,
   subject: FeatureSubject,
 ) {
-  const keys =
-    type === 'price.tick'
+  const keys = type.startsWith('transport.')
+    ? ['data.transport']
+    : type === 'price.tick'
       ? ['data.markets']
       : type === 'event.breaking' || type === 'event.updated'
         ? ['data.news']

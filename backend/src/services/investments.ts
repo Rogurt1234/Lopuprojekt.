@@ -7,50 +7,7 @@ import { cached } from './cache.js';
 import { fetchJson } from '../lib/http.js';
 import { AppError } from '../lib/errors.js';
 import { localDate } from '../lib/time.js';
-import { loadChart, marketCandles, requireInstrument, type MarketRange } from './market-candles.js';
-export async function compareMarkets(symbols: string[], range: MarketRange) {
-  const series: {
-    symbol: string;
-    currency: string;
-    baselineTime: string | null;
-    points: { time: string; changePct: number }[];
-    error: string | null;
-  }[] = [];
-  const stamps: string[] = [];
-  let stale = false;
-  for (const symbol of symbols) {
-    const instrument = await requireInstrument(symbol);
-    try {
-      const result = await marketCandles(symbol, range),
-        first = result.candles[0];
-      if (!first) throw new Error('Empty history');
-      series.push({
-        symbol,
-        currency: result.currency,
-        baselineTime: first.time,
-        points: result.candles.map((row) => ({
-          time: row.time,
-          changePct: (row.close / first.close - 1) * 100,
-        })),
-        error: null,
-      });
-      stamps.push(result.updatedAt);
-      stale ||= result.stale;
-    } catch {
-      series.push({
-        symbol,
-        currency: instrument.currency,
-        baselineTime: null,
-        points: [],
-        error: 'HISTORY_UNAVAILABLE',
-      });
-      stale = true;
-    }
-  }
-  if (series.every((row) => row.error))
-    throw new AppError(503, 'UPSTREAM_UNAVAILABLE', 'No comparison histories available.');
-  return { range, series, updatedAt: stamps.sort()[0] ?? new Date().toISOString(), stale };
-}
+import { loadChart, requireInstrument } from './market-candles.js';
 export async function historicalFx(currency: string, date: string) {
   if (currency === 'EUR')
     return { rate: 1, date, updatedAt: new Date().toISOString(), stale: false };

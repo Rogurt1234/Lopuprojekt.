@@ -18,7 +18,6 @@ import {
 } from '../src/services/maps/countries.js';
 import { centralBanks } from '../src/services/signals/central-banks.js';
 import { commodities } from '../src/services/signals/commodities.js';
-import { predictions } from '../src/services/signals/predictions.js';
 import { macro } from '../src/services/signals/macro.js';
 import { interconnectors, grid } from '../src/services/maps/baltic.js';
 import { refreshLayer, layerCollection } from '../src/services/maps/layers.js';
@@ -26,7 +25,6 @@ import * as projectionState from '../src/services/story-projection-state.js';
 import { z } from 'zod';
 const mode = config.MOCK_MODE,
   key = config.FIRMS_MAP_KEY,
-  predict = config.PREDICTIONS_PROVIDER,
   mock = vi.fn<typeof fetch>();
 const json = (data: unknown) =>
   new Response(JSON.stringify(data), { headers: { 'Content-Type': 'application/json' } });
@@ -40,7 +38,6 @@ beforeAll(async () => {
 beforeEach(async () => {
   config.MOCK_MODE = false;
   config.FIRMS_MAP_KEY = key;
-  config.PREDICTIONS_PROVIDER = predict;
   mock.mockReset();
   vi.stubGlobal('fetch', mock);
   await db.apiCache.deleteMany({ where: { key: { startsWith: 'v4:' } } });
@@ -54,7 +51,6 @@ afterEach(() => {
   config.MOCK_MODE = mode;
   config.OPENSKY_LICENSED = false;
   config.FIRMS_MAP_KEY = key;
-  config.PREDICTIONS_PROVIDER = predict;
 });
 afterAll(async () => {
   await db.$disconnect();
@@ -376,7 +372,7 @@ it('reads official bank rates and their published meeting dates', async () => {
   expect(result.banks.every((bank) => bank.available && bank.nextMeeting)).toBe(true);
   expect(result.banks[0]!.rates).toHaveLength(3);
 });
-it('returns futures with truthful units and selected read-only prediction histories', async () => {
+it('returns futures with truthful units', async () => {
   mock.mockImplementation(async (input) =>
     String(input).includes('finance.yahoo')
       ? json({
@@ -407,27 +403,6 @@ it('returns futures with truthful units and selected read-only prediction histor
   const quotes = await commodities();
   expect(quotes.items).toHaveLength(4);
   expect(quotes.items[3]!.unit).toBe('US cents/bushel');
-  config.PREDICTIONS_PROVIDER = 'manifold';
-  const result = await predictions();
-  expect(result.markets).toHaveLength(1);
-  expect(result.markets[0]!.change7d).toBeCloseTo(0.2);
-  expect(result.markets[0]).not.toHaveProperty('url');
-});
-it('supports the optional public Polymarket source without trading endpoints', async () => {
-  config.PREDICTIONS_PROVIDER = 'polymarket';
-  mock.mockResolvedValue(
-    json([
-      {
-        id: 'p',
-        question: 'Will the election happen?',
-        outcomes: '["Yes","No"]',
-        outcomePrices: '["0.6","0.4"]',
-        oneWeekPriceChange: 0.03,
-      },
-    ]),
-  );
-  const result = await predictions();
-  expect(result.markets[0]!.provider).toBe('polymarket');
 });
 it('requests one Eurostat series with current classification codes and retains null observations', async () => {
   mock.mockResolvedValue(

@@ -1,9 +1,9 @@
 # Frontend build plan — API38 finalisation in progress
 
-Part2 transport contracts/fixtures are being implemented. Use the generated
-OpenAPI/SDK for the current shapes; wait for its qualification entry before
-depending on a new handler. The real server remains on the qualified API37
-build during implementation.
+Part2 transport handlers and fixtures are implemented, and the real server runs
+API38. The focused real-source probe passes13/13, including GPS, route geometry,
+favourite filters and a vehicle stream. The remaining Part2 electricity,
+signals, heatmaps and one-screen work is still in progress.
 
 - Replace ferry/road/prediction-market/stock-comparison entry points; their
   authenticated tombstones return410 `FEATURE_REMOVED`.
@@ -19,8 +19,8 @@ build during implementation.
   `lines`/`stopIds`; apply reset batches when reconnecting.
 
 The finalisation brief supersedes the older guest-first flow below. Backend
-Part1 account APIs are implemented; language cleanup and the end-of-part full
-test/audit gates are still running. No frontend source has been edited.
+Part1 account and language changes passed both complete database suites and the
+real/mock audits. No frontend source has been edited.
 
 1. Add the login gate before data queries: 401 `AUTH_REQUIRED` leads to login or
    the static intro. `GET /public/intro?lang=et` needs no session and returns only

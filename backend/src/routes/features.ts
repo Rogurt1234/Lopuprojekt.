@@ -13,7 +13,9 @@ import {
 } from '../services/currency-history.js';
 import { getWeather } from '../services/weather.js';
 import { getPreferences } from '../services/preferences.js';
-import { transportStops, transportDepartures, stopIdSchema } from '../services/transport.js';
+import { transportStops, transportDepartures } from '../services/transport.js';
+import { departuresQuerySchema } from '../api/transport-types.js';
+import { batchDepartures } from '../services/transport-live.js';
 import { calendarToday } from '../services/calendar.js';
 import { pushAvailability } from '../services/push/settings.js';
 import { config } from '../config.js';
@@ -165,9 +167,19 @@ featureRouter.get('/transport/stops', async (req, res) => {
   res.json(await (await import('../services/fast-data.js')).fastData(() => transportStops(q)));
 });
 featureRouter.get('/transport/departures', async (req, res) => {
-  const { stopId } = z.object({ stopId: stopIdSchema }).strict().parse(req.query);
+  const { stopId, stopIds, lat, lon } = departuresQuerySchema.parse(req.query);
+  if (stopIds) {
+    res.json(
+      await batchDepartures(
+        stopIds.split(',').map((value) => value.trim()),
+        req.user?.id ?? req.device?.ownerId ?? undefined,
+        lat === undefined || lon === undefined ? undefined : { lat, lon },
+      ),
+    );
+    return;
+  }
   res.json(
-    await (await import('../services/fast-data.js')).fastData(() => transportDepartures(stopId)),
+    await (await import('../services/fast-data.js')).fastData(() => transportDepartures(stopId!)),
   );
 });
 featureRouter.get('/calendar/today', async (req, res) => {

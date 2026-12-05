@@ -6,9 +6,9 @@ const datasets = [
     name_et: 'Inflatsioon',
     name_en: 'Inflation',
     frequency: 'month' as const,
-    dataset: 'TEICP000',
-    query: { unit: 'PCH_M12' },
-    periods: 12,
+    dataset: 'prc_hicp_minr',
+    query: { unit: 'RCH_A', coicop18: 'TOTAL' },
+    periods: 26,
   },
   {
     id: 'unemployment' as const,
@@ -17,7 +17,7 @@ const datasets = [
     frequency: 'month' as const,
     dataset: 'UNE_RT_M',
     query: { unit: 'PC_ACT', sex: 'T', age: 'TOTAL', s_adj: 'SA' },
-    periods: 12,
+    periods: 26,
   },
   {
     id: 'gdp-growth' as const,
@@ -26,9 +26,43 @@ const datasets = [
     frequency: 'quarter' as const,
     dataset: 'NAMQ_10_GDP',
     query: { unit: 'CLV_PCH_PRE', na_item: 'B1GQ', s_adj: 'SCA' },
-    periods: 8,
+    periods: 10,
   },
 ];
+export function alignMacroSeries(value: unknown, limit = 24) {
+  const data = jsonStatSchema.parse(value);
+  if (
+    !data.id.some((id) => id.toLowerCase() === 'geo') ||
+    data.id.some(
+      (id, index) => !['geo', 'time'].includes(id.toLowerCase()) && data.size[index] !== 1,
+    )
+  )
+    throw new Error('MACRO_QUERY_NOT_PAIRED_SERIES');
+  const rows = new Map<string, { period: string; ee: number | null; eu: number | null }>();
+  for (const row of jsonStatRows(data)) {
+    const geo = row.dimensions.geo ?? row.dimensions.GEO,
+      period = row.dimensions.time ?? row.dimensions.TIME;
+    if (!period || !['EE', 'EU27_2020'].includes(geo ?? '')) continue;
+    const pair = rows.get(period) ?? { period, ee: null, eu: null };
+    if (geo === 'EE') pair.ee = row.value;
+    else pair.eu = row.value;
+    rows.set(period, pair);
+  }
+  const sorted = [...rows.values()].sort((a, b) => a.period.localeCompare(b.period));
+  const common = [...sorted].reverse().find((row) => row.ee !== null && row.eu !== null);
+  const history = sorted.filter((row) => !common || row.period <= common.period).slice(-limit);
+  return {
+    latest: common
+      ? {
+          period: common.period,
+          ee: common.ee!,
+          eu: common.eu!,
+          differencePp: common.ee! - common.eu!,
+        }
+      : null,
+    history,
+  };
+}
 export async function macro(region: 'ee' | 'eu') {
   await (await import('../flags/index.js')).assertFeatureRule('data.signals');
   const geo = region === 'ee' ? ('EE' as const) : ('EU27_2020' as const);
@@ -37,41 +71,40 @@ export async function macro(region: 'ee' | 'eu') {
       const params = new URLSearchParams({
         format: 'JSON',
         lang: 'EN',
-        geo,
         lastTimePeriod: String(definition.periods),
       });
+      params.append('geo', 'EE');
+      params.append('geo', 'EU27_2020');
       for (const [key, value] of Object.entries(definition.query))
         if (value !== undefined) params.set(key, value);
       const sourceUrl = `https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/${definition.dataset}?${params}`,
         parseSeries = (value: unknown) => {
           const data = jsonStatSchema.parse(value);
-          if (
-            data.size.some(
-              (size, index) => !['time', 'TIME'].includes(data.id[index]!) && size !== 1,
-            )
-          )
-            throw new Error('MACRO_QUERY_NOT_SINGLE_SERIES');
+          alignMacroSeries(data, definition.frequency === 'quarter' ? 8 : 24);
           return data;
         },
         result = await provider(
           'eurostat',
-          `macro:${region}:${definition.id}:v3`,
+          `macro:aligned:${definition.id}:v38`,
           6 * 3600_000,
           parseSeries,
           () => sourceJson(sourceUrl).then(parseSeries),
         );
-      const rows = result.data ? jsonStatRows(result.data) : [];
+      const aligned = result.data
+        ? alignMacroSeries(result.data, definition.frequency === 'quarter' ? 8 : 24)
+        : { latest: null, history: [] };
       return {
         id: definition.id,
         name_et: definition.name_et,
         name_en: definition.name_en,
         unit: '%',
         frequency: definition.frequency,
-        values: rows.map((row) => ({
-          period: row.dimensions.time ?? row.dimensions.TIME!,
-          value: row.value,
+        ...aligned,
+        values: aligned.history.map((row) => ({
+          period: row.period,
+          value: region === 'ee' ? row.ee : row.eu,
         })),
-        available: result.available,
+        available: result.available && aligned.latest !== null,
         updatedAt: result.updatedAt,
         stale: result.stale,
       };

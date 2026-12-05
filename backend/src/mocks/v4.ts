@@ -1,4 +1,5 @@
 import bcrypt from 'bcryptjs';
+import { DateTime } from 'luxon';
 import { db } from '../db/client.js';
 import { config } from '../config.js';
 import { writeCache } from '../services/cache.js';
@@ -11,15 +12,6 @@ import { publishStream } from '../services/stream.js';
 import { serializeNotification } from '../services/notifications.js';
 const ttl = 86400_000;
 const cache = (key: string, data: unknown) => writeCache(`v4:${key}`, data, ttl, 'fixture');
-function dataset(periods: string[], values: number[]) {
-  return {
-    class: 'dataset',
-    id: ['time'],
-    size: [periods.length],
-    dimension: { time: { category: { index: Object.fromEntries(periods.map((p, i) => [p, i])) } } },
-    value: values,
-  };
-}
 export async function loadV4Fixtures() {
   if (!config.MOCK_MODE && config.NODE_ENV !== 'test')
     throw new Error('V4 fixtures require mock mode or tests.');
@@ -88,27 +80,64 @@ export async function loadV4Fixtures() {
       },
     ]);
   }
-  for (const region of ['ee', 'eu'])
-    for (const id of ['inflation', 'unemployment', 'gdp-growth'])
-      await cache(
-        `macro:${region}:${id}:v3`,
-        dataset(
-          id === 'gdp-growth' ? ['2026-Q1', '2026-Q2'] : ['2026-09', '2026-10'],
-          id === 'inflation' ? [3.2, 3.1] : id === 'unemployment' ? [6.7, 6.5] : [0.4, 0.7],
-        ),
-      );
+  for (const id of ['inflation', 'unemployment', 'gdp-growth']) {
+    const periodNow = DateTime.fromJSDate(now);
+    const quarterly = id === 'gdp-growth',
+      count = quarterly ? 8 : 24;
+    const periods = Array.from({ length: count }, (_, index) => {
+      const point = quarterly
+        ? periodNow.startOf('quarter').minus({ months: (count - index) * 3 })
+        : periodNow.startOf('month').minus({ months: count - index });
+      return quarterly ? `${point.year}-Q${point.quarter}` : point.toFormat('yyyy-MM');
+    });
+    const ee = periods.map(
+      (_, i) =>
+        (id === 'inflation' ? 3.1 : id === 'unemployment' ? 6.5 : 0.7) + (i - count + 1) * 0.02,
+    );
+    const eu = periods.map(
+      (_, i) =>
+        (id === 'inflation' ? 2.2 : id === 'unemployment' ? 6 : 0.4) + (i - count + 1) * 0.01,
+    );
+    await cache(`macro:aligned:${id}:v38`, {
+      class: 'dataset',
+      id: ['geo', 'time'],
+      size: [2, count],
+      dimension: {
+        geo: { category: { index: { EE: 0, EU27_2020: 1 } } },
+        time: { category: { index: Object.fromEntries(periods.map((value, i) => [value, i])) } },
+      },
+      value: [...ee, ...eu],
+    });
+  }
   for (const [id, value] of [
     ['brent', 76.2],
     ['ttf', 33.8],
     ['gold', 2800],
     ['wheat', 550],
   ] as const)
-    await cache(`commodity:${id}`, {
+    await cache(`commodity:${id}:v38`, {
       price: value,
       currency: id === 'ttf' ? 'EUR' : 'USD',
       changePct: 1.2,
       observedAt: stamp,
+      history: Array.from({ length: 24 }, (_, index) => ({
+        date: DateTime.fromJSDate(now)
+          .minus({ days: 23 - index })
+          .toISODate()!,
+        price: value * (0.98 + index * 0.001),
+      })),
     });
+  const fxRates: Record<string, { USD: number }> = {};
+  for (let index = 0; index < 110; index++) {
+    const fxDate = DateTime.fromJSDate(now).minus({ days: index }).toISODate()!;
+    fxRates[fxDate] = { USD: 1.08 };
+    await db.currencyRate.upsert({
+      where: { date_code: { date: fxDate, code: 'USD' } },
+      create: { date: fxDate, code: 'USD', rate: 1.08 },
+      update: { rate: 1.08 },
+    });
+  }
+  await writeCache('currency:history:USD:110:' + date, { rates: fxRates }, ttl, 'fixture');
   for (const [id, rate] of [
     ['ecb', 2.5],
     ['fed', 4],

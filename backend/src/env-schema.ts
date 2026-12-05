@@ -93,6 +93,7 @@ export const environmentSchema = z.object({
   FINNHUB_KEY: z.string().default(''),
   MARKET_DATA_PROVIDER: z.enum(['legacy', 'twelvedata']).default('legacy'),
   MARKET_DATA_COMMERCIAL: boolean.default(false),
+  EURIBOR_REDISPLAY_APPROVED: boolean.default(false),
   TWELVE_DATA_KEY: z.string().default(''),
   TWELVE_DATA_EXTERNAL_DISPLAY_APPROVED: boolean.default(false),
   TWELVE_DATA_LICENSED_SYMBOLS: z.string().default(''),

@@ -7,6 +7,7 @@ import { db } from '../../db/client.js';
 import { databaseWrite } from '../../db/write.js';
 import { publicFetch } from '../../lib/public-url.js';
 import { observeSource } from '../quality/observe.js';
+import { licensedMarketMode } from '../market-policy.js';
 class RateLimit extends Error {
   constructor(public until: Date) {
     super('HTTP_429');
@@ -91,9 +92,9 @@ export async function provider<T>(
     await recordSource(
       id,
       false,
-      id === 'commodities' && config.MARKET_DATA_COMMERCIAL
+      id === 'commodities' && licensedMarketMode()
         ? 'MARKET_DISPLAY_LICENSE_REQUIRED'
-        : id === 'opensky'
+        : id === 'opensky' || id === 'euribor'
           ? 'LICENSE_REQUIRED'
           : 'KEY_NOT_CONFIGURED',
     );

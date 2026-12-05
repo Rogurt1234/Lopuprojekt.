@@ -2,9 +2,20 @@
 
 Electricity/signal contract increment: `/electricity/now-summary`, `/electricity/month`,
 `/electricity/plan` and `/signals/euribor`, plus aligned macro history and EUR
-commodity history, are being specified before handlers. Wait for the matching
-implementation qualification before replacing existing calls. Forecast reads
+commodity history, now have handlers with136 passing focused checks. Live
+activation and the full Part2 audit are pending. Forecast reads
 gain `forecastAvailable`; false still permits official day-ahead prices.
+
+- Electricity: use the planner for both today and the week; display coverage,
+  missing dates, final prices and separate monthly fixed charges. Package labels
+  are supplied by the backend. Publication notices reuse explicit electricity
+  alert or forecast-change subscriptions.
+- Euribor is a delayed fixing, with its fixing date. Loan reset amounts apply
+  that latest known rate as an estimate; they are not a prediction of the future
+  fixing. Translate the stable assumption IDs in et/en.
+- Macro cards use `latest` for the shared EE/EU period and `history` for paired
+  sparklines. Prefer commodity `priceEur`/`eurUnit`; retain `fxDate` and source
+  attribution and show missing FX/history honestly.
 
 Part2 transport handlers and fixtures are implemented, and the real server runs
 API38. The focused real-source probe passes13/13, including GPS, route geometry,

@@ -404,21 +404,31 @@ it('returns futures with truthful units', async () => {
   expect(quotes.items).toHaveLength(4);
   expect(quotes.items[3]!.unit).toBe('US cents/bushel');
 });
-it('requests one Eurostat series with current classification codes and retains null observations', async () => {
+it('requests paired Eurostat series with current classification codes and retains internal null observations', async () => {
   mock.mockResolvedValue(
     json({
       class: 'dataset',
-      id: ['time'],
-      size: [2],
-      dimension: { time: { category: { index: { '2026-09': 0, '2026-10': 1 } } } },
-      value: [2.5, null],
+      id: ['geo', 'time'],
+      size: [2, 3],
+      dimension: {
+        geo: { category: { index: { EE: 0, EU27_2020: 1 } } },
+        time: { category: { index: { '2026-09': 0, '2026-10': 1, '2026-11': 2 } } },
+      },
+      value: [2.5, null, 2.7, 2, 2.1, 2.2],
     }),
   );
   const r = await macro('ee');
   expect(r.indicators).toHaveLength(3);
   expect(r.indicators[0]!.values[1]!.value).toBeNull();
   expect(
-    mock.mock.calls.map((call) => String(call[0])).some((url) => url.includes('PCH_M12')),
+    mock.mock.calls
+      .map((call) => String(call[0]))
+      .some(
+        (url) =>
+          url.includes('RCH_A') &&
+          url.includes('coicop18=TOTAL') &&
+          url.includes('geo=EE&geo=EU27_2020'),
+      ),
   ).toBe(true);
   expect(
     mock.mock.calls.map((call) => String(call[0])).some((url) => url.includes('age=TOTAL')),

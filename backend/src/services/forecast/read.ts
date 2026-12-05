@@ -28,7 +28,9 @@ export async function getElectricityForecast(
   guest?: EnergySettings,
 ) {
   const { start, end } = forecastRange(days);
-  await (await import('../flags/index.js')).assertUserFeature('integration.forecast', userId);
+  const flags = await import('../flags/index.js');
+  await flags.assertUserFeature('data.electricity', userId);
+  const forecastEnabled = await flags.userFeatureEnabled('integration.forecast', userId);
   let officialStale = false;
   if (refreshOfficial)
     try {
@@ -45,7 +47,7 @@ export async function getElectricityForecast(
     db.upstreamStatus.findUnique({ where: { name: 'forecast.service' } }),
     db.forecastSource.findUnique({ where: { id: 'elering-prices' } }),
   ]);
-  const raw = snapshot ? rawForecastSchema.parse(snapshot.payload) : null;
+  const raw = snapshot && forecastEnabled ? rawForecastSchema.parse(snapshot.payload) : null;
   const scenario = activeScenario();
   const view =
     scenario === 'negative-prices' || scenario === 'no-tomorrow-prices'
@@ -55,13 +57,14 @@ export async function getElectricityForecast(
           start.plus({ days: 1 }).toJSDate(),
         )
       : { slots: raw?.slots ?? [], observed };
-  const expired = Boolean(snapshot && +snapshot.expiresAt < Date.now()),
+  const expired = Boolean(raw && snapshot && +snapshot.expiresAt < Date.now()),
     refreshFailed = Boolean(
-      snapshot &&
+      raw &&
+        snapshot &&
         serviceStatus?.status === 'stale' &&
         +serviceStatus.checkedAt > +snapshot.generatedAt,
     ),
-    tooOld = Boolean(snapshot && Date.now() - +snapshot.generatedAt > 24 * 3600000),
+    tooOld = Boolean(raw && snapshot && Date.now() - +snapshot.generatedAt > 24 * 3600000),
     merged = mergeOfficialPrices(
       tooOld ? [] : view.slots,
       view.observed,
@@ -70,6 +73,7 @@ export async function getElectricityForecast(
     ),
     warnings = [...(raw?.warnings ?? [])];
   if (!raw) warnings.push('NO_EVALUATED_FORECAST_AVAILABLE');
+  if (!forecastEnabled) warnings.push('FORECAST_INTEGRATION_UNAVAILABLE');
   if (expired) warnings.push('FORECAST_REFRESH_OVERDUE');
   if (tooOld) warnings.push('FORECAST_TOO_OLD_OMITTED');
   const final = merged.length
@@ -103,6 +107,7 @@ export async function getElectricityForecast(
       ...new Set(slots.map((row) => (Date.parse(row.to) - Date.parse(row.from)) / 60000)),
     ];
   return forecastSchema.parse({
+    forecastAvailable: slots.some((row) => row.source === 'forecast'),
     area: 'ee',
     unit: 'EUR/MWh',
     timezone: ZONE,

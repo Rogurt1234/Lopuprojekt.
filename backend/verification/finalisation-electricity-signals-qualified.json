@@ -1,0 +1,17 @@
+{
+  "contractFirstCommit": "13950d8",
+  "scope": "Electricity views, forecast fallback, publication notices, Euribor, macro alignment and EUR commodity history",
+  "checks": {
+    "testFiles": 7,
+    "passed": 136,
+    "failed": 0,
+    "durationSeconds": 81.24,
+    "backendTypeScript": "pass"
+  },
+  "log": "finalisation-data-regressions.log",
+  "realActivation": "Pending national-transit cleanup; full Part2 audit follows remaining implementations",
+  "limitations": [
+    "Commercial Euribor redistribution requires external EMMI permission",
+    "No invented forecast, missing FX rate, loan fixing or missing monthly price history"
+  ]
+}

@@ -58,6 +58,12 @@ function emptyCollections(
   for (const field of ['total', 'unreadCount', 'count', 'totalCount'])
     if (typeof body[field] === 'number') body[field] = 0;
   if ('available' in body) body.available = false;
+  if (
+    fields.some((field) => ['slots', 'windows', 'days'].includes(field)) &&
+    'forecastAvailable' in body
+  )
+    body.forecastAvailable = false;
+  if (fields.includes('windows') && 'best' in body) body.best = null;
   if (fields.includes('prices')) {
     if ('current' in body) body.current = null;
     if ('cheapestWindow' in body) body.cheapestWindow = null;

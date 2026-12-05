@@ -1,5 +1,7 @@
 import { z } from 'zod';
 import { provider, sourceJson } from '../maps/provider.js';
+import { currencyHistory } from '../currency-history.js';
+import { sourceConfigured } from '../maps/sources.js';
 const definitions = [
   {
     id: 'brent' as const,
@@ -40,6 +42,80 @@ const quoteSchema = z.object({
   changePct: z.number().nullable(),
   observedAt: z.string(),
 });
+const seriesSchema = quoteSchema.extend({
+  history: z.array(z.object({ date: z.iso.date(), price: z.number().finite() })).max(100),
+});
+export function parseCommoditySeries(value: unknown) {
+  const quote = parseCommodity(value);
+  const chart = z
+    .object({
+      chart: z.object({
+        result: z
+          .array(
+            z.object({
+              timestamp: z.array(z.number().finite()).optional(),
+              indicators: z
+                .object({
+                  quote: z.array(z.object({ close: z.array(z.number().finite().nullable()) })),
+                })
+                .optional(),
+            }),
+          )
+          .nullable(),
+      }),
+    })
+    .parse(value).chart.result?.[0];
+  const history = new Map<string, { date: string; price: number }>(),
+    closes = chart?.indicators?.quote[0]?.close ?? [];
+  for (const [index, time] of (chart?.timestamp ?? []).entries()) {
+    const price = closes[index],
+      date = new Date(time * 1000);
+    if (price === null || price === undefined || !Number.isFinite(+date)) continue;
+    const iso = date.toISOString().slice(0, 10);
+    if (!z.iso.date().safeParse(iso).success) continue;
+    history.set(iso, { date: iso, price });
+  }
+  return {
+    ...quote,
+    history: [...history.values()].sort((a, b) => a.date.localeCompare(b.date)).slice(-100),
+  };
+}
+export function commodityEuroPrice(
+  id: string,
+  currency: string,
+  price: number,
+  date: string,
+  rates: { date: string; rate: number }[],
+) {
+  const scaled = id === 'wheat' ? price / 100 : price;
+  if (currency === 'EUR') return { priceEur: scaled, fxDate: null };
+  if (!['USD', 'USX', 'USC'].includes(currency)) return { priceEur: null, fxDate: null };
+  const row = rates
+    .filter((row) => row.date <= date && Number.isFinite(row.rate) && row.rate > 0)
+    .sort((a, b) => a.date.localeCompare(b.date))
+    .at(-1);
+  if (!row || Date.parse(date) - Date.parse(row.date) > 7 * 86400000)
+    return { priceEur: null, fxDate: null };
+  return { priceEur: scaled / row.rate, fxDate: row.date };
+}
+const commodityCopy = {
+  brent: {
+    et: 'Nafta hind mõjutab mootorikütuse ja transpordi kulusid.',
+    en: 'Oil prices affect road-fuel and transport costs.',
+  },
+  ttf: {
+    et: 'Maagaasi hind mõjutab gaasielektrijaamade kulusid ja elektrihinda.',
+    en: 'Natural gas prices affect gas-fired generation costs and electricity prices.',
+  },
+  gold: {
+    et: 'Kulla hind näitab nõudlust väärismetalli järele ja reageerib intressidele ning riskidele.',
+    en: 'Gold prices reflect demand for the metal and respond to interest rates and risk.',
+  },
+  wheat: {
+    et: 'Nisu hind mõjutab toidu tootmise kulusid.',
+    en: 'Wheat prices affect food production costs.',
+  },
+};
 export function parseCommodity(value: unknown) {
   const raw = z
     .object({
@@ -74,20 +150,57 @@ export function parseCommodity(value: unknown) {
 }
 export async function commodities() {
   await (await import('../flags/index.js')).assertFeatureRule('data.signals');
+  const fx = sourceConfigured('commodities')
+    ? await currencyHistory('USD', 110)
+    : { history: [], stale: false };
   const items = await Promise.all(
     definitions.map(async (definition) => {
       const result = await provider(
         'commodities',
-        `commodity:${definition.id}`,
+        `commodity:${definition.id}:v38`,
         300000,
-        quoteSchema.parse,
+        seriesSchema.parse,
         () =>
           sourceJson(
-            `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(definition.symbol)}?range=5d&interval=1d`,
-          ).then(parseCommodity),
+            `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(definition.symbol)}?range=3mo&interval=1d`,
+          ).then((value) => {
+            const parsed = parseCommoditySeries(value);
+            const allowed = definition.currency === 'EUR' ? ['EUR'] : ['USD', 'USX', 'USC'];
+            if (!allowed.includes(parsed.currency)) throw new Error('COMMODITY_CURRENCY_MISMATCH');
+            return parsed;
+          }),
       );
+      const current = result.data
+        ? commodityEuroPrice(
+            definition.id,
+            result.data.currency,
+            result.data.price,
+            result.data.observedAt.slice(0, 10),
+            fx.history,
+          )
+        : { priceEur: null, fxDate: null };
       return {
         ...definition,
+        ...current,
+        eurUnit:
+          definition.id === 'brent'
+            ? 'EUR/barrel'
+            : definition.id === 'ttf'
+              ? 'EUR/MWh'
+              : definition.id === 'gold'
+                ? 'EUR/troy ounce'
+                : 'EUR/bushel',
+        history: (result.data?.history ?? []).map((row) => ({
+          ...row,
+          ...commodityEuroPrice(
+            definition.id,
+            result.data!.currency,
+            row.price,
+            row.date,
+            fx.history,
+          ),
+        })),
+        whyItMatters: commodityCopy[definition.id],
         price: result.data?.price ?? null,
         currency: result.data?.currency ?? definition.currency,
         changePct: result.data?.changePct ?? null,
@@ -97,7 +210,7 @@ export async function commodities() {
         attribution: 'Yahoo Finance / underlying exchange; futures, personal/noncommercial use',
         available: result.available,
         updatedAt: result.updatedAt,
-        stale: result.stale,
+        stale: result.stale || Boolean(result.data && result.data.currency !== 'EUR' && fx.stale),
       };
     }),
   );

@@ -72,6 +72,7 @@ export function dailyOutlook(
     day.text = outlookDayText(day, language);
   }
   return forecastSummarySchema.parse({
+    forecastAvailable: days.some((row) => row.source !== 'official'),
     language,
     days,
     modelVersion: data.modelVersion,
@@ -106,7 +107,9 @@ export async function bestForecastWindows(
   userId?: string,
   data?: ForecastData,
   guest?: EnergySettings,
+  range?: { start: DateTime; end: DateTime },
 ): Promise<{
+  forecastAvailable: boolean;
   windows: ForecastWindow[];
   modelVersion: string | null;
   generatedAt: string | null;
@@ -116,7 +119,7 @@ export async function bestForecastWindows(
   stale: boolean;
 }> {
   const forecast = data ?? (await getElectricityForecast(7, userId, true, guest)),
-    { start, end } = forecastRange(7),
+    { start, end } = range ?? forecastRange(7),
     windows: ForecastWindow[] = [],
     settings = await energySettings(userId, guest);
   const scenarios = forecast.slots.length
@@ -190,6 +193,7 @@ export async function bestForecastWindows(
   );
   return {
     windows,
+    forecastAvailable: windows.some((row) => row.source !== 'official'),
     modelVersion: forecast.modelVersion,
     generatedAt: forecast.generatedAt,
     available: windows.length > 0,

@@ -118,12 +118,18 @@ export async function assertFeatureRule(key: string, subject?: FeatureSubject) {
   if (!decision.enabled || decision.reason === 'ACCOUNT_DISABLED')
     await assertFeature(key, subject);
 }
-export function assertUserFeature(key: string, userId?: string) {
+function userSubject(userId?: string) {
   const current = requestContext.getStore()?.featureSubject;
   const subject = userId
     ? current?.userId && current.userId !== userId
       ? { userId }
       : { ...current, userId }
     : undefined;
-  return assertFeatureRule(key, subject);
+  return subject;
+}
+export function assertUserFeature(key: string, userId?: string) {
+  return assertFeatureRule(key, userSubject(userId));
+}
+export function userFeatureEnabled(key: string, userId?: string) {
+  return featureEnabled(key, userSubject(userId));
 }

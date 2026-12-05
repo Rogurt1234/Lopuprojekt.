@@ -3,6 +3,7 @@ import { localizeErrorBody } from './lib/localization.js';
 import { dailyRouter } from './routes/daily.js';
 import { retiredRouter } from './routes/retired.js';
 import { transportRouter } from './routes/transport.js';
+import { energyDataRouter } from './routes/energy-data.js';
 import cors from 'cors';
 import helmet from 'helmet';
 import cookieParser from 'cookie-parser';
@@ -355,6 +356,7 @@ export function createApp() {
   app.use('/api/v1', classifiersRouter);
   app.use('/api/v1/admin', adminStatusRouter);
   app.use('/api/v1', forecastRouter);
+  app.use('/api/v1', energyDataRouter);
   app.use('/api/v1', basemapRouter);
   app.use('/api/v1', homeRouter);
   app.use('/api/v1', householdRouter);

@@ -4,6 +4,7 @@ import { config } from '../config.js';
 import { logger } from '../logger.js';
 import { refreshNews, precomputeNewsRankings } from '../services/news.js';
 import { getElectricity } from '../services/electricity.js';
+import { notifyElectricityPublication } from '../services/electricity-publication.js';
 import { marketQuotes } from '../services/market-data.js';
 import { getCurrency } from '../services/currency.js';
 import { DEFAULT_WATCHLIST } from '../db/seed.js';
@@ -99,6 +100,7 @@ export async function runJobs(trigger: 'manual' | 'startup' = 'manual') {
         await getElectricity('today');
         await getElectricity('tomorrow');
         await checkPriceAlerts();
+        await notifyElectricityPublication();
       },
       trigger,
     ),
@@ -146,13 +148,15 @@ export function startJobs() {
       await getElectricity('today');
       await getElectricity('tomorrow');
       await checkPriceAlerts();
+      await notifyElectricityPublication();
     }),
     schedule(
-      '*/10 14-16 * * *',
+      '*/5 13-16 * * *',
       'tomorrow',
       async () => {
         await getElectricity('tomorrow');
         await checkPriceAlerts();
+        await notifyElectricityPublication();
       },
       'Europe/Berlin',
     ),

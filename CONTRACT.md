@@ -51,6 +51,9 @@ older approximate CET wording using [Elering's current explanation](https://estf
 The existing electricity publication notification becomes an idempotent
 `electricity-published` notification with et/en summary; it follows electricity
 notification opt-ins and existing quiet-hour/delivery settings.
+Eligibility uses an enabled electricity price alert/rule or an explicit
+`forecast-settings.notifyChanges` subscription; it does not subscribe every
+account automatically. Planner cost estimates assume uniform task consumption.
 
 `GET /electricity/month` returns:
 

@@ -139,6 +139,17 @@ export async function getElectricity(
             stale: false,
           });
         return { resolutionMinutes: step === 900 ? (15 as const) : (60 as const) };
+      }).catch(async (error: unknown) => {
+        // A missing JSON cache entry must not hide already stored official delivery slots.
+        const stored = await db.electricityPrice.findMany({
+          where: { area: 'ee', from: { gte: start, lt: end } },
+          orderBy: { from: 'asc' },
+        });
+        if (!stored.length) throw error;
+        const resolutionMinutes = stored.some((row) => +row.to - +row.from === 900000)
+          ? (15 as const)
+          : (60 as const);
+        return { data: { resolutionMinutes }, updatedAt: new Date().toISOString(), stale: true };
       });
   const rows =
     controlled?.rows ??

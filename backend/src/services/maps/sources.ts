@@ -1,13 +1,19 @@
 import { db } from '../../db/client.js';
 import { databaseWrite } from '../../db/write.js';
 import { config } from '../../config.js';
-import { marketEntitlementError } from '../market-policy.js';
+import { marketEntitlementError, licensedMarketMode } from '../market-policy.js';
 import { dailyDefinitions } from '../daily/definitions.js';
 import { effectiveFeatures } from '../flags/index.js';
 import { sourceFlagBlock } from '../flags/sources.js';
 import type { FeatureSubject } from '../../api/feature-types.js';
 export const definitions = [
   ...dailyDefinitions,
+  [
+    'euribor',
+    'Euribor / Bank of Finland',
+    'Bank of Finland / European Money Markets Institute; 24-hour delayed data; commercial redistribution requires EMMI permission',
+    'https://www.suomenpankki.fi/en/statistics/interest-rates-and-exchange-rates/euribor-rates/',
+  ],
   [
     'tartunlp-tts',
     'TartuNLP Neurokõne',
@@ -174,6 +180,8 @@ export const definitions = [
 export type SourceId = (typeof definitions)[number][0];
 export function sourceConfigured(id: string) {
   if (id === 'roads-ee') return config.LEGACY_TRAVEL_DATA_ENABLED;
+  if (id === 'euribor')
+    return config.MOCK_MODE || !config.MARKET_DATA_COMMERCIAL || config.EURIBOR_REDISPLAY_APPROVED;
   return (
     config.MOCK_MODE ||
     (id === 'tartunlp-tts'
@@ -184,7 +192,7 @@ export function sourceConfigured(id: string) {
           ? Boolean(config.TRANSLATION_LOCAL_URL && config.TRANSLATION_SERVICE_TOKEN)
           : id === 'market-data'
             ? !marketEntitlementError()
-            : id === 'commodities' && config.MARKET_DATA_COMMERCIAL
+            : id === 'commodities' && licensedMarketMode()
               ? false
               : id === 'firms'
                 ? Boolean(config.FIRMS_MAP_KEY)
@@ -224,7 +232,7 @@ export async function seedSources() {
                       ? config.TARTU_TTS_ENABLED
                         ? 'LICENSE_REQUIRED'
                         : 'NOT_CONFIGURED'
-                      : id === 'opensky'
+                      : id === 'opensky' || id === 'euribor'
                         ? 'LICENSE_REQUIRED'
                         : 'KEY_NOT_CONFIGURED',
               }
@@ -282,7 +290,7 @@ export async function sourceHealth(subject?: FeatureSubject) {
             ? config.TARTU_TTS_ENABLED
               ? 'LICENSE_REQUIRED'
               : 'NOT_CONFIGURED'
-            : id === 'opensky'
+            : id === 'opensky' || id === 'euribor'
               ? 'LICENSE_REQUIRED'
               : 'KEY_NOT_CONFIGURED'),
     };

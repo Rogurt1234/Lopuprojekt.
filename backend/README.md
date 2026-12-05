@@ -1,5 +1,16 @@
 # Hommik backend v38
 
+API38 finalisation adds `/electricity/now-summary`, `/electricity/month`,
+`/electricity/plan` and `/signals/euribor`; exact shapes and curl examples are in
+the root contract and `API_EXAMPLES.md`. Forecast reads return official prices
+with `forecastAvailable:false` when the optional model is unavailable. Monthly
+bills assume uniform consumption across actual local-month hours and report
+incomplete price coverage. Publication notices require an explicit electricity
+alert or forecast-change subscription. Euribor loan-reset amounts hold the
+latest known fixing; they do not predict the next fixing.
+`EURIBOR_REDISPLAY_APPROVED=false` is the default: commercial mode requires
+external EMMI redistribution permission before enabling this setting.
+
 Transport now exposes nearby stops, batched departures, favourite line/direction
 filters, route shapes and opt-in live vehicle/departure SSE topics. The real
 Tallinn GPS/GTFS sources are verified; unknown delay/next-stop data stays null.

@@ -1,5 +1,19 @@
 # Hommik data sources and reuse rights
 
+API38 finalisation (5December2026) implements the Bank of Finland daily and
+long-history XML adapter for personal/noncommercial use, with24-hour-delayed
+Euribor3/6/12-month fixings. The long report returned200 with1522 dated periods;
+verification stores structure/hash metadata, without publishing rate tables.
+`MARKET_DATA_COMMERCIAL=true` requires `EURIBOR_REDISPLAY_APPROVED=true`;
+otherwise no rate is fetched or exposed, including from old cache entries.
+Approval records an externally obtained right; it does not grant a licence.
+The earlier preliminary note below records the state before this adapter.
+Eurostat HICP now uses `prc_hicp_minr`, `coicop18=TOTAL`, `unit=RCH_A` and a
+paired EE/EU query; Eurostat attribution/reuse conditions continue to apply.
+Commodity history uses the existing personal-use Yahoo adapter and dated ECB
+reference rates through Frankfurter. Wheat quotes are US cents/bushel, so EUR
+conversion divides by100 first. No commercial licence is inferred from access.
+
 Preliminary Phase3 source verification only (4December2026; no finance integration or endpoint implemented): the Bank of Finland's linked [daily XML](https://reports.suomenpankki.fi/WebForms/ReportViewerPage.aspx?output=xml&report=%2Ftilastot%2Fmarkkina-_ja_hallinnolliset_korot%2Feuribor_korot_today_xml_en) and [historical XML](https://reports.suomenpankki.fi/WebForms/ReportViewerPage.aspx?output=xml&report=%2Ftilastot%2Fmarkkina-_ja_hallinnolliset_korot%2Feuribor_korot_xml_short_en) returned200 with valid rate-report structures. The [rate page's dedicated terms](https://www.suomenpankki.fi/en/statistics/interest-rates-and-exchange-rates/euribor-rates/) identify EMMI proprietary data and require permission for commercial redistribution. Attribution: Bank of Finland / European Money Markets Institute; Euribor® is an EMMI registered trademark. Licence: proprietary; commercial redistribution **no without appropriate permission**. [EMMI's free delayed portal](https://www.emmi-benchmarks.eu/faq/euribor/) requires registration and permits non-commercial use only; no account was created. The [ECB reuse policy](https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html) excludes third-party data without originator permission. A guessed ECB daily-series key returned404 and is rejected, not substituted with monthly averages or an overnight rate. Any future automatic adapter must stay disabled until reuse is authorized. Evidence: backend/verification/v26-source-preliminary.json and v26-xml-schema.json store HTTP/schema/hash metadata only, without numerical rate series or source-page copies.
 
 Phase2.7 classifier learning adds no external source or model download. Its only inputs are administrator-reviewed correction labels and already-stored public RSS title/summary snapshots under the existing publisher attribution and commercial-use limitations. No publisher-body scraping, private context, raw engagement or reporter data enters features. Rule/accuracy output is derived from reviewed examples and is not a population, outlet-quality or independence measurement. Missing qualified labels keep the feature unavailable; synthetic tests are isolated from real ingestion.

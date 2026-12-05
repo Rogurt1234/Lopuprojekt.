@@ -60,9 +60,19 @@ export async function tariffCatalog(at = new Date()) {
   };
 }
 export type Network = z.infer<typeof networkSchema>;
+const holidayDates = new Map<number, Set<string>>();
+function isHoliday(date: DateTime) {
+  let dates = holidayDates.get(date.year);
+  if (!dates) {
+    dates = new Set(holidaysForYear(date.year).map((row) => row.date));
+    if (holidayDates.size >= 4) holidayDates.delete(holidayDates.keys().next().value!);
+    holidayDates.set(date.year, dates);
+  }
+  return dates.has(date.toISODate()!);
+}
 export function networkBand(at: string, tariff: Network) {
   const local = DateTime.fromISO(at, { zone: tariff.rules.timezone }),
-    holiday = holidaysForYear(local.year).some((h) => h.date === local.toISODate());
+    holiday = isHoliday(local);
   const matches = (rules: Network['rules']['day']) =>
     rules.some((r) => {
       const dt = r.clock === 'standard' ? local.setZone(FixedOffsetZone.instance(120)) : local,

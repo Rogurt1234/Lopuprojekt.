@@ -8,7 +8,7 @@ export const featureGates: RequestHandler = async (req, _res, next) => {
     ? 'data.news'
     : /^\/weather(?:\/|$)/.test(path)
       ? 'data.weather'
-      : /^\/electricity\/forecast(?:\/|$)/.test(path) || /^\/me\/forecast-settings$/.test(path)
+      : /^\/me\/forecast-settings$/.test(path)
         ? 'integration.forecast'
         : /^\/electricity(?:\/|$)/.test(path)
           ? 'data.electricity'

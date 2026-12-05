@@ -13,6 +13,7 @@ import { countryPage, countryTimeline } from '../services/maps/countries.js';
 import { centralBanks } from '../services/signals/central-banks.js';
 import { commodities } from '../services/signals/commodities.js';
 import { macro } from '../services/signals/macro.js';
+import { euribor } from '../services/signals/euribor.js';
 import { listRules, createRule, updateRule, deleteRule } from '../services/alert-rules.js';
 import { readNotification } from '../services/notifications.js';
 const id = (value: unknown) => z.string().min(1).max(200).parse(value),
@@ -78,6 +79,9 @@ v4Router.get('/signals/macro', async (req, res) => {
     .strict()
     .parse(req.query);
   res.json(await macro(region));
+});
+v4Router.get('/signals/euribor', async (req, res) => {
+  res.json(await euribor(req.user?.id ?? req.device?.ownerId ?? undefined));
 });
 v4Router.get('/timeline/summary', async (req, res) => {
   const input = z

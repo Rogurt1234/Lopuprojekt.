@@ -172,7 +172,10 @@ it('returns exact multi-source quotations, alias resolution and a fresh cache wi
   const cached = await db.apiCache.findUniqueOrThrow({ where: { key } });
   expect(+cached.expiresAt - +cached.fetchedAt).toBe(60000);
   expect(JSON.stringify(cached.payload)).not.toContain(userId);
-  expect(response.headers['cache-control']).toBe('no-store');
+  expect(response.headers['cache-control']).toBe('private, max-age=0, must-revalidate');
+  expect(response.headers.vary).toContain('Cookie');
+  expect(response.headers.vary).toContain('Authorization');
+  expect(response.headers.etag).toBeTruthy();
 });
 it('collapses concurrent dataset reloads without sharing private state', async () => {
   const calls = vi.spyOn(db.article, 'findMany');

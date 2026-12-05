@@ -60,7 +60,8 @@ it('reads the calendar code whitelist without treating unrelated uppercase value
 it('publishes the complete reviewed catalogue and validates canonical error codes', () => {
   const document = openApiDocument();
   expect(document['x-hommik-errors']).toEqual(apiErrorCatalog);
-  expect(Object.keys(apiErrorCatalog)).toHaveLength(253);
+  expect(Object.keys(apiErrorCatalog)).toHaveLength(252);
+  expect(serverErrorCodeSchema.safeParse('SESSION_EXPIRED').success).toBe(false);
   for (const entry of Object.values(apiErrorCatalog)) {
     expect(entry.meaning.length).toBeGreaterThan(0);
     expect(entry.httpStatuses.length).toBeGreaterThan(0);

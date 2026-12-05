@@ -139,7 +139,10 @@ it('returns all factual counts, aliases and disjoint regional totals with a boun
   expect(
     first.body.outlets.find((row: { id: string }) => row.id === sourceIds[0]).headlines,
   ).toHaveLength(10);
-  expect(first.headers['cache-control']).toBe('no-store');
+  expect(first.headers['cache-control']).toBe('private, max-age=0, must-revalidate');
+  expect(first.headers.vary).toContain('Cookie');
+  expect(first.headers.vary).toContain('Authorization');
+  expect(first.headers.etag).toBeTruthy();
   expect((await get(aliasId).expect(200)).body).toEqual(first.body);
   expect(call).toHaveBeenCalledTimes(1);
   const cache = await db.apiCache.findUniqueOrThrow({ where: { key } });

@@ -2,6 +2,15 @@
 
 ## Active task: finalisation, Parts 1–3
 
+Remaining full-run legacy assertions have focused passing fixes: summary29
+checks per provider, coverage/official metadata31 per provider, and reviewed
+error catalogue8 per provider. Ordinary source/content GETs assert private
+revalidation plus Cookie/Authorization Vary and ETags; sensitive routes retain
+no-store. The252-code catalogue explicitly rejects SESSION_EXPIRED. These are
+test updates to the already documented HTTP/catalogue behavior. The full runs
+are still gathering the final PostgreSQL screen failure details before the
+clean repeat; the same screen module passes10/10 in isolation.
+
 The final full pass exposed a two-tier cache test assumption: expiring the
 stored quality report did not expire the valid15-second HTTP snapshot. The
 regression now proves a fresh cache HIT avoids the failing query, then advances

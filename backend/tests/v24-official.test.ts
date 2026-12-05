@@ -136,7 +136,10 @@ it('returns public verified metadata and explicit unsupported sources without co
       .newestItemAt,
   ).toBe('2026-11-19T09:45:57.000Z');
   expect(fetcher).not.toHaveBeenCalled();
-  expect(result.headers['cache-control']).toBe('no-store');
+  expect(result.headers['cache-control']).toBe('private, max-age=0, must-revalidate');
+  expect(result.headers.vary).toContain('Cookie');
+  expect(result.headers.vary).toContain('Authorization');
+  expect(result.headers.etag).toBeTruthy();
 });
 it('adds only true markers to source entries and ordinary Article serialization', async () => {
   const sources = (await viewerRequest(app).get('/api/v1/news/sources').expect(200)).body.sources;

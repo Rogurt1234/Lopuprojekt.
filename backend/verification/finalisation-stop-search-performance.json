@@ -1,0 +1,18 @@
+{
+  "observedAt": "2026-12-05T08:28:43.319Z",
+  "origin": "real",
+  "departureCount": 931216,
+  "matchedStops": 21,
+  "coldMs": 496,
+  "warmP95Ms": 9,
+  "samplesMs": [496, 6, 5, 3, 3, 9, 3, 3, 4, 3, 3, 3],
+  "plan": [
+    "SEARCH TransitLineStop USING COVERING INDEX TransitLineStop_generation_stopId_idx (generation=?)"
+  ],
+  "previousAudit": {
+    "status": 503,
+    "milliseconds": 2713,
+    "reason": "Prisma client-side distinct over931216 departures"
+  },
+  "externalCalls": 0
+}

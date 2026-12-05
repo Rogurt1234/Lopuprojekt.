@@ -1,5 +1,5 @@
 {
-  "observedAt": "2026-12-05T08:24:23.153Z",
+  "observedAt": "2026-12-05T08:27:50.089Z",
   "feed": {
     "id": "national-gtfs",
     "generation": "078d5a46-cb7a-4836-899b-7101ed5a341b",
@@ -15,6 +15,13 @@
     "status": "success",
     "startedAt": 1796458966100,
     "finishedAt": 1796458966428,
+    "error": null
+  },
+  "importJob": {
+    "name": "national-transit",
+    "status": "success",
+    "startedAt": 1796455292184,
+    "finishedAt": 1796458621848,
     "error": null
   },
   "departures": [

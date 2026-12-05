@@ -1,0 +1,23 @@
+{
+  "real": { "passed": 438, "failed": 0, "report": "audit-finalisation-part2-second.md" },
+  "mock": {
+    "passed": 437,
+    "failed": 0,
+    "report": "audit-mock-scenarios-1796459126115-baseline.md"
+  },
+  "stopSearch": {
+    "sqlitePassed": 30,
+    "postgresqlPassed": 29,
+    "postgresqlSkipped": 1,
+    "failed": 0,
+    "realWarmP95Ms": 9,
+    "coldMs": 496,
+    "previousHttpStatus": 503,
+    "previousMs": 2713,
+    "sourceCalls": 0
+  },
+  "fullSuites": {
+    "commit": "9efe5d0",
+    "status": "running against frozen source; subsequent stop-search query fix separately qualified on both providers"
+  }
+}

@@ -3,7 +3,7 @@ import { DateTime } from 'luxon';
 import { unzipSync, strFromU8 } from 'fflate';
 import { parse } from 'csv-parse/sync';
 import { db } from '../db/client.js';
-import { cached } from './cache.js';
+import { cached, singleFlight } from './cache.js';
 import { fetchBytes, fetchText } from '../lib/http.js';
 import { ZONE } from '../lib/time.js';
 import { AppError } from '../lib/errors.js';
@@ -77,20 +77,48 @@ export async function tallinnStops(q: string) {
     stale: result.stale,
   };
 }
+let stopSearchSnapshot:
+  | {
+      passengerStops: Set<string>;
+      expiresAt: number;
+      rows: { row: z.infer<typeof stopSchema>; search: string }[];
+    }
+  | undefined;
 export async function transportStops(q: string) {
   const status = await transitStatus();
   if (!status.feed.importedAt) return tallinnStops(q);
-  const rows = await db.transportStop.findMany({ orderBy: { name: 'asc' } }),
-    query = q.toLocaleLowerCase('et');
   const passengerStops = await activePassengerStops();
+  const rows =
+    stopSearchSnapshot?.passengerStops === passengerStops &&
+    stopSearchSnapshot.expiresAt > Date.now()
+      ? stopSearchSnapshot.rows
+      : await singleFlight('transport-stop-search:' + status.feed.importedAt, async () => {
+          const stored = await db.transportStop.findMany({ orderBy: { name: 'asc' } }),
+            rows = stored
+              .filter((row) => !row.id.startsWith('gtfs:') || passengerStops.has(row.id))
+              .map((row) => ({
+                row,
+                search: `${row.name} ${row.code ?? ''}`.toLocaleLowerCase('et'),
+              }));
+          stopSearchSnapshot = { passengerStops, expiresAt: Date.now() + 300000, rows };
+          return rows;
+        });
+  const query = q.toLocaleLowerCase('et'),
+    stops: z.infer<typeof stopSchema>[] = [];
+  for (const entry of rows)
+    if (entry.search.includes(query)) {
+      stops.push(entry.row);
+      if (stops.length === 50) break;
+    }
   return {
-    stops: rows
-      .filter((row) => !row.id.startsWith('gtfs:') || passengerStops.has(row.id))
-      .filter((row) => `${row.name} ${row.code ?? ''}`.toLocaleLowerCase('et').includes(query))
-      .slice(0, 50),
+    stops,
     updatedAt: status.updatedAt,
     stale: status.stale || !status.available,
   };
+}
+export async function warmTransportSearch() {
+  await (await import('./flags/index.js')).assertFeatureRule('data.transport', {});
+  return transportStops('');
 }
 export function transportTime(seconds: number, clock: number, now = DateTime.now().setZone(ZONE)) {
   const explicitDays = Math.floor(seconds / 86400);

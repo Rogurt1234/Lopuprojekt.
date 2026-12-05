@@ -2,6 +2,16 @@
 
 ## Active task: finalisation, Parts 1–3
 
+Part2 real audit now passes438/438 and the isolated mock baseline437/437.
+The only first-audit failure was stop search: client-side distinct over931216
+departures exceeded2.7s. Indexed route membership plus a generation-scoped,
+job-warmed search catalogue reduces repeated real searches to9ms p95 (cold496ms).
+The fix passes30 SQLite checks and29 PostgreSQL checks with one provider skip.
+The complete Part2 suites continue against frozen `9efe5d0`; this subsequent
+query-only fix has its own cross-provider checks and will enter the final full
+qualification. Real index coverage exposed a stale S&P reference source; a
+verified holdings cross-check is being documented before correcting the adapter.
+
 The `/screen` contract was committed before implementation (`399bdc3`): ten typed sections,
 four layout choices, compact complete index references, per-owner cache scope
 and a private `screen.updated` invalidation event. Native/canonical fixtures,

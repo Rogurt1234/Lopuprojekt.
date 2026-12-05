@@ -354,21 +354,31 @@ export async function nationalDepartures(stopId: string) {
     stale: status.stale,
   };
 }
+let passengerStopSnapshot: { key: string; expiresAt: number; ids: Set<string> } | undefined;
 export async function activePassengerStops() {
   const feed = await db.transitFeed.findUnique({ where: { id: 'national-gtfs' } });
   if (!feed || (!config.MOCK_MODE && feed.origin !== 'real')) return new Set<string>();
-  return new Set(
-    (
-      await db.transitDeparture.findMany({
-        where: {
-          generation: feed.generation,
-          mode: { in: ['bus', 'train', 'tram', 'trol', 'trolley'] },
-        },
-        distinct: ['stopId'],
-        select: { stopId: true },
-      })
-    ).map((row) => row.stopId),
-  );
+  const key = feed.generation + ':' + feed.importedAt.toISOString() + ':' + feed.origin;
+  if (passengerStopSnapshot?.key === key && passengerStopSnapshot.expiresAt > Date.now())
+    return passengerStopSnapshot.ids;
+  return singleFlight('passenger-stops:' + key, async () => {
+    const catalogue = await db.transitLineStop.groupBy({
+      by: ['stopId'],
+      where: { generation: feed.generation },
+    });
+    const rows = catalogue.length
+      ? catalogue
+      : await db.transitDeparture.groupBy({
+          by: ['stopId'],
+          where: {
+            generation: feed.generation,
+            mode: { in: ['bus', 'train', 'tram', 'trol', 'trolley'] },
+          },
+        });
+    const ids = new Set(rows.map((row) => row.stopId));
+    passengerStopSnapshot = { key, expiresAt: Date.now() + 300000, ids };
+    return ids;
+  });
 }
 export async function ferries(date: string, q = '') {
   if (!config.LEGACY_TRAVEL_DATA_ENABLED)

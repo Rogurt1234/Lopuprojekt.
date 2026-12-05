@@ -9,6 +9,11 @@ Retired GET paths have no development-scenario policy, including when a generic
 instrument-detail pattern could otherwise match the same URL. Their authenticated
 FEATURE_REMOVED response remains authoritative.
 
+The finalisation error catalogue retires unused SESSION_EXPIRED. Missing or
+expired login credentials consistently return401 AUTH_REQUIRED. Exact mock
+catalogues and the generated client remove the obsolete enum/message entry;
+the complete interface now has829 keys in each of et/en.
+
 Specified before implementation. JSON shapes stay unchanged, including mock
 fixtures. Successful finite GET responses expose `ETag` and `Cache-Control`.
 `If-None-Match` may return HTTP304 with no body after the usual authentication,

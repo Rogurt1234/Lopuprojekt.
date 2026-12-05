@@ -1,0 +1,393 @@
+{
+  "date": "2026-12-05T00:35:41.370Z",
+  "phase": 2,
+  "status": "complete",
+  "apiVersion": "30.0.0",
+  "servingBaseline": "9ed7e7b",
+  "existingServingFilesUnchanged": 553,
+  "fullSuiteSource": "ab8b470",
+  "auditToolSource": "0b5ae52",
+  "browserToolSource": "aedbd4a",
+  "matrix": {
+    "states": [
+      {
+        "scenario": "empty",
+        "passed": 808,
+        "failed": 0,
+        "operations": 324,
+        "table": "verification/audit-mock-scenarios-1796428156637-empty.md"
+      },
+      {
+        "scenario": "stale",
+        "passed": 808,
+        "failed": 0,
+        "operations": 324,
+        "table": "verification/audit-mock-scenarios-1796428156637-stale.md"
+      },
+      {
+        "scenario": "error-upstream",
+        "passed": 808,
+        "failed": 0,
+        "operations": 324,
+        "table": "verification/audit-mock-scenarios-1796428156637-error-upstream.md"
+      },
+      {
+        "scenario": "error-not-configured",
+        "passed": 808,
+        "failed": 0,
+        "operations": 324,
+        "table": "verification/audit-mock-scenarios-1796428156637-error-not-configured.md"
+      },
+      {
+        "scenario": "slow",
+        "passed": 808,
+        "failed": 0,
+        "operations": 324,
+        "table": "verification/audit-mock-scenarios-1796428156637-slow.md"
+      },
+      {
+        "scenario": "breaking-news",
+        "passed": 808,
+        "failed": 0,
+        "operations": 324,
+        "table": "verification/audit-mock-scenarios-1796428156637-breaking-news.md"
+      },
+      {
+        "scenario": "negative-prices",
+        "passed": 808,
+        "failed": 0,
+        "operations": 324,
+        "table": "verification/audit-mock-scenarios-1796428156637-negative-prices.md"
+      },
+      {
+        "scenario": "no-tomorrow-prices",
+        "passed": 808,
+        "failed": 0,
+        "operations": 324,
+        "table": "verification/audit-mock-scenarios-1796428156637-no-tomorrow-prices.md"
+      },
+      {
+        "scenario": "offline-device",
+        "passed": 808,
+        "failed": 0,
+        "operations": 324,
+        "table": "verification/audit-mock-scenarios-1796428156637-offline-device.md"
+      },
+      {
+        "scenario": "subscription-lapsed",
+        "passed": 808,
+        "failed": 0,
+        "operations": 324,
+        "table": "verification/audit-mock-scenarios-1796428156637-subscription-lapsed.md"
+      },
+      {
+        "scenario": "night-mode",
+        "passed": 808,
+        "failed": 0,
+        "operations": 324,
+        "table": "verification/audit-mock-scenarios-1796428156637-night-mode.md"
+      }
+    ],
+    "passed": 8888,
+    "failed": 0,
+    "operationsPerState": 324,
+    "selectedOperationChecks": 3564
+  },
+  "gates": {
+    "sqlite": {
+      "passed": 9291,
+      "skipped": 2,
+      "files": 170,
+      "seconds": 1301.97
+    },
+    "postgresql": {
+      "passed": 9289,
+      "skipped": 4,
+      "files": 170,
+      "seconds": 1165.8
+    },
+    "realAudit": {
+      "passed": 389,
+      "failed": 0
+    },
+    "sdk": {
+      "passed": 54,
+      "files": 10
+    },
+    "browserDemo": {
+      "passed": 11,
+      "seconds": 32.7
+    },
+    "browserProduct": {
+      "passed": 5,
+      "seconds": 12.1
+    },
+    "ciConfiguration": {
+      "passed": 4,
+      "hostedRun": false
+    }
+  },
+  "notes": [
+    "The two first full-suite attempts and earlier matrix failures remain unqualified and preserved.",
+    "All files present in backend/src at9ed7e7b remain byte-identical. Later unregistered settings contract/copy/definition files are separate Phase3 work and have no HTTP route.",
+    "All original Vitest tests matched ab8b470 during the full suites; subsequent audit/browser tooling and standalone settings tests are qualified separately.",
+    "Hosted CI has not run. The frontend owner must integrate its committed source and lockfile into this branch for hosted browser checks.",
+    "No UI source, external delivery, physical action or production fixture fallback was added."
+  ],
+  "next": [
+    "Activate and qualify Contract31 settings endpoint, then remaining Phase3 support APIs with contract/fixtures first.",
+    "Phase4 final clean demo rehearsal, ordered frontend build plan and handoff."
+  ],
+  "artifacts": [
+    {
+      "file": "verification/audit-mock-scenarios-1796428156637-empty.json",
+      "bytes": 312619,
+      "sha256": "c81bc3e23c07325bca4cd953521c4d5e6e9f000b64622c2d452cd320eb16cffc"
+    },
+    {
+      "file": "verification/audit-mock-scenarios-1796428156637-empty.md",
+      "bytes": 105405,
+      "sha256": "dca89e4a554c82d172dc192c69531b0938afe0a122f2c3b323bc4c045feedb5c"
+    },
+    {
+      "file": "verification/audit-mock-scenarios-1796428156637-empty.log",
+      "bytes": 108571,
+      "sha256": "130a20cadb001b88af54a4e48a2dec24641c5edc710feec966133cb5f45c35f0"
+    },
+    {
+      "file": "verification/audit-mock-scenarios-1796428156637-stale.json",
+      "bytes": 313596,
+      "sha256": "c9bc45ab3f4ea7e0d1dc7537c3d8fce9fa336499fc0daa6240a8693f8afed4b5"
+    },
+    {
+      "file": "verification/audit-mock-scenarios-1796428156637-stale.md",
+      "bytes": 106310,
+      "sha256": "b325d0f9354a693b90afa74b0c75a355b8e1c76cb934b43b66d74a2a4d2f4ebc"
+    },
+    {
+      "file": "verification/audit-mock-scenarios-1796428156637-stale.log",
+      "bytes": 109476,
+      "sha256": "3ef6aa321d49c9043af3e04a7c004839f0b565a379de8a74ca5424d4789be98e"
+    },
+    {
+      "file": "verification/audit-mock-scenarios-1796428156637-error-upstream.json",
+      "bytes": 319062,
+      "sha256": "0d1c367df4b75e49246c83cbf94357fc1cc5cb31003699ce102cfebb20718ec3"
+    },
+    {
+      "file": "verification/audit-mock-scenarios-1796428156637-error-upstream.md",
+      "bytes": 104154,
+      "sha256": "c697250c35d304ac9085e06bd0fb3276378df5e178add0857d900576ec978086"
+    },
+    {
+      "file": "verification/audit-mock-scenarios-1796428156637-error-upstream.log",
+      "bytes": 107311,
+      "sha256": "8ee001e473ced94618bdf91b02e8e327464835cccaa3fb036c0186468c80b879"
+    },
+    {
+      "file": "verification/audit-mock-scenarios-1796428156637-error-not-configured.json",
+      "bytes": 326354,
+      "sha256": "b5714b9191b49a396ec5a97ddd71a4ed656e9e4e742d791a3703bf924bc44678"
+    },
+    {
+      "file": "verification/audit-mock-scenarios-1796428156637-error-not-configured.md",
+      "bytes": 106616,
+      "sha256": "6de1db08d3f50011d4bc2fe8fb102702392b91a32bd8eabcdf3114b2ab89cbc9"
+    },
+    {
+      "file": "verification/audit-mock-scenarios-1796428156637-error-not-configured.log",
+      "bytes": 109767,
+      "sha256": "a243278c1aa93cc2965cf988b03f7cee6fb2144ef78741359998b235ea518dfa"
+    },
+    {
+      "file": "verification/audit-mock-scenarios-1796428156637-slow.json",
+      "bytes": 313653,
+      "sha256": "9371cfc0605429dca9db7653e83ab4bbf319a9f63ebf9790ee132e662283e2b0"
+    },
+    {
+      "file": "verification/audit-mock-scenarios-1796428156637-slow.md",
+      "bytes": 107172,
+      "sha256": "a4395bcb123d5e32fcd359671dbcfb05943e16db98db3a6dc1ef0fadab4f2e80"
+    },
+    {
+      "file": "verification/audit-mock-scenarios-1796428156637-slow.log",
+      "bytes": 110339,
+      "sha256": "747e4591dfbcc0f2794d2aa87e0b6b2269bacbbda97fda30524975e7cba695fd"
+    },
+    {
+      "file": "verification/audit-mock-scenarios-1796428156637-breaking-news.json",
+      "bytes": 323607,
+      "sha256": "30378a82741d7c477f6f262d8bbc733953559bb03cb8859bb14aca766d387f65"
+    },
+    {
+      "file": "verification/audit-mock-scenarios-1796428156637-breaking-news.md",
+      "bytes": 109883,
+      "sha256": "1570483d443fa391a018c63afba006a169d625e36bbf11e19730da87d03f1b44"
+    },
+    {
+      "file": "verification/audit-mock-scenarios-1796428156637-breaking-news.log",
+      "bytes": 113041,
+      "sha256": "81e551234cd939fc6496f02a0515664a0f636f112fb4231f1eaa6f849fd3f26a"
+    },
+    {
+      "file": "verification/audit-mock-scenarios-1796428156637-negative-prices.json",
+      "bytes": 326053,
+      "sha256": "d3ca90dd9ee32343cb6166a8a730e88d8998cae9b84e5039f85920e235faa8ed"
+    },
+    {
+      "file": "verification/audit-mock-scenarios-1796428156637-negative-prices.md",
+      "bytes": 110719,
+      "sha256": "32429ced73c96ccb9c29e8996c01766a68b92ff5116f9ca22cb41df8906dacdc"
+    },
+    {
+      "file": "verification/audit-mock-scenarios-1796428156637-negative-prices.log",
+      "bytes": 113875,
+      "sha256": "34fb3ae0704965b2802d9706217ddcd819855bf91ecf45274b72b91a0b17eb47"
+    },
+    {
+      "file": "verification/audit-mock-scenarios-1796428156637-no-tomorrow-prices.json",
+      "bytes": 329769,
+      "sha256": "040aa77c6908c0cb3d33038a812f0af0feceff829e9f3f292f9b13b52a2e48d1"
+    },
+    {
+      "file": "verification/audit-mock-scenarios-1796428156637-no-tomorrow-prices.md",
+      "bytes": 112021,
+      "sha256": "0fbafc6d893663b896da0fe757cf602bcfa86729bffd60891e67cbe1740bccf8"
+    },
+    {
+      "file": "verification/audit-mock-scenarios-1796428156637-no-tomorrow-prices.log",
+      "bytes": 115174,
+      "sha256": "37f8db79345dc4cf85c9a8e7ffe86673a7a662ecf8d32fe598c371c2f501c4c6"
+    },
+    {
+      "file": "verification/audit-mock-scenarios-1796428156637-offline-device.json",
+      "bytes": 324892,
+      "sha256": "d777de40c4af3eccb1f23467141ac086fba53643f04f5d5736f3860319f9c0ef"
+    },
+    {
+      "file": "verification/audit-mock-scenarios-1796428156637-offline-device.md",
+      "bytes": 110363,
+      "sha256": "697b83b9f17e016821c499fece3c8eba6072d243516fdedf2b3ac34668ca1d15"
+    },
+    {
+      "file": "verification/audit-mock-scenarios-1796428156637-offline-device.log",
+      "bytes": 113520,
+      "sha256": "16e5839bc806512b700e5e872323dc850748b518d875cd02d96851f4775412ec"
+    },
+    {
+      "file": "verification/audit-mock-scenarios-1796428156637-subscription-lapsed.json",
+      "bytes": 331034,
+      "sha256": "673124faecf8e202f3e0a7e2c38b866d9b85b3aef7eed3fcc76aee215525c9f9"
+    },
+    {
+      "file": "verification/audit-mock-scenarios-1796428156637-subscription-lapsed.md",
+      "bytes": 112480,
+      "sha256": "cf15d542b284b78d5521e747380e4616b353e3ffe90b50eb312b96f7f4a6ee3c"
+    },
+    {
+      "file": "verification/audit-mock-scenarios-1796428156637-subscription-lapsed.log",
+      "bytes": 115632,
+      "sha256": "374db662c5bb982672774f180df47f5a717d2903ec9db058b6305626d64ac142"
+    },
+    {
+      "file": "verification/audit-mock-scenarios-1796428156637-night-mode.json",
+      "bytes": 319968,
+      "sha256": "8d19fc330374ed7664570b913ad4f854357f8e5ab1ef2811fac198af70ecc473"
+    },
+    {
+      "file": "verification/audit-mock-scenarios-1796428156637-night-mode.md",
+      "bytes": 108659,
+      "sha256": "ce745d684877961d346b4eac4fa1fa71417002d86b51f5fa2f8f5958a4edebd1"
+    },
+    {
+      "file": "verification/audit-mock-scenarios-1796428156637-night-mode.log",
+      "bytes": 111820,
+      "sha256": "ecf9bf5eade08bcb1349d4137f05869d94c41cca9f4ec12955826dc7fb3c1470"
+    },
+    {
+      "file": "verification/mock-scenarios-1796428156637.json",
+      "bytes": 3610,
+      "sha256": "15937162f3f9826924f452e158d6c7eb417e5b3d3c7c52062d619d0cb76a3fd2"
+    },
+    {
+      "file": "verification/frontend-mock-audit-matrix-third.log",
+      "bytes": 6986,
+      "sha256": "cba2cfac33becee2d22b4140eaa2564ebdd2c414422dde1b0f297b0069cf1540"
+    },
+    {
+      "file": "verification/frontend-phase2-full-sqlite-second.log",
+      "bytes": 6080,
+      "sha256": "b12294d5550df4b37fc4b4bc179633f1648a29a6754897eccf5d53a895680842"
+    },
+    {
+      "file": "verification/frontend-phase2-full-postgres-second.log",
+      "bytes": 5614,
+      "sha256": "42b5b69e35fad3bd122166e954589273eaa51bb0afa379666d70a3977b11ab61"
+    },
+    {
+      "file": "verification/frontend-phase2-retry-runtime-start.json",
+      "bytes": 487,
+      "sha256": "9e35fa01093335758ed9da4c9409078c2e28c3402cc1503c60dfed80c361f137"
+    },
+    {
+      "file": "verification/frontend-phase2-suite-source-continuity.json",
+      "bytes": 1398,
+      "sha256": "db4836caf2abb514082a2d79fcbb00300d83f731445a0f918c9c1cc006ac29d9"
+    },
+    {
+      "file": "verification/audit-frontend-phase2-qualified-real.json",
+      "bytes": 106398,
+      "sha256": "b9ec56fd4481eab30d5302c4d6dedb26c5a9b58895e7af13aa00b649560d52b6"
+    },
+    {
+      "file": "verification/audit-frontend-phase2-qualified-real.md",
+      "bytes": 46350,
+      "sha256": "43af6e3d2f125ad2c3904569d6217cd94f7fe5c16e3a69d688054910be26a83b"
+    },
+    {
+      "file": "verification/frontend-phase2-sdk-tests.log",
+      "bytes": 359,
+      "sha256": "94753b0e07c37706ed9237cd6bb5490eefb7dc300b23e1abdb1bfdcee537df91"
+    },
+    {
+      "file": "verification/frontend-phase2-sdk-drift.log",
+      "bytes": 399,
+      "sha256": "df3dcba29918a524061c38131a2b05992d8efc84141518bbea8cfb6c286f671b"
+    },
+    {
+      "file": "verification/frontend-phase2-route-coverage.log",
+      "bytes": 85,
+      "sha256": "62c936f24bd32b36bd79c03af405f294a361021cdd9a2346f8b038d3a08c15c8"
+    },
+    {
+      "file": "verification/frontend-phase2-localization.log",
+      "bytes": 187,
+      "sha256": "896ea34f55b6845cc88e26039228e16c04abf92d06e891fde00f5c32787470f4"
+    },
+    {
+      "file": "verification/frontend-phase2-demo-browser-qualified.json",
+      "bytes": 14877,
+      "sha256": "d0bf148b0e9aeac1cad5e65620b3c7884ffbfe42d0f813fdeaa2fff417fbfc7d"
+    },
+    {
+      "file": "verification/frontend-phase2-demo-browser-qualified.log",
+      "bytes": 8258,
+      "sha256": "a4d6556633896d54e55c7b567a2fdbd16c039d43a01dd7d32009029ad0a0021f"
+    },
+    {
+      "file": "verification/frontend-phase2-product-browser.json",
+      "bytes": 8441,
+      "sha256": "58ee7b64deea959769d89bde29770d28287143db99dd197ca867fba75aed1638"
+    },
+    {
+      "file": "verification/frontend-phase2-product-browser.log",
+      "bytes": 6463,
+      "sha256": "f1e77822529bcc1a8fd6288079a8adb1309cec0a7922e779b4e2094fc34cf13c"
+    },
+    {
+      "file": "verification/frontend-phase2-ci-config.json",
+      "bytes": 441,
+      "sha256": "394f04c9e1bf5f3e4b7200154ca153e42774dc32ba3bc2db777a05fb43378502"
+    }
+  ]
+}

@@ -1,5 +1,13 @@
 # Isolated mock contract audit
 
+Final API30 qualification passes: all eleven states808/808 each,8,888/8,888 total,
+with324 actual selected-state operations per state. SQLite9,291+2 expected skips,
+PostgreSQL9,289+4 expected skips, real389/389, SDK54 and browser11+5 also pass.
+See [Phase2 report](FRONTEND_PHASE2.md) for the table and source boundaries, and
+[the hashed gate](verification/frontend-ready-phase2-complete.json) for all evidence.
+The checkpoints below are retained history. Contract31 settings preparation is
+separate and not registered in the qualified API30 app.
+
 Contract-first 3395b89 specifies the test-only mode and owned matrix harness.
 The default audit remains real-only. Mock mode requires NODE_ENV=test,
 MOCK_MODE=true and a database-bound TEST_DATABASE_ISOLATED hash, plus independent

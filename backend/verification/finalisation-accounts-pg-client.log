@@ -1,0 +1,10 @@
+Environment variables loaded from .env
+Prisma schema loaded from .verification-tools\frontend-images-pg-generate-BkX3eI\schema.prisma
+
+✔ Generated Prisma Client (v6.19.0) to .\node_modules\.prisma\hommik-postgresql-720652f65fe14a06 in 587ms
+
+Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+
+Tip: Want to turn off tips and other hints? https://pris.ly/tip-4-nohints
+
+{"client":"hommik-postgresql-720652f65fe14a06","sqliteAliasesUnchanged":true}

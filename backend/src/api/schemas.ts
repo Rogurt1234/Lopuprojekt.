@@ -732,7 +732,6 @@ export const endpoints: Endpoint[] = [
       email: z.email().max(254),
       password: strongPassword,
       displayName: text.min(1).max(80),
-      guestSessionId: text.optional(),
     }),
     response: object({ user, redirectTo: z.enum(['/', '/alusta']) }),
   },
@@ -742,7 +741,6 @@ export const endpoints: Endpoint[] = [
     body: object({
       email: z.email().max(254),
       password: text.min(1).max(1024),
-      guestSessionId: text.optional(),
     }),
     response: object({ user, redirectTo: z.literal('/') }),
   },

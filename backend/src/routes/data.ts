@@ -25,7 +25,7 @@ import {
 } from '../services/market-data.js';
 import { windowUnits } from '../services/electricity-pricing.js';
 import { finalWindow } from '../services/energy.js';
-import { guestEnergy } from '../services/request-energy.js';
+import { requestEnergy } from '../services/request-energy.js';
 import { settleSections } from '../services/sections.js';
 
 export const dataRouter = Router({ caseSensitive: true });
@@ -36,7 +36,7 @@ dataRouter.get('/dashboard', async (req, res) => {
   const sections = await settleSections({
     news: () => getNews({ limit: 20, sort: 'top' }, req.user?.id),
     weather: () => getWeather(city, language),
-    electricity: async () => getElectricity('today', req.user?.id, await guestEnergy(req)),
+    electricity: async () => getElectricity('today', req.user?.id, await requestEnergy(req)),
     markets: () => marketQuotes(watchlist),
     currency: () => getCurrency(),
     nameday: async () => {
@@ -112,13 +112,13 @@ dataRouter.get('/weather', async (req, res) => {
 });
 dataRouter.get('/electricity', async (req, res) => {
   const { day } = dayQuery.parse(req.query);
-  res.json(await getElectricity(day, req.user?.id, await guestEnergy(req)));
+  res.json(await getElectricity(day, req.user?.id, await requestEnergy(req)));
 });
 dataRouter.get('/electricity/window', async (req, res) => {
   const { day, hours } = dayQuery
     .extend({ hours: z.coerce.number().int().min(1).max(24).default(3) })
     .parse(req.query);
-  const data = await getElectricity(day, req.user?.id, await guestEnergy(req)),
+  const data = await getElectricity(day, req.user?.id, await requestEnergy(req)),
     window = finalWindow(data.prices, hours);
   if (!window)
     throw new AppError(

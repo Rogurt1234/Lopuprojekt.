@@ -218,6 +218,19 @@
             "visible": true
           },
           {
+            "id": "fixed-price",
+            "title": {
+              "et": "Fikseeritud energiahind ilma käibemaksuta",
+              "en": "Fixed energy price excluding VAT"
+            },
+            "help": null,
+            "kind": "number",
+            "options": [],
+            "defaultAnswer": null,
+            "optional": true,
+            "visible": true
+          },
+          {
             "id": "consumption",
             "title": {
               "et": "Kui palju elektrit kuus kulub?",
@@ -469,6 +482,19 @@
               "kind": "choice",
               "options": [],
               "defaultAnswer": "spot",
+              "optional": true,
+              "visible": true
+            },
+            {
+              "id": "fixed-price",
+              "title": {
+                "et": "Fikseeritud energiahind ilma käibemaksuta",
+                "en": "Fixed energy price excluding VAT"
+              },
+              "help": null,
+              "kind": "number",
+              "options": [],
+              "defaultAnswer": null,
               "optional": true,
               "visible": true
             },
@@ -750,6 +776,19 @@
             "visible": true
           },
           {
+            "id": "fixed-price",
+            "title": {
+              "et": "Fikseeritud energiahind ilma käibemaksuta",
+              "en": "Fixed energy price excluding VAT"
+            },
+            "help": null,
+            "kind": "number",
+            "options": [],
+            "defaultAnswer": null,
+            "optional": true,
+            "visible": true
+          },
+          {
             "id": "consumption",
             "title": {
               "et": "Kui palju elektrit kuus kulub?",
@@ -1007,6 +1046,19 @@
               "kind": "choice",
               "options": [],
               "defaultAnswer": "spot",
+              "optional": true,
+              "visible": true
+            },
+            {
+              "id": "fixed-price",
+              "title": {
+                "et": "Fikseeritud energiahind ilma käibemaksuta",
+                "en": "Fixed energy price excluding VAT"
+              },
+              "help": null,
+              "kind": "number",
+              "options": [],
+              "defaultAnswer": null,
               "optional": true,
               "visible": true
             },
@@ -1422,6 +1474,12 @@
             "dropoffs": 0
           },
           {
+            "id": "fixed-price",
+            "answered": 32,
+            "skipped": 2,
+            "dropoffs": 0
+          },
+          {
             "id": "consumption",
             "answered": 32,
             "skipped": 2,
@@ -1536,6 +1594,12 @@
             },
             {
               "id": "energy-contract",
+              "answered": 32,
+              "skipped": 2,
+              "dropoffs": 0
+            },
+            {
+              "id": "fixed-price",
               "answered": 32,
               "skipped": 2,
               "dropoffs": 0

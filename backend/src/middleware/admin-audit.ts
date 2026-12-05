@@ -5,6 +5,12 @@ import { endpoints } from '../api/schemas.js';
 import { resourceId } from '../api/admin-types.js';
 import { finalizeAdminAudit } from '../services/admin/audit.js';
 import { logger } from '../logger.js';
+import { Prisma } from '@prisma/client';
+import {
+  adminTargetSnapshot,
+  auditSummary,
+  type AdminSnapshot,
+} from '../services/admin/snapshots.js';
 
 declare global {
   namespace Express {
@@ -39,6 +45,9 @@ export const adminAudit: RequestHandler = async (req, res, next) => {
       targetId = null;
     }
   }
+  const before = !['GET', 'HEAD'].includes(req.method)
+    ? await adminTargetSnapshot(parts[1] ?? null, targetId)
+    : null;
   const row = await databaseWrite(() =>
     db.adminAudit.create({
       data: {
@@ -48,13 +57,16 @@ export const adminAudit: RequestHandler = async (req, res, next) => {
         targetType: parts[1] ?? null,
         targetId,
         requestId: String(res.get('X-Request-ID') ?? ''),
+        before: before ?? Prisma.DbNull,
       },
     }),
   );
   req.adminAuditId = row.id;
   let errorCode: string | null = null;
+  let after: AdminSnapshot | null = null;
   const json = res.json.bind(res);
   res.json = (body: unknown) => {
+    if (!['GET', 'HEAD'].includes(req.method) && res.statusCode < 400) after = auditSummary(body);
     if (body && typeof body === 'object' && 'error' in body) {
       const error = body.error;
       if (
@@ -69,7 +81,7 @@ export const adminAudit: RequestHandler = async (req, res, next) => {
     return json(body);
   };
   res.once('finish', () => {
-    void finalizeAdminAudit(row.id, res.statusCode, errorCode).catch((error: unknown) => {
+    void finalizeAdminAudit(row.id, res.statusCode, errorCode, after).catch((error: unknown) => {
       logger.error(
         { auditId: row.id, err: error },
         'Could not finalize administrator audit; durable attempt remains',

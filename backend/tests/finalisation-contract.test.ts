@@ -29,6 +29,6 @@ it('provides complete strict native/canonical fixtures and OpenAPI before handle
   for (const endpoint of endpoints) {
     if (publicDataPath(endpoint.path)) continue;
     const path = '/api/v1' + endpoint.path.replace(/:([A-Za-z][A-Za-z0-9_]*)/g, '{$1}');
-    expect(doc.paths[path]![endpoint.method]!.security, path).toBeDefined();
+    expect(doc.paths[path]![endpoint.method], path).toHaveProperty('security');
   }
 });

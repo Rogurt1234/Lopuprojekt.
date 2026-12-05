@@ -4,7 +4,7 @@ import { z } from 'zod';
 import { wantsCanonical } from '../api/conventions/representation.js';
 import { timezoneSchema, ZONE } from '../lib/time.js';
 import { requestContext } from '../lib/request-context.js';
-import { guestPreferences } from '../services/request-energy.js';
+import { requestPreferences } from '../services/request-energy.js';
 import { requestUiLocale, uiLocaleSchema } from '../lib/ui-locale.js';
 import type { Endpoint } from '../api/schemas.js';
 import { compileEndpointMatcher } from '../api/endpoint-matcher.js';
@@ -25,7 +25,7 @@ export const presentationContext: RequestHandler = async (req, res, next) => {
     .parse(req.query);
   const document: unknown =
     res.locals.formatDocument ??
-    (!req.user && !req.device ? await guestPreferences(req) : undefined);
+    (!req.user && !req.device ? await requestPreferences(req) : undefined);
   const timezone = query.tz ?? preferenceTimezone(document) ?? ZONE;
   if (!res.locals.language && res.locals.formatLanguage)
     res.locals.language = res.locals.formatLanguage;

@@ -46,26 +46,27 @@ Only answered IDs are present in `answers`.
 `Question = {id:QuestionId,title:{et,en},help:{et,en}|null,kind:"text"|"number"|"boolean"|"choice"|"multi"|"loan",options:{value:string|number|boolean,label:{et,en}}[],defaultAnswer:QuestionValue,optional:boolean,visible:boolean}`.
 `QuestionValue = string|number|boolean|string[]|LoanSettings|null`.
 
-| QuestionId       | Answer and default                    | Branch/help                                                                   |
-| ---------------- | ------------------------------------- | ----------------------------------------------------------------------------- | ---------------- | -------------- | ------ |
-| name             | string 1..80; registered display name | always                                                                        |
-| city             | seeded city ID; tallinn               | always                                                                        |
-| nearby-stops     | stop ID array max20; []               | optional nearest stops from chosen city/GPS; no implicit home address storage |
-| interests        | category IDs max20; []                | always                                                                        |
-| news-balance     | number0..100;50                       | 0 Estonia,100 world                                                           |
-| electricity      | boolean;true                          | whether user pays                                                             |
-| network-operator | active operator ID;elektrilevi        | electricity=true; help points to bill/network contract                        |
-| network-package  | active package ID;vork-2              | electricity=true; official display name/help                                  |
-| energy-contract  | spot                                  | fixed;spot                                                                    | electricity=true |
-| consumption      | kWh1..100000;150                      | electricity=true; flat150/house600/electric heating1500                       |
-| stocks           | boolean;false                         | always                                                                        |
-| markets          | sp500/eurostoxx50/omxt array;[]       | stocks=true                                                                   |
-| watchlist        | supported ticker array max100;[]      | stocks=true                                                                   |
-| loan             | LoanSettings; disabled defaults       | optional                                                                      |
-| transport        | bus/tram/train/car/bike array;[]      | always                                                                        |
-| favourite-stops  | existing stop IDs array max20;[]      | transport contains bus/tram/train                                             |
-| screen           | computer                              | wall-tablet                                                                   | tv               | phone;computer | always |
-| orientation      | portrait                              | landscape;landscape                                                           | always           |
+| QuestionId       | Answer and default                            | Branch/help                                                                                               |
+| ---------------- | --------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| name             | string 1..80; registered display name         | always                                                                                                    |
+| city             | seeded city ID; tallinn                       | always                                                                                                    |
+| nearby-stops     | stop ID array max20; []                       | optional nearest stops from chosen city/GPS; no implicit home address storage                             |
+| interests        | category IDs max20; []                        | always                                                                                                    |
+| news-balance     | number0..100;50                               | 0 Estonia,100 world                                                                                       |
+| electricity      | boolean;true                                  | whether user pays                                                                                         |
+| network-operator | active operator ID;elektrilevi                | electricity=true; help points to bill/network contract                                                    |
+| network-package  | active package ID;vork-2                      | electricity=true; official display name/help                                                              |
+| energy-contract  | spot or fixed; spot                           | electricity=true                                                                                          |
+| fixed-price      | ex-VAT c/kWh number(-100..1000) or null; null | fixed contract only; skip keeps final pricing unavailable until entered, never substitutes a made-up rate |
+| consumption      | kWh1..100000;150                              | electricity=true; flat150/house600/electric heating1500                                                   |
+| stocks           | boolean;false                                 | always                                                                                                    |
+| markets          | sp500/eurostoxx50/omxt array;[]               | stocks=true                                                                                               |
+| watchlist        | supported ticker array max100;[]              | stocks=true                                                                                               |
+| loan             | LoanSettings; disabled defaults               | optional                                                                                                  |
+| transport        | bus/tram/train/car/bike array;[]              | always                                                                                                    |
+| favourite-stops  | existing stop IDs array max20;[]              | transport contains bus/tram/train                                                                         |
+| screen           | computer, wall-tablet, tv or phone; computer  | always                                                                                                    |
+| orientation      | portrait or landscape; landscape              | always                                                                                                    |
 
 Skipping saves the sensible default immediately. Hidden branch answers are retained
 for resuming, but do not enable a disabled feature. Updating an earlier answer
@@ -91,7 +92,7 @@ admin writes both enforce this preference.
 `before:JSON|null,after:JSON|null`. Only allowlisted administrative state is
 recorded: roles, disabled flags, source/feature flags, curation, queue IDs and
 sanitized configuration; never passwords, bearer tokens, private messages or
-arbitrary request bodies. Failed attempts retain null snapshots. Bootstrap and
+arbitrary request bodies. Failed attempts retain the attempted before-state and a null after-state. Bootstrap and
 admin-mode role/preference changes are audited in their transaction.
 
 `UserStatistics = {total,verified,unverified,registrations:{date,count}[],active:{dau,wau,mau,method:"hyperloglog",relativeError:0.0325},retention:{signupWeek,registered,weeks:{week,active,rate}[]}[],updatedAt,stale}`.

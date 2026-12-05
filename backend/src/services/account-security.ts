@@ -72,5 +72,12 @@ export async function issueAccountToken(userId: string, kind: 'verify' | 'reset'
         { kind: kind === 'verify' ? 'verification' : 'reset', link: link.href },
       ),
     );
+  else if (config.NODE_ENV === 'development')
+    console.info(
+      'Hommik local ' +
+        (kind === 'verify' ? 'email verification' : 'password reset') +
+        ': ' +
+        link.href,
+    );
   return token;
 }

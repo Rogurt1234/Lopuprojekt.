@@ -8,13 +8,15 @@ import { componentInput, networkInput } from '../api/v5-schemas.js';
 import { energySettingsSchema } from '../api/energy-types.js';
 import { tariffCatalog, energySettings, updateEnergy } from '../services/energy.js';
 import { monthlyEstimate } from '../services/monthly-estimate.js';
-import { guestEnergy } from '../services/request-energy.js';
+import { requestEnergy } from '../services/request-energy.js';
 export const v5Router = Router({ caseSensitive: true });
 v5Router.get('/chokepoints', async (_req, res) => {
   res.json(await (await import('../services/maps/chokepoints.js')).chokepoints());
 });
 export const requireAdmin: RequestHandler = (req, res, next) => {
   requireUser(req, res, () => {
+    if (req.adminModeOff)
+      throw new AppError(403, 'ADMIN_MODE_OFF', 'Administrator mode is disabled.');
     if (req.role !== 'admin') throw new AppError(403, 'FORBIDDEN', 'Administrator role required.');
     next();
   });
@@ -33,7 +35,7 @@ v5Router.get('/electricity/monthly-estimate', async (req, res) => {
     await monthlyEstimate(
       String(req.query.month ?? DateTime.now().setZone('Europe/Tallinn').toFormat('yyyy-MM')),
       req.user?.id,
-      await guestEnergy(req),
+      await requestEnergy(req),
     ),
   );
 });

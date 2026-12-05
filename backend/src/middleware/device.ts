@@ -29,6 +29,7 @@ export const authenticateDevice: RequestHandler = async (req, res, next) => {
   req.device = { id: row.id, generation: row.generation, ownerId: row.ownerId };
   req.user = undefined;
   req.role = undefined;
+  req.adminModeOff = undefined;
   req.sessionId = undefined;
   res.locals.language = undefined;
   res.locals.formatDocument = row.owner?.preferences?.document;
@@ -36,6 +37,7 @@ export const authenticateDevice: RequestHandler = async (req, res, next) => {
   if (row.owner?.disabledAt)
     throw new AppError(403, 'ACCOUNT_DISABLED', 'The display owner account has been disabled.');
   const allowed =
+    (req.method === 'GET' && !/^\/(?:me|admin|onboarding|auth|demo)(?:\/|$)/.test(req.path)) ||
     (req.method === 'POST' && req.path === '/client-errors') ||
     req.path === '/devices/register' ||
     req.path === '/devices/pairing-code' ||

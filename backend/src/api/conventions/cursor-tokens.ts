@@ -12,8 +12,6 @@ export function equalCursorPart(left: string, right: string) {
     b = Buffer.from(right);
   return a.length === b.length && timingSafeEqual(a, b);
 }
-const object = (value: unknown): value is Record<string, unknown> =>
-  value !== null && typeof value === 'object' && !Array.isArray(value);
 export function cursorCodec<T>(namespace: string, prefix: string, schema: z.ZodType<T>) {
   const hash = (purpose: string, value: string) =>
     createHmac('sha256', config.SESSION_SECRET)
@@ -35,14 +33,11 @@ export function cursorCodec<T>(namespace: string, prefix: string, schema: z.ZodT
       parameters.delete('pageSize');
       for (const name of ignored) parameters.delete(name);
       parameters.sort();
-      const cookies: unknown = req.cookies,
-        guest =
-          object(cookies) && typeof cookies.hommik_guest === 'string' ? cookies.hommik_guest : null;
       const actor = req.device
         ? ['device', req.device.id, req.device.generation, req.device.ownerId]
         : req.user
           ? ['user', req.user.id, req.sessionId, req.role]
-          : ['public', guest ? hash('guest', guest) : null];
+          : ['public'];
       return hash(
         'scope',
         JSON.stringify([

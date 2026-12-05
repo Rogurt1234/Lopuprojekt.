@@ -11,7 +11,7 @@ import { getPreferences } from '../services/preferences.js';
 import { forecastDays, forecastHours } from '../api/v9-schemas.js';
 import { requireUser } from '../middleware/auth.js';
 import { AppError } from '../lib/errors.js';
-import { guestEnergy } from '../services/request-energy.js';
+import { requestEnergy } from '../services/request-energy.js';
 export const forecastRouter = Router({ caseSensitive: true });
 forecastRouter.get('/electricity/forecast', async (req, res) =>
   res.json(
@@ -19,7 +19,7 @@ forecastRouter.get('/electricity/forecast', async (req, res) =>
       forecastDays.parse(req.query.days),
       req.user?.id,
       true,
-      await guestEnergy(req),
+      await requestEnergy(req),
     ),
   ),
 );
@@ -35,7 +35,7 @@ forecastRouter.get('/electricity/forecast/summary', async (req, res) => {
       forecastDays.parse(req.query.days),
       req.user?.id,
       language,
-      await guestEnergy(req),
+      await requestEnergy(req),
     ),
   );
 });
@@ -48,7 +48,7 @@ forecastRouter.get('/electricity/forecast/best-days', async (req, res) =>
         : z.coerce.number().positive().max(1000).parse(req.query.kwh),
       req.user?.id,
       undefined,
-      await guestEnergy(req),
+      await requestEnergy(req),
     ),
   ),
 );

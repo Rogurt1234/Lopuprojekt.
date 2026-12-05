@@ -115,8 +115,12 @@ export function monthlyNetwork(tariff: Network, settings: EnergySettings) {
     );
   return band.fixedEur + band.perAmpEur * settings.fuseAmps;
 }
-export async function validateEnergy(settings: EnergySettings, at = new Date()) {
-  if (settings.contract === 'fixed' && settings.fixedPriceCentsKwh === null)
+export async function validateEnergy(
+  settings: EnergySettings,
+  at = new Date(),
+  allowIncomplete = false,
+) {
+  if (!allowIncomplete && settings.contract === 'fixed' && settings.fixedPriceCentsKwh === null)
     throw new AppError(400, 'FIXED_PRICE_REQUIRED', 'Fixed contracts require a price.');
   const catalog = await tariffCatalog(at),
     network = catalog.networks.find(
@@ -213,6 +217,12 @@ export function finalWindow(prices: FinalSlot[], hours: number) {
   };
 }
 export async function priceFinal(slots: PriceSlot[], settings: EnergySettings, dayStart: Date) {
+  if (settings.contract === 'fixed' && settings.fixedPriceCentsKwh === null)
+    throw new AppError(
+      503,
+      'ENERGY_SETTINGS_INCOMPLETE',
+      'Enter the fixed contract price to calculate final electricity prices.',
+    );
   const end = slots.length ? new Date(slots.at(-1)!.to) : new Date(+dayStart + 86400000),
     [components, networks] = await Promise.all([
       db.tariffComponent.findMany({

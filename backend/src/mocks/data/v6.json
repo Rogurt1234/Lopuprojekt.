@@ -4,8 +4,7 @@
     "currentStep": "location",
     "completedSteps": [],
     "skippedSteps": [],
-    "shouldPrompt": true,
-    "guestSessionId": null
+    "shouldPrompt": true
   },
   "preferences": {
     "version": 6,

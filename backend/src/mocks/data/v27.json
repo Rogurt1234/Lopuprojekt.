@@ -6136,8 +6136,7 @@
         "currentStep": null,
         "completedSteps": [],
         "skippedSteps": [],
-        "shouldPrompt": false,
-        "guestSessionId": null
+        "shouldPrompt": false
       }
     },
     "PUT /onboarding/steps/:stepId": {
@@ -6249,8 +6248,7 @@
           "currentStep": null,
           "completedSteps": [],
           "skippedSteps": [],
-          "shouldPrompt": false,
-          "guestSessionId": null
+          "shouldPrompt": false
         },
         "nextStep": null
       }
@@ -6364,8 +6362,7 @@
           "currentStep": null,
           "completedSteps": [],
           "skippedSteps": [],
-          "shouldPrompt": false,
-          "guestSessionId": null
+          "shouldPrompt": false
         },
         "redirectTo": "/"
       }
@@ -6479,8 +6476,7 @@
           "currentStep": null,
           "completedSteps": [],
           "skippedSteps": [],
-          "shouldPrompt": false,
-          "guestSessionId": null
+          "shouldPrompt": false
         },
         "redirectTo": "/"
       }

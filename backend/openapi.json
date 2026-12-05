@@ -657,7 +657,13 @@
                   "UPSTREAM_UNAVAILABLE",
                   "VALIDATION_ERROR",
                   "VERSION_CONFLICT",
-                  "WINDOW_UNAVAILABLE"
+                  "WINDOW_UNAVAILABLE",
+                  "AUTH_REQUIRED",
+                  "ADMIN_MODE_OFF",
+                  "ONBOARDING_CONFLICT",
+                  "ONBOARDING_FINISHED",
+                  "PREFERENCES_REQUIRED",
+                  "ENERGY_SETTINGS_INCOMPLETE"
                 ]
               },
               "message": { "type": "string" },
@@ -1019,7 +1025,13 @@
                 "UPSTREAM_UNAVAILABLE",
                 "VALIDATION_ERROR",
                 "VERSION_CONFLICT",
-                "WINDOW_UNAVAILABLE"
+                "WINDOW_UNAVAILABLE",
+                "AUTH_REQUIRED",
+                "ADMIN_MODE_OFF",
+                "ONBOARDING_CONFLICT",
+                "ONBOARDING_FINISHED",
+                "PREFERENCES_REQUIRED",
+                "ENERGY_SETTINGS_INCOMPLETE"
               ]
             },
             "additionalProperties": {
@@ -1293,7 +1305,13 @@
               "UPSTREAM_UNAVAILABLE",
               "VALIDATION_ERROR",
               "VERSION_CONFLICT",
-              "WINDOW_UNAVAILABLE"
+              "WINDOW_UNAVAILABLE",
+              "AUTH_REQUIRED",
+              "ADMIN_MODE_OFF",
+              "ONBOARDING_CONFLICT",
+              "ONBOARDING_FINISHED",
+              "PREFERENCES_REQUIRED",
+              "ENERGY_SETTINGS_INCOMPLETE"
             ]
           }
         },
@@ -3954,6 +3972,7 @@
                             "network-operator",
                             "network-package",
                             "energy-contract",
+                            "fixed-price",
                             "consumption",
                             "stocks",
                             "markets",
@@ -3985,6 +4004,7 @@
                               "network-operator",
                               "network-package",
                               "energy-contract",
+                              "fixed-price",
                               "consumption",
                               "stocks",
                               "markets",
@@ -4136,6 +4156,7 @@
                           "network-operator",
                           "network-package",
                           "energy-contract",
+                          "fixed-price",
                           "consumption",
                           "stocks",
                           "markets",
@@ -4381,6 +4402,19 @@
                       "visible": true
                     },
                     {
+                      "id": "fixed-price",
+                      "title": {
+                        "et": "Fikseeritud energiahind ilma käibemaksuta",
+                        "en": "Fixed energy price excluding VAT"
+                      },
+                      "help": null,
+                      "kind": "number",
+                      "options": [],
+                      "defaultAnswer": null,
+                      "optional": true,
+                      "visible": true
+                    },
+                    {
                       "id": "consumption",
                       "title": {
                         "et": "Kui palju elektrit kuus kulub?",
@@ -4529,6 +4563,7 @@
                                 "network-operator",
                                 "network-package",
                                 "energy-contract",
+                                "fixed-price",
                                 "consumption",
                                 "stocks",
                                 "markets",
@@ -4560,6 +4595,7 @@
                                   "network-operator",
                                   "network-package",
                                   "energy-contract",
+                                  "fixed-price",
                                   "consumption",
                                   "stocks",
                                   "markets",
@@ -4720,6 +4756,7 @@
                               "network-operator",
                               "network-package",
                               "energy-contract",
+                              "fixed-price",
                               "consumption",
                               "stocks",
                               "markets",
@@ -5034,6 +5071,19 @@
                         "kind": "choice",
                         "options": [],
                         "defaultAnswer": "spot",
+                        "optional": true,
+                        "visible": true
+                      },
+                      {
+                        "id": "fixed-price",
+                        "title": {
+                          "et": "Fikseeritud energiahind ilma käibemaksuta",
+                          "en": "Fixed energy price excluding VAT"
+                        },
+                        "help": null,
+                        "kind": "number",
+                        "options": [],
+                        "defaultAnswer": null,
                         "optional": true,
                         "visible": true
                       },
@@ -5397,6 +5447,7 @@
                 "network-operator",
                 "network-package",
                 "energy-contract",
+                "fixed-price",
                 "consumption",
                 "stocks",
                 "markets",
@@ -5540,6 +5591,7 @@
                             "network-operator",
                             "network-package",
                             "energy-contract",
+                            "fixed-price",
                             "consumption",
                             "stocks",
                             "markets",
@@ -5571,6 +5623,7 @@
                               "network-operator",
                               "network-package",
                               "energy-contract",
+                              "fixed-price",
                               "consumption",
                               "stocks",
                               "markets",
@@ -5722,6 +5775,7 @@
                           "network-operator",
                           "network-package",
                           "energy-contract",
+                          "fixed-price",
                           "consumption",
                           "stocks",
                           "markets",
@@ -5967,6 +6021,19 @@
                       "visible": true
                     },
                     {
+                      "id": "fixed-price",
+                      "title": {
+                        "et": "Fikseeritud energiahind ilma käibemaksuta",
+                        "en": "Fixed energy price excluding VAT"
+                      },
+                      "help": null,
+                      "kind": "number",
+                      "options": [],
+                      "defaultAnswer": null,
+                      "optional": true,
+                      "visible": true
+                    },
+                    {
                       "id": "consumption",
                       "title": {
                         "et": "Kui palju elektrit kuus kulub?",
@@ -6121,6 +6188,7 @@
                                 "network-operator",
                                 "network-package",
                                 "energy-contract",
+                                "fixed-price",
                                 "consumption",
                                 "stocks",
                                 "markets",
@@ -6152,6 +6220,7 @@
                                   "network-operator",
                                   "network-package",
                                   "energy-contract",
+                                  "fixed-price",
                                   "consumption",
                                   "stocks",
                                   "markets",
@@ -6312,6 +6381,7 @@
                               "network-operator",
                               "network-package",
                               "energy-contract",
+                              "fixed-price",
                               "consumption",
                               "stocks",
                               "markets",
@@ -6626,6 +6696,19 @@
                         "kind": "choice",
                         "options": [],
                         "defaultAnswer": "spot",
+                        "optional": true,
+                        "visible": true
+                      },
+                      {
+                        "id": "fixed-price",
+                        "title": {
+                          "et": "Fikseeritud energiahind ilma käibemaksuta",
+                          "en": "Fixed energy price excluding VAT"
+                        },
+                        "help": null,
+                        "kind": "number",
+                        "options": [],
+                        "defaultAnswer": null,
                         "optional": true,
                         "visible": true
                       },
@@ -8992,6 +9075,7 @@
                               "network-operator",
                               "network-package",
                               "energy-contract",
+                              "fixed-price",
                               "consumption",
                               "stocks",
                               "markets",
@@ -9056,6 +9140,7 @@
                     { "id": "network-operator", "answered": 32, "skipped": 2, "dropoffs": 0 },
                     { "id": "network-package", "answered": 32, "skipped": 2, "dropoffs": 0 },
                     { "id": "energy-contract", "answered": 32, "skipped": 2, "dropoffs": 0 },
+                    { "id": "fixed-price", "answered": 32, "skipped": 2, "dropoffs": 0 },
                     { "id": "consumption", "answered": 32, "skipped": 2, "dropoffs": 0 },
                     { "id": "stocks", "answered": 32, "skipped": 2, "dropoffs": 0 },
                     { "id": "markets", "answered": 32, "skipped": 2, "dropoffs": 0 },
@@ -9105,6 +9190,7 @@
                                   "network-operator",
                                   "network-package",
                                   "energy-contract",
+                                  "fixed-price",
                                   "consumption",
                                   "stocks",
                                   "markets",
@@ -9212,6 +9298,7 @@
                       { "id": "network-operator", "answered": 32, "skipped": 2, "dropoffs": 0 },
                       { "id": "network-package", "answered": 32, "skipped": 2, "dropoffs": 0 },
                       { "id": "energy-contract", "answered": 32, "skipped": 2, "dropoffs": 0 },
+                      { "id": "fixed-price", "answered": 32, "skipped": 2, "dropoffs": 0 },
                       { "id": "consumption", "answered": 32, "skipped": 2, "dropoffs": 0 },
                       { "id": "stocks", "answered": 32, "skipped": 2, "dropoffs": 0 },
                       { "id": "markets", "answered": 32, "skipped": 2, "dropoffs": 0 },
@@ -98954,6 +99041,38 @@
             "schema": { "type": "string", "maxLength": 160 }
           },
           {
+            "name": "targetType",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string", "maxLength": 80 }
+          },
+          {
+            "name": "targetId",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,100}$" }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+            }
+          },
+          {
             "name": "lang",
             "in": "query",
             "required": false,
@@ -99019,6 +99138,44 @@
                       "items": {
                         "type": "object",
                         "properties": {
+                          "before": {
+                            "default": null,
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "propertyNames": { "type": "string" },
+                                "additionalProperties": {
+                                  "anyOf": [
+                                    { "type": "string" },
+                                    { "type": "number" },
+                                    { "type": "boolean" },
+                                    { "type": "null" },
+                                    { "type": "array", "items": { "type": "string" } }
+                                  ]
+                                }
+                              },
+                              { "type": "null" }
+                            ]
+                          },
+                          "after": {
+                            "default": null,
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "propertyNames": { "type": "string" },
+                                "additionalProperties": {
+                                  "anyOf": [
+                                    { "type": "string" },
+                                    { "type": "number" },
+                                    { "type": "boolean" },
+                                    { "type": "null" },
+                                    { "type": "array", "items": { "type": "string" } }
+                                  ]
+                                }
+                              },
+                              { "type": "null" }
+                            ]
+                          },
                           "id": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,100}$" },
                           "actorId": {
                             "anyOf": [
@@ -99055,6 +99212,8 @@
                           }
                         },
                         "required": [
+                          "before",
+                          "after",
                           "id",
                           "actorId",
                           "method",
@@ -99101,6 +99260,46 @@
                           "items": {
                             "type": "object",
                             "properties": {
+                              "before": {
+                                "default": null,
+                                "anyOf": [
+                                  {
+                                    "propertyNames": { "type": "string" },
+                                    "type": "object",
+                                    "properties": {},
+                                    "additionalProperties": {
+                                      "anyOf": [
+                                        { "type": "string" },
+                                        { "type": "number" },
+                                        { "type": "boolean" },
+                                        { "type": "null" },
+                                        { "type": "array", "items": { "type": "string" } }
+                                      ]
+                                    }
+                                  },
+                                  { "type": "null" }
+                                ]
+                              },
+                              "after": {
+                                "default": null,
+                                "anyOf": [
+                                  {
+                                    "propertyNames": { "type": "string" },
+                                    "type": "object",
+                                    "properties": {},
+                                    "additionalProperties": {
+                                      "anyOf": [
+                                        { "type": "string" },
+                                        { "type": "number" },
+                                        { "type": "boolean" },
+                                        { "type": "null" },
+                                        { "type": "array", "items": { "type": "string" } }
+                                      ]
+                                    }
+                                  },
+                                  { "type": "null" }
+                                ]
+                              },
                               "id": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,100}$" },
                               "actorId": {
                                 "anyOf": [
@@ -99149,6 +99348,8 @@
                               }
                             },
                             "required": [
+                              "before",
+                              "after",
                               "id",
                               "actorId",
                               "method",
@@ -207654,16 +207855,14 @@
                         ]
                       }
                     },
-                    "shouldPrompt": { "type": "boolean" },
-                    "guestSessionId": { "type": ["string", "null"] }
+                    "shouldPrompt": { "type": "boolean" }
                   },
                   "required": [
                     "status",
                     "currentStep",
                     "completedSteps",
                     "skippedSteps",
-                    "shouldPrompt",
-                    "guestSessionId"
+                    "shouldPrompt"
                   ],
                   "additionalProperties": false
                 },
@@ -207672,8 +207871,7 @@
                   "currentStep": null,
                   "completedSteps": [],
                   "skippedSteps": [],
-                  "shouldPrompt": false,
-                  "guestSessionId": null
+                  "shouldPrompt": false
                 }
               },
               "application/vnd.hommik.v2+json": {
@@ -207741,16 +207939,14 @@
                             ]
                           }
                         },
-                        "shouldPrompt": { "type": "boolean" },
-                        "guestSessionId": { "type": ["string", "null"] }
+                        "shouldPrompt": { "type": "boolean" }
                       },
                       "required": [
                         "status",
                         "currentStep",
                         "completedSteps",
                         "skippedSteps",
-                        "shouldPrompt",
-                        "guestSessionId"
+                        "shouldPrompt"
                       ],
                       "additionalProperties": false
                     },
@@ -207801,8 +207997,7 @@
                     "currentStep": null,
                     "completedSteps": [],
                     "skippedSteps": [],
-                    "shouldPrompt": false,
-                    "guestSessionId": null
+                    "shouldPrompt": false
                   }
                 }
               }
@@ -208930,16 +209125,14 @@
                             ]
                           }
                         },
-                        "shouldPrompt": { "type": "boolean" },
-                        "guestSessionId": { "type": ["string", "null"] }
+                        "shouldPrompt": { "type": "boolean" }
                       },
                       "required": [
                         "status",
                         "currentStep",
                         "completedSteps",
                         "skippedSteps",
-                        "shouldPrompt",
-                        "guestSessionId"
+                        "shouldPrompt"
                       ],
                       "additionalProperties": false
                     },
@@ -209040,8 +209233,7 @@
                     "currentStep": null,
                     "completedSteps": [],
                     "skippedSteps": [],
-                    "shouldPrompt": false,
-                    "guestSessionId": null
+                    "shouldPrompt": false
                   },
                   "nextStep": null
                 }
@@ -209570,16 +209762,14 @@
                                 ]
                               }
                             },
-                            "shouldPrompt": { "type": "boolean" },
-                            "guestSessionId": { "type": ["string", "null"] }
+                            "shouldPrompt": { "type": "boolean" }
                           },
                           "required": [
                             "status",
                             "currentStep",
                             "completedSteps",
                             "skippedSteps",
-                            "shouldPrompt",
-                            "guestSessionId"
+                            "shouldPrompt"
                           ],
                           "additionalProperties": false
                         },
@@ -209727,8 +209917,7 @@
                       "currentStep": null,
                       "completedSteps": [],
                       "skippedSteps": [],
-                      "shouldPrompt": false,
-                      "guestSessionId": null
+                      "shouldPrompt": false
                     },
                     "nextStep": null
                   }
@@ -210486,16 +210675,14 @@
                             ]
                           }
                         },
-                        "shouldPrompt": { "type": "boolean" },
-                        "guestSessionId": { "type": ["string", "null"] }
+                        "shouldPrompt": { "type": "boolean" }
                       },
                       "required": [
                         "status",
                         "currentStep",
                         "completedSteps",
                         "skippedSteps",
-                        "shouldPrompt",
-                        "guestSessionId"
+                        "shouldPrompt"
                       ],
                       "additionalProperties": false
                     },
@@ -210578,8 +210765,7 @@
                     "currentStep": null,
                     "completedSteps": [],
                     "skippedSteps": [],
-                    "shouldPrompt": false,
-                    "guestSessionId": null
+                    "shouldPrompt": false
                   },
                   "redirectTo": "/"
                 }
@@ -211108,16 +211294,14 @@
                                 ]
                               }
                             },
-                            "shouldPrompt": { "type": "boolean" },
-                            "guestSessionId": { "type": ["string", "null"] }
+                            "shouldPrompt": { "type": "boolean" }
                           },
                           "required": [
                             "status",
                             "currentStep",
                             "completedSteps",
                             "skippedSteps",
-                            "shouldPrompt",
-                            "guestSessionId"
+                            "shouldPrompt"
                           ],
                           "additionalProperties": false
                         },
@@ -211247,8 +211431,7 @@
                       "currentStep": null,
                       "completedSteps": [],
                       "skippedSteps": [],
-                      "shouldPrompt": false,
-                      "guestSessionId": null
+                      "shouldPrompt": false
                     },
                     "redirectTo": "/"
                   }
@@ -211990,16 +212173,14 @@
                             ]
                           }
                         },
-                        "shouldPrompt": { "type": "boolean" },
-                        "guestSessionId": { "type": ["string", "null"] }
+                        "shouldPrompt": { "type": "boolean" }
                       },
                       "required": [
                         "status",
                         "currentStep",
                         "completedSteps",
                         "skippedSteps",
-                        "shouldPrompt",
-                        "guestSessionId"
+                        "shouldPrompt"
                       ],
                       "additionalProperties": false
                     },
@@ -212082,8 +212263,7 @@
                     "currentStep": null,
                     "completedSteps": [],
                     "skippedSteps": [],
-                    "shouldPrompt": false,
-                    "guestSessionId": null
+                    "shouldPrompt": false
                   },
                   "redirectTo": "/"
                 }
@@ -212612,16 +212792,14 @@
                                 ]
                               }
                             },
-                            "shouldPrompt": { "type": "boolean" },
-                            "guestSessionId": { "type": ["string", "null"] }
+                            "shouldPrompt": { "type": "boolean" }
                           },
                           "required": [
                             "status",
                             "currentStep",
                             "completedSteps",
                             "skippedSteps",
-                            "shouldPrompt",
-                            "guestSessionId"
+                            "shouldPrompt"
                           ],
                           "additionalProperties": false
                         },
@@ -212751,8 +212929,7 @@
                       "currentStep": null,
                       "completedSteps": [],
                       "skippedSteps": [],
-                      "shouldPrompt": false,
-                      "guestSessionId": null
+                      "shouldPrompt": false
                     },
                     "redirectTo": "/"
                   }
@@ -300941,8 +301118,7 @@
                     "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
                   },
                   "password": { "type": "string", "minLength": 10, "maxLength": 72 },
-                  "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
-                  "guestSessionId": { "type": "string" }
+                  "displayName": { "type": "string", "minLength": 1, "maxLength": 80 }
                 },
                 "required": ["email", "password", "displayName"],
                 "additionalProperties": false
@@ -301421,8 +301597,7 @@
                     "format": "email",
                     "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
                   },
-                  "password": { "type": "string", "minLength": 1, "maxLength": 1024 },
-                  "guestSessionId": { "type": "string" }
+                  "password": { "type": "string", "minLength": 1, "maxLength": 1024 }
                 },
                 "required": ["email", "password"],
                 "additionalProperties": false
@@ -325641,6 +325816,36 @@
       "httpStatuses": [404],
       "meaning": "No consecutive window is available for this duration.",
       "recovery": "refresh"
+    },
+    "AUTH_REQUIRED": {
+      "httpStatuses": [401],
+      "meaning": "Sign in with a live session or authenticate a permitted device.",
+      "recovery": "authenticate"
+    },
+    "ADMIN_MODE_OFF": {
+      "httpStatuses": [403],
+      "meaning": "Enable administrator mode in your own settings before using administration.",
+      "recovery": "permissions"
+    },
+    "ONBOARDING_CONFLICT": {
+      "httpStatuses": [409],
+      "meaning": "The questionnaire changed. Reload before saving.",
+      "recovery": "refresh"
+    },
+    "ONBOARDING_FINISHED": {
+      "httpStatuses": [409],
+      "meaning": "Onboarding is complete or skipped; use account settings for changes.",
+      "recovery": "correct"
+    },
+    "PREFERENCES_REQUIRED": {
+      "httpStatuses": [409],
+      "meaning": "Create account preferences before changing administrator mode.",
+      "recovery": "correct"
+    },
+    "ENERGY_SETTINGS_INCOMPLETE": {
+      "httpStatuses": [503],
+      "meaning": "Provide the fixed contract energy price before final pricing.",
+      "recovery": "configure"
     }
   }
 }

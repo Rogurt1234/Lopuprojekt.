@@ -25,6 +25,20 @@ export const adminUserSchema = o({
   deviceCount: count,
 });
 export const adminAuditSchema = o({
+  before: z
+    .record(
+      z.string(),
+      z.union([z.string(), z.number(), z.boolean(), z.null(), z.array(z.string())]),
+    )
+    .nullable()
+    .default(null),
+  after: z
+    .record(
+      z.string(),
+      z.union([z.string(), z.number(), z.boolean(), z.null(), z.array(z.string())]),
+    )
+    .nullable()
+    .default(null),
   id: resourceId,
   actorId: resourceId.nullable(),
   method: z.string(),

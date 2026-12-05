@@ -5533,7 +5533,13 @@ export interface components {
           | 'UPSTREAM_UNAVAILABLE'
           | 'VALIDATION_ERROR'
           | 'VERSION_CONFLICT'
-          | 'WINDOW_UNAVAILABLE';
+          | 'WINDOW_UNAVAILABLE'
+          | 'AUTH_REQUIRED'
+          | 'ADMIN_MODE_OFF'
+          | 'ONBOARDING_CONFLICT'
+          | 'ONBOARDING_FINISHED'
+          | 'PREFERENCES_REQUIRED'
+          | 'ENERGY_SETTINGS_INCOMPLETE';
         details?: {
           code: string;
           path: string;
@@ -6949,10 +6955,14 @@ export interface operations {
         action?: string;
         actorId?: string;
         cursor?: string;
+        from?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
         lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         /** @example 50 */
         limit: number;
+        targetId?: string;
+        targetType?: string;
+        to?: string;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -7011,6 +7021,14 @@ export interface operations {
             items: {
               action: string;
               actorId: string | null;
+              /** @default null */
+              after: {
+                [key: string]: string | number | boolean | null | string[];
+              } | null;
+              /** @default null */
+              before: {
+                [key: string]: string | number | boolean | null | string[];
+              } | null;
               /** Format: date-time */
               createdAt: string;
               errorCode: string | null;
@@ -7032,6 +7050,14 @@ export interface operations {
               items: {
                 action: string;
                 actorId: string | null;
+                /** @default null */
+                after: {
+                  [key: string]: string | number | boolean | null | string[];
+                } | null;
+                /** @default null */
+                before: {
+                  [key: string]: string | number | boolean | null | string[];
+                } | null;
                 createdAt: string & (unknown & unknown);
                 errorCode: string | null;
                 finishedAt: (string & (unknown & unknown)) | null;
@@ -24217,6 +24243,7 @@ export interface operations {
                 | 'network-operator'
                 | 'network-package'
                 | 'energy-contract'
+                | 'fixed-price'
                 | 'consumption'
                 | 'stocks'
                 | 'markets'
@@ -24252,6 +24279,7 @@ export interface operations {
                   | 'network-operator'
                   | 'network-package'
                   | 'energy-contract'
+                  | 'fixed-price'
                   | 'consumption'
                   | 'stocks'
                   | 'markets'
@@ -27357,7 +27385,6 @@ export interface operations {
         'application/json': {
           /** Format: email */
           email: string;
-          guestSessionId?: string;
           password: string;
         };
       };
@@ -28083,7 +28110,6 @@ export interface operations {
           displayName: string;
           /** Format: email */
           email: string;
-          guestSessionId?: string;
           password: string;
         };
       };
@@ -121914,7 +121940,6 @@ export interface operations {
                   | 'display'
                 )
               | null;
-            guestSessionId: string | null;
             shouldPrompt: boolean;
             skippedSteps: (
               | 'location'
@@ -121956,7 +121981,6 @@ export interface operations {
                     | 'display'
                   )
                 | null;
-              guestSessionId: string | null;
               shouldPrompt: boolean;
               skippedSteps: (
                 | 'location'
@@ -122289,6 +122313,7 @@ export interface operations {
           | 'network-operator'
           | 'network-package'
           | 'energy-contract'
+          | 'fixed-price'
           | 'consumption'
           | 'stocks'
           | 'markets'
@@ -122369,6 +122394,7 @@ export interface operations {
                   | 'network-operator'
                   | 'network-package'
                   | 'energy-contract'
+                  | 'fixed-price'
                   | 'consumption'
                   | 'stocks'
                   | 'markets'
@@ -122411,6 +122437,7 @@ export interface operations {
                 | 'network-operator'
                 | 'network-package'
                 | 'energy-contract'
+                | 'fixed-price'
                 | 'consumption'
                 | 'stocks'
                 | 'markets'
@@ -122479,6 +122506,7 @@ export interface operations {
                     | 'network-operator'
                     | 'network-package'
                     | 'energy-contract'
+                    | 'fixed-price'
                     | 'consumption'
                     | 'stocks'
                     | 'markets'
@@ -122521,6 +122549,7 @@ export interface operations {
                   | 'network-operator'
                   | 'network-package'
                   | 'energy-contract'
+                  | 'fixed-price'
                   | 'consumption'
                   | 'stocks'
                   | 'markets'
@@ -122745,7 +122774,6 @@ export interface operations {
                     | 'display'
                   )
                 | null;
-              guestSessionId: string | null;
               shouldPrompt: boolean;
               skippedSteps: (
                 | 'location'
@@ -122945,7 +122973,6 @@ export interface operations {
                       | 'display'
                     )
                   | null;
-                guestSessionId: string | null;
                 shouldPrompt: boolean;
                 skippedSteps: (
                   | 'location'
@@ -124749,6 +124776,7 @@ export interface operations {
                   | 'network-operator'
                   | 'network-package'
                   | 'energy-contract'
+                  | 'fixed-price'
                   | 'consumption'
                   | 'stocks'
                   | 'markets'
@@ -124791,6 +124819,7 @@ export interface operations {
                 | 'network-operator'
                 | 'network-package'
                 | 'energy-contract'
+                | 'fixed-price'
                 | 'consumption'
                 | 'stocks'
                 | 'markets'
@@ -124859,6 +124888,7 @@ export interface operations {
                     | 'network-operator'
                     | 'network-package'
                     | 'energy-contract'
+                    | 'fixed-price'
                     | 'consumption'
                     | 'stocks'
                     | 'markets'
@@ -124901,6 +124931,7 @@ export interface operations {
                   | 'network-operator'
                   | 'network-package'
                   | 'energy-contract'
+                  | 'fixed-price'
                   | 'consumption'
                   | 'stocks'
                   | 'markets'
@@ -125125,7 +125156,6 @@ export interface operations {
                     | 'display'
                   )
                 | null;
-              guestSessionId: string | null;
               shouldPrompt: boolean;
               skippedSteps: (
                 | 'location'
@@ -125325,7 +125355,6 @@ export interface operations {
                       | 'display'
                     )
                   | null;
-                guestSessionId: string | null;
                 shouldPrompt: boolean;
                 skippedSteps: (
                   | 'location'
@@ -125761,7 +125790,6 @@ export interface operations {
                     | 'display'
                   )
                 | null;
-              guestSessionId: string | null;
               shouldPrompt: boolean;
               skippedSteps: (
                 | 'location'
@@ -125972,7 +126000,6 @@ export interface operations {
                       | 'display'
                     )
                   | null;
-                guestSessionId: string | null;
                 shouldPrompt: boolean;
                 skippedSteps: (
                   | 'location'

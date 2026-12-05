@@ -33,6 +33,53 @@ export function startTimer(name: string, labels: Record<string, string>) {
   const started = performance.now();
   return () => observe(name, labels, (performance.now() - started) / 1000);
 }
+export function endpointLatencyStatistics() {
+  const grouped = new Map<
+    string,
+    { endpoint: string; method: string; requests: number; errors: number; counts: number[] }
+  >();
+  for (const [key, histogram] of histograms) {
+    if (!key.startsWith('hommik_http_request_duration_seconds{')) continue;
+    const endpoint = /route="([^"]*)"/.exec(key)?.[1] ?? 'unmatched';
+    const method = /method="([^"]*)"/.exec(key)?.[1] ?? 'GET';
+    const status = Number(/status="(\d+)"/.exec(key)?.[1]);
+    const name = method + ':' + endpoint;
+    const row = grouped.get(name) ?? {
+      endpoint,
+      method,
+      requests: 0,
+      errors: 0,
+      counts: buckets.map(() => 0),
+    };
+    row.requests += histogram.count;
+    if (status >= 400) row.errors += histogram.count;
+    histogram.buckets.forEach((n, i) => {
+      row.counts[i]! += n;
+    });
+    grouped.set(name, row);
+  }
+  return [...grouped.values()]
+    .map(({ counts, ...row }) => {
+      const quantile = (fraction: number) => {
+        const target = row.requests * fraction;
+        const i = counts.findIndex((value) => value >= target);
+        if (i < 0) return buckets.at(-1)! * 1000;
+        const previous = i ? counts[i - 1]! : 0,
+          low = i ? buckets[i - 1]! : 0;
+        return (
+          1000 *
+          (low + ((buckets[i]! - low) * (target - previous)) / Math.max(1, counts[i]! - previous))
+        );
+      };
+      return {
+        ...row,
+        errorRate: row.requests ? row.errors / row.requests : 0,
+        p50Ms: quantile(0.5),
+        p95Ms: quantile(0.95),
+      };
+    })
+    .sort((a, b) => b.p95Ms - a.p95Ms);
+}
 export function renderMetrics(gauges: { sseClients: number; connectedDevices: number }) {
   const lines = [
     '# HELP hommik_http_requests_total Completed HTTP requests',

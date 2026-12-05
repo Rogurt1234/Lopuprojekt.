@@ -2,6 +2,33 @@
 
 ## Active task: finalisation, Parts 1–3
 
+Account increment qualification: identical 15 focused tests/three files pass on
+SQLite and PostgreSQL. Safe PG generation leaves SQLite client aliases unchanged;
+both migration sets apply. Final TypeScript and regenerated OpenAPI/SDK pass
+(351 JSON operations/hooks plus SSE; schema SHA
+`4a13faf75f61b8f94ffa8dc0b58349b1116e224407cfc0f9f8d318d090f7238c`).
+Generic admin attempts now retain safe before/after state and target/time filters;
+bootstrap/mode changes remain transaction-audited. Part1 is not complete: finish
+two-language removal, optional consent-aware address lookup and the required full
+test/audit gates before proceeding to Part2. Official In-AKS production geocoder
+was probed successfully on a public office address and its April2026 free/open-data
+terms verified; no user address was submitted or stored.
+
+Account authority/questionnaire storage increment is implemented against the
+verified/reset real DB. API37 new handlers provide the static intro, stored-admin
+mode toggle, per-answer revision/branch/resume questionnaire, optional owner loan,
+aggregate module counters and five admin statistics endpoints. Verified allowlist
+bootstrap and mode changes are audited; the global session/device gate precedes
+data validation. Guest creation/merge/cookie reads are removed from serving code.
+SQLite migrations and schema-hashed client pass; TypeScript passes. Fifteen
+focused tests in three files pass (including an anonymous request for every
+declared non-public operation, private reset, device scope, simultaneous answer
+saves, unknown fixed-price honesty and HLL union). The first recursive audit JSON
+schema was incompatible with the existing schema transformer; replaced with
+explicit flat safe-state snapshots and reran successfully. Full suite/audit are
+still pending the remaining Part1 language removal and optional address lookup.
+No frontend source changed; the real API remains paused during these changes.
+
 API37 account/questionnaire/statistics contract preparation passes its isolated
 fixture/OpenAPI test. Thirteen new operations have complete strict native and
 canonical examples; generated OpenAPI has 352 operations including SSE and the

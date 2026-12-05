@@ -1,0 +1,7 @@
+src/services/activity-sketch.ts(57,61): error TS2322: Type 'Uint8Array<ArrayBufferLike>' is not assignable to type 'Uint8Array<ArrayBuffer>'.
+  Type 'ArrayBufferLike' is not assignable to type 'ArrayBuffer'.
+    Type 'SharedArrayBuffer' is not assignable to type 'ArrayBuffer'.
+      Types of property '[Symbol.toStringTag]' are incompatible.
+        Type '"SharedArrayBuffer"' is not assignable to type '"ArrayBuffer"'.
+src/services/onboarding.ts(61,3): error TS2322: Type 'string' is not assignable to type '"skipped" | "pending" | "completed" | "in_progress"'.
+tests/finalisation-contract.test.ts(32,47): error TS2339: Property 'security' does not exist on type '{}'.

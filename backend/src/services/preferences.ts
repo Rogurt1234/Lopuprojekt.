@@ -93,6 +93,7 @@ export async function defaultPreferences(): Promise<PreferencesDocument> {
 export async function normalizePreferences(
   base: PreferencesDocument,
   patch: Record<string, unknown>,
+  allowIncompleteEnergy = false,
 ): Promise<PreferencesDocument> {
   const converted = { ...patch };
   if (typeof patch.digestEmailEnabled === 'boolean')
@@ -146,6 +147,8 @@ export async function normalizePreferences(
   if (converted.energy)
     await validateEnergy(
       energySettingsSchema.parse((({ paysForElectricity: _, ...e }) => e)(merged.energy)),
+      new Date(),
+      allowIncompleteEnergy,
     );
   merged.city = city;
   merged.sources = merged.news.sources;

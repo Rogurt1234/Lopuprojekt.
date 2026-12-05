@@ -32,8 +32,15 @@ export function validExpiry(value: string, maxMilliseconds: number) {
 export async function requireCurrentAdmin(tx: Prisma.TransactionClient, actorId: string) {
   const actor = await tx.user.findUnique({
     where: { id: actorId },
-    select: { role: true, emailVerified: true, disabledAt: true },
+    select: {
+      role: true,
+      emailVerified: true,
+      disabledAt: true,
+      preferences: { select: { adminModeEnabled: true } },
+    },
   });
   if (!actor || actor.role !== 'admin' || !actor.emailVerified || actor.disabledAt)
     throw new AppError(403, 'FORBIDDEN', 'An enabled verified administrator is required.');
+  if (actor.preferences?.adminModeEnabled === false)
+    throw new AppError(403, 'ADMIN_MODE_OFF', 'Administrator mode is disabled.');
 }

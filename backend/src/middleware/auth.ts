@@ -5,6 +5,7 @@ import { config } from '../config.js';
 import { AppError } from '../lib/errors.js';
 import { databaseWrite } from '../db/write.js';
 import { lockAccountAdministration } from '../db/administration-lock.js';
+import { recordActiveUser } from '../services/activity-sketch.js';
 
 declare global {
   namespace Express {
@@ -12,6 +13,7 @@ declare global {
       user?: { id: string; email: string; displayName: string };
       sessionId?: string;
       role?: string;
+      adminModeOff?: boolean;
     }
   }
 }
@@ -38,7 +40,8 @@ export const authenticate: RequestHandler = async (req, res, next) => {
             role: true,
             emailVerified: true,
             disabledAt: true,
-            preferences: { select: { language: true, document: true } },
+            createdAt: true,
+            preferences: { select: { language: true, document: true, adminModeEnabled: true } },
           },
         },
       },
@@ -53,16 +56,23 @@ export const authenticate: RequestHandler = async (req, res, next) => {
         email: session.user.email,
         displayName: session.user.displayName,
       };
+      req.adminModeOff =
+        session.user.role === 'admin' &&
+        session.user.emailVerified &&
+        session.user.preferences?.adminModeEnabled === false;
       req.role =
-        session.user.role === 'admin' && !session.user.emailVerified ? 'user' : session.user.role;
+        session.user.role === 'admin' && (!session.user.emailVerified || req.adminModeOff)
+          ? 'user'
+          : session.user.role;
       req.sessionId = session.id;
+      recordActiveUser(session.user.id, session.user.createdAt);
       res.locals.language = session.user.preferences?.language;
     }
   }
   next();
 };
 export const requireUser: RequestHandler = (req, _res, next) => {
-  if (!req.user) throw new AppError(401, 'UNAUTHORIZED', 'Please sign in.');
+  if (!req.user) throw new AppError(401, 'AUTH_REQUIRED', 'Please sign in.');
   next();
 };
 export async function startSession(
@@ -103,10 +113,7 @@ export const protectOrigin: RequestHandler = (req, _res, next) => {
     return next();
   if (!['GET', 'HEAD', 'OPTIONS'].includes(req.method)) {
     const origin = req.get('origin');
-    const cookieMutation = Boolean(
-      (req.cookies as Record<string, unknown> | undefined)?.[COOKIE] ||
-        (req.cookies as Record<string, unknown> | undefined)?.hommik_guest,
-    );
+    const cookieMutation = Boolean((req.cookies as Record<string, unknown> | undefined)?.[COOKIE]);
     if (cookieMutation && !req.get('authorization')?.startsWith('Bearer ') && !origin)
       throw new AppError(
         403,

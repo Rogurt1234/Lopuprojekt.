@@ -1230,6 +1230,36 @@
       "httpStatuses": [404],
       "meaning": "No consecutive window is available for this duration.",
       "recovery": "refresh"
+    },
+    "AUTH_REQUIRED": {
+      "httpStatuses": [401],
+      "meaning": "Sign in with a live session or authenticate a permitted device.",
+      "recovery": "authenticate"
+    },
+    "ADMIN_MODE_OFF": {
+      "httpStatuses": [403],
+      "meaning": "Enable administrator mode in your own settings before using administration.",
+      "recovery": "permissions"
+    },
+    "ONBOARDING_CONFLICT": {
+      "httpStatuses": [409],
+      "meaning": "The questionnaire changed. Reload before saving.",
+      "recovery": "refresh"
+    },
+    "ONBOARDING_FINISHED": {
+      "httpStatuses": [409],
+      "meaning": "Onboarding is complete or skipped; use account settings for changes.",
+      "recovery": "correct"
+    },
+    "PREFERENCES_REQUIRED": {
+      "httpStatuses": [409],
+      "meaning": "Create account preferences before changing administrator mode.",
+      "recovery": "correct"
+    },
+    "ENERGY_SETTINGS_INCOMPLETE": {
+      "httpStatuses": [503],
+      "meaning": "Provide the fixed contract energy price before final pricing.",
+      "recovery": "configure"
     }
   }
 }

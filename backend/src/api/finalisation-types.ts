@@ -33,6 +33,7 @@ export const questionIds = [
   'network-operator',
   'network-package',
   'energy-contract',
+  'fixed-price',
   'consumption',
   'stocks',
   'markets',

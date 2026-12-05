@@ -24,6 +24,7 @@ const personal = new Set([
   'AnalyticsCounter',
   'ExperimentLedger',
   'ExperimentCounter',
+  'DailyActivitySketch',
   'AdminAudit',
   'AdminJobRequest',
   'AdminBroadcast',

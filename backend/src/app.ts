@@ -5,6 +5,11 @@ import cors from 'cors';
 import helmet from 'helmet';
 import cookieParser from 'cookie-parser';
 import { config } from './config.js';
+import { publicDataPath } from './api/access-policy.js';
+import { finalisationRouter } from './routes/finalisation.js';
+import { compileEndpointMatcher } from './api/endpoint-matcher.js';
+const endpointForPath = compileEndpointMatcher(endpoints);
+import { AppError } from './lib/errors.js';
 import { authenticate, protectOrigin, requireUser } from './middleware/auth.js';
 import { imagesRouter } from './routes/images.js';
 import { clientErrorsRouter } from './routes/client-errors.js';
@@ -117,6 +122,8 @@ export function createApp() {
   });
   app.use((req, res, next) => {
     const requestId = randomUUID();
+    const endpoint = endpointForPath(req.method, req.path.replace(/^\/api\/v1/, ''));
+    if (endpoint) res.locals.routeName = endpoint.method.toUpperCase() + ' ' + endpoint.path;
     res.set('X-Request-ID', requestId);
     const start = Date.now();
     res.once('finish', () => {
@@ -254,6 +261,11 @@ export function createApp() {
     },
     boundedAuthentication(authenticate),
     boundedAuthentication(authenticateDevice),
+    (req, _res, next) => {
+      if (!req.user && !req.device && !publicDataPath(req.path))
+        throw new AppError(401, 'AUTH_REQUIRED', 'Please sign in.');
+      next();
+    },
     presentationContext,
     (req, _res, next) => {
       const context = requestContext.getStore();
@@ -321,6 +333,7 @@ export function createApp() {
     contractMiddleware,
     featureGates,
   );
+  app.use('/api/v1', finalisationRouter);
   app.use('/api/v1', adminRouter);
   app.use('/api/v1', imagesRouter);
   app.use('/api/v1', clientErrorsRouter);

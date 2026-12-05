@@ -95,5 +95,4 @@ export const onboardingStateSchema = o({
   completedSteps: z.array(stepSchema),
   skippedSteps: z.array(stepSchema),
   shouldPrompt: z.boolean(),
-  guestSessionId: z.string().nullable(),
 });

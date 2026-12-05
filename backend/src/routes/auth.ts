@@ -1,5 +1,8 @@
 import { Router } from 'express';
 import bcrypt from 'bcryptjs';
+import { randomBytes } from 'node:crypto';
+import { lockAccountAdministration } from '../db/administration-lock.js';
+import { grantBootstrapAdmin } from '../services/admin/bootstrap.js';
 import { z } from 'zod';
 import { db } from '../db/client.js';
 import { databaseWrite } from '../db/write.js';
@@ -14,12 +17,7 @@ import {
   issueAccountToken,
   tokenHash,
 } from '../services/account-security.js';
-import { mergeGuest } from '../services/onboarding.js';
-const invalidHash = bcrypt.hashSync('hommik-dummy-password-compare', 12),
-  guest = z
-    .string()
-    .regex(/^[a-f0-9]{64}$/)
-    .optional();
+const invalidHash = bcrypt.hashSync(randomBytes(32).toString('hex'), 12);
 export const authRouter = Router({ caseSensitive: true });
 authRouter.post('/register', async (req, res) => {
   const input = z
@@ -27,21 +25,11 @@ authRouter.post('/register', async (req, res) => {
       email: emailSchema,
       password: strongPassword,
       displayName: z.string().trim().min(1).max(80),
-      guestSessionId: guest,
     })
     .strict()
     .parse(req.body);
   if (await db.user.findUnique({ where: { email: input.email } }))
     throw new AppError(409, 'EMAIL_IN_USE', 'This email is already registered.');
-  if (input.guestSessionId) {
-    const g = await db.guestSession.findUnique({ where: { id: tokenHash(input.guestSessionId) } });
-    if (!g || g.consumedAt || +g.expiresAt <= Date.now())
-      throw new AppError(
-        400,
-        'GUEST_SESSION_INVALID',
-        'Guest session expired or was already merged.',
-      );
-  }
   const passwordHash = await bcrypt.hash(input.password, 12),
     row = await databaseWrite(() =>
       db.user.create({
@@ -54,7 +42,6 @@ authRouter.post('/register', async (req, res) => {
       }),
     );
   await persistPreferences(row.id, await defaultPreferences());
-  await mergeGuest(row.id, input.guestSessionId, true, res);
   const user = await accountUser(row.id);
   if (req.user) closeUserStreams(req.user.id);
   await startSession(row.id, res, req.sessionId, true);
@@ -66,14 +53,13 @@ authRouter.post('/register', async (req, res) => {
 });
 authRouter.post('/login', async (req, res) => {
   const input = z
-      .object({ email: emailSchema, password: z.string().min(1).max(1024), guestSessionId: guest })
+      .object({ email: emailSchema, password: z.string().min(1).max(1024) })
       .strict()
       .parse(req.body),
     row = await db.user.findUnique({ where: { email: input.email } }),
     valid = await bcrypt.compare(input.password, row?.passwordHash ?? invalidHash);
   if (!row || !valid || row.disabledAt)
     throw new AppError(401, 'INVALID_CREDENTIALS', 'Email or password is incorrect.');
-  await mergeGuest(row.id, input.guestSessionId, false, res);
   if (req.user) closeUserStreams(req.user.id);
   await startSession(row.id, res, req.sessionId);
   res.json({ user: await accountUser(row.id), redirectTo: '/' });
@@ -98,11 +84,13 @@ authRouter.post('/verify-email', async (req, res) => {
     .parse(req.body);
   const userId = await databaseWrite(() =>
     db.$transaction(async (tx) => {
+      await lockAccountAdministration(tx);
       const row = await tx.accountToken.findUnique({ where: { id: tokenHash(token) } });
       if (!row || row.kind !== 'verify' || +row.expiresAt <= Date.now())
         throw new AppError(400, 'TOKEN_INVALID', 'Verification link is invalid or expired.');
       await tx.accountToken.delete({ where: { id: row.id } });
       await tx.user.update({ where: { id: row.userId }, data: { emailVerified: true } });
+      await grantBootstrapAdmin(tx, row.userId);
       return row.userId;
     }),
   );

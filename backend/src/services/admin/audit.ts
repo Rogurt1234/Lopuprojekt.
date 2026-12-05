@@ -1,4 +1,5 @@
-import type { AdminAudit, Prisma } from '@prisma/client';
+import { Prisma, type AdminAudit } from '@prisma/client';
+import type { AdminSnapshot } from './snapshots.js';
 import { z } from 'zod';
 import { db } from '../../db/client.js';
 import { databaseWrite } from '../../db/write.js';
@@ -8,6 +9,8 @@ import { adminAuditSchema } from '../../api/admin-types.js';
 export const auditDto = (row: AdminAudit) =>
   adminAuditSchema.parse({
     id: row.id,
+    before: row.before,
+    after: row.after,
     actorId: row.actorId,
     method: row.method,
     action: row.action,
@@ -39,10 +42,16 @@ const query = z
     limit: z.coerce.number().int().min(1).max(100).default(50),
     actorId: z.string().max(100).optional(),
     action: z.string().max(160).optional(),
+    targetType: z.string().max(80).optional(),
+    targetId: z.string().max(100).optional(),
+    from: z.iso.datetime({ offset: true }).optional(),
+    to: z.iso.datetime({ offset: true }).optional(),
   })
   .strict();
 export async function adminAuditLog(input: unknown) {
   const parsed = query.parse(input);
+  if (parsed.from && parsed.to && Date.parse(parsed.from) > Date.parse(parsed.to))
+    throw new AppError(400, 'INVALID_PERIOD', 'from must precede to.');
   const cursor = parsed.cursor
     ? await db.adminAudit.findUnique({ where: { id: parsed.cursor } })
     : null;
@@ -51,6 +60,16 @@ export async function adminAuditLog(input: unknown) {
     where: {
       ...(parsed.actorId ? { actorId: parsed.actorId } : {}),
       ...(parsed.action ? { action: parsed.action } : {}),
+      ...(parsed.targetType ? { targetType: parsed.targetType } : {}),
+      ...(parsed.targetId ? { targetId: parsed.targetId } : {}),
+      ...(parsed.from || parsed.to
+        ? {
+            createdAt: {
+              ...(parsed.from ? { gte: new Date(parsed.from) } : {}),
+              ...(parsed.to ? { lte: new Date(parsed.to) } : {}),
+            },
+          }
+        : {}),
       ...(cursor
         ? {
             OR: [
@@ -71,11 +90,21 @@ export async function adminAuditLog(input: unknown) {
   };
 }
 
-export async function finalizeAdminAudit(id: string, status: number, errorCode: string | null) {
+export async function finalizeAdminAudit(
+  id: string,
+  status: number,
+  errorCode: string | null,
+  after: AdminSnapshot | null = null,
+) {
   await databaseWrite(() =>
     db.adminAudit.updateMany({
       where: { id },
-      data: { status, errorCode, finishedAt: new Date() },
+      data: {
+        status,
+        errorCode,
+        finishedAt: new Date(),
+        after: status < 400 && after ? after : Prisma.DbNull,
+      },
     }),
   );
 }

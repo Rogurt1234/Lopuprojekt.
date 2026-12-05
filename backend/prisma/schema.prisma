@@ -100,6 +100,8 @@ model FetchFailure {
 }
 
 model User {
+  questionnaire Questionnaire?
+  loan LoanSettings?
   id           String   @id @default(cuid())
   email        String   @unique
   passwordHash String
@@ -690,6 +692,7 @@ model Session {
 }
 
 model Preferences {
+  adminModeEnabled Boolean @default(true)
   userId    String @id
   cityId    String @default("tallinn")
   sources   Json
@@ -1270,6 +1273,8 @@ model AdministrationLock {
 }
 
 model AdminAudit {
+  before Json?
+  after Json?
   id String @id @default(cuid())
   actorId String?
   actor User? @relation(fields:[actorId],references:[id],onDelete:SetNull)
@@ -1567,6 +1572,30 @@ model ApiCache {
   fetchedAt DateTime
   expiresAt DateTime
   origin String @default("real")
+}
+
+model Questionnaire {
+  userId String @id
+  revision Int @default(0)
+  answers Json @default("{}")
+  startedAt DateTime?
+  completedAt DateTime?
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  @@index([startedAt])
+}
+
+model LoanSettings {
+  userId String @id
+  value Json
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+}
+
+model DailyActivitySketch {
+  day String
+  signupWeek String
+  registers Bytes
+  @@id([day,signupWeek])
+  @@index([day])
 }
 
 model FeedFetch {

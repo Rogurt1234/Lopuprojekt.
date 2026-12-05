@@ -1,4 +1,109 @@
-# Hommik API contract v32
+# Hommik API contract v33
+
+## Unified search results (specified before implementation)
+
+`GET /api/v1/search?q=&from=&to=&source=&limit=20&language=&resultCursor=`
+retains all existing native fields and the four existing groups. It adds `source`
+and `results` below. Limit remains1–100; language is the existing et/en/ru content
+language. Canonical lang/tz and Accept-Language select the interface locale.
+Search requires no login; household results require a current user session.
+Responses are private/no-store. No search request executes a command.
+
+Exact schemas are backend/src/api/search-result-types.ts; exact native/canonical,
+empty and result-variant fixtures are backend/src/mocks/data/v33-search.json.
+All target and result objects are strict. Existing Article/group DTOs are unchanged.
+
+```ts
+type SearchResultBase = {
+  id: string;
+  title: string;
+  description: string | null;
+  capability: string | null;
+  requiresLogin: boolean;
+};
+type SearchResult = SearchResultBase &
+  (
+    | {
+        type: "article";
+        target: { kind: "article"; articleId: string; url: string };
+      }
+    | { type: "stock"; target: { kind: "stock"; symbol: string } }
+    | { type: "country"; target: { kind: "country"; iso2: string } }
+    | { type: "stop"; target: { kind: "stop"; stopId: string } }
+    | { type: "page"; target: { kind: "page"; pageId: string } }
+    | {
+        type: "setting";
+        target: {
+          kind: "setting";
+          sectionId: string;
+          fieldPath: string | null;
+        };
+      }
+    | {
+        type: "command";
+        target: {
+          kind: "command";
+          command: "device.night-schedule";
+          enabled: boolean;
+          requiresDeviceSelection: true;
+          requiresConfirmation: true;
+        };
+      }
+    | {
+        type: "household";
+        target: {
+          kind: "household";
+          householdId: string;
+          resource: "list" | "item" | "note" | "reminder";
+          id: string;
+          listId: string | null;
+        };
+      }
+  );
+type UnifiedSearch = {
+  items: SearchResult[];
+  nextCursor: string | null;
+  locale: "et" | "en" | "ru" | "lv" | "lt" | "fi";
+  selection: {
+    kind: "current-view";
+    size: number;
+    perTypeLimit: 100;
+    householdScanLimit: 500;
+  };
+  privateScope: { available: boolean; reason: "AUTH_REQUIRED" | null };
+};
+// Added fields on the existing Search response:
+type SearchAdditions = {
+  results: UnifiedSearch;
+  source: { id: "hommik:search"; type: "derived" | "mock"; observedAt: string };
+};
+```
+
+Use results.items for a new global-search UI. Pass results.nextCursor as
+resultCursor, with unchanged filters/locale/authentication. Signed tokens expire
+after ten real-clock minutes or the ranked selection/current memberships change
+(400 INVALID_CURSOR). Limit may change. Canonical cursor/pageSize continue to
+page the legacy top-level article items and are independent of resultCursor.
+The unified selection contains at most100 best matches per result type; household
+matching scans the500 most recently changed records of each supported resource
+kind in currently joined, real-origin households. It is not an exhaustive
+full-text archive. A first-page refresh includes new matches. Private content is
+never put into the shared public-catalogue cache, and access is rechecked after
+the read. Household descriptions omit tracking codes, calendar data and secrets.
+
+Static page/setting/command labels and search terms cover all six locales.
+Setting hits come from the actual settings metadata, including field paths,
+capability dependencies and section help. Publisher/company/stop/user-authored
+text retains its original language; country names use the selected UI locale.
+News from/source/date/content-language filters retain their existing meaning.
+Pages use logical page ids; their frontend route mapping is in FRONTEND-TODO.md.
+The two night-schedule intents only suggest enabling/disabling the existing
+display schedule. They do not force immediate darkness. After device selection
+and confirmation, read/merge/save its existing display-settings DTO, preserving
+all sibling schedule fields and revision/generation fences. Availability still
+comes from /capabilities and the actual operation's authorization.
+
+API33 is specified first; runtime/OpenAPI remain32 until activation.
 
 ## Unified account activity (specified before implementation)
 

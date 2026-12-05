@@ -2,6 +2,8 @@
 
 ## Active task — frontend readiness
 
+Activity implementation is committed dedcbec. Contract33 now specifies additive unified search results with eight typed targets, independent resultCursor pagination, six-locale metadata, current-membership private results and confirmation-only night-schedule intents. Exact native/canonical/empty additions and all eight variant fixtures validate. Runtime/OpenAPI remain32 until implementation. Next implement/test search, then images/i18n/client-errors and Phase4; combined final gates remain pending.
+
 Phase3.2 qualification complete: client build and corrected full formatting now pass too; the first format failure is retained. Save the API32 activity increment next, then contract33 search. Final combined all-state/real/full-suite and clean handoff gates remain pending.
 
 Phase3.2 activity is implemented as API32 after af7e009 contract/fixtures: seven recorded histories, private signed keysets, pre/post access/generation fences, no secret blobs or invented payment/parcel/update history. SQLite124/4 and PostgreSQL124/4 (including113 settings), SDK58/12, complete326-operation/21-event coverage, generated drift/types and backend build pass. Client build/full formatting are finishing. Report backend/FRONTEND_ACTIVITY.md. No full API32 real audit or all-state gate is claimed; run the expanded final gates after the remaining Phase3 support APIs. Next global search contract33; image/i18n/client-errors and Phase4 remain pending.

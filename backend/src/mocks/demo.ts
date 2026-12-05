@@ -9,6 +9,7 @@ import { ZONE } from '../lib/time.js';
 import { assertFixtureDatabase } from '../../scripts/test-environment.mjs';
 import { assertFrontendDemo } from './demo-guard.js';
 import { loadDemoImageFixtures } from './v35-images.js';
+import { loadClientErrorFixtures } from './v36-client-errors.js';
 export async function seedDemo(options: { refresh?: boolean } = {}) {
   if (!config.MOCK_MODE || config.NODE_ENV === 'production')
     throw new Error(
@@ -35,6 +36,7 @@ export async function seedDemo(options: { refresh?: boolean } = {}) {
           'Invalid demo completion marker; data preserved. Run seed:demo explicitly to repair.',
         );
       await loadDemoImageFixtures();
+      await loadClientErrorFixtures();
       return;
     }
   }

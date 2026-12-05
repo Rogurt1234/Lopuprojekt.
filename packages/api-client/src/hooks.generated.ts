@@ -1206,6 +1206,74 @@ export function useGetApiV1AdminClassifiersStatusV2<
   });
 }
 
+export function useGetApiV1AdminClientErrors<Selected = api.GetApiV1AdminClientErrorsResponse>(
+  request: api.GetApiV1AdminClientErrorsRequest | typeof skipToken,
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1AdminClientErrorsResponse, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/admin/client-errors'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey(
+      'getApiV1AdminClientErrors',
+      request === skipToken ? 'disabled' : request,
+    ),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1AdminClientErrors(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: {
+      hommik: true,
+      path: '/api/v1/admin/client-errors',
+      operationId: 'getApiV1AdminClientErrors',
+    },
+  });
+}
+
+export function useGetApiV1AdminClientErrorsV2<Selected = api.GetApiV1AdminClientErrorsV2Response>(
+  request: api.GetApiV1AdminClientErrorsV2Request | typeof skipToken,
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1AdminClientErrorsV2Response, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/admin/client-errors'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey(
+      'getApiV1AdminClientErrorsV2',
+      request === skipToken ? 'disabled' : request,
+    ),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1AdminClientErrorsV2(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: {
+      hommik: true,
+      path: '/api/v1/admin/client-errors',
+      operationId: 'getApiV1AdminClientErrorsV2',
+    },
+  });
+}
+
 export function useGetApiV1AdminCuratedStories<Selected = api.GetApiV1AdminCuratedStoriesResponse>(
   request: api.GetApiV1AdminCuratedStoriesRequest | typeof skipToken,
   options?: Omit<
@@ -14460,6 +14528,56 @@ export function usePostApiV1AuthVerifyEmailV2(
     ...options,
     mutationKey: [client.id, client.getSnapshot(), 'postApiV1AuthVerifyEmailV2'],
     mutationFn: (request) => api.postApiV1AuthVerifyEmailV2(client, request),
+    onSuccess: (...args) => {
+      void cache.invalidateQueries({ queryKey: [client.id] });
+      return options?.onSuccess?.(...args);
+    },
+  });
+}
+
+export function usePostApiV1ClientErrors(
+  options?: Omit<
+    UseMutationOptions<
+      api.PostApiV1ClientErrorsResponse,
+      HommikApiError,
+      api.PostApiV1ClientErrorsRequest
+    >,
+    'mutationFn' | 'mutationKey'
+  >,
+) {
+  const client = useHommikClient(),
+    cache = useQueryClient();
+  return useMutation({
+    retry: false,
+    gcTime: 0,
+    ...options,
+    mutationKey: [client.id, client.getSnapshot(), 'postApiV1ClientErrors'],
+    mutationFn: (request) => api.postApiV1ClientErrors(client, request),
+    onSuccess: (...args) => {
+      void cache.invalidateQueries({ queryKey: [client.id] });
+      return options?.onSuccess?.(...args);
+    },
+  });
+}
+
+export function usePostApiV1ClientErrorsV2(
+  options?: Omit<
+    UseMutationOptions<
+      api.PostApiV1ClientErrorsV2Response,
+      HommikApiError,
+      api.PostApiV1ClientErrorsV2Request
+    >,
+    'mutationFn' | 'mutationKey'
+  >,
+) {
+  const client = useHommikClient(),
+    cache = useQueryClient();
+  return useMutation({
+    retry: false,
+    gcTime: 0,
+    ...options,
+    mutationKey: [client.id, client.getSnapshot(), 'postApiV1ClientErrorsV2'],
+    mutationFn: (request) => api.postApiV1ClientErrorsV2(client, request),
     onSuccess: (...args) => {
       void cache.invalidateQueries({ queryKey: [client.id] });
       return options?.onSuccess?.(...args);

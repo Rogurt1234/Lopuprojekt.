@@ -237,6 +237,12 @@
       "unchangedReason": null
     },
     {
+      "operation": "GET /api/v1/admin/client-errors",
+      "scenarios": ["empty", "stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": ["items"],
+      "unchangedReason": null
+    },
+    {
       "operation": "GET /api/v1/admin/curated-stories",
       "scenarios": ["empty", "stale", "error-upstream", "error-not-configured", "slow"],
       "emptyFields": ["items"],
@@ -1681,6 +1687,12 @@
     },
     {
       "operation": "POST /api/v1/auth/verify-email",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "POST /api/v1/client-errors",
       "scenarios": [],
       "emptyFields": [],
       "unchangedReason": "Mutations retain authentication, validation and actual outcomes."

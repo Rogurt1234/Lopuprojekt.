@@ -99,8 +99,8 @@ it('validates every response/input fixture and portable version19/57 groups', ()
     if (v && typeof v === 'object') {
       if ('schemaVersion' in v && 'records' in v) {
         const data = additionalExportSchema.parse(v);
-        expect(data.schemaVersion).toBe(20);
-        expect(data.records).toHaveLength(58);
+        expect(data.schemaVersion).toBe(21);
+        expect(data.records).toHaveLength(59);
       }
       Object.values(v).forEach(visit);
     }
@@ -199,7 +199,7 @@ it('offers only the exact unseen runtime release and acknowledgement is generati
   expect((await deviceNotes(actor(), { version: row.version })).releases).toEqual([]);
   const own = await additionalAccountData(userId),
     foreign = await additionalAccountData(otherId);
-  expect(own.schemaVersion).toBe(20);
+  expect(own.schemaVersion).toBe(21);
   expect(own.records.find((v) => v.kind === 'releaseAcknowledgements')!.items).toHaveLength(1);
   expect(foreign.records.find((v) => v.kind === 'releaseAcknowledgements')!.items).toEqual([]);
 });

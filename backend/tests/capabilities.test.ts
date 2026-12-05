@@ -140,7 +140,7 @@ it('returns a private, complete anonymous inventory with real enforced rate limi
   const response = await request(app).get('/api/v1/capabilities?pageSize=200').expect(200);
   const result = read(response.body);
   expect(result.context.kind).toBe('anonymous');
-  expect(result.items).toHaveLength(69);
+  expect(result.items).toHaveLength(70);
   expect(result.nextCursor).toBeNull();
   expect(result.limits.apiRate).toEqual({
     maxRequests: config.API_RATE_LIMIT,
@@ -179,7 +179,7 @@ it('paginates without duplicates and rejects malformed, cross-locale and cross-a
         .expect(200)
     ).body,
   );
-  expect(new Set([...first.items, ...second.items].map((row) => row.id)).size).toBe(69);
+  expect(new Set([...first.items, ...second.items].map((row) => row.id)).size).toBe(70);
   await agent
     .get('/api/v1/capabilities?cursor=' + encodeURIComponent(first.nextCursor!))
     .expect(400);

@@ -58,6 +58,7 @@ export const exportKinds = [
   'pushDeliveries',
   'releaseAcknowledgements',
   'imageAssets',
+  'clientErrors',
 ] as const;
 export type ExportKind = (typeof exportKinds)[number];
 export const exportExclusions = [
@@ -70,7 +71,7 @@ export const exportExclusions = [
 ] as const;
 export const additionalExportSchema = z
   .object({
-    schemaVersion: z.literal(20),
+    schemaVersion: z.literal(21),
     records: z
       .array(z.object({ kind: z.enum(exportKinds), items: z.array(z.unknown()) }).strict())
       .length(exportKinds.length)

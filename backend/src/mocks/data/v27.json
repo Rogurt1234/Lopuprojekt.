@@ -9967,6 +9967,34 @@
             }
           },
           {
+            "id": "diagnostics.client-errors",
+            "name": {
+              "et": "Veateadete saatmine",
+              "en": "Client error reporting",
+              "ru": "Сообщения об ошибках клиента",
+              "lv": "Klienta kļūdu ziņošana",
+              "lt": "Kliento klaidų pranešimai",
+              "fi": "Asiakasvirheiden raportointi"
+            },
+            "available": true,
+            "reasons": [],
+            "flag": null,
+            "requires": {
+              "auth": "none",
+              "organization": false,
+              "regions": null,
+              "allOf": [],
+              "anyOf": [],
+              "connection": null,
+              "hardware": null,
+              "clientCheck": null
+            },
+            "localized": {
+              "name": "Veateadete saatmine",
+              "reason": null
+            }
+          },
+          {
             "id": "hardware.backlight",
             "name": {
               "et": "Ekraani taustvalgus",

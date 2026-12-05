@@ -337,6 +337,21 @@
         "auth": "paired-device"
       },
       "implemented": true
+    },
+    {
+      "id": "diagnostics.client-errors",
+      "name": {
+        "et": "Veateadete saatmine",
+        "en": "Client error reporting",
+        "ru": "Сообщения об ошибках клиента",
+        "lv": "Klienta kļūdu ziņošana",
+        "lt": "Kliento klaidų pranešimai",
+        "fi": "Asiakasvirheiden raportointi"
+      },
+      "requires": {
+        "auth": "none"
+      },
+      "implemented": true
     }
   ],
   "reasons": {

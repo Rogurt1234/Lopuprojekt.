@@ -36,6 +36,7 @@
       "capabilities.feature.billing.subscription": "Tellimus",
       "capabilities.feature.calendar.personal": "Isiklik kalender",
       "capabilities.feature.devices.pair": "Ekraani sidumine",
+      "capabilities.feature.diagnostics.client-errors": "Veateadete saatmine",
       "capabilities.feature.hardware.backlight": "Ekraani taustvalgus",
       "capabilities.feature.hardware.touch": "Puuteekraan",
       "capabilities.feature.home.automations": "Kodu automaatika",
@@ -830,11 +831,11 @@
       "weather.wmo.96": "Äike nõrga rahega",
       "weather.wmo.99": "Äike tugeva rahega"
     },
-    "bundleVersion": "15178624ad282eb537cab5fa42b60da726c80391e2ec59e17fec4301c147f1a2",
+    "bundleVersion": "45ac4ded2770a9840cdb2083a66098a195fc890cc5febeb55f64bbf84673eefb",
     "bundles": {
       "core": {
-        "keys": 531,
-        "hash": "12c90ea8265f15af30d14cc58d6559b41108ea53e04adc5b11afbfe639da7e1b"
+        "keys": 532,
+        "hash": "a6307d758438d115ed5569ef9803c9c013d2b869313218787e636d064a8ac653"
       },
       "settings": {
         "keys": 258,
@@ -851,35 +852,35 @@
     },
     "coverage": {
       "complete": true,
-      "totalKeys": 819,
+      "totalKeys": 820,
       "locales": {
         "et": {
-          "translatedKeys": 819,
+          "translatedKeys": 820,
           "missingKeys": [],
           "invalidKeys": []
         },
         "en": {
-          "translatedKeys": 819,
+          "translatedKeys": 820,
           "missingKeys": [],
           "invalidKeys": []
         },
         "ru": {
-          "translatedKeys": 819,
+          "translatedKeys": 820,
           "missingKeys": [],
           "invalidKeys": []
         },
         "lv": {
-          "translatedKeys": 819,
+          "translatedKeys": 820,
           "missingKeys": [],
           "invalidKeys": []
         },
         "lt": {
-          "translatedKeys": 819,
+          "translatedKeys": 820,
           "missingKeys": [],
           "invalidKeys": []
         },
         "fi": {
-          "translatedKeys": 819,
+          "translatedKeys": 820,
           "missingKeys": [],
           "invalidKeys": []
         }
@@ -923,6 +924,7 @@
         "capabilities.feature.billing.subscription": "Tellimus",
         "capabilities.feature.calendar.personal": "Isiklik kalender",
         "capabilities.feature.devices.pair": "Ekraani sidumine",
+        "capabilities.feature.diagnostics.client-errors": "Veateadete saatmine",
         "capabilities.feature.hardware.backlight": "Ekraani taustvalgus",
         "capabilities.feature.hardware.touch": "Puuteekraan",
         "capabilities.feature.home.automations": "Kodu automaatika",
@@ -1717,11 +1719,11 @@
         "weather.wmo.96": "Äike nõrga rahega",
         "weather.wmo.99": "Äike tugeva rahega"
       },
-      "bundleVersion": "15178624ad282eb537cab5fa42b60da726c80391e2ec59e17fec4301c147f1a2",
+      "bundleVersion": "45ac4ded2770a9840cdb2083a66098a195fc890cc5febeb55f64bbf84673eefb",
       "bundles": {
         "core": {
-          "keys": 531,
-          "hash": "12c90ea8265f15af30d14cc58d6559b41108ea53e04adc5b11afbfe639da7e1b"
+          "keys": 532,
+          "hash": "a6307d758438d115ed5569ef9803c9c013d2b869313218787e636d064a8ac653"
         },
         "settings": {
           "keys": 258,
@@ -1738,35 +1740,35 @@
       },
       "coverage": {
         "complete": true,
-        "totalKeys": 819,
+        "totalKeys": 820,
         "locales": {
           "et": {
-            "translatedKeys": 819,
+            "translatedKeys": 820,
             "missingKeys": [],
             "invalidKeys": []
           },
           "en": {
-            "translatedKeys": 819,
+            "translatedKeys": 820,
             "missingKeys": [],
             "invalidKeys": []
           },
           "ru": {
-            "translatedKeys": 819,
+            "translatedKeys": 820,
             "missingKeys": [],
             "invalidKeys": []
           },
           "lv": {
-            "translatedKeys": 819,
+            "translatedKeys": 820,
             "missingKeys": [],
             "invalidKeys": []
           },
           "lt": {
-            "translatedKeys": 819,
+            "translatedKeys": 820,
             "missingKeys": [],
             "invalidKeys": []
           },
           "fi": {
-            "translatedKeys": 819,
+            "translatedKeys": 820,
             "missingKeys": [],
             "invalidKeys": []
           }
@@ -1820,6 +1822,7 @@
         "capabilities.feature.billing.subscription": "Tellimus",
         "capabilities.feature.calendar.personal": "Isiklik kalender",
         "capabilities.feature.devices.pair": "Ekraani sidumine",
+        "capabilities.feature.diagnostics.client-errors": "Veateadete saatmine",
         "capabilities.feature.hardware.backlight": "Ekraani taustvalgus",
         "capabilities.feature.hardware.touch": "Puuteekraan",
         "capabilities.feature.home.automations": "Kodu automaatika",
@@ -2614,11 +2617,11 @@
         "weather.wmo.96": "Äike nõrga rahega",
         "weather.wmo.99": "Äike tugeva rahega"
       },
-      "bundleVersion": "15178624ad282eb537cab5fa42b60da726c80391e2ec59e17fec4301c147f1a2",
+      "bundleVersion": "45ac4ded2770a9840cdb2083a66098a195fc890cc5febeb55f64bbf84673eefb",
       "bundles": {
         "core": {
-          "keys": 531,
-          "hash": "12c90ea8265f15af30d14cc58d6559b41108ea53e04adc5b11afbfe639da7e1b"
+          "keys": 532,
+          "hash": "a6307d758438d115ed5569ef9803c9c013d2b869313218787e636d064a8ac653"
         },
         "settings": {
           "keys": 258,
@@ -2635,35 +2638,35 @@
       },
       "coverage": {
         "complete": true,
-        "totalKeys": 819,
+        "totalKeys": 820,
         "locales": {
           "et": {
-            "translatedKeys": 819,
+            "translatedKeys": 820,
             "missingKeys": [],
             "invalidKeys": []
           },
           "en": {
-            "translatedKeys": 819,
+            "translatedKeys": 820,
             "missingKeys": [],
             "invalidKeys": []
           },
           "ru": {
-            "translatedKeys": 819,
+            "translatedKeys": 820,
             "missingKeys": [],
             "invalidKeys": []
           },
           "lv": {
-            "translatedKeys": 819,
+            "translatedKeys": 820,
             "missingKeys": [],
             "invalidKeys": []
           },
           "lt": {
-            "translatedKeys": 819,
+            "translatedKeys": 820,
             "missingKeys": [],
             "invalidKeys": []
           },
           "fi": {
-            "translatedKeys": 819,
+            "translatedKeys": 820,
             "missingKeys": [],
             "invalidKeys": []
           }
@@ -2706,6 +2709,7 @@
         "capabilities.feature.billing.subscription": "Subscription",
         "capabilities.feature.calendar.personal": "Personal calendar",
         "capabilities.feature.devices.pair": "Pair a display",
+        "capabilities.feature.diagnostics.client-errors": "Client error reporting",
         "capabilities.feature.hardware.backlight": "Display backlight",
         "capabilities.feature.hardware.touch": "Touchscreen",
         "capabilities.feature.home.automations": "Home automations",
@@ -3500,11 +3504,11 @@
         "weather.wmo.96": "Thunderstorm with slight hail",
         "weather.wmo.99": "Thunderstorm with heavy hail"
       },
-      "bundleVersion": "15178624ad282eb537cab5fa42b60da726c80391e2ec59e17fec4301c147f1a2",
+      "bundleVersion": "45ac4ded2770a9840cdb2083a66098a195fc890cc5febeb55f64bbf84673eefb",
       "bundles": {
         "core": {
-          "keys": 531,
-          "hash": "12c90ea8265f15af30d14cc58d6559b41108ea53e04adc5b11afbfe639da7e1b"
+          "keys": 532,
+          "hash": "a6307d758438d115ed5569ef9803c9c013d2b869313218787e636d064a8ac653"
         },
         "settings": {
           "keys": 258,
@@ -3521,35 +3525,35 @@
       },
       "coverage": {
         "complete": true,
-        "totalKeys": 819,
+        "totalKeys": 820,
         "locales": {
           "et": {
-            "translatedKeys": 819,
+            "translatedKeys": 820,
             "missingKeys": [],
             "invalidKeys": []
           },
           "en": {
-            "translatedKeys": 819,
+            "translatedKeys": 820,
             "missingKeys": [],
             "invalidKeys": []
           },
           "ru": {
-            "translatedKeys": 819,
+            "translatedKeys": 820,
             "missingKeys": [],
             "invalidKeys": []
           },
           "lv": {
-            "translatedKeys": 819,
+            "translatedKeys": 820,
             "missingKeys": [],
             "invalidKeys": []
           },
           "lt": {
-            "translatedKeys": 819,
+            "translatedKeys": 820,
             "missingKeys": [],
             "invalidKeys": []
           },
           "fi": {
-            "translatedKeys": 819,
+            "translatedKeys": 820,
             "missingKeys": [],
             "invalidKeys": []
           }
@@ -3592,6 +3596,7 @@
         "capabilities.feature.billing.subscription": "Подписка",
         "capabilities.feature.calendar.personal": "Личный календарь",
         "capabilities.feature.devices.pair": "Подключение экрана",
+        "capabilities.feature.diagnostics.client-errors": "Сообщения об ошибках клиента",
         "capabilities.feature.hardware.backlight": "Подсветка экрана",
         "capabilities.feature.hardware.touch": "Сенсорный экран",
         "capabilities.feature.home.automations": "Домашняя автоматизация",
@@ -4386,11 +4391,11 @@
         "weather.wmo.96": "Гроза с небольшим градом",
         "weather.wmo.99": "Гроза с сильным градом"
       },
-      "bundleVersion": "15178624ad282eb537cab5fa42b60da726c80391e2ec59e17fec4301c147f1a2",
+      "bundleVersion": "45ac4ded2770a9840cdb2083a66098a195fc890cc5febeb55f64bbf84673eefb",
       "bundles": {
         "core": {
-          "keys": 531,
-          "hash": "12c90ea8265f15af30d14cc58d6559b41108ea53e04adc5b11afbfe639da7e1b"
+          "keys": 532,
+          "hash": "a6307d758438d115ed5569ef9803c9c013d2b869313218787e636d064a8ac653"
         },
         "settings": {
           "keys": 258,
@@ -4407,35 +4412,35 @@
       },
       "coverage": {
         "complete": true,
-        "totalKeys": 819,
+        "totalKeys": 820,
         "locales": {
           "et": {
-            "translatedKeys": 819,
+            "translatedKeys": 820,
             "missingKeys": [],
             "invalidKeys": []
           },
           "en": {
-            "translatedKeys": 819,
+            "translatedKeys": 820,
             "missingKeys": [],
             "invalidKeys": []
           },
           "ru": {
-            "translatedKeys": 819,
+            "translatedKeys": 820,
             "missingKeys": [],
             "invalidKeys": []
           },
           "lv": {
-            "translatedKeys": 819,
+            "translatedKeys": 820,
             "missingKeys": [],
             "invalidKeys": []
           },
           "lt": {
-            "translatedKeys": 819,
+            "translatedKeys": 820,
             "missingKeys": [],
             "invalidKeys": []
           },
           "fi": {
-            "translatedKeys": 819,
+            "translatedKeys": 820,
             "missingKeys": [],
             "invalidKeys": []
           }
@@ -4478,6 +4483,7 @@
         "capabilities.feature.billing.subscription": "Abonements",
         "capabilities.feature.calendar.personal": "Personiskais kalendārs",
         "capabilities.feature.devices.pair": "Ekrāna savienošana",
+        "capabilities.feature.diagnostics.client-errors": "Klienta kļūdu ziņošana",
         "capabilities.feature.hardware.backlight": "Ekrāna fona apgaismojums",
         "capabilities.feature.hardware.touch": "Skārienekrāns",
         "capabilities.feature.home.automations": "Mājas automatizācija",
@@ -5272,11 +5278,11 @@
         "weather.wmo.96": "Pērkona negaiss ar nelielu krusu",
         "weather.wmo.99": "Pērkona negaiss ar stipru krusu"
       },
-      "bundleVersion": "15178624ad282eb537cab5fa42b60da726c80391e2ec59e17fec4301c147f1a2",
+      "bundleVersion": "45ac4ded2770a9840cdb2083a66098a195fc890cc5febeb55f64bbf84673eefb",
       "bundles": {
         "core": {
-          "keys": 531,
-          "hash": "12c90ea8265f15af30d14cc58d6559b41108ea53e04adc5b11afbfe639da7e1b"
+          "keys": 532,
+          "hash": "a6307d758438d115ed5569ef9803c9c013d2b869313218787e636d064a8ac653"
         },
         "settings": {
           "keys": 258,
@@ -5293,35 +5299,35 @@
       },
       "coverage": {
         "complete": true,
-        "totalKeys": 819,
+        "totalKeys": 820,
         "locales": {
           "et": {
-            "translatedKeys": 819,
+            "translatedKeys": 820,
             "missingKeys": [],
             "invalidKeys": []
           },
           "en": {
-            "translatedKeys": 819,
+            "translatedKeys": 820,
             "missingKeys": [],
             "invalidKeys": []
           },
           "ru": {
-            "translatedKeys": 819,
+            "translatedKeys": 820,
             "missingKeys": [],
             "invalidKeys": []
           },
           "lv": {
-            "translatedKeys": 819,
+            "translatedKeys": 820,
             "missingKeys": [],
             "invalidKeys": []
           },
           "lt": {
-            "translatedKeys": 819,
+            "translatedKeys": 820,
             "missingKeys": [],
             "invalidKeys": []
           },
           "fi": {
-            "translatedKeys": 819,
+            "translatedKeys": 820,
             "missingKeys": [],
             "invalidKeys": []
           }
@@ -5364,6 +5370,7 @@
         "capabilities.feature.billing.subscription": "Prenumerata",
         "capabilities.feature.calendar.personal": "Asmeninis kalendorius",
         "capabilities.feature.devices.pair": "Ekrano susiejimas",
+        "capabilities.feature.diagnostics.client-errors": "Kliento klaidų pranešimai",
         "capabilities.feature.hardware.backlight": "Ekrano apšvietimas",
         "capabilities.feature.hardware.touch": "Jutiklinis ekranas",
         "capabilities.feature.home.automations": "Namų automatizavimas",
@@ -6158,11 +6165,11 @@
         "weather.wmo.96": "Perkūnija su silpna kruša",
         "weather.wmo.99": "Perkūnija su stipria kruša"
       },
-      "bundleVersion": "15178624ad282eb537cab5fa42b60da726c80391e2ec59e17fec4301c147f1a2",
+      "bundleVersion": "45ac4ded2770a9840cdb2083a66098a195fc890cc5febeb55f64bbf84673eefb",
       "bundles": {
         "core": {
-          "keys": 531,
-          "hash": "12c90ea8265f15af30d14cc58d6559b41108ea53e04adc5b11afbfe639da7e1b"
+          "keys": 532,
+          "hash": "a6307d758438d115ed5569ef9803c9c013d2b869313218787e636d064a8ac653"
         },
         "settings": {
           "keys": 258,
@@ -6179,35 +6186,35 @@
       },
       "coverage": {
         "complete": true,
-        "totalKeys": 819,
+        "totalKeys": 820,
         "locales": {
           "et": {
-            "translatedKeys": 819,
+            "translatedKeys": 820,
             "missingKeys": [],
             "invalidKeys": []
           },
           "en": {
-            "translatedKeys": 819,
+            "translatedKeys": 820,
             "missingKeys": [],
             "invalidKeys": []
           },
           "ru": {
-            "translatedKeys": 819,
+            "translatedKeys": 820,
             "missingKeys": [],
             "invalidKeys": []
           },
           "lv": {
-            "translatedKeys": 819,
+            "translatedKeys": 820,
             "missingKeys": [],
             "invalidKeys": []
           },
           "lt": {
-            "translatedKeys": 819,
+            "translatedKeys": 820,
             "missingKeys": [],
             "invalidKeys": []
           },
           "fi": {
-            "translatedKeys": 819,
+            "translatedKeys": 820,
             "missingKeys": [],
             "invalidKeys": []
           }
@@ -6250,6 +6257,7 @@
         "capabilities.feature.billing.subscription": "Tilaus",
         "capabilities.feature.calendar.personal": "Oma kalenteri",
         "capabilities.feature.devices.pair": "Näytön yhdistäminen",
+        "capabilities.feature.diagnostics.client-errors": "Asiakasvirheiden raportointi",
         "capabilities.feature.hardware.backlight": "Näytön taustavalo",
         "capabilities.feature.hardware.touch": "Kosketusnäyttö",
         "capabilities.feature.home.automations": "Kotiautomaatio",
@@ -7044,11 +7052,11 @@
         "weather.wmo.96": "Ukkosta ja heikkoja raekuuroja",
         "weather.wmo.99": "Ukkosta ja voimakkaita raekuuroja"
       },
-      "bundleVersion": "15178624ad282eb537cab5fa42b60da726c80391e2ec59e17fec4301c147f1a2",
+      "bundleVersion": "45ac4ded2770a9840cdb2083a66098a195fc890cc5febeb55f64bbf84673eefb",
       "bundles": {
         "core": {
-          "keys": 531,
-          "hash": "12c90ea8265f15af30d14cc58d6559b41108ea53e04adc5b11afbfe639da7e1b"
+          "keys": 532,
+          "hash": "a6307d758438d115ed5569ef9803c9c013d2b869313218787e636d064a8ac653"
         },
         "settings": {
           "keys": 258,
@@ -7065,35 +7073,35 @@
       },
       "coverage": {
         "complete": true,
-        "totalKeys": 819,
+        "totalKeys": 820,
         "locales": {
           "et": {
-            "translatedKeys": 819,
+            "translatedKeys": 820,
             "missingKeys": [],
             "invalidKeys": []
           },
           "en": {
-            "translatedKeys": 819,
+            "translatedKeys": 820,
             "missingKeys": [],
             "invalidKeys": []
           },
           "ru": {
-            "translatedKeys": 819,
+            "translatedKeys": 820,
             "missingKeys": [],
             "invalidKeys": []
           },
           "lv": {
-            "translatedKeys": 819,
+            "translatedKeys": 820,
             "missingKeys": [],
             "invalidKeys": []
           },
           "lt": {
-            "translatedKeys": 819,
+            "translatedKeys": 820,
             "missingKeys": [],
             "invalidKeys": []
           },
           "fi": {
-            "translatedKeys": 819,
+            "translatedKeys": 820,
             "missingKeys": [],
             "invalidKeys": []
           }
@@ -7110,44 +7118,44 @@
   },
   "coverageReport": {
     "complete": true,
-    "totalKeys": 819,
+    "totalKeys": 820,
     "locales": {
       "et": {
-        "translatedKeys": 819,
+        "translatedKeys": 820,
         "missingKeys": [],
         "invalidKeys": []
       },
       "en": {
-        "translatedKeys": 819,
+        "translatedKeys": 820,
         "missingKeys": [],
         "invalidKeys": []
       },
       "ru": {
-        "translatedKeys": 819,
+        "translatedKeys": 820,
         "missingKeys": [],
         "invalidKeys": []
       },
       "lv": {
-        "translatedKeys": 819,
+        "translatedKeys": 820,
         "missingKeys": [],
         "invalidKeys": []
       },
       "lt": {
-        "translatedKeys": 819,
+        "translatedKeys": 820,
         "missingKeys": [],
         "invalidKeys": []
       },
       "fi": {
-        "translatedKeys": 819,
+        "translatedKeys": 820,
         "missingKeys": [],
         "invalidKeys": []
       }
     },
-    "bundleVersion": "15178624ad282eb537cab5fa42b60da726c80391e2ec59e17fec4301c147f1a2",
+    "bundleVersion": "45ac4ded2770a9840cdb2083a66098a195fc890cc5febeb55f64bbf84673eefb",
     "bundles": {
       "core": {
-        "keys": 531,
-        "hash": "12c90ea8265f15af30d14cc58d6559b41108ea53e04adc5b11afbfe639da7e1b"
+        "keys": 532,
+        "hash": "a6307d758438d115ed5569ef9803c9c013d2b869313218787e636d064a8ac653"
       },
       "settings": {
         "keys": 258,

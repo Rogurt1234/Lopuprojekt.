@@ -24,7 +24,7 @@ export const streamCatalogSchema = object({
 });
 export const openApiResponseSchema = object({
   openapi: z.literal('3.1.0'),
-  info: object({ title: z.literal('Hommik API'), version: z.literal('35.0.0') }),
+  info: object({ title: z.literal('Hommik API'), version: z.literal('36.0.0') }),
   servers: z.array(object({ url: text })),
   components: object({
     schemas: z.record(text, z.unknown()),

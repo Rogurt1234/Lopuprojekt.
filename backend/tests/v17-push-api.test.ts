@@ -420,8 +420,8 @@ it('exports only requester-owned safe metadata and cascades it on account erasur
   const notice = await storedTestNotice(userId, 'Export', 'Known text');
   await enqueuePush(notice.id, userId);
   const data = await additionalAccountData(userId);
-  expect(data.schemaVersion).toBe(20);
-  expect(data.records).toHaveLength(58);
+  expect(data.schemaVersion).toBe(21);
+  expect(data.records).toHaveLength(59);
   const groups = data.records.filter((row) =>
     ['pushSubscriptions', 'pushPreferences', 'pushDeliveries'].includes(row.kind),
   );

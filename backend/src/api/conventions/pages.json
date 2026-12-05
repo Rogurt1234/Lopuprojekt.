@@ -24,6 +24,7 @@
     "GET /news": "items",
     "GET /me/activity": "items",
     "GET /me/images": "items",
-    "GET /devices/:id/images": "items"
+    "GET /devices/:id/images": "items",
+    "GET /admin/client-errors": "items"
   }
 }

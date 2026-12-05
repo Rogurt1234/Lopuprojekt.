@@ -240,8 +240,8 @@ it('renders all producers in the recipient language without persisting message t
   ])
     expect(stored).not.toContain(forbidden);
   const mine = await additionalAccountData(userId);
-  expect(mine.schemaVersion).toBe(20);
-  expect(mine.records).toHaveLength(58);
+  expect(mine.schemaVersion).toBe(21);
+  expect(mine.records).toHaveLength(59);
   expect(mine.records.find((x) => x.kind === 'emailDeliveries')!.items).toHaveLength(6);
   expect(
     (await additionalAccountData(otherId)).records.find((x) => x.kind === 'emailDeliveries')!.items,

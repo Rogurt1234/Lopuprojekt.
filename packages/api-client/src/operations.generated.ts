@@ -1065,6 +1065,57 @@ export type GetApiV1AdminClassifiersStatusV2Response = Awaited<
   ReturnType<typeof getApiV1AdminClassifiersStatusV2>
 >;
 
+export type GetApiV1AdminClientErrorsRequest = LegacyRequest<
+  Omit<FetchOptions<WireOperation<operations['getApiV1AdminClientErrors']>>, 'parseAs'>,
+  'lang' | 'tz'
+>;
+export function getApiV1AdminClientErrors(
+  client: HommikClient,
+  options: GetApiV1AdminClientErrorsRequest,
+) {
+  return client.execute(
+    (signal) =>
+      client.raw.GET('/api/v1/admin/client-errors', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1AdminClientErrors', method: 'get', path: '/api/v1/admin/client-errors' },
+    options.signal,
+  );
+}
+export type GetApiV1AdminClientErrorsResponse = Awaited<
+  ReturnType<typeof getApiV1AdminClientErrors>
+>;
+
+export type GetApiV1AdminClientErrorsV2Request = Omit<
+  FetchOptions<WireOperation<operations['getApiV1AdminClientErrors']>>,
+  'parseAs'
+>;
+export function getApiV1AdminClientErrorsV2(
+  client: HommikClient,
+  options: GetApiV1AdminClientErrorsV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/admin/client-errors', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1AdminClientErrorsV2',
+      method: 'get',
+      path: '/api/v1/admin/client-errors',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1AdminClientErrorsV2Response = Awaited<
+  ReturnType<typeof getApiV1AdminClientErrorsV2>
+>;
+
 export type GetApiV1AdminCuratedStoriesRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1AdminCuratedStories']>>, 'parseAs'>,
   'lang' | 'tz'
@@ -11257,6 +11308,50 @@ export function postApiV1AuthVerifyEmailV2(
 export type PostApiV1AuthVerifyEmailV2Response = Awaited<
   ReturnType<typeof postApiV1AuthVerifyEmailV2>
 >;
+
+export type PostApiV1ClientErrorsRequest = LegacyRequest<
+  Omit<FetchOptions<WireOperation<operations['postApiV1ClientErrors']>>, 'parseAs'>,
+  'lang' | 'tz'
+>;
+export function postApiV1ClientErrors(client: HommikClient, options: PostApiV1ClientErrorsRequest) {
+  return client.execute(
+    (signal) =>
+      client.raw.POST('/api/v1/client-errors', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'postApiV1ClientErrors', method: 'post', path: '/api/v1/client-errors' },
+    options.signal,
+  );
+}
+export type PostApiV1ClientErrorsResponse = Awaited<ReturnType<typeof postApiV1ClientErrors>>;
+
+export type PostApiV1ClientErrorsV2Request = Omit<
+  FetchOptions<WireOperation<operations['postApiV1ClientErrors']>>,
+  'parseAs'
+>;
+export function postApiV1ClientErrorsV2(
+  client: HommikClient,
+  options: PostApiV1ClientErrorsV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/client-errors', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1ClientErrorsV2',
+      method: 'post',
+      path: '/api/v1/client-errors',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1ClientErrorsV2Response = Awaited<ReturnType<typeof postApiV1ClientErrorsV2>>;
 
 export type PostApiV1DevicesByIdActionsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['postApiV1DevicesByIdActions']>>, 'parseAs'>,

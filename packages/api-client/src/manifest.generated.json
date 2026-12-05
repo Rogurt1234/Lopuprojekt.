@@ -1,6 +1,6 @@
 {
-  "version": "35.0.0",
-  "schemaSha256": "af28066f9b9d6e50be9a24d03ac6b04114634bd77bf97ad3760007d24c38930b",
+  "version": "36.0.0",
+  "schemaSha256": "457cf2b587c9df7eed08b0faecc7f20e2b23b1c7b13017157c2e8540f18a96af",
   "operations": [
     {
       "id": "deleteApiV1AdminBroadcastsById",
@@ -303,6 +303,15 @@
       "representation": "application/json",
       "hook": "useGetApiV1AdminClassifiersStatus",
       "canonicalHook": "useGetApiV1AdminClassifiersStatusV2"
+    },
+    {
+      "id": "getApiV1AdminClientErrors",
+      "method": "get",
+      "path": "/api/v1/admin/client-errors",
+      "required": true,
+      "representation": "application/json",
+      "hook": "useGetApiV1AdminClientErrors",
+      "canonicalHook": "useGetApiV1AdminClientErrorsV2"
     },
     {
       "id": "getApiV1AdminCuratedStories",
@@ -2279,6 +2288,15 @@
       "representation": "application/json",
       "hook": "usePostApiV1AuthVerifyEmail",
       "canonicalHook": "usePostApiV1AuthVerifyEmailV2"
+    },
+    {
+      "id": "postApiV1ClientErrors",
+      "method": "post",
+      "path": "/api/v1/client-errors",
+      "required": true,
+      "representation": "application/json",
+      "hook": "usePostApiV1ClientErrors",
+      "canonicalHook": "usePostApiV1ClientErrorsV2"
     },
     {
       "id": "postApiV1DevicesByIdActions",

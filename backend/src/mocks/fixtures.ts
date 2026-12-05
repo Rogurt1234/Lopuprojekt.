@@ -1,6 +1,7 @@
 import { DateTime } from 'luxon';
 import { db } from '../db/client.js';
 import { loadImageFixtures } from './v35-images.js';
+import { loadClientErrorFixtures } from './v36-client-errors.js';
 import { assertFixtureDatabase } from '../../scripts/test-environment.mjs';
 import { config } from '../config.js';
 import { CITIES, SOURCES } from '../db/seed.js';
@@ -263,6 +264,7 @@ export async function loadFixtures() {
   if ((await import('../config.js')).config.MOCK_MODE) await loadOfficialSourceFixtures();
   if ((await import('../config.js')).config.MOCK_MODE) await loadClassifierFixtures();
   if (config.MOCK_MODE) await loadImageFixtures();
+  if (config.MOCK_MODE) await loadClientErrorFixtures();
   if (config.MOCK_MODE)
     for (const kind of ['stories', 'events'] as const)
       await completeProjection(kind, await beginProjection(kind, new Date()));

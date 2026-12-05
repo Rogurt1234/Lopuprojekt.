@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 20,
+  "schemaVersion": 21,
   "records": [
     {
       "kind": "account",
@@ -231,6 +231,10 @@
     },
     {
       "kind": "imageAssets",
+      "items": []
+    },
+    {
+      "kind": "clientErrors",
       "items": []
     }
   ],

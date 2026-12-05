@@ -1,5 +1,12 @@
 # Hommik wall display
 
+Agent7.2.12 adds online-only `POST /api/v1/client-errors`. Send the current
+X-Hommik-Generation, including0 before pairing. The local proxy forwards only this
+display's reports, rejects foreign device ids and stale generations, and discards
+late responses after a context change. Reports are not cached offline. The cloud
+keeps only safe route templates/build positions and verified attribution; it drops
+raw text and does not forward these reports to external telemetry services.
+
 Agent7.2.9 adds the authenticated own-device POST /api/v1/devices/:id/story-summary proxy with captured X-Hommik-Generation. It remains online-only; late success/errors cannot expose or purge a later pairing. Existing protected comparison transport tests cover both coverage and sentence-selection routes. No UI, hardware operation or public account/news bypass is added.
 
 Agent7.2.8 adds the authenticated own-device POST /api/v1/devices/:id/coverage proxy. The caller must supply the generation captured when the view was composed. Replies are online-only and cannot expose or purge a later pairing. It adds no UI, public-news bypass, hardware command or automatic interaction.
@@ -82,7 +89,7 @@ SSH is masked in production. For physical maintenance, power off, put a `hommik-
 
 ## Acceptance evidence
 
-Agent7.2.11 supports canonical JSON negotiation on its permitted cloud JSON proxy routes. `Accept: application/vnd.hommik.v2+json`, Money request bodies and Accept-Language are forwarded. These requests are online only; native feed/media requests use the established owner-bound offline cache. Bind the generated client to the agent's same origin and use its native feed helper for offline wall rendering. Use the canonical helpers for online views/settings. No cloud bearer credential is given to browser code.
+Agent7.2.12 supports canonical JSON negotiation on its permitted cloud JSON proxy routes. `Accept: application/vnd.hommik.v2+json`, Money request bodies and Accept-Language are forwarded. These requests are online only; native feed/media requests use the established owner-bound offline cache. Bind the generated client to the agent's same origin and use its native feed helper for offline wall rendering. Use the canonical helpers for online views/settings. No cloud bearer credential is given to browser code.
 
 Image lists, signed image-link requests and `/img/info` are online only. Private image bytes are bounded to2MiB, checked again against the captured device identity/token/generation after delivery, and never written to the offline cache. Signing through the local proxy requires `X-Hommik-Generation`. Only this display's list/link routes are permitted. Image storage/sharing are API primitives; the photo scene remains unavailable until its scheduling/display implementation is provided.
 

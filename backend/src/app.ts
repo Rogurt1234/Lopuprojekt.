@@ -7,6 +7,7 @@ import cookieParser from 'cookie-parser';
 import { config } from './config.js';
 import { authenticate, protectOrigin, requireUser } from './middleware/auth.js';
 import { imagesRouter } from './routes/images.js';
+import { clientErrorsRouter } from './routes/client-errors.js';
 import { imageRequestLimit } from './api/image-types.js';
 import { errorHandler } from './lib/errors.js';
 import { dataRouter } from './routes/data.js';
@@ -196,6 +197,17 @@ export function createApp() {
         },
       }),
     );
+  app.use(
+    '/api/v1/client-errors',
+    rateLimit({
+      windowMs: 60000,
+      limit: 10,
+      skip: (req) => req.method !== 'POST',
+      standardHeaders: 'draft-8',
+      legacyHeaders: false,
+      message: { error: { code: 'RATE_LIMITED', message: 'Too many client error reports.' } },
+    }),
+  );
   const ordinaryJson = express.json({ limit: '64kb', type: ['application/json', CANONICAL_JSON] });
   app.use((req, res, next) =>
     req.method === 'POST' && /^\/api\/v1\/me\/images\/?$/.test(req.path)
@@ -311,6 +323,7 @@ export function createApp() {
   );
   app.use('/api/v1', adminRouter);
   app.use('/api/v1', imagesRouter);
+  app.use('/api/v1', clientErrorsRouter);
   app.use('/api/v1', feedbackRouter);
   app.use('/api/v1', analyticsRouter);
   app.use('/api/v1', emailRouter);

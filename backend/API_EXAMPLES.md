@@ -8,6 +8,18 @@ For a display, save `deviceToken` from registration as `DEVICE_TOKEN` in your sh
 
 For a fresh screen feedback form, capture DEVICE_GENERATION from the generation in device status and send X-Hommik-Generation with the report. Preserve that generation on retries and discard the form on OWNERSHIP_CHANGED or PRIVATE_CONTEXT_CHANGED; never relabel an old comment under a new owner.
 
+## POST /api/v1/client-errors
+
+```sh
+curl -i -X POST 'http://localhost:3001/api/v1/client-errors'
+```
+
+## GET /api/v1/admin/client-errors
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/admin/client-errors'
+```
+
 ## GET /api/v1/img
 
 ```sh

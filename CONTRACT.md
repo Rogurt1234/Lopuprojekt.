@@ -1,10 +1,10 @@
 # Hommik API contract v36
 
-## Frontend error reports (specified before implementation)
+## Frontend error reports
 
-New endpoints, all under /api/v1. API35 remains active until this increment is
-implemented. Exact strict schemas and complete native/canonical/empty examples
-are prepared in client-error-types.ts and mocks/data/v36-client-errors.json first.
+New endpoints, all under /api/v1. Exact strict schemas and complete
+native/canonical/empty examples are in client-error-types.ts and
+mocks/data/v36-client-errors.json. Contract/fixtures preceded implementation.
 
 | Method/path              | Input                                                             | Success                 |
 | ------------------------ | ----------------------------------------------------------------- | ----------------------- |

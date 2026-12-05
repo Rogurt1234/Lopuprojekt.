@@ -6,6 +6,7 @@ import activityFixture from '../mocks/data/v32-activity.json' with { type: 'json
 import searchFixture from '../mocks/data/v33-search.json' with { type: 'json' };
 import i18nFixture from '../mocks/data/v34-i18n.json' with { type: 'json' };
 import imageFixture from '../mocks/data/v35-images.json' with { type: 'json' };
+import clientErrorFixture from '../mocks/data/v36-client-errors.json' with { type: 'json' };
 import type { Endpoint } from './schemas.js';
 
 type RequestExample = { body?: unknown; query?: unknown; headers?: unknown; params?: unknown };
@@ -18,6 +19,9 @@ export const apiExamples: {
   responses: {
     ...fixture.responses,
     ...Object.fromEntries(
+      Object.entries(clientErrorFixture.operations).map(([key, row]) => [key, row.response]),
+    ),
+    ...Object.fromEntries(
       Object.entries(imageFixture.operations).map(([key, row]) => [key, row.response]),
     ),
     'GET /demo/catalog': demoFixture.response,
@@ -28,6 +32,9 @@ export const apiExamples: {
   },
   requests: {
     ...fixture.requests,
+    ...Object.fromEntries(
+      Object.entries(clientErrorFixture.operations).map(([key, row]) => [key, row.request]),
+    ),
     ...Object.fromEntries(
       Object.entries(imageFixture.operations).map(([key, row]) => [key, row.request]),
     ),

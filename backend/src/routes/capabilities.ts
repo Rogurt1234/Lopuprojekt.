@@ -71,6 +71,10 @@ capabilityRouter.get('/capabilities', async (req, res) => {
     'images.display',
     !integrationEncryptionAvailable() ? ['INTEGRATIONS_KEY'] : [],
   );
+  missingConfiguration.set(
+    'diagnostics.client-errors',
+    config.CLIENT_ERRORS_ENABLED ? [] : ['CLIENT_ERRORS_ENABLED'],
+  );
   const items = capabilityInventory({
     flags: effective.flags,
     context,

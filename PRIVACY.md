@@ -1,5 +1,31 @@
 # Hommik data and privacy operations
 
+API36 frontend crash intake stores safe route templates, syntax-bounded build
+versions, known error names, at most ten eight-character asset hashes/positions,
+and only server-verified user/display ids with a captured generation. It discards
+raw message/stack text, full URLs, dynamic path ids, filenames, function names,
+request secrets and IP/user-agent values. IP addresses are used only by the
+ordinary in-memory rate limiter. No client report is forwarded to an external
+error service or triggers notifications. Anonymous reports stay anonymous after
+login. Site administrators can read the sanitized projection for14days by default;
+retention is configurable1–30days and storage is capped at10,000 rows per origin
+by default, with earlier oldest-first trimming at capacity. Captured credentials,
+ownership and generations are rechecked in the insert transaction. Unpaired
+authenticated displays use generation0. The Pi proxy retains no offline report
+copy and rejects stale/foreign context. Account erasure cascades attributed
+reports; deleting a display clears its pointer. Export21/59 groups includes only
+the owner's attributed reports. CLIENT_ERRORS_ENABLED disables further collection.
+
+API35 private image uploads normalize camera orientation and discard original
+metadata/bytes before encrypted WebP storage. Default capacity is100MiB/500 assets.
+Only owners can edit/delete assets; display sharing requires explicit consent.
+Short URLs recheck live session or current shared-display generation before and
+after rendering and are revoked by unsharing, updates, deletion and logout.
+Private bytes are not retained by the public image cache or Pi offline cache.
+Portable export includes the owner's normalized image bytes and metadata. Preserve
+the integration encryption keyring alongside encrypted DB backups. Public resized
+publisher/flag/logo variants remain origin-separated with a6h TTL/7d stale bound.
+
 V25 classifier learning reads only approved public RSS snapshots, correction labels and approval state, never report comments, actors, private context or raw engagement. Repeated reports contribute at most one latest example per article/kind. Models retain public-text phrases, aggregate metrics and relational example lineage, with no reporter ids or embedded private text. Account/feedback erasure cascades remove lineage and immediately prevent affected models from being used; historical aggregate metrics do not identify a reporter. Evaluation history lasts52weeks; active/article-referenced public derived model rows remain resolvable. Operational status is cached60seconds with matching-real stale fallback limited to24hours. Existing personal-export groups and Article/device/digest shapes remain unchanged.
 
 Phase2.6 ranking diagnostics query current public news and last week’s pre-existing daily news aggregates only. No user/device/session dimension or private recommendation log is read or repurposed. Existing consent stays off unless explicitly enabled by its normal owner flow. Local evaluation manifests reject actor fields and reports contain aggregate metrics only. Missing historical candidate/exposure logs cannot produce article CTR; rates remain unavailable. This feature creates no new tracking table, raw history or personal export group.

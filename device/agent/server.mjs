@@ -199,6 +199,7 @@ export async function createAgent(
         const pathIn = route.slice("/api/v1".length),
           permitted =
             (pathIn === "/capabilities" && req.method === "GET") ||
+            (pathIn === "/client-errors" && req.method === "POST") ||
             (pathIn === "/img/info" && req.method === "GET") ||
             (pathIn === "/img" && req.method === "GET") ||
             (pathIn === "/devices/" + id + "/images" && req.method === "GET") ||
@@ -321,8 +322,20 @@ export async function createAgent(
           ? undefined
           : await body(req);
         if (
+          pathIn === "/client-errors" &&
+          requestBody?.deviceId !== undefined &&
+          requestBody.deviceId !== id
+        )
+          return json(res, 403, {
+            error: {
+              code: "DEVICE_SCOPE_FORBIDDEN",
+              message: "The report cannot claim another display.",
+            },
+          });
+        if (
           req.method === "POST" &&
-          (pathIn.endsWith("/feedback") ||
+          (pathIn === "/client-errors" ||
+            pathIn.endsWith("/feedback") ||
             pathIn.endsWith("/translations") ||
             pathIn.endsWith("/narration") ||
             pathIn.endsWith("/coverage") ||
@@ -335,8 +348,10 @@ export async function createAgent(
             generation = Number(value);
           if (
             Array.isArray(value) ||
+            value === undefined ||
+            value === "" ||
             !Number.isSafeInteger(generation) ||
-            generation < 1
+            generation < (pathIn === "/client-errors" ? 0 : 1)
           )
             return json(res, 400, {
               error: {

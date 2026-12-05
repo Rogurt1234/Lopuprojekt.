@@ -11,6 +11,7 @@ import {
 import { canonicalModel } from '../src/api/conventions/representation.js';
 import { additionalExportSchema, exportKinds } from '../src/api/privacy-types.js';
 import fixture from '../src/mocks/data/v36-client-errors.json' with { type: 'json' };
+import { readEnvironment } from '../src/env-schema.js';
 it('validates every exact native/canonical/empty Contract36 example before route activation', () => {
   for (const [operation, row] of Object.entries(fixture.operations)) {
     const schema = operation.startsWith('POST') ? clientErrorAcceptedSchema : clientErrorPageSchema;
@@ -60,4 +61,29 @@ it('includes the future owner-only export group exactly once', () => {
     })
     .parse(fixture.exportExample);
   expect(new Set(fixture.exportExample.records.map((row) => row.kind)).size).toBe(59);
+});
+it('bounds optional telemetry settings and disables intake rather than breaking startup', () => {
+  const core = {
+    DATABASE_URL: 'file:isolated-client-error-env.db',
+    SESSION_SECRET: 'test-client-error-environment-secret-longer-than-32',
+  };
+  const normal = readEnvironment(core);
+  if (!normal.result.success) throw new Error('Expected valid test core configuration');
+  expect(normal.result.data).toMatchObject({
+    CLIENT_ERRORS_ENABLED: true,
+    CLIENT_ERROR_RETENTION_DAYS: 14,
+    CLIENT_ERROR_MAX_RECORDS: 10000,
+  });
+  const invalid = readEnvironment({
+    ...core,
+    CLIENT_ERROR_RETENTION_DAYS: '0',
+    CLIENT_ERROR_MAX_RECORDS: '999999999',
+  });
+  if (!invalid.result.success)
+    throw new Error('Optional client reporting must not stop core startup');
+  expect(invalid.result.data).toMatchObject({
+    CLIENT_ERRORS_ENABLED: false,
+    CLIENT_ERROR_RETENTION_DAYS: 14,
+    CLIENT_ERROR_MAX_RECORDS: 10000,
+  });
 });

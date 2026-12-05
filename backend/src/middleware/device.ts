@@ -36,6 +36,7 @@ export const authenticateDevice: RequestHandler = async (req, res, next) => {
   if (row.owner?.disabledAt)
     throw new AppError(403, 'ACCOUNT_DISABLED', 'The display owner account has been disabled.');
   const allowed =
+    (req.method === 'POST' && req.path === '/client-errors') ||
     req.path === '/devices/register' ||
     req.path === '/devices/pairing-code' ||
     req.path === '/stream' ||
@@ -53,9 +54,13 @@ export const authenticateDevice: RequestHandler = async (req, res, next) => {
     );
   if (
     !row.ownerId &&
-    !['/devices/register', '/devices/pairing-code', '/stream', '/capabilities'].includes(
-      req.path,
-    ) &&
+    ![
+      '/devices/register',
+      '/devices/pairing-code',
+      '/stream',
+      '/capabilities',
+      '/client-errors',
+    ].includes(req.path) &&
     !/^\/devices\/[^/]+\/(status|heartbeat|update|broadcasts|log-requests|feature-flags|actions(?:\/[^/]+\/ack)?)$/.test(
       req.path,
     )

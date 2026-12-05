@@ -255,8 +255,8 @@ it('binds signed list cursors to owner/session and uses stable keysets', async (
 it('exports only the current owner normalized image bytes and metadata', async () => {
   const data = await additionalExport(owner),
     group = data.records.find((row) => row.kind === 'imageAssets')!;
-  expect(data.schemaVersion).toBe(20);
-  expect(data.records).toHaveLength(58);
+  expect(data.schemaVersion).toBe(21);
+  expect(data.records).toHaveLength(59);
   expect(group.items.length).toBeGreaterThan(0);
   const text = JSON.stringify(group);
   expect(text).toContain('contentBase64');

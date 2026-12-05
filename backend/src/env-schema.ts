@@ -161,6 +161,9 @@ export const environmentSchema = z.object({
   IMAGE_STORAGE_BYTES: z.coerce.number().int().min(1024).max(1073741824).default(104857600),
   IMAGE_MAX_ASSETS: z.coerce.number().int().min(1).max(5000).default(500),
   IMAGE_CACHE_MAX_ENTRIES: z.coerce.number().int().min(16).max(512).default(128),
+  CLIENT_ERRORS_ENABLED: boolean.default(true),
+  CLIENT_ERROR_RETENTION_DAYS: z.coerce.number().int().min(1).max(30).default(14),
+  CLIENT_ERROR_MAX_RECORDS: z.coerce.number().int().min(100).max(100000).default(10000),
   DEVICE_RELEASE_HOSTS: z.string().default(''),
   OPENSKY_LICENSED: boolean.default(false),
   OPENSKY_CLIENT_ID: z.string().default(''),
@@ -204,7 +207,7 @@ export function readEnvironment(input: NodeJS.ProcessEnv) {
     for (const issue of initial.error.issues) {
       const key = String(issue.path[0] ?? '');
       if (
-        !/^(HOMMIK_|NARRATION_|TARTU_TTS_|TARTUNLP_|TRANSLATION_|FORECAST_|FINNHUB_|ALPHAVANTAGE_|TWELVE_DATA_|FIRMS_|AISSTREAM_|OPENSKY_|SMTP_|VAPID_|GOOGLE_CALENDAR_|OUTLOOK_|CALENDAR_WRITES_|MAP_|IMAGE_)/.test(
+        !/^(HOMMIK_|NARRATION_|TARTU_TTS_|TARTUNLP_|TRANSLATION_|FORECAST_|FINNHUB_|ALPHAVANTAGE_|TWELVE_DATA_|FIRMS_|AISSTREAM_|OPENSKY_|SMTP_|VAPID_|GOOGLE_CALENDAR_|OUTLOOK_|CALENDAR_WRITES_|MAP_|IMAGE_|CLIENT_ERROR)/.test(
           key,
         )
       )
@@ -213,6 +216,7 @@ export function readEnvironment(input: NodeJS.ProcessEnv) {
       delete values[key];
       warnings.push({ key, message: issue.message });
       if (key.startsWith('IMAGE_')) values.IMAGE_UPLOADS_ENABLED = 'false';
+      if (key.startsWith('CLIENT_ERROR')) values.CLIENT_ERRORS_ENABLED = 'false';
       if (key.startsWith('FORECAST_')) {
         values.FORECAST_ENABLED = 'false';
         values.FORECAST_SERVICE_TOKEN = '';

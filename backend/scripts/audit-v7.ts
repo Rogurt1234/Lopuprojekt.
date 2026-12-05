@@ -135,6 +135,18 @@ export async function auditV7({
       );
     await invoke('POST', '/devices/pair', '/devices/pair', { code: pairing.code });
     await auditImages({ call, responseFor, deviceId: id, headers });
+    const reportDevice = await db.device.findUniqueOrThrow({
+      where: { id },
+      select: { generation: true },
+    });
+    await invoke(
+      'POST',
+      '/client-errors',
+      '/client-errors',
+      { route: '/ekraan', version: 'dev', kind: 'render', deviceId: id },
+      202,
+      { ...headers, 'X-Hommik-Generation': String(reportDevice.generation) },
+    );
     await invoke('GET', `/devices/${id}/status`, '/devices/:id/status', undefined, 200, headers);
     await invoke('GET', '/me/devices');
     await invoke('PATCH', '/me/devices/' + id, '/me/devices/:id', {

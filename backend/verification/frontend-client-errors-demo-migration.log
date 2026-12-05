@@ -1,0 +1,15 @@
+Environment variables loaded from .env
+Prisma schema loaded from prisma\.generated\schema.prisma
+Datasource "db": SQLite database "demo.db" at "file:C:/Users/radev/OneDrive/vsc projects/project/backend/var/demo/demo.db"
+
+44 migrations found in prisma/migrations
+
+Applying migration `20261205020000_client_errors`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261205020000_client_errors/
+    └─ migration.sql
+      
+All migrations have been successfully applied.

@@ -30,6 +30,7 @@ import { releaseOrigin } from './releases.js';
 import { config } from '../config.js';
 import { openIntegrationBytes } from './integration-crypto.js';
 import { serializeImage } from './image-assets.js';
+import { clientErrorDto, clientErrorOrigin } from './client-errors.js';
 
 const record = (kind: ExportKind, items: unknown[]) => ({ kind, items });
 async function digestRecord(row: Digest, timezone: string) {
@@ -348,10 +349,19 @@ export async function additionalAccountData(userId: string) {
           })),
         ),
       ),
+    db.clientError
+      .findMany({
+        where: {
+          userId,
+          origin: clientErrorOrigin(),
+          createdAt: { gte: new Date(Date.now() - config.CLIENT_ERROR_RETENTION_DAYS * 86400000) },
+        },
+      })
+      .then((rows) => record('clientErrors', rows.map(clientErrorDto))),
   ]);
   return additionalExportSchema.parse(
     JSON.parse(
-      JSON.stringify({ schemaVersion: 20, records, excluded: exportExclusions }),
+      JSON.stringify({ schemaVersion: 21, records, excluded: exportExclusions }),
     ) as Prisma.JsonValue,
   );
 }

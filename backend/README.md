@@ -1,4 +1,15 @@
-# Hommik backend v35
+# Hommik backend v36
+
+Frontend reporting API36 accepts rate-limited `POST /client-errors` and exposes
+sanitized reports to site administrators at `GET /admin/client-errors`. Only route
+templates, build version, known error names, bounded asset hashes/positions and
+verified current user/device attribution are retained. Raw messages/stacks, full
+URLs, request secrets and IP/user-agent values are discarded. Reports stay local;
+this endpoint does not forward to Sentry or trigger notifications. Set
+CLIENT_ERRORS_ENABLED=false to stop intake. Retention defaults14d/10,000 rows per
+origin, with bounded CLIENT_ERROR_RETENTION_DAYS/CLIENT_ERROR_MAX_RECORDS settings.
+Portable export is21/59 groups. Pi7.2.12 forwards current-generation reports without
+offline caching. See Contract36 and the generated examples for the exact inputs.
 
 Image API35: `/img` serves resized WebP/AVIF; `/img/info` returns output dimensions,
 bytes, attribution URL and blurhash. Public fetches use pinned public DNS on every
@@ -14,11 +25,11 @@ authorized reads, deletion and export. Default quota is100MiB/500 normalized ass
 
 Private URLs expire in at most five real minutes and recheck the owner session or
 shared display's current generation before and after rendering. Unsharing, updates,
-deletion, logout and ownership changes invalidate links. The Pi7.2.11 proxy keeps
+deletion, logout and ownership changes invalidate links. The Pi7.2.12 proxy keeps
 these images online only. `images.storage`/`images.display` and capacity limits are
 published by `/capabilities`; the complete photo scene remains unimplemented.
 See [image contract](../CONTRACT.md), [generated curls](API_EXAMPLES.md) and
-[frontend work](../FRONTEND-TODO.md). Portable export schema20 contains58 record
+[frontend work](../FRONTEND-TODO.md). Portable export schema21 contains59 record
 groups including the owner's normalized image bytes and metadata.
 
 GET /api/v1/i18n/:lang serves the complete server interface catalogue in

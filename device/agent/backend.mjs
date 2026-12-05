@@ -262,6 +262,7 @@ export class Backend extends EventEmitter {
       capabilityRequest = target.pathname === "/api/v1/capabilities",
       scoped =
         capabilityRequest ||
+        target.pathname === "/api/v1/client-errors" ||
         target.pathname === "/api/v1/img/info" ||
         /^\/api\/v1\/devices\/[^/]+\/images(?:\/|$)/.test(target.pathname) ||
         accept.toLowerCase().includes(canonicalMedia) ||
@@ -289,9 +290,10 @@ export class Backend extends EventEmitter {
     const epoch = this.cache.epoch,
       requestGeneration =
         method === "POST" &&
-        /^\/api\/v1\/devices\/[^/]+\/(?:images\/[^/]+\/url|feedback|translations|narration|coverage|story-summary|analytics\/events|experiments\/[^/]+\/events|releases\/[^/]+\/seen)(?:\?|$)/.test(
-          route,
-        )
+        (target.pathname === "/api/v1/client-errors" ||
+          /^\/api\/v1\/devices\/[^/]+\/(?:images\/[^/]+\/url|feedback|translations|narration|coverage|story-summary|analytics\/events|experiments\/[^/]+\/events|releases\/[^/]+\/seen)(?:\?|$)/.test(
+            route,
+          ))
           ? this.state.value.generation
           : null,
       feedEpoch = this.feedEpoch,

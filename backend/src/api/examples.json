@@ -3360,7 +3360,7 @@
     "GET /me/export": {
       "exportedAt": "2026-12-04T05:30:00.000Z",
       "additionalData": {
-        "schemaVersion": 20,
+        "schemaVersion": 21,
         "records": [
           {
             "kind": "account",
@@ -3592,6 +3592,10 @@
           },
           {
             "kind": "imageAssets",
+            "items": []
+          },
+          {
+            "kind": "clientErrors",
             "items": []
           }
         ],
@@ -7056,6 +7060,34 @@
             "connection": null,
             "hardware": null,
             "clientCheck": null
+          }
+        },
+        {
+          "id": "diagnostics.client-errors",
+          "name": {
+            "et": "Veateadete saatmine",
+            "en": "Client error reporting",
+            "ru": "Сообщения об ошибках клиента",
+            "lv": "Klienta kļūdu ziņošana",
+            "lt": "Kliento klaidų pranešimai",
+            "fi": "Asiakasvirheiden raportointi"
+          },
+          "available": true,
+          "reasons": [],
+          "flag": null,
+          "requires": {
+            "auth": "none",
+            "organization": false,
+            "regions": null,
+            "allOf": [],
+            "anyOf": [],
+            "connection": null,
+            "hardware": null,
+            "clientCheck": null
+          },
+          "localized": {
+            "name": "Veateadete saatmine",
+            "reason": null
           }
         },
         {

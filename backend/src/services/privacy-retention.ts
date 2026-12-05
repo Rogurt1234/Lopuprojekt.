@@ -2,11 +2,15 @@ import { Prisma } from '@prisma/client';
 import { db } from '../db/client.js';
 import { databaseWrite } from '../db/write.js';
 import { DateTime } from 'luxon';
+import { config } from '../config.js';
 
 export async function privacyRetention(now = new Date()) {
   const ago = (days: number) => new Date(+now - days * 86400000);
   await databaseWrite(() =>
     db.$transaction(async (tx) => {
+      await tx.clientError.deleteMany({
+        where: { createdAt: { lt: ago(config.CLIENT_ERROR_RETENTION_DAYS) } },
+      });
       await tx.feedbackReport.deleteMany({
         where: {
           createdAt: {

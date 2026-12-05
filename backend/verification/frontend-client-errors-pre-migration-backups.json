@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-05T02:49:51.315Z",
+  "results": [
+    {
+      "kind": "real",
+      "backup": ".verification-tools\\frontend-client-errors-before-migration-real-1796438976142.db",
+      "bytes": 1284091904,
+      "sha256": "43a2f696ca544110ee4fe242b85579c9261fcfcdd91e13c19434b83c137f5683",
+      "integrity": "ok"
+    },
+    {
+      "kind": "demo",
+      "backup": ".verification-tools\\frontend-client-errors-before-migration-demo-1796438991049.db",
+      "bytes": 30490624,
+      "sha256": "d846fd2ee13660893fdd9de88eaaeeea39e44b1dc20781a7b1b7aead07630755",
+      "integrity": "ok"
+    }
+  ]
+}

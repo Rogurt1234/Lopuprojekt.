@@ -127,6 +127,7 @@ model User {
   onboardingProgress Json?
   tokens AccountToken[]
   imageAssets ImageAsset[]
+  clientErrors ClientError[]
   devices Device[]
   interests InterestWeight[]
   sessions     Session[]
@@ -888,6 +889,7 @@ model AccountToken {
 }
 
 model Device {
+  clientErrors ClientError[]
   releaseAcknowledgements ReleaseAcknowledgement[]
   id String @id @default(cuid())
   serialHash String @unique
@@ -916,6 +918,25 @@ model Device {
   organizationAssignment OrganizationDevice?
   @@index([ownerId])
   @@index([lastSeenAt,id])
+}
+
+model ClientError {
+  id String @id @default(cuid())
+  userId String?
+  user User? @relation(fields:[userId],references:[id],onDelete:Cascade)
+  deviceId String?
+  device Device? @relation(fields:[deviceId],references:[id],onDelete:SetNull)
+  deviceGeneration Int?
+  origin String @default("real")
+  routeTemplate String
+  version String
+  kind String
+  errorName String
+  frames Json
+  createdAt DateTime @default(now())
+  @@index([origin,createdAt,id])
+  @@index([userId,createdAt])
+  @@index([deviceId,deviceGeneration,createdAt])
 }
 
 model PairingCode {

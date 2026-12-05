@@ -634,6 +634,20 @@ try {
   );
   await call('GET', '/api/v1/auth/me', undefined, 200, responseFor('get', '/auth/me'));
   await call(
+    'POST',
+    '/api/v1/client-errors',
+    { route: '/login?example=discarded', version: 'dev', kind: 'render', errorName: 'TypeError' },
+    202,
+    responseFor('post', '/client-errors'),
+  );
+  await call(
+    'GET',
+    '/api/v1/admin/client-errors',
+    undefined,
+    200,
+    responseFor('get', '/admin/client-errors'),
+  );
+  await call(
     'GET',
     '/api/v1/me/activity?limit=20',
     undefined,

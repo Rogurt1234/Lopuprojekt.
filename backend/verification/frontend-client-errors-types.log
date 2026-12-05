@@ -1,0 +1,8 @@
+
+> hommik-backend@36.0.0 typecheck
+> tsc --noEmit && tsx scripts/check-localization.ts
+
+Localized catalogue and reference cover 246 actual HTTP error codes.
+Complete interface coverage: {"complete":true,"totalKeys":820,"locales":{"et":{"translatedKeys":820,"missingKeys":[],"invalidKeys":[]},"en":{"translatedKeys":820,"missingKeys":[],"invalidKeys":[]},"ru":{"translatedKeys":820,"missingKeys":[],"invalidKeys":[]},"lv":{"translatedKeys":820,"missingKeys":[],"invalidKeys":[]},"lt":{"translatedKeys":820,"missingKeys":[],"invalidKeys":[]},"fi":{"translatedKeys":820,"missingKeys":[],"invalidKeys":[]}},"bundleVersion":"45ac4ded2770a9840cdb2083a66098a195fc890cc5febeb55f64bbf84673eefb","bundles":{"core":{"keys":532,"hash":"a6307d758438d115ed5569ef9803c9c013d2b869313218787e636d064a8ac653"},"settings":{"keys":258,"hash":"e807025a833e818d2e3c7b97749809767fac5889ec1a1c697ab854d1859f12cf"},"activity":{"keys":10,"hash":"207bc88a452a2dc5bf317a06621006c132bb867134e3c2a01bbd5c5c26ef0207"},"search":{"keys":20,"hash":"c8ed57ea797b50e826effdf550d77a72fcf248c1322d37650c387fb0e152b5f3"}}}
+Interface catalogues: {"locales":6,"keys":820}
+Fixed data labels: {"labels":149,"weatherCodes":28,"outlookStrings":8}

@@ -34,7 +34,7 @@ it('validates every exact email fixture and the version16 portable fixture', () 
   fixtures.forEach((value, i) => emailEndpoints[i]!.response!.parse(value));
   emailSettingsPatchSchema.parse(raw.settingsInput);
   const serialized = JSON.stringify(portable);
-  expect(serialized).toContain('"schemaVersion":20');
+  expect(serialized).toContain('"schemaVersion":21');
   const scan = (value: unknown): void => {
     if (value && typeof value === 'object') {
       if ('schemaVersion' in value && 'records' in value) additionalExportSchema.parse(value);

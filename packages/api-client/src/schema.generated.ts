@@ -5354,7 +5354,7 @@ export interface components {
         /** @constant */
         title: 'Hommik API';
         /** @constant */
-        version: '32.0.0';
+        version: '33.0.0';
       };
       /** @constant */
       openapi: '3.1.0';
@@ -121916,11 +121916,12 @@ export interface operations {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
         lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
         language?: 'et' | 'en' | 'ru';
-        limit?: number;
+        limit: number;
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
-        /** @example example */
+        /** @example võrgupakett */
         q: string;
+        resultCursor?: string;
         source?: string;
         to?: string;
         /**
@@ -122129,6 +122130,159 @@ export interface operations {
             /** @enum {string} */
             language: 'et' | 'en' | 'ru';
             query: string;
+            results: {
+              items: (
+                | {
+                    capability: string | null;
+                    description: string | null;
+                    id: string;
+                    requiresLogin: boolean;
+                    target: {
+                      articleId: string;
+                      /** @constant */
+                      kind: 'article';
+                      /** Format: uri */
+                      url: string;
+                    };
+                    title: string;
+                    /** @constant */
+                    type: 'article';
+                  }
+                | {
+                    capability: string | null;
+                    description: string | null;
+                    id: string;
+                    requiresLogin: boolean;
+                    target: {
+                      /** @constant */
+                      kind: 'stock';
+                      symbol: string;
+                    };
+                    title: string;
+                    /** @constant */
+                    type: 'stock';
+                  }
+                | {
+                    capability: string | null;
+                    description: string | null;
+                    id: string;
+                    requiresLogin: boolean;
+                    target: {
+                      iso2: string;
+                      /** @constant */
+                      kind: 'country';
+                    };
+                    title: string;
+                    /** @constant */
+                    type: 'country';
+                  }
+                | {
+                    capability: string | null;
+                    description: string | null;
+                    id: string;
+                    requiresLogin: boolean;
+                    target: {
+                      /** @constant */
+                      kind: 'stop';
+                      stopId: string;
+                    };
+                    title: string;
+                    /** @constant */
+                    type: 'stop';
+                  }
+                | {
+                    capability: string | null;
+                    description: string | null;
+                    id: string;
+                    requiresLogin: boolean;
+                    target: {
+                      /** @constant */
+                      kind: 'page';
+                      pageId: string;
+                    };
+                    title: string;
+                    /** @constant */
+                    type: 'page';
+                  }
+                | {
+                    capability: string | null;
+                    description: string | null;
+                    id: string;
+                    requiresLogin: boolean;
+                    target: {
+                      fieldPath: string | null;
+                      /** @constant */
+                      kind: 'setting';
+                      sectionId: string;
+                    };
+                    title: string;
+                    /** @constant */
+                    type: 'setting';
+                  }
+                | {
+                    capability: string | null;
+                    description: string | null;
+                    id: string;
+                    requiresLogin: boolean;
+                    target: {
+                      /** @constant */
+                      command: 'device.night-schedule';
+                      enabled: boolean;
+                      /** @constant */
+                      kind: 'command';
+                      /** @constant */
+                      requiresConfirmation: true;
+                      /** @constant */
+                      requiresDeviceSelection: true;
+                    };
+                    title: string;
+                    /** @constant */
+                    type: 'command';
+                  }
+                | {
+                    capability: string | null;
+                    description: string | null;
+                    id: string;
+                    requiresLogin: boolean;
+                    target: {
+                      householdId: string;
+                      id: string;
+                      /** @constant */
+                      kind: 'household';
+                      listId: string | null;
+                      /** @enum {string} */
+                      resource: 'list' | 'item' | 'note' | 'reminder';
+                    };
+                    title: string;
+                    /** @constant */
+                    type: 'household';
+                  }
+              )[];
+              /** @enum {string} */
+              locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+              nextCursor: string | null;
+              privateScope: {
+                available: boolean;
+                reason: 'AUTH_REQUIRED' | null;
+              };
+              selection: {
+                /** @constant */
+                householdScanLimit: 500;
+                /** @constant */
+                kind: 'current-view';
+                /** @constant */
+                perTypeLimit: 100;
+                size: number;
+              };
+            };
+            source: {
+              /** @constant */
+              id: 'hommik:search';
+              /** Format: date-time */
+              observedAt: string;
+              /** @enum {string} */
+              type: 'derived' | 'mock';
+            };
             stale: boolean;
             total: number;
             /** Format: date-time */
@@ -122289,10 +122443,162 @@ export interface operations {
               language: 'et' | 'en' | 'ru';
               nextCursor: string | null;
               query: string;
+              results: {
+                items: (
+                  | {
+                      capability: string | null;
+                      description: string | null;
+                      id: string;
+                      requiresLogin: boolean;
+                      target: {
+                        articleId: string;
+                        /** @constant */
+                        kind: 'article';
+                        /** Format: uri */
+                        url: string;
+                      };
+                      title: string;
+                      /** @constant */
+                      type: 'article';
+                    }
+                  | {
+                      capability: string | null;
+                      description: string | null;
+                      id: string;
+                      requiresLogin: boolean;
+                      target: {
+                        /** @constant */
+                        kind: 'stock';
+                        symbol: string;
+                      };
+                      title: string;
+                      /** @constant */
+                      type: 'stock';
+                    }
+                  | {
+                      capability: string | null;
+                      description: string | null;
+                      id: string;
+                      requiresLogin: boolean;
+                      target: {
+                        iso2: string;
+                        /** @constant */
+                        kind: 'country';
+                      };
+                      title: string;
+                      /** @constant */
+                      type: 'country';
+                    }
+                  | {
+                      capability: string | null;
+                      description: string | null;
+                      id: string;
+                      requiresLogin: boolean;
+                      target: {
+                        /** @constant */
+                        kind: 'stop';
+                        stopId: string;
+                      };
+                      title: string;
+                      /** @constant */
+                      type: 'stop';
+                    }
+                  | {
+                      capability: string | null;
+                      description: string | null;
+                      id: string;
+                      requiresLogin: boolean;
+                      target: {
+                        /** @constant */
+                        kind: 'page';
+                        pageId: string;
+                      };
+                      title: string;
+                      /** @constant */
+                      type: 'page';
+                    }
+                  | {
+                      capability: string | null;
+                      description: string | null;
+                      id: string;
+                      requiresLogin: boolean;
+                      target: {
+                        fieldPath: string | null;
+                        /** @constant */
+                        kind: 'setting';
+                        sectionId: string;
+                      };
+                      title: string;
+                      /** @constant */
+                      type: 'setting';
+                    }
+                  | {
+                      capability: string | null;
+                      description: string | null;
+                      id: string;
+                      requiresLogin: boolean;
+                      target: {
+                        /** @constant */
+                        command: 'device.night-schedule';
+                        enabled: boolean;
+                        /** @constant */
+                        kind: 'command';
+                        /** @constant */
+                        requiresConfirmation: true;
+                        /** @constant */
+                        requiresDeviceSelection: true;
+                      };
+                      title: string;
+                      /** @constant */
+                      type: 'command';
+                    }
+                  | {
+                      capability: string | null;
+                      description: string | null;
+                      id: string;
+                      requiresLogin: boolean;
+                      target: {
+                        householdId: string;
+                        id: string;
+                        /** @constant */
+                        kind: 'household';
+                        listId: string | null;
+                        /** @enum {string} */
+                        resource: 'list' | 'item' | 'note' | 'reminder';
+                      };
+                      title: string;
+                      /** @constant */
+                      type: 'household';
+                    }
+                )[];
+                /** @enum {string} */
+                locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+                nextCursor: string | null;
+                privateScope: {
+                  available: boolean;
+                  reason: 'AUTH_REQUIRED' | null;
+                };
+                selection: {
+                  /** @constant */
+                  householdScanLimit: 500;
+                  /** @constant */
+                  kind: 'current-view';
+                  /** @constant */
+                  perTypeLimit: 100;
+                  size: number;
+                };
+              };
               selection: {
                 /** @constant */
                 kind: 'current-view';
                 size: number;
+              };
+              source: {
+                /** @constant */
+                id: 'hommik:search';
+                observedAt: string;
+                /** @enum {string} */
+                type: 'derived' | 'mock';
               };
               stale: boolean;
               total: number;

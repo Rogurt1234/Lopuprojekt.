@@ -24,7 +24,7 @@ export function resetSearchCatalog() {
   cached = undefined;
   cachedAt = 0;
 }
-async function catalog() {
+export async function searchReferenceCatalogue() {
   if (!cached || Date.now() - cachedAt > 30000) {
     cached = await singleFlight('search:catalog', load);
     cachedAt = Date.now();
@@ -49,7 +49,7 @@ export async function groupedSearch(input: SearchInput & { language?: Language }
           };
         throw error;
       }),
-      catalog(),
+      searchReferenceCatalogue(),
     ]);
   const countries = data.countries.map((country) => {
     const capital = data.cities.find(

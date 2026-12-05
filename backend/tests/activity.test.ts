@@ -204,6 +204,8 @@ afterAll(async () => {
   await db.$disconnect();
 });
 it('validates exact native/canonical/empty examples and rejects invalid query inputs', () => {
+  expect(fixture.response.items[0]!.title.et).toBe('Automaatika käivitus lõppes');
+  expect(fixture.response.items[1]!.title.ru).toBe('Новое уведомление');
   expect(activityPageSchema.parse(fixture.response).items).toHaveLength(7);
   expect(activityPageSchema.parse(fixture.emptyResponse).items).toEqual([]);
   const endpoint = endpoints.find((row) => row.method === 'get' && row.path === '/me/activity')!;
@@ -227,6 +229,10 @@ it('requires a session and returns only recorded authorized events without secre
   expect(body.items.filter((row) => row.type === 'home')).toHaveLength(1);
   expect(body.items.filter((row) => row.type === 'calendar')).toHaveLength(2);
   expect(body.items.filter((row) => row.type === 'device')).toHaveLength(1);
+  expect(body.items.find((row) => row.type === 'automation')!.title.et).toBe(
+    'Automaatika käivitus lõppes',
+  );
+  expect(body.items.find((row) => row.type === 'notification')!.title.ru).toBe('Новое уведомление');
   for (const secret of [
     'hidden-',
     'secret-payload',

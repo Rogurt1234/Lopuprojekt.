@@ -103,7 +103,8 @@ and confirmation, read/merge/save its existing display-settings DTO, preserving
 all sibling schedule fields and revision/generation fences. Availability still
 comes from /capabilities and the actual operation's authorization.
 
-API33 is specified first; runtime/OpenAPI remain32 until activation.
+API33 is active after the contract/fixture commit; OpenAPI and generated clients
+include the additive result types and independent resultCursor parameter.
 
 ## Unified account activity (specified before implementation)
 

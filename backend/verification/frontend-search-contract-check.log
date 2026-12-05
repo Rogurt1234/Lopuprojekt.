@@ -1,0 +1,5 @@
+
+> hommik-backend@33.0.0 contract:check
+> tsx scripts/check-api-contract.ts
+
+{"routes":326,"operations":326,"events":21,"examples":"valid","coverage":"complete"}

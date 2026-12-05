@@ -13,6 +13,11 @@ import { effectiveFlagEndpoints } from './v12-flags.js';
 import { capabilityEndpoints } from './capability-endpoints.js';
 import { settingsCatalogueSchema, settingsCatalogueQuerySchema } from './settings-schema-types.js';
 import { activityPageSchema, activityQuerySchema } from './activity-types.js';
+import {
+  unifiedSearchSchema,
+  searchSourceSchema,
+  searchQuerySchema,
+} from './search-result-types.js';
 import { demoCatalogueSchema } from './demo-types.js';
 import { qualityEndpoints } from './v13-quality.js';
 import { feedbackEndpoints } from './v14-feedback.js';
@@ -464,14 +469,7 @@ export const endpoints: Endpoint[] = [
   {
     method: 'get',
     path: '/search',
-    query: object({
-      q: text.min(1).max(200),
-      from: date.optional(),
-      to: date.optional(),
-      source: text.optional(),
-      limit,
-      language: z.enum(['et', 'en', 'ru']).optional(),
-    }),
+    query: searchQuerySchema,
     response: object({
       items: z.array(article),
       total: number,
@@ -483,6 +481,8 @@ export const endpoints: Endpoint[] = [
         countries: searchGroup(searchCountrySchema),
         stops: searchGroup(searchStopSchema),
       }),
+      results: unifiedSearchSchema,
+      source: searchSourceSchema,
       ...meta,
     }),
   },

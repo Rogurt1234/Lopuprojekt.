@@ -1,6 +1,19 @@
 import { z } from 'zod';
 import { uiLocaleSchema } from '../lib/ui-locale.js';
+import { dateSchema } from '../validation.js';
 const object = <T extends z.ZodRawShape>(shape: T) => z.object(shape).strict();
+export const searchQuerySchema = object({
+  q: z.string().trim().min(1).max(200),
+  from: dateSchema.optional(),
+  to: dateSchema.optional(),
+  source: z.string().max(50).optional(),
+  limit: z.coerce.number().int().min(1).max(100).default(20),
+  language: z.enum(['et', 'en', 'ru']).optional(),
+  resultCursor: z.string().min(1).max(512).optional(),
+}).refine((value) => !value.from || !value.to || value.from <= value.to, {
+  message: 'from must not follow to',
+  path: ['from'],
+});
 const id = z.string().min(1).max(250);
 const base = {
   id,

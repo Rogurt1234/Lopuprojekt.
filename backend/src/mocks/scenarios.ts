@@ -49,6 +49,8 @@ function emptyCollections(
       body[field].items = [];
       if ('nextCursor' in body[field]) body[field].nextCursor = null;
       if ('total' in body[field]) body[field].total = 0;
+      const selection = body[field].selection;
+      if (object(selection) && selection.kind === 'current-view') selection.size = 0;
     }
   }
   if (canonical && Array.isArray(body.items)) body.items = [];

@@ -1296,7 +1296,7 @@
     {
       "operation": "GET /api/v1/search",
       "scenarios": ["empty", "stale", "error-upstream", "error-not-configured", "slow"],
-      "emptyFields": ["items"],
+      "emptyFields": ["items", "results"],
       "unchangedReason": null
     },
     {

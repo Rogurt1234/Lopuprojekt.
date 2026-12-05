@@ -161,6 +161,8 @@ function inspect(body: unknown, canonical = false): Pick<Row, 'count' | 'newest'
       return;
     }
     if (value && typeof value === 'object') {
+      if (key === 'results' && 'items' in value && Array.isArray(value.items))
+        arrays.push(value.items);
       for (const [name, item] of Object.entries(value)) {
         if (name === 'stale' && typeof item === 'boolean') stale = stale === true || item;
         if (

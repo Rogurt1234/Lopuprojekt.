@@ -30,3 +30,10 @@ seeded visible events); its log remains retained. Evidence uses the
 frontend-activity prefix. The final Phase3 all-state HTTP matrix, real audit,
 complete database suites and Phase4 clean rehearsal remain pending; the prior
 390/390 real audit qualifies API31, not this new API32 route.
+
+Follow-up during search qualification: PowerShell's ASCII input pipe had damaged
+new activity/search copy while preserving JSON shape. The copy/fixtures were
+restored from a UTF-8 file, and exact accented Estonian/Cyrillic assertions now
+cover actual HTTP activity plus fixtures. The corrected activity passes in the
+API33 SQLite143/6 feature run and PostgreSQL6,722/8 combined run. Earlier shape
+checks alone did not establish translation correctness; their logs are retained.

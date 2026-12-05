@@ -1,59 +1,59 @@
 {
   "titles": {
     "automation.finished": {
-      "et": "Automaatika k?ivitus l?ppes",
+      "et": "Automaatika käivitus lõppes",
       "en": "Automation run finished",
-      "ru": "?????? ????????????? ????????",
-      "lv": "Automatiz?cijas izpilde pabeigta",
+      "ru": "Запуск автоматизации завершён",
+      "lv": "Automatizācijas izpilde pabeigta",
       "lt": "Automatizavimo vykdymas baigtas",
-      "fi": "Automaation suoritus p??ttyi"
+      "fi": "Automaation suoritus päättyi"
     },
     "notification.created": {
       "et": "Uus teavitus",
       "en": "New notification",
-      "ru": "????? ???????????",
-      "lv": "Jauns pazi?ojums",
-      "lt": "Naujas prane?imas",
+      "ru": "Новое уведомление",
+      "lv": "Jauns paziņojums",
+      "lt": "Naujas pranešimas",
       "fi": "Uusi ilmoitus"
     },
     "parcel.saved": {
-      "et": "Paki j?rjehoidja salvestatud",
+      "et": "Paki järjehoidja salvestatud",
       "en": "Parcel bookmark saved",
-      "ru": "??????? ????????? ? ????????",
-      "lv": "S?t?juma gr?matz?me saglab?ta",
-      "lt": "Siuntos ?ym? i?saugota",
+      "ru": "Посылка добавлена в закладки",
+      "lv": "Sūtījuma grāmatzīme saglabāta",
+      "lt": "Siuntos žymė išsaugota",
       "fi": "Paketin kirjanmerkki tallennettu"
     },
     "invitation.accepted": {
-      "et": "Kutse vastu v?etud",
+      "et": "Kutse vastu võetud",
       "en": "Invitation accepted",
-      "ru": "??????????? ???????",
-      "lv": "Uzaicin?jums pie?emts",
+      "ru": "Приглашение принято",
+      "lv": "Uzaicinājums pieņemts",
       "lt": "Kvietimas priimtas",
-      "fi": "Kutsu hyv?ksytty"
+      "fi": "Kutsu hyväksytty"
     },
     "device.action": {
-      "et": "Seadme k?sk registreeritud",
+      "et": "Seadme käsk registreeritud",
       "en": "Device command recorded",
-      "ru": "??????? ?????????? ????????",
-      "lv": "Ier?ces komanda re?istr?ta",
-      "lt": "?renginio komanda u?registruota",
+      "ru": "Команда устройства записана",
+      "lv": "Ierīces komanda reģistrēta",
+      "lt": "Įrenginio komanda užregistruota",
       "fi": "Laitteen komento kirjattu"
     },
     "home.finished": {
-      "et": "Koduseadme k?sk l?ppes",
+      "et": "Koduseadme käsk lõppes",
       "en": "Home command finished",
-      "ru": "??????? ?????? ???? ?????????",
-      "lv": "M?jas ier?ces komanda pabeigta",
-      "lt": "Nam? ?renginio komanda baigta",
-      "fi": "Kodin laitteen komento p??ttyi"
+      "ru": "Команда умного дома завершена",
+      "lv": "Mājas ierīces komanda pabeigta",
+      "lt": "Namų įrenginio komanda baigta",
+      "fi": "Kodin laitteen komento päättyi"
     },
     "calendar.created": {
-      "et": "Kalendris?ndmuse loomine salvestatud",
+      "et": "Kalendrisündmuse loomine salvestatud",
       "en": "Calendar event creation recorded",
-      "ru": "???????? ??????? ????????? ????????",
-      "lv": "Kalend?ra notikuma izveide re?istr?ta",
-      "lt": "Kalendoriaus ?vykio suk?rimas u?registruotas",
+      "ru": "Создание события календаря записано",
+      "lv": "Kalendāra notikuma izveide reģistrēta",
+      "lt": "Kalendoriaus įvykio sukūrimas užregistruotas",
       "fi": "Kalenteritapahtuman luonti kirjattu"
     }
   },
@@ -64,9 +64,9 @@
       "message": {
         "et": "Maksete ajalugu pole saadaval.",
         "en": "Payment history is unavailable.",
-        "ru": "??????? ???????? ??????????.",
-        "lv": "Maks?jumu v?sture nav pieejama.",
-        "lt": "Mok?jim? istorija neprieinama.",
+        "ru": "История платежей недоступна.",
+        "lv": "Maksājumu vēsture nav pieejama.",
+        "lt": "Mokėjimų istorija neprieinama.",
         "fi": "Maksuhistoria ei ole saatavilla."
       }
     },
@@ -76,9 +76,9 @@
       "message": {
         "et": "Pakkide automaatset liikumisajalugu pole saadaval.",
         "en": "Automatic parcel movement history is unavailable.",
-        "ru": "?????????????? ??????? ??????????? ??????? ??????????.",
-        "lv": "Autom?tiska s?t?jumu kust?bas v?sture nav pieejama.",
-        "lt": "Automatin? siunt? jud?jimo istorija neprieinama.",
+        "ru": "Автоматическая история перемещения посылок недоступна.",
+        "lv": "Automātiska sūtījumu kustības vēsture nav pieejama.",
+        "lt": "Automatinė siuntų judėjimo istorija neprieinama.",
         "fi": "Pakettien automaattinen liikehistoria ei ole saatavilla."
       }
     },
@@ -88,8 +88,8 @@
       "message": {
         "et": "Kinnitatud paigaldusajalugu pole saadaval.",
         "en": "Verified installation history is unavailable.",
-        "ru": "?????????????? ??????? ????????? ??????????.",
-        "lv": "Apstiprin?ta instal??anas v?sture nav pieejama.",
+        "ru": "Подтверждённая история установки недоступна.",
+        "lv": "Apstiprināta instalēšanas vēsture nav pieejama.",
         "lt": "Patvirtinta diegimo istorija neprieinama.",
         "fi": "Vahvistettu asennushistoria ei ole saatavilla."
       }

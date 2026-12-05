@@ -2,12 +2,12 @@
   "version": 33,
   "operation": "GET /search",
   "request": {
-    "q": "v?rgupakett"
+    "q": "võrgupakett"
   },
   "response": {
     "items": [],
     "total": 0,
-    "query": "v?rgupakett",
+    "query": "võrgupakett",
     "language": "et",
     "groups": {
       "articles": {
@@ -85,7 +85,7 @@
     "data": {
       "items": [],
       "total": 0,
-      "query": "v?rgupakett",
+      "query": "võrgupakett",
       "language": "et",
       "groups": {
         "articles": {
@@ -159,7 +159,7 @@
   "emptyResponse": {
     "items": [],
     "total": 0,
-    "query": "v?rgupakett",
+    "query": "võrgupakett",
     "language": "et",
     "groups": {
       "articles": {
@@ -254,7 +254,7 @@
       "requiresLogin": false,
       "id": "stop:demo-stop",
       "type": "stop",
-      "title": "Vabaduse v?ljak",
+      "title": "Vabaduse väljak",
       "target": {
         "kind": "stop",
         "stopId": "demo-stop"
@@ -291,7 +291,7 @@
       "requiresLogin": true,
       "id": "command:night-on",
       "type": "command",
-      "title": "L?lita ??re?iimi ajakava sisse",
+      "title": "Lülita öörežiimi ajakava sisse",
       "target": {
         "kind": "command",
         "command": "device.night-schedule",

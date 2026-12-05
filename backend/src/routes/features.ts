@@ -3,7 +3,8 @@ import { Router } from 'express';
 import { z } from 'zod';
 import { db } from '../db/client.js';
 import { getStories, trendingTopics } from '../services/stories.js';
-import { groupedSearch } from '../services/search.js';
+import { unifiedSearch } from '../services/search-results.js';
+import { searchQuerySchema } from '../api/search-result-types.js';
 import { applianceCosts, electricityStats } from '../services/electricity-tools.js';
 import {
   currencyCodeSchema,
@@ -44,21 +45,9 @@ featureRouter.get('/news/trending', async (req, res) => {
   res.json(await trendingTopics());
 });
 featureRouter.get('/search', async (req, res) => {
-  const input = z
-    .object({
-      q: z.string().trim().min(1).max(200),
-      from: dateSchema.optional(),
-      to: dateSchema.optional(),
-      source: z.string().max(50).optional(),
-      limit: z.coerce.number().int().min(1).max(100).default(20),
-      language: z.enum(['et', 'en', 'ru']).optional(),
-    })
-    .strict()
-    .refine((input) => !input.from || !input.to || input.from <= input.to, {
-      message: 'from must not follow to',
-    })
-    .parse(req.query);
-  res.json(await groupedSearch(input, req.user?.id));
+  const input = searchQuerySchema.parse(req.query);
+  res.set('Cache-Control', 'private, no-store');
+  res.json(await unifiedSearch(req, res, input));
 });
 featureRouter.get('/electricity/appliances', async (req, res) => {
   empty.parse(req.query);

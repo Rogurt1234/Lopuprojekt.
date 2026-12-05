@@ -1,0 +1,65 @@
+{
+  "at": "2026-12-05T01:31:32.704Z",
+  "observations": [
+    {
+      "port": 3001,
+      "query": "võrgupakett",
+      "status": 200,
+      "source": "derived",
+      "hits": 8,
+      "locale": "et",
+      "networkSetting": true,
+      "commands": 0,
+      "privateScope": {
+        "available": false,
+        "reason": "AUTH_REQUIRED"
+      },
+      "elapsedMs": 877
+    },
+    {
+      "port": 3001,
+      "query": "lülita öörežiim",
+      "status": 200,
+      "source": "derived",
+      "hits": 4,
+      "locale": "et",
+      "networkSetting": false,
+      "commands": 2,
+      "privateScope": {
+        "available": false,
+        "reason": "AUTH_REQUIRED"
+      },
+      "elapsedMs": 425
+    },
+    {
+      "port": 3102,
+      "query": "võrgupakett",
+      "status": 200,
+      "source": "mock",
+      "hits": 2,
+      "locale": "et",
+      "networkSetting": true,
+      "commands": 0,
+      "privateScope": {
+        "available": false,
+        "reason": "AUTH_REQUIRED"
+      },
+      "elapsedMs": 320
+    },
+    {
+      "port": 3102,
+      "query": "lülita öörežiim",
+      "status": 200,
+      "source": "mock",
+      "hits": 4,
+      "locale": "et",
+      "networkSetting": false,
+      "commands": 2,
+      "privateScope": {
+        "available": false,
+        "reason": "AUTH_REQUIRED"
+      },
+      "elapsedMs": 102
+    }
+  ]
+}

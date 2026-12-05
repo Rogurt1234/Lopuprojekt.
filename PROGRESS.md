@@ -2,6 +2,10 @@
 
 ## Active task — frontend readiness
 
+API33 search final build/client-build/drift/full formatting/coverage pass. Actual public real3001/demo3102 probes returned200 for võrgupakett and lülita öörežiim, with expected derived/mock provenance and both command intents. Save this increment next. Next localization bundle/CI coverage for the new metadata, then image service and client-error intake; the final matrix/full suites/clean rehearsal/handoff are still open. No UI source, real fixture fallback or physical/outbound action added.
+
+API33 unified search is implemented after06c96f2 contract/fixtures: eight typed targets, independent signed resultCursor, six-locale settings/commands/pages and country names, current-membership private matching, no command execution. SQLite143/6 plus6,579/2 and PostgreSQL6,722/8 pass; SDK60/13 and localized backend types pass. First search run exposed ASCII-pipe damage in new activity/search copy; restored UTF-8 and added exact accented/Cyrillic fixture/HTTP assertions. Do not equate older shape passes with translation correctness. Generated326 operations/21 events; final build/drift/format gates are finishing. Reports backend/FRONTEND_SEARCH.md and corrected FRONTEND_ACTIVITY.md. Remaining images/i18n/client-errors, combined final gates and Phase4 remain pending. Owner UI untouched.
+
 Activity implementation is committed dedcbec. Contract33 now specifies additive unified search results with eight typed targets, independent resultCursor pagination, six-locale metadata, current-membership private results and confirmation-only night-schedule intents. Exact native/canonical/empty additions and all eight variant fixtures validate. Runtime/OpenAPI remain32 until implementation. Next implement/test search, then images/i18n/client-errors and Phase4; combined final gates remain pending.
 
 Phase3.2 qualification complete: client build and corrected full formatting now pass too; the first format failure is retained. Save the API32 activity increment next, then contract33 search. Final combined all-state/real/full-suite and clean handoff gates remain pending.

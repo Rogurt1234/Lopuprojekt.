@@ -5,6 +5,7 @@ import fixture from '../../mocks/data/v27.json' with { type: 'json' };
 import demoFixture from '../../mocks/data/v28-demo-catalog.json' with { type: 'json' };
 import settingsFixture from '../../mocks/data/v31-settings-schema.json' with { type: 'json' };
 import activityFixture from '../../mocks/data/v32-activity.json' with { type: 'json' };
+import searchFixture from '../../mocks/data/v33-search.json' with { type: 'json' };
 import { timezoneSchema } from '../../lib/time.js';
 import { cataloguePolicy, cataloguePageQuery } from './catalogues.js';
 import { historyPolicy } from './histories.js';
@@ -20,6 +21,7 @@ export const canonicalExamples: Record<string, unknown> = {
   'GET /demo/catalog': demoFixture.canonicalResponse,
   'GET /settings/schema': settingsFixture.canonicalResponse,
   'GET /me/activity': activityFixture.canonicalResponse,
+  'GET /search': searchFixture.canonicalResponse,
 };
 export function annotateCanonicalOpenApi(
   paths: Record<string, Record<string, unknown>>,

@@ -68,6 +68,7 @@ async function ready() {
 }
 beforeAll(async () => {
   await seed();
+  await mkdir(path.resolve('.verification-tools'), { recursive: true });
   directory = await mkdtemp(path.resolve('.verification-tools/narration-'));
   const registration = await account
     .post('/api/v1/auth/register')

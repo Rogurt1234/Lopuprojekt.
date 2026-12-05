@@ -18,7 +18,7 @@ const response = (data: unknown) => new Response(JSON.stringify(data));
 beforeAll(async () => {
   await seed();
   await loadFixtures();
-});
+}, 60000);
 afterEach(() => {
   vi.unstubAllGlobals();
   mock.mockReset();

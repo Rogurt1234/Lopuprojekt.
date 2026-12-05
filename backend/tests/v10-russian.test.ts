@@ -82,7 +82,7 @@ beforeAll(async () => {
     })
     .expect(201);
   userId = r.body.user.id as string;
-});
+}, 60000);
 afterAll(async () => {
   vi.unstubAllGlobals();
   config.MOCK_MODE = mode;

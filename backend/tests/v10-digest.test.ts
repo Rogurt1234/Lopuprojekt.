@@ -55,7 +55,7 @@ beforeAll(async () => {
       lastSeenAt: new Date(),
     },
   });
-});
+}, 60000);
 afterEach(() => {
   vi.restoreAllMocks();
   Object.assign(config, original);

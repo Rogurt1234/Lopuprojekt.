@@ -103,7 +103,7 @@ beforeAll(async () => {
   await db.user.update({ where: { id: userId }, data: { role: 'admin', emailVerified: true } });
   server = app.listen(0, '127.0.0.1');
   await once(server, 'listening');
-});
+}, 60000);
 afterAll(async () => {
   closeStreams();
   await new Promise<void>((resolve) => server.close(() => resolve()));

@@ -1,5 +1,24 @@
 # Final-suite maintenance
 
+Final PostgreSQL passes9,845 tests with4 expected skips in1,291.32s on frozen 1208133. The four skips are the opt-in live test and three SQLite-only checks.
+The subsequent setup-only changes pass41/41 on PostgreSQL plus TypeScript.
+Clean SQLite's complete retry is still running; no whole-task completion yet.
+
+A genuinely clean checkout also exposed two narration tests that assumed the
+ignored `.verification-tools` parent existed. Both now create it explicitly;
+the existing cleanup-race test already did so. The cold ENOENT failure is
+retained, and both corrected files pass25/25 from that fresh checkout.
+
+The clean features suite then exceeded its old30s full-fixture hook and passes
+16/16 with60s (38.74s of setup/test work). All27 remaining callbacks that load
+the complete fixture dataset now use the same explicit60s setup allowance.
+Global30s hooks, individual20s tests and response/performance assertions are
+unchanged. Structural comparison against1208133 proves all29 edited test files
+differ only in those allowances/two mkdir calls, and main/clean hashes match.
+The clean complete run uses exactly these files. Evidence includes
+frontend-final-test-setup-equivalence-main.json, its clean counterpart and
+frontend-final-test-source-match.json under verification.
+
 The first final PostgreSQL run failed8 tests: an outdated246-versus242 error
 count,25-versus20 native-page count, a canonical catalogue example missing295
 new keys, a startup DB stub lacking ImageAsset/ClientError, and an audit stub

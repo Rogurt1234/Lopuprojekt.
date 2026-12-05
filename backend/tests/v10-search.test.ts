@@ -43,7 +43,7 @@ beforeAll(async () => {
       category: 'economy',
     },
   });
-});
+}, 60000);
 afterAll(async () => {
   vi.unstubAllGlobals();
   config.MOCK_MODE = mode;

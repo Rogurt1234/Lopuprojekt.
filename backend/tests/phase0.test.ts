@@ -19,7 +19,7 @@ const app = createApp();
 beforeAll(async () => {
   await seed();
   await loadFixtures();
-});
+}, 60000);
 afterAll(async () => {
   vi.unstubAllGlobals();
   await db.$disconnect();

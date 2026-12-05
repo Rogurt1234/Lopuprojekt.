@@ -58,7 +58,7 @@ beforeAll(async () => {
   vi.stubGlobal('fetch', fetchMock);
   await seed();
   await loadFixtures();
-});
+}, 60000);
 afterAll(async () => {
   vi.unstubAllGlobals();
   await db.$disconnect();

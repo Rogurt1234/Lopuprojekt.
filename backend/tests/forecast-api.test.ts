@@ -46,7 +46,7 @@ beforeAll(async () => {
       password: 'Forecast-Forest-2953!',
     })
     .expect(201);
-});
+}, 60000);
 afterAll(async () => {
   if (ownerId) await db.forecastSettings.deleteMany({ where: { userId: ownerId } });
   config.MOCK_MODE = previous;

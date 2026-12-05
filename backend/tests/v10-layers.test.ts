@@ -28,7 +28,7 @@ beforeAll(async () => {
   vi.stubGlobal('fetch', network.mockRejectedValue(new Error('Map tests are deterministic')));
   await seed();
   await loadFixtures();
-});
+}, 60000);
 afterAll(async () => {
   Object.assign(config, saved);
   vi.unstubAllGlobals();

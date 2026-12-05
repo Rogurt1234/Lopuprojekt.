@@ -55,7 +55,7 @@ beforeAll(async () => {
     .put('/api/v1/onboarding/steps/energy')
     .send({ data: { ...settings, paysForElectricity: true } })
     .expect(200);
-});
+}, 60000);
 afterAll(async () => {
   if (userId) await db.user.delete({ where: { id: userId } });
   if (guestToken) await db.guestSession.deleteMany({ where: { id: tokenHash(guestToken) } });

@@ -21,7 +21,7 @@ beforeAll(async () => {
       },
     })
   ).id;
-});
+}, 60000);
 afterEach(async () => {
   await db.alertRule.deleteMany({ where: { userId } });
   await db.notification.deleteMany({ where: { userId } });

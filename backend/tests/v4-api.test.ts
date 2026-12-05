@@ -34,7 +34,7 @@ beforeAll(async () => {
       .expect(201);
     if (client === member) userId = String(r.body.user.id);
   }
-});
+}, 60000);
 afterAll(async () => {
   config.MOCK_MODE = mode;
   vi.unstubAllGlobals();

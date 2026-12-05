@@ -45,7 +45,7 @@ beforeAll(async () => {
   vi.stubGlobal('fetch', network.mockRejectedValue(new Error('No external network')));
   await seed();
   await loadFixtures();
-});
+}, 60000);
 beforeEach(() => {
   Object.assign(config, {
     MOCK_MODE: false,

@@ -51,12 +51,16 @@ HTTP matrix passes **9,229/9,229**, with all338 operations covered in every stat
 [real table](verification/audit-frontend-final-clean-real-accepted.md),
 [hash-bound API evidence](verification/frontend-final-api-qualification.json).
 
-## Pending final gates
+## Database qualification
 
-| Gate                  | Current state                                                                                    |
-| --------------------- | ------------------------------------------------------------------------------------------------ |
-| Complete PostgreSQL   | Running on frozen1208133                                                                         |
-| Complete clean SQLite | Running on1208133 plus scoped complete-fixture hook budgets and two temporary-parent setup lines |
+Full PostgreSQL passes **9,845 tests**,4 expected skips,181 passed files in
+1,291.32s on frozen1208133. Subsequent setup-only changes pass41/41 and TypeScript.
+The full run skipped the opt-in live electricity test and three SQLite-specific
+checks. [Full log](verification/frontend-final-full-postgres-third.log),
+[setup follow-up](verification/frontend-final-setup-postgres.log).
+
+**Pending:** the complete clean SQLite run, using the now-identical main/clean
+test files and scoped fixture-setup allowances.
 
 The initial cold real audit had no RSS data because this rehearsal deliberately
 disabled jobs. Its two503 news rows and two downstream404 article writes were

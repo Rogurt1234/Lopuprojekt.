@@ -1,0 +1,158 @@
+{
+  "checkedAt": "2026-12-05T04:02:28.863Z",
+  "baseline": "1208133",
+  "checkout": "C:\\Users\\radev\\OneDrive\\vsc projects\\project\\backend\\.verification-tools\\frontend-final-clean-WFlMvK",
+  "files": 29,
+  "onlyReviewedSetupChanges": true,
+  "rules": [
+    "60000ms only on complete-fixture beforeAll callbacks",
+    "create ignored temporary parent before two narration mkdtemp calls"
+  ],
+  "rows": [
+    {
+      "file": "backend/tests/api.test.ts",
+      "equivalent": true,
+      "sha256": "b907d4de06cf8e7ded7691a7e07642186e58b9b16ad924d8d7b1d0d38633222c"
+    },
+    {
+      "file": "backend/tests/availability-aggregates.test.ts",
+      "equivalent": true,
+      "sha256": "e35c19982ae25d0e0777335db2b66f6eb11d9e21a0873349ad7d4aa522d1447a"
+    },
+    {
+      "file": "backend/tests/edge-cases.test.ts",
+      "equivalent": true,
+      "sha256": "51f91e7132a9d721b70567810e26c4b2b41df29f6ec840e916f585bde0a33826"
+    },
+    {
+      "file": "backend/tests/extended-providers.test.ts",
+      "equivalent": true,
+      "sha256": "590cffad345f1791a3ac2a3d6ade64888f1e641eb6fdacab5ff153782312ce48"
+    },
+    {
+      "file": "backend/tests/features.test.ts",
+      "equivalent": true,
+      "sha256": "e590c8dd5ca79cc711e12e307cbbb2120fb4041473cd7b6edeea0e27fd687c09"
+    },
+    {
+      "file": "backend/tests/forecast-api.test.ts",
+      "equivalent": true,
+      "sha256": "97625678031e4534fdb4bbe7ccc6ed0a6122d4c58d942d3bca213fc56c61fccf"
+    },
+    {
+      "file": "backend/tests/forecast-automation.test.ts",
+      "equivalent": true,
+      "sha256": "564fd716955a6004da332851a419f15385bb8683a1d56b7564f7b64d23e169d4"
+    },
+    {
+      "file": "backend/tests/operations.test.ts",
+      "equivalent": true,
+      "sha256": "d845138142d97e69b7839ef04d3fa0ef98611a92262b83f8ab93208a04fea32a"
+    },
+    {
+      "file": "backend/tests/phase0.test.ts",
+      "equivalent": true,
+      "sha256": "95d8a203e77885cc7a540824b265404ff3afed6b1d132c56870499043c042e39"
+    },
+    {
+      "file": "backend/tests/smart-home-api.test.ts",
+      "equivalent": true,
+      "sha256": "79a1d68334bc5434704f9242317ddb2c36d21ec39ca2f01ff74339165bcc7ad3"
+    },
+    {
+      "file": "backend/tests/v10-device.test.ts",
+      "equivalent": true,
+      "sha256": "773bfdeee5e2bc0fbb111444463aad14af881ff5ed9240fe8991ee9648696a32"
+    },
+    {
+      "file": "backend/tests/v10-digest.test.ts",
+      "equivalent": true,
+      "sha256": "7078f7ae03560e9fb00c6893a141e23e9467f03046af1c78d22b4c99e32f6d35"
+    },
+    {
+      "file": "backend/tests/v10-layers.test.ts",
+      "equivalent": true,
+      "sha256": "d43910fe4b87a8566382cb2f1b00d8c7104696c02bfb989fe3eb53b90c323565"
+    },
+    {
+      "file": "backend/tests/v10-market-policy.test.ts",
+      "equivalent": true,
+      "sha256": "1890996e9fc2f780b387fe3e877a190bb6802b98f098c816cd3306986dac8d11"
+    },
+    {
+      "file": "backend/tests/v10-news-performance.test.ts",
+      "equivalent": true,
+      "sha256": "6e633baefb67c696ae3d4855ac33476dce31fd5b3f012fbc5a8df566d60c8d99"
+    },
+    {
+      "file": "backend/tests/v10-notifications.test.ts",
+      "equivalent": true,
+      "sha256": "00508457f5f18c2b2adfafacfaff8c028ac458da5f26f5030c92ef6c3589ebd0"
+    },
+    {
+      "file": "backend/tests/v10-places.test.ts",
+      "equivalent": true,
+      "sha256": "eb767415c9aa1ba59507af052c7f9fc321ecfb56a66fa9b67f230393c153a5ab"
+    },
+    {
+      "file": "backend/tests/v10-pricing.test.ts",
+      "equivalent": true,
+      "sha256": "d7a336adb27e6e91acc523cc8cc1f5690893a8026c5dcc013aa8ca4037eaa0a1"
+    },
+    {
+      "file": "backend/tests/v10-russian.test.ts",
+      "equivalent": true,
+      "sha256": "950f512a2de9d5bdc483f54d5175c55e0748ed0397b5c6263a9b3f5322825a7c"
+    },
+    {
+      "file": "backend/tests/v10-samples.test.ts",
+      "equivalent": true,
+      "sha256": "607d45ac0b9a1e41884f9a62ce9287b915efd2fde18dffe43ce1c359501b1d3b"
+    },
+    {
+      "file": "backend/tests/v10-search.test.ts",
+      "equivalent": true,
+      "sha256": "cd140fc9d1583aeeb54c6d95e8229fd1a649fa2768263018ee9999b6579456c4"
+    },
+    {
+      "file": "backend/tests/v10-sectors.test.ts",
+      "equivalent": true,
+      "sha256": "a7e592b839c69972e7fe90e1193eb59ce92d591144cf029875f448fdf0e8e29f"
+    },
+    {
+      "file": "backend/tests/v13-quality-api.test.ts",
+      "equivalent": true,
+      "sha256": "0d0c55cbceb56359098dee8e49597ad5fd1332a48cde91966c4e60332e870d13"
+    },
+    {
+      "file": "backend/tests/v14-feedback.test.ts",
+      "equivalent": true,
+      "sha256": "741e9c48ec66f484d5cde2f859be6c5df5eb13828288ecf331765c938c035504"
+    },
+    {
+      "file": "backend/tests/v21-narration.test.ts",
+      "equivalent": true,
+      "sha256": "c7a916f10ecf51f6315a019722873ee097e01cd2e1e33b5908ffef9d08dc0b51"
+    },
+    {
+      "file": "backend/tests/v21-storage.test.ts",
+      "equivalent": true,
+      "sha256": "e54bb31c6863b42533c16182dbece665a277531fec93f472141b4d829c021adc"
+    },
+    {
+      "file": "backend/tests/v4-alerts.test.ts",
+      "equivalent": true,
+      "sha256": "404522c28a74d49efed373ad84e14d67b380a23ee6b5f7b0efe53162049290ea"
+    },
+    {
+      "file": "backend/tests/v4-api.test.ts",
+      "equivalent": true,
+      "sha256": "9fd46a0d19dbb9496dfb94e11a2b691d3b986cf9a89137d76419da15213e40f0"
+    },
+    {
+      "file": "backend/tests/v5-v7.test.ts",
+      "equivalent": true,
+      "sha256": "015a46b74c2f6f23d310098bc53d2da43b04c7d1ec0065a359e3bedd2c68a060"
+    }
+  ]
+}

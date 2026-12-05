@@ -50,7 +50,7 @@ beforeAll(async () => {
       language: 'et',
     },
   });
-});
+}, 60000);
 beforeEach(async () => {
   config.MOCK_MODE = false;
   config.JOBS_ENABLED = true;

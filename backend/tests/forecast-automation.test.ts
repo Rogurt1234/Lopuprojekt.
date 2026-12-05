@@ -37,7 +37,7 @@ beforeAll(async () => {
   const user = await db.user.findUniqueOrThrow({ where: { email: 'maps@hommik.example' } });
   userId = user.id;
   ruleId = (await db.automationRule.findFirstOrThrow({ where: { userId } })).id;
-});
+}, 60000);
 afterAll(async () => {
   if (userId) await db.forecastSettings.deleteMany({ where: { userId } });
   vi.restoreAllMocks();

@@ -26,7 +26,7 @@ beforeAll(async () => {
     'fetch',
     vi.fn<typeof fetch>().mockRejectedValue(new Error('Offline edge-case verification')),
   );
-});
+}, 60000);
 afterAll(async () => {
   vi.unstubAllGlobals();
   await db.$disconnect();

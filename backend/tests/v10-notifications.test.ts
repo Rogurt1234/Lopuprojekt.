@@ -55,7 +55,7 @@ beforeAll(async () => {
     .put('/api/v1/me/preferences')
     .send({ notifications: { quietHours: { from: '00:00', to: '00:00' } } })
     .expect(200);
-});
+}, 60000);
 afterEach(() => {
   vi.useRealTimers();
   vi.restoreAllMocks();

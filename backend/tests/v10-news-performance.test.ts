@@ -11,7 +11,7 @@ beforeAll(async () => {
   vi.stubGlobal('fetch', fetchMock.mockRejectedValue(new Error('Reads must not call upstream')));
   await seed();
   await loadFixtures();
-});
+}, 60000);
 afterAll(async () => {
   vi.unstubAllGlobals();
   vi.restoreAllMocks();

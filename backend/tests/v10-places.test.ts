@@ -12,7 +12,7 @@ beforeAll(async () => {
   config.MOCK_MODE = true;
   await seed();
   await loadFixtures();
-});
+}, 60000);
 afterAll(async () => {
   config.MOCK_MODE = mode;
   await db.$disconnect();

@@ -1,0 +1,11 @@
+{
+  "checkedAt": "2026-12-05T03:58:40.087Z",
+  "mode": "real",
+  "runtimeProvenanceGuard": "passed after complete real audit",
+  "realArticles": 1113,
+  "fixtureArticles": 0,
+  "fixtureCaches": 0,
+  "fixtureStreams": 0,
+  "fixtureImages": 0,
+  "fixtureClientErrors": 0
+}

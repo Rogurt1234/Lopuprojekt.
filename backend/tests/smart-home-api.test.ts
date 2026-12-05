@@ -130,7 +130,7 @@ beforeAll(async () => {
     .send({})
     .expect(200);
   await owner.post('/api/v1/devices/pair').send({ code: pairing.body.code }).expect(200);
-});
+}, 60000);
 afterAll(async () => {
   Object.assign(config, original);
   vi.unstubAllGlobals();

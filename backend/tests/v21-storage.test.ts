@@ -13,6 +13,7 @@ const previous = { NARRATION_DIR: config.NARRATION_DIR, MOCK_MODE: config.MOCK_M
   wav = await fs.readFile(new URL('../src/mocks/data/audio/v21-example.wav', import.meta.url));
 let directory = '';
 beforeAll(async () => {
+  await fs.mkdir(path.resolve('.verification-tools'), { recursive: true });
   directory = await fs.mkdtemp(path.resolve('.verification-tools/narration-storage-'));
 });
 beforeEach(() => Object.assign(config, { NARRATION_DIR: directory, MOCK_MODE: false }));

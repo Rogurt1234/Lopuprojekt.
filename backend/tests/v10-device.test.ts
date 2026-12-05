@@ -71,7 +71,7 @@ beforeAll(async () => {
     });
     devices.push({ id: device.id, token: registered.deviceToken, userId: user.id });
   }
-});
+}, 60000);
 afterAll(async () => {
   closeStreams();
   if (server) {

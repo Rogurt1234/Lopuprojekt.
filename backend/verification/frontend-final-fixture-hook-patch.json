@@ -1,0 +1,113 @@
+{
+  "root": "C:\\Users\\radev\\OneDrive\\vsc projects\\project\\backend",
+  "changes": [
+    {
+      "file": "tests/api.test.ts",
+      "hooks": 1
+    },
+    {
+      "file": "tests/availability-aggregates.test.ts",
+      "hooks": 1
+    },
+    {
+      "file": "tests/edge-cases.test.ts",
+      "hooks": 1
+    },
+    {
+      "file": "tests/extended-providers.test.ts",
+      "hooks": 1
+    },
+    {
+      "file": "tests/features.test.ts",
+      "hooks": 1
+    },
+    {
+      "file": "tests/forecast-api.test.ts",
+      "hooks": 1
+    },
+    {
+      "file": "tests/forecast-automation.test.ts",
+      "hooks": 1
+    },
+    {
+      "file": "tests/operations.test.ts",
+      "hooks": 1
+    },
+    {
+      "file": "tests/phase0.test.ts",
+      "hooks": 1
+    },
+    {
+      "file": "tests/smart-home-api.test.ts",
+      "hooks": 1
+    },
+    {
+      "file": "tests/v10-device.test.ts",
+      "hooks": 1
+    },
+    {
+      "file": "tests/v10-digest.test.ts",
+      "hooks": 1
+    },
+    {
+      "file": "tests/v10-layers.test.ts",
+      "hooks": 1
+    },
+    {
+      "file": "tests/v10-market-policy.test.ts",
+      "hooks": 1
+    },
+    {
+      "file": "tests/v10-news-performance.test.ts",
+      "hooks": 1
+    },
+    {
+      "file": "tests/v10-notifications.test.ts",
+      "hooks": 1
+    },
+    {
+      "file": "tests/v10-places.test.ts",
+      "hooks": 1
+    },
+    {
+      "file": "tests/v10-pricing.test.ts",
+      "hooks": 1
+    },
+    {
+      "file": "tests/v10-russian.test.ts",
+      "hooks": 1
+    },
+    {
+      "file": "tests/v10-samples.test.ts",
+      "hooks": 1
+    },
+    {
+      "file": "tests/v10-search.test.ts",
+      "hooks": 1
+    },
+    {
+      "file": "tests/v10-sectors.test.ts",
+      "hooks": 1
+    },
+    {
+      "file": "tests/v13-quality-api.test.ts",
+      "hooks": 1
+    },
+    {
+      "file": "tests/v14-feedback.test.ts",
+      "hooks": 1
+    },
+    {
+      "file": "tests/v4-alerts.test.ts",
+      "hooks": 1
+    },
+    {
+      "file": "tests/v4-api.test.ts",
+      "hooks": 1
+    },
+    {
+      "file": "tests/v5-v7.test.ts",
+      "hooks": 1
+    }
+  ]
+}

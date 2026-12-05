@@ -44,7 +44,7 @@ beforeAll(async () => {
     .send({ email: 'other@example.com', password: 'a-long-test-password', displayName: 'Other' })
     .expect(201);
   articleId = (await db.article.findFirstOrThrow()).id;
-});
+}, 60000);
 afterAll(async () => {
   vi.unstubAllGlobals();
   await db.$disconnect();

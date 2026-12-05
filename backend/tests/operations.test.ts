@@ -35,7 +35,7 @@ beforeAll(async () => {
       displayName: 'Ordinary',
     })
     .expect(201);
-});
+}, 60000);
 afterAll(async () => {
   vi.restoreAllMocks();
   await db.$disconnect();

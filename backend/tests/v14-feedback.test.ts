@@ -111,7 +111,7 @@ beforeAll(async () => {
   token = device.deviceToken;
   await pairDevice((await pairingCode(deviceId)).code, userId);
   generation = (await db.device.findUniqueOrThrow({ where: { id: deviceId } })).generation;
-});
+}, 60000);
 afterEach(async () => {
   vi.restoreAllMocks();
   await db.featureFlag.deleteMany({ where: { id: { in: flags.splice(0) } } });

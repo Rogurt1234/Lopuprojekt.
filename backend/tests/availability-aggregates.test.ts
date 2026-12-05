@@ -8,7 +8,7 @@ import * as samples from '../src/services/sample-cache.js';
 beforeAll(async () => {
   await seed();
   await loadFixtures();
-});
+}, 60000);
 afterEach(() => vi.restoreAllMocks());
 it('keeps currency usable after the onboarding weather cache read fails', async () => {
   const original = samples.sampleCache;

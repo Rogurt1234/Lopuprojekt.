@@ -14,7 +14,7 @@ beforeAll(async () => {
   vi.stubGlobal('fetch', network.mockRejectedValue(new Error('Samples must be cache only')));
   await seed();
   await loadFixtures();
-});
+}, 60000);
 afterAll(async () => {
   config.MOCK_MODE = mode;
   vi.unstubAllGlobals();

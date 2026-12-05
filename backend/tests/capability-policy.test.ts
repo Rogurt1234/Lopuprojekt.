@@ -31,7 +31,7 @@ const unavailable = (input: CapabilityFacts, id: string) => {
 };
 it('matches the complete declared inventory and validates every adverse-state/context fixture', () => {
   expect(capabilityInventory(facts())).toEqual(example.items);
-  expect(new Set(example.items.map((row) => row.id)).size).toBe(67);
+  expect(new Set(example.items.map((row) => row.id)).size).toBe(69);
   expect(example.items.filter((row) => row.flag)).toHaveLength(49);
   for (const fixture of fixtures.scenarios) capabilitySchema.parse(fixture.item);
   for (const fixture of fixtures.contexts) capabilityContextSchema.parse(fixture);

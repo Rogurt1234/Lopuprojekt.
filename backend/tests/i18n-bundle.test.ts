@@ -34,9 +34,9 @@ it('matches every complete contract fixture and the CI missing-key report', () =
   for (const locale of UI_LOCALES) {
     const body = i18nBundleSchema.parse(fixture.responses[locale]);
     expect(interfaceBundle(locale).messages).toEqual(body.messages);
-    expect(Object.keys(body.messages)).toHaveLength(813);
+    expect(Object.keys(body.messages)).toHaveLength(fixture.coverageReport.totalKeys);
     expect(body.coverage.locales[locale]).toEqual({
-      translatedKeys: 813,
+      translatedKeys: fixture.coverageReport.totalKeys,
       missingKeys: [],
       invalidKeys: [],
     });
@@ -155,7 +155,9 @@ it('supports stale/error mock states and retains the bundle for empty', async ()
     .get('/api/v1/i18n/et')
     .set('X-Hommik-Scenario', 'empty')
     .expect(200);
-  expect(Object.keys(i18nBundleSchema.parse(empty.body).messages)).toHaveLength(813);
+  expect(Object.keys(i18nBundleSchema.parse(empty.body).messages)).toHaveLength(
+    fixture.coverageReport.totalKeys,
+  );
   await request(app).get('/api/v1/i18n/et').set('X-Hommik-Scenario', 'error-upstream').expect(503);
   await request(app)
     .get('/api/v1/i18n/et')

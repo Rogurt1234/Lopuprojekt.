@@ -8,6 +8,60 @@ For a display, save `deviceToken` from registration as `DEVICE_TOKEN` in your sh
 
 For a fresh screen feedback form, capture DEVICE_GENERATION from the generation in device status and send X-Hommik-Generation with the report. Preserve that generation on retries and discard the form on OWNERSHIP_CHANGED or PRIVATE_CONTEXT_CHANGED; never relabel an old comment under a new owner.
 
+## GET /api/v1/img
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/img'
+```
+
+## GET /api/v1/img/info
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/img/info'
+```
+
+## GET /api/v1/me/images
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/me/images'
+```
+
+## POST /api/v1/me/images
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST 'http://localhost:3001/api/v1/me/images'
+```
+
+## PATCH /api/v1/me/images/:id
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X PATCH 'http://localhost:3001/api/v1/me/images/ID'
+```
+
+## DELETE /api/v1/me/images/:id
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X DELETE 'http://localhost:3001/api/v1/me/images/ID'
+```
+
+## POST /api/v1/me/images/:id/url
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST 'http://localhost:3001/api/v1/me/images/ID/url'
+```
+
+## GET /api/v1/devices/:id/images
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/devices/ID/images'
+```
+
+## POST /api/v1/devices/:id/images/:imageId/url
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST 'http://localhost:3001/api/v1/devices/ID/images/IMAGE_ID/url'
+```
+
 ## GET /api/v1/demo/catalog
 
 ```sh

@@ -1,0 +1,199 @@
+Environment variables loaded from .env
+Prisma schema loaded from .verification-tools\pg-night-yaUGjY\schema.prisma
+Datasource "db": PostgreSQL database "hommik", schema "public" at "127.0.0.1:55434"
+
+43 migrations found in prisma/migrations
+
+Applying migration `20261129000000_init`
+Applying migration `20261129010000_phase0`
+Applying migration `20261129020000_phase1`
+Applying migration `20261129020001_search`
+Applying migration `20261129030000_operations`
+Applying migration `20261129030001_unicode_search`
+Applying migration `20261129040000_backend_audit`
+Applying migration `20261129040001_search_and_provenance`
+Applying migration `20261129050000_globe_and_markets`
+Applying migration `20261129050001_article_json_default`
+Applying migration `20261130000000_layers_countries_signals`
+Applying migration `20261130010000_baltic_incident_history`
+Applying migration `20261130100000_final_tariffs_global_traffic`
+Applying migration `20261130110000_onboarding_devices`
+Applying migration `20261201000000_hardening`
+Applying migration `20261201001000_verified_admins`
+Applying migration `20261201010000_smart_home`
+Applying migration `20261201020000_households_calendars`
+Applying migration `20261201151000_forecast_data`
+Applying migration `20261201154500_forecast_automations`
+Applying migration `20261201170500_story_merges`
+Applying migration `20261201173000_primary_countries`
+Applying migration `20261201174000_localized_gazetteer`
+Applying migration `20261201175000_publication_dates`
+Applying migration `20261201181000_news_rankings`
+Applying migration `20261201190000_market_policy`
+Applying migration `20261201193000_notification_delivery`
+Applying migration `20261201194000_national_transit`
+Applying migration `20261201200000_grouped_search`
+Applying migration `20261204010000_admin_operations`
+Applying migration `20261204020000_feature_context`
+Applying migration `20261204030000_source_quality`
+Applying migration `20261204040000_feedback_examples`
+Applying migration `20261204050000_aggregate_analytics`
+Applying migration `20261204060000_email_system`
+Applying migration `20261204070000_queued_push`
+Applying migration `20261204070500_push_quiet_deferral`
+Applying migration `20261204080000_experiments`
+Applying migration `20261204090000_release_notes`
+Applying migration `20261204110000_official_sources`
+Applying migration `20261204120000_classifier_loop`
+Applying migration `20261204133000_news_projection_indexes`
+Applying migration `20261205010000_image_assets`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261129000000_init/
+    └─ migration.sql
+  └─ 20261129010000_phase0/
+    └─ migration.sql
+  └─ 20261129020000_phase1/
+    └─ migration.sql
+  └─ 20261129020001_search/
+    └─ migration.sql
+  └─ 20261129030000_operations/
+    └─ migration.sql
+  └─ 20261129030001_unicode_search/
+    └─ migration.sql
+  └─ 20261129040000_backend_audit/
+    └─ migration.sql
+  └─ 20261129040001_search_and_provenance/
+    └─ migration.sql
+  └─ 20261129050000_globe_and_markets/
+    └─ migration.sql
+  └─ 20261129050001_article_json_default/
+    └─ migration.sql
+  └─ 20261130000000_layers_countries_signals/
+    └─ migration.sql
+  └─ 20261130010000_baltic_incident_history/
+    └─ migration.sql
+  └─ 20261130100000_final_tariffs_global_traffic/
+    └─ migration.sql
+  └─ 20261130110000_onboarding_devices/
+    └─ migration.sql
+  └─ 20261201000000_hardening/
+    └─ migration.sql
+  └─ 20261201001000_verified_admins/
+    └─ migration.sql
+  └─ 20261201010000_smart_home/
+    └─ migration.sql
+  └─ 20261201020000_households_calendars/
+    └─ migration.sql
+  └─ 20261201151000_forecast_data/
+    └─ migration.sql
+  └─ 20261201154500_forecast_automations/
+    └─ migration.sql
+  └─ 20261201170500_story_merges/
+    └─ migration.sql
+  └─ 20261201173000_primary_countries/
+    └─ migration.sql
+  └─ 20261201174000_localized_gazetteer/
+    └─ migration.sql
+  └─ 20261201175000_publication_dates/
+    └─ migration.sql
+  └─ 20261201181000_news_rankings/
+    └─ migration.sql
+  └─ 20261201190000_market_policy/
+    └─ migration.sql
+  └─ 20261201193000_notification_delivery/
+    └─ migration.sql
+  └─ 20261201194000_national_transit/
+    └─ migration.sql
+  └─ 20261201200000_grouped_search/
+    └─ migration.sql
+  └─ 20261204010000_admin_operations/
+    └─ migration.sql
+  └─ 20261204020000_feature_context/
+    └─ migration.sql
+  └─ 20261204030000_source_quality/
+    └─ migration.sql
+  └─ 20261204040000_feedback_examples/
+    └─ migration.sql
+  └─ 20261204050000_aggregate_analytics/
+    └─ migration.sql
+  └─ 20261204060000_email_system/
+    └─ migration.sql
+  └─ 20261204070000_queued_push/
+    └─ migration.sql
+  └─ 20261204070500_push_quiet_deferral/
+    └─ migration.sql
+  └─ 20261204080000_experiments/
+    └─ migration.sql
+  └─ 20261204090000_release_notes/
+    └─ migration.sql
+  └─ 20261204110000_official_sources/
+    └─ migration.sql
+  └─ 20261204120000_classifier_loop/
+    └─ migration.sql
+  └─ 20261204133000_news_projection_indexes/
+    └─ migration.sql
+  └─ 20261205010000_image_assets/
+    └─ migration.sql
+      
+All migrations have been successfully applied.
+
+ RUN  v4.1.12 C:/Users/radev/OneDrive/vsc projects/project/backend
+
+ ❯ tests/openapi.test.ts (290 tests | 2 failed) 6432ms
+   × covers every mounted owned route with a unique operationId 1011ms
+   × serves the generated contract through its published schema without database access 883ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/openapi.test.ts > covers every mounted owned route with a unique operationId
+Error: {"unresolved":[],"missing":[],"absent":[],"duplicates":["post /api/v1/me/images"]}
+ ❯ assertRouteCoverage src/api/route-inventory.ts:81:11
+     79|     duplicates = implemented.filter((route, index) => implemented.inde…
+     80|   if (result.unresolved.length || missing.length || absent.length || d…
+     81|     throw new Error(JSON.stringify({ unresolved: result.unresolved, mi…
+       |           ^
+     82|   return result.routes;
+     83| }
+ ❯ tests/openapi.test.ts:17:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/openapi.test.ts > serves the generated contract through its published schema without database access
+AssertionError: expected 400 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 400
+
+ ❯ tests/openapi.test.ts:44:27
+     42| it('serves the generated contract through its published schema without…
+     43|   const response = await request(createApp()).get('/api/openapi.json');
+     44|   expect(response.status).toBe(200);
+       |                           ^
+     45|   expect(openApiResponseSchema.safeParse(response.body).success).toBe(…
+     46| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 13 passed (14)
+      Tests  2 failed | 466 passed (468)
+   Start at  04:33:05
+   Duration  62.04s (transform 5.22s, setup 4.86s, import 34.29s, tests 18.84s, environment 2ms)
+
+SYNCHRONOUS TERMINATION NOTICE: When explicitly exiting the process via process.exit or via a parent process, asynchronous tasks in your exitHooks will not run. Either remove these tasks, use gracefulExit() instead of process.exit(), or ensure your parent process sends a SIGINT to the process running this code.
+file:///C:/Users/radev/OneDrive/vsc%20projects/project/backend/.verification-tools/frontend-feed-postgres.mjs:29
+child.on('error',reject);child.on('exit',code=>code===0?resolve():reject(new Error('Verification command failed ('+code+')')));
+                                                                         ^
+
+Error: Verification command failed (1)
+    at ChildProcess.<anonymous> (file:///C:/Users/radev/OneDrive/vsc%20projects/project/backend/.verification-tools/frontend-feed-postgres.mjs:29:74)
+    at ChildProcess.emit (node:events:514:28)
+    at ChildProcess._handle.onexit (node:internal/child_process:295:12)
+
+Node.js v24.21.0

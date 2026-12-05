@@ -1,6 +1,6 @@
 # Hommik API contract v35
 
-## Unified images and private assets (specified before implementation)
+## Unified images and private assets
 
 All image bytes use `GET /api/v1/img`. Public sources use an encoded `url`;
 private assets use `assetId` and an opaque authenticated `token` obtained below.
@@ -104,8 +104,10 @@ type OwnerImagePage = DeviceImagePage & {
 Public requests use the existing pinned-DNS/public-address checks on every
 redirect, bounded timeouts/retries and a real-origin cache. Safe SVG geometry is
 rasterized; scripts, external resources, DTD/entities and unsupported active SVG
-content are rejected. Upstream input is bounded to8MiB/25 million pixels and
-outputs to2MiB. Cache lifetime is6h, with failed-upstream stale fallback up to7d;
+content are rejected. Upstream input is bounded to8MiB/25 million pixels.
+SVG input additionally has a256KiB source limit,2,048 geometry nodes,32 levels
+and1MiB expanded markup. Local geometry references are expanded with cycle checks.
+Raster outputs are bounded to2MiB. Cache lifetime is6h, with failed-upstream stale fallback up to7d;
 at most IMAGE_CACHE_MAX_ENTRIES (default128) public variants are retained. Mock
 variants are isolated and never become a real-mode fallback. Missing/failed cold
 sources return503. Metadata exposes original sourceUrl for publisher attribution.

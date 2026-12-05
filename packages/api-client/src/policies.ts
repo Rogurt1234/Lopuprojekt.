@@ -1,6 +1,9 @@
 import { HommikApiError } from './client.js';
 const minute = 60_000;
 export function queryPolicy(path: string) {
+  if (/\/img\/info$/.test(path)) return { staleTime: 0, refetchInterval: false as const };
+  if (/\/(?:me|devices\/[^/]+)\/images$/.test(path))
+    return { staleTime: 30000, refetchInterval: minute };
   if (/\/settings\/schema$/.test(path))
     return { staleTime: 5 * minute, refetchInterval: false as const };
   if (/\/admin\/(jobs|status|job-requests)|\/devices\/.+\/(status|actions)/.test(path))

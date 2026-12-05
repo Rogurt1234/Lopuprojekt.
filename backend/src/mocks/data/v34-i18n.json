@@ -40,6 +40,8 @@
       "capabilities.feature.hardware.touch": "Puuteekraan",
       "capabilities.feature.home.automations": "Kodu automaatika",
       "capabilities.feature.household": "Leibkond",
+      "capabilities.feature.images.display": "Piltide jagamine ekraaniga",
+      "capabilities.feature.images.storage": "Piltide talletamine",
       "capabilities.feature.loan": "Kodulaen",
       "capabilities.feature.markets.global": "Üleilmsed börsihinnad",
       "capabilities.feature.organization.management": "Organisatsiooni haldus",
@@ -380,6 +382,10 @@
       "error.HOUSEHOLD_OWNER_REQUIRED": "Selleks toiminguks puudub õigus.",
       "error.HOUSEHOLD_TRANSFER_REQUIRED": "Andmed on muutunud; laadi need uuesti.",
       "error.IDEMPOTENCY_CONFLICT": "Andmed on muutunud; laadi need uuesti.",
+      "error.IMAGE_INVALID": "Kontrolli päringu andmeid.",
+      "error.IMAGE_LINK_INVALID": "Selleks toiminguks puudub õigus.",
+      "error.IMAGE_NOT_SHARED": "Selleks toiminguks puudub õigus.",
+      "error.IMAGE_STORAGE_LIMIT": "Andmed on muutunud; laadi need uuesti.",
       "error.INSTRUMENT_NOT_FOUND": "Andmeid ei leitud.",
       "error.INTEGRATION_SECRET_UNAVAILABLE": "Andmeallikas pole praegu saadaval.",
       "error.INTERNAL_ERROR": "Tekkis ootamatu viga.",
@@ -824,11 +830,11 @@
       "weather.wmo.96": "Äike nõrga rahega",
       "weather.wmo.99": "Äike tugeva rahega"
     },
-    "bundleVersion": "c24c9668e21a617caa7dac0118f7fd3bc9ce806dcfba521f37b50f14274d6af4",
+    "bundleVersion": "15178624ad282eb537cab5fa42b60da726c80391e2ec59e17fec4301c147f1a2",
     "bundles": {
       "core": {
-        "keys": 525,
-        "hash": "5eb9fb645d2eacd1d7c684752cb1c12f34a052f64471c24ce408b1c28915f7cd"
+        "keys": 531,
+        "hash": "12c90ea8265f15af30d14cc58d6559b41108ea53e04adc5b11afbfe639da7e1b"
       },
       "settings": {
         "keys": 258,
@@ -845,35 +851,35 @@
     },
     "coverage": {
       "complete": true,
-      "totalKeys": 813,
+      "totalKeys": 819,
       "locales": {
         "et": {
-          "translatedKeys": 813,
+          "translatedKeys": 819,
           "missingKeys": [],
           "invalidKeys": []
         },
         "en": {
-          "translatedKeys": 813,
+          "translatedKeys": 819,
           "missingKeys": [],
           "invalidKeys": []
         },
         "ru": {
-          "translatedKeys": 813,
+          "translatedKeys": 819,
           "missingKeys": [],
           "invalidKeys": []
         },
         "lv": {
-          "translatedKeys": 813,
+          "translatedKeys": 819,
           "missingKeys": [],
           "invalidKeys": []
         },
         "lt": {
-          "translatedKeys": 813,
+          "translatedKeys": 819,
           "missingKeys": [],
           "invalidKeys": []
         },
         "fi": {
-          "translatedKeys": 813,
+          "translatedKeys": 819,
           "missingKeys": [],
           "invalidKeys": []
         }
@@ -921,6 +927,8 @@
         "capabilities.feature.hardware.touch": "Puuteekraan",
         "capabilities.feature.home.automations": "Kodu automaatika",
         "capabilities.feature.household": "Leibkond",
+        "capabilities.feature.images.display": "Piltide jagamine ekraaniga",
+        "capabilities.feature.images.storage": "Piltide talletamine",
         "capabilities.feature.loan": "Kodulaen",
         "capabilities.feature.markets.global": "Üleilmsed börsihinnad",
         "capabilities.feature.organization.management": "Organisatsiooni haldus",
@@ -1261,6 +1269,10 @@
         "error.HOUSEHOLD_OWNER_REQUIRED": "Selleks toiminguks puudub õigus.",
         "error.HOUSEHOLD_TRANSFER_REQUIRED": "Andmed on muutunud; laadi need uuesti.",
         "error.IDEMPOTENCY_CONFLICT": "Andmed on muutunud; laadi need uuesti.",
+        "error.IMAGE_INVALID": "Kontrolli päringu andmeid.",
+        "error.IMAGE_LINK_INVALID": "Selleks toiminguks puudub õigus.",
+        "error.IMAGE_NOT_SHARED": "Selleks toiminguks puudub õigus.",
+        "error.IMAGE_STORAGE_LIMIT": "Andmed on muutunud; laadi need uuesti.",
         "error.INSTRUMENT_NOT_FOUND": "Andmeid ei leitud.",
         "error.INTEGRATION_SECRET_UNAVAILABLE": "Andmeallikas pole praegu saadaval.",
         "error.INTERNAL_ERROR": "Tekkis ootamatu viga.",
@@ -1705,11 +1717,11 @@
         "weather.wmo.96": "Äike nõrga rahega",
         "weather.wmo.99": "Äike tugeva rahega"
       },
-      "bundleVersion": "c24c9668e21a617caa7dac0118f7fd3bc9ce806dcfba521f37b50f14274d6af4",
+      "bundleVersion": "15178624ad282eb537cab5fa42b60da726c80391e2ec59e17fec4301c147f1a2",
       "bundles": {
         "core": {
-          "keys": 525,
-          "hash": "5eb9fb645d2eacd1d7c684752cb1c12f34a052f64471c24ce408b1c28915f7cd"
+          "keys": 531,
+          "hash": "12c90ea8265f15af30d14cc58d6559b41108ea53e04adc5b11afbfe639da7e1b"
         },
         "settings": {
           "keys": 258,
@@ -1726,35 +1738,35 @@
       },
       "coverage": {
         "complete": true,
-        "totalKeys": 813,
+        "totalKeys": 819,
         "locales": {
           "et": {
-            "translatedKeys": 813,
+            "translatedKeys": 819,
             "missingKeys": [],
             "invalidKeys": []
           },
           "en": {
-            "translatedKeys": 813,
+            "translatedKeys": 819,
             "missingKeys": [],
             "invalidKeys": []
           },
           "ru": {
-            "translatedKeys": 813,
+            "translatedKeys": 819,
             "missingKeys": [],
             "invalidKeys": []
           },
           "lv": {
-            "translatedKeys": 813,
+            "translatedKeys": 819,
             "missingKeys": [],
             "invalidKeys": []
           },
           "lt": {
-            "translatedKeys": 813,
+            "translatedKeys": 819,
             "missingKeys": [],
             "invalidKeys": []
           },
           "fi": {
-            "translatedKeys": 813,
+            "translatedKeys": 819,
             "missingKeys": [],
             "invalidKeys": []
           }
@@ -1812,6 +1824,8 @@
         "capabilities.feature.hardware.touch": "Puuteekraan",
         "capabilities.feature.home.automations": "Kodu automaatika",
         "capabilities.feature.household": "Leibkond",
+        "capabilities.feature.images.display": "Piltide jagamine ekraaniga",
+        "capabilities.feature.images.storage": "Piltide talletamine",
         "capabilities.feature.loan": "Kodulaen",
         "capabilities.feature.markets.global": "Üleilmsed börsihinnad",
         "capabilities.feature.organization.management": "Organisatsiooni haldus",
@@ -2152,6 +2166,10 @@
         "error.HOUSEHOLD_OWNER_REQUIRED": "Selleks toiminguks puudub õigus.",
         "error.HOUSEHOLD_TRANSFER_REQUIRED": "Andmed on muutunud; laadi need uuesti.",
         "error.IDEMPOTENCY_CONFLICT": "Andmed on muutunud; laadi need uuesti.",
+        "error.IMAGE_INVALID": "Kontrolli päringu andmeid.",
+        "error.IMAGE_LINK_INVALID": "Selleks toiminguks puudub õigus.",
+        "error.IMAGE_NOT_SHARED": "Selleks toiminguks puudub õigus.",
+        "error.IMAGE_STORAGE_LIMIT": "Andmed on muutunud; laadi need uuesti.",
         "error.INSTRUMENT_NOT_FOUND": "Andmeid ei leitud.",
         "error.INTEGRATION_SECRET_UNAVAILABLE": "Andmeallikas pole praegu saadaval.",
         "error.INTERNAL_ERROR": "Tekkis ootamatu viga.",
@@ -2596,11 +2614,11 @@
         "weather.wmo.96": "Äike nõrga rahega",
         "weather.wmo.99": "Äike tugeva rahega"
       },
-      "bundleVersion": "c24c9668e21a617caa7dac0118f7fd3bc9ce806dcfba521f37b50f14274d6af4",
+      "bundleVersion": "15178624ad282eb537cab5fa42b60da726c80391e2ec59e17fec4301c147f1a2",
       "bundles": {
         "core": {
-          "keys": 525,
-          "hash": "5eb9fb645d2eacd1d7c684752cb1c12f34a052f64471c24ce408b1c28915f7cd"
+          "keys": 531,
+          "hash": "12c90ea8265f15af30d14cc58d6559b41108ea53e04adc5b11afbfe639da7e1b"
         },
         "settings": {
           "keys": 258,
@@ -2617,35 +2635,35 @@
       },
       "coverage": {
         "complete": true,
-        "totalKeys": 813,
+        "totalKeys": 819,
         "locales": {
           "et": {
-            "translatedKeys": 813,
+            "translatedKeys": 819,
             "missingKeys": [],
             "invalidKeys": []
           },
           "en": {
-            "translatedKeys": 813,
+            "translatedKeys": 819,
             "missingKeys": [],
             "invalidKeys": []
           },
           "ru": {
-            "translatedKeys": 813,
+            "translatedKeys": 819,
             "missingKeys": [],
             "invalidKeys": []
           },
           "lv": {
-            "translatedKeys": 813,
+            "translatedKeys": 819,
             "missingKeys": [],
             "invalidKeys": []
           },
           "lt": {
-            "translatedKeys": 813,
+            "translatedKeys": 819,
             "missingKeys": [],
             "invalidKeys": []
           },
           "fi": {
-            "translatedKeys": 813,
+            "translatedKeys": 819,
             "missingKeys": [],
             "invalidKeys": []
           }
@@ -2692,6 +2710,8 @@
         "capabilities.feature.hardware.touch": "Touchscreen",
         "capabilities.feature.home.automations": "Home automations",
         "capabilities.feature.household": "Household",
+        "capabilities.feature.images.display": "Display image sharing",
+        "capabilities.feature.images.storage": "Image storage",
         "capabilities.feature.loan": "Home loan",
         "capabilities.feature.markets.global": "Global market quotes",
         "capabilities.feature.organization.management": "Organization management",
@@ -3032,6 +3052,10 @@
         "error.HOUSEHOLD_OWNER_REQUIRED": "This action is not permitted.",
         "error.HOUSEHOLD_TRANSFER_REQUIRED": "The data changed; reload it.",
         "error.IDEMPOTENCY_CONFLICT": "The data changed; reload it.",
+        "error.IMAGE_INVALID": "Check the request parameters.",
+        "error.IMAGE_LINK_INVALID": "This action is not permitted.",
+        "error.IMAGE_NOT_SHARED": "This action is not permitted.",
+        "error.IMAGE_STORAGE_LIMIT": "The data changed; reload it.",
         "error.INSTRUMENT_NOT_FOUND": "The requested record was not found.",
         "error.INTEGRATION_SECRET_UNAVAILABLE": "The data provider is currently unavailable.",
         "error.INTERNAL_ERROR": "An unexpected error occurred.",
@@ -3476,11 +3500,11 @@
         "weather.wmo.96": "Thunderstorm with slight hail",
         "weather.wmo.99": "Thunderstorm with heavy hail"
       },
-      "bundleVersion": "c24c9668e21a617caa7dac0118f7fd3bc9ce806dcfba521f37b50f14274d6af4",
+      "bundleVersion": "15178624ad282eb537cab5fa42b60da726c80391e2ec59e17fec4301c147f1a2",
       "bundles": {
         "core": {
-          "keys": 525,
-          "hash": "5eb9fb645d2eacd1d7c684752cb1c12f34a052f64471c24ce408b1c28915f7cd"
+          "keys": 531,
+          "hash": "12c90ea8265f15af30d14cc58d6559b41108ea53e04adc5b11afbfe639da7e1b"
         },
         "settings": {
           "keys": 258,
@@ -3497,35 +3521,35 @@
       },
       "coverage": {
         "complete": true,
-        "totalKeys": 813,
+        "totalKeys": 819,
         "locales": {
           "et": {
-            "translatedKeys": 813,
+            "translatedKeys": 819,
             "missingKeys": [],
             "invalidKeys": []
           },
           "en": {
-            "translatedKeys": 813,
+            "translatedKeys": 819,
             "missingKeys": [],
             "invalidKeys": []
           },
           "ru": {
-            "translatedKeys": 813,
+            "translatedKeys": 819,
             "missingKeys": [],
             "invalidKeys": []
           },
           "lv": {
-            "translatedKeys": 813,
+            "translatedKeys": 819,
             "missingKeys": [],
             "invalidKeys": []
           },
           "lt": {
-            "translatedKeys": 813,
+            "translatedKeys": 819,
             "missingKeys": [],
             "invalidKeys": []
           },
           "fi": {
-            "translatedKeys": 813,
+            "translatedKeys": 819,
             "missingKeys": [],
             "invalidKeys": []
           }
@@ -3572,6 +3596,8 @@
         "capabilities.feature.hardware.touch": "Сенсорный экран",
         "capabilities.feature.home.automations": "Домашняя автоматизация",
         "capabilities.feature.household": "Домохозяйство",
+        "capabilities.feature.images.display": "Общий доступ к изображениям для экрана",
+        "capabilities.feature.images.storage": "Хранение изображений",
         "capabilities.feature.loan": "Ипотека",
         "capabilities.feature.markets.global": "Мировые биржевые котировки",
         "capabilities.feature.organization.management": "Управление организацией",
@@ -3912,6 +3938,10 @@
         "error.HOUSEHOLD_OWNER_REQUIRED": "У вас нет разрешения на это действие.",
         "error.HOUSEHOLD_TRANSFER_REQUIRED": "Данные изменились. Обновите их.",
         "error.IDEMPOTENCY_CONFLICT": "Данные изменились. Обновите их.",
+        "error.IMAGE_INVALID": "Проверьте параметры запроса.",
+        "error.IMAGE_LINK_INVALID": "У вас нет разрешения на это действие.",
+        "error.IMAGE_NOT_SHARED": "У вас нет разрешения на это действие.",
+        "error.IMAGE_STORAGE_LIMIT": "Данные изменились. Обновите их.",
         "error.INSTRUMENT_NOT_FOUND": "Запрошенные данные не найдены.",
         "error.INTEGRATION_SECRET_UNAVAILABLE": "Источник данных временно недоступен.",
         "error.INTERNAL_ERROR": "Произошла непредвиденная ошибка.",
@@ -4356,11 +4386,11 @@
         "weather.wmo.96": "Гроза с небольшим градом",
         "weather.wmo.99": "Гроза с сильным градом"
       },
-      "bundleVersion": "c24c9668e21a617caa7dac0118f7fd3bc9ce806dcfba521f37b50f14274d6af4",
+      "bundleVersion": "15178624ad282eb537cab5fa42b60da726c80391e2ec59e17fec4301c147f1a2",
       "bundles": {
         "core": {
-          "keys": 525,
-          "hash": "5eb9fb645d2eacd1d7c684752cb1c12f34a052f64471c24ce408b1c28915f7cd"
+          "keys": 531,
+          "hash": "12c90ea8265f15af30d14cc58d6559b41108ea53e04adc5b11afbfe639da7e1b"
         },
         "settings": {
           "keys": 258,
@@ -4377,35 +4407,35 @@
       },
       "coverage": {
         "complete": true,
-        "totalKeys": 813,
+        "totalKeys": 819,
         "locales": {
           "et": {
-            "translatedKeys": 813,
+            "translatedKeys": 819,
             "missingKeys": [],
             "invalidKeys": []
           },
           "en": {
-            "translatedKeys": 813,
+            "translatedKeys": 819,
             "missingKeys": [],
             "invalidKeys": []
           },
           "ru": {
-            "translatedKeys": 813,
+            "translatedKeys": 819,
             "missingKeys": [],
             "invalidKeys": []
           },
           "lv": {
-            "translatedKeys": 813,
+            "translatedKeys": 819,
             "missingKeys": [],
             "invalidKeys": []
           },
           "lt": {
-            "translatedKeys": 813,
+            "translatedKeys": 819,
             "missingKeys": [],
             "invalidKeys": []
           },
           "fi": {
-            "translatedKeys": 813,
+            "translatedKeys": 819,
             "missingKeys": [],
             "invalidKeys": []
           }
@@ -4452,6 +4482,8 @@
         "capabilities.feature.hardware.touch": "Skārienekrāns",
         "capabilities.feature.home.automations": "Mājas automatizācija",
         "capabilities.feature.household": "Mājsaimniecība",
+        "capabilities.feature.images.display": "Attēlu koplietošana ekrānam",
+        "capabilities.feature.images.storage": "Attēlu glabāšana",
         "capabilities.feature.loan": "Mājokļa kredīts",
         "capabilities.feature.markets.global": "Pasaules tirgus kotācijas",
         "capabilities.feature.organization.management": "Organizācijas pārvaldība",
@@ -4792,6 +4824,10 @@
         "error.HOUSEHOLD_OWNER_REQUIRED": "Šī darbība nav atļauta.",
         "error.HOUSEHOLD_TRANSFER_REQUIRED": "Dati ir mainījušies. Ielādējiet tos vēlreiz.",
         "error.IDEMPOTENCY_CONFLICT": "Dati ir mainījušies. Ielādējiet tos vēlreiz.",
+        "error.IMAGE_INVALID": "Pārbaudiet pieprasījuma datus.",
+        "error.IMAGE_LINK_INVALID": "Šī darbība nav atļauta.",
+        "error.IMAGE_NOT_SHARED": "Šī darbība nav atļauta.",
+        "error.IMAGE_STORAGE_LIMIT": "Dati ir mainījušies. Ielādējiet tos vēlreiz.",
         "error.INSTRUMENT_NOT_FOUND": "Pieprasītie dati nav atrasti.",
         "error.INTEGRATION_SECRET_UNAVAILABLE": "Datu avots pašlaik nav pieejams.",
         "error.INTERNAL_ERROR": "Radās neparedzēta kļūda.",
@@ -5236,11 +5272,11 @@
         "weather.wmo.96": "Pērkona negaiss ar nelielu krusu",
         "weather.wmo.99": "Pērkona negaiss ar stipru krusu"
       },
-      "bundleVersion": "c24c9668e21a617caa7dac0118f7fd3bc9ce806dcfba521f37b50f14274d6af4",
+      "bundleVersion": "15178624ad282eb537cab5fa42b60da726c80391e2ec59e17fec4301c147f1a2",
       "bundles": {
         "core": {
-          "keys": 525,
-          "hash": "5eb9fb645d2eacd1d7c684752cb1c12f34a052f64471c24ce408b1c28915f7cd"
+          "keys": 531,
+          "hash": "12c90ea8265f15af30d14cc58d6559b41108ea53e04adc5b11afbfe639da7e1b"
         },
         "settings": {
           "keys": 258,
@@ -5257,35 +5293,35 @@
       },
       "coverage": {
         "complete": true,
-        "totalKeys": 813,
+        "totalKeys": 819,
         "locales": {
           "et": {
-            "translatedKeys": 813,
+            "translatedKeys": 819,
             "missingKeys": [],
             "invalidKeys": []
           },
           "en": {
-            "translatedKeys": 813,
+            "translatedKeys": 819,
             "missingKeys": [],
             "invalidKeys": []
           },
           "ru": {
-            "translatedKeys": 813,
+            "translatedKeys": 819,
             "missingKeys": [],
             "invalidKeys": []
           },
           "lv": {
-            "translatedKeys": 813,
+            "translatedKeys": 819,
             "missingKeys": [],
             "invalidKeys": []
           },
           "lt": {
-            "translatedKeys": 813,
+            "translatedKeys": 819,
             "missingKeys": [],
             "invalidKeys": []
           },
           "fi": {
-            "translatedKeys": 813,
+            "translatedKeys": 819,
             "missingKeys": [],
             "invalidKeys": []
           }
@@ -5332,6 +5368,8 @@
         "capabilities.feature.hardware.touch": "Jutiklinis ekranas",
         "capabilities.feature.home.automations": "Namų automatizavimas",
         "capabilities.feature.household": "Namų ūkis",
+        "capabilities.feature.images.display": "Vaizdų bendrinimas ekranui",
+        "capabilities.feature.images.storage": "Vaizdų saugojimas",
         "capabilities.feature.loan": "Būsto paskola",
         "capabilities.feature.markets.global": "Pasaulio rinkų kotiruotės",
         "capabilities.feature.organization.management": "Organizacijos valdymas",
@@ -5672,6 +5710,10 @@
         "error.HOUSEHOLD_OWNER_REQUIRED": "Šis veiksmas neleidžiamas.",
         "error.HOUSEHOLD_TRANSFER_REQUIRED": "Duomenys pasikeitė. Įkelkite juos iš naujo.",
         "error.IDEMPOTENCY_CONFLICT": "Duomenys pasikeitė. Įkelkite juos iš naujo.",
+        "error.IMAGE_INVALID": "Patikrinkite užklausos duomenis.",
+        "error.IMAGE_LINK_INVALID": "Šis veiksmas neleidžiamas.",
+        "error.IMAGE_NOT_SHARED": "Šis veiksmas neleidžiamas.",
+        "error.IMAGE_STORAGE_LIMIT": "Duomenys pasikeitė. Įkelkite juos iš naujo.",
         "error.INSTRUMENT_NOT_FOUND": "Prašomų duomenų nerasta.",
         "error.INTEGRATION_SECRET_UNAVAILABLE": "Duomenų šaltinis šiuo metu nepasiekiamas.",
         "error.INTERNAL_ERROR": "Įvyko netikėta klaida.",
@@ -6116,11 +6158,11 @@
         "weather.wmo.96": "Perkūnija su silpna kruša",
         "weather.wmo.99": "Perkūnija su stipria kruša"
       },
-      "bundleVersion": "c24c9668e21a617caa7dac0118f7fd3bc9ce806dcfba521f37b50f14274d6af4",
+      "bundleVersion": "15178624ad282eb537cab5fa42b60da726c80391e2ec59e17fec4301c147f1a2",
       "bundles": {
         "core": {
-          "keys": 525,
-          "hash": "5eb9fb645d2eacd1d7c684752cb1c12f34a052f64471c24ce408b1c28915f7cd"
+          "keys": 531,
+          "hash": "12c90ea8265f15af30d14cc58d6559b41108ea53e04adc5b11afbfe639da7e1b"
         },
         "settings": {
           "keys": 258,
@@ -6137,35 +6179,35 @@
       },
       "coverage": {
         "complete": true,
-        "totalKeys": 813,
+        "totalKeys": 819,
         "locales": {
           "et": {
-            "translatedKeys": 813,
+            "translatedKeys": 819,
             "missingKeys": [],
             "invalidKeys": []
           },
           "en": {
-            "translatedKeys": 813,
+            "translatedKeys": 819,
             "missingKeys": [],
             "invalidKeys": []
           },
           "ru": {
-            "translatedKeys": 813,
+            "translatedKeys": 819,
             "missingKeys": [],
             "invalidKeys": []
           },
           "lv": {
-            "translatedKeys": 813,
+            "translatedKeys": 819,
             "missingKeys": [],
             "invalidKeys": []
           },
           "lt": {
-            "translatedKeys": 813,
+            "translatedKeys": 819,
             "missingKeys": [],
             "invalidKeys": []
           },
           "fi": {
-            "translatedKeys": 813,
+            "translatedKeys": 819,
             "missingKeys": [],
             "invalidKeys": []
           }
@@ -6212,6 +6254,8 @@
         "capabilities.feature.hardware.touch": "Kosketusnäyttö",
         "capabilities.feature.home.automations": "Kotiautomaatio",
         "capabilities.feature.household": "Kotitalous",
+        "capabilities.feature.images.display": "Kuvien jakaminen näytölle",
+        "capabilities.feature.images.storage": "Kuvien tallennus",
         "capabilities.feature.loan": "Asuntolaina",
         "capabilities.feature.markets.global": "Maailman markkinanoteeraukset",
         "capabilities.feature.organization.management": "Organisaation hallinta",
@@ -6552,6 +6596,10 @@
         "error.HOUSEHOLD_OWNER_REQUIRED": "Tähän toimintoon ei ole oikeutta.",
         "error.HOUSEHOLD_TRANSFER_REQUIRED": "Tiedot ovat muuttuneet. Lataa ne uudelleen.",
         "error.IDEMPOTENCY_CONFLICT": "Tiedot ovat muuttuneet. Lataa ne uudelleen.",
+        "error.IMAGE_INVALID": "Tarkista pyynnön tiedot.",
+        "error.IMAGE_LINK_INVALID": "Tähän toimintoon ei ole oikeutta.",
+        "error.IMAGE_NOT_SHARED": "Tähän toimintoon ei ole oikeutta.",
+        "error.IMAGE_STORAGE_LIMIT": "Tiedot ovat muuttuneet. Lataa ne uudelleen.",
         "error.INSTRUMENT_NOT_FOUND": "Pyydettyjä tietoja ei löytynyt.",
         "error.INTEGRATION_SECRET_UNAVAILABLE": "Tietolähde ei ole juuri nyt saatavilla.",
         "error.INTERNAL_ERROR": "Tapahtui odottamaton virhe.",
@@ -6996,11 +7044,11 @@
         "weather.wmo.96": "Ukkosta ja heikkoja raekuuroja",
         "weather.wmo.99": "Ukkosta ja voimakkaita raekuuroja"
       },
-      "bundleVersion": "c24c9668e21a617caa7dac0118f7fd3bc9ce806dcfba521f37b50f14274d6af4",
+      "bundleVersion": "15178624ad282eb537cab5fa42b60da726c80391e2ec59e17fec4301c147f1a2",
       "bundles": {
         "core": {
-          "keys": 525,
-          "hash": "5eb9fb645d2eacd1d7c684752cb1c12f34a052f64471c24ce408b1c28915f7cd"
+          "keys": 531,
+          "hash": "12c90ea8265f15af30d14cc58d6559b41108ea53e04adc5b11afbfe639da7e1b"
         },
         "settings": {
           "keys": 258,
@@ -7017,35 +7065,35 @@
       },
       "coverage": {
         "complete": true,
-        "totalKeys": 813,
+        "totalKeys": 819,
         "locales": {
           "et": {
-            "translatedKeys": 813,
+            "translatedKeys": 819,
             "missingKeys": [],
             "invalidKeys": []
           },
           "en": {
-            "translatedKeys": 813,
+            "translatedKeys": 819,
             "missingKeys": [],
             "invalidKeys": []
           },
           "ru": {
-            "translatedKeys": 813,
+            "translatedKeys": 819,
             "missingKeys": [],
             "invalidKeys": []
           },
           "lv": {
-            "translatedKeys": 813,
+            "translatedKeys": 819,
             "missingKeys": [],
             "invalidKeys": []
           },
           "lt": {
-            "translatedKeys": 813,
+            "translatedKeys": 819,
             "missingKeys": [],
             "invalidKeys": []
           },
           "fi": {
-            "translatedKeys": 813,
+            "translatedKeys": 819,
             "missingKeys": [],
             "invalidKeys": []
           }
@@ -7062,44 +7110,44 @@
   },
   "coverageReport": {
     "complete": true,
-    "totalKeys": 813,
+    "totalKeys": 819,
     "locales": {
       "et": {
-        "translatedKeys": 813,
+        "translatedKeys": 819,
         "missingKeys": [],
         "invalidKeys": []
       },
       "en": {
-        "translatedKeys": 813,
+        "translatedKeys": 819,
         "missingKeys": [],
         "invalidKeys": []
       },
       "ru": {
-        "translatedKeys": 813,
+        "translatedKeys": 819,
         "missingKeys": [],
         "invalidKeys": []
       },
       "lv": {
-        "translatedKeys": 813,
+        "translatedKeys": 819,
         "missingKeys": [],
         "invalidKeys": []
       },
       "lt": {
-        "translatedKeys": 813,
+        "translatedKeys": 819,
         "missingKeys": [],
         "invalidKeys": []
       },
       "fi": {
-        "translatedKeys": 813,
+        "translatedKeys": 819,
         "missingKeys": [],
         "invalidKeys": []
       }
     },
-    "bundleVersion": "c24c9668e21a617caa7dac0118f7fd3bc9ce806dcfba521f37b50f14274d6af4",
+    "bundleVersion": "15178624ad282eb537cab5fa42b60da726c80391e2ec59e17fec4301c147f1a2",
     "bundles": {
       "core": {
-        "keys": 525,
-        "hash": "5eb9fb645d2eacd1d7c684752cb1c12f34a052f64471c24ce408b1c28915f7cd"
+        "keys": 531,
+        "hash": "12c90ea8265f15af30d14cc58d6559b41108ea53e04adc5b11afbfe639da7e1b"
       },
       "settings": {
         "keys": 258,

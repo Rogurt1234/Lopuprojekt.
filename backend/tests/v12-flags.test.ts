@@ -407,7 +407,7 @@ it('denies new smart-home actions while keeping bounded OFF requests available',
 });
 it('exports only the requester’s org records and clears assignments/authority on unpair', async () => {
   const exported = await additionalAccountData(userId);
-  expect(exported.schemaVersion).toBe(19);
+  expect(exported.schemaVersion).toBe(20);
   expect(
     exported.records.find((row) => row.kind === 'organizationMemberships')?.items,
   ).toHaveLength(1);

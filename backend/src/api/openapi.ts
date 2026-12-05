@@ -159,7 +159,12 @@ export function createOpenApiDocument(
     if (endpoint.binary)
       operation.responses['200'] = {
         description: 'Binary data',
-        content: { [endpoint.binary]: { schema: { type: 'string', format: 'binary' } } },
+        content: Object.fromEntries(
+          [endpoint.binary, ...(endpoint.binaryAlternatives ?? [])].map((type) => [
+            type,
+            { schema: { type: 'string', format: 'binary' } },
+          ]),
+        ),
       };
     if (endpoint.path === '/media/:key.webp')
       operation.responses['200'] = {
@@ -316,7 +321,7 @@ export function createOpenApiDocument(
   annotateDevelopmentScenarios(paths);
   return {
     openapi: '3.1.0',
-    info: { title: 'Hommik API', version: '34.0.0' },
+    info: { title: 'Hommik API', version: '35.0.0' },
     servers: [{ url: '/' }],
     components: {
       schemas: {

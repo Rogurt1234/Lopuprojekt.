@@ -19,7 +19,13 @@ expectTypeOf<
 >().toEqualTypeOf<null>();
 expectTypeOf<
   GetApiV1CapabilitiesV2Response['data']['limits']['photoStorage']['value']
->().toEqualTypeOf<0>();
+>().toEqualTypeOf<number>();
+expectTypeOf<
+  GetApiV1CapabilitiesV2Response['data']['limits']['photoStorage']['state']
+>().toEqualTypeOf<'limited' | 'unavailable'>();
+expectTypeOf<
+  GetApiV1CapabilitiesV2Response['data']['limits']['imageUpload']['contentTypes'][number]
+>().toEqualTypeOf<'image/jpeg' | 'image/png' | 'image/webp' | 'image/avif'>();
 // @ts-expect-error Use only published capability query fields.
 getApiV1CapabilitiesV2(client, { params: { query: { userId: 'other-user' } } });
 // @ts-expect-error Canonical locale uses the exact six-language enumeration.

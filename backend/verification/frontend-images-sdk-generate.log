@@ -1,0 +1,18 @@
+
+> client:generate
+> npm --prefix backend run docs:generate && npm run generate --workspace @hommik/api-client
+
+
+> hommik-backend@35.0.0 docs:generate
+> tsx scripts/write-api-examples.ts
+
+C:\Users\radev\OneDrive\vsc projects\project\backend\src\api\examples.ts:74
+  if (problems.length) throw new Error('Invalid API examples:\n' + problems.join('\n'));
+                             ^
+
+Error: Invalid API examples:
+DELETE /me/images/:id: missing query
+    at assertApiExamples (C:\Users\radev\OneDrive\vsc projects\project\backend\src\api\examples.ts:74:30)
+    at <anonymous> (C:\Users\radev\OneDrive\vsc projects\project\backend\scripts\write-api-examples.ts:8:1)
+
+Node.js v24.21.0

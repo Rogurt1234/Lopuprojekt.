@@ -1,0 +1,345 @@
+✔ only an explicitly marked target is accepted (3.2976ms)
+✔ changing the database invalidates a marker (0.5514ms)
+✔ the marker cannot be created for production (0.2417ms)
+✔ errors never print connection strings or passwords (0.1884ms)
+✔ fixture loading refuses real mode and an ordinary development database (0.6978ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 126.4077
+Environment variables loaded from .env
+Prisma schema loaded from prisma\.generated\schema.prisma
+Datasource "db": SQLite database "test.db" at "file:C:/Users/radev/OneDrive/vsc projects/project/backend/.test-LV2fkl/test.db"
+
+43 migrations found in prisma/migrations
+
+Applying migration `20261129000000_init`
+Applying migration `20261129010000_phase0`
+Applying migration `20261129020000_phase1`
+Applying migration `20261129020001_search`
+Applying migration `20261129030000_operations`
+Applying migration `20261129030001_unicode_search`
+Applying migration `20261129040000_backend_audit`
+Applying migration `20261129040001_search_and_provenance`
+Applying migration `20261129050000_globe_and_markets`
+Applying migration `20261129050001_article_json_default`
+Applying migration `20261130000000_layers_countries_signals`
+Applying migration `20261130010000_baltic_incident_history`
+Applying migration `20261130100000_final_tariffs_global_traffic`
+Applying migration `20261130110000_onboarding_devices`
+Applying migration `20261201000000_hardening`
+Applying migration `20261201001000_verified_admins`
+Applying migration `20261201010000_smart_home`
+Applying migration `20261201020000_households_calendars`
+Applying migration `20261201151000_forecast_data`
+Applying migration `20261201154500_forecast_automations`
+Applying migration `20261201170500_story_merges`
+Applying migration `20261201173000_primary_countries`
+Applying migration `20261201174000_localized_gazetteer`
+Applying migration `20261201175000_publication_dates`
+Applying migration `20261201181000_news_rankings`
+Applying migration `20261201190000_market_policy`
+Applying migration `20261201193000_notification_delivery`
+Applying migration `20261201194000_national_transit`
+Applying migration `20261201200000_grouped_search`
+Applying migration `20261204010000_admin_operations`
+Applying migration `20261204020000_feature_context`
+Applying migration `20261204030000_source_quality`
+Applying migration `20261204040000_feedback_examples`
+Applying migration `20261204050000_aggregate_analytics`
+Applying migration `20261204060000_email_system`
+Applying migration `20261204070000_queued_push`
+Applying migration `20261204070500_push_quiet_deferral`
+Applying migration `20261204080000_experiments`
+Applying migration `20261204090000_release_notes`
+Applying migration `20261204110000_official_sources`
+Applying migration `20261204120000_classifier_loop`
+Applying migration `20261204133000_news_projection_indexes`
+Applying migration `20261205010000_image_assets`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261129000000_init/
+    └─ migration.sql
+  └─ 20261129010000_phase0/
+    └─ migration.sql
+  └─ 20261129020000_phase1/
+    └─ migration.sql
+  └─ 20261129020001_search/
+    └─ migration.sql
+  └─ 20261129030000_operations/
+    └─ migration.sql
+  └─ 20261129030001_unicode_search/
+    └─ migration.sql
+  └─ 20261129040000_backend_audit/
+    └─ migration.sql
+  └─ 20261129040001_search_and_provenance/
+    └─ migration.sql
+  └─ 20261129050000_globe_and_markets/
+    └─ migration.sql
+  └─ 20261129050001_article_json_default/
+    └─ migration.sql
+  └─ 20261130000000_layers_countries_signals/
+    └─ migration.sql
+  └─ 20261130010000_baltic_incident_history/
+    └─ migration.sql
+  └─ 20261130100000_final_tariffs_global_traffic/
+    └─ migration.sql
+  └─ 20261130110000_onboarding_devices/
+    └─ migration.sql
+  └─ 20261201000000_hardening/
+    └─ migration.sql
+  └─ 20261201001000_verified_admins/
+    └─ migration.sql
+  └─ 20261201010000_smart_home/
+    └─ migration.sql
+  └─ 20261201020000_households_calendars/
+    └─ migration.sql
+  └─ 20261201151000_forecast_data/
+    └─ migration.sql
+  └─ 20261201154500_forecast_automations/
+    └─ migration.sql
+  └─ 20261201170500_story_merges/
+    └─ migration.sql
+  └─ 20261201173000_primary_countries/
+    └─ migration.sql
+  └─ 20261201174000_localized_gazetteer/
+    └─ migration.sql
+  └─ 20261201175000_publication_dates/
+    └─ migration.sql
+  └─ 20261201181000_news_rankings/
+    └─ migration.sql
+  └─ 20261201190000_market_policy/
+    └─ migration.sql
+  └─ 20261201193000_notification_delivery/
+    └─ migration.sql
+  └─ 20261201194000_national_transit/
+    └─ migration.sql
+  └─ 20261201200000_grouped_search/
+    └─ migration.sql
+  └─ 20261204010000_admin_operations/
+    └─ migration.sql
+  └─ 20261204020000_feature_context/
+    └─ migration.sql
+  └─ 20261204030000_source_quality/
+    └─ migration.sql
+  └─ 20261204040000_feedback_examples/
+    └─ migration.sql
+  └─ 20261204050000_aggregate_analytics/
+    └─ migration.sql
+  └─ 20261204060000_email_system/
+    └─ migration.sql
+  └─ 20261204070000_queued_push/
+    └─ migration.sql
+  └─ 20261204070500_push_quiet_deferral/
+    └─ migration.sql
+  └─ 20261204080000_experiments/
+    └─ migration.sql
+  └─ 20261204090000_release_notes/
+    └─ migration.sql
+  └─ 20261204110000_official_sources/
+    └─ migration.sql
+  └─ 20261204120000_classifier_loop/
+    └─ migration.sql
+  └─ 20261204133000_news_projection_indexes/
+    └─ migration.sql
+  └─ 20261205010000_image_assets/
+    └─ migration.sql
+      
+All migrations have been successfully applied.
+
+ RUN  v4.1.12 C:/Users/radev/OneDrive/vsc projects/project/backend
+
+ ❯ tests/images.test.ts (12 tests | 10 failed) 43690ms
+   × normalizes, encrypts and lists a private owner asset with storage totals 5040ms
+   × issues owner-session-bound links, returns real binary bytes and pins transforms 5033ms
+   × isolates owners and requires explicit display sharing 5034ms
+   × fences signed display links on unshare, generation changes and deletion 5035ms
+   × invalidates owner links at real-time expiry even under a simulated clock 5024ms
+   × rejects invalid media/base64 and enforces physical storage quota without partial rows 5043ms
+   × disables new uploads while preserving existing reads and removal 5020ms
+   × binds signed list cursors to owner/session and uses stable keysets 15ms
+   × exports only the current owner normalized image bytes and metadata 0ms
+   × invalidates owner links on logout 5020ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/images.test.ts > normalizes, encrypts and lists a private owner asset with storage totals
+Error: expected 201 "Created", got 503 "Service Unavailable"
+ ❯ tests/images.test.ts:116:33
+    114| });
+    115| it('normalizes, encrypts and lists a private owner asset with storage …
+    116|   const result = await upload().expect(201),
+       |                                 ^
+    117|     body = imageRecordSchema.parse(result.body);
+    118|   expect(body.image).toMatchObject({
+ ❯ Test._assertStatus node_modules/supertest/lib/test.js:535:14
+ ❯ node_modules/supertest/lib/test.js:591:13
+ ❯ Test._assertFunction node_modules/supertest/lib/test.js:568:13
+ ❯ Test.assert node_modules/supertest/lib/test.js:432:23
+ ❯ localAssert node_modules/supertest/lib/test.js:382:38
+ ❯ Server.<anonymous> node_modules/supertest/lib/test.js:126:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  tests/images.test.ts > issues owner-session-bound links, returns real binary bytes and pins transforms
+Error: expected 201 "Created", got 503 "Service Unavailable"
+ ❯ tests/images.test.ts:133:47
+    131| });
+    132| it('issues owner-session-bound links, returns real binary bytes and pi…
+    133|   const id = z.string().parse((await upload().expect(201)).body.image.…
+       |                                               ^
+    134|   const info = imageInfoSchema.parse((await link(id).expect(200)).body…
+    135|   const bytes = await get(local(info.image.url), '')
+ ❯ Test._assertStatus node_modules/supertest/lib/test.js:535:14
+ ❯ node_modules/supertest/lib/test.js:591:13
+ ❯ Test._assertFunction node_modules/supertest/lib/test.js:568:13
+ ❯ Test.assert node_modules/supertest/lib/test.js:432:23
+ ❯ localAssert node_modules/supertest/lib/test.js:382:38
+ ❯ Server.<anonymous> node_modules/supertest/lib/test.js:126:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  tests/images.test.ts > isolates owners and requires explicit display sharing
+Error: expected 201 "Created", got 503 "Service Unavailable"
+ ❯ tests/images.test.ts:151:47
+    149| });
+    150| it('isolates owners and requires explicit display sharing', async () =…
+    151|   const id = z.string().parse((await upload().expect(201)).body.image.…
+       |                                               ^
+    152|   await post(`/me/images/${id}/url`, {}, strangerCookie).expect(404);
+    153|   await post(`/me/images/${id}/url`, { deviceId: device }).expect(403);
+ ❯ Test._assertStatus node_modules/supertest/lib/test.js:535:14
+ ❯ node_modules/supertest/lib/test.js:591:13
+ ❯ Test._assertFunction node_modules/supertest/lib/test.js:568:13
+ ❯ Test.assert node_modules/supertest/lib/test.js:432:23
+ ❯ localAssert node_modules/supertest/lib/test.js:382:38
+ ❯ Server.<anonymous> node_modules/supertest/lib/test.js:126:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  tests/images.test.ts > fences signed display links on unshare, generation changes and deletion
+Error: expected 201 "Created", got 503 "Service Unavailable"
+ ❯ tests/images.test.ts:162:61
+    160| });
+    161| it('fences signed display links on unshare, generation changes and del…
+    162|   const id = z.string().parse((await upload('Shared', true).expect(201…
+       |                                                             ^
+    163|   const issue = () =>
+    164|     request(app)
+ ❯ Test._assertStatus node_modules/supertest/lib/test.js:535:14
+ ❯ node_modules/supertest/lib/test.js:591:13
+ ❯ Test._assertFunction node_modules/supertest/lib/test.js:568:13
+ ❯ Test.assert node_modules/supertest/lib/test.js:432:23
+ ❯ localAssert node_modules/supertest/lib/test.js:382:38
+ ❯ Server.<anonymous> node_modules/supertest/lib/test.js:126:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  tests/images.test.ts > invalidates owner links at real-time expiry even under a simulated clock
+Error: expected 201 "Created", got 503 "Service Unavailable"
+ ❯ tests/images.test.ts:195:47
+    193| });
+    194| it('invalidates owner links at real-time expiry even under a simulated…
+    195|   const id = z.string().parse((await upload().expect(201)).body.image.…
+       |                                               ^
+    196|     info = imageInfoSchema.parse((await link(id).expect(200)).body);
+    197|   const expires = Date.parse(info.image.expiresAt!);
+ ❯ Test._assertStatus node_modules/supertest/lib/test.js:535:14
+ ❯ node_modules/supertest/lib/test.js:591:13
+ ❯ Test._assertFunction node_modules/supertest/lib/test.js:568:13
+ ❯ Test.assert node_modules/supertest/lib/test.js:432:23
+ ❯ localAssert node_modules/supertest/lib/test.js:382:38
+ ❯ Server.<anonymous> node_modules/supertest/lib/test.js:126:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ FAIL  tests/images.test.ts > rejects invalid media/base64 and enforces physical storage quota without partial rows
+Error: expected 409 "Conflict", got 503 "Service Unavailable"
+ ❯ tests/images.test.ts:206:18
+    204|   const before = await db.imageAsset.count({ where: { ownerId: owner }…
+    205|   config.IMAGE_STORAGE_BYTES = 1;
+    206|   await upload().expect(409);
+       |                  ^
+    207|   expect(await db.imageAsset.count({ where: { ownerId: owner } })).toB…
+    208| });
+ ❯ Test._assertStatus node_modules/supertest/lib/test.js:535:14
+ ❯ node_modules/supertest/lib/test.js:591:13
+ ❯ Test._assertFunction node_modules/supertest/lib/test.js:568:13
+ ❯ Test.assert node_modules/supertest/lib/test.js:432:23
+ ❯ localAssert node_modules/supertest/lib/test.js:382:38
+ ❯ Server.<anonymous> node_modules/supertest/lib/test.js:126:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+
+ FAIL  tests/images.test.ts > disables new uploads while preserving existing reads and removal
+Error: expected 201 "Created", got 503 "Service Unavailable"
+ ❯ tests/images.test.ts:210:47
+    208| });
+    209| it('disables new uploads while preserving existing reads and removal',…
+    210|   const id = z.string().parse((await upload().expect(201)).body.image.…
+       |                                               ^
+    211|   config.IMAGE_UPLOADS_ENABLED = false;
+    212|   await upload().expect(503);
+ ❯ Test._assertStatus node_modules/supertest/lib/test.js:535:14
+ ❯ node_modules/supertest/lib/test.js:591:13
+ ❯ Test._assertFunction node_modules/supertest/lib/test.js:568:13
+ ❯ Test.assert node_modules/supertest/lib/test.js:432:23
+ ❯ localAssert node_modules/supertest/lib/test.js:382:38
+ ❯ Server.<anonymous> node_modules/supertest/lib/test.js:126:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯
+
+ FAIL  tests/images.test.ts > binds signed list cursors to owner/session and uses stable keysets
+AssertionError: expected null not to be null
+ ❯ tests/images.test.ts:222:32
+    220| it('binds signed list cursors to owner/session and uses stable keysets…
+    221|   const first = ownerImagePageSchema.parse((await get('/me/images?limi…
+    222|   expect(first.nextCursor).not.toBeNull();
+       |                                ^
+    223|   const second = ownerImagePageSchema.parse(
+    224|     (await get('/me/images?limit=1&cursor=' + encodeURIComponent(first…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/10]⎯
+
+ FAIL  tests/images.test.ts > exports only the current owner normalized image bytes and metadata
+TypeError: additionalExport is not a function
+ ❯ tests/images.test.ts:234:22
+    232| });
+    233| it('exports only the current owner normalized image bytes and metadata…
+    234|   const data = await additionalExport(owner),
+       |                      ^
+    235|     group = data.records.find((row) => row.kind === 'imageAssets')!;
+    236|   expect(data.schemaVersion).toBe(20);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/10]⎯
+
+ FAIL  tests/images.test.ts > invalidates owner links on logout
+Error: expected 201 "Created", got 503 "Service Unavailable"
+ ❯ tests/images.test.ts:260:47
+    258| });
+    259| it('invalidates owner links on logout', async () => {
+    260|   const id = z.string().parse((await upload().expect(201)).body.image.…
+       |                                               ^
+    261|     info = imageInfoSchema.parse((await link(id).expect(200)).body);
+    262|   await post('/auth/logout', {}).expect(204);
+ ❯ Test._assertStatus node_modules/supertest/lib/test.js:535:14
+ ❯ node_modules/supertest/lib/test.js:591:13
+ ❯ Test._assertFunction node_modules/supertest/lib/test.js:568:13
+ ❯ Test.assert node_modules/supertest/lib/test.js:432:23
+ ❯ localAssert node_modules/supertest/lib/test.js:382:38
+ ❯ Server.<anonymous> node_modules/supertest/lib/test.js:126:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/10]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  10 failed | 32 passed (42)
+   Start at  04:25:29
+   Duration  56.49s (transform 4.74s, setup 1.36s, import 10.15s, tests 43.99s, environment 1ms)
+

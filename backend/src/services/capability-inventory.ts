@@ -85,6 +85,18 @@ export function capabilityInventory(facts: CapabilityFacts): Capability[] {
         })
       : null;
     if (!definition.implemented) add('NOT_IMPLEMENTED');
+    if (!definition.flag) {
+      const missing = facts.missingConfiguration.get(id) ?? [];
+      if (missing.length)
+        add(
+          missing.some((key) => key.endsWith('_ENABLED'))
+            ? 'FEATURE_DISABLED'
+            : missing.some((key) => key.endsWith('_KEY'))
+              ? 'MISSING_KEY'
+              : 'CONFIGURATION_REQUIRED',
+          missing,
+        );
+    }
     if (flag && !flag.available) {
       const missing = facts.missingConfiguration.get(id) ?? [];
       const code =

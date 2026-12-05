@@ -1,0 +1,6 @@
+
+> @hommik/api-client@27.0.0 format:check
+> prettier --check src tests scripts package.json *.json README.md
+
+Checking formatting...
+All matched files use Prettier code style!

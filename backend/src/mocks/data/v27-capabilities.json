@@ -1126,6 +1126,100 @@
         }
       },
       {
+        "id": "images.display",
+        "name": {
+          "et": "Piltide jagamine ekraaniga",
+          "en": "Display image sharing",
+          "ru": "Общий доступ к изображениям для экрана",
+          "lv": "Attēlu koplietošana ekrānam",
+          "lt": "Vaizdų bendrinimas ekranui",
+          "fi": "Kuvien jakaminen näytölle"
+        },
+        "available": false,
+        "reasons": [
+          {
+            "code": "DEVICE_REQUIRED",
+            "message": {
+              "et": "Vali oma ekraan või kasuta seadme ühendust.",
+              "en": "Select your display or use a device connection.",
+              "ru": "Выберите свой экран или подключитесь с устройства.",
+              "lv": "Izvēlieties savu ekrānu vai izmantojiet ierīces savienojumu.",
+              "lt": "Pasirinkite savo ekraną arba naudokite įrenginio ryšį.",
+              "fi": "Valitse oma näyttö tai käytä laitteen yhteyttä."
+            },
+            "missing": []
+          },
+          {
+            "code": "PAIRING_REQUIRED",
+            "message": {
+              "et": "Seo ekraan esmalt oma kontoga.",
+              "en": "Pair the display with your account first.",
+              "ru": "Сначала привяжите экран к учётной записи.",
+              "lv": "Vispirms savienojiet ekrānu ar savu kontu.",
+              "lt": "Pirmiausia susiekite ekraną su savo paskyra.",
+              "fi": "Yhdistä näyttö ensin tiliisi."
+            },
+            "missing": []
+          }
+        ],
+        "flag": null,
+        "requires": {
+          "auth": "paired-device",
+          "organization": false,
+          "regions": null,
+          "allOf": [],
+          "anyOf": [],
+          "connection": null,
+          "hardware": null,
+          "clientCheck": null
+        },
+        "localized": {
+          "name": "Piltide jagamine ekraaniga",
+          "reason": "Vali oma ekraan või kasuta seadme ühendust."
+        }
+      },
+      {
+        "id": "images.storage",
+        "name": {
+          "et": "Piltide talletamine",
+          "en": "Image storage",
+          "ru": "Хранение изображений",
+          "lv": "Attēlu glabāšana",
+          "lt": "Vaizdų saugojimas",
+          "fi": "Kuvien tallennus"
+        },
+        "available": false,
+        "reasons": [
+          {
+            "code": "SIGN_IN_REQUIRED",
+            "message": {
+              "et": "Logi selle funktsiooni kasutamiseks sisse.",
+              "en": "Sign in to use this feature.",
+              "ru": "Войдите, чтобы использовать эту функцию.",
+              "lv": "Piesakieties, lai izmantotu šo funkciju.",
+              "lt": "Prisijunkite, kad naudotumėte šią funkciją.",
+              "fi": "Kirjaudu sisään käyttääksesi tätä toimintoa."
+            },
+            "missing": []
+          }
+        ],
+        "flag": null,
+        "requires": {
+          "auth": "user",
+          "organization": false,
+          "regions": null,
+          "allOf": [],
+          "anyOf": [],
+          "connection": null,
+          "hardware": null,
+          "clientCheck": null
+        },
+        "localized": {
+          "name": "Piltide talletamine",
+          "reason": "Logi selle funktsiooni kasutamiseks sisse."
+        }
+      },
+      {
         "id": "integration.ais",
         "name": {
           "et": "Laevaliiklus",
@@ -2644,7 +2738,13 @@
         "windowSeconds": 60,
         "scope": "ip"
       },
-      "requestBodyBytes": 65536
+      "requestBodyBytes": 65536,
+      "imageUpload": {
+        "maxDecodedBytes": 3145728,
+        "maxRequestBytes": 4198400,
+        "maxImages": 500,
+        "contentTypes": ["image/jpeg", "image/png", "image/webp", "image/avif"]
+      }
     },
     "updatedAt": "2026-12-04T07:30:00+02:00",
     "stale": false,

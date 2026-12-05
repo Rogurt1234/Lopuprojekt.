@@ -533,6 +533,26 @@ export function deleteApiV1MeHistory(
 }
 export type DeleteApiV1MeHistoryResponse = Awaited<ReturnType<typeof deleteApiV1MeHistory>>;
 
+export type DeleteApiV1MeImagesByIdRequest = LegacyRequest<
+  Omit<FetchOptions<WireOperation<operations['deleteApiV1MeImagesById']>>, 'parseAs'>,
+  never
+>;
+export function deleteApiV1MeImagesById(
+  client: HommikClient,
+  options: DeleteApiV1MeImagesByIdRequest,
+) {
+  return client.execute(
+    (signal) =>
+      client.raw.DELETE('/api/v1/me/images/{id}', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+      }),
+    { id: 'deleteApiV1MeImagesById', method: 'delete', path: '/api/v1/me/images/{id}' },
+    options.signal,
+  );
+}
+export type DeleteApiV1MeImagesByIdResponse = Awaited<ReturnType<typeof deleteApiV1MeImagesById>>;
+
 export type DeleteApiV1MeIntegrationsHomeassistantRequest = LegacyRequest<
   Omit<
     FetchOptions<WireOperation<operations['deleteApiV1MeIntegrationsHomeassistant']>>,
@@ -3857,6 +3877,57 @@ export type GetApiV1DevicesByIdHouseholdV2Response = Awaited<
   ReturnType<typeof getApiV1DevicesByIdHouseholdV2>
 >;
 
+export type GetApiV1DevicesByIdImagesRequest = LegacyRequest<
+  Omit<FetchOptions<WireOperation<operations['getApiV1DevicesByIdImages']>>, 'parseAs'>,
+  'lang' | 'tz'
+>;
+export function getApiV1DevicesByIdImages(
+  client: HommikClient,
+  options: GetApiV1DevicesByIdImagesRequest,
+) {
+  return client.execute(
+    (signal) =>
+      client.raw.GET('/api/v1/devices/{id}/images', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1DevicesByIdImages', method: 'get', path: '/api/v1/devices/{id}/images' },
+    options.signal,
+  );
+}
+export type GetApiV1DevicesByIdImagesResponse = Awaited<
+  ReturnType<typeof getApiV1DevicesByIdImages>
+>;
+
+export type GetApiV1DevicesByIdImagesV2Request = Omit<
+  FetchOptions<WireOperation<operations['getApiV1DevicesByIdImages']>>,
+  'parseAs'
+>;
+export function getApiV1DevicesByIdImagesV2(
+  client: HommikClient,
+  options: GetApiV1DevicesByIdImagesV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/devices/{id}/images', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1DevicesByIdImagesV2',
+      method: 'get',
+      path: '/api/v1/devices/{id}/images',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1DevicesByIdImagesV2Response = Awaited<
+  ReturnType<typeof getApiV1DevicesByIdImagesV2>
+>;
+
 export type GetApiV1DevicesByIdLogRequestsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1DevicesByIdLogRequests']>>, 'parseAs'>,
   'lang' | 'tz' | 'cursor' | 'pageSize'
@@ -5023,6 +5094,60 @@ export function getApiV1I18nByLangV2(client: HommikClient, options: GetApiV1I18n
   );
 }
 export type GetApiV1I18nByLangV2Response = Awaited<ReturnType<typeof getApiV1I18nByLangV2>>;
+
+export type GetApiV1ImgRequest = LegacyRequest<
+  Omit<FetchOptions<WireOperation<operations['getApiV1Img']>>, 'parseAs'>,
+  never
+>;
+export function getApiV1Img(client: HommikClient, options: GetApiV1ImgRequest = {}) {
+  return client.execute(
+    (signal) =>
+      client.raw.GET('/api/v1/img', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'arrayBuffer',
+      }),
+    { id: 'getApiV1Img', method: 'get', path: '/api/v1/img' },
+    options.signal,
+  );
+}
+export type GetApiV1ImgResponse = Awaited<ReturnType<typeof getApiV1Img>>;
+
+export type GetApiV1ImgInfoRequest = LegacyRequest<
+  Omit<FetchOptions<WireOperation<operations['getApiV1ImgInfo']>>, 'parseAs'>,
+  'lang' | 'tz'
+>;
+export function getApiV1ImgInfo(client: HommikClient, options: GetApiV1ImgInfoRequest = {}) {
+  return client.execute(
+    (signal) =>
+      client.raw.GET('/api/v1/img/info', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1ImgInfo', method: 'get', path: '/api/v1/img/info' },
+    options.signal,
+  );
+}
+export type GetApiV1ImgInfoResponse = Awaited<ReturnType<typeof getApiV1ImgInfo>>;
+
+export type GetApiV1ImgInfoV2Request = Omit<
+  FetchOptions<WireOperation<operations['getApiV1ImgInfo']>>,
+  'parseAs'
+>;
+export function getApiV1ImgInfoV2(client: HommikClient, options: GetApiV1ImgInfoV2Request = {}) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/img/info', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1ImgInfoV2', method: 'get', path: '/api/v1/img/info', canonical: true },
+    options.signal,
+  );
+}
+export type GetApiV1ImgInfoV2Response = Awaited<ReturnType<typeof getApiV1ImgInfoV2>>;
 
 export type GetApiV1LayersRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1Layers']>>, 'parseAs'>,
@@ -6869,6 +6994,42 @@ export function getApiV1MeHouseholdsV2(
   );
 }
 export type GetApiV1MeHouseholdsV2Response = Awaited<ReturnType<typeof getApiV1MeHouseholdsV2>>;
+
+export type GetApiV1MeImagesRequest = LegacyRequest<
+  Omit<FetchOptions<WireOperation<operations['getApiV1MeImages']>>, 'parseAs'>,
+  'lang' | 'tz'
+>;
+export function getApiV1MeImages(client: HommikClient, options: GetApiV1MeImagesRequest) {
+  return client.execute(
+    (signal) =>
+      client.raw.GET('/api/v1/me/images', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1MeImages', method: 'get', path: '/api/v1/me/images' },
+    options.signal,
+  );
+}
+export type GetApiV1MeImagesResponse = Awaited<ReturnType<typeof getApiV1MeImages>>;
+
+export type GetApiV1MeImagesV2Request = Omit<
+  FetchOptions<WireOperation<operations['getApiV1MeImages']>>,
+  'parseAs'
+>;
+export function getApiV1MeImagesV2(client: HommikClient, options: GetApiV1MeImagesV2Request) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/me/images', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1MeImagesV2', method: 'get', path: '/api/v1/me/images', canonical: true },
+    options.signal,
+  );
+}
+export type GetApiV1MeImagesV2Response = Awaited<ReturnType<typeof getApiV1MeImagesV2>>;
 
 export type GetApiV1MeIntegrationsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1MeIntegrations']>>, 'parseAs'>,
@@ -10040,6 +10201,53 @@ export type PatchApiV1MeDevicesByIdV2Response = Awaited<
   ReturnType<typeof patchApiV1MeDevicesByIdV2>
 >;
 
+export type PatchApiV1MeImagesByIdRequest = LegacyRequest<
+  Omit<FetchOptions<WireOperation<operations['patchApiV1MeImagesById']>>, 'parseAs'>,
+  'lang' | 'tz'
+>;
+export function patchApiV1MeImagesById(
+  client: HommikClient,
+  options: PatchApiV1MeImagesByIdRequest,
+) {
+  return client.execute(
+    (signal) =>
+      client.raw.PATCH('/api/v1/me/images/{id}', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'patchApiV1MeImagesById', method: 'patch', path: '/api/v1/me/images/{id}' },
+    options.signal,
+  );
+}
+export type PatchApiV1MeImagesByIdResponse = Awaited<ReturnType<typeof patchApiV1MeImagesById>>;
+
+export type PatchApiV1MeImagesByIdV2Request = Omit<
+  FetchOptions<WireOperation<operations['patchApiV1MeImagesById']>>,
+  'parseAs'
+>;
+export function patchApiV1MeImagesByIdV2(
+  client: HommikClient,
+  options: PatchApiV1MeImagesByIdV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.PATCH('/api/v1/me/images/{id}', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'patchApiV1MeImagesByIdV2',
+      method: 'patch',
+      path: '/api/v1/me/images/{id}',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PatchApiV1MeImagesByIdV2Response = Awaited<ReturnType<typeof patchApiV1MeImagesByIdV2>>;
+
 export type PatchApiV1MeNotificationsByIdRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['patchApiV1MeNotificationsById']>>, 'parseAs'>,
   'lang' | 'tz'
@@ -11758,6 +11966,64 @@ export type PostApiV1DevicesByIdHouseholdActionsV2Response = Awaited<
   ReturnType<typeof postApiV1DevicesByIdHouseholdActionsV2>
 >;
 
+export type PostApiV1DevicesByIdImagesByImageIdUrlRequest = LegacyRequest<
+  Omit<
+    FetchOptions<WireOperation<operations['postApiV1DevicesByIdImagesByImageIdUrl']>>,
+    'parseAs'
+  >,
+  'lang' | 'tz'
+>;
+export function postApiV1DevicesByIdImagesByImageIdUrl(
+  client: HommikClient,
+  options: PostApiV1DevicesByIdImagesByImageIdUrlRequest,
+) {
+  return client.execute(
+    (signal) =>
+      client.raw.POST('/api/v1/devices/{id}/images/{imageId}/url', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1DevicesByIdImagesByImageIdUrl',
+      method: 'post',
+      path: '/api/v1/devices/{id}/images/{imageId}/url',
+    },
+    options.signal,
+  );
+}
+export type PostApiV1DevicesByIdImagesByImageIdUrlResponse = Awaited<
+  ReturnType<typeof postApiV1DevicesByIdImagesByImageIdUrl>
+>;
+
+export type PostApiV1DevicesByIdImagesByImageIdUrlV2Request = Omit<
+  FetchOptions<WireOperation<operations['postApiV1DevicesByIdImagesByImageIdUrl']>>,
+  'parseAs'
+>;
+export function postApiV1DevicesByIdImagesByImageIdUrlV2(
+  client: HommikClient,
+  options: PostApiV1DevicesByIdImagesByImageIdUrlV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/devices/{id}/images/{imageId}/url', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1DevicesByIdImagesByImageIdUrlV2',
+      method: 'post',
+      path: '/api/v1/devices/{id}/images/{imageId}/url',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1DevicesByIdImagesByImageIdUrlV2Response = Awaited<
+  ReturnType<typeof postApiV1DevicesByIdImagesByImageIdUrlV2>
+>;
+
 export type PostApiV1DevicesByIdLogRequestsByRequestIdResultRequest = LegacyRequest<
   Omit<
     FetchOptions<WireOperation<operations['postApiV1DevicesByIdLogRequestsByRequestIdResult']>>,
@@ -13337,6 +13603,91 @@ export function postApiV1MeHouseholdsV2(
   );
 }
 export type PostApiV1MeHouseholdsV2Response = Awaited<ReturnType<typeof postApiV1MeHouseholdsV2>>;
+
+export type PostApiV1MeImagesRequest = LegacyRequest<
+  Omit<FetchOptions<WireOperation<operations['postApiV1MeImages']>>, 'parseAs'>,
+  'lang' | 'tz'
+>;
+export function postApiV1MeImages(client: HommikClient, options: PostApiV1MeImagesRequest) {
+  return client.execute(
+    (signal) =>
+      client.raw.POST('/api/v1/me/images', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'postApiV1MeImages', method: 'post', path: '/api/v1/me/images' },
+    options.signal,
+  );
+}
+export type PostApiV1MeImagesResponse = Awaited<ReturnType<typeof postApiV1MeImages>>;
+
+export type PostApiV1MeImagesV2Request = Omit<
+  FetchOptions<WireOperation<operations['postApiV1MeImages']>>,
+  'parseAs'
+>;
+export function postApiV1MeImagesV2(client: HommikClient, options: PostApiV1MeImagesV2Request) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/me/images', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'postApiV1MeImagesV2', method: 'post', path: '/api/v1/me/images', canonical: true },
+    options.signal,
+  );
+}
+export type PostApiV1MeImagesV2Response = Awaited<ReturnType<typeof postApiV1MeImagesV2>>;
+
+export type PostApiV1MeImagesByIdUrlRequest = LegacyRequest<
+  Omit<FetchOptions<WireOperation<operations['postApiV1MeImagesByIdUrl']>>, 'parseAs'>,
+  'lang' | 'tz'
+>;
+export function postApiV1MeImagesByIdUrl(
+  client: HommikClient,
+  options: PostApiV1MeImagesByIdUrlRequest,
+) {
+  return client.execute(
+    (signal) =>
+      client.raw.POST('/api/v1/me/images/{id}/url', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'postApiV1MeImagesByIdUrl', method: 'post', path: '/api/v1/me/images/{id}/url' },
+    options.signal,
+  );
+}
+export type PostApiV1MeImagesByIdUrlResponse = Awaited<ReturnType<typeof postApiV1MeImagesByIdUrl>>;
+
+export type PostApiV1MeImagesByIdUrlV2Request = Omit<
+  FetchOptions<WireOperation<operations['postApiV1MeImagesByIdUrl']>>,
+  'parseAs'
+>;
+export function postApiV1MeImagesByIdUrlV2(
+  client: HommikClient,
+  options: PostApiV1MeImagesByIdUrlV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/me/images/{id}/url', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1MeImagesByIdUrlV2',
+      method: 'post',
+      path: '/api/v1/me/images/{id}/url',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1MeImagesByIdUrlV2Response = Awaited<
+  ReturnType<typeof postApiV1MeImagesByIdUrlV2>
+>;
 
 export type PostApiV1MeIntegrationsHomeassistantServicesRequest = LegacyRequest<
   Omit<

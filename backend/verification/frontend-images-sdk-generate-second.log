@@ -1,0 +1,14 @@
+
+> client:generate
+> npm --prefix backend run docs:generate && npm run generate --workspace @hommik/api-client
+
+
+> hommik-backend@35.0.0 docs:generate
+> tsx scripts/write-api-examples.ts
+
+Generated 337 endpoint examples and OpenAPI 3.1.
+
+> @hommik/api-client@27.0.0 generate
+> node scripts/generate.mjs
+
+{"operations":336,"hooks":336,"streams":1,"schemaSha256":"af28066f9b9d6e50be9a24d03ac6b04114634bd77bf97ad3760007d24c38930b","check":false}

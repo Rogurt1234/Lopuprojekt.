@@ -1,6 +1,6 @@
 {
-  "version": "34.0.0",
-  "schemaSha256": "573175a93bebfe4915e78981865b2ac62ebe113f74d6faa617a890c1dbb9b9d7",
+  "version": "35.0.0",
+  "schemaSha256": "af28066f9b9d6e50be9a24d03ac6b04114634bd77bf97ad3760007d24c38930b",
   "operations": [
     {
       "id": "deleteApiV1AdminBroadcastsById",
@@ -169,6 +169,14 @@
       "required": false,
       "representation": "empty",
       "hook": "useDeleteApiV1MeHistory"
+    },
+    {
+      "id": "deleteApiV1MeImagesById",
+      "method": "delete",
+      "path": "/api/v1/me/images/{id}",
+      "required": true,
+      "representation": "empty",
+      "hook": "useDeleteApiV1MeImagesById"
     },
     {
       "id": "deleteApiV1MeIntegrationsHomeassistant",
@@ -828,6 +836,15 @@
       "canonicalHook": "useGetApiV1DevicesByIdHouseholdV2"
     },
     {
+      "id": "getApiV1DevicesByIdImages",
+      "method": "get",
+      "path": "/api/v1/devices/{id}/images",
+      "required": true,
+      "representation": "application/json",
+      "hook": "useGetApiV1DevicesByIdImages",
+      "canonicalHook": "useGetApiV1DevicesByIdImagesV2"
+    },
+    {
       "id": "getApiV1DevicesByIdLogRequests",
       "method": "get",
       "path": "/api/v1/devices/{id}/log-requests",
@@ -1041,6 +1058,23 @@
       "representation": "application/json",
       "hook": "useGetApiV1I18nByLang",
       "canonicalHook": "useGetApiV1I18nByLangV2"
+    },
+    {
+      "id": "getApiV1Img",
+      "method": "get",
+      "path": "/api/v1/img",
+      "required": false,
+      "representation": "binary",
+      "hook": "useGetApiV1Img"
+    },
+    {
+      "id": "getApiV1ImgInfo",
+      "method": "get",
+      "path": "/api/v1/img/info",
+      "required": false,
+      "representation": "application/json",
+      "hook": "useGetApiV1ImgInfo",
+      "canonicalHook": "useGetApiV1ImgInfoV2"
     },
     {
       "id": "getApiV1Layers",
@@ -1415,6 +1449,15 @@
       "representation": "application/json",
       "hook": "useGetApiV1MeHouseholds",
       "canonicalHook": "useGetApiV1MeHouseholdsV2"
+    },
+    {
+      "id": "getApiV1MeImages",
+      "method": "get",
+      "path": "/api/v1/me/images",
+      "required": true,
+      "representation": "application/json",
+      "hook": "useGetApiV1MeImages",
+      "canonicalHook": "useGetApiV1MeImagesV2"
     },
     {
       "id": "getApiV1MeIntegrations",
@@ -2048,6 +2091,15 @@
       "canonicalHook": "usePatchApiV1MeDevicesByIdV2"
     },
     {
+      "id": "patchApiV1MeImagesById",
+      "method": "patch",
+      "path": "/api/v1/me/images/{id}",
+      "required": true,
+      "representation": "application/json",
+      "hook": "usePatchApiV1MeImagesById",
+      "canonicalHook": "usePatchApiV1MeImagesByIdV2"
+    },
+    {
       "id": "patchApiV1MeNotificationsById",
       "method": "patch",
       "path": "/api/v1/me/notifications/{id}",
@@ -2346,6 +2398,15 @@
       "canonicalHook": "usePostApiV1DevicesByIdHouseholdActionsV2"
     },
     {
+      "id": "postApiV1DevicesByIdImagesByImageIdUrl",
+      "method": "post",
+      "path": "/api/v1/devices/{id}/images/{imageId}/url",
+      "required": true,
+      "representation": "application/json",
+      "hook": "usePostApiV1DevicesByIdImagesByImageIdUrl",
+      "canonicalHook": "usePostApiV1DevicesByIdImagesByImageIdUrlV2"
+    },
+    {
       "id": "postApiV1DevicesByIdLogRequestsByRequestIdResult",
       "method": "post",
       "path": "/api/v1/devices/{id}/log-requests/{requestId}/result",
@@ -2623,6 +2684,24 @@
       "representation": "application/json",
       "hook": "usePostApiV1MeHouseholds",
       "canonicalHook": "usePostApiV1MeHouseholdsV2"
+    },
+    {
+      "id": "postApiV1MeImages",
+      "method": "post",
+      "path": "/api/v1/me/images",
+      "required": true,
+      "representation": "application/json",
+      "hook": "usePostApiV1MeImages",
+      "canonicalHook": "usePostApiV1MeImagesV2"
+    },
+    {
+      "id": "postApiV1MeImagesByIdUrl",
+      "method": "post",
+      "path": "/api/v1/me/images/{id}/url",
+      "required": true,
+      "representation": "application/json",
+      "hook": "usePostApiV1MeImagesByIdUrl",
+      "canonicalHook": "usePostApiV1MeImagesByIdUrlV2"
     },
     {
       "id": "postApiV1MeIntegrationsHomeassistantServices",

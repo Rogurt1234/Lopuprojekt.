@@ -1,4 +1,25 @@
-# Hommik backend v34
+# Hommik backend v35
+
+Image API35: `/img` serves resized WebP/AVIF; `/img/info` returns output dimensions,
+bytes, attribution URL and blurhash. Public fetches use pinned public DNS on every
+redirect, bounded retries and a six-hour real/mock-separated cache (seven-day stale
+limit). Supported SVG geometry is rebuilt before rasterization; local references
+are expanded within node/depth/byte bounds. External references/active content are
+rejected. Private `/me/images` uploads use JSON base64 and normalize to encrypted
+WebP in ImageAsset. Preserve the integration keyring with DB backups. Image uploads
+are authenticated and rate-limited before their exceptional bounded body parser;
+all other JSON requests retain64KiB. Configure the five IMAGE\_\* variables in
+`.env.example`. `IMAGE_UPLOADS_ENABLED=false` blocks new uploads while preserving
+authorized reads, deletion and export. Default quota is100MiB/500 normalized assets.
+
+Private URLs expire in at most five real minutes and recheck the owner session or
+shared display's current generation before and after rendering. Unsharing, updates,
+deletion, logout and ownership changes invalidate links. The Pi7.2.11 proxy keeps
+these images online only. `images.storage`/`images.display` and capacity limits are
+published by `/capabilities`; the complete photo scene remains unimplemented.
+See [image contract](../CONTRACT.md), [generated curls](API_EXAMPLES.md) and
+[frontend work](../FRONTEND-TODO.md). Portable export schema20 contains58 record
+groups including the owner's normalized image bytes and metadata.
 
 GET /api/v1/i18n/:lang serves the complete server interface catalogue in
 et/en/ru/lv/lt/fi, including settings/activity/search copy. Path language is

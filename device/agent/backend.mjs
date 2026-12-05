@@ -145,6 +145,94 @@ export class Backend extends EventEmitter {
       };
     }
   }
+  async imageBytes(route, accept = "image/webp") {
+    const target = new URL(route, this.config.backendUrl);
+    const error = (status, code, message) => ({
+      status,
+      body: { error: { code, message } },
+    });
+    if (
+      target.origin !== new URL(this.config.backendUrl).origin ||
+      target.pathname !== "/api/v1/img" ||
+      !this.state.value.paired
+    )
+      return error(403, "DEVICE_SCOPE_FORBIDDEN", "Pair this display first.");
+    const captured = {
+      id: this.state.value.deviceId,
+      token: this.state.value.deviceToken,
+      generation: this.state.value.generation,
+    };
+    const changed = () =>
+      !this.state.value.paired ||
+      captured.id !== this.state.value.deviceId ||
+      captured.token !== this.state.value.deviceToken ||
+      captured.generation !== this.state.value.generation;
+    try {
+      const response = await this.fetch(target, {
+        signal: AbortSignal.timeout(8000),
+        redirect: "error",
+        headers: {
+          Accept:
+            typeof accept === "string" ? accept.slice(0, 200) : "image/webp",
+          Authorization: "Bearer " + captured.token,
+        },
+      });
+      if (changed()) {
+        await response.body?.cancel();
+        return error(409, "OWNERSHIP_CHANGED", "Display ownership changed.");
+      }
+      if (!response.ok) {
+        const body = await responseJson(response, 65536);
+        return changed()
+          ? error(409, "OWNERSHIP_CHANGED", "Display ownership changed.")
+          : { status: response.status, body };
+      }
+      const contentType = response.headers.get("content-type")?.split(";")[0];
+      if (
+        !["image/webp", "image/avif"].includes(contentType) ||
+        Number(response.headers.get("content-length")) > 2097152
+      ) {
+        await response.body?.cancel();
+        throw new Error("Invalid image");
+      }
+      const reader = response.body?.getReader(),
+        parts = [];
+      let total = 0;
+      if (!reader) throw new Error("Empty image");
+      try {
+        for (;;) {
+          const part = await reader.read();
+          if (part.done) break;
+          total += part.value.byteLength;
+          if (total > 2097152) throw new Error("Image too large");
+          parts.push(part.value);
+        }
+      } finally {
+        await reader.cancel().catch(() => undefined);
+      }
+      if (changed())
+        return error(409, "OWNERSHIP_CHANGED", "Display ownership changed.");
+      const bytes = Buffer.concat(parts);
+      if (
+        contentType === "image/webp"
+          ? bytes.subarray(0, 4).toString() !== "RIFF" ||
+            bytes.subarray(8, 12).toString() !== "WEBP"
+          : bytes.subarray(4, 8).toString() !== "ftyp" ||
+            !bytes.subarray(8, 32).toString().includes("avif")
+      )
+        throw new Error("Invalid image bytes");
+      return {
+        status: 200,
+        bytes,
+        contentType,
+        stale: response.headers.get("x-hommik-stale") === "true",
+      };
+    } catch {
+      return changed()
+        ? error(409, "OWNERSHIP_CHANGED", "Display ownership changed.")
+        : error(503, "UPSTREAM_UNAVAILABLE", "Image unavailable.");
+    }
+  }
   async refreshFeed() {
     if (this.feedRefresh) return this.feedRefresh;
     if (!this.state.value.paired || !this.state.value.deviceId) return;
@@ -174,6 +262,8 @@ export class Backend extends EventEmitter {
       capabilityRequest = target.pathname === "/api/v1/capabilities",
       scoped =
         capabilityRequest ||
+        target.pathname === "/api/v1/img/info" ||
+        /^\/api\/v1\/devices\/[^/]+\/images(?:\/|$)/.test(target.pathname) ||
         accept.toLowerCase().includes(canonicalMedia) ||
         contentType === canonicalMedia;
     if (
@@ -199,7 +289,7 @@ export class Backend extends EventEmitter {
     const epoch = this.cache.epoch,
       requestGeneration =
         method === "POST" &&
-        /^\/api\/v1\/devices\/[^/]+\/(?:feedback|translations|narration|coverage|story-summary|analytics\/events|experiments\/[^/]+\/events|releases\/[^/]+\/seen)(?:\?|$)/.test(
+        /^\/api\/v1\/devices\/[^/]+\/(?:images\/[^/]+\/url|feedback|translations|narration|coverage|story-summary|analytics\/events|experiments\/[^/]+\/events|releases\/[^/]+\/seen)(?:\?|$)/.test(
           route,
         )
           ? this.state.value.generation

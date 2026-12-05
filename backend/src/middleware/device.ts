@@ -42,7 +42,7 @@ export const authenticateDevice: RequestHandler = async (req, res, next) => {
     (req.method === 'GET' && req.path === '/capabilities') ||
     req.path.startsWith(`/devices/${row.id}/`) ||
     (req.method === 'GET' &&
-      /^\/(weather|electricity(?:\/window)?|markets|currency|nameday|calendar\/today|layers(?:\/[a-z-]+)?|presets|media\/[^/]+\.webp|narration\/audio\/[a-f0-9]{64})$/.test(
+      /^\/(img(?:\/info)?|weather|electricity(?:\/window)?|markets|currency|nameday|calendar\/today|layers(?:\/[a-z-]+)?|presets|media\/[^/]+\.webp|narration\/audio\/[a-f0-9]{64})$/.test(
         req.path,
       ));
   if (!allowed)

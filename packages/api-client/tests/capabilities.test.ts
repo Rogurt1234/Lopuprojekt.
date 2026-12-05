@@ -14,7 +14,7 @@ it('reads capability scopes and localized reasons through both representations',
   );
   const client = createHommikClient({ baseUrl: 'https://hommik.example', fetch: fetcher });
   const native = await getApiV1Capabilities(client);
-  expect(native.items).toHaveLength(67);
+  expect(native.items).toHaveLength(69);
   const canonical = await getApiV1CapabilitiesV2(client, {
     params: { query: { region: 'EE', deviceId: 'own-device', pageSize: 10 } },
   });

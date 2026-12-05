@@ -15,6 +15,8 @@ import { capabilityPage } from '../services/capability-page.js';
 import { flagCatalog } from '../services/admin/flag-catalog.js';
 import { effectiveFeatures } from '../services/flags/index.js';
 import { licensedMarketMode, marketEntitlementError } from '../services/market-policy.js';
+import { integrationEncryptionAvailable } from '../services/integration-crypto.js';
+import { imageInputTypes, imageRequestLimit } from '../api/image-types.js';
 
 export const capabilityRouter = Router({ caseSensitive: true });
 capabilityRouter.get('/capabilities', async (req, res) => {
@@ -34,7 +36,16 @@ capabilityRouter.get('/capabilities', async (req, res) => {
   const scope = context.kind === 'anonymous' ? 'ip' : context.kind;
   const limits: CapabilityLimits = {
     maxDevices: { state: 'unlimited', value: null, unit: 'devices' },
-    photoStorage: { state: 'unavailable', value: 0, unit: 'bytes' },
+    photoStorage:
+      integrationEncryptionAvailable() && config.IMAGE_UPLOADS_ENABLED && context.kind === 'user'
+        ? { state: 'limited', value: config.IMAGE_STORAGE_BYTES, unit: 'bytes' }
+        : { state: 'unavailable', value: 0, unit: 'bytes' },
+    imageUpload: {
+      maxDecodedBytes: config.IMAGE_MAX_UPLOAD_BYTES,
+      maxRequestBytes: imageRequestLimit(config.IMAGE_MAX_UPLOAD_BYTES),
+      maxImages: config.IMAGE_MAX_ASSETS,
+      contentTypes: [...imageInputTypes],
+    },
     apiRate: {
       maxRequests: scope === 'ip' ? config.API_RATE_LIMIT : config.USER_RATE_LIMIT,
       windowSeconds: 900,
@@ -51,6 +62,14 @@ capabilityRouter.get('/capabilities', async (req, res) => {
         return value === undefined || value === '' || value === false;
       }),
     ]),
+  );
+  missingConfiguration.set('images.storage', [
+    ...(!integrationEncryptionAvailable() ? ['INTEGRATIONS_KEY'] : []),
+    ...(!config.IMAGE_UPLOADS_ENABLED ? ['IMAGE_UPLOADS_ENABLED'] : []),
+  ]);
+  missingConfiguration.set(
+    'images.display',
+    !integrationEncryptionAvailable() ? ['INTEGRATIONS_KEY'] : [],
   );
   const items = capabilityInventory({
     flags: effective.flags,

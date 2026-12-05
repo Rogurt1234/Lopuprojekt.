@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { flagDecisionSchema } from './feature-types.js';
 import { resourceId } from './admin-types.js';
 import { uiTextSchema } from '../lib/ui-locale.js';
+import { imageStorageCapacitySchema, imageUploadLimitsSchema } from './image-types.js';
 
 const text = z.string().min(1),
   instant = z.iso.datetime({ offset: true });
@@ -89,9 +90,8 @@ export const capabilityLimitsSchema = z
     maxDevices: z
       .object({ state: z.literal('unlimited'), value: z.null(), unit: z.literal('devices') })
       .strict(),
-    photoStorage: z
-      .object({ state: z.literal('unavailable'), value: z.literal(0), unit: z.literal('bytes') })
-      .strict(),
+    photoStorage: imageStorageCapacitySchema,
+    imageUpload: imageUploadLimitsSchema,
     apiRate: rate(900),
     writeRate: rate(60),
     requestBodyBytes: z.literal(65536),

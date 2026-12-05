@@ -307,6 +307,36 @@
         "auth": "admin"
       },
       "implemented": true
+    },
+    {
+      "id": "images.storage",
+      "name": {
+        "et": "Piltide talletamine",
+        "en": "Image storage",
+        "ru": "Хранение изображений",
+        "lv": "Attēlu glabāšana",
+        "lt": "Vaizdų saugojimas",
+        "fi": "Kuvien tallennus"
+      },
+      "requires": {
+        "auth": "user"
+      },
+      "implemented": true
+    },
+    {
+      "id": "images.display",
+      "name": {
+        "et": "Piltide jagamine ekraaniga",
+        "en": "Display image sharing",
+        "ru": "Общий доступ к изображениям для экрана",
+        "lv": "Attēlu koplietošana ekrānam",
+        "lt": "Vaizdų bendrinimas ekranui",
+        "fi": "Kuvien jakaminen näytölle"
+      },
+      "requires": {
+        "auth": "paired-device"
+      },
+      "implemented": true
     }
   ],
   "reasons": {

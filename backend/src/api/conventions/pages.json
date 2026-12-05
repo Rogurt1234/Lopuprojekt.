@@ -22,6 +22,8 @@
     "GET /admin/dead-letters": "items",
     "GET /admin/devices": "devices",
     "GET /news": "items",
-    "GET /me/activity": "items"
+    "GET /me/activity": "items",
+    "GET /me/images": "items",
+    "GET /devices/:id/images": "items"
   }
 }

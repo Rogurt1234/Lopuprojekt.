@@ -1,0 +1,21 @@
+
+> client:check
+> npm run generate:check --workspace @hommik/api-client && npm run typecheck --workspace @hommik/api-client
+
+
+> @hommik/api-client@27.0.0 generate:check
+> node scripts/generate.mjs --check
+
+{"operations":336,"hooks":336,"streams":1,"schemaSha256":"af28066f9b9d6e50be9a24d03ac6b04114634bd77bf97ad3760007d24c38930b","check":true}
+
+> @hommik/api-client@27.0.0 typecheck
+> tsc --noEmit
+
+tests/capabilities.types.ts(22,19): error TS2344: Type '0' does not satisfy the constraint '"Expected: literal number: 0, Actual: number"'.
+npm error Lifecycle script `typecheck` failed with error:
+npm error code 2
+npm error path C:\Users\radev\OneDrive\vsc projects\project\packages\api-client
+npm error workspace @hommik/api-client@27.0.0
+npm error location C:\Users\radev\OneDrive\vsc projects\project\packages\api-client
+npm error command failed
+npm error command C:\WINDOWS\system32\cmd.exe /d /s /c tsc --noEmit

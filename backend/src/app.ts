@@ -5,7 +5,9 @@ import cors from 'cors';
 import helmet from 'helmet';
 import cookieParser from 'cookie-parser';
 import { config } from './config.js';
-import { authenticate, protectOrigin } from './middleware/auth.js';
+import { authenticate, protectOrigin, requireUser } from './middleware/auth.js';
+import { imagesRouter } from './routes/images.js';
+import { imageRequestLimit } from './api/image-types.js';
 import { errorHandler } from './lib/errors.js';
 import { dataRouter } from './routes/data.js';
 import { authRouter } from './routes/auth.js';
@@ -149,7 +151,13 @@ export function createApp() {
     cors({
       origin: [new URL(config.VITE_ORIGIN).origin, new URL(config.PUBLIC_APP_URL).origin],
       credentials: true,
-      exposedHeaders: ['X-Request-ID', 'X-Hommik-Now', 'X-Hommik-Scenario'],
+      exposedHeaders: [
+        'X-Request-ID',
+        'X-Hommik-Now',
+        'X-Hommik-Scenario',
+        'X-Hommik-Updated-At',
+        'X-Hommik-Stale',
+      ],
     }),
   );
   app.use('/api/v1', developmentClock, developmentScenarios);
@@ -188,7 +196,12 @@ export function createApp() {
         },
       }),
     );
-  app.use(express.json({ limit: '64kb', type: ['application/json', CANONICAL_JSON] }));
+  const ordinaryJson = express.json({ limit: '64kb', type: ['application/json', CANONICAL_JSON] });
+  app.use((req, res, next) =>
+    req.method === 'POST' && /^\/api\/v1\/me\/images\/?$/.test(req.path)
+      ? next()
+      : ordinaryJson(req, res, next),
+  );
   app.use(
     '/api/v1/email/unsubscribe',
     express.urlencoded({ extended: false, limit: '4kb', parameterLimit: 2 }),
@@ -242,6 +255,25 @@ export function createApp() {
     },
   );
   app.use('/api/v1/admin', requireAdmin, adminAudit);
+  const imageUploadParser = express.Router();
+  imageUploadParser.use(
+    requireUser,
+    rateLimit({
+      windowMs: 60000,
+      limit: 20,
+      keyGenerator: (req) => 'image:' + req.user!.id,
+      standardHeaders: 'draft-8',
+      legacyHeaders: false,
+      message: { error: { code: 'RATE_LIMITED', message: 'Too many image uploads.' } },
+    }),
+    express.json({
+      limit: imageRequestLimit(config.IMAGE_MAX_UPLOAD_BYTES),
+      type: ['application/json', CANONICAL_JSON],
+    }),
+  );
+  app.use('/api/v1/me/images', (req, res, next) =>
+    req.method === 'POST' && req.path === '/' ? imageUploadParser(req, res, next) : next(),
+  );
   app.use(
     '/api/v1',
     rateLimit({
@@ -278,6 +310,7 @@ export function createApp() {
     featureGates,
   );
   app.use('/api/v1', adminRouter);
+  app.use('/api/v1', imagesRouter);
   app.use('/api/v1', feedbackRouter);
   app.use('/api/v1', analyticsRouter);
   app.use('/api/v1', emailRouter);

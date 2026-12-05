@@ -1,0 +1,109 @@
+{
+  "checkedAt": "2026-12-05T02:39:10.602Z",
+  "rows": [
+    {
+      "port": 3001,
+      "country": "ee",
+      "format": "webp",
+      "status": 200,
+      "bytes": 296,
+      "width": 128,
+      "height": 81,
+      "stale": false,
+      "source": "derived",
+      "sourceUrl": "https://flagcdn.com/ee.svg",
+      "blurhash": "L;Hotiofa|of03WCj[WC.Aj]fQj]"
+    },
+    {
+      "port": 3001,
+      "country": "ee",
+      "format": "avif",
+      "status": 200,
+      "bytes": 676,
+      "width": 128,
+      "height": 81,
+      "stale": false,
+      "source": "derived",
+      "sourceUrl": "https://flagcdn.com/ee.svg",
+      "blurhash": "L:Hf9;ofa|of03WCj[WC.Aj]fQj]"
+    },
+    {
+      "port": 3001,
+      "country": "us",
+      "format": "webp",
+      "status": 200,
+      "bytes": 1642,
+      "width": 128,
+      "height": 67,
+      "stale": false,
+      "source": "derived",
+      "sourceUrl": "https://flagcdn.com/us.svg",
+      "blurhash": "LBMrfe0L0z}[100e5R$*8wR*a}jF"
+    },
+    {
+      "port": 3001,
+      "country": "us",
+      "format": "avif",
+      "status": 200,
+      "bytes": 1340,
+      "width": 128,
+      "height": 67,
+      "stale": false,
+      "source": "derived",
+      "sourceUrl": "https://flagcdn.com/us.svg",
+      "blurhash": "LAMPCD020f}[0,0L5Q$*4TWBa}ae"
+    },
+    {
+      "port": 3102,
+      "country": "ee",
+      "format": "webp",
+      "status": 200,
+      "bytes": 840,
+      "width": 128,
+      "height": 96,
+      "stale": false,
+      "source": "mock",
+      "sourceUrl": "https://flagcdn.com/ee.svg",
+      "blurhash": "LdI~Y-oz-=xFRQRkozxZ_NoJRif,"
+    },
+    {
+      "port": 3102,
+      "country": "ee",
+      "format": "avif",
+      "status": 200,
+      "bytes": 1046,
+      "width": 128,
+      "height": 96,
+      "stale": false,
+      "source": "mock",
+      "sourceUrl": "https://flagcdn.com/ee.svg",
+      "blurhash": "LdI=[Jo#-=xFRQRkozxZ_NoLRif,"
+    },
+    {
+      "port": 3102,
+      "country": "us",
+      "format": "webp",
+      "status": 200,
+      "bytes": 840,
+      "width": 128,
+      "height": 96,
+      "stale": false,
+      "source": "mock",
+      "sourceUrl": "https://flagcdn.com/us.svg",
+      "blurhash": "LdI~Y-oz-=xFRQRkozxZ_NoJRif,"
+    },
+    {
+      "port": 3102,
+      "country": "us",
+      "format": "avif",
+      "status": 200,
+      "bytes": 1046,
+      "width": 128,
+      "height": 96,
+      "stale": false,
+      "source": "mock",
+      "sourceUrl": "https://flagcdn.com/us.svg",
+      "blurhash": "LdI=[Jo#-=xFRQRkozxZ_NoLRif,"
+    }
+  ]
+}

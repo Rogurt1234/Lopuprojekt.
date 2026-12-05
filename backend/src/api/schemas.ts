@@ -14,6 +14,7 @@ import { capabilityEndpoints } from './capability-endpoints.js';
 import { settingsCatalogueSchema, settingsCatalogueQuerySchema } from './settings-schema-types.js';
 import { activityPageSchema, activityQuerySchema } from './activity-types.js';
 import { i18nBundleSchema, i18nParamsSchema } from './i18n-types.js';
+import { imageEndpoints } from './image-endpoints.js';
 import {
   unifiedSearchSchema,
   searchSourceSchema,
@@ -292,13 +293,16 @@ export type Endpoint = {
   binary?:
     | 'audio/wav'
     | 'image/png'
+    | 'image/webp'
     | 'application/vnd.pmtiles'
     | 'application/vnd.mapbox-vector-tile';
+  binaryAlternatives?: string[];
 };
 const empty = object({}),
   limit = z.coerce.number().int().min(1).max(100).optional(),
   day = z.enum(['today', 'tomorrow']).optional();
 export const endpoints: Endpoint[] = [
+  ...imageEndpoints,
   { method: 'get', path: '/demo/catalog', auth: true, response: demoCatalogueSchema },
   ...capabilityEndpoints,
   {

@@ -1,5 +1,7 @@
 # Autonomous night run
 
+Image API35 is implemented and qualified after contract/fixtures and d61a5af storage preparation. SQLite473/14 and PostgreSQL473/14, SDK63/15, full agent84 plus67 static files, eight actual EE/US WebP/AVIF real/demo probes, build/types/drift/format pass. Frozen real audit403/403 across336 JSON/binary operations plus SSE passes after fixing the audit's dynamic i18n schema lookup; first402/403 retained. Features: bounded safe renderer/cache, encrypted owner quotas, session/generation/share-revoked URLs, online-only Pi7.2.11 proxy, capabilities, export20/58 groups. Report backend/FRONTEND_IMAGES.md. Next contract36/fixtures for frontend error reporting, then remaining full final matrix/suites and Phase4 rehearsal/ordered TODO/handoff. No UI source edited; owner frontend/vite.config.ts preserved.
+
 Image storage preparation: ImageAsset migrations are applied to real and demo databases after verified, protected SQLite backups; both generated clients are ready without switching the running SQLite client. Encryption/key rotation/account cascade/config bounds and the committed image fixtures pass14/2 files on SQLite and14/2 on PostgreSQL. Image routes remain inactive/API34. Next implement bounded rendering, private access/quotas and the nine Contract35 operations, then client-errors and final Phase4 gates. Owner frontend remains untouched.
 
 ## Active task — frontend readiness

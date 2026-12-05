@@ -26,6 +26,7 @@ export async function assertDatabaseMode() {
     observation,
     classifierModel,
     classifierEvaluation,
+    image,
   ] = await Promise.all([
     db.apiCache.findUnique({ where: { key: 'system:fixtures' } }),
     db.article.findFirst({
@@ -55,6 +56,7 @@ export async function assertDatabaseMode() {
       where: { OR: [{ origin: 'fixture' }, { id: { startsWith: 'fixture-' } }] },
       select: { id: true },
     }),
+    db.imageAsset.findFirst({ where: { origin: 'fixture' }, select: { id: true } }),
   ]);
   if (
     marker ||
@@ -72,7 +74,8 @@ export async function assertDatabaseMode() {
     forecast ||
     observation ||
     classifierModel ||
-    classifierEvaluation
+    classifierEvaluation ||
+    image
   )
     throw new Error('Refusing fixture-backed data in a real server. Use a clean live database.');
 }

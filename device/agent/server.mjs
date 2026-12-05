@@ -199,6 +199,12 @@ export async function createAgent(
         const pathIn = route.slice("/api/v1".length),
           permitted =
             (pathIn === "/capabilities" && req.method === "GET") ||
+            (pathIn === "/img/info" && req.method === "GET") ||
+            (pathIn === "/img" && req.method === "GET") ||
+            (pathIn === "/devices/" + id + "/images" && req.method === "GET") ||
+            (pathIn.startsWith("/devices/" + id + "/images/") &&
+              /^\/devices\/[^/]+\/images\/[A-Za-z0-9_-]+\/url$/.test(pathIn) &&
+              req.method === "POST") ||
             (pathIn === "/devices/pairing-code" && req.method === "POST") ||
             (pathIn === "/devices/" + id + "/translations" &&
               req.method === "POST") ||
@@ -274,6 +280,20 @@ export async function createAgent(
           });
           return res.end(audio.bytes);
         }
+        if (pathIn === "/img" && req.method === "GET") {
+          const image = await backend.imageBytes(
+            route + url.search,
+            req.headers.accept,
+          );
+          if (!image.bytes) return json(res, image.status, image.body);
+          res.writeHead(200, {
+            "Content-Type": image.contentType,
+            "Content-Length": image.bytes.length,
+            "Cache-Control": "private, no-store",
+            ...(image.stale ? { "X-Hommik-Stale": "true" } : {}),
+          });
+          return res.end(image.bytes);
+        }
         const image = /^\/media\/([a-f0-9]{64})\.webp$/.exec(pathIn);
         if (image) {
           let buffer = await backend.cache.image(image[1]);
@@ -307,6 +327,7 @@ export async function createAgent(
             pathIn.endsWith("/narration") ||
             pathIn.endsWith("/coverage") ||
             pathIn.endsWith("/story-summary") ||
+            /\/images\/[^/]+\/url$/.test(pathIn) ||
             pathIn.endsWith("/analytics/events") ||
             /\/experiments\/[^/]+\/events$/.test(pathIn))
         ) {

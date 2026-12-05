@@ -1,0 +1,8 @@
+
+> hommik-backend@35.0.0 build
+> npm run db:generate && tsc -p tsconfig.build.json
+
+
+> hommik-backend@35.0.0 db:generate
+> node scripts/database.mjs generate
+

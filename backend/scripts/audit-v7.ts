@@ -6,6 +6,7 @@ import { db } from '../src/db/client.js';
 import { config } from '../src/config.js';
 import { errorResponseSchema } from '../src/api/schemas.js';
 import { secretToken, tokenHash } from '../src/services/account-security.js';
+import { auditImages } from './audit-images.js';
 type Call = (
   method: string,
   path: string,
@@ -133,6 +134,7 @@ export async function auditV7({
         await invoke('POST', '/devices/pairing-code', '/devices/pairing-code', {}, 200, headers),
       );
     await invoke('POST', '/devices/pair', '/devices/pair', { code: pairing.code });
+    await auditImages({ call, responseFor, deviceId: id, headers });
     await invoke('GET', `/devices/${id}/status`, '/devices/:id/status', undefined, 200, headers);
     await invoke('GET', '/me/devices');
     await invoke('PATCH', '/me/devices/' + id, '/me/devices/:id', {

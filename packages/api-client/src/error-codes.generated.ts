@@ -645,6 +645,26 @@ export const httpErrors = {
     meaning: 'This request ID belongs to another event.',
     recovery: 'refresh',
   },
+  IMAGE_INVALID: {
+    httpStatuses: [400],
+    meaning: 'The image format, dimensions, bytes or SVG content are unsafe or unsupported.',
+    recovery: 'correct',
+  },
+  IMAGE_LINK_INVALID: {
+    httpStatuses: [403],
+    meaning: 'The private image link expired, changed, or lost its current session/display access.',
+    recovery: 'refresh',
+  },
+  IMAGE_NOT_SHARED: {
+    httpStatuses: [403],
+    meaning: 'The owner has not shared this image with displays.',
+    recovery: 'permissions',
+  },
+  IMAGE_STORAGE_LIMIT: {
+    httpStatuses: [409],
+    meaning: 'The normalized image exceeds the owner storage or asset count quota.',
+    recovery: 'correct',
+  },
   INSTRUMENT_NOT_FOUND: {
     httpStatuses: [404],
     meaning: 'Unknown instrument.',

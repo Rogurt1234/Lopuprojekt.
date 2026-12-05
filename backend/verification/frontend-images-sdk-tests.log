@@ -1,0 +1,65 @@
+
+> @hommik/api-client@27.0.0 test
+> vitest run
+
+
+ RUN  v4.1.12 C:/Users/radev/OneDrive/vsc projects/project/packages/api-client
+
+ ❯ tests/capabilities.test.ts (1 test | 1 failed) 71ms
+   × reads capability scopes and localized reasons through both representations 68ms
+ ❯ tests/error-catalog.test.ts (2 tests | 1 failed) 270ms
+   × matches the complete published catalogue without manual error DTOs 266ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/capabilities.test.ts > reads capability scopes and localized reasons through both representations
+AssertionError: expected [ { …(7) }, …(68) ] to have a length of 67 but got 69
+
+- Expected
++ Received
+
+- 67
++ 69
+
+ ❯ tests/capabilities.test.ts:17:24
+     15|   const client = createHommikClient({ baseUrl: 'https://hommik.example…
+     16|   const native = await getApiV1Capabilities(client);
+     17|   expect(native.items).toHaveLength(67);
+       |                        ^
+     18|   const canonical = await getApiV1CapabilitiesV2(client, {
+     19|     params: { query: { region: 'EE', deviceId: 'own-device', pageSize:…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/error-catalog.test.ts > matches the complete published catalogue without manual error DTOs
+AssertionError: expected [ 'ACCOUNT_DISABLED', …(245) ] to have a length of 242 but got 246
+
+- Expected
++ Received
+
+- 242
++ 246
+
+ ❯ tests/error-catalog.test.ts:11:35
+      9|   ) as { 'x-hommik-errors': unknown };
+     10|   expect(httpErrors).toEqual(document['x-hommik-errors']);
+     11|   expect(Object.keys(httpErrors)).toHaveLength(242);
+       |                                   ^
+     12|   expect(isServerErrorCode('MARKET_KEY_REQUIRED')).toBe(true);
+     13|   expect(isServerErrorCode('USD')).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 13 passed (15)
+      Tests  2 failed | 61 passed (63)
+   Start at  04:36:35
+   Duration  2.04s (transform 4.19s, setup 0ms, import 8.04s, tests 2.09s, environment 4ms)
+
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path C:\Users\radev\OneDrive\vsc projects\project\packages\api-client
+npm error workspace @hommik/api-client@27.0.0
+npm error location C:\Users\radev\OneDrive\vsc projects\project\packages\api-client
+npm error command failed
+npm error command C:\WINDOWS\system32\cmd.exe /d /s /c vitest run

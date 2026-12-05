@@ -217,6 +217,7 @@ async function call(
   const endpoint = endpoints.find(
     (row) => developmentPolicy(row.method, row.path)?.operation === policy?.operation,
   );
+  schema ??= endpoint?.response;
   const scenarioCompanions = Boolean(
     method === 'GET' && endpoint?.response && !endpoint.binary && !endpoint.stream,
   );
@@ -270,6 +271,12 @@ async function call(
     } else if (response.headers.get('content-type')?.includes('image/png')) {
       const bytes = Buffer.from(await response.arrayBuffer());
       valid = bytes.subarray(0, 8).equals(Buffer.from('89504e470d0a1a0a', 'hex'));
+      payload = null;
+    } else if (response.headers.get('content-type')?.includes('image/avif')) {
+      const bytes = Buffer.from(await response.arrayBuffer());
+      valid =
+        bytes.subarray(4, 8).toString() === 'ftyp' &&
+        bytes.subarray(8, 32).toString().includes('avif');
       payload = null;
     } else if (response.headers.get('content-type')?.includes('image/webp')) {
       const bytes = Buffer.from(await response.arrayBuffer());

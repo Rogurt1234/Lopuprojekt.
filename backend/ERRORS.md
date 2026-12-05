@@ -146,6 +146,10 @@ SDK-only transport/handler codes and operational log markers are separate from H
 | `HOUSEHOLD_OWNER_REQUIRED`         | 403         | Only the shared-space owner can do this.                                                                         | permissions  |
 | `HOUSEHOLD_TRANSFER_REQUIRED`      | 409         | Transfer or delete shared spaces with other members before deleting this account.                                | refresh      |
 | `IDEMPOTENCY_CONFLICT`             | 409         | This request ID belongs to another event.                                                                        | refresh      |
+| `IMAGE_INVALID`                    | 400         | The image format, dimensions, bytes or SVG content are unsafe or unsupported.                                    | correct      |
+| `IMAGE_LINK_INVALID`               | 403         | The private image link expired, changed, or lost its current session/display access.                             | refresh      |
+| `IMAGE_NOT_SHARED`                 | 403         | The owner has not shared this image with displays.                                                               | permissions  |
+| `IMAGE_STORAGE_LIMIT`              | 409         | The normalized image exceeds the owner storage or asset count quota.                                             | correct      |
 | `INSTRUMENT_NOT_FOUND`             | 404         | Unknown instrument.                                                                                              | refresh      |
 | `INTEGRATION_SECRET_UNAVAILABLE`   | 503         | The integration credential could not be decrypted.                                                               | wait         |
 | `INTERNAL_ERROR`                   | 500         | An unexpected internal failure prevented completion.                                                             | report       |

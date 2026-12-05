@@ -27,6 +27,9 @@ import { pushCategoriesSchema } from '../api/push-types.js';
 import { pushSubscriptionDto } from './push/subscriptions.js';
 import { pushDeliveryDto } from './push/dto.js';
 import { releaseOrigin } from './releases.js';
+import { config } from '../config.js';
+import { openIntegrationBytes } from './integration-crypto.js';
+import { serializeImage } from './image-assets.js';
 
 const record = (kind: ExportKind, items: unknown[]) => ({ kind, items });
 async function digestRecord(row: Digest, timezone: string) {
@@ -331,10 +334,24 @@ export async function additionalAccountData(userId: string) {
       })
       .then((rows) => record('pushDeliveries', rows.map(pushDeliveryDto))),
     exportReleaseAcknowledgements(userId),
+    db.imageAsset
+      .findMany({ where: { ownerId: userId, origin: config.MOCK_MODE ? 'fixture' : 'real' } })
+      .then((rows) =>
+        record(
+          'imageAssets',
+          rows.map((row) => ({
+            ...serializeImage(row),
+            contentBase64: openIntegrationBytes(
+              row.encryptedBytes,
+              `image:${userId}:${row.id}`,
+            ).toString('base64'),
+          })),
+        ),
+      ),
   ]);
   return additionalExportSchema.parse(
     JSON.parse(
-      JSON.stringify({ schemaVersion: 19, records, excluded: exportExclusions }),
+      JSON.stringify({ schemaVersion: 20, records, excluded: exportExclusions }),
     ) as Prisma.JsonValue,
   );
 }

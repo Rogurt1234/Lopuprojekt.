@@ -546,6 +546,31 @@ export function useDeleteApiV1MeHistory(
   });
 }
 
+export function useDeleteApiV1MeImagesById(
+  options?: Omit<
+    UseMutationOptions<
+      api.DeleteApiV1MeImagesByIdResponse,
+      HommikApiError,
+      api.DeleteApiV1MeImagesByIdRequest
+    >,
+    'mutationFn' | 'mutationKey'
+  >,
+) {
+  const client = useHommikClient(),
+    cache = useQueryClient();
+  return useMutation({
+    retry: false,
+    gcTime: 0,
+    ...options,
+    mutationKey: [client.id, client.getSnapshot(), 'deleteApiV1MeImagesById'],
+    mutationFn: (request) => api.deleteApiV1MeImagesById(client, request),
+    onSuccess: (...args) => {
+      void cache.invalidateQueries({ queryKey: [client.id] });
+      return options?.onSuccess?.(...args);
+    },
+  });
+}
+
 export function useDeleteApiV1MeIntegrationsHomeassistant(
   options?: Omit<
     UseMutationOptions<
@@ -5021,6 +5046,74 @@ export function useGetApiV1DevicesByIdHouseholdV2<
   });
 }
 
+export function useGetApiV1DevicesByIdImages<Selected = api.GetApiV1DevicesByIdImagesResponse>(
+  request: api.GetApiV1DevicesByIdImagesRequest | typeof skipToken,
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1DevicesByIdImagesResponse, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/devices/{id}/images'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey(
+      'getApiV1DevicesByIdImages',
+      request === skipToken ? 'disabled' : request,
+    ),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1DevicesByIdImages(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: {
+      hommik: true,
+      path: '/api/v1/devices/{id}/images',
+      operationId: 'getApiV1DevicesByIdImages',
+    },
+  });
+}
+
+export function useGetApiV1DevicesByIdImagesV2<Selected = api.GetApiV1DevicesByIdImagesV2Response>(
+  request: api.GetApiV1DevicesByIdImagesV2Request | typeof skipToken,
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1DevicesByIdImagesV2Response, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/devices/{id}/images'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey(
+      'getApiV1DevicesByIdImagesV2',
+      request === skipToken ? 'disabled' : request,
+    ),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1DevicesByIdImagesV2(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: {
+      hommik: true,
+      path: '/api/v1/devices/{id}/images',
+      operationId: 'getApiV1DevicesByIdImagesV2',
+    },
+  });
+}
+
 export function useGetApiV1DevicesByIdLogRequests<
   Selected = api.GetApiV1DevicesByIdLogRequestsResponse,
 >(
@@ -6608,6 +6701,84 @@ export function useGetApiV1I18nByLangV2<Selected = api.GetApiV1I18nByLangV2Respo
               signal: requestSignal(signal, request.signal),
             }),
     meta: { hommik: true, path: '/api/v1/i18n/{lang}', operationId: 'getApiV1I18nByLangV2' },
+  });
+}
+
+export function useGetApiV1Img<Selected = api.GetApiV1ImgResponse>(
+  request: api.GetApiV1ImgRequest | typeof skipToken = {},
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1ImgResponse, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/img'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey('getApiV1Img', request === skipToken ? 'disabled' : request),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1Img(client, { ...request, signal: requestSignal(signal, request.signal) }),
+    meta: { hommik: true, path: '/api/v1/img', operationId: 'getApiV1Img' },
+  });
+}
+
+export function useGetApiV1ImgInfo<Selected = api.GetApiV1ImgInfoResponse>(
+  request: api.GetApiV1ImgInfoRequest | typeof skipToken = {},
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1ImgInfoResponse, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/img/info'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey('getApiV1ImgInfo', request === skipToken ? 'disabled' : request),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1ImgInfo(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: { hommik: true, path: '/api/v1/img/info', operationId: 'getApiV1ImgInfo' },
+  });
+}
+
+export function useGetApiV1ImgInfoV2<Selected = api.GetApiV1ImgInfoV2Response>(
+  request: api.GetApiV1ImgInfoV2Request | typeof skipToken = {},
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1ImgInfoV2Response, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/img/info'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey('getApiV1ImgInfoV2', request === skipToken ? 'disabled' : request),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1ImgInfoV2(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: { hommik: true, path: '/api/v1/img/info', operationId: 'getApiV1ImgInfoV2' },
   });
 }
 
@@ -9114,6 +9285,60 @@ export function useGetApiV1MeHouseholdsV2<Selected = api.GetApiV1MeHouseholdsV2R
               signal: requestSignal(signal, request.signal),
             }),
     meta: { hommik: true, path: '/api/v1/me/households', operationId: 'getApiV1MeHouseholdsV2' },
+  });
+}
+
+export function useGetApiV1MeImages<Selected = api.GetApiV1MeImagesResponse>(
+  request: api.GetApiV1MeImagesRequest | typeof skipToken,
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1MeImagesResponse, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/me/images'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey('getApiV1MeImages', request === skipToken ? 'disabled' : request),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1MeImages(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: { hommik: true, path: '/api/v1/me/images', operationId: 'getApiV1MeImages' },
+  });
+}
+
+export function useGetApiV1MeImagesV2<Selected = api.GetApiV1MeImagesV2Response>(
+  request: api.GetApiV1MeImagesV2Request | typeof skipToken,
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1MeImagesV2Response, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/me/images'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey('getApiV1MeImagesV2', request === skipToken ? 'disabled' : request),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1MeImagesV2(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: { hommik: true, path: '/api/v1/me/images', operationId: 'getApiV1MeImagesV2' },
   });
 }
 
@@ -13167,6 +13392,56 @@ export function usePatchApiV1MeDevicesByIdV2(
   });
 }
 
+export function usePatchApiV1MeImagesById(
+  options?: Omit<
+    UseMutationOptions<
+      api.PatchApiV1MeImagesByIdResponse,
+      HommikApiError,
+      api.PatchApiV1MeImagesByIdRequest
+    >,
+    'mutationFn' | 'mutationKey'
+  >,
+) {
+  const client = useHommikClient(),
+    cache = useQueryClient();
+  return useMutation({
+    retry: false,
+    gcTime: 0,
+    ...options,
+    mutationKey: [client.id, client.getSnapshot(), 'patchApiV1MeImagesById'],
+    mutationFn: (request) => api.patchApiV1MeImagesById(client, request),
+    onSuccess: (...args) => {
+      void cache.invalidateQueries({ queryKey: [client.id] });
+      return options?.onSuccess?.(...args);
+    },
+  });
+}
+
+export function usePatchApiV1MeImagesByIdV2(
+  options?: Omit<
+    UseMutationOptions<
+      api.PatchApiV1MeImagesByIdV2Response,
+      HommikApiError,
+      api.PatchApiV1MeImagesByIdV2Request
+    >,
+    'mutationFn' | 'mutationKey'
+  >,
+) {
+  const client = useHommikClient(),
+    cache = useQueryClient();
+  return useMutation({
+    retry: false,
+    gcTime: 0,
+    ...options,
+    mutationKey: [client.id, client.getSnapshot(), 'patchApiV1MeImagesByIdV2'],
+    mutationFn: (request) => api.patchApiV1MeImagesByIdV2(client, request),
+    onSuccess: (...args) => {
+      void cache.invalidateQueries({ queryKey: [client.id] });
+      return options?.onSuccess?.(...args);
+    },
+  });
+}
+
 export function usePatchApiV1MeNotificationsById(
   options?: Omit<
     UseMutationOptions<
@@ -14864,6 +15139,56 @@ export function usePostApiV1DevicesByIdHouseholdActionsV2(
   });
 }
 
+export function usePostApiV1DevicesByIdImagesByImageIdUrl(
+  options?: Omit<
+    UseMutationOptions<
+      api.PostApiV1DevicesByIdImagesByImageIdUrlResponse,
+      HommikApiError,
+      api.PostApiV1DevicesByIdImagesByImageIdUrlRequest
+    >,
+    'mutationFn' | 'mutationKey'
+  >,
+) {
+  const client = useHommikClient(),
+    cache = useQueryClient();
+  return useMutation({
+    retry: false,
+    gcTime: 0,
+    ...options,
+    mutationKey: [client.id, client.getSnapshot(), 'postApiV1DevicesByIdImagesByImageIdUrl'],
+    mutationFn: (request) => api.postApiV1DevicesByIdImagesByImageIdUrl(client, request),
+    onSuccess: (...args) => {
+      void cache.invalidateQueries({ queryKey: [client.id] });
+      return options?.onSuccess?.(...args);
+    },
+  });
+}
+
+export function usePostApiV1DevicesByIdImagesByImageIdUrlV2(
+  options?: Omit<
+    UseMutationOptions<
+      api.PostApiV1DevicesByIdImagesByImageIdUrlV2Response,
+      HommikApiError,
+      api.PostApiV1DevicesByIdImagesByImageIdUrlV2Request
+    >,
+    'mutationFn' | 'mutationKey'
+  >,
+) {
+  const client = useHommikClient(),
+    cache = useQueryClient();
+  return useMutation({
+    retry: false,
+    gcTime: 0,
+    ...options,
+    mutationKey: [client.id, client.getSnapshot(), 'postApiV1DevicesByIdImagesByImageIdUrlV2'],
+    mutationFn: (request) => api.postApiV1DevicesByIdImagesByImageIdUrlV2(client, request),
+    onSuccess: (...args) => {
+      void cache.invalidateQueries({ queryKey: [client.id] });
+      return options?.onSuccess?.(...args);
+    },
+  });
+}
+
 export function usePostApiV1DevicesByIdLogRequestsByRequestIdResult(
   options?: Omit<
     UseMutationOptions<
@@ -16412,6 +16737,102 @@ export function usePostApiV1MeHouseholdsV2(
     ...options,
     mutationKey: [client.id, client.getSnapshot(), 'postApiV1MeHouseholdsV2'],
     mutationFn: (request) => api.postApiV1MeHouseholdsV2(client, request),
+    onSuccess: (...args) => {
+      void cache.invalidateQueries({ queryKey: [client.id] });
+      return options?.onSuccess?.(...args);
+    },
+  });
+}
+
+export function usePostApiV1MeImages(
+  options?: Omit<
+    UseMutationOptions<api.PostApiV1MeImagesResponse, HommikApiError, api.PostApiV1MeImagesRequest>,
+    'mutationFn' | 'mutationKey'
+  >,
+) {
+  const client = useHommikClient(),
+    cache = useQueryClient();
+  return useMutation({
+    retry: false,
+    gcTime: 0,
+    ...options,
+    mutationKey: [client.id, client.getSnapshot(), 'postApiV1MeImages'],
+    mutationFn: (request) => api.postApiV1MeImages(client, request),
+    onSuccess: (...args) => {
+      void cache.invalidateQueries({ queryKey: [client.id] });
+      return options?.onSuccess?.(...args);
+    },
+  });
+}
+
+export function usePostApiV1MeImagesV2(
+  options?: Omit<
+    UseMutationOptions<
+      api.PostApiV1MeImagesV2Response,
+      HommikApiError,
+      api.PostApiV1MeImagesV2Request
+    >,
+    'mutationFn' | 'mutationKey'
+  >,
+) {
+  const client = useHommikClient(),
+    cache = useQueryClient();
+  return useMutation({
+    retry: false,
+    gcTime: 0,
+    ...options,
+    mutationKey: [client.id, client.getSnapshot(), 'postApiV1MeImagesV2'],
+    mutationFn: (request) => api.postApiV1MeImagesV2(client, request),
+    onSuccess: (...args) => {
+      void cache.invalidateQueries({ queryKey: [client.id] });
+      return options?.onSuccess?.(...args);
+    },
+  });
+}
+
+export function usePostApiV1MeImagesByIdUrl(
+  options?: Omit<
+    UseMutationOptions<
+      api.PostApiV1MeImagesByIdUrlResponse,
+      HommikApiError,
+      api.PostApiV1MeImagesByIdUrlRequest
+    >,
+    'mutationFn' | 'mutationKey'
+  >,
+) {
+  const client = useHommikClient(),
+    cache = useQueryClient();
+  return useMutation({
+    retry: false,
+    gcTime: 0,
+    ...options,
+    mutationKey: [client.id, client.getSnapshot(), 'postApiV1MeImagesByIdUrl'],
+    mutationFn: (request) => api.postApiV1MeImagesByIdUrl(client, request),
+    onSuccess: (...args) => {
+      void cache.invalidateQueries({ queryKey: [client.id] });
+      return options?.onSuccess?.(...args);
+    },
+  });
+}
+
+export function usePostApiV1MeImagesByIdUrlV2(
+  options?: Omit<
+    UseMutationOptions<
+      api.PostApiV1MeImagesByIdUrlV2Response,
+      HommikApiError,
+      api.PostApiV1MeImagesByIdUrlV2Request
+    >,
+    'mutationFn' | 'mutationKey'
+  >,
+) {
+  const client = useHommikClient(),
+    cache = useQueryClient();
+  return useMutation({
+    retry: false,
+    gcTime: 0,
+    ...options,
+    mutationKey: [client.id, client.getSnapshot(), 'postApiV1MeImagesByIdUrlV2'],
+    mutationFn: (request) => api.postApiV1MeImagesByIdUrlV2(client, request),
     onSuccess: (...args) => {
       void cache.invalidateQueries({ queryKey: [client.id] });
       return options?.onSuccess?.(...args);

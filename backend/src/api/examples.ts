@@ -5,6 +5,7 @@ import settingsFixture from '../mocks/data/v31-settings-schema.json' with { type
 import activityFixture from '../mocks/data/v32-activity.json' with { type: 'json' };
 import searchFixture from '../mocks/data/v33-search.json' with { type: 'json' };
 import i18nFixture from '../mocks/data/v34-i18n.json' with { type: 'json' };
+import imageFixture from '../mocks/data/v35-images.json' with { type: 'json' };
 import type { Endpoint } from './schemas.js';
 
 type RequestExample = { body?: unknown; query?: unknown; headers?: unknown; params?: unknown };
@@ -16,6 +17,9 @@ export const apiExamples: {
   ...fixture,
   responses: {
     ...fixture.responses,
+    ...Object.fromEntries(
+      Object.entries(imageFixture.operations).map(([key, row]) => [key, row.response]),
+    ),
     'GET /demo/catalog': demoFixture.response,
     'GET /settings/schema': settingsFixture.response,
     'GET /me/activity': activityFixture.response,
@@ -24,6 +28,9 @@ export const apiExamples: {
   },
   requests: {
     ...fixture.requests,
+    ...Object.fromEntries(
+      Object.entries(imageFixture.operations).map(([key, row]) => [key, row.request]),
+    ),
     'GET /settings/schema': { query: settingsFixture.request },
     'GET /me/activity': { query: activityFixture.request },
     'GET /search': { query: searchFixture.request },

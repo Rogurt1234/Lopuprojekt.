@@ -8,6 +8,7 @@ import { defaultPreferences, persistPreferences } from '../services/preferences.
 import { ZONE } from '../lib/time.js';
 import { assertFixtureDatabase } from '../../scripts/test-environment.mjs';
 import { assertFrontendDemo } from './demo-guard.js';
+import { loadDemoImageFixtures } from './v35-images.js';
 export async function seedDemo(options: { refresh?: boolean } = {}) {
   if (!config.MOCK_MODE || config.NODE_ENV === 'production')
     throw new Error(
@@ -33,6 +34,7 @@ export async function seedDemo(options: { refresh?: boolean } = {}) {
         throw new Error(
           'Invalid demo completion marker; data preserved. Run seed:demo explicitly to repair.',
         );
+      await loadDemoImageFixtures();
       return;
     }
   }
@@ -108,4 +110,5 @@ export async function seedDemo(options: { refresh?: boolean } = {}) {
     );
   }
   if (config.DEMO_MODE) await (await import('./demo-world.js')).seedFrontendDemo();
+  if (config.DEMO_MODE) await loadDemoImageFixtures();
 }

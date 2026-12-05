@@ -2,6 +2,12 @@
 
 ## Active task: finalisation, Parts 1–3
 
+The S&P reference correction is documented before adapter changes. State Street's
+published SPY workbook (3December holdings,503 USD equity rows) replaces stale
+AES/TECH entries with SN/RKT; fund positions/weights are not retained or used
+as issuer caps. A verified Nasdaq BF.B issuer summary can supply the one missing
+cap. Exact updated reference/mock snapshots and OpenAPI/SDK precede the adapter.
+
 Part2 real audit now passes438/438 and the isolated mock baseline437/437.
 The only first-audit failure was stop search: client-side distinct over931216
 departures exceeded2.7s. Indexed route membership plus a generation-scoped,

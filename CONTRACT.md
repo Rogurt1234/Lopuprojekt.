@@ -1,5 +1,31 @@
 # Hommik API contract v38
 
+## S&P reference correction (specified before adapter change)
+
+The DataHub CSV returned200 but retained AES and TECH after they disappeared
+from the current US quote snapshot. A working endpoint is not sufficient proof
+of a current composition. The reference now cross-checks the publicly published
+[SPY holdings workbook](https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-spy.xlsx)
+(verified200, holdings date3December2026,503 USD equity rows; cash/derivatives
+excluded). It replaces those two names with SN and RKT. This is an attributed
+tracking-fund holdings cross-check, not an official licensed index file or an
+official weighting feed. The workbook's publication date becomes
+`constituentsAsOf`; acquisition time remains `constituentsUpdatedAt`.
+Only names/tickers/sectors are retained. Fund positions, shares held and weights
+are neither prices nor issuer market caps and are never substituted for them.
+State Street's terms apply; access grants no market-data redistribution licence.
+Existing personal/noncommercial versus licensed-provider restrictions remain.
+
+Monthly refresh validates the XLSX archive/XML limits, known columns, source
+date, currency, equity identifiers, duplicate symbols and plausible constituent
+count before publishing. Malformed/stale sources retain the last verified
+reference. When the workbook omits sectors, verified reference classifications
+are retained; a new unclassified issuer remains Other until classified. A missing US cap may use the existing public Nasdaq issuer-summary
+source (verified BF.B summary200), capped at three supplemental requests per
+refresh with a six-hour cache. HTTP heatmap reads still use stored snapshots.
+There is no response-shape change. Updated exact mock variants/OpenAPI/SDK are
+published before the adapter correction.
+
 ## Finalisation Part 2: one-screen snapshot
 
 Specified before implementation. `GET /screen?layout=desktop|portrait|landscape|mobile`

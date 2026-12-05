@@ -1,0 +1,26 @@
+{
+  "observedAt": "2026-12-05T08:36:29.893Z",
+  "url": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-spy.xlsx",
+  "status": 200,
+  "bytes": 54522,
+  "sha256": "9707a015f2c9a6353af89338e07a60483b1aea5cae3f50b3b39cead754b936a6",
+  "asOf": "2026-12-03",
+  "equityRows": 503,
+  "added": ["SN", "RKT"],
+  "removed": ["AES", "TECH"],
+  "source": {
+    "name": "State Street SPDR SPY public equity holdings cross-check",
+    "url": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-spy.xlsx",
+    "license": "State Street terms; factual reference cross-check, not an official licensed index file; no fund positions, weights or market-data redistribution rights included"
+  },
+  "capSummary": {
+    "url": "https://api.nasdaq.com/api/quote/BF.B/summary?assetclass=stocks",
+    "status": 200,
+    "marketCapPresent": true
+  },
+  "rejectedSource": {
+    "url": "https://www.ishares.com/us/products/239726/ishares-core-sp-500-etf/1467271812596.ajax?fileType=csv&fileName=IVV_holdings&dataType=fund",
+    "status": 200,
+    "reason": "HTML body despite CSV content type; not used"
+  }
+}

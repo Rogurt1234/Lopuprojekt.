@@ -18,8 +18,17 @@ import { pushAvailability } from '../services/push/settings.js';
 import { config } from '../config.js';
 import { dateSchema, dayQuery, regionSchema } from '../validation.js';
 import { AppError } from '../lib/errors.js';
+import { settingsCatalogueQuerySchema } from '../api/settings-schema-types.js';
+import { settingsCatalogue } from '../services/settings-schema.js';
+import { settingsPage } from '../services/settings-page.js';
 export const featureRouter = Router({ caseSensitive: true });
 const empty = z.object({}).strict();
+featureRouter.get('/settings/schema', async (req, res) => {
+  const query = settingsCatalogueQuerySchema.parse(req.query);
+  const catalogue = await settingsCatalogue();
+  res.set('Cache-Control', 'private, no-store');
+  res.json({ ...catalogue, ...settingsPage(catalogue.items, req, res, query) });
+});
 featureRouter.get('/news/stories', async (req, res) => {
   const input = z
     .object({

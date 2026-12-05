@@ -3,6 +3,7 @@ import type { Endpoint } from '../schemas.js';
 import { CANONICAL_JSON, canonicalModel, supportsCanonical } from './representation.js';
 import fixture from '../../mocks/data/v27.json' with { type: 'json' };
 import demoFixture from '../../mocks/data/v28-demo-catalog.json' with { type: 'json' };
+import settingsFixture from '../../mocks/data/v31-settings-schema.json' with { type: 'json' };
 import { timezoneSchema } from '../../lib/time.js';
 import { cataloguePolicy, cataloguePageQuery } from './catalogues.js';
 import { historyPolicy } from './histories.js';
@@ -16,6 +17,7 @@ type Operation = {
 export const canonicalExamples: Record<string, unknown> = {
   ...fixture.responses,
   'GET /demo/catalog': demoFixture.canonicalResponse,
+  'GET /settings/schema': settingsFixture.canonicalResponse,
 };
 export function annotateCanonicalOpenApi(
   paths: Record<string, Record<string, unknown>>,

@@ -11155,6 +11155,70 @@ export function useGetApiV1SearchV2<Selected = api.GetApiV1SearchV2Response>(
   });
 }
 
+export function useGetApiV1SettingsSchema<Selected = api.GetApiV1SettingsSchemaResponse>(
+  request: api.GetApiV1SettingsSchemaRequest | typeof skipToken = {},
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1SettingsSchemaResponse, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/settings/schema'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey(
+      'getApiV1SettingsSchema',
+      request === skipToken ? 'disabled' : request,
+    ),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1SettingsSchema(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: { hommik: true, path: '/api/v1/settings/schema', operationId: 'getApiV1SettingsSchema' },
+  });
+}
+
+export function useGetApiV1SettingsSchemaV2<Selected = api.GetApiV1SettingsSchemaV2Response>(
+  request: api.GetApiV1SettingsSchemaV2Request | typeof skipToken = {},
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1SettingsSchemaV2Response, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/settings/schema'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey(
+      'getApiV1SettingsSchemaV2',
+      request === skipToken ? 'disabled' : request,
+    ),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1SettingsSchemaV2(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: {
+      hommik: true,
+      path: '/api/v1/settings/schema',
+      operationId: 'getApiV1SettingsSchemaV2',
+    },
+  });
+}
+
 export function useGetApiV1SignalsCentralBanks<Selected = api.GetApiV1SignalsCentralBanksResponse>(
   request: api.GetApiV1SignalsCentralBanksRequest | typeof skipToken = {},
   options?: Omit<

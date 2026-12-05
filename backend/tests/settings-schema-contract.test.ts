@@ -118,12 +118,13 @@ it('binds example reads, writes and options to existing native operations', () =
         field.options ? [{ ...field.options, method: 'GET' }] : [],
       ),
     ]) {
-      const path = binding.path.replace('/api/v1', '').replaceAll('{id}', ':id');
+      const pathname = binding.path.split('?')[0]!;
+      const path = pathname.replace('/api/v1', '').replaceAll('{id}', ':id');
       const endpoint = endpoints.find(
         (row) => row.method === binding.method.toLowerCase() && row.path === path,
       );
       expect(endpoint, binding.path).toBeDefined();
-      expect(binding.operationId).toBe(operationId(binding.method, binding.path));
+      expect(binding.operationId).toBe(operationId(binding.method, pathname));
     }
   }
 });

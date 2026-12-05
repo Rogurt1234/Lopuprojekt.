@@ -8355,6 +8355,53 @@ export function getApiV1SearchV2(client: HommikClient, options: GetApiV1SearchV2
 }
 export type GetApiV1SearchV2Response = Awaited<ReturnType<typeof getApiV1SearchV2>>;
 
+export type GetApiV1SettingsSchemaRequest = LegacyRequest<
+  Omit<FetchOptions<WireOperation<operations['getApiV1SettingsSchema']>>, 'parseAs'>,
+  'lang' | 'tz'
+>;
+export function getApiV1SettingsSchema(
+  client: HommikClient,
+  options: GetApiV1SettingsSchemaRequest = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.raw.GET('/api/v1/settings/schema', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1SettingsSchema', method: 'get', path: '/api/v1/settings/schema' },
+    options.signal,
+  );
+}
+export type GetApiV1SettingsSchemaResponse = Awaited<ReturnType<typeof getApiV1SettingsSchema>>;
+
+export type GetApiV1SettingsSchemaV2Request = Omit<
+  FetchOptions<WireOperation<operations['getApiV1SettingsSchema']>>,
+  'parseAs'
+>;
+export function getApiV1SettingsSchemaV2(
+  client: HommikClient,
+  options: GetApiV1SettingsSchemaV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/settings/schema', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1SettingsSchemaV2',
+      method: 'get',
+      path: '/api/v1/settings/schema',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1SettingsSchemaV2Response = Awaited<ReturnType<typeof getApiV1SettingsSchemaV2>>;
+
 export type GetApiV1SignalsCentralBanksRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1SignalsCentralBanks']>>, 'parseAs'>,
   'lang' | 'tz' | 'cursor' | 'pageSize'

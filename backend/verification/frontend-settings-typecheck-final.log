@@ -1,0 +1,7 @@
+
+> hommik-backend@31.0.0 typecheck
+> tsc --noEmit && tsx scripts/check-localization.ts
+
+Localized catalogue and reference cover 242 actual HTTP error codes.
+Interface catalogues: {"locales":6,"keys":525}
+Fixed data labels: {"labels":149,"weatherCodes":28,"outlookStrings":8}

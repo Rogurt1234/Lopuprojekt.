@@ -84,7 +84,9 @@ device. read.valuePath and options.itemsPath are JSON Pointers, with an empty
 pointer meaning the response root. This identifies wrappers such as `/settings`
 without guessing. A field path is relative to that write body, using dots for nested
 objects. `valueLabels` supplies human-readable labels for enumerated choices;
-machine identifiers remain unchanged. Options identify their response media type,
+machine identifiers remain unchanged. Option URLs may include fixed query
+parameters such as collection=categories; preserve them when adding a search or
+cursor parameter. Options identify their response media type,
 collection pointer and optional search parameter. Filters compare an option field
 with the current form value at valueFrom; unique deduplicates by valueField (for
 example operators shared by multiple tariff rows). Arrays/objects carry their complete input
@@ -99,8 +101,10 @@ consent, permissions, revision/generation fences or cross-field constraints.
 The catalogue covers the nine canonical preference sections, reading-history
 privacy, email categories, push categories/quiet hours, analytics consent,
 forecast notices and owned-device display/analytics settings. Device analytics
-inherits the owner's consent: its device endpoint is read-only, and the declared
-write uses the owner-authenticated account endpoint. There is no independent
+inherits the owner's consent: its device endpoint is read-only, and this owner
+settings catalogue binds both its read and write to the owner-authenticated
+account endpoints. The separate device reader still requires the device token.
+There is no independent
 device-consent toggle. Bindings describe the default JSON DTO and its native
 input units; choosing canonical writes instead requires the published canonical
 input DTO. Read-only fields
@@ -124,8 +128,10 @@ and GET-only development clock/scenarios. Unsupported scenario combinations keep
 ordinary results; `empty` clears items/cursor, `stale` marks freshness, configured
 error states return their documented503, and `slow` delays three seconds.
 Mock mode uses the same schema/default producers over its explicit seeded DB.
-This specification precedes registration/implementation; the unchanged running
-Phase2 API continues reporting OpenAPI30 until the numbered increment activates.
+Contract31 registers this endpoint after the qualified API30 Phase2 gate. Native
+and canonical examples include the complete16-section/87-field mock catalogue.
+HTTP responses are private/no-store because pagination cursors bind the actor;
+the five-minute cache described above is server-side.
 
 ## Mock contract audit (specified before implementation)
 

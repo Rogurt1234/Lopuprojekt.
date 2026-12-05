@@ -4476,6 +4476,23 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/v1/settings/schema': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** GET /settings/schema */
+    get: operations['getApiV1SettingsSchema'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/v1/signals/central-banks': {
     parameters: {
       query?: never;
@@ -5320,7 +5337,7 @@ export interface components {
         /** @constant */
         title: 'Hommik API';
         /** @constant */
-        version: '30.0.0';
+        version: '31.0.0';
       };
       /** @constant */
       openapi: '3.1.0';
@@ -121691,6 +121708,673 @@ export interface operations {
               stale: boolean;
               total: number;
               updatedAt: string;
+            };
+            /** @enum {string} */
+            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            source: {
+              id: string;
+              observedAt: string | null;
+              /** @enum {string} */
+              type: 'derived' | 'mock';
+            };
+            stale: boolean;
+            timezone: string;
+            /** Format: date-time */
+            updatedAt: string;
+          };
+        };
+      };
+      /** @description Validation error */
+      400: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Authentication required */
+      401: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Forbidden */
+      403: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Not found */
+      404: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Conflict */
+      409: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body too large */
+      413: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Rate limited */
+      429: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Internal error */
+      500: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Upstream request failed */
+      502: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Upstream unavailable */
+      503: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Error; inspect the documented error code before retrying */
+      default: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+    };
+  };
+  getApiV1SettingsSchema: {
+    parameters: {
+      query?: {
+        cursor?: string;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        /** @example 100 */
+        limit?: number;
+        /** @example all */
+        scope?: 'all' | 'user' | 'device';
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+        /** @description Explicit non-production mock/demo read state. See x-hommik-development for applicability. Real mode, production and mutations ignore controls; authorization and input checks remain authoritative. */
+        'X-Hommik-Scenario'?:
+          | 'empty'
+          | 'stale'
+          | 'error-upstream'
+          | 'error-not-configured'
+          | 'slow'
+          | 'breaking-news'
+          | 'negative-prices'
+          | 'no-tomorrow-prices'
+          | 'offline-device'
+          | 'subscription-lapsed'
+          | 'night-mode';
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Success */
+      200: {
+        headers: {
+          /** @example Accept, Accept-Language */
+          Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            items: {
+              capability: string | null;
+              fields: {
+                allowedValues:
+                  | (
+                      | null
+                      | boolean
+                      | number
+                      | string
+                      | unknown[]
+                      | {
+                          [key: string]: unknown;
+                        }
+                    )[]
+                  | null;
+                capability: string | null;
+                default:
+                  | null
+                  | boolean
+                  | number
+                  | string
+                  | unknown[]
+                  | {
+                      [key: string]: unknown;
+                    };
+                dependsOn: {
+                  equals:
+                    | null
+                    | boolean
+                    | number
+                    | string
+                    | unknown[]
+                    | {
+                        [key: string]: unknown;
+                      };
+                  path: string;
+                }[];
+                help: {
+                  en: string;
+                  et: string;
+                  fi: string;
+                  lt: string;
+                  lv: string;
+                  ru: string;
+                };
+                inputSchema: {
+                  [key: string]: unknown;
+                };
+                label: {
+                  en: string;
+                  et: string;
+                  fi: string;
+                  lt: string;
+                  lv: string;
+                  ru: string;
+                };
+                maximum: number | null;
+                maxItems: number | null;
+                maxLength: number | null;
+                minimum: number | null;
+                nullable: boolean;
+                options: {
+                  filters: {
+                    field: string;
+                    valueFrom: string;
+                  }[];
+                  itemsPath: string;
+                  labelField: string;
+                  /** @enum {string} */
+                  mediaType: 'application/json' | 'application/vnd.hommik.v2+json';
+                  operationId: string;
+                  path: string;
+                  searchParam: string | null;
+                  /** @constant */
+                  unique: true;
+                  valueField: string;
+                } | null;
+                path: string;
+                pattern: string | null;
+                sensitive: boolean;
+                /** @enum {string} */
+                type: 'string' | 'number' | 'integer' | 'boolean' | 'array' | 'object';
+                unit: string | null;
+                valueLabels: {
+                  label: {
+                    en: string;
+                    et: string;
+                    fi: string;
+                    lt: string;
+                    lv: string;
+                    ru: string;
+                  };
+                  value:
+                    | null
+                    | boolean
+                    | number
+                    | string
+                    | unknown[]
+                    | {
+                        [key: string]: unknown;
+                      };
+                }[];
+              }[];
+              help: {
+                en: string;
+                et: string;
+                fi: string;
+                lt: string;
+                lv: string;
+                ru: string;
+              };
+              id: string;
+              read: {
+                /** @constant */
+                mediaType: 'application/json';
+                /** @constant */
+                method: 'GET';
+                operationId: string;
+                path: string;
+                valuePath: string;
+              };
+              /** @enum {string} */
+              scope: 'user' | 'device';
+              title: {
+                en: string;
+                et: string;
+                fi: string;
+                lt: string;
+                lv: string;
+                ru: string;
+              };
+              write: {
+                /** @constant */
+                mediaType: 'application/json';
+                /** @enum {string} */
+                method: 'PUT' | 'PATCH' | 'POST';
+                operationId: string;
+                path: string;
+              };
+            }[];
+            nextCursor: string | null;
+            /** @constant */
+            schemaVersion: 1;
+            source: {
+              /** @constant */
+              id: 'hommik:settings-schema';
+              observedAt: string | null;
+              /** @enum {string} */
+              type: 'derived' | 'mock';
+            };
+            stale: boolean;
+            /** Format: date-time */
+            updatedAt: string;
+          };
+          'application/vnd.hommik.v2+json': {
+            data: {
+              items: {
+                capability: string | null;
+                fields: {
+                  allowedValues:
+                    | (
+                        | null
+                        | boolean
+                        | number
+                        | string
+                        | unknown[]
+                        | {
+                            [key: string]: unknown;
+                          }
+                      )[]
+                    | null;
+                  capability: string | null;
+                  default:
+                    | null
+                    | boolean
+                    | number
+                    | string
+                    | unknown[]
+                    | {
+                        [key: string]: unknown;
+                      };
+                  dependsOn: {
+                    equals:
+                      | null
+                      | boolean
+                      | number
+                      | string
+                      | unknown[]
+                      | {
+                          [key: string]: unknown;
+                        };
+                    path: string;
+                  }[];
+                  help: {
+                    en: string;
+                    et: string;
+                    fi: string;
+                    lt: string;
+                    lv: string;
+                    ru: string;
+                  };
+                  inputSchema: {
+                    [key: string]: unknown;
+                  };
+                  label: {
+                    en: string;
+                    et: string;
+                    fi: string;
+                    lt: string;
+                    lv: string;
+                    ru: string;
+                  };
+                  maximum: number | null;
+                  maxItems: number | null;
+                  maxLength: number | null;
+                  minimum: number | null;
+                  nullable: boolean;
+                  options: {
+                    filters: {
+                      field: string;
+                      valueFrom: string;
+                    }[];
+                    itemsPath: string;
+                    labelField: string;
+                    /** @enum {string} */
+                    mediaType: 'application/json' | 'application/vnd.hommik.v2+json';
+                    operationId: string;
+                    path: string;
+                    searchParam: string | null;
+                    /** @constant */
+                    unique: true;
+                    valueField: string;
+                  } | null;
+                  path: string;
+                  pattern: string | null;
+                  sensitive: boolean;
+                  /** @enum {string} */
+                  type: 'string' | 'number' | 'integer' | 'boolean' | 'array' | 'object';
+                  unit: string | null;
+                  valueLabels: {
+                    label: {
+                      en: string;
+                      et: string;
+                      fi: string;
+                      lt: string;
+                      lv: string;
+                      ru: string;
+                    };
+                    value:
+                      | null
+                      | boolean
+                      | number
+                      | string
+                      | unknown[]
+                      | {
+                          [key: string]: unknown;
+                        };
+                  }[];
+                }[];
+                help: {
+                  en: string;
+                  et: string;
+                  fi: string;
+                  lt: string;
+                  lv: string;
+                  ru: string;
+                };
+                id: string;
+                read: {
+                  /** @constant */
+                  mediaType: 'application/json';
+                  /** @constant */
+                  method: 'GET';
+                  operationId: string;
+                  path: string;
+                  valuePath: string;
+                };
+                /** @enum {string} */
+                scope: 'user' | 'device';
+                title: {
+                  en: string;
+                  et: string;
+                  fi: string;
+                  lt: string;
+                  lv: string;
+                  ru: string;
+                };
+                write: {
+                  /** @constant */
+                  mediaType: 'application/json';
+                  /** @enum {string} */
+                  method: 'PUT' | 'PATCH' | 'POST';
+                  operationId: string;
+                  path: string;
+                };
+              }[];
+              nextCursor: string | null;
+              /** @constant */
+              schemaVersion: 1;
+              source: {
+                /** @constant */
+                id: 'hommik:settings-schema';
+                observedAt: (string & (unknown & unknown)) | null;
+                /** @enum {string} */
+                type: 'derived' | 'mock';
+              };
+              stale: boolean;
+              updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
             locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';

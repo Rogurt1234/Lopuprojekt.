@@ -1,6 +1,6 @@
 {
-  "version": "30.0.0",
-  "schemaSha256": "cb2c222eae2014af0f4ef8c025923a5e2f627a99d1f3398d5dba4b2321442d16",
+  "version": "31.0.0",
+  "schemaSha256": "37826f59c6160db0b7ef4e719f3fe2291a2b16e69855b8da6643e40015e0aaef",
   "operations": [
     {
       "id": "deleteApiV1AdminBroadcastsById",
@@ -1710,6 +1710,15 @@
       "representation": "application/json",
       "hook": "useGetApiV1Search",
       "canonicalHook": "useGetApiV1SearchV2"
+    },
+    {
+      "id": "getApiV1SettingsSchema",
+      "method": "get",
+      "path": "/api/v1/settings/schema",
+      "required": false,
+      "representation": "application/json",
+      "hook": "useGetApiV1SettingsSchema",
+      "canonicalHook": "useGetApiV1SettingsSchemaV2"
     },
     {
       "id": "getApiV1SignalsCentralBanks",

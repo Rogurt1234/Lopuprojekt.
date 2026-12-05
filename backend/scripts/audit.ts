@@ -554,6 +554,7 @@ try {
   }
   for (const path of [
     '/capabilities?pageSize=200',
+    '/settings/schema',
     '/news/sources',
     '/cities',
     '/catalog/i18n?language=ru',

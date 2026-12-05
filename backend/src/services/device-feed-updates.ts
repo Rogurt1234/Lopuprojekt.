@@ -31,6 +31,9 @@ export async function invalidateDeviceFeeds(
   userId?: string,
 ) {
   (await import('./screen.js')).invalidateScreenSnapshots(userId);
+  (await import('./read-snapshots.js')).invalidateReadSnapshots(userId);
+  if (reason === 'electricity' || reason === 'preferences')
+    (await import('./energy-data.js')).invalidateEnergySummaries();
   const now = new Date(),
     key = revisionKey(userId),
     devices: Prisma.DeviceWhereInput = { ownerId: userId ?? { not: null } },

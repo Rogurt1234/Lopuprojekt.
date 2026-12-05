@@ -154,6 +154,8 @@ const server = createApp().listen({ port: config.PORT, host: config.HOST, backlo
   );
   void initialize();
 });
+server.keepAliveTimeout = 60000;
+server.headersTimeout = 65000;
 server.on('error', (error) => {
   logger.fatal(
     { err: error, port: config.PORT },

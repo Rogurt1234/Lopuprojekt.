@@ -1,4 +1,8 @@
 import { DateTime } from 'luxon';
+import { createHash } from 'node:crypto';
+import { config } from '../config.js';
+import { developmentReadKey } from '../lib/development-controls.js';
+import { singleFlight } from './cache.js';
 import { db } from '../db/client.js';
 import { calendarNow, ZONE } from '../lib/time.js';
 import { AppError } from '../lib/errors.js';
@@ -97,7 +101,75 @@ function reference(rows: FinalSlot[], from: DateTime, to: DateTime, current: Fin
     expectedHours: (+to - +from) / 3600000,
   };
 }
+type NowSummary = ReturnType<typeof nowSummarySchema.parse>;
+const summarySnapshots = new Map<string, { value: NowSummary; expiresAt: number }>();
+const summaryContexts = new Map<string, { settings: EnergySettings; usedAt: number }>();
+let summaryGeneration = 0;
+export function invalidateEnergySummaries() {
+  summarySnapshots.clear();
+  summaryContexts.clear();
+  summaryGeneration++;
+}
 export async function electricityNowSummary(userId?: string, override?: EnergySettings) {
+  await assertUserFeature('data.electricity', userId);
+  const settings = await energySettings(userId, override),
+    now = calendarNow().setZone(ZONE),
+    fingerprint = createHash('sha256').update(JSON.stringify(settings)).digest('hex');
+  const key = [config.MOCK_MODE, developmentReadKey(), fingerprint, Math.floor(+now / 900000)].join(
+    ':',
+  );
+  if (summaryContexts.size >= 500 && !summaryContexts.has(fingerprint))
+    summaryContexts.delete(summaryContexts.keys().next().value!);
+  summaryContexts.set(fingerprint, { settings, usedAt: Date.now() });
+  let cached = summarySnapshots.get(key);
+  if (!cached || cached.expiresAt <= Date.now()) {
+    const generation = summaryGeneration;
+    const value = await singleFlight('now-summary:' + key, () =>
+      buildElectricityNowSummary(userId, settings),
+    );
+    cached = { value, expiresAt: Date.now() + 60000 };
+    if (generation === summaryGeneration) {
+      if (summarySnapshots.size >= 1000)
+        summarySnapshots.delete(summarySnapshots.keys().next().value!);
+      summarySnapshots.set(key, cached);
+    }
+  }
+  const value = cached.value;
+  return {
+    ...value,
+    now: now.toISO()!,
+    nextCheaper: value.nextCheaper
+      ? {
+          ...value.nextCheaper,
+          minutesUntil: Math.max(0, Math.ceil((Date.parse(value.nextCheaper.from) - +now) / 60000)),
+        }
+      : null,
+    tomorrow: {
+      ...value.tomorrow,
+      minutesUntilExpected: value.tomorrow.published
+        ? 0
+        : Math.max(0, Math.ceil((Date.parse(value.tomorrow.expectedAt) - +now) / 60000)),
+    },
+  };
+}
+export async function precomputeElectricitySummaries() {
+  await electricityNowSummary();
+  for (const [key, context] of summaryContexts) {
+    if (context.usedAt < Date.now() - 900000) {
+      summaryContexts.delete(key);
+      continue;
+    }
+    try {
+      await electricityNowSummary(undefined, context.settings);
+      const current = summaryContexts.get(key);
+      if (current) current.usedAt = context.usedAt;
+    } catch {
+      summaryContexts.delete(key);
+    }
+  }
+  return { contexts: summaryContexts.size };
+}
+async function buildElectricityNowSummary(userId?: string, override?: EnergySettings) {
   await assertUserFeature('data.electricity', userId);
   const now = calendarNow().setZone(ZONE),
     today = now.startOf('day'),

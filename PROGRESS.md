@@ -18,6 +18,12 @@ the now-summary now shares short-lived calculations and a minute job warms
 recent energy configurations. Running-server profiling and500-client testing
 are next. No final performance claim is made yet.
 
+The activated real build meets warmed single-client targets on the measured
+13 operations: `/screen`86ms p95, device feed77ms, OpenAPI131ms, and all other
+measured routes3–17ms. Cold requests remain separately reported (up to1.37s
+while real snapshots are assembled). The500-user screen/SSE qualification is
+running against a consistent disposable clone, with upstream traffic disabled.
+
 Part3 HTTP delivery/read-snapshot behavior is now documented before handlers:
 negotiated Brotli/gzip, authenticated conditional GET/304, private/no-store
 policies,60-second keep-alive and15-second context-scoped serialized snapshots.

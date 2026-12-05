@@ -6,6 +6,10 @@ import { transportRouter } from './routes/transport.js';
 import { energyDataRouter } from './routes/energy-data.js';
 import { screenRouter } from './routes/screen.js';
 import { invalidateScreenSnapshots } from './services/screen.js';
+import { httpDelivery } from './middleware/http-delivery.js';
+import { readSnapshots } from './middleware/read-snapshots.js';
+import { invalidateReadSnapshots } from './services/read-snapshots.js';
+import { invalidateEnergySummaries } from './services/energy-data.js';
 import cors from 'cors';
 import helmet from 'helmet';
 import cookieParser from 'cookie-parser';
@@ -104,6 +108,7 @@ export function createApp() {
   app.disable('x-powered-by');
   app.set('trust proxy', config.TRUST_PROXY_HOPS);
   app.use(helmet());
+  app.use(httpDelivery);
   app.use((req, res, next) => {
     const json = res.json.bind(res);
     res.json = (body: unknown) => {
@@ -133,11 +138,16 @@ export function createApp() {
       if (
         !['GET', 'HEAD', 'OPTIONS'].includes(req.method) &&
         res.statusCode < 400 &&
-        /^\/api\/v1\/(me|onboarding|admin)(\/|$)/.test(req.originalUrl)
-      )
-        invalidateScreenSnapshots(
-          req.originalUrl.startsWith('/api/v1/admin/') ? undefined : req.user?.id,
+        req.originalUrl.startsWith('/api/v1/')
+      ) {
+        const adminMutation = req.originalUrl.startsWith('/api/v1/admin/');
+        if (adminMutation) invalidateEnergySummaries();
+        invalidateReadSnapshots(
+          adminMutation ? undefined : (req.user?.id ?? req.device?.ownerId ?? undefined),
         );
+        if (/^\/api\/v1\/(me|onboarding|admin)(\/|$)/.test(req.originalUrl))
+          invalidateScreenSnapshots(adminMutation ? undefined : req.user?.id);
+      }
       const labels = {
         method: req.method,
         route: String(res.locals.routeName ?? 'unmatched'),
@@ -176,6 +186,10 @@ export function createApp() {
         'X-Hommik-Scenario',
         'X-Hommik-Updated-At',
         'X-Hommik-Stale',
+        'ETag',
+        'Cache-Control',
+        'Content-Encoding',
+        'X-Hommik-Cache',
       ],
     }),
   );
@@ -242,18 +256,25 @@ export function createApp() {
     const status = healthSchema.parse(await healthStatus());
     res.status(status.database === 'ok' ? 200 : 503).json(status);
   });
-  app.get('/api/openapi.json', (_req, res) =>
-    res.json(openApiResponseSchema.parse(openApiDocument())),
-  );
+  const documentation = openApiResponseSchema.parse(openApiDocument());
+  app.get('/api/openapi.json', (_req, res) => {
+    res.set('Cache-Control', 'public, max-age=300');
+    res.json(documentation);
+  });
   app.use(
     '/api/docs',
     swaggerUi.serve,
-    swaggerUi.setup(openApiDocument(), { customSiteTitle: 'Hommik API' }),
+    swaggerUi.setup(documentation, { customSiteTitle: 'Hommik API' }),
   );
   app.use(
     '/api/v1',
-    (_req, res, next) => {
-      res.set('Cache-Control', 'no-store');
+    (req, res, next) => {
+      res.set(
+        'Cache-Control',
+        /^\/(?:auth|me|admin|devices|s)(?:\/|$)/.test(req.path)
+          ? 'no-store'
+          : 'private, max-age=0, must-revalidate',
+      );
       next();
     },
     protectOrigin,
@@ -347,6 +368,7 @@ export function createApp() {
     createViewQueries(endpoints),
     contractMiddleware,
     featureGates,
+    readSnapshots,
   );
   app.use('/api/v1', finalisationRouter);
   app.use('/api/v1', adminRouter);

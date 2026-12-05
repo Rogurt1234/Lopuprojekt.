@@ -1,4 +1,4 @@
-import { readdir, readFile } from 'node:fs/promises';
+import { readdir, readFile, stat } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { db, reopenSqliteConnection, disconnectedEngine } from '../db/client.js';
 import { config } from '../config.js';
@@ -10,6 +10,19 @@ export const databaseReadiness = { reason: 'starting', checkedAt: null as string
 let generation = 0,
   lastRecovery = -Infinity;
 let recovery: Promise<void> | undefined;
+const migrationHashes = new Map<string, { signature: string; hash: string }>();
+async function migrationHash(url: URL) {
+  const metadata = await stat(url),
+    signature = [metadata.size, metadata.mtimeMs, metadata.ctimeMs].join(':');
+  const previous = migrationHashes.get(url.href);
+  if (previous?.signature === signature) return previous.hash;
+  const hash = createHash('sha256')
+    .update(await readFile(url))
+    .digest('hex');
+  if (migrationHashes.size >= 4096) migrationHashes.clear();
+  migrationHashes.set(url.href, { signature, hash });
+  return hash;
+}
 export async function checkDatabaseReadiness() {
   return singleFlight('database-readiness', async () => {
     try {
@@ -31,22 +44,22 @@ export async function checkDatabaseReadiness() {
               rolled_back_at: unknown;
             }[]
           >`SELECT migration_name, checksum, finished_at, rolled_back_at FROM "_prisma_migrations"`;
-          for (const name of expected) {
+          const migrations = expected.map((name) => {
             const row = rows.find(
               (row) =>
                 row.migration_name === name &&
                 row.finished_at !== null &&
                 row.rolled_back_at === null,
             );
-            if (
-              !row ||
-              row.checksum !==
-                createHash('sha256')
-                  .update(await readFile(new URL(name + '/migration.sql', base)))
-                  .digest('hex')
-            )
-              throw new Error('MIGRATIONS_PENDING');
-          }
+            if (!row) throw new Error('MIGRATIONS_PENDING');
+            return { name, row };
+          });
+          await Promise.all(
+            migrations.map(async ({ name, row }) => {
+              if (row.checksum !== (await migrationHash(new URL(name + '/migration.sql', base))))
+                throw new Error('MIGRATIONS_PENDING');
+            }),
+          );
           if (rows.some((row) => row.finished_at === null && row.rolled_back_at === null))
             throw new Error('MIGRATIONS_PENDING');
         }),

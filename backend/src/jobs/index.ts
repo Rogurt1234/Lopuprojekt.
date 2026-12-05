@@ -9,6 +9,7 @@ import { refreshIndexHeatmaps } from '../services/index-heatmaps.js';
 import { refreshIndexReferences } from '../services/index-references.js';
 import { refreshScreenSnapshots } from '../services/screen.js';
 import { warmTransportSearch } from '../services/transport.js';
+import { precomputeElectricitySummaries } from '../services/energy-data.js';
 import { marketQuotes } from '../services/market-data.js';
 import { getCurrency } from '../services/currency.js';
 import { DEFAULT_WATCHLIST } from '../db/seed.js';
@@ -113,6 +114,7 @@ export async function runJobs(trigger: 'manual' | 'startup' = 'manual') {
     report('index-heatmaps', refreshIndexHeatmaps, trigger),
     report('index-constituents', refreshIndexReferences, trigger),
     report('transport-stop-search', warmTransportSearch, trigger),
+    report('electricity-summary', precomputeElectricitySummaries, trigger),
     report('cleanup', cleanup, trigger),
     report('market-retention', purgeLicensedMarketData, trigger),
     report('alert-rules', evaluateAlertRules, trigger),
@@ -172,6 +174,7 @@ export function startJobs() {
     schedule('* * * * *', 'index-heatmaps', refreshIndexHeatmaps),
     schedule('*/15 * * * * *', 'screen-snapshots', refreshScreenSnapshots),
     schedule('*/5 * * * *', 'transport-stop-search', warmTransportSearch),
+    schedule('* * * * *', 'electricity-summary', precomputeElectricitySummaries),
     schedule('10 4 1 * *', 'index-constituents', refreshIndexReferences),
     schedule('*/5 * * * *', 'market-retention', purgeLicensedMarketData),
     schedule('15 3 * * *', 'cleanup', cleanup),

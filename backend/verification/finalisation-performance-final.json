@@ -1,0 +1,125 @@
+{
+  "measuredAt": "2026-12-05T09:03:31.576Z",
+  "mode": "real",
+  "concurrency": 1,
+  "scope": "20 warmed HTTP samples for the original ten slowest successful GET operations plus screen, now-summary and index heatmap; existing production cache/provider policy, no request-limit override.",
+  "rows": [
+    {
+      "endpoint": "/api/v1/screen?layout=desktop",
+      "samples": 20,
+      "status": 200,
+      "p50Ms": 5,
+      "p95Ms": 86,
+      "maxMs": 182,
+      "warmupMs": 49
+    },
+    {
+      "endpoint": "/api/v1/electricity/now-summary",
+      "samples": 20,
+      "status": 200,
+      "p50Ms": 4,
+      "p95Ms": 6,
+      "maxMs": 6,
+      "warmupMs": 13
+    },
+    {
+      "endpoint": "/api/v1/markets/heatmap?index=sp500",
+      "samples": 20,
+      "status": 200,
+      "p50Ms": 5,
+      "p95Ms": 6,
+      "maxMs": 6,
+      "warmupMs": 22
+    },
+    {
+      "endpoint": "/api/v1/layers/weather-alerts",
+      "samples": 20,
+      "status": 200,
+      "p50Ms": 11,
+      "p95Ms": 17,
+      "maxMs": 224,
+      "warmupMs": 243
+    },
+    {
+      "endpoint": "/api/v1/admin/forecast",
+      "samples": 20,
+      "status": 200,
+      "p50Ms": 5,
+      "p95Ms": 8,
+      "maxMs": 10,
+      "warmupMs": 1159
+    },
+    {
+      "endpoint": "/api/v1/markets/heatmap?universe=baltic",
+      "samples": 20,
+      "status": 200,
+      "p50Ms": 3,
+      "p95Ms": 3,
+      "maxMs": 4,
+      "warmupMs": 1202
+    },
+    {
+      "endpoint": "/api/v1/layers/disasters",
+      "samples": 20,
+      "status": 200,
+      "p50Ms": 2,
+      "p95Ms": 3,
+      "maxMs": 5,
+      "warmupMs": 79
+    },
+    {
+      "endpoint": "/api/v1/devices/:id/feed",
+      "samples": 20,
+      "status": 200,
+      "p50Ms": 61,
+      "p95Ms": 77,
+      "maxMs": 82,
+      "warmupMs": 1107
+    },
+    {
+      "endpoint": "/api/v1/dashboard",
+      "samples": 20,
+      "status": 200,
+      "p50Ms": 4,
+      "p95Ms": 5,
+      "maxMs": 7,
+      "warmupMs": 771
+    },
+    {
+      "endpoint": "/api/v1/markets/heatmap?universe=us",
+      "samples": 20,
+      "status": 200,
+      "p50Ms": 3,
+      "p95Ms": 3,
+      "maxMs": 4,
+      "warmupMs": 1370
+    },
+    {
+      "endpoint": "/api/v1/admin/data-quality",
+      "samples": 20,
+      "status": 200,
+      "p50Ms": 4,
+      "p95Ms": 5,
+      "maxMs": 5,
+      "warmupMs": 574
+    },
+    {
+      "endpoint": "/api/openapi.json",
+      "samples": 20,
+      "status": 200,
+      "p50Ms": 113,
+      "p95Ms": 131,
+      "maxMs": 142,
+      "warmupMs": 181
+    },
+    {
+      "endpoint": "/api/v1/markets/whatif?symbol=AAPL&amount=1000&date=2025-01-02",
+      "samples": 20,
+      "status": 200,
+      "p50Ms": 10,
+      "p95Ms": 12,
+      "maxMs": 12,
+      "warmupMs": 20
+    }
+  ]
+}

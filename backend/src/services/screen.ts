@@ -33,6 +33,7 @@ import { effectiveFeatures } from './flags/index.js';
 import { publishStream } from './stream.js';
 import { singleFlight } from './cache.js';
 import { uiErrorText } from '../lib/localization.js';
+import { invalidateReadSnapshots } from './read-snapshots.js';
 import type { FeatureSubject } from '../api/feature-types.js';
 
 type Entry = {
@@ -359,6 +360,7 @@ async function build(entry: Entry) {
   entry.hashes = Object.fromEntries(
     screenSectionIds.map((id) => [id, partHash(value.sections[id])]),
   );
+  invalidateReadSnapshots(entry.ownerId);
   if (changed.length)
     await publishStream(
       'screen.updated',

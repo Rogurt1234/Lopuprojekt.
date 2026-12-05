@@ -14,6 +14,7 @@ import { cached, writeCache } from '../src/services/cache.js';
 import { z } from 'zod';
 import { dayRange } from '../src/lib/time.js';
 import { AppError } from '../src/lib/errors.js';
+import { invalidateReadSnapshots } from '../src/services/read-snapshots.js';
 
 const viewerRequest = authenticatedRequests();
 
@@ -55,6 +56,7 @@ beforeAll(async () => {
   });
 }, 60000);
 beforeEach(async () => {
+  invalidateReadSnapshots(adminId);
   config.MOCK_MODE = false;
   config.JOBS_ENABLED = true;
   await db.apiCache.deleteMany({ where: { key: { startsWith: 'quality:summary:' } } });
@@ -326,10 +328,16 @@ it('serves the last real quality report stale during a query failure', async () 
     where: { key: 'quality:summary:real:24' },
     data: { expiresAt: new Date(0) },
   });
-  vi.spyOn(db.sourceQualitySample, 'findMany').mockRejectedValue(
-    new Error('temporary database query failure'),
-  );
+  const failingQuery = vi
+    .spyOn(db.sourceQualitySample, 'findMany')
+    .mockRejectedValue(new Error('temporary database query failure'));
+  const retained = await admin.get('/api/v1/admin/data-quality').expect(200);
+  expect(retained.headers['x-hommik-cache']).toBe('HIT');
+  expect(retained.body.stale).toBe(false);
+  expect(failingQuery).not.toHaveBeenCalled();
+  vi.spyOn(Date, 'now').mockReturnValue(Date.now() + 16000);
   const next = await admin.get('/api/v1/admin/data-quality').expect(200);
+  expect(failingQuery).toHaveBeenCalled();
   expect(next.body.stale).toBe(true);
   expect(next.body.sources).toEqual(first.body.sources);
 });

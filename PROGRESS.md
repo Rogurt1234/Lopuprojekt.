@@ -2,6 +2,16 @@
 
 ## Active task: finalisation, Parts 1–3
 
+The final full pass exposed a two-tier cache test assumption: expiring the
+stored quality report did not expire the valid15-second HTTP snapshot. The
+regression now proves a fresh cache HIT avoids the failing query, then advances
+past HTTP expiry and proves stale real-data fallback. All13 focused checks
+pass on SQLite and PostgreSQL. A PostgreSQL screen desktop assertion failed
+in the full run but all10 screen cases pass in isolation; its full failure
+details are being collected before deciding whether it needs a correction.
+The full runs are continuing to expose any remaining issues; a final complete
+rerun will include the corrected cache regression.
+
 Final real audit passes438/438 checks across357 active JSON operations plus
 SSE, retained410 tombstones and security/alternate branches. The explicit mock
 baseline passes437/437. Seven real503s are documented optional push/email/

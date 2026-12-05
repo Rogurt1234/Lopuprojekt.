@@ -1,0 +1,98 @@
+{
+  "titles": {
+    "automation.finished": {
+      "et": "Automaatika k?ivitus l?ppes",
+      "en": "Automation run finished",
+      "ru": "?????? ????????????? ????????",
+      "lv": "Automatiz?cijas izpilde pabeigta",
+      "lt": "Automatizavimo vykdymas baigtas",
+      "fi": "Automaation suoritus p??ttyi"
+    },
+    "notification.created": {
+      "et": "Uus teavitus",
+      "en": "New notification",
+      "ru": "????? ???????????",
+      "lv": "Jauns pazi?ojums",
+      "lt": "Naujas prane?imas",
+      "fi": "Uusi ilmoitus"
+    },
+    "parcel.saved": {
+      "et": "Paki j?rjehoidja salvestatud",
+      "en": "Parcel bookmark saved",
+      "ru": "??????? ????????? ? ????????",
+      "lv": "S?t?juma gr?matz?me saglab?ta",
+      "lt": "Siuntos ?ym? i?saugota",
+      "fi": "Paketin kirjanmerkki tallennettu"
+    },
+    "invitation.accepted": {
+      "et": "Kutse vastu v?etud",
+      "en": "Invitation accepted",
+      "ru": "??????????? ???????",
+      "lv": "Uzaicin?jums pie?emts",
+      "lt": "Kvietimas priimtas",
+      "fi": "Kutsu hyv?ksytty"
+    },
+    "device.action": {
+      "et": "Seadme k?sk registreeritud",
+      "en": "Device command recorded",
+      "ru": "??????? ?????????? ????????",
+      "lv": "Ier?ces komanda re?istr?ta",
+      "lt": "?renginio komanda u?registruota",
+      "fi": "Laitteen komento kirjattu"
+    },
+    "home.finished": {
+      "et": "Koduseadme k?sk l?ppes",
+      "en": "Home command finished",
+      "ru": "??????? ?????? ???? ?????????",
+      "lv": "M?jas ier?ces komanda pabeigta",
+      "lt": "Nam? ?renginio komanda baigta",
+      "fi": "Kodin laitteen komento p??ttyi"
+    },
+    "calendar.created": {
+      "et": "Kalendris?ndmuse loomine salvestatud",
+      "en": "Calendar event creation recorded",
+      "ru": "???????? ??????? ????????? ????????",
+      "lv": "Kalend?ra notikuma izveide re?istr?ta",
+      "lt": "Kalendoriaus ?vykio suk?rimas u?registruotas",
+      "fi": "Kalenteritapahtuman luonti kirjattu"
+    }
+  },
+  "coverage": {
+    "payments": {
+      "available": false,
+      "reason": "NOT_IMPLEMENTED",
+      "message": {
+        "et": "Maksete ajalugu pole saadaval.",
+        "en": "Payment history is unavailable.",
+        "ru": "??????? ???????? ??????????.",
+        "lv": "Maks?jumu v?sture nav pieejama.",
+        "lt": "Mok?jim? istorija neprieinama.",
+        "fi": "Maksuhistoria ei ole saatavilla."
+      }
+    },
+    "parcelMovements": {
+      "available": false,
+      "reason": "NO_VERIFIED_FREE_API",
+      "message": {
+        "et": "Pakkide automaatset liikumisajalugu pole saadaval.",
+        "en": "Automatic parcel movement history is unavailable.",
+        "ru": "?????????????? ??????? ??????????? ??????? ??????????.",
+        "lv": "Autom?tiska s?t?jumu kust?bas v?sture nav pieejama.",
+        "lt": "Automatin? siunt? jud?jimo istorija neprieinama.",
+        "fi": "Pakettien automaattinen liikehistoria ei ole saatavilla."
+      }
+    },
+    "deviceUpdates": {
+      "available": false,
+      "reason": "NO_VERIFIED_HISTORY",
+      "message": {
+        "et": "Kinnitatud paigaldusajalugu pole saadaval.",
+        "en": "Verified installation history is unavailable.",
+        "ru": "?????????????? ??????? ????????? ??????????.",
+        "lv": "Apstiprin?ta instal??anas v?sture nav pieejama.",
+        "lt": "Patvirtinta diegimo istorija neprieinama.",
+        "fi": "Vahvistettu asennushistoria ei ole saatavilla."
+      }
+    }
+  }
+}

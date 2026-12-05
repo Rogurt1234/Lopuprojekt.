@@ -1,4 +1,103 @@
-# Hommik API contract v31
+# Hommik API contract v32
+
+## Unified account activity (specified before implementation)
+
+`GET /api/v1/me/activity?type=&from=&to=&cursor=&limit=20` requires the user's
+cookie session. `type` is one of the item types below; omitted means all.
+`from`/`to` are ISO8601 instants with offsets, inclusive, with from <= to.
+Omitted from means30 days before the first request; omitted to means now.
+Limit is1–100. The clock is real; this history does not create simulated actions.
+Responses are private/no-store. Canonical media also supports lang/tz.
+
+Exact schemas: backend/src/api/activity-types.ts; exact native/canonical and empty
+fixtures: backend/src/mocks/data/v32-activity.json. Text6 retains all six labels;
+summary is original authorized user/source text, never translated or invented.
+
+```ts
+type ActivityType =
+  | "automation"
+  | "notification"
+  | "parcel"
+  | "invitation"
+  | "device"
+  | "home"
+  | "calendar";
+type ActivityPage = {
+  items: {
+    id: string; // stable source-prefixed key
+    type: ActivityType;
+    event:
+      | "automation.finished"
+      | "notification.created"
+      | "parcel.saved"
+      | "invitation.accepted"
+      | "device.action"
+      | "home.finished"
+      | "calendar.created";
+    occurredAt: string;
+    title: Text6;
+    summary: string | null;
+    outcome: "succeeded" | "failed" | "cancelled" | "pending" | null;
+    target: {
+      resource:
+        | "automations"
+        | "notifications"
+        | "parcels"
+        | "households"
+        | "devices"
+        | "integrations"
+        | "calendars";
+      id: string;
+    };
+  }[];
+  nextCursor: string | null;
+  snapshotAt: string;
+  coverage: {
+    payments: { available: false; reason: "NOT_IMPLEMENTED"; message: Text6 };
+    parcelMovements: {
+      available: false;
+      reason: "NO_VERIFIED_FREE_API";
+      message: Text6;
+    };
+    deviceUpdates: {
+      available: false;
+      reason: "NO_VERIFIED_HISTORY";
+      message: Text6;
+    };
+  };
+  updatedAt: string;
+  stale: boolean;
+  source: {
+    id: "hommik:activity";
+    type: "derived" | "mock";
+    observedAt: string;
+  };
+};
+```
+
+Items sort by occurredAt descending then id descending. Signed ten-minute
+cursors bind user/session, locale/timezone, filters, initial time bounds and
+current household memberships/device ownership generations. Changing those
+requires refreshing the first page (400 INVALID_CURSOR). Limit may change.
+Deleted source records disappear; late writes require a first-page refresh.
+The upper time bound is fixed, not a retained database transaction snapshot.
+
+Sources are completed automation/home actions, owned notifications, saved
+parcel bookmarks, accepted invitations sent by this user in a current household,
+current-generation owned device commands and completed calendar creation records.
+An automation's underlying home command is excluded to avoid duplicate entries.
+Household notification/bookmark access is rechecked against current membership;
+device generation/ownership is checked before returning any related history.
+No tracking codes, invite addresses/tokens, integration payloads, notification
+data blobs, calendar descriptions or raw errors are returned. Existing market
+notification licence redaction applies. Titles describe recorded actions only:
+device.action is a command record, not proof of an installed update; parcel.saved
+is a bookmark, not an observed carrier movement. No payment records exist.
+Real mode reads real-origin domain records only and never falls back to fixtures.
+Mock/scenario mode uses the same service with isolated seeded records; empty,
+stale, error-upstream, error-not-configured and slow states are supported.
+
+API32 is specified here first; serving/OpenAPI remain31 until activation.
 
 ## Settings metadata (specified before implementation)
 

@@ -1,0 +1,450 @@
+{
+  "version": 32,
+  "operation": "GET /me/activity",
+  "request": {
+    "limit": 20
+  },
+  "response": {
+    "items": [
+      {
+        "id": "automation:demo-0",
+        "type": "automation",
+        "event": "automation.finished",
+        "occurredAt": "2026-12-04T07:00:00.000Z",
+        "title": {
+          "et": "Automaatika k?ivitus l?ppes",
+          "en": "Automation run finished",
+          "ru": "?????? ????????????? ????????",
+          "lv": "Automatiz?cijas izpilde pabeigta",
+          "lt": "Automatizavimo vykdymas baigtas",
+          "fi": "Automaation suoritus p??ttyi"
+        },
+        "summary": "Pesumasin",
+        "outcome": "succeeded",
+        "target": {
+          "resource": "automations",
+          "id": "demo-rule"
+        }
+      },
+      {
+        "id": "notification:demo-1",
+        "type": "notification",
+        "event": "notification.created",
+        "occurredAt": "2026-12-04T06:00:00.000Z",
+        "title": {
+          "et": "Uus teavitus",
+          "en": "New notification",
+          "ru": "????? ???????????",
+          "lv": "Jauns pazi?ojums",
+          "lt": "Naujas prane?imas",
+          "fi": "Uusi ilmoitus"
+        },
+        "summary": "Elektrihinna teavitus",
+        "outcome": null,
+        "target": {
+          "resource": "notifications",
+          "id": "demo-notice"
+        }
+      },
+      {
+        "id": "parcel:demo-2",
+        "type": "parcel",
+        "event": "parcel.saved",
+        "occurredAt": "2026-12-04T05:00:00.000Z",
+        "title": {
+          "et": "Paki j?rjehoidja salvestatud",
+          "en": "Parcel bookmark saved",
+          "ru": "??????? ????????? ? ????????",
+          "lv": "S?t?juma gr?matz?me saglab?ta",
+          "lt": "Siuntos ?ym? i?saugota",
+          "fi": "Paketin kirjanmerkki tallennettu"
+        },
+        "summary": "Talvepakk",
+        "outcome": null,
+        "target": {
+          "resource": "parcels",
+          "id": "demo-parcel"
+        }
+      },
+      {
+        "id": "invitation:demo-3",
+        "type": "invitation",
+        "event": "invitation.accepted",
+        "occurredAt": "2026-12-04T04:00:00.000Z",
+        "title": {
+          "et": "Kutse vastu v?etud",
+          "en": "Invitation accepted",
+          "ru": "??????????? ???????",
+          "lv": "Uzaicin?jums pie?emts",
+          "lt": "Kvietimas priimtas",
+          "fi": "Kutsu hyv?ksytty"
+        },
+        "summary": "Meie kodu",
+        "outcome": "succeeded",
+        "target": {
+          "resource": "households",
+          "id": "demo-family"
+        }
+      },
+      {
+        "id": "device:demo-4",
+        "type": "device",
+        "event": "device.action",
+        "occurredAt": "2026-12-04T03:00:00.000Z",
+        "title": {
+          "et": "Seadme k?sk registreeritud",
+          "en": "Device command recorded",
+          "ru": "??????? ?????????? ????????",
+          "lv": "Ier?ces komanda re?istr?ta",
+          "lt": "?renginio komanda u?registruota",
+          "fi": "Laitteen komento kirjattu"
+        },
+        "summary": null,
+        "outcome": "pending",
+        "target": {
+          "resource": "devices",
+          "id": "demo-kitchen"
+        }
+      },
+      {
+        "id": "home:demo-5",
+        "type": "home",
+        "event": "home.finished",
+        "occurredAt": "2026-12-04T02:00:00.000Z",
+        "title": {
+          "et": "Koduseadme k?sk l?ppes",
+          "en": "Home command finished",
+          "ru": "??????? ?????? ???? ?????????",
+          "lv": "M?jas ier?ces komanda pabeigta",
+          "lt": "Nam? ?renginio komanda baigta",
+          "fi": "Kodin laitteen komento p??ttyi"
+        },
+        "summary": null,
+        "outcome": "succeeded",
+        "target": {
+          "resource": "integrations",
+          "id": "demo-home"
+        }
+      },
+      {
+        "id": "calendar:demo-6",
+        "type": "calendar",
+        "event": "calendar.created",
+        "occurredAt": "2026-12-04T01:00:00.000Z",
+        "title": {
+          "et": "Kalendris?ndmuse loomine salvestatud",
+          "en": "Calendar event creation recorded",
+          "ru": "???????? ??????? ????????? ????????",
+          "lv": "Kalend?ra notikuma izveide re?istr?ta",
+          "lt": "Kalendoriaus ?vykio suk?rimas u?registruotas",
+          "fi": "Kalenteritapahtuman luonti kirjattu"
+        },
+        "summary": null,
+        "outcome": "succeeded",
+        "target": {
+          "resource": "calendars",
+          "id": "demo-calendar"
+        }
+      }
+    ],
+    "nextCursor": null,
+    "snapshotAt": "2026-12-04T08:00:00.000Z",
+    "coverage": {
+      "payments": {
+        "available": false,
+        "reason": "NOT_IMPLEMENTED",
+        "message": {
+          "et": "Maksete ajalugu pole saadaval.",
+          "en": "Payment history is unavailable.",
+          "ru": "??????? ???????? ??????????.",
+          "lv": "Maks?jumu v?sture nav pieejama.",
+          "lt": "Mok?jim? istorija neprieinama.",
+          "fi": "Maksuhistoria ei ole saatavilla."
+        }
+      },
+      "parcelMovements": {
+        "available": false,
+        "reason": "NO_VERIFIED_FREE_API",
+        "message": {
+          "et": "Pakkide automaatset liikumisajalugu pole saadaval.",
+          "en": "Automatic parcel movement history is unavailable.",
+          "ru": "?????????????? ??????? ??????????? ??????? ??????????.",
+          "lv": "Autom?tiska s?t?jumu kust?bas v?sture nav pieejama.",
+          "lt": "Automatin? siunt? jud?jimo istorija neprieinama.",
+          "fi": "Pakettien automaattinen liikehistoria ei ole saatavilla."
+        }
+      },
+      "deviceUpdates": {
+        "available": false,
+        "reason": "NO_VERIFIED_HISTORY",
+        "message": {
+          "et": "Kinnitatud paigaldusajalugu pole saadaval.",
+          "en": "Verified installation history is unavailable.",
+          "ru": "?????????????? ??????? ????????? ??????????.",
+          "lv": "Apstiprin?ta instal??anas v?sture nav pieejama.",
+          "lt": "Patvirtinta diegimo istorija neprieinama.",
+          "fi": "Vahvistettu asennushistoria ei ole saatavilla."
+        }
+      }
+    },
+    "updatedAt": "2026-12-04T08:00:00.000Z",
+    "stale": false,
+    "source": {
+      "id": "hommik:activity",
+      "type": "mock",
+      "observedAt": "2026-12-04T08:00:00.000Z"
+    }
+  },
+  "canonicalResponse": {
+    "data": {
+      "items": [
+        {
+          "id": "automation:demo-0",
+          "type": "automation",
+          "event": "automation.finished",
+          "occurredAt": "2026-12-04T07:00:00.000Z",
+          "title": {
+            "et": "Automaatika k?ivitus l?ppes",
+            "en": "Automation run finished",
+            "ru": "?????? ????????????? ????????",
+            "lv": "Automatiz?cijas izpilde pabeigta",
+            "lt": "Automatizavimo vykdymas baigtas",
+            "fi": "Automaation suoritus p??ttyi"
+          },
+          "summary": "Pesumasin",
+          "outcome": "succeeded",
+          "target": {
+            "resource": "automations",
+            "id": "demo-rule"
+          }
+        },
+        {
+          "id": "notification:demo-1",
+          "type": "notification",
+          "event": "notification.created",
+          "occurredAt": "2026-12-04T06:00:00.000Z",
+          "title": {
+            "et": "Uus teavitus",
+            "en": "New notification",
+            "ru": "????? ???????????",
+            "lv": "Jauns pazi?ojums",
+            "lt": "Naujas prane?imas",
+            "fi": "Uusi ilmoitus"
+          },
+          "summary": "Elektrihinna teavitus",
+          "outcome": null,
+          "target": {
+            "resource": "notifications",
+            "id": "demo-notice"
+          }
+        },
+        {
+          "id": "parcel:demo-2",
+          "type": "parcel",
+          "event": "parcel.saved",
+          "occurredAt": "2026-12-04T05:00:00.000Z",
+          "title": {
+            "et": "Paki j?rjehoidja salvestatud",
+            "en": "Parcel bookmark saved",
+            "ru": "??????? ????????? ? ????????",
+            "lv": "S?t?juma gr?matz?me saglab?ta",
+            "lt": "Siuntos ?ym? i?saugota",
+            "fi": "Paketin kirjanmerkki tallennettu"
+          },
+          "summary": "Talvepakk",
+          "outcome": null,
+          "target": {
+            "resource": "parcels",
+            "id": "demo-parcel"
+          }
+        },
+        {
+          "id": "invitation:demo-3",
+          "type": "invitation",
+          "event": "invitation.accepted",
+          "occurredAt": "2026-12-04T04:00:00.000Z",
+          "title": {
+            "et": "Kutse vastu v?etud",
+            "en": "Invitation accepted",
+            "ru": "??????????? ???????",
+            "lv": "Uzaicin?jums pie?emts",
+            "lt": "Kvietimas priimtas",
+            "fi": "Kutsu hyv?ksytty"
+          },
+          "summary": "Meie kodu",
+          "outcome": "succeeded",
+          "target": {
+            "resource": "households",
+            "id": "demo-family"
+          }
+        },
+        {
+          "id": "device:demo-4",
+          "type": "device",
+          "event": "device.action",
+          "occurredAt": "2026-12-04T03:00:00.000Z",
+          "title": {
+            "et": "Seadme k?sk registreeritud",
+            "en": "Device command recorded",
+            "ru": "??????? ?????????? ????????",
+            "lv": "Ier?ces komanda re?istr?ta",
+            "lt": "?renginio komanda u?registruota",
+            "fi": "Laitteen komento kirjattu"
+          },
+          "summary": null,
+          "outcome": "pending",
+          "target": {
+            "resource": "devices",
+            "id": "demo-kitchen"
+          }
+        },
+        {
+          "id": "home:demo-5",
+          "type": "home",
+          "event": "home.finished",
+          "occurredAt": "2026-12-04T02:00:00.000Z",
+          "title": {
+            "et": "Koduseadme k?sk l?ppes",
+            "en": "Home command finished",
+            "ru": "??????? ?????? ???? ?????????",
+            "lv": "M?jas ier?ces komanda pabeigta",
+            "lt": "Nam? ?renginio komanda baigta",
+            "fi": "Kodin laitteen komento p??ttyi"
+          },
+          "summary": null,
+          "outcome": "succeeded",
+          "target": {
+            "resource": "integrations",
+            "id": "demo-home"
+          }
+        },
+        {
+          "id": "calendar:demo-6",
+          "type": "calendar",
+          "event": "calendar.created",
+          "occurredAt": "2026-12-04T01:00:00.000Z",
+          "title": {
+            "et": "Kalendris?ndmuse loomine salvestatud",
+            "en": "Calendar event creation recorded",
+            "ru": "???????? ??????? ????????? ????????",
+            "lv": "Kalend?ra notikuma izveide re?istr?ta",
+            "lt": "Kalendoriaus ?vykio suk?rimas u?registruotas",
+            "fi": "Kalenteritapahtuman luonti kirjattu"
+          },
+          "summary": null,
+          "outcome": "succeeded",
+          "target": {
+            "resource": "calendars",
+            "id": "demo-calendar"
+          }
+        }
+      ],
+      "nextCursor": null,
+      "snapshotAt": "2026-12-04T08:00:00.000Z",
+      "coverage": {
+        "payments": {
+          "available": false,
+          "reason": "NOT_IMPLEMENTED",
+          "message": {
+            "et": "Maksete ajalugu pole saadaval.",
+            "en": "Payment history is unavailable.",
+            "ru": "??????? ???????? ??????????.",
+            "lv": "Maks?jumu v?sture nav pieejama.",
+            "lt": "Mok?jim? istorija neprieinama.",
+            "fi": "Maksuhistoria ei ole saatavilla."
+          }
+        },
+        "parcelMovements": {
+          "available": false,
+          "reason": "NO_VERIFIED_FREE_API",
+          "message": {
+            "et": "Pakkide automaatset liikumisajalugu pole saadaval.",
+            "en": "Automatic parcel movement history is unavailable.",
+            "ru": "?????????????? ??????? ??????????? ??????? ??????????.",
+            "lv": "Autom?tiska s?t?jumu kust?bas v?sture nav pieejama.",
+            "lt": "Automatin? siunt? jud?jimo istorija neprieinama.",
+            "fi": "Pakettien automaattinen liikehistoria ei ole saatavilla."
+          }
+        },
+        "deviceUpdates": {
+          "available": false,
+          "reason": "NO_VERIFIED_HISTORY",
+          "message": {
+            "et": "Kinnitatud paigaldusajalugu pole saadaval.",
+            "en": "Verified installation history is unavailable.",
+            "ru": "?????????????? ??????? ????????? ??????????.",
+            "lv": "Apstiprin?ta instal??anas v?sture nav pieejama.",
+            "lt": "Patvirtinta diegimo istorija neprieinama.",
+            "fi": "Vahvistettu asennushistoria ei ole saatavilla."
+          }
+        }
+      },
+      "updatedAt": "2026-12-04T08:00:00.000Z",
+      "stale": false,
+      "source": {
+        "id": "hommik:activity",
+        "type": "mock",
+        "observedAt": "2026-12-04T08:00:00.000Z"
+      }
+    },
+    "updatedAt": "2026-12-04T08:00:00.000Z",
+    "stale": false,
+    "locale": "et",
+    "timezone": "Europe/Tallinn",
+    "source": {
+      "id": "hommik:me",
+      "type": "mock",
+      "observedAt": null
+    }
+  },
+  "emptyResponse": {
+    "items": [],
+    "nextCursor": null,
+    "snapshotAt": "2026-12-04T08:00:00.000Z",
+    "coverage": {
+      "payments": {
+        "available": false,
+        "reason": "NOT_IMPLEMENTED",
+        "message": {
+          "et": "Maksete ajalugu pole saadaval.",
+          "en": "Payment history is unavailable.",
+          "ru": "??????? ???????? ??????????.",
+          "lv": "Maks?jumu v?sture nav pieejama.",
+          "lt": "Mok?jim? istorija neprieinama.",
+          "fi": "Maksuhistoria ei ole saatavilla."
+        }
+      },
+      "parcelMovements": {
+        "available": false,
+        "reason": "NO_VERIFIED_FREE_API",
+        "message": {
+          "et": "Pakkide automaatset liikumisajalugu pole saadaval.",
+          "en": "Automatic parcel movement history is unavailable.",
+          "ru": "?????????????? ??????? ??????????? ??????? ??????????.",
+          "lv": "Autom?tiska s?t?jumu kust?bas v?sture nav pieejama.",
+          "lt": "Automatin? siunt? jud?jimo istorija neprieinama.",
+          "fi": "Pakettien automaattinen liikehistoria ei ole saatavilla."
+        }
+      },
+      "deviceUpdates": {
+        "available": false,
+        "reason": "NO_VERIFIED_HISTORY",
+        "message": {
+          "et": "Kinnitatud paigaldusajalugu pole saadaval.",
+          "en": "Verified installation history is unavailable.",
+          "ru": "?????????????? ??????? ????????? ??????????.",
+          "lv": "Apstiprin?ta instal??anas v?sture nav pieejama.",
+          "lt": "Patvirtinta diegimo istorija neprieinama.",
+          "fi": "Vahvistettu asennushistoria ei ole saatavilla."
+        }
+      }
+    },
+    "updatedAt": "2026-12-04T08:00:00.000Z",
+    "stale": false,
+    "source": {
+      "id": "hommik:activity",
+      "type": "mock",
+      "observedAt": "2026-12-04T08:00:00.000Z"
+    }
+  }
+}

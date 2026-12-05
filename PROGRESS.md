@@ -2,6 +2,8 @@
 
 ## Active task — frontend readiness
 
+Contract32 activity timeline is specified before implementation, with strict Zod types and exact native/canonical/empty fixtures validated directly. It exposes seven recorded event types, private keyset pagination/current access fences and explicit unavailable payment/parcel-movement/device-installation history. Runtime/OpenAPI remain31 until activation. Implement/test next; remaining Phase3 and Phase4 pending.
+
 Settings Phase3.1 is committed5163c54 and qualified: frozen real audit390/390 across325 operations, SQLite113/3, PostgreSQL112/3 plus the later pure owner-reader assertion on SQLite, SDK56/11 and all documented type/build/drift/format gates pass. Exact audit tables are backend/verification/audit-frontend-settings-qualified-real.{json,md}; report backend/FRONTEND_SETTINGS.md. Remaining Phase3 items and Phase4 remain pending. Next contract32 activity timeline, fixtures before implementation; no payment/parcel-movement/device-update success history may be invented from absent records.
 
 Phase3.1 settings is active as API31:16 sections/87 native writable fields, all six label/help locales, actual default schemas, owner-session readers, option bindings, strict real/mock cache provenance and signed pagination. SQLite113/3 files, PostgreSQL112/3 before one additional pure reader assertion, SDK56/11, backend/client build/typecheck, final generated drift and full formatting pass. The frozen compiled real audit is running separately on3340; do not claim its result yet. See backend/FRONTEND_SETTINGS.md. Phase2 remains complete. Remaining Phase3 support APIs and Phase4 are pending. Owner frontend/vite.config.ts and untracked UI are preserved.

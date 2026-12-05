@@ -1,0 +1,27 @@
+✔ an absent frontend is explicitly optional for a backend-only checkout (7.6129ms)
+✔ the real launcher refuses to reuse a mock backend (79.3157ms)
+✔ malformed optional forecast configuration does not fail the launcher (5.6565ms)
+✔ disabled forecast ignores its otherwise invalid URL (0.9258ms)
+✔ unknown services fail before probing another service (0.4965ms)
+✔ only reuses a compatible backend (38.8647ms)
+✔ reuses a backend while its bounded dependency checks are slow (1713.6222ms)
+✔ an occupied optional forecast port does not fail other services (18.5135ms)
+C:\Users\radev\OneDrive\vsc projects\project\backend\.test-launcher-fWmutW\forecast\.venv\Scripts\python.exe: No module named uvicorn
+✔ missing forecast environment and a crashing predictor stay optional (425.3581ms)
+✔ rejects an explicitly configured obsolete Python without silently choosing another (1.8636ms)
+✔ finds an installed uv interpreter without launching Microsoft Store aliases or downloading Python (20.0175ms)
+✔ reports an absent optional runtime without throwing or starting any command (0.4298ms)
+Looking in links: c:\Users\radev\AppData\Local\Temp\tmp_ssjplio
+Processing C:\Users\radev\AppData\Local\Temp\tmp_ssjplio\pip-26.3-py3-none-any.whl
+Installing collected packages: pip
+Successfully installed pip-26.3
+✔ bootstraps an actual pip-less virtual environment without a network (11100.4055ms)
+✔ reports a missing Python executable (2.0981ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11233.7143

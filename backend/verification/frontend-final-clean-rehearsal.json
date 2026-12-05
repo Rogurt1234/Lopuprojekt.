@@ -1,0 +1,64 @@
+{
+  "checkedAt": "2026-12-05T03:48:42.823Z",
+  "setupRevision": "cd73e7dec8632dbaecd4a5338e6a63e2bd9d1773",
+  "cleanTestRevision": "12081330038d3a5cb9848f63d68013ed5b767901",
+  "frontend": {
+    "files": 180,
+    "sha256": "c85f07d37cbaee9538a1bede380f73549c3c73622ed9db7ccf7b8306db11f14e",
+    "mismatches": []
+  },
+  "serving": {
+    "files": 594,
+    "cleanMismatches": [],
+    "changesSinceApi36": [
+      "backend/src/mocks/data/v27.json"
+    ],
+    "handlersUnchanged": true
+  },
+  "cleanTestSetupPatch": [
+    "backend/tests/v21-narration.test.ts: create ignored temporary parent",
+    "backend/tests/v21-storage.test.ts: create ignored temporary parent"
+  ],
+  "gates": {
+    "setup": "passed",
+    "sdkRuntimeImport": "passed",
+    "frontendBuild": "passed",
+    "doctor": "passed with explicit optional-provider warnings",
+    "devAll": "fresh real API/forecast; existing5173 frontend reused",
+    "demoSeed": "passed",
+    "demoBrowser": "11/11",
+    "productBrowser": "5/5",
+    "baselineAudit": "404/404",
+    "fullDatabaseSuites": "pending"
+  },
+  "artifacts": [
+    {
+      "path": "backend/verification/frontend-final-clean-product-browser.json",
+      "sha256": "3ab7486abec6be6f4bf2feab8d44554dbcdba8263234a36f1f417df8422f26d6"
+    },
+    {
+      "path": "backend/verification/frontend-final-clean-demo-browser.json",
+      "sha256": "0905709e8c0a5e2b00aad4c45b4e7fa59e02b6128972451a6363cfdf72c2755b"
+    },
+    {
+      "path": "backend/verification/frontend-final-clean-doctor.json",
+      "sha256": "42053a514aee37de506abb611bcfdd90342ba852a27365137b3096ca8936e62d"
+    },
+    {
+      "path": "backend/verification/frontend-final-clean-doctor.md",
+      "sha256": "a7dc634521f56593cde9e6b2f92bfdf83bf0eb8e75c381108e6cd5e6e57d465f"
+    },
+    {
+      "path": "backend/verification/audit-frontend-final-clean-baseline.json",
+      "sha256": "6213dab8278d48d89d3ceff3422dbde55302b0c50104fd5266c7b0ae5fd53ee0"
+    },
+    {
+      "path": "backend/verification/audit-frontend-final-clean-baseline.md",
+      "sha256": "d80e6eff5b6f1c5e3aa80793af645900f94f7aabedb35868d1d35db13885c7b7"
+    },
+    {
+      "path": "backend/verification/frontend-final-clean-baseline-manifest.json",
+      "sha256": "99dddc3e3f9899d75ce82044650e7883e2177bbbfba993fd52fde4b6b733e7d6"
+    }
+  ]
+}

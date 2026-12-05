@@ -1,0 +1,9 @@
+{
+  "startedAt": "2026-12-05T03:47:51.629Z",
+  "finishedAt": "2026-12-05T03:48:05.653Z",
+  "mode": "real",
+  "jobError": null,
+  "realArticles": 1113,
+  "fixtureArticles": 0,
+  "note": "One real RSS ingestion into isolated clean database; no fixtures imported"
+}

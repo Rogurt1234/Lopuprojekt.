@@ -1,0 +1,22 @@
+
+> dev:all
+> concurrently --names api,ui,forecast --prefix-colors blue,magenta,green --kill-others-on-fail "node ops/dev-service.mjs backend" "node ops/dev-service.mjs frontend" "node ops/dev-service.mjs forecast"
+
+[ui] Using the existing frontend on localhost:5173
+[ui] node ops/dev-service.mjs frontend exited with code 0
+[api] 
+[api] > hommik-backend@36.0.0 predev
+[api] > node scripts/database.mjs generate
+[api] 
+[api] 
+[api] > hommik-backend@36.0.0 dev
+[api] > tsx watch src/server.ts
+[api] 
+[api] {"level":40,"time":1796441092679,"pid":39064,"hostname":"Robert","features":["tartunlp-tts","argos-translation","finnhub","alpha-vantage","twelve-data","firms","ais","opensky","entsoe","fingrid","email","web-push","google-calendar","outlook-calendar"],"missing":["TARTU_TTS_USE_APPROVED","TRANSLATION_LOCAL_URL","TRANSLATION_SERVICE_TOKEN","FINNHUB_KEY","ALPHAVANTAGE_KEY","TWELVE_DATA_KEY","TWELVE_DATA_EXTERNAL_DISPLAY_APPROVED","FIRMS_MAP_KEY","AISSTREAM_KEY","OPENSKY_LICENSED","ENTSOE_TOKEN","FINGRID_API_KEY","SMTP_HOST","SMTP_FROM","VAPID_PUBLIC_KEY","VAPID_PRIVATE_KEY","VAPID_SUBJECT","GOOGLE_CALENDAR_CLIENT_ID","GOOGLE_CALENDAR_CLIENT_SECRET","OUTLOOK_CLIENT_ID","OUTLOOK_CLIENT_SECRET"],"msg":"Optional features disabled; set their credentials to enable them"}
+[forecast] INFO:     Started server process [56512]
+[forecast] INFO:     Waiting for application startup.
+[forecast] INFO:     Application startup complete.
+[forecast] INFO:     Uvicorn running on http://127.0.0.1:8038 (Press CTRL+C to quit)
+[api] {"level":30,"time":1796441094643,"pid":39064,"hostname":"Robert","host":"127.0.0.1","port":3342,"mock":false,"msg":"Hommik backend listening"}
+[api] {"level":30,"time":1796441094864,"pid":39064,"hostname":"Robert","msg":"Database ready; background services scheduled"}
+[forecast] INFO:     127.0.0.1:50325 - "GET /health HTTP/1.1" 200 OK

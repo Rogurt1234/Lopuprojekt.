@@ -1,6 +1,6 @@
 {
   "version": "38.0.0",
-  "schemaSha256": "33d54072624827b83c9fdc01fa48391cbc613e4ae6edd0d33dd32e30795aaa13",
+  "schemaSha256": "4fb960526df50bb8fae17e4ff9f14d38d42bde30e2ec073c412cedf853b299b3",
   "operations": [
     {
       "id": "deleteApiV1AdminBroadcastsById",
@@ -998,6 +998,15 @@
       "canonicalHook": "useGetApiV1ElectricityForecastSummaryV2"
     },
     {
+      "id": "getApiV1ElectricityMonth",
+      "method": "get",
+      "path": "/api/v1/electricity/month",
+      "required": false,
+      "representation": "application/json",
+      "hook": "useGetApiV1ElectricityMonth",
+      "canonicalHook": "useGetApiV1ElectricityMonthV2"
+    },
+    {
       "id": "getApiV1ElectricityMonthlyEstimate",
       "method": "get",
       "path": "/api/v1/electricity/monthly-estimate",
@@ -1005,6 +1014,24 @@
       "representation": "application/json",
       "hook": "useGetApiV1ElectricityMonthlyEstimate",
       "canonicalHook": "useGetApiV1ElectricityMonthlyEstimateV2"
+    },
+    {
+      "id": "getApiV1ElectricityNowSummary",
+      "method": "get",
+      "path": "/api/v1/electricity/now-summary",
+      "required": false,
+      "representation": "application/json",
+      "hook": "useGetApiV1ElectricityNowSummary",
+      "canonicalHook": "useGetApiV1ElectricityNowSummaryV2"
+    },
+    {
+      "id": "getApiV1ElectricityPlan",
+      "method": "get",
+      "path": "/api/v1/electricity/plan",
+      "required": true,
+      "representation": "application/json",
+      "hook": "useGetApiV1ElectricityPlan",
+      "canonicalHook": "useGetApiV1ElectricityPlanV2"
     },
     {
       "id": "getApiV1ElectricityStats",
@@ -1879,6 +1906,15 @@
       "representation": "application/json",
       "hook": "useGetApiV1SignalsCommodities",
       "canonicalHook": "useGetApiV1SignalsCommoditiesV2"
+    },
+    {
+      "id": "getApiV1SignalsEuribor",
+      "method": "get",
+      "path": "/api/v1/signals/euribor",
+      "required": false,
+      "representation": "application/json",
+      "hook": "useGetApiV1SignalsEuribor",
+      "canonicalHook": "useGetApiV1SignalsEuriborV2"
     },
     {
       "id": "getApiV1SignalsMacro",

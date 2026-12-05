@@ -840,6 +840,22 @@
     "GET /transport/lines/:id/shape": {
       "fields": ["features"],
       "reason": "The complete current set of static route geometry variants is returned together."
+    },
+    "GET /electricity/now-summary": {
+      "fields": ["warnings"],
+      "reason": "A scalar current-price verdict with bounded diagnostic codes."
+    },
+    "GET /electricity/month": {
+      "fields": ["warnings"],
+      "reason": "A single month-to-date estimate with bounded diagnostic codes."
+    },
+    "GET /electricity/plan": {
+      "fields": ["windows", "missingDates", "warnings"],
+      "reason": "One ranked contiguous window per selected local day, at most seven."
+    },
+    "GET /signals/euribor": {
+      "fields": ["rates"],
+      "reason": "Exactly three tenors form a complete delayed-rate board."
     }
   }
 }

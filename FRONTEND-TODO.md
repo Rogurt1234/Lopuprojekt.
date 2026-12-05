@@ -1,5 +1,11 @@
 # Frontend build plan — API38 finalisation in progress
 
+Electricity/signal contract increment: `/electricity/now-summary`, `/electricity/month`,
+`/electricity/plan` and `/signals/euribor`, plus aligned macro history and EUR
+commodity history, are being specified before handlers. Wait for the matching
+implementation qualification before replacing existing calls. Forecast reads
+gain `forecastAvailable`; false still permits official day-ahead prices.
+
 Part2 transport handlers and fixtures are implemented, and the real server runs
 API38. The focused real-source probe passes13/13, including GPS, route geometry,
 favourite filters and a vehicle stream. The remaining Part2 electricity,

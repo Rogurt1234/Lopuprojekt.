@@ -49,7 +49,8 @@
       "missingDates": [],
       "warnings": ["MOCK_FIXTURE_NOT_BACKTEST_EVIDENCE"],
       "updatedAt": "2026-12-01T08:00:00.000Z",
-      "stale": false
+      "stale": false,
+      "forecastAvailable": true
     },
     "accuracy": {
       "area": "ee",
@@ -237,7 +238,8 @@
       "available": true,
       "warnings": [],
       "updatedAt": "2026-12-01T08:00:00.000Z",
-      "stale": false
+      "stale": false,
+      "forecastAvailable": true
     },
     "bestDays": {
       "windows": [
@@ -260,7 +262,8 @@
       "available": true,
       "warnings": [],
       "updatedAt": "2026-12-01T08:00:00.000Z",
-      "stale": false
+      "stale": false,
+      "forecastAvailable": true
     },
     "settings": {
       "settings": {
@@ -534,7 +537,8 @@
             "available": true,
             "warnings": [],
             "updatedAt": "2026-12-01T08:00:00.000Z",
-            "stale": false
+            "stale": false,
+            "forecastAvailable": true
           }
         }
       ],

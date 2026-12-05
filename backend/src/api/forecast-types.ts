@@ -21,6 +21,7 @@ export const forecastSlotSchema = o({
   'Invalid price quantiles or interval',
 );
 export const forecastSchema = o({
+  forecastAvailable: z.boolean(),
   area: z.literal('ee'),
   unit: z.literal('EUR/MWh'),
   timezone: z.literal('Europe/Tallinn'),
@@ -74,6 +75,7 @@ export const forecastDaySchema = o({
   text: s,
 });
 export const forecastSummarySchema = o({
+  forecastAvailable: z.boolean(),
   language: z.enum(['et', 'en']),
   days: z.array(forecastDaySchema),
   modelVersion: s.nullable(),
@@ -96,6 +98,7 @@ export const forecastWindowSchema = o({
   confidence: forecastConfidence,
 });
 export const forecastBestDaysSchema = o({
+  forecastAvailable: z.boolean(),
   windows: z.array(forecastWindowSchema),
   modelVersion: s.nullable(),
   generatedAt: t.nullable(),

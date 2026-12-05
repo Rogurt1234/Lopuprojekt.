@@ -2248,6 +2248,30 @@
       "scenarios": [],
       "emptyFields": [],
       "unchangedReason": "Owner authorization, validation and durable favourite filters remain authoritative."
+    },
+    {
+      "operation": "GET /api/v1/electricity/now-summary",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/electricity/month",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/electricity/plan",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/signals/euribor",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
     }
   ]
 }

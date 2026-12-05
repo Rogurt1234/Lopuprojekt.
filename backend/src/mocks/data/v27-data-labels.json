@@ -2277,7 +2277,8 @@
       "available": true,
       "warnings": [],
       "updatedAt": "2026-12-04T05:30:00.000Z",
-      "stale": false
+      "stale": false,
+      "forecastAvailable": true
     },
     "localized": [
       {
@@ -2335,7 +2336,8 @@
             "available": true,
             "warnings": [],
             "updatedAt": "2026-12-04T05:30:00.000Z",
-            "stale": false
+            "stale": false,
+            "forecastAvailable": true
           }
         }
       },
@@ -2394,7 +2396,8 @@
             "available": true,
             "warnings": [],
             "updatedAt": "2026-12-04T05:30:00.000Z",
-            "stale": false
+            "stale": false,
+            "forecastAvailable": true
           }
         }
       }

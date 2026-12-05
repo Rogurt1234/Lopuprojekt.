@@ -1,5 +1,150 @@
 # Hommik API contract v38
 
+## Finalisation Part 2: electricity and signals
+
+These additions are specified before their handlers. Every response uses the
+session/paired-device gate. Exact schemas are in
+`backend/src/api/data-finalisation-types.ts`; native/canonical examples and the
+generated SDK accompany the contract increment. All amounts are finite numbers;
+missing observations remain null. `DataMeta` means exactly
+`{available:boolean,reason:string|null,updatedAt:ISO8601,stale:boolean}`.
+
+`EnergyPackage` is `{operator,operatorName,package,packageName,displayName}` with
+string fields. Display names come from verified tariff rows, for example
+`Elektrilevi Võrk 2`. Fees and VAT retain timestamp-specific validity.
+
+`GET /electricity/now-summary` returns:
+
+```ts
+DataMeta & {
+  now: ISO8601; package: EnergyPackage; current: FinalSlot|null;
+  level: "cheap"|"normal"|"expensive"|null;
+  comparison: { today: PriceReference; last30Days: PriceReference };
+  nextCheaper: {from:ISO8601;to:ISO8601;finalCentsKwh:number;minutesUntil:number}|null;
+  cheapestWindow: FinalWindow|null;
+  tomorrow: {
+    published:boolean;averageFinalCentsKwh:number|null;changePct:number|null;
+    text:{et:string;en:string};expectedAt:ISO8601;minutesUntilExpected:number;
+  };
+  warnings:string[];
+}
+type PriceReference = {
+  averageFinalCentsKwh:number|null;differencePct:number|null;
+  level:"cheap"|"normal"|"expensive"|null;
+  coveredHours:number;expectedHours:number;
+};
+```
+
+`FinalSlot` and `FinalWindow` retain the exact `/electricity` shapes. References
+use duration-weighted final prices: today's complete known slots and the previous
+30 local calendar days. Cheap/expensive require a20% difference from each
+reference (absolute denominator for negative prices, minimum2c/kWh threshold
+around zero). Overall cheap/expensive requires agreement; otherwise normal.
+Missing references remain null and produce a warning. The next cheaper slot uses
+future official prices from today/tomorrow, never an assumed future price.
+The cheapest contiguous window is three hours. Tomorrow's percentage compares
+full-day weighted averages; missing/near-zero denominators yield null.
+
+The expected Elering publication is14:45 Europe/Tallinn, an estimate rather than
+a promise; a delayed publication leaves the countdown at zero. This corrects the
+older approximate CET wording using [Elering's current explanation](https://estfeed.elering.ee/exchange-prices).
+The existing electricity publication notification becomes an idempotent
+`electricity-published` notification with et/en summary; it follows electricity
+notification opt-ins and existing quiet-hour/delivery settings.
+
+`GET /electricity/month` returns:
+
+```ts
+DataMeta & {
+  month:"YYYY-MM";from:ISO8601;to:ISO8601;package:EnergyPackage;
+  averageFinalCentsKwh:number|null;spotAverageFinalCentsKwh:number|null;
+  consumption:{monthlyKwh:number|null;estimatedMonthToDateKwh:number|null;
+    basis:"uniform-over-month-hours"};
+  estimatedBillEur:number|null;variableCostsEur:number|null;fixedCostsEur:number|null;
+  monthlyFixedCosts:{networkExVatEur:number;vatEur:number;totalEur:number};
+  comparison:{fixedOfferExVatCentsKwh:number;spotBillEur:number|null;
+    fixedBillEur:number|null;savingsWithSpotEur:number|null;text:{et:string;en:string}}|null;
+  coverage:{coveredHours:number;expectedHours:number;complete:boolean};warnings:string[];
+}
+```
+
+The month is in Europe/Tallinn and ends at request time. Consumption and fixed
+costs are prorated by elapsed real month hours, including DST. Bills are estimates,
+not meter readings; missing consumption leaves bill amounts null. A fixed-offer
+comparison uses the saved ex-VAT offer and identical fees/margin/network for both
+contracts. Positive `savingsWithSpotEur` means spot was cheaper. Incomplete price
+history is disclosed; no missing price is silently filled with zero.
+
+`GET /electricity/plan?hours=3&kwh=2&days=7` accepts quarter-hour multiples0.25–24,
+optional kWh>0 up to1000, and days1–7. Days include today's remaining future
+intervals; past slots and windows crossing a local day boundary are excluded.
+It returns `DataMeta & {from,to,hours,kwh:number|null,days,package:EnergyPackage,
+best:ForecastWindow|null,windows:ForecastWindow[],forecastAvailable:boolean,
+modelVersion:string|null,generatedAt:ISO8601|null,missingDates:string[],warnings:string[]}`.
+Windows use the existing exact forecast-window shape, ordered by average final
+P50 price then start time; at most one complete contiguous window per day.
+Official prices always supersede predictions. The legacy window/best-days routes
+remain compatibility reads.
+
+`/electricity/forecast`, `/electricity/forecast/summary` and
+`/electricity/forecast/best-days` add required `forecastAvailable:boolean`, true
+when predicted slots contribute. A disabled/unconfigured/unavailable forecasting
+integration must still serve available official prices and false, without
+`SERVICE_STARTING`. An evaluated cached forecast can be served stale; no fixture
+or invented baseline replaces missing observations. The electricity module's
+own kill switch still applies.
+
+`GET /signals/euribor` returns:
+
+```ts
+DataMeta & {
+  source:"Bank of Finland / EMMI";sourceUrl:string;attribution:string;delayHours:24;
+  rates: (DataMeta & {tenorMonths:3|6|12;date:"YYYY-MM-DD"|null;
+    ratePct:number|null;change1mPp:number|null;change1yPp:number|null;
+    history:{date:"YYYY-MM-DD";ratePct:number}[]})[];
+  loan:{tenorMonths:3|6|12;marginPct:number;balanceEur:number;remainingMonths:number;
+    nextResetDate:"YYYY-MM-DD"|null;previousRatePct:number|null;latestRatePct:number|null;
+    paymentNowEur:number|null;paymentAtResetEstimateEur:number|null;
+    monthlyChangeEur:number|null;estimateNotFutureFixing:true;
+    assumptions:string[];text:{et:string;en:string}}|null;
+}
+```
+
+Exactly three tenors are returned, with daily observations for the last12 months.
+Changes are percentage points against the last available business day on/before
+the calendar1-month/1-year reference, with a maximum7-day gap. The source is24h
+delayed, so `date` is never described as a new fixing today. Saved enabled loans
+use equal-monthly annuity arithmetic with no assumed interest floor/fees; current
+payment requires a saved previous fixing. The reset estimate applies the latest
+reported fixing at the next reset and explicitly is not a forecast of that fixing.
+Source: [Bank of Finland official daily/historical XML and EMMI terms](https://www.suomenpankki.fi/en/statistics/interest-rates-and-exchange-rates/euribor-rates/).
+The free source permits noncommercial use; commercial redistribution requires
+EMMI permission. Commercial mode without `EURIBOR_REDISPLAY_APPROVED=true` returns
+unavailable `LICENSE_REQUIRED`, not substituted monthly averages or overnight rates.
+
+`GET /signals/macro?region=ee|eu` retains its existing fields. Each indicator adds
+`latest:{period:string,ee:number,eu:number,differencePp:number}|null` and
+`history:{period:string,ee:number|null,eu:number|null}[]`. Both regions use the same
+latest period with non-null observations for both; legacy `values` contains that
+region's aligned series. Monthly series have24 periods; GDP has8 quarters (24
+months), with missing observations retained as null. Inflation uses current full
+`prc_hicp_minr`, `coicop18=TOTAL`, `unit=RCH_A`; unemployment `UNE_RT_M`; GDP
+`NAMQ_10_GDP`. Attribution: Eurostat / European Commission, CC BY4.0, dataset and
+period retained. The old12-month HICP shortcut is no longer used.
+
+`GET /signals/commodities` retains its existing fields. Each item adds
+`priceEur:number|null`, `eurUnit:string`, `fxDate:"YYYY-MM-DD"|null`,
+`history:{date:"YYYY-MM-DD",price:number,priceEur:number|null,fxDate:"YYYY-MM-DD"|null}[]`
+(at most100 daily observations), and `whyItMatters:{et:string,en:string}`.
+History uses provider daily timestamps in UTC; FX uses the last available ECB
+business-day reference on/before each observation (at most7 days old), not a
+current rate applied retrospectively. Wheat is quoted in US cents/bushel and
+divided by100 before conversion to EUR/bushel; gold is EUR/troy ounce, Brent
+EUR/barrel and TTF EUR/MWh. Missing FX leaves EUR values null. Yahoo Finance and
+exchange personal/noncommercial terms remain in force; commercial/approved-provider
+mode cannot silently use the unlicensed Yahoo adapter. Frankfurter/ECB reference
+rates retain ECB attribution. No paid-only source or trading endpoint is added.
+
 ## Finalisation Part 2: transport and retired operations
 
 These provisions supersede the corresponding older sections. New transport

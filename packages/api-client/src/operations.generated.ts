@@ -4794,6 +4794,55 @@ export type GetApiV1ElectricityForecastSummaryV2Response = Awaited<
   ReturnType<typeof getApiV1ElectricityForecastSummaryV2>
 >;
 
+export type GetApiV1ElectricityMonthRequest = LegacyRequest<
+  Omit<FetchOptions<WireOperation<operations['getApiV1ElectricityMonth']>>, 'parseAs'>,
+  'lang' | 'tz'
+>;
+export function getApiV1ElectricityMonth(
+  client: HommikClient,
+  options: GetApiV1ElectricityMonthRequest = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.raw.GET('/api/v1/electricity/month', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1ElectricityMonth', method: 'get', path: '/api/v1/electricity/month' },
+    options.signal,
+  );
+}
+export type GetApiV1ElectricityMonthResponse = Awaited<ReturnType<typeof getApiV1ElectricityMonth>>;
+
+export type GetApiV1ElectricityMonthV2Request = Omit<
+  FetchOptions<WireOperation<operations['getApiV1ElectricityMonth']>>,
+  'parseAs'
+>;
+export function getApiV1ElectricityMonthV2(
+  client: HommikClient,
+  options: GetApiV1ElectricityMonthV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/electricity/month', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1ElectricityMonthV2',
+      method: 'get',
+      path: '/api/v1/electricity/month',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1ElectricityMonthV2Response = Awaited<
+  ReturnType<typeof getApiV1ElectricityMonthV2>
+>;
+
 export type GetApiV1ElectricityMonthlyEstimateRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1ElectricityMonthlyEstimate']>>, 'parseAs'>,
   'lang' | 'tz'
@@ -4847,6 +4896,106 @@ export function getApiV1ElectricityMonthlyEstimateV2(
 }
 export type GetApiV1ElectricityMonthlyEstimateV2Response = Awaited<
   ReturnType<typeof getApiV1ElectricityMonthlyEstimateV2>
+>;
+
+export type GetApiV1ElectricityNowSummaryRequest = LegacyRequest<
+  Omit<FetchOptions<WireOperation<operations['getApiV1ElectricityNowSummary']>>, 'parseAs'>,
+  'lang' | 'tz'
+>;
+export function getApiV1ElectricityNowSummary(
+  client: HommikClient,
+  options: GetApiV1ElectricityNowSummaryRequest = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.raw.GET('/api/v1/electricity/now-summary', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1ElectricityNowSummary', method: 'get', path: '/api/v1/electricity/now-summary' },
+    options.signal,
+  );
+}
+export type GetApiV1ElectricityNowSummaryResponse = Awaited<
+  ReturnType<typeof getApiV1ElectricityNowSummary>
+>;
+
+export type GetApiV1ElectricityNowSummaryV2Request = Omit<
+  FetchOptions<WireOperation<operations['getApiV1ElectricityNowSummary']>>,
+  'parseAs'
+>;
+export function getApiV1ElectricityNowSummaryV2(
+  client: HommikClient,
+  options: GetApiV1ElectricityNowSummaryV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/electricity/now-summary', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1ElectricityNowSummaryV2',
+      method: 'get',
+      path: '/api/v1/electricity/now-summary',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1ElectricityNowSummaryV2Response = Awaited<
+  ReturnType<typeof getApiV1ElectricityNowSummaryV2>
+>;
+
+export type GetApiV1ElectricityPlanRequest = LegacyRequest<
+  Omit<FetchOptions<WireOperation<operations['getApiV1ElectricityPlan']>>, 'parseAs'>,
+  'lang' | 'tz'
+>;
+export function getApiV1ElectricityPlan(
+  client: HommikClient,
+  options: GetApiV1ElectricityPlanRequest,
+) {
+  return client.execute(
+    (signal) =>
+      client.raw.GET('/api/v1/electricity/plan', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1ElectricityPlan', method: 'get', path: '/api/v1/electricity/plan' },
+    options.signal,
+  );
+}
+export type GetApiV1ElectricityPlanResponse = Awaited<ReturnType<typeof getApiV1ElectricityPlan>>;
+
+export type GetApiV1ElectricityPlanV2Request = Omit<
+  FetchOptions<WireOperation<operations['getApiV1ElectricityPlan']>>,
+  'parseAs'
+>;
+export function getApiV1ElectricityPlanV2(
+  client: HommikClient,
+  options: GetApiV1ElectricityPlanV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/electricity/plan', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1ElectricityPlanV2',
+      method: 'get',
+      path: '/api/v1/electricity/plan',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1ElectricityPlanV2Response = Awaited<
+  ReturnType<typeof getApiV1ElectricityPlanV2>
 >;
 
 export type GetApiV1ElectricityStatsRequest = LegacyRequest<
@@ -9164,6 +9313,53 @@ export function getApiV1SignalsCommoditiesV2(
 export type GetApiV1SignalsCommoditiesV2Response = Awaited<
   ReturnType<typeof getApiV1SignalsCommoditiesV2>
 >;
+
+export type GetApiV1SignalsEuriborRequest = LegacyRequest<
+  Omit<FetchOptions<WireOperation<operations['getApiV1SignalsEuribor']>>, 'parseAs'>,
+  'lang' | 'tz'
+>;
+export function getApiV1SignalsEuribor(
+  client: HommikClient,
+  options: GetApiV1SignalsEuriborRequest = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.raw.GET('/api/v1/signals/euribor', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1SignalsEuribor', method: 'get', path: '/api/v1/signals/euribor' },
+    options.signal,
+  );
+}
+export type GetApiV1SignalsEuriborResponse = Awaited<ReturnType<typeof getApiV1SignalsEuribor>>;
+
+export type GetApiV1SignalsEuriborV2Request = Omit<
+  FetchOptions<WireOperation<operations['getApiV1SignalsEuribor']>>,
+  'parseAs'
+>;
+export function getApiV1SignalsEuriborV2(
+  client: HommikClient,
+  options: GetApiV1SignalsEuriborV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/signals/euribor', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1SignalsEuriborV2',
+      method: 'get',
+      path: '/api/v1/signals/euribor',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1SignalsEuriborV2Response = Awaited<ReturnType<typeof getApiV1SignalsEuriborV2>>;
 
 export type GetApiV1SignalsMacroRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1SignalsMacro']>>, 'parseAs'>,

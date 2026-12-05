@@ -18,6 +18,7 @@ import { imageEndpoints } from './image-endpoints.js';
 import { clientErrorEndpoints } from './client-error-endpoints.js';
 import { finalisationEndpoints } from './finalisation-endpoints.js';
 import { transportEndpoints } from './transport-endpoints.js';
+import { dataFinalisationEndpoints } from './data-finalisation-endpoints.js';
 import {
   departuresQuerySchema,
   transportDeparturesSchema,
@@ -312,6 +313,7 @@ const empty = object({}),
   limit = z.coerce.number().int().min(1).max(100).optional(),
   day = z.enum(['today', 'tomorrow']).optional();
 export const endpoints: Endpoint[] = [
+  ...dataFinalisationEndpoints,
   ...transportEndpoints,
   ...finalisationEndpoints,
   ...clientErrorEndpoints,

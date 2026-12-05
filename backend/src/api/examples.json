@@ -1455,7 +1455,8 @@
       "missingDates": [],
       "warnings": [],
       "updatedAt": "2026-12-04T05:30:00.000Z",
-      "stale": false
+      "stale": false,
+      "forecastAvailable": false
     },
     "GET /electricity/forecast/accuracy": {
       "area": "ee",
@@ -1628,7 +1629,8 @@
       "available": false,
       "warnings": [],
       "updatedAt": "2026-12-04T05:30:00.000Z",
-      "stale": false
+      "stale": false,
+      "forecastAvailable": false
     },
     "GET /electricity/forecast/best-days": {
       "windows": [],
@@ -1637,7 +1639,8 @@
       "available": false,
       "warnings": [],
       "updatedAt": "2026-12-04T05:30:00.000Z",
-      "stale": false
+      "stale": false,
+      "forecastAvailable": false
     },
     "GET /me/forecast-settings": {
       "settings": {

@@ -2379,6 +2379,23 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/v1/electricity/month': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** GET /electricity/month */
+    get: operations['getApiV1ElectricityMonth'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/v1/electricity/monthly-estimate': {
     parameters: {
       query?: never;
@@ -2388,6 +2405,40 @@ export interface paths {
     };
     /** GET /electricity/monthly-estimate */
     get: operations['getApiV1ElectricityMonthlyEstimate'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/electricity/now-summary': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** GET /electricity/now-summary */
+    get: operations['getApiV1ElectricityNowSummary'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/electricity/plan': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** GET /electricity/plan */
+    get: operations['getApiV1ElectricityPlan'];
     put?: never;
     post?: never;
     delete?: never;
@@ -4916,6 +4967,23 @@ export interface paths {
     };
     /** GET /signals/commodities */
     get: operations['getApiV1SignalsCommodities'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/signals/euribor': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** GET /signals/euribor */
+    get: operations['getApiV1SignalsEuribor'];
     put?: never;
     post?: never;
     delete?: never;
@@ -33261,6 +33329,7 @@ export interface operations {
                           source: 'official' | 'forecast' | 'mixed';
                           text: string;
                         }[];
+                        forecastAvailable: boolean;
                         generatedAt: string | null;
                         /** @enum {string} */
                         language: 'et' | 'en';
@@ -33736,6 +33805,7 @@ export interface operations {
                             source: 'official' | 'forecast' | 'mixed';
                             text: string;
                           }[];
+                          forecastAvailable: boolean;
                           generatedAt: string | null;
                           /** @enum {string} */
                           language: 'et' | 'en';
@@ -34123,6 +34193,7 @@ export interface operations {
                             source: 'official' | 'forecast' | 'mixed';
                             text: string;
                           }[];
+                          forecastAvailable: boolean;
                           generatedAt: string | null;
                           /** @enum {string} */
                           language: 'et' | 'en';
@@ -50319,6 +50390,7 @@ export interface operations {
                       source: 'official' | 'forecast' | 'mixed';
                       text: string;
                     }[];
+                    forecastAvailable: boolean;
                     generatedAt: string | null;
                     /** @enum {string} */
                     language: 'et' | 'en';
@@ -50684,6 +50756,7 @@ export interface operations {
                           source: 'official' | 'forecast' | 'mixed';
                           text: string;
                         }[];
+                        forecastAvailable: boolean;
                         generatedAt: string | null;
                         /** @enum {string} */
                         language: 'et' | 'en';
@@ -51062,12 +51135,22 @@ export interface operations {
                         available: boolean;
                         changePct: number | null;
                         currency: string;
+                        eurUnit: string;
+                        fxDate: string | null;
+                        history: {
+                          /** Format: date */
+                          date: string;
+                          fxDate: string | null;
+                          price: number;
+                          priceEur: number | null;
+                        }[];
                         /** @enum {string} */
                         id: 'brent' | 'ttf' | 'gold' | 'wheat';
                         name_en: string;
                         name_et: string;
                         observedAt: string | null;
                         price: number | null;
+                        priceEur: number | null;
                         source: string;
                         sourceUrl: string;
                         stale: boolean;
@@ -51075,6 +51158,10 @@ export interface operations {
                         unit: string;
                         /** Format: date-time */
                         updatedAt: string;
+                        whyItMatters: {
+                          en: string;
+                          et: string;
+                        };
                       }[];
                       stale: boolean;
                       /** Format: date-time */
@@ -51088,8 +51175,19 @@ export interface operations {
                         available: boolean;
                         /** @enum {string} */
                         frequency: 'month' | 'quarter';
+                        history: {
+                          ee: number | null;
+                          eu: number | null;
+                          period: string;
+                        }[];
                         /** @enum {string} */
                         id: 'inflation' | 'unemployment' | 'gdp-growth';
+                        latest: {
+                          differencePp: number;
+                          ee: number;
+                          eu: number;
+                          period: string;
+                        } | null;
                         name_en: string;
                         name_et: string;
                         stale: boolean;
@@ -51859,6 +51957,7 @@ export interface operations {
                         source: 'official' | 'forecast' | 'mixed';
                         text: string;
                       }[];
+                      forecastAvailable: boolean;
                       generatedAt: string | null;
                       /** @enum {string} */
                       language: 'et' | 'en';
@@ -52333,6 +52432,7 @@ export interface operations {
                             source: 'official' | 'forecast' | 'mixed';
                             text: string;
                           }[];
+                          forecastAvailable: boolean;
                           generatedAt: string | null;
                           /** @enum {string} */
                           language: 'et' | 'en';
@@ -52904,6 +53004,7 @@ export interface operations {
                                   source: 'official' | 'forecast' | 'mixed';
                                   text: string;
                                 }[];
+                                forecastAvailable: boolean;
                                 generatedAt: (string & unknown & unknown) | null;
                                 /** @enum {string} */
                                 language: 'et' | 'en';
@@ -52967,6 +53068,7 @@ export interface operations {
                                   source: 'official' | 'forecast' | 'mixed';
                                   text: string;
                                 }[];
+                                forecastAvailable: boolean;
                                 generatedAt: (string & unknown & unknown) | null;
                                 /** @enum {string} */
                                 language: 'et' | 'en';
@@ -53478,6 +53580,14 @@ export interface operations {
                           available: boolean;
                           changePct: number | null;
                           currency: string;
+                          eurUnit: string;
+                          fxDate: string | null;
+                          history: {
+                            date: string;
+                            fxDate: string | null;
+                            price: number;
+                            priceEur: number | null;
+                          }[];
                           /** @enum {string} */
                           id: 'brent' | 'ttf' | 'gold' | 'wheat';
                           localized: {
@@ -53494,12 +53604,17 @@ export interface operations {
                             /** @constant */
                             unit: 'quote';
                           } | null;
+                          priceEur: number | null;
                           source: string;
                           sourceUrl: string;
                           stale: boolean;
                           symbol: string;
                           unit: string;
                           updatedAt: string;
+                          whyItMatters: {
+                            en: string;
+                            et: string;
+                          };
                         }[];
                         stale: boolean;
                         updatedAt: string;
@@ -53512,8 +53627,19 @@ export interface operations {
                           available: boolean;
                           /** @enum {string} */
                           frequency: 'month' | 'quarter';
+                          history: {
+                            ee: number | null;
+                            eu: number | null;
+                            period: string;
+                          }[];
                           /** @enum {string} */
                           id: 'inflation' | 'unemployment' | 'gdp-growth';
+                          latest: {
+                            differencePp: number;
+                            ee: number;
+                            eu: number;
+                            period: string;
+                          } | null;
                           localized: {
                             name: string | null;
                           };
@@ -62850,6 +62976,7 @@ export interface operations {
             available: boolean;
             /** @enum {string} */
             engine: 'lightgbm' | 'baseline' | 'mixed' | 'unavailable';
+            forecastAvailable: boolean;
             generatedAt: string | null;
             missingDates: string[];
             modelVersion: string | null;
@@ -62885,6 +63012,7 @@ export interface operations {
               available: boolean;
               /** @enum {string} */
               engine: 'lightgbm' | 'baseline' | 'mixed' | 'unavailable';
+              forecastAvailable: boolean;
               generatedAt: (string & (unknown & unknown)) | null;
               missingDates: (string & (unknown & unknown))[];
               modelVersion: string | null;
@@ -63791,6 +63919,7 @@ export interface operations {
         content: {
           'application/json': {
             available: boolean;
+            forecastAvailable: boolean;
             generatedAt: string | null;
             modelVersion: string | null;
             stale: boolean;
@@ -63819,6 +63948,7 @@ export interface operations {
           'application/vnd.hommik.v2+json': {
             data: {
               available: boolean;
+              forecastAvailable: boolean;
               generatedAt: (string & (unknown & unknown)) | null;
               modelVersion: string | null;
               stale: boolean;
@@ -64244,6 +64374,7 @@ export interface operations {
               source: 'official' | 'forecast' | 'mixed';
               text: string;
             }[];
+            forecastAvailable: boolean;
             generatedAt: string | null;
             /** @enum {string} */
             language: 'et' | 'en';
@@ -64305,12 +64436,561 @@ export interface operations {
                 source: 'official' | 'forecast' | 'mixed';
                 text: string;
               }[];
+              forecastAvailable: boolean;
               generatedAt: string | null;
               /** @enum {string} */
               language: 'et' | 'en';
               modelVersion: string | null;
               stale: boolean;
               updatedAt: string;
+              warnings: string[];
+            };
+            /** @enum {string} */
+            locale: 'et' | 'en';
+            source: {
+              id: string;
+              observedAt: string | null;
+              /** @enum {string} */
+              type: 'derived' | 'mock';
+            };
+            stale: boolean;
+            timezone: string;
+            /** Format: date-time */
+            updatedAt: string;
+          };
+        };
+      };
+      /** @description Validation error */
+      400: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Authentication required */
+      401: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Forbidden */
+      403: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Not found */
+      404: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Conflict */
+      409: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body too large */
+      413: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Rate limited */
+      429: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Internal error */
+      500: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Upstream request failed */
+      502: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Upstream unavailable */
+      503: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Error; inspect the documented error code before retrying */
+      default: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+    };
+  };
+  getApiV1ElectricityMonth: {
+    parameters: {
+      query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en';
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+        /** @description Explicit non-production mock/demo read state. See x-hommik-development for applicability. Real mode, production and mutations ignore controls; authorization and input checks remain authoritative. */
+        'X-Hommik-Scenario'?:
+          | 'empty'
+          | 'stale'
+          | 'error-upstream'
+          | 'error-not-configured'
+          | 'slow'
+          | 'breaking-news'
+          | 'negative-prices'
+          | 'no-tomorrow-prices'
+          | 'offline-device'
+          | 'subscription-lapsed'
+          | 'night-mode';
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Success */
+      200: {
+        headers: {
+          /** @example Accept, Accept-Language */
+          Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            available: boolean;
+            averageFinalCentsKwh: number | null;
+            comparison: {
+              fixedBillEur: number | null;
+              fixedOfferExVatCentsKwh: number;
+              savingsWithSpotEur: number | null;
+              spotBillEur: number | null;
+              text: {
+                en: string;
+                et: string;
+              };
+            } | null;
+            consumption: {
+              /** @constant */
+              basis: 'uniform-over-month-hours';
+              estimatedMonthToDateKwh: number | null;
+              monthlyKwh: number | null;
+            };
+            coverage: {
+              complete: boolean;
+              coveredHours: number;
+              expectedHours: number;
+            };
+            estimatedBillEur: number | null;
+            fixedCostsEur: number | null;
+            /** Format: date-time */
+            from: string;
+            month: string;
+            monthlyFixedCosts: {
+              networkExVatEur: number;
+              totalEur: number;
+              vatEur: number;
+            };
+            package: {
+              displayName: string;
+              operator: string;
+              operatorName: string;
+              package: string;
+              packageName: string;
+            };
+            reason: string | null;
+            spotAverageFinalCentsKwh: number | null;
+            stale: boolean;
+            /** Format: date-time */
+            to: string;
+            /** Format: date-time */
+            updatedAt: string;
+            variableCostsEur: number | null;
+            warnings: string[];
+          };
+          'application/vnd.hommik.v2+json': {
+            data: {
+              available: boolean;
+              averageFinal: {
+                amount: number;
+                /** @constant */
+                currency: 'EUR';
+                /** @constant */
+                incVat: true;
+                /** @constant */
+                unit: 'c/kWh';
+              } | null;
+              comparison: {
+                fixedBill: {
+                  amount: number;
+                  /** @constant */
+                  currency: 'EUR';
+                  /** @constant */
+                  incVat: true;
+                  /** @constant */
+                  unit: 'currency';
+                } | null;
+                fixedOffer: {
+                  amount: number;
+                  /** @constant */
+                  currency: 'EUR';
+                  /** @constant */
+                  incVat: false;
+                  /** @constant */
+                  unit: 'c/kWh';
+                };
+                savingsWithSpot: {
+                  amount: number;
+                  /** @constant */
+                  currency: 'EUR';
+                  /** @constant */
+                  incVat: true;
+                  /** @constant */
+                  unit: 'currency';
+                } | null;
+                spotBill: {
+                  amount: number;
+                  /** @constant */
+                  currency: 'EUR';
+                  /** @constant */
+                  incVat: true;
+                  /** @constant */
+                  unit: 'currency';
+                } | null;
+                text: {
+                  en: string;
+                  et: string;
+                };
+              } | null;
+              consumption: {
+                /** @constant */
+                basis: 'uniform-over-month-hours';
+                estimatedMonthToDateKwh: number | null;
+                monthlyKwh: number | null;
+              };
+              coverage: {
+                complete: boolean;
+                coveredHours: number;
+                expectedHours: number;
+              };
+              estimatedBill: {
+                amount: number;
+                /** @constant */
+                currency: 'EUR';
+                /** @constant */
+                incVat: true;
+                /** @constant */
+                unit: 'currency';
+              } | null;
+              fixedCosts: {
+                amount: number;
+                /** @constant */
+                currency: 'EUR';
+                /** @constant */
+                incVat: true;
+                /** @constant */
+                unit: 'currency';
+              } | null;
+              from: string & (unknown & unknown);
+              month: string;
+              monthlyFixedCosts: {
+                networkExVat: {
+                  amount: number;
+                  /** @constant */
+                  currency: 'EUR';
+                  /** @constant */
+                  incVat: false;
+                  /** @constant */
+                  unit: 'currency';
+                };
+                total: {
+                  amount: number;
+                  /** @constant */
+                  currency: 'EUR';
+                  /** @constant */
+                  incVat: true;
+                  /** @constant */
+                  unit: 'currency';
+                };
+                vat: {
+                  amount: number;
+                  /** @constant */
+                  currency: 'EUR';
+                  /** @constant */
+                  incVat: true;
+                  /** @constant */
+                  unit: 'currency';
+                };
+              };
+              package: {
+                displayName: string;
+                operator: string;
+                operatorName: string;
+                package: string;
+                packageName: string;
+              };
+              reason: string | null;
+              spotAverageFinal: {
+                amount: number;
+                /** @constant */
+                currency: 'EUR';
+                /** @constant */
+                incVat: true;
+                /** @constant */
+                unit: 'c/kWh';
+              } | null;
+              stale: boolean;
+              to: string & (unknown & unknown);
+              updatedAt: string & (unknown & unknown);
+              variableCosts: {
+                amount: number;
+                /** @constant */
+                currency: 'EUR';
+                /** @constant */
+                incVat: true;
+                /** @constant */
+                unit: 'currency';
+              } | null;
               warnings: string[];
             };
             /** @enum {string} */
@@ -64821,6 +65501,1295 @@ export interface operations {
                 unit: 'currency';
               };
               updatedAt: string & (unknown & unknown);
+            };
+            /** @enum {string} */
+            locale: 'et' | 'en';
+            source: {
+              id: string;
+              observedAt: string | null;
+              /** @enum {string} */
+              type: 'derived' | 'mock';
+            };
+            stale: boolean;
+            timezone: string;
+            /** Format: date-time */
+            updatedAt: string;
+          };
+        };
+      };
+      /** @description Validation error */
+      400: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Authentication required */
+      401: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Forbidden */
+      403: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Not found */
+      404: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Conflict */
+      409: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body too large */
+      413: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Rate limited */
+      429: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Internal error */
+      500: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Upstream request failed */
+      502: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Upstream unavailable */
+      503: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Error; inspect the documented error code before retrying */
+      default: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+    };
+  };
+  getApiV1ElectricityNowSummary: {
+    parameters: {
+      query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en';
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+        /** @description Explicit non-production mock/demo read state. See x-hommik-development for applicability. Real mode, production and mutations ignore controls; authorization and input checks remain authoritative. */
+        'X-Hommik-Scenario'?:
+          | 'empty'
+          | 'stale'
+          | 'error-upstream'
+          | 'error-not-configured'
+          | 'slow'
+          | 'breaking-news'
+          | 'negative-prices'
+          | 'no-tomorrow-prices'
+          | 'offline-device'
+          | 'subscription-lapsed'
+          | 'night-mode';
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Success */
+      200: {
+        headers: {
+          /** @example Accept, Accept-Language */
+          Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            available: boolean;
+            cheapestWindow: {
+              avgBreakdown: {
+                balancing: number;
+                energy: number;
+                excise: number;
+                network: number;
+                renewable: number;
+                sellerMargin: number;
+                supplySecurity: number;
+                vat: number;
+              };
+              avgFinalCentsKwh: number;
+              avgPrice: number;
+              avgPriceCentsKwh: number;
+              avgPriceCentsKwhWithVat: number;
+              avgPriceEurMwh: number;
+              /** Format: date-time */
+              from: string;
+              hours: number;
+              /** Format: date-time */
+              to: string;
+            } | null;
+            comparison: {
+              last30Days: {
+                averageFinalCentsKwh: number | null;
+                coveredHours: number;
+                differencePct: number | null;
+                expectedHours: number;
+                level: ('cheap' | 'normal' | 'expensive') | null;
+              };
+              today: {
+                averageFinalCentsKwh: number | null;
+                coveredHours: number;
+                differencePct: number | null;
+                expectedHours: number;
+                level: ('cheap' | 'normal' | 'expensive') | null;
+              };
+            };
+            current: {
+              breakdown: {
+                balancing: number;
+                energy: number;
+                excise: number;
+                network: number;
+                renewable: number;
+                sellerMargin: number;
+                supplySecurity: number;
+                vat: number;
+              };
+              finalCentsKwh: number;
+              /** Format: date-time */
+              from: string;
+              /** @enum {string} */
+              networkBand: 'day' | 'night' | 'peak' | 'weekend-peak';
+              /** @enum {string} */
+              networkPeriod: 'day' | 'night';
+              price: number;
+              priceCentsKwh: number;
+              priceCentsKwhWithVat: number;
+              priceEurMwh: number;
+              spotCentsKwh: number;
+              /** Format: date-time */
+              to: string;
+            } | null;
+            level: ('cheap' | 'normal' | 'expensive') | null;
+            nextCheaper: {
+              finalCentsKwh: number;
+              /** Format: date-time */
+              from: string;
+              minutesUntil: number;
+              /** Format: date-time */
+              to: string;
+            } | null;
+            /** Format: date-time */
+            now: string;
+            package: {
+              displayName: string;
+              operator: string;
+              operatorName: string;
+              package: string;
+              packageName: string;
+            };
+            reason: string | null;
+            stale: boolean;
+            tomorrow: {
+              averageFinalCentsKwh: number | null;
+              changePct: number | null;
+              /** Format: date-time */
+              expectedAt: string;
+              minutesUntilExpected: number;
+              published: boolean;
+              text: {
+                en: string;
+                et: string;
+              };
+            };
+            /** Format: date-time */
+            updatedAt: string;
+            warnings: string[];
+          };
+          'application/vnd.hommik.v2+json': {
+            data: {
+              available: boolean;
+              cheapestWindow: {
+                averageFinal: {
+                  amount: number;
+                  /** @constant */
+                  currency: 'EUR';
+                  /** @constant */
+                  incVat: true;
+                  /** @constant */
+                  unit: 'c/kWh';
+                };
+                averageSpot: {
+                  amount: number;
+                  /** @constant */
+                  currency: 'EUR';
+                  /** @constant */
+                  incVat: false;
+                  /** @constant */
+                  unit: 'c/kWh';
+                };
+                averageSpotWithVat: {
+                  amount: number;
+                  /** @constant */
+                  currency: 'EUR';
+                  /** @constant */
+                  incVat: true;
+                  /** @constant */
+                  unit: 'c/kWh';
+                };
+                avgBreakdown: {
+                  balancing: {
+                    amount: number;
+                    /** @constant */
+                    currency: 'EUR';
+                    /** @constant */
+                    incVat: false;
+                    /** @constant */
+                    unit: 'c/kWh';
+                  };
+                  energy: {
+                    amount: number;
+                    /** @constant */
+                    currency: 'EUR';
+                    /** @constant */
+                    incVat: false;
+                    /** @constant */
+                    unit: 'c/kWh';
+                  };
+                  excise: {
+                    amount: number;
+                    /** @constant */
+                    currency: 'EUR';
+                    /** @constant */
+                    incVat: false;
+                    /** @constant */
+                    unit: 'c/kWh';
+                  };
+                  network: {
+                    amount: number;
+                    /** @constant */
+                    currency: 'EUR';
+                    /** @constant */
+                    incVat: false;
+                    /** @constant */
+                    unit: 'c/kWh';
+                  };
+                  renewable: {
+                    amount: number;
+                    /** @constant */
+                    currency: 'EUR';
+                    /** @constant */
+                    incVat: false;
+                    /** @constant */
+                    unit: 'c/kWh';
+                  };
+                  sellerMargin: {
+                    amount: number;
+                    /** @constant */
+                    currency: 'EUR';
+                    /** @constant */
+                    incVat: false;
+                    /** @constant */
+                    unit: 'c/kWh';
+                  };
+                  supplySecurity: {
+                    amount: number;
+                    /** @constant */
+                    currency: 'EUR';
+                    /** @constant */
+                    incVat: false;
+                    /** @constant */
+                    unit: 'c/kWh';
+                  };
+                  vat: {
+                    amount: number;
+                    /** @constant */
+                    currency: 'EUR';
+                    /** @constant */
+                    incVat: true;
+                    /** @constant */
+                    unit: 'c/kWh';
+                  };
+                };
+                from: string & (unknown & unknown);
+                hours: number;
+                to: string & (unknown & unknown);
+              } | null;
+              comparison: {
+                last30Days: {
+                  averageFinal: {
+                    amount: number;
+                    /** @constant */
+                    currency: 'EUR';
+                    /** @constant */
+                    incVat: true;
+                    /** @constant */
+                    unit: 'c/kWh';
+                  } | null;
+                  coveredHours: number;
+                  differencePct: number | null;
+                  expectedHours: number;
+                  level: ('cheap' | 'normal' | 'expensive') | null;
+                };
+                today: {
+                  averageFinal: {
+                    amount: number;
+                    /** @constant */
+                    currency: 'EUR';
+                    /** @constant */
+                    incVat: true;
+                    /** @constant */
+                    unit: 'c/kWh';
+                  } | null;
+                  coveredHours: number;
+                  differencePct: number | null;
+                  expectedHours: number;
+                  level: ('cheap' | 'normal' | 'expensive') | null;
+                };
+              };
+              current: {
+                breakdown: {
+                  balancing: {
+                    amount: number;
+                    /** @constant */
+                    currency: 'EUR';
+                    /** @constant */
+                    incVat: false;
+                    /** @constant */
+                    unit: 'c/kWh';
+                  };
+                  energy: {
+                    amount: number;
+                    /** @constant */
+                    currency: 'EUR';
+                    /** @constant */
+                    incVat: false;
+                    /** @constant */
+                    unit: 'c/kWh';
+                  };
+                  excise: {
+                    amount: number;
+                    /** @constant */
+                    currency: 'EUR';
+                    /** @constant */
+                    incVat: false;
+                    /** @constant */
+                    unit: 'c/kWh';
+                  };
+                  network: {
+                    amount: number;
+                    /** @constant */
+                    currency: 'EUR';
+                    /** @constant */
+                    incVat: false;
+                    /** @constant */
+                    unit: 'c/kWh';
+                  };
+                  renewable: {
+                    amount: number;
+                    /** @constant */
+                    currency: 'EUR';
+                    /** @constant */
+                    incVat: false;
+                    /** @constant */
+                    unit: 'c/kWh';
+                  };
+                  sellerMargin: {
+                    amount: number;
+                    /** @constant */
+                    currency: 'EUR';
+                    /** @constant */
+                    incVat: false;
+                    /** @constant */
+                    unit: 'c/kWh';
+                  };
+                  supplySecurity: {
+                    amount: number;
+                    /** @constant */
+                    currency: 'EUR';
+                    /** @constant */
+                    incVat: false;
+                    /** @constant */
+                    unit: 'c/kWh';
+                  };
+                  vat: {
+                    amount: number;
+                    /** @constant */
+                    currency: 'EUR';
+                    /** @constant */
+                    incVat: true;
+                    /** @constant */
+                    unit: 'c/kWh';
+                  };
+                };
+                final: {
+                  amount: number;
+                  /** @constant */
+                  currency: 'EUR';
+                  /** @constant */
+                  incVat: true;
+                  /** @constant */
+                  unit: 'c/kWh';
+                };
+                from: string & (unknown & unknown);
+                /** @enum {string} */
+                networkBand: 'day' | 'night' | 'peak' | 'weekend-peak';
+                /** @enum {string} */
+                networkPeriod: 'day' | 'night';
+                spot: {
+                  amount: number;
+                  /** @constant */
+                  currency: 'EUR';
+                  /** @constant */
+                  incVat: false;
+                  /** @constant */
+                  unit: 'c/kWh';
+                };
+                spotWithVat: {
+                  amount: number;
+                  /** @constant */
+                  currency: 'EUR';
+                  /** @constant */
+                  incVat: true;
+                  /** @constant */
+                  unit: 'c/kWh';
+                };
+                to: string & (unknown & unknown);
+              } | null;
+              level: ('cheap' | 'normal' | 'expensive') | null;
+              nextCheaper: {
+                final: {
+                  amount: number;
+                  /** @constant */
+                  currency: 'EUR';
+                  /** @constant */
+                  incVat: true;
+                  /** @constant */
+                  unit: 'c/kWh';
+                };
+                from: string & (unknown & unknown);
+                minutesUntil: number;
+                to: string & (unknown & unknown);
+              } | null;
+              now: string & (unknown & unknown);
+              package: {
+                displayName: string;
+                operator: string;
+                operatorName: string;
+                package: string;
+                packageName: string;
+              };
+              reason: string | null;
+              stale: boolean;
+              tomorrow: {
+                averageFinal: {
+                  amount: number;
+                  /** @constant */
+                  currency: 'EUR';
+                  /** @constant */
+                  incVat: true;
+                  /** @constant */
+                  unit: 'c/kWh';
+                } | null;
+                changePct: number | null;
+                expectedAt: string & (unknown & unknown);
+                minutesUntilExpected: number;
+                published: boolean;
+                text: {
+                  en: string;
+                  et: string;
+                };
+              };
+              updatedAt: string & (unknown & unknown);
+              warnings: string[];
+            };
+            /** @enum {string} */
+            locale: 'et' | 'en';
+            source: {
+              id: string;
+              observedAt: string | null;
+              /** @enum {string} */
+              type: 'derived' | 'mock';
+            };
+            stale: boolean;
+            timezone: string;
+            /** Format: date-time */
+            updatedAt: string;
+          };
+        };
+      };
+      /** @description Validation error */
+      400: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Authentication required */
+      401: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Forbidden */
+      403: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Not found */
+      404: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Conflict */
+      409: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body too large */
+      413: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Rate limited */
+      429: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Internal error */
+      500: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Upstream request failed */
+      502: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Upstream unavailable */
+      503: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Error; inspect the documented error code before retrying */
+      default: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+    };
+  };
+  getApiV1ElectricityPlan: {
+    parameters: {
+      query: {
+        /** @example 7 */
+        days: number;
+        /** @example 3 */
+        hours: number;
+        /** @example 2 */
+        kwh?: number;
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en';
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+        /** @description Explicit non-production mock/demo read state. See x-hommik-development for applicability. Real mode, production and mutations ignore controls; authorization and input checks remain authoritative. */
+        'X-Hommik-Scenario'?:
+          | 'empty'
+          | 'stale'
+          | 'error-upstream'
+          | 'error-not-configured'
+          | 'slow'
+          | 'breaking-news'
+          | 'negative-prices'
+          | 'no-tomorrow-prices'
+          | 'offline-device'
+          | 'subscription-lapsed'
+          | 'night-mode';
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Success */
+      200: {
+        headers: {
+          /** @example Accept, Accept-Language */
+          Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            available: boolean;
+            best: {
+              avgFinalCentsKwhP50: number;
+              /** @enum {string} */
+              confidence: 'high' | 'medium' | 'low';
+              costEurP10: number | null;
+              costEurP50: number | null;
+              costEurP90: number | null;
+              /** Format: date */
+              date: string;
+              /** Format: date-time */
+              from: string;
+              hours: number;
+              kwh: number | null;
+              /** @enum {string} */
+              source: 'official' | 'forecast' | 'mixed';
+              /** Format: date-time */
+              to: string;
+            } | null;
+            days: number;
+            forecastAvailable: boolean;
+            /** Format: date-time */
+            from: string;
+            generatedAt: string | null;
+            hours: number;
+            kwh: number | null;
+            missingDates: string[];
+            modelVersion: string | null;
+            package: {
+              displayName: string;
+              operator: string;
+              operatorName: string;
+              package: string;
+              packageName: string;
+            };
+            reason: string | null;
+            stale: boolean;
+            /** Format: date-time */
+            to: string;
+            /** Format: date-time */
+            updatedAt: string;
+            warnings: string[];
+            windows: {
+              avgFinalCentsKwhP50: number;
+              /** @enum {string} */
+              confidence: 'high' | 'medium' | 'low';
+              costEurP10: number | null;
+              costEurP50: number | null;
+              costEurP90: number | null;
+              /** Format: date */
+              date: string;
+              /** Format: date-time */
+              from: string;
+              hours: number;
+              kwh: number | null;
+              /** @enum {string} */
+              source: 'official' | 'forecast' | 'mixed';
+              /** Format: date-time */
+              to: string;
+            }[];
+          };
+          'application/vnd.hommik.v2+json': {
+            data: {
+              available: boolean;
+              best: {
+                averageFinalP50: {
+                  amount: number;
+                  /** @constant */
+                  currency: 'EUR';
+                  /** @constant */
+                  incVat: true;
+                  /** @constant */
+                  unit: 'c/kWh';
+                };
+                /** @enum {string} */
+                confidence: 'high' | 'medium' | 'low';
+                costP10: {
+                  amount: number;
+                  /** @constant */
+                  currency: 'EUR';
+                  /** @constant */
+                  incVat: true;
+                  /** @constant */
+                  unit: 'currency';
+                } | null;
+                costP50: {
+                  amount: number;
+                  /** @constant */
+                  currency: 'EUR';
+                  /** @constant */
+                  incVat: true;
+                  /** @constant */
+                  unit: 'currency';
+                } | null;
+                costP90: {
+                  amount: number;
+                  /** @constant */
+                  currency: 'EUR';
+                  /** @constant */
+                  incVat: true;
+                  /** @constant */
+                  unit: 'currency';
+                } | null;
+                date: string & (unknown & unknown);
+                from: string & (unknown & unknown);
+                hours: number;
+                kwh: number | null;
+                /** @enum {string} */
+                source: 'official' | 'forecast' | 'mixed';
+                to: string & (unknown & unknown);
+              } | null;
+              days: number;
+              forecastAvailable: boolean;
+              from: string & (unknown & unknown);
+              generatedAt: (string & (unknown & unknown)) | null;
+              hours: number;
+              kwh: number | null;
+              missingDates: (string & (unknown & unknown))[];
+              modelVersion: string | null;
+              package: {
+                displayName: string;
+                operator: string;
+                operatorName: string;
+                package: string;
+                packageName: string;
+              };
+              reason: string | null;
+              stale: boolean;
+              to: string & (unknown & unknown);
+              updatedAt: string & (unknown & unknown);
+              warnings: string[];
+              windows: {
+                averageFinalP50: {
+                  amount: number;
+                  /** @constant */
+                  currency: 'EUR';
+                  /** @constant */
+                  incVat: true;
+                  /** @constant */
+                  unit: 'c/kWh';
+                };
+                /** @enum {string} */
+                confidence: 'high' | 'medium' | 'low';
+                costP10: {
+                  amount: number;
+                  /** @constant */
+                  currency: 'EUR';
+                  /** @constant */
+                  incVat: true;
+                  /** @constant */
+                  unit: 'currency';
+                } | null;
+                costP50: {
+                  amount: number;
+                  /** @constant */
+                  currency: 'EUR';
+                  /** @constant */
+                  incVat: true;
+                  /** @constant */
+                  unit: 'currency';
+                } | null;
+                costP90: {
+                  amount: number;
+                  /** @constant */
+                  currency: 'EUR';
+                  /** @constant */
+                  incVat: true;
+                  /** @constant */
+                  unit: 'currency';
+                } | null;
+                date: string & (unknown & unknown);
+                from: string & (unknown & unknown);
+                hours: number;
+                kwh: number | null;
+                /** @enum {string} */
+                source: 'official' | 'forecast' | 'mixed';
+                to: string & (unknown & unknown);
+              }[];
             };
             /** @enum {string} */
             locale: 'et' | 'en';
@@ -93546,6 +95515,7 @@ export interface operations {
                   source: 'official' | 'forecast' | 'mixed';
                   text: string;
                 }[];
+                forecastAvailable: boolean;
                 generatedAt: string | null;
                 /** @enum {string} */
                 language: 'et' | 'en';
@@ -94067,6 +96037,7 @@ export interface operations {
                     source: 'official' | 'forecast' | 'mixed';
                     text: string;
                   }[];
+                  forecastAvailable: boolean;
                   generatedAt: string | null;
                   /** @enum {string} */
                   language: 'et' | 'en';
@@ -94638,6 +96609,7 @@ export interface operations {
                           source: 'official' | 'forecast' | 'mixed';
                           text: string;
                         }[];
+                        forecastAvailable: boolean;
                         generatedAt: (string & unknown & unknown) | null;
                         /** @enum {string} */
                         language: 'et' | 'en';
@@ -94701,6 +96673,7 @@ export interface operations {
                           source: 'official' | 'forecast' | 'mixed';
                           text: string;
                         }[];
+                        forecastAvailable: boolean;
                         generatedAt: (string & unknown & unknown) | null;
                         /** @enum {string} */
                         language: 'et' | 'en';
@@ -131512,12 +133485,22 @@ export interface operations {
               available: boolean;
               changePct: number | null;
               currency: string;
+              eurUnit: string;
+              fxDate: string | null;
+              history: {
+                /** Format: date */
+                date: string;
+                fxDate: string | null;
+                price: number;
+                priceEur: number | null;
+              }[];
               /** @enum {string} */
               id: 'brent' | 'ttf' | 'gold' | 'wheat';
               name_en: string;
               name_et: string;
               observedAt: string | null;
               price: number | null;
+              priceEur: number | null;
               source: string;
               sourceUrl: string;
               stale: boolean;
@@ -131525,6 +133508,10 @@ export interface operations {
               unit: string;
               /** Format: date-time */
               updatedAt: string;
+              whyItMatters: {
+                en: string;
+                et: string;
+              };
             }[];
             stale: boolean;
             /** Format: date-time */
@@ -131538,6 +133525,29 @@ export interface operations {
                 available: boolean;
                 changePct: number | null;
                 currency: string;
+                eurUnit: string;
+                fxDate: string | null;
+                history: {
+                  date: string;
+                  fxDate: string | null;
+                  price: {
+                    amount: number;
+                    currency: string | null;
+                    /** @constant */
+                    incVat: null;
+                    /** @constant */
+                    unit: 'quote';
+                  };
+                  priceEur: {
+                    amount: number;
+                    /** @constant */
+                    currency: 'EUR';
+                    /** @constant */
+                    incVat: null;
+                    /** @constant */
+                    unit: 'quote';
+                  } | null;
+                }[];
                 /** @enum {string} */
                 id: 'brent' | 'ttf' | 'gold' | 'wheat';
                 localized: {
@@ -131554,12 +133564,25 @@ export interface operations {
                   /** @constant */
                   unit: 'quote';
                 } | null;
+                priceEur: {
+                  amount: number;
+                  /** @constant */
+                  currency: 'EUR';
+                  /** @constant */
+                  incVat: null;
+                  /** @constant */
+                  unit: 'quote';
+                } | null;
                 source: string;
                 sourceUrl: string;
                 stale: boolean;
                 symbol: string;
                 unit: string;
                 updatedAt: string;
+                whyItMatters: {
+                  en: string;
+                  et: string;
+                };
               }[];
               nextCursor: string | null;
               selection: {
@@ -131863,11 +133886,494 @@ export interface operations {
       };
     };
   };
+  getApiV1SignalsEuribor: {
+    parameters: {
+      query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en';
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+        /** @description Explicit non-production mock/demo read state. See x-hommik-development for applicability. Real mode, production and mutations ignore controls; authorization and input checks remain authoritative. */
+        'X-Hommik-Scenario'?:
+          | 'empty'
+          | 'stale'
+          | 'error-upstream'
+          | 'error-not-configured'
+          | 'slow'
+          | 'breaking-news'
+          | 'negative-prices'
+          | 'no-tomorrow-prices'
+          | 'offline-device'
+          | 'subscription-lapsed'
+          | 'night-mode';
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Success */
+      200: {
+        headers: {
+          /** @example Accept, Accept-Language */
+          Vary?: string;
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            attribution: string;
+            available: boolean;
+            /** @constant */
+            delayHours: 24;
+            loan: {
+              assumptions: string[];
+              balanceEur: number;
+              /** @constant */
+              estimateNotFutureFixing: true;
+              latestRatePct: number | null;
+              marginPct: number;
+              monthlyChangeEur: number | null;
+              nextResetDate: string | null;
+              paymentAtResetEstimateEur: number | null;
+              paymentNowEur: number | null;
+              previousRatePct: number | null;
+              remainingMonths: number;
+              tenorMonths: 3 | 6 | 12;
+              text: {
+                en: string;
+                et: string;
+              };
+            } | null;
+            rates: {
+              available: boolean;
+              change1mPp: number | null;
+              change1yPp: number | null;
+              date: string | null;
+              history: {
+                /** Format: date */
+                date: string;
+                ratePct: number;
+              }[];
+              ratePct: number | null;
+              reason: string | null;
+              stale: boolean;
+              tenorMonths: 3 | 6 | 12;
+              /** Format: date-time */
+              updatedAt: string;
+            }[];
+            reason: string | null;
+            /** @constant */
+            source: 'Bank of Finland / EMMI';
+            /** Format: uri */
+            sourceUrl: string;
+            stale: boolean;
+            /** Format: date-time */
+            updatedAt: string;
+          };
+          'application/vnd.hommik.v2+json': {
+            data: {
+              attribution: string;
+              available: boolean;
+              /** @constant */
+              delayHours: 24;
+              loan: {
+                assumptions: string[];
+                balance: {
+                  amount: number;
+                  /** @constant */
+                  currency: 'EUR';
+                  /** @constant */
+                  incVat: null;
+                  /** @constant */
+                  unit: 'currency';
+                };
+                /** @constant */
+                estimateNotFutureFixing: true;
+                latestRatePct: number | null;
+                marginPct: number;
+                monthlyChange: {
+                  amount: number;
+                  /** @constant */
+                  currency: 'EUR';
+                  /** @constant */
+                  incVat: null;
+                  /** @constant */
+                  unit: 'currency';
+                } | null;
+                nextResetDate: (string & (unknown & unknown)) | null;
+                paymentAtResetEstimate: {
+                  amount: number;
+                  /** @constant */
+                  currency: 'EUR';
+                  /** @constant */
+                  incVat: null;
+                  /** @constant */
+                  unit: 'currency';
+                } | null;
+                paymentNow: {
+                  amount: number;
+                  /** @constant */
+                  currency: 'EUR';
+                  /** @constant */
+                  incVat: null;
+                  /** @constant */
+                  unit: 'currency';
+                } | null;
+                previousRatePct: number | null;
+                remainingMonths: number;
+                tenorMonths: 3 | 6 | 12;
+                text: {
+                  en: string;
+                  et: string;
+                };
+              } | null;
+              rates: {
+                available: boolean;
+                change1mPp: number | null;
+                change1yPp: number | null;
+                date: (string & (unknown & unknown)) | null;
+                history: {
+                  date: string & (unknown & unknown);
+                  ratePct: number;
+                }[];
+                ratePct: number | null;
+                reason: string | null;
+                stale: boolean;
+                tenorMonths: 3 | 6 | 12;
+                updatedAt: string & (unknown & unknown);
+              }[];
+              reason: string | null;
+              /** @constant */
+              source: 'Bank of Finland / EMMI';
+              /** Format: uri */
+              sourceUrl: string;
+              stale: boolean;
+              updatedAt: string & (unknown & unknown);
+            };
+            /** @enum {string} */
+            locale: 'et' | 'en';
+            source: {
+              id: string;
+              observedAt: string | null;
+              /** @enum {string} */
+              type: 'derived' | 'mock';
+            };
+            stale: boolean;
+            timezone: string;
+            /** Format: date-time */
+            updatedAt: string;
+          };
+        };
+      };
+      /** @description Validation error */
+      400: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Authentication required */
+      401: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Forbidden */
+      403: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Not found */
+      404: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Conflict */
+      409: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body too large */
+      413: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Rate limited */
+      429: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Internal error */
+      500: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Upstream request failed */
+      502: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Upstream unavailable */
+      503: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Error; inspect the documented error code before retrying */
+      default: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+    };
+  };
   getApiV1SignalsMacro: {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
         lang?: 'et' | 'en';
+        /** @example ee */
         region?: 'ee' | 'eu';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
@@ -131931,8 +134437,19 @@ export interface operations {
               available: boolean;
               /** @enum {string} */
               frequency: 'month' | 'quarter';
+              history: {
+                ee: number | null;
+                eu: number | null;
+                period: string;
+              }[];
               /** @enum {string} */
               id: 'inflation' | 'unemployment' | 'gdp-growth';
+              latest: {
+                differencePp: number;
+                ee: number;
+                eu: number;
+                period: string;
+              } | null;
               name_en: string;
               name_et: string;
               stale: boolean;
@@ -131962,8 +134479,19 @@ export interface operations {
                 available: boolean;
                 /** @enum {string} */
                 frequency: 'month' | 'quarter';
+                history: {
+                  ee: number | null;
+                  eu: number | null;
+                  period: string;
+                }[];
                 /** @enum {string} */
                 id: 'inflation' | 'unemployment' | 'gdp-growth';
+                latest: {
+                  differencePp: number;
+                  ee: number;
+                  eu: number;
+                  period: string;
+                } | null;
                 localized: {
                   name: string | null;
                 };

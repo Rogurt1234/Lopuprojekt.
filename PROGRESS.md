@@ -2,6 +2,13 @@
 
 ## Active task: finalisation, Parts 1–3
 
+The next API38 contract increment precedes implementation: now-summary/month/
+unified electricity planner, Euribor/loan context, aligned EE/EU macro history,
+EUR commodity histories, and explicit forecastAvailable on forecast reads.
+Exact native/canonical fixtures, monetary conventions, OpenAPI and SDK are synced.
+Contract checks pass38 tests; SDK65 tests; backend/SDK TypeScript passes. These
+new handlers/enrichments are pending; the real server retains the transport build.
+
 Part1 qualification is complete at frozen commit `b424dd1`: SQLite10188 passed/
 2 skipped; PostgreSQL10184 passed/6 skipped; zero failures. Real audit422/422,
 mock audit421/421. Full counts and provenance are recorded in

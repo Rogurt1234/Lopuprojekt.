@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { commodityEnrichment, macroEnrichment } from './data-finalisation-types.js';
 import { sectionSchema } from './availability.js';
 import type { Endpoint } from './schemas.js';
 import { articleSchema, locationSchema } from './article.js';
@@ -178,6 +179,7 @@ export const commoditiesSchema = o({
       unit: s,
       changePct: nil,
       observedAt: t.nullable(),
+      ...commodityEnrichment,
       source: s,
       sourceUrl: s,
       attribution: s,
@@ -196,6 +198,7 @@ export const macroSchema = o({
       name_en: s,
       unit: s,
       frequency: z.enum(['month', 'quarter']),
+      ...macroEnrichment,
       values: z.array(o({ period: s, value: nil })),
       ...m,
     }),

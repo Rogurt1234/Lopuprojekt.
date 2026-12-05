@@ -6287,6 +6287,74 @@ export function useGetApiV1ElectricityForecastSummaryV2<
   });
 }
 
+export function useGetApiV1ElectricityMonth<Selected = api.GetApiV1ElectricityMonthResponse>(
+  request: api.GetApiV1ElectricityMonthRequest | typeof skipToken = {},
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1ElectricityMonthResponse, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/electricity/month'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey(
+      'getApiV1ElectricityMonth',
+      request === skipToken ? 'disabled' : request,
+    ),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1ElectricityMonth(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: {
+      hommik: true,
+      path: '/api/v1/electricity/month',
+      operationId: 'getApiV1ElectricityMonth',
+    },
+  });
+}
+
+export function useGetApiV1ElectricityMonthV2<Selected = api.GetApiV1ElectricityMonthV2Response>(
+  request: api.GetApiV1ElectricityMonthV2Request | typeof skipToken = {},
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1ElectricityMonthV2Response, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/electricity/month'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey(
+      'getApiV1ElectricityMonthV2',
+      request === skipToken ? 'disabled' : request,
+    ),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1ElectricityMonthV2(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: {
+      hommik: true,
+      path: '/api/v1/electricity/month',
+      operationId: 'getApiV1ElectricityMonthV2',
+    },
+  });
+}
+
 export function useGetApiV1ElectricityMonthlyEstimate<
   Selected = api.GetApiV1ElectricityMonthlyEstimateResponse,
 >(
@@ -6355,6 +6423,146 @@ export function useGetApiV1ElectricityMonthlyEstimateV2<
       hommik: true,
       path: '/api/v1/electricity/monthly-estimate',
       operationId: 'getApiV1ElectricityMonthlyEstimateV2',
+    },
+  });
+}
+
+export function useGetApiV1ElectricityNowSummary<
+  Selected = api.GetApiV1ElectricityNowSummaryResponse,
+>(
+  request: api.GetApiV1ElectricityNowSummaryRequest | typeof skipToken = {},
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1ElectricityNowSummaryResponse, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/electricity/now-summary'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey(
+      'getApiV1ElectricityNowSummary',
+      request === skipToken ? 'disabled' : request,
+    ),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1ElectricityNowSummary(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: {
+      hommik: true,
+      path: '/api/v1/electricity/now-summary',
+      operationId: 'getApiV1ElectricityNowSummary',
+    },
+  });
+}
+
+export function useGetApiV1ElectricityNowSummaryV2<
+  Selected = api.GetApiV1ElectricityNowSummaryV2Response,
+>(
+  request: api.GetApiV1ElectricityNowSummaryV2Request | typeof skipToken = {},
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1ElectricityNowSummaryV2Response, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/electricity/now-summary'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey(
+      'getApiV1ElectricityNowSummaryV2',
+      request === skipToken ? 'disabled' : request,
+    ),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1ElectricityNowSummaryV2(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: {
+      hommik: true,
+      path: '/api/v1/electricity/now-summary',
+      operationId: 'getApiV1ElectricityNowSummaryV2',
+    },
+  });
+}
+
+export function useGetApiV1ElectricityPlan<Selected = api.GetApiV1ElectricityPlanResponse>(
+  request: api.GetApiV1ElectricityPlanRequest | typeof skipToken,
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1ElectricityPlanResponse, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/electricity/plan'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey(
+      'getApiV1ElectricityPlan',
+      request === skipToken ? 'disabled' : request,
+    ),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1ElectricityPlan(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: {
+      hommik: true,
+      path: '/api/v1/electricity/plan',
+      operationId: 'getApiV1ElectricityPlan',
+    },
+  });
+}
+
+export function useGetApiV1ElectricityPlanV2<Selected = api.GetApiV1ElectricityPlanV2Response>(
+  request: api.GetApiV1ElectricityPlanV2Request | typeof skipToken,
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1ElectricityPlanV2Response, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/electricity/plan'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey(
+      'getApiV1ElectricityPlanV2',
+      request === skipToken ? 'disabled' : request,
+    ),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1ElectricityPlanV2(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: {
+      hommik: true,
+      path: '/api/v1/electricity/plan',
+      operationId: 'getApiV1ElectricityPlanV2',
     },
   });
 }
@@ -12274,6 +12482,70 @@ export function useGetApiV1SignalsCommoditiesV2<
       hommik: true,
       path: '/api/v1/signals/commodities',
       operationId: 'getApiV1SignalsCommoditiesV2',
+    },
+  });
+}
+
+export function useGetApiV1SignalsEuribor<Selected = api.GetApiV1SignalsEuriborResponse>(
+  request: api.GetApiV1SignalsEuriborRequest | typeof skipToken = {},
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1SignalsEuriborResponse, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/signals/euribor'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey(
+      'getApiV1SignalsEuribor',
+      request === skipToken ? 'disabled' : request,
+    ),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1SignalsEuribor(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: { hommik: true, path: '/api/v1/signals/euribor', operationId: 'getApiV1SignalsEuribor' },
+  });
+}
+
+export function useGetApiV1SignalsEuriborV2<Selected = api.GetApiV1SignalsEuriborV2Response>(
+  request: api.GetApiV1SignalsEuriborV2Request | typeof skipToken = {},
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1SignalsEuriborV2Response, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/signals/euribor'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey(
+      'getApiV1SignalsEuriborV2',
+      request === skipToken ? 'disabled' : request,
+    ),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1SignalsEuriborV2(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: {
+      hommik: true,
+      path: '/api/v1/signals/euribor',
+      operationId: 'getApiV1SignalsEuriborV2',
     },
   });
 }

@@ -1,3 +1,4 @@
+import { authenticatedRequests } from './helpers/authenticated-requests.js';
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import request from 'supertest';
 import { z } from 'zod';
@@ -20,6 +21,8 @@ import { db } from '../src/db/client.js';
 import { seed } from '../src/db/seed.js';
 import { loadFixtures } from '../src/mocks/fixtures.js';
 import { createApp } from '../src/app.js';
+
+const viewerRequest = authenticatedRequests();
 
 const now = Date.parse('2026-11-29T12:00:00Z');
 const examples: RankArticle[] = fixture.flatMap((item, index) =>
@@ -511,7 +514,7 @@ describe('ranking pagination and per-user show less API', () => {
     await expect(getNews({ limit: 2, cursor: first.nextCursor! })).rejects.toMatchObject({
       code: 'CURSOR_EXPIRED',
     });
-    await request(app).get('/api/v1/news?sort=bogus').expect(400);
+    await viewerRequest(app).get('/api/v1/news?sort=bogus').expect(400);
   });
   it('persists and isolates source, category and keyword hides in both sorts', async () => {
     await request(app).get('/api/v1/me/news-filters').expect(401);

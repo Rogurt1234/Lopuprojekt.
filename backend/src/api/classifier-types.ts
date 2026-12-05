@@ -8,7 +8,6 @@ const count = z.number().int().nonnegative(),
 export const classifierText = o({
   et: z.string().min(1).max(10000),
   en: z.string().min(1).max(10000),
-  ru: z.string().min(1).max(10000),
 });
 export const classifierKind = z.enum(['category', 'location']);
 export type ClassifierKind = z.infer<typeof classifierKind>;
@@ -114,7 +113,7 @@ export const classifierHistoryQuery = o({
 });
 export const classifierRetrain = o({ mode: z.enum(['evaluate', 'train']).default('evaluate') });
 export const classifierRule = o({
-  language: z.enum(['et', 'en', 'ru']),
+  language: z.enum(['et', 'en']),
   terms: z
     .array(z.string().regex(/^[\p{L}\p{M}]{2,40}$/u))
     .min(2)

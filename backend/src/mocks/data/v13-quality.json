@@ -37,9 +37,18 @@
       "duplicateThreshold": 0.8,
       "sampleRetentionDays": 14,
       "alertRetentionDays": 90,
-      "spotEurMwh": { "min": -1000, "max": 10000 },
-      "temperatureC": { "min": -100, "max": 65 },
-      "windMs": { "min": 0, "max": 150 }
+      "spotEurMwh": {
+        "min": -1000,
+        "max": 10000
+      },
+      "temperatureC": {
+        "min": -100,
+        "max": 65
+      },
+      "windMs": {
+        "min": 0,
+        "max": 150
+      }
     },
     "updatedAt": "2026-12-04T00:00:00.000Z",
     "stale": false
@@ -53,8 +62,7 @@
         "severity": "warning",
         "text": {
           "et": "Allikast pole saabunud uusi kirjeid.",
-          "en": "No new items have arrived from the source.",
-          "ru": "Из источника не поступали новые записи."
+          "en": "No new items have arrived from the source."
         },
         "openedAt": "2026-12-03T23:00:00.000Z",
         "lastSeenAt": "2026-12-04T00:00:00.000Z",
@@ -74,8 +82,7 @@
       "severity": "warning",
       "text": {
         "et": "Allikast pole saabunud uusi kirjeid.",
-        "en": "No new items have arrived from the source.",
-        "ru": "Из источника не поступали новые записи."
+        "en": "No new items have arrived from the source."
       },
       "openedAt": "2026-12-03T23:00:00.000Z",
       "lastSeenAt": "2026-12-04T00:00:00.000Z",

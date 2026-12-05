@@ -21,8 +21,7 @@
     "reason": "NOT_CONFIGURED",
     "notice": {
       "et": "Luba valitud tõuketeated. Need võivad olla nähtavad lukustuskuval. Vaiksel ajal ootavad teated järjekorras.",
-      "en": "Opt in to selected push notifications. They may appear on the lock screen. Quiet hours defer delivery.",
-      "ru": "Выберите категории push-уведомлений. Они могут появляться на экране блокировки. В тихие часы доставка откладывается."
+      "en": "Opt in to selected push notifications. They may appear on the lock screen. Quiet hours defer delivery."
     },
     "updatedAt": "2026-12-03T08:00:00.000Z",
     "stale": false

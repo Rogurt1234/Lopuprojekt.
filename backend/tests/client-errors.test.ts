@@ -1,3 +1,4 @@
+import { authenticatedRequests } from './helpers/authenticated-requests.js';
 import { randomUUID, randomBytes } from 'node:crypto';
 import type { Request } from 'express';
 import bcrypt from 'bcryptjs';
@@ -19,6 +20,8 @@ import {
 import fixture from '../src/mocks/data/v36-client-errors.json' with { type: 'json' };
 import { CANONICAL_JSON } from '../src/api/conventions/representation.js';
 let app = createApp();
+const viewerRequest = authenticatedRequests();
+
 const original = {
   mock: config.MOCK_MODE,
   enabled: config.CLIENT_ERRORS_ENABLED,
@@ -252,7 +255,7 @@ it('does not accept an attributed user after its session was revoked', async () 
     headers: {},
   } as unknown as Request;
   await expect(collectClientError(req, clientErrorInputSchema.parse(body))).rejects.toMatchObject({
-    code: 'UNAUTHORIZED',
+    code: 'AUTH_REQUIRED',
   });
 });
 it('restricts admin visibility and paginates with actor/filter-bound cursors', async () => {
@@ -353,7 +356,7 @@ it('publishes the disabling reason and preserves admin access when intake is off
   config.CLIENT_ERRORS_ENABLED = false;
   const result = await send().expect(503);
   expect(result.body.error.code).toBe('FEATURE_DISABLED');
-  const caps = await request(app).get('/api/v1/capabilities?pageSize=200').expect(200);
+  const caps = await viewerRequest(app).get('/api/v1/capabilities?pageSize=200').expect(200);
   expect(
     caps.body.items.find((row: { id: string }) => row.id === 'diagnostics.client-errors'),
   ).toMatchObject({

@@ -16,31 +16,26 @@ export const qualityPolicy = {
   temperatureC: { min: -100, max: 65 },
   windMs: { min: 0, max: 150 },
 } as const;
-export const qualityText: Record<QualityCode, { et: string; en: string; ru: string }> = {
+export const qualityText: Record<QualityCode, { et: string; en: string }> = {
   silent: {
     et: 'Allikast pole saabunud uusi kirjeid.',
     en: 'No new items have arrived from the source.',
-    ru: 'Из источника не поступали новые записи.',
   },
   flood: {
     et: 'Kirjete arv ületab allika tavapärast taset.',
     en: 'Item volume exceeds the observed source baseline.',
-    ru: 'Количество записей превышает обычный наблюдаемый уровень.',
   },
   'parse-errors': {
     et: 'Allika andmete lugemisel esineb vigu.',
     en: 'Source responses contain parsing or validation errors.',
-    ru: 'Ответы источника содержат ошибки разбора или проверки.',
   },
   duplicates: {
     et: 'Ühes allika vastuses on palju korduvaid kirjeid.',
     en: 'Individual source responses contain many duplicate entries.',
-    ru: 'В отдельных ответах источника много повторяющихся записей.',
   },
   implausible: {
     et: 'Ebausutavad väärtused jäeti salvestamata.',
     en: 'Implausible values were rejected before storage.',
-    ru: 'Неправдоподобные значения отклонены до сохранения.',
   },
 };
 function reject() {

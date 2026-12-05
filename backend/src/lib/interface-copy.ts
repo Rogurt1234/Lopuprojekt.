@@ -6,10 +6,6 @@ import { UI_LOCALES, type UiLocale } from './ui-locale.js';
 export const localeRecord = <T>(make: () => T): Record<UiLocale, T> => ({
   et: make(),
   en: make(),
-  ru: make(),
-  lv: make(),
-  lt: make(),
-  fi: make(),
 });
 const object = (value: unknown): value is Record<string, unknown> =>
   value !== null && typeof value === 'object' && !Array.isArray(value);

@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { strict as o, timestamp as t } from './v4-types.js';
-import { adminMeta, text3Schema, resourceId, pageQuery } from './admin-types.js';
+import { adminMeta, bilingualTextSchema, resourceId, pageQuery } from './admin-types.js';
 import { sceneTypeSchema } from './device-types.js';
 export const experimentStatus = z.enum(['draft', 'running', 'paused', 'completed']);
 export const experimentVariant = o({
@@ -19,7 +19,6 @@ const definition = {
   title: o({
     et: z.string().trim().min(1).max(160),
     en: z.string().trim().min(1).max(160),
-    ru: z.string().trim().min(1).max(160),
   }),
   unit: z.enum(['user', 'device']),
   kind: z.enum(['scene_order', 'scene_duration']),
@@ -84,7 +83,7 @@ export const experimentAssignments = o({
   assignments: z.array(experimentAssignment),
   available: z.boolean(),
   reason: experimentReason,
-  notice: text3Schema,
+  notice: bilingualTextSchema,
   ...adminMeta,
 });
 export const experimentEvent = o({ day: z.iso.date(), kind: z.enum(['exposure', 'conversion']) });
@@ -116,6 +115,6 @@ export const experimentResults = o({
   variants: z.array(experimentMetric),
   days: z.array(o({ day: z.iso.date(), variants: z.array(experimentMetric) })),
   confidenceMethod: z.literal('wilson_95_descriptive'),
-  notice: text3Schema,
+  notice: bilingualTextSchema,
   ...adminMeta,
 });

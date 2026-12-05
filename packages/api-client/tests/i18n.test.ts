@@ -12,16 +12,16 @@ it('uses the typed path language and keeps canonical locale selection explicit',
       new Response('{}', { headers: { 'Content-Type': 'application/json' } }),
   );
   const client = createHommikClient({ baseUrl: 'https://hommik.example', fetch: fetcher });
-  await getApiV1I18nByLang(client, { params: { path: { lang: 'fi' } } });
-  await getApiV1I18nByLangV2(client, { params: { path: { lang: 'lv' }, query: { lang: 'lv' } } });
-  expect(new URL(fetcher.mock.calls[0]![0].url).pathname).toBe('/api/v1/i18n/fi');
+  await getApiV1I18nByLang(client, { params: { path: { lang: 'en' } } });
+  await getApiV1I18nByLangV2(client, { params: { path: { lang: 'et' }, query: { lang: 'et' } } });
+  expect(new URL(fetcher.mock.calls[0]![0].url).pathname).toBe('/api/v1/i18n/en');
   const second = fetcher.mock.calls[1]![0];
-  expect(new URL(second.url).pathname).toBe('/api/v1/i18n/lv');
+  expect(new URL(second.url).pathname).toBe('/api/v1/i18n/et');
   expect(second.headers.get('Accept')).toBe('application/vnd.hommik.v2+json');
   const invalid: GetApiV1I18nByLangRequest = {
     params: {
       path: {
-        // @ts-expect-error The generated path schema only accepts the six supported locales.
+        // @ts-expect-error The generated path schema only accepts the two supported locales.
         lang: 'de',
       },
     },

@@ -31,8 +31,16 @@ it('resets owned descendants and private caches, revokes pairing generations, pr
       generation: 4,
     },
   });
-  await db.guestSession.create({
-    data: { id: suffix, preferences: {}, expiresAt: new Date(Date.now() + 60000) },
+  await db.questionnaire.create({
+    data: {
+      userId: user.id,
+      answers: {
+        name: { answer: 'Private owner', skipped: false, answeredAt: new Date().toISOString() },
+      },
+    },
+  });
+  await db.loanSettings.create({
+    data: { userId: user.id, value: { enabled: true, balanceEur: 123000 } },
   });
   await db.pairingCode.create({
     data: { hash: suffix, deviceId: device.id, expiresAt: new Date(Date.now() + 60000) },

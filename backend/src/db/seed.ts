@@ -235,7 +235,11 @@ export async function seed() {
       countryIso2: homeCountries[source.id] ?? null,
       timeZone: SOURCE_TIMEZONES[source.id] ?? 'UTC',
     };
-    await db.newsSource.upsert({ where: { id: source.id }, create: data, update: data });
+    await db.newsSource.upsert({
+      where: { id: source.id },
+      create: { ...data, ...(source.language === 'ru' ? { active: false } : {}) },
+      update: data,
+    });
   }
   for (const item of INSTRUMENTS)
     await db.instrument.upsert({ where: { symbol: item.symbol }, create: item, update: item });

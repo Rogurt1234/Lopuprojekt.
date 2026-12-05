@@ -1,7 +1,10 @@
 {
   "schemaVersion": 10,
-  "languages": ["et", "en", "ru"],
+  "languages": ["et", "en"],
   "privateTitle": "Private medical appointment",
   "sharedTitle": "Family dinner",
-  "narrationLabels": { "et": "Kalender", "en": "Calendar", "ru": "Календарь" }
+  "narrationLabels": {
+    "et": "Kalender",
+    "en": "Calendar"
+  }
 }

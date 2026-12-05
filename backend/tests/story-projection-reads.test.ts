@@ -1,7 +1,7 @@
+import { authenticatedRequests } from './helpers/authenticated-requests.js';
 import { randomUUID } from 'node:crypto';
 import { Prisma } from '@prisma/client';
 import { afterAll, afterEach, beforeAll, beforeEach, expect, it, vi } from 'vitest';
-import request from 'supertest';
 import { db } from '../src/db/client.js';
 import { config } from '../src/config.js';
 import { createApp } from '../src/app.js';
@@ -19,6 +19,8 @@ import * as events from '../src/services/events.js';
 import * as geotags from '../src/services/geotagging.js';
 import { saveObservations, storedFeatures } from '../src/services/maps/store.js';
 import fixture from '../src/mocks/data/v27-projection-reads.json' with { type: 'json' };
+
+const viewerRequest = authenticatedRequests();
 
 const app = createApp(),
   prefix = 'projection-read-' + randomUUID(),
@@ -142,7 +144,7 @@ it('reads stored stories and events in both formats without waiting for or chang
   await db.jobLease.create({ data: { name: 'story-clustering', owner: leaseOwner, expiresAt } });
   for (const accept of ['application/json', CANONICAL_JSON])
     for (const route of ['/news/stories?limit=1', '/events?limit=1']) {
-      const response = await request(app)
+      const response = await viewerRequest(app)
         .get('/api/v1' + route)
         .set('Accept', accept)
         .timeout({ deadline: 2000 })
@@ -234,8 +236,8 @@ it.each([false, true])(
     config.MOCK_MODE = false;
     config.NODE_ENV = 'development';
     try {
-      const stories = await request(app).get('/api/v1/news/stories').expect(200),
-        listed = await request(app).get('/api/v1/events').expect(200);
+      const stories = await viewerRequest(app).get('/api/v1/news/stories').expect(200),
+        listed = await viewerRequest(app).get('/api/v1/events').expect(200);
       expect(stories.body.stories.map((row: { id: string }) => row.id)).not.toContain(prefix);
       expect(listed.body.events.map((row: { id: string }) => row.id)).not.toContain(prefix);
       await expect(events.eventById(prefix)).rejects.toMatchObject({
@@ -271,7 +273,7 @@ it.each([false, true])(
       });
       expect(control.features.map((row) => row.id)).toContain(untrusted.id);
       config.NODE_ENV = 'development';
-      const layer = await request(app).get('/api/v1/layers/news-events?zoom=6').expect(200);
+      const layer = await viewerRequest(app).get('/api/v1/layers/news-events?zoom=6').expect(200);
       expect(layer.body.features.map((row: { id: string }) => row.id)).not.toContain(untrusted.id);
     } finally {
       await db.geoEvent.deleteMany({ where: { layer: 'news-events', externalId: prefix } });
@@ -310,7 +312,7 @@ it('hydrates a multi-event page in one article query and keeps saved flags scope
     });
     const articles = vi.spyOn(db.article, 'findMany'),
       individual = vi.spyOn(db.worldEvent, 'findFirst');
-    const listed = await request(app).get('/api/v1/events?limit=2').expect(200);
+    const listed = await viewerRequest(app).get('/api/v1/events?limit=2').expect(200);
     expect(listed.body.events).toHaveLength(2);
     expect(articles).toHaveBeenCalledTimes(1);
     expect(individual).not.toHaveBeenCalled();

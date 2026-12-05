@@ -869,17 +869,6 @@ model Appliance {
   durationMinutes Int
 }
 
-model GuestSession {
-  id String @id
-  preferences Json
-  status String @default("pending")
-  progress Json?
-  promptedAt DateTime?
-  expiresAt DateTime
-  consumedAt DateTime?
-  @@index([expiresAt])
-}
-
 model AccountToken {
   id String @id
   userId String

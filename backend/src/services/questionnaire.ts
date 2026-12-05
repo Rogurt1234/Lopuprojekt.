@@ -340,7 +340,7 @@ export async function answerQuestion(
     case 'favourite-stops': {
       answer = uniqueStrings(stopIdSchema, 20).parse(answer);
       if ((await db.transportStop.count({ where: { id: { in: answer } } })) !== answer.length)
-        throw new AppError(400, 'STOP_NOT_FOUND', 'Choose known transport stops.');
+        throw new AppError(404, 'STOP_NOT_FOUND', 'Choose known transport stops.');
       patch.transport = { favouriteStops: answer };
       break;
     }

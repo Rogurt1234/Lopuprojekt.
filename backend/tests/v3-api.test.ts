@@ -1,3 +1,4 @@
+import { authenticatedRequests } from './helpers/authenticated-requests.js';
 import { beforeAll, afterAll, describe, it, expect, vi } from 'vitest';
 import request from 'supertest';
 import { DateTime } from 'luxon';
@@ -12,6 +13,8 @@ import { upgradeDigestArticles } from '../src/services/digest.js';
 import { z } from 'zod';
 import { coverageResponse } from '../src/api/coverage-types.js';
 import { storySummaryResponse } from '../src/api/summary-types.js';
+const viewerRequest = authenticatedRequests();
+
 const app = createApp(),
   member = request.agent(app).set('Origin', 'http://localhost:5173'),
   fetchMock = vi.fn<typeof fetch>();
@@ -41,12 +44,12 @@ afterAll(async () => {
 });
 describe('globe event and extractive briefing contract', () => {
   it('serves the dedicated coverage and summary examples after complete mock initialization', async () => {
-    const coverage = await request(app)
+    const coverage = await viewerRequest(app)
       .get('/api/v1/news/stories/fixture-coverage-story/coverage')
       .expect(200);
     coverageResponse.parse(coverage.body);
     expect(coverage.body).toMatchObject({ outletCount: 3, articleCount: 4 });
-    const summary = await request(app)
+    const summary = await viewerRequest(app)
       .get('/api/v1/news/stories/fixture-summary-story/summary')
       .expect(200);
     storySummaryResponse.parse(summary.body);
@@ -83,7 +86,7 @@ describe('globe event and extractive briefing contract', () => {
     expect(parsed.stories[0]!.lead.countries[0]!.iso2).toBe('UA');
   });
   it('returns located events, real outlet counts, growth and filters', async () => {
-    const result = await request(app).get('/api/v1/events?language=en').expect(200);
+    const result = await viewerRequest(app).get('/api/v1/events?language=en').expect(200);
     expect(result.body.stale).toBe(false);
     expect(result.body.events.length).toBeGreaterThanOrEqual(2);
     const events = (result.body.events as unknown[]).map((row) => eventSchema.parse(row)),
@@ -109,12 +112,14 @@ describe('globe event and extractive briefing contract', () => {
         'alert.triggered',
       ]),
     );
-    expect((await request(app).get('/api/v1/events?minImportance=100')).body.events).toEqual([]);
+    expect((await viewerRequest(app).get('/api/v1/events?minImportance=100')).body.events).toEqual(
+      [],
+    );
     expect(
-      (await request(app).get('/api/v1/events?since=2099-01-01T00:00:00Z')).body.events,
+      (await viewerRequest(app).get('/api/v1/events?since=2099-01-01T00:00:00Z')).body.events,
     ).toEqual([]);
-    await request(app).get('/api/v1/events?minImportance=101').expect(400);
-    await request(app).get('/api/v1/events?since=bad').expect(400);
+    await viewerRequest(app).get('/api/v1/events?minImportance=101').expect(400);
+    await viewerRequest(app).get('/api/v1/events?since=bad').expect(400);
   });
   it('does not manufacture new outlet growth or repeated updates on refresh', async () => {
     const before = await db.eventOutlet.findMany({
@@ -134,7 +139,7 @@ describe('globe event and extractive briefing contract', () => {
   it.each(['et', 'en'] as const)(
     'traces every sentence and step, including earlier context, in %s',
     async (language) => {
-      const response = await request(app)
+      const response = await viewerRequest(app)
         .get(`/api/v1/events/${eventId}/briefing?language=${language}`)
         .expect(200);
       expect(response.body.mode).toBe('extractive');
@@ -168,15 +173,15 @@ describe('globe event and extractive briefing contract', () => {
     },
   );
   it('rejects unknown briefings and bad languages', async () => {
-    await request(app).get('/api/v1/events/missing/briefing').expect(404);
-    await request(app).get(`/api/v1/events/${eventId}/briefing?language=fr`).expect(400);
+    await viewerRequest(app).get('/api/v1/events/missing/briefing').expect(404);
+    await viewerRequest(app).get(`/api/v1/events/${eventId}/briefing?language=fr`).expect(400);
   });
 });
 describe('all rich market routes in mock mode', () => {
   it.each(['1D', '5D', '1M', '6M', '1Y', '5Y'])(
     'serves provider-shaped stored/cache fixtures for range %s',
     async (range) => {
-      const result = await request(app)
+      const result = await viewerRequest(app)
         .get(`/api/v1/markets/AAPL/candles?range=${range}`)
         .expect(200);
       expect(result.body.candles.length).toBeGreaterThan(1);
@@ -194,22 +199,24 @@ describe('all rich market routes in mock mode', () => {
     },
   );
   it('supports finer intervals and rejects invalid range/interval/symbol inputs', async () => {
-    await request(app).get('/api/v1/markets/AAPL/candles?range=1D&interval=1m').expect(200);
-    await request(app).get('/api/v1/markets/AAPL/candles?range=5Y&interval=1m').expect(400);
-    await request(app).get('/api/v1/markets/AAPL/candles?range=1M&interval=wrong').expect(400);
-    await request(app).get('/api/v1/markets/UNKNOWN/candles').expect(404);
+    await viewerRequest(app).get('/api/v1/markets/AAPL/candles?range=1D&interval=1m').expect(200);
+    await viewerRequest(app).get('/api/v1/markets/AAPL/candles?range=5Y&interval=1m').expect(400);
+    await viewerRequest(app)
+      .get('/api/v1/markets/AAPL/candles?range=1M&interval=wrong')
+      .expect(400);
+    await viewerRequest(app).get('/api/v1/markets/UNKNOWN/candles').expect(404);
   });
   it.each(['baltic', 'us', 'eu'])(
     'groups %s stocks and supplies movers without invented missing volume',
     async (universe) => {
-      const heatmap = await request(app)
+      const heatmap = await viewerRequest(app)
         .get(`/api/v1/markets/heatmap?universe=${universe}`)
         .expect(200);
       expect(heatmap.body.sectors.length).toBeGreaterThan(0);
       expect(
         heatmap.body.sectors.flatMap((sector: { symbols: unknown[] }) => sector.symbols).length,
       ).toBeGreaterThan(0);
-      const movers = await request(app)
+      const movers = await viewerRequest(app)
         .get(`/api/v1/markets/movers?universe=${universe}&limit=3`)
         .expect(200);
       expect(movers.body.mostActive.length).toBeGreaterThan(0);
@@ -220,7 +227,7 @@ describe('all rich market routes in mock mode', () => {
     },
   );
   it('returns profiles and company-matched news with saved flags and exclusions', async () => {
-    const profile = await request(app).get('/api/v1/markets/AAPL/profile').expect(200);
+    const profile = await viewerRequest(app).get('/api/v1/markets/AAPL/profile').expect(200);
     expect(profile.body.marketCap).toBeGreaterThan(0);
     expect(profile.body.dividendYield).toBeLessThan(1);
     const news = await member.get('/api/v1/markets/AAPL/news').expect(200);
@@ -238,18 +245,18 @@ describe('all rich market routes in mock mode', () => {
       .send({ kind: 'keyword', value: 'iphone' })
       .expect(201);
     expect((await member.get('/api/v1/markets/AAPL/news')).body.items).toEqual([]);
-    await request(app).get('/api/v1/markets/UNKNOWN/profile').expect(404);
-    await request(app).get('/api/v1/markets/UNKNOWN/news').expect(404);
+    await viewerRequest(app).get('/api/v1/markets/UNKNOWN/profile').expect(404);
+    await viewerRequest(app).get('/api/v1/markets/UNKNOWN/news').expect(404);
   });
   it('normalizes comparison series and computes a cash-dividend/FX-aware euro what-if', async () => {
-    const result = await request(app)
+    const result = await viewerRequest(app)
       .get('/api/v1/markets/compare?symbols=AAPL,MSFT&range=1Y')
       .expect(200);
     expect(result.body.series).toHaveLength(2);
     for (const row of result.body.series as { points: { changePct: number }[] }[])
       expect(row.points[0]!.changePct).toBeCloseTo(0);
     const date = DateTime.utc().minus({ days: 45 }).toISODate()!,
-      investment = await request(app)
+      investment = await viewerRequest(app)
         .get(`/api/v1/markets/whatif?symbol=AAPL&amount=1000&date=${date}`)
         .expect(200);
     expect(investment.body.finalValueEur).toBeCloseTo(
@@ -258,15 +265,15 @@ describe('all rich market routes in mock mode', () => {
     expect(investment.body.gainEur).toBeCloseTo(investment.body.finalValueEur - 1000);
     expect(investment.body.initialFxRate).toBeGreaterThan(0);
     expect(investment.body.dividendsIncluded).toBe(true);
-    await request(app).get('/api/v1/markets/compare?symbols=AAPL,AAPL').expect(400);
-    await request(app).get('/api/v1/markets/compare?symbols=AAPL').expect(400);
-    await request(app)
+    await viewerRequest(app).get('/api/v1/markets/compare?symbols=AAPL,AAPL').expect(400);
+    await viewerRequest(app).get('/api/v1/markets/compare?symbols=AAPL').expect(400);
+    await viewerRequest(app)
       .get('/api/v1/markets/whatif?symbol=AAPL&amount=-1&date=2025-01-02')
       .expect(400);
-    await request(app)
+    await viewerRequest(app)
       .get('/api/v1/markets/whatif?symbol=AAPL&amount=1000&date=2099-01-02')
       .expect(400);
-    await request(app).get('/api/v1/markets/heatmap?universe=wrong').expect(400);
+    await viewerRequest(app).get('/api/v1/markets/heatmap?universe=wrong').expect(400);
     expect(fetchMock).not.toHaveBeenCalled();
   });
 });

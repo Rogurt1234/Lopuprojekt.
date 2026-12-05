@@ -365,7 +365,7 @@ curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 
 ## POST /api/v1/admin/experiments
 
 ```sh
-curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST -H 'Content-Type: application/json' --data '{"key":"news-weather-order","title":{"et":"Uudiste ja ilma järjekord","en":"News and weather order","ru":"Порядок новостей и погоды"},"unit":"device","kind":"scene_order","conversion":"tap","startsAt":"2026-12-01T00:00:00.000Z","endsAt":"2026-12-20T00:00:00.000Z","variants":[{"id":"a","weightBps":5000,"sceneOrder":["news","weather","electricity"],"durationSec":null},{"id":"b","weightBps":5000,"sceneOrder":["weather","news","electricity"],"durationSec":null}]}' 'http://localhost:3001/api/v1/admin/experiments'
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST -H 'Content-Type: application/json' --data '{"key":"news-weather-order","title":{"et":"Uudiste ja ilma järjekord","en":"News and weather order"},"unit":"device","kind":"scene_order","conversion":"tap","startsAt":"2026-12-01T00:00:00.000Z","endsAt":"2026-12-20T00:00:00.000Z","variants":[{"id":"a","weightBps":5000,"sceneOrder":["news","weather","electricity"],"durationSec":null},{"id":"b","weightBps":5000,"sceneOrder":["weather","news","electricity"],"durationSec":null}]}' 'http://localhost:3001/api/v1/admin/experiments'
 ```
 
 ## PATCH /api/v1/admin/experiments/:id
@@ -413,7 +413,7 @@ curl -i -X GET 'http://localhost:3001/api/v1/releases?channel=stable&limit=20'
 ## POST /api/v1/admin/releases
 
 ```sh
-curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST -H 'Content-Type: application/json' --data '{"version":"7.2.5","channel":"stable","title":{"et":"Mis on uut","en":"What'"'"'s new","ru":"Что нового"},"notes":{"et":["Uuenduse järel saab lugeda lühikesi muudatusteateid."],"en":["Read short release notes after an update."],"ru":["Читайте краткие заметки после обновления."]},"publishedAt":"2026-12-03T08:00:00.000Z"}' 'http://localhost:3001/api/v1/admin/releases'
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST -H 'Content-Type: application/json' --data '{"version":"7.2.5","channel":"stable","title":{"et":"Mis on uut","en":"What'"'"'s new"},"notes":{"et":["Uuenduse järel saab lugeda lühikesi muudatusteateid."],"en":["Read short release notes after an update."]},"publishedAt":"2026-12-03T08:00:00.000Z"}' 'http://localhost:3001/api/v1/admin/releases'
 ```
 
 ## GET /api/v1/devices/:id/releases

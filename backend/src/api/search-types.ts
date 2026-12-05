@@ -15,7 +15,6 @@ export const searchCountrySchema = o({
   name: s,
   name_et: s,
   name_en: s,
-  name_ru: s,
   capital: s.nullable(),
   lat: n,
   lon: n,

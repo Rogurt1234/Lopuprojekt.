@@ -1,3 +1,4 @@
+import { authenticatedRequests } from './helpers/authenticated-requests.js';
 import { afterEach, expect, it, vi } from 'vitest';
 import request from 'supertest';
 import { readFile, mkdtemp, copyFile, rm } from 'node:fs/promises';
@@ -12,6 +13,8 @@ import { serveBasemapArchive } from '../src/routes/basemap.js';
 import { errorHandler } from '../src/lib/errors.js';
 import { basemapInfoSchema, basemapStyleSchema } from '../src/api/basemap.js';
 import metadata from '../assets/basemap.json' with { type: 'json' };
+const viewerRequest = authenticatedRequests();
+
 const app = createApp();
 afterEach(() => {
   lifecycle.ready = true;
@@ -33,14 +36,14 @@ it('serves all eleven static layer definitions with a dead DB and stale account 
     ),
   ).toBe(true);
   expect(auth).not.toHaveBeenCalled();
-  await request(app).get('/api/v1/news').expect(503);
+  await viewerRequest(app).get('/api/v1/news').expect(503);
 });
 it('serves style, tiles and archive with no DB or external network dependency', async () => {
   lifecycle.ready = false;
   vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('offline')));
-  basemapInfoSchema.parse((await request(app).get('/api/v1/map/basemap').expect(200)).body);
+  basemapInfoSchema.parse((await viewerRequest(app).get('/api/v1/map/basemap').expect(200)).body);
   const style = basemapStyleSchema.parse(
-    (await request(app).get('/api/v1/map/style.json').expect(200)).body,
+    (await viewerRequest(app).get('/api/v1/map/style.json').expect(200)).body,
   );
   expect(JSON.stringify(style)).not.toMatch(/https?:/);
   const header = await basemapArchive.getHeader();
@@ -48,11 +51,11 @@ it('serves style, tiles and archive with no DB or external network dependency', 
   expect(header.maxZoom).toBe(5);
   const tile = await basemapArchive.getZxy(0, 0, 0);
   expect(new Uint8Array(tile!.data)[0]).toBe(26);
-  await request(app)
+  await viewerRequest(app)
     .get('/api/v1/map/tiles/0/0/0.mvt')
     .expect(200)
     .expect('Content-Type', /mapbox-vector-tile/);
-  const range = await request(app)
+  const range = await viewerRequest(app)
     .get('/api/v1/map/world.pmtiles')
     .set('Range', 'bytes=0-126')
     .expect(206);
@@ -62,8 +65,11 @@ it('serves style, tiles and archive with no DB or external network dependency', 
   expect(createHash('sha256').update(file).digest('hex')).toBe(metadata.archiveSha256);
 });
 it('rejects invalid coordinates and archive ranges as explicit client errors', async () => {
-  await request(app).get('/api/v1/map/tiles/0/2/0.mvt').expect(400);
-  await request(app).get('/api/v1/map/world.pmtiles').set('Range', 'bytes=999999999-').expect(416);
+  await viewerRequest(app).get('/api/v1/map/tiles/0/2/0.mvt').expect(400);
+  await viewerRequest(app)
+    .get('/api/v1/map/world.pmtiles')
+    .set('Range', 'bytes=999999999-')
+    .expect(416);
 });
 it('serves the fixed archive when its installation directory is hidden', async () => {
   const directory = await mkdtemp(path.resolve('.test-basemap-'));

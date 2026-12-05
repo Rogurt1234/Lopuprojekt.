@@ -2,7 +2,6 @@ import { beforeAll, afterAll, it, expect, vi } from 'vitest';
 import request from 'supertest';
 import countries from '../prisma/data/gazetteer-countries.json' with { type: 'json' };
 import cities from '../prisma/data/gazetteer-cities.json' with { type: 'json' };
-import fixture from '../src/mocks/data/v10-russian.json' with { type: 'json' };
 import { createGeotagger, GEOTAG_VERSION } from '../src/services/geotagging.js';
 import { db } from '../src/db/client.js';
 import { seed } from '../src/db/seed.js';
@@ -89,95 +88,48 @@ afterAll(async () => {
   if (userId) await db.user.deleteMany({ where: { id: userId } });
   await db.$disconnect();
 });
-it('accepts Russian UI and display preferences independently of editorial languages', async () => {
-  const r = await owner.put('/api/v1/me/preferences').send({ language: 'ru' }).expect(200);
-  expect(r.body.language).toBe('ru');
-  expect(r.body.display.language).toBe('ru');
-  expect(r.body.city.name).toBe(fixture.city);
-  expect(r.body.news.languages).toEqual(['et', 'en']);
-  await owner
-    .put('/api/v1/me/preferences')
-    .send({ news: { languages: ['ru'], sources: fixture.sources } })
-    .expect(200);
-  const sources = await owner.get('/api/v1/news/sources').expect(200);
-  for (const id of fixture.sources)
-    expect(sources.body.sources).toContainEqual(expect.objectContaining({ id, language: 'ru' }));
-  expect(
-    (await db.newsSource.findMany({ where: { id: { in: fixture.sources } } })).every(
-      (source) => source.countryIso2 === 'EE',
-    ),
-  ).toBe(true);
-});
-it('keeps anonymous defaults et/en while allowing an explicit Russian outlet choice', async () => {
+it('rejects retired interface selectors while retaining disabled source rows and raw geography', async () => {
+  await owner.put('/api/v1/me/preferences').send({ language: 'ru' }).expect(400);
+  await owner.get('/api/v1/cities?language=ru').expect(400);
+  await owner.get('/api/v1/events?language=ru').expect(400);
+  const rows = await db.newsSource.findMany({ where: { language: 'ru' } });
+  expect(rows.length).toBeGreaterThan(0);
+  expect(rows.every((row) => !row.active)).toBe(true);
   for (const sort of ['top', 'latest']) {
-    const defaults = await request(app).get(`/api/v1/news?sort=${sort}&limit=100`).expect(200);
-    expect(defaults.body.items.length).toBeGreaterThan(0);
-    for (const article of defaults.body.items)
-      expect(fixture.sources).not.toContain(article.source);
+    const response = await owner.get('/api/v1/news?sort=' + sort + '&limit=100').expect(200);
+    expect(response.body.items.length).toBeGreaterThan(0);
+    expect(
+      response.body.items.every(
+        (a: { source: string }) => !rows.some((row) => row.id === a.source),
+      ),
+    ).toBe(true);
   }
-  const selected = await request(app).get('/api/v1/news?source=err-ru&sort=latest').expect(200);
-  expect(selected.body.items.length).toBeGreaterThan(0);
-  for (const article of selected.body.items) expect(article.source).toBe('err-ru');
 });
 it('invalidates a cached public ranking when an outlet becomes unavailable', async () => {
-  const first = await request(app).get('/api/v1/news?sort=top&limit=1').expect(200),
+  const first = await owner.get('/api/v1/news?sort=top&limit=1').expect(200),
     source = first.body.items[0].source as string;
   await db.newsSource.update({ where: { id: source }, data: { active: false } });
   try {
-    const next = await request(app).get('/api/v1/news?sort=top&limit=100').expect(200);
+    const next = await owner.get('/api/v1/news?sort=top&limit=100').expect(200);
     expect(next.body.items.every((article: { source: string }) => article.source !== source)).toBe(
       true,
     );
     if (first.body.nextCursor)
-      await request(app).get('/api/v1/news').query({ cursor: first.body.nextCursor }).expect(400);
+      await owner.get('/api/v1/news').query({ cursor: first.body.nextCursor }).expect(400);
   } finally {
     await db.newsSource.update({ where: { id: source }, data: { active: true } });
   }
 });
-it('serves complete translated catalogs and stable error codes with language precedence', async () => {
-  const r = await owner.get('/api/v1/catalog/i18n').expect(200);
-  expect(r.body.language).toBe('ru');
-  for (const [key, value] of Object.entries(fixture.messages))
-    expect(r.body.messages[key]).toBe(value);
-  const features = await owner.get('/api/v1/catalog/features').expect(200);
-  for (const feature of features.body.features) {
-    expect(feature.name_ru).toMatch(/[А-Яа-яЁё]/u);
-    expect(feature.description_ru).toMatch(/[А-Яа-яЁё]/u);
-  }
-  const categories = await owner.get('/api/v1/catalog/news').expect(200);
-  for (const category of categories.body.categories)
-    expect(category.name_ru).toMatch(/[А-Яа-яЁё]/u);
-  const invalid = await owner.get('/api/v1/weather?city=unknown').expect(404);
-  expect(invalid.body.error).toEqual({ code: 'CITY_NOT_FOUND', message: 'Неизвестный город.' });
-  const validation = await owner.get('/api/v1/weather?unexpected=true').expect(400);
-  expect(validation.body.error.message).toMatch(/[А-Яа-яЁё]/u);
+it('falls back to Estonian for retired Accept-Language values and honors an explicit English selector', async () => {
   const anonymous = await request(app)
     .get('/api/v1/auth/me')
-    .set('Accept-Language', 'ru-RU,et;q=0.8')
+    .set('Accept-Language', 'ru')
     .expect(401);
-  expect(anonymous.body.error.message).toBe(fixture.messages['error.UNAUTHORIZED']);
-  const english = await owner.get('/api/v1/weather?city=unknown&language=en').expect(404);
-  expect(english.body.error.message).toBe('Unknown city.');
-  const query = await owner
+  expect(anonymous.body.error.code).toBe('AUTH_REQUIRED');
+  const en = await owner
     .get('/api/v1/catalog/i18n?language=en')
     .set('Accept-Language', 'ru')
     .expect(200);
-  expect(query.body.language).toBe('en');
-});
-it('localizes city/weather names and all 28 WMO codes without changing upstream quotations', async () => {
-  const r = await owner.get('/api/v1/weather?city=tallinn').expect(200);
-  expect(r.body.city.name).toBe(fixture.city);
-  expect(r.body.current.description).toMatch(/[А-Яа-яЁё]/u);
-  const list = await owner.get('/api/v1/cities?language=ru').expect(200);
-  expect(list.body.cities.find((c: { id: string }) => c.id === 'tallinn').name).toBe(fixture.city);
-  const nearest = await owner
-    .get('/api/v1/cities/nearest?lat=59.44&lon=24.75&language=ru')
-    .expect(200);
-  expect(nearest.body.city.name).toBe(fixture.city);
-  const comparison = await owner
-    .get('/api/v1/weather/compare?cities=tallinn,tartu&language=ru')
-    .expect(200);
-  expect(comparison.body.cities[0].city.name).toBe(fixture.city);
-  const banks = await owner.get('/api/v1/signals/central-banks?language=ru').expect(200);
-  for (const bank of banks.body.banks) expect(bank.name).toMatch(/[А-Яа-яЁё]/u);
+  expect(en.body.language).toBe('en');
+  expect(en.body.messages['status.online']).toBe('Online');
 });

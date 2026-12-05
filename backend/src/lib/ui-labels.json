@@ -1,1194 +1,598 @@
 {
   "A briefing to start your day": {
     "et": "Päeva alguse ülevaade",
-    "en": "A briefing to start your day",
-    "ru": "Обзор в начале дня",
-    "lv": "Apskats dienas sākumam",
-    "lt": "Apžvalga dienos pradžiai",
-    "fi": "Kooste päivän alkuun"
+    "en": "A briefing to start your day"
   },
   "Accidents": {
     "et": "Õnnetus",
-    "en": "Accidents",
-    "ru": "Происшествия",
-    "lv": "Negadījumi",
-    "lt": "Nelaimės",
-    "fi": "Onnettomuudet"
+    "en": "Accidents"
   },
   "Active fires": {
     "et": "Tulekahjud",
-    "en": "Active fires",
-    "ru": "Пожары",
-    "lv": "Aktīvi ugunsgrēki",
-    "lt": "Aktyvūs gaisrai",
-    "fi": "Aktiiviset palot"
+    "en": "Active fires"
   },
   "Aggregate usage counters": {
     "et": "Koondkasutuse loendus",
-    "en": "Aggregate usage counters",
-    "ru": "Сводные счётчики использования",
-    "lv": "Apkopoti lietojuma skaitītāji",
-    "lt": "Suvestiniai naudojimo skaitikliai",
-    "fi": "Koostetut käyttölaskurit"
+    "en": "Aggregate usage counters"
   },
   "Alpha Vantage": {
     "et": "Alpha Vantage",
-    "en": "Alpha Vantage",
-    "ru": "Alpha Vantage",
-    "lv": "Alpha Vantage",
-    "lt": "Alpha Vantage",
-    "fi": "Alpha Vantage"
+    "en": "Alpha Vantage"
   },
   "Americas": {
     "et": "Ameerika",
-    "en": "Americas",
-    "ru": "Америка",
-    "lv": "Amerika",
-    "lt": "Amerika",
-    "fi": "Amerikat"
+    "en": "Americas"
   },
   "An API key has not been configured for this source.": {
     "et": "Selle andmeallika API võti on seadistamata.",
-    "en": "An API key has not been configured for this source.",
-    "ru": "Для этого источника не настроен ключ API.",
-    "lv": "Šim avotam nav konfigurēta API atslēga.",
-    "lt": "Šiam šaltiniui nesukonfigūruotas API raktas.",
-    "fi": "Tälle lähteelle ei ole määritetty API-avainta."
+    "en": "An API key has not been configured for this source."
   },
   "Bab-el-Mandeb": {
     "et": "Bab el Mandeb",
-    "en": "Bab-el-Mandeb",
-    "ru": "Баб-эль-Мандебский пролив",
-    "lv": "Bābelmandeba šaurums",
-    "lt": "Bab el Mandebo sąsiauris",
-    "fi": "Bab el Mandebin salmi"
+    "en": "Bab-el-Mandeb"
   },
   "Balancing capacity fee": {
     "et": "Tasakaalustamisvõimsuse tasu",
-    "en": "Balancing capacity fee",
-    "ru": "Плата за балансирующую мощность",
-    "lv": "Balansēšanas jaudas maksa",
-    "lt": "Balansavimo pajėgumų mokestis",
-    "fi": "Säätökapasiteettimaksu"
+    "en": "Balancing capacity fee"
   },
   "Baltic exchanges": {
     "et": "Baltikumi börsid",
-    "en": "Baltic exchanges",
-    "ru": "Балтийские биржи",
-    "lv": "Baltijas biržas",
-    "lt": "Baltijos biržos",
-    "fi": "Baltian pörssit"
+    "en": "Baltic exchanges"
   },
   "Baltic Sea": {
     "et": "Läänemeri",
-    "en": "Baltic Sea",
-    "ru": "Балтийское море",
-    "lv": "Baltijas jūra",
-    "lt": "Baltijos jūra",
-    "fi": "Itämeri"
+    "en": "Baltic Sea"
   },
   "Bosporus": {
     "et": "Bosporus",
-    "en": "Bosporus",
-    "ru": "Босфор",
-    "lv": "Bosfors",
-    "lt": "Bosforas",
-    "fi": "Bosporinsalmi"
+    "en": "Bosporus"
   },
   "Boxing Day": {
     "et": "Teine jõulupüha",
-    "en": "Boxing Day",
-    "ru": "Второй день Рождества",
-    "lv": "Otrie Ziemassvētki",
-    "lt": "Antroji Kalėdų diena",
-    "fi": "Tapaninpäivä"
+    "en": "Boxing Day"
   },
   "Brent crude futures": {
     "et": "Brenti toornafta futuur",
-    "en": "Brent crude futures",
-    "ru": "Фьючерсы на нефть Brent",
-    "lv": "Brent naftas nākotnes līgumi",
-    "lt": "Brent naftos ateities sandoriai",
-    "fi": "Brent-raakaöljyfutuurit"
+    "en": "Brent crude futures"
   },
   "Browser speech fallback": {
     "et": "Brauseri kõnesüntees",
-    "en": "Browser speech fallback",
-    "ru": "Резервная озвучка в браузере",
-    "lv": "Pārlūka runas sintēzes rezerve",
-    "lt": "Atsarginis naršyklės kalbos sintezavimas",
-    "fi": "Selaimen puhesynteesin varatoiminto"
+    "en": "Browser speech fallback"
   },
   "Cables and pipelines": {
     "et": "Kaablid ja torud",
-    "en": "Cables and pipelines",
-    "ru": "Кабели и трубопроводы",
-    "lv": "Kabeļi un cauruļvadi",
-    "lt": "Kabeliai ir vamzdynai",
-    "fi": "Kaapelit ja putkilinjat"
+    "en": "Cables and pipelines"
   },
   "Cargo": {
     "et": "Kaubalaev",
-    "en": "Cargo",
-    "ru": "Грузовое судно",
-    "lv": "Kravas kuģis",
-    "lt": "Krovininis laivas",
-    "fi": "Rahtialus"
+    "en": "Cargo"
   },
   "Christmas Day": {
     "et": "Esimene jõulupüha",
-    "en": "Christmas Day",
-    "ru": "Первый день Рождества",
-    "lv": "Pirmie Ziemassvētki",
-    "lt": "Pirmoji Kalėdų diena",
-    "fi": "Joulupäivä"
+    "en": "Christmas Day"
   },
   "Christmas Eve": {
     "et": "Jõululaupäev",
-    "en": "Christmas Eve",
-    "ru": "Сочельник",
-    "lv": "Ziemassvētku vakars",
-    "lt": "Kūčios",
-    "fi": "Jouluaatto"
+    "en": "Christmas Eve"
   },
   "Climate": {
     "et": "Kliima",
-    "en": "Climate",
-    "ru": "Климат",
-    "lv": "Klimats",
-    "lt": "Klimatas",
-    "fi": "Ilmasto"
+    "en": "Climate"
   },
   "Commodities": {
     "et": "Toorained",
-    "en": "Commodities",
-    "ru": "Сырьевые товары",
-    "lv": "Izejvielas",
-    "lt": "Žaliavos",
-    "fi": "Raaka-aineet"
+    "en": "Commodities"
   },
   "Conflict": {
     "et": "Konflikt",
-    "en": "Conflict",
-    "ru": "Конфликты",
-    "lv": "Konflikti",
-    "lt": "Konfliktai",
-    "fi": "Konfliktit"
+    "en": "Conflict"
   },
   "Conflict coverage": {
     "et": "Konfliktide kajastus",
-    "en": "Conflict coverage",
-    "ru": "Освещение конфликтов",
-    "lv": "Konfliktu atspoguļojums",
-    "lt": "Konfliktų nušvietimas",
-    "fi": "Konfliktien uutisointi"
+    "en": "Conflict coverage"
   },
   "Consented experiments": {
     "et": "Nõusolekuga katsed",
-    "en": "Consented experiments",
-    "ru": "Эксперименты с согласия",
-    "lv": "Eksperimenti ar piekrišanu",
-    "lt": "Eksperimentai su sutikimu",
-    "fi": "Suostumukseen perustuvat kokeet"
+    "en": "Consented experiments"
   },
   "Country data": {
     "et": "Riikide andmed",
-    "en": "Country data",
-    "ru": "Данные стран",
-    "lv": "Valstu dati",
-    "lt": "Šalių duomenys",
-    "fi": "Maiden tiedot"
+    "en": "Country data"
   },
   "CPI inflation": {
     "et": "Tarbijahindade inflatsioon",
-    "en": "CPI inflation",
-    "ru": "Инфляция потребительских цен",
-    "lv": "Patēriņa cenu inflācija",
-    "lt": "Vartotojų kainų infliacija",
-    "fi": "Kuluttajahintainflaatio"
+    "en": "CPI inflation"
   },
   "Crime": {
     "et": "Krimi",
-    "en": "Crime",
-    "ru": "Криминал",
-    "lv": "Noziedzība",
-    "lt": "Nusikaltimai",
-    "fi": "Rikokset"
+    "en": "Crime"
   },
   "Crypto": {
     "et": "Krüptovara",
-    "en": "Crypto",
-    "ru": "Криптоактивы",
-    "lv": "Kriptoaktīvi",
-    "lt": "Kriptoturtas",
-    "fi": "Kryptovarat"
+    "en": "Crypto"
   },
   "Culture": {
     "et": "Kultuur",
-    "en": "Culture",
-    "ru": "Культура",
-    "lv": "Kultūra",
-    "lt": "Kultūra",
-    "fi": "Kulttuuri"
+    "en": "Culture"
   },
   "Currency": {
     "et": "Valuutad",
-    "en": "Currency",
-    "ru": "Валюты",
-    "lv": "Valūtas",
-    "lt": "Valiutos",
-    "fi": "Valuutat"
+    "en": "Currency"
   },
   "Currency rates": {
     "et": "Valuutakursid",
-    "en": "Currency rates",
-    "ru": "Курсы валют",
-    "lv": "Valūtu kursi",
-    "lt": "Valiutų kursai",
-    "fi": "Valuuttakurssit"
+    "en": "Currency rates"
   },
   "Danish straits": {
     "et": "Taani väinad",
-    "en": "Danish straits",
-    "ru": "Датские проливы",
-    "lv": "Dānijas šaurumi",
-    "lt": "Danijos sąsiauriai",
-    "fi": "Tanskan salmet"
+    "en": "Danish straits"
   },
   "Day of Restoration of Independence": {
     "et": "Taasiseseisvumispäev",
-    "en": "Day of Restoration of Independence",
-    "ru": "День восстановления независимости",
-    "lv": "Neatkarības atjaunošanas diena",
-    "lt": "Nepriklausomybės atkūrimo diena",
-    "fi": "Itsenäisyyden palauttamisen päivä"
+    "en": "Day of Restoration of Independence"
   },
   "Device diagnostics": {
     "et": "Seadme diagnostika",
-    "en": "Device diagnostics",
-    "ru": "Диагностика устройства",
-    "lv": "Ierīces diagnostika",
-    "lt": "Įrenginio diagnostika",
-    "fi": "Laitteen diagnostiikka"
+    "en": "Device diagnostics"
   },
   "Device release notes": {
     "et": "Muudatusteated seadmes",
-    "en": "Device release notes",
-    "ru": "Заметки об обновлениях на устройстве",
-    "lv": "Ierīces laidiena piezīmes",
-    "lt": "Įrenginio laidos pastabos",
-    "fi": "Laitteen julkaisutiedot"
+    "en": "Device release notes"
   },
   "Disaster alerts": {
     "et": "Katastroofihoiatused",
-    "en": "Disaster alerts",
-    "ru": "Предупреждения о бедствиях",
-    "lv": "Katastrofu brīdinājumi",
-    "lt": "Nelaimių perspėjimai",
-    "fi": "Katastrofivaroitukset"
+    "en": "Disaster alerts"
   },
   "Disasters": {
     "et": "Katastroofid",
-    "en": "Disasters",
-    "ru": "Катастрофы",
-    "lv": "Katastrofas",
-    "lt": "Nelaimės",
-    "fi": "Katastrofit"
+    "en": "Disasters"
   },
   "Display broadcasts": {
     "et": "Teated ekraanile",
-    "en": "Display broadcasts",
-    "ru": "Объявления на экране",
-    "lv": "Paziņojumi ekrānos",
-    "lt": "Pranešimai ekranuose",
-    "fi": "Näyttötiedotteet"
+    "en": "Display broadcasts"
   },
   "Dutch TTF natural gas futures": {
     "et": "TTF maagaasi futuur",
-    "en": "Dutch TTF natural gas futures",
-    "ru": "Фьючерсы на природный газ TTF",
-    "lv": "Nīderlandes TTF dabasgāzes nākotnes līgumi",
-    "lt": "Nyderlandų TTF gamtinių dujų ateities sandoriai",
-    "fi": "Alankomaiden TTF-maakaasufutuurit"
+    "en": "Dutch TTF natural gas futures"
   },
   "Earthquakes": {
     "et": "Maavärinad",
-    "en": "Earthquakes",
-    "ru": "Землетрясения",
-    "lv": "Zemestrīces",
-    "lt": "Žemės drebėjimai",
-    "fi": "Maanjäristykset"
+    "en": "Earthquakes"
   },
   "East Asia": {
     "et": "Ida-Aasia",
-    "en": "East Asia",
-    "ru": "Восточная Азия",
-    "lv": "Austrumāzija",
-    "lt": "Rytų Azija",
-    "fi": "Itä-Aasia"
+    "en": "East Asia"
   },
   "Easter Sunday": {
     "et": "Ülestõusmispühade 1. püha",
-    "en": "Easter Sunday",
-    "ru": "Пасха",
-    "lv": "Pirmās Lieldienas",
-    "lt": "Velykų sekmadienis",
-    "fi": "Pääsiäispäivä"
+    "en": "Easter Sunday"
   },
   "Economic indicators": {
     "et": "Majandusnäitajad",
-    "en": "Economic indicators",
-    "ru": "Экономические показатели",
-    "lv": "Ekonomikas rādītāji",
-    "lt": "Ekonominiai rodikliai",
-    "fi": "Talousindikaattorit"
+    "en": "Economic indicators"
   },
   "Economy": {
     "et": "Majandus",
-    "en": "Economy",
-    "ru": "Экономика",
-    "lv": "Ekonomika",
-    "lt": "Ekonomika",
-    "fi": "Talous"
+    "en": "Economy"
   },
   "Elections": {
     "et": "Valimised",
-    "en": "Elections",
-    "ru": "Выборы",
-    "lv": "Vēlēšanas",
-    "lt": "Rinkimai",
-    "fi": "Vaalit"
+    "en": "Elections"
   },
   "Electricity": {
     "et": "Elekter",
-    "en": "Electricity",
-    "ru": "Электричество",
-    "lv": "Elektroenerģija",
-    "lt": "Elektra",
-    "fi": "Sähkö"
+    "en": "Electricity"
   },
   "Electricity excise": {
     "et": "Elektriaktsiis",
-    "en": "Electricity excise",
-    "ru": "Акциз на электроэнергию",
-    "lv": "Elektroenerģijas akcīze",
-    "lt": "Elektros akcizas",
-    "fi": "Sähkövero"
+    "en": "Electricity excise"
   },
   "Electricity forecast": {
     "et": "Elektrihinna prognoos",
-    "en": "Electricity forecast",
-    "ru": "Прогноз цены электроэнергии",
-    "lv": "Elektroenerģijas cenas prognoze",
-    "lt": "Elektros kainos prognozė",
-    "fi": "Sähkön hintaennuste"
+    "en": "Electricity forecast"
   },
   "Electricity prices": {
     "et": "Elektrihinnad",
-    "en": "Electricity prices",
-    "ru": "Цены на электроэнергию",
-    "lv": "Elektroenerģijas cenas",
-    "lt": "Elektros kainos",
-    "fi": "Sähkön hinnat"
+    "en": "Electricity prices"
   },
   "Email": {
     "et": "E-post",
-    "en": "Email",
-    "ru": "Электронная почта",
-    "lv": "E-pasts",
-    "lt": "El. paštas",
-    "fi": "Sähköposti"
+    "en": "Email"
   },
   "Energy and connections": {
     "et": "Energia ja ühendused",
-    "en": "Energy and connections",
-    "ru": "Энергия и соединения",
-    "lv": "Enerģija un savienojumi",
-    "lt": "Energija ir jungtys",
-    "fi": "Energia ja yhteydet"
+    "en": "Energy and connections"
   },
   "Energy infrastructure": {
     "et": "Energiataristu",
-    "en": "Energy infrastructure",
-    "ru": "Энергетическая инфраструктура",
-    "lv": "Enerģētikas infrastruktūra",
-    "lt": "Energetikos infrastruktūra",
-    "fi": "Energiainfrastruktuuri"
+    "en": "Energy infrastructure"
   },
   "ENTSO-E": {
     "et": "ENTSO-E",
-    "en": "ENTSO-E",
-    "ru": "ENTSO-E",
-    "lv": "ENTSO-E",
-    "lt": "ENTSO-E",
-    "fi": "ENTSO-E"
+    "en": "ENTSO-E"
   },
   "Euro reference rates": {
     "et": "Euro võrdluskursid",
-    "en": "Euro reference rates",
-    "ru": "Справочные курсы евро",
-    "lv": "Eiro atsauces kursi",
-    "lt": "Euro orientaciniai kursai",
-    "fi": "Euron viitekurssit"
+    "en": "Euro reference rates"
   },
   "Europe": {
     "et": "Euroopa",
-    "en": "Europe",
-    "ru": "Европа",
-    "lv": "Eiropa",
-    "lt": "Europa",
-    "fi": "Eurooppa"
+    "en": "Europe"
   },
   "European large caps": {
     "et": "Euroopa suurettevõtted",
-    "en": "European large caps",
-    "ru": "Крупные компании Европы",
-    "lv": "Eiropas lielie uzņēmumi",
-    "lt": "Didžiosios Europos bendrovės",
-    "fi": "Euroopan suuret yhtiöt"
+    "en": "European large caps"
   },
   "Feature settings are temporarily unavailable.": {
     "et": "Funktsioonide seaded pole ajutiselt saadaval.",
-    "en": "Feature settings are temporarily unavailable.",
-    "ru": "Настройки функций временно недоступны.",
-    "lv": "Funkciju iestatījumi īslaicīgi nav pieejami.",
-    "lt": "Funkcijų nustatymai laikinai nepasiekiami.",
-    "fi": "Toimintoasetukset eivät ole tilapäisesti saatavilla."
+    "en": "Feature settings are temporarily unavailable."
   },
   "Final prices and cheapest windows": {
     "et": "Elektrihind ja soodsaim aeg",
-    "en": "Final prices and cheapest windows",
-    "ru": "Итоговая цена и самое дешёвое время",
-    "lv": "Gala cenas un lētākie periodi",
-    "lt": "Galutinės kainos ir pigiausi laikotarpiai",
-    "fi": "Lopulliset hinnat ja halvimmat ajankohdat"
+    "en": "Final prices and cheapest windows"
   },
   "Find the operator and package on your network invoice.": {
     "et": "Leia võrguettevõtja ja pakett oma võrguarvelt.",
-    "en": "Find the operator and package on your network invoice.",
-    "ru": "Найдите оператора и пакет в счёте за сетевые услуги.",
-    "lv": "Atrodiet operatoru un tarifu plānu savā tīkla rēķinā.",
-    "lt": "Operatorių ir planą rasite tinklo sąskaitoje.",
-    "fi": "Verkkoyhtiö ja tuote löytyvät verkkolaskustasi."
+    "en": "Find the operator and package on your network invoice."
   },
   "Fingrid": {
     "et": "Fingrid",
-    "en": "Fingrid",
-    "ru": "Fingrid",
-    "lv": "Fingrid",
-    "lt": "Fingrid",
-    "fi": "Fingrid"
+    "en": "Fingrid"
   },
   "Finnhub": {
     "et": "Finnhub",
-    "en": "Finnhub",
-    "ru": "Finnhub",
-    "lv": "Finnhub",
-    "lt": "Finnhub",
-    "fi": "Finnhub"
+    "en": "Finnhub"
   },
   "Fishing": {
     "et": "Kalalaev",
-    "en": "Fishing",
-    "ru": "Рыболовное судно",
-    "lv": "Zvejas kuģis",
-    "lt": "Žvejybos laivas",
-    "fi": "Kalastusalus"
+    "en": "Fishing"
   },
   "Flight traffic": {
     "et": "Lennuliiklus",
-    "en": "Flight traffic",
-    "ru": "Воздушное движение",
-    "lv": "Gaisa satiksme",
-    "lt": "Oro eismas",
-    "fi": "Lentoliikenne"
+    "en": "Flight traffic"
   },
   "Flights": {
     "et": "Lennud",
-    "en": "Flights",
-    "ru": "Самолеты",
-    "lv": "Lidojumi",
-    "lt": "Skrydžiai",
-    "fi": "Lennot"
+    "en": "Flights"
   },
   "Fresh source data is unavailable; previously collected real data may still be shown.": {
     "et": "Värskeid andmeid ei saadud; võimalusel kuvatakse varasemad pärisandmed.",
-    "en": "Fresh source data is unavailable; previously collected real data may still be shown.",
-    "ru": "Свежие данные недоступны; могут отображаться ранее полученные данные.",
-    "lv": "Svaigi avota dati nav pieejami; var tikt rādīti iepriekš iegūti īsti dati.",
-    "lt": "Nauji šaltinio duomenys nepasiekiami; gali būti rodomi anksčiau surinkti tikri duomenys.",
-    "fi": "Tuoreita lähdetietoja ei ole saatavilla; aiemmin kerättyjä oikeita tietoja voidaan silti näyttää."
+    "en": "Fresh source data is unavailable; previously collected real data may still be shown."
   },
   "GDP": {
     "et": "SKP",
-    "en": "GDP",
-    "ru": "ВВП",
-    "lv": "IKP",
-    "lt": "BVP",
-    "fi": "BKT"
+    "en": "GDP"
   },
   "GDP growth": {
     "et": "SKP kasv",
-    "en": "GDP growth",
-    "ru": "Рост ВВП",
-    "lv": "IKP izaugsme",
-    "lt": "BVP augimas",
-    "fi": "BKT:n kasvu"
+    "en": "GDP growth"
   },
   "Gold futures": {
     "et": "Kulla futuur",
-    "en": "Gold futures",
-    "ru": "Фьючерсы на золото",
-    "lv": "Zelta nākotnes līgumi",
-    "lt": "Aukso ateities sandoriai",
-    "fi": "Kultafutuurit"
+    "en": "Gold futures"
   },
   "Good Friday": {
     "et": "Suur reede",
-    "en": "Good Friday",
-    "ru": "Страстная пятница",
-    "lv": "Lielā Piektdiena",
-    "lt": "Didysis penktadienis",
-    "fi": "Pitkäperjantai"
+    "en": "Good Friday"
   },
   "Google Calendar": {
     "et": "Google'i kalender",
-    "en": "Google Calendar",
-    "ru": "Google Календарь",
-    "lv": "Google Calendar",
-    "lt": "Google Calendar",
-    "fi": "Google Calendar"
+    "en": "Google Calendar"
   },
   "Gulf of Finland": {
     "et": "Soome laht",
-    "en": "Gulf of Finland",
-    "ru": "Финский залив",
-    "lv": "Somu līcis",
-    "lt": "Suomijos įlanka",
-    "fi": "Suomenlahti"
+    "en": "Gulf of Finland"
   },
   "Headlines from selected sources": {
     "et": "Valitud allikate pealkirjad",
-    "en": "Headlines from selected sources",
-    "ru": "Важные события из выбранных источников",
-    "lv": "Virsraksti no izvēlētajiem avotiem",
-    "lt": "Antraštės iš pasirinktų šaltinių",
-    "fi": "Otsikot valituista lähteistä"
+    "en": "Headlines from selected sources"
   },
   "Health": {
     "et": "Tervis",
-    "en": "Health",
-    "ru": "Здоровье",
-    "lv": "Veselība",
-    "lt": "Sveikata",
-    "fi": "Terveys"
+    "en": "Health"
   },
   "iCal calendar": {
     "et": "iCali kalender",
-    "en": "iCal calendar",
-    "ru": "Календарь iCal",
-    "lv": "iCal kalendārs",
-    "lt": "iCal kalendorius",
-    "fi": "iCal-kalenteri"
+    "en": "iCal calendar"
   },
   "Imatra Elekter on your network invoice. A minimum invoice may apply at low consumption.": {
     "et": "Arve päises: Imatra Elekter. Väikese tarbimise korral võib kehtida miinimumarve.",
-    "en": "Imatra Elekter on your network invoice. A minimum invoice may apply at low consumption.",
-    "ru": "Imatra Elekter в заголовке счёта. При малом потреблении может действовать минимальная сумма счёта.",
-    "lv": "Tīkla rēķinā: Imatra Elekter. Mazam patēriņam var tikt piemērota minimālā rēķina summa.",
-    "lt": "Tinklo sąskaitoje: Imatra Elekter. Esant mažam vartojimui gali būti taikoma minimali sąskaitos suma.",
-    "fi": "Verkkolaskussasi: Imatra Elekter. Vähäiseen kulutukseen voi liittyä laskun vähimmäismäärä."
+    "en": "Imatra Elekter on your network invoice. A minimum invoice may apply at low consumption."
   },
   "Important stories from your selected outlets": {
     "et": "Olulised lood sinu valitud allikatest",
-    "en": "Important stories from your selected outlets",
-    "ru": "Важные события из выбранных источников",
-    "lv": "Svarīgākās ziņas no izvēlētajiem izdevumiem",
-    "lt": "Svarbios naujienos iš pasirinktų leidinių",
-    "fi": "Tärkeitä uutisia valitsemistasi lähteistä"
+    "en": "Important stories from your selected outlets"
   },
   "Independence Day": {
     "et": "Iseseisvuspäev",
-    "en": "Independence Day",
-    "ru": "День независимости",
-    "lv": "Neatkarības diena",
-    "lt": "Nepriklausomybės diena",
-    "fi": "Itsenäisyyspäivä"
+    "en": "Independence Day"
   },
   "Indices": {
     "et": "Indeksid",
-    "en": "Indices",
-    "ru": "Индексы",
-    "lv": "Indeksi",
-    "lt": "Indeksai",
-    "fi": "Indeksit"
+    "en": "Indices"
   },
   "Inflation": {
     "et": "Inflatsioon",
-    "en": "Inflation",
-    "ru": "Инфляция",
-    "lv": "Inflācija",
-    "lt": "Infliacija",
-    "fi": "Inflaatio"
+    "en": "Inflation"
   },
   "Local Argos translation": {
     "et": "Kohalik Argose tõlge",
-    "en": "Local Argos translation",
-    "ru": "Локальный перевод Argos",
-    "lv": "Vietējā Argos tulkošana",
-    "lt": "Vietinis Argos vertimas",
-    "fi": "Paikallinen Argos-käännös"
+    "en": "Local Argos translation"
   },
   "Local conditions and forecast": {
     "et": "Kohalik ilm ja prognoos",
-    "en": "Local conditions and forecast",
-    "ru": "Местная погода и прогноз",
-    "lv": "Vietējie laikapstākļi un prognoze",
-    "lt": "Vietos orai ir prognozė",
-    "fi": "Paikallissää ja ennuste"
+    "en": "Local conditions and forecast"
   },
   "Mapped events": {
     "et": "Sündmused kaardil",
-    "en": "Mapped events",
-    "ru": "События на карте",
-    "lv": "Notikumi kartē",
-    "lt": "Įvykiai žemėlapyje",
-    "fi": "Tapahtumat kartalla"
+    "en": "Mapped events"
   },
   "Markets": {
     "et": "Turud",
-    "en": "Markets",
-    "ru": "Рынки",
-    "lv": "Tirgi",
-    "lt": "Rinkos",
-    "fi": "Markkinat"
+    "en": "Markets"
   },
   "Middle East": {
     "et": "Lähis-Ida",
-    "en": "Middle East",
-    "ru": "Ближний Восток",
-    "lv": "Tuvie Austrumi",
-    "lt": "Artimieji Rytai",
-    "fi": "Lähi-itä"
+    "en": "Middle East"
   },
   "Midsummer Day": {
     "et": "Jaanipäev",
-    "en": "Midsummer Day",
-    "ru": "Иванов день",
-    "lv": "Jāņu diena",
-    "lt": "Joninės",
-    "fi": "Juhannuspäivä"
+    "en": "Midsummer Day"
   },
   "Morning digest": {
     "et": "Hommikukokkuvõte",
-    "en": "Morning digest",
-    "ru": "Утренний обзор",
-    "lv": "Rīta apskats",
-    "lt": "Ryto apžvalga",
-    "fi": "Aamukooste"
+    "en": "Morning digest"
   },
   "Multi-source sentence selection": {
     "et": "Mitme allika lausevalik",
-    "en": "Multi-source sentence selection",
-    "ru": "Подборка предложений из нескольких источников",
-    "lv": "Teikumu atlase no vairākiem avotiem",
-    "lt": "Sakinių atranka iš kelių šaltinių",
-    "fi": "Lauseiden valinta useista lähteistä"
+    "en": "Multi-source sentence selection"
   },
   "NASA FIRMS": {
     "et": "NASA FIRMS",
-    "en": "NASA FIRMS",
-    "ru": "NASA FIRMS",
-    "lv": "NASA FIRMS",
-    "lt": "NASA FIRMS",
-    "fi": "NASA FIRMS"
+    "en": "NASA FIRMS"
   },
   "Natural events": {
     "et": "Loodussündmused",
-    "en": "Natural events",
-    "ru": "Природные события",
-    "lv": "Dabas notikumi",
-    "lt": "Gamtos įvykiai",
-    "fi": "Luonnontapahtumat"
+    "en": "Natural events"
   },
   "New Year’s Day": {
     "et": "Uusaasta",
-    "en": "New Year’s Day",
-    "ru": "Новый год",
-    "lv": "Jaungada diena",
-    "lt": "Naujieji metai",
-    "fi": "Uudenvuodenpäivä"
+    "en": "New Year’s Day"
   },
   "News": {
     "et": "Uudised",
-    "en": "News",
-    "ru": "Новости",
-    "lv": "Ziņas",
-    "lt": "Naujienos",
-    "fi": "Uutiset"
+    "en": "News"
   },
   "News classifier learning": {
     "et": "Uudiste liigitusreeglite õppimine",
-    "en": "News classifier learning",
-    "ru": "Обучение классификаторов новостей",
-    "lv": "Ziņu klasifikatora apmācība",
-    "lt": "Naujienų klasifikatoriaus mokymas",
-    "fi": "Uutisluokittelijan opetus"
+    "en": "News classifier learning"
   },
   "News events": {
     "et": "Uudissündmused",
-    "en": "News events",
-    "ru": "Новостные события",
-    "lv": "Ziņu notikumi",
-    "lt": "Naujienų įvykiai",
-    "fi": "Uutistapahtumat"
+    "en": "News events"
   },
   "News machine translation": {
     "et": "Uudiste masintõlge",
-    "en": "News machine translation",
-    "ru": "Машинный перевод новостей",
-    "lv": "Ziņu mašīntulkošana",
-    "lt": "Naujienų mašininis vertimas",
-    "fi": "Uutisten konekäännös"
+    "en": "News machine translation"
   },
   "News narration": {
     "et": "Uudiste ettelugemine",
-    "en": "News narration",
-    "ru": "Озвучивание новостей",
-    "lv": "Ziņu lasīšana balsī",
-    "lt": "Naujienų įgarsinimas",
-    "fi": "Uutisten ääneenluku"
+    "en": "News narration"
   },
   "Non-renewable and other generation": {
     "et": "Mittetaastuv ja muu tootmine",
-    "en": "Non-renewable and other generation",
-    "ru": "Невозобновляемая и прочая генерация",
-    "lv": "Neatjaunīgā un cita ražošana",
-    "lt": "Neatsinaujinančioji ir kita gamyba",
-    "fi": "Uusiutumaton ja muu tuotanto"
+    "en": "Non-renewable and other generation"
   },
   "Official publisher feeds": {
     "et": "Ametiasutuste uudistevood",
-    "en": "Official publisher feeds",
-    "ru": "Новостные ленты госучреждений",
-    "lv": "Oficiālo izdevēju plūsmas",
-    "lt": "Oficialių leidėjų srautai",
-    "fi": "Virallisten julkaisijoiden syötteet"
+    "en": "Official publisher feeds"
   },
   "Operational use permission has not been confirmed.": {
     "et": "Andmeallika kasutamiseks vajalik luba on kinnitamata.",
-    "en": "Operational use permission has not been confirmed.",
-    "ru": "Разрешение на использование источника в приложении не подтверждено.",
-    "lv": "Atļauja avota izmantošanai nav apstiprināta.",
-    "lt": "Leidimas naudoti šaltinį nepatvirtintas.",
-    "fi": "Lähteen käyttölupaa ei ole vahvistettu."
+    "en": "Operational use permission has not been confirmed."
   },
   "Other": {
     "et": "Muu",
-    "en": "Other",
-    "ru": "Другое",
-    "lv": "Cits",
-    "lt": "Kita",
-    "fi": "Muut"
+    "en": "Other"
   },
   "Other renewables": {
     "et": "Muu taastuvenergia",
-    "en": "Other renewables",
-    "ru": "Прочие возобновляемые источники",
-    "lv": "Citi atjaunīgie avoti",
-    "lt": "Kiti atsinaujinantieji šaltiniai",
-    "fi": "Muut uusiutuvat"
+    "en": "Other renewables"
   },
   "Outlook Calendar": {
     "et": "Outlooki kalender",
-    "en": "Outlook Calendar",
-    "ru": "Календарь Outlook",
-    "lv": "Outlook Calendar",
-    "lt": "Outlook Calendar",
-    "fi": "Outlook Calendar"
+    "en": "Outlook Calendar"
   },
   "Panama Canal": {
     "et": "Panama kanal",
-    "en": "Panama Canal",
-    "ru": "Панамский канал",
-    "lv": "Panamas kanāls",
-    "lt": "Panamos kanalas",
-    "fi": "Panaman kanava"
+    "en": "Panama Canal"
   },
   "Passenger": {
     "et": "Reisilaev",
-    "en": "Passenger",
-    "ru": "Пассажирское судно",
-    "lv": "Pasažieru kuģis",
-    "lt": "Keleivinis laivas",
-    "fi": "Matkustaja-alus"
+    "en": "Passenger"
   },
   "Pentecost": {
     "et": "Nelipühade 1. püha",
-    "en": "Pentecost",
-    "ru": "Троица",
-    "lv": "Vasarsvētki",
-    "lt": "Sekminės",
-    "fi": "Helluntai"
+    "en": "Pentecost"
   },
   "Politics": {
     "et": "Poliitika",
-    "en": "Politics",
-    "ru": "Политика",
-    "lv": "Politika",
-    "lt": "Politika",
-    "fi": "Politiikka"
+    "en": "Politics"
   },
   "Real GDP growth": {
     "et": "SKP reaalkasv",
-    "en": "Real GDP growth",
-    "ru": "Реальный рост ВВП",
-    "lv": "Reālā IKP izaugsme",
-    "lt": "Realiojo BVP augimas",
-    "fi": "BKT:n reaalikasvu"
+    "en": "Real GDP growth"
   },
   "Renewable energy fee": {
     "et": "Taastuvenergia tasu",
-    "en": "Renewable energy fee",
-    "ru": "Плата за возобновляемую энергию",
-    "lv": "Atjaunīgās enerģijas maksa",
-    "lt": "Atsinaujinančios energijos mokestis",
-    "fi": "Uusiutuvan energian maksu"
+    "en": "Renewable energy fee"
   },
   "Sailing/pleasure": {
     "et": "Väikelaev",
-    "en": "Sailing/pleasure",
-    "ru": "Парусное или прогулочное судно",
-    "lv": "Buru vai atpūtas kuģis",
-    "lt": "Burinis ar pramoginis laivas",
-    "fi": "Purje- tai huvialus"
+    "en": "Sailing/pleasure"
   },
   "Science": {
     "et": "Teadus",
-    "en": "Science",
-    "ru": "Наука",
-    "lv": "Zinātne",
-    "lt": "Mokslas",
-    "fi": "Tiede"
+    "en": "Science"
   },
   "Security of supply fee": {
     "et": "Varustuskindluse tasu",
-    "en": "Security of supply fee",
-    "ru": "Плата за надёжность снабжения",
-    "lv": "Apgādes drošības maksa",
-    "lt": "Tiekimo saugumo mokestis",
-    "fi": "Toimitusvarmuusmaksu"
+    "en": "Security of supply fee"
   },
   "Selected stop departures": {
     "et": "Valitud peatuste väljumised",
-    "en": "Selected stop departures",
-    "ru": "Отправления с выбранных остановок",
-    "lv": "Izvēlēto pieturu atiešana",
-    "lt": "Išvykimai iš pasirinktų stotelių",
-    "fi": "Valittujen pysäkkien lähdöt"
+    "en": "Selected stop departures"
   },
   "Ship traffic": {
     "et": "Laevaliiklus",
-    "en": "Ship traffic",
-    "ru": "Движение судов",
-    "lv": "Kuģu satiksme",
-    "lt": "Laivų eismas",
-    "fi": "Laivaliikenne"
+    "en": "Ship traffic"
   },
   "Ships": {
     "et": "Laevad",
-    "en": "Ships",
-    "ru": "Суда",
-    "lv": "Kuģi",
-    "lt": "Laivai",
-    "fi": "Laivat"
+    "en": "Ships"
   },
   "Signals": {
     "et": "Signaalid",
-    "en": "Signals",
-    "ru": "Сигналы",
-    "lv": "Signāli",
-    "lt": "Signalai",
-    "fi": "Signaalit"
+    "en": "Signals"
   },
   "Smart home": {
     "et": "Tark kodu",
-    "en": "Smart home",
-    "ru": "Умный дом",
-    "lv": "Viedā māja",
-    "lt": "Išmanieji namai",
-    "fi": "Älykoti"
+    "en": "Smart home"
   },
   "Solar": {
     "et": "Päike",
-    "en": "Solar",
-    "ru": "Солнечная энергия",
-    "lv": "Saules enerģija",
-    "lt": "Saulės energija",
-    "fi": "Aurinkoenergia"
+    "en": "Solar"
   },
   "Sport": {
     "et": "Sport",
-    "en": "Sport",
-    "ru": "Спорт",
-    "lv": "Sports",
-    "lt": "Sportas",
-    "fi": "Urheilu"
+    "en": "Sport"
   },
   "Spring Day": {
     "et": "Kevadpüha",
-    "en": "Spring Day",
-    "ru": "Праздник весны",
-    "lv": "Pavasara svētki",
-    "lt": "Pavasario šventė",
-    "fi": "Kevätpäivä"
+    "en": "Spring Day"
   },
   "Stop departures": {
     "et": "Peatuste väljumised",
-    "en": "Stop departures",
-    "ru": "Отправления с выбранных остановок",
-    "lv": "Atiešana no pieturām",
-    "lt": "Išvykimai iš stotelių",
-    "fi": "Pysäkkien lähdöt"
+    "en": "Stop departures"
   },
   "Story coverage": {
     "et": "Uudise kajastus",
-    "en": "Story coverage",
-    "ru": "Освещение события",
-    "lv": "Ziņas atspoguļojums",
-    "lt": "Naujienos nušvietimas",
-    "fi": "Uutisen kattavuus"
+    "en": "Story coverage"
   },
   "Strait of Hormuz": {
     "et": "Hormuzi väin",
-    "en": "Strait of Hormuz",
-    "ru": "Ормузский пролив",
-    "lv": "Hormuza šaurums",
-    "lt": "Hormūzo sąsiauris",
-    "fi": "Hormuzinsalmi"
+    "en": "Strait of Hormuz"
   },
   "Strait of Malacca": {
     "et": "Malaka väin",
-    "en": "Strait of Malacca",
-    "ru": "Малаккский пролив",
-    "lv": "Malakas šaurums",
-    "lt": "Malakos sąsiauris",
-    "fi": "Malakansalmi"
+    "en": "Strait of Malacca"
   },
   "Subsea cables and pipelines": {
     "et": "Merekaablid ja torud",
-    "en": "Subsea cables and pipelines",
-    "ru": "Подводные кабели и трубопроводы",
-    "lv": "Zemūdens kabeļi un cauruļvadi",
-    "lt": "Povandeniniai kabeliai ir vamzdynai",
-    "fi": "Merenalaiset kaapelit ja putkilinjat"
+    "en": "Subsea cables and pipelines"
   },
   "Suez Canal": {
     "et": "Suessi kanal",
-    "en": "Suez Canal",
-    "ru": "Суэцкий канал",
-    "lv": "Suecas kanāls",
-    "lt": "Sueco kanalas",
-    "fi": "Suezin kanava"
+    "en": "Suez Canal"
   },
   "Tallinn exchange": {
     "et": "Tallinna börs",
-    "en": "Tallinn exchange",
-    "ru": "Таллиннская биржа",
-    "lv": "Tallinas birža",
-    "lt": "Talino birža",
-    "fi": "Tallinnan pörssi"
+    "en": "Tallinn exchange"
   },
   "Tanker": {
     "et": "Tanker",
-    "en": "Tanker",
-    "ru": "Танкер",
-    "lv": "Tankkuģis",
-    "lt": "Tanklaivis",
-    "fi": "Säiliöalus"
+    "en": "Tanker"
   },
   "TartuNLP synthetic speech": {
     "et": "TartuNLP sünteeskõne",
-    "en": "TartuNLP synthetic speech",
-    "ru": "Синтез речи TartuNLP",
-    "lv": "TartuNLP runas sintēze",
-    "lt": "TartuNLP kalbos sintezavimas",
-    "fi": "TartuNLP-puhesynteesi"
+    "en": "TartuNLP synthetic speech"
   },
   "TartuNLP translation": {
     "et": "TartuNLP tõlge",
-    "en": "TartuNLP translation",
-    "ru": "Перевод TartuNLP",
-    "lv": "TartuNLP tulkošana",
-    "lt": "TartuNLP vertimas",
-    "fi": "TartuNLP-käännös"
+    "en": "TartuNLP translation"
   },
   "Technology": {
     "et": "Tehnoloogia",
-    "en": "Technology",
-    "ru": "Технологии",
-    "lv": "Tehnoloģijas",
-    "lt": "Technologijos",
-    "fi": "Teknologia"
+    "en": "Technology"
   },
   "This feature is disabled.": {
     "et": "See funktsioon on välja lülitatud.",
-    "en": "This feature is disabled.",
-    "ru": "Эта функция отключена.",
-    "lv": "Šī funkcija ir izslēgta.",
-    "lt": "Ši funkcija išjungta.",
-    "fi": "Tämä toiminto on poistettu käytöstä."
+    "en": "This feature is disabled."
   },
   "This source has not been fetched yet.": {
     "et": "Selle allika andmeid pole veel laaditud.",
-    "en": "This source has not been fetched yet.",
-    "ru": "Данные из этого источника ещё не загружены.",
-    "lv": "Šis avots vēl nav ielādēts.",
-    "lt": "Šis šaltinis dar neįkeltas.",
-    "fi": "Tätä lähdettä ei ole vielä haettu."
+    "en": "This source has not been fetched yet."
   },
   "This source is not selected.": {
     "et": "See andmeallikas pole valitud.",
-    "en": "This source is not selected.",
-    "ru": "Этот источник не выбран.",
-    "lv": "Šis avots nav izvēlēts.",
-    "lt": "Šis šaltinis nepasirinktas.",
-    "fi": "Tätä lähdettä ei ole valittu."
+    "en": "This source is not selected."
   },
   "Transport": {
     "et": "Transport",
-    "en": "Transport",
-    "ru": "Транспорт",
-    "lv": "Transports",
-    "lt": "Transportas",
-    "fi": "Liikenne"
+    "en": "Transport"
   },
   "Tug": {
     "et": "Puksiir",
-    "en": "Tug",
-    "ru": "Буксир",
-    "lv": "Velkonis",
-    "lt": "Vilkikas",
-    "fi": "Hinaaja"
+    "en": "Tug"
   },
   "Twelve Data": {
     "et": "Twelve Data",
-    "en": "Twelve Data",
-    "ru": "Twelve Data",
-    "lv": "Twelve Data",
-    "lt": "Twelve Data",
-    "fi": "Twelve Data"
+    "en": "Twelve Data"
   },
   "Unemployment": {
     "et": "Töötus",
-    "en": "Unemployment",
-    "ru": "Безработица",
-    "lv": "Bezdarbs",
-    "lt": "Nedarbas",
-    "fi": "Työttömyys"
+    "en": "Unemployment"
   },
   "Unknown": {
     "et": "Teadmata",
-    "en": "Unknown",
-    "ru": "Неизвестно",
-    "lv": "Nav zināms",
-    "lt": "Nežinoma",
-    "fi": "Ei tiedossa"
+    "en": "Unknown"
   },
   "US technology": {
     "et": "USA tehnoloogia",
-    "en": "US technology",
-    "ru": "Технологии США",
-    "lv": "ASV tehnoloģijas",
-    "lt": "JAV technologijos",
-    "fi": "Yhdysvaltain teknologia"
+    "en": "US technology"
   },
   "VAT": {
     "et": "Käibemaks",
-    "en": "VAT",
-    "ru": "НДС",
-    "lv": "PVN",
-    "lt": "PVM",
-    "fi": "ALV"
+    "en": "VAT"
   },
   "Victory Day": {
     "et": "Võidupüha",
-    "en": "Victory Day",
-    "ru": "День победы",
-    "lv": "Uzvaras diena",
-    "lt": "Pergalės diena",
-    "fi": "Voitonpäivä"
+    "en": "Victory Day"
   },
   "Watched instruments": {
     "et": "Jälgitavad väärtpaberid",
-    "en": "Watched instruments",
-    "ru": "Выбранные ценные бумаги",
-    "lv": "Novērotie instrumenti",
-    "lt": "Stebimos priemonės",
-    "fi": "Seuratut sijoituskohteet"
+    "en": "Watched instruments"
   },
   "Weather": {
     "et": "Ilm",
-    "en": "Weather",
-    "ru": "Погода",
-    "lv": "Laikapstākļi",
-    "lt": "Orai",
-    "fi": "Sää"
+    "en": "Weather"
   },
   "Weather warnings": {
     "et": "Ilmahoiatused",
-    "en": "Weather warnings",
-    "ru": "Предупреждения о погоде",
-    "lv": "Laikapstākļu brīdinājumi",
-    "lt": "Orų perspėjimai",
-    "fi": "Säävaroitukset"
+    "en": "Weather warnings"
   },
   "Web Push": {
     "et": "Tõuketeated",
-    "en": "Web Push",
-    "ru": "Push-уведомления",
-    "lv": "Web Push",
-    "lt": "Web Push",
-    "fi": "Web Push"
+    "en": "Web Push"
   },
   "Wheat futures": {
     "et": "Nisu futuur",
-    "en": "Wheat futures",
-    "ru": "Фьючерсы на пшеницу",
-    "lv": "Kviešu nākotnes līgumi",
-    "lt": "Kviečių ateities sandoriai",
-    "fi": "Vehnäfutuurit"
+    "en": "Wheat futures"
   },
   "Wildfires": {
     "et": "Metsatulekahjud",
-    "en": "Wildfires",
-    "ru": "Лесные пожары",
-    "lv": "Meža ugunsgrēki",
-    "lt": "Miškų gaisrai",
-    "fi": "Maastopalot"
+    "en": "Wildfires"
   },
   "World": {
     "et": "Maailm",
-    "en": "World",
-    "ru": "Мир",
-    "lv": "Pasaule",
-    "lt": "Pasaulis",
-    "fi": "Maailma"
+    "en": "World"
   },
   "World map": {
     "et": "Maailmakaart",
-    "en": "World map",
-    "ru": "Карта мира",
-    "lv": "Pasaules karte",
-    "lt": "Pasaulio žemėlapis",
-    "fi": "Maailmankartta"
+    "en": "World map"
   },
   "Your watched instruments": {
     "et": "Sinu jälgitavad väärtpaberid",
-    "en": "Your watched instruments",
-    "ru": "Выбранные ценные бумаги",
-    "lv": "Jūsu novērotie instrumenti",
-    "lt": "Jūsų stebimos priemonės",
-    "fi": "Seuraamasi sijoituskohteet"
+    "en": "Your watched instruments"
   }
 }

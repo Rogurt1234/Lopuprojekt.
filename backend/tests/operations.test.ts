@@ -1,3 +1,4 @@
+import { authenticatedRequests } from './helpers/authenticated-requests.js';
 import { beforeAll, afterAll, describe, it, expect, vi } from 'vitest';
 import request from 'supertest';
 import { createApp } from '../src/app.js';
@@ -10,6 +11,8 @@ import { endpoints } from '../src/api/schemas.js';
 import SwaggerParser from '@apidevtools/swagger-parser';
 import { readFile } from 'node:fs/promises';
 import { parse as parseYaml } from 'yaml';
+const viewerRequest = authenticatedRequests();
+
 const app = createApp(),
   admin = request.agent(app).set('Origin', 'http://localhost:5173'),
   ordinary = request.agent(app).set('Origin', 'http://localhost:5173');
@@ -42,7 +45,7 @@ afterAll(async () => {
 });
 describe('operations, schema documentation and monitoring', () => {
   it('generates OpenAPI 3.1 for every API route from runtime Zod definitions', async () => {
-    const result = await request(app).get('/api/openapi.json').expect(200);
+    const result = await viewerRequest(app).get('/api/openapi.json').expect(200);
     expect(result.body.openapi).toBe('3.1.0');
     const documented = Object.entries(result.body.paths as Record<string, object>).flatMap(
       ([path, methods]) => Object.keys(methods).map((method) => method + ' ' + path),
@@ -62,7 +65,7 @@ describe('operations, schema documentation and monitoring', () => {
       result.body.paths['/api/v1/electricity'].get.responses['200'].content['application/json']
         .schema.properties.prices.items.properties.priceCentsKwhWithVat.type,
     ).toBe('number');
-    await request(app).get('/api/docs/').expect(200).expect('Content-Type', /html/);
+    await viewerRequest(app).get('/api/docs/').expect(200).expect('Content-Type', /html/);
   });
   it('keeps Docker Compose and CI configurations parseable', async () => {
     const compose: unknown = parseYaml(await readFile('../docker-compose.yml', 'utf8'), {
@@ -85,7 +88,7 @@ describe('operations, schema documentation and monitoring', () => {
     const result = await admin.get('/api/v1/admin/jobs?limit=10').expect(200);
     expect(result.body.jobs.some((job: { status: string }) => job.status === 'success')).toBe(true);
     expect(JSON.stringify(result.body)).not.toContain('private-secret-value');
-    const health = await request(app).get('/health').expect(200);
+    const health = await viewerRequest(app).get('/health').expect(200);
     expect(health.body.database).toBe('ok');
     expect(health.body.lastSuccessfulJobAt).not.toBeNull();
   });
@@ -104,7 +107,7 @@ describe('operations, schema documentation and monitoring', () => {
     const failure = vi
       .spyOn(db, '$queryRaw')
       .mockRejectedValueOnce(new Error('Database unavailable'));
-    const unavailable = await request(app).get('/health').expect(503);
+    const unavailable = await viewerRequest(app).get('/health').expect(503);
     expect(unavailable.body.database).toBe('error');
     failure.mockRestore();
   });

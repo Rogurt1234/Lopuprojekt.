@@ -66,7 +66,7 @@ export function annotateOpenApiExamples(
           if (media.schema?.$ref === '#/components/schemas/Error') {
             const codes: Record<string, string> = {
               '400': 'VALIDATION_ERROR',
-              '401': 'UNAUTHORIZED',
+              '401': 'AUTH_REQUIRED',
               '403': path === '/metrics' ? 'METRICS_FORBIDDEN' : 'FORBIDDEN',
               '404': 'NOT_FOUND',
               '409': 'CONFLICT',

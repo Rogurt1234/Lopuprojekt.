@@ -1,3 +1,4 @@
+import { authenticatedRequests } from './helpers/authenticated-requests.js';
 import { beforeAll, afterAll, it, expect, vi } from 'vitest';
 import request from 'supertest';
 import { z } from 'zod';
@@ -11,6 +12,8 @@ import { layerIds, collectionSchema } from '../src/api/v4-types.js';
 import { saveObservations } from '../src/services/maps/store.js';
 import { evaluateAlertRules } from '../src/services/alert-rules.js';
 import { writeCache } from '../src/services/cache.js';
+const viewerRequest = authenticatedRequests();
+
 const app = createApp(),
   member = request.agent(app).set('Origin', 'http://localhost:5173'),
   stranger = request.agent(app).set('Origin', 'http://localhost:5173'),
@@ -46,13 +49,13 @@ it.each(
     .map((e) => [e.path, e.response] as const),
 )('validates GET %s against the contract', async (path, schema) => {
   const url = path.replace(':iso2', 'FI');
-  const r = await request(app)
+  const r = await viewerRequest(app)
     .get('/api/v1' + url)
     .expect(200);
   expect(schema!.safeParse(r.body).success).toBe(true);
 });
 it.each(layerIds)('returns valid GeoJSON for %s', async (id) => {
-  const r = await request(app)
+  const r = await viewerRequest(app)
     .get(`/api/v1/layers/${id}${id === 'flights' ? '?bbox=24,59,26,61' : ''}`)
     .expect(200);
   const parsed = collectionSchema.parse(r.body);
@@ -78,24 +81,27 @@ it('filters points by bbox and half-open historical time ranges', async () => {
   const query = '?from=2026-01-01&to=2026-01-02&bbox=9,19,11,21&zoom=5';
   expect(
     (
-      await request(app)
+      await viewerRequest(app)
         .get('/api/v1/layers/earthquakes' + query)
         .expect(200)
     ).body.features.map((f: { properties: { title: string } }) => f.properties.title),
   ).toEqual(['Historical earthquake']);
   expect(
-    (await request(app).get('/api/v1/layers/earthquakes?from=2026-01-02&to=2026-01-03').expect(200))
-      .body.features,
+    (
+      await viewerRequest(app)
+        .get('/api/v1/layers/earthquakes?from=2026-01-02&to=2026-01-03')
+        .expect(200)
+    ).body.features,
   ).toEqual([]);
   expect(
     (
-      await request(app)
+      await viewerRequest(app)
         .get('/api/v1/layers/earthquakes' + query.replace('9,19,11,21', '30,30,31,31'))
         .expect(200)
     ).body.features,
   ).toEqual([]);
   const summary = (
-    await request(app)
+    await viewerRequest(app)
       .get('/api/v1/timeline/summary?from=2026-01-01&to=2026-01-03&bucket=day')
       .expect(200)
   ).body;
@@ -105,14 +111,16 @@ it('filters points by bbox and half-open historical time ranges', async () => {
   expect(Object.keys(summary.buckets[0].counts)).toHaveLength(11);
 });
 it('returns country timeline news belonging only to that country and supports event time travel', async () => {
-  const r = await request(app).get('/api/v1/countries/UA/timeline').expect(200);
+  const r = await viewerRequest(app).get('/api/v1/countries/UA/timeline').expect(200);
   expect(r.body.news.length).toBeGreaterThan(0);
   expect(
     r.body.news.every((a: { countries: { iso2: string }[] }) =>
       a.countries.some((c) => c.iso2 === 'UA'),
     ),
   ).toBe(true);
-  const old = await request(app).get('/api/v1/events?from=2020-01-01&to=2020-01-02').expect(200);
+  const old = await viewerRequest(app)
+    .get('/api/v1/events?from=2020-01-01&to=2020-01-02')
+    .expect(200);
   expect(old.body.events).toEqual([]);
 });
 it.each([
@@ -131,7 +139,7 @@ it.each([
   ['/countries/bad', 400],
   ['/countries/FI/timeline?limit=0', 400],
 ] as const)('rejects %s with %i', async (path, status) => {
-  await request(app)
+  await viewerRequest(app)
     .get('/api/v1' + path)
     .expect(status);
 });
@@ -232,9 +240,9 @@ it('evaluates fresh prices, deduplicates, rearms and keeps notifications private
 });
 it('preserves explicit unavailable states without ever making network calls in mock mode', async () => {
   expect(network).not.toHaveBeenCalled();
-  const health = await request(app).get('/health').expect(200);
+  const health = await viewerRequest(app).get('/health').expect(200);
   expect(health.body.dataSources.length).toBeGreaterThan(20);
-  const profile = await request(app).get('/api/v1/countries/FI').expect(200);
+  const profile = await viewerRequest(app).get('/api/v1/countries/FI').expect(200);
   expect(profile.body.profile.population).toBeGreaterThan(0);
   expect(profile.body.indicators.items[0].values).toHaveLength(5);
   await writeCache(
@@ -245,10 +253,10 @@ it('preserves explicit unavailable states without ever making network calls in m
   );
 });
 it('supplies non-EUR ECB rates and explicitly empty sections for unsupported country data', async () => {
-  const gb = (await request(app).get('/api/v1/countries/GB').expect(200)).body;
+  const gb = (await viewerRequest(app).get('/api/v1/countries/GB').expect(200)).body;
   expect(gb.exchangeRate.code).toBe('GBP');
   expect(gb.exchangeRate.rate).toBeGreaterThan(0);
-  const aq = (await request(app).get('/api/v1/countries/AQ').expect(200)).body;
+  const aq = (await viewerRequest(app).get('/api/v1/countries/AQ').expect(200)).body;
   expect(aq.profile.population).toBeNull();
   expect(aq.weather.available).toBe(false);
   expect(aq.estonia.travelAdvisory.exists).toBeNull();

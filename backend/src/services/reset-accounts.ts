@@ -6,7 +6,6 @@ const models = Prisma.dmmf.datamodel.models;
 const retained = new Set(['Device', 'FeatureFlag', 'StreamMessage']);
 const personal = new Set([
   'User',
-  'GuestSession',
   'Organization',
   'PairingCode',
   'DevicePlan',

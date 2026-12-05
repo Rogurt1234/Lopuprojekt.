@@ -59,21 +59,15 @@ export async function monthlyEstimate(month: string, userId?: string, guest?: En
     consumptionKwh: settings.monthlyConsumptionKwh,
     estimated: true as const,
     assumptions: [
-      language === 'ru'
-        ? 'Равномерное потребление по фактическому календарю Europe/Tallinn с учётом перехода часов.'
-        : language === 'et'
-          ? 'Ühtlane tarbimine tegeliku Europe/Tallinn kalendri järgi, sh kellakeeramine.'
-          : 'Uniform consumption over actual Europe/Tallinn calendar durations, including DST.',
-      language === 'ru'
-        ? 'Для неизвестных биржевых интервалов используется средняя за 30 дней с весом по длительности; это не прогноз.'
-        : language === 'et'
-          ? 'Puuduvate börsiperioodide jaoks kasutatakse kestusega kaalutud 30 päeva keskmist; see ei ole prognoos.'
-          : 'Unobserved exchange slots use the duration-weighted observed 30-day spot reference; this is not a forecast.',
-      language === 'ru'
-        ? 'Без абонентской платы продавца, корректировок минимального счёта оператора, льгот предприятий и зачёта солнечной энергии.'
-        : language === 'et'
-          ? 'Ei hõlma müüja kuutasu, operaatori miinimumarvet, ärikliendi erandeid ega päikeseenergia tasaarvestust.'
-          : 'Excludes seller subscriptions, operator minimum-invoice adjustments, business exemptions and solar netting.',
+      language === 'et'
+        ? 'Ühtlane tarbimine tegeliku Europe/Tallinn kalendri järgi, sh kellakeeramine.'
+        : 'Uniform consumption over actual Europe/Tallinn calendar durations, including DST.',
+      language === 'et'
+        ? 'Puuduvate börsiperioodide jaoks kasutatakse kestusega kaalutud 30 päeva keskmist; see ei ole prognoos.'
+        : 'Unobserved exchange slots use the duration-weighted observed 30-day spot reference; this is not a forecast.',
+      language === 'et'
+        ? 'Ei hõlma müüja kuutasu, operaatori miinimumarvet, ärikliendi erandeid ega päikeseenergia tasaarvestust.'
+        : 'Excludes seller subscriptions, operator minimum-invoice adjustments, business exemptions and solar netting.',
     ],
     spotReference: {
       from: history[0]!.from.toISOString(),

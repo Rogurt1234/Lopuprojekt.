@@ -1,8 +1,7 @@
 {
   "notice": {
     "et": "Soovi korral loendame ainult päevaseid kasutuskordi. Isiku- ja seadmeprofiile ei koostata.",
-    "en": "If you opt in, only daily usage totals are stored. No personal or device profiles are created.",
-    "ru": "С вашего согласия сохраняются только суточные итоги использования. Профили людей и устройств не создаются."
+    "en": "If you opt in, only daily usage totals are stored. No personal or device profiles are created."
   },
   "input": {
     "batchId": "ed928ab5-0439-41b8-8ee8-e4ee9a763b60",
@@ -23,8 +22,7 @@
     "reason": "CONSENT_REQUIRED",
     "notice": {
       "et": "Soovi korral loendame ainult päevaseid kasutuskordi. Isiku- ja seadmeprofiile ei koostata.",
-      "en": "If you opt in, only daily usage totals are stored. No personal or device profiles are created.",
-      "ru": "С вашего согласия сохраняются только суточные итоги использования. Профили людей и устройств не создаются."
+      "en": "If you opt in, only daily usage totals are stored. No personal or device profiles are created."
     },
     "updatedAt": "2026-12-04T00:00:00.000Z",
     "stale": false
@@ -35,8 +33,7 @@
     "reason": null,
     "notice": {
       "et": "Soovi korral loendame ainult päevaseid kasutuskordi. Isiku- ja seadmeprofiile ei koostata.",
-      "en": "If you opt in, only daily usage totals are stored. No personal or device profiles are created.",
-      "ru": "С вашего согласия сохраняются только суточные итоги использования. Профили людей и устройств не создаются."
+      "en": "If you opt in, only daily usage totals are stored. No personal or device profiles are created."
     },
     "updatedAt": "2026-12-04T00:00:00.000Z",
     "stale": false
@@ -47,8 +44,7 @@
     "reason": "CONSENT_REQUIRED",
     "notice": {
       "et": "Soovi korral loendame ainult päevaseid kasutuskordi. Isiku- ja seadmeprofiile ei koostata.",
-      "en": "If you opt in, only daily usage totals are stored. No personal or device profiles are created.",
-      "ru": "С вашего согласия сохраняются только суточные итоги использования. Профили людей и устройств не создаются."
+      "en": "If you opt in, only daily usage totals are stored. No personal or device profiles are created."
     },
     "generation": 1,
     "updatedAt": "2026-12-04T00:00:00.000Z",
@@ -106,7 +102,13 @@
         "featureUses": 0
       }
     ],
-    "totals": { "sceneViews": 1, "taps": 0, "skips": 0, "qrScans": 0, "featureUses": 0 },
+    "totals": {
+      "sceneViews": 1,
+      "taps": 0,
+      "skips": 0,
+      "qrScans": 0,
+      "featureUses": 0
+    },
     "storage": "daily_aggregates",
     "retentionMonths": 13,
     "updatedAt": "2026-12-04T00:00:00.000Z",

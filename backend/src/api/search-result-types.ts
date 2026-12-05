@@ -8,7 +8,7 @@ export const searchQuerySchema = object({
   to: dateSchema.optional(),
   source: z.string().max(50).optional(),
   limit: z.coerce.number().int().min(1).max(100).default(20),
-  language: z.enum(['et', 'en', 'ru']).optional(),
+  language: z.enum(['et', 'en']).optional(),
   resultCursor: z.string().min(1).max(512).optional(),
 }).refine((value) => !value.from || !value.to || value.from <= value.to, {
   message: 'from must not follow to',

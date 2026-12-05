@@ -1,3 +1,4 @@
+import { authenticatedRequests } from './helpers/authenticated-requests.js';
 import { beforeAll, afterAll, beforeEach, afterEach, it, expect, vi } from 'vitest';
 import request from 'supertest';
 import { readFile, mkdtemp, rm, unlink, writeFile, utimes, mkdir } from 'node:fs/promises';
@@ -23,6 +24,8 @@ import { defaultDisplaySettings } from '../src/api/device-types.js';
 import { loadNarrationFixtures } from '../src/mocks/v21-narration.js';
 import { updatePreferences } from '../src/services/preferences.js';
 import raw from '../src/mocks/data/v21-narration.json' with { type: 'json' };
+const viewerRequest = authenticatedRequests();
+
 const app = createApp(),
   account = request.agent(app).set('Origin', 'http://localhost:5173'),
   prefix = 'speech-' + randomUUID().replaceAll('-', '').slice(0, 20),
@@ -204,7 +207,7 @@ it('defaults to license-required plus usable browser fallback with no hosted cal
   expect(await db.apiCache.count({ where: { key: { startsWith: 'narration-queue:' } } })).toBe(0);
 });
 it('validates queries/body, protects digest/device routes and rejects missing events', async () => {
-  await request(app).get('/api/v1/events/missing/briefing/audio?lang=et').expect(404);
+  await viewerRequest(app).get('/api/v1/events/missing/briefing/audio?lang=et').expect(404);
   await request(app).get(endpoint.replace('lang=et', 'lang=en')).expect(400);
   await request(app).get('/api/v1/me/digest/today/audio?lang=et').expect(401);
   await request(app)
@@ -213,7 +216,7 @@ it('validates queries/body, protects digest/device routes and rejects missing ev
     .set('X-Hommik-Generation', String(generation))
     .send(raw.input)
     .expect(401);
-  await request(app)
+  await viewerRequest(app)
     .post('/api/v1/devices/' + deviceId + '/narration')
     .set(headers())
     .send({ kind: 'event', eventId: storyId, text: 'private' })
@@ -387,14 +390,14 @@ it('drops output if curation changes during synthesis', async () => {
   );
 });
 it('applies device generation fences to metadata', async () => {
-  const r = await request(app)
+  const r = await viewerRequest(app)
     .post('/api/v1/devices/' + deviceId + '/narration')
     .set(headers())
     .send({ kind: 'event', eventId: storyId })
     .expect(200);
   narrationEndpoints[2]!.response!.parse(r.body);
   expect(r.body.generation).toBe(generation);
-  await request(app)
+  await viewerRequest(app)
     .post('/api/v1/devices/' + deviceId + '/narration')
     .set({ ...headers(), 'X-Hommik-Generation': String(generation + 1) })
     .send({ kind: 'digest' })
@@ -409,7 +412,7 @@ it('rejects a transfer during script building before returning either success or
     throw new Error('Old feature context');
   });
   try {
-    const r = await request(app)
+    const r = await viewerRequest(app)
       .post('/api/v1/devices/' + deviceId + '/narration')
       .set(headers())
       .send({ kind: 'event', eventId: storyId })

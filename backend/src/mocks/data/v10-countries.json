@@ -16,14 +16,6 @@
       "language": "Finnish",
       "weather": "Overcast",
       "gdp": "GDP"
-    },
-    "ru": {
-      "name": "Финляндия",
-      "capital": "Хельсинки",
-      "currency": "евро",
-      "language": "финский",
-      "weather": "Пасмурно",
-      "gdp": "ВВП"
     }
   }
 }

@@ -111,7 +111,6 @@ SDK-only transport/handler codes and operational log markers are separate from H
 | `FORECAST_SERVICE_UNAVAILABLE`     | 503         | Forecast collection is disabled.                                                                                 | wait         |
 | `FRAME_NOT_FOUND`                  | 404         | The requested radar frame is no longer in the available frame list.                                              | refresh      |
 | `FX_UNAVAILABLE`                   | 422, 503    | Currency reference is unavailable.                                                                               | correct      |
-| `GUEST_SESSION_INVALID`            | 400         | Guest session expired or was already merged.                                                                     | correct      |
 | `HISTORY_UNAVAILABLE`              | 422         | Investment inputs must be positive observations.                                                                 | correct      |
 | `HOLDING_NOT_FOUND`                | 404         | Holding not found.                                                                                               | refresh      |
 | `HOME_ACTION_EXPIRED`              | 409         | The ON action has expired.                                                                                       | refresh      |
@@ -244,9 +243,8 @@ SDK-only transport/handler codes and operational log markers are separate from H
 | `TARIFF_OVERLAP`                   | 409         | Tariff validity overlaps an existing row.                                                                        | refresh      |
 | `TARIFF_UNAVAILABLE`               | 503         | A verified tariff is unavailable for the selected timestamp.                                                     | wait         |
 | `TOKEN_INVALID`                    | 400         | Verification link is invalid or expired.                                                                         | correct      |
-| `TRANSIT_UNAVAILABLE`              | 503         | National schedule unavailable.                                                                                   | wait         |
+| `TRANSIT_UNAVAILABLE`              | 503         | No current nearby stop catalogue is available.                                                                   | wait         |
 | `TRANSLATION_ARTICLE_NOT_FOUND`    | 404         | Article not found.                                                                                               | refresh      |
-| `UNAUTHORIZED`                     | 401         | Please sign in.                                                                                                  | authenticate |
 | `UNKNOWN_FEATURE_FLAG`             | 400         | Unknown feature flag.                                                                                            | correct      |
 | `UNSUPPORTED_CURRENCY`             | 400         | Unsupported currency.                                                                                            | correct      |
 | `UNSUPPORTED_MEDIA_TYPE`           | 415         | The request body media type is not supported by this operation.                                                  | correct      |
@@ -254,3 +252,11 @@ SDK-only transport/handler codes and operational log markers are separate from H
 | `VALIDATION_ERROR`                 | 400         | The request does not match the endpoint input schema.                                                            | correct      |
 | `VERSION_CONFLICT`                 | 409         | This entry changed; reload it before retrying.                                                                   | refresh      |
 | `WINDOW_UNAVAILABLE`               | 404         | No consecutive window is available for this duration.                                                            | refresh      |
+| `AUTH_REQUIRED`                    | 401         | Sign in with a live session or authenticate a permitted device.                                                  | authenticate |
+| `ADMIN_MODE_OFF`                   | 403         | Enable administrator mode in your own settings before using administration.                                      | permissions  |
+| `ONBOARDING_CONFLICT`              | 409         | The questionnaire changed. Reload before saving.                                                                 | refresh      |
+| `ONBOARDING_FINISHED`              | 409         | Onboarding is complete or skipped; use account settings for changes.                                             | correct      |
+| `PREFERENCES_REQUIRED`             | 409         | Create account preferences before changing administrator mode.                                                   | correct      |
+| `ENERGY_SETTINGS_INCOMPLETE`       | 503         | Provide the fixed contract energy price before final pricing.                                                    | configure    |
+| `ADDRESS_NOT_FOUND`                | 404         | No matching street address in the selected city.                                                                 | correct      |
+| `ADDRESS_AMBIGUOUS`                | 409         | Enter a more specific street address.                                                                            | correct      |

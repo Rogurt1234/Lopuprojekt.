@@ -1,5 +1,5 @@
+import { authenticatedRequests } from './helpers/authenticated-requests.js';
 import { beforeAll, afterAll, beforeEach, afterEach, expect, it, vi } from 'vitest';
-import request from 'supertest';
 import { randomUUID } from 'node:crypto';
 import { db } from '../src/db/client.js';
 import { seed } from '../src/db/seed.js';
@@ -22,6 +22,8 @@ import { registerDevice, pairingCode, pairDevice, unpairDevice } from '../src/se
 import { defaultDisplaySettings } from '../src/api/device-types.js';
 import { loadTranslationFixtures } from '../src/mocks/v20-translations.js';
 import fixture from '../src/mocks/data/v20-translations.json' with { type: 'json' };
+const viewerRequest = authenticatedRequests();
+
 const app = createApp(),
   prefix = 'translation-' + randomUUID(),
   snapshot = {
@@ -41,7 +43,7 @@ let userId = '',
   token = '',
   generation = 0;
 const post = (path: string) =>
-  request(app)
+  viewerRequest(app)
     .post('/api/v1' + path)
     .set('Origin', 'http://localhost:5173');
 const headers = () => ({
@@ -148,7 +150,7 @@ afterAll(async () => {
 it('validates every exact mock shape and rejects arbitrary text, bodies, URLs and duplicate ids', () => {
   for (const sample of [
     fixture.single,
-    fixture.russian,
+    fixture.english,
     fixture.unavailable,
     fixture.sameLanguage,
     fixture.stale,
@@ -159,7 +161,7 @@ it('validates every exact mock shape and rejects arbitrary text, bodies, URLs an
   translationEndpoints[2]!.response!.parse(fixture.deviceBatch);
   for (const body of [
     { articleIds: [], language: 'et' },
-    { ...fixture.input, language: 'en' },
+    { ...fixture.input, language: 'ru' },
     { ...fixture.input, text: 'private' },
     { articleIds: ['a', 'a'], language: 'et' },
     { articleIds: Array.from({ length: 21 }, (_, i) => String(i)), language: 'et' },
@@ -169,7 +171,7 @@ it('validates every exact mock shape and rejects arbitrary text, bodies, URLs an
 it('translates only stored RSS snippets, retains originals and serves a fresh database cache', async () => {
   const call = model(),
     original = await db.article.findUniqueOrThrow({ where: { id: ids[0] } });
-  const r = await request(app)
+  const r = await viewerRequest(app)
     .get('/api/v1/news/' + ids[0] + '/translation?language=et')
     .expect(200);
   translationSingle.parse(r.body);
@@ -192,20 +194,26 @@ it('translates only stored RSS snippets, retains originals and serves a fresh da
 it('batches by source language, preserving requested order and missing ids', async () => {
   const call = model(),
     result = await post('/news/translations')
-      .send({ articleIds: [ids[2], 'missing-article', ids[0]], language: 'et' })
+      .send({ articleIds: [ids[1], 'missing-article', ids[0]], language: 'et' })
       .expect(200);
   translationBatch.parse(result.body);
   expect(result.body.items.map((row: { articleId: string }) => row.articleId)).toEqual([
-    ids[2],
+    ids[1],
     ids[0],
   ]);
   expect(result.body.notFound).toEqual(['missing-article']);
-  expect(call).toHaveBeenCalledTimes(2);
+  expect(call).toHaveBeenCalledTimes(1);
 });
 it('separates language and content revisions in cache keys', async () => {
   const call = model();
   await translateArticle(ids[0]!, 'et');
-  await translateArticle(ids[0]!, 'ru');
+  await translateArticle(ids[1]!, 'en');
+  const row = await db.article.findUniqueOrThrow({
+      where: { id: ids[0]! },
+      include: { source: true },
+    }),
+    policy = await translationPolicy();
+  expect(translationKey(row, 'et', policy)).not.toBe(translationKey(row, 'en', policy));
   await db.article.update({ where: { id: ids[0] }, data: { title: 'Updated public headline' } });
   try {
     expect((await translateArticle(ids[0]!, 'et')).translation!.title).toBe(
@@ -232,7 +240,7 @@ it('falls back to matching stale real translations and never fixtures on a cold 
     stale: true,
     translation: { provider: 'tartunlp' },
   });
-  expect(await translateArticle(ids[0]!, 'ru')).toMatchObject({
+  expect(await translateArticle(ids[1]!, 'en')).toMatchObject({
     available: false,
     stale: false,
     reason: 'UPSTREAM_UNAVAILABLE',
@@ -255,7 +263,7 @@ it.each(['data.translations', 'integration.tartunlp-translation'])(
 );
 it('blocks original content as well when news is disabled', async () => {
   await disabled('data.news');
-  await request(app)
+  await viewerRequest(app)
     .get('/api/v1/news/' + ids[0] + '/translation?language=et')
     .expect(503);
 });
@@ -288,7 +296,7 @@ it('uses local models when the hosted service fails and marks missing installed 
   });
   expect(call.mock.calls.map((v) => v[0])).toEqual(['tartunlp', 'argos']);
   call.mockRejectedValue(new provider.TranslationFailure('MODEL_NOT_INSTALLED'));
-  expect(await translateArticle(ids[0]!, 'ru')).toMatchObject({
+  expect(await translateArticle(ids[1]!, 'en')).toMatchObject({
     available: false,
     reason: 'MODEL_NOT_INSTALLED',
   });
@@ -311,7 +319,7 @@ it('rechecks curation before serving a cached original or an in-flight translati
     await expect(translateArticle(ids[0]!, 'et')).rejects.toMatchObject({
       code: 'TRANSLATION_ARTICLE_NOT_FOUND',
     });
-    await request(app)
+    await viewerRequest(app)
       .get('/api/v1/news/' + ids[0] + '/translation?language=et')
       .expect(404);
   } finally {
@@ -320,9 +328,9 @@ it('rechecks curation before serving a cached original or an in-flight translati
   }
 });
 it('rejects unknown ids, invalid targets, unexpected input and missing device authority', async () => {
-  await request(app).get('/api/v1/news/missing/translation?language=et').expect(404);
-  await request(app)
-    .get('/api/v1/news/' + ids[0] + '/translation?language=en')
+  await viewerRequest(app).get('/api/v1/news/missing/translation?language=et').expect(404);
+  await viewerRequest(app)
+    .get('/api/v1/news/' + ids[0] + '/translation?language=ru')
     .expect(400);
   await post('/news/translations')
     .send({ articleIds: [ids[0]], language: 'et', body: 'private' })
@@ -377,8 +385,8 @@ it('separates fixture origins and never contacts a provider in mock mode', async
   expect((await translateArticle(fixture.single.articleId, 'et')).translation).toEqual(
     fixture.single.translation,
   );
-  expect((await translateArticle(fixture.single.articleId, 'ru')).translation).toEqual(
-    fixture.russian.translation,
+  expect((await translateArticle(fixture.english.articleId, 'en')).translation).toEqual(
+    fixture.english.translation,
   );
   expect((await translateArticles({ articleIds: [ids[0]], language: 'et' })).notFound).toEqual([
     ids[0],

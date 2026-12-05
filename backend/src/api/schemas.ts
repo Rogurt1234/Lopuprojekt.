@@ -269,7 +269,7 @@ const costWindow = object({
 });
 export const digestContentSchema = object({
   schemaVersion: z.literal(10),
-  language: z.enum(['et', 'en', 'ru']),
+  language: z.enum(['et', 'en']),
   text,
   stories: z.array(story),
   weather: weather.nullable(),
@@ -367,7 +367,7 @@ export const endpoints: Endpoint[] = [
           name: text,
           feedUrl: text,
           active: z.boolean(),
-          language: z.enum(['et', 'en', 'ru']),
+          language: z.enum(['et', 'en']),
           region,
           category,
           lastAttemptAt: timestamp.nullable(),
@@ -459,7 +459,7 @@ export const endpoints: Endpoint[] = [
         object({
           id: text,
           name: text,
-          language: z.enum(['et', 'en', 'ru']),
+          language: text.regex(/^[a-z]{2,3}$/),
           region,
           category,
           official: z.literal(true).optional(),
@@ -491,7 +491,7 @@ export const endpoints: Endpoint[] = [
       items: z.array(article),
       total: number,
       query: text,
-      language: z.enum(['et', 'en', 'ru']),
+      language: z.enum(['et', 'en']),
       groups: object({
         articles: searchGroup(article),
         stocks: searchGroup(searchInstrumentSchema),
@@ -506,7 +506,7 @@ export const endpoints: Endpoint[] = [
   {
     method: 'get',
     path: '/weather',
-    query: object({ city: text.optional(), language: z.enum(['et', 'en', 'ru']).optional() }),
+    query: object({ city: text.optional(), language: z.enum(['et', 'en']).optional() }),
     response: weather,
   },
   {
@@ -514,7 +514,7 @@ export const endpoints: Endpoint[] = [
     path: '/weather/compare',
     query: object({
       cities: text.min(1).max(260),
-      language: z.enum(['et', 'en', 'ru']).optional(),
+      language: z.enum(['et', 'en']).optional(),
     }),
     response: object({
       cities: z.array(
@@ -531,7 +531,7 @@ export const endpoints: Endpoint[] = [
   {
     method: 'get',
     path: '/cities',
-    query: object({ language: z.enum(['et', 'en', 'ru']).optional() }),
+    query: object({ language: z.enum(['et', 'en']).optional() }),
     response: object({ cities: z.array(city) }),
   },
   {
@@ -683,7 +683,7 @@ export const endpoints: Endpoint[] = [
   {
     method: 'get',
     path: '/calendar/today',
-    query: object({ date: date.optional(), language: z.enum(['et', 'en', 'ru']).optional() }),
+    query: object({ date: date.optional(), language: z.enum(['et', 'en']).optional() }),
     response: object({
       date,
       names: z.array(text),

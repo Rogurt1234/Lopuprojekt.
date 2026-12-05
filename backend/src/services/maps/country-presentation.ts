@@ -20,14 +20,13 @@ export function countryDisplayName(
   }
 }
 const indicators: Record<string, Record<PlaceLanguage, string>> = {
-  'NY.GDP.MKTP.CD': { et: 'SKP', en: 'GDP', ru: 'ВВП' },
-  'NY.GDP.MKTP.KD.ZG': { et: 'SKP reaalkasv', en: 'Real GDP growth', ru: 'Реальный рост ВВП' },
+  'NY.GDP.MKTP.CD': { et: 'SKP', en: 'GDP' },
+  'NY.GDP.MKTP.KD.ZG': { et: 'SKP reaalkasv', en: 'Real GDP growth' },
   'FP.CPI.TOTL.ZG': {
     et: 'Tarbijahindade inflatsioon',
     en: 'CPI inflation',
-    ru: 'Инфляция потребительских цен',
   },
-  'SL.UEM.TOTL.ZS': { et: 'Töötuse määr', en: 'Unemployment', ru: 'Безработица' },
+  'SL.UEM.TOTL.ZS': { et: 'Töötuse määr', en: 'Unemployment' },
 };
 export const countryIndicatorName = (id: string, language: PlaceLanguage, fallback: string) =>
   indicators[id]?.[language] ?? fallback;

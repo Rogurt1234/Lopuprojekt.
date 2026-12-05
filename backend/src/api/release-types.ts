@@ -12,12 +12,11 @@ const line = z.string().trim().min(1).max(500),
 export const releaseInput = o({
   version: releaseVersion,
   channel: releaseChannel,
-  title: o({ et: title, en: title, ru: title }),
+  title: o({ et: title, en: title }),
   notes: o({
     et: z.array(line).min(1).max(10),
     en: z.array(line).min(1).max(10),
-    ru: z.array(line).min(1).max(10),
-  }).refine((n) => n.et.length === n.en.length && n.en.length === n.ru.length),
+  }).refine((n) => n.et.length === n.en.length),
   publishedAt: t,
 });
 export const releaseNote = releaseInput.extend({ id: resourceId });

@@ -4,7 +4,6 @@ import { qualityMetrics, meanMetrics } from './metrics.js';
 export const rankingEvaluationLimitations = {
   et: 'Näidisandmete kvaliteedimõõdikud ei tõenda kasutajate paremat kaasatust. Kordustest vajab täpselt sama järjestusega salvestatud loendit. Koondloenduritest ei saa taastada artiklite klikke ega varasemaid valikuid.',
   en: 'Fixture quality metrics do not establish engagement gains. Replay requires the exact ordered logged slate. Aggregate counters cannot reconstruct article clicks or historical candidate choices. Matched-slate rates are observational, not causal.',
-  ru: 'Показатели качества тестовых данных не доказывают роста вовлечённости. Для повтора нужен сохранённый список в точно таком же порядке. Из сводных счётчиков нельзя восстановить клики по статьям и прошлые варианты выбора.',
 };
 export function candidatesAt(row: EvaluationCase) {
   const at = Date.parse(row.asOf);

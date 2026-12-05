@@ -26,7 +26,7 @@ function fixture() {
     method: 'get',
     path,
     query: z
-      .object({ language: z.enum(['et', 'en', 'ru']).optional(), filter: z.string().optional() })
+      .object({ language: z.enum(['et', 'en']).optional(), filter: z.string().optional() })
       .strict(),
     response: z.object({ [path === '/cities' ? 'cities' : 'sources']: z.array(row) }).strict(),
   }));
@@ -67,7 +67,7 @@ function fixture() {
     createContractMiddleware(definitions),
     (req, _res, next) => {
       if (state.requireUser && !req.user)
-        return next(new AppError(401, 'UNAUTHORIZED', 'Authentication required.'));
+        return next(new AppError(401, 'AUTH_REQUIRED', 'Authentication required.'));
       next();
     },
   );
@@ -200,7 +200,7 @@ it('performs normal authentication checks before attempting cursor conversion', 
   state.requireUser = true;
   const response = await page({ cursor: 'bad' });
   expect(response.status).toBe(401);
-  expect(response.body.error.code).toBe('UNAUTHORIZED');
+  expect(response.body.error.code).toBe('AUTH_REQUIRED');
   expect(state.calls).toBe(0);
 });
 it('requires valid catalogue policies with real identity fields', () => {

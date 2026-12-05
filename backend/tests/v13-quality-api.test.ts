@@ -1,3 +1,4 @@
+import { authenticatedRequests } from './helpers/authenticated-requests.js';
 import { beforeAll, beforeEach, afterEach, afterAll, expect, it, vi } from 'vitest';
 import request from 'supertest';
 import { randomUUID } from 'node:crypto';
@@ -13,6 +14,8 @@ import { cached, writeCache } from '../src/services/cache.js';
 import { z } from 'zod';
 import { dayRange } from '../src/lib/time.js';
 import { AppError } from '../src/lib/errors.js';
+
+const viewerRequest = authenticatedRequests();
 
 const app = createApp(),
   origin = 'http://localhost:5173',
@@ -212,7 +215,7 @@ it('quarantines impossible real weather before replacing cache and returns stale
       { status: 200, headers: { 'Content-Type': 'application/json' } },
     ),
   );
-  const result = await request(app).get('/api/v1/weather?city=tallinn').expect(200);
+  const result = await viewerRequest(app).get('/api/v1/weather?city=tallinn').expect(200);
   expect(result.body.stale).toBe(true);
   expect(result.body.current.tempC).not.toBe(200);
   expect(
@@ -236,7 +239,7 @@ it('quarantines impossible spot prices before updating history', async () => {
       { status: 200, headers: { 'Content-Type': 'application/json' } },
     ),
   );
-  const response = await request(app).get('/api/v1/electricity?day=today').expect(200);
+  const response = await viewerRequest(app).get('/api/v1/electricity?day=today').expect(200);
   expect(response.body.stale).toBe(true);
   expect(
     await db.electricityPrice.findMany({

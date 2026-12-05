@@ -7,7 +7,6 @@ import { emailCategorySchema, type EmailCategory } from '../../api/email-types.j
 export const emailNotice = {
   et: 'Vali, milliseid e-kirju soovid. Loobumine ei mõjuta konto turvakirju.',
   en: 'Choose which emails to receive. Unsubscribing does not disable account security emails.',
-  ru: 'Выберите категории писем. Отписка не отключает письма о безопасности аккаунта.',
 };
 export const emailOrigin = () => (config.MOCK_MODE ? 'fixture' : 'real');
 export const emailHash = (value: string) =>

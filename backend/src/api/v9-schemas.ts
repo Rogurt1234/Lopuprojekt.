@@ -28,7 +28,7 @@ export const forecastEndpoints: Endpoint[] = [
   {
     method: 'get',
     path: '/electricity/forecast/summary',
-    query: o({ language: z.enum(['et', 'en', 'ru']).optional(), days: forecastDays.optional() }),
+    query: o({ language: z.enum(['et', 'en']).optional(), days: forecastDays.optional() }),
     response: forecastSummarySchema,
   },
   {

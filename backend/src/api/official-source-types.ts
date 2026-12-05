@@ -2,13 +2,15 @@ import { z } from 'zod';
 const o = <T extends z.ZodRawShape>(shape: T) => z.object(shape).strict();
 const timestamp = z.iso.datetime({ offset: true }),
   resourceId = z.string().min(1).max(100),
-  text3Schema = o({
+  bilingualTextSchema = o({
     et: z.string().min(1).max(10000),
     en: z.string().min(1).max(10000),
-    ru: z.string().min(1).max(10000),
   }),
   adminMeta = { updatedAt: timestamp, stale: z.boolean() };
-export const officialDefinitionCatalogue = o({ label: text3Schema, notice: text3Schema });
+export const officialDefinitionCatalogue = o({
+  label: bilingualTextSchema,
+  notice: bilingualTextSchema,
+});
 export const officialSourceReason = z.enum([
   'RSS_NOT_VERIFIED',
   'FEATURE_DISABLED',
@@ -25,7 +27,7 @@ export const officialFetch = o({
 });
 export const officialSourceDefinition = o({
   id: z.enum(['ppa', 'rescue', 'government', 'health']),
-  name: text3Schema,
+  name: bilingualTextSchema,
   official: z.literal(true),
   sourceId: resourceId.nullable(),
   websiteUrl: z.httpUrl(),
@@ -49,13 +51,13 @@ export const officialSourceDefinition = o({
 export const officialSource = officialSourceDefinition.extend({
   available: z.boolean(),
   reason: officialSourceReason.nullable(),
-  reasonText: text3Schema.nullable(),
+  reasonText: bilingualTextSchema.nullable(),
   lastSuccessfulFetch: timestamp.nullable(),
   lastFetch: officialFetch.nullable(),
 });
 export const officialSourceCatalogue = o({
-  label: text3Schema,
-  notice: text3Schema,
+  label: bilingualTextSchema,
+  notice: bilingualTextSchema,
   sources: z.array(officialSource).max(50),
   ...adminMeta,
 });

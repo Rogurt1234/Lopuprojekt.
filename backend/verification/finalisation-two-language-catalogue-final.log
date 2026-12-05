@@ -1,0 +1,4 @@
+Recorded 252 reviewed HTTP error codes and their reference.
+Complete interface coverage: {"complete":true,"totalKeys":829,"locales":{"et":{"translatedKeys":829,"missingKeys":[],"invalidKeys":[]},"en":{"translatedKeys":829,"missingKeys":[],"invalidKeys":[]}},"bundleVersion":"14059baa87295526e2e68e7d77156bff2aa27bf3bba500d3d1be4da0d6658cfb","bundles":{"core":{"keys":538,"hash":"3f7bcd1688fa17b049984b2c35b1e55ac392de95bf137c8c2993fdee8e82eb02"},"settings":{"keys":261,"hash":"358e227e769b4eea404b69f279fb734aa032e9a0e1665752848b66df64d06858"},"activity":{"keys":10,"hash":"96c4307bc5c9c4f6fdf8d006b43758c144d7895353a33a8b9f779bc50a25285a"},"search":{"keys":20,"hash":"6983930ac2724ae97ba74d829986b11795376d52474c853a1d566342842b5c1d"}}}
+Interface catalogues: {"locales":2,"keys":829}
+Fixed data labels: {"labels":149,"weatherCodes":28,"outlookStrings":8}

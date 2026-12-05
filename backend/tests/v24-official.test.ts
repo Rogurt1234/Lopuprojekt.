@@ -1,5 +1,5 @@
+import { authenticatedRequests } from './helpers/authenticated-requests.js';
 import { beforeAll, afterAll, afterEach, beforeEach, it, expect, vi } from 'vitest';
-import request from 'supertest';
 import { randomUUID } from 'node:crypto';
 import { db } from '../src/db/client.js';
 import { seed } from '../src/db/seed.js';
@@ -19,6 +19,8 @@ import { loadOfficialSourceFixtures } from '../src/mocks/v24-official.js';
 import { adminSources } from '../src/services/admin/sources.js';
 import { feedHealth } from '../src/services/feed-health.js';
 import fixture from '../src/mocks/data/v24-official.json' with { type: 'json' };
+const viewerRequest = authenticatedRequests();
+
 const app = createApp(),
   prefix = 'official-' + randomUUID().replaceAll('-', '').slice(0, 20),
   key = 'official-source-status:v24:real',
@@ -29,7 +31,7 @@ const app = createApp(),
     NODE_ENV: config.NODE_ENV,
     HTTP_RETRIES: config.HTTP_RETRIES,
   };
-const get = () => request(app).get('/api/v1/reference/official-sources');
+const get = () => viewerRequest(app).get('/api/v1/reference/official-sources');
 async function disabled(flag: string) {
   flags.push(
     (
@@ -137,7 +139,7 @@ it('returns public verified metadata and explicit unsupported sources without co
   expect(result.headers['cache-control']).toBe('no-store');
 });
 it('adds only true markers to source entries and ordinary Article serialization', async () => {
-  const sources = (await request(app).get('/api/v1/news/sources').expect(200)).body.sources;
+  const sources = (await viewerRequest(app).get('/api/v1/news/sources').expect(200)).body.sources;
   expect(sources.find((source: { id: string }) => source.id === ids[0]).official).toBe(true);
   expect(
     Object.hasOwn(
@@ -331,7 +333,7 @@ it('evaluates pause policy outside the shared status cache', async () => {
   ).toMatchObject({ available: false, reason: 'FEATURE_DISABLED' });
 });
 it('validates the empty query and protects the explicit mock loader', async () => {
-  await request(app).get('/api/v1/reference/official-sources?source=ppa').expect(400);
+  await viewerRequest(app).get('/api/v1/reference/official-sources?source=ppa').expect(400);
   await expect(loadOfficialSourceFixtures()).rejects.toThrow('explicit non-production mock mode');
   config.MOCK_MODE = true;
   await loadOfficialSourceFixtures();

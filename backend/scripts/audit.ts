@@ -14,6 +14,7 @@ import { checkPriceAlerts } from '../src/services/electricity-tools.js';
 import { z } from 'zod';
 import { streamSchemas } from '../src/api/v3-schemas.js';
 import { evaluateAlertRules } from '../src/services/alert-rules.js';
+import { auditFinalisation } from './audit-finalisation.js';
 import { auditV7 } from './audit-v7.js';
 import { auditHome } from './audit-v8-home.js';
 import { auditHouseholds } from './audit-v8-household.js';
@@ -398,7 +399,7 @@ async function call(
 const record = (value: unknown) => z.record(z.string(), z.unknown()).parse(value);
 const responseFor = (method: string, path: string) =>
   endpoints.find((item) => item.method === method.toLowerCase() && item.path === path)?.response;
-async function auditStream(cursor?: string, authenticated = false) {
+async function auditStream(cursor?: string, authenticated = true) {
   const path = '/api/v1/stream?symbols=AAPL,MSFT' + (cursor === undefined ? '&lastEventId=0' : ''),
     started = performance.now(),
     controller = new AbortController(),
@@ -516,6 +517,29 @@ try {
     200,
     z.object({ status: z.literal('ready') }).strict(),
   );
+  const register = await call(
+    'POST',
+    '/api/v1/auth/register',
+    { email, password, displayName: 'Backend audit' },
+    201,
+    responseFor('post', '/auth/register'),
+  );
+  const parsedUser = z.object({ user: z.object({ id: z.string() }) }).safeParse(register);
+  if (parsedUser.success) {
+    ownedUsers.push(parsedUser.data.user.id);
+    registered = true;
+    await db.user.update({
+      where: { id: parsedUser.data.user.id },
+      data: { role: 'admin', emailVerified: true },
+    });
+  }
+  await call(
+    'POST',
+    '/api/v1/auth/login',
+    { email, password },
+    200,
+    responseFor('post', '/auth/login'),
+  );
   const dashboard = record(
     await call('GET', '/api/v1/dashboard', undefined, 200, responseFor('get', '/dashboard')),
   );
@@ -562,6 +586,13 @@ try {
     );
     await call('GET', '/api/v1/demo/catalog', undefined, 200, responseFor('get', '/demo/catalog'));
     await call('POST', '/api/v1/auth/logout', undefined, 204);
+    await call(
+      'POST',
+      '/api/v1/auth/login',
+      { email, password },
+      200,
+      responseFor('post', '/auth/login'),
+    );
   }
   for (const path of [
     '/capabilities?pageSize=200',
@@ -569,7 +600,7 @@ try {
     '/i18n/et',
     '/news/sources',
     '/cities',
-    '/catalog/i18n?language=ru',
+    '/catalog/i18n?language=en',
     '/news?limit=20',
     '/news?sort=latest&limit=20',
     '/weather?city=tallinn',
@@ -609,29 +640,6 @@ try {
       articleId = parsed.success ? (parsed.data.items[0]?.id ?? 'missing') : 'missing';
     }
   }
-  const register = await call(
-    'POST',
-    '/api/v1/auth/register',
-    { email, password, displayName: 'Backend audit' },
-    201,
-    responseFor('post', '/auth/register'),
-  );
-  const parsedUser = z.object({ user: z.object({ id: z.string() }) }).safeParse(register);
-  if (parsedUser.success) {
-    ownedUsers.push(parsedUser.data.user.id);
-    registered = true;
-    await db.user.update({
-      where: { id: parsedUser.data.user.id },
-      data: { role: 'admin', emailVerified: true },
-    });
-  }
-  await call(
-    'POST',
-    '/api/v1/auth/login',
-    { email, password },
-    200,
-    responseFor('post', '/auth/login'),
-  );
   await call('GET', '/api/v1/auth/me', undefined, 200, responseFor('get', '/auth/me'));
   await call(
     'POST',
@@ -846,7 +854,7 @@ try {
     ['/weather/radar', '/weather/radar'],
     ['/weather/nowcast', '/weather/nowcast'],
     ['/weather/nature', '/weather/nature'],
-    ['/calendar/holidays?language=ru', '/calendar/holidays'],
+    ['/calendar/holidays?language=en', '/calendar/holidays'],
     ['/signals/commodities', '/signals/commodities'],
     ['/signals/predictions', '/signals/predictions'],
     ['/signals/macro?region=ee', '/signals/macro'],
@@ -951,8 +959,8 @@ try {
   await auditHouseholds({ call, responseFor, userId: ownedUsers[0]! });
   await auditForecast({ call, responseFor });
   await auditAdmin({ call, responseFor, userId: ownedUsers[0]! });
+  await auditFinalisation({ call, responseFor });
   await auditV7({ call, responseFor, userId: ownedUsers[0]!, email });
-  await call('POST', '/api/v1/auth/logout', undefined, 204);
   await call(
     'GET',
     '/api/openapi.json',
@@ -1007,6 +1015,7 @@ try {
     await call('GET', '/api/v1' + path, undefined, 200, responseFor('get', contract!));
   const resume = await auditStream();
   await auditStream(resume ?? '0');
+  await call('POST', '/api/v1/auth/logout', undefined, 204);
   const missing = endpoints.filter(
     (endpoint) =>
       !rows.some((row) => {

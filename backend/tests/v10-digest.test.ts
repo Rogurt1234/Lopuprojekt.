@@ -199,12 +199,11 @@ it('projects only permitted display calendars and regenerates text after sharing
   ).toBeGreaterThan(0);
   await expect(dailyDigest('unrelated-user', device)).rejects.toThrow('ownership');
 });
-it('uses et/en/ru template labels while keeping quoted article and calendar titles intact', async () => {
+it('uses et/en template labels while keeping quoted article and calendar titles intact', async () => {
   calendarMocks();
   const content = (await dailyDigest(userId)).content;
   for (const language of fixture.languages) {
-    if (language !== 'et' && language !== 'en' && language !== 'ru')
-      throw new Error('Invalid test language');
+    if (language !== 'et' && language !== 'en') throw new Error('Invalid test language');
     const text = digestText({ ...content, language }, '2026-12-01', 'Europe/Tallinn');
     expect(text).toContain(fixture.narrationLabels[language]);
     expect(text).toContain(fixture.privateTitle);

@@ -205,7 +205,7 @@ afterAll(async () => {
 });
 it('validates exact native/canonical/empty examples and rejects invalid query inputs', () => {
   expect(fixture.response.items[0]!.title.et).toBe('Automaatika käivitus lõppes');
-  expect(fixture.response.items[1]!.title.ru).toBe('Новое уведомление');
+  expect(fixture.response.items[1]!.title.en).toBe('New notification');
   expect(activityPageSchema.parse(fixture.response).items).toHaveLength(7);
   expect(activityPageSchema.parse(fixture.emptyResponse).items).toEqual([]);
   const endpoint = endpoints.find((row) => row.method === 'get' && row.path === '/me/activity')!;
@@ -232,7 +232,7 @@ it('requires a session and returns only recorded authorized events without secre
   expect(body.items.find((row) => row.type === 'automation')!.title.et).toBe(
     'Automaatika käivitus lõppes',
   );
-  expect(body.items.find((row) => row.type === 'notification')!.title.ru).toBe('Новое уведомление');
+  expect(body.items.find((row) => row.type === 'notification')!.title.en).toBe('New notification');
   for (const secret of [
     'hidden-',
     'secret-payload',
@@ -352,7 +352,7 @@ it('filters by exact instants and type and supports empty/stale/503 mock states'
 });
 it('returns canonical activity with six-language labels in all interface locales', async () => {
   const endpoint = endpoints.find((row) => row.method === 'get' && row.path === '/me/activity')!;
-  for (const lang of ['et', 'en', 'ru', 'lv', 'lt', 'fi']) {
+  for (const lang of ['et', 'en']) {
     const response = await read({ lang }).set('Accept', CANONICAL_JSON).expect(200);
     const body = canonicalModel(endpoint).schema.parse(response.body);
     expect(body.locale).toBe(lang);

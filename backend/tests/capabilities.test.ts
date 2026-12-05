@@ -1,3 +1,4 @@
+import { authenticatedRequests } from './helpers/authenticated-requests.js';
 import { randomUUID } from 'node:crypto';
 import request from 'supertest';
 import { afterAll, afterEach, beforeAll, expect, it, vi } from 'vitest';
@@ -12,6 +13,8 @@ import { invalidateFeatureRules } from '../src/services/flags/index.js';
 import { registerDevice, pairingCode, pairDevice } from '../src/services/devices.js';
 import { defaultDisplaySettings } from '../src/api/device-types.js';
 import fixtures from '../src/mocks/data/v27-capabilities.json' with { type: 'json' };
+
+const viewerRequest = authenticatedRequests();
 
 const app = createApp(),
   agent = request.agent(app).set('Origin', 'http://localhost:5173');
@@ -97,7 +100,7 @@ it('matches the complete explicit mock fixture through the same scoped evaluator
   invalidateFeatureRules();
   try {
     const result = read(
-      (await request(app).get('/api/v1/capabilities?pageSize=200').expect(200)).body,
+      (await viewerRequest(app).get('/api/v1/capabilities?pageSize=200').expect(200)).body,
     );
     expect(result.items).toEqual(fixtures.response.items);
     expect(result.source.type).toBe('mock');
@@ -121,7 +124,7 @@ it('honors persisted feature rules in mock mode instead of replacing them with f
   invalidateFeatureRules();
   try {
     const result = read(
-      (await request(app).get('/api/v1/capabilities?pageSize=200').expect(200)).body,
+      (await viewerRequest(app).get('/api/v1/capabilities?pageSize=200').expect(200)).body,
     );
     expect(result.items.find((row) => row.id === 'data.news')).toMatchObject({
       available: false,
@@ -133,48 +136,50 @@ it('honors persisted feature rules in mock mode instead of replacing them with f
     invalidateFeatureRules();
   }
 });
-it('returns a private, complete anonymous inventory with real enforced rate limits', async () => {
+it('returns a private, complete user inventory with real enforced rate limits', async () => {
   const noNetwork = vi
     .spyOn(globalThis, 'fetch')
     .mockRejectedValue(new Error('No external call allowed'));
-  const response = await request(app).get('/api/v1/capabilities?pageSize=200').expect(200);
+  const response = await viewerRequest(app).get('/api/v1/capabilities?pageSize=200').expect(200);
   const result = read(response.body);
-  expect(result.context.kind).toBe('anonymous');
+  expect(result.context.kind).toBe('user');
   expect(result.items).toHaveLength(70);
   expect(result.nextCursor).toBeNull();
   expect(result.limits.apiRate).toEqual({
-    maxRequests: config.API_RATE_LIMIT,
+    maxRequests: config.USER_RATE_LIMIT,
     windowSeconds: 900,
-    scope: 'ip',
+    scope: 'user',
   });
   expect(result.source.type).toBe('derived');
   expect(response.headers['cache-control']).toBe('private, no-store');
   expect(response.headers.vary).toContain('Cookie');
   expect(noNetwork).not.toHaveBeenCalled();
 });
-it('publishes canonical Finnish names and the exact six-language catalogue', async () => {
-  const response = await request(app)
-    .get('/api/v1/capabilities?lang=fi&pageSize=200')
+it('publishes canonical English names and the exact two-language catalogue', async () => {
+  const response = await viewerRequest(app)
+    .get('/api/v1/capabilities?lang=en&pageSize=200')
     .set('Accept', CANONICAL_JSON)
     .expect(200);
   const envelope = canonicalModel(endpoint).schema.parse(response.body);
-  expect(envelope.locale).toBe('fi');
+  expect(envelope.locale).toBe('en');
   const result = read(envelope.data);
   for (const row of result.items)
     expect(row.localized).toEqual({
-      name: row.name.fi,
-      reason: row.reasons[0]?.message.fi ?? null,
+      name: row.name.en,
+      reason: row.reasons[0]?.message.en ?? null,
     });
   expect(result.items.find((row) => row.id === 'integration.finnhub')?.reasons).toMatchObject([
     { code: 'MISSING_KEY', missing: ['FINNHUB_KEY'] },
   ]);
 });
 it('paginates without duplicates and rejects malformed, cross-locale and cross-account cursors', async () => {
-  const first = read((await request(app).get('/api/v1/capabilities?pageSize=7').expect(200)).body);
+  const first = read(
+    (await viewerRequest(app).get('/api/v1/capabilities?pageSize=7').expect(200)).body,
+  );
   expect(first.nextCursor).toBeTypeOf('string');
   const second = read(
     (
-      await request(app)
+      await viewerRequest(app)
         .get('/api/v1/capabilities?pageSize=200&cursor=' + encodeURIComponent(first.nextCursor!))
         .expect(200)
     ).body,
@@ -183,11 +188,11 @@ it('paginates without duplicates and rejects malformed, cross-locale and cross-a
   await agent
     .get('/api/v1/capabilities?cursor=' + encodeURIComponent(first.nextCursor!))
     .expect(400);
-  await request(app)
+  await viewerRequest(app)
     .get('/api/v1/capabilities?cursor=' + encodeURIComponent(first.nextCursor!))
-    .set('Accept-Language', 'fi')
+    .set('Accept-Language', 'en')
     .expect(400);
-  await request(app).get('/api/v1/capabilities?cursor=malformed').expect(400);
+  await viewerRequest(app).get('/api/v1/capabilities?cursor=malformed').expect(400);
 });
 it('expires a cursor when a scoped flag changes and reports the same gate as the data endpoint', async () => {
   const first = read((await agent.get('/api/v1/capabilities?pageSize=5').expect(200)).body);
@@ -230,10 +235,10 @@ it('verifies owned device and organization context, and rejects foreign or unver
     paired: true,
   });
   await agent.get('/api/v1/capabilities?deviceId=' + unpairedId).expect(403);
-  await request(app)
+  await viewerRequest(app)
     .get('/api/v1/capabilities?deviceId=' + deviceId)
     .expect(403);
-  await request(app)
+  await viewerRequest(app)
     .get('/api/v1/capabilities?orgId=' + organizationId)
     .expect(403);
   await db.organizationMember.update({
@@ -248,11 +253,8 @@ it('verifies owned device and organization context, and rejects foreign or unver
   });
   invalidateFeatureRules();
 });
-it('supports paired and unpaired bearer credentials without exposing owner identity or inventing hardware', async () => {
-  for (const [id, credential, paired] of [
-    [deviceId, token, true],
-    [unpairedId, unpairedToken, false],
-  ] as const) {
+it('supports paired bearer credentials without exposing owner identity and refuses unpaired data access', async () => {
+  for (const [id, credential, paired] of [[deviceId, token, true]] as const) {
     const result = read(
       (
         await request(app)
@@ -274,6 +276,10 @@ it('supports paired and unpaired bearer credentials without exposing owner ident
     ).toEqual(['HARDWARE_UNKNOWN']);
   }
   await request(app)
+    .get('/api/v1/capabilities')
+    .set('Authorization', 'Bearer ' + unpairedToken)
+    .expect(403);
+  await request(app)
     .get('/api/v1/capabilities?deviceId=' + deviceId)
     .set('Authorization', 'Bearer ' + unpairedToken)
     .expect(403);
@@ -281,7 +287,7 @@ it('supports paired and unpaired bearer credentials without exposing owner ident
 });
 it('applies country coverage and validates every scope/query parameter', async () => {
   const result = read(
-    (await request(app).get('/api/v1/capabilities?region=FI&pageSize=200').expect(200)).body,
+    (await viewerRequest(app).get('/api/v1/capabilities?region=FI&pageSize=200').expect(200)).body,
   );
   expect(result.context).toMatchObject({ region: 'FI', regionSource: 'request' });
   expect(
@@ -295,16 +301,16 @@ it('applies country coverage and validates every scope/query parameter', async (
     'deviceId=bad!',
     'unknown=true',
   ])
-    await request(app)
+    await viewerRequest(app)
       .get('/api/v1/capabilities?' + query)
       .expect(400);
-  await request(app).get('/api/v1/capabilities?region=XX').expect(404);
+  await viewerRequest(app).get('/api/v1/capabilities?region=XX').expect(404);
 });
 it('closes flag availability when flag storage is unavailable', async () => {
   vi.spyOn(db.featureFlag, 'findMany').mockRejectedValue(new Error('Isolated storage failure'));
   invalidateFeatureRules();
   const result = read(
-    (await request(app).get('/api/v1/capabilities?pageSize=200').expect(200)).body,
+    (await viewerRequest(app).get('/api/v1/capabilities?pageSize=200').expect(200)).body,
   );
   expect(result.stale).toBe(true);
   for (const row of result.items.filter((row) => row.flag)) {
@@ -367,7 +373,7 @@ it('returns a verified device-generation header without adding it to the JSON co
   const current = await db.device.findUniqueOrThrow({ where: { id: deviceId } });
   expect(response.headers['x-hommik-generation']).toBe(String(current.generation));
   expect(read(response.body).context).not.toHaveProperty('generation');
-  const anonymous = await request(app).get('/api/v1/capabilities').expect(200);
+  const anonymous = await viewerRequest(app).get('/api/v1/capabilities').expect(200);
   expect(anonymous.headers['x-hommik-generation']).toBeUndefined();
 });
 it('rejects a capability snapshot if ownership changes while flag decisions are loading', async () => {

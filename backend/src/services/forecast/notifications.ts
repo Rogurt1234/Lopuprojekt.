@@ -68,7 +68,7 @@ export async function evaluateForecastChanges() {
       if (data.stale || !data.generatedAt) continue;
       const preferences = await getPreferences(settings.userId),
         language: string = preferences.language,
-        summary = dailyOutlook(data, language === 'ru' ? 'ru' : language === 'en' ? 'en' : 'et'),
+        summary = dailyOutlook(data, language === 'en' ? 'en' : 'et'),
         energy = await energySettings(settings.userId),
         today = DateTime.now().setZone('Europe/Tallinn').toISODate()!;
       for (const day of summary.days) {
@@ -122,16 +122,13 @@ export async function evaluateForecastChanges() {
             day.date === DateTime.now().setZone('Europe/Tallinn').plus({ days: 1 }).toISODate()
               ? await tonightSuggestion(settings.userId, day.avgFinalCentsKwh)
               : null,
-          price = day.avgFinalCentsKwh.toLocaleString(
-            language === 'ru' ? 'ru-RU' : language === 'en' ? 'en-GB' : 'et-EE',
-            { maximumFractionDigits: 1 },
-          ),
+          price = day.avgFinalCentsKwh.toLocaleString(language === 'en' ? 'en-GB' : 'et-EE', {
+            maximumFractionDigits: 1,
+          }),
           body =
-            language === 'ru'
-              ? `${day.date}: средняя итоговая цена ${price} ц/кВт·ч; прогноз изменился. ${suggestion ? 'Сегодня вечером есть более дешёвое опубликованное окно.' : ''}`.trim()
-              : language === 'en'
-                ? `${day.date}: average final price ${price} c/kWh; the outlook has changed. ${suggestion ? 'A cheaper published window is available this evening.' : ''}`.trim()
-                : `${day.date}: keskmine lõpphind ${price} s/kWh; varasem hinnang on muutunud. ${suggestion ? 'Täna õhtul on olemas soodsam avaldatud hinnaga ajavahemik.' : ''}`.trim();
+            language === 'en'
+              ? `${day.date}: average final price ${price} c/kWh; the outlook has changed. ${suggestion ? 'A cheaper published window is available this evening.' : ''}`.trim()
+              : `${day.date}: keskmine lõpphind ${price} s/kWh; varasem hinnang on muutunud. ${suggestion ? 'Täna õhtul on olemas soodsam avaldatud hinnaga ajavahemik.' : ''}`.trim();
         const notice = await databaseWrite(() =>
           db.$transaction(async (tx) => {
             await tx.forecastNoticeState.upsert({
@@ -159,11 +156,9 @@ export async function evaluateForecastChanges() {
                 userId: settings.userId,
                 type: 'forecast',
                 title:
-                  language === 'ru'
-                    ? 'Hommik: прогноз электричества'
-                    : language === 'en'
-                      ? 'Hommik: electricity outlook'
-                      : 'Hommik: elektri hinnaprognoos',
+                  language === 'en'
+                    ? 'Hommik: electricity outlook'
+                    : 'Hommik: elektri hinnaprognoos',
                 body,
                 deliveryDate: today,
                 data: {

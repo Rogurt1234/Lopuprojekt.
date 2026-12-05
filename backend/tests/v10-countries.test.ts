@@ -1,3 +1,4 @@
+import { authenticatedRequests } from './helpers/authenticated-requests.js';
 import { beforeAll, afterAll, it, expect, vi } from 'vitest';
 import request from 'supertest';
 import { db } from '../src/db/client.js';
@@ -9,6 +10,8 @@ import { countryPageSchema } from '../src/api/v4-schemas.js';
 import { countryArticleIds, countryEventIds } from '../src/services/maps/country-records.js';
 import { describeWeather } from '../src/services/weather.js';
 import fixture from '../src/mocks/data/v10-countries.json' with { type: 'json' };
+const viewerRequest = authenticatedRequests();
+
 const app = createApp(),
   owner = request.agent(app).set('Origin', 'http://localhost:5173'),
   mode = config.MOCK_MODE,
@@ -45,9 +48,9 @@ afterAll(async () => {
   vi.unstubAllGlobals();
   await db.$disconnect();
 });
-for (const language of ['et', 'en', 'ru'] as const)
+for (const language of ['et', 'en'] as const)
   it('returns localized country presentation in ' + language, async () => {
-    const response = await request(app)
+    const response = await viewerRequest(app)
         .get('/api/v1/countries/FI?language=' + language)
         .expect(200),
       page = countryPageSchema.parse(response.body),
@@ -63,7 +66,7 @@ for (const language of ['et', 'en', 'ru'] as const)
     expect(page.profile.languages).toContain(expected.language);
     expect(page.weather.capital).toBe(expected.capital);
     expect(page.weather.description).toBe(expected.weather);
-    expect(page.weather.description_ru).toBe('Пасмурно');
+    expect(page.weather.description_en).toBe('Overcast');
     expect(page.indicators.items.find((item) => item.id === 'NY.GDP.MKTP.CD')!.name).toBe(
       expected.gdp,
     );
@@ -75,11 +78,11 @@ it('uses account language unless explicitly overridden and shares upstream cache
     select: { key: true, fetchedAt: true },
     orderBy: { key: 'asc' },
   });
-  expect((await request(app).get('/api/v1/countries/FI').expect(200)).body.language).toBe('et');
-  expect((await owner.get('/api/v1/countries/FI').expect(200)).body.language).toBe('en');
-  expect((await owner.get('/api/v1/countries/FI?language=ru').expect(200)).body.language).toBe(
-    'ru',
+  expect((await viewerRequest(app).get('/api/v1/countries/FI').expect(200)).body.language).toBe(
+    'et',
   );
+  expect((await owner.get('/api/v1/countries/FI').expect(200)).body.language).toBe('en');
+  await owner.get('/api/v1/countries/FI?language=ru').expect(400);
   expect(
     await db.apiCache.findMany({
       where: { key: { startsWith: 'country:' } },
@@ -88,8 +91,8 @@ it('uses account language unless explicitly overridden and shares upstream cache
     }),
   ).toEqual(before);
   expect(network).not.toHaveBeenCalled();
-  await request(app).get('/api/v1/countries/FI?language=de').expect(400);
-  await request(app).get('/api/v1/countries/FI/timeline?language=de').expect(400);
+  await viewerRequest(app).get('/api/v1/countries/FI?language=de').expect(400);
+  await viewerRequest(app).get('/api/v1/countries/FI/timeline?language=de').expect(400);
 });
 it('filters country before an event ranking cap, retaining secondary-country matches', async () => {
   const ids = Array.from({ length: 202 }, (_, i) => prefix + 'event-' + i),
@@ -137,10 +140,10 @@ it('filters country before an event ranking cap, retaining secondary-country mat
   });
   expect(matching.map((row) => row.id)).toContain(ids[201]);
   const page = countryPageSchema.parse(
-    (await request(app).get('/api/v1/countries/FI?language=ru').expect(200)).body,
+    (await viewerRequest(app).get('/api/v1/countries/FI?language=en').expect(200)).body,
   );
   expect(page.events.map((event) => event.id)).toContain(ids[201]);
-  expect(page.events.find((event) => event.id === ids[201])!.location.name).toBe('Хельсинки');
+  expect(page.events.find((event) => event.id === ids[201])!.location.name).toBe('Helsinki');
   expect(await countryEventIds("FI' OR 1=1 --", { limit: 10, order: 'importance' })).toEqual([]);
 });
 it('queries half-open UTC ranges correctly through a DST day and localizes timeline article locations', async () => {
@@ -184,26 +187,26 @@ it('queries half-open UTC ranges correctly through a DST day and localizes timel
     prefix + 'second',
     prefix + 'first',
   ]);
-  const response = await request(app)
+  const response = await viewerRequest(app)
     .get(
-      `/api/v1/countries/FI/timeline?from=${from.toISOString()}&to=${to.toISOString()}&language=ru&limit=1`,
+      `/api/v1/countries/FI/timeline?from=${from.toISOString()}&to=${to.toISOString()}&language=en&limit=1`,
     )
     .expect(200);
   expect(response.body).toMatchObject({
-    language: 'ru',
+    language: 'en',
     truncated: true,
-    news: [{ id: prefix + 'second', location: { name: 'Хельсинки' } }],
+    news: [{ id: prefix + 'second', location: { name: 'Helsinki' } }],
   });
   expect(response.body.news).toHaveLength(1);
   expect(await countryArticleIds("FI' OR 1=1 --", from, to, 10)).toEqual([]);
 });
-it('provides Russian text for every supported WMO code and an honest unknown-code label', () => {
+it('provides English text for every supported WMO code and an honest unknown-code label', () => {
   for (const code of [
     0, 1, 2, 3, 45, 48, 51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 71, 73, 75, 77, 80, 81, 82, 85, 86,
     95, 96, 99,
   ])
-    expect(describeWeather(code, 'ru')).toMatch(/\p{Script=Cyrillic}/u);
-  expect(describeWeather(1000, 'ru')).toBe('Неизвестные погодные условия');
-  expect(describeWeather(0, 'ru')).toBe('Ясно');
-  expect(describeWeather(95, 'ru')).toBe('Гроза');
+    expect(describeWeather(code, 'en')).toMatch(/[A-Za-z]/u);
+  expect(describeWeather(1000, 'en')).toBe('Unknown');
+  expect(describeWeather(0, 'en')).toBe('Clear sky');
+  expect(describeWeather(95, 'en')).toBe('Thunderstorm');
 });

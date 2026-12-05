@@ -546,11 +546,7 @@
         "id": "account.preferences",
         "name": {
           "et": "Isiklikud seaded",
-          "en": "Personal settings",
-          "ru": "Личные настройки",
-          "lv": "Personiskie iestatījumi",
-          "lt": "Asmeninės nuostatos",
-          "fi": "Omat asetukset"
+          "en": "Personal settings"
         },
         "localized": {
           "name": "Isiklikud seaded",
@@ -562,11 +558,7 @@
             "code": "SIGN_IN_REQUIRED",
             "message": {
               "et": "Logi selle funktsiooni kasutamiseks sisse.",
-              "en": "Sign in to use this feature.",
-              "ru": "Войдите, чтобы использовать эту функцию.",
-              "lv": "Piesakieties, lai izmantotu šo funkciju.",
-              "lt": "Prisijunkite, kad naudotumėte šią funkciją.",
-              "fi": "Kirjaudu sisään käyttääksesi tätä toimintoa."
+              "en": "Sign in to use this feature."
             },
             "missing": []
           }
@@ -587,11 +579,7 @@
         "id": "account.saved",
         "name": {
           "et": "Loe hiljem",
-          "en": "Read later",
-          "ru": "Прочитать позже",
-          "lv": "Lasīt vēlāk",
-          "lt": "Skaityti vėliau",
-          "fi": "Lue myöhemmin"
+          "en": "Read later"
         },
         "localized": {
           "name": "Loe hiljem",
@@ -603,11 +591,7 @@
             "code": "SIGN_IN_REQUIRED",
             "message": {
               "et": "Logi selle funktsiooni kasutamiseks sisse.",
-              "en": "Sign in to use this feature.",
-              "ru": "Войдите, чтобы использовать эту функцию.",
-              "lv": "Piesakieties, lai izmantotu šo funkciju.",
-              "lt": "Prisijunkite, kad naudotumėte šią funkciją.",
-              "fi": "Kirjaudu sisään käyttääksesi tätä toimintoa."
+              "en": "Sign in to use this feature."
             },
             "missing": []
           }
@@ -628,11 +612,7 @@
         "id": "admin.console",
         "name": {
           "et": "Haldus",
-          "en": "Administration",
-          "ru": "Администрирование",
-          "lv": "Administrēšana",
-          "lt": "Administravimas",
-          "fi": "Ylläpito"
+          "en": "Administration"
         },
         "localized": {
           "name": "Haldus",
@@ -644,11 +624,7 @@
             "code": "ADMIN_REQUIRED",
             "message": {
               "et": "Vajalik on administraatori õigus.",
-              "en": "Administrator access is required.",
-              "ru": "Требуются права администратора.",
-              "lv": "Nepieciešamas administratora tiesības.",
-              "lt": "Reikalingos administratoriaus teisės.",
-              "fi": "Tarvitaan ylläpitäjän oikeudet."
+              "en": "Administrator access is required."
             },
             "missing": []
           }
@@ -669,11 +645,7 @@
         "id": "billing.subscription",
         "name": {
           "et": "Tellimus",
-          "en": "Subscription",
-          "ru": "Подписка",
-          "lv": "Abonements",
-          "lt": "Prenumerata",
-          "fi": "Tilaus"
+          "en": "Subscription"
         },
         "localized": {
           "name": "Tellimus",
@@ -685,11 +657,7 @@
             "code": "NOT_IMPLEMENTED",
             "message": {
               "et": "Selle funktsiooni serveritugi pole veel valmis.",
-              "en": "Backend support for this feature is not implemented yet.",
-              "ru": "Серверная поддержка этой функции ещё не реализована.",
-              "lv": "Šīs funkcijas servera atbalsts vēl nav izstrādāts.",
-              "lt": "Šios funkcijos serverio palaikymas dar neįgyvendintas.",
-              "fi": "Tämän toiminnon palvelintukea ei ole vielä toteutettu."
+              "en": "Backend support for this feature is not implemented yet."
             },
             "missing": []
           },
@@ -697,11 +665,7 @@
             "code": "SIGN_IN_REQUIRED",
             "message": {
               "et": "Logi selle funktsiooni kasutamiseks sisse.",
-              "en": "Sign in to use this feature.",
-              "ru": "Войдите, чтобы использовать эту функцию.",
-              "lv": "Piesakieties, lai izmantotu šo funkciju.",
-              "lt": "Prisijunkite, kad naudotumėte šią funkciją.",
-              "fi": "Kirjaudu sisään käyttääksesi tätä toimintoa."
+              "en": "Sign in to use this feature."
             },
             "missing": []
           }
@@ -722,11 +686,7 @@
         "id": "calendar.personal",
         "name": {
           "et": "Isiklik kalender",
-          "en": "Personal calendar",
-          "ru": "Личный календарь",
-          "lv": "Personiskais kalendārs",
-          "lt": "Asmeninis kalendorius",
-          "fi": "Oma kalenteri"
+          "en": "Personal calendar"
         },
         "localized": {
           "name": "Isiklik kalender",
@@ -738,11 +698,7 @@
             "code": "SIGN_IN_REQUIRED",
             "message": {
               "et": "Logi selle funktsiooni kasutamiseks sisse.",
-              "en": "Sign in to use this feature.",
-              "ru": "Войдите, чтобы использовать эту функцию.",
-              "lv": "Piesakieties, lai izmantotu šo funkciju.",
-              "lt": "Prisijunkite, kad naudotumėte šią funkciją.",
-              "fi": "Kirjaudu sisään käyttääksesi tätä toimintoa."
+              "en": "Sign in to use this feature."
             },
             "missing": []
           }
@@ -763,11 +719,7 @@
         "id": "data.analytics",
         "name": {
           "et": "Koondkasutuse loendus",
-          "en": "Aggregate usage counters",
-          "ru": "Сводные счётчики использования",
-          "lv": "Apkopoti lietojuma skaitītāji",
-          "lt": "Suvestiniai naudojimo skaitikliai",
-          "fi": "Koostetut käyttölaskurit"
+          "en": "Aggregate usage counters"
         },
         "localized": {
           "name": "Koondkasutuse loendus",
@@ -798,11 +750,7 @@
         "id": "data.classifier-learning",
         "name": {
           "et": "Uudiste liigitusreeglite õppimine",
-          "en": "News classifier learning",
-          "ru": "Обучение классификаторов новостей",
-          "lv": "Ziņu klasifikatora apmācība",
-          "lt": "Naujienų klasifikatoriaus mokymas",
-          "fi": "Uutisluokittelijan opetus"
+          "en": "News classifier learning"
         },
         "localized": {
           "name": "Uudiste liigitusreeglite õppimine",
@@ -814,11 +762,7 @@
             "code": "ADMIN_REQUIRED",
             "message": {
               "et": "Vajalik on administraatori õigus.",
-              "en": "Administrator access is required.",
-              "ru": "Требуются права администратора.",
-              "lv": "Nepieciešamas administratora tiesības.",
-              "lt": "Reikalingos administratoriaus teisės.",
-              "fi": "Tarvitaan ylläpitäjän oikeudet."
+              "en": "Administrator access is required."
             },
             "missing": []
           }
@@ -846,11 +790,7 @@
         "id": "data.countries",
         "name": {
           "et": "Riikide andmed",
-          "en": "Country data",
-          "ru": "Данные стран",
-          "lv": "Valstu dati",
-          "lt": "Šalių duomenys",
-          "fi": "Maiden tiedot"
+          "en": "Country data"
         },
         "localized": {
           "name": "Riikide andmed",
@@ -881,11 +821,7 @@
         "id": "data.coverage",
         "name": {
           "et": "Uudise kajastus",
-          "en": "Story coverage",
-          "ru": "Освещение события",
-          "lv": "Ziņas atspoguļojums",
-          "lt": "Naujienos nušvietimas",
-          "fi": "Uutisen kattavuus"
+          "en": "Story coverage"
         },
         "localized": {
           "name": "Uudise kajastus",
@@ -916,11 +852,7 @@
         "id": "data.currency",
         "name": {
           "et": "Valuutakursid",
-          "en": "Currency rates",
-          "ru": "Курсы валют",
-          "lv": "Valūtu kursi",
-          "lt": "Valiutų kursai",
-          "fi": "Valuuttakurssit"
+          "en": "Currency rates"
         },
         "localized": {
           "name": "Valuutakursid",
@@ -951,11 +883,7 @@
         "id": "data.electricity",
         "name": {
           "et": "Elektrihinnad",
-          "en": "Electricity prices",
-          "ru": "Цены на электроэнергию",
-          "lv": "Elektroenerģijas cenas",
-          "lt": "Elektros kainos",
-          "fi": "Sähkön hinnat"
+          "en": "Electricity prices"
         },
         "localized": {
           "name": "Elektrihinnad",
@@ -986,11 +914,7 @@
         "id": "data.experiments",
         "name": {
           "et": "Nõusolekuga katsed",
-          "en": "Consented experiments",
-          "ru": "Эксперименты с согласия",
-          "lv": "Eksperimenti ar piekrišanu",
-          "lt": "Eksperimentai su sutikimu",
-          "fi": "Suostumukseen perustuvat kokeet"
+          "en": "Consented experiments"
         },
         "localized": {
           "name": "Nõusolekuga katsed",
@@ -1021,11 +945,7 @@
         "id": "data.markets",
         "name": {
           "et": "Turud",
-          "en": "Markets",
-          "ru": "Рынки",
-          "lv": "Tirgi",
-          "lt": "Rinkos",
-          "fi": "Markkinat"
+          "en": "Markets"
         },
         "localized": {
           "name": "Turud",
@@ -1056,11 +976,7 @@
         "id": "data.narration",
         "name": {
           "et": "Uudiste ettelugemine",
-          "en": "News narration",
-          "ru": "Озвучивание новостей",
-          "lv": "Ziņu lasīšana balsī",
-          "lt": "Naujienų įgarsinimas",
-          "fi": "Uutisten ääneenluku"
+          "en": "News narration"
         },
         "localized": {
           "name": "Uudiste ettelugemine",
@@ -1091,11 +1007,7 @@
         "id": "data.news",
         "name": {
           "et": "Uudised",
-          "en": "News",
-          "ru": "Новости",
-          "lv": "Ziņas",
-          "lt": "Naujienos",
-          "fi": "Uutiset"
+          "en": "News"
         },
         "localized": {
           "name": "Uudised",
@@ -1126,11 +1038,7 @@
         "id": "data.signals",
         "name": {
           "et": "Signaalid",
-          "en": "Signals",
-          "ru": "Сигналы",
-          "lv": "Signāli",
-          "lt": "Signalai",
-          "fi": "Signaalit"
+          "en": "Signals"
         },
         "localized": {
           "name": "Signaalid",
@@ -1161,11 +1069,7 @@
         "id": "data.summaries",
         "name": {
           "et": "Mitme allika lausevalik",
-          "en": "Multi-source sentence selection",
-          "ru": "Подборка предложений из нескольких источников",
-          "lv": "Teikumu atlase no vairākiem avotiem",
-          "lt": "Sakinių atranka iš kelių šaltinių",
-          "fi": "Lauseiden valinta useista lähteistä"
+          "en": "Multi-source sentence selection"
         },
         "localized": {
           "name": "Mitme allika lausevalik",
@@ -1196,11 +1100,7 @@
         "id": "data.translations",
         "name": {
           "et": "Uudiste masintõlge",
-          "en": "News machine translation",
-          "ru": "Машинный перевод новостей",
-          "lv": "Ziņu mašīntulkošana",
-          "lt": "Naujienų mašininis vertimas",
-          "fi": "Uutisten konekäännös"
+          "en": "News machine translation"
         },
         "localized": {
           "name": "Uudiste masintõlge",
@@ -1231,11 +1131,7 @@
         "id": "data.transport",
         "name": {
           "et": "Transport",
-          "en": "Transport",
-          "ru": "Транспорт",
-          "lv": "Transports",
-          "lt": "Transportas",
-          "fi": "Liikenne"
+          "en": "Transport"
         },
         "localized": {
           "name": "Transport",
@@ -1266,11 +1162,7 @@
         "id": "data.weather",
         "name": {
           "et": "Ilm",
-          "en": "Weather",
-          "ru": "Погода",
-          "lv": "Laikapstākļi",
-          "lt": "Orai",
-          "fi": "Sää"
+          "en": "Weather"
         },
         "localized": {
           "name": "Ilm",
@@ -1301,11 +1193,7 @@
         "id": "device.broadcasts",
         "name": {
           "et": "Teated ekraanile",
-          "en": "Display broadcasts",
-          "ru": "Объявления на экране",
-          "lv": "Paziņojumi ekrānos",
-          "lt": "Pranešimai ekranuose",
-          "fi": "Näyttötiedotteet"
+          "en": "Display broadcasts"
         },
         "localized": {
           "name": "Teated ekraanile",
@@ -1336,11 +1224,7 @@
         "id": "device.diagnostics",
         "name": {
           "et": "Seadme diagnostika",
-          "en": "Device diagnostics",
-          "ru": "Диагностика устройства",
-          "lv": "Ierīces diagnostika",
-          "lt": "Įrenginio diagnostika",
-          "fi": "Laitteen diagnostiikka"
+          "en": "Device diagnostics"
         },
         "localized": {
           "name": "Seadme diagnostika",
@@ -1371,11 +1255,7 @@
         "id": "device.release-notes",
         "name": {
           "et": "Muudatusteated seadmes",
-          "en": "Device release notes",
-          "ru": "Заметки об обновлениях на устройстве",
-          "lv": "Ierīces laidiena piezīmes",
-          "lt": "Įrenginio laidos pastabos",
-          "fi": "Laitteen julkaisutiedot"
+          "en": "Device release notes"
         },
         "localized": {
           "name": "Muudatusteated seadmes",
@@ -1406,11 +1286,7 @@
         "id": "devices.pair",
         "name": {
           "et": "Ekraani sidumine",
-          "en": "Pair a display",
-          "ru": "Подключение экрана",
-          "lv": "Ekrāna savienošana",
-          "lt": "Ekrano susiejimas",
-          "fi": "Näytön yhdistäminen"
+          "en": "Pair a display"
         },
         "localized": {
           "name": "Ekraani sidumine",
@@ -1422,11 +1298,7 @@
             "code": "SIGN_IN_REQUIRED",
             "message": {
               "et": "Logi selle funktsiooni kasutamiseks sisse.",
-              "en": "Sign in to use this feature.",
-              "ru": "Войдите, чтобы использовать эту функцию.",
-              "lv": "Piesakieties, lai izmantotu šo funkciju.",
-              "lt": "Prisijunkite, kad naudotumėte šią funkciją.",
-              "fi": "Kirjaudu sisään käyttääksesi tätä toimintoa."
+              "en": "Sign in to use this feature."
             },
             "missing": []
           }
@@ -1447,11 +1319,7 @@
         "id": "hardware.backlight",
         "name": {
           "et": "Ekraani taustvalgus",
-          "en": "Display backlight",
-          "ru": "Подсветка экрана",
-          "lv": "Ekrāna fona apgaismojums",
-          "lt": "Ekrano apšvietimas",
-          "fi": "Näytön taustavalo"
+          "en": "Display backlight"
         },
         "localized": {
           "name": "Ekraani taustvalgus",
@@ -1463,11 +1331,7 @@
             "code": "DEVICE_REQUIRED",
             "message": {
               "et": "Vali oma ekraan või kasuta seadme ühendust.",
-              "en": "Select your display or use a device connection.",
-              "ru": "Выберите свой экран или подключитесь с устройства.",
-              "lv": "Izvēlieties savu ekrānu vai izmantojiet ierīces savienojumu.",
-              "lt": "Pasirinkite savo ekraną arba naudokite įrenginio ryšį.",
-              "fi": "Valitse oma näyttö tai käytä laitteen yhteyttä."
+              "en": "Select your display or use a device connection."
             },
             "missing": []
           },
@@ -1475,11 +1339,7 @@
             "code": "HARDWARE_UNKNOWN",
             "message": {
               "et": "Seade pole selle riistvara tuge teatanud.",
-              "en": "The device has not reported support for this hardware.",
-              "ru": "Устройство не сообщило о поддержке этого оборудования.",
-              "lv": "Ierīce nav ziņojusi par šīs aparatūras atbalstu.",
-              "lt": "Įrenginys nepranešė apie šios aparatinės įrangos palaikymą.",
-              "fi": "Laite ei ole ilmoittanut tämän laitteiston tuesta."
+              "en": "The device has not reported support for this hardware."
             },
             "missing": ["backlight"]
           }
@@ -1500,11 +1360,7 @@
         "id": "hardware.touch",
         "name": {
           "et": "Puuteekraan",
-          "en": "Touchscreen",
-          "ru": "Сенсорный экран",
-          "lv": "Skārienekrāns",
-          "lt": "Jutiklinis ekranas",
-          "fi": "Kosketusnäyttö"
+          "en": "Touchscreen"
         },
         "localized": {
           "name": "Puuteekraan",
@@ -1516,11 +1372,7 @@
             "code": "DEVICE_REQUIRED",
             "message": {
               "et": "Vali oma ekraan või kasuta seadme ühendust.",
-              "en": "Select your display or use a device connection.",
-              "ru": "Выберите свой экран или подключитесь с устройства.",
-              "lv": "Izvēlieties savu ekrānu vai izmantojiet ierīces savienojumu.",
-              "lt": "Pasirinkite savo ekraną arba naudokite įrenginio ryšį.",
-              "fi": "Valitse oma näyttö tai käytä laitteen yhteyttä."
+              "en": "Select your display or use a device connection."
             },
             "missing": []
           },
@@ -1528,11 +1380,7 @@
             "code": "HARDWARE_UNKNOWN",
             "message": {
               "et": "Seade pole selle riistvara tuge teatanud.",
-              "en": "The device has not reported support for this hardware.",
-              "ru": "Устройство не сообщило о поддержке этого оборудования.",
-              "lv": "Ierīce nav ziņojusi par šīs aparatūras atbalstu.",
-              "lt": "Įrenginys nepranešė apie šios aparatinės įrangos palaikymą.",
-              "fi": "Laite ei ole ilmoittanut tämän laitteiston tuesta."
+              "en": "The device has not reported support for this hardware."
             },
             "missing": ["touch"]
           }
@@ -1553,11 +1401,7 @@
         "id": "home.automations",
         "name": {
           "et": "Kodu automaatika",
-          "en": "Home automations",
-          "ru": "Домашняя автоматизация",
-          "lv": "Mājas automatizācija",
-          "lt": "Namų automatizavimas",
-          "fi": "Kotiautomaatio"
+          "en": "Home automations"
         },
         "localized": {
           "name": "Kodu automaatika",
@@ -1569,11 +1413,7 @@
             "code": "SIGN_IN_REQUIRED",
             "message": {
               "et": "Logi selle funktsiooni kasutamiseks sisse.",
-              "en": "Sign in to use this feature.",
-              "ru": "Войдите, чтобы использовать эту функцию.",
-              "lv": "Piesakieties, lai izmantotu šo funkciju.",
-              "lt": "Prisijunkite, kad naudotumėte šią funkciją.",
-              "fi": "Kirjaudu sisään käyttääksesi tätä toimintoa."
+              "en": "Sign in to use this feature."
             },
             "missing": []
           },
@@ -1581,11 +1421,7 @@
             "code": "CONNECTION_REQUIRED",
             "message": {
               "et": "Ühenda automaatikaks valmis nutikodu.",
-              "en": "Connect a smart home that is ready for automations.",
-              "ru": "Подключите умный дом, готовый к автоматизации.",
-              "lv": "Pievienojiet viedo māju, kas ir gatava automatizācijai.",
-              "lt": "Prijunkite automatizavimui paruoštus išmaniuosius namus.",
-              "fi": "Yhdistä automaatioon valmis älykoti."
+              "en": "Connect a smart home that is ready for automations."
             },
             "missing": []
           }
@@ -1606,11 +1442,7 @@
         "id": "household",
         "name": {
           "et": "Leibkond",
-          "en": "Household",
-          "ru": "Домохозяйство",
-          "lv": "Mājsaimniecība",
-          "lt": "Namų ūkis",
-          "fi": "Kotitalous"
+          "en": "Household"
         },
         "localized": {
           "name": "Leibkond",
@@ -1622,11 +1454,7 @@
             "code": "SIGN_IN_REQUIRED",
             "message": {
               "et": "Logi selle funktsiooni kasutamiseks sisse.",
-              "en": "Sign in to use this feature.",
-              "ru": "Войдите, чтобы использовать эту функцию.",
-              "lv": "Piesakieties, lai izmantotu šo funkciju.",
-              "lt": "Prisijunkite, kad naudotumėte šią funkciją.",
-              "fi": "Kirjaudu sisään käyttääksesi tätä toimintoa."
+              "en": "Sign in to use this feature."
             },
             "missing": []
           }
@@ -1647,11 +1475,7 @@
         "id": "images.display",
         "name": {
           "et": "Piltide jagamine ekraaniga",
-          "en": "Display image sharing",
-          "ru": "Общий доступ к изображениям для экрана",
-          "lv": "Attēlu koplietošana ekrānam",
-          "lt": "Vaizdų bendrinimas ekranui",
-          "fi": "Kuvien jakaminen näytölle"
+          "en": "Display image sharing"
         },
         "localized": {
           "name": "Piltide jagamine ekraaniga",
@@ -1663,11 +1487,7 @@
             "code": "DEVICE_REQUIRED",
             "message": {
               "et": "Vali oma ekraan või kasuta seadme ühendust.",
-              "en": "Select your display or use a device connection.",
-              "ru": "Выберите свой экран или подключитесь с устройства.",
-              "lv": "Izvēlieties savu ekrānu vai izmantojiet ierīces savienojumu.",
-              "lt": "Pasirinkite savo ekraną arba naudokite įrenginio ryšį.",
-              "fi": "Valitse oma näyttö tai käytä laitteen yhteyttä."
+              "en": "Select your display or use a device connection."
             },
             "missing": []
           }
@@ -1688,11 +1508,7 @@
         "id": "images.storage",
         "name": {
           "et": "Piltide talletamine",
-          "en": "Image storage",
-          "ru": "Хранение изображений",
-          "lv": "Attēlu glabāšana",
-          "lt": "Vaizdų saugojimas",
-          "fi": "Kuvien tallennus"
+          "en": "Image storage"
         },
         "localized": {
           "name": "Piltide talletamine",
@@ -1704,11 +1520,7 @@
             "code": "SIGN_IN_REQUIRED",
             "message": {
               "et": "Logi selle funktsiooni kasutamiseks sisse.",
-              "en": "Sign in to use this feature.",
-              "ru": "Войдите, чтобы использовать эту функцию.",
-              "lv": "Piesakieties, lai izmantotu šo funkciju.",
-              "lt": "Prisijunkite, kad naudotumėte šią funkciją.",
-              "fi": "Kirjaudu sisään käyttääksesi tätä toimintoa."
+              "en": "Sign in to use this feature."
             },
             "missing": []
           }
@@ -1729,11 +1541,7 @@
         "id": "integration.ais",
         "name": {
           "et": "Laevaliiklus",
-          "en": "Ship traffic",
-          "ru": "Движение судов",
-          "lv": "Kuģu satiksme",
-          "lt": "Laivų eismas",
-          "fi": "Laivaliikenne"
+          "en": "Ship traffic"
         },
         "localized": {
           "name": "Laevaliiklus",
@@ -1764,11 +1572,7 @@
         "id": "integration.alpha-vantage",
         "name": {
           "et": "Alpha Vantage",
-          "en": "Alpha Vantage",
-          "ru": "Alpha Vantage",
-          "lv": "Alpha Vantage",
-          "lt": "Alpha Vantage",
-          "fi": "Alpha Vantage"
+          "en": "Alpha Vantage"
         },
         "localized": {
           "name": "Alpha Vantage",
@@ -1799,11 +1603,7 @@
         "id": "integration.argos-translation",
         "name": {
           "et": "Kohalik Argose tõlge",
-          "en": "Local Argos translation",
-          "ru": "Локальный перевод Argos",
-          "lv": "Vietējā Argos tulkošana",
-          "lt": "Vietinis Argos vertimas",
-          "fi": "Paikallinen Argos-käännös"
+          "en": "Local Argos translation"
         },
         "localized": {
           "name": "Kohalik Argose tõlge",
@@ -1834,11 +1634,7 @@
         "id": "integration.email",
         "name": {
           "et": "E-post",
-          "en": "Email",
-          "ru": "Электронная почта",
-          "lv": "E-pasts",
-          "lt": "El. paštas",
-          "fi": "Sähköposti"
+          "en": "Email"
         },
         "localized": {
           "name": "E-post",
@@ -1869,11 +1665,7 @@
         "id": "integration.entsoe",
         "name": {
           "et": "ENTSO-E",
-          "en": "ENTSO-E",
-          "ru": "ENTSO-E",
-          "lv": "ENTSO-E",
-          "lt": "ENTSO-E",
-          "fi": "ENTSO-E"
+          "en": "ENTSO-E"
         },
         "localized": {
           "name": "ENTSO-E",
@@ -1904,11 +1696,7 @@
         "id": "integration.fingrid",
         "name": {
           "et": "Fingrid",
-          "en": "Fingrid",
-          "ru": "Fingrid",
-          "lv": "Fingrid",
-          "lt": "Fingrid",
-          "fi": "Fingrid"
+          "en": "Fingrid"
         },
         "localized": {
           "name": "Fingrid",
@@ -1939,11 +1727,7 @@
         "id": "integration.finnhub",
         "name": {
           "et": "Finnhub",
-          "en": "Finnhub",
-          "ru": "Finnhub",
-          "lv": "Finnhub",
-          "lt": "Finnhub",
-          "fi": "Finnhub"
+          "en": "Finnhub"
         },
         "localized": {
           "name": "Finnhub",
@@ -1974,11 +1758,7 @@
         "id": "integration.firms",
         "name": {
           "et": "NASA FIRMS",
-          "en": "NASA FIRMS",
-          "ru": "NASA FIRMS",
-          "lv": "NASA FIRMS",
-          "lt": "NASA FIRMS",
-          "fi": "NASA FIRMS"
+          "en": "NASA FIRMS"
         },
         "localized": {
           "name": "NASA FIRMS",
@@ -2009,11 +1789,7 @@
         "id": "integration.forecast",
         "name": {
           "et": "Elektrihinna prognoos",
-          "en": "Electricity forecast",
-          "ru": "Прогноз цены электроэнергии",
-          "lv": "Elektroenerģijas cenas prognoze",
-          "lt": "Elektros kainos prognozė",
-          "fi": "Sähkön hintaennuste"
+          "en": "Electricity forecast"
         },
         "localized": {
           "name": "Elektrihinna prognoos",
@@ -2044,11 +1820,7 @@
         "id": "integration.google-calendar",
         "name": {
           "et": "Google'i kalender",
-          "en": "Google Calendar",
-          "ru": "Google Календарь",
-          "lv": "Google Calendar",
-          "lt": "Google Calendar",
-          "fi": "Google Calendar"
+          "en": "Google Calendar"
         },
         "localized": {
           "name": "Google'i kalender",
@@ -2079,11 +1851,7 @@
         "id": "integration.ics",
         "name": {
           "et": "iCali kalender",
-          "en": "iCal calendar",
-          "ru": "Календарь iCal",
-          "lv": "iCal kalendārs",
-          "lt": "iCal kalendorius",
-          "fi": "iCal-kalenteri"
+          "en": "iCal calendar"
         },
         "localized": {
           "name": "iCali kalender",
@@ -2114,11 +1882,7 @@
         "id": "integration.official-feeds",
         "name": {
           "et": "Ametiasutuste uudistevood",
-          "en": "Official publisher feeds",
-          "ru": "Новостные ленты госучреждений",
-          "lv": "Oficiālo izdevēju plūsmas",
-          "lt": "Oficialių leidėjų srautai",
-          "fi": "Virallisten julkaisijoiden syötteet"
+          "en": "Official publisher feeds"
         },
         "localized": {
           "name": "Ametiasutuste uudistevood",
@@ -2149,11 +1913,7 @@
         "id": "integration.opensky",
         "name": {
           "et": "Lennuliiklus",
-          "en": "Flight traffic",
-          "ru": "Воздушное движение",
-          "lv": "Gaisa satiksme",
-          "lt": "Oro eismas",
-          "fi": "Lentoliikenne"
+          "en": "Flight traffic"
         },
         "localized": {
           "name": "Lennuliiklus",
@@ -2184,11 +1944,7 @@
         "id": "integration.outlook-calendar",
         "name": {
           "et": "Outlooki kalender",
-          "en": "Outlook Calendar",
-          "ru": "Календарь Outlook",
-          "lv": "Outlook Calendar",
-          "lt": "Outlook Calendar",
-          "fi": "Outlook Calendar"
+          "en": "Outlook Calendar"
         },
         "localized": {
           "name": "Outlooki kalender",
@@ -2219,11 +1975,7 @@
         "id": "integration.smart-home",
         "name": {
           "et": "Tark kodu",
-          "en": "Smart home",
-          "ru": "Умный дом",
-          "lv": "Viedā māja",
-          "lt": "Išmanieji namai",
-          "fi": "Älykoti"
+          "en": "Smart home"
         },
         "localized": {
           "name": "Tark kodu",
@@ -2254,11 +2006,7 @@
         "id": "integration.tartunlp-translation",
         "name": {
           "et": "TartuNLP tõlge",
-          "en": "TartuNLP translation",
-          "ru": "Перевод TartuNLP",
-          "lv": "TartuNLP tulkošana",
-          "lt": "TartuNLP vertimas",
-          "fi": "TartuNLP-käännös"
+          "en": "TartuNLP translation"
         },
         "localized": {
           "name": "TartuNLP tõlge",
@@ -2289,11 +2037,7 @@
         "id": "integration.tartunlp-tts",
         "name": {
           "et": "TartuNLP sünteeskõne",
-          "en": "TartuNLP synthetic speech",
-          "ru": "Синтез речи TartuNLP",
-          "lv": "TartuNLP runas sintēze",
-          "lt": "TartuNLP kalbos sintezavimas",
-          "fi": "TartuNLP-puhesynteesi"
+          "en": "TartuNLP synthetic speech"
         },
         "localized": {
           "name": "TartuNLP sünteeskõne",
@@ -2324,11 +2068,7 @@
         "id": "integration.twelve-data",
         "name": {
           "et": "Twelve Data",
-          "en": "Twelve Data",
-          "ru": "Twelve Data",
-          "lv": "Twelve Data",
-          "lt": "Twelve Data",
-          "fi": "Twelve Data"
+          "en": "Twelve Data"
         },
         "localized": {
           "name": "Twelve Data",
@@ -2359,11 +2099,7 @@
         "id": "integration.web-push",
         "name": {
           "et": "Tõuketeated",
-          "en": "Web Push",
-          "ru": "Push-уведомления",
-          "lv": "Web Push",
-          "lt": "Web Push",
-          "fi": "Web Push"
+          "en": "Web Push"
         },
         "localized": {
           "name": "Tõuketeated",
@@ -2394,11 +2130,7 @@
         "id": "layer.cables",
         "name": {
           "et": "Kaablid ja torud",
-          "en": "Cables and pipelines",
-          "ru": "Кабели и трубопроводы",
-          "lv": "Kabeļi un cauruļvadi",
-          "lt": "Kabeliai ir vamzdynai",
-          "fi": "Kaapelit ja putkilinjat"
+          "en": "Cables and pipelines"
         },
         "localized": {
           "name": "Kaablid ja torud",
@@ -2429,11 +2161,7 @@
         "id": "layer.conflict",
         "name": {
           "et": "Konfliktide kajastus",
-          "en": "Conflict coverage",
-          "ru": "Освещение конфликтов",
-          "lv": "Konfliktu atspoguļojums",
-          "lt": "Konfliktų nušvietimas",
-          "fi": "Konfliktien uutisointi"
+          "en": "Conflict coverage"
         },
         "localized": {
           "name": "Konfliktide kajastus",
@@ -2464,11 +2192,7 @@
         "id": "layer.disasters",
         "name": {
           "et": "Katastroofid",
-          "en": "Disasters",
-          "ru": "Катастрофы",
-          "lv": "Katastrofas",
-          "lt": "Nelaimės",
-          "fi": "Katastrofit"
+          "en": "Disasters"
         },
         "localized": {
           "name": "Katastroofid",
@@ -2499,11 +2223,7 @@
         "id": "layer.earthquakes",
         "name": {
           "et": "Maavärinad",
-          "en": "Earthquakes",
-          "ru": "Землетрясения",
-          "lv": "Zemestrīces",
-          "lt": "Žemės drebėjimai",
-          "fi": "Maanjäristykset"
+          "en": "Earthquakes"
         },
         "localized": {
           "name": "Maavärinad",
@@ -2534,11 +2254,7 @@
         "id": "layer.energy",
         "name": {
           "et": "Energiataristu",
-          "en": "Energy infrastructure",
-          "ru": "Энергетическая инфраструктура",
-          "lv": "Enerģētikas infrastruktūra",
-          "lt": "Energetikos infrastruktūra",
-          "fi": "Energiainfrastruktuuri"
+          "en": "Energy infrastructure"
         },
         "localized": {
           "name": "Energiataristu",
@@ -2569,11 +2285,7 @@
         "id": "layer.flights",
         "name": {
           "et": "Lennud",
-          "en": "Flights",
-          "ru": "Самолеты",
-          "lv": "Lidojumi",
-          "lt": "Skrydžiai",
-          "fi": "Lennot"
+          "en": "Flights"
         },
         "localized": {
           "name": "Lennud",
@@ -2604,11 +2316,7 @@
         "id": "layer.natural",
         "name": {
           "et": "Loodussündmused",
-          "en": "Natural events",
-          "ru": "Природные события",
-          "lv": "Dabas notikumi",
-          "lt": "Gamtos įvykiai",
-          "fi": "Luonnontapahtumat"
+          "en": "Natural events"
         },
         "localized": {
           "name": "Loodussündmused",
@@ -2639,11 +2347,7 @@
         "id": "layer.news-events",
         "name": {
           "et": "Uudissündmused",
-          "en": "News events",
-          "ru": "Новостные события",
-          "lv": "Ziņu notikumi",
-          "lt": "Naujienų įvykiai",
-          "fi": "Uutistapahtumat"
+          "en": "News events"
         },
         "localized": {
           "name": "Uudissündmused",
@@ -2674,11 +2378,7 @@
         "id": "layer.ships",
         "name": {
           "et": "Laevad",
-          "en": "Ships",
-          "ru": "Суда",
-          "lv": "Kuģi",
-          "lt": "Laivai",
-          "fi": "Laivat"
+          "en": "Ships"
         },
         "localized": {
           "name": "Laevad",
@@ -2709,11 +2409,7 @@
         "id": "layer.weather-alerts",
         "name": {
           "et": "Ilmahoiatused",
-          "en": "Weather warnings",
-          "ru": "Предупреждения о погоде",
-          "lv": "Laikapstākļu brīdinājumi",
-          "lt": "Orų perspėjimai",
-          "fi": "Säävaroitukset"
+          "en": "Weather warnings"
         },
         "localized": {
           "name": "Ilmahoiatused",
@@ -2744,11 +2440,7 @@
         "id": "layer.wildfires",
         "name": {
           "et": "Metsatulekahjud",
-          "en": "Wildfires",
-          "ru": "Лесные пожары",
-          "lv": "Meža ugunsgrēki",
-          "lt": "Miškų gaisrai",
-          "fi": "Maastopalot"
+          "en": "Wildfires"
         },
         "localized": {
           "name": "Metsatulekahjud",
@@ -2779,11 +2471,7 @@
         "id": "loan",
         "name": {
           "et": "Kodulaen",
-          "en": "Home loan",
-          "ru": "Ипотека",
-          "lv": "Mājokļa kredīts",
-          "lt": "Būsto paskola",
-          "fi": "Asuntolaina"
+          "en": "Home loan"
         },
         "localized": {
           "name": "Kodulaen",
@@ -2795,11 +2483,7 @@
             "code": "NOT_IMPLEMENTED",
             "message": {
               "et": "Selle funktsiooni serveritugi pole veel valmis.",
-              "en": "Backend support for this feature is not implemented yet.",
-              "ru": "Серверная поддержка этой функции ещё не реализована.",
-              "lv": "Šīs funkcijas servera atbalsts vēl nav izstrādāts.",
-              "lt": "Šios funkcijos serverio palaikymas dar neįgyvendintas.",
-              "fi": "Tämän toiminnon palvelintukea ei ole vielä toteutettu."
+              "en": "Backend support for this feature is not implemented yet."
             },
             "missing": []
           },
@@ -2807,11 +2491,7 @@
             "code": "SIGN_IN_REQUIRED",
             "message": {
               "et": "Logi selle funktsiooni kasutamiseks sisse.",
-              "en": "Sign in to use this feature.",
-              "ru": "Войдите, чтобы использовать эту функцию.",
-              "lv": "Piesakieties, lai izmantotu šo funkciju.",
-              "lt": "Prisijunkite, kad naudotumėte šią funkciją.",
-              "fi": "Kirjaudu sisään käyttääksesi tätä toimintoa."
+              "en": "Sign in to use this feature."
             },
             "missing": []
           }
@@ -2832,11 +2512,7 @@
         "id": "markets.global",
         "name": {
           "et": "Üleilmsed börsihinnad",
-          "en": "Global market quotes",
-          "ru": "Мировые биржевые котировки",
-          "lv": "Pasaules tirgus kotācijas",
-          "lt": "Pasaulio rinkų kotiruotės",
-          "fi": "Maailman markkinanoteeraukset"
+          "en": "Global market quotes"
         },
         "localized": {
           "name": "Üleilmsed börsihinnad",
@@ -2860,11 +2536,7 @@
         "id": "narration.browser-fallback",
         "name": {
           "et": "Brauseri kõnesüntees",
-          "en": "Browser speech fallback",
-          "ru": "Резервная озвучка в браузере",
-          "lv": "Pārlūka runas sintēzes rezerve",
-          "lt": "Atsarginis naršyklės kalbos sintezavimas",
-          "fi": "Selaimen puhesynteesin varatoiminto"
+          "en": "Browser speech fallback"
         },
         "localized": {
           "name": "Brauseri kõnesüntees",
@@ -2895,11 +2567,7 @@
         "id": "organization.management",
         "name": {
           "et": "Organisatsiooni haldus",
-          "en": "Organization management",
-          "ru": "Управление организацией",
-          "lv": "Organizācijas pārvaldība",
-          "lt": "Organizacijos valdymas",
-          "fi": "Organisaation hallinta"
+          "en": "Organization management"
         },
         "localized": {
           "name": "Organisatsiooni haldus",
@@ -2911,11 +2579,7 @@
             "code": "NOT_IMPLEMENTED",
             "message": {
               "et": "Selle funktsiooni serveritugi pole veel valmis.",
-              "en": "Backend support for this feature is not implemented yet.",
-              "ru": "Серверная поддержка этой функции ещё не реализована.",
-              "lv": "Šīs funkcijas servera atbalsts vēl nav izstrādāts.",
-              "lt": "Šios funkcijos serverio palaikymas dar neįgyvendintas.",
-              "fi": "Tämän toiminnon palvelintukea ei ole vielä toteutettu."
+              "en": "Backend support for this feature is not implemented yet."
             },
             "missing": []
           },
@@ -2923,11 +2587,7 @@
             "code": "SIGN_IN_REQUIRED",
             "message": {
               "et": "Logi selle funktsiooni kasutamiseks sisse.",
-              "en": "Sign in to use this feature.",
-              "ru": "Войдите, чтобы использовать эту функцию.",
-              "lv": "Piesakieties, lai izmantotu šo funkciju.",
-              "lt": "Prisijunkite, kad naudotumėte šią funkciją.",
-              "fi": "Kirjaudu sisään käyttääksesi tätä toimintoa."
+              "en": "Sign in to use this feature."
             },
             "missing": []
           },
@@ -2935,11 +2595,7 @@
             "code": "ORGANIZATION_REQUIRED",
             "message": {
               "et": "Vajalik on kinnitatud organisatsiooni liikmesus.",
-              "en": "Verified organization membership is required.",
-              "ru": "Требуется подтверждённое членство в организации.",
-              "lv": "Nepieciešama apstiprināta dalība organizācijā.",
-              "lt": "Reikalinga patvirtinta narystė organizacijoje.",
-              "fi": "Tarvitaan vahvistettu organisaation jäsenyys."
+              "en": "Verified organization membership is required."
             },
             "missing": []
           }
@@ -2960,11 +2616,7 @@
         "id": "photos",
         "name": {
           "et": "Fotod",
-          "en": "Photos",
-          "ru": "Фотографии",
-          "lv": "Fotoattēli",
-          "lt": "Nuotraukos",
-          "fi": "Valokuvat"
+          "en": "Photos"
         },
         "localized": {
           "name": "Fotod",
@@ -2976,11 +2628,7 @@
             "code": "NOT_IMPLEMENTED",
             "message": {
               "et": "Selle funktsiooni serveritugi pole veel valmis.",
-              "en": "Backend support for this feature is not implemented yet.",
-              "ru": "Серверная поддержка этой функции ещё не реализована.",
-              "lv": "Šīs funkcijas servera atbalsts vēl nav izstrādāts.",
-              "lt": "Šios funkcijos serverio palaikymas dar neįgyvendintas.",
-              "fi": "Tämän toiminnon palvelintukea ei ole vielä toteutettu."
+              "en": "Backend support for this feature is not implemented yet."
             },
             "missing": []
           },
@@ -2988,11 +2636,7 @@
             "code": "SIGN_IN_REQUIRED",
             "message": {
               "et": "Logi selle funktsiooni kasutamiseks sisse.",
-              "en": "Sign in to use this feature.",
-              "ru": "Войдите, чтобы использовать эту функцию.",
-              "lv": "Piesakieties, lai izmantotu šo funkciju.",
-              "lt": "Prisijunkite, kad naudotumėte šią funkciją.",
-              "fi": "Kirjaudu sisään käyttääksesi tätä toimintoa."
+              "en": "Sign in to use this feature."
             },
             "missing": []
           }
@@ -3013,11 +2657,7 @@
         "id": "referrals",
         "name": {
           "et": "Soovitused sõpradele",
-          "en": "Referrals",
-          "ru": "Приглашения друзей",
-          "lv": "Draugu ieteikumi",
-          "lt": "Draugų rekomendacijos",
-          "fi": "Kaverisuositukset"
+          "en": "Referrals"
         },
         "localized": {
           "name": "Soovitused sõpradele",
@@ -3029,11 +2669,7 @@
             "code": "NOT_IMPLEMENTED",
             "message": {
               "et": "Selle funktsiooni serveritugi pole veel valmis.",
-              "en": "Backend support for this feature is not implemented yet.",
-              "ru": "Серверная поддержка этой функции ещё не реализована.",
-              "lv": "Šīs funkcijas servera atbalsts vēl nav izstrādāts.",
-              "lt": "Šios funkcijos serverio palaikymas dar neįgyvendintas.",
-              "fi": "Tämän toiminnon palvelintukea ei ole vielä toteutettu."
+              "en": "Backend support for this feature is not implemented yet."
             },
             "missing": []
           },
@@ -3041,11 +2677,7 @@
             "code": "SIGN_IN_REQUIRED",
             "message": {
               "et": "Logi selle funktsiooni kasutamiseks sisse.",
-              "en": "Sign in to use this feature.",
-              "ru": "Войдите, чтобы использовать эту функцию.",
-              "lv": "Piesakieties, lai izmantotu šo funkciju.",
-              "lt": "Prisijunkite, kad naudotumėte šią funkciją.",
-              "fi": "Kirjaudu sisään käyttääksesi tätä toimintoa."
+              "en": "Sign in to use this feature."
             },
             "missing": []
           }
@@ -3066,11 +2698,7 @@
         "id": "solar.setup",
         "name": {
           "et": "Päikesejaama seadistus",
-          "en": "Solar installation setup",
-          "ru": "Настройка солнечной установки",
-          "lv": "Saules elektrostacijas iestatīšana",
-          "lt": "Saulės elektrinės nustatymas",
-          "fi": "Aurinkovoimalan asetukset"
+          "en": "Solar installation setup"
         },
         "localized": {
           "name": "Päikesejaama seadistus",
@@ -3082,11 +2710,7 @@
             "code": "NOT_IMPLEMENTED",
             "message": {
               "et": "Selle funktsiooni serveritugi pole veel valmis.",
-              "en": "Backend support for this feature is not implemented yet.",
-              "ru": "Серверная поддержка этой функции ещё не реализована.",
-              "lv": "Šīs funkcijas servera atbalsts vēl nav izstrādāts.",
-              "lt": "Šios funkcijos serverio palaikymas dar neįgyvendintas.",
-              "fi": "Tämän toiminnon palvelintukea ei ole vielä toteutettu."
+              "en": "Backend support for this feature is not implemented yet."
             },
             "missing": []
           },
@@ -3094,11 +2718,7 @@
             "code": "SIGN_IN_REQUIRED",
             "message": {
               "et": "Logi selle funktsiooni kasutamiseks sisse.",
-              "en": "Sign in to use this feature.",
-              "ru": "Войдите, чтобы использовать эту функцию.",
-              "lv": "Piesakieties, lai izmantotu šo funkciju.",
-              "lt": "Prisijunkite, kad naudotumėte šią funkciją.",
-              "fi": "Kirjaudu sisään käyttääksesi tätä toimintoa."
+              "en": "Sign in to use this feature."
             },
             "missing": []
           }
@@ -3119,11 +2739,7 @@
         "id": "support.rma",
         "name": {
           "et": "Seadme tagastus",
-          "en": "Device returns",
-          "ru": "Возврат устройства",
-          "lv": "Ierīces atgriešana",
-          "lt": "Įrenginio grąžinimas",
-          "fi": "Laitteen palautus"
+          "en": "Device returns"
         },
         "localized": {
           "name": "Seadme tagastus",
@@ -3135,11 +2751,7 @@
             "code": "NOT_IMPLEMENTED",
             "message": {
               "et": "Selle funktsiooni serveritugi pole veel valmis.",
-              "en": "Backend support for this feature is not implemented yet.",
-              "ru": "Серверная поддержка этой функции ещё не реализована.",
-              "lv": "Šīs funkcijas servera atbalsts vēl nav izstrādāts.",
-              "lt": "Šios funkcijos serverio palaikymas dar neįgyvendintas.",
-              "fi": "Tämän toiminnon palvelintukea ei ole vielä toteutettu."
+              "en": "Backend support for this feature is not implemented yet."
             },
             "missing": []
           },
@@ -3147,11 +2759,7 @@
             "code": "SIGN_IN_REQUIRED",
             "message": {
               "et": "Logi selle funktsiooni kasutamiseks sisse.",
-              "en": "Sign in to use this feature.",
-              "ru": "Войдите, чтобы использовать эту функцию.",
-              "lv": "Piesakieties, lai izmantotu šo funkciju.",
-              "lt": "Prisijunkite, kad naudotumėte šią funkciją.",
-              "fi": "Kirjaudu sisään käyttääksesi tätä toimintoa."
+              "en": "Sign in to use this feature."
             },
             "missing": []
           }
@@ -3172,11 +2780,7 @@
         "id": "support.tickets",
         "name": {
           "et": "Kasutajatugi",
-          "en": "Support tickets",
-          "ru": "Обращения в поддержку",
-          "lv": "Atbalsta pieteikumi",
-          "lt": "Pagalbos užklausos",
-          "fi": "Tukipyynnöt"
+          "en": "Support tickets"
         },
         "localized": {
           "name": "Kasutajatugi",
@@ -3188,11 +2792,7 @@
             "code": "NOT_IMPLEMENTED",
             "message": {
               "et": "Selle funktsiooni serveritugi pole veel valmis.",
-              "en": "Backend support for this feature is not implemented yet.",
-              "ru": "Серверная поддержка этой функции ещё не реализована.",
-              "lv": "Šīs funkcijas servera atbalsts vēl nav izstrādāts.",
-              "lt": "Šios funkcijos serverio palaikymas dar neįgyvendintas.",
-              "fi": "Tämän toiminnon palvelintukea ei ole vielä toteutettu."
+              "en": "Backend support for this feature is not implemented yet."
             },
             "missing": []
           },
@@ -3200,11 +2800,7 @@
             "code": "SIGN_IN_REQUIRED",
             "message": {
               "et": "Logi selle funktsiooni kasutamiseks sisse.",
-              "en": "Sign in to use this feature.",
-              "ru": "Войдите, чтобы использовать эту функцию.",
-              "lv": "Piesakieties, lai izmantotu šo funkciju.",
-              "lt": "Prisijunkite, kad naudotumėte šią funkciją.",
-              "fi": "Kirjaudu sisään käyttääksesi tätä toimintoa."
+              "en": "Sign in to use this feature."
             },
             "missing": []
           }
@@ -3263,19 +2859,11 @@
   "capabilityNames": {
     "storage": {
       "et": "Piltide talletamine",
-      "en": "Image storage",
-      "ru": "Хранение изображений",
-      "lv": "Attēlu glabāšana",
-      "lt": "Vaizdų saugojimas",
-      "fi": "Kuvien tallennus"
+      "en": "Image storage"
     },
     "display": {
       "et": "Piltide jagamine ekraaniga",
-      "en": "Display image sharing",
-      "ru": "Общий доступ к изображениям для экрана",
-      "lv": "Attēlu koplietošana ekrānam",
-      "lt": "Vaizdų bendrinimas ekranui",
-      "fi": "Kuvien jakaminen näytölle"
+      "en": "Display image sharing"
     }
   },
   "exportExample": {

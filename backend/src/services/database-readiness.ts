@@ -1,14 +1,13 @@
 import { readdir, readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
-import { db, reopenSqliteConnection } from '../db/client.js';
+import { db, reopenSqliteConnection, disconnectedEngine } from '../db/client.js';
 import { config } from '../config.js';
 import { within } from '../lib/deadline.js';
 import { singleFlight } from './cache.js';
 import { logger } from '../logger.js';
 
 export const databaseReadiness = { reason: 'starting', checkedAt: null as string | null };
-let failures = 0,
-  generation = 0,
+let generation = 0,
   lastRecovery = -Infinity;
 let recovery: Promise<void> | undefined;
 export async function checkDatabaseReadiness() {
@@ -53,7 +52,6 @@ export async function checkDatabaseReadiness() {
         }),
         2500,
       );
-      failures = 0;
       databaseReadiness.reason = 'ok';
       return true;
     } catch (error) {
@@ -61,15 +59,15 @@ export async function checkDatabaseReadiness() {
         error instanceof Error && error.message === 'MIGRATIONS_PENDING'
           ? error.message
           : 'DATABASE_UNAVAILABLE';
-      if (databaseReadiness.reason === 'MIGRATIONS_PENDING') failures = 0;
-      else if (
-        ++failures >= 3 &&
+      if (
+        disconnectedEngine(error) &&
         config.DATABASE_URL.startsWith('file:') &&
         Date.now() - lastRecovery >= 30000
       ) {
         lastRecovery = Date.now();
-        failures = 0;
-        logger.warn('Reopening stalled SQLite connection after repeated failed readiness probes');
+        // A caller timeout does not cancel the underlying SQLite query. Disconnecting
+        // that busy client can corrupt Prisma's native/JS connection state.
+        logger.warn('Reopening SQLite client after a confirmed disconnected native engine');
         recovery = Promise.resolve()
           .then(() => reopenSqliteConnection())
           .then(() => {

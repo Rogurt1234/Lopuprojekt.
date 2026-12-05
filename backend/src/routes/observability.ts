@@ -58,7 +58,7 @@ adminStatusRouter.use(['/status', '/dead-letters'], (req, _res, next) => {
   if (req.role !== 'admin')
     throw new AppError(
       req.user ? 403 : 401,
-      req.user ? 'FORBIDDEN' : 'UNAUTHORIZED',
+      req.user ? 'FORBIDDEN' : 'AUTH_REQUIRED',
       'Administrator role required.',
     );
   next();

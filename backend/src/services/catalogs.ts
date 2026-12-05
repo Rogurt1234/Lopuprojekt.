@@ -1,4 +1,3 @@
-import { FEATURE_RUSSIAN, MARKET_PRESET_RUSSIAN } from '../lib/localization.js';
 import { db } from '../db/client.js';
 import { visibleArticleWhere, visibleEventWhere } from './admin/curation.js';
 import { panelSchema } from '../validation.js';
@@ -17,8 +16,8 @@ import { weatherDataSchema } from './weather.js';
 import { currencyDataSchema } from './currency.js';
 import { licensedMarketMode, approvedMarketSamples, marketSafeDigest } from './market-policy.js';
 const suggestionEntities = [
-  ...gazetteerCountries.flatMap((c) => [c.nameEn, c.nameEt, c.nameRu]),
-  ...gazetteerCities.flatMap((c) => [c.name, c.nameEt, c.nameRu]),
+  ...gazetteerCountries.flatMap((c) => [c.nameEn, c.nameEt]),
+  ...gazetteerCities.flatMap((c) => [c.name, c.nameEt]),
   ...INSTRUMENTS.map((i) => i.name),
   ...Object.values(CATEGORY_LABELS).flat(),
 ];
@@ -56,7 +55,7 @@ export const marketPresets = [
     name_en: 'Commodities',
     symbols: INSTRUMENTS.filter((i) => i.kind === 'commodity').map((i) => i.symbol),
   },
-].map((preset) => ({ ...preset, name_ru: MARKET_PRESET_RUSSIAN[preset.id]! }));
+].map((preset) => ({ ...preset }));
 const labels = [
   [
     'Uudised',
@@ -169,8 +168,6 @@ export async function featureCatalog(userId?: string, guest?: EnergySettings) {
       id,
       name_et: labels[i]![0]!,
       name_en: labels[i]![1]!,
-      name_ru: FEATURE_RUSSIAN[i]![0],
-      description_ru: FEATURE_RUSSIAN[i]![1],
       description_et: labels[i]![2]!,
       description_en: labels[i]![3]!,
       requirements:
@@ -201,11 +198,10 @@ export async function newsCatalog() {
     });
   const categories = NEWS_CATEGORIES.map((id) => [id, ...CATEGORY_LABELS[id]]);
   return {
-    categories: categories.map(([id, name_et, name_en, name_ru]) => ({
+    categories: categories.map(([id, name_et, name_en]) => ({
       id: id!,
       name_et: name_et!,
       name_en: name_en!,
-      name_ru: name_ru!,
     })),
     sources: sources.map((s) => ({
       id: s.id,
@@ -242,10 +238,6 @@ export async function energyCatalog() {
         id === 'imatra'
           ? 'Imatra Elekter on your network invoice. A minimum invoice may apply at low consumption.'
           : 'Find the operator and package on your network invoice.',
-      billHint_ru:
-        id === 'imatra'
-          ? 'Imatra Elekter в заголовке счёта. При малом потреблении может действовать минимальная сумма счёта.'
-          : 'Найдите оператора и пакет в счёте за сетевые услуги.',
       packages: t.networks.filter((n) => n.operator === id),
     })),
     components: t.components,

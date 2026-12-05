@@ -179,11 +179,7 @@
   },
   "capabilityName": {
     "et": "Veateadete saatmine",
-    "en": "Client error reporting",
-    "ru": "Сообщения об ошибках клиента",
-    "lv": "Klienta kļūdu ziņošana",
-    "lt": "Kliento klaidų pranešimai",
-    "fi": "Asiakasvirheiden raportointi"
+    "en": "Client error reporting"
   },
   "exportExample": {
     "schemaVersion": 22,

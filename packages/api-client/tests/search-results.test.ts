@@ -68,7 +68,7 @@ it('sends canonical article and unified-result pagination parameters independent
     params: {
       query: {
         q: 'a',
-        lang: 'fi',
+        lang: 'en',
         cursor: 'vv1.article.signature',
         pageSize: 1,
         resultCursor: 'sr1.results.signature',

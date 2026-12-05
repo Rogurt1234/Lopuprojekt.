@@ -46,8 +46,8 @@ async function jsonBody(response: Response) {
 export async function translateTexts(
   provider: ProviderName,
   texts: string[],
-  source: 'et' | 'en' | 'ru',
-  target: 'et' | 'ru',
+  source: 'et' | 'en',
+  target: 'et' | 'en',
   deadline: number,
   subject?: FeatureSubject,
 ) {

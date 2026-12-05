@@ -9,6 +9,8 @@ import { energySettingsSchema } from '../api/energy-types.js';
 import { tariffCatalog, energySettings, updateEnergy } from '../services/energy.js';
 import { monthlyEstimate } from '../services/monthly-estimate.js';
 import { requestEnergy } from '../services/request-energy.js';
+import { lockAccountAdministration } from '../db/administration-lock.js';
+import { requireCurrentAdmin } from '../services/admin/common.js';
 export const v5Router = Router({ caseSensitive: true });
 v5Router.get('/chokepoints', async (_req, res) => {
   res.json(await (await import('../services/maps/chokepoints.js')).chokepoints());
@@ -49,6 +51,8 @@ v5Router.post('/admin/tariffs/components', requireAdmin, async (req, res) => {
     throw new AppError(400, 'INVALID_UNIT', 'Invalid component unit.');
   await databaseWrite(() =>
     db.$transaction(async (tx) => {
+      await lockAccountAdministration(tx);
+      await requireCurrentAdmin(tx, req.user!.id);
       if (supersedePrevious)
         await tx.tariffComponent.updateMany({
           where: {
@@ -94,6 +98,8 @@ v5Router.post('/admin/tariffs/network', requireAdmin, async (req, res) => {
     throw new AppError(400, 'INVALID_TARIFF', 'Invalid tariff dates or timezone.');
   await databaseWrite(() =>
     db.$transaction(async (tx) => {
+      await lockAccountAdministration(tx);
+      await requireCurrentAdmin(tx, req.user!.id);
       if (supersedePrevious)
         await tx.networkTariff.updateMany({
           where: {

@@ -1,11 +1,13 @@
+import { authenticatedRequests } from './helpers/authenticated-requests.js';
 import { afterAll, beforeAll, expect, it } from 'vitest';
 import { mkdtemp, writeFile, rm } from 'node:fs/promises';
 import path from 'node:path';
-import request from 'supertest';
 import sharp from 'sharp';
 import { createApp } from '../src/app.js';
 import { config } from '../src/config.js';
 import { mediaPath } from '../src/services/device-media.js';
+
+const viewerRequest = authenticatedRequests();
 
 const app = createApp(),
   original = config.MEDIA_DIR,
@@ -28,7 +30,7 @@ afterAll(async () => {
   }
 });
 it('serves a real cached thumbnail from a hidden media directory', async () => {
-  const result = await request(app)
+  const result = await viewerRequest(app)
     .get(`/api/v1/media/${key}.webp`)
     .expect(200)
     .expect('Content-Type', /image\/webp/);
@@ -36,12 +38,12 @@ it('serves a real cached thumbnail from a hidden media directory', async () => {
   expect(result.headers['cache-control']).toContain('immutable');
 });
 it('supports byte ranges and returns an explicit unsatisfiable-range error', async () => {
-  const result = await request(app)
+  const result = await viewerRequest(app)
     .get(`/api/v1/media/${key}.webp`)
     .set('Range', 'bytes=0-3')
     .expect(206);
   expect(result.body.toString()).toBe('RIFF');
-  const invalid = await request(app)
+  const invalid = await viewerRequest(app)
     .get(`/api/v1/media/${key}.webp`)
     .set('Range', 'bytes=999999-')
     .expect(416);
@@ -50,11 +52,11 @@ it('supports byte ranges and returns an explicit unsatisfiable-range error', asy
 });
 it('keeps invalid and missing thumbnail keys as JSON 404 responses', async () => {
   for (const id of ['invalid', 'c'.repeat(64)]) {
-    const result = await request(app).get(`/api/v1/media/${id}.webp`).expect(404);
+    const result = await viewerRequest(app).get(`/api/v1/media/${id}.webp`).expect(404);
     expect(result.body.error.code).toBe('MEDIA_NOT_FOUND');
   }
 });
 it('keeps malformed URL encoding as a JSON 400 rather than an internal error', async () => {
-  const result = await request(app).get('/api/v1/media/%E0%A4%A.webp').expect(400);
+  const result = await viewerRequest(app).get('/api/v1/media/%E0%A4%A.webp').expect(400);
   expect(result.body.error.code).toBe('VALIDATION_ERROR');
 });

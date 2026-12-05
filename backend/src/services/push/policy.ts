@@ -20,7 +20,6 @@ export const defaultPushCategories = () =>
 export const pushNotice = {
   et: 'Luba valitud tõuketeated. Need võivad olla nähtavad lukustuskuval. Vaiksel ajal ootavad teated järjekorras.',
   en: 'Opt in to selected push notifications. They may appear on the lock screen. Quiet hours defer delivery.',
-  ru: 'Выберите категории push-уведомлений. Они могут появляться на экране блокировки. В тихие часы доставка откладывается.',
 };
 export function pushCategory(type: string): PushCategory {
   if (/forecast/i.test(type)) return 'forecast';

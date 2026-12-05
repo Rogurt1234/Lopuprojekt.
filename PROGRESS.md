@@ -2,6 +2,28 @@
 
 ## Active task: finalisation, Parts 1–3
 
+The bilingual/authentication increment removes GuestSession storage and all
+retired interface languages from serving schemas, copy, fixtures and the SDK.
+Estonian/English each have829 complete keys. Russian source rows are disabled
+without deleting raw geography/publisher aliases. New address-consent controls
+now have complete, sensitive settings metadata (16 sections/89 fields), fixing
+the settings/search503 found during regression. Ordinary authenticated test
+viewers replace old guest-success assumptions; explicit denial/privacy tests
+remain. Native map reads now authenticate instead of using the obsolete public
+shortcut. Unpaired tokens cannot read data catalogues/live streams. Tariff and
+device-release mutations recheck effective admin authority inside their writes.
+
+Combined focused regression:80 tests/nine files pass on SQLite; preceding
+language/account/address/reset checks passed28/five on each database. Full
+SQLite qualification is running. The first real audit failed early: startup
+load caused readiness timeouts to disconnect a busy Prisma SQLite client and
+leave it unusable. Recovery now requires a confirmed native disconnect; actual
+lock, pending-probe and injected-disconnect regressions pass. Independent reads
+confirm the real DB remains readable (5240 articles, zero users after audit
+cleanup). The real API was rebuilt/restarted for a fresh observation. These
+are partial qualification results: Part1 is not complete, and Parts2–3 remain
+pending. No frontend source or protected fixture bytes changed.
+
 Address/export increment qualified: 24 tests/four files pass on SQLite and the
 same24 on PostgreSQL. This includes consent opt-in/revocation, no persistent home
 coordinate/cache leakage, cached-real fallback, exact-vs-partial source matching,

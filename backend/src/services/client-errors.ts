@@ -102,7 +102,7 @@ async function attribution(tx: Prisma.TransactionClient, req: Request, input: Cl
     };
   }
   if (req.user) {
-    if (!req.sessionId) throw new AppError(401, 'UNAUTHORIZED', 'Please sign in.');
+    if (!req.sessionId) throw new AppError(401, 'AUTH_REQUIRED', 'Please sign in.');
     const session = await tx.session.findFirst({
       where: {
         id: req.sessionId,
@@ -112,7 +112,7 @@ async function attribution(tx: Prisma.TransactionClient, req: Request, input: Cl
       },
       select: { id: true },
     });
-    if (!session) throw new AppError(401, 'UNAUTHORIZED', 'Please sign in.');
+    if (!session) throw new AppError(401, 'AUTH_REQUIRED', 'Please sign in.');
     const device = input.deviceId
       ? await tx.device.findFirst({
           where: { id: input.deviceId, ownerId: req.user.id },

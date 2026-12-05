@@ -2,13 +2,11 @@
   "catalogue": {
     "label": {
       "et": "Ametlik allikas",
-      "en": "Official source",
-      "ru": "Официальный источник"
+      "en": "Official source"
     },
     "notice": {
       "et": "Märgis tähistab teabe avaldanud ametiasutust. See ei ole tõe-, usaldus- ega ohuhinnang; uudistevoog ei ole hädaolukorra teavitusteenus.",
-      "en": "The label identifies the publishing public authority. It is not a truth, trust or severity rating; a news feed is not an emergency alert service.",
-      "ru": "Метка указывает на государственное учреждение, опубликовавшее материал. Это не оценка достоверности, доверия или опасности; новостная лента не является службой экстренных оповещений."
+      "en": "The label identifies the publishing public authority. It is not a truth, trust or severity rating; a news feed is not an emergency alert service."
     },
     "sources": [
       {
@@ -16,8 +14,7 @@
         "sourceId": null,
         "name": {
           "et": "Politsei- ja Piirivalveamet",
-          "en": "Police and Border Guard",
-          "ru": "Департамент полиции и погранохраны"
+          "en": "Police and Border Guard"
         },
         "websiteUrl": "https://www.politsei.ee/et/uudised",
         "feedUrl": null,
@@ -26,8 +23,7 @@
         "reason": "RSS_NOT_VERIFIED",
         "reasonText": {
           "et": "Selle asutuse toimivat RSS-voogu ei ole kinnitatud.",
-          "en": "A working RSS feed for this authority has not been verified.",
-          "ru": "Рабочая RSS-лента этого учреждения не подтверждена."
+          "en": "A working RSS feed for this authority has not been verified."
         },
         "attribution": "Politsei- ja Piirivalveamet — https://www.politsei.ee/et/uudised",
         "license": {
@@ -49,8 +45,7 @@
         "sourceId": null,
         "name": {
           "et": "Päästeamet",
-          "en": "Rescue Board",
-          "ru": "Спасательный департамент"
+          "en": "Rescue Board"
         },
         "websiteUrl": "https://www.rescue.ee/et/uudised",
         "feedUrl": null,
@@ -59,8 +54,7 @@
         "reason": "RSS_NOT_VERIFIED",
         "reasonText": {
           "et": "Selle asutuse toimivat RSS-voogu ei ole kinnitatud.",
-          "en": "A working RSS feed for this authority has not been verified.",
-          "ru": "Рабочая RSS-лента этого учреждения не подтверждена."
+          "en": "A working RSS feed for this authority has not been verified."
         },
         "attribution": "Päästeamet — https://www.rescue.ee/et/uudised",
         "license": {
@@ -82,8 +76,7 @@
         "sourceId": "official-government",
         "name": {
           "et": "Eesti Vabariigi Valitsus",
-          "en": "Government of Estonia",
-          "ru": "Правительство Эстонии"
+          "en": "Government of Estonia"
         },
         "websiteUrl": "https://www.valitsus.ee/",
         "feedUrl": "https://www.valitsus.ee/rss-feeds/rss.xml",
@@ -115,8 +108,7 @@
         "sourceId": "official-health",
         "name": {
           "et": "Terviseamet",
-          "en": "Health Board",
-          "ru": "Департамент здоровья"
+          "en": "Health Board"
         },
         "websiteUrl": "https://www.terviseamet.ee/",
         "feedUrl": "https://www.terviseamet.ee/rss-feeds/rss.xml",
@@ -150,13 +142,11 @@
   "stale": {
     "label": {
       "et": "Ametlik allikas",
-      "en": "Official source",
-      "ru": "Официальный источник"
+      "en": "Official source"
     },
     "notice": {
       "et": "Märgis tähistab teabe avaldanud ametiasutust. See ei ole tõe-, usaldus- ega ohuhinnang; uudistevoog ei ole hädaolukorra teavitusteenus.",
-      "en": "The label identifies the publishing public authority. It is not a truth, trust or severity rating; a news feed is not an emergency alert service.",
-      "ru": "Метка указывает на государственное учреждение, опубликовавшее материал. Это не оценка достоверности, доверия или опасности; новостная лента не является службой экстренных оповещений."
+      "en": "The label identifies the publishing public authority. It is not a truth, trust or severity rating; a news feed is not an emergency alert service."
     },
     "sources": [
       {
@@ -164,8 +154,7 @@
         "sourceId": null,
         "name": {
           "et": "Politsei- ja Piirivalveamet",
-          "en": "Police and Border Guard",
-          "ru": "Департамент полиции и погранохраны"
+          "en": "Police and Border Guard"
         },
         "websiteUrl": "https://www.politsei.ee/et/uudised",
         "feedUrl": null,
@@ -174,8 +163,7 @@
         "reason": "RSS_NOT_VERIFIED",
         "reasonText": {
           "et": "Selle asutuse toimivat RSS-voogu ei ole kinnitatud.",
-          "en": "A working RSS feed for this authority has not been verified.",
-          "ru": "Рабочая RSS-лента этого учреждения не подтверждена."
+          "en": "A working RSS feed for this authority has not been verified."
         },
         "attribution": "Politsei- ja Piirivalveamet — https://www.politsei.ee/et/uudised",
         "license": {
@@ -197,8 +185,7 @@
         "sourceId": null,
         "name": {
           "et": "Päästeamet",
-          "en": "Rescue Board",
-          "ru": "Спасательный департамент"
+          "en": "Rescue Board"
         },
         "websiteUrl": "https://www.rescue.ee/et/uudised",
         "feedUrl": null,
@@ -207,8 +194,7 @@
         "reason": "RSS_NOT_VERIFIED",
         "reasonText": {
           "et": "Selle asutuse toimivat RSS-voogu ei ole kinnitatud.",
-          "en": "A working RSS feed for this authority has not been verified.",
-          "ru": "Рабочая RSS-лента этого учреждения не подтверждена."
+          "en": "A working RSS feed for this authority has not been verified."
         },
         "attribution": "Päästeamet — https://www.rescue.ee/et/uudised",
         "license": {
@@ -230,8 +216,7 @@
         "sourceId": "official-government",
         "name": {
           "et": "Eesti Vabariigi Valitsus",
-          "en": "Government of Estonia",
-          "ru": "Правительство Эстонии"
+          "en": "Government of Estonia"
         },
         "websiteUrl": "https://www.valitsus.ee/",
         "feedUrl": "https://www.valitsus.ee/rss-feeds/rss.xml",
@@ -263,8 +248,7 @@
         "sourceId": "official-health",
         "name": {
           "et": "Terviseamet",
-          "en": "Health Board",
-          "ru": "Департамент здоровья"
+          "en": "Health Board"
         },
         "websiteUrl": "https://www.terviseamet.ee/",
         "feedUrl": "https://www.terviseamet.ee/rss-feeds/rss.xml",
@@ -298,13 +282,11 @@
   "paused": {
     "label": {
       "et": "Ametlik allikas",
-      "en": "Official source",
-      "ru": "Официальный источник"
+      "en": "Official source"
     },
     "notice": {
       "et": "Märgis tähistab teabe avaldanud ametiasutust. See ei ole tõe-, usaldus- ega ohuhinnang; uudistevoog ei ole hädaolukorra teavitusteenus.",
-      "en": "The label identifies the publishing public authority. It is not a truth, trust or severity rating; a news feed is not an emergency alert service.",
-      "ru": "Метка указывает на государственное учреждение, опубликовавшее материал. Это не оценка достоверности, доверия или опасности; новостная лента не является службой экстренных оповещений."
+      "en": "The label identifies the publishing public authority. It is not a truth, trust or severity rating; a news feed is not an emergency alert service."
     },
     "sources": [
       {
@@ -312,8 +294,7 @@
         "sourceId": null,
         "name": {
           "et": "Politsei- ja Piirivalveamet",
-          "en": "Police and Border Guard",
-          "ru": "Департамент полиции и погранохраны"
+          "en": "Police and Border Guard"
         },
         "websiteUrl": "https://www.politsei.ee/et/uudised",
         "feedUrl": null,
@@ -322,8 +303,7 @@
         "reason": "RSS_NOT_VERIFIED",
         "reasonText": {
           "et": "Selle asutuse toimivat RSS-voogu ei ole kinnitatud.",
-          "en": "A working RSS feed for this authority has not been verified.",
-          "ru": "Рабочая RSS-лента этого учреждения не подтверждена."
+          "en": "A working RSS feed for this authority has not been verified."
         },
         "attribution": "Politsei- ja Piirivalveamet — https://www.politsei.ee/et/uudised",
         "license": {
@@ -345,8 +325,7 @@
         "sourceId": null,
         "name": {
           "et": "Päästeamet",
-          "en": "Rescue Board",
-          "ru": "Спасательный департамент"
+          "en": "Rescue Board"
         },
         "websiteUrl": "https://www.rescue.ee/et/uudised",
         "feedUrl": null,
@@ -355,8 +334,7 @@
         "reason": "RSS_NOT_VERIFIED",
         "reasonText": {
           "et": "Selle asutuse toimivat RSS-voogu ei ole kinnitatud.",
-          "en": "A working RSS feed for this authority has not been verified.",
-          "ru": "Рабочая RSS-лента этого учреждения не подтверждена."
+          "en": "A working RSS feed for this authority has not been verified."
         },
         "attribution": "Päästeamet — https://www.rescue.ee/et/uudised",
         "license": {
@@ -378,8 +356,7 @@
         "sourceId": "official-government",
         "name": {
           "et": "Eesti Vabariigi Valitsus",
-          "en": "Government of Estonia",
-          "ru": "Правительство Эстонии"
+          "en": "Government of Estonia"
         },
         "websiteUrl": "https://www.valitsus.ee/",
         "feedUrl": "https://www.valitsus.ee/rss-feeds/rss.xml",
@@ -388,8 +365,7 @@
         "reason": "FEATURE_DISABLED",
         "reasonText": {
           "et": "Selle voo värskendamine on peatatud.",
-          "en": "Fetching this feed is paused.",
-          "ru": "Обновление этой ленты приостановлено."
+          "en": "Fetching this feed is paused."
         },
         "attribution": "Eesti Vabariigi Valitsus — https://www.valitsus.ee/",
         "license": {
@@ -415,8 +391,7 @@
         "sourceId": "official-health",
         "name": {
           "et": "Terviseamet",
-          "en": "Health Board",
-          "ru": "Департамент здоровья"
+          "en": "Health Board"
         },
         "websiteUrl": "https://www.terviseamet.ee/",
         "feedUrl": "https://www.terviseamet.ee/rss-feeds/rss.xml",
@@ -425,8 +400,7 @@
         "reason": "FEATURE_DISABLED",
         "reasonText": {
           "et": "Selle voo värskendamine on peatatud.",
-          "en": "Fetching this feed is paused.",
-          "ru": "Обновление этой ленты приостановлено."
+          "en": "Fetching this feed is paused."
         },
         "attribution": "Terviseamet — https://www.terviseamet.ee/",
         "license": {

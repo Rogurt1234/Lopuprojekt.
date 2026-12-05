@@ -26,7 +26,6 @@ export const presetSchema = o({
   id: s,
   name_et: s,
   name_en: s,
-  name_ru: s,
   bbox: bboxSchema,
   zoom: z.number(),
 });
@@ -34,8 +33,8 @@ export const v6Endpoints: Endpoint[] = [
   {
     method: 'get',
     path: '/catalog/i18n',
-    query: o({ language: z.enum(['et', 'en', 'ru']).optional() }),
-    response: o({ language: z.enum(['et', 'en', 'ru']), messages: z.record(s, s), ...meta }),
+    query: o({ language: z.enum(['et', 'en']).optional() }),
+    response: o({ language: z.enum(['et', 'en']), messages: z.record(s, s), ...meta }),
   },
   {
     method: 'post',
@@ -105,8 +104,6 @@ export const v6Endpoints: Endpoint[] = [
           id: panelSchema,
           name_et: s,
           name_en: s,
-          name_ru: s,
-          description_ru: s,
           description_et: s,
           description_en: s,
           requirements: z.array(s),
@@ -120,13 +117,13 @@ export const v6Endpoints: Endpoint[] = [
     method: 'get',
     path: '/catalog/news',
     response: o({
-      categories: z.array(o({ id: s, name_et: s, name_en: s, name_ru: s })),
+      categories: z.array(o({ id: s, name_et: s, name_en: s })),
       sources: z.array(
         o({
           id: s,
           name: s,
           region: z.enum(['ee', 'world']),
-          language: z.enum(['et', 'en', 'ru']),
+          language: s.regex(/^[a-z]{2,3}$/),
           initials: s,
           logoUrl: s.nullable(),
           articlesPerDay: z.number(),
@@ -140,7 +137,7 @@ export const v6Endpoints: Endpoint[] = [
     method: 'get',
     path: '/catalog/markets/presets',
     response: o({
-      presets: z.array(o({ id: s, name_et: s, name_en: s, name_ru: s, symbols: z.array(s) })),
+      presets: z.array(o({ id: s, name_et: s, name_en: s, symbols: z.array(s) })),
       ...meta,
     }),
   },
@@ -154,7 +151,6 @@ export const v6Endpoints: Endpoint[] = [
           name: s,
           billHint_et: s,
           billHint_en: s,
-          billHint_ru: s,
           packages: z.array(networkSchema),
         }),
       ),
@@ -173,7 +169,7 @@ export const v6Endpoints: Endpoint[] = [
     query: o({
       lat: z.coerce.number().min(-90).max(90),
       lon: z.coerce.number().min(-180).max(180),
-      language: z.enum(['et', 'en', 'ru']).optional(),
+      language: z.enum(['et', 'en']).optional(),
     }),
     response: o({ city: citySchema, timezone: s, distanceKm: z.number(), ...meta }),
   },

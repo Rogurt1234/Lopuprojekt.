@@ -7,7 +7,6 @@ import { loadFixtures } from '../src/mocks/fixtures.js';
 import { createApp } from '../src/app.js';
 import { defaultEnergy, finalSlotSchema, energySettingsSchema } from '../src/api/energy-types.js';
 import { calculateFinal, tariffCatalog } from '../src/services/energy.js';
-import { tokenHash } from '../src/services/account-security.js';
 import { deviceFeed } from '../src/services/device-feed.js';
 import { defaultDisplaySettings } from '../src/api/device-types.js';
 import { updatePreferences } from '../src/services/preferences.js';
@@ -15,11 +14,11 @@ import { checkPriceAlerts } from '../src/services/electricity-tools.js';
 import { z } from 'zod';
 import fixture from '../src/mocks/data/v10-fixes.json' with { type: 'json' };
 const app = createApp(),
-  guest = request.agent(app).set('Origin', 'http://localhost:5173'),
+  second = request.agent(app).set('Origin', 'http://localhost:5173'),
   owner = request.agent(app).set('Origin', 'http://localhost:5173'),
   mode = config.MOCK_MODE;
 let userId = '',
-  guestToken = '';
+  secondId = '';
 const settings = {
   ...defaultEnergy,
   contract: 'fixed' as const,
@@ -50,15 +49,24 @@ beforeAll(async () => {
       })
       .expect(201)
   ).body.user.id as string;
-  guestToken = (await guest.get('/api/v1/onboarding').expect(200)).body.guestSessionId as string;
-  await guest
+  secondId = (
+    await second
+      .post('/api/v1/auth/register')
+      .send({
+        email: 'v37-second-pricing@hommik.test',
+        displayName: 'Second pricing account',
+        password: 'Aurora-Pine-7294!',
+      })
+      .expect(201)
+  ).body.user.id as string;
+  await second
     .put('/api/v1/onboarding/steps/energy')
     .send({ data: { ...settings, paysForElectricity: true } })
     .expect(200);
 }, 60000);
 afterAll(async () => {
   if (userId) await db.user.delete({ where: { id: userId } });
-  if (guestToken) await db.guestSession.deleteMany({ where: { id: tokenHash(guestToken) } });
+  if (secondId) await db.user.deleteMany({ where: { id: secondId } });
   config.MOCK_MODE = mode;
   vi.unstubAllGlobals();
   await db.$disconnect();
@@ -80,23 +88,23 @@ it('keeps the explicit v10 fixture consistent with the shared verified tariff ca
   for (const key of Object.keys(result.breakdown) as (keyof typeof result.breakdown)[])
     expect(result.breakdown[key]).toBeCloseTo(fixture.slot.breakdown[key], 10);
 });
-it('uses saved guest energy settings consistently in public slots, windows, preview and catalog samples', async () => {
+it('uses saved account energy settings consistently in authenticated slots, windows, preview and catalog samples', async () => {
   const prices = electricity.parse(
-    (await guest.get('/api/v1/electricity?day=today').expect(200)).body,
+    (await second.get('/api/v1/electricity?day=today').expect(200)).body,
   );
   expect(prices.energySettings).toMatchObject({ contract: 'fixed', sellerMarginCentsKwh: 2 });
   const preview = (
-    await guest.post('/api/v1/onboarding/preview').send({ preferences: {} }).expect(200)
+    await second.post('/api/v1/onboarding/preview').send({ preferences: {} }).expect(200)
   ).body.electricity as unknown;
   expect(finalSlotSchema.parse(preview)).toEqual(prices.current);
-  const features = (await guest.get('/api/v1/catalog/features').expect(200)).body.features as {
+  const features = (await second.get('/api/v1/catalog/features').expect(200)).body.features as {
     id: string;
     sample: unknown;
   }[];
   expect(finalSlotSchema.parse(features.find((f) => f.id === 'electricity')!.sample)).toEqual(
     prices.current,
   );
-  const w = (await guest.get('/api/v1/electricity/window?hours=1').expect(200)).body as {
+  const w = (await second.get('/api/v1/electricity/window?hours=1').expect(200)).body as {
     from: string;
     to: string;
     avgFinalCentsKwh: number;
@@ -113,20 +121,21 @@ it('uses saved guest energy settings consistently in public slots, windows, prev
     w.avgFinalCentsKwh,
     10,
   );
-  await guest.get('/api/v1/electricity/monthly-estimate').expect(200);
+  await second.get('/api/v1/electricity/monthly-estimate').expect(200);
 });
-it('applies guest settings to forecasts and both cost scenarios for a fixed contract', async () => {
+it('applies account settings to forecasts and both cost scenarios for a fixed contract', async () => {
   const official = electricity.parse(
-    (await guest.get('/api/v1/electricity?day=tomorrow').expect(200)).body,
+    (await second.get('/api/v1/electricity?day=tomorrow').expect(200)).body,
   );
-  const f = (await guest.get('/api/v1/electricity/forecast?days=7').expect(200)).body as {
+  const f = (await second.get('/api/v1/electricity/forecast?days=7').expect(200)).body as {
     slots: { from: string; finalCentsKwhP50: number }[];
   };
   const first = f.slots[0]!,
     same = official.prices.find((p) => p.from === first.from)!;
   expect(first.finalCentsKwhP50).toBeCloseTo(same.finalCentsKwh, 10);
-  const best = (await guest.get('/api/v1/electricity/forecast/best-days?hours=3&kwh=6').expect(200))
-    .body as { windows: { costEurP10: number; costEurP50: number; costEurP90: number }[] };
+  const best = (
+    await second.get('/api/v1/electricity/forecast/best-days?hours=3&kwh=6').expect(200)
+  ).body as { windows: { costEurP10: number; costEurP50: number; costEurP90: number }[] };
   expect(best.windows).toHaveLength(7);
   for (const w of best.windows) {
     expect(w.costEurP10).toBeCloseTo(w.costEurP50, 10);
@@ -140,7 +149,7 @@ it('prioritizes account settings and uses the same slot values in owner device s
     (
       await owner
         .get('/api/v1/electricity?day=today')
-        .set('Cookie', 'hommik_guest=' + guestToken)
+        .set('Cookie', 'hommik_guest=' + 'f'.repeat(64))
         .expect(200)
     ).body,
   );
@@ -176,28 +185,13 @@ it('prioritizes account settings and uses the same slot values in owner device s
   );
   await db.device.delete({ where: { id: device.id } });
 });
-it('ignores forged, expired and consumed guest sessions without creating a replacement', async () => {
-  const before = await db.guestSession.count();
-  const fallback = async (cookie: string) =>
-    electricity.parse(
-      (await request(app).get('/api/v1/electricity').set('Cookie', cookie).expect(200)).body,
-    );
-  expect((await fallback('hommik_guest=' + 'f'.repeat(64))).energySettings).toMatchObject(
-    defaultEnergy,
-  );
-  await db.guestSession.update({
-    where: { id: tokenHash(guestToken) },
-    data: { expiresAt: new Date(0) },
-  });
-  expect((await fallback('hommik_guest=' + guestToken)).energySettings).toMatchObject(
-    defaultEnergy,
-  );
-  await db.guestSession.update({
-    where: { id: tokenHash(guestToken) },
-    data: { expiresAt: new Date(Date.now() + 86400000), consumedAt: new Date() },
-  });
-  expect((await fallback('hommik_guest=' + guestToken)).energySettings).toMatchObject(
-    defaultEnergy,
-  );
-  expect(await db.guestSession.count()).toBe(before);
+it('rejects legacy guest cookies instead of returning default personal data', async () => {
+  for (const token of ['forged', 'f'.repeat(64)]) {
+    const response = await request(app)
+      .get('/api/v1/electricity')
+      .set('Cookie', 'hommik_guest=' + token)
+      .expect(401);
+    expect(response.body.error.code).toBe('AUTH_REQUIRED');
+    expect(response.headers['set-cookie']).toBeUndefined();
+  }
 });

@@ -1,3 +1,4 @@
+import { authenticatedRequests } from './helpers/authenticated-requests.js';
 import express from 'express';
 import request from 'supertest';
 import { describe, expect, it } from 'vitest';
@@ -19,6 +20,8 @@ import energy from '../src/mocks/data/v5.json' with { type: 'json' };
 import { errorHandler } from '../src/lib/errors.js';
 import { createApp } from '../src/app.js';
 import { lifecycle } from '../src/services/readiness.js';
+const viewerRequest = authenticatedRequests();
+
 const examples: Record<string, unknown> = canonicalExamples;
 const endpoint = (path: string) =>
   endpoints.find((item) => item.method === 'get' && item.path === path)!;
@@ -171,10 +174,10 @@ it('validates original refinements before conversion and preserves legacy respon
   app.use(createContractMiddleware([item]));
   app.get('/electricity', (_req, res) => res.json(apiExamples.responses['GET /electricity']));
   app.use(errorHandler);
-  const legacy = await request(app).get('/electricity').set('Accept', '*/*');
+  const legacy = await viewerRequest(app).get('/electricity').set('Accept', '*/*');
   expect(legacy.status).toBe(200);
   expect(legacy.body).toEqual(apiExamples.responses['GET /electricity']);
-  const canonical = await request(app).get('/electricity').set('Accept', CANONICAL_JSON);
+  const canonical = await viewerRequest(app).get('/electricity').set('Accept', CANONICAL_JSON);
   expect(canonical.status).toBe(200);
   expect(canonical.headers['content-type']).toContain(CANONICAL_JSON);
   expect(canonical.headers.vary).toContain('Accept');
@@ -190,7 +193,7 @@ it('keeps original response validation effective on canonical calls', async () =
     app = express();
   app.use(createContractMiddleware([item]));
   app.get('/example', (_req, res) => res.json({ amountEur: -1 }));
-  const result = await request(app).get('/example').set('Accept', CANONICAL_JSON);
+  const result = await viewerRequest(app).get('/example').set('Accept', CANONICAL_JSON);
   expect(result.status).toBe(500);
   expect(result.body.error.code).toBe('RESPONSE_SCHEMA_ERROR');
 });
@@ -205,8 +208,8 @@ it('uses safe validation details only on explicit canonical requests', async () 
   app.use(createContractMiddleware([item]));
   app.get('/example', (_req, res) => res.json({}));
   app.use(errorHandler);
-  const legacy = await request(app).get('/example?days=99');
-  const canonical = await request(app).get('/example?days=99').set('Accept', CANONICAL_JSON);
+  const legacy = await viewerRequest(app).get('/example?days=99');
+  const canonical = await viewerRequest(app).get('/example?days=99').set('Accept', CANONICAL_JSON);
   expect(legacy.body.error).not.toHaveProperty('details');
   expect(canonical.body.error.details).toEqual([{ path: 'days', code: 'too_big' }]);
   expect(canonical.body.error.details[0]).not.toHaveProperty('input');

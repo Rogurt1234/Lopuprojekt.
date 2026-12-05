@@ -1,3 +1,4 @@
+import { authenticatedRequests } from './helpers/authenticated-requests.js';
 import { beforeAll, afterAll, it, expect, vi } from 'vitest';
 import request from 'supertest';
 import { db } from '../src/db/client.js';
@@ -15,6 +16,8 @@ import {
 } from '../src/api/forecast-types.js';
 import { assertDatabaseMode } from '../src/services/runtime.js';
 import { getElectricityForecast } from '../src/services/forecast/read.js';
+const viewerRequest = authenticatedRequests();
+
 const app = createApp(),
   owner = request.agent(app).set('Origin', 'http://localhost:5173'),
   other = request.agent(app).set('Origin', 'http://localhost:5173'),
@@ -107,7 +110,7 @@ it('returns a full week with official tomorrow replacing the model and personali
 });
 it('publishes accuracy only in explicit mock mode and identifies the fixture', async () => {
   const data = forecastAccuracySchema.parse(
-    (await request(app).get('/api/v1/electricity/forecast/accuracy').expect(200)).body,
+    (await viewerRequest(app).get('/api/v1/electricity/forecast/accuracy').expect(200)).body,
   );
   expect(data.metrics).toHaveLength(7);
   expect(data.warnings).toContain('MOCK_FIXTURE_NOT_BACKTEST_EVIDENCE');
@@ -140,19 +143,15 @@ it('uses a received official interval even before the conservative historical pu
     await db.forecastObservation.delete({ where: { id } });
   }
 });
-it.each(['et', 'en', 'ru'])(
-  'builds a complete numeric template summary in %s',
-  async (language) => {
-    const data = forecastSummarySchema.parse(
-      (await owner.get('/api/v1/electricity/forecast/summary?language=' + language).expect(200))
-        .body,
-    );
-    expect(data.days).toHaveLength(7);
-    expect(data.language).toBe(language);
-    expect(data.days.every((day) => day.text.length > 20)).toBe(true);
-    if (language === 'ru') expect(data.days.some((day) => day.text.includes('прогноз'))).toBe(true);
-  },
-);
+it.each(['et', 'en'])('builds a complete numeric template summary in %s', async (language) => {
+  const data = forecastSummarySchema.parse(
+    (await owner.get('/api/v1/electricity/forecast/summary?language=' + language).expect(200)).body,
+  );
+  expect(data.days).toHaveLength(7);
+  expect(data.language).toBe(language);
+  expect(data.days.every((day) => day.text.length > 20)).toBe(true);
+  if (language === 'ru') expect(data.days.some((day) => day.text.includes('прогноз'))).toBe(true);
+});
 it('selects quarter-hour task durations and preserves scenario cost ordering', async () => {
   const data = forecastBestDaysSchema.parse(
     (await owner.get('/api/v1/electricity/forecast/best-days?hours=0.25&kwh=2').expect(200)).body,
@@ -203,7 +202,7 @@ it('rejects invalid horizons, duration increments, languages and unknown query k
     '/electricity/forecast/best-days?hours=1.1',
     '/electricity/forecast/best-days?kwh=-1',
   ])
-    await request(app)
+    await viewerRequest(app)
       .get('/api/v1' + path)
       .expect(400);
 });
@@ -220,7 +219,7 @@ it('does not fall back to forecast fixtures in real mode and refuses a fixture d
     expect(data.slots.every((slot) => slot.source === 'official')).toBe(true);
     expect(data.warnings).toContain('NO_EVALUATED_FORECAST_AVAILABLE');
     const accuracy = forecastAccuracySchema.parse(
-      (await request(app).get('/api/v1/electricity/forecast/accuracy').expect(200)).body,
+      (await viewerRequest(app).get('/api/v1/electricity/forecast/accuracy').expect(200)).body,
     );
     expect(accuracy.available).toBe(false);
     expect(accuracy.metrics.every((metric) => metric.mae === null)).toBe(true);

@@ -176,7 +176,7 @@ async function candidates(rule: AlertRule): Promise<RuleCandidate[]> {
       {
         key: 'electricity',
         title: message('alert.electricity', language),
-        body: `${value.toFixed(2)} ${language === 'ru' ? 'евроцента/кВт·ч (с НДС)' : language === 'et' ? 's/kWh (käibemaksuga)' : 'EUR cents/kWh (VAT included)'}`,
+        body: `${value.toFixed(2)} ${language === 'et' ? 's/kWh (käibemaksuga)' : 'EUR cents/kWh (VAT included)'}`,
         severity: 100,
         matched: priceMatches(value, params.threshold, params.direction),
         data: { finalCentsKwh: value, from: power.current.from, to: power.current.to },

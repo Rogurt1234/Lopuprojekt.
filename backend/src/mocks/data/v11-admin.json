@@ -125,8 +125,7 @@
     "id": "fixture-broadcast",
     "text": {
       "et": "Hooldus algab kell 22.00.",
-      "en": "Maintenance starts at 22:00.",
-      "ru": "Технические работы начнутся в 22:00."
+      "en": "Maintenance starts at 22:00."
     },
     "targetKind": "selected",
     "recipientCount": 1,
@@ -386,8 +385,7 @@
           "name": "currency",
           "title": {
             "et": "Valuutakursid",
-            "en": "Currency rates",
-            "ru": "Курсы валют"
+            "en": "Currency rates"
           },
           "schedule": "0 */6 * * *",
           "timeZone": "Europe/Tallinn",
@@ -463,7 +461,6 @@
           "key": "integration.forecast",
           "name_et": "Elektrihinna prognoos",
           "name_en": "Electricity forecast",
-          "name_ru": "Прогноз цены электроэнергии",
           "prerequisites": ["FORECAST_ENABLED", "FORECAST_SERVICE_URL"]
         }
       ],
@@ -527,8 +524,7 @@
         "id": "fixture-broadcast",
         "text": {
           "et": "Hooldus algab kell 22.00.",
-          "en": "Maintenance starts at 22:00.",
-          "ru": "Технические работы начнутся в 22:00."
+          "en": "Maintenance starts at 22:00."
         },
         "targetKind": "selected",
         "recipientCount": 1,
@@ -545,8 +541,7 @@
           "id": "fixture-broadcast",
           "text": {
             "et": "Hooldus algab kell 22.00.",
-            "en": "Maintenance starts at 22:00.",
-            "ru": "Технические работы начнутся в 22:00."
+            "en": "Maintenance starts at 22:00."
           },
           "targetKind": "selected",
           "recipientCount": 1,
@@ -566,8 +561,7 @@
           "id": "fixture-broadcast",
           "text": {
             "et": "Hooldus algab kell 22.00.",
-            "en": "Maintenance starts at 22:00.",
-            "ru": "Технические работы начнутся в 22:00."
+            "en": "Maintenance starts at 22:00."
           },
           "createdAt": "2026-12-04T00:00:00.000Z",
           "expiresAt": "2026-12-04T00:15:00.000Z"
@@ -773,8 +767,7 @@
         "id": "fixture-broadcast",
         "text": {
           "et": "Hooldus algab kell 22.00.",
-          "en": "Maintenance starts at 22:00.",
-          "ru": "Технические работы начнутся в 22:00."
+          "en": "Maintenance starts at 22:00."
         },
         "createdAt": "2026-12-04T00:00:00.000Z",
         "expiresAt": "2026-12-04T00:15:00.000Z"

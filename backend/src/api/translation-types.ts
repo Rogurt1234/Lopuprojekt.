@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { strict as o, timestamp as t } from './v4-types.js';
-import { resourceId, text3Schema, adminMeta } from './admin-types.js';
-export const translationLanguage = z.enum(['et', 'ru']);
+import { resourceId, bilingualTextSchema, adminMeta } from './admin-types.js';
+export const translationLanguage = z.enum(['et', 'en']);
 export const translationReason = z
   .enum([
     'FEATURE_DISABLED',
@@ -33,11 +33,11 @@ export const translationItem = o({
   reason: translationReason,
   ...adminMeta,
 });
-export const translationSingle = translationItem.extend({ notice: text3Schema });
+export const translationSingle = translationItem.extend({ notice: bilingualTextSchema });
 export const translationBatch = o({
   items: z.array(translationItem),
   notFound: z.array(resourceId),
-  notice: text3Schema,
+  notice: bilingualTextSchema,
   ...adminMeta,
 });
 export const translationInput = o({

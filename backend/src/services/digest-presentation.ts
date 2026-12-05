@@ -17,11 +17,11 @@ export async function filterDigestStories(content: DigestContent, userId: string
 export function digestText(content: DigestContent, date: string, timezone: string) {
   const lang = content.language,
     number = (value: number) =>
-      new Intl.NumberFormat({ et: 'et-EE', en: 'en-GB', ru: 'ru-RU' }[lang], {
+      new Intl.NumberFormat({ et: 'et-EE', en: 'en-GB' }[lang], {
         maximumFractionDigits: 2,
       }).format(value);
   const clock = (value: string) =>
-    new Intl.DateTimeFormat({ et: 'et-EE', en: 'en-GB', ru: 'ru-RU' }[lang], {
+    new Intl.DateTimeFormat({ et: 'et-EE', en: 'en-GB' }[lang], {
       timeZone: timezone,
       hour: '2-digit',
       minute: '2-digit',
@@ -41,13 +41,6 @@ export function digestText(content: DigestContent, date: string, timezone: strin
       electricity: 'Cheapest electricity window',
       portfolio: 'Portfolio daily change',
       calendar: 'Calendar',
-    },
-    ru: {
-      news: 'Новости',
-      weather: 'Погода',
-      electricity: 'Самое дешёвое время для электричества',
-      portfolio: 'Изменение портфеля за день',
-      calendar: 'Календарь',
     },
   }[lang];
   const lines = [`Hommik · ${date}`];

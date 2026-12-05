@@ -28,7 +28,7 @@ forecastRouter.get('/electricity/forecast/accuracy', async (_req, res) =>
 );
 forecastRouter.get('/electricity/forecast/summary', async (req, res) => {
   const language = z
-    .enum(['et', 'en', 'ru'])
+    .enum(['et', 'en'])
     .parse(req.query.language ?? (await getPreferences(req.user?.id)).language);
   res.json(
     await forecastSummary(

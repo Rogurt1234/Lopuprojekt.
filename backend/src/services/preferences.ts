@@ -141,11 +141,7 @@ export async function normalizePreferences(
   if (!city) throw new AppError(400, 'INVALID_CITY', 'Choose a supported city.');
   if (patch.city) {
     const c = preferencesSchema.shape.city.parse(patch.city);
-    if (
-      ![city.name, localizedCity(city, 'ru').name].includes(c.name) ||
-      c.lat !== city.lat ||
-      c.lon !== city.lon
-    )
+    if (c.name !== city.name || c.lat !== city.lat || c.lon !== city.lon)
       throw new AppError(400, 'INVALID_CITY', 'Choose a canonical city.');
   }
   if (!merged.location.useGeolocation) {

@@ -73,7 +73,7 @@ export async function imageActor(
       device: { id: deviceId, generation: req.device.generation },
     };
   }
-  if (!req.user || !req.sessionId) throw new AppError(401, 'UNAUTHORIZED', 'Please sign in.');
+  if (!req.user || !req.sessionId) throw new AppError(401, 'AUTH_REQUIRED', 'Please sign in.');
   const session = await client.session.findFirst({
     where: {
       id: req.sessionId,
@@ -83,7 +83,7 @@ export async function imageActor(
     },
     select: { id: true },
   });
-  if (!session) throw new AppError(401, 'UNAUTHORIZED', 'Please sign in.');
+  if (!session) throw new AppError(401, 'AUTH_REQUIRED', 'Please sign in.');
   return { userId: req.user.id };
 }
 const ownedWhere = (actor: AccountActor): Prisma.ImageAssetWhereInput => ({

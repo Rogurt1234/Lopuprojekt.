@@ -7,6 +7,8 @@ import { valid as validVersion, gt, rcompare } from 'semver';
 import type { DeviceRelease, Prisma } from '@prisma/client';
 import { db } from '../db/client.js';
 import { databaseWrite } from '../db/write.js';
+import { lockAccountAdministration } from '../db/administration-lock.js';
+import { requireCurrentAdmin } from '../services/admin/common.js';
 import { AppError } from '../lib/errors.js';
 import { config } from '../config.js';
 import { requireUser } from '../middleware/auth.js';
@@ -283,7 +285,13 @@ v7Router.post('/admin/device-releases', requireAdmin, async (req, res) => {
       'INVALID_RELEASE',
       'Use a semantic version and approved HTTPS release host.',
     );
-  const r = await databaseWrite(() => db.deviceRelease.create({ data: i }));
+  const r = await databaseWrite(() =>
+    db.$transaction(async (tx) => {
+      await lockAccountAdministration(tx);
+      await requireCurrentAdmin(tx, req.user!.id);
+      return tx.deviceRelease.create({ data: i });
+    }),
+  );
   res.status(201).json({ release: releaseDto(r) });
 });
 v7Router.get('/admin/device-releases', requireAdmin, async (_req, res) => {
@@ -299,9 +307,13 @@ v7Router.patch('/admin/device-releases/:id', requireAdmin, async (req, res) => {
   res.json({
     release: releaseDto(
       await databaseWrite(() =>
-        db.deviceRelease.update({
-          where: { id },
-          data: req.body as { rolloutPercent?: number; active?: boolean; rollback?: boolean },
+        db.$transaction(async (tx) => {
+          await lockAccountAdministration(tx);
+          await requireCurrentAdmin(tx, req.user!.id);
+          return tx.deviceRelease.update({
+            where: { id },
+            data: req.body as { rolloutPercent?: number; active?: boolean; rollback?: boolean },
+          });
         }),
       ),
     ),

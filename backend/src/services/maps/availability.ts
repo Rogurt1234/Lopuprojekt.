@@ -6,42 +6,29 @@ type State = { id: string } & Pick<
   'configured' | 'available' | 'lastAttemptAt' | 'lastError'
 >;
 type Reason = z.infer<typeof layerUnavailableReasonSchema>;
-const messages: Record<Reason['code'], [string, string, string]> = {
-  FEATURE_DISABLED: [
-    'See funktsioon on välja lülitatud.',
-    'This feature is disabled.',
-    'Эта функция отключена.',
-  ],
+const messages: Record<Reason['code'], [string, string]> = {
+  FEATURE_DISABLED: ['See funktsioon on välja lülitatud.', 'This feature is disabled.'],
   FEATURE_FLAGS_UNAVAILABLE: [
     'Funktsioonide seaded pole ajutiselt saadaval.',
     'Feature settings are temporarily unavailable.',
-    'Настройки функций временно недоступны.',
   ],
   KEY_NOT_CONFIGURED: [
     'Selle andmeallika API võti on seadistamata.',
     'An API key has not been configured for this source.',
-    'Для этого источника не настроен ключ API.',
   ],
   LICENSE_REQUIRED: [
     'Andmeallika kasutamiseks vajalik luba on kinnitamata.',
     'Operational use permission has not been confirmed.',
-    'Разрешение на использование источника в приложении не подтверждено.',
   ],
   NOT_FETCHED: [
     'Selle allika andmeid pole veel laaditud.',
     'This source has not been fetched yet.',
-    'Данные из этого источника ещё не загружены.',
   ],
   UPSTREAM_FAILED: [
     'Värskeid andmeid ei saadud; võimalusel kuvatakse varasemad pärisandmed.',
     'Fresh source data is unavailable; previously collected real data may still be shown.',
-    'Свежие данные недоступны; могут отображаться ранее полученные данные.',
   ],
-  SOURCE_NOT_SELECTED: [
-    'See andmeallikas pole valitud.',
-    'This source is not selected.',
-    'Этот источник не выбран.',
-  ],
+  SOURCE_NOT_SELECTED: ['See andmeallikas pole valitud.', 'This source is not selected.'],
 };
 export function unavailableLayerReasons(states: readonly State[]): Reason[] {
   return states
@@ -59,7 +46,7 @@ export function unavailableLayerReasons(states: readonly State[]): Reason[] {
             : state.lastAttemptAt
               ? 'UPSTREAM_FAILED'
               : 'NOT_FETCHED';
-      const [message_et, message_en, message_ru] = messages[code];
-      return { sourceId: state.id, code, message_et, message_en, message_ru };
+      const [message_et, message_en] = messages[code];
+      return { sourceId: state.id, code, message_et, message_en };
     });
 }

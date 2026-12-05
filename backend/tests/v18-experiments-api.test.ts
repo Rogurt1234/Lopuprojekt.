@@ -1,3 +1,4 @@
+import { authenticatedRequests } from './helpers/authenticated-requests.js';
 import { beforeAll, beforeEach, afterEach, afterAll, it, expect, vi } from 'vitest';
 import { randomUUID } from 'node:crypto';
 import request from 'supertest';
@@ -21,6 +22,8 @@ import { deploymentEnvironment } from '../src/services/admin/flag-catalog.js';
 import { loadExperimentFixtures } from '../src/mocks/v18-experiments.js';
 import { getExperimentResults } from '../src/services/experiments/results.js';
 import raw from '../src/mocks/data/v18-experiments.json' with { type: 'json' };
+const viewerRequest = authenticatedRequests();
+
 const app = createApp(),
   origin = 'http://localhost:5173',
   admin = request.agent(app).set('Origin', origin),
@@ -240,7 +243,7 @@ it('separates subjects, blocks stale days/extra dimensions and immediately respe
 it('scopes device assignment, requires captured generation and cannot accept a former owner view', async () => {
   const row = await running('device');
   await saveAnalyticsSettings(actor(), true);
-  const assignment = await request(app)
+  const assignment = await viewerRequest(app)
     .get('/api/v1/devices/' + deviceId + '/experiments')
     .set(headers())
     .expect(200);

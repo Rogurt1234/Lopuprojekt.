@@ -5,8 +5,7 @@
     "reason": "INSUFFICIENT_LABELS",
     "reasonText": {
       "et": "Vaja on rohkem kinnitatud näiteid ja eraldi kontrollandmeid.",
-      "en": "More approved examples and held-out controls are needed.",
-      "ru": "Нужно больше подтверждённых примеров и отдельных контрольных данных."
+      "en": "More approved examples and held-out controls are needed."
     },
     "models": [
       {
@@ -15,8 +14,7 @@
         "reason": "INSUFFICIENT_LABELS",
         "reasonText": {
           "et": "Vaja on rohkem kinnitatud näiteid ja eraldi kontrollandmeid.",
-          "en": "More approved examples and held-out controls are needed.",
-          "ru": "Нужно больше подтверждённых примеров и отдельных контрольных данных."
+          "en": "More approved examples and held-out controls are needed."
         },
         "version": null,
         "ruleCount": 0,
@@ -29,8 +27,7 @@
         "reason": "INSUFFICIENT_LABELS",
         "reasonText": {
           "et": "Vaja on rohkem kinnitatud näiteid ja eraldi kontrollandmeid.",
-          "en": "More approved examples and held-out controls are needed.",
-          "ru": "Нужно больше подтверждённых примеров и отдельных контрольных данных."
+          "en": "More approved examples and held-out controls are needed."
         },
         "version": null,
         "ruleCount": 0,
@@ -51,8 +48,7 @@
     },
     "notice": {
       "et": "Mõõdikud kirjeldavad ülevaadatud avalikke uudisenäiteid, mitte kõigi uudiste täpsust. Kommentaare ega isikuandmeid ei kasutata õppimiseks.",
-      "en": "Metrics describe reviewed public news examples, not population accuracy. Comments and personal data are excluded from learning.",
-      "ru": "Показатели относятся к проверенным публичным новостным примерам, а не ко всем новостям. Комментарии и персональные данные не используются для обучения."
+      "en": "Metrics describe reviewed public news examples, not population accuracy. Comments and personal data are excluded from learning."
     },
     "updatedAt": "2026-12-04T10:00:00.000Z",
     "stale": false
@@ -67,8 +63,7 @@
         "decision": "INSUFFICIENT_LABELS",
         "decisionText": {
           "et": "Vaja on rohkem kinnitatud näiteid ja eraldi kontrollandmeid.",
-          "en": "More approved examples and held-out controls are needed.",
-          "ru": "Нужно больше подтверждённых примеров и отдельных контрольных данных."
+          "en": "More approved examples and held-out controls are needed."
         },
         "modelVersion": null,
         "createdAt": "2026-12-04T10:00:00.000Z",
@@ -90,8 +85,7 @@
     "nextCursor": null,
     "notice": {
       "et": "Mõõdikud kirjeldavad ülevaadatud avalikke uudisenäiteid, mitte kõigi uudiste täpsust. Kommentaare ega isikuandmeid ei kasutata õppimiseks.",
-      "en": "Metrics describe reviewed public news examples, not population accuracy. Comments and personal data are excluded from learning.",
-      "ru": "Показатели относятся к проверенным публичным новостным примерам, а не ко всем новостям. Комментарии и персональные данные не используются для обучения."
+      "en": "Metrics describe reviewed public news examples, not population accuracy. Comments and personal data are excluded from learning."
     },
     "updatedAt": "2026-12-04T10:00:00.000Z",
     "stale": false
@@ -118,8 +112,7 @@
     "decision": "INSUFFICIENT_LABELS",
     "decisionText": {
       "et": "Vaja on rohkem kinnitatud näiteid ja eraldi kontrollandmeid.",
-      "en": "More approved examples and held-out controls are needed.",
-      "ru": "Нужно больше подтверждённых примеров и отдельных контрольных данных."
+      "en": "More approved examples and held-out controls are needed."
     },
     "modelVersion": null,
     "createdAt": "2026-12-04T10:00:00.000Z",
@@ -139,7 +132,6 @@
   },
   "notice": {
     "et": "Mõõdikud kirjeldavad ülevaadatud avalikke uudisenäiteid, mitte kõigi uudiste täpsust. Kommentaare ega isikuandmeid ei kasutata õppimiseks.",
-    "en": "Metrics describe reviewed public news examples, not population accuracy. Comments and personal data are excluded from learning.",
-    "ru": "Показатели относятся к проверенным публичным новостным примерам, а не ко всем новостям. Комментарии и персональные данные не используются для обучения."
+    "en": "Metrics describe reviewed public news examples, not population accuracy. Comments and personal data are excluded from learning."
   }
 }

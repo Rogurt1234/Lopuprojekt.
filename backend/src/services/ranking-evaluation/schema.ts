@@ -117,5 +117,5 @@ export const evaluationReport = o({
     .length(3),
   excluded: o({ notYetAvailable: count }),
   engagement: evaluationEngagement,
-  limitations: o({ et: z.string(), en: z.string(), ru: z.string() }),
+  limitations: o({ et: z.string(), en: z.string() }),
 });

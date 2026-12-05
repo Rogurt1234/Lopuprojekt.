@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { strict as o, timestamp } from './v4-types.js';
-import { resourceId, text3Schema, adminMeta } from './admin-types.js';
+import { resourceId, bilingualTextSchema, adminMeta } from './admin-types.js';
 export const narrationId = z.string().regex(/^[a-f0-9]{64}$/);
 export const narrationQuery = o({ lang: z.literal('et').default('et') });
 export const narrationInput = z.discriminatedUnion('kind', [
@@ -45,7 +45,7 @@ export const narrationResponse = o({
   available: z.boolean(),
   reason: narrationReason.nullable(),
   fallback: o({ available: z.boolean(), language: z.literal('et-EE') }),
-  notice: text3Schema,
+  notice: bilingualTextSchema,
   ...adminMeta,
 });
 export const narrationScript = narrationResponse

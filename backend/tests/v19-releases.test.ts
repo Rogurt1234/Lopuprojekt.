@@ -1,3 +1,4 @@
+import { authenticatedRequests } from './helpers/authenticated-requests.js';
 import { beforeAll, afterEach, afterAll, it, expect, vi } from 'vitest';
 import request from 'supertest';
 import { randomUUID } from 'node:crypto';
@@ -24,6 +25,8 @@ import { deploymentEnvironment } from '../src/services/admin/flag-catalog.js';
 import { loadReleaseFixtures } from '../src/mocks/v19-releases.js';
 import raw from '../src/mocks/data/v19-releases.json' with { type: 'json' };
 import portable from '../src/mocks/data/v10-privacy.json' with { type: 'json' };
+const viewerRequest = authenticatedRequests();
+
 const app = createApp(),
   origin = 'http://localhost:5173',
   admin = request.agent(app).set('Origin', origin),
@@ -141,7 +144,7 @@ it('filters public notes by exclusive publication time/channel/version with stab
     second = await published();
   await published({ channel: 'beta' });
   await published({ publishedAt: new Date(Date.now() + 86400000).toISOString() });
-  const page = await request(app).get('/api/v1/releases?limit=1').expect(200);
+  const page = await viewerRequest(app).get('/api/v1/releases?limit=1').expect(200);
   releaseEndpoints[0]!.response!.parse(page.body);
   expect(page.body.releases[0].id).toBe(second.id);
   expect(page.body.nextCursor).toBe(second.id);
@@ -155,8 +158,8 @@ it('filters public notes by exclusive publication time/channel/version with stab
     first.id,
   ]);
   expect((await publicReleases({ channel: 'beta' })).releases).toHaveLength(1);
-  await request(app).get('/api/v1/releases?cursor=unknown').expect(400);
-  await request(app).get('/api/v1/releases?limit=1000').expect(400);
+  await viewerRequest(app).get('/api/v1/releases?cursor=unknown').expect(400);
+  await viewerRequest(app).get('/api/v1/releases?limit=1000').expect(400);
   expect(releaseQuery.safeParse({ since: 'yesterday' }).success).toBe(false);
 });
 it('offers only the exact unseen runtime release and acknowledgement is generation-fenced/idempotent', async () => {

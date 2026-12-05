@@ -7,7 +7,6 @@ export const translationOrigin = () => (config.MOCK_MODE ? 'fixture' : 'real');
 export const translationNotice = {
   et: 'Masintõlge võib eksida. Algtekst on alati alles.',
   en: 'Machine translation can contain mistakes. The original text is always retained.',
-  ru: 'Машинный перевод может содержать ошибки. Исходный текст всегда сохранён.',
 };
 export const credits = {
   tartunlp: { name: 'TartuNLP, University of Tartu', url: 'https://tartunlp.ai/' },
@@ -25,7 +24,7 @@ export function originalText(row: TranslationRow) {
 }
 export function sourceLanguage(row: TranslationRow) {
   const language = originalText(row).language?.split('-')[0];
-  return language === 'en' || language === 'et' || language === 'ru' ? language : null;
+  return language === 'en' || language === 'et' ? language : null;
 }
 export async function translationPolicy(subject?: FeatureSubject) {
   await assertFeatureRule('data.news', subject);

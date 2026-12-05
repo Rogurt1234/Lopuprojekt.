@@ -112,7 +112,7 @@ export const v3Endpoints: Endpoint[] = [
     path: '/events',
     query: object({
       since: time.optional(),
-      language: z.enum(['et', 'en', 'ru']).optional(),
+      language: z.enum(['et', 'en']).optional(),
       from: z.string().optional(),
       to: z.string().optional(),
       minImportance: z.coerce.number().min(0).max(100).optional(),
@@ -123,10 +123,10 @@ export const v3Endpoints: Endpoint[] = [
   {
     method: 'get',
     path: '/events/:id/briefing',
-    query: object({ language: z.enum(['et', 'en', 'ru']).optional() }),
+    query: object({ language: z.enum(['et', 'en']).optional() }),
     response: object({
       eventId: text,
-      language: z.enum(['et', 'en', 'ru']),
+      language: z.enum(['et', 'en']),
       mode: z.literal('extractive'),
       steps: z.array(briefingStepSchema),
       ...meta,
@@ -148,7 +148,7 @@ export const v3Endpoints: Endpoint[] = [
     path: '/markets/heatmap',
     query: object({
       universe: universe.optional(),
-      language: z.enum(['et', 'en', 'ru']).optional(),
+      language: z.enum(['et', 'en']).optional(),
     }),
     response: object({
       universe,
@@ -156,7 +156,7 @@ export const v3Endpoints: Endpoint[] = [
         object({
           sector: text,
           sectorId: text,
-          sectorNames: object({ et: text, en: text, ru: text }),
+          sectorNames: object({ et: text, en: text }),
           symbols: z.array(
             object({
               symbol: text,
@@ -261,7 +261,7 @@ export const v3Endpoints: Endpoint[] = [
   {
     method: 'get',
     path: '/markets/:symbol/profile',
-    query: object({ language: z.enum(['et', 'en', 'ru']).optional() }),
+    query: object({ language: z.enum(['et', 'en']).optional() }),
     response: object({
       symbol: text,
       name: text,
@@ -269,7 +269,7 @@ export const v3Endpoints: Endpoint[] = [
       currency: text,
       sector: text.nullable(),
       sectorId: text.nullable(),
-      sectorNames: object({ et: text, en: text, ru: text }).nullable(),
+      sectorNames: object({ et: text, en: text }).nullable(),
       marketCap: nullable,
       fiftyTwoWeekLow: nullable,
       fiftyTwoWeekHigh: nullable,

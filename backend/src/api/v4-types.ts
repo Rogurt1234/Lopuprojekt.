@@ -76,7 +76,6 @@ export const layerUnavailableReasonSchema = strict({
   ]),
   message_et: z.string(),
   message_en: z.string(),
-  message_ru: z.string(),
 });
 export const collectionSchema = strict({
   type: z.literal('FeatureCollection'),
@@ -103,7 +102,6 @@ export const layerSchema = strict({
   id: layerIdSchema,
   name_et: z.string(),
   name_en: z.string(),
-  name_ru: z.string(),
   category: z.string(),
   updateInterval: z.number().int().nonnegative(),
   attribution: z.string(),

@@ -18,7 +18,8 @@ it('reads capability scopes and localized reasons through both representations',
   const canonical = await getApiV1CapabilitiesV2(client, {
     params: { query: { region: 'EE', deviceId: 'own-device', pageSize: 10 } },
   });
-  expect(canonical.data.items[0]!.reasons[0]!.code).toBe('SIGN_IN_REQUIRED');
+  expect(canonical.data.context.kind).toBe('user');
+  expect(canonical.data.items[0]!.reasons).toEqual([]);
   expect(new URL(fetcher.mock.calls[1]![0].url).searchParams.get('deviceId')).toBe('own-device');
   expect(fetcher.mock.calls[1]![0].headers.get('accept')).toBe(media);
 });

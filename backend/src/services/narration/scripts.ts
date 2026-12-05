@@ -66,7 +66,7 @@ export async function buildSpeechScript(
     contextId = eventId!;
     stale = briefing.stale;
   } else {
-    if (!userId) throw new AppError(401, 'UNAUTHORIZED', 'Sign in to use your digest.');
+    if (!userId) throw new AppError(401, 'AUTH_REQUIRED', 'Sign in to use your digest.');
     const audience = await newsAudience(userId);
     contextId = DateTime.now().setZone(audience.preferences.location.timezone).toISODate()!;
     const stored = await db.digest.findUnique({

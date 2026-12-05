@@ -1,6 +1,7 @@
 import { beforeAll, afterAll, expect, it, vi } from 'vitest';
 import request from 'supertest';
 import { randomBytes, randomUUID, createHash } from 'node:crypto';
+import { Prisma } from '@prisma/client';
 import { db } from '../src/db/client.js';
 import { config } from '../src/config.js';
 import { createApp } from '../src/app.js';
@@ -76,7 +77,7 @@ afterAll(async () => {
 });
 
 it('gates every declared data operation before validation and never creates guest sessions', async () => {
-  const before = await db.guestSession.count();
+  expect(Prisma.dmmf.datamodel.models.some((model) => model.name === 'GuestSession')).toBe(false);
   for (const endpoint of endpoints) {
     if (publicDataPath(endpoint.path)) continue;
     const path = '/api/v1' + endpoint.path.replace(/:[A-Za-z][A-Za-z0-9_]*/g, 'unknown');
@@ -85,7 +86,6 @@ it('gates every declared data operation before validation and never creates gues
     expect(result.body.error.code, path).toBe('AUTH_REQUIRED');
     expect(result.headers['set-cookie'], path).toBeUndefined();
   }
-  expect(await db.guestSession.count()).toBe(before);
 }, 20000);
 it('has only static bilingual public intro data', async () => {
   for (const lang of ['et', 'en']) {
@@ -96,6 +96,12 @@ it('has only static bilingual public intro data', async () => {
     expect(response.body.features).toHaveLength(3);
   }
   await request(app).get('/api/v1/public/intro?lang=ru').expect(400);
+});
+it('authenticates native map and layer reads as well as canonical reads', async () => {
+  for (const accept of ['application/json', 'application/vnd.hommik.v2+json']) {
+    await user.get('/api/v1/layers').set('Accept', accept).expect(200);
+    await user.get('/api/v1/map/style.json').set('Accept', accept).expect(200);
+  }
 });
 it('grants no privilege before verification, promotes once after verification and audits the role change', async () => {
   expect((await db.user.findUniqueOrThrow({ where: { id: adminId } })).role).toBe('user');
@@ -296,6 +302,13 @@ it('serializes competing answer revisions and drops secret or arbitrary audit fi
 it('allows paired device data access without granting any owner or admin authority', async () => {
   const device = await registerDevice('finalisation-' + randomUUID());
   deviceId = device.deviceId;
+  for (const path of ['/cities', '/capabilities', '/stream']) {
+    const response = await request(app)
+      .get('/api/v1' + path)
+      .set('Authorization', 'Bearer ' + device.deviceToken)
+      .expect(403);
+    expect(response.body.error.code).toBe('DEVICE_UNPAIRED');
+  }
   await pairDevice((await pairingCode(deviceId)).code, adminId);
   await request(app)
     .get('/api/v1/cities')

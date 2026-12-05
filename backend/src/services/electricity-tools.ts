@@ -159,13 +159,8 @@ export async function checkPriceAlerts() {
           userId: alert.userId,
           alertId: alert.id,
           deliveryDate,
-          title:
-            language === 'ru'
-              ? 'Низкая цена электричества'
-              : language === 'en'
-                ? 'Low electricity price'
-                : 'Soodne elektrihind',
-          body: `${DateTime.fromISO(cheapest.from).setZone(ZONE).toFormat('dd.MM HH:mm')}: ${cheapest.finalCentsKwh.toFixed(2)} ${language === 'ru' ? 'евроцента/кВт·ч (итоговая цена с НДС)' : language === 'en' ? 'EUR cents/kWh (final price, VAT included)' : 's/kWh (lõpphind, käibemaksuga)'}`,
+          title: language === 'en' ? 'Low electricity price' : 'Soodne elektrihind',
+          body: `${DateTime.fromISO(cheapest.from).setZone(ZONE).toFormat('dd.MM HH:mm')}: ${cheapest.finalCentsKwh.toFixed(2)} ${language === 'en' ? 'EUR cents/kWh (final price, VAT included)' : 's/kWh (lõpphind, käibemaksuga)'}`,
         },
       });
       await deliverNotification(notification);

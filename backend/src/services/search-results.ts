@@ -21,7 +21,7 @@ import { searchIntents } from './search-intents.js';
 import { searchResultPage } from './search-result-page.js';
 
 const PER_TYPE_LIMIT = 100;
-type Input = SearchInput & { language?: 'et' | 'en' | 'ru'; resultCursor?: string };
+type Input = SearchInput & { language?: 'et' | 'en'; resultCursor?: string };
 export function rankSearchEntries(
   entries: { hit: SearchResult; terms: string[] }[],
   query: string,

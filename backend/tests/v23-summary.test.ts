@@ -1,5 +1,5 @@
+import { authenticatedRequests } from './helpers/authenticated-requests.js';
 import { beforeAll, afterAll, beforeEach, afterEach, expect, it, vi } from 'vitest';
-import request from 'supertest';
 import { randomUUID } from 'node:crypto';
 import { db } from '../src/db/client.js';
 import { seed } from '../src/db/seed.js';
@@ -14,6 +14,8 @@ import { registerDevice, pairingCode, pairDevice, unpairDevice } from '../src/se
 import { defaultDisplaySettings } from '../src/api/device-types.js';
 import { loadStorySummaryFixtures } from '../src/mocks/v23-summary.js';
 import fixture from '../src/mocks/data/v23-summary.json' with { type: 'json' };
+const viewerRequest = authenticatedRequests();
+
 const app = createApp(),
   prefix = 'sum-' + randomUUID().replaceAll('-', '').slice(0, 20),
   storyId = prefix + '-story',
@@ -29,9 +31,9 @@ let userId = '',
   deviceId = '',
   token = '',
   generation = 0;
-const get = (id = storyId) => request(app).get('/api/v1/news/stories/' + id + '/summary');
+const get = (id = storyId) => viewerRequest(app).get('/api/v1/news/stories/' + id + '/summary');
 const post = (id = deviceId) =>
-  request(app)
+  viewerRequest(app)
     .post('/api/v1/devices/' + id + '/story-summary')
     .set('Origin', 'http://localhost:5173');
 const headers = () => ({
@@ -368,7 +370,7 @@ it('returns an explicit capacity error without a truncated dataset', async () =>
 });
 it('validates public inputs, paired authority, strict bodies and captured generation', async () => {
   await get('missing').expect(404);
-  await request(app)
+  await viewerRequest(app)
     .get('/api/v1/news/stories/' + storyId + '/summary?language=et')
     .expect(400);
   await post().set('X-Hommik-Generation', String(generation)).send({ storyId }).expect(401);
@@ -429,7 +431,7 @@ it('serves the documented fixture only in explicit mock mode with no outbound fe
 });
 it('localises new safe errors in Estonian, English and Russian', async () => {
   const messages = [];
-  for (const language of ['et', 'en', 'ru'])
+  for (const language of ['et', 'en'])
     messages.push(
       (await get('missing').set('Accept-Language', language).expect(404)).body.error.message,
     );

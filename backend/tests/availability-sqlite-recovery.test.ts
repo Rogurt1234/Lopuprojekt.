@@ -10,7 +10,7 @@ afterEach(() => {
   config.DATABASE_URL = database;
 });
 it.skipIf(!database.startsWith('file:'))(
-  'joins the actual pending probe across caller timeouts and reopens only a repeatedly stalled SQLite connection',
+  'joins pending probes across caller timeouts without disconnecting a busy SQLite client',
   async () => {
     config.DATABASE_URL = 'file:isolated-recovery-test.db';
     vi.useFakeTimers();
@@ -30,7 +30,7 @@ it.skipIf(!database.startsWith('file:'))(
         await vi.advanceTimersByTimeAsync(10000);
       }
       expect(query).toHaveBeenCalledTimes(1);
-      expect(disconnect).toHaveBeenCalledTimes(1);
+      expect(disconnect).not.toHaveBeenCalled();
       expect(databaseReadiness.reason).toBe('DATABASE_UNAVAILABLE');
     } finally {
       query.mockRestore();

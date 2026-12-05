@@ -21,19 +21,6 @@ import { trafficPositions, renderViewport } from './traffic.js';
 import { unavailableLayerReasons } from './availability.js';
 import { within } from '../../lib/deadline.js';
 import { assertFeatureRule, effectiveFeatures } from '../flags/index.js';
-const russianNames: Record<LayerId, string> = {
-  earthquakes: 'Землетрясения',
-  natural: 'Природные события',
-  disasters: 'Предупреждения о бедствиях',
-  wildfires: 'Пожары',
-  'news-events': 'Новостные события',
-  conflict: 'Освещение конфликтов',
-  'weather-alerts': 'Метеопредупреждения',
-  flights: 'Воздушное движение',
-  ships: 'Судоходство',
-  cables: 'Подводные кабели и трубопроводы',
-  energy: 'Энергетическая инфраструктура',
-};
 const names: Record<LayerId, [string, string, string, number, SourceId[]]> = {
   earthquakes: ['Maavärinad', 'Earthquakes', 'hazards', 300, ['usgs']],
   natural: ['Loodussündmused', 'Natural events', 'hazards', 900, ['eonet', 'gdacs']],
@@ -103,7 +90,6 @@ export async function listLayers() {
       id,
       name_et: names[id][0],
       name_en: names[id][1],
-      name_ru: russianNames[id],
       category: names[id][2],
       updateInterval: names[id][3],
       sourceIds: names[id][4],

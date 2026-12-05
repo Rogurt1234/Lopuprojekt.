@@ -1,3 +1,4 @@
+import { authenticatedRequests } from './helpers/authenticated-requests.js';
 import { beforeAll, afterAll, it, expect, vi } from 'vitest';
 import request from 'supertest';
 import { randomUUID } from 'node:crypto';
@@ -24,6 +25,8 @@ import { rankArticles } from '../src/services/news-ranking.js';
 import { endpoints } from '../src/api/schemas.js';
 import fixtureV7 from '../src/mocks/data/v7.json' with { type: 'json' };
 import { bboxSchema } from '../src/api/v4-types.js';
+const viewerRequest = authenticatedRequests();
+
 const app = createApp(),
   owner = request.agent(app).set('Origin', 'http://localhost:5173'),
   other = request.agent(app).set('Origin', 'http://localhost:5173'),
@@ -249,52 +252,30 @@ it('skips conditional steps, validates sections in isolation and keeps final sta
     'completed',
   );
 });
-it('merges a skipped guest once and inherits its completed choice without another forced flow', async () => {
-  const guest = request.agent(app).set('Origin', 'http://localhost:5173'),
-    token = (await guest.get('/api/v1/onboarding').expect(200)).body.guestSessionId;
-  await guest
-    .put('/api/v1/onboarding/steps/display')
-    .send({ data: { language: 'en', theme: 'dark' } })
-    .expect(200);
-  await guest.post('/api/v1/onboarding/skip').expect(200);
-  const auth = request.agent(app).set('Origin', 'http://localhost:5173'),
-    email = `guest-${randomUUID()}@example.com`,
-    result = await auth
-      .post('/api/v1/auth/register')
-      .send({ email, password, displayName: 'Guest merge', guestSessionId: token })
-      .expect(201);
-  expect(result.body.redirectTo).toBe('/');
-  expect(result.body.user.onboardingStatus).toBe('skipped');
-  expect((await auth.get('/api/v1/me/preferences')).body.display.theme).toBe('dark');
-  await auth
-    .post('/api/v1/auth/login')
-    .send({ email, password, guestSessionId: token })
-    .expect(400);
-});
-it('merges a guest into an existing account without losing saved sections or reversing account scalars', async () => {
+it('rejects guest onboarding and legacy merge inputs without changing account preferences', async () => {
+  await request(app).get('/api/v1/onboarding').expect(401);
+  await request(app).post('/api/v1/onboarding/skip').expect(401);
   await owner
     .put('/api/v1/me/preferences')
     .send({ display: { theme: 'dark', language: 'et' }, markets: { watchlist: ['TAL1T'] } })
     .expect(200);
-  const guest = request.agent(app).set('Origin', 'http://localhost:5173'),
-    token = (await guest.get('/api/v1/onboarding')).body.guestSessionId;
-  await guest
-    .put('/api/v1/onboarding/steps/display')
-    .send({ data: { theme: 'light', language: 'en' } })
-    .expect(200);
-  await guest
-    .put('/api/v1/onboarding/steps/markets')
-    .send({ data: { watchlist: ['AAPL'] } })
-    .expect(200);
   const email = (await db.user.findUniqueOrThrow({ where: { id: userId } })).email;
-  const logged = await owner
+  await owner
     .post('/api/v1/auth/login')
-    .send({ email, password, guestSessionId: token });
-  expect(logged.status, JSON.stringify(logged.body)).toBe(200);
-  expect(logged.body.redirectTo).toBe('/');
-  const prefs = (await owner.get('/api/v1/me/preferences')).body;
+    .send({ email, password, guestSessionId: 'f'.repeat(64) })
+    .expect(400);
+  await request(app)
+    .post('/api/v1/auth/register')
+    .send({
+      email: randomUUID() + '@example.com',
+      password,
+      displayName: 'Rejected guest merge',
+      guestSessionId: 'f'.repeat(64),
+    })
+    .expect(400);
+  const prefs = (await owner.get('/api/v1/me/preferences').expect(200)).body;
   expect(prefs.display).toMatchObject({ theme: 'dark', language: 'et' });
-  expect(prefs.markets.watchlist).toEqual(['TAL1T', 'AAPL']);
+  expect(prefs.markets.watchlist).toEqual(['TAL1T']);
 });
 it('keeps independent concurrent autosaves and validates Estonia-only/latest and world-only/top feeds', async () => {
   await Promise.all([
@@ -407,12 +388,12 @@ it('registers a serial once, expires pairing codes and claims each code only onc
   const stored = await db.device.findUniqueOrThrow({ where: { id: deviceId } });
   expect(stored.tokenHash).not.toBe(deviceToken);
   expect(stored.serialHash).not.toContain(serial);
-  const unpaired = await request(app)
+  const unpaired = await viewerRequest(app)
     .get(`/api/v1/devices/${deviceId}/status`)
     .auth(deviceToken, { type: 'bearer' })
     .expect(200);
   expect(unpaired.body.owner).toBeNull();
-  await request(app)
+  await viewerRequest(app)
     .get(`/api/v1/devices/${deviceId}/feed`)
     .auth(deviceToken, { type: 'bearer' })
     .expect(403);
@@ -487,7 +468,7 @@ it('updates per-device settings/revisions, records health and handles idempotent
     await owner.post(`/api/v1/devices/${deviceId}/actions`).send({ type: 'identify' }).expect(201)
   ).body.action;
   const heartbeat = (
-    await request(app)
+    await viewerRequest(app)
       .post(`/api/v1/devices/${deviceId}/heartbeat`)
       .auth(deviceToken, { type: 'bearer' })
       .send({
@@ -505,14 +486,14 @@ it('updates per-device settings/revisions, records health and handles idempotent
   expect(heartbeat.actions[0].id).toBe(action.id);
   expect(heartbeat.displayRevision).toBe(changed.revision);
   for (let i = 0; i < 2; i++)
-    await request(app)
+    await viewerRequest(app)
       .post(`/api/v1/devices/${deviceId}/actions/${action.id}/ack`)
       .auth(deviceToken, { type: 'bearer' })
       .send({ status: 'completed' })
       .expect(200);
   expect(
     (
-      await request(app)
+      await viewerRequest(app)
         .get(`/api/v1/devices/${deviceId}/actions`)
         .auth(deviceToken, { type: 'bearer' })
         .expect(200)
@@ -567,20 +548,20 @@ it('builds a stable ready-to-render feed, learns idempotently and suppresses sho
     articleId: news.data.articleId,
     occurredAt: new Date().toISOString(),
   };
-  let r = await request(app)
+  let r = await viewerRequest(app)
     .post(`/api/v1/devices/${deviceId}/events`)
     .auth(deviceToken, { type: 'bearer' })
     .send({ events: [event] })
     .expect(202);
   expect(r.body).toEqual({ accepted: 1, duplicates: 0 });
-  r = await request(app)
+  r = await viewerRequest(app)
     .post(`/api/v1/devices/${deviceId}/events`)
     .auth(deviceToken, { type: 'bearer' })
     .send({ events: [event] })
     .expect(202);
   expect(r.body).toEqual({ accepted: 0, duplicates: 1 });
   expect(await db.interestWeight.count({ where: { userId } })).toBeGreaterThan(0);
-  await request(app)
+  await viewerRequest(app)
     .post(`/api/v1/devices/${deviceId}/events`)
     .auth(deviceToken, { type: 'bearer' })
     .send({ events: [{ ...event, id: randomUUID(), type: 'scene.shown' }] })
@@ -599,7 +580,7 @@ it('builds a stable ready-to-render feed, learns idempotently and suppresses sho
           (s.data as { articleId: string }).articleId,
       ),
   ).not.toContain(news.data.storyId ?? news.data.articleId);
-  await request(app)
+  await viewerRequest(app)
     .post(`/api/v1/devices/${deviceId}/events`)
     .auth(deviceToken, { type: 'bearer' })
     .send({ events: [{ ...event, id: randomUUID(), sceneId: 'foreign' }] })
@@ -627,7 +608,7 @@ it('applies strong QR interest once, show-less and quick-swipe negatives while r
   const before = await db.interestWeight.findUnique({
     where: { userId_kind_value: { userId, kind: 'source', value: category.sourceId } },
   });
-  await request(app)
+  await viewerRequest(app)
     .post(`/api/v1/devices/${deviceId}/events`)
     .auth(deviceToken, { type: 'bearer' })
     .send({ events })
@@ -636,7 +617,7 @@ it('applies strong QR interest once, show-less and quick-swipe negatives while r
     where: { userId_kind_value: { userId, kind: 'source', value: category.sourceId } },
   });
   expect(after.weight).toBeCloseTo((before?.weight ?? 0) - 1.5, 2);
-  await request(app)
+  await viewerRequest(app)
     .post(`/api/v1/devices/${deviceId}/events`)
     .auth(deviceToken, { type: 'bearer' })
     .send({
@@ -684,8 +665,9 @@ it('resets volatile positions for the reconnecting viewport while retaining dura
       timer = setTimeout(() => abort.abort(), 5000);
     const response = await realFetch(
       `http://127.0.0.1:${address.port}/api/v1/stream?bbox=${bbox}&zoom=6`,
-      { headers: { 'Last-Event-ID': '0' }, signal: abort.signal },
+      { headers: { 'Last-Event-ID': '0', Cookie: viewerRequest.cookie() }, signal: abort.signal },
     );
+    expect(response.status, response.status === 200 ? '' : await response.text()).toBe(200);
     const reader = response.body!.getReader(),
       decoder = new TextDecoder();
     let text = '';
@@ -700,9 +682,10 @@ it('resets volatile positions for the reconnecting viewport while retaining dura
         if (chunk.done) break;
         text += decoder.decode(chunk.value);
       }
-      const block = text.split('\n\n').find((b) => b.includes('event: positions.updated'))!;
+      const block = text.split('\n\n').find((b) => b.includes('event: positions.updated'));
+      expect(block, text).toBeDefined();
       const payload = JSON.parse(
-        block
+        block!
           .split('\n')
           .find((line) => line.startsWith('data: '))!
           .slice(6),
@@ -748,12 +731,12 @@ it('publishes ownership-scoped settings within two seconds and cannot replay a p
   await reader.cancel().catch(() => undefined);
   expect(await db.devicePlan.count({ where: { deviceId } })).toBe(0);
   expect(await db.shortLink.count({ where: { deviceId } })).toBe(0);
-  await request(app)
+  await viewerRequest(app)
     .get(`/api/v1/devices/${deviceId}/feed`)
     .auth(deviceToken, { type: 'bearer' })
     .expect(403);
   const status = (
-    await request(app)
+    await viewerRequest(app)
       .get(`/api/v1/devices/${deviceId}/status`)
       .auth(deviceToken, { type: 'bearer' })
       .expect(200)
@@ -852,7 +835,7 @@ it('aggregates 50,000 worldwide points, respects viewports and caps detailed res
   ).toBe(true);
   await layerCollection('ships', { zoom: 4 });
   const start = performance.now(),
-    response = await request(app).get('/api/v1/layers/ships?zoom=4').expect(200);
+    response = await viewerRequest(app).get('/api/v1/layers/ships?zoom=4').expect(200);
   expect(performance.now() - start).toBeLessThan(300);
   expect(response.body.rendering.pointCount).toBe(50000);
   replaceTraffic('ships', []);

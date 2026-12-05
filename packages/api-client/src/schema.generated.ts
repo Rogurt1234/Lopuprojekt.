@@ -5408,7 +5408,6 @@ export interface components {
           | 'FORECAST_SERVICE_UNAVAILABLE'
           | 'FRAME_NOT_FOUND'
           | 'FX_UNAVAILABLE'
-          | 'GUEST_SESSION_INVALID'
           | 'HISTORY_UNAVAILABLE'
           | 'HOLDING_NOT_FOUND'
           | 'HOME_ACTION_EXPIRED'
@@ -5543,7 +5542,6 @@ export interface components {
           | 'TOKEN_INVALID'
           | 'TRANSIT_UNAVAILABLE'
           | 'TRANSLATION_ARTICLE_NOT_FOUND'
-          | 'UNAUTHORIZED'
           | 'UNKNOWN_FEATURE_FLAG'
           | 'UNSUPPORTED_CURRENCY'
           | 'UNSUPPORTED_MEDIA_TYPE'
@@ -5572,7 +5570,7 @@ export interface components {
         /** @enum {string} */
         density?: 'compact' | 'comfortable';
         /** @enum {string} */
-        language?: 'et' | 'en' | 'ru';
+        language?: 'et' | 'en';
         narrationVoice?: string | null;
         /** @enum {string} */
         reducedMotion?: 'system' | 'on' | 'off';
@@ -5685,7 +5683,7 @@ export interface components {
     CanonicalOnboardingNewsInput: {
       data: {
         categories?: string[];
-        languages?: ('et' | 'en' | 'ru')[];
+        languages?: ('et' | 'en')[];
         mutedCategories?: string[];
         mutedKeywords?: string[];
         mutedSources?: string[];
@@ -5899,7 +5897,6 @@ export interface components {
         text: {
           en: string;
           et: string;
-          ru: string;
         };
       };
       deviceId: string;
@@ -6392,7 +6389,6 @@ export interface components {
             | 'FEATURE_FLAGS_UNAVAILABLE';
           message_en: string;
           message_et: string;
-          message_ru: string;
           sourceId: string;
         }[];
         /** Format: date-time */
@@ -6470,7 +6466,7 @@ export interface operations {
           | 'onboarding';
         from?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         to?: string;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
@@ -6678,7 +6674,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -6978,7 +6974,7 @@ export interface operations {
         cursor?: string;
         from?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @example 50 */
         limit: number;
         targetId?: string;
@@ -7094,7 +7090,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -7391,7 +7387,7 @@ export interface operations {
       query: {
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @example 50 */
         limit: number;
         /**
@@ -7462,7 +7458,6 @@ export interface operations {
               text: {
                 en: string;
                 et: string;
-                ru: string;
               };
             }[];
             nextCursor: string | null;
@@ -7483,7 +7478,6 @@ export interface operations {
                 text: {
                   en: string;
                   et: string;
-                  ru: string;
                 };
               }[];
               nextCursor: string | null;
@@ -7491,7 +7485,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -7787,7 +7781,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -7816,7 +7810,6 @@ export interface operations {
           text: {
             en: string;
             et: string;
-            ru: string;
           };
         };
       };
@@ -7844,7 +7837,6 @@ export interface operations {
               text: {
                 en: string;
                 et: string;
-                ru: string;
               };
             };
             stale: boolean;
@@ -7864,14 +7856,13 @@ export interface operations {
                 text: {
                   en: string;
                   et: string;
-                  ru: string;
                 };
               };
               stale: boolean;
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -8155,7 +8146,7 @@ export interface operations {
         feedbackId?: string;
         kind?: 'category' | 'location';
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @example 50 */
         limit: number;
         /**
@@ -8301,7 +8292,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -8600,7 +8591,7 @@ export interface operations {
         from?: string;
         kind?: 'category' | 'location';
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @example 20 */
         limit: number;
         to?: string;
@@ -8682,7 +8673,6 @@ export interface operations {
               decisionText: {
                 en: string;
                 et: string;
-                ru: string;
               };
               evaluationGroups: number;
               evaluationSamples: number;
@@ -8704,7 +8694,6 @@ export interface operations {
             notice: {
               en: string;
               et: string;
-              ru: string;
             };
             stale: boolean;
             /** Format: date-time */
@@ -8734,7 +8723,6 @@ export interface operations {
                 decisionText: {
                   en: string;
                   et: string;
-                  ru: string;
                 };
                 evaluationGroups: number;
                 evaluationSamples: number;
@@ -8756,13 +8744,12 @@ export interface operations {
               notice: {
                 en: string;
                 et: string;
-                ru: string;
               };
               stale: boolean;
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -9058,7 +9045,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -9123,7 +9110,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -9265,7 +9252,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -9356,7 +9343,6 @@ export interface operations {
               reasonText: {
                 en: string;
                 et: string;
-                ru: string;
               } | null;
               ruleCount: number;
               trainedAt: string | null;
@@ -9365,7 +9351,6 @@ export interface operations {
             notice: {
               en: string;
               et: string;
-              ru: string;
             };
             reason:
               | (
@@ -9383,7 +9368,6 @@ export interface operations {
             reasonText: {
               en: string;
               et: string;
-              ru: string;
             } | null;
             schedule: {
               /** @constant */
@@ -9437,7 +9421,6 @@ export interface operations {
                 reasonText: {
                   en: string;
                   et: string;
-                  ru: string;
                 } | null;
                 ruleCount: number;
                 trainedAt: (string & (unknown & unknown)) | null;
@@ -9447,7 +9430,6 @@ export interface operations {
               notice: {
                 en: string;
                 et: string;
-                ru: string;
               };
               reason:
                 | (
@@ -9465,7 +9447,6 @@ export interface operations {
               reasonText: {
                 en: string;
                 et: string;
-                ru: string;
               } | null;
               schedule: {
                 /** @constant */
@@ -9488,7 +9469,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -9788,7 +9769,7 @@ export interface operations {
         from?: string;
         kind?: 'render' | 'unhandled-rejection' | 'network' | 'unknown';
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @example 20 */
         limit: number;
         to?: string;
@@ -10004,7 +9985,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -10301,7 +10282,7 @@ export interface operations {
       query: {
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @example 50 */
         limit: number;
         /**
@@ -10392,7 +10373,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -10688,7 +10669,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -10754,7 +10735,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -11039,7 +11020,7 @@ export interface operations {
         /** @example 24 */
         hours: number;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         sourceId?: string;
@@ -11248,7 +11229,7 @@ export interface operations {
               windowHours: number;
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -11545,7 +11526,7 @@ export interface operations {
       query: {
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @example 50 */
         limit: number;
         /** @example open */
@@ -11621,7 +11602,6 @@ export interface operations {
               text: {
                 en: string;
                 et: string;
-                ru: string;
               };
             }[];
             nextCursor: string | null;
@@ -11645,7 +11625,6 @@ export interface operations {
                 text: {
                   en: string;
                   et: string;
-                  ru: string;
                 };
               }[];
               nextCursor: string | null;
@@ -11653,7 +11632,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -11949,7 +11928,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -11994,7 +11973,6 @@ export interface operations {
               text: {
                 en: string;
                 et: string;
-                ru: string;
               };
             };
             stale: boolean;
@@ -12017,14 +11995,13 @@ export interface operations {
                 text: {
                   en: string;
                   et: string;
-                  ru: string;
                 };
               };
               stale: boolean;
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -12166,7 +12143,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -12274,7 +12251,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -12571,7 +12548,7 @@ export interface operations {
       query: {
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @example 50 */
         limit: number;
         /**
@@ -12663,7 +12640,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -12961,7 +12938,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -13066,7 +13043,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -13362,7 +13339,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -13433,7 +13410,7 @@ export interface operations {
               };
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -13573,7 +13550,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -13640,7 +13617,7 @@ export interface operations {
               };
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -13781,7 +13758,7 @@ export interface operations {
       query?: {
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         limit?: number;
         online?: 'true' | 'false';
         ownerId?: string;
@@ -13999,7 +13976,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -14295,7 +14272,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -14533,7 +14510,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -14831,7 +14808,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -14934,7 +14911,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -15230,7 +15207,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -15297,7 +15274,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -15439,7 +15416,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -15587,7 +15564,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -15884,7 +15861,7 @@ export interface operations {
       query: {
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @example 20 */
         limit: number;
         status?: 'sending' | 'accepted' | 'failed' | 'suppressed' | 'bounced';
@@ -15952,7 +15929,7 @@ export interface operations {
               /** Format: uuid */
               id: string;
               /** @enum {string} */
-              language: 'et' | 'en' | 'ru';
+              language: 'et' | 'en';
               lastError:
                 | ('SMTP_FAILED' | 'SUPPRESSED' | 'HARD_BOUNCE' | 'SOFT_BOUNCE' | 'COMPLAINT')
                 | null;
@@ -15976,7 +15953,7 @@ export interface operations {
                 createdAt: string & (unknown & unknown);
                 id: string & (unknown & unknown);
                 /** @enum {string} */
-                language: 'et' | 'en' | 'ru';
+                language: 'et' | 'en';
                 lastError:
                   | ('SMTP_FAILED' | 'SUPPRESSED' | 'HARD_BOUNCE' | 'SOFT_BOUNCE' | 'COMPLAINT')
                   | null;
@@ -15991,7 +15968,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -16288,7 +16265,7 @@ export interface operations {
       query: {
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @example 20 */
         limit: number;
         reason?: 'unsubscribe' | 'hard_bounce' | 'complaint';
@@ -16380,7 +16357,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -16818,7 +16795,7 @@ export interface operations {
       query: {
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @example 20 */
         limit: number;
         status?: 'draft' | 'running' | 'paused' | 'completed';
@@ -16897,7 +16874,6 @@ export interface operations {
               title: {
                 en: string;
                 et: string;
-                ru: string;
               };
               /** @enum {string} */
               unit: 'user' | 'device';
@@ -16972,7 +16948,6 @@ export interface operations {
                 title: {
                   en: string;
                   et: string;
-                  ru: string;
                 };
                 /** @enum {string} */
                 unit: 'user' | 'device';
@@ -17027,7 +17002,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -17323,7 +17298,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -17349,7 +17324,6 @@ export interface operations {
           title: {
             en: string;
             et: string;
-            ru: string;
           };
           /** @enum {string} */
           unit: 'user' | 'device';
@@ -17430,7 +17404,6 @@ export interface operations {
               title: {
                 en: string;
                 et: string;
-                ru: string;
               };
               /** @enum {string} */
               unit: 'user' | 'device';
@@ -17504,7 +17477,6 @@ export interface operations {
                 title: {
                   en: string;
                   et: string;
-                  ru: string;
                 };
                 /** @enum {string} */
                 unit: 'user' | 'device';
@@ -17558,7 +17530,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -17698,7 +17670,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -17751,7 +17723,6 @@ export interface operations {
               title: {
                 en: string;
                 et: string;
-                ru: string;
               };
               /** @enum {string} */
               unit: 'user' | 'device';
@@ -17825,7 +17796,6 @@ export interface operations {
                 title: {
                   en: string;
                   et: string;
-                  ru: string;
                 };
                 /** @enum {string} */
                 unit: 'user' | 'device';
@@ -17879,7 +17849,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -18020,7 +17990,7 @@ export interface operations {
       query?: {
         from?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         to?: string;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
@@ -18118,7 +18088,6 @@ export interface operations {
               title: {
                 en: string;
                 et: string;
-                ru: string;
               };
               /** @enum {string} */
               unit: 'user' | 'device';
@@ -18174,7 +18143,6 @@ export interface operations {
             notice: {
               en: string;
               et: string;
-              ru: string;
             };
             stale: boolean;
             /** @constant */
@@ -18234,7 +18202,6 @@ export interface operations {
                 title: {
                   en: string;
                   et: string;
-                  ru: string;
                 };
                 /** @enum {string} */
                 unit: 'user' | 'device';
@@ -18288,7 +18255,6 @@ export interface operations {
               notice: {
                 en: string;
                 et: string;
-                ru: string;
               };
               stale: boolean;
               /** @constant */
@@ -18311,7 +18277,7 @@ export interface operations {
               }[];
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -18610,7 +18576,7 @@ export interface operations {
         cursor?: string;
         environment?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         scopeId?: string;
@@ -18714,7 +18680,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -19010,7 +18976,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -19082,7 +19048,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -19222,7 +19188,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -19297,7 +19263,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -19580,7 +19546,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -19643,7 +19609,6 @@ export interface operations {
               key: string;
               name_en: string;
               name_et: string;
-              name_ru: string;
               prerequisites: string[];
             }[];
             stale: boolean;
@@ -19660,7 +19625,6 @@ export interface operations {
                 };
                 name_en: string;
                 name_et: string;
-                name_ru: string;
                 prerequisites: string[];
               }[];
               nextCursor: string | null;
@@ -19668,7 +19632,7 @@ export interface operations {
               updatedAt: string;
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -19967,7 +19931,7 @@ export interface operations {
         /** @example example */
         key: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         orgId?: string;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
@@ -20073,7 +20037,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -20370,7 +20334,7 @@ export interface operations {
       query: {
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @example 50 */
         limit: number;
         status?: 'open' | 'reviewed' | 'dismissed';
@@ -20567,7 +20531,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -20863,7 +20827,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -21031,7 +20995,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -21171,7 +21135,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -21323,7 +21287,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -21465,7 +21429,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -21556,7 +21520,7 @@ export interface operations {
               id: string;
               lagging: boolean;
               /** @enum {string} */
-              language: 'et' | 'en' | 'ru';
+              language: 'et' | 'en';
               lastAttemptAt: string | null;
               lastError: string | null;
               lastErrorAt: string | null;
@@ -21607,7 +21571,7 @@ export interface operations {
                 id: string;
                 lagging: boolean;
                 /** @enum {string} */
-                language: 'et' | 'en' | 'ru';
+                language: 'et' | 'en';
                 lastAttemptAt: (string & (unknown & unknown)) | null;
                 lastError: string | null;
                 lastErrorAt: (string & (unknown & unknown)) | null;
@@ -21629,7 +21593,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -21929,7 +21893,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -22103,7 +22067,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -22401,7 +22365,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -22478,7 +22442,6 @@ export interface operations {
               title: {
                 en: string;
                 et: string;
-                ru: string;
               };
             }[];
             stale: boolean;
@@ -22505,7 +22468,6 @@ export interface operations {
                 title: {
                   en: string;
                   et: string;
-                  ru: string;
                 };
               }[];
               nextCursor: string | null;
@@ -22513,7 +22475,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -22810,7 +22772,7 @@ export interface operations {
       query: {
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @example 50 */
         limit: number;
         /**
@@ -22903,7 +22865,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -23201,7 +23163,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         limit?: number;
         name?: string;
         /** @description Cursor pagination. Canonical JSON representation only. */
@@ -23291,7 +23253,7 @@ export interface operations {
               nextCursor: string | null;
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -23587,7 +23549,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -23649,7 +23611,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -23789,7 +23751,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -23808,14 +23770,12 @@ export interface operations {
           notes: {
             en: string[];
             et: string[];
-            ru: string[];
           };
           /** Format: date-time */
           publishedAt: string;
           title: {
             en: string;
             et: string;
-            ru: string;
           };
           version: string;
         };
@@ -23838,14 +23798,12 @@ export interface operations {
               notes: {
                 en: string[];
                 et: string[];
-                ru: string[];
               };
               /** Format: date-time */
               publishedAt: string;
               title: {
                 en: string;
                 et: string;
-                ru: string;
               };
               version: string;
             };
@@ -23862,13 +23820,11 @@ export interface operations {
                 notes: {
                   en: string[];
                   et: string[];
-                  ru: string[];
                 };
                 publishedAt: string & (unknown & unknown);
                 title: {
                   en: string;
                   et: string;
-                  ru: string;
                 };
                 version: string;
               };
@@ -23876,7 +23832,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -24017,7 +23973,7 @@ export interface operations {
       query?: {
         from?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         to?: string;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
@@ -24076,7 +24032,7 @@ export interface operations {
               }[];
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -24217,7 +24173,7 @@ export interface operations {
       query?: {
         from?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         to?: string;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
@@ -24318,7 +24274,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -24459,7 +24415,7 @@ export interface operations {
       query?: {
         from?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         to?: string;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
@@ -24542,7 +24498,7 @@ export interface operations {
               window: 'since-process-start';
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -24683,7 +24639,7 @@ export interface operations {
       query?: {
         from?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         to?: string;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
@@ -24763,7 +24719,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -24904,7 +24860,7 @@ export interface operations {
       query?: {
         from?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         to?: string;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
@@ -24997,7 +24953,7 @@ export interface operations {
               verified: number;
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -25137,7 +25093,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -25267,7 +25223,7 @@ export interface operations {
               version: '8.0.0';
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -25563,7 +25519,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -25754,7 +25710,7 @@ export interface operations {
                   };
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -25894,7 +25850,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -26240,7 +26196,7 @@ export interface operations {
               };
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -26381,7 +26337,7 @@ export interface operations {
       query: {
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @example 50 */
         limit: number;
         search?: string;
@@ -26476,7 +26432,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -26772,7 +26728,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -26839,7 +26795,7 @@ export interface operations {
               };
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -26979,7 +26935,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -27072,7 +27028,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -27212,7 +27168,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -27250,7 +27206,7 @@ export interface operations {
               accepted: true;
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -27390,7 +27346,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -27450,7 +27406,7 @@ export interface operations {
               };
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -27732,7 +27688,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -27818,7 +27774,7 @@ export interface operations {
               };
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -28114,7 +28070,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -28175,7 +28131,7 @@ export interface operations {
               };
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -28315,7 +28271,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -28353,7 +28309,7 @@ export interface operations {
               accepted: true;
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -28493,7 +28449,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -28531,7 +28487,7 @@ export interface operations {
               reset: true;
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -28671,7 +28627,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -28729,7 +28685,7 @@ export interface operations {
               verified: true;
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -28869,7 +28825,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -28974,7 +28930,7 @@ export interface operations {
               updatedAt: string;
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -29272,7 +29228,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -29385,7 +29341,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -29683,7 +29639,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -29797,7 +29753,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -30093,7 +30049,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -30192,7 +30148,7 @@ export interface operations {
               updatedAt: string;
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -30490,8 +30446,8 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
-        language?: 'et' | 'en' | 'ru';
+        lang?: 'et' | 'en';
+        language?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -30556,7 +30512,6 @@ export interface operations {
               name: string;
               name_en: string;
               name_et: string;
-              name_ru: string;
             }[];
             sourceUrl: string;
             /** @constant */
@@ -30575,7 +30530,6 @@ export interface operations {
                 name: string;
                 name_en: string;
                 name_et: string;
-                name_ru: string;
               }[];
               nextCursor: string | null;
               selection: {
@@ -30590,7 +30544,7 @@ export interface operations {
               year: number;
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -30889,8 +30843,8 @@ export interface operations {
         cursor?: string;
         date?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
-        language?: 'et' | 'en' | 'ru';
+        lang?: 'et' | 'en';
+        language?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -30993,7 +30947,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -31291,7 +31245,7 @@ export interface operations {
         cursor?: string;
         deviceId?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         orgId?: string;
         /** @example 200 */
         pageSize?: number;
@@ -31406,10 +31360,6 @@ export interface operations {
               name: {
                 en: string;
                 et: string;
-                fi: string;
-                lt: string;
-                lv: string;
-                ru: string;
               };
               reasons: {
                 /** @enum {string} */
@@ -31436,10 +31386,6 @@ export interface operations {
                 message: {
                   en: string;
                   et: string;
-                  fi: string;
-                  lt: string;
-                  lv: string;
-                  ru: string;
                 };
                 missing: string[];
               }[];
@@ -31566,10 +31512,6 @@ export interface operations {
                 name: {
                   en: string;
                   et: string;
-                  fi: string;
-                  lt: string;
-                  lv: string;
-                  ru: string;
                 };
                 reasons: {
                   /** @enum {string} */
@@ -31596,10 +31538,6 @@ export interface operations {
                   message: {
                     en: string;
                     et: string;
-                    fi: string;
-                    lt: string;
-                    lv: string;
-                    ru: string;
                   };
                   missing: string[];
                 }[];
@@ -31674,7 +31612,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -31974,7 +31912,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -32050,7 +31988,6 @@ export interface operations {
             operators: {
               billHint_en: string;
               billHint_et: string;
-              billHint_ru: string;
               id: string;
               name: string;
               packages: {
@@ -32196,7 +32133,6 @@ export interface operations {
                 items: {
                   billHint_en: string;
                   billHint_et: string;
-                  billHint_ru: string;
                   id: string;
                   localized: {
                     billHint: string | null;
@@ -32316,7 +32252,7 @@ export interface operations {
               updatedAt: string;
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -32614,7 +32550,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -32675,7 +32611,6 @@ export interface operations {
             features: {
               description_en: string;
               description_et: string;
-              description_ru: string;
               /** @enum {string} */
               id:
                 | 'news'
@@ -32690,7 +32625,6 @@ export interface operations {
                 | 'digest';
               name_en: string;
               name_et: string;
-              name_ru: string;
               requirements: string[];
               sample: unknown | null;
             }[];
@@ -32728,7 +32662,6 @@ export interface operations {
                 | {
                     description_en: string;
                     description_et: string;
-                    description_ru: string;
                     /** @constant */
                     id: 'news';
                     localized: {
@@ -32737,7 +32670,6 @@ export interface operations {
                     };
                     name_en: string;
                     name_et: string;
-                    name_ru: string;
                     requirements: string[];
                     sample: {
                       publishedAt: string;
@@ -32751,7 +32683,6 @@ export interface operations {
                 | {
                     description_en: string;
                     description_et: string;
-                    description_ru: string;
                     /** @constant */
                     id: 'weather';
                     localized: {
@@ -32760,7 +32691,6 @@ export interface operations {
                     };
                     name_en: string;
                     name_et: string;
-                    name_ru: string;
                     requirements: string[];
                     sample: {
                       current: {
@@ -32800,7 +32730,6 @@ export interface operations {
                 | {
                     description_en: string;
                     description_et: string;
-                    description_ru: string;
                     /** @constant */
                     id: 'electricity';
                     localized: {
@@ -32809,7 +32738,6 @@ export interface operations {
                     };
                     name_en: string;
                     name_et: string;
-                    name_ru: string;
                     requirements: string[];
                     sample: {
                       breakdown: {
@@ -32924,7 +32852,6 @@ export interface operations {
                 | {
                     description_en: string;
                     description_et: string;
-                    description_ru: string;
                     /** @constant */
                     id: 'markets';
                     localized: {
@@ -32933,7 +32860,6 @@ export interface operations {
                     };
                     name_en: string;
                     name_et: string;
-                    name_ru: string;
                     requirements: string[];
                     sample: {
                       change: {
@@ -32970,7 +32896,6 @@ export interface operations {
                 | {
                     description_en: string;
                     description_et: string;
-                    description_ru: string;
                     /** @constant */
                     id: 'currency';
                     localized: {
@@ -32979,7 +32904,6 @@ export interface operations {
                     };
                     name_en: string;
                     name_et: string;
-                    name_ru: string;
                     requirements: string[];
                     sample: {
                       /** @constant */
@@ -32995,7 +32919,6 @@ export interface operations {
                 | {
                     description_en: string;
                     description_et: string;
-                    description_ru: string;
                     /** @constant */
                     id: 'map';
                     localized: {
@@ -33004,7 +32927,6 @@ export interface operations {
                     };
                     name_en: string;
                     name_et: string;
-                    name_ru: string;
                     requirements: string[];
                     sample: {
                       importance: number;
@@ -33019,7 +32941,6 @@ export interface operations {
                 | {
                     description_en: string;
                     description_et: string;
-                    description_ru: string;
                     /** @constant */
                     id: 'baltic';
                     localized: {
@@ -33028,7 +32949,6 @@ export interface operations {
                     };
                     name_en: string;
                     name_et: string;
-                    name_ru: string;
                     requirements: string[];
                     sample: {
                       consumptionMw: number | null;
@@ -33042,7 +32962,6 @@ export interface operations {
                 | {
                     description_en: string;
                     description_et: string;
-                    description_ru: string;
                     /** @constant */
                     id: 'signals';
                     localized: {
@@ -33051,7 +32970,6 @@ export interface operations {
                     };
                     name_en: string;
                     name_et: string;
-                    name_ru: string;
                     requirements: string[];
                     sample: {
                       nextMeeting: string | null;
@@ -33066,7 +32984,6 @@ export interface operations {
                 | {
                     description_en: string;
                     description_et: string;
-                    description_ru: string;
                     /** @constant */
                     id: 'transport';
                     localized: {
@@ -33075,7 +32992,6 @@ export interface operations {
                     };
                     name_en: string;
                     name_et: string;
-                    name_ru: string;
                     requirements: string[];
                     sample:
                       | {
@@ -33092,7 +33008,6 @@ export interface operations {
                 | {
                     description_en: string;
                     description_et: string;
-                    description_ru: string;
                     /** @constant */
                     id: 'digest';
                     localized: {
@@ -33101,7 +33016,6 @@ export interface operations {
                     };
                     name_en: string;
                     name_et: string;
-                    name_ru: string;
                     requirements: string[];
                     sample: {
                       agenda: {
@@ -33291,14 +33205,14 @@ export interface operations {
                         }[];
                         generatedAt: string | null;
                         /** @enum {string} */
-                        language: 'et' | 'en' | 'ru';
+                        language: 'et' | 'en';
                         modelVersion: string | null;
                         stale: boolean;
                         updatedAt: string;
                         warnings: string[];
                       } | null;
                       /** @enum {string} */
-                      language: 'et' | 'en' | 'ru';
+                      language: 'et' | 'en';
                       portfolioChange: {
                         amount: number;
                         /** @constant */
@@ -33766,14 +33680,14 @@ export interface operations {
                           }[];
                           generatedAt: string | null;
                           /** @enum {string} */
-                          language: 'et' | 'en' | 'ru';
+                          language: 'et' | 'en';
                           modelVersion: string | null;
                           stale: boolean;
                           updatedAt: string;
                           warnings: string[];
                         } | null;
                         /** @enum {string} */
-                        language: 'et' | 'en' | 'ru';
+                        language: 'et' | 'en';
                         portfolioChange: {
                           amount: number;
                           /** @constant */
@@ -34153,14 +34067,14 @@ export interface operations {
                           }[];
                           generatedAt: string | null;
                           /** @enum {string} */
-                          language: 'et' | 'en' | 'ru';
+                          language: 'et' | 'en';
                           modelVersion: string | null;
                           stale: boolean;
                           updatedAt: string;
                           warnings: string[];
                         } | null;
                         /** @enum {string} */
-                        language: 'et' | 'en' | 'ru';
+                        language: 'et' | 'en';
                         portfolioChange: {
                           amount: number;
                           /** @constant */
@@ -34970,7 +34884,7 @@ export interface operations {
               updatedAt: string;
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -35266,8 +35180,8 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
-        language?: 'et' | 'en' | 'ru';
+        lang?: 'et' | 'en';
+        language?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -35324,7 +35238,7 @@ export interface operations {
         content: {
           'application/json': {
             /** @enum {string} */
-            language: 'et' | 'en' | 'ru';
+            language: 'et' | 'en';
             messages: {
               [key: string]: string;
             };
@@ -35335,7 +35249,7 @@ export interface operations {
           'application/vnd.hommik.v2+json': {
             data: {
               /** @enum {string} */
-              language: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+              language: 'et' | 'en';
               messages: {
                 [key: string]: string;
               };
@@ -35343,7 +35257,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -35643,7 +35557,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -35720,7 +35634,6 @@ export interface operations {
                 | 'energy';
               name_en: string;
               name_et: string;
-              name_ru: string;
               reason: string | null;
               sourceIds: string[];
               unavailableReasons: {
@@ -35735,7 +35648,6 @@ export interface operations {
                   | 'FEATURE_FLAGS_UNAVAILABLE';
                 message_en: string;
                 message_et: string;
-                message_ru: string;
                 sourceId: string;
               }[];
               updateInterval: number;
@@ -35745,7 +35657,6 @@ export interface operations {
               id: string;
               name_en: string;
               name_et: string;
-              name_ru: string;
               zoom: number;
             }[];
             stale: boolean;
@@ -35777,7 +35688,6 @@ export interface operations {
                   };
                   name_en: string;
                   name_et: string;
-                  name_ru: string;
                   reason: string | null;
                   sourceIds: string[];
                   unavailableReasons: {
@@ -35795,7 +35705,6 @@ export interface operations {
                     };
                     message_en: string;
                     message_et: string;
-                    message_ru: string;
                     sourceId: string;
                   }[];
                   updateInterval: number;
@@ -35816,7 +35725,6 @@ export interface operations {
                   };
                   name_en: string;
                   name_et: string;
-                  name_ru: string;
                   zoom: number;
                 }[];
                 nextCursor: string | null;
@@ -35830,7 +35738,7 @@ export interface operations {
               updatedAt: string;
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -36128,7 +36036,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -36190,7 +36098,6 @@ export interface operations {
               id: string;
               name_en: string;
               name_et: string;
-              name_ru: string;
               symbols: string[];
             }[];
             stale: boolean;
@@ -36206,7 +36113,6 @@ export interface operations {
                 };
                 name_en: string;
                 name_et: string;
-                name_ru: string;
                 symbols: string[];
               }[];
               nextCursor: string | null;
@@ -36214,7 +36120,7 @@ export interface operations {
               updatedAt: string;
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -36514,7 +36420,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -36576,14 +36482,12 @@ export interface operations {
               id: string;
               name_en: string;
               name_et: string;
-              name_ru: string;
             }[];
             sources: {
               articlesPerDay: number;
               id: string;
               initials: string;
-              /** @enum {string} */
-              language: 'et' | 'en' | 'ru';
+              language: string;
               logoUrl: string | null;
               name: string;
               /** @enum {string} */
@@ -36607,7 +36511,6 @@ export interface operations {
                   };
                   name_en: string;
                   name_et: string;
-                  name_ru: string;
                 }[];
                 nextCursor: string | null;
                 selection: {
@@ -36621,8 +36524,7 @@ export interface operations {
                   articlesPerDay: number;
                   id: string;
                   initials: string;
-                  /** @enum {string} */
-                  language: 'et' | 'en' | 'ru';
+                  language: string;
                   logoUrl: string | null;
                   name: string;
                   /** @enum {string} */
@@ -36651,7 +36553,7 @@ export interface operations {
               updatedAt: string;
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -36949,7 +36851,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -37111,7 +37013,7 @@ export interface operations {
               updatedAt: string;
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -37409,8 +37311,8 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
-        language?: 'et' | 'en' | 'ru';
+        lang?: 'et' | 'en';
+        language?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -37486,7 +37388,7 @@ export interface operations {
               nextCursor: string | null;
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -37782,8 +37684,8 @@ export interface operations {
     parameters: {
       query: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
-        language?: 'et' | 'en' | 'ru';
+        lang?: 'et' | 'en';
+        language?: 'et' | 'en';
         /** @example 0 */
         lat: number;
         /** @example 0 */
@@ -37869,7 +37771,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -38165,7 +38067,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -38241,7 +38143,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -38383,8 +38285,8 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
-        language?: 'et' | 'en' | 'ru';
+        lang?: 'et' | 'en';
+        language?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -38570,7 +38472,7 @@ export interface operations {
             };
             iso2: string;
             /** @enum {string} */
-            language: 'et' | 'en' | 'ru';
+            language: 'et' | 'en';
             layers: {
               attribution: string;
               available: boolean;
@@ -38690,7 +38592,6 @@ export interface operations {
                   | 'FEATURE_FLAGS_UNAVAILABLE';
                 message_en: string;
                 message_et: string;
-                message_ru: string;
                 sourceId: string;
               }[];
               /** Format: date-time */
@@ -38699,7 +38600,6 @@ export interface operations {
             name: string;
             name_en: string;
             name_et: string;
-            name_ru: string;
             profile: {
               available: boolean;
               capital: string | null;
@@ -38907,7 +38807,6 @@ export interface operations {
               description: string | null;
               description_en: string | null;
               description_et: string | null;
-              description_ru: string | null;
               observedAt: string | null;
               source: string;
               stale: boolean;
@@ -39065,7 +38964,7 @@ export interface operations {
                 updatedAt: string;
               }[];
               /** @enum {string} */
-              language: 'et' | 'en' | 'ru';
+              language: 'et' | 'en';
               layers: {
                 attribution: string;
                 available: boolean;
@@ -39184,7 +39083,6 @@ export interface operations {
                   };
                   message_en: string;
                   message_et: string;
-                  message_ru: string;
                   sourceId: string;
                 }[];
                 updatedAt: string;
@@ -39195,7 +39093,6 @@ export interface operations {
               name: string;
               name_en: string;
               name_et: string;
-              name_ru: string;
               nextCursor: string | null;
               profile: {
                 available: boolean;
@@ -39649,7 +39546,6 @@ export interface operations {
                           };
                           message_en: string;
                           message_et: string;
-                          message_ru: string;
                           sourceId: string;
                         }[];
                         updatedAt: string;
@@ -39776,7 +39672,6 @@ export interface operations {
                           };
                           message_en: string;
                           message_et: string;
-                          message_ru: string;
                           sourceId: string;
                         }[];
                         updatedAt: string;
@@ -40010,7 +39905,6 @@ export interface operations {
                         description: string | null;
                         description_en: string | null;
                         description_et: string | null;
-                        description_ru: string | null;
                         localized: {
                           description: string | null;
                         };
@@ -40032,7 +39926,6 @@ export interface operations {
                         description: string | null;
                         description_en: string | null;
                         description_et: string | null;
-                        description_ru: string | null;
                         localized: {
                           description: string | null;
                         };
@@ -40077,7 +39970,6 @@ export interface operations {
                 description: string | null;
                 description_en: string | null;
                 description_et: string | null;
-                description_ru: string | null;
                 localized: {
                   description: string | null;
                 };
@@ -40090,7 +39982,7 @@ export interface operations {
               };
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -40391,8 +40283,8 @@ export interface operations {
         cursor?: string;
         from?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
-        language?: 'et' | 'en' | 'ru';
+        lang?: 'et' | 'en';
+        language?: 'et' | 'en';
         limit?: number;
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
@@ -40530,7 +40422,7 @@ export interface operations {
             from: string;
             iso2: string;
             /** @enum {string} */
-            language: 'et' | 'en' | 'ru';
+            language: 'et' | 'en';
             news: {
               /** @enum {string} */
               category:
@@ -40668,7 +40560,7 @@ export interface operations {
               from: string & (unknown & unknown);
               iso2: string;
               /** @enum {string} */
-              language: 'et' | 'en' | 'ru';
+              language: 'et' | 'en';
               news: {
                 items: {
                   /** @enum {string} */
@@ -40731,7 +40623,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -41029,7 +40921,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -41120,7 +41012,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -41418,7 +41310,7 @@ export interface operations {
         amount?: number;
         from?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         to?: string;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
@@ -41512,7 +41404,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -41810,7 +41702,7 @@ export interface operations {
         code?: string;
         days?: number;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -41891,7 +41783,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -42187,7 +42079,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -43957,7 +43849,7 @@ export interface operations {
               watchlist: string[];
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -44253,7 +44145,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -44796,7 +44688,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -45094,7 +44986,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -45189,7 +45081,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -45485,7 +45377,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -45538,7 +45430,7 @@ export interface operations {
               };
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -45678,7 +45570,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -45722,7 +45614,7 @@ export interface operations {
               acknowledged: true;
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -45869,7 +45761,7 @@ export interface operations {
         /** @example 1 */
         days: number;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -46008,7 +45900,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -46304,7 +46196,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -46369,7 +46261,6 @@ export interface operations {
             notice: {
               en: string;
               et: string;
-              ru: string;
             };
             reason: ('CONSENT_REQUIRED' | 'FEATURE_DISABLED' | 'FLAGS_UNAVAILABLE') | null;
             stale: boolean;
@@ -46384,14 +46275,13 @@ export interface operations {
               notice: {
                 en: string;
                 et: string;
-                ru: string;
               };
               reason: ('CONSENT_REQUIRED' | 'FEATURE_DISABLED' | 'FLAGS_UNAVAILABLE') | null;
               stale: boolean;
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -46687,7 +46577,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -46786,7 +46676,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -46926,7 +46816,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -47075,7 +46965,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -47217,7 +47107,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -47287,7 +47177,6 @@ export interface operations {
               text: {
                 en: string;
                 et: string;
-                ru: string;
               };
             }[];
             stale: boolean;
@@ -47303,7 +47192,6 @@ export interface operations {
                 text: {
                   en: string;
                   et: string;
-                  ru: string;
                 };
               }[];
               nextCursor: string | null;
@@ -47316,7 +47204,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -47612,7 +47500,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -47667,7 +47555,6 @@ export interface operations {
             notice: {
               en: string;
               et: string;
-              ru: string;
             };
             outletCount: number;
             outlets: {
@@ -47722,7 +47609,6 @@ export interface operations {
               name: {
                 en: string;
                 et: string;
-                ru: string;
               };
               outletCount: number;
               outletIds: string[];
@@ -47754,7 +47640,6 @@ export interface operations {
               notice: {
                 en: string;
                 et: string;
-                ru: string;
               };
               outletCount: number;
               outlets: {
@@ -47805,7 +47690,6 @@ export interface operations {
                 name: {
                   en: string;
                   et: string;
-                  ru: string;
                 };
                 outletCount: number;
                 outletIds: string[];
@@ -47816,7 +47700,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -47956,7 +47840,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -48117,7 +48001,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -48413,7 +48297,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -48546,7 +48430,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -48686,7 +48570,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -48742,7 +48626,7 @@ export interface operations {
               duplicates: number;
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -48884,7 +48768,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -48958,7 +48842,6 @@ export interface operations {
               title: {
                 en: string;
                 et: string;
-                ru: string;
               };
               /** @enum {string} */
               unit: 'user' | 'device';
@@ -48989,7 +48872,6 @@ export interface operations {
             notice: {
               en: string;
               et: string;
-              ru: string;
             };
             reason:
               | (
@@ -49019,7 +48901,6 @@ export interface operations {
                 title: {
                   en: string;
                   et: string;
-                  ru: string;
                 };
                 /** @enum {string} */
                 unit: 'user' | 'device';
@@ -49049,7 +48930,6 @@ export interface operations {
               notice: {
                 en: string;
                 et: string;
-                ru: string;
               };
               reason:
                 | (
@@ -49068,7 +48948,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -49364,7 +49244,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -49435,7 +49315,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -49577,7 +49457,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -49692,7 +49572,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -49988,7 +49868,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -50383,7 +50263,7 @@ export interface operations {
                     }[];
                     generatedAt: string | null;
                     /** @enum {string} */
-                    language: 'et' | 'en' | 'ru';
+                    language: 'et' | 'en';
                     modelVersion: string | null;
                     stale: boolean;
                     /** Format: date-time */
@@ -50748,7 +50628,7 @@ export interface operations {
                         }[];
                         generatedAt: string | null;
                         /** @enum {string} */
-                        language: 'et' | 'en' | 'ru';
+                        language: 'et' | 'en';
                         modelVersion: string | null;
                         stale: boolean;
                         /** Format: date-time */
@@ -50756,7 +50636,7 @@ export interface operations {
                         warnings: string[];
                       } | null;
                       /** @enum {string} */
-                      language: 'et' | 'en' | 'ru';
+                      language: 'et' | 'en';
                       portfolioChangeEur: number | null;
                       /** @constant */
                       schemaVersion: 10;
@@ -51128,7 +51008,6 @@ export interface operations {
                         id: 'brent' | 'ttf' | 'gold' | 'wheat';
                         name_en: string;
                         name_et: string;
-                        name_ru: string;
                         observedAt: string | null;
                         price: number | null;
                         source: string;
@@ -51155,7 +51034,6 @@ export interface operations {
                         id: 'inflation' | 'unemployment' | 'gdp-growth';
                         name_en: string;
                         name_et: string;
-                        name_ru: string;
                         stale: boolean;
                         unit: string;
                         /** Format: date-time */
@@ -51925,7 +51803,7 @@ export interface operations {
                       }[];
                       generatedAt: string | null;
                       /** @enum {string} */
-                      language: 'et' | 'en' | 'ru';
+                      language: 'et' | 'en';
                       modelVersion: string | null;
                       stale: boolean;
                       updatedAt: string;
@@ -52399,14 +52277,14 @@ export interface operations {
                           }[];
                           generatedAt: string | null;
                           /** @enum {string} */
-                          language: 'et' | 'en' | 'ru';
+                          language: 'et' | 'en';
                           modelVersion: string | null;
                           stale: boolean;
                           updatedAt: string;
                           warnings: string[];
                         } | null;
                         /** @enum {string} */
-                        language: 'et' | 'en' | 'ru';
+                        language: 'et' | 'en';
                         portfolioChange: {
                           amount: number;
                           /** @constant */
@@ -52970,7 +52848,7 @@ export interface operations {
                                 }[];
                                 generatedAt: (string & unknown & unknown) | null;
                                 /** @enum {string} */
-                                language: 'et' | 'en' | 'ru';
+                                language: 'et' | 'en';
                                 modelVersion: string | null;
                                 stale: boolean;
                                 updatedAt: string & unknown & unknown;
@@ -53033,7 +52911,7 @@ export interface operations {
                                 }[];
                                 generatedAt: (string & unknown & unknown) | null;
                                 /** @enum {string} */
-                                language: 'et' | 'en' | 'ru';
+                                language: 'et' | 'en';
                                 modelVersion: string | null;
                                 stale: boolean;
                                 updatedAt: string & unknown & unknown;
@@ -53549,7 +53427,6 @@ export interface operations {
                           };
                           name_en: string;
                           name_et: string;
-                          name_ru: string;
                           observedAt: string | null;
                           price: {
                             amount: number;
@@ -53584,7 +53461,6 @@ export interface operations {
                           };
                           name_en: string;
                           name_et: string;
-                          name_ru: string;
                           stale: boolean;
                           unit: string;
                           updatedAt: string;
@@ -53624,7 +53500,7 @@ export interface operations {
               validUntil: string;
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -53920,7 +53796,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -54200,7 +54076,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -54340,7 +54216,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -54409,7 +54285,7 @@ export interface operations {
               serverTime: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -54553,7 +54429,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -54859,7 +54735,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -55341,7 +55217,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -55421,7 +55297,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -55561,7 +55437,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -55767,7 +55643,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -55911,7 +55787,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -56206,7 +56082,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -56502,7 +56378,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -56597,7 +56473,7 @@ export interface operations {
               version: number | null;
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -56738,7 +56614,7 @@ export interface operations {
       query: {
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @example 20 */
         limit: number;
         /**
@@ -56854,7 +56730,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -57150,7 +57026,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -57240,7 +57116,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -57382,7 +57258,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -57485,7 +57361,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -57781,7 +57657,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -57880,7 +57756,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -58020,7 +57896,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -58087,7 +57963,6 @@ export interface operations {
             notice: {
               en: string;
               et: string;
-              ru: string;
             };
             reason:
               | (
@@ -58138,7 +58013,6 @@ export interface operations {
               notice: {
                 en: string;
                 et: string;
-                ru: string;
               };
               reason:
                 | (
@@ -58162,7 +58036,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -58306,7 +58180,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -58381,14 +58255,12 @@ export interface operations {
               notes: {
                 en: string[];
                 et: string[];
-                ru: string[];
               };
               /** Format: date-time */
               publishedAt: string;
               title: {
                 en: string;
                 et: string;
-                ru: string;
               };
               version: string;
             }[];
@@ -58410,13 +58282,11 @@ export interface operations {
                 notes: {
                   en: string[];
                   et: string[];
-                  ru: string[];
                 };
                 publishedAt: string & (unknown & unknown);
                 title: {
                   en: string;
                   et: string;
-                  ru: string;
                 };
                 version: string;
               }[];
@@ -58432,7 +58302,7 @@ export interface operations {
               version: string;
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -58882,7 +58752,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -59098,7 +58968,7 @@ export interface operations {
               } | null;
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -59394,7 +59264,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -59438,7 +59308,6 @@ export interface operations {
             notice: {
               en: string;
               et: string;
-              ru: string;
             };
             outletCount: number;
             reason: ('INSUFFICIENT_OUTLETS' | 'INSUFFICIENT_SOURCE_TEXT') | null;
@@ -59477,7 +59346,6 @@ export interface operations {
               notice: {
                 en: string;
                 et: string;
-                ru: string;
               };
               outletCount: number;
               reason: ('INSUFFICIENT_OUTLETS' | 'INSUFFICIENT_SOURCE_TEXT') | null;
@@ -59503,7 +59371,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -59643,7 +59511,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -59665,7 +59533,7 @@ export interface operations {
         'application/json': {
           articleIds: string[];
           /** @enum {string} */
-          language: 'et' | 'ru';
+          language: 'et' | 'en';
         };
       };
     };
@@ -59700,7 +59568,7 @@ export interface operations {
                 | null;
               stale: boolean;
               /** @enum {string} */
-              targetLanguage: 'et' | 'ru';
+              targetLanguage: 'et' | 'en';
               translation: {
                 attribution: {
                   name: string;
@@ -59708,7 +59576,7 @@ export interface operations {
                   url: string;
                 };
                 /** @enum {string} */
-                language: 'et' | 'ru';
+                language: 'et' | 'en';
                 /** @constant */
                 machineTranslated: true;
                 /** @enum {string} */
@@ -59723,7 +59591,6 @@ export interface operations {
             notice: {
               en: string;
               et: string;
-              ru: string;
             };
             stale: boolean;
             /** Format: date-time */
@@ -59752,7 +59619,7 @@ export interface operations {
                   | null;
                 stale: boolean;
                 /** @enum {string} */
-                targetLanguage: 'et' | 'ru';
+                targetLanguage: 'et' | 'en';
                 translation: {
                   attribution: {
                     name: string;
@@ -59760,7 +59627,7 @@ export interface operations {
                     url: string;
                   };
                   /** @enum {string} */
-                  language: 'et' | 'ru';
+                  language: 'et' | 'en';
                   /** @constant */
                   machineTranslated: true;
                   /** @enum {string} */
@@ -59774,13 +59641,12 @@ export interface operations {
               notice: {
                 en: string;
                 et: string;
-                ru: string;
               };
               stale: boolean;
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -59922,7 +59788,7 @@ export interface operations {
         /** @example stable */
         channel: 'stable' | 'beta';
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -60019,7 +59885,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -60315,7 +60181,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -60492,7 +60358,7 @@ export interface operations {
               };
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -60632,7 +60498,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -60672,7 +60538,7 @@ export interface operations {
               qrUrl: string;
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -60812,7 +60678,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -60857,7 +60723,7 @@ export interface operations {
               deviceToken: string;
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -60998,7 +60864,7 @@ export interface operations {
       query?: {
         day?: 'today' | 'tomorrow';
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -61687,7 +61553,7 @@ export interface operations {
               vatRate: number;
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -61985,7 +61851,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -62068,7 +61934,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -62369,7 +62235,7 @@ export interface operations {
         /** @example 1 */
         kwh: number;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -62567,7 +62433,7 @@ export interface operations {
               vatRate: number;
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -62865,7 +62731,7 @@ export interface operations {
         /** @example 7 */
         days?: number;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -63019,7 +62885,7 @@ export interface operations {
               warnings: string[];
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -63315,7 +63181,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -63511,7 +63377,7 @@ export interface operations {
               weatherPolicy: 'as-issued-only';
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -63810,7 +63676,7 @@ export interface operations {
         hours?: number;
         kwh?: number;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -63949,7 +63815,7 @@ export interface operations {
               }[];
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -64247,8 +64113,8 @@ export interface operations {
         /** @example 7 */
         days?: number;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
-        language?: 'et' | 'en' | 'ru';
+        lang?: 'et' | 'en';
+        language?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -64322,7 +64188,7 @@ export interface operations {
             }[];
             generatedAt: string | null;
             /** @enum {string} */
-            language: 'et' | 'en' | 'ru';
+            language: 'et' | 'en';
             modelVersion: string | null;
             stale: boolean;
             /** Format: date-time */
@@ -64383,14 +64249,14 @@ export interface operations {
               }[];
               generatedAt: string | null;
               /** @enum {string} */
-              language: 'et' | 'en' | 'ru';
+              language: 'et' | 'en';
               modelVersion: string | null;
               stale: boolean;
               updatedAt: string;
               warnings: string[];
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -64686,7 +64552,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         month?: string;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
@@ -64899,7 +64765,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -65195,7 +65061,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         period?: 'day' | 'week' | 'month';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
@@ -65368,7 +65234,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -65669,7 +65535,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -65996,7 +65862,7 @@ export interface operations {
               updatedAt: string;
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -66294,7 +66160,7 @@ export interface operations {
         day?: 'today' | 'tomorrow';
         hours?: number;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -66477,7 +66343,7 @@ export interface operations {
               to: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -66773,7 +66639,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -66827,7 +66693,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -66967,7 +66833,7 @@ export interface operations {
     parameters: {
       query: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @example aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa */
         token: string;
         /**
@@ -67032,7 +66898,6 @@ export interface operations {
             notice: {
               en: string;
               et: string;
-              ru: string;
             };
             stale: boolean;
             /** Format: date-time */
@@ -67047,13 +66912,12 @@ export interface operations {
               notice: {
                 en: string;
                 et: string;
-                ru: string;
               };
               stale: boolean;
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -67349,7 +67213,7 @@ export interface operations {
     parameters: {
       query: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @example aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa */
         token: string;
         /**
@@ -67407,7 +67271,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -67550,8 +67414,8 @@ export interface operations {
         cursor?: string;
         from?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
-        language?: 'et' | 'en' | 'ru';
+        lang?: 'et' | 'en';
+        language?: 'et' | 'en';
         limit?: number;
         minImportance?: number;
         /** @description Cursor pagination. Canonical JSON representation only. */
@@ -67766,7 +67630,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -68062,8 +67926,8 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
-        language?: 'et' | 'en' | 'ru';
+        lang?: 'et' | 'en';
+        language?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -68124,7 +67988,7 @@ export interface operations {
           'application/json': {
             eventId: string;
             /** @enum {string} */
-            language: 'et' | 'en' | 'ru';
+            language: 'et' | 'en';
             /** @constant */
             mode: 'extractive';
             stale: boolean;
@@ -68150,7 +68014,7 @@ export interface operations {
             data: {
               eventId: string;
               /** @enum {string} */
-              language: 'et' | 'en' | 'ru';
+              language: 'et' | 'en';
               /** @constant */
               mode: 'extractive';
               stale: boolean;
@@ -68172,7 +68036,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -68473,7 +68337,7 @@ export interface operations {
          * @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language.
          * @example et
          */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -68557,7 +68421,6 @@ export interface operations {
             notice: {
               en: string;
               et: string;
-              ru: string;
             };
             reason:
               | (
@@ -68607,7 +68470,6 @@ export interface operations {
               notice: {
                 en: string;
                 et: string;
-                ru: string;
               };
               reason:
                 | (
@@ -68631,7 +68493,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -69163,7 +69025,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -69297,7 +69159,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -69734,7 +69596,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -69795,7 +69657,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -69935,7 +69797,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -69996,7 +69858,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -70281,7 +70143,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -70383,7 +70245,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -70679,7 +70541,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -70746,7 +70608,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -71029,7 +70891,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -71116,7 +70978,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -71399,7 +71261,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -71487,7 +71349,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -71627,7 +71489,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -71693,7 +71555,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -71978,7 +71840,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -72048,7 +71910,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -72331,7 +72193,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -72394,7 +72256,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -72677,7 +72539,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -72742,7 +72604,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -73029,7 +72891,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -73133,7 +72995,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -73416,7 +73278,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -73522,7 +73384,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -73666,7 +73528,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -73961,7 +73823,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -74257,7 +74119,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -74318,7 +74180,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -74458,7 +74320,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -74487,7 +74349,7 @@ export interface operations {
       };
       path: {
         /** @example et */
-        lang: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang: 'et' | 'en';
       };
       cookie?: never;
     };
@@ -74550,31 +74412,11 @@ export interface operations {
                   missingKeys: string[];
                   translatedKeys: number;
                 };
-                fi: {
-                  invalidKeys: string[];
-                  missingKeys: string[];
-                  translatedKeys: number;
-                };
-                lt: {
-                  invalidKeys: string[];
-                  missingKeys: string[];
-                  translatedKeys: number;
-                };
-                lv: {
-                  invalidKeys: string[];
-                  missingKeys: string[];
-                  translatedKeys: number;
-                };
-                ru: {
-                  invalidKeys: string[];
-                  missingKeys: string[];
-                  translatedKeys: number;
-                };
               };
               totalKeys: number;
             };
             /** @enum {string} */
-            language: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            language: 'et' | 'en';
             messages: {
               [key: string]: string;
             };
@@ -74625,31 +74467,11 @@ export interface operations {
                     missingKeys: string[];
                     translatedKeys: number;
                   };
-                  fi: {
-                    invalidKeys: string[];
-                    missingKeys: string[];
-                    translatedKeys: number;
-                  };
-                  lt: {
-                    invalidKeys: string[];
-                    missingKeys: string[];
-                    translatedKeys: number;
-                  };
-                  lv: {
-                    invalidKeys: string[];
-                    missingKeys: string[];
-                    translatedKeys: number;
-                  };
-                  ru: {
-                    invalidKeys: string[];
-                    missingKeys: string[];
-                    translatedKeys: number;
-                  };
                 };
                 totalKeys: number;
               };
               /** @enum {string} */
-              language: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+              language: 'et' | 'en';
               messages: {
                 [key: string]: string;
               };
@@ -74664,7 +74486,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -75311,7 +75133,7 @@ export interface operations {
         /** @example 96 */
         h?: number;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         token?: string;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
@@ -75423,7 +75245,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -75721,7 +75543,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -75798,7 +75620,6 @@ export interface operations {
                 | 'energy';
               name_en: string;
               name_et: string;
-              name_ru: string;
               reason: string | null;
               sourceIds: string[];
               unavailableReasons: {
@@ -75813,7 +75634,6 @@ export interface operations {
                   | 'FEATURE_FLAGS_UNAVAILABLE';
                 message_en: string;
                 message_et: string;
-                message_ru: string;
                 sourceId: string;
               }[];
               updateInterval: number;
@@ -75846,7 +75666,6 @@ export interface operations {
                 };
                 name_en: string;
                 name_et: string;
-                name_ru: string;
                 reason: string | null;
                 sourceIds: string[];
                 unavailableReasons: {
@@ -75864,7 +75683,6 @@ export interface operations {
                   };
                   message_en: string;
                   message_et: string;
-                  message_ru: string;
                   sourceId: string;
                 }[];
                 updateInterval: number;
@@ -75874,7 +75692,7 @@ export interface operations {
               updatedAt: string;
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -76172,7 +75990,7 @@ export interface operations {
         bbox?: string;
         from?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         limit?: number;
         to?: string;
         /**
@@ -76352,7 +76170,6 @@ export interface operations {
                 | 'FEATURE_FLAGS_UNAVAILABLE';
               message_en: string;
               message_et: string;
-              message_ru: string;
               sourceId: string;
             }[];
             /** Format: date-time */
@@ -76477,13 +76294,12 @@ export interface operations {
                 };
                 message_en: string;
                 message_et: string;
-                message_ru: string;
                 sourceId: string;
               }[];
               updatedAt: string;
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -76779,7 +76595,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -76881,7 +76697,7 @@ export interface operations {
               url: '/api/v1/map/world.pmtiles';
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -77177,7 +76993,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -77356,7 +77172,7 @@ export interface operations {
               version: 8;
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -78321,7 +78137,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         symbols?: string;
@@ -78437,7 +78253,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -78733,7 +78549,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         range?: 'intraday' | '1M' | '6M' | '1Y' | '5Y';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
@@ -78911,7 +78727,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -79208,7 +79024,7 @@ export interface operations {
       query?: {
         interval?: '1m' | '5m' | '15m' | '30m' | '1h' | '1d' | '1wk' | '1mo';
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         range?: '1D' | '5D' | '1M' | '6M' | '1Y' | '5Y';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
@@ -79337,7 +79153,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -79635,7 +79451,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         limit?: number;
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
@@ -79812,7 +79628,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -80108,8 +79924,8 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
-        language?: 'et' | 'en' | 'ru';
+        lang?: 'et' | 'en';
+        language?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -80182,7 +79998,6 @@ export interface operations {
             sectorNames: {
               en: string;
               et: string;
-              ru: string;
             } | null;
             stale: boolean;
             symbol: string;
@@ -80226,14 +80041,13 @@ export interface operations {
               sectorNames: {
                 en: string;
                 et: string;
-                ru: string;
               } | null;
               stale: boolean;
               symbol: string;
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -80529,7 +80343,7 @@ export interface operations {
     parameters: {
       query: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         range?: '1D' | '5D' | '1M' | '6M' | '1Y' | '5Y';
         /** @example example */
         symbols: string;
@@ -80623,7 +80437,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -80919,8 +80733,8 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
-        language?: 'et' | 'en' | 'ru';
+        lang?: 'et' | 'en';
+        language?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -80983,7 +80797,6 @@ export interface operations {
               sectorNames: {
                 en: string;
                 et: string;
-                ru: string;
               };
               symbols: {
                 changePct: number | null;
@@ -81008,7 +80821,6 @@ export interface operations {
                 sectorNames: {
                   en: string;
                   et: string;
-                  ru: string;
                 };
                 symbols: {
                   changePct: number | null;
@@ -81039,7 +80851,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -81339,7 +81151,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         limit?: number;
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
@@ -81506,7 +81318,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -81804,7 +81616,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         q?: string;
@@ -81899,7 +81711,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -82199,7 +82011,7 @@ export interface operations {
         /** @example 2026-12-04 */
         date: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @example example */
         symbol: string;
         /**
@@ -82362,7 +82174,7 @@ export interface operations {
               valuationDate: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -82804,7 +82616,7 @@ export interface operations {
         cursor?: string;
         from?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @example 20 */
         limit?: number;
         to?: string;
@@ -82878,10 +82690,6 @@ export interface operations {
                 message: {
                   en: string;
                   et: string;
-                  fi: string;
-                  lt: string;
-                  lv: string;
-                  ru: string;
                 };
                 /** @constant */
                 reason: 'NO_VERIFIED_HISTORY';
@@ -82892,10 +82700,6 @@ export interface operations {
                 message: {
                   en: string;
                   et: string;
-                  fi: string;
-                  lt: string;
-                  lv: string;
-                  ru: string;
                 };
                 /** @constant */
                 reason: 'NO_VERIFIED_FREE_API';
@@ -82906,10 +82710,6 @@ export interface operations {
                 message: {
                   en: string;
                   et: string;
-                  fi: string;
-                  lt: string;
-                  lv: string;
-                  ru: string;
                 };
                 /** @constant */
                 reason: 'NOT_IMPLEMENTED';
@@ -82945,10 +82745,6 @@ export interface operations {
               title: {
                 en: string;
                 et: string;
-                fi: string;
-                lt: string;
-                lv: string;
-                ru: string;
               };
               /** @enum {string} */
               type:
@@ -82984,10 +82780,6 @@ export interface operations {
                   message: {
                     en: string;
                     et: string;
-                    fi: string;
-                    lt: string;
-                    lv: string;
-                    ru: string;
                   };
                   /** @constant */
                   reason: 'NO_VERIFIED_HISTORY';
@@ -82998,10 +82790,6 @@ export interface operations {
                   message: {
                     en: string;
                     et: string;
-                    fi: string;
-                    lt: string;
-                    lv: string;
-                    ru: string;
                   };
                   /** @constant */
                   reason: 'NO_VERIFIED_FREE_API';
@@ -83012,10 +82800,6 @@ export interface operations {
                   message: {
                     en: string;
                     et: string;
-                    fi: string;
-                    lt: string;
-                    lv: string;
-                    ru: string;
                   };
                   /** @constant */
                   reason: 'NOT_IMPLEMENTED';
@@ -83050,10 +82834,6 @@ export interface operations {
                 title: {
                   en: string;
                   et: string;
-                  fi: string;
-                  lt: string;
-                  lv: string;
-                  ru: string;
                 };
                 /** @enum {string} */
                 type:
@@ -83078,7 +82858,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -83374,7 +83154,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -83442,7 +83222,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -83738,7 +83518,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -83780,7 +83560,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -83920,7 +83700,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -83960,7 +83740,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -84107,7 +83887,7 @@ export interface operations {
         /** @example 1 */
         days: number;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -84243,7 +84023,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -84541,7 +84321,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -84659,7 +84439,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -84955,7 +84735,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -85044,7 +84824,7 @@ export interface operations {
               };
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -85184,7 +84964,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -85272,7 +85052,7 @@ export interface operations {
               };
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -85556,7 +85336,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -85647,7 +85427,7 @@ export interface operations {
               };
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -85930,7 +85710,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -86020,7 +85800,7 @@ export interface operations {
               };
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -86316,7 +86096,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -86383,7 +86163,7 @@ export interface operations {
               };
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -86664,7 +86444,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -86725,7 +86505,6 @@ export interface operations {
             notice: {
               en: string;
               et: string;
-              ru: string;
             };
             reason: ('CONSENT_REQUIRED' | 'FEATURE_DISABLED' | 'FLAGS_UNAVAILABLE') | null;
             stale: boolean;
@@ -86739,14 +86518,13 @@ export interface operations {
               notice: {
                 en: string;
                 et: string;
-                ru: string;
               };
               reason: ('CONSENT_REQUIRED' | 'FEATURE_DISABLED' | 'FLAGS_UNAVAILABLE') | null;
               stale: boolean;
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -87042,7 +86820,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -87075,7 +86853,6 @@ export interface operations {
             notice: {
               en: string;
               et: string;
-              ru: string;
             };
             reason: ('CONSENT_REQUIRED' | 'FEATURE_DISABLED' | 'FLAGS_UNAVAILABLE') | null;
             stale: boolean;
@@ -87089,14 +86866,13 @@ export interface operations {
               notice: {
                 en: string;
                 et: string;
-                ru: string;
               };
               reason: ('CONSENT_REQUIRED' | 'FEATURE_DISABLED' | 'FLAGS_UNAVAILABLE') | null;
               stale: boolean;
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -87238,7 +87014,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -87415,7 +87191,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -87711,7 +87487,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -87936,7 +87712,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -88076,7 +87852,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -88248,7 +88024,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -88685,7 +88461,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -88882,7 +88658,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -89023,7 +88799,7 @@ export interface operations {
       query: {
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @example 20 */
         limit: number;
         /**
@@ -89122,7 +88898,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -89418,7 +89194,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -89565,7 +89341,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -89706,7 +89482,7 @@ export interface operations {
       query?: {
         date?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -89878,7 +89654,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -90176,7 +89952,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         month?: string;
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
@@ -90311,7 +90087,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -90611,7 +90387,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -90745,7 +90521,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -91182,7 +90958,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -91264,7 +91040,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -91404,7 +91180,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -91478,7 +91254,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -91618,7 +91394,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -91701,7 +91477,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -91841,7 +91617,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -91921,7 +91697,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -92061,7 +91837,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -92114,7 +91890,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -92256,7 +92032,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -92476,7 +92252,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -92913,7 +92689,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -93094,7 +92870,7 @@ export interface operations {
               };
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -93236,7 +93012,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -93333,7 +93109,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -93629,7 +93405,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -93690,7 +93466,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -93973,7 +93749,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -94104,7 +93880,7 @@ export interface operations {
                 }[];
                 generatedAt: string | null;
                 /** @enum {string} */
-                language: 'et' | 'en' | 'ru';
+                language: 'et' | 'en';
                 modelVersion: string | null;
                 stale: boolean;
                 /** Format: date-time */
@@ -94112,7 +93888,7 @@ export interface operations {
                 warnings: string[];
               } | null;
               /** @enum {string} */
-              language: 'et' | 'en' | 'ru';
+              language: 'et' | 'en';
               portfolioChangeEur: number | null;
               /** @constant */
               schemaVersion: 10;
@@ -94625,14 +94401,14 @@ export interface operations {
                   }[];
                   generatedAt: string | null;
                   /** @enum {string} */
-                  language: 'et' | 'en' | 'ru';
+                  language: 'et' | 'en';
                   modelVersion: string | null;
                   stale: boolean;
                   updatedAt: string;
                   warnings: string[];
                 } | null;
                 /** @enum {string} */
-                language: 'et' | 'en' | 'ru';
+                language: 'et' | 'en';
                 portfolioChange: {
                   amount: number;
                   /** @constant */
@@ -95196,7 +94972,7 @@ export interface operations {
                         }[];
                         generatedAt: (string & unknown & unknown) | null;
                         /** @enum {string} */
-                        language: 'et' | 'en' | 'ru';
+                        language: 'et' | 'en';
                         modelVersion: string | null;
                         stale: boolean;
                         updatedAt: string & unknown & unknown;
@@ -95259,7 +95035,7 @@ export interface operations {
                         }[];
                         generatedAt: (string & unknown & unknown) | null;
                         /** @enum {string} */
-                        language: 'et' | 'en' | 'ru';
+                        language: 'et' | 'en';
                         modelVersion: string | null;
                         stale: boolean;
                         updatedAt: string & unknown & unknown;
@@ -95728,7 +95504,7 @@ export interface operations {
               updatedAt: string;
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -96029,7 +95805,7 @@ export interface operations {
          * @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language.
          * @example et
          */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -96110,7 +95886,6 @@ export interface operations {
             notice: {
               en: string;
               et: string;
-              ru: string;
             };
             reason:
               | (
@@ -96160,7 +95935,6 @@ export interface operations {
               notice: {
                 en: string;
                 et: string;
-                ru: string;
               };
               reason:
                 | (
@@ -96184,7 +95958,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -96480,7 +96254,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -96546,7 +96320,6 @@ export interface operations {
             notice: {
               en: string;
               et: string;
-              ru: string;
             };
             reason:
               | (
@@ -96574,7 +96347,6 @@ export interface operations {
               notice: {
                 en: string;
                 et: string;
-                ru: string;
               };
               reason:
                 | (
@@ -96590,7 +96362,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -96886,7 +96658,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -96929,7 +96701,6 @@ export interface operations {
             notice: {
               en: string;
               et: string;
-              ru: string;
             };
             reason:
               | (
@@ -96957,7 +96728,6 @@ export interface operations {
               notice: {
                 en: string;
                 et: string;
-                ru: string;
               };
               reason:
                 | (
@@ -96973,7 +96743,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -97113,7 +96883,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -97212,7 +96982,7 @@ export interface operations {
               showVat: true;
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -97508,7 +97278,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -97618,7 +97388,7 @@ export interface operations {
               showVat: true;
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -97760,7 +97530,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -97831,7 +97601,6 @@ export interface operations {
               title: {
                 en: string;
                 et: string;
-                ru: string;
               };
               /** @enum {string} */
               unit: 'user' | 'device';
@@ -97861,7 +97630,6 @@ export interface operations {
             notice: {
               en: string;
               et: string;
-              ru: string;
             };
             reason:
               | (
@@ -97890,7 +97658,6 @@ export interface operations {
                 title: {
                   en: string;
                   et: string;
-                  ru: string;
                 };
                 /** @enum {string} */
                 unit: 'user' | 'device';
@@ -97920,7 +97687,6 @@ export interface operations {
               notice: {
                 en: string;
                 et: string;
-                ru: string;
               };
               reason:
                 | (
@@ -97939,7 +97705,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -98235,7 +98001,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -98301,7 +98067,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -98560,7 +98326,7 @@ export interface operations {
                 /** @enum {string} */
                 density: 'compact' | 'comfortable';
                 /** @enum {string} */
-                language: 'et' | 'en' | 'ru';
+                language: 'et' | 'en';
                 narrationVoice: string | null;
                 /** @enum {string} */
                 reducedMotion: 'system' | 'on' | 'off';
@@ -98608,7 +98374,7 @@ export interface operations {
                 )[];
               };
               /** @enum {string} */
-              language: 'et' | 'en' | 'ru';
+              language: 'et' | 'en';
               layout: (
                 | 'news'
                 | 'weather'
@@ -98661,7 +98427,7 @@ export interface operations {
               };
               news: {
                 categories: string[];
-                languages: ('et' | 'en' | 'ru')[];
+                languages: ('et' | 'en')[];
                 mutedCategories: string[];
                 mutedKeywords: string[];
                 mutedSources: string[];
@@ -98896,7 +98662,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -99008,7 +98774,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -99305,7 +99071,7 @@ export interface operations {
       query: {
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @example 50 */
         limit: number;
         /**
@@ -99501,7 +99267,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -99797,7 +99563,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -100071,7 +99837,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -100211,7 +99977,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -100295,7 +100061,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -100591,7 +100357,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -100662,7 +100428,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -100804,7 +100570,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -100974,7 +100740,7 @@ export interface operations {
               trackingEnabled: boolean;
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -101559,7 +101325,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -101617,7 +101383,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -101759,7 +101525,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -101853,7 +101619,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -102149,7 +101915,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -102207,7 +101973,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -102348,7 +102114,7 @@ export interface operations {
       query: {
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @example 20 */
         limit: number;
         /**
@@ -102475,7 +102241,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -102771,7 +102537,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -102858,7 +102624,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -103139,7 +102905,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -103224,7 +102990,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -103364,7 +103130,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -103453,7 +103219,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -103595,7 +103361,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -103707,7 +103473,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -104003,7 +103769,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -104231,7 +103997,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -104527,7 +104293,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -104635,7 +104401,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -104931,7 +104697,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -105177,7 +104943,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -105457,7 +105223,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -105576,7 +105342,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -105872,7 +105638,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -106074,7 +105840,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -106216,7 +105982,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -106310,7 +106076,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -106608,7 +106374,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -106720,7 +106486,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -107016,7 +106782,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -107255,7 +107021,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -107397,7 +107163,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -107553,7 +107319,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -107990,7 +107756,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -108195,7 +107961,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -108335,7 +108101,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -108532,7 +108298,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -108672,7 +108438,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -108730,7 +108496,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -108870,7 +108636,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -108932,7 +108698,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -109074,7 +108840,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -109158,7 +108924,7 @@ export interface operations {
               };
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -109454,7 +109220,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -109504,7 +109270,7 @@ export interface operations {
               };
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -109787,7 +109553,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -109911,7 +109677,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -110207,7 +109973,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -110296,7 +110062,7 @@ export interface operations {
               };
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -110436,7 +110202,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -110519,7 +110285,7 @@ export interface operations {
               };
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -110661,7 +110427,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -110764,7 +110530,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -111060,7 +110826,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -111131,7 +110897,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -111414,7 +111180,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -111591,7 +111357,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -111887,7 +111653,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -111968,7 +111734,7 @@ export interface operations {
               };
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -112108,7 +111874,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -112201,7 +111967,7 @@ export interface operations {
               };
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -112482,7 +112248,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -112550,7 +112316,7 @@ export interface operations {
               /** @enum {string} */
               density: 'compact' | 'comfortable';
               /** @enum {string} */
-              language: 'et' | 'en' | 'ru';
+              language: 'et' | 'en';
               narrationVoice: string | null;
               /** @enum {string} */
               reducedMotion: 'system' | 'on' | 'off';
@@ -112598,7 +112364,7 @@ export interface operations {
               )[];
             };
             /** @enum {string} */
-            language: 'et' | 'en' | 'ru';
+            language: 'et' | 'en';
             layout: (
               | 'news'
               | 'weather'
@@ -112651,7 +112417,7 @@ export interface operations {
             };
             news: {
               categories: string[];
-              languages: ('et' | 'en' | 'ru')[];
+              languages: ('et' | 'en')[];
               mutedCategories: string[];
               mutedKeywords: string[];
               mutedSources: string[];
@@ -112709,7 +112475,7 @@ export interface operations {
                 /** @enum {string} */
                 density: 'compact' | 'comfortable';
                 /** @enum {string} */
-                language: 'et' | 'en' | 'ru';
+                language: 'et' | 'en';
                 narrationVoice: string | null;
                 /** @enum {string} */
                 reducedMotion: 'system' | 'on' | 'off';
@@ -112773,7 +112539,7 @@ export interface operations {
                 )[];
               };
               /** @enum {string} */
-              language: 'et' | 'en' | 'ru';
+              language: 'et' | 'en';
               layout: (
                 | 'news'
                 | 'weather'
@@ -112826,7 +112592,7 @@ export interface operations {
               };
               news: {
                 categories: string[];
-                languages: ('et' | 'en' | 'ru')[];
+                languages: ('et' | 'en')[];
                 mutedCategories: string[];
                 mutedKeywords: string[];
                 mutedSources: string[];
@@ -112887,7 +112653,7 @@ export interface operations {
               watchlist: string[];
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -113183,7 +112949,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -113204,7 +112970,7 @@ export interface operations {
             /** @enum {string} */
             density?: 'compact' | 'comfortable';
             /** @enum {string} */
-            language?: 'et' | 'en' | 'ru';
+            language?: 'et' | 'en';
             narrationVoice?: string | null;
             /** @enum {string} */
             reducedMotion?: 'system' | 'on' | 'off';
@@ -113305,7 +113071,7 @@ export interface operations {
           };
           news?: {
             categories?: string[];
-            languages?: ('et' | 'en' | 'ru')[];
+            languages?: ('et' | 'en')[];
             mutedCategories?: string[];
             mutedKeywords?: string[];
             mutedSources?: string[];
@@ -113373,7 +113139,7 @@ export interface operations {
               /** @enum {string} */
               density: 'compact' | 'comfortable';
               /** @enum {string} */
-              language: 'et' | 'en' | 'ru';
+              language: 'et' | 'en';
               narrationVoice: string | null;
               /** @enum {string} */
               reducedMotion: 'system' | 'on' | 'off';
@@ -113421,7 +113187,7 @@ export interface operations {
               )[];
             };
             /** @enum {string} */
-            language: 'et' | 'en' | 'ru';
+            language: 'et' | 'en';
             layout: (
               | 'news'
               | 'weather'
@@ -113474,7 +113240,7 @@ export interface operations {
             };
             news: {
               categories: string[];
-              languages: ('et' | 'en' | 'ru')[];
+              languages: ('et' | 'en')[];
               mutedCategories: string[];
               mutedKeywords: string[];
               mutedSources: string[];
@@ -113532,7 +113298,7 @@ export interface operations {
                 /** @enum {string} */
                 density: 'compact' | 'comfortable';
                 /** @enum {string} */
-                language: 'et' | 'en' | 'ru';
+                language: 'et' | 'en';
                 narrationVoice: string | null;
                 /** @enum {string} */
                 reducedMotion: 'system' | 'on' | 'off';
@@ -113596,7 +113362,7 @@ export interface operations {
                 )[];
               };
               /** @enum {string} */
-              language: 'et' | 'en' | 'ru';
+              language: 'et' | 'en';
               layout: (
                 | 'news'
                 | 'weather'
@@ -113649,7 +113415,7 @@ export interface operations {
               };
               news: {
                 categories: string[];
-                languages: ('et' | 'en' | 'ru')[];
+                languages: ('et' | 'en')[];
                 mutedCategories: string[];
                 mutedKeywords: string[];
                 mutedSources: string[];
@@ -113710,7 +113476,7 @@ export interface operations {
               watchlist: string[];
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -113850,7 +113616,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -113921,7 +113687,6 @@ export interface operations {
             notice: {
               en: string;
               et: string;
-              ru: string;
             };
             quietHours: {
               from: string;
@@ -113951,7 +113716,6 @@ export interface operations {
               notice: {
                 en: string;
                 et: string;
-                ru: string;
               };
               quietHours: {
                 from: string;
@@ -113964,7 +113728,7 @@ export interface operations {
               vapidPublicKey: string | null;
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -114260,7 +114024,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -114317,7 +114081,6 @@ export interface operations {
             notice: {
               en: string;
               et: string;
-              ru: string;
             };
             quietHours: {
               from: string;
@@ -114347,7 +114110,6 @@ export interface operations {
               notice: {
                 en: string;
                 et: string;
-                ru: string;
               };
               quietHours: {
                 from: string;
@@ -114360,7 +114122,7 @@ export interface operations {
               vapidPublicKey: string | null;
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -114502,7 +114264,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -114597,7 +114359,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -114893,7 +114655,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -114934,7 +114696,7 @@ export interface operations {
               id: string;
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -115217,7 +114979,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -115388,7 +115150,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -115686,7 +115448,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -115847,7 +115609,7 @@ export interface operations {
               nextCursor: string | null;
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -116430,7 +116192,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -116513,7 +116275,7 @@ export interface operations {
               };
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -117094,7 +116856,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -117147,7 +116909,7 @@ export interface operations {
               accepted: true;
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -117621,7 +117383,7 @@ export interface operations {
       query?: {
         date?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -117687,7 +117449,7 @@ export interface operations {
               names: string[];
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -118343,7 +118105,7 @@ export interface operations {
           | 'konflikt';
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         limit?: number;
         region?: 'ee' | 'world';
         sort?: 'top' | 'latest';
@@ -118521,7 +118283,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -118817,9 +118579,9 @@ export interface operations {
     parameters: {
       query: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @example et */
-        language: 'et' | 'ru';
+        language: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -118883,7 +118645,6 @@ export interface operations {
             notice: {
               en: string;
               et: string;
-              ru: string;
             };
             original: {
               language: string | null;
@@ -118902,7 +118663,7 @@ export interface operations {
               | null;
             stale: boolean;
             /** @enum {string} */
-            targetLanguage: 'et' | 'ru';
+            targetLanguage: 'et' | 'en';
             translation: {
               attribution: {
                 name: string;
@@ -118910,7 +118671,7 @@ export interface operations {
                 url: string;
               };
               /** @enum {string} */
-              language: 'et' | 'ru';
+              language: 'et' | 'en';
               /** @constant */
               machineTranslated: true;
               /** @enum {string} */
@@ -118928,7 +118689,6 @@ export interface operations {
               notice: {
                 en: string;
                 et: string;
-                ru: string;
               };
               original: {
                 language: string | null;
@@ -118947,7 +118707,7 @@ export interface operations {
                 | null;
               stale: boolean;
               /** @enum {string} */
-              targetLanguage: 'et' | 'ru';
+              targetLanguage: 'et' | 'en';
               translation: {
                 attribution: {
                   name: string;
@@ -118955,7 +118715,7 @@ export interface operations {
                   url: string;
                 };
                 /** @enum {string} */
-                language: 'et' | 'ru';
+                language: 'et' | 'en';
                 /** @constant */
                 machineTranslated: true;
                 /** @enum {string} */
@@ -118966,7 +118726,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -119264,7 +119024,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -119351,8 +119111,7 @@ export interface operations {
                 | 'valimised'
                 | 'konflikt';
               id: string;
-              /** @enum {string} */
-              language: 'et' | 'en' | 'ru';
+              language: string;
               name: string;
               /** @constant */
               official?: true;
@@ -119391,8 +119150,7 @@ export interface operations {
                   | 'valimised'
                   | 'konflikt';
                 id: string;
-                /** @enum {string} */
-                language: 'et' | 'en' | 'ru';
+                language: string;
                 name: string;
                 /** @constant */
                 official?: true;
@@ -119402,7 +119160,7 @@ export interface operations {
               nextCursor: string | null;
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -119700,7 +119458,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         limit?: number;
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
@@ -119983,7 +119741,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -120283,7 +120041,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -120364,7 +120122,6 @@ export interface operations {
             notice: {
               en: string;
               et: string;
-              ru: string;
             };
             outletCount: number;
             outlets: {
@@ -120419,7 +120176,6 @@ export interface operations {
               name: {
                 en: string;
                 et: string;
-                ru: string;
               };
               outletCount: number;
               outletIds: string[];
@@ -120450,7 +120206,6 @@ export interface operations {
               notice: {
                 en: string;
                 et: string;
-                ru: string;
               };
               outletCount: number;
               outlets: {
@@ -120510,7 +120265,6 @@ export interface operations {
                   name: {
                     en: string;
                     et: string;
-                    ru: string;
                   };
                   outletCount: number;
                   outletIds: string[];
@@ -120528,7 +120282,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -120824,7 +120578,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -120892,7 +120646,6 @@ export interface operations {
             notice: {
               en: string;
               et: string;
-              ru: string;
             };
             outletCount: number;
             reason: ('INSUFFICIENT_OUTLETS' | 'INSUFFICIENT_SOURCE_TEXT') | null;
@@ -120930,7 +120683,6 @@ export interface operations {
               notice: {
                 en: string;
                 et: string;
-                ru: string;
               };
               outletCount: number;
               reason: ('INSUFFICIENT_OUTLETS' | 'INSUFFICIENT_SOURCE_TEXT') | null;
@@ -120956,7 +120708,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -121252,7 +121004,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -121268,7 +121020,7 @@ export interface operations {
         'application/json': {
           articleIds: string[];
           /** @enum {string} */
-          language: 'et' | 'ru';
+          language: 'et' | 'en';
         };
       };
     };
@@ -121302,7 +121054,7 @@ export interface operations {
                 | null;
               stale: boolean;
               /** @enum {string} */
-              targetLanguage: 'et' | 'ru';
+              targetLanguage: 'et' | 'en';
               translation: {
                 attribution: {
                   name: string;
@@ -121310,7 +121062,7 @@ export interface operations {
                   url: string;
                 };
                 /** @enum {string} */
-                language: 'et' | 'ru';
+                language: 'et' | 'en';
                 /** @constant */
                 machineTranslated: true;
                 /** @enum {string} */
@@ -121325,7 +121077,6 @@ export interface operations {
             notice: {
               en: string;
               et: string;
-              ru: string;
             };
             stale: boolean;
             /** Format: date-time */
@@ -121353,7 +121104,7 @@ export interface operations {
                   | null;
                 stale: boolean;
                 /** @enum {string} */
-                targetLanguage: 'et' | 'ru';
+                targetLanguage: 'et' | 'en';
                 translation: {
                   attribution: {
                     name: string;
@@ -121361,7 +121112,7 @@ export interface operations {
                     url: string;
                   };
                   /** @enum {string} */
-                  language: 'et' | 'ru';
+                  language: 'et' | 'en';
                   /** @constant */
                   machineTranslated: true;
                   /** @enum {string} */
@@ -121375,13 +121126,12 @@ export interface operations {
               notice: {
                 en: string;
                 et: string;
-                ru: string;
               };
               stale: boolean;
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -121523,7 +121273,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -121609,7 +121359,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -121905,7 +121655,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -122042,7 +121792,7 @@ export interface operations {
               status: 'pending' | 'in_progress' | 'completed' | 'skipped';
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -122338,7 +122088,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -122625,7 +122375,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -122765,7 +122515,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -123055,7 +122805,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -123195,7 +122945,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -123274,7 +123024,7 @@ export interface operations {
                 /** @enum {string} */
                 density: 'compact' | 'comfortable';
                 /** @enum {string} */
-                language: 'et' | 'en' | 'ru';
+                language: 'et' | 'en';
                 narrationVoice: string | null;
                 /** @enum {string} */
                 reducedMotion: 'system' | 'on' | 'off';
@@ -123322,7 +123072,7 @@ export interface operations {
                 )[];
               };
               /** @enum {string} */
-              language: 'et' | 'en' | 'ru';
+              language: 'et' | 'en';
               layout: (
                 | 'news'
                 | 'weather'
@@ -123375,7 +123125,7 @@ export interface operations {
               };
               news: {
                 categories: string[];
-                languages: ('et' | 'en' | 'ru')[];
+                languages: ('et' | 'en')[];
                 mutedCategories: string[];
                 mutedKeywords: string[];
                 mutedSources: string[];
@@ -123477,7 +123227,7 @@ export interface operations {
                   /** @enum {string} */
                   density: 'compact' | 'comfortable';
                   /** @enum {string} */
-                  language: 'et' | 'en' | 'ru';
+                  language: 'et' | 'en';
                   narrationVoice: string | null;
                   /** @enum {string} */
                   reducedMotion: 'system' | 'on' | 'off';
@@ -123541,7 +123291,7 @@ export interface operations {
                   )[];
                 };
                 /** @enum {string} */
-                language: 'et' | 'en' | 'ru';
+                language: 'et' | 'en';
                 layout: (
                   | 'news'
                   | 'weather'
@@ -123594,7 +123344,7 @@ export interface operations {
                 };
                 news: {
                   categories: string[];
-                  languages: ('et' | 'en' | 'ru')[];
+                  languages: ('et' | 'en')[];
                   mutedCategories: string[];
                   mutedKeywords: string[];
                   mutedSources: string[];
@@ -123658,7 +123408,7 @@ export interface operations {
               redirectTo: '/';
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -123798,7 +123548,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -123822,7 +123572,7 @@ export interface operations {
               /** @enum {string} */
               density?: 'compact' | 'comfortable';
               /** @enum {string} */
-              language?: 'et' | 'en' | 'ru';
+              language?: 'et' | 'en';
               narrationVoice?: string | null;
               /** @enum {string} */
               reducedMotion?: 'system' | 'on' | 'off';
@@ -123923,7 +123673,7 @@ export interface operations {
             };
             news?: {
               categories?: string[];
-              languages?: ('et' | 'en' | 'ru')[];
+              languages?: ('et' | 'en')[];
               mutedCategories?: string[];
               mutedKeywords?: string[];
               mutedSources?: string[];
@@ -125054,7 +124804,7 @@ export interface operations {
               } | null;
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -125194,7 +124944,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -125447,7 +125197,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -125587,7 +125337,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -125666,7 +125416,7 @@ export interface operations {
                 /** @enum {string} */
                 density: 'compact' | 'comfortable';
                 /** @enum {string} */
-                language: 'et' | 'en' | 'ru';
+                language: 'et' | 'en';
                 narrationVoice: string | null;
                 /** @enum {string} */
                 reducedMotion: 'system' | 'on' | 'off';
@@ -125714,7 +125464,7 @@ export interface operations {
                 )[];
               };
               /** @enum {string} */
-              language: 'et' | 'en' | 'ru';
+              language: 'et' | 'en';
               layout: (
                 | 'news'
                 | 'weather'
@@ -125767,7 +125517,7 @@ export interface operations {
               };
               news: {
                 categories: string[];
-                languages: ('et' | 'en' | 'ru')[];
+                languages: ('et' | 'en')[];
                 mutedCategories: string[];
                 mutedKeywords: string[];
                 mutedSources: string[];
@@ -125869,7 +125619,7 @@ export interface operations {
                   /** @enum {string} */
                   density: 'compact' | 'comfortable';
                   /** @enum {string} */
-                  language: 'et' | 'en' | 'ru';
+                  language: 'et' | 'en';
                   narrationVoice: string | null;
                   /** @enum {string} */
                   reducedMotion: 'system' | 'on' | 'off';
@@ -125933,7 +125683,7 @@ export interface operations {
                   )[];
                 };
                 /** @enum {string} */
-                language: 'et' | 'en' | 'ru';
+                language: 'et' | 'en';
                 layout: (
                   | 'news'
                   | 'weather'
@@ -125986,7 +125736,7 @@ export interface operations {
                 };
                 news: {
                   categories: string[];
-                  languages: ('et' | 'en' | 'ru')[];
+                  languages: ('et' | 'en')[];
                   mutedCategories: string[];
                   mutedKeywords: string[];
                   mutedSources: string[];
@@ -126050,7 +125800,7 @@ export interface operations {
               redirectTo: '/';
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -126190,7 +125940,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -126308,7 +126058,7 @@ export interface operations {
                 /** @enum {string} */
                 density: 'compact' | 'comfortable';
                 /** @enum {string} */
-                language: 'et' | 'en' | 'ru';
+                language: 'et' | 'en';
                 narrationVoice: string | null;
                 /** @enum {string} */
                 reducedMotion: 'system' | 'on' | 'off';
@@ -126356,7 +126106,7 @@ export interface operations {
                 )[];
               };
               /** @enum {string} */
-              language: 'et' | 'en' | 'ru';
+              language: 'et' | 'en';
               layout: (
                 | 'news'
                 | 'weather'
@@ -126409,7 +126159,7 @@ export interface operations {
               };
               news: {
                 categories: string[];
-                languages: ('et' | 'en' | 'ru')[];
+                languages: ('et' | 'en')[];
                 mutedCategories: string[];
                 mutedKeywords: string[];
                 mutedSources: string[];
@@ -126522,7 +126272,7 @@ export interface operations {
                   /** @enum {string} */
                   density: 'compact' | 'comfortable';
                   /** @enum {string} */
-                  language: 'et' | 'en' | 'ru';
+                  language: 'et' | 'en';
                   narrationVoice: string | null;
                   /** @enum {string} */
                   reducedMotion: 'system' | 'on' | 'off';
@@ -126586,7 +126336,7 @@ export interface operations {
                   )[];
                 };
                 /** @enum {string} */
-                language: 'et' | 'en' | 'ru';
+                language: 'et' | 'en';
                 layout: (
                   | 'news'
                   | 'weather'
@@ -126639,7 +126389,7 @@ export interface operations {
                 };
                 news: {
                   categories: string[];
-                  languages: ('et' | 'en' | 'ru')[];
+                  languages: ('et' | 'en')[];
                   mutedCategories: string[];
                   mutedKeywords: string[];
                   mutedSources: string[];
@@ -126701,7 +126451,7 @@ export interface operations {
               };
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -126843,7 +126593,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -126934,7 +126684,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -127232,7 +126982,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -127295,7 +127045,6 @@ export interface operations {
               id: string;
               name_en: string;
               name_et: string;
-              name_ru: string;
               zoom: number;
             }[];
             stale: boolean;
@@ -127312,7 +127061,6 @@ export interface operations {
                 };
                 name_en: string;
                 name_et: string;
-                name_ru: string;
                 zoom: number;
               }[];
               nextCursor: string | null;
@@ -127320,7 +127068,7 @@ export interface operations {
               updatedAt: string;
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -127621,7 +127369,7 @@ export interface operations {
          * @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language.
          * @example et
          */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -127666,7 +127414,7 @@ export interface operations {
               productName: 'Hommik';
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -127806,7 +127554,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -127871,7 +127619,7 @@ export interface operations {
               publicKey: string | null;
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -128169,7 +127917,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -128280,7 +128028,7 @@ export interface operations {
               version: 1;
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -128578,7 +128326,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -128639,12 +128387,10 @@ export interface operations {
             label: {
               en: string;
               et: string;
-              ru: string;
             };
             notice: {
               en: string;
               et: string;
-              ru: string;
             };
             sources: {
               attribution: string;
@@ -128669,7 +128415,6 @@ export interface operations {
               name: {
                 en: string;
                 et: string;
-                ru: string;
               };
               /** @constant */
               official: true;
@@ -128686,7 +128431,6 @@ export interface operations {
               reasonText: {
                 en: string;
                 et: string;
-                ru: string;
               } | null;
               sourceId: string | null;
               verification: {
@@ -128727,7 +128471,6 @@ export interface operations {
                 name: {
                   en: string;
                   et: string;
-                  ru: string;
                 };
                 /** @constant */
                 official: true;
@@ -128744,7 +128487,6 @@ export interface operations {
                 reasonText: {
                   en: string;
                   et: string;
-                  ru: string;
                 } | null;
                 sourceId: string | null;
                 verification: {
@@ -128759,19 +128501,17 @@ export interface operations {
               label: {
                 en: string;
                 et: string;
-                ru: string;
               };
               nextCursor: string | null;
               notice: {
                 en: string;
                 et: string;
-                ru: string;
               };
               stale: boolean;
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -129070,7 +128810,7 @@ export interface operations {
         channel: 'stable' | 'beta';
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @example 20 */
         limit: number;
         since?: string;
@@ -129138,14 +128878,12 @@ export interface operations {
               notes: {
                 en: string[];
                 et: string[];
-                ru: string[];
               };
               /** Format: date-time */
               publishedAt: string;
               title: {
                 en: string;
                 et: string;
-                ru: string;
               };
               version: string;
             }[];
@@ -129162,13 +128900,11 @@ export interface operations {
                 notes: {
                   en: string[];
                   et: string[];
-                  ru: string[];
                 };
                 publishedAt: string & (unknown & unknown);
                 title: {
                   en: string;
                   et: string;
-                  ru: string;
                 };
                 version: string;
               }[];
@@ -129177,7 +128913,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -129812,8 +129548,8 @@ export interface operations {
         cursor?: string;
         from?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
-        language?: 'et' | 'en' | 'ru';
+        lang?: 'et' | 'en';
+        language?: 'et' | 'en';
         limit: number;
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
@@ -129942,7 +129678,6 @@ export interface operations {
                   name: string;
                   name_en: string;
                   name_et: string;
-                  name_ru: string;
                 }[];
                 /** @enum {string} */
                 match: 'exact' | 'fuzzy' | 'none';
@@ -130026,7 +129761,7 @@ export interface operations {
               url: string;
             }[];
             /** @enum {string} */
-            language: 'et' | 'en' | 'ru';
+            language: 'et' | 'en';
             query: string;
             results: {
               items: (
@@ -130157,7 +129892,7 @@ export interface operations {
                   }
               )[];
               /** @enum {string} */
-              locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+              locale: 'et' | 'en';
               nextCursor: string | null;
               privateScope: {
                 available: boolean;
@@ -130255,7 +129990,6 @@ export interface operations {
                     name: string;
                     name_en: string;
                     name_et: string;
-                    name_ru: string;
                   }[];
                   /** @enum {string} */
                   match: 'exact' | 'fuzzy' | 'none';
@@ -130338,7 +130072,7 @@ export interface operations {
                 url: string;
               }[];
               /** @enum {string} */
-              language: 'et' | 'en' | 'ru';
+              language: 'et' | 'en';
               nextCursor: string | null;
               query: string;
               results: {
@@ -130470,7 +130204,7 @@ export interface operations {
                     }
                 )[];
                 /** @enum {string} */
-                locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+                locale: 'et' | 'en';
                 nextCursor: string | null;
                 privateScope: {
                   available: boolean;
@@ -130503,7 +130237,7 @@ export interface operations {
               updatedAt: string;
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -130800,7 +130534,7 @@ export interface operations {
       query?: {
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @example 100 */
         limit?: number;
         /** @example all */
@@ -130900,10 +130634,6 @@ export interface operations {
                 help: {
                   en: string;
                   et: string;
-                  fi: string;
-                  lt: string;
-                  lv: string;
-                  ru: string;
                 };
                 inputSchema: {
                   [key: string]: unknown;
@@ -130911,10 +130641,6 @@ export interface operations {
                 label: {
                   en: string;
                   et: string;
-                  fi: string;
-                  lt: string;
-                  lv: string;
-                  ru: string;
                 };
                 maximum: number | null;
                 maxItems: number | null;
@@ -130947,10 +130673,6 @@ export interface operations {
                   label: {
                     en: string;
                     et: string;
-                    fi: string;
-                    lt: string;
-                    lv: string;
-                    ru: string;
                   };
                   value:
                     | null
@@ -130966,10 +130688,6 @@ export interface operations {
               help: {
                 en: string;
                 et: string;
-                fi: string;
-                lt: string;
-                lv: string;
-                ru: string;
               };
               id: string;
               read: {
@@ -130986,10 +130704,6 @@ export interface operations {
               title: {
                 en: string;
                 et: string;
-                fi: string;
-                lt: string;
-                lv: string;
-                ru: string;
               };
               write: {
                 /** @constant */
@@ -131056,10 +130770,6 @@ export interface operations {
                   help: {
                     en: string;
                     et: string;
-                    fi: string;
-                    lt: string;
-                    lv: string;
-                    ru: string;
                   };
                   inputSchema: {
                     [key: string]: unknown;
@@ -131067,10 +130777,6 @@ export interface operations {
                   label: {
                     en: string;
                     et: string;
-                    fi: string;
-                    lt: string;
-                    lv: string;
-                    ru: string;
                   };
                   maximum: number | null;
                   maxItems: number | null;
@@ -131103,10 +130809,6 @@ export interface operations {
                     label: {
                       en: string;
                       et: string;
-                      fi: string;
-                      lt: string;
-                      lv: string;
-                      ru: string;
                     };
                     value:
                       | null
@@ -131122,10 +130824,6 @@ export interface operations {
                 help: {
                   en: string;
                   et: string;
-                  fi: string;
-                  lt: string;
-                  lv: string;
-                  ru: string;
                 };
                 id: string;
                 read: {
@@ -131142,10 +130840,6 @@ export interface operations {
                 title: {
                   en: string;
                   et: string;
-                  fi: string;
-                  lt: string;
-                  lv: string;
-                  ru: string;
                 };
                 write: {
                   /** @constant */
@@ -131170,7 +130864,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -131468,8 +131162,8 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
-        language?: 'et' | 'en' | 'ru';
+        lang?: 'et' | 'en';
+        language?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -131582,7 +131276,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -131880,7 +131574,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -131948,7 +131642,6 @@ export interface operations {
               id: 'brent' | 'ttf' | 'gold' | 'wheat';
               name_en: string;
               name_et: string;
-              name_ru: string;
               observedAt: string | null;
               price: number | null;
               source: string;
@@ -131978,7 +131671,6 @@ export interface operations {
                 };
                 name_en: string;
                 name_et: string;
-                name_ru: string;
                 observedAt: string | null;
                 price: {
                   amount: number;
@@ -132005,7 +131697,7 @@ export interface operations {
               updatedAt: string;
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -132301,7 +131993,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         region?: 'ee' | 'eu';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
@@ -132369,7 +132061,6 @@ export interface operations {
               id: 'inflation' | 'unemployment' | 'gdp-growth';
               name_en: string;
               name_et: string;
-              name_ru: string;
               stale: boolean;
               unit: string;
               /** Format: date-time */
@@ -132404,7 +132095,6 @@ export interface operations {
                 };
                 name_en: string;
                 name_et: string;
-                name_ru: string;
                 stale: boolean;
                 unit: string;
                 updatedAt: string;
@@ -132431,7 +132121,7 @@ export interface operations {
               updatedAt: string;
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -132729,7 +132419,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -132830,7 +132520,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -133478,7 +133168,7 @@ export interface operations {
         bucket?: 'hour' | 'day';
         from?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         to?: string;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
@@ -133593,7 +133283,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -133893,7 +133583,7 @@ export interface operations {
         date?: string;
         direction?: 'departures' | 'arrivals';
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -134007,7 +133697,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -134305,7 +133995,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /** @example 0 */
@@ -134415,7 +134105,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -134716,7 +134406,7 @@ export interface operations {
         cursor?: string;
         date?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         q?: string;
@@ -134851,7 +134541,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -135151,7 +134841,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         /**
@@ -135305,7 +134995,7 @@ export interface operations {
               };
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -135601,7 +135291,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -135695,7 +135385,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -135993,7 +135683,7 @@ export interface operations {
         /** @description Cursor pagination. Canonical JSON representation only. */
         cursor?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /** @description Cursor pagination. Canonical JSON representation only. */
         pageSize?: number;
         q?: string;
@@ -136082,7 +135772,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -136379,8 +136069,8 @@ export interface operations {
       query?: {
         city?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
-        language?: 'et' | 'en' | 'ru';
+        lang?: 'et' | 'en';
+        language?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -136577,7 +136267,7 @@ export interface operations {
               updatedAt: string;
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -136875,8 +136565,8 @@ export interface operations {
         /** @example example */
         cities: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
-        language?: 'et' | 'en' | 'ru';
+        lang?: 'et' | 'en';
+        language?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -137039,7 +136729,7 @@ export interface operations {
               updatedAt: string;
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -137336,7 +137026,7 @@ export interface operations {
       query?: {
         city?: string;
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -137486,7 +137176,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -137782,7 +137472,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         lat?: number;
         lon?: number;
         /**
@@ -137889,7 +137579,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;
@@ -138185,7 +137875,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
-        lang?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+        lang?: 'et' | 'en';
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -138284,7 +137974,7 @@ export interface operations {
               updatedAt: string & (unknown & unknown);
             };
             /** @enum {string} */
-            locale: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+            locale: 'et' | 'en';
             source: {
               id: string;
               observedAt: string | null;

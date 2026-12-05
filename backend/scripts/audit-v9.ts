@@ -21,7 +21,7 @@ export async function auditForecast({
     ['/electricity/forecast/accuracy', '/electricity/forecast/accuracy'],
     ['/electricity/forecast/summary?language=et', '/electricity/forecast/summary'],
     ['/electricity/forecast/summary?language=en', '/electricity/forecast/summary'],
-    ['/electricity/forecast/summary?language=ru', '/electricity/forecast/summary'],
+    ['/electricity/forecast/summary?language=en', '/electricity/forecast/summary'],
     ['/electricity/forecast/best-days?hours=3&kwh=6', '/electricity/forecast/best-days'],
     ['/admin/forecast', '/admin/forecast'],
     ['/me/forecast-settings', '/me/forecast-settings'],

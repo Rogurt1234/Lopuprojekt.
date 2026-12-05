@@ -1,30 +1,27 @@
 export const SECTORS = {
-  financials: { et: 'Finantssektor', en: 'Financials', ru: 'Финансы' },
-  technology: { et: 'Tehnoloogia', en: 'Technology', ru: 'Технологии' },
-  industrials: { et: 'Tööstus', en: 'Industrials', ru: 'Промышленность' },
-  utilities: { et: 'Kommunaalteenused', en: 'Utilities', ru: 'Коммунальные услуги' },
+  financials: { et: 'Finantssektor', en: 'Financials' },
+  technology: { et: 'Tehnoloogia', en: 'Technology' },
+  industrials: { et: 'Tööstus', en: 'Industrials' },
+  utilities: { et: 'Kommunaalteenused', en: 'Utilities' },
   'consumer-staples': {
     et: 'Igapäevakaubad',
     en: 'Consumer Staples',
-    ru: 'Потребительские товары первой необходимости',
   },
   'consumer-discretionary': {
     et: 'Kestvuskaubad',
     en: 'Consumer Discretionary',
-    ru: 'Потребительские товары и услуги',
   },
   'communication-services': {
     et: 'Sideteenused',
     en: 'Communication Services',
-    ru: 'Услуги связи',
   },
-  'health-care': { et: 'Tervishoid', en: 'Health Care', ru: 'Здравоохранение' },
-  energy: { et: 'Energia', en: 'Energy', ru: 'Энергетика' },
-  materials: { et: 'Materjalid', en: 'Materials', ru: 'Материалы' },
-  'real-estate': { et: 'Kinnisvara', en: 'Real Estate', ru: 'Недвижимость' },
-  other: { et: 'Muu', en: 'Other', ru: 'Другое' },
+  'health-care': { et: 'Tervishoid', en: 'Health Care' },
+  energy: { et: 'Energia', en: 'Energy' },
+  materials: { et: 'Materjalid', en: 'Materials' },
+  'real-estate': { et: 'Kinnisvara', en: 'Real Estate' },
+  other: { et: 'Muu', en: 'Other' },
 } as const;
-export type SectorLanguage = 'et' | 'en' | 'ru';
+export type SectorLanguage = 'et' | 'en';
 const aliases: Record<string, keyof typeof SECTORS> = {
   finance: 'financials',
   'financial services': 'financials',

@@ -1,5 +1,5 @@
+import { authenticatedRequests } from './helpers/authenticated-requests.js';
 import { beforeAll, beforeEach, afterAll, it, expect, vi } from 'vitest';
-import request from 'supertest';
 import fixture from './fixtures/twelvedata-format.json' with { type: 'json' };
 import { db } from '../src/db/client.js';
 import { seed } from '../src/db/seed.js';
@@ -28,6 +28,8 @@ import { commodities } from '../src/services/signals/commodities.js';
 import { featureCatalog } from '../src/services/catalogs.js';
 import { publishPriceTick } from '../src/services/stream.js';
 import { LiveMarketService } from '../src/services/market-live.js';
+const viewerRequest = authenticatedRequests();
+
 const app = createApp(),
   network = vi.fn<typeof fetch>();
 const saved = {
@@ -89,7 +91,7 @@ it('blocks restricted providers, legacy caches and commodity caches when permiss
     '/markets/AAPL/candles?range=1M',
     '/markets/AAPL?range=1M',
   ])
-    await request(app)
+    await viewerRequest(app)
       .get('/api/v1' + path)
       .expect(503);
   expect((await featureCatalog()).features.find((f) => f.id === 'markets')!.sample).toBeNull();

@@ -97,8 +97,7 @@ export const countryPageSchema = o({
   name: s,
   name_et: s,
   name_en: s,
-  name_ru: s,
-  language: z.enum(['et', 'en', 'ru']),
+  language: z.enum(['et', 'en']),
   profile: o({
     capital: s.nullable(),
     population: nil,
@@ -133,7 +132,6 @@ export const countryPageSchema = o({
     code: nil,
     description_et: s.nullable(),
     description_en: s.nullable(),
-    description_ru: s.nullable(),
     description: s.nullable(),
     observedAt: t.nullable(),
     source: s,
@@ -175,7 +173,6 @@ export const commoditiesSchema = o({
       symbol: s,
       name_et: s,
       name_en: s,
-      name_ru: s,
       price: nil,
       currency: s,
       unit: s,
@@ -212,7 +209,6 @@ export const macroSchema = o({
       id: z.enum(['inflation', 'unemployment', 'gdp-growth']),
       name_et: s,
       name_en: s,
-      name_ru: s,
       unit: s,
       frequency: z.enum(['month', 'quarter']),
       values: z.array(o({ period: s, value: nil })),
@@ -282,7 +278,7 @@ export const v4Endpoints: Endpoint[] = [
   {
     method: 'get',
     path: '/countries/:iso2',
-    query: o({ language: z.enum(['et', 'en', 'ru']).optional() }),
+    query: o({ language: z.enum(['et', 'en']).optional() }),
     response: countryPageSchema,
   },
   {
@@ -291,11 +287,11 @@ export const v4Endpoints: Endpoint[] = [
     query: o({
       ...rangeQuery,
       limit: z.coerce.number().int().min(1).max(500).optional(),
-      language: z.enum(['et', 'en', 'ru']).optional(),
+      language: z.enum(['et', 'en']).optional(),
     }),
     response: o({
       iso2: s,
-      language: z.enum(['et', 'en', 'ru']),
+      language: z.enum(['et', 'en']),
       from: t,
       to: t,
       events: z.array(eventSchema),
@@ -307,7 +303,7 @@ export const v4Endpoints: Endpoint[] = [
   {
     method: 'get',
     path: '/signals/central-banks',
-    query: o({ language: z.enum(['et', 'en', 'ru']).optional() }),
+    query: o({ language: z.enum(['et', 'en']).optional() }),
     response: banksSchema,
   },
   { method: 'get', path: '/signals/commodities', response: commoditiesSchema },

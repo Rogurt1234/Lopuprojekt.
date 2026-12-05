@@ -10,8 +10,8 @@ import {
 import { cheapestWindow } from '../electricity.js';
 import { priceFinal, energySettings } from '../energy.js';
 import type { EnergySettings } from '../../api/energy-types.js';
-export type ForecastLanguage = 'et' | 'en' | 'ru';
-const locale = { et: 'et-EE', en: 'en-GB', ru: 'ru-RU' };
+export type ForecastLanguage = 'et' | 'en';
+const locale = { et: 'et-EE', en: 'en-GB' };
 export function dailyOutlook(
   data: ForecastData,
   language: ForecastLanguage = 'et',
@@ -90,10 +90,7 @@ export function outlookDayText(day: ForecastSummary['days'][number], language: F
     official = day.source === 'official';
   if (language === 'et')
     return `${date}: ${official ? 'avaldatud hind' : 'prognoos'}, keskmiselt ${price} s/kWh (${({ cheap: 'soodne', typical: 'tavapärane', expensive: 'kallis' } as const)[day.outlook]}). ${official ? '' : 'Prognoos on ebakindel; tegelik hind võib erineda.'}`.trim();
-  else if (language === 'ru')
-    return `${date}: ${official ? 'опубликованная цена' : 'прогноз'}, в среднем ${price} ц/кВт·ч (${({ cheap: 'дёшево', typical: 'обычно', expensive: 'дорого' } as const)[day.outlook]}). ${official ? '' : 'Прогноз неточен; фактическая цена может отличаться.'}`.trim();
-  else
-    return `${date}: ${official ? 'published price' : 'forecast'}, average ${price} c/kWh (${day.outlook}). ${official ? '' : 'The forecast is uncertain; the actual price may differ.'}`.trim();
+  return `${date}: ${official ? 'published price' : 'forecast'}, average ${price} c/kWh (${day.outlook}). ${official ? '' : 'The forecast is uncertain; the actual price may differ.'}`.trim();
 }
 export async function forecastSummary(
   days = 7,

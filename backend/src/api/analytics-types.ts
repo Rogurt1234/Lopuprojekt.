@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { strict as o, timestamp as t } from './v4-types.js';
-import { text3Schema, adminMeta } from './admin-types.js';
+import { bilingualTextSchema, adminMeta } from './admin-types.js';
 import { sceneTypeSchema } from './device-types.js';
 export const analyticsFeatureSchema = z.enum([
   'news',
@@ -35,7 +35,7 @@ export const analyticsSettingsSchema = o({
   enabled: z.boolean(),
   available: z.boolean(),
   reason: analyticsReasonSchema,
-  notice: text3Schema,
+  notice: bilingualTextSchema,
   ...adminMeta,
 });
 export const analyticsEventSchema = o({

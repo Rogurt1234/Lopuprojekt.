@@ -1,5 +1,5 @@
+import { authenticatedRequests } from './helpers/authenticated-requests.js';
 import { beforeAll, afterAll, beforeEach, afterEach, expect, it, vi } from 'vitest';
-import request from 'supertest';
 import { randomUUID } from 'node:crypto';
 import { db } from '../src/db/client.js';
 import { seed } from '../src/db/seed.js';
@@ -14,6 +14,8 @@ import { defaultDisplaySettings } from '../src/api/device-types.js';
 import { loadCoverageFixtures } from '../src/mocks/v22-coverage.js';
 import * as coverage from '../src/services/story-coverage/service.js';
 import coverageFixture from '../src/mocks/data/v22-coverage.json' with { type: 'json' };
+const viewerRequest = authenticatedRequests();
+
 const app = createApp(),
   prefix = 'cov-' + randomUUID().replaceAll('-', '').slice(0, 20),
   storyId = prefix + '-story',
@@ -29,9 +31,9 @@ let userId = '',
   deviceId = '',
   token = '',
   generation = 0;
-const get = (id = storyId) => request(app).get('/api/v1/news/stories/' + id + '/coverage');
+const get = (id = storyId) => viewerRequest(app).get('/api/v1/news/stories/' + id + '/coverage');
 const post = (id = deviceId) =>
-  request(app)
+  viewerRequest(app)
     .post('/api/v1/devices/' + id + '/coverage')
     .set('Origin', 'http://localhost:5173');
 const headers = () => ({
@@ -192,7 +194,7 @@ it.each(['data.news', 'data.coverage'])(
     await disabled(flag);
     expect((await get().expect(503)).body.error.code).toBe('FEATURE_DISABLED');
     coverageReference.parse(
-      (await request(app).get('/api/v1/reference/coverage-regions').expect(200)).body,
+      (await viewerRequest(app).get('/api/v1/reference/coverage-regions').expect(200)).body,
     );
   },
 );
@@ -222,10 +224,10 @@ it('applies per-user/device flags without changing public counts or keeping pers
 });
 it('validates unknown ids, strict inputs, missing credentials and captured generation', async () => {
   await get('missing').expect(404);
-  await request(app)
+  await viewerRequest(app)
     .get('/api/v1/news/stories/' + storyId + '/coverage?extra=1')
     .expect(400);
-  await request(app).get('/api/v1/reference/coverage-regions?extra=1').expect(400);
+  await viewerRequest(app).get('/api/v1/reference/coverage-regions?extra=1').expect(400);
   await post().set('X-Hommik-Generation', String(generation)).send({ storyId }).expect(401);
   await post()
     .set('Authorization', 'Bearer ' + token)

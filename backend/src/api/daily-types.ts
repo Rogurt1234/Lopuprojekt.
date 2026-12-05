@@ -121,7 +121,7 @@ export const natureSchema = o({
 });
 export const holidaysSchema = o({
   year: n.int(),
-  holidays: z.array(o({ date, name: s, name_et: s, name_en: s, name_ru: s })),
+  holidays: z.array(o({ date, name: s, name_et: s, name_en: s })),
   sourceUrl: s,
   updatedAt: t,
   stale: z.literal(false),
@@ -159,7 +159,7 @@ export const dailyEndpoints: Endpoint[] = [
     path: '/calendar/holidays',
     query: o({
       year: z.coerce.number().int().min(1900).max(2200).optional(),
-      language: z.enum(['et', 'en', 'ru']).optional(),
+      language: z.enum(['et', 'en']).optional(),
     }),
     response: holidaysSchema,
   },

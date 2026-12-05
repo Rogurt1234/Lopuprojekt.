@@ -1,12 +1,13 @@
 import { AsyncLocalStorage } from 'node:async_hooks';
 import type { DevelopmentScenario } from '../api/development-types.js';
+import type { UiLocale } from './ui-locale.js';
 export const requestContext = new AsyncLocalStorage<{
   requestId: string;
   deadlineAt?: number;
   signal?: AbortSignal;
   developmentClock?: number;
   developmentScenario?: DevelopmentScenario;
-  locale?: 'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi';
+  locale?: UiLocale;
   featureSubject?: { userId?: string; deviceId?: string; orgId?: string };
   calendar?: { timezone: string; now?: number };
   catalogue?: {

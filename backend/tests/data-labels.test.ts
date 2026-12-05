@@ -44,13 +44,13 @@ for (const [kind, path] of cases)
       expect(model.schema.safeParse({ ...fixture.response, data: value }).success).toBe(true);
       expect(fixtures[kind].native).toEqual(before);
     });
-it('serves selected Finnish weather labels through the HTTP guard and preserves default JSON', async () => {
+it('serves selected English weather labels through the HTTP guard and preserves default JSON', async () => {
   const endpoint = endpoints.find((row) => row.method === 'get' && row.path === '/weather')!;
   const app = express();
   app.use(presentationContext, createContractMiddleware([endpoint]));
   app.get('/weather', (_req, res) => res.json(fixtures.weather.native));
-  const response = await request(app).get('/weather?lang=fi').set('Accept', CANONICAL_JSON);
-  const fixture = fixtures.weather.localized.find((row) => row.locale === 'fi')!;
+  const response = await request(app).get('/weather?lang=en').set('Accept', CANONICAL_JSON);
+  const fixture = fixtures.weather.localized.find((row) => row.locale === 'en')!;
   expect(response.status, response.text).toBe(200);
   expect(response.body).toEqual({
     ...fixture.response,
@@ -73,12 +73,12 @@ it('validates a mixed digest/weather feed through the complete HTTP conversion p
   app.use(presentationContext, createContractMiddleware([endpoint]));
   app.get(endpoint.path, (_req, res) => res.json(input));
   const response = await request(app)
-    .get('/devices/example/feed?lang=fi')
+    .get('/devices/example/feed?lang=en')
     .set('Accept', CANONICAL_JSON);
   expect(response.status, response.text).toBe(200);
   expect(canonicalModel(endpoint).schema.safeParse(response.body).success).toBe(true);
   expect(response.body.data.scenes[1].data).toEqual(
-    fixtures.weather.localized.find((row) => row.locale === 'fi')!.response.data,
+    fixtures.weather.localized.find((row) => row.locale === 'en')!.response.data,
   );
   expect(response.body.data.scenes[0].data.content.electricity.averageSpot.amount).toBe(10);
   expect(input.scenes).toHaveLength(2);
@@ -112,7 +112,7 @@ it('covers every fixed dictionary and never falls back to English for a missing 
     'Missing fixed interface label',
   );
   const custom = fixtures.unknownLabel;
-  expect(selectedDataLabel(custom.original, 'name', 'fi')).toBe(custom.localized.name);
+  expect(selectedDataLabel({ name_en: 'Provider label' }, 'name', 'et')).toBeNull();
   expect(selectedDataLabel(custom.original, 'name', 'et')).toBe(custom.original.name_et);
   expect(selectedDataLabel(custom.original, 'name', 'en')).toBe(custom.original.name_en);
   for (const locale of UI_LOCALES) expect(dataLabel('Cargo', locale)).not.toBeNull();
@@ -135,10 +135,10 @@ it('keeps opaque provider/user properties untouched and rejects unreviewed schem
   ).toThrow('Obsolete localized data binding');
 });
 it('maps WMO null/unknown/extreme conditions without inventing a code', () => {
-  expect(weatherDataLabel(null, 'fi', 'Ei tiedossa')).toBeNull();
-  expect(weatherDataLabel(999, 'fi', 'Ei tiedossa')).toBe('Ei tiedossa');
-  expect(weatherDataLabel(0, 'fi', 'Ei tiedossa')).toBe('Selkeää');
-  expect(weatherDataLabel(99, 'fi', 'Ei tiedossa')).toBe('Ukkosta ja voimakkaita raekuuroja');
+  expect(weatherDataLabel(null, 'en', 'Unknown')).toBeNull();
+  expect(weatherDataLabel(999, 'en', 'Unknown')).toBe('Unknown');
+  expect(weatherDataLabel(0, 'en', 'Unknown')).toBe('Clear sky');
+  expect(weatherDataLabel(99, 'en', 'Unknown')).toBe('Thunderstorm with heavy hail');
 });
 it('renders official, mixed and negative-price outlooks only from the provided numbers', () => {
   const native = fixtures.forecast.native.days[0]!,
@@ -147,9 +147,9 @@ it('renders official, mixed and negative-price outlooks only from the provided n
   expect(official).toContain('-1.3 c/kWh');
   expect(official).toContain('published price');
   expect(official).not.toContain('uncertain');
-  const mixed = outlookDataText({ ...day, source: 'mixed' }, 'fi')!;
-  expect(mixed).toContain('osittain ennuste');
-  expect(mixed).toContain('Ennuste on epävarma');
+  const mixed = outlookDataText({ ...day, source: 'mixed' }, 'en')!;
+  expect(mixed).toContain('partly forecast');
+  expect(mixed).toContain('The forecast is uncertain');
   expect(
     outlookDataText(
       {
@@ -162,7 +162,7 @@ it('renders official, mixed and negative-price outlooks only from the provided n
   ).toBeNull();
   expect(outlookDataText({ ...day, date: '2026-02-31' }, 'en')).toBeNull();
 });
-it('keeps the delivery date stable on DST days and uses all six interface catalogues', () => {
+it('keeps the delivery date stable on DST days and uses both interface catalogues', () => {
   const day = { ...fixtures.forecast.native.days[0]!, date: '2026-03-29' };
   expect(outlookDataText(day, 'et')).toContain('pühapäev, 29.03');
   for (const locale of UI_LOCALES) {
@@ -170,7 +170,7 @@ it('keeps the delivery date stable on DST days and uses all six interface catalo
     expect(outlookDataText(day, locale)).not.toBeNull();
     expect(dataDisplayName('region', 'EE', locale)).not.toBeNull();
   }
-  expect(dataDisplayName('region', 'INVALID', 'fi')).toBeNull();
+  expect(dataDisplayName('region', 'INVALID', 'en')).toBeNull();
 });
 it('repairs the two corrupted Estonian preset names and inventories fixed label definitions', () => {
   expect(mapPresets.find((row) => row.id === 'baltic')!.name_et).toBe('Läänemeri');

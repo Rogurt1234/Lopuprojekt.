@@ -74,7 +74,7 @@ export const forecastDaySchema = o({
   text: s,
 });
 export const forecastSummarySchema = o({
-  language: z.enum(['et', 'en', 'ru']),
+  language: z.enum(['et', 'en']),
   days: z.array(forecastDaySchema),
   modelVersion: s.nullable(),
   generatedAt: t.nullable(),

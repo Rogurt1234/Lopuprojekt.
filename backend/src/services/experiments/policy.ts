@@ -11,7 +11,6 @@ export const experimentOrigin = () => (config.MOCK_MODE ? 'fixture' : 'real');
 export const experimentNotice = {
   et: 'Katsetes loendatakse nõusolekul koondatud kasutuspäevi. Usaldusvahemikud on kirjeldavad ega tõesta põhjuslikku mõju.',
   en: 'Consented experiments count aggregate subject-days. Confidence intervals are descriptive and do not establish causal effects.',
-  ru: 'С согласия учитываются сводные дни участия. Доверительные интервалы описательные и не доказывают причинный эффект.',
 };
 export function experimentDto(row: Experiment, now = new Date()) {
   return experimentSchema.parse({

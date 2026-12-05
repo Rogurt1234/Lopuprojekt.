@@ -2,7 +2,6 @@ import { DateTime } from 'luxon';
 import { db } from '../db/client.js';
 import { ZONE, localDate } from '../lib/time.js';
 import type { Language } from '../lib/localization.js';
-import { russianHolidays } from './daily/holidays.js';
 import { developmentClockNow } from '../lib/development-clock.js';
 export function easterSunday(year: number) {
   const a = year % 19,
@@ -78,12 +77,7 @@ export async function calendarToday(date = localDate(), language: Language = 'et
       }));
   const localize = (holiday: typeof nextHoliday) => ({
     ...holiday,
-    name:
-      language === 'ru'
-        ? (russianHolidays[holiday.name] ?? holiday.name)
-        : language === 'en'
-          ? holiday.nameEn
-          : holiday.name,
+    name: language === 'en' ? holiday.nameEn : holiday.name,
   });
   return {
     date,

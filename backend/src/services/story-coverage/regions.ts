@@ -5,18 +5,15 @@ const parsed = coverageReference.parse(reference),
   countries = new Map(parsed.mappings.map((row) => [row.iso2, row.region]));
 export const coverageRegionReference = () => coverageReference.parse(parsed);
 export const coverageCredit = parsed.attribution;
-export const regionNames: Record<
-  z.infer<typeof coverageRegion>,
-  { et: string; en: string; ru: string }
-> = {
-  estonia: { et: 'Eesti', en: 'Estonia', ru: 'Эстония' },
-  europe: { et: 'Euroopa', en: 'Europe', ru: 'Европа' },
-  americas: { et: 'Ameerika', en: 'Americas', ru: 'Америка' },
-  asia: { et: 'Aasia', en: 'Asia', ru: 'Азия' },
-  africa: { et: 'Aafrika', en: 'Africa', ru: 'Африка' },
-  oceania: { et: 'Okeaania', en: 'Oceania', ru: 'Океания' },
-  antarctica: { et: 'Antarktika', en: 'Antarctica', ru: 'Антарктика' },
-  unknown: { et: 'Teadmata', en: 'Unknown', ru: 'Неизвестно' },
+export const regionNames: Record<z.infer<typeof coverageRegion>, { et: string; en: string }> = {
+  estonia: { et: 'Eesti', en: 'Estonia' },
+  europe: { et: 'Euroopa', en: 'Europe' },
+  americas: { et: 'Ameerika', en: 'Americas' },
+  asia: { et: 'Aasia', en: 'Asia' },
+  africa: { et: 'Aafrika', en: 'Africa' },
+  oceania: { et: 'Okeaania', en: 'Oceania' },
+  antarctica: { et: 'Antarktika', en: 'Antarctica' },
+  unknown: { et: 'Teadmata', en: 'Unknown' },
 };
 const regionKeys = {
   Europe: 'europe',

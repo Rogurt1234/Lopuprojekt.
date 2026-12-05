@@ -48,14 +48,12 @@ expectTypeOf<
 expectTypeOf<
   GetApiV1ElectricityForecastSummaryV2Response['data']['days'][number]['localized']['text']
 >().toEqualTypeOf<string | null>();
-expectTypeOf<GetApiV1CatalogI18nV2Response['data']['language']>().toEqualTypeOf<
-  'et' | 'en' | 'ru' | 'lv' | 'lt' | 'fi'
->();
-getApiV1WeatherV2(client, { params: { query: { lang: 'fi' } } });
-// @ts-expect-error Interface locale uses the exact six-language enum.
+expectTypeOf<GetApiV1CatalogI18nV2Response['data']['language']>().toEqualTypeOf<'et' | 'en'>();
+getApiV1WeatherV2(client, { params: { query: { lang: 'en' } } });
+// @ts-expect-error Interface locale uses the exact two-language enum.
 getApiV1WeatherV2(client, { params: { query: { lang: 'de' } } });
 // @ts-expect-error Default JSON has no interface-locale query option.
-getApiV1Weather(client, { params: { query: { lang: 'fi' } } });
+getApiV1Weather(client, { params: { query: { lang: 'en' } } });
 getApiV1EventsByIdBriefingAudio(client, {
   params: { path: { id: 'event' }, query: { lang: 'et' } },
 });
@@ -64,11 +62,11 @@ getApiV1EventsByIdBriefingAudio(client, {
   params: { path: { id: 'event' }, query: { lang: 'fi' } },
 });
 getApiV1EventsByIdBriefingAudioV2(client, {
-  params: { path: { id: 'event' }, query: { lang: 'fi', contentLanguage: 'et' } },
+  params: { path: { id: 'event' }, query: { lang: 'en', contentLanguage: 'et' } },
 });
 getApiV1EventsByIdBriefingAudioV2(client, {
-  // @ts-expect-error Finnish UI does not promise Finnish audio synthesis.
-  params: { path: { id: 'event' }, query: { lang: 'fi', contentLanguage: 'fi' } },
+  // @ts-expect-error A supported UI locale does not permit a retired narration language.
+  params: { path: { id: 'event' }, query: { lang: 'en', contentLanguage: 'fi' } },
 });
 declare const scene: GetApiV1DevicesByIdFeedV2Response['data']['scenes'][number];
 if (scene.type === 'digest' && scene.data.sections.portfolio.status === 'ok') {

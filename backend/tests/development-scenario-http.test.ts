@@ -1,3 +1,4 @@
+import { authenticatedRequests } from './helpers/authenticated-requests.js';
 import { randomUUID } from 'node:crypto';
 import bcrypt from 'bcryptjs';
 import request from 'supertest';
@@ -12,6 +13,8 @@ import { defaultPreferences, persistPreferences } from '../src/services/preferen
 import { registerDevice, pairingCode, pairDevice } from '../src/services/devices.js';
 import { endpoints } from '../src/api/schemas.js';
 import { CANONICAL_JSON, canonicalModel } from '../src/api/conventions/representation.js';
+const viewerRequest = authenticatedRequests();
+
 const app = createApp();
 const prefix = 'scenario-http-' + randomUUID();
 const initial = { MOCK_MODE: config.MOCK_MODE, NODE_ENV: config.NODE_ENV };
@@ -67,7 +70,7 @@ it.each([false, true])(
   'empties populated news without retaining cursors (canonical=%s)',
   async (canonical) => {
     const query = () =>
-      request(app)
+      viewerRequest(app)
         .get('/api/v1/news?limit=1')
         .set('Accept', canonical ? CANONICAL_JSON : 'application/json');
     const before = await query().expect(200);
@@ -87,7 +90,7 @@ it.each([false, true])(
   'marks a real cached mock weather result stale (canonical=%s)',
   async (canonical) => {
     const query = () =>
-      request(app)
+      viewerRequest(app)
         .get('/api/v1/weather?city=tallinn')
         .set('Accept', canonical ? CANONICAL_JSON : 'application/json');
     const original = await query().expect(200);
@@ -105,13 +108,13 @@ it.each(['error-upstream', 'error-not-configured'])(
   async (scenario) => {
     const expected = scenario === 'error-upstream' ? 'UPSTREAM_UNAVAILABLE' : 'NOT_CONFIGURED';
     for (const accept of ['application/json', CANONICAL_JSON]) {
-      const response = await request(app)
+      const response = await viewerRequest(app)
         .get('/api/v1/weather?city=tallinn')
         .set('Accept', accept)
         .set('X-Hommik-Scenario', scenario)
         .expect(503);
       expect(response.body.error.code).toBe(expected);
-      const invalid = await request(app)
+      const invalid = await viewerRequest(app)
         .get('/api/v1/weather?city=tallinn&surprise=1')
         .set('Accept', accept)
         .set('X-Hommik-Scenario', scenario)
@@ -122,7 +125,7 @@ it.each(['error-upstream', 'error-not-configured'])(
 );
 it('preserves actual authentication and ownership failures', async () => {
   await request(app).get('/api/v1/me/preferences').set('X-Hommik-Scenario', 'empty').expect(401);
-  await request(app)
+  await viewerRequest(app)
     .get(`/api/v1/devices/${deviceId}/display-settings`)
     .set('X-Hommik-Scenario', 'error-upstream')
     .expect(404);
@@ -135,7 +138,7 @@ it('preserves actual authentication and ownership failures', async () => {
 });
 it('validates signed catalogue cursors before applying simulated errors or emptiness', async () => {
   for (const scenario of ['empty', 'error-upstream']) {
-    const response = await request(app)
+    const response = await viewerRequest(app)
       .get('/api/v1/cities?cursor=tampered&pageSize=1')
       .set('Accept', CANONICAL_JSON)
       .set('X-Hommik-Scenario', scenario)
@@ -147,7 +150,7 @@ it('preserves response contract failures rather than masking them with an upstre
   const spy = vi
     .spyOn(db.nameDay, 'findUnique')
     .mockResolvedValue({ month: 12, day: 24, names: [17] } as never);
-  const response = await request(app)
+  const response = await viewerRequest(app)
     .get('/api/v1/nameday?date=2026-12-24')
     .set('X-Hommik-Scenario', 'error-upstream')
     .expect(500);
@@ -159,7 +162,7 @@ it('uses negative spot prices before the final tariff calculation without writin
     db.electricityPrice.count(),
     db.streamMessage.count({ where: { type: 'electricity.published' } }),
   ]);
-  const response = await request(app)
+  const response = await viewerRequest(app)
     .get('/api/v1/electricity')
     .set('X-Hommik-Now', clock)
     .set('X-Hommik-Scenario', 'negative-prices')
@@ -181,7 +184,7 @@ it('uses negative spot prices before the final tariff calculation without writin
 });
 it('hides tomorrow without hiding today after the normal publication time', async () => {
   for (const day of ['today', 'tomorrow']) {
-    const response = await request(app)
+    const response = await viewerRequest(app)
       .get('/api/v1/electricity?day=' + day)
       .set('X-Hommik-Now', clock)
       .set('X-Hommik-Scenario', 'no-tomorrow-prices')
@@ -215,7 +218,7 @@ it.each(['real', 'production'] as const)(
     if (mode === 'real') config.MOCK_MODE = false;
     else config.NODE_ENV = 'production';
     for (const scenario of ['empty', 'unrecognized']) {
-      const response = await request(app)
+      const response = await viewerRequest(app)
         .get('/api/v1/cities')
         .set('X-Hommik-Scenario', scenario)
         .expect(200);
@@ -235,7 +238,7 @@ it('ignores invalid controls on writes and preserves the actual login error', as
 });
 it('delays an actual HTTP read for three seconds within its extended budget', async () => {
   const start = performance.now();
-  await request(app).get('/api/v1/cities').set('X-Hommik-Scenario', 'slow').expect(200);
+  await viewerRequest(app).get('/api/v1/cities').set('X-Hommik-Scenario', 'slow').expect(200);
   expect(performance.now() - start).toBeGreaterThanOrEqual(2950);
 });
 it.each([
@@ -250,12 +253,12 @@ it.each([
       : z.object({ items: z.array(z.unknown()) }).parse(value).items.length;
   };
   for (const accept of ['application/json', CANONICAL_JSON]) {
-    const original = await request(app)
+    const original = await viewerRequest(app)
       .get('/api/v1' + path)
       .set('Accept', accept)
       .expect(200);
     expect(size(accept === CANONICAL_JSON ? original.body.data : original.body)).toBeGreaterThan(0);
-    const empty = await request(app)
+    const empty = await viewerRequest(app)
       .get('/api/v1' + path)
       .set('Accept', accept)
       .set('X-Hommik-Scenario', 'empty')
@@ -286,7 +289,7 @@ it('retains canonical validation details before empty simulation', async () => {
     '/electricity/forecast?days=8',
     '/electricity/forecast/best-days?hours=1.1',
   ]) {
-    const response = await request(app)
+    const response = await viewerRequest(app)
       .get('/api/v1' + path)
       .set('Accept', CANONICAL_JSON)
       .set('X-Hommik-Scenario', 'empty')

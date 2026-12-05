@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { strict as o, timestamp } from './v4-types.js';
-import { resourceId, text3Schema, adminMeta } from './admin-types.js';
+import { resourceId, bilingualTextSchema, adminMeta } from './admin-types.js';
 export const coverageRegion = z.enum([
   'estonia',
   'europe',
@@ -58,14 +58,14 @@ export const coverageResponse = o({
     .array(
       o({
         id: coverageRegion,
-        name: text3Schema,
+        name: bilingualTextSchema,
         outletCount: z.number().int().positive(),
         outletIds: z.array(z.string()).min(1),
       }),
     )
     .min(1)
     .max(8),
-  notice: text3Schema,
+  notice: bilingualTextSchema,
   attribution: coverageAttribution,
   ...adminMeta,
 });

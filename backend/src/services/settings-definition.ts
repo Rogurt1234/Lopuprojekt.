@@ -227,6 +227,8 @@ function collect(
       unit: units[copyPath] ?? null,
       capability,
       sensitive:
+        copyPath === 'location.homeAddress' ||
+        copyPath === 'location.addressStorageConsent' ||
         copyPath === 'location.useGeolocation' ||
         copyPath === 'readingHistoryEnabled' ||
         copyPath.endsWith('analytics.enabled') ||

@@ -40,7 +40,7 @@ export const preferencesDocumentSchema = o({
     regionBalance: z.number().min(0).max(100),
     categories: strings,
     sources: strings,
-    languages: uniqueStrings(z.enum(['et', 'en', 'ru']), 3),
+    languages: uniqueStrings(z.enum(['et', 'en']), 3),
     mutedKeywords: strings,
     mutedSources: strings,
     mutedCategories: strings,
@@ -68,7 +68,7 @@ export const preferencesDocumentSchema = o({
     digest: o({ enabled: z.boolean(), time, channel: z.enum(['email', 'push', 'in-app']) }),
   }),
   display: o({
-    language: z.enum(['et', 'en', 'ru']),
+    language: z.enum(['et', 'en']),
     theme: z.enum(['light', 'dark', 'system']),
     density: z.enum(['compact', 'comfortable']),
     reducedMotion: z.enum(['system', 'on', 'off']),

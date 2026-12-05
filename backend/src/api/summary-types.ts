@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { strict as o, timestamp } from './v4-types.js';
-import { resourceId, text3Schema, adminMeta } from './admin-types.js';
+import { resourceId, bilingualTextSchema, adminMeta } from './admin-types.js';
 export const summarySentence = o({
   articleId: resourceId,
   outletId: resourceId,
@@ -26,7 +26,7 @@ export const storySummaryResponse = o({
   available: z.boolean(),
   reason: z.enum(['INSUFFICIENT_OUTLETS', 'INSUFFICIENT_SOURCE_TEXT']).nullable(),
   selectionTruncated: z.boolean(),
-  notice: text3Schema,
+  notice: bilingualTextSchema,
   ...adminMeta,
 }).refine(
   (value) =>

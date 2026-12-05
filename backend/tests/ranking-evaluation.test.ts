@@ -25,7 +25,7 @@ it('validates exact fixtures and deterministic reports without mutating input', 
   expect(a.origin).toBe('fixture');
   expect(a.policies).toHaveLength(3);
   expect(a.limitations.et).toBeTruthy();
-  expect(a.limitations.ru).toBeTruthy();
+  expect(a.limitations.en).toBeTruthy();
 });
 it('uses canonical publishers to stop edition floods while preserving eligible alternatives', () => {
   const example = copy().cases[0]!,

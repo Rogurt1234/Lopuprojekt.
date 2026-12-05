@@ -1,3 +1,4 @@
+import { authenticatedRequests } from './helpers/authenticated-requests.js';
 import { beforeAll, afterAll, it, expect, vi } from 'vitest';
 import request from 'supertest';
 import { DateTime } from 'luxon';
@@ -12,6 +13,8 @@ import { evaluateReminders } from '../src/services/households/reminders.js';
 import { openIntegration } from '../src/services/integration-crypto.js';
 import { householdRetention } from '../src/jobs/households.js';
 import { agendaSchema } from '../src/api/calendar-types.js';
+const viewerRequest = authenticatedRequests();
+
 const app = createApp(),
   owner = request.agent(app).set('Origin', 'http://localhost:5173'),
   member = request.agent(app).set('Origin', 'http://localhost:5173'),
@@ -516,7 +519,7 @@ it('returns stale real agenda data on failure with explicit connection health', 
   providerDown = false;
 });
 it('stores encrypted manual parcel bookmarks, scopes deletion, and revokes shared device access', async () => {
-  const carriers = await request(app).get('/api/v1/parcels/carriers').expect(200);
+  const carriers = await viewerRequest(app).get('/api/v1/parcels/carriers').expect(200);
   expect(
     carriers.body.carriers.every((c: { automaticTracking: boolean }) => !c.automaticTracking),
   ).toBe(true);

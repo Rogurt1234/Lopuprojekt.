@@ -1,5 +1,5 @@
+import { authenticatedRequests } from './helpers/authenticated-requests.js';
 import { beforeAll, afterAll, it, expect, vi } from 'vitest';
-import request from 'supertest';
 import { writeFile } from 'node:fs/promises';
 import { db } from '../src/db/client.js';
 import { seed } from '../src/db/seed.js';
@@ -15,6 +15,8 @@ import { unavailableLayerReasons } from '../src/services/maps/availability.js';
 import { layerCollection } from '../src/services/maps/layers.js';
 import { replaceTraffic, trafficPositions } from '../src/services/maps/traffic.js';
 import fixture from '../src/mocks/data/v10-layers.json' with { type: 'json' };
+const viewerRequest = authenticatedRequests();
+
 const app = createApp(),
   saved = {
     MOCK_MODE: config.MOCK_MODE,
@@ -72,7 +74,7 @@ it('returns missing-key and permission reasons directly in the public layer cata
       AISSTREAM_KEY: '',
       OPENSKY_LICENSED: false,
     });
-    const response = await request(app).get('/api/v1/layers').expect(200);
+    const response = await viewerRequest(app).get('/api/v1/layers').expect(200);
     const layers = response.body.layers as {
       id: string;
       name_ru: string;
@@ -161,7 +163,9 @@ it('serves complete global ship and flight grids over HTTP for fifty thousand fi
         const samples: number[] = [];
         for (let i = 0; i < (process.env.RECORD_MAP_LOAD === 'true' ? 11 : 1); i++) {
           const start = performance.now(),
-            response = await request(app).get(`/api/v1/layers/${layer}?zoom=${zoom}`).expect(200),
+            response = await viewerRequest(app)
+              .get(`/api/v1/layers/${layer}?zoom=${zoom}`)
+              .expect(200),
             collection = collectionSchema.parse(response.body);
           if (i > 0 || process.env.RECORD_MAP_LOAD !== 'true')
             samples.push(performance.now() - start);

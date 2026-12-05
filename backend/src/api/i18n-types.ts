@@ -16,10 +16,6 @@ export const i18nCoverageSchema = object({
   locales: object({
     et: languageCoverage,
     en: languageCoverage,
-    ru: languageCoverage,
-    lv: languageCoverage,
-    lt: languageCoverage,
-    fi: languageCoverage,
   }),
 });
 export const i18nBundleSchema = object({

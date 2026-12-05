@@ -1,3 +1,4 @@
+import { authenticatedRequests } from './helpers/authenticated-requests.js';
 import { randomUUID } from 'node:crypto';
 import bcrypt from 'bcryptjs';
 import { DateTime } from 'luxon';
@@ -18,6 +19,8 @@ import { CANONICAL_JSON } from '../src/api/conventions/representation.js';
 import { requestContext } from '../src/lib/request-context.js';
 import { calendarNow, dayRange, localDate } from '../src/lib/time.js';
 import fixture from '../src/mocks/data/v29-clock.json' with { type: 'json' };
+const viewerRequest = authenticatedRequests();
+
 const app = createApp();
 const prefix = 'clock-' + randomUUID();
 const initial = { MOCK_MODE: config.MOCK_MODE, NODE_ENV: config.NODE_ENV };
@@ -73,21 +76,21 @@ it('validates every exact clock fixture against the published native schema', ()
   }
 });
 it('uses the requested nameday and lets an explicit date take precedence', async () => {
-  const response = await request(app)
+  const response = await viewerRequest(app)
     .get('/api/v1/nameday')
     .set('X-Hommik-Now', fixture.clock)
     .expect(200);
   expect(response.body).toEqual(fixture.cases[0]!.response);
   expect(response.headers['x-hommik-now']).toBe(fixture.normalizedClock);
   expect(response.headers.vary).toContain('X-Hommik-Now');
-  const explicit = await request(app)
+  const explicit = await viewerRequest(app)
     .get('/api/v1/nameday?date=2026-02-24')
     .set('X-Hommik-Now', fixture.clock)
     .expect(200);
   expect(explicit.body.date).toBe('2026-02-24');
 });
 it('preserves the clock through canonical timezone negotiation', async () => {
-  const response = await request(app)
+  const response = await viewerRequest(app)
     .get('/api/v1/nameday?tz=Pacific%2FHonolulu&lang=en')
     .set('Accept', CANONICAL_JSON)
     .set('X-Hommik-Now', fixture.clock)
@@ -98,9 +101,9 @@ it('preserves the clock through canonical timezone negotiation', async () => {
 it('isolates concurrent requests and never sets a process-wide clock', async () => {
   const before = Date.now();
   const [christmas, february, normal] = await Promise.all([
-    request(app).get('/api/v1/nameday').set('X-Hommik-Now', fixture.clock),
-    request(app).get('/api/v1/nameday').set('X-Hommik-Now', '2026-02-24T12:00:00+02:00'),
-    request(app).get('/api/v1/nameday'),
+    viewerRequest(app).get('/api/v1/nameday').set('X-Hommik-Now', fixture.clock),
+    viewerRequest(app).get('/api/v1/nameday').set('X-Hommik-Now', '2026-02-24T12:00:00+02:00'),
+    viewerRequest(app).get('/api/v1/nameday'),
   ]);
   expect(christmas.body.date).toBe('2026-12-24');
   expect(february.body.date).toBe('2026-02-24');
@@ -110,7 +113,10 @@ it('isolates concurrent requests and never sets a process-wide clock', async () 
   expect(requestContext.getStore()).toBeUndefined();
 });
 it.each(fixture.invalid)('rejects invalid mock clock %s', async (now) => {
-  const response = await request(app).get('/api/v1/nameday').set('X-Hommik-Now', now).expect(400);
+  const response = await viewerRequest(app)
+    .get('/api/v1/nameday')
+    .set('X-Hommik-Now', now)
+    .expect(400);
   expect(response.body.error.code).toBe('VALIDATION_ERROR');
 });
 it.each(['real', 'production'] as const)(
@@ -119,7 +125,7 @@ it.each(['real', 'production'] as const)(
     if (mode === 'real') config.MOCK_MODE = false;
     else config.NODE_ENV = 'production';
     for (const now of [fixture.clock, fixture.invalid[0]!]) {
-      const response = await request(app)
+      const response = await viewerRequest(app)
         .get('/api/v1/nameday')
         .set('X-Hommik-Now', now)
         .expect(200);
@@ -160,7 +166,7 @@ it('keeps session expiry on the real clock', async () => {
 });
 it('computes holidays without persisting the selected future calendar', async () => {
   const count = await db.holiday.count({ where: { date: { startsWith: '2035-' } } });
-  const response = await request(app)
+  const response = await viewerRequest(app)
     .get('/api/v1/calendar/today')
     .set('X-Hommik-Now', '2035-12-24T07:30:00+02:00')
     .expect(200);
@@ -177,7 +183,7 @@ it('replays the mock day without upstream calls, cache/history writes or publica
   const outbound = vi
     .spyOn(globalThis, 'fetch')
     .mockRejectedValue(new Error('No external clock requests.'));
-  const response = await request(app)
+  const response = await viewerRequest(app)
     .get('/api/v1/electricity?day=today')
     .set('X-Hommik-Now', date)
     .expect(200);
@@ -198,7 +204,7 @@ it('replays the mock day without upstream calls, cache/history writes or publica
   ).toBeNull();
 });
 it('uses the declared fixture publication time for tomorrow', async () => {
-  const early = await request(app)
+  const early = await viewerRequest(app)
     .get('/api/v1/electricity?day=tomorrow')
     .set('X-Hommik-Now', fixture.clock)
     .expect(200);
@@ -209,7 +215,7 @@ it('uses the declared fixture publication time for tomorrow', async () => {
     current: null,
     cheapestWindow: null,
   });
-  const late = await request(app)
+  const late = await viewerRequest(app)
     .get('/api/v1/electricity?day=tomorrow')
     .set('X-Hommik-Now', '2026-12-24T15:00:00+01:00')
     .expect(200);
@@ -218,7 +224,7 @@ it('uses the declared fixture publication time for tomorrow', async () => {
   expect(late.body.current).toBeNull();
 });
 it('does not substitute current tariffs for an unsupported future day', async () => {
-  const response = await request(app)
+  const response = await viewerRequest(app)
     .get('/api/v1/electricity')
     .set('X-Hommik-Now', '2099-12-24T16:00:00+02:00')
     .expect(503);

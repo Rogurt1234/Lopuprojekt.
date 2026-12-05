@@ -4,13 +4,11 @@
     "channel": "stable",
     "title": {
       "et": "Mis on uut",
-      "en": "What's new",
-      "ru": "Что нового"
+      "en": "What's new"
     },
     "notes": {
       "et": ["Uuenduse järel saab lugeda lühikesi muudatusteateid."],
-      "en": ["Read short release notes after an update."],
-      "ru": ["Читайте краткие заметки после обновления."]
+      "en": ["Read short release notes after an update."]
     },
     "publishedAt": "2026-12-03T08:00:00.000Z"
   },
@@ -19,13 +17,11 @@
     "channel": "stable",
     "title": {
       "et": "Mis on uut",
-      "en": "What's new",
-      "ru": "Что нового"
+      "en": "What's new"
     },
     "notes": {
       "et": ["Uuenduse järel saab lugeda lühikesi muudatusteateid."],
-      "en": ["Read short release notes after an update."],
-      "ru": ["Читайте краткие заметки после обновления."]
+      "en": ["Read short release notes after an update."]
     },
     "publishedAt": "2026-12-03T08:00:00.000Z",
     "id": "fixture-release-notes-725"
@@ -37,13 +33,11 @@
         "channel": "stable",
         "title": {
           "et": "Mis on uut",
-          "en": "What's new",
-          "ru": "Что нового"
+          "en": "What's new"
         },
         "notes": {
           "et": ["Uuenduse järel saab lugeda lühikesi muudatusteateid."],
-          "en": ["Read short release notes after an update."],
-          "ru": ["Читайте краткие заметки после обновления."]
+          "en": ["Read short release notes after an update."]
         },
         "publishedAt": "2026-12-03T08:00:00.000Z",
         "id": "fixture-release-notes-725"
@@ -59,13 +53,11 @@
       "channel": "stable",
       "title": {
         "et": "Mis on uut",
-        "en": "What's new",
-        "ru": "Что нового"
+        "en": "What's new"
       },
       "notes": {
         "et": ["Uuenduse järel saab lugeda lühikesi muudatusteateid."],
-        "en": ["Read short release notes after an update."],
-        "ru": ["Читайте краткие заметки после обновления."]
+        "en": ["Read short release notes after an update."]
       },
       "publishedAt": "2026-12-03T08:00:00.000Z",
       "id": "fixture-release-notes-725"
@@ -80,13 +72,11 @@
         "channel": "stable",
         "title": {
           "et": "Mis on uut",
-          "en": "What's new",
-          "ru": "Что нового"
+          "en": "What's new"
         },
         "notes": {
           "et": ["Uuenduse järel saab lugeda lühikesi muudatusteateid."],
-          "en": ["Read short release notes after an update."],
-          "ru": ["Читайте краткие заметки после обновления."]
+          "en": ["Read short release notes after an update."]
         },
         "publishedAt": "2026-12-03T08:00:00.000Z",
         "id": "fixture-release-notes-725"
@@ -121,13 +111,11 @@
         "channel": "stable",
         "title": {
           "et": "Mis on uut",
-          "en": "What's new",
-          "ru": "Что нового"
+          "en": "What's new"
         },
         "notes": {
           "et": ["Uuenduse järel saab lugeda lühikesi muudatusteateid."],
-          "en": ["Read short release notes after an update."],
-          "ru": ["Читайте краткие заметки после обновления."]
+          "en": ["Read short release notes after an update."]
         },
         "publishedAt": "2026-12-03T08:00:00.000Z",
         "id": "fixture-release-notes-725"

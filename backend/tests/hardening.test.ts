@@ -1,3 +1,4 @@
+import { authenticatedRequests } from './helpers/authenticated-requests.js';
 import { beforeAll, afterAll, afterEach, it, expect, vi } from 'vitest';
 import request from 'supertest';
 import { lookup } from 'node:dns/promises';
@@ -15,6 +16,8 @@ import { safeError } from '../src/logger.js';
 import { cached, writeCache } from '../src/services/cache.js';
 import { z } from 'zod';
 import type { AddressInfo } from 'node:net';
+const viewerRequest = authenticatedRequests();
+
 const app = createApp(),
   admin = request.agent(app).set('Origin', 'http://localhost:5173');
 const previousAdmins = config.ADMIN_EMAILS;
@@ -78,13 +81,13 @@ it('recovers an expired real cache after the cooldown despite frequent readers',
   expect(load).toHaveBeenCalledTimes(2);
 });
 it('assigns a fresh request id and enforces cookie-write origins and metrics permissions', async () => {
-  const first = await request(app)
+  const first = await viewerRequest(app)
     .get('/live')
     .set('X-Request-ID', 'attacker-controlled')
     .expect(200);
   expect(first.headers['x-request-id']).toMatch(/^[a-f0-9-]{36}$/);
-  await request(app).get('/ready').expect(200);
-  await request(app).get('/metrics').expect(403);
+  await viewerRequest(app).get('/ready').expect(200);
+  await viewerRequest(app).get('/metrics').expect(403);
   const metrics = await admin.get('/metrics').set('Cookie', cookie).expect(200);
   expect(metrics.text).toContain('# TYPE hommik_http_request_duration_seconds histogram');
   await request(app).post('/api/v1/auth/logout').set('Cookie', cookie).expect(403);

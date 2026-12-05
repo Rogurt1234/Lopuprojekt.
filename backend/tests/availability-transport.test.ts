@@ -1,3 +1,4 @@
+import { authenticatedRequests } from './helpers/authenticated-requests.js';
 import { afterEach, expect, it, vi } from 'vitest';
 import request from 'supertest';
 import { createApp } from '../src/app.js';
@@ -5,6 +6,8 @@ import * as airport from '../src/services/daily/airport.js';
 import * as roads from '../src/services/daily/roads.js';
 import * as transit from '../src/services/daily/national-transit.js';
 import { db } from '../src/db/client.js';
+const viewerRequest = authenticatedRequests();
+
 const app = createApp();
 afterEach(() => vi.restoreAllMocks());
 it('includes a hanging cookie lookup in the same transport request budget', async () => {
@@ -28,7 +31,7 @@ it.each(['airport', 'roads', 'status'] as const)(
     if (kind === 'status')
       vi.spyOn(transit, 'transitStatus').mockImplementation(() => new Promise<never>(() => {}));
     const started = performance.now();
-    const result = await request(app)
+    const result = await viewerRequest(app)
       .get('/api/v1/transport/' + kind)
       .expect(503);
     expect(result.body.error.code).toBe('UPSTREAM_UNAVAILABLE');

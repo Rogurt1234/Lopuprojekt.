@@ -8,10 +8,9 @@ export const pageQuery = {
   cursor: z.string().min(1).max(200).optional(),
   limit: z.coerce.number().int().min(1).max(100).default(50),
 };
-export const text3Schema = o({
+export const bilingualTextSchema = o({
   et: z.string().trim().min(1).max(1000),
   en: z.string().trim().min(1).max(1000),
-  ru: z.string().trim().min(1).max(1000),
 });
 const count = z.number().int().nonnegative();
 export const adminUserSchema = o({
@@ -110,12 +109,12 @@ export const broadcastInput = o({
         .refine((ids) => new Set(ids).size === ids.length),
     }),
   ]),
-  text: text3Schema,
+  text: bilingualTextSchema,
   expiresAt: t,
 });
 export const deviceBroadcastSchema = o({
   id: resourceId,
-  text: text3Schema,
+  text: bilingualTextSchema,
   createdAt: t,
   expiresAt: t,
 });

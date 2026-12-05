@@ -1,3 +1,4 @@
+import { authenticatedRequests } from './helpers/authenticated-requests.js';
 import { beforeAll, beforeEach, afterEach, afterAll, it, expect, vi } from 'vitest';
 import request from 'supertest';
 import { randomUUID } from 'node:crypto';
@@ -17,6 +18,8 @@ import { invalidateFeatureRules } from '../src/services/flags/index.js';
 import { deploymentEnvironment } from '../src/services/admin/flag-catalog.js';
 import { loadAnalyticsFixtures } from '../src/mocks/v15-analytics.js';
 import raw from '../src/mocks/data/v15-analytics.json' with { type: 'json' };
+
+const viewerRequest = authenticatedRequests();
 
 const app = createApp(),
   origin = 'http://localhost:5173',
@@ -107,7 +110,10 @@ it('drops nonconsenting authenticated batches without retaining a ledger or coun
 });
 it('counts explicit anonymous opt-in without storing identities or raw event history', async () => {
   const input = batch();
-  const response = await request(app).post('/api/v1/analytics/events').send(input).expect(202);
+  const response = await viewerRequest(app)
+    .post('/api/v1/analytics/events')
+    .send(input)
+    .expect(202);
   expect(response.body).toMatchObject({
     accepted: 1,
     ignored: 0,
@@ -180,7 +186,7 @@ it('validates private dimensions, consent assertions and source clocks before co
       ],
     },
   ])
-    await request(app).post('/api/v1/analytics/events').send(body).expect(400);
+    await viewerRequest(app).post('/api/v1/analytics/events').send(body).expect(400);
   expect(await db.analyticsCounter.count()).toBe(0);
   expect(await db.analyticsBatch.count()).toBe(0);
 });
@@ -244,7 +250,10 @@ it('honours effective scoped flags while keeping consent metadata editable', asy
 it('fails closed without recording data when flag resolution is unavailable', async () => {
   invalidateFeatureRules();
   vi.spyOn(db.featureFlag, 'findMany').mockRejectedValue(new Error('flags unavailable'));
-  const response = await request(app).post('/api/v1/analytics/events').send(batch()).expect(202);
+  const response = await viewerRequest(app)
+    .post('/api/v1/analytics/events')
+    .send(batch())
+    .expect(202);
   expect(response.body).toMatchObject({
     accepted: 0,
     ignored: 1,

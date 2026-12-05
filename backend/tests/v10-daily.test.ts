@@ -272,10 +272,8 @@ it('does not replace missing precipitation with zero and returns twelve lawful E
   expect(() =>
     parseNowcast({ minutely_15: { time: ['2026-12-01T12:00'], precipitation: [] } }),
   ).toThrow('length');
-  const holidays = publicHolidays(2026, 'ru');
+  const holidays = publicHolidays(2026, 'en');
   expect(holidays.holidays).toHaveLength(12);
-  expect(holidays.holidays.find((row) => row.date === '2026-04-03')?.name).toBe(
-    'Страстная пятница',
-  );
-  expect(holidays.holidays.find((row) => row.date === '2026-06-24')?.name).toBe('Иванов день');
+  expect(holidays.holidays.find((row) => row.date === '2026-04-03')?.name).toBe('Good Friday');
+  expect(holidays.holidays.find((row) => row.date === '2026-06-24')?.name).toBe('Midsummer Day');
 });

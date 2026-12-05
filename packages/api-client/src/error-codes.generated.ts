@@ -478,11 +478,6 @@ export const httpErrors = {
     meaning: 'Currency reference is unavailable.',
     recovery: 'correct',
   },
-  GUEST_SESSION_INVALID: {
-    httpStatuses: [400],
-    meaning: 'Guest session expired or was already merged.',
-    recovery: 'correct',
-  },
   HISTORY_UNAVAILABLE: {
     httpStatuses: [422],
     meaning: 'Investment inputs must be positive observations.',
@@ -1082,7 +1077,6 @@ export const httpErrors = {
     meaning: 'Article not found.',
     recovery: 'refresh',
   },
-  UNAUTHORIZED: { httpStatuses: [401], meaning: 'Please sign in.', recovery: 'authenticate' },
   UNKNOWN_FEATURE_FLAG: {
     httpStatuses: [400],
     meaning: 'Unknown feature flag.',

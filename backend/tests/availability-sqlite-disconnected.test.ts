@@ -51,3 +51,22 @@ it('does not replace a client for an unrelated disconnect failure', async () => 
     expect(previous.$disconnect).not.toHaveBeenCalled();
   }
 });
+it.skipIf(!config.DATABASE_URL.startsWith('file:'))(
+  'automatically recovers a confirmed native disconnect during readiness',
+  async () => {
+    const previous = db;
+    const engine = previous as unknown as {
+      _engine: { engine: { disconnect(trace: string): Promise<void> } };
+    };
+    await previous.$queryRaw`SELECT 1`;
+    await engine._engine.engine.disconnect('{}');
+    expect(await checkDatabaseReadiness()).toBe(false);
+    let ready = false;
+    for (let i = 0; i < 20 && !ready; i++) {
+      await new Promise((resolve) => setTimeout(resolve, 10));
+      ready = await checkDatabaseReadiness();
+    }
+    expect(ready).toBe(true);
+    expect(db).not.toBe(previous);
+  },
+);

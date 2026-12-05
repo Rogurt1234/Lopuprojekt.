@@ -22,7 +22,7 @@ const createClient = () => new PrismaClient({ datasourceUrl: databaseUrl });
 export let db = createClient();
 let reconnect: Promise<void> | undefined;
 
-function disconnectedEngine(error: unknown) {
+export function disconnectedEngine(error: unknown) {
   if (!(error instanceof Error)) return false;
   if (error instanceof Prisma.PrismaClientUnknownRequestError)
     return error.message.includes('Engine is not yet connected.');

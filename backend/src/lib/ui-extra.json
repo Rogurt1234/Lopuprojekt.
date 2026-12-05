@@ -1,193 +1,28 @@
 {
-  "locales": ["lv", "lt", "fi"],
-  "statuses": {
-    "400": [
-      "Pārbaudiet pieprasījuma datus.",
-      "Patikrinkite užklausos duomenis.",
-      "Tarkista pyynnön tiedot."
-    ],
-    "401": ["Lūdzu, pierakstieties.", "Prisijunkite.", "Kirjaudu sisään."],
-    "403": [
-      "Šī darbība nav atļauta.",
-      "Šis veiksmas neleidžiamas.",
-      "Tähän toimintoon ei ole oikeutta."
-    ],
-    "404": [
-      "Pieprasītie dati nav atrasti.",
-      "Prašomų duomenų nerasta.",
-      "Pyydettyjä tietoja ei löytynyt."
-    ],
-    "409": [
-      "Dati ir mainījušies. Ielādējiet tos vēlreiz.",
-      "Duomenys pasikeitė. Įkelkite juos iš naujo.",
-      "Tiedot ovat muuttuneet. Lataa ne uudelleen."
-    ],
-    "413": ["Pieprasījums ir pārāk liels.", "Užklausa per didelė.", "Pyyntö on liian suuri."],
-    "416": [
-      "Pieprasītais diapazons nav pieejams.",
-      "Prašomas intervalas nepasiekiamas.",
-      "Pyydetty alue ei ole saatavilla."
-    ],
-    "422": [
-      "Šos datus nevar apstrādāt.",
-      "Šių duomenų apdoroti nepavyko.",
-      "Näitä tietoja ei voida käsitellä."
-    ],
-    "429": [
-      "Pārāk daudz pieprasījumu. Mēģiniet vēlāk.",
-      "Per daug užklausų. Bandykite vėliau.",
-      "Liian monta pyyntöä. Yritä myöhemmin."
-    ],
-    "500": ["Radās neparedzēta kļūda.", "Įvyko netikėta klaida.", "Tapahtui odottamaton virhe."],
-    "502": [
-      "Datu avots pašlaik nav pieejams.",
-      "Duomenų šaltinis šiuo metu nepasiekiamas.",
-      "Tietolähde ei ole juuri nyt saatavilla."
-    ],
-    "503": [
-      "Datu avots pašlaik nav pieejams.",
-      "Duomenų šaltinis šiuo metu nepasiekiamas.",
-      "Tietolähde ei ole juuri nyt saatavilla."
-    ]
-  },
-  "configure": [
-    "Funkcija nav konfigurēta vai trūkst vajadzīgās atļaujas.",
-    "Funkcija nesukonfigūruota arba trūksta būtino leidimo.",
-    "Toimintoa ei ole määritetty tai tarvittava lupa puuttuu."
-  ],
-  "messages": {
-    "status.online": ["Tiešsaistē", "Prisijungta", "Verkossa"],
-    "status.offline": ["Bezsaistē", "Neprisijungta", "Ei verkkoyhteyttä"],
-    "status.stale": ["Novecojuši dati", "Pasenę duomenys", "Vanhentuneet tiedot"],
-    "status.unavailable": ["Nav pieejams", "Nepasiekiama", "Ei saatavilla"],
-    "status.loading": ["Ielādē", "Įkeliama", "Ladataan"],
-    "weather.unknown": ["Nav zināms", "Nežinoma", "Ei tiedossa"],
-    "price.official": ["Oficiālā cena", "Oficiali kaina", "Virallinen hinta"],
-    "price.forecast": ["Prognoze", "Prognozė", "Ennuste"],
-    "price.final": ["Gala cena", "Galutinė kaina", "Lopullinen hinta"],
-    "price.uncertain": ["Prognoze ir nenoteikta", "Prognozė neapibrėžta", "Ennuste on epävarma"],
-    "price.day": ["Diena", "Diena", "Päivä"],
-    "price.night": ["Nakts", "Naktis", "Yö"],
-    "energy.energy": ["Enerģija", "Energija", "Energia"],
-    "energy.sellerMargin": ["Pārdevēja uzcenojums", "Tiekėjo marža", "Myyjän marginaali"],
-    "energy.network": ["Tīkla maksa", "Tinklo mokestis", "Verkkomaksu"],
-    "energy.renewable": [
-      "Atjaunīgās enerģijas maksa",
-      "Atsinaujinančios energijos mokestis",
-      "Uusiutuvan energian maksu"
-    ],
-    "energy.supplySecurity": [
-      "Apgādes drošības maksa",
-      "Tiekimo saugumo mokestis",
-      "Toimitusvarmuusmaksu"
-    ],
-    "energy.balancing": [
-      "Balansēšanas jaudas maksa",
-      "Balansavimo pajėgumų mokestis",
-      "Säätökapasiteettimaksu"
-    ],
-    "energy.excise": ["Elektroenerģijas akcīze", "Elektros akcizas", "Sähkövero"],
-    "energy.vat": ["PVN", "PVM", "ALV"],
-    "energy.monthly": ["Mēneša maksa", "Mėnesinis mokestis", "Kuukausimaksu"],
-    "automation.AUTO": ["Automātiski", "Automatiškai", "Automaattinen"],
-    "automation.ON": ["Ieslēgts", "Įjungta", "Päällä"],
-    "automation.OFF": ["Izslēgts", "Išjungta", "Pois päältä"],
-    "automation.tentative": ["Provizorisks plāns", "Preliminarus planas", "Alustava suunnitelma"],
-    "automation.manual": ["Manuāla vadība", "Rankinis valdymas", "Käsiohjaus"],
-    "transport.static": ["Kustības saraksts", "Tvarkaraštis", "Aikataulu"],
-    "transport.realtime": ["Reāllaikā", "Realiuoju laiku", "Reaaliaikainen"],
-    "transport.departures": ["Atiešana", "Išvykimai", "Lähdöt"],
-    "transport.arrivals": ["Pienākšana", "Atvykimai", "Saapumiset"],
-    "transport.capacityUnavailable": [
-      "Vietu pieejamība nav zināma",
-      "Vietų prieinamumas nežinomas",
-      "Paikkatilanne ei ole tiedossa"
-    ],
-    "connector.normal": ["Normāls", "Įprasta", "Normaali"],
-    "connector.reduced": ["Ierobežots", "Apribota", "Rajoitettu"],
-    "connector.outage": ["Pārtraukums", "Atjungta", "Katkos"],
-    "alert.severity": ["Nopietnība", "Sunkumas", "Vakavuus"],
-    "alert.electricity": [
-      "Elektroenerģijas cenas paziņojums",
-      "Elektros kainos pranešimas",
-      "Sähkön hintailmoitus"
-    ],
-    "alert.aurora": [
-      "Polārblāzmas Kp paziņojums",
-      "Pašvaistės Kp pranešimas",
-      "Revontulten Kp-ilmoitus"
-    ],
-    "notification.read": ["Lasīts", "Perskaityta", "Luettu"],
-    "notification.unread": ["Nelasīts", "Neperskaityta", "Lukematon"],
-    "calendar.agenda": ["Dienas kārtība", "Dienotvarkė", "Päiväohjelma"],
-    "calendar.allDay": ["Visu dienu", "Visą dieną", "Koko päivä"],
-    "data.noSample": [
-      "Paraugs nav pieejams",
-      "Pavyzdys nepasiekiamas",
-      "Esimerkkiä ei ole saatavilla"
-    ],
-    "category.economy": ["Ekonomika", "Ekonomika", "Talous"],
-    "category.tech": ["Tehnoloģijas", "Technologijos", "Teknologia"],
-    "category.science": ["Zinātne", "Mokslas", "Tiede"],
-    "category.health": ["Veselība", "Sveikata", "Terveys"],
-    "category.crime": ["Noziedzība", "Nusikaltimai", "Rikokset"],
-    "category.accident": ["Negadījumi", "Nelaimės", "Onnettomuudet"],
-    "category.climate": ["Klimats", "Klimatas", "Ilmasto"],
-    "category.culture": ["Kultūra", "Kultūra", "Kulttuuri"],
-    "category.sport": ["Sports", "Sportas", "Urheilu"],
-    "category.politics": ["Politika", "Politika", "Politiikka"],
-    "category.elections": ["Vēlēšanas", "Rinkimai", "Vaalit"],
-    "category.conflict": ["Konflikti", "Konfliktai", "Konfliktit"],
-    "category.muu": ["Cits", "Kita", "Muut"]
-  },
   "special": {
     "section.selfTrade": {
       "et": "Kaubavahetus Eestiga ei kohaldu Eesti enda kohta.",
-      "en": "Trade with Estonia is not applicable to Estonia.",
-      "ru": "Торговля с Эстонией неприменима к самой Эстонии.",
-      "lv": "Tirdzniecība ar Igauniju neattiecas uz pašu Igauniju.",
-      "lt": "Prekyba su Estija netaikoma pačiai Estijai.",
-      "fi": "Viron ulkomaankauppa ei koske Viroa itseään."
+      "en": "Trade with Estonia is not applicable to Estonia."
     },
     "section.noCapital": {
       "et": "Sellel riigil puudub pealinna ilma asukoht.",
-      "en": "This country has no capital-weather location.",
-      "ru": "Для этой страны нет места прогноза погоды в столице.",
-      "lv": "Šai valstij nav galvaspilsētas laikapstākļu vietas.",
-      "lt": "Ši šalis neturi sostinės orų vietovės.",
-      "fi": "Tälle maalle ei ole pääkaupungin säätietopaikkaa."
+      "en": "This country has no capital-weather location."
     },
     "section.signInDigest": {
       "et": "Hommikukokkuvõtte nägemiseks logi sisse.",
-      "en": "Sign in to see your morning digest.",
-      "ru": "Войдите, чтобы увидеть утренний обзор.",
-      "lv": "Pierakstieties, lai redzētu rīta apskatu.",
-      "lt": "Prisijunkite, kad matytumėte ryto apžvalgą.",
-      "fi": "Kirjaudu sisään nähdäksesi aamukoosteen."
+      "en": "Sign in to see your morning digest."
     },
     "section.noObservation": {
       "et": "Selle jaotise kohta pole andmeid.",
-      "en": "No observation is available for this section.",
-      "ru": "Для этого раздела нет данных.",
-      "lv": "Šai sadaļai nav datu.",
-      "lt": "Šiam skyriui duomenų nėra.",
-      "fi": "Tästä osiosta ei ole havaintotietoja."
+      "en": "No observation is available for this section."
     },
     "section.schemaError": {
       "et": "Serveri vastus oli ootamatu.",
-      "en": "Unexpected response from the server.",
-      "ru": "Неожиданный ответ сервера.",
-      "lv": "Negaidīta servera atbilde.",
-      "lt": "Netikėtas serverio atsakymas.",
-      "fi": "Palvelimelta saatiin odottamaton vastaus."
+      "en": "Unexpected response from the server."
     },
     "section.disabled": {
       "et": "See funktsioon on välja lülitatud.",
-      "en": "This feature is disabled.",
-      "ru": "Эта функция отключена.",
-      "lv": "Šī funkcija ir izslēgta.",
-      "lt": "Ši funkcija išjungta.",
-      "fi": "Tämä toiminto on poistettu käytöstä."
+      "en": "This feature is disabled."
     }
   }
 }

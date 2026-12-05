@@ -15,7 +15,6 @@ export const analyticsPolicy = {
 export const analyticsNotice = {
   et: 'Soovi korral loendame ainult päevaseid kasutuskordi. Isiku- ja seadmeprofiile ei koostata.',
   en: 'If you opt in, only daily usage totals are stored. No personal or device profiles are created.',
-  ru: 'С вашего согласия сохраняются только суточные итоги использования. Профили людей и устройств не создаются.',
 };
 export const analyticsOrigin = () => (config.MOCK_MODE ? 'fixture' : 'real');
 const sceneFeature: Record<z.infer<typeof sceneTypeSchema>, string> = {

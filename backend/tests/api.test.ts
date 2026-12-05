@@ -1,3 +1,4 @@
+import { authenticatedRequests } from './helpers/authenticated-requests.js';
 import { afterAll, beforeAll, describe, it, expect, vi } from 'vitest';
 import request from 'supertest';
 import { z } from 'zod';
@@ -15,6 +16,8 @@ import { loadFixtures } from '../src/mocks/fixtures.js';
 import { dayRange } from '../src/lib/time.js';
 import { cached } from '../src/services/cache.js';
 import { sectionSchema } from '../src/api/availability.js';
+
+const viewerRequest = authenticatedRequests();
 
 const app = createApp(),
   agent = request.agent(app).set('Origin', 'http://localhost:5173');
@@ -65,7 +68,7 @@ afterAll(async () => {
 });
 describe('public API contract', () => {
   it('GET /dashboard returns guest defaults', async () => {
-    const response = await request(app).get('/api/v1/dashboard').expect(200);
+    const response = await viewerRequest(app).get('/api/v1/dashboard').expect(200);
     z.object({
       layout: z.array(z.string()),
       city,
@@ -89,7 +92,7 @@ describe('public API contract', () => {
     expect(response.body.sources).toHaveLength(SOURCES.length);
   });
   it('GET /news/sources returns the configured sources with literal authority markers', async () => {
-    const response = await request(app).get('/api/v1/news/sources').expect(200);
+    const response = await viewerRequest(app).get('/api/v1/news/sources').expect(200);
     z.object({
       sources: z
         .array(
@@ -97,7 +100,7 @@ describe('public API contract', () => {
             .object({
               id: z.string(),
               name: z.string(),
-              language: z.enum(['et', 'en', 'ru']),
+              language: z.enum(['et', 'en']),
               region: z.string(),
               category: z.string(),
               official: z.literal(true).optional(),
@@ -115,14 +118,14 @@ describe('public API contract', () => {
     }
   });
   it('GET /news paginates without repeats and filters', async () => {
-    const response = await request(app).get('/api/v1/news?limit=3&sort=latest').expect(200);
+    const response = await viewerRequest(app).get('/api/v1/news?limit=3&sort=latest').expect(200);
     const page = z
       .object({ items: z.array(article).length(3), nextCursor: z.string().nullable(), ...metadata })
       .strict()
       .parse(response.body);
     articleId = page.items[0]!.id;
     expect(page.nextCursor).toBeTruthy();
-    const next = await request(app)
+    const next = await viewerRequest(app)
       .get('/api/v1/news')
       .query({ limit: 3, cursor: page.nextCursor, sort: 'latest' })
       .expect(200);
@@ -131,7 +134,7 @@ describe('public API contract', () => {
         page.items.some((previous) => previous.id === item.id),
       ),
     ).toBe(false);
-    const filtered = await request(app)
+    const filtered = await viewerRequest(app)
       .get('/api/v1/news?source=err-et&topic=business')
       .expect(200);
     expect(filtered.body.items.length).toBeGreaterThan(0);
@@ -143,13 +146,13 @@ describe('public API contract', () => {
     ).toBe(true);
   });
   it('GET /cities returns fifteen canonical cities', async () => {
-    const response = await request(app).get('/api/v1/cities').expect(200);
+    const response = await viewerRequest(app).get('/api/v1/cities').expect(200);
     z.object({ cities: z.array(city).length(15) })
       .strict()
       .parse(response.body);
   });
   it('GET /weather returns conditions, 24 hours and seven days', async () => {
-    const response = await request(app).get('/api/v1/weather?city=tallinn').expect(200);
+    const response = await viewerRequest(app).get('/api/v1/weather?city=tallinn').expect(200);
     z.object({
       city,
       current: z
@@ -200,7 +203,7 @@ describe('public API contract', () => {
   });
   it('GET /electricity supports today and tomorrow and window', async () => {
     for (const day of ['today', 'tomorrow']) {
-      const response = await request(app).get(`/api/v1/electricity?day=${day}`).expect(200);
+      const response = await viewerRequest(app).get(`/api/v1/electricity?day=${day}`).expect(200);
       z.object({
         area: z.literal('ee'),
         unit: z.literal('EUR/MWh'),
@@ -220,14 +223,14 @@ describe('public API contract', () => {
       expect(response.body.available).toBe(true);
       if (day === 'tomorrow') expect(response.body.current).toBeNull();
     }
-    const result = await request(app)
+    const result = await viewerRequest(app)
       .get('/api/v1/electricity/window?hours=3&day=today')
       .expect(200);
     window.parse(result.body);
     expect(Date.parse(result.body.to) - Date.parse(result.body.from)).toBe(3 * 3600_000);
   });
   it('GET /markets returns real-shaped quote and sparkline arrays', async () => {
-    const response = await request(app).get('/api/v1/markets?symbols=TAL1T,AAPL').expect(200);
+    const response = await viewerRequest(app).get('/api/v1/markets?symbols=TAL1T,AAPL').expect(200);
     z.object({
       quotes: z
         .array(
@@ -251,7 +254,7 @@ describe('public API contract', () => {
       .parse(response.body);
   });
   it('GET /currency returns the five ECB currencies', async () => {
-    const response = await request(app).get('/api/v1/currency').expect(200);
+    const response = await viewerRequest(app).get('/api/v1/currency').expect(200);
     z.object({
       base: z.literal('EUR'),
       rates: z
@@ -264,11 +267,11 @@ describe('public API contract', () => {
       .parse(response.body);
   });
   it('GET /nameday supports the default date and leap day', async () => {
-    const response = await request(app).get('/api/v1/nameday?date=2026-11-29').expect(200);
+    const response = await viewerRequest(app).get('/api/v1/nameday?date=2026-11-29').expect(200);
     expect(response.body).toEqual({ date: '2026-11-29', names: ['Edgar', 'Egert'] });
-    const leap = await request(app).get('/api/v1/nameday?date=2028-02-29').expect(200);
+    const leap = await viewerRequest(app).get('/api/v1/nameday?date=2028-02-29').expect(200);
     expect(leap.body.names.length).toBeGreaterThan(0);
-    const today = await request(app).get('/api/v1/nameday').expect(200);
+    const today = await viewerRequest(app).get('/api/v1/nameday').expect(200);
     expect(today.body.date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     expect(await db.nameDay.count()).toBe(366);
   });
@@ -285,13 +288,13 @@ describe('public API contract', () => {
     '/nameday?date=2026-02-29',
     '/currency?extra=1',
   ])('validates %s', async (path) => {
-    const response = await request(app).get('/api/v1' + path);
+    const response = await viewerRequest(app).get('/api/v1' + path);
     expect([400, 404]).toContain(response.status);
     expect(Object.keys(response.body)).toEqual(['error']);
     expect(response.body.error.message).toBeTypeOf('string');
   });
   it('returns a JSON 404 and handles malformed JSON', async () => {
-    await request(app).get('/api/v1/missing').expect(404).expect('Content-Type', /json/);
+    await viewerRequest(app).get('/api/v1/missing').expect(404).expect('Content-Type', /json/);
     const malformed = await request(app)
       .post('/api/v1/auth/login')
       .set('Content-Type', 'application/json')
@@ -300,7 +303,7 @@ describe('public API contract', () => {
     expect(malformed.body.error.code).toBe('INVALID_JSON');
   });
   it('allows credentialed Vite CORS and rejects foreign mutation origins', async () => {
-    const response = await request(app)
+    const response = await viewerRequest(app)
       .get('/api/v1/cities')
       .set('Origin', 'http://localhost:5173')
       .expect(200);
@@ -403,7 +406,7 @@ describe('authentication and per-user data', () => {
     expect(saved.body.items[0].saved).toBe(true);
     const news = await agent.get('/api/v1/news?sort=latest').expect(200);
     expect(news.body.items.find((item: { id: string }) => item.id === articleId).saved).toBe(true);
-    const guest = await request(app).get('/api/v1/news?sort=latest').expect(200);
+    const guest = await viewerRequest(app).get('/api/v1/news?sort=latest').expect(200);
     expect(guest.body.items.every((item: { saved: boolean }) => !item.saved)).toBe(true);
     await agent.delete(`/api/v1/me/saved/${articleId}`).expect(204);
     const empty = await agent.get('/api/v1/me/saved').expect(200);
@@ -445,13 +448,15 @@ describe('failure and cache behavior', () => {
       where: { key: 'weather:tallinn' },
       data: { expiresAt: new Date(0) },
     });
-    const response = await request(app).get('/api/v1/weather?city=tallinn').expect(200);
+    const response = await viewerRequest(app).get('/api/v1/weather?city=tallinn').expect(200);
     expect(response.body.stale).toBe(true);
   });
   it('returns 503 without a cache and never invents quotes', async () => {
-    const response = await request(app).get('/api/v1/markets?symbols=UNKNOWN').expect(503);
+    const response = await viewerRequest(app).get('/api/v1/markets?symbols=UNKNOWN').expect(503);
     expect(response.body.error.code).toBe('UPSTREAM_UNAVAILABLE');
-    const partial = await request(app).get('/api/v1/markets?symbols=AAPL,UNKNOWN').expect(200);
+    const partial = await viewerRequest(app)
+      .get('/api/v1/markets?symbols=AAPL,UNKNOWN')
+      .expect(200);
     expect(partial.body.stale).toBe(true);
     expect(partial.body.quotes.map((q: { symbol: string }) => q.symbol)).toEqual(['AAPL']);
   });
@@ -473,15 +478,15 @@ describe('failure and cache behavior', () => {
   it('represents unpublished tomorrow without a fabricated window', async () => {
     const { start, end } = dayRange('tomorrow');
     await db.electricityPrice.deleteMany({ where: { from: { gte: start, lt: end } } });
-    const empty = await request(app).get('/api/v1/electricity?day=tomorrow').expect(200);
+    const empty = await viewerRequest(app).get('/api/v1/electricity?day=tomorrow').expect(200);
     expect(empty.body.available).toBe(false);
     expect(empty.body.prices).toEqual([]);
     expect(empty.body.cheapestWindow).toBeNull();
-    await request(app).get('/api/v1/electricity/window?day=tomorrow&hours=3').expect(404);
+    await viewerRequest(app).get('/api/v1/electricity/window?day=tomorrow&hours=3').expect(404);
   });
   it('isolates a failed feed and serves stored articles as stale', async () => {
     await db.apiCache.update({ where: { key: 'rss:err-et' }, data: { expiresAt: new Date(0) } });
-    const response = await request(app).get('/api/v1/news?source=err-et').expect(200);
+    const response = await viewerRequest(app).get('/api/v1/news?source=err-et').expect(200);
     expect(response.body.stale).toBe(true);
     expect(response.body.items.length).toBeGreaterThan(0);
   });

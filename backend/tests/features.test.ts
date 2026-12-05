@@ -1,3 +1,4 @@
+import { authenticatedRequests } from './helpers/authenticated-requests.js';
 import { beforeAll, afterAll, describe, it, expect, vi } from 'vitest';
 import request from 'supertest';
 import { testSubscriptionKeys } from './support/push.js';
@@ -18,6 +19,8 @@ import { convertAmount } from '../src/services/currency-history.js';
 import { holidaysForYear, easterSunday } from '../src/services/calendar.js';
 import { parseWarnings } from '../src/services/weather-extras.js';
 import { parseGtfsStops, parseDepartures, transportTime } from '../src/services/transport.js';
+const viewerRequest = authenticatedRequests();
+
 const app = createApp(),
   agent = request.agent(app).set('Origin', 'http://localhost:5173'),
   other = request.agent(app).set('Origin', 'http://localhost:5173');
@@ -71,15 +74,15 @@ describe('new public endpoints', () => {
         },
         update: {},
       });
-    const response = await request(app).get('/api/v1/news/stories?region=world').expect(200);
+    const response = await viewerRequest(app).get('/api/v1/news/stories?region=world').expect(200);
     expect(
       response.body.stories.some((story: { outletCount: number }) => story.outletCount >= 3),
     ).toBe(true);
-    const repeated = await request(app).get('/api/v1/news/stories?region=world').expect(200);
+    const repeated = await viewerRequest(app).get('/api/v1/news/stories?region=world').expect(200);
     expect(repeated.body.stories.map((story: { id: string }) => story.id)).toEqual(
       response.body.stories.map((story: { id: string }) => story.id),
     );
-    const trending = await request(app).get('/api/v1/news/trending').expect(200);
+    const trending = await viewerRequest(app).get('/api/v1/news/trending').expect(200);
     expect(trending.body.topics.length).toBeGreaterThan(0);
   });
   it('searches real full-text indexes with Estonian letters and date/source filters', async () => {
@@ -98,7 +101,7 @@ describe('new public endpoints', () => {
       },
     });
     for (const q of ['õunad', 'Šveitsi', 'Ženja']) {
-      const response = await request(app)
+      const response = await viewerRequest(app)
         .get('/api/v1/search')
         .query({ q, source: 'err-et', from: '2020-01-01', to: '2099-12-31' })
         .expect(200);
@@ -106,52 +109,54 @@ describe('new public endpoints', () => {
         true,
       );
     }
-    await request(app).get('/api/v1/search?q=x&from=2027-01-01&to=2026-01-01').expect(400);
+    await viewerRequest(app).get('/api/v1/search?q=x&from=2027-01-01&to=2026-01-01').expect(400);
   });
   it('supplies appliances, cost windows and period statistics', async () => {
-    const appliances = await request(app).get('/api/v1/electricity/appliances').expect(200);
+    const appliances = await viewerRequest(app).get('/api/v1/electricity/appliances').expect(200);
     expect(appliances.body.appliances).toHaveLength(5);
-    const costs = await request(app)
+    const costs = await viewerRequest(app)
       .get('/api/v1/electricity/cost?kwh=2&durationMinutes=90')
       .expect(200);
     expect(costs.body.cheapest.costEurWithVat).toBeLessThanOrEqual(
       costs.body.mostExpensive.costEurWithVat,
     );
     for (const period of ['day', 'week', 'month']) {
-      const result = await request(app)
+      const result = await viewerRequest(app)
         .get(`/api/v1/electricity/stats?period=${period}`)
         .expect(200);
       expect(result.body.current.slotCount).toBeGreaterThan(0);
     }
   });
   it('converts cross currencies and returns stored reference history', async () => {
-    const converted = await request(app)
+    const converted = await viewerRequest(app)
       .get('/api/v1/currency/convert?from=USD&to=GBP&amount=100')
       .expect(200);
     expect(converted.body.convertedAmount).toBeCloseTo((100 / 1.0957) * 0.83504);
     for (const code of ['USD', 'EUR']) {
-      const history = await request(app)
+      const history = await viewerRequest(app)
         .get(`/api/v1/currency/history?code=${code}&days=30`)
         .expect(200);
       expect(history.body.history.length).toBeGreaterThan(5);
     }
   });
   it('compares weather extras and returns verified transport identifiers', async () => {
-    const weather = await request(app)
+    const weather = await viewerRequest(app)
       .get('/api/v1/weather/compare?cities=tallinn,tartu')
       .expect(200);
     expect(weather.body.cities).toHaveLength(2);
     expect(weather.body.cities[0].extras.airQuality.pm25).toBe(5.2);
-    const stops = await request(app).get('/api/v1/transport/stops?q=Estonia').expect(200);
+    const stops = await viewerRequest(app).get('/api/v1/transport/stops?q=Estonia').expect(200);
     expect(stops.body.stops[0].id).toBe('1627');
-    const departures = await request(app)
+    const departures = await viewerRequest(app)
       .get('/api/v1/transport/departures?stopId=1627')
       .expect(200);
     expect(departures.body.departures[0].delaySeconds).toBe(60);
-    const calendar = await request(app).get('/api/v1/calendar/today?date=2026-02-24').expect(200);
+    const calendar = await viewerRequest(app)
+      .get('/api/v1/calendar/today?date=2026-02-24')
+      .expect(200);
     expect(calendar.body.daysUntilNextHoliday).toBe(0);
     expect(calendar.body.holidays[0].name).toBe('Iseseisvuspäev');
-    expect((await request(app).get('/api/v1/push/key').expect(200)).body).toEqual({
+    expect((await viewerRequest(app).get('/api/v1/push/key').expect(200)).body).toEqual({
       enabled: false,
       publicKey: null,
     });
@@ -260,7 +265,7 @@ describe('new personal endpoints and isolation', () => {
       '/transport/departures?stopId=x',
       '/calendar/today?date=2026-02-30',
     ]) {
-      const result = await request(app).get('/api/v1' + path);
+      const result = await viewerRequest(app).get('/api/v1' + path);
       expect([400, 404]).toContain(result.status);
     }
   });

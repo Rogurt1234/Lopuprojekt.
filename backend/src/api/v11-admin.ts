@@ -7,7 +7,7 @@ import {
   adminMeta as meta,
   resourceId,
   pageQuery,
-  text3Schema,
+  bilingualTextSchema,
   adminUserSchema,
   adminAuditSchema,
   adminSourceSchema,
@@ -88,7 +88,7 @@ export const adminEndpoints: Endpoint[] = [
       jobs: z.array(
         o({
           name: z.string(),
-          title: text3Schema,
+          title: bilingualTextSchema,
           schedule: z.string().nullable(),
           timeZone: z.string(),
           manualAllowed: z.boolean(),
@@ -138,7 +138,6 @@ export const adminEndpoints: Endpoint[] = [
           key: z.string(),
           name_et: z.string(),
           name_en: z.string(),
-          name_ru: z.string(),
           prerequisites: z.array(z.string()),
         }),
       ),

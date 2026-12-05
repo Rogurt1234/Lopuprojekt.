@@ -824,7 +824,6 @@
     "sourceId": "feature-flags",
     "code": "FEATURE_DISABLED",
     "message_et": "Funktsioon on keelatud.",
-    "message_en": "Feature is disabled.",
-    "message_ru": "Функция отключена."
+    "message_en": "Feature is disabled."
   }
 }

@@ -1,5 +1,5 @@
+import { authenticatedRequests } from './helpers/authenticated-requests.js';
 import { afterAll, beforeAll, describe, it, expect, vi } from 'vitest';
-import request from 'supertest';
 import { DateTime } from 'luxon';
 import { createApp } from '../src/app.js';
 import { db } from '../src/db/client.js';
@@ -14,6 +14,8 @@ import { priceUnits, hourlyAverages } from '../src/services/electricity-pricing.
 import { dayRange } from '../src/lib/time.js';
 import { marketQuotes } from '../src/services/market-data.js';
 import known from './fixtures/electricity-2026-11-27.json' with { type: 'json' };
+
+const viewerRequest = authenticatedRequests();
 
 const app = createApp();
 beforeAll(async () => {
@@ -97,7 +99,7 @@ describe('phase 0 regressions', () => {
     let cursor: string | null = null;
     const ids: string[] = [];
     do {
-      const result = await request(app)
+      const result = await viewerRequest(app)
         .get('/api/v1/news')
         .query({
           source: 'err-et',
@@ -114,17 +116,19 @@ describe('phase 0 regressions', () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
   it('serves explicit world news and a broad searchable market catalog', async () => {
-    const news = await request(app)
+    const news = await viewerRequest(app)
       .get('/api/v1/news?region=world&limit=100&sort=latest')
       .expect(200);
     expect(news.body.items.length).toBeGreaterThan(5);
     expect(news.body.items.every((item: { region: string }) => item.region === 'world')).toBe(true);
-    const search = await request(app).get('/api/v1/markets/search?q=apple').expect(200);
+    const search = await viewerRequest(app).get('/api/v1/markets/search?q=apple').expect(200);
     expect(search.body.instruments[0].symbol).toBe('AAPL');
-    const defaults = await request(app).get('/api/v1/dashboard').expect(200);
+    const defaults = await viewerRequest(app).get('/api/v1/dashboard').expect(200);
     expect(defaults.body.watchlist.length).toBeGreaterThanOrEqual(40);
     for (const range of ['intraday', '1M', '6M', '1Y', '5Y']) {
-      const detail = await request(app).get(`/api/v1/markets/AAPL?range=${range}`).expect(200);
+      const detail = await viewerRequest(app)
+        .get(`/api/v1/markets/AAPL?range=${range}`)
+        .expect(200);
       expect(detail.body.history.length).toBeGreaterThan(0);
     }
   });

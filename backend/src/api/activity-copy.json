@@ -2,59 +2,31 @@
   "titles": {
     "automation.finished": {
       "et": "Automaatika käivitus lõppes",
-      "en": "Automation run finished",
-      "ru": "Запуск автоматизации завершён",
-      "lv": "Automatizācijas izpilde pabeigta",
-      "lt": "Automatizavimo vykdymas baigtas",
-      "fi": "Automaation suoritus päättyi"
+      "en": "Automation run finished"
     },
     "notification.created": {
       "et": "Uus teavitus",
-      "en": "New notification",
-      "ru": "Новое уведомление",
-      "lv": "Jauns paziņojums",
-      "lt": "Naujas pranešimas",
-      "fi": "Uusi ilmoitus"
+      "en": "New notification"
     },
     "parcel.saved": {
       "et": "Paki järjehoidja salvestatud",
-      "en": "Parcel bookmark saved",
-      "ru": "Посылка добавлена в закладки",
-      "lv": "Sūtījuma grāmatzīme saglabāta",
-      "lt": "Siuntos žymė išsaugota",
-      "fi": "Paketin kirjanmerkki tallennettu"
+      "en": "Parcel bookmark saved"
     },
     "invitation.accepted": {
       "et": "Kutse vastu võetud",
-      "en": "Invitation accepted",
-      "ru": "Приглашение принято",
-      "lv": "Uzaicinājums pieņemts",
-      "lt": "Kvietimas priimtas",
-      "fi": "Kutsu hyväksytty"
+      "en": "Invitation accepted"
     },
     "device.action": {
       "et": "Seadme käsk registreeritud",
-      "en": "Device command recorded",
-      "ru": "Команда устройства записана",
-      "lv": "Ierīces komanda reģistrēta",
-      "lt": "Įrenginio komanda užregistruota",
-      "fi": "Laitteen komento kirjattu"
+      "en": "Device command recorded"
     },
     "home.finished": {
       "et": "Koduseadme käsk lõppes",
-      "en": "Home command finished",
-      "ru": "Команда умного дома завершена",
-      "lv": "Mājas ierīces komanda pabeigta",
-      "lt": "Namų įrenginio komanda baigta",
-      "fi": "Kodin laitteen komento päättyi"
+      "en": "Home command finished"
     },
     "calendar.created": {
       "et": "Kalendrisündmuse loomine salvestatud",
-      "en": "Calendar event creation recorded",
-      "ru": "Создание события календаря записано",
-      "lv": "Kalendāra notikuma izveide reģistrēta",
-      "lt": "Kalendoriaus įvykio sukūrimas užregistruotas",
-      "fi": "Kalenteritapahtuman luonti kirjattu"
+      "en": "Calendar event creation recorded"
     }
   },
   "coverage": {
@@ -63,11 +35,7 @@
       "reason": "NOT_IMPLEMENTED",
       "message": {
         "et": "Maksete ajalugu pole saadaval.",
-        "en": "Payment history is unavailable.",
-        "ru": "История платежей недоступна.",
-        "lv": "Maksājumu vēsture nav pieejama.",
-        "lt": "Mokėjimų istorija neprieinama.",
-        "fi": "Maksuhistoria ei ole saatavilla."
+        "en": "Payment history is unavailable."
       }
     },
     "parcelMovements": {
@@ -75,11 +43,7 @@
       "reason": "NO_VERIFIED_FREE_API",
       "message": {
         "et": "Pakkide automaatset liikumisajalugu pole saadaval.",
-        "en": "Automatic parcel movement history is unavailable.",
-        "ru": "Автоматическая история перемещения посылок недоступна.",
-        "lv": "Automātiska sūtījumu kustības vēsture nav pieejama.",
-        "lt": "Automatinė siuntų judėjimo istorija neprieinama.",
-        "fi": "Pakettien automaattinen liikehistoria ei ole saatavilla."
+        "en": "Automatic parcel movement history is unavailable."
       }
     },
     "deviceUpdates": {
@@ -87,11 +51,7 @@
       "reason": "NO_VERIFIED_HISTORY",
       "message": {
         "et": "Kinnitatud paigaldusajalugu pole saadaval.",
-        "en": "Verified installation history is unavailable.",
-        "ru": "Подтверждённая история установки недоступна.",
-        "lv": "Apstiprināta instalēšanas vēsture nav pieejama.",
-        "lt": "Patvirtinta diegimo istorija neprieinama.",
-        "fi": "Vahvistettu asennushistoria ei ole saatavilla."
+        "en": "Verified installation history is unavailable."
       }
     }
   }

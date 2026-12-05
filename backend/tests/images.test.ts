@@ -1,3 +1,4 @@
+import { authenticatedRequests } from './helpers/authenticated-requests.js';
 import { randomUUID } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import bcrypt from 'bcryptjs';
@@ -18,6 +19,8 @@ import {
 } from '../src/api/image-types.js';
 import * as upstream from '../src/lib/public-url.js';
 import * as renderer from '../src/services/image-renderer.js';
+const viewerRequest = authenticatedRequests();
+
 const app = createApp(),
   key = 'images-' + randomUUID(),
   deviceToken = 'd'.repeat(64),
@@ -268,14 +271,14 @@ it('exports only the current owner normalized image bytes and metadata', async (
 });
 it('serves explicit mock public variants but never reuses them in real mode', async () => {
   const query = { url: 'https://images.hommik.example/parity.png', w: 64, format: 'webp' };
-  const response = await request(app).get('/api/v1/img/info').query(query).expect(200);
+  const response = await viewerRequest(app).get('/api/v1/img/info').query(query).expect(200);
   expect(imageInfoSchema.parse(response.body)).toMatchObject({
     source: { type: 'mock' },
     image: { private: false },
   });
   const fetcher = vi.spyOn(upstream, 'publicFetch').mockRejectedValue(new Error('Unavailable'));
   config.MOCK_MODE = false;
-  await request(app).get('/api/v1/img/info').query(query).expect(503);
+  await viewerRequest(app).get('/api/v1/img/info').query(query).expect(503);
   expect(fetcher).toHaveBeenCalled();
 });
 it('invalidates owner links on logout', async () => {

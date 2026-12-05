@@ -60,7 +60,7 @@ export const preferencesSchema = z
     topics: uniqueStrings(topicSchema, 8),
     watchlist: uniqueStrings(symbolSchema, 100),
     layout: uniqueStrings(panelSchema, 10),
-    language: z.enum(['et', 'en', 'ru']),
+    language: z.enum(['et', 'en']),
     readingHistoryEnabled: z.boolean().default(true),
     digestEmailEnabled: z.boolean().default(false),
   })

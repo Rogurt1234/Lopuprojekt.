@@ -7,7 +7,6 @@ export const queueKey = (id: string) => 'narration-queue:v21:' + narrationOrigin
 export const narrationNotice = {
   et: 'Sünteeskõne. Algtekst ja allikaviited on alles. Hommikukokkuvõtte heli sisaldab ainult avalikke uudispealkirju.',
   en: 'Synthetic speech. Original text and source references are retained. Digest audio contains public news headlines only.',
-  ru: 'Синтезированная речь. Исходный текст и ссылки на источники сохранены. Аудиосводка содержит только публичные заголовки новостей.',
 };
 export async function narrationPolicy(subject?: FeatureSubject) {
   await assertFeatureRule('data.news', subject);

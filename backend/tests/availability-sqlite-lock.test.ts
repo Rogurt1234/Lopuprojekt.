@@ -27,7 +27,7 @@ it.skipIf(!config.DATABASE_URL.startsWith('file:'))(
       for (let i = 0; i < 3; i++) expect(await checkDatabaseReadiness()).toBe(false);
       expect(databaseReadiness.reason).toBe('DATABASE_UNAVAILABLE');
       await Promise.resolve();
-      expect(disconnect).toHaveBeenCalledTimes(1);
+      expect(disconnect).not.toHaveBeenCalled();
     } finally {
       if (lock.isTransaction) lock.exec('ROLLBACK');
       lock.close();

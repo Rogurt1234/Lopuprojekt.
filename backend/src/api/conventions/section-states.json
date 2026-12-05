@@ -19,7 +19,7 @@
       "operation": "GET /catalog/features",
       "section": "digest",
       "kind": "user-required",
-      "code": "UNAUTHORIZED",
+      "code": "AUTH_REQUIRED",
       "message": "Sign in to see your morning digest."
     }
   ]

@@ -59,7 +59,7 @@ async function fill(
   const token = Symbol();
   activeBatches.add(token);
   try {
-    for (const source of ['en', 'et', 'ru'] as const) {
+    for (const source of ['en', 'et'] as const) {
       const group = rows.filter((row) => sourceLanguage(row) === source);
       if (!group.length) continue;
       const texts: string[] = [],

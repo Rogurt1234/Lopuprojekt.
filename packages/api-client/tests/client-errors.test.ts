@@ -39,7 +39,7 @@ it('preserves admin filters/cursors and canonical media with frequent refresh', 
         version: 'dev',
         limit: 20,
         cursor: 'ce1.opaque.signature',
-        lang: 'fi',
+        lang: 'en',
       },
     },
   });

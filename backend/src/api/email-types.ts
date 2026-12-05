@@ -12,7 +12,7 @@ export const emailTemplateSchema = z.enum([
   'weekly-recap',
 ]);
 export type EmailTemplate = z.infer<typeof emailTemplateSchema>;
-export const emailLanguageSchema = z.enum(['et', 'en', 'ru']);
+export const emailLanguageSchema = z.enum(['et', 'en']);
 export type EmailLanguage = z.infer<typeof emailLanguageSchema>;
 export const emailStatusSchema = z.enum(['sending', 'accepted', 'failed', 'suppressed', 'bounced']);
 export const emailSuppressionReasonSchema = z.enum(['unsubscribe', 'hard_bounce', 'complaint']);
@@ -25,7 +25,7 @@ export const emailCategoriesSchema = o({
 export const emailSettingsPatchSchema = o({
   categories: emailCategoriesSchema.partial().refine((value) => Object.keys(value).length > 0),
 });
-export const emailNoticeSchema = o({ et: z.string(), en: z.string(), ru: z.string() });
+export const emailNoticeSchema = o({ et: z.string(), en: z.string() });
 const meta = { updatedAt: timestamp, stale: z.boolean() };
 export const emailSettingsSchema = o({
   categories: emailCategoriesSchema,

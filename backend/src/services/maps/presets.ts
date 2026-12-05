@@ -3,13 +3,11 @@ export const mapPresets: {
   id: string;
   name_et: string;
   name_en: string;
-  name_ru: string;
   bbox: BBox;
   zoom: number;
 }[] = [
   {
     id: 'baltic',
-    name_ru: 'Балтийское море',
     name_et: 'Läänemeri',
     name_en: 'Baltic Sea',
     bbox: [9, 53, 32, 66],
@@ -17,7 +15,6 @@ export const mapPresets: {
   },
   {
     id: 'europe',
-    name_ru: 'Европа',
     name_et: 'Euroopa',
     name_en: 'Europe',
     bbox: [-25, 34, 45, 72],
@@ -25,7 +22,6 @@ export const mapPresets: {
   },
   {
     id: 'middle-east',
-    name_ru: 'Ближний Восток',
     name_et: 'Lähis-Ida',
     name_en: 'Middle East',
     bbox: [25, 12, 65, 43],
@@ -33,7 +29,6 @@ export const mapPresets: {
   },
   {
     id: 'east-asia',
-    name_ru: 'Восточная Азия',
     name_et: 'Ida-Aasia',
     name_en: 'East Asia',
     bbox: [95, -12, 155, 55],
@@ -41,7 +36,6 @@ export const mapPresets: {
   },
   {
     id: 'americas',
-    name_ru: 'Америка',
     name_et: 'Ameerika',
     name_en: 'Americas',
     bbox: [-170, -60, -30, 75],
@@ -49,7 +43,6 @@ export const mapPresets: {
   },
   {
     id: 'world',
-    name_ru: 'Мир',
     name_et: 'Maailm',
     name_en: 'World',
     bbox: [-180, -90, 180, 90],

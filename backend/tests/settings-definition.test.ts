@@ -51,7 +51,7 @@ it('materializes complete sorted metadata from native schemas and real default p
   expect(sections.map((row) => row.id)).toEqual(
     sections.map((row) => row.id).sort((a, b) => a.localeCompare(b, 'en')),
   );
-  expect(sections.flatMap((row) => row.fields)).toHaveLength(87);
+  expect(sections.flatMap((row) => row.fields)).toHaveLength(89);
   expect(field('location', 'location.cityId').default).toBe('tallinn');
   expect(field('energy', 'energy.sellerMarginCentsKwh').unit).toBe('c/kWh');
   expect(field('energy', 'energy.fuseAmps').default).toBe(25);
@@ -76,11 +76,11 @@ it('keeps owner analytics scope and explicit consent separate from device owners
   expect(sections.find((row) => row.id === 'forecast')!.read.valuePath).toBe('/settings');
 });
 it('retains three stored languages while translating all human metadata', () => {
-  expect(field('display', 'display.language').allowedValues).toEqual(['et', 'en', 'ru']);
-  expect(field('display', 'display.language').valueLabels).toHaveLength(3);
+  expect(field('display', 'display.language').allowedValues).toEqual(['et', 'en']);
+  expect(field('display', 'display.language').valueLabels).toHaveLength(2);
   for (const section of sections)
     for (const row of section.fields) {
-      expect(Object.keys(row.label).sort()).toEqual(['en', 'et', 'fi', 'lt', 'lv', 'ru']);
+      expect(Object.keys(row.label).sort()).toEqual(['en', 'et']);
       if (row.capability) expect(flagKeys.has(row.capability)).toBe(true);
     }
 });
@@ -99,7 +99,7 @@ it('annotates real array-item controls without flattening the scene default', ()
   const scenes = field('device-display', 'scenes');
   expect(Array.isArray(scenes.default)).toBe(true);
   const properties = object(object(scenes.inputSchema.items).properties);
-  expect(Object.keys(object(object(properties.enabled)['x-hommik-label']))).toHaveLength(6);
+  expect(Object.keys(object(object(properties.enabled)['x-hommik-label']))).toHaveLength(2);
   expect(z.array(z.unknown()).parse(object(properties.type)['x-hommik-value-labels'])).toHaveLength(
     11,
   );

@@ -39,9 +39,9 @@ function app() {
   instance.use(errorHandler);
   return instance;
 }
-it('has an identical complete catalogue in all six languages', () => {
+it('has an identical complete catalogue in both languages', () => {
   expect(assertUiCatalogues()).toEqual({
-    locales: 6,
+    locales: 2,
     keys: Object.keys(fixtures.catalogues[0]!.response.data.messages).length,
   });
   for (const fixture of fixtures.catalogues) {
@@ -75,25 +75,25 @@ it('rejects invalid interface locales and keeps legacy JSON unchanged', async ()
 });
 it('keeps content-language parsing independent and uses weighted regional language preferences', async () => {
   const response = await request(app())
-    .get('/clock?lang=fi&language=en')
+    .get('/clock?lang=et&language=en')
     .set('Accept', CANONICAL_JSON);
-  expect(response.body).toEqual({ locale: 'fi', content: 'en' });
+  expect(response.body).toEqual({ locale: 'et', content: 'en' });
   const weighted = await request(app())
     .get('/clock')
     .set('Accept', CANONICAL_JSON)
-    .set('Accept-Language', 'de-DE,fi-FI;q=0.4,lv-LV;q=0.9,ru;q=0');
-  expect(weighted.body.locale).toBe('lv');
+    .set('Accept-Language', 'de-DE,et-EE;q=0.4,en-GB;q=0.9,ru;q=0');
+  expect(weighted.body.locale).toBe('en');
 });
 it('isolates locales between concurrent requests', async () => {
   const responses = await Promise.all(
-    ['fi', 'lt', 'lv'].map((lang) =>
+    ['et', 'en', 'et'].map((lang) =>
       request(app()).get('/catalog/i18n').query({ lang }).set('Accept', CANONICAL_JSON),
     ),
   );
-  expect(responses.map((response) => response.body.locale)).toEqual(['fi', 'lt', 'lv']);
+  expect(responses.map((response) => response.body.locale)).toEqual(['et', 'en', 'et']);
   expect(requestContext.getStore()).toBeUndefined();
 });
-it('keeps Estonian-only narration selection separate from Finnish interface locale', async () => {
+it('keeps Estonian-only narration selection separate from English interface locale', async () => {
   const probe = express();
   probe.use(presentationContext);
   probe.get('/events/:id/briefing/audio', (req, res) =>
@@ -105,9 +105,9 @@ it('keeps Estonian-only narration selection separate from Finnish interface loca
     .query(fixtures.narration.query)
     .set('Accept', CANONICAL_JSON);
   expect(response.status, response.text).toBe(200);
-  expect(response.body).toEqual({ query: fixtures.narration.nativeQuery, locale: 'fi' });
+  expect(response.body).toEqual({ query: fixtures.narration.nativeQuery, locale: 'en' });
   const invalid = await request(probe)
-    .get('/events/example/briefing/audio?lang=fi&contentLanguage=fi')
+    .get('/events/example/briefing/audio?lang=en&contentLanguage=fi')
     .set('Accept', CANONICAL_JSON);
   expect(invalid.status).toBe(400);
 });

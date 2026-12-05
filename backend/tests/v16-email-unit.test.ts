@@ -34,7 +34,7 @@ it('validates every exact email fixture and the version16 portable fixture', () 
   fixtures.forEach((value, i) => emailEndpoints[i]!.response!.parse(value));
   emailSettingsPatchSchema.parse(raw.settingsInput);
   const serialized = JSON.stringify(portable);
-  expect(serialized).toContain('"schemaVersion":21');
+  expect(serialized).toContain('"schemaVersion":22');
   const scan = (value: unknown): void => {
     if (value && typeof value === 'object') {
       if ('schemaVersion' in value && 'records' in value) additionalExportSchema.parse(value);
@@ -53,7 +53,7 @@ const contents: EmailContent[] = [
   { kind: 'alert', title: 'A\r\nB', body: 'Threshold reached & confirmed' },
   { kind: 'weekly-recap', date: '2026-12-03', body: 'Stored weekly numbers only' },
 ];
-for (const language of ['et', 'en', 'ru'] as const)
+for (const language of ['et', 'en'] as const)
   for (const content of contents)
     it('renders escaped ' + language + ' ' + content.kind + ' with no tracking assets', () => {
       const result = renderEmail(

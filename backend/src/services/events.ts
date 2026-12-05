@@ -425,7 +425,6 @@ export async function eventBriefing(id: string, language: PlaceLanguage, userId?
     event.articles[0];
   if (!lead) throw new AppError(404, 'EVENT_NOT_FOUND', 'Event has no source articles.');
   const et = language === 'et',
-    ru = language === 'ru',
     sources = [
       ...new Map(event.articles.map((article) => [outletId(article.source), article])).values(),
     ];
@@ -441,7 +440,7 @@ export async function eventBriefing(id: string, language: PlaceLanguage, userId?
       'where',
       [
         {
-          text: `${et ? 'Asukoht' : ru ? 'Место' : 'Location'}: ${place}.`,
+          text: `${et ? 'Asukoht' : 'Location'}: ${place}.`,
           articleIds: [locationArticle.id],
         },
       ],
@@ -450,7 +449,7 @@ export async function eventBriefing(id: string, language: PlaceLanguage, userId?
     makeStep(
       'what',
       summary.map((text) => ({
-        text: `${et ? 'Allika kirjeldus' : ru ? 'Сообщение источника' : 'Source report'}: “${text}”`,
+        text: `${et ? 'Allika kirjeldus' : 'Source report'}: “${text}”`,
         articleIds: [lead.id],
       })),
     ),
@@ -458,9 +457,7 @@ export async function eventBriefing(id: string, language: PlaceLanguage, userId?
       {
         text: et
           ? `Kajastab ${event.outletCount} eri väljaannet.`
-          : ru
-            ? `Число изданий, освещающих событие: ${event.outletCount}.`
-            : `Covered by ${event.outletCount} distinct outlets.`,
+          : `Covered by ${event.outletCount} distinct outlets.`,
         articleIds: event.articles.map((article) => article.id),
       },
       ...sources.slice(0, 5).map((article) => ({
@@ -493,7 +490,7 @@ export async function eventBriefing(id: string, language: PlaceLanguage, userId?
       article = previous.articles[0];
     if (article)
       context.push({
-        text: `${et ? 'Varasem kajastus' : ru ? 'Предыдущее освещение' : 'Earlier coverage'} (${article.publishedAt.slice(0, 10)}): “${article.title}”`,
+        text: `${et ? 'Varasem kajastus' : 'Earlier coverage'} (${article.publishedAt.slice(0, 10)}): “${article.title}”`,
         articleIds: [article.id],
       });
   }
@@ -504,7 +501,7 @@ export async function eventBriefing(id: string, language: PlaceLanguage, userId?
       [...sources]
         .sort((a, b) => a.publishedAt.localeCompare(b.publishedAt))
         .map((article) => ({
-          text: `${new Intl.DateTimeFormat(et ? 'et-EE' : ru ? 'ru-RU' : 'en-GB', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/Tallinn' }).format(new Date(article.publishedAt))} (Europe/Tallinn), ${article.sourceName}: “${article.title}”`,
+          text: `${new Intl.DateTimeFormat(et ? 'et-EE' : 'en-GB', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/Tallinn' }).format(new Date(article.publishedAt))} (Europe/Tallinn), ${article.sourceName}: “${article.title}”`,
           articleIds: [article.id],
         })),
     ),

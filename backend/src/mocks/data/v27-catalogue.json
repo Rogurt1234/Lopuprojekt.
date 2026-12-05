@@ -151,10 +151,8 @@
         "id": "news",
         "name_et": "Uudised",
         "name_en": "News",
-        "name_ru": "Новости",
         "description_et": "Valitud allikate pealkirjad",
         "description_en": "Headlines from selected sources",
-        "description_ru": "Важные события из выбранных источников",
         "requirements": [],
         "sample": {
           "title": "Muudatused linnaliikluses",
@@ -168,10 +166,8 @@
         "id": "weather",
         "name_et": "Ilm",
         "name_en": "Weather",
-        "name_ru": "Погода",
         "description_et": "Kohalik ilm ja prognoos",
         "description_en": "Local conditions and forecast",
-        "description_ru": "Местная погода и прогноз",
         "requirements": [],
         "sample": {
           "current": {
@@ -190,10 +186,8 @@
         "id": "electricity",
         "name_et": "Elekter",
         "name_en": "Electricity",
-        "name_ru": "Электричество",
         "description_et": "Elektrihind ja soodsaim aeg",
         "description_en": "Final prices and cheapest windows",
-        "description_ru": "Итоговая цена и самое дешёвое время",
         "requirements": ["energy-settings"],
         "sample": {
           "from": "2026-11-30T10:00:00Z",
@@ -222,10 +216,8 @@
         "id": "markets",
         "name_et": "Turud",
         "name_en": "Markets",
-        "name_ru": "Рынки",
         "description_et": "Jälgitavad väärtpaberid",
         "description_en": "Watched instruments",
-        "description_ru": "Выбранные ценные бумаги",
         "requirements": [],
         "sample": {
           "symbol": "VOD.L",
@@ -242,10 +234,8 @@
         "id": "currency",
         "name_et": "Valuutad",
         "name_en": "Currency",
-        "name_ru": "Валюты",
         "description_et": "Euro võrdluskursid",
         "description_en": "Euro reference rates",
-        "description_ru": "Справочные курсы евро",
         "requirements": [],
         "sample": {
           "base": "EUR",
@@ -257,10 +247,8 @@
         "id": "map",
         "name_et": "Maailmakaart",
         "name_en": "World map",
-        "name_ru": "Карта мира",
         "description_et": "Sündmused kaardil",
         "description_en": "Mapped events",
-        "description_ru": "События на карте",
         "requirements": [],
         "sample": {
           "title": "Ilmastikuhoiatus",
@@ -276,10 +264,8 @@
         "id": "baltic",
         "name_et": "Läänemeri",
         "name_en": "Baltic Sea",
-        "name_ru": "Балтийское море",
         "description_et": "Energia ja ühendused",
         "description_en": "Energy and connections",
-        "description_ru": "Энергия и соединения",
         "requirements": [],
         "sample": {
           "success": true,
@@ -301,10 +287,8 @@
         "id": "signals",
         "name_et": "Signaalid",
         "name_en": "Signals",
-        "name_ru": "Сигналы",
         "description_et": "Majandusnäitajad",
         "description_en": "Economic indicators",
-        "description_ru": "Экономические показатели",
         "requirements": [],
         "sample": {
           "rates": [
@@ -322,10 +306,8 @@
         "id": "transport",
         "name_et": "Transport",
         "name_en": "Transport",
-        "name_ru": "Транспорт",
         "description_et": "Peatuste väljumised",
         "description_en": "Stop departures",
-        "description_ru": "Отправления с выбранных остановок",
         "requirements": ["favouriteStops"],
         "sample": [
           {
@@ -343,10 +325,8 @@
         "id": "digest",
         "name_et": "Hommikukokkuvõte",
         "name_en": "Morning digest",
-        "name_ru": "Утренний обзор",
         "description_et": "Päeva alguse ülevaade",
         "description_en": "A briefing to start your day",
-        "description_ru": "Обзор в начале дня",
         "requirements": [],
         "sample": {
           "schemaVersion": 10,
@@ -605,10 +585,8 @@
           "id": "news",
           "name_et": "Uudised",
           "name_en": "News",
-          "name_ru": "Новости",
           "description_et": "Valitud allikate pealkirjad",
           "description_en": "Headlines from selected sources",
-          "description_ru": "Важные события из выбранных источников",
           "requirements": [],
           "sample": {
             "title": "Muudatused linnaliikluses",
@@ -626,10 +604,8 @@
           "id": "weather",
           "name_et": "Ilm",
           "name_en": "Weather",
-          "name_ru": "Погода",
           "description_et": "Kohalik ilm ja prognoos",
           "description_en": "Local conditions and forecast",
-          "description_ru": "Местная погода и прогноз",
           "requirements": [],
           "sample": {
             "current": {
@@ -655,10 +631,8 @@
           "id": "electricity",
           "name_et": "Elekter",
           "name_en": "Electricity",
-          "name_ru": "Электричество",
           "description_et": "Elektrihind ja soodsaim aeg",
           "description_en": "Final prices and cheapest windows",
-          "description_ru": "Итоговая цена и самое дешёвое время",
           "requirements": ["energy-settings"],
           "sample": {
             "from": "2026-11-30T10:00:00Z",
@@ -743,10 +717,8 @@
           "id": "markets",
           "name_et": "Turud",
           "name_en": "Markets",
-          "name_ru": "Рынки",
           "description_et": "Jälgitavad väärtpaberid",
           "description_en": "Watched instruments",
-          "description_ru": "Выбранные ценные бумаги",
           "requirements": [],
           "sample": {
             "symbol": "VOD.L",
@@ -790,10 +762,8 @@
           "id": "currency",
           "name_et": "Valuutad",
           "name_en": "Currency",
-          "name_ru": "Валюты",
           "description_et": "Euro võrdluskursid",
           "description_en": "Euro reference rates",
-          "description_ru": "Справочные курсы евро",
           "requirements": [],
           "sample": {
             "base": "EUR",
@@ -809,10 +779,8 @@
           "id": "map",
           "name_et": "Maailmakaart",
           "name_en": "World map",
-          "name_ru": "Карта мира",
           "description_et": "Sündmused kaardil",
           "description_en": "Mapped events",
-          "description_ru": "События на карте",
           "requirements": [],
           "sample": {
             "title": "Ilmastikuhoiatus",
@@ -832,10 +800,8 @@
           "id": "baltic",
           "name_et": "Läänemeri",
           "name_en": "Baltic Sea",
-          "name_ru": "Балтийское море",
           "description_et": "Energia ja ühendused",
           "description_en": "Energy and connections",
-          "description_ru": "Энергия и соединения",
           "requirements": [],
           "sample": {
             "observedAt": "2026-12-04T05:30:00.000Z",
@@ -854,10 +820,8 @@
           "id": "signals",
           "name_et": "Signaalid",
           "name_en": "Signals",
-          "name_ru": "Сигналы",
           "description_et": "Majandusnäitajad",
           "description_en": "Economic indicators",
-          "description_ru": "Экономические показатели",
           "requirements": [],
           "sample": {
             "rates": [
@@ -879,10 +843,8 @@
           "id": "transport",
           "name_et": "Transport",
           "name_en": "Transport",
-          "name_ru": "Транспорт",
           "description_et": "Peatuste väljumised",
           "description_en": "Stop departures",
-          "description_ru": "Отправления с выбранных остановок",
           "requirements": ["favouriteStops"],
           "sample": [
             {
@@ -904,10 +866,8 @@
           "id": "digest",
           "name_et": "Hommikukokkuvõte",
           "name_en": "Morning digest",
-          "name_ru": "Утренний обзор",
           "description_et": "Päeva alguse ülevaade",
           "description_en": "A briefing to start your day",
-          "description_ru": "Обзор в начале дня",
           "requirements": [],
           "sample": {
             "schemaVersion": 10,

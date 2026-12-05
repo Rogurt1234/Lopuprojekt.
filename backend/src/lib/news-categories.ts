@@ -14,20 +14,20 @@ export const NEWS_CATEGORIES = [
   'muu',
 ] as const;
 export type NewsCategory = (typeof NEWS_CATEGORIES)[number];
-export const CATEGORY_LABELS: Record<NewsCategory, readonly [string, string, string]> = {
-  economy: ['Majandus', 'Economy', 'Экономика'],
-  tech: ['Tehnoloogia', 'Technology', 'Технологии'],
-  science: ['Teadus', 'Science', 'Наука'],
-  health: ['Tervis', 'Health', 'Здоровье'],
-  crime: ['Krimi', 'Crime', 'Криминал'],
-  accident: ['Õnnetus', 'Accidents', 'Происшествия'],
-  climate: ['Kliima', 'Climate', 'Климат'],
-  culture: ['Kultuur', 'Culture', 'Культура'],
-  sport: ['Sport', 'Sport', 'Спорт'],
-  politics: ['Poliitika', 'Politics', 'Политика'],
-  elections: ['Valimised', 'Elections', 'Выборы'],
-  conflict: ['Konflikt', 'Conflict', 'Конфликты'],
-  muu: ['Muu', 'Other', 'Другое'],
+export const CATEGORY_LABELS: Record<NewsCategory, readonly [string, string]> = {
+  economy: ['Majandus', 'Economy'],
+  tech: ['Tehnoloogia', 'Technology'],
+  science: ['Teadus', 'Science'],
+  health: ['Tervis', 'Health'],
+  crime: ['Krimi', 'Crime'],
+  accident: ['Õnnetus', 'Accidents'],
+  climate: ['Kliima', 'Climate'],
+  culture: ['Kultuur', 'Culture'],
+  sport: ['Sport', 'Sport'],
+  politics: ['Poliitika', 'Politics'],
+  elections: ['Valimised', 'Elections'],
+  conflict: ['Konflikt', 'Conflict'],
+  muu: ['Muu', 'Other'],
 };
 const aliases: Record<string, NewsCategory> = {
   majandus: 'economy',

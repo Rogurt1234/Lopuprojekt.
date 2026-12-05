@@ -54,7 +54,7 @@ v4Router.get('/countries/:iso2/timeline', async (req, res) => {
     .object({
       ...range,
       limit: z.coerce.number().int().min(1).max(500).default(100),
-      language: z.enum(['et', 'en', 'ru']).optional(),
+      language: z.enum(['et', 'en']).optional(),
     })
     .strict()
     .parse(req.query);
@@ -62,7 +62,7 @@ v4Router.get('/countries/:iso2/timeline', async (req, res) => {
 });
 v4Router.get('/countries/:iso2', async (req, res) => {
   const { language } = z
-    .object({ language: z.enum(['et', 'en', 'ru']).optional() })
+    .object({ language: z.enum(['et', 'en']).optional() })
     .strict()
     .parse(req.query);
   res.json(await countryPage(id(req.params.iso2), req.user?.id, language));

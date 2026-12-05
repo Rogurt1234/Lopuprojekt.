@@ -71,8 +71,7 @@
         "severity": "warning",
         "text": {
           "et": "example",
-          "en": "example",
-          "ru": "example"
+          "en": "example"
         },
         "openedAt": "2026-12-04T05:30:00.000Z",
         "lastSeenAt": "2026-12-04T05:30:00.000Z",
@@ -149,8 +148,7 @@
       "reason": null,
       "notice": {
         "et": "example",
-        "en": "example",
-        "ru": "example"
+        "en": "example"
       },
       "updatedAt": "2026-12-04T05:30:00.000Z",
       "stale": false
@@ -161,8 +159,7 @@
       "reason": null,
       "notice": {
         "et": "example",
-        "en": "example",
-        "ru": "example"
+        "en": "example"
       },
       "updatedAt": "2026-12-04T05:30:00.000Z",
       "stale": false
@@ -173,8 +170,7 @@
       "reason": null,
       "notice": {
         "et": "example",
-        "en": "example",
-        "ru": "example"
+        "en": "example"
       },
       "updatedAt": "2026-12-04T05:30:00.000Z",
       "stale": false,
@@ -229,8 +225,7 @@
       "reason": null,
       "notice": {
         "et": "example",
-        "en": "example",
-        "ru": "example"
+        "en": "example"
       },
       "updatedAt": "2026-12-04T05:30:00.000Z",
       "stale": false
@@ -247,8 +242,7 @@
       "reason": null,
       "notice": {
         "et": "example",
-        "en": "example",
-        "ru": "example"
+        "en": "example"
       },
       "updatedAt": "2026-12-04T05:30:00.000Z",
       "stale": false
@@ -258,8 +252,7 @@
       "canUnsubscribe": true,
       "notice": {
         "et": "example",
-        "en": "example",
-        "ru": "example"
+        "en": "example"
       },
       "updatedAt": "2026-12-04T05:30:00.000Z",
       "stale": false
@@ -310,8 +303,7 @@
       "reason": null,
       "notice": {
         "et": "example",
-        "en": "example",
-        "ru": "example"
+        "en": "example"
       },
       "updatedAt": "2026-12-04T05:30:00.000Z",
       "stale": false
@@ -338,8 +330,7 @@
       "reason": null,
       "notice": {
         "et": "example",
-        "en": "example",
-        "ru": "example"
+        "en": "example"
       },
       "updatedAt": "2026-12-04T05:30:00.000Z",
       "stale": false
@@ -360,8 +351,7 @@
         "key": "news-weather-order",
         "title": {
           "et": "Uudiste ja ilma järjekord",
-          "en": "News and weather order",
-          "ru": "Порядок новостей и погоды"
+          "en": "News and weather order"
         },
         "unit": "device",
         "kind": "scene_order",
@@ -397,8 +387,7 @@
         "key": "news-weather-order",
         "title": {
           "et": "Uudiste ja ilma järjekord",
-          "en": "News and weather order",
-          "ru": "Порядок новостей и погоды"
+          "en": "News and weather order"
         },
         "unit": "device",
         "kind": "scene_order",
@@ -434,8 +423,7 @@
         "key": "news-weather-order",
         "title": {
           "et": "Uudiste ja ilma järjekord",
-          "en": "News and weather order",
-          "ru": "Порядок новостей и погоды"
+          "en": "News and weather order"
         },
         "unit": "device",
         "kind": "scene_order",
@@ -489,8 +477,7 @@
       "confidenceMethod": "wilson_95_descriptive",
       "notice": {
         "et": "Katsetes loendatakse nõusolekul koondatud kasutuspäevi. Usaldusvahemikud on kirjeldavad ega tõesta põhjuslikku mõju.",
-        "en": "Consented experiments count aggregate subject-days. Confidence intervals are descriptive and do not establish causal effects.",
-        "ru": "С согласия учитываются сводные дни участия. Доверительные интервалы описательные и не доказывают причинный эффект."
+        "en": "Consented experiments count aggregate subject-days. Confidence intervals are descriptive and do not establish causal effects."
       },
       "updatedAt": "2026-12-04T00:00:00.000Z",
       "stale": false
@@ -501,8 +488,7 @@
       "reason": null,
       "notice": {
         "et": "example",
-        "en": "example",
-        "ru": "example"
+        "en": "example"
       },
       "updatedAt": "2026-12-04T05:30:00.000Z",
       "stale": false
@@ -521,8 +507,7 @@
       "reason": null,
       "notice": {
         "et": "example",
-        "en": "example",
-        "ru": "example"
+        "en": "example"
       },
       "updatedAt": "2026-12-04T05:30:00.000Z",
       "stale": false,
@@ -548,13 +533,11 @@
         "channel": "stable",
         "title": {
           "et": "example",
-          "en": "example",
-          "ru": "example"
+          "en": "example"
         },
         "notes": {
           "et": ["example"],
-          "en": ["example"],
-          "ru": ["example"]
+          "en": ["example"]
         },
         "publishedAt": "2026-12-04T05:30:00.000Z",
         "id": "example"
@@ -587,8 +570,7 @@
       "stale": false,
       "notice": {
         "et": "example",
-        "en": "example",
-        "ru": "example"
+        "en": "example"
       }
     },
     "POST /news/translations": {
@@ -596,8 +578,7 @@
       "notFound": [],
       "notice": {
         "et": "example",
-        "en": "example",
-        "ru": "example"
+        "en": "example"
       },
       "updatedAt": "2026-12-04T05:30:00.000Z",
       "stale": false
@@ -607,8 +588,7 @@
       "notFound": [],
       "notice": {
         "et": "example",
-        "en": "example",
-        "ru": "example"
+        "en": "example"
       },
       "updatedAt": "2026-12-04T05:30:00.000Z",
       "stale": false,
@@ -629,8 +609,7 @@
       },
       "notice": {
         "et": "example",
-        "en": "example",
-        "ru": "example"
+        "en": "example"
       },
       "updatedAt": "2026-12-04T05:30:00.000Z",
       "stale": false
@@ -650,8 +629,7 @@
       },
       "notice": {
         "et": "example",
-        "en": "example",
-        "ru": "example"
+        "en": "example"
       },
       "updatedAt": "2026-12-04T05:30:00.000Z",
       "stale": false
@@ -671,8 +649,7 @@
       },
       "notice": {
         "et": "example",
-        "en": "example",
-        "ru": "example"
+        "en": "example"
       },
       "updatedAt": "2026-12-04T05:30:00.000Z",
       "stale": false,
@@ -718,8 +695,7 @@
           "id": "estonia",
           "name": {
             "et": "example",
-            "en": "example",
-            "ru": "example"
+            "en": "example"
           },
           "outletCount": 1,
           "outletIds": ["example"]
@@ -727,8 +703,7 @@
       ],
       "notice": {
         "et": "example",
-        "en": "example",
-        "ru": "example"
+        "en": "example"
       },
       "attribution": {
         "name": "mledoze/countries",
@@ -780,8 +755,7 @@
           "id": "estonia",
           "name": {
             "et": "example",
-            "en": "example",
-            "ru": "example"
+            "en": "example"
           },
           "outletCount": 1,
           "outletIds": ["example"]
@@ -789,8 +763,7 @@
       ],
       "notice": {
         "et": "example",
-        "en": "example",
-        "ru": "example"
+        "en": "example"
       },
       "attribution": {
         "name": "mledoze/countries",
@@ -869,8 +842,7 @@
       "selectionTruncated": false,
       "notice": {
         "et": "Valik koosneb muutmata RSS-lausetest. Allikad võivad eksida; eri keelte kordusi ei pruugi leksikaalne meetod tuvastada. Loe seotud originaale.",
-        "en": "This selection contains unchanged RSS sentences. Sources can be mistaken; lexical selection may miss repetition across languages. Read the linked originals.",
-        "ru": "Подборка состоит из неизменённых предложений RSS. Источники могут ошибаться; лексический метод может не выявить повторы на разных языках. Читайте оригиналы по ссылкам."
+        "en": "This selection contains unchanged RSS sentences. Sources can be mistaken; lexical selection may miss repetition across languages. Read the linked originals."
       },
       "updatedAt": "2026-12-04T08:10:00.000Z",
       "stale": false
@@ -927,8 +899,7 @@
       "selectionTruncated": false,
       "notice": {
         "et": "Valik koosneb muutmata RSS-lausetest. Allikad võivad eksida; eri keelte kordusi ei pruugi leksikaalne meetod tuvastada. Loe seotud originaale.",
-        "en": "This selection contains unchanged RSS sentences. Sources can be mistaken; lexical selection may miss repetition across languages. Read the linked originals.",
-        "ru": "Подборка состоит из неизменённых предложений RSS. Источники могут ошибаться; лексический метод может не выявить повторы на разных языках. Читайте оригиналы по ссылкам."
+        "en": "This selection contains unchanged RSS sentences. Sources can be mistaken; lexical selection may miss repetition across languages. Read the linked originals."
       },
       "updatedAt": "2026-12-04T08:10:00.000Z",
       "stale": false,
@@ -937,13 +908,11 @@
     "GET /reference/official-sources": {
       "label": {
         "et": "example",
-        "en": "example",
-        "ru": "example"
+        "en": "example"
       },
       "notice": {
         "et": "example",
-        "en": "example",
-        "ru": "example"
+        "en": "example"
       },
       "sources": [],
       "updatedAt": "2026-12-04T05:30:00.000Z",
@@ -989,8 +958,7 @@
       },
       "notice": {
         "et": "example",
-        "en": "example",
-        "ru": "example"
+        "en": "example"
       },
       "updatedAt": "2026-12-04T05:30:00.000Z",
       "stale": false
@@ -1000,8 +968,7 @@
       "nextCursor": null,
       "notice": {
         "et": "example",
-        "en": "example",
-        "ru": "example"
+        "en": "example"
       },
       "updatedAt": "2026-12-04T05:30:00.000Z",
       "stale": false
@@ -1185,8 +1152,7 @@
         "id": "example",
         "text": {
           "et": "example",
-          "en": "example",
-          "ru": "example"
+          "en": "example"
         },
         "createdAt": "2026-12-04T05:30:00.000Z",
         "expiresAt": "2026-12-04T05:30:00.000Z",
@@ -2908,7 +2874,837 @@
     },
     "GET /catalog/i18n": {
       "language": "et",
-      "messages": {},
+      "messages": {
+        "status.online": "Võrgus",
+        "status.offline": "Võrguühendus puudub",
+        "status.stale": "Vananenud andmed",
+        "status.unavailable": "Pole saadaval",
+        "status.loading": "Laadimine",
+        "weather.unknown": "Teadmata",
+        "price.official": "Avaldatud hind",
+        "price.forecast": "Prognoos",
+        "price.final": "Lõpphind",
+        "price.uncertain": "Prognoos on ebakindel",
+        "price.day": "Päev",
+        "price.night": "Öö",
+        "energy.energy": "Energia",
+        "energy.sellerMargin": "Müüja marginaal",
+        "energy.network": "Võrgutasu",
+        "energy.renewable": "Taastuvenergia tasu",
+        "energy.supplySecurity": "Varustuskindluse tasu",
+        "energy.balancing": "Tasakaalustamisvõimsuse tasu",
+        "energy.excise": "Elektriaktsiis",
+        "energy.vat": "Käibemaks",
+        "energy.monthly": "Kuutasu",
+        "automation.AUTO": "Automaatne",
+        "automation.ON": "Sees",
+        "automation.OFF": "Väljas",
+        "automation.tentative": "Esialgne plaan",
+        "automation.manual": "Käsitsi juhtimine",
+        "transport.static": "Sõiduplaan",
+        "transport.realtime": "Reaalajas",
+        "transport.departures": "Väljumised",
+        "transport.arrivals": "Saabumised",
+        "transport.capacityUnavailable": "Kohtade saadavus teadmata",
+        "connector.normal": "Tavapärane",
+        "connector.reduced": "Piiratud",
+        "connector.outage": "Katkestus",
+        "alert.severity": "Tõsidus",
+        "alert.electricity": "Elektrihinna teavitus",
+        "alert.aurora": "Virmaliste Kp-teavitus",
+        "notification.read": "Loetud",
+        "notification.unread": "Lugemata",
+        "calendar.agenda": "Päevakava",
+        "calendar.allDay": "Kogu päev",
+        "data.noSample": "Näidis puudub",
+        "error.ACCOUNT_DISABLED": "Konto on peatatud.",
+        "error.ACTION_NOT_FOUND": "Andmeid ei leitud.",
+        "error.AGENT_UPDATE_REQUIRED": "Logide jagamiseks uuenda seadme tarkvara.",
+        "error.ALERT_LIMIT": "Andmed on muutunud; laadi need uuesti.",
+        "error.ANALYTICS_BATCH_CONFLICT": "Saadetise tunnust kasutati teise koondloenduse jaoks.",
+        "error.ANALYTICS_CAPACITY_BOUND": "Koondloendus ületab vastuse mahu piiri.",
+        "error.ANALYTICS_SCENE_INVALID": "Stseen ja funktsioon ei sobi kokku.",
+        "error.ANALYTICS_TIME_INVALID": "Kasutusloenduse sündmus peab olema hiljutine.",
+        "error.ARTICLE_NOT_FOUND": "Andmeid ei leitud.",
+        "error.AUTOMATION_BUSY": "Andmed on muutunud; laadi need uuesti.",
+        "error.AUTOMATION_DEADLINE_RANGE": "Kontrolli päringu andmeid.",
+        "error.AUTOMATION_ENTITY_IN_USE": "Andmed on muutunud; laadi need uuesti.",
+        "error.AUTOMATION_LIMIT": "Andmed on muutunud; laadi need uuesti.",
+        "error.AUTOMATION_NOT_FOUND": "Andmeid ei leitud.",
+        "error.AUTOMATION_OVERRIDE_EXPIRY": "Kontrolli päringu andmeid.",
+        "error.AUTOMATION_RUNTIME_LIMIT": "Kontrolli päringu andmeid.",
+        "error.AUTOMATION_SENSOR_INVALID": "Kontrolli päringu andmeid.",
+        "error.AUTOMATION_TARGET_IMMUTABLE": "Andmed on muutunud; laadi need uuesti.",
+        "error.BASEMAP_UNAVAILABLE": "Andmeallikas pole praegu saadaval.",
+        "error.BODY_TOO_LARGE": "Päringu sisu on liiga suur.",
+        "error.BRIEFING_SOURCES_CHANGED": "Andmeallikas pole praegu saadaval.",
+        "error.BROADCAST_NOT_FOUND": "Teadet ei leitud.",
+        "error.BROADCAST_TARGET_INVALID": "Vali olemasolevad seotud ekraanid.",
+        "error.CALENDAR_ALL_DAY_INVALID": "Kontrolli päringu andmeid.",
+        "error.CALENDAR_AUTH_RATE_LIMITED": "Liiga palju päringuid. Proovi hiljem uuesti.",
+        "error.CALENDAR_AUTH_REQUIRED": "Tekkis ootamatu viga.",
+        "error.CALENDAR_BUSY": "Andmed on muutunud; laadi need uuesti.",
+        "error.CALENDAR_CREATION_DISABLED": "Andmeallikas pole praegu saadaval.",
+        "error.CALENDAR_LIMIT": "Andmed on muutunud; laadi need uuesti.",
+        "error.CALENDAR_NOT_FOUND": "Andmeid ei leitud.",
+        "error.CALENDAR_OAUTH_STATE_INVALID": "Andmed on muutunud; laadi need uuesti.",
+        "error.CALENDAR_PROVIDER_INVALID": "Kontrolli päringu andmeid.",
+        "error.CALENDAR_PROVIDER_NOT_CONFIGURED": "Andmeallikas pole praegu saadaval.",
+        "error.CALENDAR_PROVIDER_UNAVAILABLE": "Tekkis ootamatu viga.",
+        "error.CALENDAR_READ_ONLY": "Selleks toiminguks puudub õigus.",
+        "error.CALENDAR_SOURCE_INVALID": "Tekkis ootamatu viga.",
+        "error.CALENDAR_TIMEZONE_UNSUPPORTED": "Tekkis ootamatu viga.",
+        "error.CALENDAR_TOO_COMPLEX": "Tekkis ootamatu viga.",
+        "error.CALENDAR_TOO_LARGE": "Tekkis ootamatu viga.",
+        "error.CITY_NOT_FOUND": "Tundmatu linn.",
+        "error.CLASSIFIER_BUSY": "Liigitusreeglite uuendamine on hõivatud.",
+        "error.CLASSIFIER_STATUS_UNAVAILABLE": "Liigitusreeglite andmed pole ajutiselt saadaval.",
+        "error.CONFLICT": "Andmed on muutunud; laadi need uuesti.",
+        "error.CONSENT_ALREADY_ACTIVE": "Selle seadme jaoks on kehtiv nõusolek juba olemas.",
+        "error.CONSUMPTION_REQUIRED": "Kontrolli päringu andmeid.",
+        "error.COUNTRY_NOT_FOUND": "Andmeid ei leitud.",
+        "error.COVERAGE_CAPACITY_BOUND": "Uudise kajastus ületab päringu mahu.",
+        "error.COVERAGE_NOT_FOUND": "Uudise kajastust ei leitud.",
+        "error.COVERAGE_SOURCES_CHANGED": "Uudise allikad muutusid. Proovi uuesti.",
+        "error.COVERAGE_UNAVAILABLE": "Uudise kajastus pole ajutiselt saadaval.",
+        "error.CURSOR_EXPIRED": "Kontrolli päringu andmeid.",
+        "error.DATA_QUALITY_REJECTED": "Allikas tagastas ebausutavad andmed.",
+        "error.DATABASE_UNAVAILABLE": "Andmeallikas pole praegu saadaval.",
+        "error.DEVICE_ALREADY_PAIRED": "Andmed on muutunud; laadi need uuesti.",
+        "error.DEVICE_AUTH_REQUIRED": "Palun logi sisse.",
+        "error.DEVICE_EXISTS": "Andmed on muutunud; laadi need uuesti.",
+        "error.DEVICE_HOUSEHOLD_REQUIRED": "Selleks toiminguks puudub õigus.",
+        "error.DEVICE_NOT_FOUND": "Andmeid ei leitud.",
+        "error.DEVICE_OFFLINE": "Seade pole praegu võrgus.",
+        "error.DEVICE_SCOPE_FORBIDDEN": "Selleks toiminguks puudub õigus.",
+        "error.DEVICE_TOKEN_INVALID": "Palun logi sisse.",
+        "error.DEVICE_UNPAIRED": "Seo ekraan esmalt oma kontoga.",
+        "error.DIAGNOSTIC_CONSENT_EXPIRED": "Logide jagamise nõusolek on aegunud või tühistatud.",
+        "error.DIAGNOSTIC_CONSENT_REQUIRED": "Logide jagamiseks on vaja seadme omaniku nõusolekut.",
+        "error.DIAGNOSTIC_CONSENT_USED": "Seda nõusolekut on juba kasutatud.",
+        "error.DISK_LOW": "Andmeallikas pole praegu saadaval.",
+        "error.DRAINING": "Andmeallikas pole praegu saadaval.",
+        "error.DUPLICATE_SYMBOL": "Kontrolli päringu andmeid.",
+        "error.EMAIL_BOUNCE_CONFLICT": "Veateate tunnust kasutati teise sündmuse jaoks.",
+        "error.EMAIL_BOUNCE_UNAUTHORIZED": "E-kirja veateate allkirja ei saanud kinnitada.",
+        "error.EMAIL_BOUNCES_NOT_CONFIGURED": "E-kirjade veateadete vastuvõtt pole seadistatud.",
+        "error.EMAIL_IN_USE": "Andmed on muutunud; laadi need uuesti.",
+        "error.EMAIL_LINK_INVALID": "E-kirja link on vigane või aegunud.",
+        "error.EMAIL_NOT_CONFIGURED": "Andmeallikas pole praegu saadaval.",
+        "error.EMAIL_VERIFICATION_REQUIRED": "Selleks toiminguks puudub õigus.",
+        "error.ENCRYPTION_NOT_CONFIGURED": "Ühenduste krüptimine pole seadistatud.",
+        "error.EVENT_ID_CONFLICT": "Kontrolli päringu andmeid.",
+        "error.EVENT_NOT_FOUND": "Andmeid ei leitud.",
+        "error.EVENT_TIME_INVALID": "Kontrolli päringu andmeid.",
+        "error.EXPERIMENT_CONFLICT": "Katse muutus või selle olek kattub teise katsega.",
+        "error.EXPERIMENT_NOT_FOUND": "Katset ei leitud.",
+        "error.EXPIRY_OUT_OF_RANGE": "Aegumisaeg peab jääma lubatud ajavahemikku.",
+        "error.EXPOSURE_REQUIRED": "Enne tegevuse loendamist peab katsevariant olema kuvatud.",
+        "error.FEATURE_DISABLED": "See funktsioon on praegu välja lülitatud.",
+        "error.FEATURE_FLAG_CONFLICT": "Selle sihtrühma ja keskkonna reegel on juba olemas.",
+        "error.FEATURE_FLAG_NOT_FOUND": "Funktsioonilülitit ei leitud.",
+        "error.FEATURE_FLAGS_UNAVAILABLE": "Funktsioonide seaded pole ajutiselt saadaval.",
+        "error.FEED_CHANGED": "Esitusloend muutus. Laadi uuesti.",
+        "error.FEED_REFRESH_FAILED": "Andmeallikas pole praegu saadaval.",
+        "error.FEEDBACK_CONTEXT_INVALID": "Tagasiside allikas või riik on tundmatu.",
+        "error.FEEDBACK_IDEMPOTENCY_CONFLICT": "Päringu tunnust on juba kasutatud teise teate jaoks.",
+        "error.FEEDBACK_ITEM_NOT_FOUND": "Teatatud kirjet ei leitud.",
+        "error.FEEDBACK_LABEL_UNSUPPORTED": "Parandus peab viitama teatatud loo artiklile.",
+        "error.FEEDBACK_NOT_FOUND": "Tagasisidet ei leitud.",
+        "error.FILTER_LIMIT": "Andmed on muutunud; laadi need uuesti.",
+        "error.FIXED_PRICE_REQUIRED": "Kontrolli päringu andmeid.",
+        "error.FLAG_CONTEXT_FORBIDDEN": "Organisatsiooni kontekst pole lubatud.",
+        "error.FLAG_CONTEXT_MISMATCH": "Seade ei kuulu valitud kontole.",
+        "error.FLAG_TARGET_NOT_FOUND": "Lüliti sihtkontot või seadet ei leitud.",
+        "error.FORBIDDEN": "Selleks toiminguks puudub õigus.",
+        "error.FORECAST_SERVICE_UNAVAILABLE": "Andmeallikas pole praegu saadaval.",
+        "error.FRAME_NOT_FOUND": "Andmeid ei leitud.",
+        "error.FX_UNAVAILABLE": "Tekkis ootamatu viga.",
+        "error.HISTORY_UNAVAILABLE": "Tekkis ootamatu viga.",
+        "error.HOLDING_NOT_FOUND": "Andmeid ei leitud.",
+        "error.HOME_ACTION_EXPIRED": "Andmed on muutunud; laadi need uuesti.",
+        "error.HOME_ACTION_NOT_FOUND": "Andmeid ei leitud.",
+        "error.HOME_ACTION_PENDING": "Andmed on muutunud; laadi need uuesti.",
+        "error.HOME_AUTH_REJECTED": "Andmeallikas pole praegu saadaval.",
+        "error.HOME_CLAIM_EXPIRED": "Andmed on muutunud; laadi need uuesti.",
+        "error.HOME_CONNECT_BUSY": "Andmed on muutunud; laadi need uuesti.",
+        "error.HOME_CONTROL_BUSY": "Andmed on muutunud; laadi need uuesti.",
+        "error.HOME_CONTROL_UNSUPPORTED": "Kontrolli päringu andmeid.",
+        "error.HOME_DEVICE_REQUIRED": "Kontrolli päringu andmeid.",
+        "error.HOME_ENTITY_INVALID": "Kontrolli päringu andmeid.",
+        "error.HOME_FAILSAFE_REQUIRED": "Andmed on muutunud; laadi need uuesti.",
+        "error.HOME_HTTPS_REQUIRED": "Kontrolli päringu andmeid.",
+        "error.HOME_INTEGRATION_NOT_FOUND": "Andmeid ei leitud.",
+        "error.HOME_LAN_URL_REQUIRED": "Kontrolli päringu andmeid.",
+        "error.HOME_PROVIDER_UNAVAILABLE": "Andmeallikas pole praegu saadaval.",
+        "error.HOME_PUBLIC_URL_REQUIRED": "Kontrolli päringu andmeid.",
+        "error.HOME_RESULT_INVALID": "Kontrolli päringu andmeid.",
+        "error.HOME_STATE_UNAVAILABLE": "Andmed on muutunud; laadi need uuesti.",
+        "error.HOME_STATE_UNCONFIRMED": "Andmed on muutunud; laadi need uuesti.",
+        "error.HOME_TEMPERATURE_RANGE": "Kontrolli päringu andmeid.",
+        "error.HOME_TEMPERATURE_UNSUPPORTED": "Kontrolli päringu andmeid.",
+        "error.HOME_TOKEN_REQUIRED": "Kontrolli päringu andmeid.",
+        "error.HOME_TRANSPORT_INVALID": "Kontrolli päringu andmeid.",
+        "error.HOME_URL_INVALID": "Kontrolli päringu andmeid.",
+        "error.HOUSEHOLD_CONTENT_NOT_FOUND": "Andmeid ei leitud.",
+        "error.HOUSEHOLD_LIMIT": "Andmed on muutunud; laadi need uuesti.",
+        "error.HOUSEHOLD_MEMBER_NOT_FOUND": "Andmeid ei leitud.",
+        "error.HOUSEHOLD_MEMBER_REQUIRED": "Kontrolli päringu andmeid.",
+        "error.HOUSEHOLD_NOT_FOUND": "Andmeid ei leitud.",
+        "error.HOUSEHOLD_OWNER_REQUIRED": "Selleks toiminguks puudub õigus.",
+        "error.HOUSEHOLD_TRANSFER_REQUIRED": "Andmed on muutunud; laadi need uuesti.",
+        "error.IDEMPOTENCY_CONFLICT": "Andmed on muutunud; laadi need uuesti.",
+        "error.IMAGE_INVALID": "Kontrolli päringu andmeid.",
+        "error.IMAGE_LINK_INVALID": "Selleks toiminguks puudub õigus.",
+        "error.IMAGE_NOT_SHARED": "Selleks toiminguks puudub õigus.",
+        "error.IMAGE_STORAGE_LIMIT": "Andmed on muutunud; laadi need uuesti.",
+        "error.INSTRUMENT_NOT_FOUND": "Andmeid ei leitud.",
+        "error.INTEGRATION_SECRET_UNAVAILABLE": "Andmeallikas pole praegu saadaval.",
+        "error.INTERNAL_ERROR": "Tekkis ootamatu viga.",
+        "error.INVALID_CALENDAR_URL": "Kontrolli päringu andmeid.",
+        "error.INVALID_CITY": "Kontrolli päringu andmeid.",
+        "error.INVALID_CREDENTIALS": "E-post või parool on vale.",
+        "error.INVALID_CURSOR": "Kontrolli päringu andmeid.",
+        "error.INVALID_DATE": "Kontrolli päringu andmeid.",
+        "error.INVALID_FILTER": "Kontrolli päringu andmeid.",
+        "error.INVALID_INSTRUMENT": "Kontrolli päringu andmeid.",
+        "error.INVALID_INTERVAL": "Kontrolli päringu andmeid.",
+        "error.INVALID_JSON": "Päringu sisu peab olema korrektne JSON.",
+        "error.INVALID_NETWORK_FUSE": "Kontrolli päringu andmeid.",
+        "error.INVALID_NETWORK_PACKAGE": "Kontrolli päringu andmeid.",
+        "error.INVALID_PERIOD": "Kontrolli päringu andmeid.",
+        "error.INVALID_PREFERENCES": "Kontrolli päringu andmeid.",
+        "error.INVALID_RELEASE": "Kontrolli päringu andmeid.",
+        "error.INVALID_SOURCE": "Vali aktiivne uudisteallikas.",
+        "error.INVALID_TARIFF": "Kontrolli päringu andmeid.",
+        "error.INVALID_TILE": "Kontrolli päringu andmeid.",
+        "error.INVALID_TIME_RANGE": "Kontrolli päringu andmeid.",
+        "error.INVALID_UNIT": "Kontrolli päringu andmeid.",
+        "error.INVALID_VERSION": "Kontrolli päringu andmeid.",
+        "error.INVITE_EXPIRED": "Andmed on muutunud; laadi need uuesti.",
+        "error.INVITE_NOT_FOUND": "Andmeid ei leitud.",
+        "error.INVITE_PENDING": "Andmed on muutunud; laadi need uuesti.",
+        "error.INVITE_RATE_LIMITED": "Liiga palju päringuid. Proovi hiljem uuesti.",
+        "error.JOB_LEASE_LOST": "Andmeallikas pole praegu saadaval.",
+        "error.JOB_MANUAL_FORBIDDEN": "Seda tööd ei saa käsitsi käivitada.",
+        "error.LAST_ADMIN_REQUIRED": "Vähemalt üks kinnitatud administraator peab jääma aktiivseks.",
+        "error.LAYER_NOT_FOUND": "Andmeid ei leitud.",
+        "error.LINK_NOT_FOUND": "Andmeid ei leitud.",
+        "error.LOG_REQUEST_EXPIRED": "Logipäringu tähtaeg on möödunud.",
+        "error.LOG_REQUEST_NOT_FOUND": "Logipäringut ei leitud.",
+        "error.LOG_RESULT_CONFLICT": "Selle päringu tulemus on juba salvestatud.",
+        "error.MARKET_DEFERRED": "Liiga palju päringuid. Proovi hiljem uuesti.",
+        "error.MARKET_DISPLAY_LICENSE_REQUIRED": "Turuandmete kuvamiseks puudub litsents.",
+        "error.MARKET_KEY_REQUIRED": "Andmeallikas pole praegu saadaval.",
+        "error.MARKET_MAPPING_UNAVAILABLE": "Andmeallikas pole praegu saadaval.",
+        "error.MARKET_PROVIDER_DISABLED": "See turuandmete pakkuja pole lubatud.",
+        "error.MARKET_PROVIDER_UNAVAILABLE": "Andmeallikas pole praegu saadaval.",
+        "error.MARKET_SYMBOL_NOT_LICENSED": "Andmeallikas pole praegu saadaval.",
+        "error.MEDIA_NOT_FOUND": "Andmeid ei leitud.",
+        "error.METRICS_FORBIDDEN": "Selleks toiminguks puudub õigus.",
+        "error.NARRATION_NOT_FOUND": "Kõnefaili või selle allikaid ei leitud.",
+        "error.NARRATION_REFRESH_FAILED": "Mõne kõnefaili uuendamine ebaõnnestus.",
+        "error.NARRATION_UNAVAILABLE": "Ettelugemine pole saadaval.",
+        "error.NOT_CONFIGURED": "Andmeallikas pole praegu saadaval.",
+        "error.NOT_FOUND": "Andmeid ei leitud.",
+        "error.NOTIFICATION_NOT_FOUND": "Andmeid ei leitud.",
+        "error.OFFICIAL_SOURCES_UNAVAILABLE": "Ametlike väljaandjate olek pole ajutiselt saadaval.",
+        "error.ORIGIN_FORBIDDEN": "Selleks toiminguks puudub õigus.",
+        "error.ORIGIN_REQUIRED": "Selleks toiminguks puudub õigus.",
+        "error.OWNERSHIP_CHANGED": "Andmed on muutunud; laadi need uuesti.",
+        "error.PAIRING_CODE_INVALID": "Kontrolli päringu andmeid.",
+        "error.PARCEL_CARRIER_INVALID": "Tekkis ootamatu viga.",
+        "error.PARCEL_EXISTS": "Andmed on muutunud; laadi need uuesti.",
+        "error.PARCEL_LIMIT": "Andmed on muutunud; laadi need uuesti.",
+        "error.PARCEL_NOT_FOUND": "Andmeid ei leitud.",
+        "error.PASSWORD_INCORRECT": "Selleks toiminguks puudub õigus.",
+        "error.PRICE_HISTORY_UNAVAILABLE": "Andmeallikas pole praegu saadaval.",
+        "error.PUSH_DISABLED": "Andmeallikas pole praegu saadaval.",
+        "error.PUSH_SUBSCRIPTION_LIMIT": "Kontol võib olla kuni kümme tõuketeadete tellimust.",
+        "error.QUALITY_ALERT_NOT_FOUND": "Andmekvaliteedi hoiatust ei leitud.",
+        "error.QUALITY_CAPACITY_BOUND": "Andmekvaliteedi päring ületas mahu piiri.",
+        "error.RADAR_RATE_LIMIT": "Andmeallikas pole praegu saadaval.",
+        "error.RADAR_UNAVAILABLE": "Andmeallikas pole praegu saadaval.",
+        "error.RANGE_NOT_SATISFIABLE": "Tekkis ootamatu viga.",
+        "error.RATE_LIMITED": "Liiga palju päringuid. Proovi hiljem uuesti.",
+        "error.READ_ONLY_SETTINGS": "Kontrolli päringu andmeid.",
+        "error.RELEASE_CONFLICT": "Selle versiooni muudatusteated on juba avaldatud.",
+        "error.RELEASE_MISMATCH": "Muudatusteated on teise versiooni või kanali jaoks.",
+        "error.RELEASE_NOT_FOUND": "Muudatusteateid ei leitud.",
+        "error.RESPONSE_SCHEMA_ERROR": "Tekkis ootamatu viga.",
+        "error.RULE_LIMIT": "Andmed on muutunud; laadi need uuesti.",
+        "error.RULE_NOT_FOUND": "Andmeid ei leitud.",
+        "error.SCENE_INVALID": "Kontrolli päringu andmeid.",
+        "error.SELF_DISABLE_FORBIDDEN": "Enda administraatorikontot ei saa peatada.",
+        "error.SERIAL_MISMATCH": "Kontrolli päringu andmeid.",
+        "error.SERVICE_STARTING": "Andmeallikas pole praegu saadaval.",
+        "error.SESSION_EXPIRED": "Palun logi sisse.",
+        "error.STOP_NOT_FOUND": "Tundmatu peatus.",
+        "error.STORY_NOT_FOUND": "Uudislugu ei leitud.",
+        "error.STORY_PROJECTION_BUSY": "Uudiste uuendamine on hõivatud. Proovi peagi uuesti.",
+        "error.STREAM_CAPACITY": "Andmeallikas pole praegu saadaval.",
+        "error.STREAM_CURSOR_EXPIRED": "Andmed on muutunud; laadi need uuesti.",
+        "error.SUBSCRIPTION_IN_USE": "Andmed on muutunud; laadi need uuesti.",
+        "error.SUMMARY_CAPACITY_BOUND": "Uudis ületab lausevaliku päringu mahu.",
+        "error.SUMMARY_NOT_FOUND": "Uudise lausevalikut ei leitud.",
+        "error.SUMMARY_SOURCES_CHANGED": "Valitud lausete allikad muutusid. Proovi uuesti.",
+        "error.SUMMARY_UNAVAILABLE": "Uudise lausevalik pole ajutiselt saadaval.",
+        "error.TARIFF_OVERLAP": "Andmed on muutunud; laadi need uuesti.",
+        "error.TARIFF_UNAVAILABLE": "Andmeallikas pole praegu saadaval.",
+        "error.TOKEN_INVALID": "Kontrolli päringu andmeid.",
+        "error.TRANSIT_UNAVAILABLE": "Andmeallikas pole praegu saadaval.",
+        "error.TRANSLATION_ARTICLE_NOT_FOUND": "Artiklit ei leitud.",
+        "error.UNKNOWN_FEATURE_FLAG": "Tundmatu funktsioonilüliti.",
+        "error.UNSUPPORTED_CURRENCY": "Kontrolli päringu andmeid.",
+        "error.UNSUPPORTED_MEDIA_TYPE": "Selle päringu sisutüüp pole toetatud.",
+        "error.UPSTREAM_UNAVAILABLE": "Andmeallikas pole praegu saadaval.",
+        "error.VALIDATION_ERROR": "Kontrolli päringu andmeid.",
+        "error.VERSION_CONFLICT": "Andmed on muutunud; laadi need uuesti.",
+        "error.WINDOW_UNAVAILABLE": "Andmeid ei leitud.",
+        "error.AUTH_REQUIRED": "Palun logi sisse.",
+        "error.ADMIN_MODE_OFF": "Selleks toiminguks puudub õigus.",
+        "error.ONBOARDING_CONFLICT": "Andmed on muutunud; laadi need uuesti.",
+        "error.ONBOARDING_FINISHED": "Andmed on muutunud; laadi need uuesti.",
+        "error.PREFERENCES_REQUIRED": "Andmed on muutunud; laadi need uuesti.",
+        "error.ENERGY_SETTINGS_INCOMPLETE": "Andmeallikas pole praegu saadaval.",
+        "error.ADDRESS_NOT_FOUND": "Andmeid ei leitud.",
+        "error.ADDRESS_AMBIGUOUS": "Andmed on muutunud; laadi need uuesti.",
+        "category.economy": "Majandus",
+        "category.tech": "Tehnoloogia",
+        "category.science": "Teadus",
+        "category.health": "Tervis",
+        "category.crime": "Krimi",
+        "category.accident": "Õnnetus",
+        "category.climate": "Kliima",
+        "category.culture": "Kultuur",
+        "category.sport": "Sport",
+        "category.politics": "Poliitika",
+        "category.elections": "Valimised",
+        "category.conflict": "Konflikt",
+        "category.muu": "Muu",
+        "section.selfTrade": "Kaubavahetus Eestiga ei kohaldu Eesti enda kohta.",
+        "section.noCapital": "Sellel riigil puudub pealinna ilma asukoht.",
+        "section.signInDigest": "Hommikukokkuvõtte nägemiseks logi sisse.",
+        "section.noObservation": "Selle jaotise kohta pole andmeid.",
+        "section.schemaError": "Serveri vastus oli ootamatu.",
+        "section.disabled": "See funktsioon on välja lülitatud.",
+        "dataLabel.a-briefing-to-start-your-day": "Päeva alguse ülevaade",
+        "dataLabel.accidents": "Õnnetus",
+        "dataLabel.active-fires": "Tulekahjud",
+        "dataLabel.aggregate-usage-counters": "Koondkasutuse loendus",
+        "dataLabel.alpha-vantage": "Alpha Vantage",
+        "dataLabel.americas": "Ameerika",
+        "dataLabel.an-api-key-has-not-been-configured-for-this-source": "Selle andmeallika API võti on seadistamata.",
+        "dataLabel.bab-el-mandeb": "Bab el Mandeb",
+        "dataLabel.balancing-capacity-fee": "Tasakaalustamisvõimsuse tasu",
+        "dataLabel.baltic-exchanges": "Baltikumi börsid",
+        "dataLabel.baltic-sea": "Läänemeri",
+        "dataLabel.bosporus": "Bosporus",
+        "dataLabel.boxing-day": "Teine jõulupüha",
+        "dataLabel.brent-crude-futures": "Brenti toornafta futuur",
+        "dataLabel.browser-speech-fallback": "Brauseri kõnesüntees",
+        "dataLabel.cables-and-pipelines": "Kaablid ja torud",
+        "dataLabel.cargo": "Kaubalaev",
+        "dataLabel.christmas-day": "Esimene jõulupüha",
+        "dataLabel.christmas-eve": "Jõululaupäev",
+        "dataLabel.climate": "Kliima",
+        "dataLabel.commodities": "Toorained",
+        "dataLabel.conflict": "Konflikt",
+        "dataLabel.conflict-coverage": "Konfliktide kajastus",
+        "dataLabel.consented-experiments": "Nõusolekuga katsed",
+        "dataLabel.country-data": "Riikide andmed",
+        "dataLabel.cpi-inflation": "Tarbijahindade inflatsioon",
+        "dataLabel.crime": "Krimi",
+        "dataLabel.crypto": "Krüptovara",
+        "dataLabel.culture": "Kultuur",
+        "dataLabel.currency": "Valuutad",
+        "dataLabel.currency-rates": "Valuutakursid",
+        "dataLabel.danish-straits": "Taani väinad",
+        "dataLabel.day-of-restoration-of-independence": "Taasiseseisvumispäev",
+        "dataLabel.device-diagnostics": "Seadme diagnostika",
+        "dataLabel.device-release-notes": "Muudatusteated seadmes",
+        "dataLabel.disaster-alerts": "Katastroofihoiatused",
+        "dataLabel.disasters": "Katastroofid",
+        "dataLabel.display-broadcasts": "Teated ekraanile",
+        "dataLabel.dutch-ttf-natural-gas-futures": "TTF maagaasi futuur",
+        "dataLabel.earthquakes": "Maavärinad",
+        "dataLabel.east-asia": "Ida-Aasia",
+        "dataLabel.easter-sunday": "Ülestõusmispühade 1. püha",
+        "dataLabel.economic-indicators": "Majandusnäitajad",
+        "dataLabel.economy": "Majandus",
+        "dataLabel.elections": "Valimised",
+        "dataLabel.electricity": "Elekter",
+        "dataLabel.electricity-excise": "Elektriaktsiis",
+        "dataLabel.electricity-forecast": "Elektrihinna prognoos",
+        "dataLabel.electricity-prices": "Elektrihinnad",
+        "dataLabel.email": "E-post",
+        "dataLabel.energy-and-connections": "Energia ja ühendused",
+        "dataLabel.energy-infrastructure": "Energiataristu",
+        "dataLabel.entso-e": "ENTSO-E",
+        "dataLabel.euro-reference-rates": "Euro võrdluskursid",
+        "dataLabel.europe": "Euroopa",
+        "dataLabel.european-large-caps": "Euroopa suurettevõtted",
+        "dataLabel.feature-settings-are-temporarily-unavailable": "Funktsioonide seaded pole ajutiselt saadaval.",
+        "dataLabel.final-prices-and-cheapest-windows": "Elektrihind ja soodsaim aeg",
+        "dataLabel.find-the-operator-and-package-on-your-network-invoice": "Leia võrguettevõtja ja pakett oma võrguarvelt.",
+        "dataLabel.fingrid": "Fingrid",
+        "dataLabel.finnhub": "Finnhub",
+        "dataLabel.fishing": "Kalalaev",
+        "dataLabel.flight-traffic": "Lennuliiklus",
+        "dataLabel.flights": "Lennud",
+        "dataLabel.fresh-source-data-is-unavailable-previously-collected-real-data-may-still-be-shown": "Värskeid andmeid ei saadud; võimalusel kuvatakse varasemad pärisandmed.",
+        "dataLabel.gdp": "SKP",
+        "dataLabel.gdp-growth": "SKP kasv",
+        "dataLabel.gold-futures": "Kulla futuur",
+        "dataLabel.good-friday": "Suur reede",
+        "dataLabel.google-calendar": "Google'i kalender",
+        "dataLabel.gulf-of-finland": "Soome laht",
+        "dataLabel.headlines-from-selected-sources": "Valitud allikate pealkirjad",
+        "dataLabel.health": "Tervis",
+        "dataLabel.ical-calendar": "iCali kalender",
+        "dataLabel.imatra-elekter-on-your-network-invoice-a-minimum-invoice-may-apply-at-low-consumption": "Arve päises: Imatra Elekter. Väikese tarbimise korral võib kehtida miinimumarve.",
+        "dataLabel.important-stories-from-your-selected-outlets": "Olulised lood sinu valitud allikatest",
+        "dataLabel.independence-day": "Iseseisvuspäev",
+        "dataLabel.indices": "Indeksid",
+        "dataLabel.inflation": "Inflatsioon",
+        "dataLabel.local-argos-translation": "Kohalik Argose tõlge",
+        "dataLabel.local-conditions-and-forecast": "Kohalik ilm ja prognoos",
+        "dataLabel.mapped-events": "Sündmused kaardil",
+        "dataLabel.markets": "Turud",
+        "dataLabel.middle-east": "Lähis-Ida",
+        "dataLabel.midsummer-day": "Jaanipäev",
+        "dataLabel.morning-digest": "Hommikukokkuvõte",
+        "dataLabel.multi-source-sentence-selection": "Mitme allika lausevalik",
+        "dataLabel.nasa-firms": "NASA FIRMS",
+        "dataLabel.natural-events": "Loodussündmused",
+        "dataLabel.new-year-s-day": "Uusaasta",
+        "dataLabel.news": "Uudised",
+        "dataLabel.news-classifier-learning": "Uudiste liigitusreeglite õppimine",
+        "dataLabel.news-events": "Uudissündmused",
+        "dataLabel.news-machine-translation": "Uudiste masintõlge",
+        "dataLabel.news-narration": "Uudiste ettelugemine",
+        "dataLabel.non-renewable-and-other-generation": "Mittetaastuv ja muu tootmine",
+        "dataLabel.official-publisher-feeds": "Ametiasutuste uudistevood",
+        "dataLabel.operational-use-permission-has-not-been-confirmed": "Andmeallika kasutamiseks vajalik luba on kinnitamata.",
+        "dataLabel.other": "Muu",
+        "dataLabel.other-renewables": "Muu taastuvenergia",
+        "dataLabel.outlook-calendar": "Outlooki kalender",
+        "dataLabel.panama-canal": "Panama kanal",
+        "dataLabel.passenger": "Reisilaev",
+        "dataLabel.pentecost": "Nelipühade 1. püha",
+        "dataLabel.politics": "Poliitika",
+        "dataLabel.real-gdp-growth": "SKP reaalkasv",
+        "dataLabel.renewable-energy-fee": "Taastuvenergia tasu",
+        "dataLabel.sailing-pleasure": "Väikelaev",
+        "dataLabel.science": "Teadus",
+        "dataLabel.security-of-supply-fee": "Varustuskindluse tasu",
+        "dataLabel.selected-stop-departures": "Valitud peatuste väljumised",
+        "dataLabel.ship-traffic": "Laevaliiklus",
+        "dataLabel.ships": "Laevad",
+        "dataLabel.signals": "Signaalid",
+        "dataLabel.smart-home": "Tark kodu",
+        "dataLabel.solar": "Päike",
+        "dataLabel.sport": "Sport",
+        "dataLabel.spring-day": "Kevadpüha",
+        "dataLabel.stop-departures": "Peatuste väljumised",
+        "dataLabel.story-coverage": "Uudise kajastus",
+        "dataLabel.strait-of-hormuz": "Hormuzi väin",
+        "dataLabel.strait-of-malacca": "Malaka väin",
+        "dataLabel.subsea-cables-and-pipelines": "Merekaablid ja torud",
+        "dataLabel.suez-canal": "Suessi kanal",
+        "dataLabel.tallinn-exchange": "Tallinna börs",
+        "dataLabel.tanker": "Tanker",
+        "dataLabel.tartunlp-synthetic-speech": "TartuNLP sünteeskõne",
+        "dataLabel.tartunlp-translation": "TartuNLP tõlge",
+        "dataLabel.technology": "Tehnoloogia",
+        "dataLabel.this-feature-is-disabled": "See funktsioon on välja lülitatud.",
+        "dataLabel.this-source-has-not-been-fetched-yet": "Selle allika andmeid pole veel laaditud.",
+        "dataLabel.this-source-is-not-selected": "See andmeallikas pole valitud.",
+        "dataLabel.transport": "Transport",
+        "dataLabel.tug": "Puksiir",
+        "dataLabel.twelve-data": "Twelve Data",
+        "dataLabel.unemployment": "Töötus",
+        "dataLabel.unknown": "Teadmata",
+        "dataLabel.us-technology": "USA tehnoloogia",
+        "dataLabel.vat": "Käibemaks",
+        "dataLabel.victory-day": "Võidupüha",
+        "dataLabel.watched-instruments": "Jälgitavad väärtpaberid",
+        "dataLabel.weather": "Ilm",
+        "dataLabel.weather-warnings": "Ilmahoiatused",
+        "dataLabel.web-push": "Tõuketeated",
+        "dataLabel.wheat-futures": "Nisu futuur",
+        "dataLabel.wildfires": "Metsatulekahjud",
+        "dataLabel.world": "Maailm",
+        "dataLabel.world-map": "Maailmakaart",
+        "dataLabel.your-watched-instruments": "Sinu jälgitavad väärtpaberid",
+        "weather.wmo.0": "Selge",
+        "weather.wmo.1": "Peamiselt selge",
+        "weather.wmo.2": "Osaliselt pilves",
+        "weather.wmo.3": "Pilves",
+        "weather.wmo.45": "Udu",
+        "weather.wmo.48": "Härmatisega udu",
+        "weather.wmo.51": "Nõrk uduvihm",
+        "weather.wmo.53": "Uduvihm",
+        "weather.wmo.55": "Tugev uduvihm",
+        "weather.wmo.56": "Nõrk jäätuv uduvihm",
+        "weather.wmo.57": "Tugev jäätuv uduvihm",
+        "weather.wmo.61": "Nõrk vihm",
+        "weather.wmo.63": "Vihm",
+        "weather.wmo.65": "Tugev vihm",
+        "weather.wmo.66": "Nõrk jäätuv vihm",
+        "weather.wmo.67": "Tugev jäätuv vihm",
+        "weather.wmo.71": "Nõrk lumesadu",
+        "weather.wmo.73": "Lumesadu",
+        "weather.wmo.75": "Tugev lumesadu",
+        "weather.wmo.77": "Lumeterad",
+        "weather.wmo.80": "Nõrgad vihmahood",
+        "weather.wmo.81": "Vihmahood",
+        "weather.wmo.82": "Tugevad vihmahood",
+        "weather.wmo.85": "Nõrgad lumehood",
+        "weather.wmo.86": "Tugevad lumehood",
+        "weather.wmo.95": "Äike",
+        "weather.wmo.96": "Äike nõrga rahega",
+        "weather.wmo.99": "Äike tugeva rahega",
+        "outlook.published": "avaldatud hind",
+        "outlook.forecast": "prognoos",
+        "outlook.mixed": "osaliselt prognoos",
+        "outlook.cheap": "soodne",
+        "outlook.typical": "tavapärane",
+        "outlook.expensive": "kallis",
+        "outlook.uncertain": "Prognoos on ebakindel; tegelik hind võib erineda.",
+        "outlook.template": "{date}: {basis}; keskmiselt {price} s/kWh ({outlook}). {uncertain}",
+        "capabilities.reason.SIGN_IN_REQUIRED": "Logi selle funktsiooni kasutamiseks sisse.",
+        "capabilities.reason.ADMIN_REQUIRED": "Vajalik on administraatori õigus.",
+        "capabilities.reason.DEVICE_REQUIRED": "Vali oma ekraan või kasuta seadme ühendust.",
+        "capabilities.reason.PAIRING_REQUIRED": "Seo ekraan esmalt oma kontoga.",
+        "capabilities.reason.ORGANIZATION_REQUIRED": "Vajalik on kinnitatud organisatsiooni liikmesus.",
+        "capabilities.reason.REGION_UNSUPPORTED": "See funktsioon pole valitud riigis saadaval.",
+        "capabilities.reason.MISSING_KEY": "Andmeallika võti on seadistamata.",
+        "capabilities.reason.CONFIGURATION_REQUIRED": "Serveri vajalik seadistus on puudu.",
+        "capabilities.reason.LICENSE_REQUIRED": "Andmeallika kasutusluba vajab kinnitamist.",
+        "capabilities.reason.FEATURE_DISABLED": "See funktsioon on välja lülitatud.",
+        "capabilities.reason.ROLLOUT_EXCLUDED": "See funktsioon pole sellele kontole või seadmele veel avatud.",
+        "capabilities.reason.FLAGS_UNAVAILABLE": "Funktsioonide seaded pole ajutiselt saadaval.",
+        "capabilities.reason.ACCOUNT_DISABLED": "See konto on välja lülitatud.",
+        "capabilities.reason.CONNECTION_REQUIRED": "Ühenda automaatikaks valmis nutikodu.",
+        "capabilities.reason.DEPENDENCY_UNAVAILABLE": "Vajalik seotud funktsioon pole saadaval.",
+        "capabilities.reason.HARDWARE_UNKNOWN": "Seade pole selle riistvara tuge teatanud.",
+        "capabilities.reason.HARDWARE_NOT_DETECTED": "Vajalikku riistvara ei tuvastatud.",
+        "capabilities.reason.PLAN_NOT_INCLUDED": "Praegune pakett seda funktsiooni ei sisalda.",
+        "capabilities.reason.NOT_IMPLEMENTED": "Selle funktsiooni serveritugi pole veel valmis.",
+        "capabilities.feature.account.saved": "Loe hiljem",
+        "capabilities.feature.account.preferences": "Isiklikud seaded",
+        "capabilities.feature.household": "Leibkond",
+        "capabilities.feature.home.automations": "Kodu automaatika",
+        "capabilities.feature.calendar.personal": "Isiklik kalender",
+        "capabilities.feature.devices.pair": "Ekraani sidumine",
+        "capabilities.feature.markets.global": "Üleilmsed börsihinnad",
+        "capabilities.feature.hardware.backlight": "Ekraani taustvalgus",
+        "capabilities.feature.hardware.touch": "Puuteekraan",
+        "capabilities.feature.photos": "Fotod",
+        "capabilities.feature.solar.setup": "Päikesejaama seadistus",
+        "capabilities.feature.loan": "Kodulaen",
+        "capabilities.feature.support.tickets": "Kasutajatugi",
+        "capabilities.feature.support.rma": "Seadme tagastus",
+        "capabilities.feature.referrals": "Soovitused sõpradele",
+        "capabilities.feature.billing.subscription": "Tellimus",
+        "capabilities.feature.organization.management": "Organisatsiooni haldus",
+        "capabilities.feature.admin.console": "Haldus",
+        "capabilities.feature.images.storage": "Piltide talletamine",
+        "capabilities.feature.images.display": "Piltide jagamine ekraaniga",
+        "capabilities.feature.diagnostics.client-errors": "Veateadete saatmine",
+        "settings.values.auto": "Automaatne",
+        "settings.values.baltic": "Läänemeri",
+        "settings.values.cables": "Kaablid ja torujuhtmed",
+        "settings.values.calendar": "Kalender",
+        "settings.values.clock-only": "Ainult kell",
+        "settings.values.clock-weather-electricity": "Kell, ilm ja elekter",
+        "settings.values.comfortable": "Avar",
+        "settings.values.compact": "Kompaktne",
+        "settings.values.conflict": "Konfliktisündmused",
+        "settings.values.currency": "Valuutad",
+        "settings.values.dark": "Tume",
+        "settings.values.digest": "Hommikukokkuvõte",
+        "settings.values.dim": "Hämarda",
+        "settings.values.disasters": "Katastroofihoiatused",
+        "settings.values.earthquakes": "Maavärinad",
+        "settings.values.electricity": "Elekter",
+        "settings.values.electricity-week": "Nädala elekter",
+        "settings.values.email": "E-post",
+        "settings.values.en": "inglise",
+        "settings.values.energy": "Energiarajatised",
+        "settings.values.et": "eesti",
+        "settings.values.fixed": "Fikseeritud",
+        "settings.values.flights": "Lennud",
+        "settings.values.full": "Täisrežiim",
+        "settings.values.in-app": "Rakenduses",
+        "settings.values.landscape": "Rõhtne",
+        "settings.values.light": "Hele",
+        "settings.values.lite": "Kergrežiim",
+        "settings.values.map": "Kaart",
+        "settings.values.markets": "Turud",
+        "settings.values.natural": "Loodussündmused",
+        "settings.values.news": "Uudised",
+        "settings.values.news-events": "Uudissündmused",
+        "settings.values.none": "Puudub",
+        "settings.values.off": "Väljas",
+        "settings.values.on": "Sees",
+        "settings.values.portrait": "Püstine",
+        "settings.values.push": "Tõuketeade",
+        "settings.values.ships": "Laevad",
+        "settings.values.signals": "Signaalid",
+        "settings.values.smart": "Nutikas",
+        "settings.values.spot": "Börsihind",
+        "settings.values.system": "Süsteemi järgi",
+        "settings.values.ticker": "Uudisteriba",
+        "settings.values.transport": "Transport",
+        "settings.values.weather": "Ilm",
+        "settings.values.weather-alerts": "Ilmahoiatused",
+        "settings.values.wildfires": "Aktiivsed tulekahjud",
+        "settings.values.world-event": "Maailmasündmus",
+        "settings.values.true": "Jah",
+        "settings.values.false": "Ei",
+        "settings.sections.display.label": "Kuva ja keel",
+        "settings.sections.display.help": "Kasutajaliidese keel, välimus ja ligipääsetavuse eelistused.",
+        "settings.sections.privacy.label": "Privaatsus",
+        "settings.sections.privacy.help": "Lugemisajalugu ja analüütika nõusolek on eraldi valikud.",
+        "settings.sections.email.label": "E-post",
+        "settings.sections.email.help": "Vali saadetavate e-kirjade liigid; edastus sõltub teenuse saadavusest.",
+        "settings.sections.push.label": "Tõuketeated",
+        "settings.sections.push.help": "Vali kategooriad; brauser küsib teadete kuvamiseks eraldi luba.",
+        "settings.sections.analytics.label": "Analüütika nõusolek",
+        "settings.sections.analytics.help": "Nõusolek on vabatahtlik ja vaikimisi välja lülitatud.",
+        "settings.sections.forecast.label": "Elektriprognoosi teated",
+        "settings.sections.forecast.help": "Teatamiseks peavad täidetud olema mõlemad muutuse piirid.",
+        "settings.sections.device-display.label": "Seadme ekraan",
+        "settings.sections.device-display.help": "Seotud ekraani kuvaeelistused; riistvaratugi võib erineda.",
+        "settings.sections.device-analytics.label": "Seadme analüütika",
+        "settings.sections.device-analytics.help": "Seade pärib omaniku nõusoleku; muuta saab omanik oma kontol.",
+        "settings.sections.location.label": "Asukoht",
+        "settings.sections.location.help": "Kohaliku info, ilma ja ajavööndi vaikevalikud.",
+        "settings.sections.features.label": "Töölaua paneelid",
+        "settings.sections.features.help": "Paneelide saadavus sõltub konto ja seadme võimalustest.",
+        "settings.sections.news.label": "Uudised",
+        "settings.sections.news.help": "Allikad, keeled, teemad ja isiklikud peitmisvalikud.",
+        "settings.sections.energy.label": "Elekter",
+        "settings.sections.energy.help": "Lepingu andmed lõpphinna arvutamiseks; energiahinnad on ilma käibemaksuta.",
+        "settings.sections.markets.label": "Turud",
+        "settings.sections.markets.help": "Jälgimisnimekiri ja kuvaeelistused; saadavus sõltub andmeallikast.",
+        "settings.sections.map.label": "Kaart",
+        "settings.sections.map.help": "Kaardi esialgne vaade, kihid ja huvipiirkonnad.",
+        "settings.sections.transport.label": "Transport",
+        "settings.sections.transport.help": "Valitud peatused ilmuvad väljumiste ülevaates.",
+        "settings.sections.notifications.label": "Teavitused",
+        "settings.sections.notifications.help": "Hinnapiirid ja ajastus ei anna brauseri ega e-posti luba.",
+        "settings.fields.device.nightMode.brightness.label": "Öine heledus",
+        "settings.fields.device.nightMode.brightness.help": "Öörežiimi soovitud heledus protsentides, kui tugi on olemas.",
+        "settings.fields.device.dayBrightness.label": "Päevane heledus",
+        "settings.fields.device.dayBrightness.help": "Päevase vaate soovitud heledus protsentides.",
+        "settings.fields.device.performance.label": "Jõudlusrežiim",
+        "settings.fields.device.performance.help": "Automaatne valik jätab sobiva koormuse valimise ekraanile.",
+        "settings.fields.device.burnInProtection.label": "Sissepõlemise kaitse",
+        "settings.fields.device.burnInProtection.help": "Salvesta eelistus, et püsiva pildi asukoht veidi muutuks.",
+        "settings.fields.device.scenes[].type.label": "Stseeni tüüp",
+        "settings.fields.device.scenes[].type.help": "Iga stseeni tüüp tohib loendis olla ainult ühe korra.",
+        "settings.fields.device.scenes[].enabled.label": "Stseen lubatud",
+        "settings.fields.device.scenes[].enabled.help": "Lubatud stseen vajab ka vastava sisu saadavust.",
+        "settings.fields.device.scenes[].durationSec.label": "Stseeni kestus",
+        "settings.fields.device.scenes[].durationSec.help": "Kestus sekundites; eri stseenidel võivad olla erinevad vaikeväärtused.",
+        "settings.fields.device.nightMode.enabled.label": "Öörežiim",
+        "settings.fields.device.nightMode.enabled.help": "Luba ekraani seadistatud öörežiim.",
+        "settings.fields.device.nightMode.from.label": "Öörežiimi algus",
+        "settings.fields.device.nightMode.from.help": "Öörežiimi algus omaniku kohalikus ajas.",
+        "settings.fields.device.nightMode.to.label": "Öörežiimi lõpp",
+        "settings.fields.device.nightMode.to.help": "Öörežiimi lõpp võib olla järgmisel päeval.",
+        "settings.fields.device.nightMode.behaviour.label": "Öörežiimi käitumine",
+        "settings.fields.device.nightMode.behaviour.help": "Vali hämardamine, ainult kell või väljalülitatud ekraan.",
+        "settings.fields.device.orientation.label": "Ekraani asend",
+        "settings.fields.device.orientation.help": "Vali püst- või rõhtpaigutus.",
+        "settings.fields.device.rotationDegrees.label": "Ekraani pöördenurk",
+        "settings.fields.device.rotationDegrees.help": "Soovitud pöördenurk kraadides; riistvaratugi kontrollitakse eraldi.",
+        "settings.fields.device.screenSize.widthPx.label": "Ekraani laius",
+        "settings.fields.device.screenSize.widthPx.help": "Seadistatud laius pikslites; vaikimisi väärtus pole riistvaramõõtmine.",
+        "settings.fields.device.screenSize.heightPx.label": "Ekraani kõrgus",
+        "settings.fields.device.screenSize.heightPx.help": "Seadistatud kõrgus pikslites; kontrolli oma ekraani andmeid.",
+        "settings.fields.device.screenSize.diagonalInch.label": "Ekraani diagonaal",
+        "settings.fields.device.screenSize.diagonalInch.help": "Käsitsi määratud diagonaal tollides; tühi tähendab teadmata.",
+        "settings.fields.device.scenes.label": "Ekraani stseenid",
+        "settings.fields.device.scenes.help": "Vali ekraanil näidatavad vaated ja nende kestus.",
+        "settings.fields.device.sceneOrder.label": "Stseenide järjekord",
+        "settings.fields.device.sceneOrder.help": "Vali nutikas järjestus või seadistatud püsijärjekord.",
+        "settings.fields.device.fixedZones.top.label": "Püsiv ülaosa",
+        "settings.fields.device.fixedZones.top.help": "Ülaosa sisaldab kella, ilma ja elektrihinda.",
+        "settings.fields.device.fixedZones.bottom.label": "Püsiv alaosa",
+        "settings.fields.device.fixedZones.bottom.help": "Vali uudisteriba või peida püsiv alaosa.",
+        "settings.fields.device.idleReturnSec.label": "Tagasipöördumise viivitus",
+        "settings.fields.device.idleReturnSec.help": "Tegevusetuse sekundid enne automaatsele vaatele naasmist.",
+        "settings.fields.email.categories.digest.label": "Hommikukokkuvõte e-postiga",
+        "settings.fields.email.categories.digest.help": "Saada lubatud hommikukokkuvõte seadistatud e-postiteenusega.",
+        "settings.fields.email.categories.alerts.label": "Teated e-postiga",
+        "settings.fields.email.categories.alerts.help": "Saada sinu lubatud teated e-postiga.",
+        "settings.fields.email.categories.invites.label": "Kutsed e-postiga",
+        "settings.fields.email.categories.invites.help": "Võta vastu leibkonna kutsete e-kirju.",
+        "settings.fields.email.categories.weeklyRecap.label": "Nädalakokkuvõte e-postiga",
+        "settings.fields.email.categories.weeklyRecap.help": "Salvestab eelistuse; automaatne nädalakokkuvõte pole veel saadaval.",
+        "settings.fields.push.categories.electricity.label": "Elektriteated",
+        "settings.fields.push.categories.electricity.help": "Luba selle kategooria tõuketeated; brauseriluba on eraldi.",
+        "settings.fields.push.categories.world.label": "Maailmasündmused",
+        "settings.fields.push.categories.world.help": "Luba selle kategooria tõuketeated; brauseriluba on eraldi.",
+        "settings.fields.push.categories.transport.label": "Transporditeated",
+        "settings.fields.push.categories.transport.help": "Luba selle kategooria tõuketeated; brauseriluba on eraldi.",
+        "settings.fields.push.categories.calendar.label": "Kalendriteated",
+        "settings.fields.push.categories.calendar.help": "Luba selle kategooria tõuketeated; brauseriluba on eraldi.",
+        "settings.fields.push.categories.household.label": "Leibkonna teated",
+        "settings.fields.push.categories.household.help": "Luba selle kategooria tõuketeated; brauseriluba on eraldi.",
+        "settings.fields.push.categories.automation.label": "Automaatikateated",
+        "settings.fields.push.categories.automation.help": "Luba selle kategooria tõuketeated; brauseriluba on eraldi.",
+        "settings.fields.push.categories.forecast.label": "Prognoositeated",
+        "settings.fields.push.categories.forecast.help": "Luba selle kategooria tõuketeated; brauseriluba on eraldi.",
+        "settings.fields.push.categories.digest.label": "Hommikukokkuvõte",
+        "settings.fields.push.categories.digest.help": "Luba selle kategooria tõuketeated; brauseriluba on eraldi.",
+        "settings.fields.push.categories.system.label": "Süsteemiteated",
+        "settings.fields.push.categories.system.help": "Luba selle kategooria tõuketeated; brauseriluba on eraldi.",
+        "settings.fields.display.language.label": "Keel",
+        "settings.fields.display.language.help": "Salvestatav keelevalik on praegu eesti, inglise või vene.",
+        "settings.fields.display.theme.label": "Värviteema",
+        "settings.fields.display.theme.help": "Süsteemne teema järgib seadme heledat või tumedat režiimi.",
+        "settings.fields.display.density.label": "Paigutuse tihedus",
+        "settings.fields.display.density.help": "Vali kompaktsem või avaram eelistatud paigutus.",
+        "settings.fields.display.reducedMotion.label": "Vähendatud animatsioon",
+        "settings.fields.display.reducedMotion.help": "Süsteemne valik järgib seadme ligipääsetavuse eelistust.",
+        "settings.fields.display.narrationVoice.label": "Ettelugemise hääl",
+        "settings.fields.display.narrationVoice.help": "Soovitud brauserihääl; selle olemasolu kontrollib brauser.",
+        "settings.fields.readingHistoryEnabled.label": "Isiklik lugemisajalugu",
+        "settings.fields.readingHistoryEnabled.help": "Lubab isiklikku lugemisajalugu; analüütika nõusolek on eraldi.",
+        "settings.fields.analytics.enabled.label": "Koondanalüütika nõusolek",
+        "settings.fields.analytics.enabled.help": "Vajab teadlikku nõusolekut; muudab omaniku ühiskasutatavat valikut.",
+        "settings.fields.forecast.notifyChanges.label": "Teavita prognoosi muutusest",
+        "settings.fields.forecast.notifyChanges.help": "Luba hinnaprognoosi oluliste muutuste teated.",
+        "settings.fields.forecast.minChangeCentsKwh.label": "Muutuse piir sentides",
+        "settings.fields.forecast.minChangeCentsKwh.help": "Teatamiseks peavad täidetud olema nii sendi- kui protsendipiir.",
+        "settings.fields.forecast.minChangePercent.label": "Muutuse piir protsentides",
+        "settings.fields.forecast.minChangePercent.help": "Suhteline muutus peab täitma selle piiri koos sendipiiriga.",
+        "settings.fields.notifications.emailEnabled.label": "Teated e-postiga",
+        "settings.fields.notifications.emailEnabled.help": "Luba teavituste e-post; edastus vajab seadistatud teenust.",
+        "settings.fields.notifications.electricityBelowCents.label": "Odava elektri piir",
+        "settings.fields.notifications.electricityBelowCents.help": "Odava hinna teavituspiir; tühi väärtus lülitab selle välja.",
+        "settings.fields.notifications.electricityAboveCents.label": "Kalli elektri piir",
+        "settings.fields.notifications.electricityAboveCents.help": "Kalli hinna teavituspiir; tühi väärtus lülitab selle välja.",
+        "settings.fields.notifications.breakingMinImportance.label": "Kiiruudise olulisus",
+        "settings.fields.notifications.breakingMinImportance.help": "Minimaalne sündmuse olulisus; tühi väärtus lülitab piiri välja.",
+        "settings.fields.notifications.quietHours.from.label": "Vaikse aja algus",
+        "settings.fields.notifications.quietHours.from.help": "Vaikse aja algus asukoha kohalikus ajas.",
+        "settings.fields.notifications.quietHours.to.label": "Vaikse aja lõpp",
+        "settings.fields.notifications.quietHours.to.help": "Vaikse aja lõpp võib olla järgmisel päeval.",
+        "settings.fields.notifications.digest.enabled.label": "Hommikukokkuvõte",
+        "settings.fields.notifications.digest.enabled.help": "Luba ajastatud kokkuvõte valitud kanalis.",
+        "settings.fields.notifications.digest.time.label": "Kokkuvõtte kellaaeg",
+        "settings.fields.notifications.digest.time.help": "Kokkuvõtte soovitud aeg asukoha kohalikus ajas.",
+        "settings.fields.notifications.digest.channel.label": "Kokkuvõtte kanal",
+        "settings.fields.notifications.digest.channel.help": "Väline kanal vajab teenuse saadavust ja eraldi luba.",
+        "settings.fields.markets.watchlist.label": "Väärtpaberite jälgimisnimekiri",
+        "settings.fields.markets.watchlist.help": "Vali väärtpaberid, mille hindu soovid jälgida.",
+        "settings.fields.markets.presets.label": "Turgude valmiskogud",
+        "settings.fields.markets.presets.help": "Vali eelkoostatud väärtpaberite rühmad.",
+        "settings.fields.markets.showCrypto.label": "Näita krüptovarasid",
+        "settings.fields.markets.showCrypto.help": "Näita krüptovarasid ainult siis, kui andmed on saadaval.",
+        "settings.fields.markets.showCommodities.label": "Näita tooraineid",
+        "settings.fields.markets.showCommodities.help": "Näita tooraineandmeid vastavalt allikate saadavusele.",
+        "settings.fields.markets.baseCurrency.label": "Baasvaluuta",
+        "settings.fields.markets.baseCurrency.help": "Eelistatud valuuta; noteering säilitab oma algse valuuta.",
+        "settings.fields.map.layers.label": "Kaardikihid",
+        "settings.fields.map.layers.help": "Vali kaardil vaikimisi nähtavad kihid.",
+        "settings.fields.map.regionsOfInterest.label": "Huvipiirkonnad",
+        "settings.fields.map.regionsOfInterest.help": "Vali piirkonnad, mille sündmusi soovid jälgida.",
+        "settings.fields.map.defaultView.bbox.label": "Kaardi piirid",
+        "settings.fields.map.defaultView.bbox.help": "Järjekord: lääs, lõuna, ida, põhi; koordinaadid kraadides.",
+        "settings.fields.map.defaultView.zoom.label": "Kaardi suum",
+        "settings.fields.map.defaultView.zoom.help": "Suurem väärtus näitab väiksemat piirkonda lähemalt.",
+        "settings.fields.transport.favouriteStops.label": "Lemmikpeatused",
+        "settings.fields.transport.favouriteStops.help": "Lisa peatused, mille väljumisi soovid kiirelt näha.",
+        "settings.fields.location.homeAddress.label": "Salvestatud koduaadress",
+        "settings.fields.location.homeAddress.help": "Aadress salvestatakse ainult sinu nõusolekul. Peatuste leidmiseks ei pea aadressi säilitama.",
+        "settings.fields.location.addressStorageConsent.label": "Luba aadressi salvestamine",
+        "settings.fields.location.addressStorageConsent.help": "Nõusoleku eemaldamine kustutab salvestatud aadressi; lemmikpeatused jäävad alles.",
+        "settings.fields.location.cityId.label": "Linn",
+        "settings.fields.location.cityId.help": "Ilma ja kohaliku info vaikimisi linn.",
+        "settings.fields.location.lat.label": "Laiuskraad",
+        "settings.fields.location.lat.help": "Käsitsi valitud asukoha laiuskraad.",
+        "settings.fields.location.lon.label": "Pikkuskraad",
+        "settings.fields.location.lon.help": "Käsitsi valitud asukoha pikkuskraad.",
+        "settings.fields.location.timezone.label": "Ajavöönd",
+        "settings.fields.location.timezone.help": "Määrab päeva alguse ja vaiksete tundide kohaliku aja.",
+        "settings.fields.location.useGeolocation.label": "Kasuta seadme asukohta",
+        "settings.fields.location.useGeolocation.help": "Brauser küsib asukohale juurdepääsuks eraldi luba.",
+        "settings.fields.features.enabled.label": "Nähtavad paneelid",
+        "settings.fields.features.enabled.help": "Vali töölaual nähtavad paneelid ja nende järjekord.",
+        "settings.fields.features.hidden.label": "Peidetud paneelid",
+        "settings.fields.features.hidden.help": "Paneel ei saa olla korraga nähtav ja peidetud.",
+        "settings.fields.news.regionBalance.label": "Eesti ja maailma tasakaal",
+        "settings.fields.news.regionBalance.help": "0 valib Eesti allikad, 100 maailma allikad.",
+        "settings.fields.news.categories.label": "Uudiste teemad",
+        "settings.fields.news.categories.help": "Tühi valik jätab kõik teemad lubatuks.",
+        "settings.fields.news.sources.label": "Uudiste allikad",
+        "settings.fields.news.sources.help": "Vali väljaanded, mille uudiseid soovid lugeda.",
+        "settings.fields.news.languages.label": "Allikate keeled",
+        "settings.fields.news.languages.help": "Filtreerib allika algkeelt, mitte tõlke keelt.",
+        "settings.fields.news.mutedKeywords.label": "Peidetud märksõnad",
+        "settings.fields.news.mutedKeywords.help": "Vähenda nende märksõnadega lugude nähtavust.",
+        "settings.fields.news.mutedSources.label": "Peidetud allikad",
+        "settings.fields.news.mutedSources.help": "Jäta valitud väljaannete lood isiklikust voost välja.",
+        "settings.fields.news.mutedCategories.label": "Peidetud teemad",
+        "settings.fields.news.mutedCategories.help": "Jäta valitud teemad isiklikust voost välja.",
+        "settings.fields.energy.operator.label": "Võrguettevõtja",
+        "settings.fields.energy.operator.help": "Vali oma arvel märgitud võrguettevõtja.",
+        "settings.fields.energy.package.label": "Võrgupakett",
+        "settings.fields.energy.package.help": "Pakett peab kuuluma valitud võrguettevõtjale.",
+        "settings.fields.energy.fuseAmps.label": "Peakaitsme suurus",
+        "settings.fields.energy.fuseAmps.help": "Arvel olev peakaitse määrab paketi kuutasu.",
+        "settings.fields.energy.phaseCount.label": "Faaside arv",
+        "settings.fields.energy.phaseCount.help": "Vali liitumise ühe- või kolmefaasiline ühendus.",
+        "settings.fields.energy.contract.label": "Elektrileping",
+        "settings.fields.energy.contract.help": "Börsileping kasutab turuhinda; fikseeritud leping sinu hinda.",
+        "settings.fields.energy.sellerMarginCentsKwh.label": "Müüja marginaal",
+        "settings.fields.energy.sellerMarginCentsKwh.help": "Müüja juurdehindlus sentides kWh kohta ilma käibemaksuta.",
+        "settings.fields.energy.fixedPriceCentsKwh.label": "Fikseeritud energiahind",
+        "settings.fields.energy.fixedPriceCentsKwh.help": "Vajalik fikseeritud lepingule; hind on ilma käibemaksuta.",
+        "settings.fields.energy.monthlyConsumptionKwh.label": "Kuu tarbimine",
+        "settings.fields.energy.monthlyConsumptionKwh.help": "Kasuta hinnangu jaoks oma eeldatavat kuu tarbimist.",
+        "settings.fields.energy.showVat.label": "Näita käibemaksu",
+        "settings.fields.energy.showVat.help": "Lõpphinnad sisaldavad alati käibemaksu.",
+        "settings.fields.energy.paysForElectricity.label": "Elektrikulud on minu kanda",
+        "settings.fields.energy.paysForElectricity.help": "Kohanda elektrikulude valikute nähtavust.",
+        "activity.titles.automation.finished": "Automaatika käivitus lõppes",
+        "activity.titles.notification.created": "Uus teavitus",
+        "activity.titles.parcel.saved": "Paki järjehoidja salvestatud",
+        "activity.titles.invitation.accepted": "Kutse vastu võetud",
+        "activity.titles.device.action": "Seadme käsk registreeritud",
+        "activity.titles.home.finished": "Koduseadme käsk lõppes",
+        "activity.titles.calendar.created": "Kalendrisündmuse loomine salvestatud",
+        "activity.coverage.payments.message": "Maksete ajalugu pole saadaval.",
+        "activity.coverage.parcelMovements.message": "Pakkide automaatset liikumisajalugu pole saadaval.",
+        "activity.coverage.deviceUpdates.message": "Kinnitatud paigaldusajalugu pole saadaval.",
+        "search.pages.dashboard.title": "Avaleht",
+        "search.pages.news.title": "Uudised",
+        "search.pages.electricity.title": "Elekter",
+        "search.pages.markets.title": "Turud",
+        "search.pages.map.title": "Kaart",
+        "search.pages.baltic.title": "Läänemeri",
+        "search.pages.transport.title": "Liikumine",
+        "search.pages.signals.title": "Signaalid",
+        "search.pages.home.title": "Kodu",
+        "search.pages.automations.title": "Automaatika",
+        "search.pages.notifications.title": "Teavitused",
+        "search.pages.saved.title": "Salvestatud lood",
+        "search.pages.settings.title": "Seaded",
+        "search.pages.devices.title": "Seadmed",
+        "search.pages.activity.title": "Tegevused",
+        "search.pages.releases.title": "Mis on uut",
+        "search.commands.night-on.title": "Lülita öörežiimi ajakava sisse",
+        "search.commands.night-on.help": "Muuda valitud ekraani öörežiimi ajakava. Säilita kellaajad ja heledus; see valik ei sunni ekraani kohe öörežiimi.",
+        "search.commands.night-off.title": "Lülita öörežiimi ajakava välja",
+        "search.commands.night-off.help": "Muuda valitud ekraani öörežiimi ajakava. Säilita kellaajad ja heledus; see valik ei sunni ekraani kohe öörežiimi."
+      },
       "updatedAt": "2026-12-04T05:30:00.000Z",
       "stale": false
     },
@@ -3927,7 +4723,6 @@
       "name": "example",
       "name_et": "example",
       "name_en": "example",
-      "name_ru": "example",
       "language": "et",
       "profile": {
         "capital": null,
@@ -3969,7 +4764,6 @@
         "code": null,
         "description_et": null,
         "description_en": null,
-        "description_ru": null,
         "description": null,
         "observedAt": null,
         "source": "example",
@@ -5453,11 +6247,6 @@
           "meaning": "Currency reference is unavailable.",
           "recovery": "correct"
         },
-        "GUEST_SESSION_INVALID": {
-          "httpStatuses": [400],
-          "meaning": "Guest session expired or was already merged.",
-          "recovery": "correct"
-        },
         "HISTORY_UNAVAILABLE": {
           "httpStatuses": [422],
           "meaning": "Investment inputs must be positive observations.",
@@ -6108,11 +6897,6 @@
           "meaning": "Article not found.",
           "recovery": "refresh"
         },
-        "UNAUTHORIZED": {
-          "httpStatuses": [401],
-          "meaning": "Please sign in.",
-          "recovery": "authenticate"
-        },
         "UNKNOWN_FEATURE_FLAG": {
           "httpStatuses": [400],
           "meaning": "Unknown feature flag.",
@@ -6169,11 +6953,7 @@
           "id": "account.preferences",
           "name": {
             "et": "Isiklikud seaded",
-            "en": "Personal settings",
-            "ru": "Личные настройки",
-            "lv": "Personiskie iestatījumi",
-            "lt": "Asmeninės nuostatos",
-            "fi": "Omat asetukset"
+            "en": "Personal settings"
           },
           "localized": {
             "name": "Isiklikud seaded",
@@ -6185,11 +6965,7 @@
               "code": "SIGN_IN_REQUIRED",
               "message": {
                 "et": "Logi selle funktsiooni kasutamiseks sisse.",
-                "en": "Sign in to use this feature.",
-                "ru": "Войдите, чтобы использовать эту функцию.",
-                "lv": "Piesakieties, lai izmantotu šo funkciju.",
-                "lt": "Prisijunkite, kad naudotumėte šią funkciją.",
-                "fi": "Kirjaudu sisään käyttääksesi tätä toimintoa."
+                "en": "Sign in to use this feature."
               },
               "missing": []
             }
@@ -6210,11 +6986,7 @@
           "id": "account.saved",
           "name": {
             "et": "Loe hiljem",
-            "en": "Read later",
-            "ru": "Прочитать позже",
-            "lv": "Lasīt vēlāk",
-            "lt": "Skaityti vėliau",
-            "fi": "Lue myöhemmin"
+            "en": "Read later"
           },
           "localized": {
             "name": "Loe hiljem",
@@ -6226,11 +6998,7 @@
               "code": "SIGN_IN_REQUIRED",
               "message": {
                 "et": "Logi selle funktsiooni kasutamiseks sisse.",
-                "en": "Sign in to use this feature.",
-                "ru": "Войдите, чтобы использовать эту функцию.",
-                "lv": "Piesakieties, lai izmantotu šo funkciju.",
-                "lt": "Prisijunkite, kad naudotumėte šią funkciją.",
-                "fi": "Kirjaudu sisään käyttääksesi tätä toimintoa."
+                "en": "Sign in to use this feature."
               },
               "missing": []
             }
@@ -6251,11 +7019,7 @@
           "id": "admin.console",
           "name": {
             "et": "Haldus",
-            "en": "Administration",
-            "ru": "Администрирование",
-            "lv": "Administrēšana",
-            "lt": "Administravimas",
-            "fi": "Ylläpito"
+            "en": "Administration"
           },
           "localized": {
             "name": "Haldus",
@@ -6267,11 +7031,7 @@
               "code": "ADMIN_REQUIRED",
               "message": {
                 "et": "Vajalik on administraatori õigus.",
-                "en": "Administrator access is required.",
-                "ru": "Требуются права администратора.",
-                "lv": "Nepieciešamas administratora tiesības.",
-                "lt": "Reikalingos administratoriaus teisės.",
-                "fi": "Tarvitaan ylläpitäjän oikeudet."
+                "en": "Administrator access is required."
               },
               "missing": []
             }
@@ -6292,11 +7052,7 @@
           "id": "billing.subscription",
           "name": {
             "et": "Tellimus",
-            "en": "Subscription",
-            "ru": "Подписка",
-            "lv": "Abonements",
-            "lt": "Prenumerata",
-            "fi": "Tilaus"
+            "en": "Subscription"
           },
           "localized": {
             "name": "Tellimus",
@@ -6308,11 +7064,7 @@
               "code": "NOT_IMPLEMENTED",
               "message": {
                 "et": "Selle funktsiooni serveritugi pole veel valmis.",
-                "en": "Backend support for this feature is not implemented yet.",
-                "ru": "Серверная поддержка этой функции ещё не реализована.",
-                "lv": "Šīs funkcijas servera atbalsts vēl nav izstrādāts.",
-                "lt": "Šios funkcijos serverio palaikymas dar neįgyvendintas.",
-                "fi": "Tämän toiminnon palvelintukea ei ole vielä toteutettu."
+                "en": "Backend support for this feature is not implemented yet."
               },
               "missing": []
             },
@@ -6320,11 +7072,7 @@
               "code": "SIGN_IN_REQUIRED",
               "message": {
                 "et": "Logi selle funktsiooni kasutamiseks sisse.",
-                "en": "Sign in to use this feature.",
-                "ru": "Войдите, чтобы использовать эту функцию.",
-                "lv": "Piesakieties, lai izmantotu šo funkciju.",
-                "lt": "Prisijunkite, kad naudotumėte šią funkciją.",
-                "fi": "Kirjaudu sisään käyttääksesi tätä toimintoa."
+                "en": "Sign in to use this feature."
               },
               "missing": []
             }
@@ -6345,11 +7093,7 @@
           "id": "calendar.personal",
           "name": {
             "et": "Isiklik kalender",
-            "en": "Personal calendar",
-            "ru": "Личный календарь",
-            "lv": "Personiskais kalendārs",
-            "lt": "Asmeninis kalendorius",
-            "fi": "Oma kalenteri"
+            "en": "Personal calendar"
           },
           "localized": {
             "name": "Isiklik kalender",
@@ -6361,11 +7105,7 @@
               "code": "SIGN_IN_REQUIRED",
               "message": {
                 "et": "Logi selle funktsiooni kasutamiseks sisse.",
-                "en": "Sign in to use this feature.",
-                "ru": "Войдите, чтобы использовать эту функцию.",
-                "lv": "Piesakieties, lai izmantotu šo funkciju.",
-                "lt": "Prisijunkite, kad naudotumėte šią funkciją.",
-                "fi": "Kirjaudu sisään käyttääksesi tätä toimintoa."
+                "en": "Sign in to use this feature."
               },
               "missing": []
             }
@@ -6386,11 +7126,7 @@
           "id": "data.analytics",
           "name": {
             "et": "Koondkasutuse loendus",
-            "en": "Aggregate usage counters",
-            "ru": "Сводные счётчики использования",
-            "lv": "Apkopoti lietojuma skaitītāji",
-            "lt": "Suvestiniai naudojimo skaitikliai",
-            "fi": "Koostetut käyttölaskurit"
+            "en": "Aggregate usage counters"
           },
           "localized": {
             "name": "Koondkasutuse loendus",
@@ -6421,11 +7157,7 @@
           "id": "data.classifier-learning",
           "name": {
             "et": "Uudiste liigitusreeglite õppimine",
-            "en": "News classifier learning",
-            "ru": "Обучение классификаторов новостей",
-            "lv": "Ziņu klasifikatora apmācība",
-            "lt": "Naujienų klasifikatoriaus mokymas",
-            "fi": "Uutisluokittelijan opetus"
+            "en": "News classifier learning"
           },
           "localized": {
             "name": "Uudiste liigitusreeglite õppimine",
@@ -6437,11 +7169,7 @@
               "code": "ADMIN_REQUIRED",
               "message": {
                 "et": "Vajalik on administraatori õigus.",
-                "en": "Administrator access is required.",
-                "ru": "Требуются права администратора.",
-                "lv": "Nepieciešamas administratora tiesības.",
-                "lt": "Reikalingos administratoriaus teisės.",
-                "fi": "Tarvitaan ylläpitäjän oikeudet."
+                "en": "Administrator access is required."
               },
               "missing": []
             }
@@ -6469,11 +7197,7 @@
           "id": "data.countries",
           "name": {
             "et": "Riikide andmed",
-            "en": "Country data",
-            "ru": "Данные стран",
-            "lv": "Valstu dati",
-            "lt": "Šalių duomenys",
-            "fi": "Maiden tiedot"
+            "en": "Country data"
           },
           "localized": {
             "name": "Riikide andmed",
@@ -6504,11 +7228,7 @@
           "id": "data.coverage",
           "name": {
             "et": "Uudise kajastus",
-            "en": "Story coverage",
-            "ru": "Освещение события",
-            "lv": "Ziņas atspoguļojums",
-            "lt": "Naujienos nušvietimas",
-            "fi": "Uutisen kattavuus"
+            "en": "Story coverage"
           },
           "localized": {
             "name": "Uudise kajastus",
@@ -6539,11 +7259,7 @@
           "id": "data.currency",
           "name": {
             "et": "Valuutakursid",
-            "en": "Currency rates",
-            "ru": "Курсы валют",
-            "lv": "Valūtu kursi",
-            "lt": "Valiutų kursai",
-            "fi": "Valuuttakurssit"
+            "en": "Currency rates"
           },
           "localized": {
             "name": "Valuutakursid",
@@ -6574,11 +7290,7 @@
           "id": "data.electricity",
           "name": {
             "et": "Elektrihinnad",
-            "en": "Electricity prices",
-            "ru": "Цены на электроэнергию",
-            "lv": "Elektroenerģijas cenas",
-            "lt": "Elektros kainos",
-            "fi": "Sähkön hinnat"
+            "en": "Electricity prices"
           },
           "localized": {
             "name": "Elektrihinnad",
@@ -6609,11 +7321,7 @@
           "id": "data.experiments",
           "name": {
             "et": "Nõusolekuga katsed",
-            "en": "Consented experiments",
-            "ru": "Эксперименты с согласия",
-            "lv": "Eksperimenti ar piekrišanu",
-            "lt": "Eksperimentai su sutikimu",
-            "fi": "Suostumukseen perustuvat kokeet"
+            "en": "Consented experiments"
           },
           "localized": {
             "name": "Nõusolekuga katsed",
@@ -6644,11 +7352,7 @@
           "id": "data.markets",
           "name": {
             "et": "Turud",
-            "en": "Markets",
-            "ru": "Рынки",
-            "lv": "Tirgi",
-            "lt": "Rinkos",
-            "fi": "Markkinat"
+            "en": "Markets"
           },
           "localized": {
             "name": "Turud",
@@ -6679,11 +7383,7 @@
           "id": "data.narration",
           "name": {
             "et": "Uudiste ettelugemine",
-            "en": "News narration",
-            "ru": "Озвучивание новостей",
-            "lv": "Ziņu lasīšana balsī",
-            "lt": "Naujienų įgarsinimas",
-            "fi": "Uutisten ääneenluku"
+            "en": "News narration"
           },
           "localized": {
             "name": "Uudiste ettelugemine",
@@ -6714,11 +7414,7 @@
           "id": "data.news",
           "name": {
             "et": "Uudised",
-            "en": "News",
-            "ru": "Новости",
-            "lv": "Ziņas",
-            "lt": "Naujienos",
-            "fi": "Uutiset"
+            "en": "News"
           },
           "localized": {
             "name": "Uudised",
@@ -6749,11 +7445,7 @@
           "id": "data.signals",
           "name": {
             "et": "Signaalid",
-            "en": "Signals",
-            "ru": "Сигналы",
-            "lv": "Signāli",
-            "lt": "Signalai",
-            "fi": "Signaalit"
+            "en": "Signals"
           },
           "localized": {
             "name": "Signaalid",
@@ -6784,11 +7476,7 @@
           "id": "data.summaries",
           "name": {
             "et": "Mitme allika lausevalik",
-            "en": "Multi-source sentence selection",
-            "ru": "Подборка предложений из нескольких источников",
-            "lv": "Teikumu atlase no vairākiem avotiem",
-            "lt": "Sakinių atranka iš kelių šaltinių",
-            "fi": "Lauseiden valinta useista lähteistä"
+            "en": "Multi-source sentence selection"
           },
           "localized": {
             "name": "Mitme allika lausevalik",
@@ -6819,11 +7507,7 @@
           "id": "data.translations",
           "name": {
             "et": "Uudiste masintõlge",
-            "en": "News machine translation",
-            "ru": "Машинный перевод новостей",
-            "lv": "Ziņu mašīntulkošana",
-            "lt": "Naujienų mašininis vertimas",
-            "fi": "Uutisten konekäännös"
+            "en": "News machine translation"
           },
           "localized": {
             "name": "Uudiste masintõlge",
@@ -6854,11 +7538,7 @@
           "id": "data.transport",
           "name": {
             "et": "Transport",
-            "en": "Transport",
-            "ru": "Транспорт",
-            "lv": "Transports",
-            "lt": "Transportas",
-            "fi": "Liikenne"
+            "en": "Transport"
           },
           "localized": {
             "name": "Transport",
@@ -6889,11 +7569,7 @@
           "id": "data.weather",
           "name": {
             "et": "Ilm",
-            "en": "Weather",
-            "ru": "Погода",
-            "lv": "Laikapstākļi",
-            "lt": "Orai",
-            "fi": "Sää"
+            "en": "Weather"
           },
           "localized": {
             "name": "Ilm",
@@ -6924,11 +7600,7 @@
           "id": "device.broadcasts",
           "name": {
             "et": "Teated ekraanile",
-            "en": "Display broadcasts",
-            "ru": "Объявления на экране",
-            "lv": "Paziņojumi ekrānos",
-            "lt": "Pranešimai ekranuose",
-            "fi": "Näyttötiedotteet"
+            "en": "Display broadcasts"
           },
           "localized": {
             "name": "Teated ekraanile",
@@ -6959,11 +7631,7 @@
           "id": "device.diagnostics",
           "name": {
             "et": "Seadme diagnostika",
-            "en": "Device diagnostics",
-            "ru": "Диагностика устройства",
-            "lv": "Ierīces diagnostika",
-            "lt": "Įrenginio diagnostika",
-            "fi": "Laitteen diagnostiikka"
+            "en": "Device diagnostics"
           },
           "localized": {
             "name": "Seadme diagnostika",
@@ -6994,11 +7662,7 @@
           "id": "device.release-notes",
           "name": {
             "et": "Muudatusteated seadmes",
-            "en": "Device release notes",
-            "ru": "Заметки об обновлениях на устройстве",
-            "lv": "Ierīces laidiena piezīmes",
-            "lt": "Įrenginio laidos pastabos",
-            "fi": "Laitteen julkaisutiedot"
+            "en": "Device release notes"
           },
           "localized": {
             "name": "Muudatusteated seadmes",
@@ -7029,11 +7693,7 @@
           "id": "devices.pair",
           "name": {
             "et": "Ekraani sidumine",
-            "en": "Pair a display",
-            "ru": "Подключение экрана",
-            "lv": "Ekrāna savienošana",
-            "lt": "Ekrano susiejimas",
-            "fi": "Näytön yhdistäminen"
+            "en": "Pair a display"
           },
           "localized": {
             "name": "Ekraani sidumine",
@@ -7045,11 +7705,7 @@
               "code": "SIGN_IN_REQUIRED",
               "message": {
                 "et": "Logi selle funktsiooni kasutamiseks sisse.",
-                "en": "Sign in to use this feature.",
-                "ru": "Войдите, чтобы использовать эту функцию.",
-                "lv": "Piesakieties, lai izmantotu šo funkciju.",
-                "lt": "Prisijunkite, kad naudotumėte šią funkciją.",
-                "fi": "Kirjaudu sisään käyttääksesi tätä toimintoa."
+                "en": "Sign in to use this feature."
               },
               "missing": []
             }
@@ -7070,11 +7726,7 @@
           "id": "diagnostics.client-errors",
           "name": {
             "et": "Veateadete saatmine",
-            "en": "Client error reporting",
-            "ru": "Сообщения об ошибках клиента",
-            "lv": "Klienta kļūdu ziņošana",
-            "lt": "Kliento klaidų pranešimai",
-            "fi": "Asiakasvirheiden raportointi"
+            "en": "Client error reporting"
           },
           "available": true,
           "reasons": [],
@@ -7098,11 +7750,7 @@
           "id": "hardware.backlight",
           "name": {
             "et": "Ekraani taustvalgus",
-            "en": "Display backlight",
-            "ru": "Подсветка экрана",
-            "lv": "Ekrāna fona apgaismojums",
-            "lt": "Ekrano apšvietimas",
-            "fi": "Näytön taustavalo"
+            "en": "Display backlight"
           },
           "localized": {
             "name": "Ekraani taustvalgus",
@@ -7114,11 +7762,7 @@
               "code": "DEVICE_REQUIRED",
               "message": {
                 "et": "Vali oma ekraan või kasuta seadme ühendust.",
-                "en": "Select your display or use a device connection.",
-                "ru": "Выберите свой экран или подключитесь с устройства.",
-                "lv": "Izvēlieties savu ekrānu vai izmantojiet ierīces savienojumu.",
-                "lt": "Pasirinkite savo ekraną arba naudokite įrenginio ryšį.",
-                "fi": "Valitse oma näyttö tai käytä laitteen yhteyttä."
+                "en": "Select your display or use a device connection."
               },
               "missing": []
             },
@@ -7126,11 +7770,7 @@
               "code": "HARDWARE_UNKNOWN",
               "message": {
                 "et": "Seade pole selle riistvara tuge teatanud.",
-                "en": "The device has not reported support for this hardware.",
-                "ru": "Устройство не сообщило о поддержке этого оборудования.",
-                "lv": "Ierīce nav ziņojusi par šīs aparatūras atbalstu.",
-                "lt": "Įrenginys nepranešė apie šios aparatinės įrangos palaikymą.",
-                "fi": "Laite ei ole ilmoittanut tämän laitteiston tuesta."
+                "en": "The device has not reported support for this hardware."
               },
               "missing": ["backlight"]
             }
@@ -7151,11 +7791,7 @@
           "id": "hardware.touch",
           "name": {
             "et": "Puuteekraan",
-            "en": "Touchscreen",
-            "ru": "Сенсорный экран",
-            "lv": "Skārienekrāns",
-            "lt": "Jutiklinis ekranas",
-            "fi": "Kosketusnäyttö"
+            "en": "Touchscreen"
           },
           "localized": {
             "name": "Puuteekraan",
@@ -7167,11 +7803,7 @@
               "code": "DEVICE_REQUIRED",
               "message": {
                 "et": "Vali oma ekraan või kasuta seadme ühendust.",
-                "en": "Select your display or use a device connection.",
-                "ru": "Выберите свой экран или подключитесь с устройства.",
-                "lv": "Izvēlieties savu ekrānu vai izmantojiet ierīces savienojumu.",
-                "lt": "Pasirinkite savo ekraną arba naudokite įrenginio ryšį.",
-                "fi": "Valitse oma näyttö tai käytä laitteen yhteyttä."
+                "en": "Select your display or use a device connection."
               },
               "missing": []
             },
@@ -7179,11 +7811,7 @@
               "code": "HARDWARE_UNKNOWN",
               "message": {
                 "et": "Seade pole selle riistvara tuge teatanud.",
-                "en": "The device has not reported support for this hardware.",
-                "ru": "Устройство не сообщило о поддержке этого оборудования.",
-                "lv": "Ierīce nav ziņojusi par šīs aparatūras atbalstu.",
-                "lt": "Įrenginys nepranešė apie šios aparatinės įrangos palaikymą.",
-                "fi": "Laite ei ole ilmoittanut tämän laitteiston tuesta."
+                "en": "The device has not reported support for this hardware."
               },
               "missing": ["touch"]
             }
@@ -7204,11 +7832,7 @@
           "id": "home.automations",
           "name": {
             "et": "Kodu automaatika",
-            "en": "Home automations",
-            "ru": "Домашняя автоматизация",
-            "lv": "Mājas automatizācija",
-            "lt": "Namų automatizavimas",
-            "fi": "Kotiautomaatio"
+            "en": "Home automations"
           },
           "localized": {
             "name": "Kodu automaatika",
@@ -7220,11 +7844,7 @@
               "code": "SIGN_IN_REQUIRED",
               "message": {
                 "et": "Logi selle funktsiooni kasutamiseks sisse.",
-                "en": "Sign in to use this feature.",
-                "ru": "Войдите, чтобы использовать эту функцию.",
-                "lv": "Piesakieties, lai izmantotu šo funkciju.",
-                "lt": "Prisijunkite, kad naudotumėte šią funkciją.",
-                "fi": "Kirjaudu sisään käyttääksesi tätä toimintoa."
+                "en": "Sign in to use this feature."
               },
               "missing": []
             },
@@ -7232,11 +7852,7 @@
               "code": "CONNECTION_REQUIRED",
               "message": {
                 "et": "Ühenda automaatikaks valmis nutikodu.",
-                "en": "Connect a smart home that is ready for automations.",
-                "ru": "Подключите умный дом, готовый к автоматизации.",
-                "lv": "Pievienojiet viedo māju, kas ir gatava automatizācijai.",
-                "lt": "Prijunkite automatizavimui paruoštus išmaniuosius namus.",
-                "fi": "Yhdistä automaatioon valmis älykoti."
+                "en": "Connect a smart home that is ready for automations."
               },
               "missing": []
             }
@@ -7257,11 +7873,7 @@
           "id": "household",
           "name": {
             "et": "Leibkond",
-            "en": "Household",
-            "ru": "Домохозяйство",
-            "lv": "Mājsaimniecība",
-            "lt": "Namų ūkis",
-            "fi": "Kotitalous"
+            "en": "Household"
           },
           "localized": {
             "name": "Leibkond",
@@ -7273,11 +7885,7 @@
               "code": "SIGN_IN_REQUIRED",
               "message": {
                 "et": "Logi selle funktsiooni kasutamiseks sisse.",
-                "en": "Sign in to use this feature.",
-                "ru": "Войдите, чтобы использовать эту функцию.",
-                "lv": "Piesakieties, lai izmantotu šo funkciju.",
-                "lt": "Prisijunkite, kad naudotumėte šią funkciją.",
-                "fi": "Kirjaudu sisään käyttääksesi tätä toimintoa."
+                "en": "Sign in to use this feature."
               },
               "missing": []
             }
@@ -7298,11 +7906,7 @@
           "id": "images.display",
           "name": {
             "et": "Piltide jagamine ekraaniga",
-            "en": "Display image sharing",
-            "ru": "Общий доступ к изображениям для экрана",
-            "lv": "Attēlu koplietošana ekrānam",
-            "lt": "Vaizdų bendrinimas ekranui",
-            "fi": "Kuvien jakaminen näytölle"
+            "en": "Display image sharing"
           },
           "available": false,
           "reasons": [
@@ -7310,11 +7914,7 @@
               "code": "DEVICE_REQUIRED",
               "message": {
                 "et": "Vali oma ekraan või kasuta seadme ühendust.",
-                "en": "Select your display or use a device connection.",
-                "ru": "Выберите свой экран или подключитесь с устройства.",
-                "lv": "Izvēlieties savu ekrānu vai izmantojiet ierīces savienojumu.",
-                "lt": "Pasirinkite savo ekraną arba naudokite įrenginio ryšį.",
-                "fi": "Valitse oma näyttö tai käytä laitteen yhteyttä."
+                "en": "Select your display or use a device connection."
               },
               "missing": []
             },
@@ -7322,11 +7922,7 @@
               "code": "PAIRING_REQUIRED",
               "message": {
                 "et": "Seo ekraan esmalt oma kontoga.",
-                "en": "Pair the display with your account first.",
-                "ru": "Сначала привяжите экран к учётной записи.",
-                "lv": "Vispirms savienojiet ekrānu ar savu kontu.",
-                "lt": "Pirmiausia susiekite ekraną su savo paskyra.",
-                "fi": "Yhdistä näyttö ensin tiliisi."
+                "en": "Pair the display with your account first."
               },
               "missing": []
             }
@@ -7351,11 +7947,7 @@
           "id": "images.storage",
           "name": {
             "et": "Piltide talletamine",
-            "en": "Image storage",
-            "ru": "Хранение изображений",
-            "lv": "Attēlu glabāšana",
-            "lt": "Vaizdų saugojimas",
-            "fi": "Kuvien tallennus"
+            "en": "Image storage"
           },
           "available": false,
           "reasons": [
@@ -7363,11 +7955,7 @@
               "code": "SIGN_IN_REQUIRED",
               "message": {
                 "et": "Logi selle funktsiooni kasutamiseks sisse.",
-                "en": "Sign in to use this feature.",
-                "ru": "Войдите, чтобы использовать эту функцию.",
-                "lv": "Piesakieties, lai izmantotu šo funkciju.",
-                "lt": "Prisijunkite, kad naudotumėte šią funkciją.",
-                "fi": "Kirjaudu sisään käyttääksesi tätä toimintoa."
+                "en": "Sign in to use this feature."
               },
               "missing": []
             }
@@ -7392,11 +7980,7 @@
           "id": "integration.ais",
           "name": {
             "et": "Laevaliiklus",
-            "en": "Ship traffic",
-            "ru": "Движение судов",
-            "lv": "Kuģu satiksme",
-            "lt": "Laivų eismas",
-            "fi": "Laivaliikenne"
+            "en": "Ship traffic"
           },
           "localized": {
             "name": "Laevaliiklus",
@@ -7427,11 +8011,7 @@
           "id": "integration.alpha-vantage",
           "name": {
             "et": "Alpha Vantage",
-            "en": "Alpha Vantage",
-            "ru": "Alpha Vantage",
-            "lv": "Alpha Vantage",
-            "lt": "Alpha Vantage",
-            "fi": "Alpha Vantage"
+            "en": "Alpha Vantage"
           },
           "localized": {
             "name": "Alpha Vantage",
@@ -7462,11 +8042,7 @@
           "id": "integration.argos-translation",
           "name": {
             "et": "Kohalik Argose tõlge",
-            "en": "Local Argos translation",
-            "ru": "Локальный перевод Argos",
-            "lv": "Vietējā Argos tulkošana",
-            "lt": "Vietinis Argos vertimas",
-            "fi": "Paikallinen Argos-käännös"
+            "en": "Local Argos translation"
           },
           "localized": {
             "name": "Kohalik Argose tõlge",
@@ -7497,11 +8073,7 @@
           "id": "integration.email",
           "name": {
             "et": "E-post",
-            "en": "Email",
-            "ru": "Электронная почта",
-            "lv": "E-pasts",
-            "lt": "El. paštas",
-            "fi": "Sähköposti"
+            "en": "Email"
           },
           "localized": {
             "name": "E-post",
@@ -7532,11 +8104,7 @@
           "id": "integration.entsoe",
           "name": {
             "et": "ENTSO-E",
-            "en": "ENTSO-E",
-            "ru": "ENTSO-E",
-            "lv": "ENTSO-E",
-            "lt": "ENTSO-E",
-            "fi": "ENTSO-E"
+            "en": "ENTSO-E"
           },
           "localized": {
             "name": "ENTSO-E",
@@ -7567,11 +8135,7 @@
           "id": "integration.fingrid",
           "name": {
             "et": "Fingrid",
-            "en": "Fingrid",
-            "ru": "Fingrid",
-            "lv": "Fingrid",
-            "lt": "Fingrid",
-            "fi": "Fingrid"
+            "en": "Fingrid"
           },
           "localized": {
             "name": "Fingrid",
@@ -7602,11 +8166,7 @@
           "id": "integration.finnhub",
           "name": {
             "et": "Finnhub",
-            "en": "Finnhub",
-            "ru": "Finnhub",
-            "lv": "Finnhub",
-            "lt": "Finnhub",
-            "fi": "Finnhub"
+            "en": "Finnhub"
           },
           "localized": {
             "name": "Finnhub",
@@ -7637,11 +8197,7 @@
           "id": "integration.firms",
           "name": {
             "et": "NASA FIRMS",
-            "en": "NASA FIRMS",
-            "ru": "NASA FIRMS",
-            "lv": "NASA FIRMS",
-            "lt": "NASA FIRMS",
-            "fi": "NASA FIRMS"
+            "en": "NASA FIRMS"
           },
           "localized": {
             "name": "NASA FIRMS",
@@ -7672,11 +8228,7 @@
           "id": "integration.forecast",
           "name": {
             "et": "Elektrihinna prognoos",
-            "en": "Electricity forecast",
-            "ru": "Прогноз цены электроэнергии",
-            "lv": "Elektroenerģijas cenas prognoze",
-            "lt": "Elektros kainos prognozė",
-            "fi": "Sähkön hintaennuste"
+            "en": "Electricity forecast"
           },
           "localized": {
             "name": "Elektrihinna prognoos",
@@ -7707,11 +8259,7 @@
           "id": "integration.google-calendar",
           "name": {
             "et": "Google'i kalender",
-            "en": "Google Calendar",
-            "ru": "Google Календарь",
-            "lv": "Google Calendar",
-            "lt": "Google Calendar",
-            "fi": "Google Calendar"
+            "en": "Google Calendar"
           },
           "localized": {
             "name": "Google'i kalender",
@@ -7742,11 +8290,7 @@
           "id": "integration.ics",
           "name": {
             "et": "iCali kalender",
-            "en": "iCal calendar",
-            "ru": "Календарь iCal",
-            "lv": "iCal kalendārs",
-            "lt": "iCal kalendorius",
-            "fi": "iCal-kalenteri"
+            "en": "iCal calendar"
           },
           "localized": {
             "name": "iCali kalender",
@@ -7777,11 +8321,7 @@
           "id": "integration.official-feeds",
           "name": {
             "et": "Ametiasutuste uudistevood",
-            "en": "Official publisher feeds",
-            "ru": "Новостные ленты госучреждений",
-            "lv": "Oficiālo izdevēju plūsmas",
-            "lt": "Oficialių leidėjų srautai",
-            "fi": "Virallisten julkaisijoiden syötteet"
+            "en": "Official publisher feeds"
           },
           "localized": {
             "name": "Ametiasutuste uudistevood",
@@ -7812,11 +8352,7 @@
           "id": "integration.opensky",
           "name": {
             "et": "Lennuliiklus",
-            "en": "Flight traffic",
-            "ru": "Воздушное движение",
-            "lv": "Gaisa satiksme",
-            "lt": "Oro eismas",
-            "fi": "Lentoliikenne"
+            "en": "Flight traffic"
           },
           "localized": {
             "name": "Lennuliiklus",
@@ -7847,11 +8383,7 @@
           "id": "integration.outlook-calendar",
           "name": {
             "et": "Outlooki kalender",
-            "en": "Outlook Calendar",
-            "ru": "Календарь Outlook",
-            "lv": "Outlook Calendar",
-            "lt": "Outlook Calendar",
-            "fi": "Outlook Calendar"
+            "en": "Outlook Calendar"
           },
           "localized": {
             "name": "Outlooki kalender",
@@ -7882,11 +8414,7 @@
           "id": "integration.smart-home",
           "name": {
             "et": "Tark kodu",
-            "en": "Smart home",
-            "ru": "Умный дом",
-            "lv": "Viedā māja",
-            "lt": "Išmanieji namai",
-            "fi": "Älykoti"
+            "en": "Smart home"
           },
           "localized": {
             "name": "Tark kodu",
@@ -7917,11 +8445,7 @@
           "id": "integration.tartunlp-translation",
           "name": {
             "et": "TartuNLP tõlge",
-            "en": "TartuNLP translation",
-            "ru": "Перевод TartuNLP",
-            "lv": "TartuNLP tulkošana",
-            "lt": "TartuNLP vertimas",
-            "fi": "TartuNLP-käännös"
+            "en": "TartuNLP translation"
           },
           "localized": {
             "name": "TartuNLP tõlge",
@@ -7952,11 +8476,7 @@
           "id": "integration.tartunlp-tts",
           "name": {
             "et": "TartuNLP sünteeskõne",
-            "en": "TartuNLP synthetic speech",
-            "ru": "Синтез речи TartuNLP",
-            "lv": "TartuNLP runas sintēze",
-            "lt": "TartuNLP kalbos sintezavimas",
-            "fi": "TartuNLP-puhesynteesi"
+            "en": "TartuNLP synthetic speech"
           },
           "localized": {
             "name": "TartuNLP sünteeskõne",
@@ -7987,11 +8507,7 @@
           "id": "integration.twelve-data",
           "name": {
             "et": "Twelve Data",
-            "en": "Twelve Data",
-            "ru": "Twelve Data",
-            "lv": "Twelve Data",
-            "lt": "Twelve Data",
-            "fi": "Twelve Data"
+            "en": "Twelve Data"
           },
           "localized": {
             "name": "Twelve Data",
@@ -8022,11 +8538,7 @@
           "id": "integration.web-push",
           "name": {
             "et": "Tõuketeated",
-            "en": "Web Push",
-            "ru": "Push-уведомления",
-            "lv": "Web Push",
-            "lt": "Web Push",
-            "fi": "Web Push"
+            "en": "Web Push"
           },
           "localized": {
             "name": "Tõuketeated",
@@ -8057,11 +8569,7 @@
           "id": "layer.cables",
           "name": {
             "et": "Kaablid ja torud",
-            "en": "Cables and pipelines",
-            "ru": "Кабели и трубопроводы",
-            "lv": "Kabeļi un cauruļvadi",
-            "lt": "Kabeliai ir vamzdynai",
-            "fi": "Kaapelit ja putkilinjat"
+            "en": "Cables and pipelines"
           },
           "localized": {
             "name": "Kaablid ja torud",
@@ -8092,11 +8600,7 @@
           "id": "layer.conflict",
           "name": {
             "et": "Konfliktide kajastus",
-            "en": "Conflict coverage",
-            "ru": "Освещение конфликтов",
-            "lv": "Konfliktu atspoguļojums",
-            "lt": "Konfliktų nušvietimas",
-            "fi": "Konfliktien uutisointi"
+            "en": "Conflict coverage"
           },
           "localized": {
             "name": "Konfliktide kajastus",
@@ -8127,11 +8631,7 @@
           "id": "layer.disasters",
           "name": {
             "et": "Katastroofid",
-            "en": "Disasters",
-            "ru": "Катастрофы",
-            "lv": "Katastrofas",
-            "lt": "Nelaimės",
-            "fi": "Katastrofit"
+            "en": "Disasters"
           },
           "localized": {
             "name": "Katastroofid",
@@ -8162,11 +8662,7 @@
           "id": "layer.earthquakes",
           "name": {
             "et": "Maavärinad",
-            "en": "Earthquakes",
-            "ru": "Землетрясения",
-            "lv": "Zemestrīces",
-            "lt": "Žemės drebėjimai",
-            "fi": "Maanjäristykset"
+            "en": "Earthquakes"
           },
           "localized": {
             "name": "Maavärinad",
@@ -8197,11 +8693,7 @@
           "id": "layer.energy",
           "name": {
             "et": "Energiataristu",
-            "en": "Energy infrastructure",
-            "ru": "Энергетическая инфраструктура",
-            "lv": "Enerģētikas infrastruktūra",
-            "lt": "Energetikos infrastruktūra",
-            "fi": "Energiainfrastruktuuri"
+            "en": "Energy infrastructure"
           },
           "localized": {
             "name": "Energiataristu",
@@ -8232,11 +8724,7 @@
           "id": "layer.flights",
           "name": {
             "et": "Lennud",
-            "en": "Flights",
-            "ru": "Самолеты",
-            "lv": "Lidojumi",
-            "lt": "Skrydžiai",
-            "fi": "Lennot"
+            "en": "Flights"
           },
           "localized": {
             "name": "Lennud",
@@ -8267,11 +8755,7 @@
           "id": "layer.natural",
           "name": {
             "et": "Loodussündmused",
-            "en": "Natural events",
-            "ru": "Природные события",
-            "lv": "Dabas notikumi",
-            "lt": "Gamtos įvykiai",
-            "fi": "Luonnontapahtumat"
+            "en": "Natural events"
           },
           "localized": {
             "name": "Loodussündmused",
@@ -8302,11 +8786,7 @@
           "id": "layer.news-events",
           "name": {
             "et": "Uudissündmused",
-            "en": "News events",
-            "ru": "Новостные события",
-            "lv": "Ziņu notikumi",
-            "lt": "Naujienų įvykiai",
-            "fi": "Uutistapahtumat"
+            "en": "News events"
           },
           "localized": {
             "name": "Uudissündmused",
@@ -8337,11 +8817,7 @@
           "id": "layer.ships",
           "name": {
             "et": "Laevad",
-            "en": "Ships",
-            "ru": "Суда",
-            "lv": "Kuģi",
-            "lt": "Laivai",
-            "fi": "Laivat"
+            "en": "Ships"
           },
           "localized": {
             "name": "Laevad",
@@ -8372,11 +8848,7 @@
           "id": "layer.weather-alerts",
           "name": {
             "et": "Ilmahoiatused",
-            "en": "Weather warnings",
-            "ru": "Предупреждения о погоде",
-            "lv": "Laikapstākļu brīdinājumi",
-            "lt": "Orų perspėjimai",
-            "fi": "Säävaroitukset"
+            "en": "Weather warnings"
           },
           "localized": {
             "name": "Ilmahoiatused",
@@ -8407,11 +8879,7 @@
           "id": "layer.wildfires",
           "name": {
             "et": "Metsatulekahjud",
-            "en": "Wildfires",
-            "ru": "Лесные пожары",
-            "lv": "Meža ugunsgrēki",
-            "lt": "Miškų gaisrai",
-            "fi": "Maastopalot"
+            "en": "Wildfires"
           },
           "localized": {
             "name": "Metsatulekahjud",
@@ -8442,11 +8910,7 @@
           "id": "loan",
           "name": {
             "et": "Kodulaen",
-            "en": "Home loan",
-            "ru": "Ипотека",
-            "lv": "Mājokļa kredīts",
-            "lt": "Būsto paskola",
-            "fi": "Asuntolaina"
+            "en": "Home loan"
           },
           "localized": {
             "name": "Kodulaen",
@@ -8458,11 +8922,7 @@
               "code": "NOT_IMPLEMENTED",
               "message": {
                 "et": "Selle funktsiooni serveritugi pole veel valmis.",
-                "en": "Backend support for this feature is not implemented yet.",
-                "ru": "Серверная поддержка этой функции ещё не реализована.",
-                "lv": "Šīs funkcijas servera atbalsts vēl nav izstrādāts.",
-                "lt": "Šios funkcijos serverio palaikymas dar neįgyvendintas.",
-                "fi": "Tämän toiminnon palvelintukea ei ole vielä toteutettu."
+                "en": "Backend support for this feature is not implemented yet."
               },
               "missing": []
             },
@@ -8470,11 +8930,7 @@
               "code": "SIGN_IN_REQUIRED",
               "message": {
                 "et": "Logi selle funktsiooni kasutamiseks sisse.",
-                "en": "Sign in to use this feature.",
-                "ru": "Войдите, чтобы использовать эту функцию.",
-                "lv": "Piesakieties, lai izmantotu šo funkciju.",
-                "lt": "Prisijunkite, kad naudotumėte šią funkciją.",
-                "fi": "Kirjaudu sisään käyttääksesi tätä toimintoa."
+                "en": "Sign in to use this feature."
               },
               "missing": []
             }
@@ -8495,11 +8951,7 @@
           "id": "markets.global",
           "name": {
             "et": "Üleilmsed börsihinnad",
-            "en": "Global market quotes",
-            "ru": "Мировые биржевые котировки",
-            "lv": "Pasaules tirgus kotācijas",
-            "lt": "Pasaulio rinkų kotiruotės",
-            "fi": "Maailman markkinanoteeraukset"
+            "en": "Global market quotes"
           },
           "localized": {
             "name": "Üleilmsed börsihinnad",
@@ -8523,11 +8975,7 @@
           "id": "narration.browser-fallback",
           "name": {
             "et": "Brauseri kõnesüntees",
-            "en": "Browser speech fallback",
-            "ru": "Резервная озвучка в браузере",
-            "lv": "Pārlūka runas sintēzes rezerve",
-            "lt": "Atsarginis naršyklės kalbos sintezavimas",
-            "fi": "Selaimen puhesynteesin varatoiminto"
+            "en": "Browser speech fallback"
           },
           "localized": {
             "name": "Brauseri kõnesüntees",
@@ -8558,11 +9006,7 @@
           "id": "organization.management",
           "name": {
             "et": "Organisatsiooni haldus",
-            "en": "Organization management",
-            "ru": "Управление организацией",
-            "lv": "Organizācijas pārvaldība",
-            "lt": "Organizacijos valdymas",
-            "fi": "Organisaation hallinta"
+            "en": "Organization management"
           },
           "localized": {
             "name": "Organisatsiooni haldus",
@@ -8574,11 +9018,7 @@
               "code": "NOT_IMPLEMENTED",
               "message": {
                 "et": "Selle funktsiooni serveritugi pole veel valmis.",
-                "en": "Backend support for this feature is not implemented yet.",
-                "ru": "Серверная поддержка этой функции ещё не реализована.",
-                "lv": "Šīs funkcijas servera atbalsts vēl nav izstrādāts.",
-                "lt": "Šios funkcijos serverio palaikymas dar neįgyvendintas.",
-                "fi": "Tämän toiminnon palvelintukea ei ole vielä toteutettu."
+                "en": "Backend support for this feature is not implemented yet."
               },
               "missing": []
             },
@@ -8586,11 +9026,7 @@
               "code": "SIGN_IN_REQUIRED",
               "message": {
                 "et": "Logi selle funktsiooni kasutamiseks sisse.",
-                "en": "Sign in to use this feature.",
-                "ru": "Войдите, чтобы использовать эту функцию.",
-                "lv": "Piesakieties, lai izmantotu šo funkciju.",
-                "lt": "Prisijunkite, kad naudotumėte šią funkciją.",
-                "fi": "Kirjaudu sisään käyttääksesi tätä toimintoa."
+                "en": "Sign in to use this feature."
               },
               "missing": []
             },
@@ -8598,11 +9034,7 @@
               "code": "ORGANIZATION_REQUIRED",
               "message": {
                 "et": "Vajalik on kinnitatud organisatsiooni liikmesus.",
-                "en": "Verified organization membership is required.",
-                "ru": "Требуется подтверждённое членство в организации.",
-                "lv": "Nepieciešama apstiprināta dalība organizācijā.",
-                "lt": "Reikalinga patvirtinta narystė organizacijoje.",
-                "fi": "Tarvitaan vahvistettu organisaation jäsenyys."
+                "en": "Verified organization membership is required."
               },
               "missing": []
             }
@@ -8623,11 +9055,7 @@
           "id": "photos",
           "name": {
             "et": "Fotod",
-            "en": "Photos",
-            "ru": "Фотографии",
-            "lv": "Fotoattēli",
-            "lt": "Nuotraukos",
-            "fi": "Valokuvat"
+            "en": "Photos"
           },
           "localized": {
             "name": "Fotod",
@@ -8639,11 +9067,7 @@
               "code": "NOT_IMPLEMENTED",
               "message": {
                 "et": "Selle funktsiooni serveritugi pole veel valmis.",
-                "en": "Backend support for this feature is not implemented yet.",
-                "ru": "Серверная поддержка этой функции ещё не реализована.",
-                "lv": "Šīs funkcijas servera atbalsts vēl nav izstrādāts.",
-                "lt": "Šios funkcijos serverio palaikymas dar neįgyvendintas.",
-                "fi": "Tämän toiminnon palvelintukea ei ole vielä toteutettu."
+                "en": "Backend support for this feature is not implemented yet."
               },
               "missing": []
             },
@@ -8651,11 +9075,7 @@
               "code": "SIGN_IN_REQUIRED",
               "message": {
                 "et": "Logi selle funktsiooni kasutamiseks sisse.",
-                "en": "Sign in to use this feature.",
-                "ru": "Войдите, чтобы использовать эту функцию.",
-                "lv": "Piesakieties, lai izmantotu šo funkciju.",
-                "lt": "Prisijunkite, kad naudotumėte šią funkciją.",
-                "fi": "Kirjaudu sisään käyttääksesi tätä toimintoa."
+                "en": "Sign in to use this feature."
               },
               "missing": []
             }
@@ -8676,11 +9096,7 @@
           "id": "referrals",
           "name": {
             "et": "Soovitused sõpradele",
-            "en": "Referrals",
-            "ru": "Приглашения друзей",
-            "lv": "Draugu ieteikumi",
-            "lt": "Draugų rekomendacijos",
-            "fi": "Kaverisuositukset"
+            "en": "Referrals"
           },
           "localized": {
             "name": "Soovitused sõpradele",
@@ -8692,11 +9108,7 @@
               "code": "NOT_IMPLEMENTED",
               "message": {
                 "et": "Selle funktsiooni serveritugi pole veel valmis.",
-                "en": "Backend support for this feature is not implemented yet.",
-                "ru": "Серверная поддержка этой функции ещё не реализована.",
-                "lv": "Šīs funkcijas servera atbalsts vēl nav izstrādāts.",
-                "lt": "Šios funkcijos serverio palaikymas dar neįgyvendintas.",
-                "fi": "Tämän toiminnon palvelintukea ei ole vielä toteutettu."
+                "en": "Backend support for this feature is not implemented yet."
               },
               "missing": []
             },
@@ -8704,11 +9116,7 @@
               "code": "SIGN_IN_REQUIRED",
               "message": {
                 "et": "Logi selle funktsiooni kasutamiseks sisse.",
-                "en": "Sign in to use this feature.",
-                "ru": "Войдите, чтобы использовать эту функцию.",
-                "lv": "Piesakieties, lai izmantotu šo funkciju.",
-                "lt": "Prisijunkite, kad naudotumėte šią funkciją.",
-                "fi": "Kirjaudu sisään käyttääksesi tätä toimintoa."
+                "en": "Sign in to use this feature."
               },
               "missing": []
             }
@@ -8729,11 +9137,7 @@
           "id": "solar.setup",
           "name": {
             "et": "Päikesejaama seadistus",
-            "en": "Solar installation setup",
-            "ru": "Настройка солнечной установки",
-            "lv": "Saules elektrostacijas iestatīšana",
-            "lt": "Saulės elektrinės nustatymas",
-            "fi": "Aurinkovoimalan asetukset"
+            "en": "Solar installation setup"
           },
           "localized": {
             "name": "Päikesejaama seadistus",
@@ -8745,11 +9149,7 @@
               "code": "NOT_IMPLEMENTED",
               "message": {
                 "et": "Selle funktsiooni serveritugi pole veel valmis.",
-                "en": "Backend support for this feature is not implemented yet.",
-                "ru": "Серверная поддержка этой функции ещё не реализована.",
-                "lv": "Šīs funkcijas servera atbalsts vēl nav izstrādāts.",
-                "lt": "Šios funkcijos serverio palaikymas dar neįgyvendintas.",
-                "fi": "Tämän toiminnon palvelintukea ei ole vielä toteutettu."
+                "en": "Backend support for this feature is not implemented yet."
               },
               "missing": []
             },
@@ -8757,11 +9157,7 @@
               "code": "SIGN_IN_REQUIRED",
               "message": {
                 "et": "Logi selle funktsiooni kasutamiseks sisse.",
-                "en": "Sign in to use this feature.",
-                "ru": "Войдите, чтобы использовать эту функцию.",
-                "lv": "Piesakieties, lai izmantotu šo funkciju.",
-                "lt": "Prisijunkite, kad naudotumėte šią funkciją.",
-                "fi": "Kirjaudu sisään käyttääksesi tätä toimintoa."
+                "en": "Sign in to use this feature."
               },
               "missing": []
             }
@@ -8782,11 +9178,7 @@
           "id": "support.rma",
           "name": {
             "et": "Seadme tagastus",
-            "en": "Device returns",
-            "ru": "Возврат устройства",
-            "lv": "Ierīces atgriešana",
-            "lt": "Įrenginio grąžinimas",
-            "fi": "Laitteen palautus"
+            "en": "Device returns"
           },
           "localized": {
             "name": "Seadme tagastus",
@@ -8798,11 +9190,7 @@
               "code": "NOT_IMPLEMENTED",
               "message": {
                 "et": "Selle funktsiooni serveritugi pole veel valmis.",
-                "en": "Backend support for this feature is not implemented yet.",
-                "ru": "Серверная поддержка этой функции ещё не реализована.",
-                "lv": "Šīs funkcijas servera atbalsts vēl nav izstrādāts.",
-                "lt": "Šios funkcijos serverio palaikymas dar neįgyvendintas.",
-                "fi": "Tämän toiminnon palvelintukea ei ole vielä toteutettu."
+                "en": "Backend support for this feature is not implemented yet."
               },
               "missing": []
             },
@@ -8810,11 +9198,7 @@
               "code": "SIGN_IN_REQUIRED",
               "message": {
                 "et": "Logi selle funktsiooni kasutamiseks sisse.",
-                "en": "Sign in to use this feature.",
-                "ru": "Войдите, чтобы использовать эту функцию.",
-                "lv": "Piesakieties, lai izmantotu šo funkciju.",
-                "lt": "Prisijunkite, kad naudotumėte šią funkciją.",
-                "fi": "Kirjaudu sisään käyttääksesi tätä toimintoa."
+                "en": "Sign in to use this feature."
               },
               "missing": []
             }
@@ -8835,11 +9219,7 @@
           "id": "support.tickets",
           "name": {
             "et": "Kasutajatugi",
-            "en": "Support tickets",
-            "ru": "Обращения в поддержку",
-            "lv": "Atbalsta pieteikumi",
-            "lt": "Pagalbos užklausos",
-            "fi": "Tukipyynnöt"
+            "en": "Support tickets"
           },
           "localized": {
             "name": "Kasutajatugi",
@@ -8851,11 +9231,7 @@
               "code": "NOT_IMPLEMENTED",
               "message": {
                 "et": "Selle funktsiooni serveritugi pole veel valmis.",
-                "en": "Backend support for this feature is not implemented yet.",
-                "ru": "Серверная поддержка этой функции ещё не реализована.",
-                "lv": "Šīs funkcijas servera atbalsts vēl nav izstrādāts.",
-                "lt": "Šios funkcijos serverio palaikymas dar neįgyvendintas.",
-                "fi": "Tämän toiminnon palvelintukea ei ole vielä toteutettu."
+                "en": "Backend support for this feature is not implemented yet."
               },
               "missing": []
             },
@@ -8863,11 +9239,7 @@
               "code": "SIGN_IN_REQUIRED",
               "message": {
                 "et": "Logi selle funktsiooni kasutamiseks sisse.",
-                "en": "Sign in to use this feature.",
-                "ru": "Войдите, чтобы использовать эту функцию.",
-                "lv": "Piesakieties, lai izmantotu šo funkciju.",
-                "lt": "Prisijunkite, kad naudotumėte šią funkciją.",
-                "fi": "Kirjaudu sisään käyttääksesi tätä toimintoa."
+                "en": "Sign in to use this feature."
               },
               "missing": []
             }
@@ -9098,8 +9470,7 @@
         "key": "news-weather-order",
         "title": {
           "et": "Uudiste ja ilma järjekord",
-          "en": "News and weather order",
-          "ru": "Порядок новостей и погоды"
+          "en": "News and weather order"
         },
         "unit": "device",
         "kind": "scene_order",
@@ -9158,13 +9529,11 @@
         "channel": "stable",
         "title": {
           "et": "example",
-          "en": "example",
-          "ru": "example"
+          "en": "example"
         },
         "notes": {
           "et": ["example"],
-          "en": ["example"],
-          "ru": ["example"]
+          "en": ["example"]
         },
         "publishedAt": "2026-12-04T05:30:00.000Z"
       }
@@ -9303,8 +9672,7 @@
         },
         "text": {
           "et": "example",
-          "en": "example",
-          "ru": "example"
+          "en": "example"
         },
         "expiresAt": "2026-12-04T05:30:00.000Z"
       }
@@ -10031,8 +10399,7 @@
         "id": "example",
         "text": {
           "et": "example",
-          "en": "example",
-          "ru": "example"
+          "en": "example"
         },
         "createdAt": "2026-12-04T05:30:00.000Z",
         "expiresAt": "2026-12-04T05:30:00.000Z"

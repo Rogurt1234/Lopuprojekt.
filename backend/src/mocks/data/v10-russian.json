@@ -5,8 +5,7 @@
   "category": "Экономика",
   "messages": {
     "status.online": "В сети",
-    "status.offline": "Нет связи",
-    "error.UNAUTHORIZED": "Войдите в аккаунт."
+    "status.offline": "Нет связи"
   },
   "sources": ["err-ru", "postimees-ru", "delfi-ru"]
 }

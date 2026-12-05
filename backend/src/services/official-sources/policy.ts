@@ -12,38 +12,29 @@ export async function officialIngestionBlock(): Promise<OfficialSourceReason | n
     return 'FEATURE_FLAGS_UNAVAILABLE';
   return decisions.some((row) => !row.decision.available) ? 'FEATURE_DISABLED' : null;
 }
-export const officialReasonText: Record<
-  OfficialSourceReason,
-  { et: string; en: string; ru: string }
-> = {
+export const officialReasonText: Record<OfficialSourceReason, { et: string; en: string }> = {
   RSS_NOT_VERIFIED: {
     et: 'Selle asutuse toimivat RSS-voogu ei ole kinnitatud.',
     en: 'A working RSS feed for this authority has not been verified.',
-    ru: 'Рабочая RSS-лента этого учреждения не подтверждена.',
   },
   FEATURE_DISABLED: {
     et: 'Selle voo värskendamine on peatatud.',
     en: 'Fetching this feed is paused.',
-    ru: 'Обновление этой ленты приостановлено.',
   },
   FEATURE_FLAGS_UNAVAILABLE: {
     et: 'Voogude seadistusi ei saa praegu kontrollida.',
     en: 'Feed policy cannot currently be checked.',
-    ru: 'Сейчас невозможно проверить настройки лент.',
   },
   NOT_CONFIGURED: {
     et: 'Selle voo seadistus pole valmis.',
     en: 'This feed is not configured.',
-    ru: 'Эта лента не настроена.',
   },
   SOURCE_DISABLED: {
     et: 'See uudistevoog on välja lülitatud.',
     en: 'This news feed is inactive.',
-    ru: 'Эта новостная лента отключена.',
   },
   UPSTREAM_UNAVAILABLE: {
     et: 'Viimane päring allikasse ebaõnnestus.',
     en: 'The latest source fetch failed.',
-    ru: 'Последний запрос к источнику завершился ошибкой.',
   },
 };

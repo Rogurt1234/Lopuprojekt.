@@ -67,17 +67,6 @@ const copy = {
     unexpected: 'If you did not request this, you can ignore this email.',
     unsubscribe: 'Unsubscribe from these emails',
   },
-  ru: {
-    verification: 'Подтвердите адрес электронной почты',
-    reset: 'Восстановление пароля',
-    invite: 'Приглашение в общий дом',
-    digest: 'Утренний обзор',
-    'weekly-recap': 'Неделя вкратце',
-    alert: 'Уведомление',
-    action: 'Открыть безопасную ссылку',
-    unexpected: 'Если вы не запрашивали это письмо, его можно проигнорировать.',
-    unsubscribe: 'Отписаться от этих писем',
-  },
 } as const;
 export const categoryForTemplate = (kind: EmailContent['kind']): EmailCategory | null =>
   (

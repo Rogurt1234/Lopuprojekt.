@@ -35,7 +35,7 @@ v3Router.get('/events', async (req, res) => {
   const input = z
     .object({
       since: z.iso.datetime({ offset: true }).optional(),
-      language: z.enum(['et', 'en', 'ru']).optional(),
+      language: z.enum(['et', 'en']).optional(),
       from: z.string().optional(),
       to: z.string().optional(),
       minImportance: z.coerce.number().min(0).max(100).default(0),
@@ -49,7 +49,7 @@ v3Router.get('/events', async (req, res) => {
 v3Router.get('/events/:id/briefing', async (req, res) => {
   const id = z.string().min(1).max(100).parse(req.params.id),
     input = z
-      .object({ language: z.enum(['et', 'en', 'ru']).optional() })
+      .object({ language: z.enum(['et', 'en']).optional() })
       .strict()
       .parse(req.query),
     preferences = await getPreferences(req.user?.id);
@@ -83,7 +83,7 @@ v3Router.get('/markets/heatmap', async (req, res) => {
   const { universe, language } = z
     .object({
       universe: z.enum(['baltic', 'us', 'eu']).default('baltic'),
-      language: z.enum(['et', 'en', 'ru']).optional(),
+      language: z.enum(['et', 'en']).optional(),
     })
     .strict()
     .parse(req.query);
@@ -125,7 +125,7 @@ v3Router.get('/markets/:symbol/candles', async (req, res) => {
 });
 v3Router.get('/markets/:symbol/profile', async (req, res) => {
   const { language } = z
-    .object({ language: z.enum(['et', 'en', 'ru']).optional() })
+    .object({ language: z.enum(['et', 'en']).optional() })
     .strict()
     .parse(req.query);
   res.json(

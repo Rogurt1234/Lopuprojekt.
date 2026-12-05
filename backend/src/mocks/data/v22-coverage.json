@@ -102,8 +102,7 @@
         "id": "estonia",
         "name": {
           "et": "Eesti",
-          "en": "Estonia",
-          "ru": "Эстония"
+          "en": "Estonia"
         },
         "outletCount": 1,
         "outletIds": ["err"]
@@ -112,8 +111,7 @@
         "id": "europe",
         "name": {
           "et": "Euroopa",
-          "en": "Europe",
-          "ru": "Европа"
+          "en": "Europe"
         },
         "outletCount": 1,
         "outletIds": ["bbc"]
@@ -122,8 +120,7 @@
         "id": "asia",
         "name": {
           "et": "Aasia",
-          "en": "Asia",
-          "ru": "Азия"
+          "en": "Asia"
         },
         "outletCount": 1,
         "outletIds": ["cna"]
@@ -131,8 +128,7 @@
     ],
     "notice": {
       "et": "Ajad pärinevad RSS-ist ja esimesest salvestatud vaatlusest, mitte tõendatud esmakajastusest. Piirkond kirjeldab väljaande teadaolevat asukohariiki; hinnanguid ei anta.",
-      "en": "Times come from RSS and the first stored observation, not verified first-ever reporting. Regions describe the outlet’s recorded home country; no ratings are assigned.",
-      "ru": "Время взято из RSS и первого сохранённого наблюдения, а не доказывает первенство публикации. Регион определяется по указанной стране издания; оценки не выставляются."
+      "en": "Times come from RSS and the first stored observation, not verified first-ever reporting. Regions describe the outlet’s recorded home country; no ratings are assigned."
     },
     "attribution": {
       "name": "mledoze/countries",
@@ -247,8 +243,7 @@
         "id": "estonia",
         "name": {
           "et": "Eesti",
-          "en": "Estonia",
-          "ru": "Эстония"
+          "en": "Estonia"
         },
         "outletCount": 1,
         "outletIds": ["err"]
@@ -257,8 +252,7 @@
         "id": "europe",
         "name": {
           "et": "Euroopa",
-          "en": "Europe",
-          "ru": "Европа"
+          "en": "Europe"
         },
         "outletCount": 1,
         "outletIds": ["bbc"]
@@ -267,8 +261,7 @@
         "id": "asia",
         "name": {
           "et": "Aasia",
-          "en": "Asia",
-          "ru": "Азия"
+          "en": "Asia"
         },
         "outletCount": 1,
         "outletIds": ["cna"]
@@ -276,8 +269,7 @@
     ],
     "notice": {
       "et": "Ajad pärinevad RSS-ist ja esimesest salvestatud vaatlusest, mitte tõendatud esmakajastusest. Piirkond kirjeldab väljaande teadaolevat asukohariiki; hinnanguid ei anta.",
-      "en": "Times come from RSS and the first stored observation, not verified first-ever reporting. Regions describe the outlet’s recorded home country; no ratings are assigned.",
-      "ru": "Время взято из RSS и первого сохранённого наблюдения, а не доказывает первенство публикации. Регион определяется по указанной стране издания; оценки не выставляются."
+      "en": "Times come from RSS and the first stored observation, not verified first-ever reporting. Regions describe the outlet’s recorded home country; no ratings are assigned."
     },
     "attribution": {
       "name": "mledoze/countries",
@@ -396,8 +388,7 @@
         "id": "estonia",
         "name": {
           "et": "Eesti",
-          "en": "Estonia",
-          "ru": "Эстония"
+          "en": "Estonia"
         },
         "outletCount": 1,
         "outletIds": ["err"]
@@ -406,8 +397,7 @@
         "id": "europe",
         "name": {
           "et": "Euroopa",
-          "en": "Europe",
-          "ru": "Европа"
+          "en": "Europe"
         },
         "outletCount": 1,
         "outletIds": ["bbc"]
@@ -416,8 +406,7 @@
         "id": "asia",
         "name": {
           "et": "Aasia",
-          "en": "Asia",
-          "ru": "Азия"
+          "en": "Asia"
         },
         "outletCount": 1,
         "outletIds": ["cna"]
@@ -425,8 +414,7 @@
     ],
     "notice": {
       "et": "Ajad pärinevad RSS-ist ja esimesest salvestatud vaatlusest, mitte tõendatud esmakajastusest. Piirkond kirjeldab väljaande teadaolevat asukohariiki; hinnanguid ei anta.",
-      "en": "Times come from RSS and the first stored observation, not verified first-ever reporting. Regions describe the outlet’s recorded home country; no ratings are assigned.",
-      "ru": "Время взято из RSS и первого сохранённого наблюдения, а не доказывает первенство публикации. Регион определяется по указанной стране издания; оценки не выставляются."
+      "en": "Times come from RSS and the first stored observation, not verified first-ever reporting. Regions describe the outlet’s recorded home country; no ratings are assigned."
     },
     "attribution": {
       "name": "mledoze/countries",

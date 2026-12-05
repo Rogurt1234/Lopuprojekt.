@@ -89,7 +89,7 @@ dailyRouter.get('/calendar/holidays', async (req, res) => {
   const query = z
     .object({
       year: z.coerce.number().int().min(1900).max(2200).optional(),
-      language: z.enum(['et', 'en', 'ru']).optional(),
+      language: z.enum(['et', 'en']).optional(),
     })
     .strict()
     .parse(req.query);

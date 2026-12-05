@@ -5,12 +5,15 @@ import request from 'supertest';
 import { DateTime } from 'luxon';
 import { beforeEach, expect, it, vi } from 'vitest';
 import { z } from 'zod';
-const mocks = vi.hoisted(() => ({ session: vi.fn(), device: vi.fn(), guest: vi.fn() }));
+const mocks = vi.hoisted(() => ({ session: vi.fn(), device: vi.fn() }));
+vi.mock('../src/services/activity-sketch.js', () => ({
+  recordActiveUser: vi.fn(),
+  flushActivity: vi.fn(async () => undefined),
+}));
 vi.mock('../src/db/client.js', () => ({
   db: {
     session: { findUnique: mocks.session },
     device: { findUnique: mocks.device },
-    guestSession: { findUnique: mocks.guest },
   },
 }));
 vi.mock('../src/middleware/features.js', () => {
@@ -52,6 +55,7 @@ const session = () => ({
     email: 'demo@example.invalid',
     displayName: 'Demo',
     role: 'user',
+    createdAt: new Date('2026-01-01'),
     emailVerified: true,
     disabledAt: null,
     preferences: { language: 'en', document: preferences('Asia/Tokyo') },
@@ -61,7 +65,6 @@ beforeEach(() => {
   vi.clearAllMocks();
   mocks.session.mockResolvedValue(null);
   mocks.device.mockResolvedValue(null);
-  mocks.guest.mockResolvedValue(null);
 });
 it('validates the exact canonical timezone response fixture', () => {
   const endpoint = endpoints.find((item) => item.method === 'get' && item.path === '/nameday')!;
@@ -120,20 +123,20 @@ it('uses saved account format only on canonical requests; tz overrides without w
   expect(saved.body.zone).toBe('Asia/Tokyo');
   expect(override.body.zone).toBe('America/New_York');
 });
-it('resolves canonical catalogue ownership instead of inheriting the legacy public fast path', async () => {
+it('authenticates both native and canonical catalogues and inherits the owner timezone', async () => {
   mocks.session.mockResolvedValue(session());
   const server = createApp(),
     cookie = 'hommik_session=' + 'a'.repeat(64);
   const legacy = await request(server).get('/api/v1/layers').set('Cookie', cookie);
   expect(legacy.status).toBe(200);
-  expect(mocks.session).not.toHaveBeenCalled();
+  expect(mocks.session).toHaveBeenCalledTimes(1);
   const canonical = await request(server)
     .get('/api/v1/layers')
     .set('Cookie', cookie)
     .set('Accept', CANONICAL_JSON);
   expect(canonical.status).toBe(200);
   expect(canonical.body.timezone).toBe('Asia/Tokyo');
-  expect(mocks.session).toHaveBeenCalledTimes(1);
+  expect(mocks.session).toHaveBeenCalledTimes(2);
 });
 it('inherits the device owner timezone and clears a conflicting browser owner', async () => {
   mocks.session.mockResolvedValue(session());
@@ -157,18 +160,8 @@ it('inherits the device owner timezone and clears a conflicting browser owner', 
   mocks.device.mockResolvedValue({ id: 'display', generation: 3, ownerId: null, owner: null });
   expect((await request(app()).get('/devices/display/status').set(headers)).body.zone).toBe(ZONE);
 });
-it('uses only unexpired, unconsumed guest preferences', async () => {
-  const row = {
-    preferences: preferences('Pacific/Kiritimati'),
-    consumedAt: null,
-    expiresAt: new Date(Date.now() + 86400000),
-  };
+it('ignores retired guest cookies when selecting presentation preferences', async () => {
   const headers = { Cookie: 'hommik_guest=' + 'c'.repeat(64), Accept: CANONICAL_JSON };
-  mocks.guest.mockResolvedValue(row);
-  expect((await request(app()).get('/clock').set(headers)).body.zone).toBe('Pacific/Kiritimati');
-  mocks.guest.mockResolvedValue({ ...row, expiresAt: new Date(0) });
-  expect((await request(app()).get('/clock').set(headers)).body.zone).toBe(ZONE);
-  mocks.guest.mockResolvedValue({ ...row, consumedAt: new Date() });
   expect((await request(app()).get('/clock').set(headers)).body.zone).toBe(ZONE);
 });
 it('rejects invalid timezone and legacy tz parameters without swallowing other query parameters', async () => {

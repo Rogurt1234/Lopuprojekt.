@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { strict as o, timestamp as t } from './v4-types.js';
-import { adminMeta, text3Schema, resourceId, pageQuery } from './admin-types.js';
+import { adminMeta, bilingualTextSchema, resourceId, pageQuery } from './admin-types.js';
 
 const count = z.number().int().nonnegative();
 const rate = z.number().min(0).max(1).nullable();
@@ -62,7 +62,7 @@ export const qualityAlertSchema = o({
   sourceId: z.string(),
   code: qualityCodeSchema,
   severity: z.enum(['warning', 'critical']),
-  text: text3Schema,
+  text: bilingualTextSchema,
   openedAt: t,
   lastSeenAt: t,
   acknowledgedAt: t.nullable(),

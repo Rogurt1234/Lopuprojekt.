@@ -8,12 +8,20 @@ Other content-language news source rows may remain stored, but Russian sources
 are disabled. Existing `/onboarding/steps/*` remains an authenticated compatibility
 API; it never creates guest sessions. `guestSessionId` is removed from auth inputs
 and onboarding responses. Every data operation requires a live cookie session or
-an authenticated device token; owner-only operations still require the owner
+an authenticated **paired** device token; owner-only operations still require the owner
 session, and device tokens never inherit administration. Missing authentication
 returns 401 `AUTH_REQUIRED`. Public operations are `/health*`, `/auth/*`, device
 registration/pairing-code, device-authenticated unpaired status, `/s/:code` and
 `/public/intro`. Docs/OpenAPI contain no live data. Removed operations in later
 sections retain their documented 410 after authentication.
+
+Unpaired devices may perform pairing/status/heartbeat/update bootstrap operations;
+data catalogues and live-data streams return403 `DEVICE_UNPAIRED` until pairing.
+
+The legacy GuestSession table is removed after the verified reset. Obsolete
+`GUEST_SESSION_INVALID` and `UNAUTHORIZED` codes are removed from the current
+catalogue; missing, expired or revoked sessions use `AUTH_REQUIRED`. Invalid login
+credentials and invalid device credentials retain their specific error codes.
 
 The exact executable JSON shapes are in `backend/src/api/finalisation-types.ts`;
 complete request/response fixtures are `backend/src/mocks/data/v37-finalisation.json`.
@@ -469,20 +477,20 @@ migrations and the implementation are prepared. No UI code is part of this work.
 
 ## Complete interface bundle (specified before implementation)
 
-`GET /api/v1/i18n/:lang` is public; lang is et/en/ru/lv/lt/fi. No native query
+`GET /api/v1/i18n/:lang` requires a session or paired device; lang is et/en. No native query
 parameters are accepted. The path language controls both payload and canonical
 envelope; a supplied canonical lang must match it (400 otherwise). Canonical tz
 retains its usual envelope semantics. Unsupported path languages return400.
 
 Exact strict schemas: backend/src/api/i18n-types.ts. Exact complete fixtures for
-all six languages, the primary canonical response and CI coverage report:
+both languages, the primary canonical response and CI coverage report:
 backend/src/mocks/data/v34-i18n.json. Every key below is required.
 
 ```ts
 type InterfaceBundle = {
-  language: "et" | "en" | "ru" | "lv" | "lt" | "fi";
+  language: "et" | "en";
   messages: Record<string, string>;
-  bundleVersion: string; // lowercase SHA256 of all six sorted catalogues
+  bundleVersion: string; // lowercase SHA256 of both sorted catalogues
   bundles: {
     core: { keys: number; hash: string };
     settings: { keys: number; hash: string };
@@ -499,26 +507,6 @@ type InterfaceBundle = {
         invalidKeys: string[];
       };
       en: {
-        translatedKeys: number;
-        missingKeys: string[];
-        invalidKeys: string[];
-      };
-      ru: {
-        translatedKeys: number;
-        missingKeys: string[];
-        invalidKeys: string[];
-      };
-      lv: {
-        translatedKeys: number;
-        missingKeys: string[];
-        invalidKeys: string[];
-      };
-      lt: {
-        translatedKeys: number;
-        missingKeys: string[];
-        invalidKeys: string[];
-      };
-      fi: {
         translatedKeys: number;
         missingKeys: string[];
         invalidKeys: string[];
@@ -563,7 +551,7 @@ client expose the path-language endpoint and the expanded existing catalogue.
 
 `GET /api/v1/search?q=&from=&to=&source=&limit=20&language=&resultCursor=`
 retains all existing native fields and the four existing groups. It adds `source`
-and `results` below. Limit remains1–100; language is the existing et/en/ru content
+and `results` below. Limit remains1–100; language is the existing et/en content
 language. Canonical lang/tz and Accept-Language select the interface locale.
 Search requires no login; household results require a current user session.
 Responses are private/no-store. No search request executes a command.
@@ -622,7 +610,7 @@ type SearchResult = SearchResultBase &
 type UnifiedSearch = {
   items: SearchResult[];
   nextCursor: string | null;
-  locale: "et" | "en" | "ru" | "lv" | "lt" | "fi";
+  locale: "et" | "en";
   selection: {
     kind: "current-view";
     size: number;
@@ -650,7 +638,7 @@ full-text archive. A first-page refresh includes new matches. Private content is
 never put into the shared public-catalogue cache, and access is rechecked after
 the read. Household descriptions omit tracking codes, calendar data and secrets.
 
-Static page/setting/command labels and search terms cover all six locales.
+Static page/setting/command labels and search terms cover both locales.
 Setting hits come from the actual settings metadata, including field paths,
 capability dependencies and section help. Publisher/company/stop/user-authored
 text retains its original language; country names use the selected UI locale.
@@ -675,7 +663,7 @@ Limit is1–100. The clock is real; this history does not create simulated actio
 Responses are private/no-store. Canonical media also supports lang/tz.
 
 Exact schemas: backend/src/api/activity-types.ts; exact native/canonical and empty
-fixtures: backend/src/mocks/data/v32-activity.json. Text6 retains all six labels;
+fixtures: backend/src/mocks/data/v32-activity.json. Text6 retains both labels;
 summary is original authorized user/source text, never translated or invented.
 
 ```ts
@@ -777,7 +765,7 @@ The exact response schema is `settingsCatalogueSchema` in
 `backend/src/api/settings-schema-types.ts`; exact representative JSON is in
 `backend/src/mocks/data/v31-settings-schema.json`. All keys below are required,
 including nullable keys. Objects reject unknown keys, except JSON Schema nodes
-and JSON values. `Text6 = { et, en, ru, lv, lt, fi }`, each a nonempty string.
+and JSON values. `Text6 = { et, en }`, each a nonempty string.
 
 ```ts
 type SettingsCatalogue = {
@@ -877,8 +865,8 @@ input DTO. Read-only fields
 preference aliases are omitted. Energy defaults remain Elektrilevi/Võrk2,
 25A/three-phase, spot, zero seller margin and VAT shown. Dynamic options point to
 the existing authoritative catalogues; no provider values are invented. The
-persisted preference language enum remains `et|en|ru` even though all metadata help
-has six translations. A separate contract change is required to expand storage.
+persisted preference language enum and all metadata help use `et|en`. Additional
+languages require complete catalogues and a documented contract change.
 
 Items are setting sections ordered by stable section id. Cursors are signed,
 bind the scope and definition/default snapshot, and reject tampering or changed
@@ -1026,7 +1014,7 @@ are in [v30-scenario-resources.json](backend/src/mocks/data/v30-scenario-resourc
 | `empty`                | Clear the matrix's root collection fields, reset `nextCursor` to null and collection counts to zero. Price collections also clear `current`/`cheapestWindow` and become unavailable. Forecast slots also report their missing delivery dates. Search groups keep their identities with empty items, zero totals and `match:"none"`. Other mandatory resource fields remain.                                                                                                                   |
 | `stale`                | Mark eligible freshness booleans true; eligible aggregate `ok` sections become `stale`. Literal fresh-only metadata stays unchanged. Preserve source observation timestamps.                                                                                                                                                                                                                                                                                                                  |
 | `error-upstream`       | After a valid successful authorized JSON read, return 503 `{error:{code:"UPSTREAM_UNAVAILABLE",message:string}}`. Existing errors retain their actual status/code.                                                                                                                                                                                                                                                                                                                            |
-| `error-not-configured` | Same boundary, using 503 `NOT_CONFIGURED`. Messages use existing six-language error localization.                                                                                                                                                                                                                                                                                                                                                                                             |
+| `error-not-configured` | Same boundary, using 503 `NOT_CONFIGURED`. Messages use existing two-language error localization.                                                                                                                                                                                                                                                                                                                                                                                             |
 | `slow`                 | Delay an eligible read by 3,000 ms before route work. Cancellation clears the timer. The real application response budget starts after the injected delay; upstream attempt limits remain.                                                                                                                                                                                                                                                                                                    |
 | `breaking-news`        | Mark the first existing visible event object `isBreaking:true`, `importance:95`. Preserve article ids, source texts, outlet counts, country and curation/user filters. No event is invented when the visible selection is empty. Article DTOs do not acquire a breaking field.                                                                                                                                                                                                                |
 | `negative-prices`      | Use the declared -50 EUR/MWh mock spot fixture before normal final-price/quantile conversion. Respect spot/fixed contracts, margins, dated fees, network periods and VAT. Planner/digest/display reads share that scoped calculation. Forecast medians become -50 while retaining their original lower/upper spreads; official mock observations become -50 before merging. Official/forecast source labels retain their meaning within the mock dataset. Missing model dates remain missing. |
@@ -1419,28 +1407,28 @@ Three preference inputs gain concrete canonical schemas from the existing origin
 - `POST /onboarding/preview`: `{preferences:PreferencePatch}`.
 - `PUT /onboarding/steps/:stepId`: `{data:Partial<PreferencesDocument[stepId]>}` for location/features/news/energy/markets/map/transport/notifications/display. The path selects the exact section schema; OpenAPI publishes the nine named schemas and x-hommik-body-by-path. Generated Money requests correlate stepId with its body. The other eight sections are never applied by an energy-step request.
 
-There are29 declared monetary bindings across14 input operations, including the path-specific onboarding variants. Empty partial objects retain their original no-change semantics. A canonical body media type on an operation outside this list is415 UNSUPPORTED_MEDIA_TYPE when a body is present; its request is not passed to a mutation handler. This adds that reviewed HTTP error and its six-language text. All requests retain the existing64KiB body limit. Exact complete native/canonical request examples and rejection cases are [v27-inputs.json](backend/src/mocks/data/v27-inputs.json). No data request can fall back to these documentation/mock examples in real mode.
+There are29 declared monetary bindings across14 input operations, including the path-specific onboarding variants. Empty partial objects retain their original no-change semantics. A canonical body media type on an operation outside this list is415 UNSUPPORTED_MEDIA_TYPE when a body is present; its request is not passed to a mutation handler. This adds that reviewed HTTP error and its two-language text. All requests retain the existing64KiB body limit. Exact complete native/canonical request examples and rejection cases are [v27-inputs.json](backend/src/mocks/data/v27-inputs.json). No data request can fall back to these documentation/mock examples in real mode.
 
 ### Selected data labels and outlook text in six languages (specified first)
 
 Canonical data adds a `localized` object at the exact schema bindings in [data-labels.json](backend/src/api/conventions/data-labels.json). Resource.locale selects its text. Existing source fields remain, including name_et/name_en/name_ru, descriptions, attribution, publisher/user text and narration language. The new object is strict and has the fields listed by its binding; every listed field is required. There is no implicit English fallback. The dictionaries are [ui-labels.json](backend/src/lib/ui-labels.json), [ui-weather.json](backend/src/lib/ui-weather.json) and [ui-outlook.json](backend/src/lib/ui-outlook.json).
 
-- An object with an explicitly bound pair of `<field>_et` / `<field>_en` gains `localized:{<field>:string|null,...}` for each bound field (name, description, message or billHint). Existing et/en/ru text is selected when present; the fixed dictionary supplies other translations. Unknown operator-authored labels without a requested translation return null, preserving the original language columns. Fixed catalogue labels must have complete six-language dictionary entries; the CI coverage check rejects missing entries. Provider/product proper names may be identical across languages.
-- Bound weather objects (numeric/nullable WMO code and temperature fields) gain `localized:{description:string|null,...}`. A null code yields null; a supported code uses its six-language WMO description; an unrecognized numeric code returns the localized unknown label. This applies to current/hourly/daily weather, capital weather and attached previews/scenes. It does not translate external warning/news text or traverse opaque provider properties.
+- An object with an explicitly bound pair of `<field>_et` / `<field>_en` gains `localized:{<field>:string|null,...}` for each bound field (name, description, message or billHint). Existing et/en text is selected when present; the fixed dictionary supplies other translations. Unknown operator-authored labels without a requested translation return null, preserving the original language columns. Fixed catalogue labels must have complete two-language dictionary entries; the CI coverage check rejects missing entries. Provider/product proper names may be identical across languages.
+- Bound weather objects (numeric/nullable WMO code and temperature fields) gain `localized:{description:string|null,...}`. A null code yields null; a supported code uses its two-language WMO description; an unrecognized numeric code returns the localized unknown label. This applies to current/hourly/daily weather, capital weather and attached previews/scenes. It does not translate external warning/news text or traverse opaque provider properties.
 - Country/search objects with bound multilingual names and a valid iso2 use the runtime ICU region name for localized.name; an unavailable ICU translation is null. A country profile additionally gains `localized:{currencies:{code:string,name:string|null}[],languages:{code:string,name:string|null}[]}`. These are names of the profile's observed currency/language sets, using ICU and the existing country reference codes; no missing population/weather/trade observation is filled in. Four World Bank indicator items gain `localized:{name:string|null}` using their stable indicator ids.
 - Each bound forecast-summary day gains `localized:{text:string|null}`. The exact template uses only its existing delivery date, source (official/forecast/mixed), outlook and averageFinal EUR c/kWh including VAT. The displayed average rounds to at most one decimal; non-official/mixed days include the explicit uncertainty sentence. Unknown/incomplete monetary data yields null. It adds no forecast, recomputation or invented observation, and leaves original text/content language available.
 
-Bindings are found from the declared canonical schema, with union branch syntax normalized for stable coverage. Conversion visits declared properties/items only, never arbitrary JSON/GeoJSON properties, and validates the original response first. Nested aggregates reuse the same selected labels without applying monetary conversion twice. Default JSON keeps its shapes; two corrupted Estonian map-preset names are corrected as ordinary text defects. Exact full fixtures in [v27-data-labels.json](backend/src/mocks/data/v27-data-labels.json) cover six-language weather, catalogue labels, null/unknown translations, country names and forecast outlooks. All new dictionary sets also appear in canonical /catalog/i18n; every locale has the same keys.
+Bindings are found from the declared canonical schema, with union branch syntax normalized for stable coverage. Conversion visits declared properties/items only, never arbitrary JSON/GeoJSON properties, and validates the original response first. Nested aggregates reuse the same selected labels without applying monetary conversion twice. Default JSON keeps its shapes; two corrupted Estonian map-preset names are corrected as ordinary text defects. Exact full fixtures in [v27-data-labels.json](backend/src/mocks/data/v27-data-labels.json) cover two-language weather, catalogue labels, null/unknown translations, country names and forecast outlooks. All new dictionary sets also appear in canonical /catalog/i18n; every locale has the same keys.
 
-### Six-language canonical presentation: locale, errors and string catalogue (specified first)
+### Two-language canonical presentation: locale, errors and string catalogue (specified first)
 
 Every canonical data operation accepts `lang?:"et"|"en"|"ru"|"lv"|"lt"|"fi"`. The selected interface locale is returned in Resource.locale. Selection order: explicit lang, explicit legacy language when valid, saved account/device interface preference, supported Accept-Language (including regional tags and quality weights), then et. An invalid explicit lang is400 VALIDATION_ERROR. It never writes preferences or changes the security clock. Canonical cursors bind the selected interface locale as well as their existing scope.
 
-Interface locale and content language are separate. Existing language query/body fields, publisher text, user-authored text, legal/source attribution and stored content-language preferences retain their original semantics. For the two narration-metadata reads that already use lang for the Estonian narration selection, canonical requests use contentLanguage instead; its allowed value is et and its default remains et. Their canonical lang is the six-language interface locale. Default application/json keeps its original lang=et contract. OpenAPI describes the shared lang parameter's legacy schema in x-hommik-legacy-schema; generated named legacy functions retain that original type. An unsupported contentLanguage is400, rather than a promise to synthesize unsupported audio. Binary media and SSE protocols are unchanged.
+Interface locale and content language are separate. Existing language query/body fields, publisher text, user-authored text, legal/source attribution and stored content-language preferences retain their original semantics. For the two narration-metadata reads that already use lang for the Estonian narration selection, canonical requests use contentLanguage instead; its allowed value is et and its default remains et. Their canonical lang is the two-language interface locale. Default application/json keeps its original lang=et contract. OpenAPI describes the shared lang parameter's legacy schema in x-hommik-legacy-schema; generated named legacy functions retain that original type. An unsupported contentLanguage is400, rather than a promise to synthesize unsupported audio. Binary media and SSE protocols are unchanged.
 
-Canonical HTTP errors and the six registered composed-resource section errors return server-owned text in the selected locale. Their codes, details, retryAfter and section states are unchanged. Existing et/en/ru messages are reused; lv/lt/fi include complete status/recovery fallbacks and all existing catalogue keys. Operator-defined or upstream diagnostics are never echoed through the canonical generic fallback. Specific applicability/no-observation/schema/disabled messages have six explicit translations. The published HTTP error reference remains the complete technical meaning/recovery reference.
+Canonical HTTP errors and the six registered composed-resource section errors return server-owned text in the selected locale. Their codes, details, retryAfter and section states are unchanged. Existing et/en messages are reused; lv/lt/fi include complete status/recovery fallbacks and all existing catalogue keys. Operator-defined or upstream diagnostics are never echoed through the canonical generic fallback. Specific applicability/no-observation/schema/disabled messages have six explicit translations. The published HTTP error reference remains the complete technical meaning/recovery reference.
 
-Canonical `GET /catalog/i18n?lang=fi` returns Resource<{language:UiLocale,messages:Record<string,string>,updatedAt:Timestamp,stale:boolean}> with the same complete key set in all six languages. It uses server-owned dictionaries; default JSON still accepts its original language query and returns its original three-language representation. Translation data and exact request/response/error fixtures are [ui-extra.json](backend/src/lib/ui-extra.json) and [v27-locales.json](backend/src/mocks/data/v27-locales.json). No English fallback is substituted for a missing lv/lt/fi catalogue key; a key-set CI check rejects missing translations. Remaining selected data-field labels and factual outlook templates are specified separately before their implementation.
+Canonical `GET /catalog/i18n?lang=fi` returns Resource<{language:UiLocale,messages:Record<string,string>,updatedAt:Timestamp,stale:boolean}> with the same complete key set in both languages. It uses server-owned dictionaries; default JSON still accepts its original language query and returns its original three-language representation. Translation data and exact request/response/error fixtures are [ui-extra.json](backend/src/lib/ui-extra.json) and [v27-locales.json](backend/src/mocks/data/v27-locales.json). No English fallback is substituted for a missing lv/lt/fi catalogue key; a key-set CI check rejects missing translations. Remaining selected data-field labels and factual outlook templates are specified separately before their implementation.
 
 ### Canonical aggregate applicability (specified before implementation)
 
@@ -1462,7 +1450,7 @@ Static path segments are case-sensitive, including `/api/v1`. Use the exact path
 
 Canonical `GET /devices/:id/feed` also applies the canonical digest data schema to `data.scenes[]` entries whose type is digest. The exact binding and nested section pointer are [embedded-sections.json](backend/src/api/conventions/embedded-sections.json), with an exact native/canonical feed example in [v27-scenes.json](backend/src/mocks/data/v27-scenes.json). This closes the nested aggregate in addition to the five top-level sectioned operations.
 
-That scene's data is exactly the canonical data payload of `/me/digest/today`, including typed section statuses, normalized content and EUR/cents-per-kWh money. It does not contain another Resource envelope. Conversion uses the already validated native scene subtree, never an already converted monetary value, so factors/VAT are applied once. Scene order/ids/durations, leases, generation, freshness, article references, other scene variants and default JSON stay unchanged. No extra reads, writes or source calls occur. Invalid native data retains the original response-schema failure behavior; safe section-local validation errors retain the digest's documented behavior. CI must detect a new unbound nested sections schema. Six-language presentation and applicability distinctions are still pending.
+That scene's data is exactly the canonical data payload of `/me/digest/today`, including typed section statuses, normalized content and EUR/cents-per-kWh money. It does not contain another Resource envelope. Conversion uses the already validated native scene subtree, never an already converted monetary value, so factors/VAT are applied once. Scene order/ids/durations, leases, generation, freshness, article references, other scene variants and default JSON stay unchanged. No extra reads, writes or source calls occur. Invalid native data retains the original response-schema failure behavior; safe section-local validation errors retain the digest's documented behavior. CI must detect a new unbound nested sections schema. Two-language presentation and applicability distinctions are still pending.
 
 ### Typed feature-catalogue samples (specified before implementation)
 
@@ -1483,7 +1471,7 @@ Canonical `GET /catalog/features` gives concrete types to all ten `data.sections
 
 Sections use the strict Section union already defined. Native source constraints validate before conversion; exact inherited monetary rules apply once. The item sample and successful/stale corresponding section data agree. Missing observations yield null item samples; a successful null observation is unavailable. Malformed samples yield null item samples and safe section-local RESPONSE_SCHEMA_ERROR, preserving other sections. Empty valid arrays remain valid observations. No additional upstream/database reads, fixture fallback, preference write or cache mutation is introduced; default JSON remains unchanged.
 
-For baltic, the native cached source has `{success:true,data:{real:{timestamp:number,production:number|null,consumption:number|null,system_balance:number|null,production_renewable?:number|null,solar_energy_production?:number|null}[]}}`. timestamp is Unix seconds in that internal provider payload only. The canonical sample selects the last row, converts its instant to ISO8601 with offset and projects/renames the listed measurements; absent optional measurements become null. An empty real array yields no sample. Provider arrays and attached sample content retain their bounded sample semantics; dedicated data routes provide browsing/history. Applicability states on other composed resources and six-language presentation remain pending.
+For baltic, the native cached source has `{success:true,data:{real:{timestamp:number,production:number|null,consumption:number|null,system_balance:number|null,production_renewable?:number|null,solar_energy_production?:number|null}[]}}`. timestamp is Unix seconds in that internal provider payload only. The canonical sample selects the last row, converts its instant to ISO8601 with offset and projects/renames the listed measurements; absent optional measurements become null. An empty real array yields no sample. Provider arrays and attached sample content retain their bounded sample semantics; dedicated data routes provide browsing/history. Applicability states on other composed resources and two-language presentation remain pending.
 
 ### Typed onboarding preview samples (specified before implementation)
 
@@ -1491,7 +1479,7 @@ Canonical `POST /onboarding/preview` gives concrete types to its cached weather/
 
 `data.weather` is null or `{current:{tempC,feelsLikeC,windMs,windDir,precipMm,code},hourly:{time,tempC,precipProb,code}[],daily:{date,minC,maxC,precipMm,code,sunrise,sunset}[]}`. All numbers/ISO dates/instants use the concrete `/weather` field schemas; these cached samples have no city/extras/freshness fields or current.description. `data.markets` is null or `{symbol,name,exchange,price:Money,currency,change:Money,changePct:number,sparkline:Money[]}[]`, using the canonical `/markets` quote schema and its exact inherited monetary rules. Each quote keeps its own currency/subunit spelling and incVat=null. These are bounded attached cache samples; use the dedicated data routes for browsing/continuations. The news, currency and electricity root fields keep their existing canonical shapes, including all final-price/VAT normalization.
 
-Each of news/weather/electricity/markets/currency uses the previously defined strict Section union, with its concrete corresponding root-field data type. The original source schema is validated before sample conversion; prices are normalized exactly once. A disabled panel (absent from enabled) is unavailable with FEATURE_DISABLED. A missing cached observation, or news.available=false, is unavailable with UPSTREAM_UNAVAILABLE. A malformed sample becomes null in its root field and a safe RESPONSE_SCHEMA_ERROR in that section; other sections remain usable. Unknown/provider/private fields and rejected sample values are not echoed. No upstream calls, invented observation, fixture fallback, preference write or cache mutation is introduced. Catalog-feature sample typing, other aggregate statuses and six-language presentation remain separate pending increments.
+Each of news/weather/electricity/markets/currency uses the previously defined strict Section union, with its concrete corresponding root-field data type. The original source schema is validated before sample conversion; prices are normalized exactly once. A disabled panel (absent from enabled) is unavailable with FEATURE_DISABLED. A missing cached observation, or news.available=false, is unavailable with UPSTREAM_UNAVAILABLE. A malformed sample becomes null in its root field and a safe RESPONSE_SCHEMA_ERROR in that section; other sections remain usable. Unknown/provider/private fields and rejected sample values are not echoed. No upstream calls, invented observation, fixture fallback, preference write or cache mutation is introduced. Catalog-feature sample typing, other aggregate statuses and two-language presentation remain separate pending increments.
 
 ### Typed aggregate sections, first increment (specified before implementation)
 
@@ -1509,7 +1497,7 @@ Dashboard data uses the concrete canonical data schema of its named read operati
 
 Existing successful/stale section state is preserved with validated data. A configured-disable/key/rights error in the exact unavailableCodes list becomes unavailable and retains its code/message. Other existing errors stay error. A null successful observation becomes unavailable with UPSTREAM_UNAVAILABLE. Invalid child data becomes a section-local error with RESPONSE_SCHEMA_ERROR and the safe message `Unexpected response from the server.`; other sections remain usable and private/provider data is not echoed. Section error codes must come from the HTTP error catalogue; this does not imply an HTTP status for a section inside a200 aggregate. Default JSON retains its existing section schema/state semantics.
 
-Exact real-shape development examples for successful/stale nested electricity and the two error states are in [v27-sections.json](backend/src/mocks/data/v27-sections.json). Six-language error presentation, the two remaining opaque onboarding/catalogue sample aggregates and other composed resources follow in later separately specified increments; this step does not claim their migration is complete.
+Exact real-shape development examples for successful/stale nested electricity and the two error states are in [v27-sections.json](backend/src/mocks/data/v27-sections.json). Two-language error presentation, the two remaining opaque onboarding/catalogue sample aggregates and other composed resources follow in later separately specified increments; this step does not claim their migration is complete.
 
 ### Remaining collection views (specified before implementation)
 
@@ -1577,7 +1565,7 @@ Exact clock/boundary fixtures and a canonical name-day response are in [v27-time
 
 Request `Accept: application/vnd.hommik.v2+json` on an existing `/api/v1` operation to opt into the canonical representation. The URL, cookie path, authorization, side effects, request JSON and HTTP status remain those of that operation. Missing Accept, `*/*` and `application/json` select the existing representation. The server sends `Vary: Accept` and the selected Content-Type. There is no implicit upgrade. Existing frontend and Pi callers can continue using their current contract.
 
-This is the first conventions increment. Cursor normalization, aggregate statuses and six-language presentation follow in separately specified increments; this increment does not claim those migrations are complete.
+This is the first conventions increment. Cursor normalization, aggregate statuses and two-language presentation follow in separately specified increments; this increment does not claim those migrations are complete.
 
 Every registered JSON success response other than operational `/health` and the versioned `/me/export` download has this exact envelope in the canonical representation:
 
@@ -1586,7 +1574,7 @@ type Resource<T> = {
   data: T;
   updatedAt: string; // ISO8601 with offset; native snapshot timestamp, otherwise representation time
   stale: boolean; // native cached-fallback indication; missing native flag means false
-  locale: "et" | "en" | "ru" | "lv" | "lt" | "fi";
+  locale: "et" | "en";
   timezone: string; // resolved IANA request calendar timezone
   source: {
     id: string; // hommik:<first path segment>, identifies this composed resource
@@ -1608,7 +1596,7 @@ Electricity exchange prices and forecast errors/quantiles convert from EUR/MWh t
 
 The exact canonical fixtures for all271 eligible responses and the two extended error examples are [v27.json](backend/src/mocks/data/v27.json). They are illustrative development values. Real mode never reads them. Runtime conversion first validates the original Zod response (including refinements), then validates the converted representation against its generated canonical Zod/JSON Schema. Invalid output returns a safe RESPONSE_SCHEMA_ERROR. Empty204 responses, SSE frames, binary downloads, operational health and account-export schemas retain their own documented protocols.
 
-Canonical errors use `{error:{code:string,message:string,details?:{path:string,code:string}[],retryAfter?:number}}`. details contains safe validation paths/codes, never submitted values, credentials or provider internals; retryAfter is nonnegative seconds and agrees with Retry-After when present. Legacy errors retain their strict two-field body. Both representations use the existing correct HTTP status and X-Request-ID. Six-language error messages and the complete code-meaning reference follow in the localization increment.
+Canonical errors use `{error:{code:string,message:string,details?:{path:string,code:string}[],retryAfter?:number}}`. details contains safe validation paths/codes, never submitted values, credentials or provider internals; retryAfter is nonnegative seconds and agrees with Retry-After when present. Legacy errors retain their strict two-field body. Both representations use the existing correct HTTP status and X-Request-ID. Two-language error messages and the complete code-meaning reference follow in the localization increment.
 
 OpenAPI3.1 version27.0.0 publishes both JSON response media types and exact schemas/examples per operation. The default generated client pins application/json; canonical calls will receive separate typed access so existing callers do not acquire a union of incompatible response DTOs.
 
@@ -1690,7 +1678,7 @@ POST evaluate queues classifier-evaluation; train queues classifier-training. Bo
 
 Training uses only admin-approved ClassifierExample snapshots tied to visible matching-origin stored public RSS articles. Report comments, user/device ids, private context and raw engagement are excluded. At most the latest2000 reviewed examples are scanned, with scanned/current/reviewed counts and truncation explicit. New training rejects changed source snapshots, cleared/replaced labels, inactive/hidden/deleted sources/articles and mismatched origins. Stored story id (otherwise content hash) groups keep repeated reports together; chronological group splitting holds out the newest quarter. This cannot identify every unclustered paraphrase, which remains a limitation. Labels/outcomes from held-out groups never enter rule generation.
 
-The feedback-rules-1 learner proposes bounded normalized two/three-word context rules in et/en/ru. A rule needs support from at least3 distinct training groups and purity≥0.9. Classification requires corroborating rules for one label and preserves confident static predictions. Location rules can only reorder countries already detected by the gazetteer; any changed primary location uses that country's stored reference centroid, never an invented coordinate. It does not learn arbitrary locations from report text or claim city-level improvement. Baseline static category/geotag functions remain independently usable.
+The feedback-rules-1 learner proposes bounded normalized two/three-word context rules in et/en. A rule needs support from at least3 distinct training groups and purity≥0.9. Classification requires corroborating rules for one label and preserves confident static predictions. Location rules can only reorder countries already detected by the gazetteer; any changed primary location uses that country's stored reference centroid, never an invented coordinate. It does not learn arbitrary locations from report text or claim city-level improvement. Baseline static category/geotag functions remain independently usable.
 
 Per kind, activation requires≥24 training examples,≥8 held-out examples,≥2 already-correct baseline controls,≥3 improved held-out predictions, at least5 percentage points better accuracy and zero regressions on held-out examples that the baseline got right. Insufficient/non-improving candidates remain explicitly inactive; a valid prior model can be retained. These are measurements on reviewed feedback, whose selection bias prevents a population-accuracy claim. Original RSS feed-category annotations are not stored; available source section/URL and the frozen text define the documented baseline input. Training/version metrics are retained52weeks.
 
@@ -1776,7 +1764,7 @@ outletCount counts eligible distinct canonical outlets, even if some have no usa
 
 A live-data check found an upstream cluster joining different developments through shared background context. Algorithm rss-mmr-2 therefore admits sentence candidates only from the latest eligible article and articles whose headlines directly match that latest headline under the existing conservative event-signature matcher; summary/background text cannot create this link. This prevents a transitive topic cluster from producing a misleading multi-source narrative. Original outletCount still describes the full stored cluster; candidateOutlets describes this narrower usable cohort. If fewer2 qualifying outlets have usable text, return INSUFFICIENT_SOURCE_TEXT. Cross-language headlines with no lexical event match may deliberately be unavailable; no translation/model is used to infer agreement. This is a conservative filter, not factual verification. Its algorithm/cache key changed so earlier unqualified cached selections cannot be served.
 
-Selection uses deterministic language-aware sentence boundaries, et/en/ru stopword removal, TF-IDF vectors and maximal marginal relevance (lambda0.7). The relevance centroid gives equal weight to outlets; one canonical outlet contributes at most one selected sentence. Near-duplicate sentences are excluded. This is lexical redundancy reduction, not multilingual semantic understanding or factual verification; cross-language paraphrases can repeat facts. Text is quoted from RSS, whose claims can be wrong or incomplete. Complete sentences are40–500characters with at least6 word/number tokens; obvious read-more/subscription boilerplate, markup and ellipsis-truncated endings are omitted. No body text is retrieved.
+Selection uses deterministic language-aware sentence boundaries, et/en stopword removal, TF-IDF vectors and maximal marginal relevance (lambda0.7). The relevance centroid gives equal weight to outlets; one canonical outlet contributes at most one selected sentence. Near-duplicate sentences are excluded. This is lexical redundancy reduction, not multilingual semantic understanding or factual verification; cross-language paraphrases can repeat facts. Text is quoted from RSS, whose claims can be wrong or incomplete. Complete sentences are40–500characters with at least6 word/number tokens; obvious read-more/subscription boilerplate, markup and ellipsis-truncated endings are omitted. No body text is retrieved.
 
 At most5000 eligible stored candidate articles/100 outlets are processed; excess returns503 SUMMARY_CAPACITY_BOUND, never misleading totals. Sentence selection retains at most20 usable sentences per outlet (newest article first, then original sentence order), then a round-robin pool of at most400 across outlets. selectionTruncated:true states when either candidate bound dropped usable text; it never changes outletCount. Deterministic MMR ties use publication time/article id/offset. All final quotes remain2–3 original sentences from distinct canonical outlets.
 
@@ -1825,7 +1813,7 @@ CoverageRegionReference = {
 };
 ```
 
-Source ids are grouped through the existing canonical outlet mapping: ERR et/en/ru count once, Postimees/Delfi language editions count once, BBC world/business count once. Coverage labels use the earliest included article's actual source name; sourceNames preserves all included edition names. Identical normalized URLs within an outlet count once. Usable HTTP(S) headline links and matching data origin are required. No publisher body is fetched or stored by these endpoints. ArticleCount is the eligible deduplicated stored count; inactive historical feed articles remain facts, subject to global curation.
+Source ids are grouped through the existing canonical outlet mapping: ERR et/en count once, Postimees/Delfi language editions count once, BBC world/business count once. Coverage labels use the earliest included article's actual source name; sourceNames preserves all included edition names. Identical normalized URLs within an outlet count once. Usable HTTP(S) headline links and matching data origin are required. No publisher body is fetched or stored by these endpoints. ArticleCount is the eligible deduplicated stored count; inactive historical feed articles remain facts, subject to global curation.
 
 Outlets are ordered by earliest included RSS publication time then id. Each shows at most10 earliest headlines ordered by publication time/id; headlinesTruncated states when more eligible articles exist. firstReportedEstimated reflects the earliest retained timestamp's existing estimate marker. firstObservedAt is the earliest stored firstSeenAt. These are dataset observations/claims, never proof that an outlet reported an event first. Root title is the latest eligible article title; root times/counts are computed across the same deduplicated dataset. Maximum5000 articles/100 outlets; exceeding the bound returns503 COVERAGE_CAPACITY_BOUND instead of misleading truncated totals.
 
@@ -1917,7 +1905,7 @@ TranslationItem = {
 
 The agent proxies only its own device endpoint and forwards the generation captured when the view was composed. A late response cannot clear a newer pairing. No translation batch is cached/offline-replayed by the agent; the renderer keeps original feed text while offline. No broader news/account bypass is added to device credentials.
 
-Title/summary are the existing bounded RSS fields (at most500/1500characters); no full article is fetched. Source languages et/en/ru are supported; others return available:false/UNSUPPORTED_LANGUAGE with originals intact. When original language already equals the target, available:true, reason:null and translation:null indicate that no machine translation was needed or counted. Successful output always carries machineTranslated:true and its provider credit. The localized notice explains that translation can contain mistakes and originals remain available. No reliability score or political assessment is generated.
+Title/summary are the existing bounded RSS fields (at most500/1500characters); no full article is fetched. Source languages et/en are supported; others return available:false/UNSUPPORTED_LANGUAGE with originals intact. When original language already equals the target, available:true, reason:null and translation:null indicate that no machine translation was needed or counted. Successful output always carries machineTranslated:true and its provider credit. The localized notice explains that translation can contain mistakes and originals remain available. No reliability score or political assessment is generated.
 
 Failed upstreams use only matching real cached translations with stale:true. A cold unavailable result is available:false with translation:null and an explicit reason, never an English-copy/fake translation. UpdatedAt is the cache fetch time for translated data or the original article's fetchedAt otherwise. Bulk stale is true when any item is stale. No unavailable result is cached as successful translation. ApiCache keys include content hash, target, real/fixture origin and permitted-provider policy; changed/hidden content and a disabled provider cannot be resurrected through a cache hit. Translation cache TTL is30days. Expired cache entries can be purged through the existing retention job. No personal export group/migration is added.
 
@@ -1972,7 +1960,7 @@ DeviceReleaseNotes = {
 | GET `/devices/:id/releases`                  | paired device bearer; required `version` runtime agent semver, optional `channel`stable(default)/beta                                                     | DeviceReleaseNotes; only unseen published notes for that exact version/channel      |
 | POST `/devices/:id/releases/:releaseId/seen` | paired device bearer, captured `X-Hommik-Generation`; `{version:string,channel:"stable"                                                                   | "beta"}`                                                                            | 204; idempotent acknowledgement, only the matching published release |
 
-Public reads cache60s with stale real fallback and always re-filter future publication times. Private reads use no-store and no offline/stale assignment/ack fallback; database failures are typed503. A new39th `device.release-notes` feature flag gates private offers (empty unavailable response when disabled), while an already displayed note can still be acknowledged after disabling. No flags change the existing OTA selection or rollback safety. Runtime version is self-reported by an authenticated agent; it is not hardware attestation or proof of rendering. Unknown release404 RELEASE_NOT_FOUND; duplicate publication409 RELEASE_CONFLICT; mismatched version/channel409 RELEASE_MISMATCH. All inputs are strict and errors localized in et/en/ru.
+Public reads cache60s with stale real fallback and always re-filter future publication times. Private reads use no-store and no offline/stale assignment/ack fallback; database failures are typed503. A new39th `device.release-notes` feature flag gates private offers (empty unavailable response when disabled), while an already displayed note can still be acknowledged after disabling. No flags change the existing OTA selection or rollback safety. Runtime version is self-reported by an authenticated agent; it is not hardware attestation or proof of rendering. Unknown release404 RELEASE_NOT_FOUND; duplicate publication409 RELEASE_CONFLICT; mismatched version/channel409 RELEASE_MISMATCH. All inputs are strict and errors localized in et/en.
 
 Acknowledgements store releaseId/deviceId/current ownership generation/seenAt, unique per tuple, and cascade on device/release deletion. They are cleared on unpair/account erasure, so an old owner's view cannot hide a new owner's notes. Account export is now **schemaVersion19**, with57 groups: the previous56 plus `releaseAcknowledgements` containing `{releaseId,deviceId,generation,seenAt}` for the requester's currently owned device generations. No provider secret/salt is added. Acknowledgements older than13calendar months expire through privacy retention; versioned public notes remain public product documentation.
 
@@ -2065,7 +2053,7 @@ Both `data.experiments` (new38th catalog key) and `data.analytics` must permit t
 
 To preserve aggregate-only analytics, the measurement unit is **subject-day**, not a unique lifetime person: one exposed and at most one converted subject per experiment/variant/UTC day. The submitted day must equal today's UTC day; conversion requires an earlier accepted exposure that day (409 EXPOSURE_REQUIRED otherwise). Repeated exposure/conversion is idempotent and duplicate:true; retries crossing UTC midnight must retain the old day and are rejected rather than recounting. An inactive experiment returns ignored202. The client cannot send content, arbitrary metrics or custom dimensions. Events are limited120/minute per authenticated subject. Separate user/device experiments cannot combine their denominators.
 
-Only daily experiment/variant totals remain for13calendar months. A per-experiment/day purpose-separated HMAC dedupe ledger holds a variant and converted bit until that UTC day's start+48h; no raw user/device ids, event text, IP addresses, cross-experiment identifier or event-time history is stored. The existing analytics-retention job purges both. Opt-out immediately prevents new assignments/counts; unlinkable aggregates and short-lived retry ledgers follow their retention, as for v15. No personal export group is added. Wilson95% intervals are **descriptive**: repeated subject-days, self-selection, client reporting and simultaneous experiments violate simple independent-trial assumptions. Results do not declare a winner, statistical significance or causality; the notice explains this in et/en/ru.
+Only daily experiment/variant totals remain for13calendar months. A per-experiment/day purpose-separated HMAC dedupe ledger holds a variant and converted bit until that UTC day's start+48h; no raw user/device ids, event text, IP addresses, cross-experiment identifier or event-time history is stored. The existing analytics-retention job purges both. Opt-out immediately prevents new assignments/counts; unlinkable aggregates and short-lived retry ledgers follow their retention, as for v15. No personal export group is added. Wilson95% intervals are **descriptive**: repeated subject-days, self-selection, client reporting and simultaneous experiments violate simple independent-trial assumptions. Results do not declare a winner, statistical significance or causality; the notice explains this in et/en.
 
 All admin reads/mutations are audited. Unknown id404 EXPERIMENT_NOT_FOUND; stale revision/state/overlap409 EXPERIMENT_CONFLICT; bad date/variant/range400 VALIDATION_ERROR. GET results and assignments expose no salt or HMAC. Mock seed launches only a fixture-origin device example; no real user, display, telemetry or external provider is contacted.
 
@@ -2182,7 +2170,7 @@ EmailSettings = {
 EmailDelivery = {
   id: string,
   template: EmailTemplate,
-  language: "et" | "en" | "ru",
+  language: "et" | "en",
   status: EmailStatus,
   attempts: number,
   createdAt: ISO8601,
@@ -2411,7 +2399,7 @@ All catalog keys appear once in the user/device lists. Unpaired device discovery
 
 Rules are evaluated for HOMMIK_ENVIRONMENT (or NODE_ENV), matching that environment and `"*"`. Any matching global `enabled:false`, including wildcard, is an unconditional kill switch. Otherwise device > user > verified organisation > global; at each scope the exact environment wins over wildcard. Rollout uses a SHA-256 cohort of environment, key and the authenticated device id, otherwise user id, otherwise verified org id, otherwise the shared anonymous public cohort. It uses no IP, tracking cookie or third-party identifier. A more-specific rule cannot bypass a global kill switch or a missing credential/licence. Organisation storage/membership/assignment is introduced as an internal foundation here; organisation management endpoints remain Phase7.
 
-Rules and verified subject context are cached for at most30seconds. Local CRUD invalidates immediately; other replicas refresh within30seconds. An unavailable database never extends a cached enabled decision beyond that bound. Expired cached disables may continue as `stale:true`; otherwise decisions fail closed with reason `FLAGS_UNAVAILABLE`. The effective-decision endpoints can return that explicit unavailable state; a gated operation returns JSON503 `FEATURE_FLAGS_UNAVAILABLE`. Disabled operations return JSON503 `FEATURE_DISABLED`, with localized et/en/ru messages and no fixture substitution. Configuration/licensing guards and their existing error codes continue to apply independently.
+Rules and verified subject context are cached for at most30seconds. Local CRUD invalidates immediately; other replicas refresh within30seconds. An unavailable database never extends a cached enabled decision beyond that bound. Expired cached disables may continue as `stale:true`; otherwise decisions fail closed with reason `FLAGS_UNAVAILABLE`. The effective-decision endpoints can return that explicit unavailable state; a gated operation returns JSON503 `FEATURE_FLAGS_UNAVAILABLE`. Disabled operations return JSON503 `FEATURE_DISABLED`, with localized et/en messages and no fixture substitution. Configuration/licensing guards and their existing error codes continue to apply independently.
 
 Every optional integration is gated at its service/network boundary, including background jobs and cache reads: forecast; Finnhub, Alpha Vantage and Twelve Data; FIRMS, AIS and OpenSky; ENTSO-E and Fingrid; email and Web Push; smart-home connections; Google/Outlook/ICS calendars. Data/panel and layer keys in the existing catalog additionally gate their own services. Disabling an integration cannot activate an alternative forbidden by the market licence policy. Disabled automatic/manual jobs are recorded as skipped with a code. Open live provider connections recheck global gates within30seconds and close while disabled; re-enablement still requires their original leader/configuration checks. SSE recipient/viewport delivery obeys the current user/device rules, not just the rules when the connection opened. A disabled broadcast/diagnostic feature cannot bypass ownership/consent checks. Account login/logout, erasure/export and feature-flag administration stay accessible independently of optional integrations.
 
@@ -2569,7 +2557,7 @@ Device health gains the optional field `agentVersion?:string` (1–80 characters
 
 Privacy export gains `additionalData.schemaVersion:11` and record kinds `adminActions`, `featureFlags`, `broadcasts`, `storyCurations`, `feedback`, `diagnosticConsents`, `diagnosticRequests`, `adminJobRequests`, each present once including empty arrays. Existing kinds/fields remain. Scope is the actor's own administrative actions/authorship, own user flags/current owned device flags, own feedback and consented diagnostics, and own queued job requests; secrets/log contents are excluded unless still within that owner's current consent. Account erasure removes these owned personal rows, anonymizes retained audit actor/target references and deletes diagnostic contents; no other account's records are erased. Audit retention is 13 calendar months; diagnostic content expires with consent, broadcast history after 30 days. Existing retention policies continue.
 
-Mock documents for every operation are in `backend/src/mocks/data/v11-admin.json`; only the explicit mock/test loader may seed them. Real mode never falls back to these documents. New errors and operational labels are provided in et/en/ru. No external data source or paid service is introduced by this admin API.
+Mock documents for every operation are in `backend/src/mocks/data/v11-admin.json`; only the explicit mock/test loader may seed them. Real mode never falls back to these documents. New errors and operational labels are provided in et/en. No external data source or paid service is introduced by this admin API.
 
 Erasure clarification: global operational flags, story curation and job metadata retain their effect with a cleared actor reference; deleting an administrator must not accidentally re-enable a disabled integration or unhide a moderated story. Own broadcasts are cancelled/deleted, own feedback/diagnostics and user-scoped flags are deleted, and retained audit actor/user-target references are anonymized. Self-disable is forbidden; `LAST_ADMIN_REQUIRED` takes precedence when the target is the last enabled verified administrator. This restriction does not prevent the existing account-erasure flow.
 
@@ -2638,7 +2626,7 @@ Daily retention keeps raw device engagement for 90 days; device action logs and 
 
 Learned interest records without subsequent activity also expire after 90 days. Cookie identity and its language context are both cleared when a device bearer credential is supplied; a cookie cannot widen that device's scope or supply another account's error-message language.
 
-Part 2.11 language clarification: `GET /calendar/today?date=YYYY-MM-DD&language=et|en|ru` retains its existing object and holiday `{date,name,nameEn}` shape. `name` follows the explicit language, otherwise the account language, otherwise Estonian. `nameEn` remains the English reference label. Device day scenes use the owner's language. Monthly-estimate assumptions and backend-generated electricity/aurora/interconnector notification labels also follow the account language; publisher and agency quotations retain their original wording.
+Part 2.11 language clarification: `GET /calendar/today?date=YYYY-MM-DD&language=et|en` retains its existing object and holiday `{date,name,nameEn}` shape. `name` follows the explicit language, otherwise the account language, otherwise Estonian. `nameEn` remains the English reference label. Device day scenes use the owner's language. Monthly-estimate assumptions and backend-generated electricity/aurora/interconnector notification labels also follow the account language; publisher and agency quotations retain their original wording.
 
 ## v10: audited backend and device corrections
 
@@ -2674,7 +2662,7 @@ A country acting near the start of the headline outranks an object or summary me
 
 ### Part 1.5: localized event places
 
-`GET /events` adds optional `language:et|en|ru`, resolved from the query, account language, then `et`. Its exact existing response shape stays unchanged; `events[].location.name` and its nested article location names are resolved through gazetteer identifiers/coordinates without moving their coordinates. `GET /events/:id/briefing?language=et|en|ru` supports the same languages and returns the existing `{eventId,language,mode:"extractive",steps,updatedAt,stale}`; only template/label text is translated, while quoted source text remains verbatim and cited. Country names use seeded Unicode CLDR names; city names use GeoNames language-labelled current/preferred names, falling back to the canonical gazetteer spelling when no translation exists. Country/city translations are stored in the gazetteer. Public shared SSE event records retain their canonical English place spelling; clients refetch localized events by ID. Mock events use these same gazetteer translations.
+`GET /events` adds optional `language:et|en`, resolved from the query, account language, then `et`. Its exact existing response shape stays unchanged; `events[].location.name` and its nested article location names are resolved through gazetteer identifiers/coordinates without moving their coordinates. `GET /events/:id/briefing?language=et|en` supports the same languages and returns the existing `{eventId,language,mode:"extractive",steps,updatedAt,stale}`; only template/label text is translated, while quoted source text remains verbatim and cited. Country names use seeded Unicode CLDR names; city names use GeoNames language-labelled current/preferred names, falling back to the canonical gazetteer spelling when no translation exists. Country/city translations are stored in the gazetteer. Public shared SSE event records retain their canonical English place spelling; clients refetch localized events by ID. Mock events use these same gazetteer translations.
 
 Translation reference attribution: Unicode CLDR (Unicode License v3) and GeoNames (CC BY 4.0, attribution “GeoNames”). Verified source URLs: `https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-localenames-full/main/ru/territories.json` and `https://download.geonames.org/export/dump/alternateNamesV2.zip`. Translations alter labels only, not event facts or geographic certainty.
 
@@ -2706,7 +2694,7 @@ Preview latency follow-up to Part 1.10: preview news ranks at most the 200 newes
 
 ### Part 1.12: translated market sectors
 
-`GET /markets/:symbol/profile?language=et|en|ru` adds `sectorId:string|null` and `sectorNames:{et:string,en:string,ru:string}|null`; its existing `sector:string|null` is the selected translation. All other fields retain their meanings. `GET /markets/heatmap?universe=baltic|us|eu&language=et|en|ru` keeps its envelope and symbol shapes; each sector group becomes `{sector:string,sectorId:string,sectorNames:{et,en,ru},symbols:[existing symbol objects]}`. Language resolves query → account → `et`. Stable sector IDs include `financials,technology,industrials,utilities,consumer-staples,consumer-discretionary,communication-services,health-care,energy,materials,real-estate,other`. Unknown non-null industries use `other` translated as Muu/Other/Другое; null profile sectors stay null. Canonical provider data remains cached once, so changing language does not fetch again. Mock responses expose the same names/IDs.
+`GET /markets/:symbol/profile?language=et|en` adds `sectorId:string|null` and `sectorNames:{et:string,en:string,ru:string}|null`; its existing `sector:string|null` is the selected translation. All other fields retain their meanings. `GET /markets/heatmap?universe=baltic|us|eu&language=et|en` keeps its envelope and symbol shapes; each sector group becomes `{sector:string,sectorId:string,sectorNames:{et,en,ru},symbols:[existing symbol objects]}`. Language resolves query → account → `et`. Stable sector IDs include `financials,technology,industrials,utilities,consumer-staples,consumer-discretionary,communication-services,health-care,energy,materials,real-estate,other`. Unknown non-null industries use `other` translated as Muu/Other/Другое; null profile sectors stay null. Canonical provider data remains cached once, so changing language does not fetch again. Mock responses expose the same names/IDs.
 
 ### Part 1.13: licensed market-provider policy
 
@@ -2744,11 +2732,11 @@ Source verification on 2026-12-01: all thirteen map/Baltic API/documentation pro
 
 ### Part 2.3: localized country pages and timelines
 
-`GET /countries/:iso2?language=et|en|ru` retains its existing sections and adds root `name:string`, `name_ru:string` and `language:'et'|'en'|'ru'`, keeping `name_et`/`name_en`. Explicit language overrides account language, then defaults to Estonian. `profile.capital`, `profile.languages[]`, `profile.currencies[].name` and `indicators.items[].name` use the selected language. Capital/country names come from the seeded gazetteer; language/currency labels use Unicode CLDR through Node Intl and retain a canonical source spelling when no translation exists. Source quotations, numerical observations, stable indicator/currency IDs and source URLs remain unchanged.
+`GET /countries/:iso2?language=et|en` retains its existing sections and adds root `name:string`, `name_ru:string` and `language:'et'|'en'|'ru'`, keeping `name_et`/`name_en`. Explicit language overrides account language, then defaults to Estonian. `profile.capital`, `profile.languages[]`, `profile.currencies[].name` and `indicators.items[].name` use the selected language. Capital/country names come from the seeded gazetteer; language/currency labels use Unicode CLDR through Node Intl and retain a canonical source spelling when no translation exists. Source quotations, numerical observations, stable indicator/currency IDs and source URLs remain unchanged.
 
 The country `weather` object retains all fields and adds `description_ru:string|null` and `description:string|null`; `capital` is localized, and `description` selects the requested language from the observed WMO code. Null observations stay null. Country `events[].location` and nested article locations follow the same language. All other fields retain their v4/v10 meanings, including layer availability reasons.
 
-`GET /countries/:iso2/timeline?from=&to=&limit=&language=et|en|ru` adds root `language` and localizes event/article location labels in its existing `{iso2,from,to,events,news,truncated,available,updatedAt,stale}` envelope. Dates, source headlines and summaries remain verbatim. Underlying country/reference/indicator/advisory data cache for 24 hours independently of language; capital weather retains its 15-minute refresh and live events/layers retain their own update cadence. Switching languages does not refetch upstream data. Existing explicit mock country observations use these same presentation functions, with separate v10 localized-name fixtures.
+`GET /countries/:iso2/timeline?from=&to=&limit=&language=et|en` adds root `language` and localizes event/article location labels in its existing `{iso2,from,to,events,news,truncated,available,updatedAt,stale}` envelope. Dates, source headlines and summaries remain verbatim. Underlying country/reference/indicator/advisory data cache for 24 hours independently of language; capital weather retains its 15-minute refresh and live events/layers retain their own update cadence. Switching languages does not refetch upstream data. Existing explicit mock country observations use these same presentation functions, with separate v10 localized-name fixtures.
 
 The existing free country-reference replacement for deprecated REST Countries remains mledoze/GeoNames/Natural Earth plus World Bank population/indicators, with the attributions documented in v4 and `DATA-SOURCES.md`. Source endpoints were reverified in `upstreams-v10.json`. MFA `travelAdvisory.exists` indicates the presence of its official country-information page, not a confirmed active danger warning or an invented risk score.
 
@@ -2782,7 +2770,7 @@ Recorded before implementation. New JSON endpoints use the exact common `PublicD
 - `GET /weather/radar` → `{frames:{time:Timestamp,kind:'observed',tileUrl:string}[],bounds:[-180,-85,180,85],maxZoom:7,forecastAvailable:false,...PublicDataMeta}`. RainViewer past two hours only. Same-origin `GET /weather/radar/tiles/:time/:z/:x/:y.png` is a PNG binary exception: time is an advertised frame's Unix seconds; integer z0..7 and x/y within the zoom tile grid. Unknown frames404, invalid coordinates400, upstream failure503. Tile cache and an upstream budget below 100 requests/IP/minute prevent fan-out; no arbitrary image URL accepted. Personal/educational use only with RainViewer attribution.
 - `GET /weather/nowcast?lat=&lon=` → `{location:{lat,lon},method:'model',resolutionMinutes:15,slots:{time:Timestamp,precipMm:number|null}[],rainStartsAt:Timestamp|null,rainStartsInMinutes:number|null,...PublicDataMeta}`. Coordinates together or account/Tallinn location; Open-Meteo's next two hours in eight complete 15-minute slots, threshold0.1mm. It is a precipitation model forecast, not extrapolated radar motion or a guarantee. Five-minute coordinate-rounded cache.
 - `GET /weather/nature?city=tallinn` → `{city:City,air:{pm25:number|null,pm10:number|null,europeanAqi:number|null,alderPollen:number|null,birchPollen:number|null,grassPollen:number|null,...PublicDataMeta},aurora:{current:{time:Timestamp,kp:number}|null,forecast:{time:Timestamp,kp:number,kind:'observed'|'estimated'|'predicted'}[],...PublicDataMeta},updatedAt,stale}`. Open-Meteo/CAMS air/pollen (15min) and NOAA planetary Kp (15min); a Kp index alone does not predict visible aurora at a person's location. `/me/alert-rules` adds `type:'aurora',params:{thresholdKp:number0..9}`; it evaluates only a recent observed Kp and sends at most one rising-threshold notice per observation, through the same quiet/email/push/inbox channels. Severity is round(Kp/9\*100); minSeverity still applies.
-- `GET /calendar/holidays?year=YYYY&language=et|en|ru` → `{year,holidays:{date:Date,name:string,name_et:string,name_en:string,name_ru:string}[],sourceUrl:string,updatedAt,stale:false}`. Year1900..2200 defaults current Tallinn year; official Estonian public holidays, including computus-based dates. Existing `/calendar/today` keeps days-until semantics.
+- `GET /calendar/holidays?year=YYYY&language=et|en` → `{year,holidays:{date:Date,name:string,name_et:string,name_en:string,name_ru:string}[],sourceUrl:string,updatedAt,stale:false}`. Year1900..2200 defaults current Tallinn year; official Estonian public holidays, including computus-based dates. Existing `/calendar/today` keeps days-until semantics.
 
 Verified 2026-12-01: national unified ZIP is valid ZIP64, with 18,299 stops/2,384 routes/25 merged feeds; obsolete peatus.ee/gtfs URLs return HTML and are replaced by `https://eu-gtfs.remix.com/estonia_unified_gtfs.zip`. Attribute the ministry/Peatus and originating agencies; open-data reuse conditions remain linked in DATA-SOURCES.md. Tallinn Airport's public WordPress flights endpoint and Tark Tee's public ArcGIS-compatible feeds return live records without paid keys; their public availability does not itself grant commercial redistribution (status unclear). RainViewer removed future radar on 2026-01-01 and limits personal/educational API use to max zoom7/100 requests per IP/minute; Open-Meteo model precipitation supplies the separate two-hour forecast. Open-Meteo/CAMS require CC BY4.0 attribution and a paid API plan for commercial hosted access. NOAA-produced Kp data is public domain with source credit/no endorsement; third-party material is excluded. Official holiday source: `https://www.riigiteataja.ee/akt/P%C3%9CTS`. Current probe evidence and source gaps are retained in backend/verification.
 
@@ -2802,7 +2790,7 @@ Chosen-time jobs create one digest notification per day, with a same-day two-hou
 
 ### Part 2.10: grouped full-text and typo-tolerant search
 
-`GET /search?q=&from=&to=&source=&limit=20&language=et|en|ru` retains legacy `items:Article[]` and `total:number` as aliases of its article group, plus `updatedAt,stale`. Adds `query:string,language:'et'|'en'|'ru',groups:{articles:SearchGroup<Article>,stocks:SearchGroup<SearchInstrument>,countries:SearchGroup<SearchCountry>,stops:SearchGroup<SearchStop>}`. Exact `SearchGroup<T>={items:T[],total:integer>=0,totalExact:boolean,match:'exact'|'fuzzy'|'none'}`; `SearchInstrument={symbol,name,exchange,currency,kind:string}`, `SearchCountry={iso2,name,name_et,name_en,name_ru,capital:string|null,lat,lon}`, `SearchStop={id,name,lat,lon,code:string|null}`. No prices or private account data are added. Language precedence is query, account, Estonian; labels retain Estonian characters and source article text.
+`GET /search?q=&from=&to=&source=&limit=20&language=et|en` retains legacy `items:Article[]` and `total:number` as aliases of its article group, plus `updatedAt,stale`. Adds `query:string,language:'et'|'en'|'ru',groups:{articles:SearchGroup<Article>,stocks:SearchGroup<SearchInstrument>,countries:SearchGroup<SearchCountry>,stops:SearchGroup<SearchStop>}`. Exact `SearchGroup<T>={items:T[],total:integer>=0,totalExact:boolean,match:'exact'|'fuzzy'|'none'}`; `SearchInstrument={symbol,name,exchange,currency,kind:string}`, `SearchCountry={iso2,name,name_et,name_en,name_ru,capital:string|null,lat,lon}`, `SearchStop={id,name,lat,lon,code:string|null}`. No prices or private account data are added. Language precedence is query, account, Estonian; labels retain Estonian characters and source article text.
 
 q trims to 1..200 characters. limit1..100 applies separately to each group. from/to are inclusive Tallinn calendar dates for articles; source is an exact source ID and does not filter other groups. SQLite FTS5 and PostgreSQL tsvector search title/summary; if no exact article match exists, an indexed trigram candidate query and common Unicode-aware word scorer supply typo suggestions. At most 300 article candidates are scored; if the candidate set is capped, total is a lower bound and totalExact:false. Exact totals remain exact. The bounded metadata catalogs use the same normalization/scorer, with substring/prefix matches ahead of typo suggestions. Stock search uses stored issuer metadata and never makes a quote call. Stops include stored national/town stops; search never triggers a bulk GTFS import. Database triggers keep article trigram indexes current after inserts, edits and deletes. PostgreSQL migration enables its trusted pg_trgm extension (database CREATE privilege required); the SQLite migration uses the bundled FTS5 trigram tokenizer.
 
@@ -2810,11 +2798,11 @@ q trims to 1..200 characters. limit1..100 applies separately to each group. from
 
 Preference `language` and `display.language`, onboarding documents and RSS-source language enums now accept `ru` alongside et/en. Editorial source/language selections remain independent of UI language. New verified feeds: `err-ru` (`https://rus.err.ee/rss`), `postimees-ru` (`https://rus.postimees.ee/rss`) and `delfi-ru` (`https://api.delfi.ee/content-api-feed-exporter/v1/xml?channel[]=077cea2d-2055-11ec-9724-0242c0a88502`). The obsolete rus.delfi.ee RSS paths return404; its official public channel configuration identifies the working free exporter UUID. Their originating outlets retain copyright; links/source credit and existing RSS excerpt limits apply. Language variants count as the same distinct outlet as their parent when ranking, clustering and scoring events. Default editorial languages stay et/en until the user selects Russian news.
 
-`GET /catalog/i18n?language=et|en|ru` → exact `{language:'et'|'en'|'ru',messages:{[key:string]:string},updatedAt:Timestamp,stale:false}`. This is the backend's complete stable-key catalog of owned presentation/status/error/category/fee/automation labels; source quotations, brand/operator/package names and user content are preserved. Query language overrides account language, then Accept-Language, then Estonian. Error envelopes and codes/statuses stay unchanged; backend-owned error messages use the resolved language, including validation, authentication and rate-limit errors. Unknown error codes use a translated status-level fallback instead of leaking an untranslated provider exception.
+`GET /catalog/i18n?language=et|en` → exact `{language:'et'|'en'|'ru',messages:{[key:string]:string},updatedAt:Timestamp,stale:false}`. This is the backend's complete stable-key catalog of owned presentation/status/error/category/fee/automation labels; source quotations, brand/operator/package names and user content are preserved. Query language overrides account language, then Accept-Language, then Estonian. Error envelopes and codes/statuses stay unchanged; backend-owned error messages use the resolved language, including validation, authentication and rate-limit errors. Unknown error codes use a translated status-level fallback instead of leaking an untranslated provider exception.
 
-Existing catalog additions are required strings: `/catalog/features` features add `name_ru,description_ru`; `/catalog/news` categories add `name_ru`; `/catalog/markets/presets` and map presets in `/presets` and `/catalog/map` add `name_ru`; `/catalog/energy` operators add `billHint_ru`. Existing layer unavailability messages and layer names already include Russian. Commodity/macro items add `name_ru`. `/signals/central-banks?language=et|en|ru` retains its shape while localizing bank/rate labels. Energy component/package IDs, time rules, statuses, units and source attributions remain stable; translated UI labels for them are supplied by i18n keys.
+Existing catalog additions are required strings: `/catalog/features` features add `name_ru,description_ru`; `/catalog/news` categories add `name_ru`; `/catalog/markets/presets` and map presets in `/presets` and `/catalog/map` add `name_ru`; `/catalog/energy` operators add `billHint_ru`. Existing layer unavailability messages and layer names already include Russian. Commodity/macro items add `name_ru`. `/signals/central-banks?language=et|en` retains its shape while localizing bank/rate labels. Energy component/package IDs, time rules, statuses, units and source attributions remain stable; translated UI labels for them are supplied by i18n keys.
 
-`GET /weather?city=&language=et|en|ru` and `/weather/compare?cities=&language=` keep their shapes, selecting WMO descriptions and city labels by explicit/account/default language. Agency warnings remain verbatim in an actually supplied source language. `GET /cities?language=` and `/cities/nearest?lat=&lon=&language=` retain their shapes with localized city names. Saved preference/dashboard city labels follow the account language without changing stored coordinates/IDs. Existing country/event/briefing/search/forecast/digest et/en/ru language behavior remains supported. Public holiday translations continue through `/calendar/holidays`; proper name-day names remain unchanged.
+`GET /weather?city=&language=et|en` and `/weather/compare?cities=&language=` keep their shapes, selecting WMO descriptions and city labels by explicit/account/default language. Agency warnings remain verbatim in an actually supplied source language. `GET /cities?language=` and `/cities/nearest?lat=&lon=&language=` retain their shapes with localized city names. Saved preference/dashboard city labels follow the account language without changing stored coordinates/IDs. Existing country/event/briefing/search/forecast/digest et/en language behavior remains supported. Public holiday translations continue through `/calendar/holidays`; proper name-day names remain unchanged.
 
 Geotag version3 adds seeded Russian country/city aliases, country/city case forms, common demonyms and Russian subject/capital-metonym/ambiguous-person rules. New ingestion and an explicit backfill use the same version; English/Estonian rules remain regression-tested. Source headlines/summaries are never machine-translated or replaced with synthetic stories.
 
@@ -3722,7 +3710,7 @@ type PreferencesDocument = {
     regionBalance: number;
     categories: string[];
     sources: string[];
-    languages: ("et" | "en" | "ru")[];
+    languages: ("et" | "en")[];
     mutedKeywords: string[];
     mutedSources: string[];
     mutedCategories: string[];

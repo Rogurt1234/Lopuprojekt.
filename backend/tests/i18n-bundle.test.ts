@@ -1,4 +1,4 @@
-import request from 'supertest';
+import { authenticatedRequests } from './helpers/authenticated-requests.js';
 import { beforeAll, afterAll, afterEach, expect, it, vi } from 'vitest';
 import { createApp } from '../src/app.js';
 import { config } from '../src/config.js';
@@ -11,6 +11,8 @@ import { i18nBundleSchema } from '../src/api/i18n-types.js';
 import { endpoints, openApiDocument } from '../src/api/schemas.js';
 import { canonicalModel, CANONICAL_JSON } from '../src/api/conventions/representation.js';
 import fixture from '../src/mocks/data/v34-i18n.json' with { type: 'json' };
+
+const viewerRequest = authenticatedRequests();
 
 const app = createApp(),
   originalMock = config.MOCK_MODE,
@@ -43,8 +45,8 @@ it('matches every complete contract fixture and the CI missing-key report', () =
   }
   canonicalModel(endpoint).schema.parse(fixture.canonicalResponse);
   expect(fixture.responses.et.messages['settings.fields.energy.package.label']).toBe('Võrgupakett');
-  expect(fixture.responses.ru.messages['activity.titles.notification.created']).toBe(
-    'Новое уведомление',
+  expect(fixture.responses.en.messages['activity.titles.notification.created']).toBe(
+    'New notification',
   );
 });
 it('keeps content hashes stable across language selection and protects the cached catalogue', () => {
@@ -54,7 +56,7 @@ it('keeps content hashes stable across language selection and protects the cache
   expect(interfaceBundle('et').messages['search.commands.night-on.title']).toBe(expected);
   expect(new Set(UI_LOCALES.map((locale) => interfaceBundle(locale).bundleVersion)).size).toBe(1);
 });
-it('publishes the six path-language values and a valid path example', () => {
+it('publishes the two path-language values and a valid path example', () => {
   expect(openApiDocument()).toMatchObject({
     paths: {
       '/api/v1/i18n/{lang}': {
@@ -73,19 +75,19 @@ it('publishes the six path-language values and a valid path example', () => {
   });
 });
 it('reports missing translations and common Unicode damage rather than substituting another language', () => {
-  const valid = { et: 'Tere', en: 'Hello', ru: 'Привет', lv: 'Sveiki', lt: 'Labas', fi: 'Hei' };
-  const { ru: _ru, ...missing } = valid;
+  const valid = { et: 'Tere', en: 'Hello' };
+  const { en: _en, ...missing } = valid;
   const report = collectInterfaceCopy({
-    example: { missing, damaged: { ...valid, et: 'T?re', ru: '????', fi: '\uFFFD' } },
+    example: { missing, damaged: { ...valid, et: 'T?re', en: '\uFFFD' } },
   });
   expect(report.complete).toBe(false);
-  expect(report.reports.ru.missingKeys).toEqual(['example.missing']);
-  expect(report.messages.ru['example.missing']).toBeUndefined();
-  for (const locale of ['et', 'ru', 'fi'] as const)
+  expect(report.reports.en.missingKeys).toEqual(['example.missing']);
+  expect(report.messages.en['example.missing']).toBeUndefined();
+  for (const locale of ['et', 'en'] as const)
     expect(report.reports[locale].invalidKeys).toEqual(['example.damaged']);
 });
 it('detects flattened collisions and uses stable array identifiers', () => {
-  const text = { et: 'Tere', en: 'Hello', ru: 'Привет', lv: 'Sveiki', lt: 'Labas', fi: 'Hei' };
+  const text = { et: 'Tere', en: 'Hello' };
   const duplicate = collectInterfaceCopy({ sample: { 'a.b': text, a: { b: text } } });
   expect(duplicate.complete).toBe(false);
   expect(duplicate.reports.et.invalidKeys).toEqual(['sample.a.b']);
@@ -106,7 +108,7 @@ it('detects flattened collisions and uses stable array identifiers', () => {
 });
 for (const locale of UI_LOCALES)
   it('serves the complete public bundle: ' + locale, async () => {
-    const response = await request(app)
+    const response = await viewerRequest(app)
       .get('/api/v1/i18n/' + locale)
       .set('Accept-Language', 'en')
       .expect(200);
@@ -119,54 +121,57 @@ for (const locale of UI_LOCALES)
     expect(network).not.toHaveBeenCalled();
   });
 it('uses the path locale for canonical envelopes and rejects conflicting selectors', async () => {
-  const response = await request(app)
-    .get('/api/v1/i18n/fi')
+  const response = await viewerRequest(app)
+    .get('/api/v1/i18n/en')
     .set('Accept', CANONICAL_JSON)
     .expect(200);
   const body = canonicalModel(endpoint).schema.parse(response.body);
-  expect(body.locale).toBe('fi');
+  expect(body.locale).toBe('en');
   expect(response.headers['cache-control']).toBe('private, no-store');
-  expect(i18nBundleSchema.parse(body.data).language).toBe('fi');
-  await request(app)
-    .get('/api/v1/i18n/fi?lang=fi&tz=Asia/Tokyo')
+  expect(i18nBundleSchema.parse(body.data).language).toBe('en');
+  await viewerRequest(app)
+    .get('/api/v1/i18n/en?lang=en&tz=Asia/Tokyo')
     .set('Accept', CANONICAL_JSON)
     .expect(200);
-  await request(app).get('/api/v1/i18n/fi?lang=et').set('Accept', CANONICAL_JSON).expect(400);
-  await request(app).get('/api/v1/i18n/de').expect(400);
-  await request(app).get('/api/v1/i18n/et?unknown=true').expect(400);
+  await viewerRequest(app).get('/api/v1/i18n/en?lang=et').set('Accept', CANONICAL_JSON).expect(400);
+  await viewerRequest(app).get('/api/v1/i18n/de').expect(400);
+  await viewerRequest(app).get('/api/v1/i18n/et?unknown=true').expect(400);
 });
 it('expands the existing catalogue in both representations and keeps its native language query', async () => {
-  const native = await request(app).get('/api/v1/catalog/i18n?language=en').expect(200);
+  const native = await viewerRequest(app).get('/api/v1/catalog/i18n?language=en').expect(200);
   expect(native.body.messages).toEqual(fixture.responses.en.messages);
-  const canonical = await request(app)
-    .get('/api/v1/catalog/i18n?lang=lv')
+  const canonical = await viewerRequest(app)
+    .get('/api/v1/catalog/i18n?lang=en')
     .set('Accept', CANONICAL_JSON)
     .expect(200);
-  expect(canonical.body.data.messages).toEqual(fixture.responses.lv.messages);
-  await request(app).get('/api/v1/catalog/i18n?language=fi').expect(400);
+  expect(canonical.body.data.messages).toEqual(fixture.responses.en.messages);
+  await viewerRequest(app).get('/api/v1/catalog/i18n?language=fi').expect(400);
 });
 it('supports stale/error mock states and retains the bundle for empty', async () => {
-  const stale = await request(app)
+  const stale = await viewerRequest(app)
     .get('/api/v1/i18n/et')
     .set('X-Hommik-Scenario', 'stale')
     .expect(200);
   expect(i18nBundleSchema.parse(stale.body).stale).toBe(true);
-  const empty = await request(app)
+  const empty = await viewerRequest(app)
     .get('/api/v1/i18n/et')
     .set('X-Hommik-Scenario', 'empty')
     .expect(200);
   expect(Object.keys(i18nBundleSchema.parse(empty.body).messages)).toHaveLength(
     fixture.coverageReport.totalKeys,
   );
-  await request(app).get('/api/v1/i18n/et').set('X-Hommik-Scenario', 'error-upstream').expect(503);
-  await request(app)
+  await viewerRequest(app)
+    .get('/api/v1/i18n/et')
+    .set('X-Hommik-Scenario', 'error-upstream')
+    .expect(503);
+  await viewerRequest(app)
     .get('/api/v1/i18n/et')
     .set('X-Hommik-Scenario', 'error-not-configured')
     .expect(503);
 });
 it('serves derived static strings in real mode without a fixture fallback', async () => {
   config.MOCK_MODE = false;
-  const response = await request(app).get('/api/v1/i18n/ru').expect(200);
+  const response = await viewerRequest(app).get('/api/v1/i18n/en').expect(200);
   expect(i18nBundleSchema.parse(response.body).source.type).toBe('derived');
-  expect(response.body.messages).toEqual(fixture.responses.ru.messages);
+  expect(response.body.messages).toEqual(fixture.responses.en.messages);
 });

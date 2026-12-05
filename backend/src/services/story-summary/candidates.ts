@@ -1,6 +1,7 @@
 import type { Article, NewsSource } from '@prisma/client';
 import type { SummarySentence } from '../../api/summary-types.js';
 import { outletId } from '../news-ranking.js';
+import { UI_LOCALES } from '../../lib/ui-locale.js';
 export type SummaryRow = Pick<
   Article,
   'id' | 'sourceId' | 'title' | 'summary' | 'url' | 'publishedAt'
@@ -17,14 +18,9 @@ const stopwords: Record<string, Set<string>> = {
       ' ',
     ),
   ),
-  ru: new Set(
-    'а без более был была были было быть в вам вас весь во вот все всего всех вы где да даже для до его ее её если есть еще ещё же за здесь и из или им их к как ко когда кто ли либо мне может мы на надо наш не него нее неё нет ни них но ну о об однако он она они оно от по под при про раз с сам со так также такой там те тем то того тоже той только том ты у уже этой этот эту я'.split(
-      ' ',
-    ),
-  ),
 };
 const segmenters = new Map(
-  ['et', 'en', 'ru', 'und'].map((locale) => [
+  [...UI_LOCALES, 'und'].map((locale) => [
     locale,
     new Intl.Segmenter(locale, { granularity: 'sentence' }),
   ]),

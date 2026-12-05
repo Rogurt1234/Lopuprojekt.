@@ -4,7 +4,7 @@ import { matchCatalog } from '../lib/fuzzy-search.js';
 import { getPreferences } from './preferences.js';
 import { singleFlight } from './cache.js';
 import { AppError } from '../lib/errors.js';
-type Language = 'et' | 'en' | 'ru';
+type Language = 'et' | 'en';
 let cached: Awaited<ReturnType<typeof load>> | undefined,
   cachedAt = 0;
 async function load() {
@@ -59,22 +59,10 @@ export async function groupedSearch(input: SearchInput & { language?: Language }
     );
     return {
       iso2: country.iso2,
-      name:
-        language === 'et'
-          ? country.nameEt
-          : language === 'ru'
-            ? country.nameRu || country.nameEn
-            : country.nameEn,
+      name: language === 'et' ? country.nameEt : country.nameEn,
       name_et: country.nameEt,
       name_en: country.nameEn,
-      name_ru: country.nameRu || country.nameEn,
-      capital: capital
-        ? language === 'et'
-          ? capital.nameEt
-          : language === 'ru'
-            ? capital.nameRu || capital.name
-            : capital.name
-        : country.capital,
+      capital: capital ? (language === 'et' ? capital.nameEt : capital.name) : country.capital,
       lat: country.lat,
       lon: country.lon,
     };
@@ -97,7 +85,7 @@ export async function groupedSearch(input: SearchInput & { language?: Language }
         countries,
         input.q,
         input.limit,
-        (row) => `${row.iso2} ${row.name_et} ${row.name_en} ${row.name_ru} ${row.capital ?? ''}`,
+        (row) => `${row.iso2} ${row.name_et} ${row.name_en} ${row.capital ?? ''}`,
       ),
       stops: matchCatalog(
         data.stops,

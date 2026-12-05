@@ -301,15 +301,9 @@ export async function countryPage(iso: string, userId?: string, requestedLanguag
       mapStatus.stale;
   const response = {
     iso2: country.iso2,
-    name:
-      language === 'et'
-        ? country.nameEt
-        : language === 'ru'
-          ? (country.nameRu ?? country.nameEn)
-          : country.nameEn,
+    name: language === 'et' ? country.nameEt : country.nameEn,
     name_et: country.nameEt,
     name_en: country.nameEn,
-    name_ru: country.nameRu ?? country.nameEn,
     language,
     profile: {
       capital,
@@ -357,7 +351,6 @@ export async function countryPage(iso: string, userId?: string, requestedLanguag
       code: weather.data?.code ?? null,
       description_et: weather.data?.description_et ?? null,
       description_en: weather.data?.description_en ?? null,
-      description_ru: weather.data ? describeWeather(weather.data.code, 'ru') : null,
       description: weather.data ? describeWeather(weather.data.code, language) : null,
       observedAt: weather.data?.observedAt ?? null,
       source: 'Open-Meteo',

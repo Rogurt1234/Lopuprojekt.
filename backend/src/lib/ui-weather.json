@@ -1,226 +1,114 @@
 {
   "0": {
     "et": "Selge",
-    "en": "Clear sky",
-    "ru": "Ясно",
-    "lv": "Skaidrs",
-    "lt": "Giedra",
-    "fi": "Selkeää"
+    "en": "Clear sky"
   },
   "1": {
     "et": "Peamiselt selge",
-    "en": "Mainly clear",
-    "ru": "Преимущественно ясно",
-    "lv": "Pārsvarā skaidrs",
-    "lt": "Daugiausia giedra",
-    "fi": "Enimmäkseen selkeää"
+    "en": "Mainly clear"
   },
   "2": {
     "et": "Osaliselt pilves",
-    "en": "Partly cloudy",
-    "ru": "Переменная облачность",
-    "lv": "Daļēji mākoņains",
-    "lt": "Nepastoviai debesuota",
-    "fi": "Puolipilvistä"
+    "en": "Partly cloudy"
   },
   "3": {
     "et": "Pilves",
-    "en": "Overcast",
-    "ru": "Пасмурно",
-    "lv": "Apmācies",
-    "lt": "Apsiniaukę",
-    "fi": "Pilvistä"
+    "en": "Overcast"
   },
   "45": {
     "et": "Udu",
-    "en": "Fog",
-    "ru": "Туман",
-    "lv": "Migla",
-    "lt": "Rūkas",
-    "fi": "Sumua"
+    "en": "Fog"
   },
   "48": {
     "et": "Härmatisega udu",
-    "en": "Depositing rime fog",
-    "ru": "Туман с изморозью",
-    "lv": "Migla ar sarmu",
-    "lt": "Šerkšno rūkas",
-    "fi": "Huurresumua"
+    "en": "Depositing rime fog"
   },
   "51": {
     "et": "Nõrk uduvihm",
-    "en": "Light drizzle",
-    "ru": "Слабая морось",
-    "lv": "Vāja smidzināšana",
-    "lt": "Silpna dulksna",
-    "fi": "Heikkoa tihkusadetta"
+    "en": "Light drizzle"
   },
   "53": {
     "et": "Uduvihm",
-    "en": "Moderate drizzle",
-    "ru": "Морось",
-    "lv": "Smidzināšana",
-    "lt": "Vidutinė dulksna",
-    "fi": "Kohtalaista tihkusadetta"
+    "en": "Moderate drizzle"
   },
   "55": {
     "et": "Tugev uduvihm",
-    "en": "Dense drizzle",
-    "ru": "Сильная морось",
-    "lv": "Spēcīga smidzināšana",
-    "lt": "Stipri dulksna",
-    "fi": "Voimakasta tihkusadetta"
+    "en": "Dense drizzle"
   },
   "56": {
     "et": "Nõrk jäätuv uduvihm",
-    "en": "Light freezing drizzle",
-    "ru": "Слабая переохлаждённая морось",
-    "lv": "Vāja sasalstoša smidzināšana",
-    "lt": "Silpna lijundros dulksna",
-    "fi": "Heikkoa jäätävää tihkusadetta"
+    "en": "Light freezing drizzle"
   },
   "57": {
     "et": "Tugev jäätuv uduvihm",
-    "en": "Dense freezing drizzle",
-    "ru": "Сильная переохлаждённая морось",
-    "lv": "Spēcīga sasalstoša smidzināšana",
-    "lt": "Stipri lijundros dulksna",
-    "fi": "Voimakasta jäätävää tihkusadetta"
+    "en": "Dense freezing drizzle"
   },
   "61": {
     "et": "Nõrk vihm",
-    "en": "Slight rain",
-    "ru": "Небольшой дождь",
-    "lv": "Vājš lietus",
-    "lt": "Silpnas lietus",
-    "fi": "Heikkoa vesisadetta"
+    "en": "Slight rain"
   },
   "63": {
     "et": "Vihm",
-    "en": "Moderate rain",
-    "ru": "Дождь",
-    "lv": "Lietus",
-    "lt": "Vidutinis lietus",
-    "fi": "Kohtalaista vesisadetta"
+    "en": "Moderate rain"
   },
   "65": {
     "et": "Tugev vihm",
-    "en": "Heavy rain",
-    "ru": "Сильный дождь",
-    "lv": "Stiprs lietus",
-    "lt": "Stiprus lietus",
-    "fi": "Voimakasta vesisadetta"
+    "en": "Heavy rain"
   },
   "66": {
     "et": "Nõrk jäätuv vihm",
-    "en": "Light freezing rain",
-    "ru": "Слабый ледяной дождь",
-    "lv": "Vājš sasalstošs lietus",
-    "lt": "Silpna lijundra",
-    "fi": "Heikkoa jäätävää vesisadetta"
+    "en": "Light freezing rain"
   },
   "67": {
     "et": "Tugev jäätuv vihm",
-    "en": "Heavy freezing rain",
-    "ru": "Сильный ледяной дождь",
-    "lv": "Stiprs sasalstošs lietus",
-    "lt": "Stipri lijundra",
-    "fi": "Voimakasta jäätävää vesisadetta"
+    "en": "Heavy freezing rain"
   },
   "71": {
     "et": "Nõrk lumesadu",
-    "en": "Slight snowfall",
-    "ru": "Небольшой снег",
-    "lv": "Vājš sniegs",
-    "lt": "Silpnas snygis",
-    "fi": "Heikkoa lumisadetta"
+    "en": "Slight snowfall"
   },
   "73": {
     "et": "Lumesadu",
-    "en": "Moderate snowfall",
-    "ru": "Снег",
-    "lv": "Sniegs",
-    "lt": "Vidutinis snygis",
-    "fi": "Kohtalaista lumisadetta"
+    "en": "Moderate snowfall"
   },
   "75": {
     "et": "Tugev lumesadu",
-    "en": "Heavy snowfall",
-    "ru": "Сильный снег",
-    "lv": "Stiprs sniegs",
-    "lt": "Stiprus snygis",
-    "fi": "Voimakasta lumisadetta"
+    "en": "Heavy snowfall"
   },
   "77": {
     "et": "Lumeterad",
-    "en": "Snow grains",
-    "ru": "Снежные зёрна",
-    "lv": "Sniega graudi",
-    "lt": "Sniego grūdai",
-    "fi": "Lumijyväsiä"
+    "en": "Snow grains"
   },
   "80": {
     "et": "Nõrgad vihmahood",
-    "en": "Slight rain showers",
-    "ru": "Небольшой ливневый дождь",
-    "lv": "Vājas lietusgāzes",
-    "lt": "Silpnos liūtys",
-    "fi": "Heikkoja sadekuuroja"
+    "en": "Slight rain showers"
   },
   "81": {
     "et": "Vihmahood",
-    "en": "Moderate rain showers",
-    "ru": "Ливневый дождь",
-    "lv": "Lietusgāzes",
-    "lt": "Vidutinės liūtys",
-    "fi": "Kohtalaisia sadekuuroja"
+    "en": "Moderate rain showers"
   },
   "82": {
     "et": "Tugevad vihmahood",
-    "en": "Violent rain showers",
-    "ru": "Сильный ливневый дождь",
-    "lv": "Spēcīgas lietusgāzes",
-    "lt": "Stiprios liūtys",
-    "fi": "Voimakkaita sadekuuroja"
+    "en": "Violent rain showers"
   },
   "85": {
     "et": "Nõrgad lumehood",
-    "en": "Slight snow showers",
-    "ru": "Небольшой снегопад",
-    "lv": "Vājas sniega brāzmas",
-    "lt": "Silpnos sniego liūtys",
-    "fi": "Heikkoja lumikuuroja"
+    "en": "Slight snow showers"
   },
   "86": {
     "et": "Tugevad lumehood",
-    "en": "Heavy snow showers",
-    "ru": "Сильный снегопад",
-    "lv": "Spēcīgas sniega brāzmas",
-    "lt": "Stiprios sniego liūtys",
-    "fi": "Voimakkaita lumikuuroja"
+    "en": "Heavy snow showers"
   },
   "95": {
     "et": "Äike",
-    "en": "Thunderstorm",
-    "ru": "Гроза",
-    "lv": "Pērkona negaiss",
-    "lt": "Perkūnija",
-    "fi": "Ukkosta"
+    "en": "Thunderstorm"
   },
   "96": {
     "et": "Äike nõrga rahega",
-    "en": "Thunderstorm with slight hail",
-    "ru": "Гроза с небольшим градом",
-    "lv": "Pērkona negaiss ar nelielu krusu",
-    "lt": "Perkūnija su silpna kruša",
-    "fi": "Ukkosta ja heikkoja raekuuroja"
+    "en": "Thunderstorm with slight hail"
   },
   "99": {
     "et": "Äike tugeva rahega",
-    "en": "Thunderstorm with heavy hail",
-    "ru": "Гроза с сильным градом",
-    "lv": "Pērkona negaiss ar stipru krusu",
-    "lt": "Perkūnija su stipria kruša",
-    "fi": "Ukkosta ja voimakkaita raekuuroja"
+    "en": "Thunderstorm with heavy hail"
   }
 }

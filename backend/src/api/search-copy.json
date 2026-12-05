@@ -6,11 +6,7 @@
       "capability": null,
       "title": {
         "et": "Avaleht",
-        "en": "Dashboard",
-        "ru": "Главная",
-        "lv": "Sākumlapa",
-        "lt": "Pradžia",
-        "fi": "Etusivu"
+        "en": "Dashboard"
       }
     },
     {
@@ -19,11 +15,7 @@
       "capability": "data.news",
       "title": {
         "et": "Uudised",
-        "en": "News",
-        "ru": "Новости",
-        "lv": "Ziņas",
-        "lt": "Naujienos",
-        "fi": "Uutiset"
+        "en": "News"
       }
     },
     {
@@ -32,11 +24,7 @@
       "capability": "data.electricity",
       "title": {
         "et": "Elekter",
-        "en": "Electricity",
-        "ru": "Электричество",
-        "lv": "Elektrība",
-        "lt": "Elektra",
-        "fi": "Sähkö"
+        "en": "Electricity"
       }
     },
     {
@@ -45,11 +33,7 @@
       "capability": "data.markets",
       "title": {
         "et": "Turud",
-        "en": "Markets",
-        "ru": "Рынки",
-        "lv": "Tirgi",
-        "lt": "Rinkos",
-        "fi": "Markkinat"
+        "en": "Markets"
       }
     },
     {
@@ -58,11 +42,7 @@
       "capability": null,
       "title": {
         "et": "Kaart",
-        "en": "Map",
-        "ru": "Карта",
-        "lv": "Karte",
-        "lt": "Žemėlapis",
-        "fi": "Kartta"
+        "en": "Map"
       }
     },
     {
@@ -71,11 +51,7 @@
       "capability": null,
       "title": {
         "et": "Läänemeri",
-        "en": "Baltic Sea",
-        "ru": "Балтийское море",
-        "lv": "Baltijas jūra",
-        "lt": "Baltijos jūra",
-        "fi": "Itämeri"
+        "en": "Baltic Sea"
       }
     },
     {
@@ -84,11 +60,7 @@
       "capability": "data.transport",
       "title": {
         "et": "Liikumine",
-        "en": "Transport",
-        "ru": "Транспорт",
-        "lv": "Transports",
-        "lt": "Transportas",
-        "fi": "Liikenne"
+        "en": "Transport"
       }
     },
     {
@@ -97,11 +69,7 @@
       "capability": "data.signals",
       "title": {
         "et": "Signaalid",
-        "en": "Signals",
-        "ru": "Сигналы",
-        "lv": "Signāli",
-        "lt": "Signalai",
-        "fi": "Signaalit"
+        "en": "Signals"
       }
     },
     {
@@ -110,11 +78,7 @@
       "capability": null,
       "title": {
         "et": "Kodu",
-        "en": "Home",
-        "ru": "Дом",
-        "lv": "Mājas",
-        "lt": "Namai",
-        "fi": "Koti"
+        "en": "Home"
       }
     },
     {
@@ -123,11 +87,7 @@
       "capability": null,
       "title": {
         "et": "Automaatika",
-        "en": "Automations",
-        "ru": "Автоматизация",
-        "lv": "Automatizācija",
-        "lt": "Automatizavimas",
-        "fi": "Automaatiot"
+        "en": "Automations"
       }
     },
     {
@@ -136,11 +96,7 @@
       "capability": null,
       "title": {
         "et": "Teavitused",
-        "en": "Notifications",
-        "ru": "Уведомления",
-        "lv": "Paziņojumi",
-        "lt": "Pranešimai",
-        "fi": "Ilmoitukset"
+        "en": "Notifications"
       }
     },
     {
@@ -149,11 +105,7 @@
       "capability": "data.news",
       "title": {
         "et": "Salvestatud lood",
-        "en": "Saved stories",
-        "ru": "Сохранённые статьи",
-        "lv": "Saglabātie raksti",
-        "lt": "Išsaugoti straipsniai",
-        "fi": "Tallennetut jutut"
+        "en": "Saved stories"
       }
     },
     {
@@ -162,11 +114,7 @@
       "capability": null,
       "title": {
         "et": "Seaded",
-        "en": "Settings",
-        "ru": "Настройки",
-        "lv": "Iestatījumi",
-        "lt": "Nustatymai",
-        "fi": "Asetukset"
+        "en": "Settings"
       }
     },
     {
@@ -175,11 +123,7 @@
       "capability": null,
       "title": {
         "et": "Seadmed",
-        "en": "Devices",
-        "ru": "Устройства",
-        "lv": "Ierīces",
-        "lt": "Įrenginiai",
-        "fi": "Laitteet"
+        "en": "Devices"
       }
     },
     {
@@ -188,11 +132,7 @@
       "capability": null,
       "title": {
         "et": "Tegevused",
-        "en": "Activity",
-        "ru": "Действия",
-        "lv": "Darbības",
-        "lt": "Veikla",
-        "fi": "Tapahtumat"
+        "en": "Activity"
       }
     },
     {
@@ -201,11 +141,7 @@
       "capability": null,
       "title": {
         "et": "Mis on uut",
-        "en": "What is new",
-        "ru": "Что нового",
-        "lv": "Kas jauns",
-        "lt": "Kas naujo",
-        "fi": "Uutta"
+        "en": "What is new"
       }
     }
   ],
@@ -215,19 +151,11 @@
       "enabled": true,
       "title": {
         "et": "Lülita öörežiimi ajakava sisse",
-        "en": "Enable night-mode schedule",
-        "ru": "Включить ночное расписание",
-        "lv": "Ieslēgt nakts režīma grafiku",
-        "lt": "Įjungti naktinio režimo tvarkaraštį",
-        "fi": "Ota yötilan aikataulu käyttöön"
+        "en": "Enable night-mode schedule"
       },
       "help": {
         "et": "Muuda valitud ekraani öörežiimi ajakava. Säilita kellaajad ja heledus; see valik ei sunni ekraani kohe öörežiimi.",
-        "en": "Change the selected display’s night schedule. Preserve times and brightness; this does not force immediate night mode.",
-        "ru": "Измените ночное расписание выбранного экрана. Сохраните время и яркость; это не включает ночной режим немедленно.",
-        "lv": "Mainiet izvēlētā ekrāna nakts grafiku. Saglabājiet laiku un spilgtumu; tas neieslēdz nakts režīmu uzreiz.",
-        "lt": "Pakeiskite pasirinkto ekrano naktinį tvarkaraštį. Išsaugokite laiką ir ryškumą; naktinis režimas neįjungiamas iš karto.",
-        "fi": "Muuta valitun näytön yöaikataulua. Säilytä ajat ja kirkkaus; tämä ei pakota yötilaa heti."
+        "en": "Change the selected display’s night schedule. Preserve times and brightness; this does not force immediate night mode."
       }
     },
     {
@@ -235,19 +163,11 @@
       "enabled": false,
       "title": {
         "et": "Lülita öörežiimi ajakava välja",
-        "en": "Disable night-mode schedule",
-        "ru": "Выключить ночное расписание",
-        "lv": "Izslēgt nakts režīma grafiku",
-        "lt": "Išjungti naktinio režimo tvarkaraštį",
-        "fi": "Poista yötilan aikataulu käytöstä"
+        "en": "Disable night-mode schedule"
       },
       "help": {
         "et": "Muuda valitud ekraani öörežiimi ajakava. Säilita kellaajad ja heledus; see valik ei sunni ekraani kohe öörežiimi.",
-        "en": "Change the selected display’s night schedule. Preserve times and brightness; this does not force immediate night mode.",
-        "ru": "Измените ночное расписание выбранного экрана. Сохраните время и яркость; это не включает ночной режим немедленно.",
-        "lv": "Mainiet izvēlētā ekrāna nakts grafiku. Saglabājiet laiku un spilgtumu; tas neieslēdz nakts režīmu uzreiz.",
-        "lt": "Pakeiskite pasirinkto ekrano naktinį tvarkaraštį. Išsaugokite laiką ir ryškumą; naktinis režimas neįjungiamas iš karto.",
-        "fi": "Muuta valitun näytön yöaikataulua. Säilytä ajat ja kirkkaus; tämä ei pakota yötilaa heti."
+        "en": "Change the selected display’s night schedule. Preserve times and brightness; this does not force immediate night mode."
       }
     }
   ]

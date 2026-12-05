@@ -79,11 +79,7 @@
     "recovery": "correct",
     "messages": {
       "et": "Selle päringu sisutüüp pole toetatud.",
-      "en": "The request body media type is not supported.",
-      "ru": "Этот тип содержимого запроса не поддерживается.",
-      "lv": "Šis pieprasījuma satura tips nav atbalstīts.",
-      "lt": "Šis užklausos turinio tipas nepalaikomas.",
-      "fi": "Tämän pyynnön sisältötyyppiä ei tueta."
+      "en": "The request body media type is not supported."
     }
   }
 }

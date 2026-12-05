@@ -700,21 +700,13 @@
             {
               "id": "a",
               "weightBps": 5000,
-              "sceneOrder": [
-                "news",
-                "weather",
-                "electricity"
-              ],
+              "sceneOrder": ["news", "weather", "electricity"],
               "durationSec": null
             },
             {
               "id": "b",
               "weightBps": 5000,
-              "sceneOrder": [
-                "weather",
-                "news",
-                "electricity"
-              ],
+              "sceneOrder": ["weather", "news", "electricity"],
               "durationSec": null
             }
           ],
@@ -755,21 +747,13 @@
             {
               "id": "a",
               "weightBps": 5000,
-              "sceneOrder": [
-                "news",
-                "weather",
-                "electricity"
-              ],
+              "sceneOrder": ["news", "weather", "electricity"],
               "durationSec": null
             },
             {
               "id": "b",
               "weightBps": 5000,
-              "sceneOrder": [
-                "weather",
-                "news",
-                "electricity"
-              ],
+              "sceneOrder": ["weather", "news", "electricity"],
               "durationSec": null
             }
           ],
@@ -810,21 +794,13 @@
             {
               "id": "a",
               "weightBps": 5000,
-              "sceneOrder": [
-                "news",
-                "weather",
-                "electricity"
-              ],
+              "sceneOrder": ["news", "weather", "electricity"],
               "durationSec": null
             },
             {
               "id": "b",
               "weightBps": 5000,
-              "sceneOrder": [
-                "weather",
-                "news",
-                "electricity"
-              ],
+              "sceneOrder": ["weather", "news", "electricity"],
               "durationSec": null
             }
           ],
@@ -996,12 +972,8 @@
             "en": "example"
           },
           "notes": {
-            "et": [
-              "example"
-            ],
-            "en": [
-              "example"
-            ]
+            "et": ["example"],
+            "en": ["example"]
           },
           "publishedAt": "2026-12-04T05:30:00.000Z",
           "id": "example"
@@ -1263,9 +1235,7 @@
                 "en": "example"
               },
               "outletCount": 1,
-              "outletIds": [
-                "example"
-              ]
+              "outletIds": ["example"]
             }
           ],
           "nextCursor": null,
@@ -1342,9 +1312,7 @@
               "en": "example"
             },
             "outletCount": 1,
-            "outletIds": [
-              "example"
-            ]
+            "outletIds": ["example"]
           }
         ],
         "notice": {
@@ -2306,12 +2274,7 @@
         "styleUrl": "/api/v1/map/style.json",
         "minZoom": 0,
         "maxZoom": 5,
-        "bounds": [
-          -180,
-          -85,
-          180,
-          85
-        ],
+        "bounds": [-180, -85, 180, 85],
         "attribution": "Made with Natural Earth",
         "licenseUrl": "https://www.naturalearthdata.com/about/terms-of-use/",
         "updatedAt": "2026-12-04T05:30:00.000Z",
@@ -2334,9 +2297,7 @@
         "sources": {
           "countries": {
             "type": "vector",
-            "tiles": [
-              "/api/v1/map/tiles/{z}/{x}/{y}.mvt"
-            ],
+            "tiles": ["/api/v1/map/tiles/{z}/{x}/{y}.mvt"],
             "minzoom": 0,
             "maxzoom": 5,
             "attribution": "Made with Natural Earth"
@@ -2441,12 +2402,7 @@
       },
       "data": {
         "frames": [],
-        "bounds": [
-          -180,
-          -85,
-          180,
-          85
-        ],
+        "bounds": [-180, -85, 180, 85],
         "maxZoom": 7,
         "forecastAvailable": false,
         "available": false,
@@ -6138,12 +6094,7 @@
             "layers": [],
             "regionsOfInterest": [],
             "defaultView": {
-              "bbox": [
-                -180,
-                -85,
-                180,
-                85
-              ],
+              "bbox": [-180, -85, 180, 85],
               "zoom": 0
             }
           },
@@ -6257,12 +6208,7 @@
             "layers": [],
             "regionsOfInterest": [],
             "defaultView": {
-              "bbox": [
-                -180,
-                -85,
-                180,
-                85
-              ],
+              "bbox": [-180, -85, 180, 85],
               "zoom": 0
             }
           },
@@ -6376,12 +6322,7 @@
             "layers": [],
             "regionsOfInterest": [],
             "defaultView": {
-              "bbox": [
-                -180,
-                -85,
-                180,
-                85
-              ],
+              "bbox": [-180, -85, 180, 85],
               "zoom": 0
             }
           },
@@ -8763,12 +8704,7 @@
           "layers": [],
           "regionsOfInterest": [],
           "defaultView": {
-            "bbox": [
-              -180,
-              -85,
-              180,
-              85
-            ],
+            "bbox": [-180, -85, 180, 85],
             "zoom": 0
           }
         },
@@ -8872,12 +8808,7 @@
           "layers": [],
           "regionsOfInterest": [],
           "defaultView": {
-            "bbox": [
-              -180,
-              -85,
-              180,
-              85
-            ],
+            "bbox": [-180, -85, 180, 85],
             "zoom": 0
           }
         },
@@ -9654,9 +9585,7 @@
             "requires": {
               "auth": "none",
               "organization": false,
-              "regions": [
-                "EE"
-              ],
+              "regions": ["EE"],
               "allOf": [],
               "anyOf": [],
               "connection": null,
@@ -9751,10 +9680,7 @@
               "organization": false,
               "regions": null,
               "allOf": [],
-              "anyOf": [
-                "integration.tartunlp-tts",
-                "narration.browser-fallback"
-              ],
+              "anyOf": ["integration.tartunlp-tts", "narration.browser-fallback"],
               "connection": null,
               "hardware": null,
               "clientCheck": null
@@ -9878,10 +9804,7 @@
               "organization": false,
               "regions": null,
               "allOf": [],
-              "anyOf": [
-                "integration.tartunlp-translation",
-                "integration.argos-translation"
-              ],
+              "anyOf": ["integration.tartunlp-translation", "integration.argos-translation"],
               "connection": null,
               "hardware": null,
               "clientCheck": null
@@ -9910,9 +9833,7 @@
             "requires": {
               "auth": "none",
               "organization": false,
-              "regions": [
-                "EE"
-              ],
+              "regions": ["EE"],
               "allOf": [],
               "anyOf": [],
               "connection": null,
@@ -10127,9 +10048,7 @@
                   "et": "Seade pole selle riistvara tuge teatanud.",
                   "en": "The device has not reported support for this hardware."
                 },
-                "missing": [
-                  "backlight"
-                ]
+                "missing": ["backlight"]
               }
             ],
             "flag": null,
@@ -10170,9 +10089,7 @@
                   "et": "Seade pole selle riistvara tuge teatanud.",
                   "en": "The device has not reported support for this hardware."
                 },
-                "missing": [
-                  "touch"
-                ]
+                "missing": ["touch"]
               }
             ],
             "flag": null,
@@ -10221,9 +10138,7 @@
               "auth": "user",
               "organization": false,
               "regions": null,
-              "allOf": [
-                "integration.smart-home"
-              ],
+              "allOf": ["integration.smart-home"],
               "anyOf": [],
               "connection": "home",
               "hardware": null,
@@ -10608,9 +10523,7 @@
             "requires": {
               "auth": "none",
               "organization": false,
-              "regions": [
-                "EE"
-              ],
+              "regions": ["EE"],
               "allOf": [],
               "anyOf": [],
               "connection": null,
@@ -11107,9 +11020,7 @@
               "auth": "none",
               "organization": false,
               "regions": null,
-              "allOf": [
-                "integration.opensky"
-              ],
+              "allOf": ["integration.opensky"],
               "anyOf": [],
               "connection": null,
               "hardware": null,
@@ -11202,9 +11113,7 @@
               "auth": "none",
               "organization": false,
               "regions": null,
-              "allOf": [
-                "integration.ais"
-              ],
+              "allOf": ["integration.ais"],
               "anyOf": [],
               "connection": null,
               "hardware": null,
@@ -11266,9 +11175,7 @@
               "auth": "none",
               "organization": false,
               "regions": null,
-              "allOf": [
-                "integration.firms"
-              ],
+              "allOf": ["integration.firms"],
               "anyOf": [],
               "connection": null,
               "hardware": null,
@@ -11333,13 +11240,8 @@
               "auth": "none",
               "organization": false,
               "regions": null,
-              "allOf": [
-                "data.markets"
-              ],
-              "anyOf": [
-                "integration.finnhub",
-                "integration.alpha-vantage"
-              ],
+              "allOf": ["data.markets"],
+              "anyOf": ["integration.finnhub", "integration.alpha-vantage"],
               "connection": null,
               "hardware": null,
               "clientCheck": null
@@ -11658,12 +11560,7 @@
             "maxDecodedBytes": 3145728,
             "maxRequestBytes": 4198400,
             "maxImages": 500,
-            "contentTypes": [
-              "image/jpeg",
-              "image/png",
-              "image/webp",
-              "image/avif"
-            ]
+            "contentTypes": ["image/jpeg", "image/png", "image/webp", "image/avif"]
           }
         },
         "updatedAt": "2026-12-04T07:30:00+02:00",

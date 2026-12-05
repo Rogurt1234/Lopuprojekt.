@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import table from './development-policies.json' with { type: 'json' };
 import { compileEndpointMatcher } from './endpoint-matcher.js';
+import { retiredOperation } from './retired-operations.js';
 import {
   developmentPolicySchema,
   developmentScenarioSchema,
@@ -30,7 +31,8 @@ const match = compileEndpointMatcher(
         (right.path.match(/:[A-Za-z][A-Za-z0-9_]*/g)?.length ?? 0),
     ),
 );
-export const developmentPolicyForPath = (method: string, path: string) => match(method, path);
+export const developmentPolicyForPath = (method: string, path: string) =>
+  retiredOperation(method, path) ? undefined : match(method, path);
 export const developmentPolicy = (method: string, path: string) =>
   policies.get(
     method.toUpperCase() + ' /api/v1' + path.replace(/:([A-Za-z][A-Za-z0-9_]*)/g, '{$1}'),

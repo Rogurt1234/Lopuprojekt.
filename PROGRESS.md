@@ -2,6 +2,16 @@
 
 ## Active task: finalisation, Parts 1–3
 
+Final catalogue cleanup: the strict localization inventory found obsolete
+SESSION_EXPIRED after expired logins were standardized on AUTH_REQUIRED. Its
+contract/mock removal preceded the252-code enum/reference/client update.
+The live et/en interface has829 complete keys; the830-key intermediate reports
+above remain historical evidence. Exact bundle hashes/coverage are refreshed.
+Retired paths also no longer inherit the generic stock-detail scenario policy;
+all392 focused routing/transport checks pass. The first Part3 full attempt was
+stopped early after exposing that stale compare expectation; the corrected
+complete run follows this final catalogue increment.
+
 Part3 frozen full qualification is running at `bce3cfa` on SQLite and
 PostgreSQL. The repeatable500-user test now completes: all500 populated real-
 cache screens,500 SSE connections,1000 heartbeats, zero HTTP errors and zero

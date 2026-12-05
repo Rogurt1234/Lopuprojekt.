@@ -50,7 +50,7 @@ metadata and index departure/favourite foreign keys for large real databases.
 Account finalisation requires a cookie session or paired device for every data
 route. Public intro/auth/health and device pairing bootstrap remain available.
 Guest sessions have been removed. The interface supports Estonian (default) and
-English, with830 complete catalogue keys per language. Verified ADMIN_EMAILS
+English, with829 complete catalogue keys per language. Verified ADMIN_EMAILS
 accounts gain the audited admin role; admin-mode off retains the role and denies
 admin operations with ADMIN_MODE_OFF. The current portable export is22/61 groups.
 See Contract38 and FRONTEND-TODO for the questionnaire, address consent and stats.

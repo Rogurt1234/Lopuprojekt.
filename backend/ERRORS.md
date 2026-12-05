@@ -92,6 +92,7 @@ SDK-only transport/handler codes and operational log markers are separate from H
 | `EXPIRY_OUT_OF_RANGE`              | 400         | Expiry is outside the permitted period.                                                                          | correct      |
 | `EXPOSURE_REQUIRED`                | 409         | Display the assigned variant before recording a conversion.                                                      | refresh      |
 | `FEATURE_DISABLED`                 | 503         | Map ingestion is disabled.                                                                                       | permissions  |
+| `FEATURE_REMOVED`                  | 410         | This operation has been retired and is no longer available.                                                      | refresh      |
 | `FEATURE_FLAG_CONFLICT`            | 409         | A rule already exists for this scope.                                                                            | refresh      |
 | `FEATURE_FLAG_NOT_FOUND`           | 404         | Feature flag not found.                                                                                          | refresh      |
 | `FEATURE_FLAGS_UNAVAILABLE`        | 503         | Feature rules are temporarily unavailable.                                                                       | wait         |
@@ -229,7 +230,6 @@ SDK-only transport/handler codes and operational log markers are separate from H
 | `SELF_DISABLE_FORBIDDEN`           | 409         | An administrator cannot disable their own account.                                                               | refresh      |
 | `SERIAL_MISMATCH`                  | 400         | Hardware serial does not match.                                                                                  | correct      |
 | `SERVICE_STARTING`                 | 503         | The database or migrations are not ready for API work.                                                           | wait         |
-| `SESSION_EXPIRED`                  | 401         | Please sign in again.                                                                                            | authenticate |
 | `STOP_NOT_FOUND`                   | 404         | Unknown stop.                                                                                                    | refresh      |
 | `STORY_NOT_FOUND`                  | 404         | Story not found.                                                                                                 | refresh      |
 | `STORY_PROJECTION_BUSY`            | 503         | Story updates are busy; retry shortly.                                                                           | wait         |

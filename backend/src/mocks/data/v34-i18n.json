@@ -840,11 +840,11 @@
       "search.commands.night-off.title": "Lülita öörežiimi ajakava välja",
       "search.commands.night-off.help": "Muuda valitud ekraani öörežiimi ajakava. Säilita kellaajad ja heledus; see valik ei sunni ekraani kohe öörežiimi."
     },
-    "bundleVersion": "99216dbabc0655111902d9ad1f743a7797284a5fbba21648f1fa4679165b9341",
+    "bundleVersion": "127b9e6a429de4bfe47cf0d508221ae4b66457b90229781b528e0d76c868e57c",
     "bundles": {
       "core": {
-        "keys": 539,
-        "hash": "df53094068e60494d7d2d039a5bfcbfc578f03e4c6b7628d398c1d4911012d39"
+        "keys": 538,
+        "hash": "109c787fbcc7fc1983d488e6041e2ec737957c0f689b73d1d8935fa355e84598"
       },
       "settings": {
         "keys": 261,
@@ -861,15 +861,15 @@
     },
     "coverage": {
       "complete": true,
-      "totalKeys": 830,
+      "totalKeys": 829,
       "locales": {
         "et": {
-          "translatedKeys": 830,
+          "translatedKeys": 829,
           "missingKeys": [],
           "invalidKeys": []
         },
         "en": {
-          "translatedKeys": 830,
+          "translatedKeys": 829,
           "missingKeys": [],
           "invalidKeys": []
         }
@@ -1717,11 +1717,11 @@
         "search.commands.night-off.title": "Lülita öörežiimi ajakava välja",
         "search.commands.night-off.help": "Muuda valitud ekraani öörežiimi ajakava. Säilita kellaajad ja heledus; see valik ei sunni ekraani kohe öörežiimi."
       },
-      "bundleVersion": "99216dbabc0655111902d9ad1f743a7797284a5fbba21648f1fa4679165b9341",
+      "bundleVersion": "127b9e6a429de4bfe47cf0d508221ae4b66457b90229781b528e0d76c868e57c",
       "bundles": {
         "core": {
-          "keys": 539,
-          "hash": "df53094068e60494d7d2d039a5bfcbfc578f03e4c6b7628d398c1d4911012d39"
+          "keys": 538,
+          "hash": "109c787fbcc7fc1983d488e6041e2ec737957c0f689b73d1d8935fa355e84598"
         },
         "settings": {
           "keys": 261,
@@ -1738,15 +1738,15 @@
       },
       "coverage": {
         "complete": true,
-        "totalKeys": 830,
+        "totalKeys": 829,
         "locales": {
           "et": {
-            "translatedKeys": 830,
+            "translatedKeys": 829,
             "missingKeys": [],
             "invalidKeys": []
           },
           "en": {
-            "translatedKeys": 830,
+            "translatedKeys": 829,
             "missingKeys": [],
             "invalidKeys": []
           }
@@ -2604,11 +2604,11 @@
         "search.commands.night-off.title": "Lülita öörežiimi ajakava välja",
         "search.commands.night-off.help": "Muuda valitud ekraani öörežiimi ajakava. Säilita kellaajad ja heledus; see valik ei sunni ekraani kohe öörežiimi."
       },
-      "bundleVersion": "99216dbabc0655111902d9ad1f743a7797284a5fbba21648f1fa4679165b9341",
+      "bundleVersion": "127b9e6a429de4bfe47cf0d508221ae4b66457b90229781b528e0d76c868e57c",
       "bundles": {
         "core": {
-          "keys": 539,
-          "hash": "df53094068e60494d7d2d039a5bfcbfc578f03e4c6b7628d398c1d4911012d39"
+          "keys": 538,
+          "hash": "109c787fbcc7fc1983d488e6041e2ec737957c0f689b73d1d8935fa355e84598"
         },
         "settings": {
           "keys": 261,
@@ -2625,15 +2625,15 @@
       },
       "coverage": {
         "complete": true,
-        "totalKeys": 830,
+        "totalKeys": 829,
         "locales": {
           "et": {
-            "translatedKeys": 830,
+            "translatedKeys": 829,
             "missingKeys": [],
             "invalidKeys": []
           },
           "en": {
-            "translatedKeys": 830,
+            "translatedKeys": 829,
             "missingKeys": [],
             "invalidKeys": []
           }
@@ -3480,11 +3480,11 @@
         "search.commands.night-off.title": "Disable night-mode schedule",
         "search.commands.night-off.help": "Change the selected display’s night schedule. Preserve times and brightness; this does not force immediate night mode."
       },
-      "bundleVersion": "99216dbabc0655111902d9ad1f743a7797284a5fbba21648f1fa4679165b9341",
+      "bundleVersion": "127b9e6a429de4bfe47cf0d508221ae4b66457b90229781b528e0d76c868e57c",
       "bundles": {
         "core": {
-          "keys": 539,
-          "hash": "df53094068e60494d7d2d039a5bfcbfc578f03e4c6b7628d398c1d4911012d39"
+          "keys": 538,
+          "hash": "109c787fbcc7fc1983d488e6041e2ec737957c0f689b73d1d8935fa355e84598"
         },
         "settings": {
           "keys": 261,
@@ -3501,15 +3501,15 @@
       },
       "coverage": {
         "complete": true,
-        "totalKeys": 830,
+        "totalKeys": 829,
         "locales": {
           "et": {
-            "translatedKeys": 830,
+            "translatedKeys": 829,
             "missingKeys": [],
             "invalidKeys": []
           },
           "en": {
-            "translatedKeys": 830,
+            "translatedKeys": 829,
             "missingKeys": [],
             "invalidKeys": []
           }
@@ -3526,24 +3526,24 @@
   },
   "coverageReport": {
     "complete": true,
-    "totalKeys": 830,
+    "totalKeys": 829,
     "locales": {
       "et": {
-        "translatedKeys": 830,
+        "translatedKeys": 829,
         "missingKeys": [],
         "invalidKeys": []
       },
       "en": {
-        "translatedKeys": 830,
+        "translatedKeys": 829,
         "missingKeys": [],
         "invalidKeys": []
       }
     },
-    "bundleVersion": "99216dbabc0655111902d9ad1f743a7797284a5fbba21648f1fa4679165b9341",
+    "bundleVersion": "127b9e6a429de4bfe47cf0d508221ae4b66457b90229781b528e0d76c868e57c",
     "bundles": {
       "core": {
-        "keys": 539,
-        "hash": "df53094068e60494d7d2d039a5bfcbfc578f03e4c6b7628d398c1d4911012d39"
+        "keys": 538,
+        "hash": "109c787fbcc7fc1983d488e6041e2ec737957c0f689b73d1d8935fa355e84598"
       },
       "settings": {
         "keys": 261,

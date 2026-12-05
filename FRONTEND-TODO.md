@@ -79,7 +79,7 @@ in the historical page inventory. Codex has made no frontend source changes.
     rows are disabled, retained for possible administrative re-enabling.
 
 Every panel needs loading/empty/stale/upstream/config/auth/locale acceptance.
-Use the current830-key et/en catalogues and generated DTOs instead of rebuilding
+Use the current829-key et/en catalogues and generated DTOs instead of rebuilding
 shapes. Backend qualification reports distinguish real cache data, explicit
 mock fixtures, missing credentials and redistribution/licence restrictions.
 
@@ -100,7 +100,7 @@ branch before hosted CI can check it out.
 | -------------------- | ------------------------------------------------------------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Scoped client        | `api/client.ts` uses generated fetch; custom query wrappers exist   | `@hommik/api-client`; `HommikProvider` and hooks from `/react` | Cookies, cancellation and private-cache clearing on account/401/device-generation changes; avoid duplicate unsynchronised auth caches                                           |
 | Capabilities         | Review adoption per page                                            | `useGetApiV1Capabilities` or `useCapabilitiesV2`               | Follow cursor pages; use exact ids, localized unavailable reasons and limits; backend authorization stays authoritative; unknown hardware stays unknown                         |
-| Two-language copy    | Existing local UI dictionaries require migration                    | `useGetApiV1I18nByLang`                                        | Adopt830 server keys in et/en; match path/query locale; preserve publisher/user originals. Follow current content preference options.                                           |
+| Two-language copy    | Existing local UI dictionaries require migration                    | `useGetApiV1I18nByLang`                                        | Adopt829 server keys in et/en; match path/query locale; preserve publisher/user originals. Follow current content preference options.                                           |
 | Canonical data       | Existing wrappers retain native DTOs                                | V2-suffixed generated hooks                                    | Render Resource freshness, section statuses, explicit Money currency/unit/incVat and signed pagination; never reinterpret an error as empty data                                |
 | SSE                  | `stream/StreamProvider.tsx` exists                                  | `useStream`, `useStreamEvent`;21 generated payload types       | Refresh snapshots on connect/resync; connection state, scoped replay, viewport subscription; discard private data on account/ownership change                                   |
 | Search               | `SearchDialog.tsx` has local pages/commands and older remote groups | `useGetApiV1Search`                                            | Adopt discriminated `results.items` targets, independent `resultCursor`, settings and private household results. Commands suggest existing mutations and require confirmation   |

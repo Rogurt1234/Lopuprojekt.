@@ -1010,11 +1010,6 @@ export const httpErrors = {
     meaning: 'The database or migrations are not ready for API work.',
     recovery: 'wait',
   },
-  SESSION_EXPIRED: {
-    httpStatuses: [401],
-    meaning: 'Please sign in again.',
-    recovery: 'authenticate',
-  },
   STOP_NOT_FOUND: { httpStatuses: [404], meaning: 'Unknown stop.', recovery: 'refresh' },
   STORY_NOT_FOUND: { httpStatuses: [404], meaning: 'Story not found.', recovery: 'refresh' },
   STORY_PROJECTION_BUSY: {
